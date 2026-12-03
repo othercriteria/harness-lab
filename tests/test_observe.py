@@ -1351,7 +1351,7 @@ class ObservatoryTests(unittest.TestCase):
         self.assertEqual(event["usage"]["completion_tokens"], 2048)
 
     def test_worker_diff_display_and_original_artifact(self):
-        from bounded_diff import file_diff
+        from harness_lab.bounded_diff import file_diff
 
         run = "delegate-" + "a" * 32
         self.run.rename(self.root / run)
@@ -1406,7 +1406,7 @@ class ObservatoryTests(unittest.TestCase):
         self.assertEqual(source.read_bytes(), expected)
 
     def test_diff_matching_budget_spans_files(self):
-        from bounded_diff import file_diff
+        from harness_lab.bounded_diff import file_diff
         from observe_diff import review_diff
 
         old = [f"{i}\n" for i in range(60)]

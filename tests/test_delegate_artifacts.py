@@ -207,6 +207,12 @@ class DelegateArtifactTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unapproved"):
             artifacts.export_candidate(self.snapshot, workspace, self.root / "other")
 
+    def test_legacy_diff_import_shares_the_packaged_module(self):
+        import bounded_diff as legacy
+        from harness_lab import bounded_diff
+
+        self.assertIs(legacy, bounded_diff)
+
     def test_diff_preserves_no_final_newline_information(self):
         workspace = self.workspace()
         (workspace / "scripts/a.py").write_text("VALUE = 3")

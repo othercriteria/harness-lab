@@ -1,0 +1,109 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Pilot a conventional repository-root Python package harness_lab for the existing bounded diff implementation. Preserve its exact diff text, accounting, and public helpers. From the repository root with python -S, ordinary callers should import harness_lab.bounded_diff. Existing scripts are also run by filename from unrelated working directories with site packages disabled. Preserve those callers and the historical top-level bounded_diff import from scripts/. Keep one implementation. A narrow compatibility module at scripts/bounded_diff.py is acceptable; avoid global Python path changes lasting beyond its import. Keep package __init__ free of side effects. Switch the maintained tests in tests/test_observe.py to import the canonical helper.\nBoth delegate_package.register and run_trial.freeze currently copy top-level scripts/*.py. Extend them to preserve the canonical package in new runtimes/inputs, at the same relative location as in the source checkout. Share the copying of the new package between them. Only the two package source files belong in this pilot: __init__.py and bounded_diff.py. Exclude caches and other data, reject symlink substitutions for package sources, and preserve registration of legacy flat-only source trees used by older fixtures. Do not change model recipes, task snapshots, or existing frozen packages. Use only the listed writable paths. The Maintainer owns caller-level integration and historical replay checks.",
+  "base": "e709ed62dcd225968a8af44e9cd40c123c41fe21",
+  "job_id": "fe2445cb81574a37bbba2ee260d0f9a7",
+  "package_id": "47ca04bc52405a86977b4367106ae34965d5dd0511d73ba2f93da3b54b6de4ae",
+  "snapshot_id": "c370d9555b6047ed850f235af14e26252b324b6ea6383834296ae1f379acb5b6",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19610,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 278.2,
+  "dispatch_seconds": 302.456,
+  "requests": 64,
+  "tool_calls": 65,
+  "clean_completion": false,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "903db56d8e5f8d2ab3e63a6d91235a731e89686ee7520f04ba81924a8cf7c413",
+    "review_sha256": "70182eb797ac56ed2234202af831ada1585b758326500928c8389de877cb796d",
+    "sealed_patch_sha256": "869b5d61aaec8da926624bd3dd315d67d6a84e462fe65959a4fbdf2b177fc1e3",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "48e412d223a233e2f322abbf4312b28cd26ea67881f905e1a350cb5918abd6aa",
+  "review": {
+    "decision": "accepted_with_repairs",
+    "artifact": "reviewed-artifact",
+    "notes": "Inkling preserved the diff implementation bytes, updated the two writers and Observatory test callers, and supplied a compatibility module and shared allowlisted copy routine. It used all 64 requests without a clean final handoff. The Maintainer made both import spellings share module state, tightened incomplete modern source detection, and integrated the caller fixture and follow-up checks.",
+    "verification": "Original passed frozen check, real trial freeze, standalone Observatory, and historical replay. Two independently observed gaps were divergence of mutable limit settings across import names and silent omission of an entire package from modern staged sources. The reviewed artifact passed both controls. In the integrated source 85 focused tests passed in isolation, including omission, membership and link handling, and the new and historical code emitted identical old artifact and patch bytes.",
+    "job_id": "fe2445cb81574a37bbba2ee260d0f9a7",
+    "package_id": "47ca04bc52405a86977b4367106ae34965d5dd0511d73ba2f93da3b54b6de4ae",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "3d329bb6b206108227f2171f8a04c9cc99a7eda463550dc6927e58d8131480e0"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "canonical diff module relocation, both freeze integrations, shared copy routine and Observatory test imports"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "legacy module identity, incomplete-layout handling, caller and source-boundary controls, coverage and operations guidance"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "303 portable tests passed. Both old and new runtimes regenerated the recorded artifact identically. The real trial freezer copied both package files into its hashed inputs and a child process there produced the expected diff. Removing the implementation broke that child. The standalone Observatory example served the same raw and compact diff bytes as the original checkout.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "3d329bb6b206108227f2171f8a04c9cc99a7eda463550dc6927e58d8131480e0",
+    "job_id": "fe2445cb81574a37bbba2ee260d0f9a7",
+    "paths": [
+      {
+        "after_sha256": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "path": "harness_lab/__init__.py"
+      },
+      {
+        "after_sha256": "8360daced22cc98c5a8430920aef6c4ac10ad18b9609bd772dfaa617b1cffd90",
+        "path": "harness_lab/bounded_diff.py"
+      },
+      {
+        "after_sha256": "0d463adb51ef93a146cf9ca25b36c7d1c33340a8a9b03421e759a1bd365e6720",
+        "path": "scripts/bounded_diff.py"
+      },
+      {
+        "after_sha256": "b98ffda999f68b67e26db901a2982d645e234ca706a5a322ffc1770517fced2e",
+        "path": "scripts/delegate_package.py"
+      },
+      {
+        "after_sha256": "de301f62494d23079b84e75be0058a817519f16d064e102a729443bb8483811c",
+        "path": "scripts/run_trial.py"
+      },
+      {
+        "after_sha256": "108ec7278342014465b1100655c224867035dc97fcf3dae2b3880bb291b6fb93",
+        "path": "scripts/runtime_sources.py"
+      },
+      {
+        "after_sha256": "073457b454e20f2f9dce5ccce7a0d49b7db1373ec4ee01096e72788149440ce0",
+        "path": "tests/test_observe.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "ebc6a8f304f2511c545e5788c6c0ef4edfd7a536d220c8b9df10c9b81deffd0e",
+    "state": "applied"
+  },
+  "comparison": {
+    "pre_migration_probe_package": "ff3e977d951d818220f4948e5e5b5f4fd0c51891f6d40931062cfa72639e0ffa",
+    "newly_registered_probe_package": "f3fd6a7200fce2d4a41808d4915d4e21847457a7d419cd006c482a7acb699d96",
+    "same_probe_source_snapshot": "75ebe4792b957fb3d5dcce6820559aa6fe817686230d2de0c6b777a0a6cd84a5",
+    "historical_job": "4b7a1954df344895af8338ef7200d63c",
+    "historical_package": "fa68aa368498a49582ec8608fff7853f80db42e349ef25e3cca111e140c32bea",
+    "historical_reference": "results/worker-snapshot-limit-parity-001.json",
+    "replayed_files": {
+      "artifact.json": "dd0cba8dccf7d7acaee82449b35d725c54bba7ec7ba3018d5a269007b1185a43",
+      "changes.diff": "3f9e8fa277848d41b8470242ffbf3aece60ccdee70a584b5811f3e98eeb87f33"
+    },
+    "diff_implementation_sha256": "8360daced22cc98c5a8430920aef6c4ac10ad18b9609bd772dfaa617b1cffd90",
+    "observatory_example": {
+      "raw_sha256": "1d3330f1e466dc0f992138da1f0d0ff734a447afce10f0b404cebf2c4c9cf929",
+      "display_sha256": "519501ddc1459e06a1955ad921936165ca26ccaa2635aae474b7046519aa8fb4",
+      "display_format": "compact"
+    },
+    "standalone_cli": "python -EBS /workspace/scripts/observe.py --example --port 0 from an unrelated temporary directory, in an isolated loopback namespace. Compared /api/trace and /api/artifact with the bundled example."
+  },
+  "assessment": "Keep the flat compatibility import for existing filename consumers. The clean package import and two new source copies are exercised by real callers. This pilot moves one leaf module; the evidence establishes compatibility for these paths and provides no timing or model reliability comparison."
+}

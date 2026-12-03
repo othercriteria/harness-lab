@@ -358,9 +358,18 @@ class PackageRegistrationTests(unittest.TestCase):
     def test_frozen_runtime_exports_diff_without_checkout(self):
         for name in ("delegate_artifacts.py", "bounded_diff.py"):
             shutil.copyfile(ROOT / "scripts" / name, self.project / "scripts" / name)
+        source_package = self.project / "harness_lab"
+        for name in ("__init__.py", "bounded_diff.py"):
+            put(source_package / name, (ROOT / "harness_lab" / name).read_bytes())
+        put(source_package / "notes.txt", b"unrelated")
+        put(source_package / "__pycache__/bounded_diff.pyc", b"stale")
         registration = self.register()
         package, _ = packages.verify_package(registration["package_id"], self.store)
         runtime = package / "runtime"
+        self.assertEqual(
+            {p.name for p in (runtime / "harness_lab").iterdir()},
+            {"__init__.py", "bounded_diff.py"},
+        )
         snapshot = package / "source"
         workspace = self.root / "workspace"
         shutil.copytree(snapshot / "public", workspace)
@@ -388,9 +397,36 @@ class PackageRegistrationTests(unittest.TestCase):
 
         broken = self.root / "broken-runtime"
         shutil.copytree(runtime, broken, symlinks=True)
-        (broken / "scripts/bounded_diff.py").unlink()
+        (broken / "harness_lab/bounded_diff.py").unlink()
         result = export(broken, self.root / "broken-export")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("ModuleNotFoundError", result.stderr)
+        self.assertRegex(result.stderr, "ModuleNotFoundError|ImportError")
         self.assertIn("bounded_diff", result.stderr)
         packages.verify_package(registration["package_id"], self.store)
+
+    def test_registration_requires_the_modern_package_and_regular_sources(self):
+        put(self.project / "scripts/runtime_sources.py", b"# modern layout")
+        source = self.project / "harness_lab"
+        real = self.root / "package-source"
+        put(real / "__init__.py", b"")
+        put(real / "bounded_diff.py", b"# regular source")
+
+        with self.assertRaises(ValueError):
+            self.register()
+        source.symlink_to(real, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.register()
+        source.unlink()
+        shutil.copytree(real, source)
+        for name in ("__init__.py", "bounded_diff.py"):
+            with self.subTest(member=name):
+                member = source / name
+                member.unlink()
+                with self.assertRaises(ValueError):
+                    self.register()
+                member.symlink_to(real / name)
+                with self.assertRaises(ValueError):
+                    self.register()
+                member.unlink()
+                shutil.copyfile(real / name, member)
+        self.assertEqual(list((self.store / "packages").iterdir()), [])
