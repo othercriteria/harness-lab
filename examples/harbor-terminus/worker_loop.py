@@ -23,8 +23,7 @@ from prepare import CONTROL_FILE, WORKDIR
 from resumption_digest import from_snapshots
 from run_trial import configure_agent
 from sandbox import write_json
-
-MODEL = "qwen38-27b-ranalayout-q4"
+from worker_profile import INKLING_PROFILE, QWEN_PROFILE, model_name
 
 
 class ContainerEnvironment(IsolatedEnvironment):
@@ -257,7 +256,8 @@ class ControlModel(LocalModel):
 
 
 def main():
-    mode, task, origin, cid, out, allowance = sys.argv[1:]
+    mode, task, origin, cid, out, allowance, *recipe = sys.argv[1:]
+    profile, seed = recipe or (QWEN_PROFILE, 19550)
     budget = float(allowance)
     if budget.is_integer():
         budget = int(budget)
@@ -267,7 +267,7 @@ def main():
         (LAB / "configs/recipe-inputs/166f69c7c3ef2da7-protocol.json").read_text()
     )
     limits.update(
-        seed=19550,
+        seed=int(seed),
         agent_wall_seconds=budget,
         task_wall_seconds=budget,
         verification_reserve_seconds=0,
@@ -276,6 +276,10 @@ def main():
     # Upstream task instructions are the public input. Workspace files live in
     # the task image; there is no Lab starter-file preload.
     limits["initial_repository"] = None
+    if profile == INKLING_PROFILE:
+        # The server template supplies native medium effort.
+        limits.pop("reasoning_budget_tokens")
+        limits.pop("reasoning_deadline")
     config = configure_agent(
         json.loads((LAB / "configs/agent.json").read_text()),
         limits,
@@ -285,11 +289,11 @@ def main():
     task_text = sys.stdin.read()
     write_json(
         output / "effective-config.json",
-        {"limits": limits, "agent": config, "task": task_text},
+        {"profile": profile, "limits": limits, "agent": config, "task": task_text},
     )
     env = ContainerEnvironment(cid, output, limits)
     cls = {"warm": WarmModel, "control": ControlModel, "model": LocalModel}[mode]
-    model = cls(origin, MODEL, {"temperature": 0.6}, limits, output)
+    model = cls(origin, model_name(profile), {"temperature": 0.6}, limits, output)
     model.tool_environment = env
     model.history = env.history = ObservationHistory(
         output,

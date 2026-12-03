@@ -1,0 +1,109 @@
+{
+  "assignment": "https://github.com/othercriteria/footsteps/issues/184",
+  "source_revision": "a7d469cac0dfd301869cad08049d90fcef13eff9",
+  "brief": "Show compass directions for previously placed tiles in the blinded guest terminal\n\nTwo independently blinded guest seats in #182, on opposite teams, reported the same friction in their pre-reveal debriefs. The hand and a new tile\u2019s placement history expose compass directions. The board array in a guest packet gives only already-rotated numeric faces. When revisiting an old tile, both guests decoded the number or searched the old placement message. The Red guest's turn-two seal in 18102 is a good test position. Misreading west entry there changes the outcome.\n\nTry adding concise entry and exit letters to each *public placed tile* in the packet produced by experiments/guest_game.py. Reuse the existing face decoder on the already-rotated board value. Include START, EXIT and an asymmetric placed tile in a representative regression check. Verify a blinded reader can identify the sealed east outlet from one packet and that the projection still contains only public board geometry plus the requesting seat\u2019s own private information.\n\nThe Maintainer handles full-repository integration and independent checks. Work in the supplied subset.",
+  "selection": {
+    "input_files": [
+      "docs/rules.md",
+      "examples/crossing.json",
+      "experiments/behavior_context.py",
+      "experiments/guest_client.py",
+      "experiments/guest_game.py",
+      "experiments/model_solitaire.py",
+      "experiments/seat_chart.py",
+      "experiments/skill_probe.py",
+      "experiments/social_evidence.py",
+      "experiments/social_prompt.py",
+      "experiments/turn_plans.py",
+      "footsteps/__init__.py",
+      "footsteps/__main__.py",
+      "footsteps/action_language.py",
+      "footsteps/action_tools.py",
+      "footsteps/board.py",
+      "footsteps/decision_notes.py",
+      "footsteps/fallback.py",
+      "footsteps/game.py",
+      "footsteps/ollama.py",
+      "footsteps/path_query.py",
+      "footsteps/record.py",
+      "footsteps/role_knowledge.py",
+      "footsteps/route_view.py",
+      "footsteps/seat_tools.py",
+      "footsteps/session.py",
+      "footsteps/social.py",
+      "footsteps/solo.py",
+      "footsteps/table.py",
+      "footsteps/table_server.py",
+      "footsteps/terminal.py",
+      "footsteps/viewer.py",
+      "pyproject.toml",
+      "tests/test_guest_seat.py"
+    ],
+    "allowed_write_paths": [
+      "experiments/guest_game.py",
+      "tests/test_guest_seat.py"
+    ]
+  },
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "8f6e17010b568ec1b5f59de1bc29a32e473d440f4d4f98d2fb63f61fea929b51",
+    "blind_review_sha256": "8926ba519f0d81afcd9f6672d18b182a749507a417ac0ff0228319217f5b190b",
+    "sealed_patch_sha256": "966ac6fec375bbdf2d28eeb4815b77f1329034b919c18ffe4c4e0465b75f4351",
+    "sealed_reference_used_for_model": false,
+    "sealed_reference_contributed_to_landing": false
+  },
+  "job_id": "511d6e9f21464133b05845cdd0e193e6",
+  "package_id": "02660b8893ecbdb09a40913c41f23e7ae3093d778224d8404f22aa2477b4c530",
+  "snapshot_id": "83bafd202cfa8e9b819d02380b2a2a3e7469a8a64cd65f9d7a4c8863ad988568",
+  "recipe_id": "apprentice-qwen-32k-v1",
+  "model": "Qwen3.8-27B (RANA tensor precision layout, Q4_K_M)",
+  "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+  "weight_sha256": "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6",
+  "seed": 19605,
+  "task_ceiling_seconds": 360,
+  "worker_seconds": 246.136,
+  "dispatch_through_cleanup_seconds": 268.179,
+  "clean_completion": true,
+  "worker_checks": true,
+  "cleanup_verified": true,
+  "original_patch_sha256": "77977d09ee2a756598b17c72b88f03a1bfbe0554c750f54f325d4e351b6713b4",
+  "handoff_sha256": "79215ba96d632d25e12778a632bb2c14ad9e656fd06e59c9df2d1e5c49f708d0",
+  "decision": "accepted",
+  "review": "Qwen wrote the projection, legend and regression and submitted cleanly. The original patch is approved for a draft alternative PR. The first blinded reader misread the destination's exits as its entrances and judged the marker able to step east. The full reader criterion failed on this attempt. Qwen's face-72 fixture closes the source exit, whereas the recorded game 18102 blocks entry at the destination.",
+  "verification": "The new regression failed on the unchanged projection. All 256 Footsteps tests, Ruff lint and formatting, and byte-for-byte Crossing replay passed on the original patch in isolation. The two-seat projection check passed on game 18102. A fresh reader received only its Red turn-two packet. Their first answer was incorrect despite the board containing the right masks.",
+  "reviewed_manifest_sha256": "77f2f6ea5d6dfe81ea83dedfa8fcec7e2418b35efbc5d60e328b5ae0aeedc607",
+  "model_authors": [
+    {
+      "model": "Qwen3.8-27B (RANA tensor precision layout, Q4_K_M)",
+      "contribution": "guest board projection, packet legend and asymmetric-tile regression"
+    }
+  ],
+  "checks": {
+    "worker": {
+      "worker-check": 0,
+      "worker-suite": 0,
+      "worker-unit": 0,
+      "worker-lint": 0,
+      "worker-format": 0,
+      "worker-replay": 0,
+      "starter-with-tests-unit": 1,
+      "replay_matches": true,
+      "suite_count": 256,
+      "suite_log_sha256": "3945c72efaa72127e90bb95c943c3df2716e12861968bd4c5ca59c8c6f32ad6c",
+      "unit_count": 3,
+      "unit_log_sha256": "bb0547f93bacb8052f04a9ab589caeb128c08b6e33efa13f94b4189c09910321"
+    }
+  },
+  "application_verified": true,
+  "reader": {
+    "source": "Fresh hosted reader, only Red turn-two serialized packet and neutral geometry question",
+    "packet_sha256": "b080cc37e1cdb90f5da678e224cb98b17b43fe7bb3d98ba9771e4c7bc1aa4be7",
+    "correct": false,
+    "first_answer": "The marker can enter [0,-1] only under east as increasing x. The eastern tile has entrances NEW including W.",
+    "assessment": "The eastern tile has entrances ES and exits NEW. Reading the exit field as entrances changes the adjudication. A single reader on each implementation gives no rate estimate and confounds reader and legend."
+  },
+  "additional_checks": {
+    "original_full_assignment_passed": false,
+    "approval_scope": "Post a draft alternative for receiving-project review; reader failed."
+  }
+}

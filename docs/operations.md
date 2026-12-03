@@ -10,7 +10,7 @@ For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`
 
 ## Inkling 2 Mini on the reference workstation
 
-The optional `inkling-llama-server` flake package installs upstream llama.cpp b12651 and its CUDA 12.8 backend on x86-64 Linux. We used the text-only fixed-loop IQ4_NL model. Build the server and fetch the pinned file into the directory that the workstation profile verifies. Run the download in the outer operator shell. The weights are public.
+The optional `inkling-llama-server` flake package installs upstream llama.cpp b12966 and its CUDA 12.8 backend on x86-64 Linux. We used the text-only fixed-loop IQ4_NL model. Build the server and fetch the pinned file into the directory that the workstation profile verifies. Run the download in the outer operator shell. The weights are public.
 
 ```sh
 nix build .#inkling-llama-server --out-link /bulk/dlk/local-harness/inkling-llama-server
@@ -24,10 +24,24 @@ After the usual GPU session preflight, run one development attempt with a fresh 
 
 ```sh
 .venv/bin/python scripts/launch_pilot.py \
-  --profile inkling2-mini-32k-q8kv-fit1536 --protocol inkling-worker-240-v1 \
+  --profile inkling2-mini-b12966-32k-q8kv-fit1536 --protocol inkling-worker-240-v1 \
   --tasks git-config-backport-smoke-basic --seeds 19550 \
   --output /bulk/dlk/local-harness/runs/inkling-public-git-example-001
 ```
+
+On the reference RTX 4090, IQ4_NL on b12966 took less time than the established Qwen3.8-27B recipe on all five paired ladder attempts. Both models passed the independent checks and submitted cleanly. Times below start with a ready model and include verification. Each column lists the same seeds in the same order.
+
+| Development task | Seeds | Inkling | Qwen |
+| --- | --- | --- | --- |
+| Git backport smoke | 19603, 19604 | 25.7 s, 34.4 s | 39.3 s, 39.0 s |
+| Frame Decoder | 19603, 19604 | 33.4 s, 40.7 s | 48.9 s, 66.5 s |
+| SQLite migrations | 19603 | 127.3 s | 305.4 s |
+
+Harbor gave a different ordering on the Coq proof. Qwen took 28.7 s of agent time and Inkling took 67.8 s. Both submitted proofs passed the four upstream tests and an independent kernel check. Both scored zero on asynchronous cancellation, where an extra cancellation interrupted the tasks' cleanup. These are single attempts on two previously studied Terminal-Bench 2.1 tasks. Use both models on subsequent Harbor panels. Qwen remains the general Worker default. Try the registered Inkling recipe on bounded maintenance assignments and retain the original patch, independent review and any repairs. [Qualification results, configurations and timing definitions](../results/inkling-mini-qualification-001.json)
+
+For a long input, Inkling fit a 196,608-token slot with Q4 KV and all 49 layers, the token embeddings and model state on the GPU. It returned three keys in order from 188,718 prompt tokens in 274 s, with 801 MiB free at the lowest sample. A 262,144-token slot exhausted device memory during startup. At 131,072 tokens with Q8 KV, Inkling found the keys in its reasoning and exhausted a 160-token output allowance before answering. Qwen also answered correctly at 131,072 tokens with Q4 KV and its speculative draft removed. The long-input experiments disabled host prompt caching and context checkpoints. The normal 32k recipes retain more headroom for multi-turn work. [Context settings and measured buffers](../results/inkling-mini-qualification-001.json) · [Trigger and budget for a default-model comparison](https://github.com/othercriteria/harness-lab/issues/87)
+
+On Footsteps #184, Inkling recovered the correct guest-board projection at 32k and 64k. Both attempts left the requested regression and handoff unfinished. The Maintainer supplied the missing regression for the first PR. Qwen submitted its own regression, although its blinded reader misread the correct board. Footsteps received both alternatives. On #28, both 32k models reached the 64-request limit with empty diffs while investigating persistent-seat recovery. The unchanged upstream suite passed and the independent polling check failed. These cases separate a fast ladder result, a usable partial edit and a complete external assignment. [Five transfer attempts](../results/footsteps-inkling-qwen-transfer-001.json) · [Inkling contribution and repairs](https://github.com/othercriteria/footsteps/pull/226) · [Qwen alternative](https://github.com/othercriteria/footsteps/pull/227)
 
 ## Delegated work (MVP)
 

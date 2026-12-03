@@ -1153,6 +1153,17 @@ class ObservatoryTests(unittest.TestCase):
         (self.run / "command.json").write_text("[]")
         self.data = Evidence(self.root)
 
+    def test_profile_id_identifies_models_without_a_display_name(self):
+        profile = self.run / "experiment/profile.json"
+        for artifact, expected in [
+            ({"id": "inkling2-mini-iq4nl"}, "inkling2-mini-iq4nl"),
+            ({"id": "qwen", "name": "Qwen baseline"}, "Qwen baseline"),
+            ({}, None),
+        ]:
+            with self.subTest(artifact=artifact):
+                profile.write_text(json.dumps({"artifact": artifact}))
+                self.assertEqual(self.data.run("campaign")["model"], expected)
+
     def test_exact_edit_is_isolated_typed_work(self):
         args = {"path": "a.py", "old_text": "before", "new_text": "after"}
         (self.trial / "tool-001.request.json").write_text(

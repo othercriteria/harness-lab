@@ -21,6 +21,8 @@ The prepared overlays cover `raman-fitting`, `prove-plus-comm`, `fix-git`, `poly
 
 For a scored run of a single supported task, append its name after the label in the [restoring GPU command](#run-one-warm-attempt-per-task). This runs Worker then Terminus-2 on the locally prepared images with task-declared timeouts. Size the outer session budgets for both attempts and their verification phases. If a pair stops early, use a fresh session label and append just the outstanding runner after the task name, for example `raman-fitting terminus-2`. Record that the backend was loaded again.
 
+For a single Worker trial, append `--worker-profile inkling2-mini-b12966-32k-q8kv-fit1536 --seed 19603` after `worker` to use the pinned Inkling backend and native medium reasoning. The warm-up and scored requests use the selected model. The default Worker recipe uses Qwen at 32k with a 2,048-token reasoning cap and seed 19550.
+
 ## Reproduce the original Git-based preparation
 
 Use Linux, Docker with Compose, Python 3.13, uv, Git and a fresh bulk directory. The commands below start at the Lab repository root. Docker needs network access to build the images. The task and verifier run offline. The two controls for each task should produce rewards of 1 for the reference and 0 for the unchanged workspace.

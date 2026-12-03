@@ -114,21 +114,28 @@ class HarborSource(Evidence):
                     "kind": "harbor",
                     "has_trace": w.is_dir(),
                     "task": agent["kwargs"]["task_key"],
+                    "model": agent["model_name"],
                     "state": state,
                     "reward": reward,
                     "reward_valid": summary.get("reward_valid"),
                     "outcome": (summary.get("agent_outcome") or {}).get("exit_status"),
-                    "seed": limits.get("seed"),
+                    "seed": limits.get("seed", agent["kwargs"].get("seed")),
                     "configuration": {
-                        key: limits.get(key)
-                        for key in (
-                            "seed",
-                            "agent_wall_seconds",
-                            "context_capacity_tokens",
-                            "reasoning_budget_tokens",
-                            "step_limit",
-                            "tool_call_limit",
-                        )
+                        "model": agent["model_name"],
+                        "profile": config.get(
+                            "profile", agent["kwargs"].get("worker_profile")
+                        ),
+                        **{
+                            key: limits.get(key)
+                            for key in (
+                                "seed",
+                                "agent_wall_seconds",
+                                "context_capacity_tokens",
+                                "reasoning_budget_tokens",
+                                "step_limit",
+                                "tool_call_limit",
+                            )
+                        },
                     },
                     "boundary": self.read(path / "agent-boundary.json"),
                     "whole_trial_seconds": summary.get("whole_trial_seconds"),

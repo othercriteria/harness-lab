@@ -77,6 +77,17 @@
       "protocol_path": "configs/recipe-inputs/04149e80186dfebf-protocol.json",
       "protocol_sha256": "04149e80186dfebf6649653c8da1bed8789bf95dabf85b1ce4c25ffa5ad52c7d",
       "qualification": "Correct missing prior-recipe2K reasoning cap and deadline allocation. Same weights/backend/placement/sampling/common tools. Earlier uncapped apprentice packages remain diagnostics; no pure model attribution."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-inkling-iq4nl-32k-v1",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "server_config_path": "configs/recipe-inputs/8be95b865b47d313-servers.json",
+      "server_config_sha256": "8be95b865b47d31347da7742f8415cb7686c0875a1ffe986bbda10336bda9ac7",
+      "protocol_path": "configs/recipe-inputs/387870ac708ac205-protocol.json",
+      "protocol_sha256": "387870ac708ac205d7ad1f5e9c8052b6508a3984327474e429f6a3d2b658a378",
+      "qualification": "IQ4_NL weights, upstream b12966, native medium effort and the shared 32k Worker tool interface. Development qualification on the reference RTX 4090."
     }
   ]
 }

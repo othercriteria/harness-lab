@@ -8,6 +8,7 @@ from pathlib import Path
 from harbor.agents.base import BaseAgent
 from harbor.verifier.verifier import Verifier
 from prepare import CONTROL_FILE, WORKDIR
+from worker_profile import QWEN_PROFILE
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
@@ -15,12 +16,22 @@ LAB = EXAMPLE.parents[1]
 
 class Worker(BaseAgent):
     def __init__(
-        self, *args, task_key, endpoint, budget_seconds=600, control=False, **kwargs
+        self,
+        *args,
+        task_key,
+        endpoint,
+        budget_seconds=600,
+        control=False,
+        worker_profile=QWEN_PROFILE,
+        seed=19550,
+        **kwargs,
     ):
         self.task_key = task_key
         self.endpoint = endpoint
         self.budget_seconds = budget_seconds
         self.control = control
+        self.worker_profile = worker_profile
+        self.seed = seed
         super().__init__(*args, **kwargs)
 
     @staticmethod
@@ -107,6 +118,8 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
                 cid,
                 str(output),
                 str(self.budget_seconds),
+                self.worker_profile,
+                str(self.seed),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,
                 stderr=asyncio.subprocess.STDOUT,

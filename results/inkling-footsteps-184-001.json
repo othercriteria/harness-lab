@@ -1,0 +1,126 @@
+{
+  "assignment": "https://github.com/othercriteria/footsteps/issues/184",
+  "source_revision": "a7d469cac0dfd301869cad08049d90fcef13eff9",
+  "brief": "Show compass directions for previously placed tiles in the blinded guest terminal\n\nTwo independently blinded guest seats in #182, on opposite teams, reported the same friction in their pre-reveal debriefs. The hand and a new tile\u2019s placement history expose compass directions. The board array in a guest packet gives only already-rotated numeric faces. When revisiting an old tile, both guests decoded the number or searched the old placement message. The Red guest's turn-two seal in 18102 is a good test position. Misreading west entry there changes the outcome.\n\nTry adding concise entry and exit letters to each *public placed tile* in the packet produced by experiments/guest_game.py. Reuse the existing face decoder on the already-rotated board value. Include START, EXIT and an asymmetric placed tile in a representative regression check. Verify a blinded reader can identify the sealed east outlet from one packet and that the projection still contains only public board geometry plus the requesting seat\u2019s own private information.\n\nThe Maintainer handles full-repository integration and independent checks. Work in the supplied subset.",
+  "selection": {
+    "input_files": [
+      "docs/rules.md",
+      "examples/crossing.json",
+      "experiments/behavior_context.py",
+      "experiments/guest_client.py",
+      "experiments/guest_game.py",
+      "experiments/model_solitaire.py",
+      "experiments/seat_chart.py",
+      "experiments/skill_probe.py",
+      "experiments/social_evidence.py",
+      "experiments/social_prompt.py",
+      "experiments/turn_plans.py",
+      "footsteps/__init__.py",
+      "footsteps/__main__.py",
+      "footsteps/action_language.py",
+      "footsteps/action_tools.py",
+      "footsteps/board.py",
+      "footsteps/decision_notes.py",
+      "footsteps/fallback.py",
+      "footsteps/game.py",
+      "footsteps/ollama.py",
+      "footsteps/path_query.py",
+      "footsteps/record.py",
+      "footsteps/role_knowledge.py",
+      "footsteps/route_view.py",
+      "footsteps/seat_tools.py",
+      "footsteps/session.py",
+      "footsteps/social.py",
+      "footsteps/solo.py",
+      "footsteps/table.py",
+      "footsteps/table_server.py",
+      "footsteps/terminal.py",
+      "footsteps/viewer.py",
+      "pyproject.toml",
+      "tests/test_guest_seat.py"
+    ],
+    "allowed_write_paths": [
+      "experiments/guest_game.py",
+      "tests/test_guest_seat.py"
+    ]
+  },
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "8f6e17010b568ec1b5f59de1bc29a32e473d440f4d4f98d2fb63f61fea929b51",
+    "blind_review_sha256": "8926ba519f0d81afcd9f6672d18b182a749507a417ac0ff0228319217f5b190b",
+    "sealed_patch_sha256": "966ac6fec375bbdf2d28eeb4815b77f1329034b919c18ffe4c4e0465b75f4351",
+    "sealed_reference_used_for_model": false,
+    "sealed_reference_contributed_to_landing": false
+  },
+  "job_id": "87df2c2d2e204b61ac0c0588731f1ba4",
+  "package_id": "fecee2ec9504b1982b4db50826736caef8ec314d183956453beb8a260c7f2a3e",
+  "snapshot_id": "83bafd202cfa8e9b819d02380b2a2a3e7469a8a64cd65f9d7a4c8863ad988568",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19605,
+  "task_ceiling_seconds": 360,
+  "worker_seconds": 330.714,
+  "dispatch_through_cleanup_seconds": 351.312,
+  "clean_completion": false,
+  "worker_checks": true,
+  "cleanup_verified": true,
+  "original_patch_sha256": "5ed6e6a87ebd835824e1d040f72d00ceb26cb84d1637bc48342b39ca2ef7276d",
+  "handoff_sha256": null,
+  "decision": "accepted_with_repairs",
+  "review": "Inkling wrote the board projection using the existing oriented-face decoder. It reached the work deadline without adding a regression or submitting a handoff. The Maintainer retained its projection, wrote the regression and clarified the board legend after the blinded reader exercise. The sealed admission solution was withheld.",
+  "verification": "A fresh reader identified the sealed east outlet from one Red guest packet at revision 11 of game 18102, with no placement history. Two seats' serialized public geometry and selective private fields passed the offline check. The new regression failed on the original integer-only board and passed on the reviewed tree. All 256 Footsteps tests, Ruff lint and formatting, and byte-for-byte Crossing replay passed in isolation.",
+  "reviewed_manifest_sha256": "082607ed81e2d5c9036e6f8f0ee88776f638d4776e80a9739919db9df150c05d",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini (IQ4_NL)",
+      "contribution": "public board projection using the existing oriented-face decoder"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "guest arrival legend and regression for persistent geometry"
+    }
+  ],
+  "checks": {
+    "worker": {
+      "worker-check": 0,
+      "worker-suite": 0,
+      "worker-unit": 0,
+      "worker-lint": 0,
+      "worker-format": 0,
+      "worker-replay": 0,
+      "starter-with-tests-unit": 0,
+      "replay_matches": true,
+      "suite_count": 255,
+      "suite_log_sha256": "01505160b30a86d7e3d8898176cc669d2fe6f0037f731255dcfd9d752b4d86a6",
+      "unit_count": 2,
+      "unit_log_sha256": "c488959153188c1304a6c1ba1fab77d374830265658cca509a938c820b1947cb"
+    },
+    "reviewed": {
+      "reviewed-check": 0,
+      "reviewed-suite": 0,
+      "reviewed-unit": 0,
+      "reviewed-lint": 0,
+      "reviewed-format": 0,
+      "reviewed-replay": 0,
+      "replay_matches": true,
+      "suite_count": 256,
+      "suite_log_sha256": "2894365672c2388f2cd45addc9aef95ab477e203a22e5ebc1a009b68fb047c9c",
+      "unit_count": 3,
+      "unit_log_sha256": "7df6ce04b31d52302bbcf6761895b229b4f41403fff0c565b4b914799ec3b522"
+    }
+  },
+  "application_verified": true,
+  "reader": {
+    "source": "Fresh hosted reader, isolated from project history, given only the serialized Red guest packet and a neutral physical-movement question",
+    "packet_sha256": "5173c8416ba292c84e256117e0445288f3f58703b30b8f2b37f10b0680c841e3",
+    "position": "game 18102, revision 11, Red seat 1, no new history",
+    "finding": "No adjacent square can be entered. The marker at (-1,-1) exits only E. The eastern tile at (0,-1) accepts E and S, so it lacks the required W entrance. The western neighbor accepts entry from every side but the marker has no W exit.",
+    "presentation_feedback": "Board triple ordering and east as increasing x were inferable but implicit. The Maintainer clarified both in the arrival instructions."
+  },
+  "additional_checks": {
+    "regression_on_original": "fails as intended, two existing tests pass",
+    "log_sha256": "261c3e7aaea8f26917f3dc4e1ae377d4800605b5642b6f273ef1c0df6590d62a"
+  }
+}
