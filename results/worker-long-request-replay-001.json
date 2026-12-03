@@ -1,0 +1,278 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/90",
+  "assignment": "https://github.com/othercriteria/footsteps/issues/28",
+  "model": "Inkling 2 Mini IQ4_NL, 32k context, native medium reasoning",
+  "baseline": {
+    "job": "3267f7b0193145c09253282439c866d3",
+    "package": "15da9339183b1e7a43619f3fca3a4fa9b91bd3f806b74ce9ad2fb756df789737",
+    "snapshot": "26c5ca455361ad38a0b1da7279742615a6258794df901856cde23045bb29781e",
+    "recipe": "apprentice-inkling-iq4nl-32k-v1",
+    "seed": 19606,
+    "request_limit": 64,
+    "tool_limit": 128,
+    "calls": 64,
+    "tools": 65,
+    "completion_tokens": 11019,
+    "seconds": 242.705,
+    "dispatch_seconds": 264.269,
+    "agent_error": null,
+    "clean": false,
+    "frozen_checks": false,
+    "cleanup": true,
+    "final_paths": [],
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "first_changed_workspace": null,
+    "resets": [
+      {
+        "model_call": 12,
+        "remaining": 528.4,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 21,
+        "remaining": 492.33,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 32,
+        "remaining": 444.4,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 41,
+        "remaining": 402.88,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 50,
+        "remaining": 369.29,
+        "floor": null,
+        "summary": "retained"
+      }
+    ],
+    "checkpoint_count": 5,
+    "read_like_calls": 60,
+    "exact_repeat_read_like_calls": 3,
+    "repeat_read_like_calls_after_64": 0,
+    "tool_names": {
+      "bash": 60,
+      "checkpoint_context": 5
+    },
+    "summary_sha256": "b99a9851717588b4c4c2daf0073372ae3ad4f7d25e30fac155934de2d5645510"
+  },
+  "matched_cap_change": {
+    "job": "07a1752e6ef24123864738984f41616a",
+    "package": "ecb6cd93b4111a68c29de8c9cb410183f7fdb4d47b4e2d6f36ee2b16586f8e46",
+    "snapshot": "26c5ca455361ad38a0b1da7279742615a6258794df901856cde23045bb29781e",
+    "recipe": "apprentice-inkling-iq4nl-32k-128req-v1",
+    "seed": 19606,
+    "request_limit": 128,
+    "tool_limit": 128,
+    "calls": 111,
+    "tools": 119,
+    "completion_tokens": 27602,
+    "seconds": 497.118,
+    "dispatch_seconds": 521.871,
+    "agent_error": {
+      "type": "DeadlineExceeded",
+      "message": "No context headroom after observation policy"
+    },
+    "clean": false,
+    "frozen_checks": false,
+    "cleanup": true,
+    "final_paths": [],
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "first_changed_workspace": null,
+    "resets": [
+      {
+        "model_call": 11,
+        "remaining": 531.8,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 17,
+        "remaining": 500.56,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 26,
+        "remaining": 459.46,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 36,
+        "remaining": 408.46,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 50,
+        "remaining": 339.33,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 67,
+        "remaining": 261.36,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 79,
+        "remaining": 206.37,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 90,
+        "remaining": 162.44,
+        "floor": null,
+        "summary": "retained"
+      }
+    ],
+    "checkpoint_count": 8,
+    "read_like_calls": 111,
+    "exact_repeat_read_like_calls": 0,
+    "repeat_read_like_calls_after_64": 0,
+    "tool_names": {
+      "bash": 111,
+      "checkpoint_context": 9
+    },
+    "summary_sha256": "8929069a9953dc340fb9c9356d8e90c7642392a1735a4e6dd9a0f3cb416ff386"
+  },
+  "polling_only": {
+    "job": "8cd4f29e9820449f8ec76571ef6c9ab2",
+    "package": "2591b168b908ad74dc0ff824aa2db65815a33f8a44d91a46b79881963a8e9b56",
+    "snapshot": "26c5ca455361ad38a0b1da7279742615a6258794df901856cde23045bb29781e",
+    "recipe": "apprentice-inkling-iq4nl-32k-128req-v1",
+    "seed": 19606,
+    "request_limit": 128,
+    "tool_limit": 128,
+    "calls": 95,
+    "tools": 103,
+    "completion_tokens": 32735,
+    "seconds": 516.811,
+    "dispatch_seconds": 540.91,
+    "agent_error": null,
+    "clean": true,
+    "frozen_checks": false,
+    "cleanup": true,
+    "final_paths": [
+      "footsteps/session.py",
+      "tests/test_session.py"
+    ],
+    "patch_sha256": "05c8b2b2673611bf6845b9a1f124b7703326a0894a17e9f91dbb1d66697df04a",
+    "first_changed_workspace": {
+      "generation": "0082",
+      "changed": [
+        "footsteps/session.py"
+      ]
+    },
+    "resets": [
+      {
+        "model_call": 11,
+        "remaining": 529.96,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 19,
+        "remaining": 498.94,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 26,
+        "remaining": 470.91,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 44,
+        "remaining": 385.75,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 51,
+        "remaining": 312.05,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 62,
+        "remaining": 248.03,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 71,
+        "remaining": 166.21,
+        "floor": null,
+        "summary": "retained"
+      },
+      {
+        "model_call": 90,
+        "remaining": 68.25,
+        "floor": null,
+        "summary": "retained"
+      }
+    ],
+    "checkpoint_count": 8,
+    "read_like_calls": 92,
+    "exact_repeat_read_like_calls": 11,
+    "repeat_read_like_calls_after_64": 1,
+    "tool_names": {
+      "bash": 94,
+      "checkpoint_context": 8,
+      "finish_attempt": 1
+    },
+    "summary_sha256": "e8e234ea94d71a4ba86568106c7a7669a35fcebb37bfc72df749cafe879593ca"
+  },
+  "design": "All three attempts used the same initial source, seed 19606, 600 s task ceiling, 30 s verifier reserve, 128 tool calls and 65,536 completion tokens. The first replay changed the model request cap from 64 to 128, including the visible allowance. The second kept that replay runtime and narrowed the brief and isolated checks to polling after the first successful snapshot. It omitted the lost sealed vote. Each cell has one attempt.",
+  "polling_only_brief": "Bound retries when polling a joined Footsteps seat. In the ordinary persistent CLI, after the first successful session snapshot, let an isolated connection loss during a poll recover, surface permanent authentication failures to the caller, and surface a transport error after a small finite number of consecutive failed polls. A successful poll resets the failure count. Preserve existing command submission and lost-reply behavior. Choose the finite bound and delay. Add regression coverage using a scripted transport in tests/test_session.py. The writable files are footsteps/session.py and tests/test_session.py. This assignment covers polling only.",
+  "polling_only_admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "127ed0c2aef690febad44efe33f211041dedd7f4afa3b16ebbf9aacf676c4aec",
+    "blind_review_sha256": "8ca4b933133fac1e77e31f42c1225d57a2927d0a59dc17f33489d4f94709d671",
+    "sealed_patch_sha256": "b71819ee57364f48f98c2aecc9f0907196c7b5228ddc2a685c929b0a4ae1a23b",
+    "reference": "The sealed first solution passed the isolated independent transient, authorization, persistent-failure and reset-on-success probes and all 31 session tests. Withheld from Worker."
+  },
+  "metrics": "Seconds are Worker task time through verification. Dispatch time also includes startup and cleanup. First changed workspace compares every persisted generation against the initial writable paths. Read-like counts use tool names and shell command text; exact matches undercount overlapping ranges and alternative commands.",
+  "repeated_inspection": {
+    "broad_128_request_counts_mentioning_session_py": 63,
+    "broad_128_request_counts_mentioning_session_tests": 33,
+    "after_64_mentioning_session_py": 25,
+    "after_64_mentioning_session_tests": 12
+  },
+  "reviews": {
+    "broad_128": {
+      "decision": "rejected",
+      "notes": "The writable files matched their initial contents in every saved workspace. No patch or handoff was produced.",
+      "verification": "The frozen isolated transport checker failed on persistent polling. Cleanup was verified. Inference stopped on context headroom after eight resets and 111 requests.",
+      "job_id": "07a1752e6ef24123864738984f41616a",
+      "package_id": "ecb6cd93b4111a68c29de8c9cb410183f7fdb4d47b4e2d6f36ee2b16586f8e46",
+      "reviewer": "Harness Lab Maintainer",
+      "artifact": "artifact",
+      "artifact_sha256": "56543e43db55e145afb8998393eac8849c326e183d1423b5b8ff6705e6d994f1"
+    },
+    "polling_only": {
+      "decision": "rejected",
+      "notes": "The first persistent source edit came on model request 82. The patch bounds retries inside Session.refresh(), but the persistent CLI catches its final transport error and starts again. The five new tests target the inner object. The clean handoff claims the CLI is bounded and leaves nothing unverified.",
+      "verification": "All 33 session tests passed with the change. On the unchanged starter plus those tests, three failed or errored. The independent actual-CLI probe passed transient recovery and immediate authorization failure, then stopped persistent polling at its 81st call. The same probe passed on the independent sealed solution. No upstream patch was applied.",
+      "job_id": "8cd4f29e9820449f8ec76571ef6c9ab2",
+      "package_id": "2591b168b908ad74dc0ff824aa2db65815a33f8a44d91a46b79881963a8e9b56",
+      "reviewer": "Harness Lab Maintainer",
+      "artifact": "artifact",
+      "artifact_sha256": "a5dcc68531f266f0f079a292e188cd882aaa35fd24ba5a8f0c254914905d7bae"
+    }
+  },
+  "conclusion": "Keep 128 requests available for ten-minute assignments. The higher cap alone produced more investigation and no edits. In the polling-only assignment the first edit arrived on request 82, followed by a clean submission and meaningful helper-level regressions. The CLI still retried indefinitely. This is evidence that useful editing may begin after request 64, and that acceptance must exercise the requested caller. The model could see the changed cap from its first turn, and the narrower assignment changed both instructions and acceptance scope. The three single attempts do not estimate reliability or isolate a decomposition effect on correctness."
+}
