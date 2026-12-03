@@ -88,6 +88,28 @@
       "protocol_path": "configs/recipe-inputs/387870ac708ac205-protocol.json",
       "protocol_sha256": "387870ac708ac205d7ad1f5e9c8052b6508a3984327474e429f6a3d2b658a378",
       "qualification": "IQ4_NL weights, upstream b12966, native medium effort and the shared 32k Worker tool interface. Development qualification on the reference RTX 4090."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-qwen-32k-128req-v1",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "server_config_path": "configs/recipe-inputs/2e562a10a26b9377-servers.json",
+      "server_config_sha256": "2e562a10a26b93775969ed2140b6b353206fc3270d12f0466dff7a4a18339d61",
+      "protocol_path": "configs/recipe-inputs/661d61d6ecf79343-protocol.json",
+      "protocol_sha256": "661d61d6ecf793434ac8e66ab005fa61157bbb6f75fd9324e508069327e5afe7",
+      "qualification": "For new 600 s Worker trials under issue #90. Model performance at the higher request limit is unmeasured."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-inkling-iq4nl-32k-128req-v1",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "server_config_path": "configs/recipe-inputs/8be95b865b47d313-servers.json",
+      "server_config_sha256": "8be95b865b47d31347da7742f8415cb7686c0875a1ffe986bbda10336bda9ac7",
+      "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
+      "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+      "qualification": "For new 600 s Worker trials under issue #90. Model performance at the higher request limit is unmeasured."
     }
   ]
 }

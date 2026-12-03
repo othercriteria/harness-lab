@@ -19,6 +19,15 @@ and whose blast radius is small if it fails: a focused fix, a documentation
 correction, a test extension, or a small refactor. If it needs a broad
 contract redesign to describe, split it.
 
+**Choose the request budget when preparing a long assignment.** For new 600 s Worker
+trials, set `recipe_id` to `apprentice-qwen-32k-128req-v1` or
+`apprentice-inkling-iq4nl-32k-128req-v1`. Both allow 128 model requests,
+128 tool calls and 65,536 generated tokens. A response can request multiple tool
+calls. Set `verification_seconds` to 30 for the matched ten-minute trial, leaving
+570 s for the agent. For shorter assignments or a 64-request control, select the
+corresponding `apprentice-qwen-32k-v1` or `apprentice-inkling-iq4nl-32k-v1`
+recipe. Registration freezes that choice in the package. [Request-budget experiment](https://github.com/othercriteria/harness-lab/issues/90)
+
 **Select actual dependencies, not a whole tree.** The snapshot contains exactly
 the files you select. Include every file the change reads or imports, plus the
 existing tests and fixtures that already cover the touched behavior. `task.md` is
