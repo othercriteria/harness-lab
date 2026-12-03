@@ -1,0 +1,65 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Add one portable unittest to tests/test_delegate_package.py that demonstrates a newly registered Worker runtime can use the real delegate_artifacts.export_candidate caller to write a meaningful changes.diff. Use the existing temporary registration fixture with the actual source modules needed by that caller. Run the caller in a fresh standard-library Python process with site packages and Python environment overrides disabled, outside the checkout, resolving modules from the registered runtime. Change an allowed file in a disposable copy of the registered source, and check removed and added lines in the exported patch. Prove the check fails for the missing implementation: in a disposable copy of the frozen runtime remove its bounded_diff implementation, execute the same probe and check for dependency failure. The published package must still verify intact. Only edit tests/test_delegate_package.py. Stay CPU-only and offline. Run the focused test. The Maintainer will handle CI and the subsequent package move.",
+  "base": "e709ed62dcd225968a8af44e9cd40c123c41fe21",
+  "job_id": "30caffc5aab14ebdbd0cee1a457733e0",
+  "package_id": "ff3e977d951d818220f4948e5e5b5f4fd0c51891f6d40931062cfa72639e0ffa",
+  "snapshot_id": "75ebe4792b957fb3d5dcce6820559aa6fe817686230d2de0c6b777a0a6cd84a5",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19609,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 233.383,
+  "dispatch_seconds": 258.463,
+  "requests": 26,
+  "tool_calls": 27,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "7a2e21156053ef468499aed49e531bf4b34261c3bc9da96c9e99fd2e5143f115",
+    "review_sha256": "6e9e9090b2dcb33ecbd606b3dbac321471add9b5fd2b457a03ec9dccb934c6ed",
+    "sealed_patch_sha256": "ffdb2c01ba68062a853747ebe02e518740f9394ae45e31fff20bebd35906c3f1",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "b8746117be6659e59bfc7a920cfae0ca361d4681327aafb6ea0f358fe4c4764b",
+  "review": {
+    "decision": "accepted_with_repairs",
+    "artifact": "reviewed-artifact",
+    "notes": "Inkling wrote the packaged export test and omission control. The Maintainer simplified it to use the frozen caller\u2019s natural scripts directory, removed a second sys.path injection and redundant copies, disabled bytecode writes, and tightened the patch and failure assertions.",
+    "verification": "Both original and reviewed tests passed in independent clean stdlib evaluators. Each drives a fresh interpreter, a real registered runtime, an allowed edit and an export. The same probe across a disposable runtime with its implementation removed fails. The original package still verifies.",
+    "job_id": "30caffc5aab14ebdbd0cee1a457733e0",
+    "package_id": "ff3e977d951d818220f4948e5e5b5f4fd0c51891f6d40931062cfa72639e0ffa",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "989bc6f9bdf38f85e4cfb08b9e42358889733de70e3560cab77768c596c2a97f"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "registered-runtime export test and missing-implementation control"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "isolated caller lookup, patch and exception assertions, and integration review"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "The blind reference and the original and reviewed Worker submissions passed the independent CPU evaluator. All 11 package registration tests passed on the pre-migration layout. A prior flat Worker runtime independently regenerated its recorded artifact manifest and diff byte for byte.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "989bc6f9bdf38f85e4cfb08b9e42358889733de70e3560cab77768c596c2a97f",
+    "job_id": "30caffc5aab14ebdbd0cee1a457733e0",
+    "paths": [
+      {
+        "after_sha256": "d3053d0462c0a446303b138736a356d67fad40f732b7db9523c363e2d5482291",
+        "path": "tests/test_delegate_package.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "56a8de268fe5f7bc658e6df1dec20ace7cd314aa3edf3bb233cdea8f99dbbb04",
+    "state": "applied"
+  }
+}

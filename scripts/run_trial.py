@@ -25,6 +25,7 @@ from protocol import (
     reject_retired_options,
     require_task_protocol,
 )
+from runtime_sources import copy_package
 from sandbox import Runtime, write_json
 
 ENTRY_STARTED = float(os.environ.get("HARNESS_DISPATCH_MONOTONIC", time.monotonic()))
@@ -139,6 +140,7 @@ def freeze(output, task):
     (inputs / "scripts").mkdir()
     for path in (PROJECT / "scripts").glob("*.py"):
         shutil.copyfile(path, inputs / "scripts" / path.name)
+    copy_package(PROJECT, inputs)
     shutil.copytree(PROJECT / "configs", inputs / "configs")
     for name in ("uv.lock", "pyproject.toml", "flake.lock"):
         shutil.copyfile(PROJECT / name, inputs / name)

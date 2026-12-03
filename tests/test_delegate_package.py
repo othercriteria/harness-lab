@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -352,3 +354,79 @@ class PackageRegistrationTests(unittest.TestCase):
         self.assertEqual(first, second)
         package, _ = packages.verify_package(first["package_id"], self.store)
         self.assertEqual(list(package.parent.iterdir()), [package])
+
+    def test_frozen_runtime_exports_diff_without_checkout(self):
+        for name in ("delegate_artifacts.py", "bounded_diff.py"):
+            shutil.copyfile(ROOT / "scripts" / name, self.project / "scripts" / name)
+        source_package = self.project / "harness_lab"
+        for name in ("__init__.py", "bounded_diff.py"):
+            put(source_package / name, (ROOT / "harness_lab" / name).read_bytes())
+        put(source_package / "notes.txt", b"unrelated")
+        put(source_package / "__pycache__/bounded_diff.pyc", b"stale")
+        registration = self.register()
+        package, _ = packages.verify_package(registration["package_id"], self.store)
+        runtime = package / "runtime"
+        self.assertEqual(
+            {p.name for p in (runtime / "harness_lab").iterdir()},
+            {"__init__.py", "bounded_diff.py"},
+        )
+        snapshot = package / "source"
+        workspace = self.root / "workspace"
+        shutil.copytree(snapshot / "public", workspace)
+        (workspace / "bin/tool").write_bytes(b"replacement\n")
+
+        def export(runtime_root, destination):
+            # The child sees the same import root as a script launched by filename.
+            return subprocess.run(
+                [
+                    sys.executable, "-EBS", "-c",
+                    "import sys; from delegate_artifacts import export_candidate; "
+                    "export_candidate(*sys.argv[1:])",
+                    str(snapshot), str(workspace), str(destination),
+                ],
+                cwd=runtime_root / "scripts",
+                capture_output=True, text=True, timeout=10,
+            )
+
+        destination = self.root / "export"
+        result = export(runtime, destination)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        patch_lines = (destination / "changes.diff").read_text().splitlines()
+        self.assertIn("-starter", patch_lines)
+        self.assertIn("+replacement", patch_lines)
+
+        broken = self.root / "broken-runtime"
+        shutil.copytree(runtime, broken, symlinks=True)
+        (broken / "harness_lab/bounded_diff.py").unlink()
+        result = export(broken, self.root / "broken-export")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertRegex(result.stderr, "ModuleNotFoundError|ImportError")
+        self.assertIn("bounded_diff", result.stderr)
+        packages.verify_package(registration["package_id"], self.store)
+
+    def test_registration_requires_the_modern_package_and_regular_sources(self):
+        put(self.project / "scripts/runtime_sources.py", b"# modern layout")
+        source = self.project / "harness_lab"
+        real = self.root / "package-source"
+        put(real / "__init__.py", b"")
+        put(real / "bounded_diff.py", b"# regular source")
+
+        with self.assertRaises(ValueError):
+            self.register()
+        source.symlink_to(real, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.register()
+        source.unlink()
+        shutil.copytree(real, source)
+        for name in ("__init__.py", "bounded_diff.py"):
+            with self.subTest(member=name):
+                member = source / name
+                member.unlink()
+                with self.assertRaises(ValueError):
+                    self.register()
+                member.symlink_to(real / name)
+                with self.assertRaises(ValueError):
+                    self.register()
+                member.unlink()
+                shutil.copyfile(real / name, member)
+        self.assertEqual(list((self.store / "packages").iterdir()), [])

@@ -15,6 +15,7 @@ from pathlib import Path
 from delegate_artifacts import create_snapshot, digest, encoded, load_snapshot
 from delegate_verify import validate_plan
 from protocol import load_protocol, require_task_protocol
+from runtime_sources import copy_package
 
 PROJECT = Path(__file__).resolve().parents[1]
 STORE = Path("/bulk/dlk/local-harness/delegation")
@@ -259,6 +260,7 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
             if p.is_symlink():
                 raise ValueError("Untrusted harness source alias")
             shutil.copyfile(p, runtime / "scripts" / p.name)
+        copy_package(project, runtime)
         (runtime / "configs/protocols").mkdir(parents=True)
         for name in ("agent.json", "python-test-libraries.json"):
             shutil.copyfile(project / "configs" / name, runtime / "configs" / name)

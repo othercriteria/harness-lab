@@ -8,6 +8,12 @@ For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`
 
 `./lab doctor` inspects the workstation setup. `./lab setup` is specific to the original storage layout. Check the paths and guard conditions before using it on a new machine. [Host checks](../scripts/lab.py) · [Sandbox boundary](isolation.md)
 
+## Importing shared Python code
+
+From the repository root, use `from harness_lab.bounded_diff import DiffView` with standard Python, including `python -S`. Observatory, the trial runner and the Worker artifact exporter also run by filename outside the checkout. Their existing `bounded_diff` import refers to the same module, including its configured limits.
+
+Worker registration and trial freezing both copy the package beside `scripts/` in the output tree. When staging a modern runtime, supply `harness_lab/` alongside `scripts/`. If a new shared module is needed in those runtimes, add its source to the explicit file list and exercise its caller from the copied tree. Historical flat runtimes retain their original source and hashes. [Runtime source list](../scripts/runtime_sources.py) · [Packaging pilot and replay evidence](../results/worker-package-pilot-move-001.json)
+
 ## Inkling 2 Mini on the reference workstation
 
 The optional `inkling-llama-server` flake package installs upstream llama.cpp b12966 and its CUDA 12.8 backend on x86-64 Linux. We used the text-only fixed-loop IQ4_NL model. Build the server and fetch the pinned file into the directory that the workstation profile verifies. Run the download in the outer operator shell. The weights are public.
@@ -91,7 +97,7 @@ repository root. The flake checks its five tool versions against the CI pins.
 
 | Command | What it runs |
 | --- | --- |
-| `poe lint` | Ruff 0.16.4 with rules E4, E7, E9, F, I and UP on the checkpoint code, its selected tests, the portable test list and the ATIF replay example. Formatting is outside this gate. |
+| `poe lint` | Ruff 0.16.4 with rules E4, E7, E9, F, I and UP on the shared package, its copy and import helpers, the checkpoint code, its selected tests, the portable test list and the ATIF replay example. Formatting is outside this gate. |
 | `poe typecheck` | ty on the checkpoint policy, its evidence auditor and the focused policy tests. The live controller also consumes the same parsed policy. |
 | `poe test` | The portable Python unittest selection in `tests/portable.py`. |
 | `poe check` | Lint, type checking and the portable Python tests. |
