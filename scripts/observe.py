@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from observe_costs import CostProjection
+from harness_lab.observe_costs import CostProjection
 from harness_lab.observe_diff import review_diff
 from observe_jobs import projection as job_projection
 from observe_jobs import review_label as job_review_label
