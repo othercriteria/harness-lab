@@ -360,7 +360,8 @@ class PackageRegistrationTests(unittest.TestCase):
             shutil.copyfile(ROOT / "scripts" / name, self.project / "scripts" / name)
         source_package = self.project / "harness_lab"
         runtime_files = {
-            "runtime-files.txt", "__init__.py", "bounded_diff.py", "observe_diff.py",
+            "runtime-files.txt", "__init__.py", "bounded_diff.py",
+            "observe_costs.py", "observe_diff.py",
         }
         for name in runtime_files:
             put(source_package / name, (ROOT / "harness_lab" / name).read_bytes())
@@ -380,12 +381,14 @@ import sys
 from pathlib import Path
 
 original = sys.path.copy()
-from harness_lab import bounded_diff, observe_diff
+from harness_lab import bounded_diff, observe_costs, observe_diff
 import harness_lab
 
 assert list(harness_lab.__path__) == [sys.argv[1]]
 assert Path(observe_diff.__file__) == Path(sys.argv[1], "observe_diff.py")
+assert Path(observe_costs.__file__) == Path(sys.argv[1], "observe_costs.py")
 assert observe_diff.span_range is bounded_diff.span_range
+assert observe_costs.CostProjection is not None
 assert sys.path == original
 """
         for cwd in (runtime, runtime / "scripts"):

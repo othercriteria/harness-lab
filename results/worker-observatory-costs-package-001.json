@@ -1,0 +1,91 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Move scripts/observe_costs.py unchanged to harness_lab/observe_costs.py. Update Observatory to import CostProjection by its package name and retire the old file. Include the module in the runtime source manifest, and update the existing frozen-runtime export test to exercise the cost module from both launch directories already tested there. Keep the change confined to that move, caller, manifest and test. The Maintainer will verify the complete checkout, frozen runtimes and Observatory response.",
+  "base": "8aed9551a8b8005cd2ed5cbe43135fa6b10fc963",
+  "job_id": "cb129db19691430c8610ef883f9ae5a6",
+  "package_id": "66ddbf2f50e6e14ae6589f8dff982465829e3d725a65593ac32af7b241d73dbe",
+  "snapshot_id": "83d7f894b5002995e7c2713915238da1d40cb820943a35da9a2aba46a38a7602",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19612,
+  "task_ceiling_seconds": 240,
+  "worker_seconds": 124.239,
+  "dispatch_seconds": 144.915,
+  "requests": 30,
+  "tool_calls": 30,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "b1fc28ec8aafb1a77151e7f2bdef3773960184be72eafaa37b47c5fcf9531698",
+    "review_sha256": "7404562817389d036a0bc1de13bac3f144520f1079360dcbc396596fc0d8e740",
+    "sealed_patch_sha256": "2c0aacb10acadb947f048d8a985ede8540d346d42e2b711d2fac06ef5cd79504",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "0f1cda6e857cb5c91f91042cc436b52f5119ff0add8de9f5d5519dde6851eb02",
+  "review": {
+    "decision": "accepted",
+    "artifact": "artifact",
+    "notes": "Module bytes match the original, the former path is deleted, and the caller and manifest use the package location. The frozen-runtime regression checks the packaged file and CostProjection symbol from both import roots.",
+    "verification": "Compared all five changed paths and verified the sealed output in an isolated CPU evaluator, including timing projection and cache invalidation.",
+    "job_id": "cb129db19691430c8610ef883f9ae5a6",
+    "package_id": "66ddbf2f50e6e14ae6589f8dff982465829e3d725a65593ac32af7b241d73dbe",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "0a7a82750e3d0d3aca8049946316394baf92ff3902713ff6b2eec5492f844264"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "moved the cost projection, migrated the Observatory caller and runtime manifest, and extended the frozen-runtime import test"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "independent verification and migration receipt"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "Reviewed all five changed paths. The independent isolated evaluator passed for the sealed reference, the original Worker submission and a newly registered Worker runtime. The trial freezer copied and hashed the module and a child imported it from frozen inputs. The standalone trace API returned the same full cost breakdown on the before and after trees for a disposable example with one timed response and one unfinished request. Ruff, ty and 304 portable tests passed.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "0a7a82750e3d0d3aca8049946316394baf92ff3902713ff6b2eec5492f844264",
+    "job_id": "cb129db19691430c8610ef883f9ae5a6",
+    "paths": [
+      {
+        "after_sha256": "007db6ebecdeb6f5acf85862954be458a77faa06142e9030426880b935e1a963",
+        "path": "harness_lab/observe_costs.py"
+      },
+      {
+        "after_sha256": "91ad70af0c7dff6016384094cff3e418ba02a54d035802aab72f2a6bff0863d2",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "f5bdef799f54ae67f956cdca39918690d7d8283a549250abd0b5c70ec62891c5",
+        "path": "scripts/observe.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/observe_costs.py"
+      },
+      {
+        "after_sha256": "34fda630e01899c84b62a9aace8660b38098356a987d80ac22e33f51f614becb",
+        "path": "tests/test_delegate_package.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "1998a9175d7f18fa8b6ca19f54a90546b810de570b3be55b4eea8120d971334b",
+    "state": "applied"
+  },
+  "integration": {
+    "new_registration": {
+      "package_id": "2db3b5e3c146a78422555d7ebd3cd756d5ac37629db3efb8aab6e85d39b3a89e",
+      "label": "Harness Lab packaged Observatory costs move",
+      "snapshot_id": "83d7f894b5002995e7c2713915238da1d40cb820943a35da9a2aba46a38a7602"
+    },
+    "module_sha256": "007db6ebecdeb6f5acf85862954be458a77faa06142e9030426880b935e1a963",
+    "before_and_after_cost_breakdown_sha256": "01621c17afe2701f1b3607e815dd382256bd946ef7294465de19346f4e08b70a",
+    "encoding": "Sorted-key JSON plus newline. Added synthetic request and timing records to a disposable copy of the bundled example."
+  }
+}
