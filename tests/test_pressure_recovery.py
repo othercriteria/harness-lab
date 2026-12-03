@@ -3,6 +3,7 @@
 import io
 import json
 import sys
+import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -45,6 +46,7 @@ class PressureRecoveryTests(unittest.TestCase):
         pressure_input_tokens=25000,
         finish_at=5,
         reasoning=False,
+        after_checkpoint=None,
     ):
         self.pressure()
         if reasoning:
@@ -77,6 +79,8 @@ class PressureRecoveryTests(unittest.TestCase):
         def response(request, **kwargs):
             self.requests.append(json.loads(request.data))
             n = len(self.requests)
+            if n == 2 and after_checkpoint is not None:
+                after_checkpoint()
             if (fallback and n == 2) or n == finish_at:
                 message = call(
                     "finish_attempt",
@@ -184,6 +188,51 @@ class PressureRecoveryTests(unittest.TestCase):
         receipt.write_text(json.dumps(bad))
         with self.assertRaises(ValueError):
             verify_checkpoint_evidence(self.root, self.limits)
+
+    def late_checkpoint(self, seconds, *, publication_seconds=0):
+        clock = [time.monotonic()]
+
+        def spend_checkpoint_time():
+            clock[0] = self.env.agent_deadline - seconds
+
+        def publish(*args):
+            archive = validate_history_archive(*args)
+            clock[0] += publication_seconds
+            return archive
+
+        with (
+            patch("fresh_context.time.monotonic", side_effect=lambda: clock[0]),
+            patch("fresh_context.validate_history_archive", side_effect=publish),
+        ):
+            self.sequence(finish_at=3, after_checkpoint=spend_checkpoint_time)
+
+    def test_saved_pressure_checkpoint_applies_at_continuation_floor(self):
+        self.late_checkpoint(15)
+        reset = self.read("fresh-context-reset-001.json")
+        self.assertEqual(reset["reset_time_floor_seconds"], 15)
+        self.assertEqual(reset["timing"]["minimum_remaining_agent_seconds"], 30)
+        self.assertEqual(reset["remaining_at_notice"]["agent_seconds"], 15)
+        raw = {"usage": self.model.serialize()["info"]["local_model"]}
+        verify_pressure_recovery(self.root, self.limits, raw)
+        del reset["reset_time_floor_seconds"]
+        (self.root / "fresh-context-reset-001.json").write_text(json.dumps(reset))
+        with self.assertRaisesRegex(ValueError, "Reset time floor"):
+            verify_pressure_recovery(self.root, self.limits, raw)
+
+    def test_saved_pressure_checkpoint_bypasses_below_continuation_floor(self):
+        self.late_checkpoint(14.9)
+        self.assertEqual(
+            self.read("fresh-context-bypassed-001.json")["phase"], "query_boundary"
+        )
+        self.assertFalse((self.root / "history").exists())
+
+    def test_publication_can_still_cross_saved_checkpoint_floor(self):
+        self.late_checkpoint(16, publication_seconds=2)
+        self.assertEqual(
+            self.read("fresh-context-bypassed-001.json")["phase"], "after_archive_publication"
+        )
+        self.assertFalse((self.root / "history").exists())
+        self.assertIsNone(self.controller.boundary)
 
     def test_large_observation_skips_summary_but_recovers(self):
         self.sequence(

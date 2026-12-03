@@ -872,7 +872,7 @@ class IsolatedEnvironment:
                 )
                 notice = (
                     "Unverified checkpoint saved. No commands executed or work submitted."
-                    " The next request may reset context if the original remaining-time"
+                    " The next request may reset context if the remaining-time"
                     " floor still permits it; all budgets continue unchanged."
                 )
                 write_json(

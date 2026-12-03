@@ -1,9 +1,4 @@
-"""Eligibility predicate for offering a structured finalization response.
-
-This helper only determines which response choices may be offered. It does
-not validate all limits, certify work complete, grant additional budget,
-execute a tool, or replace handoff validation. It never mutates its inputs.
-"""
+"""Policy for checkpoint response choices and continuation time reserves."""
 
 from enum import Enum, auto
 
@@ -11,6 +6,18 @@ from enum import Enum, auto
 # tokens remaining after the safety margin. Distinct from the configurable
 # earlier trigger (headroom_tokens) and from the reply budget.
 MIN_CHECKPOINT_HEADROOM_TOKENS = 2560
+
+
+# Reserve time for a continuation after its summary has already been paid for.
+SAVED_PRESSURE_RESET_SECONDS = 15
+
+
+def reset_time_floor(
+    admission_seconds: float, *, saved_pressure_checkpoint: bool
+) -> float:
+    if saved_pressure_checkpoint:
+        return min(admission_seconds, SAVED_PRESSURE_RESET_SECONDS)
+    return admission_seconds
 
 
 class CheckpointResponses(Enum):

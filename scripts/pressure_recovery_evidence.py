@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 
 from checkpoint_evidence import read, require, verify_checkpoint_evidence
-from checkpoint_policy import MIN_CHECKPOINT_HEADROOM_TOKENS
+from checkpoint_policy import MIN_CHECKPOINT_HEADROOM_TOKENS, reset_time_floor
 from fresh_context import validate_history_archive, visible_message
 
 
@@ -35,6 +35,18 @@ def verify_pressure_recovery(directory, limits, raw):
         timing = event["timing"]
         if deadline is None:
             deadline = timing["original_agent_deadline_monotonic"]
+        admission_floor = policy["min_remaining_agent_seconds"]
+        floor = admission_floor
+        if "reset_time_floor_seconds" in event:
+            # verify_checkpoint_evidence independently bound retained memory to
+            # the actual accepted reply, control receipt, archive and notice.
+            floor = reset_time_floor(
+                admission_floor,
+                saved_pressure_checkpoint=(event["summary_checkpoint"]["status"] == "retained"),
+            )
+            require(
+                event["reset_time_floor_seconds"] == floor, "Reset time floor provenance"
+            )
         for clock in (timing, event["boundary_timing"]):
             require(
                 clock["original_agent_deadline_monotonic"] == deadline,
@@ -56,7 +68,8 @@ def verify_pressure_recovery(directory, limits, raw):
                 clock["minimum_remaining_agent_seconds"]
                 == policy["min_remaining_agent_seconds"]
                 and clock["remaining_agent_seconds"]
-                >= policy["min_remaining_agent_seconds"],
+                >= floor
+                and clock["remaining_agent_seconds"] > 0,
                 "Reset time floor",
             )
         boundary = event["boundary_messages"]
@@ -139,8 +152,13 @@ def verify_pressure_recovery(directory, limits, raw):
                 "Unexpected summary after headroom fallback",
             )
         else:
+            invitation = read(offer)
             require(
-                read(offer)["context_pressure"] == pressure,
+                invitation["timing"]["remaining_agent_seconds"] >= admission_floor,
+                "Checkpoint offer time floor",
+            )
+            require(
+                invitation["context_pressure"] == pressure,
                 "Checkpoint pressure provenance",
             )
         measurement = read(root / f"fresh-context-measurement-{sequence:03d}.json")
