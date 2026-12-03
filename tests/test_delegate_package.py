@@ -356,11 +356,15 @@ class PackageRegistrationTests(unittest.TestCase):
         self.assertEqual(list(package.parent.iterdir()), [package])
 
     def test_frozen_runtime_exports_diff_without_checkout(self):
-        for name in ("delegate_artifacts.py", "bounded_diff.py"):
+        for name in ("delegate_artifacts.py", "harness_lab.py"):
             shutil.copyfile(ROOT / "scripts" / name, self.project / "scripts" / name)
         source_package = self.project / "harness_lab"
-        for name in ("__init__.py", "bounded_diff.py"):
+        runtime_files = {
+            "runtime-files.txt", "__init__.py", "bounded_diff.py", "observe_diff.py",
+        }
+        for name in runtime_files:
             put(source_package / name, (ROOT / "harness_lab" / name).read_bytes())
+        put(source_package / "unlisted.py", b"")
         put(source_package / "notes.txt", b"unrelated")
         put(source_package / "__pycache__/bounded_diff.pyc", b"stale")
         registration = self.register()
@@ -368,8 +372,29 @@ class PackageRegistrationTests(unittest.TestCase):
         runtime = package / "runtime"
         self.assertEqual(
             {p.name for p in (runtime / "harness_lab").iterdir()},
-            {"__init__.py", "bounded_diff.py"},
+            runtime_files,
         )
+        # Both launch styles must resolve to the files in this frozen runtime.
+        probe = """\
+import sys
+from pathlib import Path
+
+original = sys.path.copy()
+from harness_lab import bounded_diff, observe_diff
+import harness_lab
+
+assert list(harness_lab.__path__) == [sys.argv[1]]
+assert Path(observe_diff.__file__) == Path(sys.argv[1], "observe_diff.py")
+assert observe_diff.span_range is bounded_diff.span_range
+assert sys.path == original
+"""
+        for cwd in (runtime, runtime / "scripts"):
+            with self.subTest(cwd=cwd):
+                subprocess.run(
+                    [sys.executable, "-EBS", "-c", probe, str(runtime / "harness_lab")],
+                    cwd=cwd, check=True, timeout=10,
+                )
+
         snapshot = package / "source"
         workspace = self.root / "workspace"
         shutil.copytree(snapshot / "public", workspace)
@@ -408,6 +433,7 @@ class PackageRegistrationTests(unittest.TestCase):
         put(self.project / "scripts/runtime_sources.py", b"# modern layout")
         source = self.project / "harness_lab"
         real = self.root / "package-source"
+        put(real / "runtime-files.txt", b"__init__.py\nbounded_diff.py\n")
         put(real / "__init__.py", b"")
         put(real / "bounded_diff.py", b"# regular source")
 
@@ -418,7 +444,7 @@ class PackageRegistrationTests(unittest.TestCase):
             self.register()
         source.unlink()
         shutil.copytree(real, source)
-        for name in ("__init__.py", "bounded_diff.py"):
+        for name in ("runtime-files.txt", "__init__.py", "bounded_diff.py"):
             with self.subTest(member=name):
                 member = source / name
                 member.unlink()
@@ -430,3 +456,27 @@ class PackageRegistrationTests(unittest.TestCase):
                 member.unlink()
                 shutil.copyfile(real / name, member)
         self.assertEqual(list((self.store / "packages").iterdir()), [])
+
+    def test_registration_rejects_invalid_runtime_file_lists(self):
+        source = self.project / "harness_lab"
+        put(source / "__init__.py", b"")
+        for names in (
+            "", "__init__.py\n__init__.py", "__init__.py\nnotes.txt",
+            "__init__.py\n../outside.py",
+        ):
+            with self.subTest(names=names):
+                put(source / "runtime-files.txt", names.encode())
+                with self.assertRaisesRegex(ValueError, "unique Python module filenames"):
+                    self.register()
+
+    def test_registration_of_the_pre_manifest_pilot_layout(self):
+        put(self.project / "scripts/bounded_diff.py", b"# pilot alias")
+        source = self.project / "harness_lab"
+        for name in ("__init__.py", "bounded_diff.py", "extra.py"):
+            put(source / name, b"# pilot source")
+        registration = self.register()
+        package, _ = packages.verify_package(registration["package_id"], self.store)
+        self.assertEqual(
+            {p.name for p in (package / "runtime/harness_lab").iterdir()},
+            {"__init__.py", "bounded_diff.py"},
+        )

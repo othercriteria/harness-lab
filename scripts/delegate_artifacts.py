@@ -12,7 +12,7 @@ import re
 import stat
 from pathlib import Path
 
-from bounded_diff import DiffView
+from harness_lab.bounded_diff import DiffView
 
 MAX_FILES = 2048
 MAX_BYTES = 16 * 1024 * 1024
