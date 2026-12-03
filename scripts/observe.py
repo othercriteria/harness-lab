@@ -553,6 +553,7 @@ class Evidence(RunCatalog):
                 }
             )
         profile = self.read(root / "experiment/profile.json") or {}
+        artifact = profile.get("artifact") or {}
         protocol = self.read(root / "experiment/protocol.json") or {}
         result = {
             "name": name,
@@ -568,7 +569,7 @@ class Evidence(RunCatalog):
             else "diagnostic"
             if trials and all(t["kind"] == "diagnostic" for t in trials)
             else "coding",
-            "model": profile.get("artifact", {}).get("name"),
+            "model": artifact.get("name") or artifact.get("id"),
             "protocol": protocol.get("protocol"),
             "budget": protocol.get("task_wall_seconds"),
             "restored": bg.get("restored"),
@@ -593,7 +594,7 @@ class Evidence(RunCatalog):
                 "sampling": profile.get("sampling"),
                 "server_args": profile.get("server_args"),
                 "artifact": {
-                    k: profile.get("artifact", {}).get(k)
+                    k: artifact.get(k)
                     for k in ("id", "revision", "quantization")
                 },
             }
