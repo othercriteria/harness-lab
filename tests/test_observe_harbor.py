@@ -33,6 +33,7 @@ class HarborObservatoryTests(unittest.TestCase):
             )
             (worker / "request-001.request.json").write_text('{"messages":[]}')
             row = data.runs()["runs"][0]["trials"][0]
+            self.assertEqual(row["model"], "qwen")
             self.assertIsNone(row["reward"])
             self.assertTrue(row["has_trace"])
             events = data.trace("smoke", "run-a")["events"]
