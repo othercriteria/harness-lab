@@ -69,7 +69,7 @@ candidate is either a usable report or one of these four diagnostic categories.
 `report_files` gives usable reports' filenames in summary order; `diagnostics`
 names excluded files and reasons. A present null progress value is malformed,
 not absent. An empty folder has zero counts and a `no_checkpoints` diagnostic.
-`summary` is the unchanged `progress_summary.summarize` result over usable
+`summary` is the unchanged `harness_lab.progress.summary.summarize` result over usable
 reports only. Consequently adjacency and latest refer to usable reports;
 missing/bad records can hide intervening changes. Absence is never counted as
 `unchanged` or other evidence of no progress.

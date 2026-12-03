@@ -10,9 +10,11 @@ For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`
 
 ## Importing shared Python code
 
-Import shared modules by their package names, such as `harness_lab.bounded_diff` and `harness_lab.observe_diff`. This works from the repository root and when launching a script by filename with `python -S` from another directory. For filename launches, Python searches the script’s directory first. A single bootstrap there loads the sibling package. [Filename bootstrap](../scripts/harness_lab.py)
+Import shared modules by their package names, such as `harness_lab.bounded_diff` and `harness_lab.observatory.diff`. This works from the repository root and when launching a script by filename with `python -S` from another directory. For filename launches, Python searches the script’s directory first. A single bootstrap there loads the sibling package. [Filename bootstrap](../scripts/harness_lab.py)
 
-When moving a module, update its callers and mock targets in the same change and retire the flat import. Add the module to the runtime file list so Worker registration and trial freezing copy it beside `scripts/`. Exercise the caller from the copied tree. Historical runtimes keep their own sources and hashes. The bootstrap can be retired when the supported filename launches and copied runtimes have package-aware entry points. [Runtime file list](../harness_lab/runtime-files.txt) · [Packaging pilot and replay evidence](../results/worker-package-pilot-move-001.json)
+Group related modules by the subsystem that uses them. Observatory projections live in `harness_lab.observatory`, and checkpoint progress reporting lives in `harness_lab.progress`. Use short module names within each package, such as `observatory.diff`. Keep code shared across subsystems at the root when it has a clear responsibility, as `bounded_diff` does for artifact export and display. Filename entry points stay in `scripts/`.
+
+When moving a module, update its callers and mock targets in the same change and retire the old import. List the module’s package-relative path and each package’s `__init__.py` in the runtime file list so Worker registration and trial freezing copy it beside `scripts/`. Exercise the caller from the copied tree. Historical runtimes keep their own sources and hashes. The bootstrap can be retired when the supported filename launches and copied runtimes have package-aware entry points. [Runtime file list](../harness_lab/runtime-files.txt) · [Packaging pilot and replay evidence](../results/worker-package-pilot-move-001.json)
 
 ## Inkling 2 Mini on the reference workstation
 

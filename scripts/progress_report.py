@@ -17,7 +17,7 @@ import json
 
 from evidence import validate_evidence
 from evidence_contract import bounded_text, require_fields
-from progress_values import (
+from harness_lab.progress.values import (
     CHANGE_VALUES,
     CHECKS_MAX_ITEMS,
     CHECK_RESULT_VALUES,

@@ -1,0 +1,118 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Move the two existing modules scripts/progress_values.py and scripts/progress_summary.py into harness_lab/progress/ as values.py and summary.py. Preserve both module bodies, except for importing CHANGE_VALUES and CHECK_RESULT_VALUES from .values in summary.py. Retire the two original files. In the two consumers, scripts/progress_report.py and scripts/progress_inspect.py, import vocabulary directly from harness_lab.progress.values and summarize from harness_lab.progress.summary where needed. Keep their interfaces, including filename CLI operation. Add both files to the runtime manifest with paths relative to harness_lab/. Extend the existing two-directory frozen-runtime import test to check that both moved modules resolve inside the frozen package and run a small summary assertion there. Keep unrelated sources and behavior unchanged. Your snapshot contains selected files only; the Maintainer will verify integration in the complete checkout and the real frozen runtime.",
+  "base": "82a1c5008689f30fbc4c901c49518d9c2107f492",
+  "job_id": "71ea028588d245ee95569d606d8ccb97",
+  "package_id": "5d80d3f53e2b7e742fcf3c23567ab62fec3a3117ff238f29505576d1b57db5e1",
+  "snapshot_id": "3dfe29f8c66311de1d970874ce3cb8bc02fa020b5b3f334a5b5aeec9bcba154c",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19613,
+  "task_ceiling_seconds": 300,
+  "worker_seconds": 171.938,
+  "dispatch_seconds": 196.345,
+  "requests": 33,
+  "tool_calls": 33,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "0958497d449dd02244f5cd094545a52de44e332b89094314a1e11a4e8901012e",
+    "review_sha256": "cb8056f66fb77ab3e9e438af7fd7d1f8eab452f4c9b66014d1dec58586d909be",
+    "sealed_patch_sha256": "d7e15dca4970c219fd4d904bd7c289e4ea314b1a6af274437435e995fe6e69e4",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "6c8fda09fd82652ccaaa9c396ef5bd253dec7fc9d2732bf360dde0c396ef38a0",
+  "review": {
+    "decision": "accepted_with_repairs",
+    "artifact": "reviewed-artifact",
+    "notes": "Both production moves, caller updates, manifest entries and frozen import-path assertions accepted as submitted. Shortened the frozen-runtime smoke assertion so it exercises the summary with the shared vocabulary without duplicating the vocabulary or the behavioral report fixture.",
+    "verification": "The original sealed patch passed the independent checker and all 19 package and progress tests in an isolated complete tree. The independently reviewed variant passed the same contract checker.",
+    "job_id": "71ea028588d245ee95569d606d8ccb97",
+    "package_id": "5d80d3f53e2b7e742fcf3c23567ab62fec3a3117ff238f29505576d1b57db5e1",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "bb90f6250e9a7d6041a989961d203aff74906dfdd06f67747a2695a15d943ed5"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "moved the progress vocabulary and summarizer, updated both consumers and the runtime manifest, and checked frozen module origins"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "shortened the frozen summary smoke check, updated the progress guide and verified the migration"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "The original passed the independent evaluator and all 19 package and progress tests in isolation. The reviewed version passed the independent checker, Ruff, ty and all 305 portable tests. The real trial freezer hashed nested sources and its child loaded both producer and inspector. The newly registered Worker runtime passed the independent checker. The filename CLI preserved status and output bytes for empty, valid and mixed checkpoint directories. Observatory's raw and compact diff replay and cost projection matched the pre-refactor HTTP responses.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "bb90f6250e9a7d6041a989961d203aff74906dfdd06f67747a2695a15d943ed5",
+    "job_id": "71ea028588d245ee95569d606d8ccb97",
+    "paths": [
+      {
+        "after_sha256": "9c420c95455a2fa2a85d21466cadc62b1adc35455433ce69eb6b366abc5f3440",
+        "path": "harness_lab/progress/summary.py"
+      },
+      {
+        "after_sha256": "c4ac58b5a2493afb230750b3767f51b5b6f1785b8b6cc74c5cf561d8307f5721",
+        "path": "harness_lab/progress/values.py"
+      },
+      {
+        "after_sha256": "828961759f751392a8f91d5d6372c85e72dddac77561b817f4beafaf706cfa51",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "f6ed63b2fb5ce5bcfbf3c494070b4430dd0e227b632dbf59a718dc79a34d4a18",
+        "path": "scripts/progress_inspect.py"
+      },
+      {
+        "after_sha256": "9d5bdd4ab503679545c95049f8af6e753e591e8f81d49487e48e9762c5b7d27e",
+        "path": "scripts/progress_report.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/progress_summary.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/progress_values.py"
+      },
+      {
+        "after_sha256": "5050a9fa56c0947dc2a97586569f06711f61c04241b9ecb99f893cd3d0932662",
+        "path": "tests/test_delegate_package.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "62e277af50e4d798cac5d673cb933e963157cfff74e2c184c82caceac1f0c031",
+    "state": "applied"
+  },
+  "integration": {
+    "new_registration": {
+      "package_id": "977e44342d323bf85fef49e14d672aef464dc41923f8427d4af0faaae906da71",
+      "label": "Harness Lab packaged progress pair move",
+      "snapshot_id": "3dfe29f8c66311de1d970874ce3cb8bc02fa020b5b3f334a5b5aeec9bcba154c"
+    },
+    "previous_flat_manifest_runtime_reproduced": "2db3b5e3c146a78422555d7ebd3cd756d5ac37629db3efb8aab6e85d39b3a89e",
+    "inspector_before_and_after": [
+      {
+        "fixture": "empty",
+        "exit_status": 0,
+        "stdout_sha256": "5ec84a46915297f5232cbb581f06363c2712c7bbe75b6114dad9c7970e726d39"
+      },
+      {
+        "fixture": "valid",
+        "exit_status": 0,
+        "stdout_sha256": "a5fe6eda085abb1bd46d8acdbced2b89759e6b248353547d969330c7f5af15ec"
+      },
+      {
+        "fixture": "valid_and_malformed",
+        "exit_status": 1,
+        "stdout_sha256": "b6f7002abfd598f422494f984fb34cffa422c87572ce30daa00818c0914db47f"
+      }
+    ]
+  }
+}
