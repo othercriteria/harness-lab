@@ -1,0 +1,122 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/28",
+  "assignment": "Add a portable standard-library unittest module tests/test_snapshot_limits.py for the workspace snapshot export and import entry/byte limits. Exercise real temporary trees and archives containing ordinary files and empty directories. Cover equality and one over for both limits in both directions, including aggregate file bytes and counting directories. Keep fixtures small by temporarily lowering limits inside tests, and check the deployed limits on the two sides agree. Prove both sides independently reject oversized input. Include a successful round trip with preserved contents and empty directories. Only add the test module. Run it with python -m unittest tests.test_snapshot_limits from the repository root. The maintainer will register the module in the portable suite.",
+  "worker": {
+    "job": "4b7a1954df344895af8338ef7200d63c",
+    "package": "fa68aa368498a49582ec8608fff7853f80db42e349ef25e3cca111e140c32bea",
+    "snapshot": "a8fed04f8c493e310cf9b5d25ee233d7d450e555d565794b23cfaacce7a4265c",
+    "recipe": "apprentice-inkling-iq4nl-32k-v1",
+    "seed": 19607,
+    "request_limit": 64,
+    "tool_limit": 128,
+    "calls": 25,
+    "tools": 25,
+    "completion_tokens": 16148,
+    "seconds": 202.821,
+    "dispatch_seconds": 227.41,
+    "agent_error": null,
+    "clean": true,
+    "frozen_checks": false,
+    "cleanup": true,
+    "final_paths": [
+      "tests/test_snapshot_limits.py"
+    ],
+    "patch_sha256": "3f9e8fa277848d41b8470242ffbf3aece60ccdee70a584b5811f3e98eeb87f33",
+    "first_changed_workspace": {
+      "generation": "0019",
+      "changed": [
+        "tests/test_snapshot_limits.py"
+      ]
+    },
+    "resets": [
+      {
+        "model_call": 16,
+        "remaining": 129.7,
+        "floor": 15,
+        "summary": "retained"
+      }
+    ],
+    "checkpoint_count": 1,
+    "read_like_calls": 18,
+    "exact_repeat_read_like_calls": 0,
+    "repeat_read_like_calls_after_64": 0,
+    "tool_names": {
+      "bash": 19,
+      "read_file": 1,
+      "write_file": 1,
+      "checkpoint_context": 1,
+      "run_checks": 2,
+      "finish_attempt": 1
+    },
+    "summary_sha256": "99c6e76b3cde852a82592b4b41e382c285a7cd047d6d68b90012a71c35fa9fa2"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "ten workspace snapshot limit and round-trip tests"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "corrected fixtures, scoped imports, independent controls and CI registration"
+    }
+  ],
+  "identity_source": "Target and variant from the frozen Worker profile. Hosted author identity from the current runner.",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "admission": {
+    "public_contract_sha256": "ceb41d4f208d42056d10f6aaaf755c4b453119e258512765d0a581015f55f96c",
+    "blind_review_sha256": "d191920d87a755cafc405090d70cfd1b9878aa601a2a9fb33cfad426e82c5662",
+    "sealed_patch_sha256": "90317152146f512bd3b5717bf81ba4d12275c0a419b6bfd448075adb320abf6f",
+    "sealed_control": "Passed eight predeclared limit mutations in isolation; reference withheld from Worker. The isolated stdlib environment resolves the named test without an installed tests namespace collision."
+  },
+  "original_controls": [
+    "sandbox_worker len(entries) >= MAX_FILES detected",
+    "sandbox_worker len(entries) > MAX_FILES + 1 survived",
+    "sandbox_worker total >= WORK_BYTES detected",
+    "sandbox_worker total > WORK_BYTES + 1 detected",
+    "sandbox index + 1 >= MAX_FILES detected",
+    "sandbox index > MAX_FILES survived",
+    "sandbox total >= WORK_BYTES detected",
+    "sandbox total > WORK_BYTES + 1 detected",
+    "sandbox_worker total = max(total, path.stat().st_size) survived",
+    "sandbox total = max(total, member.size) survived"
+  ],
+  "reviewed_controls": [
+    "sandbox_worker len(entries) >= MAX_FILES detected",
+    "sandbox_worker len(entries) > MAX_FILES + 1 detected",
+    "sandbox_worker total >= WORK_BYTES detected",
+    "sandbox_worker total > WORK_BYTES + 1 detected",
+    "sandbox index + 1 >= MAX_FILES detected",
+    "sandbox index > MAX_FILES detected",
+    "sandbox total >= WORK_BYTES detected",
+    "sandbox total > WORK_BYTES + 1 detected",
+    "sandbox_worker total = max(total, path.stat().st_size) detected",
+    "sandbox total = max(total, member.size) detected"
+  ],
+  "decision": {
+    "job_id": "4b7a1954df344895af8338ef7200d63c",
+    "package_id": "fa68aa368498a49582ec8608fff7853f80db42e349ef25e3cca111e140c32bea",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "6faee5d7119a9a357fdc7104270e6bdb6cab73ea0cabf6bfea25484ee23d7334",
+    "decision": "accepted_with_repairs",
+    "notes": "Inkling wrote ten standard-library boundary and round-trip tests. Fixed the two purported four-entry cases that actually constructed five entries and split byte-boundary content across two files. Scoped the test import path. Production behavior is unchanged.",
+    "verification": "On the submitted test module ten tests passed, but the lenient export-entry mutation survived. The reviewed tests pass on the deployed implementation and detect eight one-off mutations and two per-file-only byte-accounting mutations. All checks ran in separate disposable, network-isolated evaluator processes."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "6faee5d7119a9a357fdc7104270e6bdb6cab73ea0cabf6bfea25484ee23d7334",
+    "job_id": "4b7a1954df344895af8338ef7200d63c",
+    "paths": [
+      {
+        "after_sha256": "94ae4665bc35d000bd014e4623d505f885bc3d4f7f883d15c567fe826d4915ec",
+        "path": "tests/test_snapshot_limits.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "f756d60d9e6a991819eeeab8f022068458009d38be282123016782895696b095",
+    "state": "applied"
+  },
+  "portable_tests_passed": 300,
+  "interpretation": "The Worker submitted cleanly after one context reset. Its original tests passed on the deployed implementation and detected six of ten mutations. Its one-over entry fixture counted an implicit subdirectory, and its near-limit byte cases used a single file. The Maintainer corrected both independently of the sealed solution. The integrated tests detect all ten controls. The two per-file byte controls were added during review."
+}

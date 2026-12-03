@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from call_budget import MAX_CALLS
-from checkpoint_policy import MIN_CHECKPOINT_HEADROOM_TOKENS
+from checkpoint_policy import MIN_CHECKPOINT_HEADROOM_TOKENS, reset_time_floor
 from control import DeadlineExceeded, UnsafeCleanup
 
 MAX_ENTRIES = 4 * MAX_CALLS + 1
@@ -791,7 +791,22 @@ class FreshContext:
         ):
             return False
         timing = self.timing(time.monotonic())
-        if timing["remaining_agent_seconds"] < self.minimum_remaining:
+        saved_pressure_checkpoint = (
+            self.trigger == "context_headroom" and self.checkpoint is not None
+        )
+        floor = reset_time_floor(
+            self.minimum_remaining, saved_pressure_checkpoint=saved_pressure_checkpoint
+        )
+        if saved_pressure_checkpoint and (
+            model.calls >= model.limits["step_limit"]
+            or env.calls >= env.tool_call_limit
+            or model.completion_tokens >= model.limits["total_completion_token_limit"]
+        ):
+            self.attempted = True
+            return self.bypass(
+                timing, "query_boundary", "no remaining model/tool/token allowance"
+            )
+        if timing["remaining_agent_seconds"] < floor:
             self.attempted = True
             return self.bypass(timing, "query_boundary")
         # A large observation can jump across the summary reserve. Recover via
@@ -930,9 +945,10 @@ class FreshContext:
                     model.history,
                 )
         committed_timing = self.timing(time.monotonic())
-        if committed_timing["remaining_agent_seconds"] < self.minimum_remaining:
+        remaining_seconds = committed_timing["remaining_agent_seconds"]
+        if remaining_seconds <= 0 or remaining_seconds < floor:
             # Outer-owned publication is still unmounted and unexposed. Preserve
-            # the full request and record the late crossing without relaxing floor.
+            # the full request and record the late crossing against the applicable floor.
             shutil.rmtree(archive)
             if committed_timing["remaining_agent_seconds"] <= 0:
                 raise DeadlineExceeded(
@@ -1004,6 +1020,7 @@ class FreshContext:
             event["trigger"] = (
                 "measured context headroom at a completed tool-cycle boundary"
             )
+            event["reset_time_floor_seconds"] = floor
             event["context_pressure"] = self.pressure
             event["summary_skipped_insufficient_headroom"] = not summary_fits
             event["archive_directory"] = archive.name

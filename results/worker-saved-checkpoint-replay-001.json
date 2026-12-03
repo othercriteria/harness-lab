@@ -1,0 +1,119 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/88",
+  "assignment": "https://github.com/othercriteria/footsteps/issues/184",
+  "original": {
+    "job": "81e88ff111b941699b262982261c9396",
+    "package": "0d5708da0010207a967993509ca13e03fbd9631176c398bea2fb75e31d2fabdd",
+    "snapshot": "83bafd202cfa8e9b819d02380b2a2a3e7469a8a64cd65f9d7a4c8863ad988568",
+    "recipe": "apprentice-inkling-iq4nl-64k-diagnostic-v1",
+    "seed": 19605,
+    "request_limit": 64,
+    "tool_limit": 128,
+    "calls": 24,
+    "tools": 24,
+    "completion_tokens": 20227,
+    "seconds": 279.18,
+    "dispatch_seconds": 299.24,
+    "agent_error": {
+      "type": "DeadlineExceeded",
+      "message": "No context headroom after observation policy"
+    },
+    "clean": false,
+    "frozen_checks": true,
+    "cleanup": true,
+    "final_paths": [
+      "experiments/guest_game.py"
+    ],
+    "patch_sha256": "ca036925ccbd8be2d4d6fdf5a9e1263baa2013127ce90fd15735c92578362c9f",
+    "first_changed_workspace": {
+      "generation": "0022",
+      "changed": [
+        "experiments/guest_game.py"
+      ]
+    },
+    "resets": [],
+    "checkpoint_count": 1,
+    "read_like_calls": 21,
+    "exact_repeat_read_like_calls": 0,
+    "repeat_read_like_calls_after_64": 0,
+    "tool_names": {
+      "bash": 23,
+      "checkpoint_context": 1
+    },
+    "summary_sha256": "a093d968258897bedc38fbf77ccf4b884ed14ec6c20b998d9fcbb871b4115bed"
+  },
+  "matched_live": {
+    "job": "0412435e8f3b45ebb90d6251396641f4",
+    "package": "bc1ba92b82509417ce5cc342a1d2c52ec1e010aabfcf42221962e49726070559",
+    "snapshot": "83bafd202cfa8e9b819d02380b2a2a3e7469a8a64cd65f9d7a4c8863ad988568",
+    "recipe": "apprentice-inkling-iq4nl-64k-diagnostic-v1",
+    "seed": 19605,
+    "request_limit": 64,
+    "tool_limit": 128,
+    "calls": 36,
+    "tools": 35,
+    "completion_tokens": 22771,
+    "seconds": 310.285,
+    "dispatch_seconds": 334.609,
+    "agent_error": null,
+    "clean": true,
+    "frozen_checks": true,
+    "cleanup": true,
+    "final_paths": [
+      "experiments/guest_game.py",
+      "tests/test_guest_seat.py"
+    ],
+    "patch_sha256": "4e90510dc36c4931d1ece431a035588fa6eafcc7b20b7cb0866124d1db497b47",
+    "first_changed_workspace": {
+      "generation": "0024",
+      "changed": [
+        "experiments/guest_game.py"
+      ]
+    },
+    "resets": [],
+    "checkpoint_count": 0,
+    "read_like_calls": 29,
+    "exact_repeat_read_like_calls": 0,
+    "repeat_read_like_calls_after_64": 0,
+    "tool_names": {
+      "bash": 31,
+      "read_file": 2,
+      "edit_file": 2,
+      "finish_attempt": 1
+    },
+    "summary_sha256": "d65276051128cf1d9eb4a4c5edd45a1a8292187ae1778c01bf2a07a51a95eeef"
+  },
+  "design": "Same 64k Inkling IQ4_NL recipe, seed, initial snapshot, task, verification and budgets. The four changed frozen files implement the reset-time rule, receipt validation and the post-save tool notice.",
+  "floor_choice": "15 seconds is a provisional continuation allowance, capped at the original admission floor. The original post-save model responses took 2.815 and 1.349 seconds. A first request after a reset may cost more. This floor is not an estimate of time to complete the assignment.",
+  "cpu_replay": {
+    "model_calls": 22,
+    "tool_calls": 22,
+    "remaining_at_notice": {
+      "agent_seconds": 57.7,
+      "completion_tokens": 45586,
+      "model_calls": 42,
+      "tool_calls": 106
+    },
+    "summary_checkpoint": {
+      "status": "retained",
+      "tool_call": 22,
+      "summary_sha256": "71d50576bc9350c1e9b8e0eeea1dc1fd7e26a2e19c0b99b5dbf8fa234280535c"
+    },
+    "reset_time_floor_seconds": 15,
+    "boundary_messages": 47,
+    "observed_remaining_seconds": 57.71142906899331,
+    "old_outcome": "bypassed at query_boundary",
+    "new_outcome": "applied",
+    "method": "Reconstructed the original trace prefix, saved control payload, cleanup receipts, workspace generations, pressure and cumulative counters at request 22. The live controller ran against a disposable archive at the recorded monotonic boundary. The evidence reader first verified the archived checkpoint. The projected messages retained the original system, task and continuation notice with the verified summary bytes. No generation was simulated."
+  },
+  "live_review": {
+    "decision": "rejected",
+    "notes": "Useful implementation and a genuine red/green START, EXIT and asymmetric-tile regression. Diagnostic only. The fixture uses an eliminated guest and checks two individual exit masks. It never tests whether the tile east of the marker accepts entry from the west. The handoff overstates the sealed-east reader check. Footsteps already merged the reviewed combined solution.",
+    "verification": "The independent projection and privacy checker passed on the historical 18102 position. The full historical repository passed 256 tests and the added test failed on the unchanged implementation. No saved checkpoint occurred in this matched replay; no code was applied upstream.",
+    "first_pressure_remaining_seconds": 45.43382976599969,
+    "matched_condition_exercised": false,
+    "red_guest_packet_sha256": "5173c8416ba292c84e256117e0445288f3f58703b30b8f2b37f10b0680c841e3",
+    "packet_identical_to_previously_blinded_read": true
+  },
+  "conclusion": "The recorded late saved checkpoint can be applied without extending the deadline or request, tool or token budgets. The live trajectory diverged before reaching the affected transition. Its clean submission and working patch do not measure a completion-rate gain."
+}
