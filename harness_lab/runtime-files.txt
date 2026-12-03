@@ -1,4 +1,6 @@
 __init__.py
 bounded_diff.py
-observe_costs.py
-observe_diff.py
+observatory/__init__.py
+observatory/costs.py
+observatory/diff.py
+progress/__init__.py

@@ -359,20 +359,21 @@ class PackageRegistrationTests(unittest.TestCase):
         for name in ("delegate_artifacts.py", "harness_lab.py"):
             shutil.copyfile(ROOT / "scripts" / name, self.project / "scripts" / name)
         source_package = self.project / "harness_lab"
-        runtime_files = {
-            "runtime-files.txt", "__init__.py", "bounded_diff.py",
-            "observe_costs.py", "observe_diff.py",
-        }
+        manifest = ROOT / "harness_lab/runtime-files.txt"
+        runtime_files = {"runtime-files.txt", *manifest.read_text().splitlines()}
         for name in runtime_files:
             put(source_package / name, (ROOT / "harness_lab" / name).read_bytes())
-        put(source_package / "unlisted.py", b"")
+        put(source_package / "observatory/unlisted.py", b"")
         put(source_package / "notes.txt", b"unrelated")
         put(source_package / "__pycache__/bounded_diff.pyc", b"stale")
         registration = self.register()
         package, _ = packages.verify_package(registration["package_id"], self.store)
         runtime = package / "runtime"
         self.assertEqual(
-            {p.name for p in (runtime / "harness_lab").iterdir()},
+            {
+                p.relative_to(runtime / "harness_lab").as_posix()
+                for p in (runtime / "harness_lab").rglob("*") if p.is_file()
+            },
             runtime_files,
         )
         # Both launch styles must resolve to the files in this frozen runtime.
@@ -381,14 +382,15 @@ import sys
 from pathlib import Path
 
 original = sys.path.copy()
-from harness_lab import bounded_diff, observe_costs, observe_diff
+from harness_lab import bounded_diff
+from harness_lab.observatory import costs, diff
 import harness_lab
 
 assert list(harness_lab.__path__) == [sys.argv[1]]
-assert Path(observe_diff.__file__) == Path(sys.argv[1], "observe_diff.py")
-assert Path(observe_costs.__file__) == Path(sys.argv[1], "observe_costs.py")
-assert observe_diff.span_range is bounded_diff.span_range
-assert observe_costs.CostProjection is not None
+assert Path(diff.__file__) == Path(sys.argv[1], "observatory/diff.py")
+assert Path(costs.__file__) == Path(sys.argv[1], "observatory/costs.py")
+assert diff.span_range is bounded_diff.span_range
+assert costs.CostProjection is not None
 assert sys.path == original
 """
         for cwd in (runtime, runtime / "scripts"):
@@ -465,12 +467,23 @@ assert sys.path == original
         put(source / "__init__.py", b"")
         for names in (
             "", "__init__.py\n__init__.py", "__init__.py\nnotes.txt",
-            "__init__.py\n../outside.py",
+            "__init__.py\n../outside.py", "__init__.py\narea/module.py",
+            "__init__.py\n/absolute.py", "__init__.py\narea//module.py",
         ):
             with self.subTest(names=names):
                 put(source / "runtime-files.txt", names.encode())
-                with self.assertRaisesRegex(ValueError, "unique Python module filenames"):
+                with self.assertRaises(ValueError):
                     self.register()
+
+    def test_registration_rejects_symlinked_subpackage(self):
+        source = self.project / "harness_lab"
+        put(source / "runtime-files.txt", b"__init__.py\narea/__init__.py\n")
+        put(source / "__init__.py", b"")
+        outside = self.root / "area"
+        put(outside / "__init__.py", b"")
+        (source / "area").symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "regular package"):
+            self.register()
 
     def test_registration_of_the_pre_manifest_pilot_layout(self):
         put(self.project / "scripts/bounded_diff.py", b"# pilot alias")
