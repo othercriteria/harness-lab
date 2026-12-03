@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -352,3 +354,43 @@ class PackageRegistrationTests(unittest.TestCase):
         self.assertEqual(first, second)
         package, _ = packages.verify_package(first["package_id"], self.store)
         self.assertEqual(list(package.parent.iterdir()), [package])
+
+    def test_frozen_runtime_exports_diff_without_checkout(self):
+        for name in ("delegate_artifacts.py", "bounded_diff.py"):
+            shutil.copyfile(ROOT / "scripts" / name, self.project / "scripts" / name)
+        registration = self.register()
+        package, _ = packages.verify_package(registration["package_id"], self.store)
+        runtime = package / "runtime"
+        snapshot = package / "source"
+        workspace = self.root / "workspace"
+        shutil.copytree(snapshot / "public", workspace)
+        (workspace / "bin/tool").write_bytes(b"replacement\n")
+
+        def export(runtime_root, destination):
+            # The child sees the same import root as a script launched by filename.
+            return subprocess.run(
+                [
+                    sys.executable, "-EBS", "-c",
+                    "import sys; from delegate_artifacts import export_candidate; "
+                    "export_candidate(*sys.argv[1:])",
+                    str(snapshot), str(workspace), str(destination),
+                ],
+                cwd=runtime_root / "scripts",
+                capture_output=True, text=True, timeout=10,
+            )
+
+        destination = self.root / "export"
+        result = export(runtime, destination)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        patch_lines = (destination / "changes.diff").read_text().splitlines()
+        self.assertIn("-starter", patch_lines)
+        self.assertIn("+replacement", patch_lines)
+
+        broken = self.root / "broken-runtime"
+        shutil.copytree(runtime, broken, symlinks=True)
+        (broken / "scripts/bounded_diff.py").unlink()
+        result = export(broken, self.root / "broken-export")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ModuleNotFoundError", result.stderr)
+        self.assertIn("bounded_diff", result.stderr)
+        packages.verify_package(registration["package_id"], self.store)
