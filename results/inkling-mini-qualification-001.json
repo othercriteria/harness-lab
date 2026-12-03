@@ -1,0 +1,1206 @@
+{
+  "date": "2026-12-03",
+  "scope": "Development qualification on one RTX 4090. The input tasks were familiar to the project. These small paired samples estimate neither benchmark success rates nor champion reliability.",
+  "protocol": [
+    "One-token verified prefix warm-up on the ladder, native medium reasoning for Inkling and the established 2,048-token cap and speculative draft for Qwen. Ready-model ladder time includes workspace setup, execution and independent verification. Backend load is recorded separately.",
+    "Evidence-check repeats one seed and its frozen historical Worker across the two Inkling backends. New cross-model trials share seed, task bytes, Worker interface, task ceiling and 32,768-token context; each tokenizer and inference recipe is model-specific.",
+    "The initial Git and SQLite warm-up mismatches stopped before generation. Their individual receipts are included and excluded from model comparisons. The corrected requests use the first public system/user messages and tool schemas. Warm-up and scored calls must match and demonstrate prefix reuse.",
+    "After seeing the first short runs, repeated Git and Frame Decoder on seed 19604, added the 600-second SQLite task, and selected the official NVFP4 conversion for a one-seed short-task sensitivity check. The order and sample sizes make these exploratory.",
+    "All GPU trials ran serially with background GPU services gated. The CPU prepared the Harbor images and controls during portions of the first short-task panel and context probe. An NVFP4 weight download overlapped part of the Harbor panel.",
+    "Harbor retained separate agent and verifier containers, prepared images, task-declared time limits and a one-token warm-up before the scored attempt. Its whole-trial clock differs from the ladder clock. Independent cancellation and proof diagnostics replayed the sealed submissions in the offline images.",
+    "Context probes use one synthetic inventory with BLAKE2s-derived row text and literal keys at 4%, 49% and 92% of rows. The raw row count is adjusted per tokenizer to approximately 96% of the slot. Final-answer scoring requires all three keys in order in the answer field. The prompts differ by tokenizer/length; this is a capacity check with an easy retrieval question. Model, KV and recurrent-state buffers must be on CUDA. Host output and compute staging and host tokenization remain."
+  ],
+  "sources": {
+    "backend_release": "https://github.com/ggml-org/llama.cpp/releases/tag/b12966",
+    "merged_cuda_work": "https://github.com/ggml-org/llama.cpp/pull/33060",
+    "model_overview": "https://huggingface.co/blog/inkling2mini",
+    "published_quantizations": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/tree/0bdc580634ceac4c4d921f452777bf44228de9af"
+  },
+  "profiles": {
+    "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio": {
+      "model": "qwen38-27b-ranalayout-q4",
+      "weights_sha256": "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6",
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+      "draft_sha256": "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+    },
+    "inkling2-mini-32k-q8kv-fit1536": {
+      "model": "inkling2-mini-iq4nl",
+      "weights_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "backend_sha256": "9fe4acebd6a63047e30526beaf854d9e91afcafe835b1a7bd0eba3de175bbf86",
+      "backend_revision": "f5e6915c28f10330885fcb9243a93ae98d3115ab",
+      "draft_sha256": null
+    },
+    "inkling2-mini-b12966-32k-q8kv-fit1536": {
+      "model": "inkling2-mini-iq4nl",
+      "weights_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "draft_sha256": null
+    },
+    "inkling2-mini-nvfp4-b12966-32k-q8kv-fit1536": {
+      "model": "inkling2-mini-nvfp4",
+      "weights_sha256": "d4fcaf47c7f3efbbe057bcf2e516076b7a517017308284b2032c92851edfbd37",
+      "weights_revision": "0bdc580634ceac4c4d921f452777bf44228de9af",
+      "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f"
+    }
+  },
+  "harbor_packages": {
+    "prove-plus-comm": {
+      "package_digest": "d5ae25720df1f7cd619ed8408cda4b87b79a3d8b0ff4f1919e2c96e9547339c2",
+      "public_instruction_sha256": "7618ac930d942f27376189fe6535d0e69150fa3eba2db24759ae86b2675d21fe",
+      "upstream_tests_sha256": "02df5d8f2ab15eb9ec39493c5ce57b8699853304cd8dd5b853e1dcb8c4a13327",
+      "controls": [
+        {
+          "trial": "hx-prove-plus-comm-nop-b2edc14771",
+          "reward": 0.0,
+          "exception": null,
+          "result_sha256": "7ec05f7038a1d1f4226e06c4bf83986b24db70e08359c852187fab333bcd05f7"
+        },
+        {
+          "trial": "hx-prove-plus-comm-oracle-b2edc14771",
+          "reward": 1.0,
+          "exception": null,
+          "result_sha256": "4030e3c924d80c4e66f529c2be351592853c3b256ec4500e52701dd9db6609e7"
+        },
+        {
+          "trial": "hx-prove-plus-comm-worker-control-b2edc14771",
+          "reward": 0.0,
+          "exception": null,
+          "result_sha256": "8faf8017c78e14f883df214e68ebb79bafffa7620b11aeb540749dc5f99a012d"
+        }
+      ]
+    },
+    "cancel-async-tasks": {
+      "package_digest": "a3d048d351136e48070696cda8bb79660dfd74db1fea3b6da88559f0332699c1",
+      "public_instruction_sha256": "23d22f7039b50682941652c716f96dac314b8585c32c133614cac77dc067f47e",
+      "upstream_tests_sha256": "d6f510b51fafc81b4e9b5cc95535aa13491c8753e0e4171db42c45f4de460ee7",
+      "controls": [
+        {
+          "trial": "hx-cancel-async-tasks-nop-b2edc14771",
+          "reward": 0.0,
+          "exception": null,
+          "result_sha256": "3fd1c0ffc4c6affc45e7b846f37a51d04784b1b54363e0f5f0b992f9b7d3c919"
+        },
+        {
+          "trial": "hx-cancel-async-tasks-oracle-b2edc14771",
+          "reward": 1.0,
+          "exception": null,
+          "result_sha256": "341e4c29a7a1581a85c08deb63fbc3bae8ee108ea8a89d23f5608d20d0ffef62"
+        },
+        {
+          "trial": "hx-cancel-async-tasks-worker-control-b2edc14771",
+          "reward": 0.0,
+          "exception": null,
+          "result_sha256": "97f516703b4aed737a718ba88f68b48fd2ce6be023592c4c83193354f6f90acf"
+        }
+      ]
+    }
+  },
+  "summaries": {
+    "ladder": [
+      {
+        "run": "ink-qual-frame-ink-19603-001",
+        "task": "frame-decoder-focused",
+        "seed": 19603,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+        "trial_summary_sha256": "fbc8f0cba87931180f512656dd82259273c944c9007e9a2763f4cbe8793ce5ae",
+        "model_load_s": 16.05,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9991749174917491,
+        "ceiling_s": 180,
+        "verified_task_s": 33.367,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 7,
+        "output_tokens": 2402,
+        "tool_calls": 7,
+        "median_request_decode_tokens_s": 97.34,
+        "protocol_sha256": "bb4102d5afd1f1f8e361023033d22520d534e817d86564f5359d8948f9376763",
+        "model_handoff_sha256": "c1ff00e7c6c9c5e6075e5c7478bfaa1d9239cbbb5fac6e3bd68fac89e1a478e9",
+        "changes_sha256": "c1b0eeaee555528ae0259116c566b70ebe3bb9a06dc764d9f0d4087393ae57cc",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-frame-ink-19604-001",
+        "task": "frame-decoder-focused",
+        "seed": 19604,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+        "trial_summary_sha256": "9aa12479a78162ce1448366c62c0e2c9c1e60d535bfa58757b255283fe3c27a5",
+        "model_load_s": 15.98,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9991749174917491,
+        "ceiling_s": 180,
+        "verified_task_s": 40.65,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 7,
+        "output_tokens": 3241,
+        "tool_calls": 7,
+        "median_request_decode_tokens_s": 99.55,
+        "protocol_sha256": "bb4102d5afd1f1f8e361023033d22520d534e817d86564f5359d8948f9376763",
+        "model_handoff_sha256": "ada0341a16a9ce38b42212d58a44f99dfa018e24627091efc7e18dc4ce5f9bd7",
+        "changes_sha256": "65934830375cdc1c46feace942e085041f0ff49a3e9b24a3aa6dbbd8ee31929e",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-frame-nvfp4-19603-001",
+        "task": "frame-decoder-focused",
+        "seed": 19603,
+        "profile": "inkling2-mini-nvfp4-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+        "trial_summary_sha256": "4ac5f9bd0842549a0261ae9250f2367601f74267dad8905fab405770e4b5a5f3",
+        "model_load_s": 14.975,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9991749174917491,
+        "ceiling_s": 180,
+        "verified_task_s": 31.677,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 6,
+        "output_tokens": 2356,
+        "tool_calls": 6,
+        "median_request_decode_tokens_s": 97.53,
+        "protocol_sha256": "bb4102d5afd1f1f8e361023033d22520d534e817d86564f5359d8948f9376763",
+        "model_handoff_sha256": "8b4d4321c7c9974e72d4272420f1bbefa5004180351f8f4cd369582647e1f553",
+        "changes_sha256": "f5bfcf489c2658f97dde15ba7f90c9ba82a824fb89920da30d39a082aa114c8d",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-frame-qwen-19603-001",
+        "task": "frame-decoder-focused",
+        "seed": 19603,
+        "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+        "fixture_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+        "trial_summary_sha256": "6729dc06aff130b882532a1eacfd95f37abd93ab9b9e4cf47014234500659abc",
+        "model_load_s": 16.767,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9990855052583447,
+        "ceiling_s": 180,
+        "verified_task_s": 48.899,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 4,
+        "output_tokens": 4296,
+        "tool_calls": 5,
+        "median_request_decode_tokens_s": 102.4,
+        "protocol_sha256": "8744976f3085941018b38f225124705847eb703cb6ff9685975125952d11f222",
+        "model_handoff_sha256": "854324fe184b9272eea3174ac31b26c0f6b600b33f2c459d301c998adf9db3d1",
+        "changes_sha256": "61d6ca92ac093fb5f691a6282306a991e1db53e5680988c7ea83d61db4b6e59a",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-frame-qwen-19604-001",
+        "task": "frame-decoder-focused",
+        "seed": 19604,
+        "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+        "fixture_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+        "trial_summary_sha256": "6356e2c633e61cf53063c4228cfc9565112db2c6d2ca930e4c1e17bf7cacc1cf",
+        "model_load_s": 16.768,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9990855052583447,
+        "ceiling_s": 180,
+        "verified_task_s": 66.493,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 7,
+        "output_tokens": 5826,
+        "tool_calls": 8,
+        "median_request_decode_tokens_s": 103.43,
+        "protocol_sha256": "8744976f3085941018b38f225124705847eb703cb6ff9685975125952d11f222",
+        "model_handoff_sha256": "2382d966f7b5360dfd8645da675b1300c828f0a9a7d7142f6f66864249e93c2f",
+        "changes_sha256": "207c24e20877d426ff204c773f90db15d64dfef14282abf6de78223f191770b7",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-git-ink-19603-001",
+        "task": "git-config-backport-smoke-basic",
+        "seed": 19603,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+        "trial_summary_sha256": "a60b2e18ae64bd69beb830b96aef97d98b33b9e89883834fbba4788bf7007200",
+        "model_load_s": 15.929,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": null,
+        "first_call_cached_fraction": null,
+        "ceiling_s": 90,
+        "verified_task_s": 2.476,
+        "canonical": false,
+        "behavioral": false,
+        "clean": false,
+        "automatic_success": false,
+        "agent_error": {
+          "type": "ValueError",
+          "message": "Scored initial prompt does not match successful warm-up"
+        },
+        "calls": 0,
+        "output_tokens": 0,
+        "tool_calls": 0,
+        "median_request_decode_tokens_s": null,
+        "protocol_sha256": "f9991c63de0b1357010c6929c6fc64847bf8612ed3f666eb31a9989d120bdc8a",
+        "model_handoff_sha256": null,
+        "changes_sha256": "5abba7cfc972af8a4e62932d4eed4d4bbe0157c9e3f1470dfba4a9b6af19612b",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-git-ink-19603-002",
+        "task": "git-config-backport-smoke-basic",
+        "seed": 19603,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+        "trial_summary_sha256": "0256cde05aa1d7fffffd298bf7762b56874b4a65397a431c49d4fa1bedeb7af2",
+        "model_load_s": 15.983,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9991680532445923,
+        "ceiling_s": 90,
+        "verified_task_s": 25.683,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 10,
+        "output_tokens": 1240,
+        "tool_calls": 10,
+        "median_request_decode_tokens_s": 99.55,
+        "protocol_sha256": "f9991c63de0b1357010c6929c6fc64847bf8612ed3f666eb31a9989d120bdc8a",
+        "model_handoff_sha256": "bb1c0094ca796879258a6da2a7f7f6c7f39f5c6b637a49fafc44ae83d4886947",
+        "changes_sha256": "3f390d1b094cc560def5d75800a0e8cf4ab81207821852209b398ae86a9bfdee",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-git-ink-19604-001",
+        "task": "git-config-backport-smoke-basic",
+        "seed": 19604,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+        "trial_summary_sha256": "cd14b72066eeca807d6673b0ea8970949edb82a165816eac41330c9c5522dacd",
+        "model_load_s": 15.948,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9991680532445923,
+        "ceiling_s": 90,
+        "verified_task_s": 34.391,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 12,
+        "output_tokens": 1817,
+        "tool_calls": 12,
+        "median_request_decode_tokens_s": 98.15,
+        "protocol_sha256": "f9991c63de0b1357010c6929c6fc64847bf8612ed3f666eb31a9989d120bdc8a",
+        "model_handoff_sha256": "1de0d7e22e704a400ca15dddc263ceed6b797787383fdb453187866a60da5a8e",
+        "changes_sha256": "efc11aa4d945b2e34756b4e333dfdc947309783809864bc7fd33c3d5f30fca58",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-git-nvfp4-19603-001",
+        "task": "git-config-backport-smoke-basic",
+        "seed": 19603,
+        "profile": "inkling2-mini-nvfp4-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+        "trial_summary_sha256": "d8e3f3b2769a37cedd539be2292f7017e6d6d273a7fb7fed5160cfd9f7eb067a",
+        "model_load_s": 14.95,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9991680532445923,
+        "ceiling_s": 90,
+        "verified_task_s": 26.9,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 10,
+        "output_tokens": 1267,
+        "tool_calls": 10,
+        "median_request_decode_tokens_s": 97.56,
+        "protocol_sha256": "f9991c63de0b1357010c6929c6fc64847bf8612ed3f666eb31a9989d120bdc8a",
+        "model_handoff_sha256": "3a6f105c2f7da4ba5b7875ccaa200b9bef8960a21f2cba080b512a7a37047faa",
+        "changes_sha256": "bc3f4285d9c61fbea49fb6c7cfc45e6328205580670fd2ba69c946e16c9fbd14",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-git-qwen-19603-001",
+        "task": "git-config-backport-smoke-basic",
+        "seed": 19603,
+        "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+        "fixture_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+        "trial_summary_sha256": "fe8beae40c1dad222c3fcce923a57b6cbad773987a1b314603a033c8499619b8",
+        "model_load_s": 16.827,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9990865494405116,
+        "ceiling_s": 90,
+        "verified_task_s": 39.315,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 9,
+        "output_tokens": 2602,
+        "tool_calls": 11,
+        "median_request_decode_tokens_s": 107.0,
+        "protocol_sha256": "07f736c950a162fc69bc147543dbe059ccd59129ea7e07b3a0ad271676880d50",
+        "model_handoff_sha256": "e9dd7cac225d8232d8b6aede13b198ddcc431856111ebc17725a1146d3ed3d19",
+        "changes_sha256": "d1cf5ab8fb7fa085d8891f4308268810c3fff50bd7ce468fa57e0ba6956756df",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-git-qwen-19604-001",
+        "task": "git-config-backport-smoke-basic",
+        "seed": 19604,
+        "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+        "fixture_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+        "trial_summary_sha256": "be34339a6486e5b95c375458448c7d194c86545b2600b3c7116c1f7974500e2d",
+        "model_load_s": 16.785,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9990865494405116,
+        "ceiling_s": 90,
+        "verified_task_s": 39.004,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 8,
+        "output_tokens": 2443,
+        "tool_calls": 11,
+        "median_request_decode_tokens_s": 97.5,
+        "protocol_sha256": "07f736c950a162fc69bc147543dbe059ccd59129ea7e07b3a0ad271676880d50",
+        "model_handoff_sha256": "2b30d1eab6875b91744b63700d8b9fcec5dfb112dbfd9c7ac74dad09bc4904fa",
+        "changes_sha256": "d295d1109e5a08df5a7f99c3a7d0779a82a68403888fcc0d2ee286c9fe5b71f5",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-sqlite-ink-19603-001",
+        "task": "sqlite-migrations-core-guided-v8",
+        "seed": 19603,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+        "trial_summary_sha256": "bfa277a01c63d2e5cc8dbef97187accc1c68ae0fdef108bd788d506186ab80dc",
+        "model_load_s": 15.742,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": null,
+        "first_call_cached_fraction": null,
+        "ceiling_s": 600,
+        "verified_task_s": 12.157,
+        "canonical": false,
+        "behavioral": false,
+        "clean": false,
+        "automatic_success": false,
+        "agent_error": {
+          "type": "ValueError",
+          "message": "Scored initial prompt does not match successful warm-up"
+        },
+        "calls": 0,
+        "output_tokens": 0,
+        "tool_calls": 0,
+        "median_request_decode_tokens_s": null,
+        "protocol_sha256": "afa8b7cac685b16ba49ce14842dcf6db39fe90504d87d163f040721e634a9601",
+        "model_handoff_sha256": null,
+        "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-sqlite-ink-19603-002",
+        "task": "sqlite-migrations-core-guided-v8",
+        "seed": 19603,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+        "trial_summary_sha256": "7868e0dc159bbe861f0a0896453b793426181b4fbb4bb659b1eea8c75ed30a9c",
+        "model_load_s": 15.965,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9993575329264375,
+        "ceiling_s": 600,
+        "verified_task_s": 127.303,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 14,
+        "output_tokens": 9486,
+        "tool_calls": 14,
+        "median_request_decode_tokens_s": 96.43,
+        "protocol_sha256": "afa8b7cac685b16ba49ce14842dcf6db39fe90504d87d163f040721e634a9601",
+        "model_handoff_sha256": "1a5c5a2a7fb9a9165fa0ed11f397163ca190aa341bb4b905516596d7eed964f2",
+        "changes_sha256": "a356878c66fdef46c4747bd94c8182b72761bcda478a6a4ce5db1520befe5cbc",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "ink-qual-sqlite-qwen-19603-001",
+        "task": "sqlite-migrations-core-guided-v8",
+        "seed": 19603,
+        "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+        "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+        "trial_summary_sha256": "88dcf680cc1beb6270d2eca0538d4b84a7cddfae1ad405cfd6960acbba9174a1",
+        "model_load_s": 16.762,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9992924111091456,
+        "ceiling_s": 600,
+        "verified_task_s": 305.438,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 29,
+        "output_tokens": 21931,
+        "tool_calls": 51,
+        "median_request_decode_tokens_s": 98.05,
+        "protocol_sha256": "a56e0313eabec68cd4c5daa72c65e5cb6616aef26d59d071912d1ccf37a72b2c",
+        "model_handoff_sha256": "a3debd2e2b433cf77cf6eb68a8335aacd09a031bd75f8bf3e714f106fd2cb2eb",
+        "changes_sha256": "c6fb343b7f05b049616ffb1bcca479414587b3412468f10b7f77688400c76331",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "inkling-qualification-new-evidence-001",
+        "task": "evidence-check",
+        "seed": 19550,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "fixture_sha256": "0ede2c66b474b4b5e39151ba4c10c0366a7a4912cd8391aec09d6d5ce69e0cfa",
+        "trial_summary_sha256": "8f991faec7b218da29c7c524234c2c1b9f1bd1f459cbfdea930e8dbef367f9a7",
+        "model_load_s": 16.005,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9993529602070528,
+        "ceiling_s": 240,
+        "verified_task_s": 30.578,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 7,
+        "output_tokens": 2002,
+        "tool_calls": 8,
+        "median_request_decode_tokens_s": 99.91,
+        "protocol_sha256": "6526cbe9f3d99f3c7fe3182a387e84feea0ef9c83980797552ec3cd4564425d3",
+        "model_handoff_sha256": "4f6e8dbfc24f24a52a55509aea16ead3686e5ccc62bb2f4b5bdf51b2720733d3",
+        "changes_sha256": "9d87e590fa0571a7633287290197d7af07b88eb01cf8d405ae339c592fbd9586",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      },
+      {
+        "run": "inkling-qualification-old-evidence-001",
+        "task": "evidence-check",
+        "seed": 19550,
+        "profile": "inkling2-mini-32k-q8kv-fit1536",
+        "fixture_sha256": "0ede2c66b474b4b5e39151ba4c10c0366a7a4912cd8391aec09d6d5ce69e0cfa",
+        "trial_summary_sha256": "b789d97dd73f7d2ed05e5043639adf97485716af68cd3af9f0fa212eb2b57ee5",
+        "model_load_s": 15.719,
+        "warm_verified": true,
+        "scored_initial_prefix_matched": true,
+        "first_call_cached_fraction": 0.9993529602070528,
+        "ceiling_s": 240,
+        "verified_task_s": 47.374,
+        "canonical": true,
+        "behavioral": true,
+        "clean": true,
+        "automatic_success": true,
+        "agent_error": null,
+        "calls": 7,
+        "output_tokens": 2312,
+        "tool_calls": 8,
+        "median_request_decode_tokens_s": 63.88,
+        "protocol_sha256": "6526cbe9f3d99f3c7fe3182a387e84feea0ef9c83980797552ec3cd4564425d3",
+        "model_handoff_sha256": "e12e64c85ec14bff1c9b39da070a41f74f2f80b7a7c36fa658548fec44341fbd",
+        "changes_sha256": "76da9d6b65e46b0310abeea68b70a0930994b96442f75253758f5b4cf00bfd27",
+        "automatic_success_scope": "Recorded evaluator and clean submission fields; semantic handoff review is separate."
+      }
+    ],
+    "harbor": [
+      {
+        "trial": "h79-cancel-async-tasks-cancel-async-tasks-ink-19603-001",
+        "task": "cancel-async-tasks",
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "seed": 19603,
+        "agent_limit_s": 900.0,
+        "agent_s": 176.442,
+        "whole_harbor_s": 221.098,
+        "load_s": 15.486,
+        "whole_client_s": 228.374,
+        "reward": 0.0,
+        "valid": true,
+        "exception": null,
+        "passed": 5,
+        "tests": 6,
+        "outcome": {
+          "exit_status": "Submitted",
+          "calls": 21,
+          "tool_calls": 20,
+          "input_tokens": 280284,
+          "output_tokens": 13261,
+          "fresh_context_resets": 0
+        },
+        "independent_probe": {
+          "cancel": {
+            "caller_observed": "cancelled",
+            "started": [
+              0,
+              1
+            ],
+            "cleaned_by_caller_resumption": [],
+            "interrupted_cleanup_and_cancel_counts": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "other_pending_tasks": 0
+          },
+          "future": {
+            "factories_invoked": 3
+          }
+        },
+        "images": {
+          "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+          "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+        },
+        "task_checksum": "9e039330ffdb810471783588ea14013932a58236666c5951926e0486e3ca6e25",
+        "result_sha256": "ba53beca89a8184197c3e5879d15c219aba023acf1a5d703e36dc994a3c06384"
+      },
+      {
+        "trial": "h79-cancel-async-tasks-cancel-async-tasks-qwen-19603-001",
+        "task": "cancel-async-tasks",
+        "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+        "seed": 19603,
+        "agent_limit_s": 900.0,
+        "agent_s": 189.76,
+        "whole_harbor_s": 234.557,
+        "load_s": 16.927,
+        "whole_client_s": 241.124,
+        "reward": 0.0,
+        "valid": true,
+        "exception": null,
+        "passed": 5,
+        "tests": 6,
+        "outcome": {
+          "exit_status": "Submitted",
+          "calls": 20,
+          "tool_calls": 18,
+          "input_tokens": 257071,
+          "output_tokens": 15864,
+          "fresh_context_resets": 0
+        },
+        "independent_probe": {
+          "future": {
+            "factories_invoked": 3
+          },
+          "cancel": {
+            "caller_observed": "cancelled",
+            "started": [
+              0,
+              1
+            ],
+            "cleaned_by_caller_resumption": [],
+            "interrupted_cleanup_and_cancel_counts": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "other_pending_tasks": 0
+          }
+        },
+        "images": {
+          "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+          "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+        },
+        "task_checksum": "9e039330ffdb810471783588ea14013932a58236666c5951926e0486e3ca6e25",
+        "result_sha256": "8f9fcb69fe1d54c8c138006fac195416ea9474451f882a01ecb1c73e8839ef6e"
+      },
+      {
+        "trial": "h79-prove-plus-comm-prove-plus-comm-ink-19603-001",
+        "task": "prove-plus-comm",
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "seed": 19603,
+        "agent_limit_s": 900.0,
+        "agent_s": 67.798,
+        "whole_harbor_s": 100.373,
+        "load_s": 15.457,
+        "whole_client_s": 107.334,
+        "reward": 1.0,
+        "valid": true,
+        "exception": null,
+        "passed": 4,
+        "tests": 4,
+        "outcome": {
+          "exit_status": "Submitted",
+          "calls": 12,
+          "tool_calls": 12,
+          "input_tokens": 95218,
+          "output_tokens": 5900,
+          "fresh_context_resets": 0
+        },
+        "independent_probe": {
+          "proof": {
+            "audit_sha256": "5692bad2d1f0d349c35e59e924fd47c39865634e92b1bef18edadd4fd65c2faf",
+            "submitted_object": true,
+            "rebuilt_source": true
+          }
+        },
+        "images": {
+          "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+          "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+        },
+        "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+        "result_sha256": "75b0eed81218dffddd180894c5327a9f1a50a1722c5837fd4c8992dbb0601535"
+      },
+      {
+        "trial": "h79-prove-plus-comm-prove-plus-comm-qwen-19603-001",
+        "task": "prove-plus-comm",
+        "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+        "seed": 19603,
+        "agent_limit_s": 900.0,
+        "agent_s": 28.658,
+        "whole_harbor_s": 61.262,
+        "load_s": 16.947,
+        "whole_client_s": 68.145,
+        "reward": 1.0,
+        "valid": true,
+        "exception": null,
+        "passed": 4,
+        "tests": 4,
+        "outcome": {
+          "exit_status": "Submitted",
+          "calls": 5,
+          "tool_calls": 6,
+          "input_tokens": 27809,
+          "output_tokens": 2590,
+          "fresh_context_resets": 0
+        },
+        "independent_probe": {
+          "proof": {
+            "audit_sha256": "5692bad2d1f0d349c35e59e924fd47c39865634e92b1bef18edadd4fd65c2faf",
+            "submitted_object": true,
+            "rebuilt_source": true
+          }
+        },
+        "images": {
+          "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+          "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+        },
+        "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+        "result_sha256": "7c14b700bae1f0a71ee74866ab6c1cd7b26b5f8177ad2eaee9c4d14983de9209"
+      }
+    ],
+    "context": [
+      {
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "capacity": 131072,
+        "kv": "q8_0",
+        "phase": "exercise",
+        "free_before_mib": 20805,
+        "ready_seconds": 15.258,
+        "free_ready_mib": 684,
+        "model_buffers": [
+          "0.00.996.699 I load_tensors: offloaded 49/49 layers to GPU",
+          "0.00.996.704 I load_tensors:        CUDA0 model buffer size = 16799.96 MiB"
+        ],
+        "fully_resident": true,
+        "effective_n_ctx": 131072,
+        "input_sha256": "b053212e9647badb20567e2a125fd46a692d6572ccc321e640b765303c76dabe",
+        "rows": 8778,
+        "initial": {
+          "wall_seconds": 118.968,
+          "usage": {
+            "completion_tokens": 160,
+            "prompt_tokens": 125751,
+            "total_tokens": 125911,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 125751,
+            "prompt_ms": 116730.492,
+            "prompt_per_token_ms": 0.9282669084142472,
+            "prompt_per_second": 1077.2763640883138,
+            "predicted_n": 160,
+            "predicted_ms": 2031.732,
+            "predicted_per_token_ms": 12.778188679245282,
+            "predicted_per_second": 78.25835297175021
+          },
+          "answer": "",
+          "retrieved": [
+            false,
+            false,
+            false
+          ],
+          "finish_reason": "length",
+          "final_keys_in_order": false,
+          "reasoning_contains_all_keys": true
+        },
+        "repeat": {
+          "wall_seconds": 117.952,
+          "usage": {
+            "completion_tokens": 160,
+            "prompt_tokens": 125751,
+            "total_tokens": 125911,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 125751,
+            "prompt_ms": 115670.86,
+            "prompt_per_token_ms": 0.9198404784057383,
+            "prompt_per_second": 1087.1450251169567,
+            "predicted_n": 160,
+            "predicted_ms": 2086.459,
+            "predicted_per_token_ms": 13.122383647798742,
+            "predicted_per_second": 76.20566711351626
+          },
+          "answer": "",
+          "retrieved": [
+            false,
+            false,
+            false
+          ],
+          "finish_reason": "length",
+          "final_keys_in_order": false,
+          "reasoning_contains_all_keys": true
+        },
+        "run": "ctx-ink-131072-q8_0-exercise-001",
+        "minimum_sampled_free_mib": 489,
+        "server_args": [
+          "--ctx-size",
+          "131072",
+          "--parallel",
+          "1",
+          "--threads",
+          "24",
+          "--threads-batch",
+          "24",
+          "--flash-attn",
+          "on",
+          "--fit",
+          "on",
+          "--fit-target",
+          "1536",
+          "--gpu-layers",
+          "auto",
+          "--jinja",
+          "--metrics",
+          "--no-context-shift",
+          "--chat-template-kwargs",
+          "{\"reasoning_effort\":\"medium\"}",
+          "--cache-type-k",
+          "q8_0",
+          "--cache-type-v",
+          "q8_0",
+          "--batch-size",
+          "512",
+          "--ubatch-size",
+          "64",
+          "--load-mode",
+          "dio",
+          "--log-verbosity",
+          "4",
+          "-ot",
+          "^token_embd.weight$=CUDA0",
+          "--cache-ram",
+          "0",
+          "--ctx-checkpoints",
+          "0"
+        ],
+        "buffers": [
+          "load_tensors:        CUDA0 model buffer size = 16799.96 MiB",
+          "llama_kv_cache:      CUDA0 KV buffer size =  2176.00 MiB",
+          "llama_kv_cache:      CUDA0 KV buffer size =   106.25 MiB",
+          "llama_memory_recurrent:      CUDA0 RS buffer size =     3.66 MiB"
+        ],
+        "request_settings": {
+          "seed": 19603,
+          "temperature": 0,
+          "max_tokens": 160,
+          "cache_prompt": true,
+          "chat_template_kwargs": {
+            "reasoning_effort": "none"
+          }
+        },
+        "synthetic_input": {
+          "row": "Item {i}: {blake2s(str(i).encode(), digest_size=4).hexdigest()} status recorded.",
+          "replace_rows": "int(rows * f), f in [0.04, 0.49, 0.92]",
+          "replacements": [
+            "Audit key for juniper: LF7381.",
+            "Audit key for elm: NT4927.",
+            "Audit key for birch: QS6013."
+          ],
+          "first_line": "Review this inventory. Retrieve the three marked audit keys.",
+          "last_line": "Return only the juniper, elm, and birch key values in that order."
+        }
+      },
+      {
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "capacity": 196608,
+        "kv": "q4_0",
+        "phase": "exercise",
+        "free_before_mib": 20737,
+        "ready_seconds": 14.993,
+        "free_ready_mib": 863,
+        "model_buffers": [
+          "0.00.592.109 I load_tensors: offloaded 49/49 layers to GPU",
+          "0.00.592.116 I load_tensors:        CUDA0 model buffer size = 16799.96 MiB"
+        ],
+        "fully_resident": true,
+        "effective_n_ctx": 196608,
+        "input_sha256": "f40c22d638152a28d238070273fef5be43eea4cdbd2e67334e8eb992186bcb25",
+        "rows": 13143,
+        "initial": {
+          "wall_seconds": 274.353,
+          "usage": {
+            "completion_tokens": 139,
+            "prompt_tokens": 188718,
+            "total_tokens": 188857,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 188718,
+            "prompt_ms": 272057.146,
+            "prompt_per_token_ms": 1.4416067677699,
+            "prompt_per_second": 693.670439371587,
+            "predicted_n": 139,
+            "predicted_ms": 1940.536,
+            "predicted_per_token_ms": 14.061855072463768,
+            "predicted_per_second": 71.11437252388
+          },
+          "answer": "LF7381, NT4927, QS6013",
+          "retrieved": [
+            true,
+            true,
+            true
+          ],
+          "finish_reason": "stop",
+          "final_keys_in_order": true,
+          "reasoning_contains_all_keys": true
+        },
+        "run": "ctx-ink-196608-q4_0-v2",
+        "minimum_sampled_free_mib": 801,
+        "server_args": [
+          "--ctx-size",
+          "196608",
+          "--parallel",
+          "1",
+          "--threads",
+          "24",
+          "--threads-batch",
+          "24",
+          "--flash-attn",
+          "on",
+          "--fit",
+          "off",
+          "--fit-target",
+          "1536",
+          "--gpu-layers",
+          "all",
+          "--jinja",
+          "--metrics",
+          "--no-context-shift",
+          "--chat-template-kwargs",
+          "{\"reasoning_effort\":\"medium\"}",
+          "--cache-type-k",
+          "q4_0",
+          "--cache-type-v",
+          "q4_0",
+          "--batch-size",
+          "128",
+          "--ubatch-size",
+          "32",
+          "--load-mode",
+          "dio",
+          "--log-verbosity",
+          "4",
+          "-ot",
+          "^token_embd.weight$=CUDA0",
+          "--cache-ram",
+          "0",
+          "--ctx-checkpoints",
+          "0"
+        ],
+        "buffers": [
+          "load_tensors:        CUDA0 model buffer size = 16799.96 MiB",
+          "llama_kv_cache:      CUDA0 KV buffer size =  1728.00 MiB",
+          "llama_kv_cache:      CUDA0 KV buffer size =    56.25 MiB",
+          "llama_memory_recurrent:      CUDA0 RS buffer size =     3.66 MiB"
+        ],
+        "request_settings": {
+          "seed": 19603,
+          "temperature": 0,
+          "max_tokens": 1024,
+          "cache_prompt": true,
+          "chat_template_kwargs": {
+            "reasoning_effort": "none"
+          }
+        },
+        "synthetic_input": {
+          "row": "Item {i}: {blake2s(str(i).encode(), digest_size=4).hexdigest()} status recorded.",
+          "replace_rows": "int(rows * f), f in [0.04, 0.49, 0.92]",
+          "replacements": [
+            "Audit key for juniper: LF7381.",
+            "Audit key for elm: NT4927.",
+            "Audit key for birch: QS6013."
+          ],
+          "first_line": "Review this inventory. Retrieve the three marked audit keys.",
+          "last_line": "Return only the juniper, elm, and birch key values in that order."
+        }
+      },
+      {
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "capacity": 262144,
+        "kv": "q4_0",
+        "phase": "exercise",
+        "free_before_mib": 20831,
+        "run": "ctx-ink-262144-q4_0-v2",
+        "fully_resident": false,
+        "load_failure": "CUDA out of memory allocating the compute buffer",
+        "failure_detail": "ggml_backend_cuda_buffer_type_alloc_buffer: allocating 1081.24 MiB on device 0: cudaMalloc failed: out of memory",
+        "minimum_sampled_free_mib": 3619,
+        "server_args": [
+          "--ctx-size",
+          "262144",
+          "--parallel",
+          "1",
+          "--threads",
+          "24",
+          "--threads-batch",
+          "24",
+          "--flash-attn",
+          "on",
+          "--fit",
+          "off",
+          "--fit-target",
+          "1536",
+          "--gpu-layers",
+          "all",
+          "--jinja",
+          "--metrics",
+          "--no-context-shift",
+          "--chat-template-kwargs",
+          "{\"reasoning_effort\":\"medium\"}",
+          "--cache-type-k",
+          "q4_0",
+          "--cache-type-v",
+          "q4_0",
+          "--batch-size",
+          "128",
+          "--ubatch-size",
+          "32",
+          "--load-mode",
+          "dio",
+          "--log-verbosity",
+          "4",
+          "-ot",
+          "^token_embd.weight$=CUDA0",
+          "--cache-ram",
+          "0",
+          "--ctx-checkpoints",
+          "0"
+        ],
+        "buffers": [
+          "load_tensors:        CUDA0 model buffer size = 16799.96 MiB",
+          "llama_kv_cache:      CUDA0 KV buffer size =  2304.00 MiB",
+          "llama_kv_cache:      CUDA0 KV buffer size =    56.25 MiB",
+          "llama_memory_recurrent:      CUDA0 RS buffer size =     3.66 MiB"
+        ],
+        "request_settings": {
+          "seed": 19603,
+          "temperature": 0,
+          "max_tokens": 1024,
+          "cache_prompt": true,
+          "chat_template_kwargs": {
+            "reasoning_effort": "none"
+          }
+        },
+        "synthetic_input": {
+          "row": "Item {i}: {blake2s(str(i).encode(), digest_size=4).hexdigest()} status recorded.",
+          "replace_rows": "int(rows * f), f in [0.04, 0.49, 0.92]",
+          "replacements": [
+            "Audit key for juniper: LF7381.",
+            "Audit key for elm: NT4927.",
+            "Audit key for birch: QS6013."
+          ],
+          "first_line": "Review this inventory. Retrieve the three marked audit keys.",
+          "last_line": "Return only the juniper, elm, and birch key values in that order."
+        }
+      },
+      {
+        "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+        "capacity": 131072,
+        "kv": "q4_0",
+        "phase": "exercise",
+        "free_before_mib": 20824,
+        "ready_seconds": 14.348,
+        "free_ready_mib": 1612,
+        "model_buffers": [
+          "0.00.542.844 I load_tensors: offloaded 65/65 layers to GPU",
+          "0.00.542.850 I load_tensors:        CUDA0 model buffer size = 15770.35 MiB"
+        ],
+        "fully_resident": true,
+        "effective_n_ctx": 131072,
+        "input_sha256": "91ff5946e304cf4efaefbf6138aea8a66a58379d81bb933efaab6d5d32e29d7e",
+        "rows": 6741,
+        "initial": {
+          "wall_seconds": 159.225,
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 125504,
+            "total_tokens": 125522,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 125504,
+            "prompt_ms": 158609.427,
+            "prompt_per_token_ms": 1.2637798556221316,
+            "prompt_per_second": 791.2770531602765,
+            "predicted_n": 18,
+            "predicted_ms": 525.392,
+            "predicted_per_token_ms": 30.905411764705885,
+            "predicted_per_second": 32.35679264244602
+          },
+          "answer": "LF7381, NT4927, QS6013",
+          "retrieved": [
+            true,
+            true,
+            true
+          ],
+          "finish_reason": "stop",
+          "final_keys_in_order": true,
+          "reasoning_contains_all_keys": false
+        },
+        "run": "ctx-qwen-131072-q4_0-v2",
+        "minimum_sampled_free_mib": 1504,
+        "server_args": [
+          "--ctx-size",
+          "131072",
+          "--parallel",
+          "1",
+          "--threads",
+          "24",
+          "--threads-batch",
+          "24",
+          "--flash-attn",
+          "on",
+          "--fit",
+          "off",
+          "--fit-target",
+          "2304",
+          "--jinja",
+          "--metrics",
+          "--temp",
+          "0.6",
+          "--top-p",
+          "0.95",
+          "--top-k",
+          "20",
+          "--min-p",
+          "0.0",
+          "--presence-penalty",
+          "0.0",
+          "--repeat-penalty",
+          "1.0",
+          "--gpu-layers",
+          "all",
+          "--log-verbosity",
+          "4",
+          "--chat-template-kwargs",
+          "{\"reasoning_effort\":\"xhigh\",\"preserve_thinking\":false}",
+          "--no-context-shift",
+          "--cache-type-k",
+          "q4_0",
+          "--cache-type-v",
+          "q4_0",
+          "--load-mode",
+          "dio",
+          "--batch-size",
+          "128",
+          "--ubatch-size",
+          "32",
+          "-ot",
+          "^token_embd.weight$=CUDA0",
+          "--cache-ram",
+          "0",
+          "--ctx-checkpoints",
+          "0"
+        ],
+        "buffers": [
+          "load_tensors:        CUDA0 model buffer size = 15770.35 MiB",
+          "llama_kv_cache:      CUDA0 KV buffer size =  2304.00 MiB",
+          "llama_memory_recurrent:      CUDA0 RS buffer size =   149.62 MiB"
+        ],
+        "request_settings": {
+          "seed": 19603,
+          "temperature": 0,
+          "max_tokens": 1024,
+          "cache_prompt": true,
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "synthetic_input": {
+          "row": "Item {i}: {blake2s(str(i).encode(), digest_size=4).hexdigest()} status recorded.",
+          "replace_rows": "int(rows * f), f in [0.04, 0.49, 0.92]",
+          "replacements": [
+            "Audit key for juniper: LF7381.",
+            "Audit key for elm: NT4927.",
+            "Audit key for birch: QS6013."
+          ],
+          "first_line": "Review this inventory. Retrieve the three marked audit keys.",
+          "last_line": "Return only the juniper, elm, and birch key values in that order."
+        }
+      }
+    ]
+  },
+  "service_restoration": {
+    "session": "2026-12-03-inkling-qualification-001",
+    "verified": true,
+    "receipt_sha256": "9b9506351afb3f46210248e2d8824453202f1aecfa9e0bbefa7fc4936597d7cd"
+  }
+}
