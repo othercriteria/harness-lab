@@ -384,13 +384,17 @@ from pathlib import Path
 original = sys.path.copy()
 from harness_lab import bounded_diff
 from harness_lab.observatory import costs, diff
+from harness_lab.progress import summary, values
 import harness_lab
 
 assert list(harness_lab.__path__) == [sys.argv[1]]
 assert Path(diff.__file__) == Path(sys.argv[1], "observatory/diff.py")
 assert Path(costs.__file__) == Path(sys.argv[1], "observatory/costs.py")
+assert Path(values.__file__) == Path(sys.argv[1], "progress/values.py")
+assert Path(summary.__file__) == Path(sys.argv[1], "progress/summary.py")
 assert diff.span_range is bounded_diff.span_range
 assert costs.CostProjection is not None
+assert summary.summarize([])["change_counts"] == dict.fromkeys(values.CHANGE_VALUES, 0)
 assert sys.path == original
 """
         for cwd in (runtime, runtime / "scripts"):

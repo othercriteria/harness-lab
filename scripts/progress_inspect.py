@@ -6,8 +6,10 @@ from pathlib import Path
 import re
 import stat
 
-from progress_summary import CHANGE_VALUES, CHECK_RESULT_VALUES, summarize
-from progress_values import (
+from harness_lab.progress.summary import summarize
+from harness_lab.progress.values import (
+    CHANGE_VALUES,
+    CHECK_RESULT_VALUES,
     CHECKS_MAX_ITEMS,
     IMPLEMENTED_MAX_ITEMS,
     PAYLOAD_UTF8_BYTES,

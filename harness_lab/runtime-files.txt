@@ -4,3 +4,5 @@ observatory/__init__.py
 observatory/costs.py
 observatory/diff.py
 progress/__init__.py
+progress/summary.py
+progress/values.py

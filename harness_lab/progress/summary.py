@@ -23,7 +23,7 @@ mutable references to, its inputs.
 
 import copy
 
-from progress_values import CHANGE_VALUES, CHECK_RESULT_VALUES
+from .values import CHANGE_VALUES, CHECK_RESULT_VALUES
 
 
 def summarize(reports):
