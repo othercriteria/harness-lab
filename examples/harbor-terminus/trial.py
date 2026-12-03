@@ -19,6 +19,7 @@ from harbor.models.trial.config import TrialConfig
 from harbor.trial.hooks import TrialEvent
 from harbor.trial.trial import Trial
 from prepare import ORIGINAL, TASKS
+from worker_profile import QWEN_PROFILE, WORKER_PROFILES, model_name
 
 MODEL = "qwen38-27b-ranalayout-q4"
 SMOKE_SECONDS = 600
@@ -79,7 +80,15 @@ async def main():
         action="store_true",
         help="Use the task's declared Harbor agent timeout (smoke default: 600 seconds).",
     )
+    parser.add_argument(
+        "--worker-profile", choices=WORKER_PROFILES, default=QWEN_PROFILE
+    )
+    parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
+    if (
+        args.worker_profile != QWEN_PROFILE or args.seed != 19550
+    ) and args.agent not in ("worker", "worker-control"):
+        parser.error("Custom profile and seed apply to Worker only")
     task, agent, name = args.task, args.agent, args.name
     prepared_images = args.prepared_images or task not in ORIGINAL
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
@@ -168,10 +177,12 @@ async def main():
                 parser.error("Worker requires a finite positive task ceiling")
         agent_config = {
             "import_path": "harbor_worker:Worker",
-            "model_name": MODEL,
+            "model_name": model_name(args.worker_profile),
             "exclude_logs": ["*"],
             "kwargs": {
                 "task_key": task,
+                "worker_profile": args.worker_profile,
+                "seed": args.seed,
                 "budget_seconds": budget,
                 "endpoint": origin,
                 "control": agent == "worker-control",
@@ -217,6 +228,8 @@ async def main():
                     "",
                     warm_dir,
                     str(budget),
+                    args.worker_profile,
+                    str(args.seed),
                 ],
                 input=(root / "prepared" / task / "instruction.md").read_bytes(),
                 check=True,

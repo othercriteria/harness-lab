@@ -10,7 +10,7 @@ For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`
 
 ## Inkling 2 Mini on the reference workstation
 
-The optional `inkling-llama-server` flake package installs upstream llama.cpp b12651 and its CUDA 12.8 backend on x86-64 Linux. We used the text-only fixed-loop IQ4_NL model. Build the server and fetch the pinned file into the directory that the workstation profile verifies. Run the download in the outer operator shell. The weights are public.
+The optional `inkling-llama-server` flake package installs upstream llama.cpp b12966 and its CUDA 12.8 backend on x86-64 Linux. We used the text-only fixed-loop IQ4_NL model. Build the server and fetch the pinned file into the directory that the workstation profile verifies. Run the download in the outer operator shell. The weights are public.
 
 ```sh
 nix build .#inkling-llama-server --out-link /bulk/dlk/local-harness/inkling-llama-server
@@ -24,7 +24,7 @@ After the usual GPU session preflight, run one development attempt with a fresh 
 
 ```sh
 .venv/bin/python scripts/launch_pilot.py \
-  --profile inkling2-mini-32k-q8kv-fit1536 --protocol inkling-worker-240-v1 \
+  --profile inkling2-mini-b12966-32k-q8kv-fit1536 --protocol inkling-worker-240-v1 \
   --tasks git-config-backport-smoke-basic --seeds 19550 \
   --output /bulk/dlk/local-harness/runs/inkling-public-git-example-001
 ```

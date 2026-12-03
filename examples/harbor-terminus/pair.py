@@ -1,5 +1,6 @@
 """Own the pinned endpoint across both tasks inside the Lab's restoring GPU transaction."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -11,12 +12,11 @@ import time
 from pathlib import Path
 
 from prepare import FOLLOWUP, ORIGINAL, TASKS
+from worker_profile import QWEN_PROFILE, WORKER_PROFILES
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB / "scripts"))
-
-PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
 
 
 def save(path, value):
@@ -38,7 +38,15 @@ def run_client(argv, env, log_path, timing_path):
     result.check_returncode()
 
 
-def run(root, label, agent="terminus-2", single_runner=None):
+def run(
+    root,
+    label,
+    agent="terminus-2",
+    single_runner=None,
+    *,
+    worker_profile=QWEN_PROFILE,
+    seed=19550,
+):
     from control import cancellation, defer_launch_signals
     from serve_trial import (
         local_json,
@@ -49,11 +57,14 @@ def run(root, label, agent="terminus-2", single_runner=None):
     from server_endpoint import owned_listener, process_identity
     from with_ollama_released import gpu_experiment_lock
 
+    root = root.resolve()
     single_task = agent in TASKS
     if single_runner is not None and (
         not single_task or single_runner not in {"worker", "terminus-2"}
     ):
         raise ValueError("A runner selection requires a task and worker or terminus-2")
+    if (worker_profile != QWEN_PROFILE or seed != 19550) and single_runner != "worker":
+        raise ValueError("Custom model or seed requires a single-task Worker run")
     if not single_task and agent not in {"terminus-2", "worker", "followup", "timing"}:
         raise ValueError("Unknown Harbor agent")
     if "BIG_MODELS_GPU_LOCK_FD" not in os.environ:
@@ -62,7 +73,7 @@ def run(root, label, agent="terminus-2", single_runner=None):
         raise ValueError("Use a fresh lowercase session label with optional hyphens")
     output = root / "sessions" / label
     output.mkdir(parents=True, exist_ok=False)
-    profile = json.loads((LAB / "configs/servers.json").read_text())[PROFILE]
+    profile = json.loads((LAB / "configs/servers.json").read_text())[worker_profile]
     binary = Path(profile["binary"])
     if hashlib.sha256(binary.read_bytes()).hexdigest() != profile["binary_sha256"]:
         raise ValueError("Backend binary differs from the selected profile")
@@ -82,7 +93,10 @@ def run(root, label, agent="terminus-2", single_runner=None):
         profile["artifact"]["id"],
         *profile["server_args"],
     ]
-    save(output / "launch.json", {"profile": PROFILE, "argv": argv, "weights": weights})
+    save(
+        output / "launch.json",
+        {"profile": worker_profile, "argv": argv, "weights": weights},
+    )
     backend_env = os.environ | {
         "LD_LIBRARY_PATH": "/run/opengl-driver/lib:"
         + os.environ.get("LD_LIBRARY_PATH", "")
@@ -156,6 +170,11 @@ def run(root, label, agent="terminus-2", single_runner=None):
                         agent,
                         name,
                         origin,
+                        *(
+                            ["--worker-profile", worker_profile, "--seed", str(seed)]
+                            if agent == "worker"
+                            else []
+                        ),
                         *(["--task-timeout"] if timing else []),
                         *(["--prepared-images"] if single_task else []),
                     ],
@@ -176,4 +195,13 @@ def run(root, label, agent="terminus-2", single_runner=None):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]).resolve(), *sys.argv[2:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("label")
+    parser.add_argument("agent", nargs="?", default="terminus-2")
+    parser.add_argument("single_runner", nargs="?")
+    parser.add_argument(
+        "--worker-profile", choices=WORKER_PROFILES, default=QWEN_PROFILE
+    )
+    parser.add_argument("--seed", type=int, default=19550)
+    run(**vars(parser.parse_args()))

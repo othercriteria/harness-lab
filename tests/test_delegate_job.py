@@ -70,6 +70,10 @@ class DelegateJobTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "classification"):
             jobs.validate_request({**request, "classification": "other"})
+        jobs.validate_request({**request, "session_id": "2026-12-03-inkling-qualification-001"})
+        for name in ("../2026-12-03-gpu-quiet-001", "2026-12-03-../x-001", "unrecorded"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "session"):
+                jobs.validate_request({**request, "session_id": name})
         for kind in (None, "diagnostic_replay", "lifecycle_acceptance", "useful_work"):
             store = self.root / str(kind)
             payload = request if kind is None else {**request, "classification": kind}

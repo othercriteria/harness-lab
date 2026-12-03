@@ -3,10 +3,10 @@
 # Install the server and its dynamically discovered CPU/CUDA backends together.
 stdenv.mkDerivation rec {
   pname = "inkling-llama-server";
-  version = "b12651";
+  version = "b12966";
   src = fetchurl {
     url = "https://github.com/ggml-org/llama.cpp/releases/download/${version}/llama-${version}-bin-ubuntu-cuda-12.8-x64.tar.gz";
-    hash = "sha256-ywmTUMagJeZ+76oT8rZ7LczlPjig2iJHbgcNFm7zZ+o=";
+    hash = "sha256-SAu7PFe5nTX+ynIGDnZiHv1ASmLT0nUc9KJSclbx7wU=";
   };
   nativeBuildInputs = [ autoPatchelfHook autoAddDriverRunpath ];
   buildInputs = [ stdenv.cc.cc.lib openssl cudaPackages_12_8.cuda_cudart cudaPackages_12_8.libcublas ];

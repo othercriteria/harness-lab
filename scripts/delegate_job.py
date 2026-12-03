@@ -158,8 +158,11 @@ def validate_request(request, store=STORE):
         r"[a-zA-Z0-9_.:/-]{1,160}", request["idempotency_key"]
     ):
         raise ValueError("Invalid idempotency key")
-    if not isinstance(request["session_id"], str) or not re.fullmatch(
-        r"\d{4}-\d{2}-\d{2}-gpu-quiet-\d{3}", request["session_id"]
+    session_id = request["session_id"]
+    if (
+        not isinstance(session_id, str)
+        or len(session_id) > 100
+        or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(?:[a-z0-9]+-)+[0-9]{3}", session_id)
     ):
         raise ValueError("Expected an explicit recorded work session")
     if type(request["seed"]) is not int or not 0 <= request["seed"] <= 2**31 - 1:
