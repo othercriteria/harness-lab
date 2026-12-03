@@ -1385,7 +1385,7 @@ class ObservatoryTests(unittest.TestCase):
             self.assertEqual(trace["diff"], raw[:65536].decode())
 
     def test_archived_navigation_diff_applies_to_the_same_bytes(self):
-        from observe_diff import review_diff
+        from harness_lab.observe_diff import review_diff
 
         fixture = Path(__file__).parent / "fixtures/navigation-review-diff.json"
         lines = json.loads(fixture.read_text())
@@ -1407,14 +1407,14 @@ class ObservatoryTests(unittest.TestCase):
 
     def test_diff_matching_budget_spans_files(self):
         from harness_lab.bounded_diff import file_diff
-        from observe_diff import review_diff
+        from harness_lab.observe_diff import review_diff
 
         old = [f"{i}\n" for i in range(60)]
         new = old.copy()
         new[2] = "early\n"
         new[54] = "late\n"
         recorded, _ = file_diff("sample", "".join(old).encode(), "".join(new).encode())
-        with patch("observe_diff.MATCH_PAIRS_PER_PREVIEW", 5000):
+        with patch("harness_lab.observe_diff.MATCH_PAIRS_PER_PREVIEW", 5000):
             display, fmt = review_diff(recorded * 3, False)
         self.assertEqual(fmt, "mixed")
         self.assertTrue(display.endswith(recorded * 2))

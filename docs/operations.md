@@ -10,9 +10,9 @@ For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`
 
 ## Importing shared Python code
 
-From the repository root, use `from harness_lab.bounded_diff import DiffView` with standard Python, including `python -S`. Observatory, the trial runner and the Worker artifact exporter also run by filename outside the checkout. Their existing `bounded_diff` import refers to the same module, including its configured limits.
+Import shared modules by their package names, such as `harness_lab.bounded_diff` and `harness_lab.observe_diff`. This works from the repository root and when launching a script by filename with `python -S` from another directory. For filename launches, Python searches the script’s directory first. A single bootstrap there loads the sibling package. [Filename bootstrap](../scripts/harness_lab.py)
 
-Worker registration and trial freezing both copy the package beside `scripts/` in the output tree. When staging a modern runtime, supply `harness_lab/` alongside `scripts/`. If a new shared module is needed in those runtimes, add its source to the explicit file list and exercise its caller from the copied tree. Historical flat runtimes retain their original source and hashes. [Runtime source list](../scripts/runtime_sources.py) · [Packaging pilot and replay evidence](../results/worker-package-pilot-move-001.json)
+When moving a module, update its callers and mock targets in the same change and retire the flat import. Add the module to the runtime file list so Worker registration and trial freezing copy it beside `scripts/`. Exercise the caller from the copied tree. Historical runtimes keep their own sources and hashes. The bootstrap can be retired when the supported filename launches and copied runtimes have package-aware entry points. [Runtime file list](../harness_lab/runtime-files.txt) · [Packaging pilot and replay evidence](../results/worker-package-pilot-move-001.json)
 
 ## Inkling 2 Mini on the reference workstation
 

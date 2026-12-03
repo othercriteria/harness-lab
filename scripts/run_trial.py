@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 import sandbox
-from bounded_diff import DiffView
+from harness_lab.bounded_diff import DiffView
 from check_fixtures import manifest
 from coding_agent import IsolatedEnvironment, LocalModel
 from control import RunCancelled, UnsafeCleanup, cancellation, deadline

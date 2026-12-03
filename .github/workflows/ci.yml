@@ -54,7 +54,7 @@ jobs:
         run: |
           poe coverage
           coverage json -o "$RUNNER_TEMP/coverage.json"
-          jq -r '.totals | "Portable Python tests, scripts/ · statements \(.covered_lines)/\(.num_statements) (\(.percent_statements_covered_display)%) · branches \(.covered_branches)/\(.num_branches) (\(.percent_branches_covered_display)%)"' \
+          jq -r '.totals | "Portable Python tests, scripts/ and harness_lab/ · statements \(.covered_lines)/\(.num_statements) (\(.percent_statements_covered_display)%) · branches \(.covered_branches)/\(.num_branches) (\(.percent_branches_covered_display)%)"' \
             "$RUNNER_TEMP/coverage.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Test Observatory rendering
         run: node tests/test_observe_ui.js

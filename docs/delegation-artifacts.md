@@ -1,6 +1,6 @@
 # Delegation artifact helpers: maintainer guide
 
-`scripts/delegate_artifacts.py` and `scripts/bounded_diff.py` produce bounded,
+`scripts/delegate_artifacts.py` and `harness_lab/bounded_diff.py` produce bounded,
 reviewable artifacts for trusted outer delegation. Nothing in them imports
 candidate code, runs a shell, reads Git metadata, or writes to a checkout. The
 outer caller selects every input and writable path; a successful export is

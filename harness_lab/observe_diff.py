@@ -3,7 +3,7 @@
 import difflib
 import re
 
-from bounded_diff import span_range
+from .bounded_diff import span_range
 
 # Share the matching budget across all files in each 64 KiB preview.
 MATCH_PAIRS_PER_PREVIEW = 64 * 1024

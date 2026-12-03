@@ -1,0 +1,96 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Move the existing Observatory diff renderer from scripts/observe_diff.py to harness_lab/observe_diff.py. Preserve all rendering behavior and use a package-relative import for span_range. Update its caller scripts/observe.py and all references in tests/test_observe.py (including patch targets) to use the canonical module. Remove the old renderer file entirely. The Maintainer is separately handling discovery of the root package for filename launches, frozen manifests and full integration checks. Your snapshot contains only the selected sources. Run an offline comparison of old and new behavior if feasible and accurately report verification scope.",
+  "base": "2e6c39ff2754c0b8a1a4b9ddd1354c7fb4923827",
+  "job_id": "2c11c627431441c98bbe2ab3f2af0cc2",
+  "package_id": "7e9c4c932a69bc6a0b4240b6801b78566a786e48e5ab59fd779893b4d4d81fc5",
+  "snapshot_id": "79476742e1d356b5e8f2882eb038731433e7294e817821bf98a3b64f550e8b5b",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19611,
+  "task_ceiling_seconds": 240,
+  "worker_seconds": 107.02,
+  "dispatch_seconds": 126.869,
+  "requests": 21,
+  "tool_calls": 21,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "800f1e91743ade759c5fa4e14413f9a59ace3ccac18e51e7b44ebf88a407615f",
+    "review_sha256": "49ba2a8b2c4aaadce80a59341faf52f92f6a507a831c3eef939a1cd9ee7e55f7",
+    "sealed_patch_sha256": "45889fcc98ac95fb343840cd17c6f9994c7cedc2d2edf61d078a4b812e011830",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "4c6559fb01661be28a361e5327f12ac0c7b2c97b6b6c122f6499a24600e87256",
+  "review": {
+    "decision": "accepted",
+    "artifact": "artifact",
+    "verification": "Independent file comparison and isolated compact, truncated and malformed renderer checks passed.",
+    "notes": "Renderer bytes are unchanged except the sibling import. Caller, tests and mock target use the canonical name. Accepted as submitted.",
+    "job_id": "2c11c627431441c98bbe2ab3f2af0cc2",
+    "package_id": "7e9c4c932a69bc6a0b4240b6801b78566a786e48e5ab59fd779893b4d4d81fc5",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "16bf458380af90b1496da868afa76d8e5b1330b9d452b71fa9844fa9ce12c090"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "moved the Observatory renderer, updated its caller, test imports and mock target"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "removed the pilot alias, added shared filename discovery and runtime source manifest, migrated remaining callers, verified and documented integration"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "The isolated renderer checks passed and independent source comparison found only the sibling import changed in its body. All 304 portable tests passed. Prior and new frozen packages reproduced the historical Worker artifact and diff byte for byte. Trial freezing copied and hashed the manifest and all three Python files and a frozen child produced the expected diff. The standalone Observatory example served the recorded raw and compact diff hashes.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "16bf458380af90b1496da868afa76d8e5b1330b9d452b71fa9844fa9ce12c090",
+    "job_id": "2c11c627431441c98bbe2ab3f2af0cc2",
+    "paths": [
+      {
+        "after_sha256": "3eacd79fcb940a270d05f8879987e453aebdac55ffd3ce0a35d1d3d3132dabcd",
+        "path": "harness_lab/observe_diff.py"
+      },
+      {
+        "after_sha256": "d07a7a3d76c61c6670dc2865d5534143a23daa717bcb17fed1b85fff7e1267c3",
+        "path": "scripts/observe.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/observe_diff.py"
+      },
+      {
+        "after_sha256": "bea715bb03dc7813a58dab5fbd5954ce2e98b550db8feaf48cb63674cc85f74d",
+        "path": "tests/test_observe.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "9deee6f2f22d68eb16e28830ecd388aa4b70c2c7d4187aedf7f22df71f5b5f9c",
+    "state": "applied"
+  },
+  "integration": {
+    "verified_pre_manifest_package": "f3fd6a7200fce2d4a41808d4915d4e21847457a7d419cd006c482a7acb699d96",
+    "verified_flat_package": "fa68aa368498a49582ec8608fff7853f80db42e349ef25e3cca111e140c32bea",
+    "new_registration": {
+      "package_id": "b33f89b4064354d9244ccfed2ed9458a079c9d6d949ddd9d6d1d7c3dc2f6dbfe",
+      "label": "Harness Lab packaged Observatory diff move",
+      "snapshot_id": "79476742e1d356b5e8f2882eb038731433e7294e817821bf98a3b64f550e8b5b"
+    },
+    "replayed_historical_job": "4b7a1954df344895af8338ef7200d63c",
+    "replayed_files": {
+      "artifact.json": "dd0cba8dccf7d7acaee82449b35d725c54bba7ec7ba3018d5a269007b1185a43",
+      "changes.diff": "3f9e8fa277848d41b8470242ffbf3aece60ccdee70a584b5811f3e98eeb87f33"
+    },
+    "observatory_example": {
+      "raw_sha256": "1d3330f1e466dc0f992138da1f0d0ff734a447afce10f0b404cebf2c4c9cf929",
+      "display_sha256": "519501ddc1459e06a1955ad921936165ca26ccaa2635aae474b7046519aa8fb4",
+      "display_format": "compact"
+    }
+  }
+}
