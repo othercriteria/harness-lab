@@ -2,6 +2,8 @@
 
 import json
 
+from ._observations import compare_observations
+
 DRIVER = b"""import json,sys
 sys.path.insert(0, "/workspace")
 from frame_decoder import FrameDecoder
@@ -105,17 +107,4 @@ def check(gate):
         {"probe/driver.py": DRIVER, "probe/inputs.json": json.dumps(cases).encode()},
         "python -I -S probe/driver.py",
     )
-    try:
-        actual = gate.json(probe)
-    except (ValueError, TypeError):
-        actual = None
-    good = (
-        probe.result.get("ok") is True
-        and probe.result.get("stderr") == ""
-        and isinstance(actual, dict)
-    )
-    for name, value in expected.items():
-        observed = actual.get(name) if isinstance(actual, dict) else None
-        gate.record(
-            name, good and observed == value, {"expected": value, "actual": observed}
-        )
+    compare_observations(gate, probe, expected)

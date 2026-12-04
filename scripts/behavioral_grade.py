@@ -242,13 +242,13 @@ def verify_behavior(runtime, submission, task, output):
     elif task == "tabreport-diff":
         from harness_lab.task_graders.tabreport_diff import check
     elif task in {"lease-pool", "lease-pool-guided", "lease-pool-focused"}:
-        from grade_lease_pool import check
+        from harness_lab.task_graders.lease_pool import check
     elif task in {"frame-decoder", "frame-decoder-focused"}:
-        from grade_frame_decoder import check
+        from harness_lab.task_graders.frame_decoder import check
     elif task == "bundle-reader":
         from grade_bundle_reader import check
     elif task in {"pagination", "pagination-guided", "pagination-focused"}:
-        from grade_pagination import check
+        from harness_lab.task_graders.pagination import check
     elif task in {"file-index", "file-index-scan-guided"}:
         from grade_fileindex import check
     elif task in {"event-import", "event-import-guided", "event-import-guided-v2", "event-import-guided-v3", "event-import-guided-v4", "event-import-guided-v5", "event-import-guided-v6", "event-import-guided-v7", "event-import-guided-v8", "event-import-guided-v9", "event-import-guided-v10", "event-import-guided-v11", "event-import-guided-v12"}:

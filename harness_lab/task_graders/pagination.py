@@ -2,6 +2,8 @@
 
 import json
 
+from ._observations import compare_observations
+
 DRIVER = b"""import json,sys
 sys.path.insert(0,"/workspace")
 from api import Page
@@ -81,15 +83,6 @@ def check(gate):
         {"probe/driver.py": DRIVER, "probe/inputs.json": json.dumps(data).encode()},
         "python -I -S probe/driver.py",
     )
-    try:
-        actual = gate.json(probe)
-    except (ValueError, TypeError):
-        actual = None
-    good = (
-        probe.result.get("ok") is True
-        and probe.result.get("stderr") == ""
-        and isinstance(actual, dict)
-    )
     expected = {
         "construction_lazy": [[], []],
         "incremental_items": [values[0], [None], values[:1]],
@@ -102,8 +95,4 @@ def check(gate):
         "cross_type_cursor_equality": ["ValueError", [None, 0]],
         "repeat_without_diagnostic_formatting": ["ValueError", [True, False]],
     }
-    for name, value in expected.items():
-        observed = actual.get(name) if isinstance(actual, dict) else None
-        gate.record(
-            name, good and observed == value, {"expected": value, "actual": observed}
-        )
+    compare_observations(gate, probe, expected)

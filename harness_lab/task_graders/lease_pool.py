@@ -2,6 +2,8 @@
 
 import json
 
+from ._observations import compare_observations
+
 DRIVER = b"""import json,sys
 sys.path.insert(0, "/workspace")
 from lease_pool import LeasePool
@@ -42,15 +44,6 @@ def check(gate):
         {"probe/driver.py": DRIVER, "probe/inputs.json": json.dumps(data).encode()},
         "python -I -S probe/driver.py",
     )
-    try:
-        actual = gate.json(probe)
-    except (ValueError, TypeError):
-        actual = None
-    good = (
-        probe.result.get("ok") is True
-        and probe.result.get("stderr") == ""
-        and isinstance(actual, dict)
-    )
 
     def typed(value):
         return {"type": type(value).__name__, "value": value}
@@ -72,8 +65,4 @@ def check(gate):
         "validation_atomicity": [["ValueError"] * 3, 0, True],
         "detach_and_reacquire": [typed(True), typed(4), typed(1)],
     }
-    for name, value in expected.items():
-        observed = actual.get(name) if isinstance(actual, dict) else None
-        gate.record(
-            name, good and observed == value, {"expected": value, "actual": observed}
-        )
+    compare_observations(gate, probe, expected)

@@ -1,0 +1,203 @@
+{
+  "job_id": "8b54a9addea84bfb9413241dce8dba31",
+  "package_id": "6670fb47f36f3b66a722ee9d0861b822353e02325bbabdf1b7a834e15ba57ae9",
+  "snapshot_id": "9d5ad317f1a582fc06faf10eb35b1711d7e39819cfe010205e885f41e523848a",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19639,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 144.00652220800112,
+  "dispatch_seconds": 167.1866490579996,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "580eea50af2cef3a568c20dd494a8acf9ff96dde8435e46da394033436958286",
+  "review": {
+    "artifact": "artifact",
+    "artifact_sha256": "580eea50af2cef3a568c20dd494a8acf9ff96dde8435e46da394033436958286",
+    "decision": "accepted",
+    "job_id": "8b54a9addea84bfb9413241dce8dba31",
+    "notes": "Accepted the original Worker artifact. The Maintainer updated the external dispatcher and added a portable regression for partial, malformed and unsuccessful probe output.",
+    "package_id": "6670fb47f36f3b66a722ee9d0861b822353e02325bbabdf1b7a834e15ba57ae9",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Verified driver bytes, registration and ten probe response shapes for all three graders. Replayed every reference and starter across the eight variants with identical check observations and sandbox call counts."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "580eea50af2cef3a568c20dd494a8acf9ff96dde8435e46da394033436958286",
+    "job_id": "8b54a9addea84bfb9413241dce8dba31",
+    "paths": [
+      {
+        "after_sha256": "659f89e91e3da4ec4d9a14c46a47472238bc0e464728f4860aeb5daec2c456e2",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "bc8e19ddf827cf499c533ffdfa7c5cf7aeabca9d1cdfcde5ea2d4f227c9374f8",
+        "path": "harness_lab/task_graders/_observations.py"
+      },
+      {
+        "after_sha256": "d43d68e6cf9f1de7e38812849d9811f24494755ba3bcbf1238a7e26af8d7d496",
+        "path": "harness_lab/task_graders/frame_decoder.py"
+      },
+      {
+        "after_sha256": "8554e7ec59fd69e4f0c1795b737008d9e9596a96b92dd48d1c6dd34d979b99c8",
+        "path": "harness_lab/task_graders/lease_pool.py"
+      },
+      {
+        "after_sha256": "6241d2ecf480d07df27c75bc9c148b46fc99756883745f79de77a91f355c8ed0",
+        "path": "harness_lab/task_graders/pagination.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_frame_decoder.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_lease_pool.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_pagination.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "a78109eb478f15c446d5d7ddd11c2b7bb69e7d1f215b2e804fe5effc0a625883",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "66aa7a12da1004142ce8385632a3ad7898225491",
+  "assignment": "Move the frame decoder, lease pool and pagination behavioral graders from scripts/grade_*.py into harness_lab/task_graders/ as frame_decoder.py, lease_pool.py and pagination.py. Each exposes check(gate). All three use the same logic to compare an isolated probe's JSON observations against the grader's expected mapping. Factor that logic into a shared private module harness_lab/task_graders/_observations.py. Give the helper the gate, the probe and the expected mapping. Keep the task-specific drivers, fixtures and expected values in each grader. Preserve observable behavior, including per-check names, order, details, error handling, accepted output and rejected output. Keep the driver bytes unchanged. Remove the three old scripts. List the four new modules once in harness_lab/runtime-files.txt, preserving previous entries and their order. The Maintainer owns the separate dispatcher change. Report the verification you performed on the supplied subset.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Packaged the frame decoder, lease pool and pagination graders, factored their common comparison and registered the modules."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Migrated the dispatcher, added the shared comparison regression and verified all eight task variants."
+    }
+  ],
+  "requests": 18,
+  "tool_calls": 18,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "374050175ba5f3cd1325ff5aec3280a16799b9e178653505305858a8a27f262e",
+    "review_sha256": "0bfed7650b151daa55e163d41d4406df5627355f8e4785f008870ea55ebb2874",
+    "sealed_patch_sha256": "6e2755ca7587b9c18e8d431b1f740e58d9cf1684d1884d80eb3b425fb3d4d0d8",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "4eee1afb1b92237d9f3429f7e657130eae2c59390b7b5d0a220ff842742abfbd",
+  "verification": {
+    "affected_tests_before": 13,
+    "affected_tests_after": 14,
+    "frozen_post_migration_package_id": "a058a39c1230131906828d53d22a22d0d55c383b471832a2fd08fb0ebc03cb86",
+    "replays": {
+      "frame-decoder-reference": {
+        "passed_checks": 6,
+        "total_checks": 6,
+        "sandbox_calls": 1,
+        "passed": true
+      },
+      "frame-decoder-starter": {
+        "passed_checks": 0,
+        "total_checks": 6,
+        "sandbox_calls": 1,
+        "passed": false
+      },
+      "frame-decoder-focused-reference": {
+        "passed_checks": 6,
+        "total_checks": 6,
+        "sandbox_calls": 1,
+        "passed": true
+      },
+      "frame-decoder-focused-starter": {
+        "passed_checks": 0,
+        "total_checks": 6,
+        "sandbox_calls": 1,
+        "passed": false
+      },
+      "lease-pool-reference": {
+        "passed_checks": 7,
+        "total_checks": 7,
+        "sandbox_calls": 1,
+        "passed": true
+      },
+      "lease-pool-starter": {
+        "passed_checks": 0,
+        "total_checks": 7,
+        "sandbox_calls": 1,
+        "passed": false
+      },
+      "lease-pool-guided-reference": {
+        "passed_checks": 7,
+        "total_checks": 7,
+        "sandbox_calls": 1,
+        "passed": true
+      },
+      "lease-pool-guided-starter": {
+        "passed_checks": 0,
+        "total_checks": 7,
+        "sandbox_calls": 1,
+        "passed": false
+      },
+      "lease-pool-focused-reference": {
+        "passed_checks": 7,
+        "total_checks": 7,
+        "sandbox_calls": 1,
+        "passed": true
+      },
+      "lease-pool-focused-starter": {
+        "passed_checks": 0,
+        "total_checks": 7,
+        "sandbox_calls": 1,
+        "passed": false
+      },
+      "pagination-reference": {
+        "passed_checks": 10,
+        "total_checks": 10,
+        "sandbox_calls": 1,
+        "passed": true
+      },
+      "pagination-starter": {
+        "passed_checks": 4,
+        "total_checks": 10,
+        "sandbox_calls": 1,
+        "passed": false
+      },
+      "pagination-guided-reference": {
+        "passed_checks": 10,
+        "total_checks": 10,
+        "sandbox_calls": 1,
+        "passed": true
+      },
+      "pagination-guided-starter": {
+        "passed_checks": 4,
+        "total_checks": 10,
+        "sandbox_calls": 1,
+        "passed": false
+      },
+      "pagination-focused-reference": {
+        "passed_checks": 10,
+        "total_checks": 10,
+        "sandbox_calls": 1,
+        "passed": true
+      },
+      "pagination-focused-starter": {
+        "passed_checks": 4,
+        "total_checks": 10,
+        "sandbox_calls": 1,
+        "passed": false
+      }
+    },
+    "matrix_sha256": "19a957f0553cfa0d67d1f8e1b525ce90d23644a4dd5b044d5c4e3be35decdee0",
+    "observations_sha256": "48c47824f49e6cde9bd30420d2b32d581e1d1ccbdfd458aafd859537536ac5d2",
+    "method": "Checked driver bytes and compared all three grader entry points on ten synthetic responses and an unexpected exception. Replayed references and starters for all eight task IDs through the old and freshly frozen evaluator runtimes. Compared ordered named verdicts, counts, case inputs, setup receipts and recorded check details excluding wall timings."
+  }
+}

@@ -47,3 +47,7 @@ task_graders/build_flow/artifact_receipts.py
 task_graders/build_flow/output_paths.py
 task_graders/build_flow/preflight.py
 task_graders/build_flow/step_fingerprints.py
+task_graders/_observations.py
+task_graders/frame_decoder.py
+task_graders/lease_pool.py
+task_graders/pagination.py
