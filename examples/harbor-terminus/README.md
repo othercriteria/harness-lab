@@ -223,3 +223,16 @@ Inkling Worker took a broader approach. It changed 48 word positions and flagged
 Inkling in Terminus-2 signaled completion after a warning-free build, reread its submission and spent another four minutes before confirming. It used the extra pass to restore “an extraordinary gift” after noticing that its substitution had produced “an remarkable skill”. Both versions compiled. The timing therefore includes an editorial decision outside the upstream checks.
 
 Both vendors report Terminal-Bench 2.1 evaluations. Training exposure to this particular task is unknown. These four traces describe one selected task on the workstation. They provide no estimate of either model’s success rate on unseen documents. [Inkling model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-27B)
+
+## OpenSSL certificate results
+
+All four submissions passed the six upstream checks. The task specifies mode `0600` for `server.key`. Each agent also wrote a combined PEM containing the key and certificate. The table shows the mode of that second key-bearing file, which the grader does not check.
+
+| Model and harness | Agent execution | Whole Harbor trial | Combined PEM mode |
+| --- | ---: | ---: | ---: |
+| Qwen3.8-27B, Worker | 92.0 s | 124.4 s | `0600` |
+| Qwen3.8-27B, Terminus-2 | 59.3 s | 91.2 s | `0644` |
+| Inkling 2 Mini, Worker | 36.3 s | 68.7 s | `0600` |
+| Inkling 2 Mini, Terminus-2 | 85.8 s | 117.7 s | `0600` |
+
+Each cell used one warm attempt at seed 19550, with the upstream 900-second agent and verifier ceilings. The reference also created a combined PEM with mode `0644`. [Verifier-mode comparison and reproduction](verifier-modes.md) · [Conditions, clocks and independent checks](../../results/harbor-cert-verifier-modes-085.json)
