@@ -30,6 +30,8 @@ recipe. Registration freezes that choice in the package. [Request-budget experim
 
 For broad migrations, check the trace for saved edits before increasing the cap. On one 24-path assignment, Inkling used 64 requests with no edits. A matched replay reached 70 requests under a cap of 128 and then ran out of context, still with no edits. Worker completed the narrower eight-path portion in 59 seconds, with the Maintainer handling the other callers. [Matched migration replay](../results/worker-migration-request-cap-replay-001.json) · [Scoped assignment](../results/worker-delegation-artifacts-package-001.json)
 
+If a broad assignment repeatedly resets before its first edit, a larger context window is worth a replay. On that same migration with 128 requests available, both 64k attempts passed independent review in 312 and 218 seconds under 420- and 600-second ceilings, respectively. At 32k, extending the ceiling to 600 seconds gave Worker eight resets and 109 requests, with zero saved edits. These four attempts used one seed. [Time and context comparison](../results/worker-migration-time-context-panel-001.json)
+
 **Select actual dependencies, not a whole tree.** The snapshot contains exactly
 the files you select. Include every file the change reads or imports, plus the
 existing tests and fixtures that already cover the touched behavior. `task.md` is
