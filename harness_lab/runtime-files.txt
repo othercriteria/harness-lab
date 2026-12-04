@@ -51,3 +51,7 @@ task_graders/_observations.py
 task_graders/frame_decoder.py
 task_graders/lease_pool.py
 task_graders/pagination.py
+task_graders/bundle_reader.py
+task_graders/event_import.py
+task_graders/file_index.py
+task_graders/issue_selection.py

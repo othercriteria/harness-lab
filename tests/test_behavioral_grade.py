@@ -12,8 +12,8 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import behavioral_grade as grade
-import grade_issue_selection
 from harness_lab.runtime.control import UnsafeCleanup
+from harness_lab.task_graders import issue_selection
 from harness_lab.verification.json_values import json_equal
 
 
@@ -279,7 +279,7 @@ class BehavioralGradeTests(unittest.TestCase):
         probe = self.root / "probe"
         probe.mkdir()
         fake = probe / "gh"
-        fake.write_bytes(grade_issue_selection.FAKE)
+        fake.write_bytes(issue_selection.FAKE)
         fields = "number,state,title,body,url,updatedAt,labels"
         for number in (9, 12):
             raw = subprocess.check_output(

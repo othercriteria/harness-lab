@@ -1,0 +1,163 @@
+{
+  "job_id": "2dbc336186d44558b0bff5e188d5dad4",
+  "package_id": "fa80069fc76effd06c82bdb48c1b025477704d8e124ce25521879dbab624ddea",
+  "snapshot_id": "fc12e19360102d7fff2c1c37d0bb8a9ca18c25019fa579d74c6655174722b019",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19640,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 31.759561036000377,
+  "dispatch_seconds": 56.311829679005314,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "53261f514c81290e1cebe68a52d8937e49889f60061a38713f39cac2493d4a84",
+  "review": {
+    "artifact": "artifact",
+    "artifact_sha256": "53261f514c81290e1cebe68a52d8937e49889f60061a38713f39cac2493d4a84",
+    "decision": "accepted",
+    "job_id": "2dbc336186d44558b0bff5e188d5dad4",
+    "notes": "Accepted four byte-identical grader relocations and the manifest update. Maintainer updated external imports and the documentation link.",
+    "package_id": "fa80069fc76effd06c82bdb48c1b025477704d8e124ce25521879dbab624ddea",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Verified the frozen runtime against twelve original reference and starter controls. Compared observations excluding wall times and the generated file-index fixture mtimes. The issue selection positive control is the integrated exporter. The independent grader for the guided file-index starter awards all eight checks in both versions."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "53261f514c81290e1cebe68a52d8937e49889f60061a38713f39cac2493d4a84",
+    "job_id": "2dbc336186d44558b0bff5e188d5dad4",
+    "paths": [
+      {
+        "after_sha256": "b1d7ea7c3ae3005977936492c9e4e499ce48fc097fe1488deea3c8bcffcc8109",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "e901ee3126b2adfd52df071edd3c6395d426fc8a3c9328d2adca2fd2f828da99",
+        "path": "harness_lab/task_graders/bundle_reader.py"
+      },
+      {
+        "after_sha256": "ded50ad9c7d12a4be9596087d2a919616529d812ea8b01bc28fb10f9b1fbea46",
+        "path": "harness_lab/task_graders/event_import.py"
+      },
+      {
+        "after_sha256": "334dcae4209379201bb0d1f6e149cc93082af32be5755afb7cd083595c568d9f",
+        "path": "harness_lab/task_graders/file_index.py"
+      },
+      {
+        "after_sha256": "8bc9986aebd6d75e73ff9130c55782452c4ce09eec1391723b86d2d9b3251ab1",
+        "path": "harness_lab/task_graders/issue_selection.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_bundle_reader.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_events.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_fileindex.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_issue_selection.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "c7285abcb1e1150d3fb921e1b1a0920198005affec04607a4c0da0ac49326503",
+    "state": "applied"
+  },
+  "base": "c634ce031dd91a96c386c30d3bb771aecf8e5b2f",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Moved the four remaining task graders into their package and registered them."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Updated callers, the reader link and verification of the frozen runtime."
+    }
+  ],
+  "assignment": "Move four independent graders from scripts/ into harness_lab/task_graders/ with names that match their public task IDs: grade_bundle_reader.py to bundle_reader.py, grade_events.py to event_import.py, grade_fileindex.py to file_index.py and grade_issue_selection.py to issue_selection.py. Move the files byte for byte, delete the old script paths, and append the four new package-relative paths to harness_lab/runtime-files.txt in that order. The Maintainer handles dispatcher, test and documentation callers in the full checkout. Batch the edits and show the verification you ran on this partial checkout.",
+  "admission": {
+    "mode": "blind_reviewed",
+    "review_sha256": "d29810c77737162546057ff4e3832d0a1a1973b3923d59f18292f39c0ca3ca69",
+    "sealed_patch_sha256": "6fef9f5b0bad0565fbd020db649444898c28a6d2792e6121fad41b2c0f1ad8b2"
+  },
+  "verification": {
+    "runtime_package": "31cf6657c027923622c00ea31f85f58a3fb9c813e778dc59af0d1e59481d3a40",
+    "observations_sha256": "c85f6083e47a296f4821d28fdcd008b6e481b88be438d2449994286e0fa190d8",
+    "replays": {
+      "bundle-reader-reference": {
+        "passed_checks": 7,
+        "total_checks": 7,
+        "sandbox_calls": 2
+      },
+      "bundle-reader-starter": {
+        "passed_checks": 1,
+        "total_checks": 7,
+        "sandbox_calls": 2
+      },
+      "event-import-reference": {
+        "passed_checks": 10,
+        "total_checks": 10,
+        "sandbox_calls": 10
+      },
+      "event-import-starter": {
+        "passed_checks": 0,
+        "total_checks": 10,
+        "sandbox_calls": 10
+      },
+      "event-import-guided-v10-reference": {
+        "passed_checks": 10,
+        "total_checks": 10,
+        "sandbox_calls": 10
+      },
+      "event-import-guided-v10-starter": {
+        "passed_checks": 0,
+        "total_checks": 10,
+        "sandbox_calls": 10
+      },
+      "file-index-reference": {
+        "passed_checks": 8,
+        "total_checks": 8,
+        "sandbox_calls": 7
+      },
+      "file-index-starter": {
+        "passed_checks": 3,
+        "total_checks": 8,
+        "sandbox_calls": 7
+      },
+      "file-index-scan-guided-reference": {
+        "passed_checks": 8,
+        "total_checks": 8,
+        "sandbox_calls": 7
+      },
+      "file-index-scan-guided-starter": {
+        "passed_checks": 8,
+        "total_checks": 8,
+        "sandbox_calls": 7
+      },
+      "issue-selection-reference": {
+        "passed_checks": 5,
+        "total_checks": 5,
+        "sandbox_calls": 5
+      },
+      "issue-selection-starter": {
+        "passed_checks": 3,
+        "total_checks": 5,
+        "sandbox_calls": 5
+      }
+    }
+  },
+  "requests": 10,
+  "agent_wall_seconds": 29.96806371200364
+}
