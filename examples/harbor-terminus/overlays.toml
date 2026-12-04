@@ -38,3 +38,8 @@ apt = ["python3"]
 digest = "7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799"
 artifacts = ["/app/input.tex", "/app/main.tex", "/app/synonyms.txt"]
 apt = ["python3"]
+
+[openssl-selfsigned-cert]
+digest = "4c948a4e630af2435ae0a19108fc0814a946ac2fa29a512469e0fc77b38c8c12"
+artifacts = ["/app/ssl", "/app/check_cert.py"]
+control_file = "check_cert.py"

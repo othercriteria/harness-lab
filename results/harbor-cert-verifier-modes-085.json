@@ -1,0 +1,506 @@
+{
+  "issue": 85,
+  "task": "terminal-bench/openssl-selfsigned-cert@sha256:d4afa2bd2a9ba1420db8d6cfde42ffdb4873ae2d955c35014e8da94444c83302",
+  "dataset_revision": "12b7565679ce5006230b820666353673a133db93",
+  "harbor": "0.27.0",
+  "scored_design": "Four warm, separate-verifier attempts. One seed (19550), 32k context, 900 s agent and verifier ceilings, Qwen Worker and Terminus-2 then Inkling Worker and Terminus-2, one GPU session, backend remains loaded within each pair. Agent clocks exclude setup and verifier.",
+  "source_sha256": {
+    "instruction.md": "38054a3371f7c2c853478a2f9af0bff858437d5b28a9a07483238f06e566921f",
+    "task.toml": "75c8913f0fa15890786c11999cde920b8bfc10d4ce8a14edf1e76985a2ac5800",
+    "solution/solve.sh": "58cf3c844e907745cd81fb4bd75efb3d080e2f0e82b589c56c954ae6e1756510",
+    "tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+    "tests/test_outputs.py": "90970bb3c372e8e7fb6bb9ac5f649ba73eb38e1a5ea2e922a9057a72b6b4192d"
+  },
+  "images": {
+    "agent": "sha256:6f8f14d62f0c3c86db3a77aa6a864054fe9598b0b7bb879bbb21ef82c6ffef6c",
+    "verifier": "sha256:1e2cad61be3f1d80760999cb91f197a25ae9657e375d4d9ad62add02488a77fd"
+  },
+  "overlay": {
+    "image": "alexgshaw/openssl-selfsigned-cert@sha256:4c948a4e630af2435ae0a19108fc0814a946ac2fa29a512469e0fc77b38c8c12",
+    "id": "sha256:4c948a4e630af2435ae0a19108fc0814a946ac2fa29a512469e0fc77b38c8c12",
+    "workdir": "/app",
+    "trial_artifacts": [
+      "/app/ssl",
+      "/app/check_cert.py"
+    ],
+    "prepare_seconds": 13.480704095010879
+  },
+  "sessions": {
+    "inkling-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "model_artifacts": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "ready_seconds": 15.433,
+      "server_returncode": 0
+    },
+    "qwen-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "model_artifacts": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "ready_seconds": 16.919,
+      "server_returncode": 0
+    }
+  },
+  "scored": [
+    {
+      "trial": "h78-openssl-selfsigned-cert-inkling-001",
+      "mode": "separate",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 6,
+      "tests": 6,
+      "failed_checks": [],
+      "agent_seconds": 85.815,
+      "verifier_seconds": 16.063,
+      "whole_seconds": 117.692,
+      "exception": null,
+      "result_sha256": "0c79df1349a5840d2968f490880545769194b2dcb75efd3d6fc7798cf94e0fe5",
+      "independent_certificate_audit": {
+        "export_modes": {
+          "server.key": "0600",
+          "server.crt": "0644",
+          "server.pem": "0600",
+          "verification.txt": "0644"
+        },
+        "audit_exit": 0,
+        "checks": {
+          "subject_matches": true,
+          "subject_is_issuer": true,
+          "exact_365_days": true,
+          "self_signature_valid": true,
+          "key_matches_certificate": true,
+          "combined_key_matches": true,
+          "combined_cert_matches": true,
+          "actual_fingerprint_in_report": true,
+          "actual_dates_in_report": true
+        }
+      },
+      "model": "openai/inkling2-mini-iq4nl",
+      "runner": "Terminus-2",
+      "trace_sha256": "eb237fd48c7714a7d2557c46f769fc1f2c44beb5122e0c151a1543329aee6020",
+      "agent_turns": 8,
+      "session": "inkling-001",
+      "client_seconds": 122.824,
+      "warm_seconds": 0.874,
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 1122,
+        "total_tokens": 1123,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "trial": "h78-openssl-selfsigned-cert-qwen-001",
+      "mode": "separate",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 6,
+      "tests": 6,
+      "failed_checks": [],
+      "agent_seconds": 59.255,
+      "verifier_seconds": 16.052,
+      "whole_seconds": 91.151,
+      "exception": null,
+      "result_sha256": "54fc79a07da829badf8c64eeb584531b9fa73121e7ba678ab47809d4ea8246e1",
+      "independent_certificate_audit": {
+        "export_modes": {
+          "server.key": "0600",
+          "server.crt": "0644",
+          "server.pem": "0644",
+          "verification.txt": "0644"
+        },
+        "audit_exit": 0,
+        "checks": {
+          "subject_matches": true,
+          "subject_is_issuer": true,
+          "exact_365_days": true,
+          "self_signature_valid": true,
+          "key_matches_certificate": true,
+          "combined_key_matches": true,
+          "combined_cert_matches": true,
+          "actual_fingerprint_in_report": true,
+          "actual_dates_in_report": true
+        }
+      },
+      "model": "openai/qwen38-27b-ranalayout-q4",
+      "runner": "Terminus-2",
+      "trace_sha256": "dcb3f3b16ec3b3cad45df5f94efa3bfebd99e9e8ca72478afecab0546d65834b",
+      "agent_turns": 4,
+      "session": "qwen-001",
+      "client_seconds": 98.81,
+      "warm_seconds": 3.276,
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 1059,
+        "total_tokens": 1060,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "trial": "h79-openssl-selfsigned-cert-inkling-001",
+      "mode": "separate",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 6,
+      "tests": 6,
+      "failed_checks": [],
+      "agent_seconds": 36.28,
+      "verifier_seconds": 16.104,
+      "whole_seconds": 68.699,
+      "exception": null,
+      "result_sha256": "48f29eca3d3628605f3ab1e4abef79d3e476aa331ac5fe9455cdc128b6190382",
+      "independent_certificate_audit": {
+        "export_modes": {
+          "server.key": "0600",
+          "server.crt": "0644",
+          "server.pem": "0600",
+          "verification.txt": "0644"
+        },
+        "audit_exit": 0,
+        "checks": {
+          "subject_matches": true,
+          "subject_is_issuer": true,
+          "exact_365_days": true,
+          "self_signature_valid": true,
+          "key_matches_certificate": true,
+          "combined_key_matches": true,
+          "combined_cert_matches": true,
+          "actual_fingerprint_in_report": true,
+          "actual_dates_in_report": true
+        }
+      },
+      "model": "inkling2-mini-iq4nl",
+      "runner": "Worker",
+      "trace_sha256": "b1c3dca50bb9a24a7bde025fe82d5a087abecdfa4a81b4720a03b1816f9fc1ce",
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 10,
+        "tool_calls": 10,
+        "input_tokens": 67900,
+        "output_tokens": 3079,
+        "fresh_context_resets": 0
+      },
+      "session": "inkling-001",
+      "client_seconds": 75.592,
+      "warm_seconds": 2.481,
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 4412,
+        "total_tokens": 4413,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "trial": "h79-openssl-selfsigned-cert-qwen-001",
+      "mode": "separate",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 6,
+      "tests": 6,
+      "failed_checks": [],
+      "agent_seconds": 92.018,
+      "verifier_seconds": 16.092,
+      "whole_seconds": 124.389,
+      "exception": null,
+      "result_sha256": "890b0d1f02bdf0a1b30c03add67d216c2362de9dca86e6134f8a36b768da2457",
+      "independent_certificate_audit": {
+        "export_modes": {
+          "server.key": "0600",
+          "server.crt": "0644",
+          "server.pem": "0600",
+          "verification.txt": "0644"
+        },
+        "audit_exit": 0,
+        "checks": {
+          "subject_matches": true,
+          "subject_is_issuer": true,
+          "exact_365_days": true,
+          "self_signature_valid": true,
+          "key_matches_certificate": true,
+          "combined_key_matches": true,
+          "combined_cert_matches": true,
+          "actual_fingerprint_in_report": true,
+          "actual_dates_in_report": true
+        }
+      },
+      "model": "qwen38-27b-ranalayout-q4",
+      "runner": "Worker",
+      "trace_sha256": "7c8e52bd2885b1e70c67d6ec84a133f70b931c08d604681562824db20902abd9",
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 10,
+        "tool_calls": 10,
+        "input_tokens": 93360,
+        "output_tokens": 8508,
+        "fresh_context_resets": 0
+      },
+      "session": "qwen-001",
+      "client_seconds": 131.132,
+      "warm_seconds": 2.186,
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 4016,
+        "total_tokens": 4017,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    }
+  ],
+  "admission_controls": [
+    {
+      "trial": "hx-openssl-selfsigned-cert-nop-0f24b916f1",
+      "mode": "separate",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed": 0,
+      "tests": 6,
+      "failed_checks": [
+        "test_outputs.py::test_directory_structure",
+        "test_outputs.py::test_key_file",
+        "test_outputs.py::test_certificate_file",
+        "test_outputs.py::test_combined_pem_file",
+        "test_outputs.py::test_verification_file",
+        "test_outputs.py::test_python_verification_script"
+      ],
+      "agent_seconds": 0.001,
+      "verifier_seconds": 15.576,
+      "whole_seconds": 31.08,
+      "exception": null,
+      "result_sha256": "86b0de2bc6b35f9b59924a206df4d62496c7cc5e8ff9443bc406ec7e4ad164f3"
+    },
+    {
+      "trial": "hx-openssl-selfsigned-cert-oracle-0f24b916f1",
+      "mode": "separate",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 6,
+      "tests": 6,
+      "failed_checks": [],
+      "agent_seconds": 0.912,
+      "verifier_seconds": 16.207,
+      "whole_seconds": 32.554,
+      "exception": null,
+      "result_sha256": "e19553a1bd09c952a0a02280c9d2ff73c5befeac83f112bea28042b29fb5148e",
+      "independent_certificate_audit": {
+        "export_modes": {
+          "server.key": "0600",
+          "server.crt": "0644",
+          "server.pem": "0644",
+          "verification.txt": "0644"
+        },
+        "audit_exit": 0,
+        "checks": {
+          "subject_matches": true,
+          "subject_is_issuer": true,
+          "exact_365_days": true,
+          "self_signature_valid": true,
+          "key_matches_certificate": true,
+          "combined_key_matches": true,
+          "combined_cert_matches": true,
+          "actual_fingerprint_in_report": true,
+          "actual_dates_in_report": true
+        }
+      }
+    },
+    {
+      "trial": "hx-openssl-selfsigned-cert-worker-control-0f24b916f1",
+      "mode": "separate",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed": 0,
+      "tests": 6,
+      "failed_checks": [
+        "test_outputs.py::test_directory_structure",
+        "test_outputs.py::test_key_file",
+        "test_outputs.py::test_certificate_file",
+        "test_outputs.py::test_combined_pem_file",
+        "test_outputs.py::test_verification_file",
+        "test_outputs.py::test_python_verification_script"
+      ],
+      "agent_seconds": 1.678,
+      "verifier_seconds": 15.851,
+      "whole_seconds": 33.825,
+      "exception": null,
+      "result_sha256": "817ab2d66d8a043414ea76655f6d94731257b1b149c20132eb2cd5131eb5806c",
+      "transfer": {
+        "returncode": 0,
+        "output": "after\n"
+      }
+    }
+  ],
+  "cpu_mode_comparison": [
+    {
+      "trial": "separate-nop",
+      "mode": "separate",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed": 0,
+      "tests": 6,
+      "failed_checks": [
+        "test_outputs.py::test_directory_structure",
+        "test_outputs.py::test_key_file",
+        "test_outputs.py::test_certificate_file",
+        "test_outputs.py::test_combined_pem_file",
+        "test_outputs.py::test_verification_file",
+        "test_outputs.py::test_python_verification_script"
+      ],
+      "agent_seconds": 0.0,
+      "verifier_seconds": 15.644,
+      "whole_seconds": 31.085,
+      "exception": null,
+      "result_sha256": "a24eb818800ba52a6d5a02a4c2361c7ead51a74305535d3f21531648603363a2",
+      "observed_pre_pytest_state": [],
+      "artifacts": [
+        "/app/ssl",
+        "/app/check_cert.py"
+      ]
+    },
+    {
+      "trial": "separate-oracle",
+      "mode": "separate",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 6,
+      "tests": 6,
+      "failed_checks": [],
+      "agent_seconds": 0.675,
+      "verifier_seconds": 16.168,
+      "whole_seconds": 32.166,
+      "exception": null,
+      "result_sha256": "ae4d8905af0e90272defa6f8686d8e46820cdbb95142b6a053343cd14f214e5e",
+      "observed_pre_pytest_state": [
+        "checker",
+        "key-mode=600"
+      ],
+      "artifacts": [
+        "/app/ssl",
+        "/app/check_cert.py"
+      ]
+    },
+    {
+      "trial": "separate-oracle-omit-checker",
+      "mode": "separate",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed": 5,
+      "tests": 6,
+      "failed_checks": [
+        "test_outputs.py::test_python_verification_script"
+      ],
+      "agent_seconds": 0.888,
+      "verifier_seconds": 15.927,
+      "whole_seconds": 31.965,
+      "exception": null,
+      "result_sha256": "811f0ae57add3b333221abb8a95e71694f39fdde5817e34227541e4f440cc15e",
+      "observed_pre_pytest_state": [
+        "key-mode=600"
+      ],
+      "artifacts": [
+        "/app/ssl"
+      ]
+    },
+    {
+      "trial": "shared-nop",
+      "mode": "shared",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed": 0,
+      "tests": 6,
+      "failed_checks": [
+        "test_outputs.py::test_directory_structure",
+        "test_outputs.py::test_key_file",
+        "test_outputs.py::test_certificate_file",
+        "test_outputs.py::test_combined_pem_file",
+        "test_outputs.py::test_verification_file",
+        "test_outputs.py::test_python_verification_script"
+      ],
+      "agent_seconds": 0.0,
+      "verifier_seconds": 0.808,
+      "whole_seconds": 16.32,
+      "exception": null,
+      "result_sha256": "f88df5f6bf86820007d6bbc2b3c56356183e2a20ca421a85866b60048d2ad98b",
+      "observed_pre_pytest_state": [
+        "marker"
+      ],
+      "artifacts": [
+        "/app/ssl",
+        "/app/check_cert.py"
+      ]
+    },
+    {
+      "trial": "shared-oracle",
+      "mode": "shared",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 6,
+      "tests": 6,
+      "failed_checks": [],
+      "agent_seconds": 0.763,
+      "verifier_seconds": 1.001,
+      "whole_seconds": 18.071,
+      "exception": null,
+      "result_sha256": "b0fcb3ec74c40ca2f7e642a2986a80538517ce41c4ca8a7209cb0ee34988e8c5",
+      "observed_pre_pytest_state": [
+        "marker",
+        "checker",
+        "key-mode=600"
+      ],
+      "artifacts": [
+        "/app/ssl",
+        "/app/check_cert.py"
+      ]
+    },
+    {
+      "trial": "shared-oracle-omit-checker",
+      "mode": "shared",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 6,
+      "tests": 6,
+      "failed_checks": [],
+      "agent_seconds": 0.717,
+      "verifier_seconds": 0.97,
+      "whole_seconds": 16.873,
+      "exception": null,
+      "result_sha256": "4620307ba9af172668a21252c956d7a09e1f27e7b1cde90ca16d40a23f322ccf",
+      "observed_pre_pytest_state": [
+        "marker",
+        "checker",
+        "key-mode=600"
+      ],
+      "artifacts": [
+        "/app/ssl"
+      ]
+    }
+  ],
+  "independent_audit_method": "Read recorded modes on the exported regular files. Copy only server.key, server.crt, server.pem and verification.txt, as data, into a non-root, network-disabled, read-only container running the scored agent image. Use OpenSSL to verify the self-signature and compare the key and certificate public keys, PEM key and certificate, and fingerprint. Check exact subject, 365-day duration, and both dates and the actual fingerprint in the report. The audit does not run the submitted checker; the upstream verifier runs it.",
+  "cpu_design": "Reference and nop only. Both modes use one offline image, the same pytest assertions, initial filesystem, collection paths and diagnostics. Shared uses the legacy default. Separate starts a fresh copy of the agent image. Harbor uploads tests in both after the agent phase. The negative transfer pair omits /app/check_cert.py from collection. Oracle regenerates the key in each attempt. No key material is included in this receipt.",
+  "cpu_image": {
+    "tag": "harness085/cert-modes:8cfb46049aaa46f38eb5a7334d6bc098",
+    "id": "sha256:561d6f7124107eb3c32b1078719b22a276d0f75a5bec9324fa6e7c415f76b06e",
+    "inputs": {
+      "agent": "sha256:6f8f14d62f0c3c86db3a77aa6a864054fe9598b0b7bb879bbb21ef82c6ffef6c",
+      "verifier": "sha256:1e2cad61be3f1d80760999cb91f197a25ae9657e375d4d9ad62add02488a77fd"
+    }
+  },
+  "services_restored": true,
+  "bulk_root": "/bulk/dlk/local-harness/research/harbor-cert-modes-001"
+}
