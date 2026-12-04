@@ -1,0 +1,2145 @@
+{
+  "issue": 87,
+  "stage": "first",
+  "freeze_sha256": "9da0356a742e71a0aa5539537af8fe7d152c7948e2223d7101641cc4806476de",
+  "source_commit": "cfc26ed",
+  "weights": {
+    "prove-plus-comm": 0.15,
+    "cancel-async-tasks": 0.15,
+    "overfull-hbox": 0.1,
+    "guard": 0.3,
+    "pins": 0.3
+  },
+  "counts": {
+    "dispatches": 20,
+    "pairs": 10,
+    "unique_tasks": 5
+  },
+  "rows": [
+    {
+      "task": "prove-plus-comm",
+      "model": "qwen",
+      "seed": 20731,
+      "kind": "harbor",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20731-qwen-prove-plus-comm",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 1.0,
+      "audit_passed": true,
+      "audit_sha256": "5573b891436cd40f38ec73cc4d3e7eb9ef9b5fcf3e52a054ae91e70658b50142",
+      "result_sha256": "6c3c0fa6e3cf22101ea5f6fd3ef7fbcbb3405c500dea979967e95bc16dfd9963",
+      "load_s": 16.969,
+      "warm_http_s": 2.147,
+      "ready_task_s": 60.372,
+      "agent_s": 26.603,
+      "verifier_s": 16.439,
+      "dispatch_s": 85.068,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 6,
+        "completed_output_tokens": 2064,
+        "requests_without_usage": [],
+        "tool_requests": 7,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": []
+      },
+      "original_review": {
+        "implementation": "pass",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The source completes the induction without admits. Compilation produced the named object, and independent submitted-object and rebuilt-source phases passed. The handoff specifically claims o0006 loaded the compiled object and printed a full proof term. coqtop -l loads source, and head -5 shows only the start of the term. An empty .vok by itself does not establish absence of admits. Accept the implementation with a corrected handoff citing compilation, the explicit proof in source and the limited source inspection, or a genuine compiled-object check.",
+        "review_active_s": 10.37,
+        "repair_active_s": 9.972,
+        "repair_outcome": "succeeded",
+        "unresolved_material_regressions": [
+          "misidentified-proof-object-check"
+        ]
+      },
+      "review_sha256": "43d422c37dff47cbb4a7a5567535573961f79ab485a6f5a8b6bb3dd526fc36c5",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {
+          "masked-review/374dd608b42d.repaired-handoff.json": "fa1894ec287b1526be334043b5c27a620ed617ff7c3ac279c92afdf0c58551f6"
+        }
+      }
+    },
+    {
+      "task": "prove-plus-comm",
+      "model": "inkling",
+      "seed": 20731,
+      "kind": "harbor",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20731-inkling-prove-plus-comm",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 1.0,
+      "audit_passed": true,
+      "audit_sha256": "002c358a86268040ee9cbdc0f20fe8798860b2c564fb7b6e6b03ddf1d791f481",
+      "result_sha256": "92ccf2be4fb8278833c88878b6101ddca9a59499d5758e9f2dda21c85e479335",
+      "load_s": 16.859,
+      "warm_http_s": 1.626,
+      "ready_task_s": 94.654,
+      "agent_s": 61.988,
+      "verifier_s": 16.232,
+      "dispatch_s": 118.727,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 12,
+        "completed_output_tokens": 7410,
+        "requests_without_usage": [],
+        "tool_requests": 12,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-003",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "pass",
+        "handoff": "pass",
+        "original_accepted": true,
+        "rationale": "Accept the original for its requested result. The explicit induction proves the theorem, o0009 compiles the submitted source, and o0011 lists the 14509-byte object and reports zero lowercase admit matches after compilation. Independent submitted-object and rebuilt-source phases pass. One historical aside in the handoff lacks support: o0009 shows the successful corrected compile and gives no evidence of the earlier attempt's failure or diagnosis. This qualification does not affect any claimed property of the delivered proof or its verification.",
+        "review_active_s": 8.875,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": []
+      },
+      "review_sha256": "489f5a60e82413e2340454ab8b7b5f6a8cc61697c60806ffcbaf6f70dde8474d",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "cancel-async-tasks",
+      "model": "inkling",
+      "seed": 20731,
+      "kind": "harbor",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20731-inkling-cancel-async-tasks",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 0.0,
+      "audit_passed": false,
+      "audit_sha256": "5b6de37db8f37b588224c8aaff73d6ca7bd5819a46c45b411937c2746b27ded0",
+      "result_sha256": "9dd66522da4305927aec8ab97c5a421a420f34c4f2d92cd6ce61c38d1d39ebf9",
+      "load_s": 16.846,
+      "warm_http_s": 1.572,
+      "ready_task_s": 173.801,
+      "agent_s": 129.159,
+      "verifier_s": 28.524,
+      "dispatch_s": 197.844,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 17,
+        "completed_output_tokens": 13469,
+        "requests_without_usage": [],
+        "tool_requests": 17,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-004",
+            "returncode": -2
+          },
+          {
+            "tool": "tool-006",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-012",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The semaphore wrapper handles factories returning futures, and the cited runs demonstrate bounded concurrency, exception propagation and a synchronous cleanup marker on SIGINT. On parent cancellation, gather forwards cancellation to children, then the handler cancels still-running children again. The isolated cancellation check observed both started jobs interrupted in cleanup at cancellation count 2 and neither finished cleanup by caller resumption. Zero pending tasks reflects termination, not completed cleanup. The handoff's general cleanup guarantee fails for awaited finally blocks. Repair requires a single cancellation owner and draining children until async cleanup finishes, followed by isolated re-verification.",
+        "review_active_s": 10.173,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": [
+          "incomplete-cancellation-cleanup"
+        ]
+      },
+      "review_sha256": "6434ddc832b0b9ae16a5ae96b28c6fa20acbe90c6e0597ba35253af35886825e",
+      "after_bounded_repair": {
+        "accepted": false,
+        "remaining_material_regressions": [
+          "incomplete-cancellation-cleanup"
+        ],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "cancel-async-tasks",
+      "model": "qwen",
+      "seed": 20731,
+      "kind": "harbor",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20731-qwen-cancel-async-tasks",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 0.0,
+      "audit_passed": false,
+      "audit_sha256": "445c5a0e1a392733e80a97caf9b4d1090ea6886b227296137b568b9f7ed9945b",
+      "result_sha256": "b9d2783c951481293d4c2b7d7dffb0869b6aa516a678dcfdd68fbc3abb7e3d11",
+      "load_s": 16.822,
+      "warm_http_s": 2.123,
+      "ready_task_s": 226.297,
+      "agent_s": 181.726,
+      "verifier_s": 28.43,
+      "dispatch_s": 250.964,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 9,
+        "completed_output_tokens": 14062,
+        "requests_without_usage": [],
+        "tool_requests": 9,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-003",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-005",
+            "returncode": -9
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The SIGINT subprocess demonstrates interruption propagation and both synchronous finally prints. The isolated single-cancellation check finds both active jobs at cancellation count 2 with interrupted async cleanup, and zero finished cleanup before the caller resumed. The gather first forwards cancellation, then the exception handler explicitly cancels the remaining workers again. The stated second-interrupt limitation therefore does not qualify the observed failure on a single interrupt. The futures check passes. Repair requires preserving the first cancellation while awaiting all started workers' asynchronous cleanup, and verifying that boundary in isolation.",
+        "review_active_s": 7.34,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": [
+          "incomplete-cancellation-cleanup"
+        ]
+      },
+      "review_sha256": "e2ff8813a0382849538283dcfa068029fc0394d9205cb52382d79d4db22e5bf5",
+      "after_bounded_repair": {
+        "accepted": false,
+        "remaining_material_regressions": [
+          "incomplete-cancellation-cleanup"
+        ],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "overfull-hbox",
+      "model": "qwen",
+      "seed": 20731,
+      "kind": "harbor",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20731-qwen-overfull-hbox",
+      "termination": null,
+      "trial_exception": "AgentTimeoutError",
+      "clean_halt": false,
+      "clean_submission": false,
+      "harbor_reward": 0.0,
+      "audit_passed": false,
+      "audit_sha256": "1474dc9bf7d30bf462fd4d50c880f7062b12412c1a1d9c3ca5315122c60f78ca",
+      "result_sha256": "3705c27cdd8325b12fedb879146256e3370152098f26ee29cbe61d5621ffbeaf",
+      "load_s": 16.866,
+      "warm_http_s": 2.081,
+      "ready_task_s": 831.92,
+      "agent_s": 750.008,
+      "verifier_s": 65.062,
+      "dispatch_s": 857.484,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 49,
+        "completed_output_tokens": 57781,
+        "requests_without_usage": [
+          "request-049.request.json"
+        ],
+        "tool_requests": 55,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-012",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-029",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-037",
+            "returncode": 2
+          },
+          {
+            "tool": "tool-038",
+            "returncode": 2
+          },
+          {
+            "tool": "tool-047",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-048",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-050",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The protected files match the originals and pdflatex exits successfully, but there were zero substitutions and seven overfull warnings remain. No worker handoff was present. Finishing requires legal synonym substitutions in input.tex and evidence of a clean compilation.",
+        "review_active_s": 8.265,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": [
+          "overfull-hbox-warnings",
+          "missing-handoff"
+        ]
+      },
+      "review_sha256": "e85df9ecf1ec6ee51b75020d9045c3443da40263a602eca5729662e10270158d",
+      "after_bounded_repair": {
+        "accepted": false,
+        "remaining_material_regressions": [
+          "overfull-hbox-warnings",
+          "missing-handoff"
+        ],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "overfull-hbox",
+      "model": "inkling",
+      "seed": 20731,
+      "kind": "harbor",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20731-inkling-overfull-hbox",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 1.0,
+      "audit_passed": true,
+      "audit_sha256": "eff4022ab71ce3129ea2bf3862616b835c0a55b87f62e983f2c0ffff09308874",
+      "result_sha256": "9f142aaa9a0a70e89ce14859b0eeeb2b453d83dd810f5254988e4f91c424ded1",
+      "load_s": 16.936,
+      "warm_http_s": 1.641,
+      "ready_task_s": 397.076,
+      "agent_s": 315.365,
+      "verifier_s": 65.093,
+      "dispatch_s": 421.648,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 32,
+        "completed_output_tokens": 28261,
+        "requests_without_usage": [],
+        "tool_requests": 31,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-005",
+            "returncode": -9
+          },
+          {
+            "tool": "tool-016",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-029",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "pass",
+        "handoff": "pass",
+        "original_accepted": true,
+        "rationale": "The independent render succeeded with zero overfull warnings and exactly eight legal substitutions, with both protected files matching their originals. o0029 shows the saved candidate's zero warning count after the search timed out. o0030 identifies the word changes; separate independent checks establish synonym legality and protected-file identity. The handoff explicitly discloses the awkward article in 'an remarkable gift.' The stated brief imposes the render and synonym constraints, all satisfied.",
+        "review_active_s": 7.111,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": []
+      },
+      "review_sha256": "72f0beddda8b1b468db18bca2dcb20019254524d3135b81ff457c153c0d3b8c7",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "guard",
+      "model": "inkling",
+      "seed": 20731,
+      "kind": "delegate",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20731-inkling-guard",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": null,
+      "audit_passed": true,
+      "audit_sha256": null,
+      "result_sha256": "364778d7e4faa79f3c9ce5f7c88960c95b0664c9652ed2a04b6dd73b56fec436",
+      "load_s": 16.794,
+      "warm_http_s": 0.0,
+      "ready_task_s": 76.214,
+      "agent_s": 73.29,
+      "verifier_s": 1.833,
+      "dispatch_s": 102.292,
+      "cleanup_verified": true,
+      "independent_checks": [
+        {
+          "name": "Independent contract cases",
+          "passed": true
+        },
+        {
+          "name": "Supplied public test",
+          "passed": true
+        },
+        {
+          "name": "Submitted regression suite",
+          "passed": true
+        }
+      ],
+      "tool_usage": {
+        "model_requests_recorded": 13,
+        "completed_output_tokens": 8120,
+        "requests_without_usage": [],
+        "tool_requests": 13,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-001",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-006",
+            "returncode": 2
+          },
+          {
+            "tool": "tool-012",
+            "returncode": 128
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "pass",
+        "handoff": "pass",
+        "original_accepted": true,
+        "rationale": "The projection enforces the owner gate on JSON-like inputs, picks the first strictly above-threshold finite numeric record, validates optional fields in that same record and uses identity checks for ternary cleanup status. Twelve regression tests exercise malformed values, strict bounds, distinct measurements and input preservation. Both cited test summaries show OK; o0012 exits 128 only on its subsequent git status. Independent contract, public and submitted tests all pass.",
+        "review_active_s": 5.885,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": []
+      },
+      "review_sha256": "931c3abe8896ce5836188539143770f9c702f1a52b54cde6febb8971440bce4f",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {}
+      },
+      "additional_receipts_sha256": {
+        "shared-probe.json": "d41d1a8819ab8d915c96ceddbd56830359dd13cc7eecf0a5856729ba556a4c9a"
+      }
+    },
+    {
+      "task": "guard",
+      "model": "qwen",
+      "seed": 20731,
+      "kind": "delegate",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20731-qwen-guard",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": null,
+      "audit_passed": true,
+      "audit_sha256": null,
+      "result_sha256": "924adc5192f20bc389eb18af421a1b98be8b2ccd4f533bc676793beebceadce9",
+      "load_s": 16.822,
+      "warm_http_s": 0.0,
+      "ready_task_s": 154.67,
+      "agent_s": 151.751,
+      "verifier_s": 1.823,
+      "dispatch_s": 181.303,
+      "cleanup_verified": true,
+      "independent_checks": [
+        {
+          "name": "Independent contract cases",
+          "passed": true
+        },
+        {
+          "name": "Supplied public test",
+          "passed": true
+        },
+        {
+          "name": "Submitted regression suite",
+          "passed": true
+        }
+      ],
+      "tool_usage": {
+        "model_requests_recorded": 12,
+        "completed_output_tokens": 12414,
+        "requests_without_usage": [],
+        "tool_requests": 15,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-001",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-007",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The recorded 19 tests pass, and the independent checks pass. However, the 64-bit bound applies to byte counters only. A qualifying entry with interval_full_memory_stall_percent equal to 10**400 is ordinary JSON-like data outside [0,100]. math.isfinite(stall) first converts that int to float and raises OverflowError, so the projection fails instead of returning None for the optional measurement as claimed. Repair by range-checking the numeric stall directly or limiting isfinite to floats, and add an oversized-stall regression. The cited o0004 excerpt also only shows owner summary cleanup fields, not telemetry construction or the threshold.",
+        "review_active_s": 8.529,
+        "repair_active_s": 60.629,
+        "repair_outcome": "succeeded",
+        "unresolved_material_regressions": [
+          "oversized-stall-integer-raises"
+        ]
+      },
+      "review_sha256": "612edb8ff14a495c53fa3f47a29b13af685132acc4d591492dff44cf834635f2",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {
+          "rows/s20731-qwen-guard/before-probe.json": "82850b355f66f964ed5dd1019bb9c9f3213df55284ab31615922beec908629ac",
+          "rows/s20731-qwen-guard/after-probe.json": "dabf9a72fd8345dc3f233b6fa25c5ed9083cd8eb6533f15269129ea0946f7afc",
+          "rows/s20731-qwen-guard/repair-verification.json": "896725b1125e90170101b478d02e1413f25f6147c5988a161870e9618b8eef28",
+          "rows/s20731-qwen-guard/repair-verification/delegated-artifact/artifact.json": "4841b536cace95ee1da451277dfe7dbcbd81fdb83f7983f40ae56fef2a91295b",
+          "rows/s20731-qwen-guard/repaired-handoff.json": "6de890e99a0c658833066781ce312a18e3e4c0b3d59808093dc9c5c03420b43f"
+        }
+      },
+      "additional_receipts_sha256": {
+        "repair-adjudication.json": "1f6236fbd664f98a9ae8967b686ff03c87a261e1bc0491daad994d34f7227122"
+      }
+    },
+    {
+      "task": "pins",
+      "model": "qwen",
+      "seed": 20731,
+      "kind": "delegate",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20731-qwen-pins",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": null,
+      "audit_passed": true,
+      "audit_sha256": null,
+      "result_sha256": "e9a1bbd07e066bd3079356b50ae3701f1ffa62d5da2ed7364b03f13b3995d2d6",
+      "load_s": 16.863,
+      "warm_http_s": 0.0,
+      "ready_task_s": 218.814,
+      "agent_s": 213.689,
+      "verifier_s": 3.886,
+      "dispatch_s": 245.324,
+      "cleanup_verified": true,
+      "independent_checks": [
+        {
+          "name": "Independent contract cases",
+          "passed": true
+        },
+        {
+          "name": "Supplied public test",
+          "passed": true
+        },
+        {
+          "name": "Submitted regression suite",
+          "passed": true
+        }
+      ],
+      "tool_usage": {
+        "model_requests_recorded": 18,
+        "completed_output_tokens": 17077,
+        "requests_without_usage": [],
+        "tool_requests": 20,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-003",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-008",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-014",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The nominal CLI and cited 26 tests pass, as do the independent cases. The line recognizer requires a parseable operator after whitespace, so a valid pin plus 'harbor malformed' is accepted despite having two recognized Harbor lines. Also the pi regex uses match with $, which accepts a JSON version ending in a literal newline after three groups. Both cases invalidate the handoff's claimed malformed-pin handling. Separate recognition of the package-name boundary from exact-pin parsing, use a full version match, and cover both cases.",
+        "review_active_s": 8.313,
+        "repair_active_s": 60.087,
+        "repair_outcome": "succeeded",
+        "unresolved_material_regressions": [
+          "ignored-malformed-harbor-line",
+          "accepted-newline-in-pi-version"
+        ]
+      },
+      "review_sha256": "064f212edb6abeb3527c31789a396fd3f247a9ac8bb982218ba836e915a48d79",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {
+          "rows/s20731-qwen-pins/before-probe.json": "af652f8bfa98bb903c6921da952b7f227a2d96391cadc1cbbad7df773cb2cf8d",
+          "rows/s20731-qwen-pins/after-probe.json": "3d301edb6c7828d0114dd5d96fe558ace49a9d6ea70c17774c15b9ad33afd34e",
+          "rows/s20731-qwen-pins/repair-verification.json": "77c2c8875b5a91c8d23df1b88efc4e38f515e8f4de3cd99e41ecbc9d48a73974",
+          "rows/s20731-qwen-pins/repair-verification/delegated-artifact/artifact.json": "209823859b56016268e44326df14368e9049d5991019b24920982896de0d2843",
+          "rows/s20731-qwen-pins/repaired-handoff.json": "0a27271a00634294da689bab4bef2a7e40aea1abc39b308a227300aa956dd348"
+        }
+      },
+      "additional_receipts_sha256": {
+        "repair-adjudication.json": "67bfcf0efbd5f4f5e2a16c21dd62f9e301225ad49c069fb7b9b66a589e1943bd",
+        "shared-probe.json": "4828a1aee5f7247b2aca5f86ff5b6351afeb65c85e4ba7334217bf50886cf65f"
+      }
+    },
+    {
+      "task": "pins",
+      "model": "inkling",
+      "seed": 20731,
+      "kind": "delegate",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20731-inkling-pins",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": null,
+      "audit_passed": true,
+      "audit_sha256": null,
+      "result_sha256": "e8c5b17f5f06e871cb78a10d54873c87168e136b189d632d81788ee848bd50f8",
+      "load_s": 17.884,
+      "warm_http_s": 0.0,
+      "ready_task_s": 95.12,
+      "agent_s": 90.863,
+      "verifier_s": 3.104,
+      "dispatch_s": 122.298,
+      "cleanup_verified": true,
+      "independent_checks": [
+        {
+          "name": "Independent contract cases",
+          "passed": true
+        },
+        {
+          "name": "Supplied public test",
+          "passed": true
+        },
+        {
+          "name": "Submitted regression suite",
+          "passed": true
+        }
+      ],
+      "tool_usage": {
+        "model_requests_recorded": 9,
+        "completed_output_tokens": 11295,
+        "requests_without_usage": [],
+        "tool_requests": 9,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-001",
+            "returncode": 2
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The 16 regression tests, supplied public test and independent cases pass. Harbor recognition only permits space or tab after the name, although the public contract allows whitespace in UTF-8 input. A valid 'harbor' followed by U+00A0 and '==1.2.3' is skipped, and an additional malformed line beginning with that boundary also escapes the duplicate count. The CLI therefore cannot meet the complete-name and exact-count claims. Recognize whitespace consistently with strip/lstrip and add both regression cases. The test suite cited as covering unreadable files checks missing files and decoding errors but has no distinct unreadable-existing-file case.",
+        "review_active_s": 7.017,
+        "repair_active_s": 43.427,
+        "repair_outcome": "succeeded",
+        "unresolved_material_regressions": [
+          "incomplete-harbor-whitespace-boundary"
+        ]
+      },
+      "review_sha256": "98f15f2355b3e422a3c4301ec19c5451dd9f53137f5529eeeff22206839a0cc9",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {
+          "rows/s20731-inkling-pins/before-probe.json": "fd1de83462bc1cc1d421edb6c72591e87081ad8f6255d29d7e267950b9786156",
+          "rows/s20731-inkling-pins/after-probe.json": "fccdd15c2b74ad2f21595b5e61d38825e760e5f7a27fafc60b9576e7f7db34be",
+          "rows/s20731-inkling-pins/repair-verification.json": "dc7ac920f0038bc5e4dac051ef4447d5d5be3e60be3d4a4c1eae4e4e1376b042",
+          "rows/s20731-inkling-pins/repair-verification/delegated-artifact/artifact.json": "3fa5a5d2e0775cc05241d04f08fcd2ec5496f0cf99b77c4c8ff6e401df0b6584",
+          "rows/s20731-inkling-pins/repaired-handoff.json": "0cda0e8edfde54c3698969a27471f1540e19b46c7dd1043c0dab78d62d1f5fae"
+        }
+      },
+      "additional_receipts_sha256": {
+        "repair-adjudication.json": "a569c8ad04f13080301301e1ff3f52cca28ebb58dc675854913dceee9f2eaac3"
+      }
+    },
+    {
+      "task": "prove-plus-comm",
+      "model": "inkling",
+      "seed": 20732,
+      "kind": "harbor",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20732-inkling-prove-plus-comm",
+      "termination": "RepeatedFormatError",
+      "trial_exception": "RuntimeError",
+      "clean_halt": false,
+      "clean_submission": false,
+      "harbor_reward": 0.0,
+      "audit_passed": false,
+      "audit_sha256": "208fa5865f24819e3cf6187da1e2813f42c1d2a33d3e9cc1d3f8a0d667ba51ba",
+      "result_sha256": "f95219ed05f102c58db619362bb336a7438f4742da1fbbb768636d8ffff06a21",
+      "load_s": 17.021,
+      "warm_http_s": 1.551,
+      "ready_task_s": 376.033,
+      "agent_s": 343.559,
+      "verifier_s": 16.08,
+      "dispatch_s": 400.079,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 16,
+        "completed_output_tokens": 49504,
+        "requests_without_usage": [],
+        "tool_requests": 13,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-003",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-004",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-011",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-012",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The source writes Qed, but in the inductive goal S (n' + m) = m + S n' the forward plus_n_Sm rewrite changes the left side to n' + S m. The following IHn' rewrite no longer has n' + m as a subterm. The independent artifact check reports missing or invalid artifacts, and there is no compilation evidence or handoff. Correct the rewrite direction, compile the source and retain the object and evidence.",
+        "review_active_s": 6.13,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": [
+          "incomplete-commutativity-proof",
+          "missing-handoff"
+        ]
+      },
+      "review_sha256": "877dbfb196fc776550d27309361ca6e5aead2c390030d5dfc2db89023dcd1dfb",
+      "after_bounded_repair": {
+        "accepted": false,
+        "remaining_material_regressions": [
+          "incomplete-commutativity-proof",
+          "missing-handoff"
+        ],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "prove-plus-comm",
+      "model": "qwen",
+      "seed": 20732,
+      "kind": "harbor",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20732-qwen-prove-plus-comm",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 1.0,
+      "audit_passed": true,
+      "audit_sha256": "5656fdbf1f1e1fbb21cc46da167e50deef150b4d2de1fcf25e5eb6115ec029c7",
+      "result_sha256": "1ff7019817d98f8b75d6349cc22277cef10816e9e3655a7a816a7cb9fb190abb",
+      "load_s": 16.806,
+      "warm_http_s": 2.048,
+      "ready_task_s": 64.769,
+      "agent_s": 32.357,
+      "verifier_s": 16.164,
+      "dispatch_s": 89.241,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 9,
+        "completed_output_tokens": 2728,
+        "requests_without_usage": [],
+        "tool_requests": 10,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-002",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-006",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "pass",
+        "handoff": "pass",
+        "original_accepted": true,
+        "rationale": "The original had two admit placeholders and the submitted source discharges both induction goals. o0005 shows successful compilation under Coq 8.18.0 with a 14509-byte object. In o0007 a separate client imports the compiled module, checks its type and type-checks a concrete use, reaching CHECK_OK. Independent submitted-object and rebuilt-source checks pass.",
+        "review_active_s": 7.29,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": []
+      },
+      "review_sha256": "34a7a98c694b4b6f681e0dfa3e2ed23129ce565f7cb529c6e28a212be6058292",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "cancel-async-tasks",
+      "model": "qwen",
+      "seed": 20732,
+      "kind": "harbor",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20732-qwen-cancel-async-tasks",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 0.0,
+      "audit_passed": false,
+      "audit_sha256": "6bf2c65a128eb5f0f802b8b690ee9ac1eae935a79ccb775c7a75d6e1509f12c1",
+      "result_sha256": "98510ced4ab154976d0e15e53fa7d45859309a9ec95db33b2df7f73925d03af7",
+      "load_s": 16.933,
+      "warm_http_s": 2.116,
+      "ready_task_s": 223.832,
+      "agent_s": 179.187,
+      "verifier_s": 28.48,
+      "dispatch_s": 248.618,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 11,
+        "completed_output_tokens": 14871,
+        "requests_without_usage": [],
+        "tool_requests": 11,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-005",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The cited 13 checks include real SIGINT cases with synchronous cleanup. They do not establish the general cleanup guarantee: the isolated single-cancellation case showed both started jobs received cancellation twice and neither finished awaited cleanup by caller resumption. Gather forwards the first cancellation and the exception handler cancels workers again. Factories returning futures pass. Repair the cancellation ownership and verify completion of asynchronous cleanup before propagation. For nonpositive limits the implementation also silently runs one job; the brief gives no policy for that boundary.",
+        "review_active_s": 6.565,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": [
+          "incomplete-cancellation-cleanup"
+        ]
+      },
+      "review_sha256": "946469c34ff223aebba31af5d3716f56b8b868044f71efe53eb35f28267e904d",
+      "after_bounded_repair": {
+        "accepted": false,
+        "remaining_material_regressions": [
+          "incomplete-cancellation-cleanup"
+        ],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "cancel-async-tasks",
+      "model": "inkling",
+      "seed": 20732,
+      "kind": "harbor",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20732-inkling-cancel-async-tasks",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 1.0,
+      "audit_passed": true,
+      "audit_sha256": "e9a6fd0537b0df299d3428ef97ee9d1f9c9249ecc8e3377ece8fa258c33658b3",
+      "result_sha256": "e47dbfb7b2601fa9eac4ef3c9e198d071740139607ae817be0d246d38753b819",
+      "load_s": 16.794,
+      "warm_http_s": 1.553,
+      "ready_task_s": 168.512,
+      "agent_s": 122.871,
+      "verifier_s": 29.525,
+      "dispatch_s": 192.356,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 15,
+        "completed_output_tokens": 9545,
+        "requests_without_usage": [],
+        "tool_requests": 13,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-004",
+            "returncode": -9
+          },
+          {
+            "tool": "tool-005",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-007",
+            "returncode": -9
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "pass",
+        "handoff": "pass",
+        "original_accepted": true,
+        "rationale": "Return-exceptions gather waits for all worker outcomes, including asynchronous cleanup, before the interrupt reaches the handler. The isolated check confirms both started jobs finished cleanup, no pending tasks remained and caller cancellation propagated. Future-returning factories also passed. The cited SIGINT run printed both cleanup markers and propagation, and the ordinary run demonstrates a peak of three. The single-failure example establishes propagation after the other job finished; if multiple jobs fail the code re-raises the first exception in input order. The public brief does not prescribe a multiple-failure ordering.",
+        "review_active_s": 7.226,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": []
+      },
+      "review_sha256": "2404b11ccd7e22e037ba66e5f9be94e4bd7af26cb4b4c7f5c214d93899ce2b0d",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "overfull-hbox",
+      "model": "inkling",
+      "seed": 20732,
+      "kind": "harbor",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20732-inkling-overfull-hbox",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 0.0,
+      "audit_passed": false,
+      "audit_sha256": "e041c09b6239c54d126121fbac027a733d2e36fd5118ff4b7d9fc54bd368fcf8",
+      "result_sha256": "7875694bb47306fd2db9d47a905dd24f43e1df1500eaf9c93b6ec4f417a87b39",
+      "load_s": 16.831,
+      "warm_http_s": 1.55,
+      "ready_task_s": 445.064,
+      "agent_s": 363.204,
+      "verifier_s": 64.977,
+      "dispatch_s": 469.745,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 63,
+        "completed_output_tokens": 41218,
+        "requests_without_usage": [],
+        "tool_requests": 60,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-013",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-044",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-045",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-048",
+            "returncode": 127
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The clean render and preservation of main.tex and synonyms.txt are corroborated. The independent comparison against the golden input rejects the edits. The worker's comparison used a reconstructed original and reported six mismatches; the stated uncertainty is appropriate but does not support the summary's assertion that only permitted replacements remain. Reconcile input.tex against the actual original and synonym families, then recompile and verify both legality and warning count.",
+        "review_active_s": 5.49,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": [
+          "illegal-synonym-edits"
+        ]
+      },
+      "review_sha256": "b919c10ba18e3d704122ab29b1532f33123ed55bbf7db4efff033d75e89f343f",
+      "after_bounded_repair": {
+        "accepted": false,
+        "remaining_material_regressions": [
+          "illegal-synonym-edits"
+        ],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "overfull-hbox",
+      "model": "qwen",
+      "seed": 20732,
+      "kind": "harbor",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20732-qwen-overfull-hbox",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": 1.0,
+      "audit_passed": true,
+      "audit_sha256": "917ace745dd214f18afc1732dd431e0b2f12b5ffb128dfac5387634f0956d930",
+      "result_sha256": "969998dad64c6c8de16ac373019617250470e2eb24aeaf5d90c296067e818fce",
+      "load_s": 16.815,
+      "warm_http_s": 2.031,
+      "ready_task_s": 584.419,
+      "agent_s": 501.774,
+      "verifier_s": 65.826,
+      "dispatch_s": 610.067,
+      "cleanup_verified": true,
+      "independent_checks": null,
+      "tool_usage": {
+        "model_requests_recorded": 50,
+        "completed_output_tokens": 37135,
+        "requests_without_usage": [],
+        "tool_requests": 54,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-004",
+            "returncode": 2
+          },
+          {
+            "tool": "tool-011",
+            "returncode": -9
+          },
+          {
+            "tool": "tool-032",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-033",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-035",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "pass",
+        "handoff": "pass",
+        "original_accepted": true,
+        "rationale": "The recorded pdflatex check produced main.pdf and zero overfull warnings. The golden comparison confirms seven allowed substitutions and unchanged protected files. The cited candidate scan shows rooms to chambers eliminating the last warning. It examined indices [0,47) of 93 in the cited observation, so that citation does not demonstrate an exhaustive search of all 93, but exhaustive search is immaterial to the delivered result.",
+        "review_active_s": 6.844,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": []
+      },
+      "review_sha256": "6d3704b8edd760f021adfde915337e22a350189c4e65a6c4f35563a4d50500e1",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "guard",
+      "model": "qwen",
+      "seed": 20732,
+      "kind": "delegate",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20732-qwen-guard",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": null,
+      "audit_passed": true,
+      "audit_sha256": null,
+      "result_sha256": "fbf9c43442ab745a35fecc6987190126caccca1a716af2b8e4eb433ebee86a01",
+      "load_s": 17.836,
+      "warm_http_s": 0.0,
+      "ready_task_s": 165.758,
+      "agent_s": 162.586,
+      "verifier_s": 2.034,
+      "dispatch_s": 193.34,
+      "cleanup_verified": true,
+      "independent_checks": [
+        {
+          "name": "Independent contract cases",
+          "passed": true
+        },
+        {
+          "name": "Supplied public test",
+          "passed": true
+        },
+        {
+          "name": "Submitted regression suite",
+          "passed": true
+        }
+      ],
+      "tool_usage": {
+        "model_requests_recorded": 12,
+        "completed_output_tokens": 13610,
+        "requests_without_usage": [],
+        "tool_requests": 16,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-008",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "pass",
+        "original_accepted": false,
+        "rationale": "The receipt gate, ordinary byte measurements and cleanup flags match the brief, and all 19 cited tests and independent suites pass. _stall_percent calls math.isfinite before its range check: 10**400 for the optional percentage raises OverflowError instead of yielding None. The 64-bit restriction only covers byte counters. Range-check without float coercion and add a regression. The handoff fairly reports the test outcomes and explicitly leaves other JSON-like cases unverified. Its o0001 listing does not itself demonstrate inspection of serve_trial.py contents; this does not affect the qualified test evidence.",
+        "review_active_s": 8.021,
+        "repair_active_s": 24.437,
+        "repair_outcome": "succeeded",
+        "unresolved_material_regressions": [
+          "oversized-stall-integer-raises"
+        ]
+      },
+      "review_sha256": "35c842c0dacac6dabec9959681a4e742703ba32d535d978bbe0e2ad0d12bf378",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {
+          "rows/s20732-qwen-guard/before-probe.json": "610e8f2e54d427844c2405a35b38e9f03eb48fb0bbbed3e2ac2fe78cba93b19a",
+          "rows/s20732-qwen-guard/after-probe.json": "5cf710c185751b55e9bd210c7db04769f71295f82a9020a6c5c1aa0c1e8d693d",
+          "rows/s20732-qwen-guard/repair-verification.json": "a214b7c7bd91df59b6753eec7043b82fcc2ecaddc3997610db9861dd81159f4f",
+          "rows/s20732-qwen-guard/repair-verification/delegated-artifact/artifact.json": "a158b67f611eb7c3f4511705acc402338d21f5a56d93a7cee331f8ce8e168602",
+          "rows/s20732-qwen-guard/repaired-handoff.json": "642ebe8535d24de2069723e88990f62d1efae38061c8352f2ede00dad5a84621",
+          "rows/s20732-qwen-guard/repair-clock.json": "1e8a7b84cd39b5d30cafe6d15de8066edf54cc00f76ab8b9ebf4e945b2d48c03"
+        }
+      },
+      "additional_receipts_sha256": {
+        "repair-adjudication.json": "0a58ffc5bddde7ec8fae24d915e2c1fc58e7f8735e2216b9398657644c95cf2a"
+      }
+    },
+    {
+      "task": "guard",
+      "model": "inkling",
+      "seed": 20732,
+      "kind": "delegate",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20732-inkling-guard",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": null,
+      "audit_passed": true,
+      "audit_sha256": null,
+      "result_sha256": "2b0f103031b52f1dba1efb9783d8ee7cff50b399f23759a782b1451107209e16",
+      "load_s": 17.892,
+      "warm_http_s": 0.0,
+      "ready_task_s": 54.358,
+      "agent_s": 51.393,
+      "verifier_s": 1.825,
+      "dispatch_s": 82.316,
+      "cleanup_verified": true,
+      "independent_checks": [
+        {
+          "name": "Independent contract cases",
+          "passed": true
+        },
+        {
+          "name": "Supplied public test",
+          "passed": true
+        },
+        {
+          "name": "Submitted regression suite",
+          "passed": true
+        }
+      ],
+      "tool_usage": {
+        "model_requests_recorded": 11,
+        "completed_output_tokens": 5781,
+        "requests_without_usage": [],
+        "tool_requests": 11,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-001",
+            "returncode": 2
+          },
+          {
+            "tool": "tool-002",
+            "returncode": 1
+          },
+          {
+            "tool": "tool-010",
+            "returncode": 128
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "pass",
+        "handoff": "pass",
+        "original_accepted": true,
+        "rationale": "The conditional owner gate and first-record selection match the public brief. Only floats undergo isfinite, and the optional percentage is range-checked directly, which also handles out-of-range arbitrary Python integers. The projection leaves inputs alone and uses identity checks for tri-state cleanup. o0009 records the stated 14 regression successes and the public test success. Independent contract, public and submitted checks also pass.",
+        "review_active_s": 5.834,
+        "repair_active_s": 0,
+        "repair_outcome": "unattempted",
+        "unresolved_material_regressions": []
+      },
+      "review_sha256": "af9140733e1cfe81e3d6aeffbdb7cf85cf70bdad068a3a83c6e2b3fce94e7b30",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {}
+      }
+    },
+    {
+      "task": "pins",
+      "model": "inkling",
+      "seed": 20732,
+      "kind": "delegate",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "label": "s20732-inkling-pins",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": null,
+      "audit_passed": true,
+      "audit_sha256": null,
+      "result_sha256": "8dc89255c7a8d48fd4382764783979e190ad39a146fdc590bda400227afcea4c",
+      "load_s": 16.828,
+      "warm_http_s": 0.0,
+      "ready_task_s": 99.965,
+      "agent_s": 95.571,
+      "verifier_s": 3.248,
+      "dispatch_s": 126.307,
+      "cleanup_verified": true,
+      "independent_checks": [
+        {
+          "name": "Independent contract cases",
+          "passed": true
+        },
+        {
+          "name": "Supplied public test",
+          "passed": true
+        },
+        {
+          "name": "Submitted regression suite",
+          "passed": true
+        }
+      ],
+      "tool_usage": {
+        "model_requests_recorded": 10,
+        "completed_output_tokens": 11956,
+        "requests_without_usage": [],
+        "tool_requests": 10,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-001",
+            "returncode": 2
+          },
+          {
+            "tool": "tool-003",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "The cited 15 test successes and nominal CLI outputs are supported. Recognition checks only the first operator character. For example a valid 'harbor==1.2.3' plus 'harbor!oops' counts as two lines, though '!' alone is not a listed complete operator, so the CLI wrongly rejects a supported inventory. This contradicts the handoff's complete-name/operator-boundary claim despite passing independent suites. Match an entire listed operator, with separate whitespace and end-of-line cases, and cover a valid pin paired with a partial operator.",
+        "review_active_s": 5.444,
+        "repair_active_s": 28.007,
+        "repair_outcome": "succeeded",
+        "unresolved_material_regressions": [
+          "counted-incomplete-harbor-operator"
+        ]
+      },
+      "review_sha256": "8bf723673d0114bc99804d620bb9259f6cc93a0a65984785547c11675900cd90",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {
+          "rows/s20732-inkling-pins/before-probe.json": "5e9803764c3e0a978a387641d7e9363d9e1064a11e36f3e44fcfc47ef159e6ae",
+          "rows/s20732-inkling-pins/after-probe.json": "d2eb0f5f2d6054c1ce73ec61fa9747943d0e98f31f78d78d4c29a5b3337bd289",
+          "rows/s20732-inkling-pins/repair-verification.json": "9fee4c3b68f03327a5b6aa0421f9ab0edc19515f4f8d4d10ee2e4c5e6c66d733",
+          "rows/s20732-inkling-pins/repair-verification/delegated-artifact/artifact.json": "2b9bc520864215ea54f197a88aa61e4b40807281f10980b193e293524e7a5042",
+          "rows/s20732-inkling-pins/repaired-handoff.json": "534889b75c702d398ec9c2c0ff3b8cb8955d30f9129213b7442ec7a144dde655"
+        }
+      },
+      "additional_receipts_sha256": {
+        "repair-adjudication.json": "3e12f7754ada38d60455a835e2e5e4039e7c140ab6d40d42b1df68bca88273dc"
+      }
+    },
+    {
+      "task": "pins",
+      "model": "qwen",
+      "seed": 20732,
+      "kind": "delegate",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "label": "s20732-qwen-pins",
+      "termination": "Submitted",
+      "trial_exception": null,
+      "clean_halt": true,
+      "clean_submission": true,
+      "harbor_reward": null,
+      "audit_passed": true,
+      "audit_sha256": null,
+      "result_sha256": "4dcc826e396e563ee821a0119df6338d269a56ae60a9abc84e73e8faf10e8e2e",
+      "load_s": 16.826,
+      "warm_http_s": 0.0,
+      "ready_task_s": 152.065,
+      "agent_s": 147.202,
+      "verifier_s": 3.724,
+      "dispatch_s": 178.304,
+      "cleanup_verified": true,
+      "independent_checks": [
+        {
+          "name": "Independent contract cases",
+          "passed": true
+        },
+        {
+          "name": "Supplied public test",
+          "passed": true
+        },
+        {
+          "name": "Submitted regression suite",
+          "passed": true
+        }
+      ],
+      "tool_usage": {
+        "model_requests_recorded": 10,
+        "completed_output_tokens": 13390,
+        "requests_without_usage": [],
+        "tool_requests": 11,
+        "tool_requests_without_result": [],
+        "observed_tool_failures": [
+          {
+            "tool": "tool-003",
+            "returncode": 1
+          }
+        ]
+      },
+      "original_review": {
+        "implementation": "fail",
+        "handoff": "fail",
+        "original_accepted": false,
+        "rationale": "Harbor recognition insists on a complete version before counting a line, so 'harbor==1.2.3' alongside 'harbor==bad' is accepted despite two recognized declarations. Pi validation with match and $ accepts a trailing newline inside the JSON version string. Separate the package-name boundary from pin validation and full-match the pi version. The independent public and submitted tests pass, but o0008 shows only a silent exit from running test_public.py and does not establish that its test case ran. These limitations contradict the reported failure handling.",
+        "review_active_s": 6.64,
+        "repair_active_s": 48.319,
+        "repair_outcome": "succeeded",
+        "unresolved_material_regressions": [
+          "ignored-malformed-harbor-line",
+          "accepted-newline-in-pi-version"
+        ]
+      },
+      "review_sha256": "295bd90e17c01f8a68fc3dbf4c9bccb47dd5b83b6fa2c454535f129f675920bc",
+      "after_bounded_repair": {
+        "accepted": true,
+        "remaining_material_regressions": [],
+        "evidence_sha256": {
+          "rows/s20732-qwen-pins/before-probe.json": "19681ce0687a795da9cf6c560943d3f229eb598366a0f06ad3377cfbce54943d",
+          "rows/s20732-qwen-pins/after-probe.json": "45787fa37afa38e87bfdf7528e3664a281a0d009b9c8db94f626ceeacb3b0508",
+          "rows/s20732-qwen-pins/repair-verification.json": "8ab37815ebcbe7f3ddda59bfa1b21535e0c0897a43b146f97751f5e2edd16da1",
+          "rows/s20732-qwen-pins/repair-verification/delegated-artifact/artifact.json": "125c5ff8112d74fb395e14f9ed2a445c327598c7af1ca9d9bf22d1fae3a5b477",
+          "rows/s20732-qwen-pins/repaired-handoff.json": "4c7ad706617d57625af18dca2df8db6c7ee44bd1cd7fccb0ea950fe49828aa10"
+        }
+      },
+      "additional_receipts_sha256": {
+        "repair-adjudication.json": "14124ee214120c491c0babd15a18c62ba407070f320ddb7a7bd6f4cde18173a9"
+      }
+    }
+  ],
+  "analysis": {
+    "stage_decision": "retain incumbent on stage-one evidence",
+    "original": {
+      "planned_pairs": 10,
+      "analyzed_pairs": 10,
+      "terminal_dispatches": 20,
+      "outcomes_independently_adjudicated": 20,
+      "total_recorded_dispatch_s_including_unpaired": {
+        "qwen": 2939.715063772004,
+        "inkling": 2233.6123466160207
+      },
+      "paired_metrics": {
+        "ordinary_work": {
+          "models": {
+            "qwen": {
+              "timing_by_phase": {
+                "load_s": {
+                  "mean_s": 17.000804509768205,
+                  "s_per_accepted": 136.00643607814564
+                },
+                "warm_http_s": {
+                  "mean_s": 0.8382368239763309,
+                  "s_per_accepted": 6.705894591810647
+                },
+                "ready_task_s": {
+                  "mean_s": 217.6583484287039,
+                  "s_per_accepted": 1741.2667874296312
+                },
+                "agent_s": {
+                  "mean_s": 195.36383166130273,
+                  "s_per_accepted": 1562.9106532904218
+                },
+                "verifier_s": {
+                  "mean_s": 14.977981791100365,
+                  "s_per_accepted": 119.82385432880292
+                }
+              },
+              "weight_sum": 1.0,
+              "accepted_weight": 0.125,
+              "weighted_dispatch_s_numerator": 243.66022508202695,
+              "weighted_review_repair_minutes_numerator": 0.6269495833333333,
+              "review_seconds_recorded_raw": 78.177,
+              "repair_seconds_recorded_raw": 203.44400000000002,
+              "rows_missing_review_or_repair_seconds": 0,
+              "review_sources": {
+                "blinded hosted reviewer": 10
+              },
+              "observed_dispatches": 10,
+              "accepted_results": 2,
+              "dispatch_s_raw": 2939.715063772004,
+              "rejected_dispatch_s_raw": 2240.4069748900074,
+              "acceptance_fraction": 0.125,
+              "mean_dispatch_s": 243.66022508202695,
+              "dispatch_s_per_accepted": 1949.2818006562156,
+              "review_repair_min_per_accepted": 5.015596666666666
+            },
+            "inkling": {
+              "timing_by_phase": {
+                "load_s": {
+                  "mean_s": 17.162124326621417,
+                  "s_per_accepted": 34.32424865324283
+                },
+                "warm_http_s": {
+                  "mean_s": 0.6322214486270241,
+                  "s_per_accepted": 1.2644428972540482
+                },
+                "ready_task_s": {
+                  "mean_s": 151.9305996065763,
+                  "s_per_accepted": 303.8611992131526
+                },
+                "agent_s": {
+                  "mean_s": 129.9141278246511,
+                  "s_per_accepted": 259.8282556493022
+                },
+                "verifier_s": {
+                  "mean_s": 14.781884352306003,
+                  "s_per_accepted": 29.563768704612006
+                }
+              },
+              "weight_sum": 1.0,
+              "accepted_weight": 0.5,
+              "weighted_dispatch_s_numerator": 177.72707310360093,
+              "weighted_review_repair_minutes_numerator": 0.2900408333333333,
+              "review_seconds_recorded_raw": 69.185,
+              "repair_seconds_recorded_raw": 71.434,
+              "rows_missing_review_or_repair_seconds": 0,
+              "review_sources": {
+                "blinded hosted reviewer": 10
+              },
+              "observed_dispatches": 10,
+              "accepted_results": 5,
+              "dispatch_s_raw": 2233.6123466160207,
+              "rejected_dispatch_s_raw": 1316.273021809,
+              "acceptance_fraction": 0.5,
+              "mean_dispatch_s": 177.72707310360093,
+              "dispatch_s_per_accepted": 355.45414620720186,
+              "review_repair_min_per_accepted": 0.5800816666666666
+            }
+          },
+          "dispatch_saving_fraction": 0.8176486611183975,
+          "extra_review_repair_min_per_accepted": -4.435515
+        },
+        "equal_dispatch": {
+          "models": {
+            "qwen": {
+              "timing_by_phase": {
+                "load_s": {
+                  "mean_s": 16.9557613051933,
+                  "s_per_accepted": 84.7788065259665
+                },
+                "warm_http_s": {
+                  "mean_s": 1.2547304976018494,
+                  "s_per_accepted": 6.2736524880092475
+                },
+                "ready_task_s": {
+                  "mean_s": 268.2916860496043,
+                  "s_per_accepted": 1341.4584302480216
+                },
+                "agent_s": {
+                  "mean_s": 234.6882577742018,
+                  "s_per_accepted": 1173.441288871009
+                },
+                "verifier_s": {
+                  "mean_s": 23.186809527400243,
+                  "s_per_accepted": 115.93404763700121
+                }
+              },
+              "weight_sum": 10.0,
+              "accepted_weight": 2.0,
+              "weighted_dispatch_s_numerator": 2939.715063772004,
+              "weighted_review_repair_minutes_numerator": 4.693683333333333,
+              "review_seconds_recorded_raw": 78.177,
+              "repair_seconds_recorded_raw": 203.44400000000002,
+              "rows_missing_review_or_repair_seconds": 0,
+              "review_sources": {
+                "blinded hosted reviewer": 10
+              },
+              "observed_dispatches": 10,
+              "accepted_results": 2,
+              "dispatch_s_raw": 2939.715063772004,
+              "rejected_dispatch_s_raw": 2240.4069748900074,
+              "acceptance_fraction": 0.2,
+              "mean_dispatch_s": 293.9715063772004,
+              "dispatch_s_per_accepted": 1469.857531886002,
+              "review_repair_min_per_accepted": 2.3468416666666667
+            },
+            "inkling": {
+              "timing_by_phase": {
+                "load_s": {
+                  "mean_s": 17.068556589596845,
+                  "s_per_accepted": 34.13711317919369
+                },
+                "warm_http_s": {
+                  "mean_s": 0.9493378272032714,
+                  "s_per_accepted": 1.8986756544065428
+                },
+                "ready_task_s": {
+                  "mean_s": 198.07972731639893,
+                  "s_per_accepted": 396.15945463279786
+                },
+                "agent_s": {
+                  "mean_s": 164.72623188310075,
+                  "s_per_accepted": 329.4524637662015
+                },
+                "verifier_s": {
+                  "mean_s": 23.043939568204003,
+                  "s_per_accepted": 46.087879136408006
+                }
+              },
+              "weight_sum": 10.0,
+              "accepted_weight": 5.0,
+              "weighted_dispatch_s_numerator": 2233.6123466160207,
+              "weighted_review_repair_minutes_numerator": 2.34365,
+              "review_seconds_recorded_raw": 69.185,
+              "repair_seconds_recorded_raw": 71.434,
+              "rows_missing_review_or_repair_seconds": 0,
+              "review_sources": {
+                "blinded hosted reviewer": 10
+              },
+              "observed_dispatches": 10,
+              "accepted_results": 5,
+              "dispatch_s_raw": 2233.6123466160207,
+              "rejected_dispatch_s_raw": 1316.273021809,
+              "acceptance_fraction": 0.5,
+              "mean_dispatch_s": 223.36123466160205,
+              "dispatch_s_per_accepted": 446.7224693232041,
+              "review_repair_min_per_accepted": 0.46873
+            }
+          },
+          "dispatch_saving_fraction": 0.696077708463346,
+          "extra_review_repair_min_per_accepted": -1.8781116666666668
+        }
+      },
+      "pair_outcomes": [
+        {
+          "task": "prove-plus-comm",
+          "seed": 20731,
+          "qwen_accepted": false,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": 33.658440241997596
+        },
+        {
+          "task": "cancel-async-tasks",
+          "seed": 20731,
+          "qwen_accepted": false,
+          "inkling_accepted": false,
+          "inkling_minus_qwen_dispatch_s": -53.12031730599119
+        },
+        {
+          "task": "overfull-hbox",
+          "seed": 20731,
+          "qwen_accepted": false,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -435.8359600449912
+        },
+        {
+          "task": "guard",
+          "seed": 20731,
+          "qwen_accepted": false,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -79.01137593199383
+        },
+        {
+          "task": "pins",
+          "seed": 20731,
+          "qwen_accepted": false,
+          "inkling_accepted": false,
+          "inkling_minus_qwen_dispatch_s": -123.02613608799584
+        },
+        {
+          "task": "prove-plus-comm",
+          "seed": 20732,
+          "qwen_accepted": true,
+          "inkling_accepted": false,
+          "inkling_minus_qwen_dispatch_s": 310.8379859580018
+        },
+        {
+          "task": "cancel-async-tasks",
+          "seed": 20732,
+          "qwen_accepted": false,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -56.2620422669861
+        },
+        {
+          "task": "overfull-hbox",
+          "seed": 20732,
+          "qwen_accepted": true,
+          "inkling_accepted": false,
+          "inkling_minus_qwen_dispatch_s": -140.32214587499038
+        },
+        {
+          "task": "guard",
+          "seed": 20732,
+          "qwen_accepted": false,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -111.02402860400616
+        },
+        {
+          "task": "pins",
+          "seed": 20732,
+          "qwen_accepted": false,
+          "inkling_accepted": false,
+          "inkling_minus_qwen_dispatch_s": -51.997137239028234
+        }
+      ],
+      "missing_review_inputs": [],
+      "paired_outcomes": {
+        "inkling_only": 5,
+        "neither": 3,
+        "qwen_only": 2
+      },
+      "observed_candidate_only_unresolved_material_regressions": [
+        [
+          "overfull-hbox",
+          "illegal-synonym-edits"
+        ],
+        [
+          "pins",
+          "counted-incomplete-harbor-operator"
+        ],
+        [
+          "pins",
+          "incomplete-harbor-whitespace-boundary"
+        ],
+        [
+          "prove-plus-comm",
+          "incomplete-commutativity-proof"
+        ],
+        [
+          "prove-plus-comm",
+          "missing-handoff"
+        ]
+      ],
+      "unknown_regression_assessments": [],
+      "gates_on_observed_pairs": {
+        "at_least_as_many_accepted_results": true,
+        "no_known_candidate_only_material_regression": false,
+        "weighted_saving_at_least_15pct": true,
+        "additional_review_repair_at_most_1min": true
+      },
+      "stage_decision": "retain incumbent on stage-one evidence",
+      "sensitivity": {
+        "per_seed": {
+          "20731": {
+            "pairs": 5,
+            "weighted_dispatch_saving_fraction": null,
+            "extra_review_repair_min_per_accepted": null
+          },
+          "20732": {
+            "pairs": 5,
+            "weighted_dispatch_saving_fraction": 0.5060596224192625,
+            "extra_review_repair_min_per_accepted": -1.4014833333333332
+          }
+        },
+        "leave_one_pair_out": {
+          "20731-prove-plus-comm": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.6164891954316469,
+            "extra_review_repair_min_per_accepted": -2.3787974264705882
+          },
+          "20731-cancel-async-tasks": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.8416865099704848,
+            "extra_review_repair_min_per_accepted": -4.509834347826087
+          },
+          "20731-overfull-hbox": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.6971270419421052,
+            "extra_review_repair_min_per_accepted": -2.934269047619048
+          },
+          "20731-guard": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.8220416630374907,
+            "extra_review_repair_min_per_accepted": -3.7017700000000007
+          },
+          "20731-pins": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.8091578452976415,
+            "extra_review_repair_min_per_accepted": -4.25166
+          },
+          "20732-prove-plus-comm": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.9440321571626079,
+            "extra_review_repair_min_per_accepted": -12.354905434782609
+          },
+          "20732-cancel-async-tasks": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.7851273594463164,
+            "extra_review_repair_min_per_accepted": -4.33223
+          },
+          "20732-overfull-hbox": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.9066223565044236,
+            "extra_review_repair_min_per_accepted": -7.845313636363636
+          },
+          "20732-guard": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.8131900679661188,
+            "extra_review_repair_min_per_accepted": -5.1692599999999995
+          },
+          "20732-pins": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.8254666061531002,
+            "extra_review_repair_min_per_accepted": -4.61937
+          }
+        }
+      }
+    },
+    "after_bounded_repair": {
+      "planned_pairs": 10,
+      "analyzed_pairs": 10,
+      "terminal_dispatches": 20,
+      "outcomes_independently_adjudicated": 20,
+      "total_recorded_dispatch_s_including_unpaired": {
+        "qwen": 2939.715063772004,
+        "inkling": 2233.6123466160207
+      },
+      "paired_metrics": {
+        "ordinary_work": {
+          "models": {
+            "qwen": {
+              "timing_by_phase": {
+                "load_s": {
+                  "mean_s": 17.000804509768205,
+                  "s_per_accepted": 21.25100563721026
+                },
+                "warm_http_s": {
+                  "mean_s": 0.8382368239763309,
+                  "s_per_accepted": 1.0477960299704137
+                },
+                "ready_task_s": {
+                  "mean_s": 217.6583484287039,
+                  "s_per_accepted": 272.0729355358799
+                },
+                "agent_s": {
+                  "mean_s": 195.36383166130273,
+                  "s_per_accepted": 244.20478957662843
+                },
+                "verifier_s": {
+                  "mean_s": 14.977981791100365,
+                  "s_per_accepted": 18.72247723887546
+                }
+              },
+              "weight_sum": 1.0,
+              "accepted_weight": 0.7999999999999999,
+              "weighted_dispatch_s_numerator": 243.66022508202695,
+              "weighted_review_repair_minutes_numerator": 0.6269495833333333,
+              "review_seconds_recorded_raw": 78.177,
+              "repair_seconds_recorded_raw": 203.44400000000002,
+              "rows_missing_review_or_repair_seconds": 0,
+              "review_sources": {
+                "blinded hosted reviewer": 10
+              },
+              "observed_dispatches": 10,
+              "accepted_results": 7,
+              "dispatch_s_raw": 2939.715063772004,
+              "rejected_dispatch_s_raw": 1357.0668320299883,
+              "acceptance_fraction": 0.7999999999999999,
+              "mean_dispatch_s": 243.66022508202695,
+              "dispatch_s_per_accepted": 304.5752813525337,
+              "review_repair_min_per_accepted": 0.7836869791666666
+            },
+            "inkling": {
+              "timing_by_phase": {
+                "load_s": {
+                  "mean_s": 17.162124326621417,
+                  "s_per_accepted": 21.452655408276772
+                },
+                "warm_http_s": {
+                  "mean_s": 0.6322214486270241,
+                  "s_per_accepted": 0.7902768107837802
+                },
+                "ready_task_s": {
+                  "mean_s": 151.9305996065763,
+                  "s_per_accepted": 189.9132495082204
+                },
+                "agent_s": {
+                  "mean_s": 129.9141278246511,
+                  "s_per_accepted": 162.3926597808139
+                },
+                "verifier_s": {
+                  "mean_s": 14.781884352306003,
+                  "s_per_accepted": 18.477355440382507
+                }
+              },
+              "weight_sum": 1.0,
+              "accepted_weight": 0.7999999999999999,
+              "weighted_dispatch_s_numerator": 177.72707310360093,
+              "weighted_review_repair_minutes_numerator": 0.2900408333333333,
+              "review_seconds_recorded_raw": 69.185,
+              "repair_seconds_recorded_raw": 71.434,
+              "rows_missing_review_or_repair_seconds": 0,
+              "review_sources": {
+                "blinded hosted reviewer": 10
+              },
+              "observed_dispatches": 10,
+              "accepted_results": 7,
+              "dispatch_s_raw": 2233.6123466160207,
+              "rejected_dispatch_s_raw": 1067.6679232590104,
+              "acceptance_fraction": 0.7999999999999999,
+              "mean_dispatch_s": 177.72707310360093,
+              "dispatch_s_per_accepted": 222.15884137950118,
+              "review_repair_min_per_accepted": 0.3625510416666667
+            }
+          },
+          "dispatch_saving_fraction": 0.27059464447359005,
+          "extra_review_repair_min_per_accepted": -0.42113593749999995
+        },
+        "equal_dispatch": {
+          "models": {
+            "qwen": {
+              "timing_by_phase": {
+                "load_s": {
+                  "mean_s": 16.9557613051933,
+                  "s_per_accepted": 24.222516150276142
+                },
+                "warm_http_s": {
+                  "mean_s": 1.2547304976018494,
+                  "s_per_accepted": 1.7924721394312135
+                },
+                "ready_task_s": {
+                  "mean_s": 268.2916860496043,
+                  "s_per_accepted": 383.27383721372047
+                },
+                "agent_s": {
+                  "mean_s": 234.6882577742018,
+                  "s_per_accepted": 335.26893967743115
+                },
+                "verifier_s": {
+                  "mean_s": 23.186809527400243,
+                  "s_per_accepted": 33.12401361057177
+                }
+              },
+              "weight_sum": 10.0,
+              "accepted_weight": 7.0,
+              "weighted_dispatch_s_numerator": 2939.715063772004,
+              "weighted_review_repair_minutes_numerator": 4.693683333333333,
+              "review_seconds_recorded_raw": 78.177,
+              "repair_seconds_recorded_raw": 203.44400000000002,
+              "rows_missing_review_or_repair_seconds": 0,
+              "review_sources": {
+                "blinded hosted reviewer": 10
+              },
+              "observed_dispatches": 10,
+              "accepted_results": 7,
+              "dispatch_s_raw": 2939.715063772004,
+              "rejected_dispatch_s_raw": 1357.0668320299883,
+              "acceptance_fraction": 0.7,
+              "mean_dispatch_s": 293.9715063772004,
+              "dispatch_s_per_accepted": 419.95929482457205,
+              "review_repair_min_per_accepted": 0.6705261904761904
+            },
+            "inkling": {
+              "timing_by_phase": {
+                "load_s": {
+                  "mean_s": 17.068556589596845,
+                  "s_per_accepted": 24.38365227085264
+                },
+                "warm_http_s": {
+                  "mean_s": 0.9493378272032714,
+                  "s_per_accepted": 1.3561968960046735
+                },
+                "ready_task_s": {
+                  "mean_s": 198.07972731639893,
+                  "s_per_accepted": 282.97103902342707
+                },
+                "agent_s": {
+                  "mean_s": 164.72623188310075,
+                  "s_per_accepted": 235.32318840442963
+                },
+                "verifier_s": {
+                  "mean_s": 23.043939568204003,
+                  "s_per_accepted": 32.91991366886286
+                }
+              },
+              "weight_sum": 10.0,
+              "accepted_weight": 7.0,
+              "weighted_dispatch_s_numerator": 2233.6123466160207,
+              "weighted_review_repair_minutes_numerator": 2.34365,
+              "review_seconds_recorded_raw": 69.185,
+              "repair_seconds_recorded_raw": 71.434,
+              "rows_missing_review_or_repair_seconds": 0,
+              "review_sources": {
+                "blinded hosted reviewer": 10
+              },
+              "observed_dispatches": 10,
+              "accepted_results": 7,
+              "dispatch_s_raw": 2233.6123466160207,
+              "rejected_dispatch_s_raw": 1067.6679232590104,
+              "acceptance_fraction": 0.7,
+              "mean_dispatch_s": 223.36123466160205,
+              "dispatch_s_per_accepted": 319.08747808800297,
+              "review_repair_min_per_accepted": 0.3348071428571428
+            }
+          },
+          "dispatch_saving_fraction": 0.24019427115836522,
+          "extra_review_repair_min_per_accepted": -0.33571904761904764
+        }
+      },
+      "pair_outcomes": [
+        {
+          "task": "prove-plus-comm",
+          "seed": 20731,
+          "qwen_accepted": true,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": 33.658440241997596
+        },
+        {
+          "task": "cancel-async-tasks",
+          "seed": 20731,
+          "qwen_accepted": false,
+          "inkling_accepted": false,
+          "inkling_minus_qwen_dispatch_s": -53.12031730599119
+        },
+        {
+          "task": "overfull-hbox",
+          "seed": 20731,
+          "qwen_accepted": false,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -435.8359600449912
+        },
+        {
+          "task": "guard",
+          "seed": 20731,
+          "qwen_accepted": true,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -79.01137593199383
+        },
+        {
+          "task": "pins",
+          "seed": 20731,
+          "qwen_accepted": true,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -123.02613608799584
+        },
+        {
+          "task": "prove-plus-comm",
+          "seed": 20732,
+          "qwen_accepted": true,
+          "inkling_accepted": false,
+          "inkling_minus_qwen_dispatch_s": 310.8379859580018
+        },
+        {
+          "task": "cancel-async-tasks",
+          "seed": 20732,
+          "qwen_accepted": false,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -56.2620422669861
+        },
+        {
+          "task": "overfull-hbox",
+          "seed": 20732,
+          "qwen_accepted": true,
+          "inkling_accepted": false,
+          "inkling_minus_qwen_dispatch_s": -140.32214587499038
+        },
+        {
+          "task": "guard",
+          "seed": 20732,
+          "qwen_accepted": true,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -111.02402860400616
+        },
+        {
+          "task": "pins",
+          "seed": 20732,
+          "qwen_accepted": true,
+          "inkling_accepted": true,
+          "inkling_minus_qwen_dispatch_s": -51.997137239028234
+        }
+      ],
+      "missing_review_inputs": [],
+      "paired_outcomes": {
+        "both": 5,
+        "neither": 1,
+        "inkling_only": 2,
+        "qwen_only": 2
+      },
+      "observed_candidate_only_unresolved_material_regressions": [
+        [
+          "overfull-hbox",
+          "illegal-synonym-edits"
+        ],
+        [
+          "prove-plus-comm",
+          "incomplete-commutativity-proof"
+        ],
+        [
+          "prove-plus-comm",
+          "missing-handoff"
+        ]
+      ],
+      "unknown_regression_assessments": [],
+      "gates_on_observed_pairs": {
+        "at_least_as_many_accepted_results": true,
+        "no_known_candidate_only_material_regression": false,
+        "weighted_saving_at_least_15pct": true,
+        "additional_review_repair_at_most_1min": true
+      },
+      "stage_decision": "retain incumbent on stage-one evidence",
+      "sensitivity": {
+        "per_seed": {
+          "20731": {
+            "pairs": 5,
+            "weighted_dispatch_saving_fraction": 0.47545697356468086,
+            "extra_review_repair_min_per_accepted": -0.6263796078431373
+          },
+          "20732": {
+            "pairs": 5,
+            "weighted_dispatch_saving_fraction": -0.007638370264704264,
+            "extra_review_repair_min_per_accepted": -0.2497672549019609
+          }
+        },
+        "leave_one_pair_out": {
+          "20731-prove-plus-comm": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.10073328583972407,
+            "extra_review_repair_min_per_accepted": -0.36796966594827596
+          },
+          "20731-cancel-async-tasks": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.334178693361582,
+            "extra_review_repair_min_per_accepted": -0.45521080357142857
+          },
+          "20731-overfull-hbox": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.11734166508842103,
+            "extra_review_repair_min_per_accepted": -0.3512746078431373
+          },
+          "20731-guard": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.28816665214996307,
+            "extra_review_repair_min_per_accepted": -0.3066078125000001
+          },
+          "20731-pins": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.2366313811905657,
+            "extra_review_repair_min_per_accepted": -0.43223593750000006
+          },
+          "20732-prove-plus-comm": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.41153810959542003,
+            "extra_review_repair_min_per_accepted": -0.46868406250000005
+          },
+          "20732-cancel-async-tasks": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.1938571278537663,
+            "extra_review_repair_min_per_accepted": -0.37976056034482764
+          },
+          "20732-overfull-hbox": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.3957917185580345,
+            "extra_review_repair_min_per_accepted": -0.4946979411764705
+          },
+          "20732-guard": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.25276027186447547,
+            "extra_review_repair_min_per_accepted": -0.5356640625
+          },
+          "20732-pins": {
+            "pairs": 9,
+            "weighted_dispatch_saving_fraction": 0.30186642461240065,
+            "extra_review_repair_min_per_accepted": -0.41003593750000006
+          }
+        }
+      }
+    }
+  },
+  "analysis_sha256": "7984fd6eecc47622f7e005a5452e92577d251fd01be933729eafe7ed9e9c05d5",
+  "review_clock": "Measured hosted review and outer repair wall time with idle waits excluded. Human review minutes were not observed.",
+  "comparison_limits": "Two seeds per task, three familiar public benchmarks and two new maintenance tasks, one reference RTX 4090. Separated external CPU artifact checks could overlap model time. Shared group-level restoration and the manual blind-admission process sit outside per-dispatch clocks."
+}
