@@ -64,3 +64,27 @@ source $HOME/.local/bin/env
         )
         with self.assertRaises(ValueError):
             prepare.offline_verifier(original.replace("8.4.1", "9.0.0"))
+
+
+class PiRequestTests(unittest.TestCase):
+    def test_native_agent_then_tool_free_compaction(self):
+        pi = import_module("examples.harbor-terminus.pi_runner")
+        opts = dict(model="test", sampling={"seed": 42}, warm=False, max_tokens=8192)
+        data = {
+            "model": "test",
+            "tools": [{"function": {"name": name}} for name in sorted(pi.TOOLS)],
+        }
+        self.assertEqual(pi.model_request(data, first=True, **opts)["max_tokens"], 8192)
+        summary = {"model": "test", "max_completion_tokens": 300}
+        payload = pi.model_request(summary, first=False, **opts)
+        self.assertNotIn("tools", payload)
+        self.assertNotIn("max_completion_tokens", payload)
+        self.assertEqual((payload["max_tokens"], payload["seed"]), (300, 42))
+        with self.assertRaises(ValueError):
+            pi.model_request(summary, first=True, **opts)
+        with self.assertRaises(ValueError):
+            pi.model_request(
+                {**data, "tools": [{"function": {"name": "extra"}}]},
+                first=False,
+                **opts,
+            )

@@ -64,6 +64,24 @@ def docker_tool(cid, command, timeout):
     return packet
 
 
+def model_request(data, *, model, sampling, first, warm, max_tokens):
+    """pi advertises four native tools on agent turns and none for a summary."""
+    names = [tool["function"]["name"] for tool in data.get("tools", [])]
+    if (first or names) and (len(names) != len(TOOLS) or set(names) != TOOLS):
+        raise ValueError("Unexpected active pi tools")
+    if data["model"] != model:
+        raise ValueError("Unexpected model")
+    payload = {**data, **sampling}
+    requested = payload.pop(
+        "max_completion_tokens", payload.get("max_tokens", max_tokens)
+    )
+    payload["max_tokens"] = 1 if warm else min(requested, max_tokens)
+    if warm:
+        payload["stream"] = False
+        payload.pop("stream_options", None)
+    return payload
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -91,15 +109,14 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if self.path != "/v1/chat/completions":
                 raise ValueError("Unsupported bridge operation")
-            tools = [t["function"]["name"] for t in data["tools"]]
-            if len(tools) != 4 or set(tools) != TOOLS or data["model"] != bridge.model:
-                raise ValueError("Unexpected model or active pi tools")
-            data.update(bridge.sampling)
-            data.pop("max_completion_tokens", None)
-            data["max_tokens"] = 1 if bridge.warm else bridge.max_tokens
-            if bridge.warm:
-                data.update(stream=False)
-                data.pop("stream_options", None)
+            data = model_request(
+                data,
+                model=bridge.model,
+                sampling=bridge.sampling,
+                first=bridge.calls == 0,
+                warm=bridge.warm,
+                max_tokens=bridge.max_tokens,
+            )
             bridge.calls += 1
             if bridge.calls > (1 if bridge.warm else bridge.max_requests):
                 raise ValueError("Request limit reached")
@@ -118,9 +135,24 @@ class Handler(BaseHTTPRequestHandler):
                 )
                 response = conn.getresponse()
                 if response.status != 200:
-                    raise RuntimeError(
-                        f"Backend HTTP {response.status}: {response.read(2048)!r}"
+                    # pi uses provider diagnostics to decide whether to compact and retry.
+                    body = response.read(65536)
+                    path.with_suffix(".http-error.json").write_text(
+                        json.dumps(
+                            {
+                                "status": response.status,
+                                "body": body.decode(errors="replace"),
+                            }
+                        )
                     )
+                    self.send_response(response.status)
+                    self.send_header(
+                        "Content-Type",
+                        response.getheader("Content-Type") or "application/json",
+                    )
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
                 if bridge.warm:
                     (bridge.output / "warmup.json").write_bytes(response.read())
                     self.send_response(200)
