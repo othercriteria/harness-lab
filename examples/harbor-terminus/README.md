@@ -242,3 +242,5 @@ Each cell used one warm attempt at seed 19550, with the upstream 900-second agen
 The external pi adapter stages the pinned CLI on the controller and routes its native read, edit, write and bash tools to the offline task. The three harnesses can share a prepared task, image identities, artifact transfer policy and upstream verifier. [Setup, settings and trace files](pi.md)
 
 The calendar task exercises all three agents on a fresh set of constraints and checks integrity of the inputs after submission. [Generation budgets and calendar scheduling](scheduling.md)
+
+The Inkling Coq replay measures the effect of native reasoning effort and shows when the inference server releases a slot after a client interrupts repetitive output. [Reasoning repetition and cancellation](reasoning-repetition.md)

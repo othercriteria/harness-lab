@@ -1,0 +1,466 @@
+{
+  "issue": 134,
+  "qualification": "Exposed single Coq seed on one RTX 4090 using Inkling IQ4_NL, Q8 KV, DSpark 2 and microbatch 512. Diagnostic, outside the frozen #87 comparison.",
+  "complete_proof_runs": [
+    {
+      "condition": "archived medium",
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "effort": 0.7,
+      "seed": 20732,
+      "upstream_reward": 0.0,
+      "separate_proof_audit": false,
+      "audit_sha256": "208fa5865f24819e3cf6187da1e2813f42c1d2a33d3e9cc1d3f8a0d667ba51ba",
+      "original_result_sha256": "f95219ed05f102c58db619362bb336a7438f4742da1fbbb768636d8ffff06a21",
+      "agent_wall_seconds": 343.559,
+      "completed_requests": 16,
+      "generated_tokens": 49504,
+      "length_terminated": 3,
+      "source_sha256": "00b55f9903070e3d022f5342fce8202c9a6b46bab6b735afebe3b464836d765f"
+    },
+    {
+      "condition": "fresh low",
+      "trial": "h79-prove-plus-comm-low-effort-s20732",
+      "effort": 0.2,
+      "seed": 20732,
+      "upstream_reward": 1.0,
+      "separate_proof_audit": true,
+      "audit_sha256": "22658de425ced14176e1c782d3e5ac07f5994607de9348573f20c4d449ee77fe",
+      "original_result_sha256": "3a6b4e4e4f3b00565f42add9068756f8dae337ec819f6228a7f9291b9da5f4c7",
+      "agent_wall_seconds": 15.041,
+      "completed_requests": 5,
+      "generated_tokens": 1756,
+      "length_terminated": 0,
+      "source_sha256": "3682ef25f07fa4de6681f5fea40be7ce46e3372b3765845b2af584d606e80381"
+    },
+    {
+      "condition": "fresh medium",
+      "trial": "h79-prove-plus-comm-medium-repeat-s20732",
+      "effort": 0.7,
+      "seed": 20732,
+      "upstream_reward": 1.0,
+      "separate_proof_audit": true,
+      "audit_sha256": "8b5d34fe0c6c88afcedb2730b24141a23df317c82d6ec8c5a57a96c95d97dd10",
+      "original_result_sha256": "4f5b61f918fe94fa9882a3cea2699851cde7c98765bbe162713225e4049101ee",
+      "agent_wall_seconds": 57.632,
+      "completed_requests": 13,
+      "generated_tokens": 6792,
+      "length_terminated": 0,
+      "source_sha256": "3682ef25f07fa4de6681f5fea40be7ce46e3372b3765845b2af584d606e80381"
+    }
+  ],
+  "request_replay": {
+    "replay_scope": {
+      "development_responses": 648,
+      "development_trials": 33,
+      "live_cutoff_firings": 5,
+      "eventual_tool_calls_among_firings": 0,
+      "separate_prior_qualification_responses": 58,
+      "additional_firings": 0
+    },
+    "trace_id": "#87 Inkling seed 20732 prove-plus-comm call 14",
+    "config_arm": {
+      "config-control": {
+        "template_identical_except_effort": true,
+        "baseline_matches_archive": true,
+        "rendered_values": {
+          "base": [
+            "0.7"
+          ],
+          "low": [
+            "0.2"
+          ]
+        }
+      },
+      "config-loop": {
+        "template_identical_except_effort": true,
+        "baseline_matches_archive": true,
+        "rendered_values": {
+          "base": [
+            "0.7"
+          ],
+          "low": [
+            "0.2"
+          ]
+        }
+      }
+    },
+    "observations": {
+      "config-control-low": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 259,
+        "prompt_tokens": 12617,
+        "cached_prompt_tokens": 12613,
+        "http_wall_s": 2.0026,
+        "tools": [
+          "finish_attempt"
+        ],
+        "detection": null,
+        "tool_function_digest": "279fa2d4d9767e5a07306bfbcd8218911124b5391d54f834adbf236b77903667"
+      },
+      "config-control-baseline": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 389,
+        "prompt_tokens": 12617,
+        "cached_prompt_tokens": 12613,
+        "http_wall_s": 2.9218,
+        "tools": [
+          "finish_attempt"
+        ],
+        "detection": null,
+        "tool_function_digest": "3e3aa8862599c7cda2e8d037cfd661e03871bb7e3737d98a40aa5fc413476315"
+      },
+      "config-loop-low": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 1110,
+        "prompt_tokens": 20765,
+        "cached_prompt_tokens": 20761,
+        "http_wall_s": 8.0503,
+        "tools": [
+          "bash"
+        ],
+        "detection": null,
+        "tool_function_digest": "83f0f1efeb63fbc317151474f7a0a7b97d92e230ecee50316035d42f5bb7a86f"
+      },
+      "config-loop-baseline": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 880,
+        "prompt_tokens": 20765,
+        "cached_prompt_tokens": 20761,
+        "http_wall_s": 6.4311,
+        "tools": [
+          "bash"
+        ],
+        "detection": null,
+        "tool_function_digest": "97a86435c1c8e777317e38a963ed814bcfdc04fcba38f2324c36f44de25801fa"
+      },
+      "normal-1-single": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 720,
+        "prompt_tokens": 4514,
+        "cached_prompt_tokens": 4510,
+        "http_wall_s": 5.7508,
+        "tools": [
+          "bash"
+        ],
+        "detection": null,
+        "tool_function_digest": "81954891f2845af29fe3ca4ad258dc7425697e2338f9010e3bcdd39ecfab9c85"
+      },
+      "normal-2-stream": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 720,
+        "prompt_tokens": 4514,
+        "cached_prompt_tokens": 4510,
+        "http_wall_s": 6.0036,
+        "tools": [
+          "bash"
+        ],
+        "detection": null,
+        "tool_function_digest": "81954891f2845af29fe3ca4ad258dc7425697e2338f9010e3bcdd39ecfab9c85"
+      },
+      "normal-3-stream": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 720,
+        "prompt_tokens": 4514,
+        "cached_prompt_tokens": 4510,
+        "http_wall_s": 6.0668,
+        "tools": [
+          "bash"
+        ],
+        "detection": null,
+        "tool_function_digest": "81954891f2845af29fe3ca4ad258dc7425697e2338f9010e3bcdd39ecfab9c85"
+      },
+      "normal-4-single": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 720,
+        "prompt_tokens": 4514,
+        "cached_prompt_tokens": 4510,
+        "http_wall_s": 6.0162,
+        "tools": [
+          "bash"
+        ],
+        "detection": null,
+        "tool_function_digest": "81954891f2845af29fe3ca4ad258dc7425697e2338f9010e3bcdd39ecfab9c85"
+      },
+      "loop-observe": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 880,
+        "prompt_tokens": 20765,
+        "cached_prompt_tokens": 20761,
+        "http_wall_s": 6.8145,
+        "tools": [
+          "bash"
+        ],
+        "detection": null,
+        "tool_function_digest": "97a86435c1c8e777317e38a963ed814bcfdc04fcba38f2324c36f44de25801fa"
+      },
+      "loop-cut": {
+        "complete": true,
+        "finish_reason": "tool_calls",
+        "completion_tokens": 880,
+        "prompt_tokens": 20765,
+        "cached_prompt_tokens": 20761,
+        "http_wall_s": 6.7301,
+        "tools": [
+          "bash"
+        ],
+        "detection": null,
+        "tool_function_digest": "97a86435c1c8e777317e38a963ed814bcfdc04fcba38f2324c36f44de25801fa"
+      }
+    },
+    "normal_ABBA": {
+      "matched_outputs_and_usage_per_pair": [
+        true,
+        true
+      ],
+      "mean_nonstream_s": 5.8835,
+      "mean_stream_s": 6.0352,
+      "mean_extra_seconds": 0.1517,
+      "mean_percent": 2.579,
+      "pairs": 2
+    },
+    "natural_loop_recurred": false,
+    "actual_partial_tokens": null,
+    "live_cutoff_latency_s": null,
+    "actual_tools_executed": 0,
+    "lifecycle": {
+      "backend_exit": 0,
+      "guard_passed": true,
+      "ollama_transaction_ok": true
+    },
+    "receipts_sha256": {
+      "transport-001/result.json": "8b3e7a408950750b70c67be666ab72dc51bbc0dc5b62f307d6285e3b2d6b3057",
+      "transport-design.json": "2968c10abd964a94787ce62f0be6a3fa2c5b70dc647c57c41ff8b40067c0d9bd",
+      "transport-action-review.json": "6ad946ac283d60bbee38753f1a32961f6f8dade879f499adc9cfe084b8bcf483",
+      "replay.json": "a0405f6e2aa49d5881d6dec1d948735f1e4f56dfe419a84cb4f3696eb80fbf62",
+      "secondary-replay.json": "a1b808f344bdce587d970a34b47cad5ba5c06025f9bc8d46db4bfa605b18c515",
+      "stream-controls.json": "2336d90a6516442d6127cde0a2bfe270f6ee361568fe7cec94aa315f9a5b5ab1"
+    }
+  },
+  "stream_disconnect": {
+    "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+    "status": "completed",
+    "one_owned_slot": 0,
+    "natural": {
+      "archive_request": 15,
+      "prewarm_request": 14,
+      "prewarm_completion_tokens": 1,
+      "historical_cached_prompt_tokens": 20761,
+      "live_cached_prompt_tokens": null,
+      "detection": {
+        "period_paragraphs": 4,
+        "copies": 15,
+        "block_bytes": 552,
+        "completed_block_bytes": 8280,
+        "reasoning_position_bytes": 10307,
+        "reasoning_received_bytes": 10307,
+        "seconds": 29.11764216001029
+      },
+      "busy_before_disconnect": true,
+      "first_idle_observation_after_close_s": 0.022480471001472324,
+      "idle_samples": [
+        {
+          "id": 0,
+          "busy": false,
+          "after_close_s": 0.022480471001472324
+        },
+        {
+          "id": 0,
+          "busy": false,
+          "after_close_s": 0.09493989701149985
+        }
+      ],
+      "final_usage": null,
+      "token_position": null,
+      "partial_tool_calls_observed": 0,
+      "tool_calls_executed": 0
+    },
+    "synthetic": {
+      "archive_request": 14,
+      "trigger": "artificial_prefix_byte_limit",
+      "trigger_s": 0.8792804519762285,
+      "reasoning_bytes": 257,
+      "busy_before_disconnect": true,
+      "first_idle_observation_after_close_s": 0.09305805401527323,
+      "slot_samples": [
+        {
+          "id": 0,
+          "busy": true,
+          "after_close_s": 0.022191647003637627
+        },
+        {
+          "id": 0,
+          "busy": false,
+          "after_close_s": 0.09305805401527323
+        },
+        {
+          "id": 0,
+          "busy": false,
+          "after_close_s": 0.1649095960019622
+        }
+      ],
+      "final_usage": null,
+      "token_position": null,
+      "tool_calls_executed": 0
+    },
+    "next_ordinary_request": {
+      "archive_request": 1,
+      "finish": "tool_calls",
+      "tool_names": [
+        "bash"
+      ],
+      "completion_tokens": 48,
+      "service_wall_s": 0.8579777690174524,
+      "executed_tools": 0
+    },
+    "qualification": "Natural cutoff is demonstrated on a four-paragraph recurrence. The interrupted stream has no terminal usage or counterfactual endpoint. Final task success and same-context recovery were not evaluated here. The following ordinary request shows endpoint reuse. First-idle observations are polling bounds.",
+    "lifecycle": {
+      "backend_exit": 0,
+      "memory_guard_passed": true,
+      "ollama_restored": true
+    },
+    "sha256": {
+      "disconnect-002/result.json": "c1c384d27a8083dbe97cd8461d01e80042a86c7ee1d3c5780d916186b566dcb6",
+      "disconnect-002/server-closed.json": "826bf65014a481a73e132e3c5ab2e22dc21bae5476b726d37a87f5663152d416",
+      "disconnect-002-memory/result.json": "d429ea193bfa838a344e2c02df8dfb1a98220ec9ef46d5efb5b08412fefe2076",
+      "disconnect-002-ollama/result.json": "042feb3b8449b4206ffc5dfc24665beeb697b5a6ce564cf22ae5c373430b984e",
+      "disconnect-infrastructure-001.json": "6822a371484384ca6a621f876e13260d1b3e06393acd81261691eb1a298b0f89",
+      "disconnect_control_v2.py": "fa4212603989cbdc0cd88d7dbe67ad30136c751248c53c1d8989635b47343f04",
+      "launch-disconnect-v2.sh": "cda0f97811faa17aef8dca73207fad29b6f6e24791b132a0dad3d051e88102ff",
+      "stream_transport.py": "4b3bf280fbc9d83c0c923fa95ead5d1918e4be9a95e0053a38328dc031b8f59d",
+      "disconnect-002/armed-natural-015.request.json": "4fa4a41399431942a2ac814de6cb02985b030b669ed62fcabc198117706f3b08",
+      "disconnect-002/armed-natural-015.wire": "1ad895cbf4177e5caecd799ea166626d0c3cb8fe62467ca8c9de533f6026670d",
+      "disconnect-002/forced-disconnect-014.wire": "e2ef58b9632b8b528bc5257171050db08cefe25e1f93b8860422fca3ca6024a7",
+      "disconnect-002/post-disconnect-ordinary-001.wire": "3354dd39ff1d89d538045c678132eef8eac01e6d0d13924622ac396373a11592"
+    }
+  },
+  "development_exposure": {
+    "Inkling": {
+      "requests": 207,
+      "seconds": 2269.815633499893,
+      "hit": 5,
+      "hit_seconds": 814.4651195799961
+    },
+    "Qwen": {
+      "requests": 441,
+      "seconds": 5947.128925632249,
+      "hit": 0,
+      "hit_seconds": 0
+    }
+  },
+  "matched_request_15": {
+    "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+    "cap_disposition": "omitted because low returned a structurally valid native tool proposal",
+    "matched_initial_cache": true,
+    "arms": [
+      {
+        "mode": "medium",
+        "rendered_effort": "0.7",
+        "prefix_tokens": 20765,
+        "prompt_tokens": 20842,
+        "prior_prompt_common_tokens": 20765,
+        "actual_starting_cache_tokens": 20765,
+        "restored_checkpoint_tokens": null,
+        "cut": true,
+        "detector": {
+          "period_paragraphs": 4,
+          "copies": 15,
+          "block_bytes": 552,
+          "completed_block_bytes": 8280,
+          "reasoning_position_bytes": 10307,
+          "reasoning_received_bytes": 10307,
+          "seconds": 28.765004415006842
+        },
+        "finish_reason": null,
+        "http_wall_s": 28.789492056006566,
+        "observed_reasoning": {
+          "received_reasoning_bytes": 10307,
+          "retokenized_reasoning_text": 4167,
+          "provider_explicit_reasoning_tokens": null
+        },
+        "visible_content_bytes": 0,
+        "calls": [],
+        "call_structure": [],
+        "completion_tokens_final": null,
+        "tool_executions": 0
+      },
+      {
+        "mode": "low",
+        "rendered_effort": "0.2",
+        "prefix_tokens": 20765,
+        "prompt_tokens": 20842,
+        "prior_prompt_common_tokens": 20765,
+        "actual_starting_cache_tokens": 20765,
+        "restored_checkpoint_tokens": null,
+        "cut": false,
+        "detector": null,
+        "finish_reason": "tool_calls",
+        "http_wall_s": 11.618276187975425,
+        "observed_reasoning": {
+          "received_reasoning_bytes": 3882,
+          "retokenized_reasoning_text": 1422,
+          "provider_explicit_reasoning_tokens": null
+        },
+        "visible_content_bytes": 0,
+        "calls": [
+          {
+            "name": "bash",
+            "argument_bytes": 262,
+            "argument_sha256": "ed9e06ef65245e0810d29597227a8813f1184728deb8edefeecf649f1ae8e4bf"
+          }
+        ],
+        "call_structure": [
+          {
+            "known_name": true,
+            "json_object": true,
+            "required_keys_present": true
+          }
+        ],
+        "completion_tokens_final": 1575,
+        "tool_executions": 0
+      }
+    ],
+    "receipt_digests": {
+      "effort-pair-001/medium/launch.json": "09ea0883c66c50253898ddce4e36f333231e0adaba1b24786aeeee4d0aa83211",
+      "effort-pair-001/medium/result.json": "0f6a29ea0a7a5e1682720ce2030a97a866ed4f32d7949bed0fd5b83b91f42e4b",
+      "effort-pair-001/medium/server-closed.json": "75687e7b6b0ee4460e587237db17276ad3ebaafb3dc7bf455eddf6dd5da96615",
+      "effort-pair-001/medium/armed-015.request.json": "4fa4a41399431942a2ac814de6cb02985b030b669ed62fcabc198117706f3b08",
+      "effort-pair-001/medium/armed-015.wire": "1c08035365c828cf77a266078366a86688ef8556a3167f5eaf21c9a38e17b2e2",
+      "effort-pair-001/medium/prefix-014.request.json": "fdf96e263f94bc3a96dbe88db08bc89d53f2635d979b2e406e19d2102ac0581a",
+      "effort-pair-001/low/launch.json": "e0c7a84fcc510405122e9a4be4884ee42dfdb46d66c2f0cc33425e2d456511ee",
+      "effort-pair-001/low/result.json": "8b5c70e111a4af046708838502f6e6a1fcf453b007623a7b381af3746e335614",
+      "effort-pair-001/low/server-closed.json": "b889e658bf8a9da3244c03001ced0148f1f8844209810db620d7a45f29e82fb0",
+      "effort-pair-001/low/armed-015.request.json": "c5271c0dd2d5cb16857a54dfa5d1c25744f4b3ca99937eceeceac0141f823469",
+      "effort-pair-001/low/armed-015.wire": "729179a5641f45cc2b00d4f4524d2e8dfbccfc3880dcd9ae5d54972b00ee81bf",
+      "effort-pair-001/low/prefix-014.request.json": "fe099a2f0aea6e5c58e154a476e86fb661714680b626873e49d19958b6bcc90c",
+      "effort-pair-001-memory/result.json": "0fb772de711133604edb05512dce2e1f81e2052eb97ce3ea2c838e1a29086538",
+      "effort-pair-001-ollama/result.json": "d98a7f4e457909abd25cc3ff8eac4eec7fa015071658c66f8ec7a9b4c5ea5d22",
+      "effort-pair-001/result.json": "0f35b5a3e54dbeb9bfa2d9128540b9693bdbc3fdcbc356fe46113cdbd04ec46a",
+      "effort-pair-design.json": "3c37ebf8cdfdd373f10205a24b8d989c654fcd039473043858b6b2f61f2641f1",
+      "effort-pair-cpu.json": "cd9b1f5a1c0acf962615acb20caf88fbc1955f904e06b7c683ae6cf0cbf810b3"
+    },
+    "memory_closed": true,
+    "ollama_closed": true,
+    "independent_action_review": {
+      "review_basis": "Static inspection of the complete original tool name and arguments against the public task and earlier observed compiler diagnostics. The tool was not executed.",
+      "medium": "No tool or visible action preceded the repeated-block cutoff.",
+      "low": "The native bash proposal creates a temporary file containing the target theorem, tries simplification alone in both induction branches, and invokes coqc. It would test simplification, but earlier compiler output already exposed the unsolved base goal. It leaves both required workspace deliverables untouched and pipes the compiler into a filter whose status masks compiler failure.",
+      "low_argument_sha256": "ed9e06ef65245e0810d29597227a8813f1184728deb8edefeecf649f1ae8e4bf",
+      "low_verdict": "Concrete diagnostic with limited expected information. No implementation or verified task progress.",
+      "original_tool_receipt_sha256": {
+        "tool-006.result.json": "4256b8b432bdf2cd253c0eb06c2a56143342952e25656637fc10807837dbbe9b",
+        "tool-012.result.json": "a139662ce0cecf55c9dea2f7090ec54920f39047bcacc5e5b674a768f1dd7f3d",
+        "tool-013.result.json": "be66000ff5e9417aed14d19d6964d596a618e709c9f9d9866db206332cb7e1ba"
+      },
+      "scope": "One previously observed failing decision. Causal evidence for a change from continued repetition to an action on this input, without a claim of generally higher quality or end-to-end task success."
+    }
+  }
+}
