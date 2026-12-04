@@ -30,6 +30,7 @@ CASES = (
     "tests.test_read_file_evidence",
     "tests.test_file_mutations",
     "tests.test_snapshot_limits",
+    "tests.test_store_view",
     "tests.test_read_observations",
     "tests.test_check_records",
     "tests.test_host_memory",

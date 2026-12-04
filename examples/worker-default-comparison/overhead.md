@@ -19,3 +19,18 @@ There is also a smaller delay outside the agent clock. The serving wrapper can s
 The dispatch, agent, HTTP and backend timers are nested. Sum disjoint phases within the same boundary. An interval outside model HTTP can include the task’s necessary test, compiler or Git work as well as harness setup. The experiment records cold loads because each arm owns a fresh, verified backend; keeping a model resident is a separate workload and timing policy. [Per-trial timing ledger and CPU controls](../../results/worker-time-accounting-087.json)
 
 The GPU runs were serial. CPU-only verification and timing probes overlapped parts of the long trials, including a 16.1-second bind-count control during Inkling SQLite and a single-core trace scan during part of Qwen long Git. Timing comparisons on those trials have that qualification.
+
+## Replaying the short Git work
+
+We replayed the 12 archived tool calls from the short Git backport with its original Hypothesis library. We held the Git commit time fixed to reproduce the original commit. Four paired blocks alternated which layout ran first. Both reproduced the captured stdout, stderr, submitted files and Git tip. The new layout verified the two Nix projections at runtime construction and mounted the 95-member tool closure in one bind.
+
+| Median time | Individual mounts | Packed view |
+| --- | ---: | ---: |
+| Construct a fresh runtime | 0.75 s | 2.10 s |
+| Execute the 12 calls on that runtime | 7.42 s | 3.14 s |
+| Construct and execute all 12 calls | 8.17 s | 5.25 s |
+| Additional no-op on the same runtime | 0.58 s | 0.25 s |
+
+The median within-pair saving including construction was **3.01 seconds** (range 2.75–3.29). The packed layout recovered its startup cost on the fourth call in every pair. A single call on a fresh runtime cost more. In an earlier control, packing only the base closure accelerated base-only Python but increased the median construction-plus-sequence cost by 0.46 seconds with Hypothesis enabled. That result motivated the second projection.
+
+These CPU measurements cover the real sandbox, tool execution and verified cleanup. Model generation and the separate Harbor Docker transport sit outside this clock. Independent role checks exercised the solver, grader and behavioral evaluator, per-member fallback with Node, and cleanup after timeouts. [Paired measurements and parity receipt](../../results/worker-sandbox-startup-139.json) · [Mount policy](../../docs/isolation.md#how-worker-mounts-its-tools)

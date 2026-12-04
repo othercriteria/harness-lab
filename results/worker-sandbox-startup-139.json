@@ -1,0 +1,256 @@
+{
+  "source_trial": "worker-default-ladder-087-git-config-backport-smoke-basic-inkling-20911-001",
+  "sequence": "12 archived Git tool requests and an additional isolated no-op. The commit clock was fixed to reproduce the original commit ID. The checks, initial workspace and expected final public files were copied from the archived trial. No inference.",
+  "order_per_layout": [
+    [
+      "control",
+      "view"
+    ],
+    [
+      "view",
+      "control"
+    ],
+    [
+      "view",
+      "control"
+    ],
+    [
+      "control",
+      "view"
+    ]
+  ],
+  "expected_commit": "5e6cce5ca40529e1f88f161f501d732799dd0d94",
+  "base_view": "/nix/store/ki3z118rqfg1xn0yam50dw7i2f5dmiam-harness-lab-worker-runtime-store",
+  "hypothesis_view": "/nix/store/g3cqb9qdw9a160p6h96lvsg7ypjbbp9h-harness-lab-worker-runtime-store",
+  "paired_replays": {
+    "base": {
+      "frozen_inputs_sha256": "3f4584f0b0475a7a6eef4fb49ddb14f6fa3c281730db118949d3e470e9b307e2",
+      "runner_sha256": "2293a3cd5dedb99fa53fc7ce3303e5ea1a9e810ae90fe313bcb5315f5b23846a",
+      "verified_scopes": 104,
+      "binds": {
+        "control": [
+          92
+        ],
+        "view": [
+          1
+        ]
+      },
+      "paired_blocks_seconds": [
+        {
+          "control": {
+            "constructor_s": 0.7936,
+            "reused_runtime_12_calls_s": 7.8556,
+            "constructor_plus_12_calls_s": 8.6493,
+            "reused_runtime_noop_s": 0.7372
+          },
+          "view": {
+            "constructor_s": 1.5654,
+            "reused_runtime_12_calls_s": 2.84,
+            "constructor_plus_12_calls_s": 4.4055,
+            "reused_runtime_noop_s": 0.1852
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.7175,
+            "reused_runtime_12_calls_s": 7.4449,
+            "constructor_plus_12_calls_s": 8.1624,
+            "reused_runtime_noop_s": 0.5956
+          },
+          "view": {
+            "constructor_s": 1.4455,
+            "reused_runtime_12_calls_s": 2.9967,
+            "constructor_plus_12_calls_s": 4.4422,
+            "reused_runtime_noop_s": 0.221
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.7053,
+            "reused_runtime_12_calls_s": 7.3799,
+            "constructor_plus_12_calls_s": 8.0852,
+            "reused_runtime_noop_s": 0.6372
+          },
+          "view": {
+            "constructor_s": 1.3841,
+            "reused_runtime_12_calls_s": 3.1173,
+            "constructor_plus_12_calls_s": 4.5014,
+            "reused_runtime_noop_s": 0.2967
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.8974,
+            "reused_runtime_12_calls_s": 8.1129,
+            "constructor_plus_12_calls_s": 9.0103,
+            "reused_runtime_noop_s": 0.6023
+          },
+          "view": {
+            "constructor_s": 1.5221,
+            "reused_runtime_12_calls_s": 3.0918,
+            "constructor_plus_12_calls_s": 4.6139,
+            "reused_runtime_noop_s": 0.2432
+          }
+        }
+      ]
+    },
+    "base_only_fallback_with_hypothesis": {
+      "frozen_inputs_sha256": "3f4584f0b0475a7a6eef4fb49ddb14f6fa3c281730db118949d3e470e9b307e2",
+      "runner_sha256": "2293a3cd5dedb99fa53fc7ce3303e5ea1a9e810ae90fe313bcb5315f5b23846a",
+      "verified_scopes": 104,
+      "binds": {
+        "control": [
+          95
+        ],
+        "view": [
+          95
+        ]
+      },
+      "paired_blocks_seconds": [
+        {
+          "control": {
+            "constructor_s": 0.7378,
+            "reused_runtime_12_calls_s": 7.8192,
+            "constructor_plus_12_calls_s": 8.557,
+            "reused_runtime_noop_s": 0.5753
+          },
+          "view": {
+            "constructor_s": 1.4493,
+            "reused_runtime_12_calls_s": 7.51,
+            "constructor_plus_12_calls_s": 8.9593,
+            "reused_runtime_noop_s": 0.5868
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.8519,
+            "reused_runtime_12_calls_s": 7.53,
+            "constructor_plus_12_calls_s": 8.3819,
+            "reused_runtime_noop_s": 0.5805
+          },
+          "view": {
+            "constructor_s": 1.473,
+            "reused_runtime_12_calls_s": 7.4334,
+            "constructor_plus_12_calls_s": 8.9063,
+            "reused_runtime_noop_s": 0.6095
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.7955,
+            "reused_runtime_12_calls_s": 7.4516,
+            "constructor_plus_12_calls_s": 8.2472,
+            "reused_runtime_noop_s": 0.599
+          },
+          "view": {
+            "constructor_s": 1.4824,
+            "reused_runtime_12_calls_s": 7.576,
+            "constructor_plus_12_calls_s": 9.0585,
+            "reused_runtime_noop_s": 0.6001
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.75,
+            "reused_runtime_12_calls_s": 7.8439,
+            "constructor_plus_12_calls_s": 8.5939,
+            "reused_runtime_noop_s": 0.5786
+          },
+          "view": {
+            "constructor_s": 1.3986,
+            "reused_runtime_12_calls_s": 7.327,
+            "constructor_plus_12_calls_s": 8.7257,
+            "reused_runtime_noop_s": 0.5855
+          }
+        }
+      ]
+    },
+    "hypothesis": {
+      "frozen_inputs_sha256": "5813079f105edf944e14939cef66d1a5675218a3553cb1a8fbb51442482f8c57",
+      "runner_sha256": "e97c7c88618b222f700bee7df01fb49a79ff996e90c773a39b5c9b8ed980722c",
+      "verified_scopes": 104,
+      "binds": {
+        "control": [
+          95
+        ],
+        "view": [
+          1
+        ]
+      },
+      "paired_blocks_seconds": [
+        {
+          "control": {
+            "constructor_s": 0.7486,
+            "reused_runtime_12_calls_s": 7.8763,
+            "constructor_plus_12_calls_s": 8.6249,
+            "reused_runtime_noop_s": 0.5668
+          },
+          "view": {
+            "constructor_s": 2.1081,
+            "reused_runtime_12_calls_s": 3.2233,
+            "constructor_plus_12_calls_s": 5.3314,
+            "reused_runtime_noop_s": 0.2533
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.747,
+            "reused_runtime_12_calls_s": 7.4909,
+            "constructor_plus_12_calls_s": 8.2379,
+            "reused_runtime_noop_s": 0.5821
+          },
+          "view": {
+            "constructor_s": 2.0123,
+            "reused_runtime_12_calls_s": 3.0814,
+            "constructor_plus_12_calls_s": 5.0936,
+            "reused_runtime_noop_s": 0.2376
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.753,
+            "reused_runtime_12_calls_s": 7.3555,
+            "constructor_plus_12_calls_s": 8.1085,
+            "reused_runtime_noop_s": 0.5857
+          },
+          "view": {
+            "constructor_s": 2.1405,
+            "reused_runtime_12_calls_s": 3.0951,
+            "constructor_plus_12_calls_s": 5.2356,
+            "reused_runtime_noop_s": 0.2473
+          }
+        },
+        {
+          "control": {
+            "constructor_s": 0.7454,
+            "reused_runtime_12_calls_s": 7.2678,
+            "constructor_plus_12_calls_s": 8.0132,
+            "reused_runtime_noop_s": 0.5942
+          },
+          "view": {
+            "constructor_s": 2.0898,
+            "reused_runtime_12_calls_s": 3.1743,
+            "constructor_plus_12_calls_s": 5.2641,
+            "reused_runtime_noop_s": 0.36
+          }
+        }
+      ]
+    }
+  },
+  "parity": {
+    "tested_calls": 12,
+    "compared_to_prior_ordinary": 7,
+    "both_configured": true,
+    "timeout_cases": 2,
+    "all_scopes_inactive_and_reaped": true,
+    "receipt_sha256": "d2db6a1bfd07125523cac8116008ea48752f3accb91ae9d82d9a167c6ff6b7cf",
+    "baseline_receipt_sha256": "b373abef7fd1c7d323159e99116d436a2db29122d798b7d9b0197f92e2dc6066",
+    "orchestrator_sha256": "f0bbd0cc039d7e2c1904c2d485652f25307bb85bf417e4afa740b1a645eadf15",
+    "command_probe_sha256": "57bd8eb39c4a094d44b6a7d0cd4ac03089b4cebbc06e744d13869301d55e48d6",
+    "base_entries": 92,
+    "hypothesis_entries": 95,
+    "node_entries": 127,
+    "node_hypothesis_entries": 130,
+    "scope": "CPU-only passive visibility/access and isolated sleep timeouts. Seven successful role rows compared to paired prior ordinary results, three combined Node/Hypothesis successful rows compared to their expected Nix closure and role. Two timeout rows."
+  }
+}

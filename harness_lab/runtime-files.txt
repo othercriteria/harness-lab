@@ -72,6 +72,7 @@ evidence/submission_review.py
 progress/reminder.py
 tools/finish_attempt.py
 runtime/sandbox.py
+runtime/store_view.py
 runtime/sandbox_worker.py
 tools/edit_file.py
 tools/write_file.py

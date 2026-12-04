@@ -25,6 +25,7 @@ from pathlib import Path
 from harness_lab.call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES
 from harness_lab.context.recovery import validate_history_archive
 from harness_lab.runtime.control import UnsafeCleanup, defer_launch_signals
+from harness_lab.runtime.store_view import verified_store_view
 
 WORKER = Path(__file__).with_name("sandbox_worker.py").resolve()
 WORK_BYTES = 16 * 1024 * 1024
@@ -178,6 +179,10 @@ class Runtime:
             raise RuntimeError(
                 "Invalid Nix runtime closure; refusing broad host mounts"
             )
+        self.base_store_view = verified_store_view(
+            os.environ.get("HARNESS_LAB_WORKER_RUNTIME_STORE"), self.closure
+        )
+        self.library_store_view = None
         self.test_library = None
         if python_test_library is not None:
             from harness_lab.runtime.python_test_library import CATALOG, load
@@ -201,6 +206,10 @@ class Runtime:
             ):
                 raise RuntimeError("Invalid test library runtime closure")
             self.test_library["closure"] = extra
+            self.library_store_view = verified_store_view(
+                os.environ.get("HARNESS_LAB_WORKER_HYPOTHESIS_STORE"),
+                set(self.closure).union(extra),
+            )
         self.manifest = {
             "python": sys.version,
             "sqlite": sqlite3.sqlite_version,
@@ -216,6 +225,9 @@ class Runtime:
                 for name, path in self.tools.items()
             },
             "closure": self.closure,
+            "verified_base_store_view": str(self.base_store_view)
+            if self.base_store_view
+            else None,
             "worker_sha256": hashlib.sha256(WORKER.read_bytes()).hexdigest(),
             "harness_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "limits": {
@@ -232,6 +244,9 @@ class Runtime:
 
         if self.test_library is not None:
             self.manifest["python_test_library"] = self.test_library
+            self.manifest["verified_library_store_view"] = (
+                str(self.library_store_view) if self.library_store_view else None
+            )
 
     def for_evaluation(self):
         """Reuse resolved base tools without agent-only test libraries.
@@ -243,8 +258,10 @@ class Runtime:
             return self
         runtime = copy.copy(self)
         runtime.test_library = None
+        runtime.library_store_view = None
         runtime.manifest = self.manifest.copy()
         runtime.manifest.pop("python_test_library", None)
+        runtime.manifest.pop("verified_library_store_view", None)
         return runtime
 
     def stop_scope(self, unit):
@@ -449,8 +466,14 @@ class Runtime:
         closure = set(self.closure)
         if library is not None:
             closure.update(library["closure"])
-        for path in sorted(closure):
-            command.extend(("--ro-bind", path, path))
+        store_view = (
+            self.library_store_view if library is not None else self.base_store_view
+        )
+        if store_view:
+            command.extend(("--ro-bind", str(store_view), "/nix/store"))
+        else:
+            for path in sorted(closure):
+                command.extend(("--ro-bind", path, path))
         for name, path in sorted(self.tools.items()):
             command.extend(("--symlink", path, "/bin/" + name))
         command.extend(
