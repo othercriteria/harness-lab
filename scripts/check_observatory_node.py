@@ -5,7 +5,7 @@ import hashlib
 from pathlib import Path
 
 from harness_lab.delegation.artifacts import read_file
-from sandbox import Runtime, write_json
+from harness_lab.runtime.sandbox import Runtime, write_json
 
 RENDERER = "observatory/app.js"
 SUITE = "tests/test_observe_ui.js"

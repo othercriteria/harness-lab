@@ -12,7 +12,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from protocol import profiles, protocols, tasks
+from harness_lab.runtime.protocol import profiles, protocols, tasks
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -209,14 +209,14 @@ def main():
     registry.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.action == "memory":
-        from host_memory import report
+        from harness_lab.runtime.host_memory import report
 
         if args.seconds < 1:
             parser.error("--seconds must be positive")
         print(json.dumps(report(args.seconds), indent=2))
         return 0
     if args.action == "registry":
-        from model_registry import main as registry_main
+        from harness_lab.inference.registry import main as registry_main
 
         return registry_main(args.arguments)
     if args.action == "observe":

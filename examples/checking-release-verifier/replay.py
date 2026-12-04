@@ -9,9 +9,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 
-from sandbox import Runtime  # noqa: E402
+from harness_lab.runtime.sandbox import Runtime  # noqa: E402
 from harness_lab.task_graders.release_channel import verify  # noqa: E402
 
 

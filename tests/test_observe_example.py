@@ -12,8 +12,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.parse import urlencode
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from observe import EXAMPLE_ROOT, Evidence, Handler, main
+from harness_lab.observatory.server import EXAMPLE_ROOT, Evidence, Handler, main
 
 
 class ExampleTests(unittest.TestCase):
@@ -57,7 +56,7 @@ class ExampleTests(unittest.TestCase):
                 self.subTest(arguments=arguments),
                 patch.object(sys, "argv", ["observe.py", *arguments]),
                 patch.object(Handler, "evidence"),
-                patch("observe.ThreadingHTTPServer") as server,
+                patch("harness_lab.observatory.server.ThreadingHTTPServer") as server,
                 patch("sys.stdout", new_callable=io.StringIO) as output,
             ):
                 server.return_value.server_port = expected or 49152

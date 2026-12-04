@@ -1,13 +1,11 @@
 """Regression coverage for the retired protocol diagnostic in a public clone."""
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import protocol
+from harness_lab.runtime import protocol
 
 PROJECT = Path(__file__).resolve().parents[1]
 

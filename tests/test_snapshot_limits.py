@@ -1,15 +1,11 @@
 """Tests for workspace snapshot export/import entry and byte limits."""
 
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[1]
-with mock.patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]):
-    import sandbox
-    import sandbox_worker
+from harness_lab.runtime import sandbox, sandbox_worker
 
 
 def _make_tree(root, files, dirs):

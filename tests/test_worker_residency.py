@@ -1,13 +1,10 @@
 """Check potential residency savings against a hand-calculated job timeline."""
 
-import sys
 import unittest
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from analyze_worker_residency import opportunity, price
+from harness_lab.inference.residency import opportunity, price
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 

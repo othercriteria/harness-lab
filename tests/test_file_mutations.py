@@ -2,16 +2,14 @@
 
 import json
 import stat
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import edit_file
-import sandbox_worker as worker
-import write_file
+from harness_lab.tools import edit_file
+from harness_lab.runtime import sandbox_worker as worker
+from harness_lab.tools import write_file
 
 
 class FileMutationTests(unittest.TestCase):

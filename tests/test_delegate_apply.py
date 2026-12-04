@@ -1,18 +1,16 @@
 """Reviewed application checks data and stale inputs without executing candidates."""
 
 import shutil
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import delegate_apply as application
-import delegate_landing as landing
-import delegate_stage as staging
+from harness_lab.delegation import apply as application
+from harness_lab.delegation import landing
+from harness_lab.delegation import stage as staging
 from harness_lab.delegation.artifacts import create_snapshot, digest, encoded, export_candidate
-from delegate_job import atomic, read
+from harness_lab.delegation.job import atomic, read
 
 
 class ApplyTests(unittest.TestCase):

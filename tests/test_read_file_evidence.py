@@ -1,15 +1,13 @@
 """Replay native read receipts against the snapshot, model call and visible context."""
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import harness_lab.tools.read_file as read_file
-from observations import ObservationHistory
+from harness_lab.context.observations import ObservationHistory
 from harness_lab.evidence.reads import verify_reads
 
 

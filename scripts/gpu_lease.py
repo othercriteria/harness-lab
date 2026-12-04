@@ -7,7 +7,7 @@ recovery latch. It performs no service changes. Never expose it to local models.
 import os
 import sys
 
-from with_ollama_released import gpu_experiment_lock
+from harness_lab.runtime.ollama import gpu_experiment_lock
 
 
 def main(argv):

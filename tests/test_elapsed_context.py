@@ -3,19 +3,17 @@
 # ruff: noqa: E402
 import copy
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import fresh_context as fresh
+from harness_lab.context import recovery as fresh
 from harness_lab.context import resumption_digest
 import harness_lab.tools.run_checks as run_checks
 from harness_lab.runtime.control import DeadlineExceeded
-from observations import ObservationHistory
+from harness_lab.context.observations import ObservationHistory
 
 POLICY = {"after_elapsed_agent_fraction": 0.5, "min_remaining_agent_seconds": 180}
 

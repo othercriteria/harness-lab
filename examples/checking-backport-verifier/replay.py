@@ -6,13 +6,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 
-from behavioral_grade import require_cleanup  # noqa: E402
+from harness_lab.verification.behavioral import require_cleanup  # noqa: E402
 from harness_lab.runtime.control import cancellation  # noqa: E402
-from git_task import prepare  # noqa: E402
-from sandbox import Runtime, perform_tool  # noqa: E402
-from verify_git import verify  # noqa: E402
+from harness_lab.verification.git_task import prepare  # noqa: E402
+from harness_lab.runtime.sandbox import Runtime, perform_tool  # noqa: E402
+from harness_lab.verification.git import verify  # noqa: E402
 
 TASK = ROOT / "tasks/git-config-backport-dual-public-tests"
 RESTORE = """set -eu

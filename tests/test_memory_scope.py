@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from scripts import with_memory_scope as scope
+from harness_lab.runtime import memory_scope as scope
 
 
 class MemoryScopeTests(unittest.TestCase):

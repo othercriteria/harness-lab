@@ -4,14 +4,12 @@ import copy
 import hashlib
 import io
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prefix_warmup import (
+from harness_lab.inference.prefix_warmup import (
     initial_request,
     scored_cache_usage,
     verify_scored_prefix,
@@ -163,7 +161,7 @@ class PrefixWarmupTests(unittest.TestCase):
                     self.assertEqual(result["uncached_prompt_tokens"], 8 - expected)
 
     def test_campaign_stops_on_missing_match_receipt(self):
-        from serve_trial import require_safe_trial
+        from harness_lab.inference.serve_trial import require_safe_trial
 
         with tempfile.TemporaryDirectory() as tmp:
             trial = Path(tmp)
@@ -179,7 +177,7 @@ class PrefixWarmupTests(unittest.TestCase):
 class ScoredRequestTests(unittest.TestCase):
     def test_missing_optional_telemetry_allows_scored_request_to_finish(self):
         # This integration check runs in the locked mini-SWE-agent environment.
-        from coding_agent import LocalModel
+        from harness_lab.runtime.coding_agent import LocalModel
 
         rendered = "Public task prompt"
         usage = {

@@ -2,14 +2,12 @@
 
 import hashlib
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from model_registry import record_campaign, verify_weight
+from harness_lab.inference.registry import record_campaign, verify_weight
 
 
 class RegistryTests(unittest.TestCase):

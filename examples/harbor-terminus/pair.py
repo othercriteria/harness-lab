@@ -16,7 +16,7 @@ from worker_profile import QWEN_PROFILE, WORKER_PROFILES
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
-sys.path.insert(0, str(LAB / "scripts"))
+sys.path.insert(0, str(LAB))
 
 
 def save(path, value):
@@ -48,14 +48,14 @@ def run(
     seed=19550,
 ):
     from harness_lab.runtime.control import cancellation, defer_launch_signals
-    from serve_trial import (
+    from harness_lab.inference.serve_trial import (
         local_json,
         stop,
         verified_model_args,
         verify_profile_weights,
     )
     from harness_lab.inference.endpoint import owned_listener, process_identity
-    from with_ollama_released import gpu_experiment_lock
+    from harness_lab.runtime.ollama import gpu_experiment_lock
 
     root = root.resolve()
     single_task = agent in TASKS

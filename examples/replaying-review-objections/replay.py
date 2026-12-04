@@ -152,7 +152,7 @@ def matches(case, actual, expected):
 
 
 def capture(runtime, output, case, role, files, command, setup):
-    from behavioral_grade import Gate
+    from harness_lab.verification.behavioral import Gate
 
     directory = output / case / role
     source = directory / "source"
@@ -178,8 +178,8 @@ def replay(output):
     saved_file = PACKET / "capture.json"
     saved = json.loads(saved_file.read_bytes())
     if output:
-        sys.path.insert(0, str(ROOT / "scripts"))
-        from sandbox import Runtime
+        sys.path.insert(0, str(ROOT))
+        from harness_lab.runtime.sandbox import Runtime
 
         runtime = Runtime()
         manifest = runtime.manifest

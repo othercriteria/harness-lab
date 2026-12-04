@@ -10,10 +10,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import launch_pilot
-import model_registry
-import serve_trial
+from harness_lab.runtime import campaign as launch_pilot
+from harness_lab.inference import registry as model_registry
+from harness_lab.inference import serve_trial
 
 
 class CampaignStartupTests(unittest.TestCase):

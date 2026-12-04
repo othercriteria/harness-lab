@@ -12,8 +12,7 @@ from pathlib import Path
 from threading import Barrier
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import delegate_package as packages
+from harness_lab.delegation import package as packages
 from harness_lab.delegation.artifacts import create_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
