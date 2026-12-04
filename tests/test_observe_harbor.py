@@ -51,6 +51,56 @@ class HarborObservatoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 catalog.trace("panel", trial.name)
 
+    def test_pi_windows_use_native_steps_and_report_its_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "grid"
+            trial = root / "trials/pi-qwen"
+            agent = trial / "agent"
+            agent.mkdir(parents=True)
+            (trial / "config.json").write_text(
+                json.dumps(
+                    {
+                        "agent": {
+                            "import_path": "harbor_pi:ExternalPi",
+                            "model_name": "qwen",
+                            "kwargs": {
+                                "task_key": "polyglot-rust-c",
+                                "seed": 19550,
+                                "budget_seconds": 900,
+                                "worker_profile": "qwen38-test",
+                            },
+                        }
+                    }
+                )
+            )
+            catalog = HarborCatalog([root])
+            (row,) = catalog.run("grid")["trials"]
+            self.assertEqual(
+                (row["runner"], row["model"], row["task"]),
+                ("pi", "qwen", "polyglot-rust-c"),
+            )
+            self.assertEqual(row["configuration"]["agent_wall_seconds"], 900)
+            self.assertEqual(row["agent_limit_seconds"], 900)
+            self.assertIsNone(row["verifier_limit_seconds"])
+            (trial / "timing.json").write_text(
+                json.dumps({"agent_limit_seconds": 840, "verifier_limit_seconds": 120})
+            )
+            (recorded,) = catalog.run("grid")["trials"]
+            self.assertEqual(
+                (recorded["agent_limit_seconds"], recorded["verifier_limit_seconds"]),
+                (840, 120),
+            )
+            self.assertIn(
+                "pi trajectory", catalog.trace("grid", trial.name)["trace_note"]
+            )
+            (agent / "trajectory.json").write_text(
+                json.dumps({"steps": [{"source": "agent", "message": "done"}]})
+            )
+            trace = catalog.trace("grid", trial.name)
+            self.assertEqual(
+                (trace["runner"], trace["events"][0]["step"]["message"]), ("pi", "done")
+            )
+
     def test_live_trace_then_interrupted_attempt_with_zero_reward(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "smoke"

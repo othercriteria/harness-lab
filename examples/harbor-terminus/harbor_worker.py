@@ -67,18 +67,23 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
             EXAMPLE / "container_tool.py", f"{tool_dir}/container_tool.py"
         )
         await environment.upload_file(
-            LAB / "harness_lab/runtime/sandbox_worker.py", f"{tool_dir}/sandbox_worker.py"
+            LAB / "harness_lab/runtime/sandbox_worker.py",
+            f"{tool_dir}/sandbox_worker.py",
         )
         # Ship only the package sources used by the container-side tools.
         for name in (
-            "__init__.py", "call_budget.py", "tools/__init__.py", "tools/arguments.py",
-            "tools/read_file.py", "tools/run_checks.py",
+            "__init__.py",
+            "call_budget.py",
+            "tools/__init__.py",
+            "tools/arguments.py",
+            "tools/read_file.py",
+            "tools/run_checks.py",
         ):
             await environment.upload_file(
                 LAB / "harness_lab" / name, f"{tool_dir}/harness_lab/{name}"
             )
 
-    async def run(self, instruction, environment, context):
+    def task_container(self, environment):
         cid = subprocess.check_output(
             [
                 "docker",
@@ -108,6 +113,10 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
             or info["HostConfig"]["NetworkMode"] != expected["network_mode"]
         ):
             raise RuntimeError("Task boundary changed")
+        return cid
+
+    async def run(self, instruction, environment, context):
+        cid = self.task_container(environment)
         output = self.logs_dir / "worker"
         with (self.logs_dir / "worker.log").open("wb") as log:
             child = await asyncio.create_subprocess_exec(

@@ -66,7 +66,8 @@ async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=TASKS)
     parser.add_argument(
-        "agent", choices=("terminus-2", "nop", "oracle", "worker", "worker-control")
+        "agent",
+        choices=("terminus-2", "nop", "oracle", "worker", "worker-control", "pi"),
     )
     parser.add_argument("name", help="Fresh trial name")
     parser.add_argument(
@@ -93,7 +94,7 @@ async def main():
     args = parser.parse_args()
     if (
         args.worker_profile != QWEN_PROFILE or args.seed != 19550
-    ) and args.agent not in ("worker", "worker-control", "terminus-2"):
+    ) and args.agent not in ("worker", "worker-control", "terminus-2", "pi"):
         parser.error("Custom profile and seed require a model runner")
     task, agent, name = args.task, args.agent, args.name
     prepared_images = args.prepared_images or task not in ORIGINAL
@@ -151,7 +152,7 @@ async def main():
                 "llm_call_kwargs": llm_options,
             },
         )
-    worker_agent = agent in ("worker", "worker-control")
+    worker_agent = agent in ("worker", "worker-control", "pi")
     if worker_agent:
         origin = args.origin or (
             "http://127.0.0.1:1" if agent == "worker-control" else None
@@ -194,7 +195,9 @@ async def main():
             if budget is None or not math.isfinite(budget) or budget <= 0:
                 parser.error("Worker requires a finite positive task ceiling")
         agent_config = {
-            "import_path": "harbor_worker:Worker",
+            "import_path": "harbor_pi:ExternalPi"
+            if agent == "pi"
+            else "harbor_worker:Worker",
             "model_name": model_name(args.worker_profile),
             "exclude_logs": ["*"],
             "kwargs": {
@@ -240,10 +243,33 @@ async def main():
     )
     trial = await Trial.create(config)
 
+    timing = {
+        "agent_limit_seconds": trial.agent_timeout_sec,
+        "verifier_limit_seconds": trial.verifier_timeout_sec,
+        "agent_setup_limit_seconds": trial.agent_setup_timeout_sec,
+        "environment_build_limit_seconds": trial.environment_build_timeout_sec,
+    }
+    timing_path = directory / "timing.json"
+    timing_path.write_text(json.dumps(timing, indent=2) + "\n")
+
     if worker_agent:
         budget = trial.agent_timeout_sec
         if trial.agent.budget_seconds != budget:
             raise ValueError("Worker and Harbor agent ceilings differ")
+        if agent == "pi":
+            from pi_runner import qwen_sampling, run_pi
+            from prepare import WORKDIR
+
+            run_pi(
+                root,
+                root / "warm" / name,
+                trial.task.instruction,
+                WORKDIR[task],
+                origin,
+                model_name(args.worker_profile),
+                qwen_sampling(args.seed, args.worker_profile == QWEN_PROFILE),
+                seconds=90,
+            )
         if agent == "worker":
             warm_dir = root / "warm" / name
             warm_dir.parent.mkdir(exist_ok=True)
@@ -340,14 +366,8 @@ async def main():
     trial.add_hook(TrialEvent.AGENT_START, prepare_agent)
     started = time.monotonic()
     result = await trial.run()
-    timing = {
-        "run_monotonic_seconds": time.monotonic() - started,
-        "agent_limit_seconds": trial.agent_timeout_sec,
-        "verifier_limit_seconds": trial.verifier_timeout_sec,
-        "agent_setup_limit_seconds": trial.agent_setup_timeout_sec,
-        "environment_build_limit_seconds": trial.environment_build_timeout_sec,
-    }
-    (directory / "timing.json").write_text(json.dumps(timing, indent=2) + "\n")
+    timing["run_monotonic_seconds"] = time.monotonic() - started
+    timing_path.write_text(json.dumps(timing, indent=2) + "\n")
     print(
         result.verifier_result,
         result.exception_info and result.exception_info.exception_type,

@@ -29,6 +29,8 @@ class HarborSource(Evidence):
                 "runner": "Worker",
                 "task": agent["kwargs"].get("task_key"),
             }
+        if agent.get("import_path") == "harbor_pi:ExternalPi":
+            return {**agent, "runner": "pi", "task": agent["kwargs"]["task_key"]}
         if agent.get("name") == "terminus-2":
             task = config.get("task") or {}
             return {
@@ -44,9 +46,7 @@ class HarborSource(Evidence):
         if not config:
             raise ValueError("Not a scored Harbor trial")
         agent = self.child(root, "agent")
-        return (
-            agent if config["runner"] == "Terminus-2" else self.child(agent, "worker")
-        )
+        return agent if config["runner"] != "Worker" else self.child(agent, "worker")
 
     def attempts(self):
         rows = []
@@ -88,7 +88,7 @@ class HarborSource(Evidence):
             else None,
         }
 
-    def terminus_trace(self, root, start):
+    def native_trace(self, root, start, runner):
         if start is not None and (type(start) is not int or not 0 <= start <= 10**9):
             raise ValueError("Invalid trajectory offset")
         raw, clipped = self.text(root / "trajectory.json", 16 * 1024 * 1024)
@@ -107,7 +107,7 @@ class HarborSource(Evidence):
             except (KeyError, ValueError, TypeError):
                 note = "Waiting for a complete native trajectory."
         else:
-            note = "Waiting for the first Terminus-2 trajectory step."
+            note = f"Waiting for the first {runner} trajectory step."
         total = len(steps)
         latest = start is None
         first = max(0, total - 80) if latest else min(start, total)
@@ -121,7 +121,7 @@ class HarborSource(Evidence):
             "trace_note": note,
             "artifacts": [],
             "summary": self.trace_summary(root),
-            "runner": "Terminus-2",
+            "runner": runner,
             "event_window": {
                 "total_events": total,
                 "start": first,
@@ -136,7 +136,7 @@ class HarborSource(Evidence):
     def trace(self, run, trial, start=None):
         root = self.trial(run, trial)
         if root.name == "agent":
-            return self.terminus_trace(root, start)
+            return self.native_trace(root, start, self.config(root.parent)["runner"])
         trace = super().trace(run, trial, start)
         cost = trace["cost_breakdown"]
         summary = trace["summary"] or {}
@@ -191,6 +191,21 @@ class HarborSource(Evidence):
                     ),
                     "seed": seed,
                 }
+            if agent["runner"] == "pi":
+                limits = {
+                    "seed": seed,
+                    "agent_wall_seconds": kwargs.get("budget_seconds"),
+                    "context_capacity_tokens": 32768,
+                    "reasoning_budget_tokens": 2048
+                    if (kwargs.get("worker_profile") or "").startswith("qwen38-")
+                    else None,
+                }
+            timing = self.read(path / "timing.json") or {}
+            agent_limit = (
+                timing.get("agent_limit_seconds")
+                or limits.get("agent_wall_seconds")
+                or kwargs.get("budget_seconds")
+            )
             trials.append(
                 {
                     "name": path.name,
@@ -220,6 +235,8 @@ class HarborSource(Evidence):
                         },
                     },
                     "boundary": self.read(path / "agent-boundary.json"),
+                    "agent_limit_seconds": agent_limit,
+                    "verifier_limit_seconds": timing.get("verifier_limit_seconds"),
                     "whole_trial_seconds": summary.get("whole_trial_seconds"),
                     "seconds": summary.get("agent_seconds"),
                     "verifier_seconds": summary.get("verifier_seconds"),

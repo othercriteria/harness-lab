@@ -236,3 +236,7 @@ All four submissions passed the six upstream checks. The task specifies mode `06
 | Inkling 2 Mini, Terminus-2 | 85.8 s | 117.7 s | `0600` |
 
 Each cell used one warm attempt at seed 19550, with the upstream 900-second agent and verifier ceilings. The reference also created a combined PEM with mode `0644`. [Verifier-mode comparison and reproduction](verifier-modes.md) · [Conditions, clocks and independent checks](../../results/harbor-cert-verifier-modes-085.json)
+
+## Run pi on the same images
+
+The external pi adapter stages the pinned CLI on the controller and routes its native read, edit, write and bash tools to the offline task. The three harnesses can share a prepared task, image identities, artifact transfer policy and upstream verifier. [Setup, settings and trace files](pi.md)

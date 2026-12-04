@@ -432,9 +432,13 @@ assert.match(elements.get('subtitle').textContent,/^inkling · /);
 assert.equal(elements.get('run-state').textContent,'awaiting verifier');
 
 context.harborRun.trials[1].runner='Terminus-2';
+context.harborRun.trials[1].agent_limit_seconds=900;
+context.harborRun.trials[1].verifier_limit_seconds=321;
 context.terminusTrace={runner:'Terminus-2',events:[{kind:'atif',id:'step-2',step:{source:'agent',message:'Check the document',tool_calls:[{function_name:'keystrokes'}],observation:{results:[{content:'Overfull hbox'}]}}}],artifacts:[]};
 vm.runInContext('render(harborRun,terminusTrace)',context);
 assert.match(text(elements.get('trials').children[1]),/Terminus-2 · inkling/);
+assert.match(elements.get('subtitle').textContent,/900s agent ceiling/);
+assert.match(text(elements.get('metrics')),/321s verification limit/);
 assert.match(text(elements.get('events')),/Check the document/);
 assert.match(text(elements.get('events')),/Overfull hbox/);
 assert.doesNotMatch(text(elements.get('metrics')),/Worker exit/);
