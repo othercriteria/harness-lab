@@ -16,7 +16,7 @@ sys.path.insert(
 
 from json_text import encoded
 from resumption_digest import MAX_BYTES, MAX_FILES, build
-from run_checks import identity, snapshot
+from harness_lab.tools.run_checks import identity, snapshot
 
 # "inner original\n" and "inner modified\n" are the same byte length, so a
 # same-size edit keeps entries/byte counts identical while changing content.

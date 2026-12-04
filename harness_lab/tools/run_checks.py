@@ -8,9 +8,9 @@ import shlex
 import stat
 from pathlib import Path
 
-from call_budget import MAX_CALLS
-from harness_lab.tools.read_file import read_bytes
+from harness_lab.call_budget import MAX_CALLS
 from harness_lab.tools.arguments import load_arguments
+from harness_lab.tools.read_file import read_bytes
 
 NAME = "run_checks"
 MAX_COMMAND_BYTES = 8192

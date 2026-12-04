@@ -252,7 +252,7 @@ class LocalModel:
 
                 payload["tools"].append(WRITE_TOOL)
             if self.limits.get("run_checks", False):
-                from run_checks import TOOL as CHECK_TOOL
+                from harness_lab.tools.run_checks import TOOL as CHECK_TOOL
 
                 payload["tools"].append(CHECK_TOOL)
         if self.fresh_context and self.fresh_context.summary_enabled:
@@ -775,7 +775,7 @@ class IsolatedEnvironment:
         return read(self.workspace, arguments)
 
     def check_identity(self, cwd):
-        from run_checks import identity
+        from harness_lab.tools.run_checks import identity
 
         return identity(self.workspace, cwd)
 
@@ -1114,8 +1114,8 @@ class IsolatedEnvironment:
         writing = self.whole_file_write and action.get("tool") == "write_file"
         checking = self.checks is not None and action.get("tool") == "run_checks"
         if checking:
-            from run_checks import bounded_output, save, shell_command
-            from run_checks import validate as validate_check
+            from harness_lab.tools.run_checks import bounded_output, save, shell_command
+            from harness_lab.tools.run_checks import validate as validate_check
 
             check_arguments = validate_check(action["arguments"])
             before_check = self.check_identity(check_arguments["cwd"])

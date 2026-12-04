@@ -7,7 +7,7 @@ external dependencies, /tmp, process state, or Git metadata outside observed HEA
 
 # Keep encoded and text_field importable here for older callers.
 from json_text import encoded, text_field
-from run_checks import identity, snapshot
+from harness_lab.tools.run_checks import identity, snapshot
 
 MAX_BYTES = 4096
 MAX_FILES = 24

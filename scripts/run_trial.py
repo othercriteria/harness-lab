@@ -473,7 +473,7 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
 
         config["system_template"] += READ_INSTRUCTION
     if limits.get("run_checks", False):
-        from run_checks import INSTRUCTION as CHECK_INSTRUCTION
+        from harness_lab.tools.run_checks import INSTRUCTION as CHECK_INSTRUCTION
 
         config["system_template"] += CHECK_INSTRUCTION
     if limits.get("self_test_feedback", False):

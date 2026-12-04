@@ -25,7 +25,7 @@ from fresh_context import (
     completed_history,
     visible_message,
 )
-from run_checks import git_head, snapshot
+from harness_lab.tools.run_checks import git_head, snapshot
 
 RETURN_BYTES = 2048
 RECEIPT_BYTES = 4096

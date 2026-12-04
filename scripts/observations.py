@@ -9,7 +9,7 @@ import json
 import os
 from pathlib import Path
 
-from call_budget import MAX_CALLS
+from harness_lab.call_budget import MAX_CALLS
 from control import DeadlineExceeded
 from sandbox import write_json
 

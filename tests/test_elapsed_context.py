@@ -13,7 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import fresh_context as fresh
 import resumption_digest
-import run_checks
+import harness_lab.tools.run_checks as run_checks
 from control import DeadlineExceeded
 from observations import ObservationHistory
 

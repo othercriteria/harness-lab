@@ -1,0 +1,155 @@
+{
+  "job_id": "70ed08c7fdf444b1bee8f1072ba6b3e4",
+  "package_id": "251d052ab191118b0f7fd056bf0a30098e28e376b61abd5a9cf183694c98b757",
+  "snapshot_id": "12e80f697fed3b4a0229dd29e93fe2ecd3efb8896c1a848c646a7a9a3e4f5bf1",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19619,
+  "task_ceiling_seconds": 360,
+  "worker_seconds": 204.46708933499758,
+  "dispatch_seconds": 224.01244972698623,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "07ee85865bac4e947978b362b143334ea21f0d8cbcc1655c50e807869d9f0f45",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "21d5a8e4fe668c3ebcc52854fefaed7ea38d9ddbfb113363bb66c2e3b2afa997",
+    "decision": "accepted_with_repairs",
+    "job_id": "70ed08c7fdf444b1bee8f1072ba6b3e4",
+    "notes": "Worker migrated the two modules, caller imports, manifest, tests and Harbor upload list. The Maintainer sorted imports in the check tool and fresh-context controller for repository lint. The handoff correctly qualified its local test scope.",
+    "package_id": "251d052ab191118b0f7fd056bf0a30098e28e376b61abd5a9cf183694c98b757",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Reviewed all caller changes, moved implementations and upload paths. The repaired tree passed the isolated evaluator and 69 affected tests. Harbor setup uploaded the expected eight helpers. The actual container helper returned byte-identical snapshot and identity responses to a baseline run on the cached task image."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "21d5a8e4fe668c3ebcc52854fefaed7ea38d9ddbfb113363bb66c2e3b2afa997",
+    "job_id": "70ed08c7fdf444b1bee8f1072ba6b3e4",
+    "paths": [
+      {
+        "after_sha256": "c039ef2a62e06d0f0e51535eb128581529df60a635285c2021851cf4b25c70c7",
+        "path": "examples/harbor-terminus/container_tool.py"
+      },
+      {
+        "after_sha256": "49311908c4f9bf5a5d9efe936826586734d90b9f0f52c98bd54360d8109a42eb",
+        "path": "examples/harbor-terminus/harbor_worker.py"
+      },
+      {
+        "after_sha256": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+        "path": "harness_lab/call_budget.py"
+      },
+      {
+        "after_sha256": "4b0ecdf71288220e94beb1601a427874bed5397c525f06030767ed7dbd41e18a",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "ad41a0c93846b8992e9032d145dcd234b73d9caae5b282658c292373925e772f",
+        "path": "harness_lab/tools/run_checks.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/call_budget.py"
+      },
+      {
+        "after_sha256": "5127c1f05994f1319a9d156039fc9f343ec4745f107f01733febb11b50964eb8",
+        "path": "scripts/coding_agent.py"
+      },
+      {
+        "after_sha256": "984a108bd54ce71fa399fd6875500272e51ff8ce1e41964013d57df331f327e2",
+        "path": "scripts/finish_attempt.py"
+      },
+      {
+        "after_sha256": "bdf7145406eaccc3468cd3d3c5538a47b6860295a4dff634be2bf5146ff2c18c",
+        "path": "scripts/fresh_context.py"
+      },
+      {
+        "after_sha256": "fb86d3a23e7c92aaec15470d39da2e726fa54dd6181a1ad801ce48cf668f838a",
+        "path": "scripts/observations.py"
+      },
+      {
+        "after_sha256": "d09d37cf90f91335d5772672ac0808620fdd117dc5c04354a12eb1845070391e",
+        "path": "scripts/protocol.py"
+      },
+      {
+        "after_sha256": "2834c42b70095ac84d1df56f02572d38a6e632ff5d536cd9f0bf6682439a6804",
+        "path": "scripts/resumption_digest.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/run_checks.py"
+      },
+      {
+        "after_sha256": "6b8d3d9e4ff1559edaf3087e28ca7bcefecd1d256e0ac581df0db8cd287b03c6",
+        "path": "scripts/run_trial.py"
+      },
+      {
+        "after_sha256": "0deaaca3e565776567962c5f366f052fdf4fb470bfe53b149f230f4958c90a1a",
+        "path": "scripts/sandbox.py"
+      },
+      {
+        "after_sha256": "bcfd71c5804e3734b099b5a5a36a0d5cdf1f74b5a4fbf9c7859421f194b85d49",
+        "path": "scripts/scoped_context.py"
+      },
+      {
+        "after_sha256": "abda39b228e1611cf8020a9efac0803332a583037d258261034fe202d591f2d6",
+        "path": "tests/test_check_records.py"
+      },
+      {
+        "after_sha256": "ca95cad3c6273caa9a852c2d0d8c1430c84ed83c2bf36fa2784a7f7a2220483c",
+        "path": "tests/test_elapsed_context.py"
+      },
+      {
+        "after_sha256": "bc39df04bb603e09c9e26f07fb7d6af8db7678d5b6c324ca591e3e0d9d293c6d",
+        "path": "tests/test_resumption_digest.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "0fdda1f10be5c1d20b0906a7c903ee932939ad1d144cffd51f5c422c470d5ed4",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "0344242cdc5645d60111151cc173a3dfbb998344",
+  "assignment": "Move scripts/call_budget.py to harness_lab/call_budget.py and scripts/run_checks.py to harness_lab/tools/run_checks.py. Remove the old modules. Preserve all module behavior, public tool names, schemas and receipt formats. Migrate imports in the supplied callers, preserving their local bindings and import sites. In run_checks use canonical package imports for its dependencies. Add both modules to the explicit runtime manifest. Update Harbor Worker.setup so the same helpers are uploaded in their new locations and sandbox_worker.py remains at its existing location; preserve the narrow upload set. In test_check_records.py replace any now-obsolete scripts-path bootstrap with a normal package import, and update its module description. Preserve all test cases. Verification may use the supplied subset; report its scope.",
+  "original_patch_sha256": "d465ae079af3d758a879e28d67741a62eaced0f395df8c25a1f5a5c581be9c54",
+  "requests": 43,
+  "tool_calls": 45,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "d6935b84ee2b94dac9a96038456c639aaf4fa7d041ec23b48ea1ac662a77f0a2",
+    "review_sha256": "61dd9c849d0f407944b9b6a70bb1edc644bd62e8cdcf501c3d8661d1c9c27470",
+    "sealed_patch_sha256": "dfc6e971e6b1f7797b7348ca87082f74bab3254f1331e733734eb956034d20bc",
+    "reference_withheld": true
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "migrated the check tool and call budget, their callers and tests, the runtime manifest and Harbor upload list"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "sorted two import blocks, verified the frozen trial and Harbor helper behavior and recorded the evidence"
+    }
+  ],
+  "identity_source": "Frozen Worker recipe, profile and target weight digest. Hosted Maintainer identity from the session.",
+  "verification": "The original passed the isolated checker. The reviewed candidate passed that checker and 69 affected tests in isolation. Ruff, ty and 310 portable tests passed. The before/after comparisons below use the same CPU probes and distinct runtime trees.",
+  "runtime_replay": {
+    "post_migration_package": "e9a5b15a730ee161edd167b255da8f6cdbfcd63359400c4d6e503f537fda8c9e",
+    "trial_probe": "Each registered runtime produced a fresh trial freeze. Compared the check summary, full saved check record for a changed tree and nonzero command result, and the recommended request limit at 600 seconds.",
+    "before_sha256": "17b4a7fd9c8120171c29976c8acc19365d9f713b0b20cd66aeb39762df2e5544",
+    "after_sha256": "17b4a7fd9c8120171c29976c8acc19365d9f713b0b20cd66aeb39762df2e5544"
+  },
+  "harbor_replay": {
+    "task": "cancel-async-tasks",
+    "probe": "Ran Worker.setup with a Docker transport adapter and the real container helper in disposable network-disabled containers using the cached task image. Checked the eight uploads and compared snapshot and identity responses for a six-byte file.",
+    "before_sha256": "51585a45c5126739e17bd490dd281ad5601389ebf3fc6afa5ea5fd3a78abe771",
+    "after_sha256": "51585a45c5126739e17bd490dd281ad5601389ebf3fc6afa5ea5fd3a78abe771"
+  }
+}
