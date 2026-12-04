@@ -39,7 +39,7 @@ def quiesce(process):
 
 def main():
     import harness_lab.tools.read_file as read_file
-    import run_checks
+    import harness_lab.tools.run_checks as run_checks
     import sandbox_worker
 
     request = json.load(sys.stdin)

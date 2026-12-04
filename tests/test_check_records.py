@@ -1,4 +1,4 @@
-"""Portable unittest coverage for the check receipts in scripts/run_checks.py.
+"""Portable unittest coverage for the check receipts in harness_lab/tools/run_checks.py.
 
 These tests exercise the receipt logic directly: real before/after tree
 identities are captured from a temporary workspace, ``save`` is called with
@@ -7,16 +7,11 @@ No shell, Git subprocess, model call, or real check execution is involved.
 """
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
-
-import run_checks  # noqa: E402
+import harness_lab.tools.run_checks as run_checks
 
 MARKER = "\n[... check output middle omitted ...]\n"
 

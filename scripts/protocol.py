@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from call_budget import MAX_CALLS
+from harness_lab.call_budget import MAX_CALLS
 
 PROJECT = Path(__file__).resolve().parents[1]
 RUNS_ROOT = Path("/bulk/dlk/local-harness/runs")

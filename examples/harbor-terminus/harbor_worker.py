@@ -66,11 +66,13 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
         await environment.upload_file(
             EXAMPLE / "container_tool.py", f"{tool_dir}/container_tool.py"
         )
-        for name in ("call_budget.py", "run_checks.py", "sandbox_worker.py"):
-            await environment.upload_file(LAB / "scripts" / name, f"{tool_dir}/{name}")
+        await environment.upload_file(
+            LAB / "scripts" / "sandbox_worker.py", f"{tool_dir}/sandbox_worker.py"
+        )
         # Ship only the package sources used by the container-side tools.
         for name in (
-            "__init__.py", "tools/__init__.py", "tools/arguments.py", "tools/read_file.py",
+            "__init__.py", "call_budget.py", "tools/__init__.py", "tools/arguments.py",
+            "tools/read_file.py", "tools/run_checks.py",
         ):
             await environment.upload_file(
                 LAB / "harness_lab" / name, f"{tool_dir}/harness_lab/{name}"

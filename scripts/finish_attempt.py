@@ -308,7 +308,7 @@ def actions(
                 raise ValueError("Edits require a complete tool_calls response")
             from edit_file import action as edit_action
             from harness_lab.tools.read_file import action as read_action
-            from run_checks import action as check_action
+            from harness_lab.tools.run_checks import action as check_action
             from write_file import action as write_action
 
             parsed = []

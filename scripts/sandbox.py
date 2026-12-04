@@ -22,7 +22,7 @@ import uuid
 from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
-from call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES
+from harness_lab.call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES
 from control import UnsafeCleanup, defer_launch_signals
 from fresh_context import validate_history_archive
 
@@ -494,7 +494,7 @@ class Runtime:
                 archive = validate_observation_archive(observations, prefix)
                 command.extend(("--ro-bind", str(archive), "/observations"))
             if checks is not None:
-                from run_checks import validate_archive
+                from harness_lab.tools.run_checks import validate_archive
 
                 archive = validate_archive(checks, prefix)
                 command.extend(("--ro-bind", str(archive), "/checks"))
