@@ -6,3 +6,6 @@ observatory/diff.py
 progress/__init__.py
 progress/summary.py
 progress/values.py
+evidence/__init__.py
+evidence/citations.py
+evidence/contract.py

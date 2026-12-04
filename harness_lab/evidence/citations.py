@@ -6,7 +6,7 @@ import json
 import re
 import stat
 
-from evidence_contract import bounded_text, require_fields
+from .contract import bounded_text, require_fields
 
 # Rendering limits for the compact historical-evidence view (render()).
 # The first three are per-field character limits; RENDER_JSON_UTF8_BYTES is

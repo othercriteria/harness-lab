@@ -519,7 +519,7 @@ class FreshContext:
             "executed": False,
         }
         if shared:
-            from evidence import resolve
+            from harness_lab.evidence.citations import resolve
 
             record["evidence"] = citations(self.checkpoint)
             record["observations"] = resolve(record["evidence"], self.model.history)
@@ -994,7 +994,8 @@ class FreshContext:
             )
             if model.limits.get("shared_evidence", False):
                 from context_checkpoint import citations
-                from evidence import render
+
+                from harness_lab.evidence.citations import render
 
                 notice["content"] += "\nHistorical evidence:\n" + render(
                     citations(self.checkpoint), model.history

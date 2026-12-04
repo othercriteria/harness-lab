@@ -7,7 +7,7 @@ import os
 import re
 import time
 
-from evidence import render
+from harness_lab.evidence.citations import render
 from fresh_context import (
     MAX_ENTRIES,
     MAX_RECORD_BYTES,
