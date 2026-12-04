@@ -73,3 +73,19 @@ Each request preserves its received SSE bytes. A closed, complete response goes 
 | IQ4 Inkling subset of those additional trials | 1,508 | 121 | 0 | 0 | 0 |
 
 The wider rule found 16 of the 19 previously examined Inkling responses that exhausted their output allowance without acting. The five extra hits all came from the polyglots that motivated the wider rule. The additional Inkling traces contained no such length-capped response, so sensitivity on a fresh stalled task remains open. All three additional hits came from BTL4 responses that went on to execute shell commands. Two commands exited successfully. The streaming and batch implementations agreed at both window sizes across all 29,134 responses. [Cohorts, trigger positions and timing estimates](../../results/reasoning-repetition-offline-replay.json)
+
+### What changed on a live task?
+
+On the C/Python polyglot, the first 43,947 UTF-8 bytes of reasoning matched the earlier blocking response exactly. Worker detected a six-paragraph block on its fourteenth consecutive copy and closed the stream after 96.2 seconds. The historical response consumed 206.4 seconds and returned no action. The watcher first observed the backend slot idle 12 ms after seeing the interruption receipt. The next model request returned a workspace inspection command in 0.91 seconds. Later requests created the target directory and compiled several small C experiments. The required source file was absent at verification.
+
+All five cuts preserved the existing budgets. Completed requests accounted for 24,501 output tokens, and five reservations accounted for the other 106,571 tokens of the 131,072 allowance. This ended the trial after 614.7 agent seconds, with time left under the 900-second ceiling. Exact interrupted usage is unknown. The shorter failed attempt saved workstation time on this instance. It provides no evidence of a higher solve rate. [Follow-up on cancellation accounting](https://github.com/othercriteria/harness-lab/issues/152)
+
+| Task and native effort | Historical blocking Worker | Worker with online detection | Live cuts |
+| --- | --- | --- | ---: |
+| C/Python polyglot, low | 810.6 s, no source submitted | 614.7 s, no source submitted | 5 |
+| Log date ranges, low | 12.2 s, passed | 13.2 s, passed | 0 |
+| Coq addition proof, medium | 343.6 s, failed on the original attempt. A fresh repeat passed in 57.6 s. | 60.6 s, passed | 0 |
+
+Times cover Harbor's agent phase. The independent log check reproduced all 15 output rows. The Coq trial was an additive check after selecting the first two tasks. Its first rendered prompt matched both earlier medium-effort attempts. The external proof check examined the submitted object and rebuilt the source. The handoff overstated one text search. The command checked for `admit`, while Worker also claimed it checked for `sorry`. Both were absent from the submitted proof. The difference between the two historical Coq outcomes illustrates why a matched seed alone cannot establish that the detector rescued a proof.
+
+The live runs used a frozen runner. The landed version also handles an unrelated wall-deadline edge case discovered during review. If the deadline interrupts a dispatched stream before final usage arrives, the receipt preserves completed-request counts and marks the whole-trial totals unknown. All three scored trials ended through other paths. [Matched pair and cut receipts](../../results/harbor-online-reasoning-pilot.json) · [Additive Coq comparison](../../results/harbor-online-reasoning-coq.json)

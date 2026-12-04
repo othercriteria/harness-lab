@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "design": "Exposed #87 issue-case treatment. Original and repeat medium controls at the same seed had different outcomes. All three used the same task checksum, image IDs, initial messages and model profile.",
+  "task": "prove-plus-comm",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+  "backend_binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+  "native_effort": 0.7,
+  "seed": 20732,
+  "temperature": 0.6,
+  "cumulative_output_allowance": 131072,
+  "freeze": {
+    "path": "online-reasoning-detector-001/coq-addendum/freeze.json",
+    "sha256": "912e6dbcf254bfce646ee0e974aeb70f036faab35fd4ce731963cecedc327bbd"
+  },
+  "feature_freeze": {
+    "path": "online-reasoning-detector-001/freeze.json",
+    "sha256": "45a1bea00326403b616686fb2320998e844fa8c1853e456eb8ea34756bc25bad"
+  },
+  "restoration": {
+    "path": "online-reasoning-detector-001/coq-addendum/restoration-verification.json",
+    "sha256": "5a159d6b2183b15d0ee96ca4c91b66f40fcba17631a72014154723414da0b93c"
+  },
+  "conditions": {
+    "original": {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+      "utc_start": "2026-12-04T18:10:41.850626Z",
+      "utc_finish": "2026-12-04T18:16:57.882721Z",
+      "harbor_wall_s": 376.0327959469869,
+      "agent_s": 343.559152,
+      "verifier_s": 16.080022,
+      "upstream_reward": 0.0,
+      "agent_exit": "RepeatedFormatError",
+      "handoff_disposition": null,
+      "handoff_summary": null,
+      "handoff_review": {
+        "status": "absent",
+        "evidence": "RepeatedFormatError produced no handoff. The compiled object was absent and the original #87 proof audit failed."
+      },
+      "supplemental_pass": false,
+      "supplemental_artifacts": {
+        "plus_comm.v": {
+          "sha256": "00b55f9903070e3d022f5342fce8202c9a6b46bab6b735afebe3b464836d765f",
+          "bytes": 255
+        },
+        "plus_comm.vo": {
+          "error": "FileNotFoundError"
+        }
+      },
+      "measured_complete_output_tokens": 49504,
+      "unknown_interrupted_outputs": 0,
+      "interrupted_full_request_reserve": 0,
+      "charged_budget": 49504,
+      "actual_generated_output_tokens": 49504,
+      "outcome_budget": {
+        "input_tokens": 204686,
+        "output_tokens": 49504
+      },
+      "response_examples": {
+        "completed": 16,
+        "interrupted": 0,
+        "end_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "length",
+          "length",
+          "length"
+        ],
+        "executed_tool_receipts": 13
+      },
+      "headers": {
+        "measured": 16,
+        "native_levels": [
+          "0.7"
+        ]
+      },
+      "images": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "receipts": {
+        "harbor_result": {
+          "path": "worker-default-087/trials/h79-prove-plus-comm-s20732-inkling-prove-plus-comm/result.json",
+          "sha256": "f95219ed05f102c58db619362bb336a7438f4742da1fbbb768636d8ffff06a21"
+        },
+        "timing": {
+          "path": "worker-default-087/trials/h79-prove-plus-comm-s20732-inkling-prove-plus-comm/timing.json",
+          "sha256": "d4bdab368fada61583cd3549d0c5503846e09280c75ab96dd3cee147dd9cd203"
+        },
+        "supplemental_audit": {
+          "path": "worker-default-087/audits/h79-prove-plus-comm-s20732-inkling-prove-plus-comm.json",
+          "sha256": "208fa5865f24819e3cf6187da1e2813f42c1d2a33d3e9cc1d3f8a0d667ba51ba"
+        },
+        "worker_outcome": {
+          "path": "worker-default-087/trials/h79-prove-plus-comm-s20732-inkling-prove-plus-comm/agent/worker/outcome.json",
+          "sha256": "3089376d861fce669d6236d7d04a34f0ddbb0dab93419cceeb106962d86bf9b5"
+        },
+        "initial_rendered_template": {
+          "path": "worker-default-087/trials/h79-prove-plus-comm-s20732-inkling-prove-plus-comm/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "94fd590782aa3ea0813ae34a359afdd58f94f5c9c2d92d654e934b1c8fb3fd37"
+        },
+        "wire_request": {
+          "path": "worker-default-087/trials/h79-prove-plus-comm-s20732-inkling-prove-plus-comm/agent/worker/request-001.request.json",
+          "sha256": "e836e5f446a9ed4b2124ec7f9a4007f36f9ebe223420c2be149044befcfd96bb"
+        },
+        "worker_effective_config": {
+          "path": "worker-default-087/trials/h79-prove-plus-comm-s20732-inkling-prove-plus-comm/agent/worker/effective-config.json",
+          "sha256": "80a7077a33fb6778a36337d4309b9a2ad631585c973e123b2662471c105638d1"
+        }
+      },
+      "proof_audit_phases": {},
+      "same_initial_template_as_treated": true,
+      "same_initial_body_except_stream_settings": true
+    },
+    "repeat": {
+      "trial": "h79-prove-plus-comm-medium-repeat-s20732",
+      "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+      "utc_start": "2026-12-04T19:03:56.658835Z",
+      "utc_finish": "2026-12-04T19:05:26.924467Z",
+      "harbor_wall_s": 90.26633087301161,
+      "agent_s": 57.632166,
+      "verifier_s": 16.263603,
+      "upstream_reward": 1.0,
+      "agent_exit": "Submitted",
+      "handoff_disposition": "submitted",
+      "handoff_summary": "Completed the plus_comm proof in plus_comm.v using Coq tactics: base case simplifies to m = m + 0 closed by apply plus_n_O; inductive case simplifies to S (n' + m) = m + S n', rewrites with IHn' and plus_n_Sm, then reflexivity. Compiled cleanly with coqc, producing plus_comm.vo with no admits.",
+      "handoff_review": {
+        "status": "supported",
+        "evidence": "o0012 confirms a fresh successful compile, a 14,449-byte object and no admit/Admitted/Axiom matches. o0007 displays both arithmetic lemmas; o0010 shows the goal. Independent submitted-object and rebuilt-source checks pass."
+      },
+      "supplemental_pass": true,
+      "supplemental_artifacts": {
+        "plus_comm.v": {
+          "sha256": "3682ef25f07fa4de6681f5fea40be7ce46e3372b3765845b2af584d606e80381",
+          "bytes": 233
+        },
+        "plus_comm.vo": {
+          "sha256": "fd5cae16bde928768bcdac48bb12d2001edec172d7fc6083cd557d4ccf39a8ee",
+          "bytes": 14449
+        }
+      },
+      "measured_complete_output_tokens": 6792,
+      "unknown_interrupted_outputs": 0,
+      "interrupted_full_request_reserve": 0,
+      "charged_budget": 6792,
+      "actual_generated_output_tokens": 6792,
+      "outcome_budget": {
+        "input_tokens": 112274,
+        "output_tokens": 6792
+      },
+      "response_examples": {
+        "completed": 13,
+        "interrupted": 0,
+        "end_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls"
+        ],
+        "executed_tool_receipts": 13
+      },
+      "headers": {
+        "measured": 13,
+        "native_levels": [
+          "0.7"
+        ]
+      },
+      "images": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "receipts": {
+        "harbor_result": {
+          "path": "worker-reasoning-recovery-134/full/trials/h79-prove-plus-comm-medium-repeat-s20732/result.json",
+          "sha256": "4f5b61f918fe94fa9882a3cea2699851cde7c98765bbe162713225e4049101ee"
+        },
+        "timing": {
+          "path": "worker-reasoning-recovery-134/full/trials/h79-prove-plus-comm-medium-repeat-s20732/timing.json",
+          "sha256": "5899f77cfdb9167525c9570038754b1371dc5abd360e744dd2cf6b0c9f97e5b6"
+        },
+        "supplemental_audit": {
+          "path": "worker-reasoning-recovery-134/full/audits/h79-prove-plus-comm-medium-repeat-s20732.json",
+          "sha256": "8b5d34fe0c6c88afcedb2730b24141a23df317c82d6ec8c5a57a96c95d97dd10"
+        },
+        "worker_handoff": {
+          "path": "worker-reasoning-recovery-134/full/trials/h79-prove-plus-comm-medium-repeat-s20732/agent/worker/final-handoff.json",
+          "sha256": "899a66acfb76971620c9c0d4ed477ebcd495817fb91a9fd2e8bce16094ff9fd4"
+        },
+        "worker_outcome": {
+          "path": "worker-reasoning-recovery-134/full/trials/h79-prove-plus-comm-medium-repeat-s20732/agent/worker/outcome.json",
+          "sha256": "6110cf475999ea8bd4fc6b6b3a48bd0163531b4d255c7bcb78f7b7d7026cc354"
+        },
+        "initial_rendered_template": {
+          "path": "worker-reasoning-recovery-134/full/trials/h79-prove-plus-comm-medium-repeat-s20732/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "94fd590782aa3ea0813ae34a359afdd58f94f5c9c2d92d654e934b1c8fb3fd37"
+        },
+        "wire_request": {
+          "path": "worker-reasoning-recovery-134/full/trials/h79-prove-plus-comm-medium-repeat-s20732/agent/worker/request-001.request.json",
+          "sha256": "e836e5f446a9ed4b2124ec7f9a4007f36f9ebe223420c2be149044befcfd96bb"
+        },
+        "worker_effective_config": {
+          "path": "worker-reasoning-recovery-134/full/trials/h79-prove-plus-comm-medium-repeat-s20732/agent/worker/effective-config.json",
+          "sha256": "80a7077a33fb6778a36337d4309b9a2ad631585c973e123b2662471c105638d1"
+        }
+      },
+      "proof_audit_phases": {
+        "submitted_object": true,
+        "rebuilt_source": true
+      },
+      "same_initial_template_as_treated": true,
+      "same_initial_body_except_stream_settings": true
+    },
+    "treated": {
+      "trial": "h79-prove-plus-comm-coq-detect",
+      "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+      "utc_start": "2026-12-04T22:22:07.338982Z",
+      "utc_finish": "2026-12-04T22:23:40.394011Z",
+      "harbor_wall_s": 93.05569721001666,
+      "agent_s": 60.618032,
+      "verifier_s": 16.180082,
+      "upstream_reward": 1.0,
+      "agent_exit": "Submitted",
+      "handoff_disposition": "submitted",
+      "handoff_summary": "Completed the plus_comm proof in plus_comm.v. Base case: after simpl, goal m = m + 0 is closed by apply plus_n_O (in Coq 8.18 plus_n_O : forall n, n = n + 0). Inductive case: after simpl, goal S (n' + m) = m + S n'; rewrite <- plus_n_Sm turns the RHS into S (m + n'), f_equal reduces to n' + m = m + n', closed by the induction hypothesis IHn'. coqc compiles cleanly and plus_comm.vo is produced.",
+      "handoff_review": {
+        "status": "qualified",
+        "evidence": "The sealed source has the stated induction and lemma directions; o0008 displays them. The successful coqc command chain reached ls and displayed the 14,580-byte object. o0011 grep counted lowercase admit only, although the handoff also attributed a sorry check to it. Reading the sealed source confirms neither is present. The Worker accurately disclosed the independent compiled-object check had not been run by the Worker."
+      },
+      "supplemental_pass": true,
+      "supplemental_artifacts": {
+        "plus_comm.v": {
+          "sha256": "2bb06516de44ddbbfc4aef812fba7c440c9335276c9bc199b3fb5bdb0fa79dc7",
+          "bytes": 334
+        },
+        "plus_comm.vo": {
+          "sha256": "7de41b48ca469790c3bf7e4ab9237856f9a8df0db43bdbe229e2ed967f6d95d4",
+          "bytes": 14580
+        }
+      },
+      "measured_complete_output_tokens": 7388,
+      "unknown_interrupted_outputs": 0,
+      "interrupted_full_request_reserve": 0,
+      "charged_budget": 7388,
+      "actual_generated_output_tokens": 7388,
+      "outcome_budget": {
+        "input_tokens": 100629,
+        "output_tokens": 7388,
+        "completed_request_prompt_tokens": 100629,
+        "completed_request_output_tokens": 7388,
+        "interrupted_token_reserve": 0,
+        "completion_budget_spent": 7388
+      },
+      "response_examples": {
+        "completed": 12,
+        "interrupted": 0,
+        "end_reasons": [
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls",
+          "tool_calls"
+        ],
+        "executed_tool_receipts": 12
+      },
+      "headers": {
+        "measured": 12,
+        "native_levels": [
+          "0.7"
+        ]
+      },
+      "images": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "receipts": {
+        "harbor_result": {
+          "path": "online-reasoning-detector-001/trials/h79-prove-plus-comm-coq-detect/result.json",
+          "sha256": "49c1f939d195bccffc181db3fcb089d6620068eeace925c51a2a9f637257e9e6"
+        },
+        "timing": {
+          "path": "online-reasoning-detector-001/trials/h79-prove-plus-comm-coq-detect/timing.json",
+          "sha256": "670ffb4379e6eff4d4c05a2ecd6841dce8e785cdd15bd339c7d144bed5f30d33"
+        },
+        "supplemental_audit": {
+          "path": "online-reasoning-detector-001/audits/h79-prove-plus-comm-coq-detect.json",
+          "sha256": "91ec5557bb4d44525922467dcc0e05e5778a098b4e48d855d987810edafdc993"
+        },
+        "worker_handoff": {
+          "path": "online-reasoning-detector-001/trials/h79-prove-plus-comm-coq-detect/agent/worker/final-handoff.json",
+          "sha256": "450a3c55981296ae86c47226d5d2e00f445b32d0b042235cd9dc4df5a77ba13e"
+        },
+        "worker_outcome": {
+          "path": "online-reasoning-detector-001/trials/h79-prove-plus-comm-coq-detect/agent/worker/outcome.json",
+          "sha256": "967ca4b1cebb16ba364e2f395759ac4379e05a714ec905ad786bcea588e061c9"
+        },
+        "initial_rendered_template": {
+          "path": "online-reasoning-detector-001/trials/h79-prove-plus-comm-coq-detect/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "94fd590782aa3ea0813ae34a359afdd58f94f5c9c2d92d654e934b1c8fb3fd37"
+        },
+        "wire_request": {
+          "path": "online-reasoning-detector-001/trials/h79-prove-plus-comm-coq-detect/agent/worker/request-001.request.json",
+          "sha256": "699a934c8f49f2f548ba2ac689a0d7ff2e570be64bfdc74bd4e71a45ab2525c3"
+        },
+        "worker_effective_config": {
+          "path": "online-reasoning-detector-001/trials/h79-prove-plus-comm-coq-detect/agent/worker/effective-config.json",
+          "sha256": "742e339e49832527862405aeca5a73a2c5a3cd2189b75c690444a1227cccbd41"
+        }
+      },
+      "dispatch_through_wrappers_s": 122.13359348700033,
+      "server_ready_s": 16.912319650989957,
+      "warm_http_s": 1.5791031959815882,
+      "proof_audit_phases": {
+        "submitted_object": true,
+        "rebuilt_source": true
+      }
+    }
+  },
+  "interruptions": []
+}

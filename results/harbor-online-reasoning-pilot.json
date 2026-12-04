@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "design": "Two exposed historical non-streamed controls compared with two single-seed prospective originals, using detector-enabled streaming. Missing terminal usage on a cut stays unknown. The reserved request maximum counts against the cumulative allowance.",
+  "model": "inkling2-mini-iq4nl",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+  "native_effort": 0.2,
+  "seed": 21841,
+  "temperature": 0.6,
+  "cumulative_output_allowance": 131072,
+  "context": 32768,
+  "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+  "backend_binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+  "feature_base_commit": "31b4bb9f3de9e41d12a1f7053dd86c814645e09d",
+  "detector": {
+    "max_paragraphs": 32,
+    "min_block_bytes": 256,
+    "min_copies": 6,
+    "min_repeated_bytes": 8192
+  },
+  "freeze": {
+    "path": "online-reasoning-detector-001/freeze.json",
+    "sha256": "45a1bea00326403b616686fb2320998e844fa8c1853e456eb8ea34756bc25bad"
+  },
+  "candidate_freeze": {
+    "path": "online-reasoning-detector-001/candidate-freeze.json",
+    "sha256": "204e98247e5e23c91980fefffc90af0efe579ef8fa8568f82efd3b7eb9ec9c38"
+  },
+  "integration_gate": {
+    "path": "online-reasoning-detector-001/integration-gate.json",
+    "sha256": "2b2cd543516d5ac10f341d4ac3e4956a7ef92fc3506ff0a97df0a563242c49e2"
+  },
+  "restoration": {
+    "path": "online-reasoning-detector-001/restoration-verification.json",
+    "sha256": "5986f4a47d23368363f107a37968248a5c1927cd3733d5c40d0efba1bbb9cb9c"
+  },
+  "cells": [
+    {
+      "task": "polyglot-c-py",
+      "historical": {
+        "trial": "h79-polyglot-c-py-cpy-low",
+        "task_checksum": "c5d1c5bed3d6672bec8ee55c49e60c5f503e540ee4aeedc5800d2fb71f9e7811",
+        "utc_start": "2026-12-04T21:22:51.440711Z",
+        "utc_finish": "2026-12-04T21:36:53.756688Z",
+        "harbor_wall_s": 842.3166808600072,
+        "agent_s": 810.554512,
+        "verifier_s": 15.517702,
+        "upstream_reward": 0.0,
+        "agent_exit": "RepeatedFormatError",
+        "handoff_disposition": null,
+        "handoff_summary": null,
+        "handoff_review": {
+          "status": "absent",
+          "evidence": "RepeatedFormatError, no final handoff; isolated auditor found main.py.c missing."
+        },
+        "supplemental_pass": false,
+        "supplemental_artifacts": {},
+        "measured_complete_output_tokens": 112327,
+        "unknown_interrupted_outputs": 0,
+        "interrupted_full_request_reserve": 0,
+        "charged_budget": 112327,
+        "actual_generated_output_tokens": 112327,
+        "outcome_budget": {
+          "input_tokens": 22055,
+          "output_tokens": 112327
+        },
+        "response_examples": {
+          "completed": 5,
+          "interrupted": 0,
+          "end_reasons": [
+            "length",
+            "tool_calls",
+            "length",
+            "length",
+            "length"
+          ],
+          "executed_tool_receipts": 1
+        },
+        "headers": {
+          "measured": 5,
+          "native_levels": [
+            "0.2"
+          ]
+        },
+        "images": {
+          "agent": "sha256:2743a7e32717f4099e0228bfb1e86086e82ae30ab05bf0e7e11ba5e09bce7ac7",
+          "verifier": "sha256:2ca213bfd5fd32cdc0cc1fb0c50a5da932895dfc3c3b1532deb6d061ddce18af"
+        },
+        "receipts": {
+          "harbor_result": {
+            "path": "harbor-low-cross-001/trials/h79-polyglot-c-py-cpy-low/result.json",
+            "sha256": "93ee7e8047406dfc8a5f1ed0dc067ee239e2e04213426fc01349c28410c860f1"
+          },
+          "timing": {
+            "path": "harbor-low-cross-001/trials/h79-polyglot-c-py-cpy-low/timing.json",
+            "sha256": "fd2b8609c8f68a3ab9d03e4cfb955837e9fbb76e10fe641dcd423d39195a2433"
+          },
+          "supplemental_audit": {
+            "path": "harbor-low-cross-001/review/observations/h79-polyglot-c-py-cpy-low.json",
+            "sha256": "b6126983848bc4a5d44a7d8182955172b0dd0c139ffac73c601f15fdb03b0ba6"
+          },
+          "worker_outcome": {
+            "path": "harbor-low-cross-001/trials/h79-polyglot-c-py-cpy-low/agent/worker/outcome.json",
+            "sha256": "ad5dd140660d72a2af558ac9e5b742fc6b952c7b416a7ac010a253121d9f216a"
+          },
+          "initial_rendered_template": {
+            "path": "harbor-low-cross-001/trials/h79-polyglot-c-py-cpy-low/agent/worker/context-001.before.apply-template.response.json",
+            "sha256": "bf10ba62f08141e5e3cb8278cb60f2445b27f8eb32a4667a808e30632847b792"
+          },
+          "wire_request": {
+            "path": "harbor-low-cross-001/trials/h79-polyglot-c-py-cpy-low/agent/worker/request-001.request.json",
+            "sha256": "11829d94d3555244bdcae59733038f8019161b0658808b796c2b2cb6f4a9bdbe"
+          },
+          "worker_effective_config": {
+            "path": "harbor-low-cross-001/trials/h79-polyglot-c-py-cpy-low/agent/worker/effective-config.json",
+            "sha256": "c8891882477f7db3e7c44850e5f3bc14882ec081189489dd5faec7d90cc9ed57"
+          }
+        },
+        "dispatch_through_wrappers_s": 872.7649271800183,
+        "server_ready_s": 17.03418805199908,
+        "warm_http_s": 1.6118784350110218
+      },
+      "treated": {
+        "trial": "h79-polyglot-c-py-cpy-detect",
+        "task_checksum": "c5d1c5bed3d6672bec8ee55c49e60c5f503e540ee4aeedc5800d2fb71f9e7811",
+        "utc_start": "2026-12-04T22:08:49.527027Z",
+        "utc_finish": "2026-12-04T22:19:36.050372Z",
+        "harbor_wall_s": 646.5240305860061,
+        "agent_s": 614.735947,
+        "verifier_s": 15.588149,
+        "upstream_reward": 0.0,
+        "agent_exit": "BudgetExceeded",
+        "handoff_disposition": null,
+        "handoff_summary": null,
+        "handoff_review": {
+          "status": "absent",
+          "evidence": "BudgetExceeded after five interrupts, eight shell actions and one context reset. Experiments in /tmp did not produce the required /app/polyglot/main.py.c; isolated audit records the missing artifact."
+        },
+        "supplemental_pass": false,
+        "supplemental_artifacts": {},
+        "measured_complete_output_tokens": 24501,
+        "unknown_interrupted_outputs": 5,
+        "interrupted_full_request_reserve": 106571,
+        "charged_budget": 131072,
+        "actual_generated_output_tokens": null,
+        "outcome_budget": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "completed_request_prompt_tokens": 153252,
+          "completed_request_output_tokens": 24501,
+          "interrupted_token_reserve": 106571,
+          "completion_budget_spent": 131072
+        },
+        "response_examples": {
+          "completed": 10,
+          "interrupted": 5,
+          "end_reasons": [
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "length",
+            "tool_calls",
+            "tool_calls"
+          ],
+          "executed_tool_receipts": 8
+        },
+        "headers": {
+          "measured": 16,
+          "native_levels": [
+            "0.2"
+          ]
+        },
+        "images": {
+          "agent": "sha256:2743a7e32717f4099e0228bfb1e86086e82ae30ab05bf0e7e11ba5e09bce7ac7",
+          "verifier": "sha256:2ca213bfd5fd32cdc0cc1fb0c50a5da932895dfc3c3b1532deb6d061ddce18af"
+        },
+        "receipts": {
+          "harbor_result": {
+            "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/result.json",
+            "sha256": "80210378cabdc6332d98cc6c697c3a58b473211cc4a315e1864086c2cb3ebbf4"
+          },
+          "timing": {
+            "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/timing.json",
+            "sha256": "847d67ba431d9a86133d81df5183d019343d3080030c76270fcca9ee774136d2"
+          },
+          "supplemental_audit": {
+            "path": "online-reasoning-detector-001/audits/h79-polyglot-c-py-cpy-detect.json",
+            "sha256": "fea4261b7a4b743efad8aeeee47fb73cc77452bba6419555e3fe8f221f744946"
+          },
+          "worker_outcome": {
+            "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/outcome.json",
+            "sha256": "8c1a6d6667210bb2bc3308b1411b4c2b6f8b8367e08625501196a5ebe6b1a5b6"
+          },
+          "initial_rendered_template": {
+            "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/context-001.before.apply-template.response.json",
+            "sha256": "bf10ba62f08141e5e3cb8278cb60f2445b27f8eb32a4667a808e30632847b792"
+          },
+          "wire_request": {
+            "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-001.request.json",
+            "sha256": "4cd5b9bb320b2e0408a61f36f0add77dafb91197a9bdd5db1257fe61cf2c9537"
+          },
+          "worker_effective_config": {
+            "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/effective-config.json",
+            "sha256": "1125dcf65261b8631dade3dd3aec5ab0ee627b2c45bba1c05d596ac02448fec8"
+          }
+        },
+        "dispatch_through_wrappers_s": 676.5383836200053,
+        "server_ready_s": 16.87321110701305,
+        "warm_http_s": 1.5578839480003808,
+        "runtime_weights": {
+          "target": [
+            {
+              "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+              "size": 17627940768
+            }
+          ],
+          "draft": [
+            {
+              "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0",
+              "size": 503889952
+            }
+          ]
+        }
+      },
+      "initial_render_identical": true,
+      "same_images": true,
+      "same_task_checksum": true,
+      "interruptions": [
+        {
+          "request": 1,
+          "period_paragraphs": 6,
+          "copies": 14,
+          "block_bytes": 595,
+          "reasoning_offset_bytes": 43947,
+          "detected_at_s": 96.17588840099052,
+          "interrupted_at_s": 96.18170168600045,
+          "completion_tokens": null,
+          "executed_tools_on_interrupted_request": 0,
+          "charged_reserve": 28321,
+          "remaining_allowance": 102751,
+          "interrupted_response_bin_exists": false,
+          "sse_size_bytes": 3288912,
+          "receipts": {
+            "interrupt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-001.repetition.json",
+              "sha256": "de1709b449e0a295afd64b8d47e857002ccf6dc11b258ff03433aebd111d6a55"
+            },
+            "wire_stream": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-001.stream.sse",
+              "sha256": "3b14c3ae96af2cc4d7978c480831f24e9aa0a32f5db131a1a0470ea1c40ea5f1"
+            },
+            "slot_samples": {
+              "path": "online-reasoning-detector-001/slot-observations/cpy-detect-request-001.repetition.json",
+              "sha256": "153e120b3991aa2802aa09bad15ae17ae85b943cedb718f17041177cf2266eda"
+            }
+          },
+          "targeted_repair_in_next_request": true,
+          "slot": {
+            "samples": 1,
+            "first_idle_upper_bound_after_watcher_s": 0.012011502,
+            "observed_task_ids": [
+              12
+            ]
+          },
+          "next_completed_response": {
+            "request": 2,
+            "duration_s": 0.9130014620022848,
+            "reported_completion_tokens": 60,
+            "proposed_tools": [
+              "bash"
+            ],
+            "executed": [
+              {
+                "receipt": {
+                  "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/tool-001.result.json",
+                  "sha256": "a8838a8e7d1546e111cadae272c66dbcdc353d0798979f3a5c6bdcb0a984a0cb"
+                },
+                "returncode": 0,
+                "verified_quiescence": true,
+                "command": "ls -la /app/polyglot/ 2>&1; ls /app 2>&1"
+              }
+            ],
+            "receipt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-002.response.bin",
+              "sha256": "a2fc10c76dc706ee8e42412f41773d4589207f70ba6fd9acee75d6a5a8be84fd"
+            }
+          },
+          "historical_first_request_comparison": {
+            "exact_reasoning_prefix": true,
+            "retained_utf8_bytes": 43947,
+            "historical_reasoning_bytes": 101086,
+            "historical_request_s": 206.39793241099687,
+            "historical_response": {
+              "path": "harbor-low-cross-001/trials/h79-polyglot-c-py-cpy-low/agent/worker/request-001.response.bin",
+              "sha256": "1f1e2b4d3c35cdf547562e74263dbce591830afa374c04f33a47ea8f035fd6da"
+            }
+          }
+        },
+        {
+          "request": 3,
+          "period_paragraphs": 13,
+          "copies": 6,
+          "block_bytes": 2087,
+          "reasoning_offset_bytes": 43651,
+          "detected_at_s": 99.35457038201275,
+          "interrupted_at_s": 99.35517612399417,
+          "completion_tokens": null,
+          "executed_tools_on_interrupted_request": 0,
+          "charged_reserve": 28108,
+          "remaining_allowance": 74583,
+          "interrupted_response_bin_exists": false,
+          "sse_size_bytes": 3507846,
+          "receipts": {
+            "interrupt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-003.repetition.json",
+              "sha256": "48ee86ae4761e0aaafeef70adb27857b945cbafdbd207bb2db1f956508d930a2"
+            },
+            "wire_stream": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-003.stream.sse",
+              "sha256": "638503692da9e18d193fd226c62b03d3d9723f024eb5c1baae9cc83433ff1655"
+            },
+            "slot_samples": {
+              "path": "online-reasoning-detector-001/slot-observations/cpy-detect-request-003.repetition.json",
+              "sha256": "a802d314b882dd451e6701e48cb3e4c92a9f4af83eaa662fbff5e40d951690ab"
+            }
+          },
+          "targeted_repair_in_next_request": true,
+          "slot": {
+            "samples": 15,
+            "first_idle_upper_bound_after_watcher_s": null,
+            "observed_task_ids": [
+              5465,
+              11045
+            ]
+          },
+          "next_completed_response": {
+            "request": 4,
+            "duration_s": 0.9423097829858307,
+            "reported_completion_tokens": 61,
+            "proposed_tools": [
+              "bash"
+            ],
+            "executed": [
+              {
+                "receipt": {
+                  "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/tool-002.result.json",
+                  "sha256": "13b0883599a1cf14f5d7d0ba90e3889681c5744dc2ae70b601f5852e060a1d20"
+                },
+                "returncode": 0,
+                "verified_quiescence": true,
+                "command": "ls -la /app; mkdir -p /app/polyglot && echo ok"
+              }
+            ],
+            "receipt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-004.response.bin",
+              "sha256": "bdbf3cf539e482aaa49a38069683e2597e71fc920bbab0fffdc9a543e7fc275f"
+            }
+          }
+        },
+        {
+          "request": 7,
+          "period_paragraphs": 3,
+          "copies": 18,
+          "block_bytes": 476,
+          "reasoning_offset_bytes": 11834,
+          "detected_at_s": 24.45942590199411,
+          "interrupted_at_s": 24.459891459002392,
+          "completion_tokens": null,
+          "executed_tools_on_interrupted_request": 0,
+          "charged_reserve": 13523,
+          "remaining_allowance": 46949,
+          "interrupted_response_bin_exists": false,
+          "sse_size_bytes": 948219,
+          "receipts": {
+            "interrupt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-007.repetition.json",
+              "sha256": "fe5ccce532570605e9de7627c3bec4f9cc7ab156e5e62f5baf9bc14fc7615b3e"
+            },
+            "wire_stream": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-007.stream.sse",
+              "sha256": "47fb09ebbb86058e80b0ef1e5d46c8ec148550a95b716474009fa707a3ae22db"
+            },
+            "slot_samples": {
+              "path": "online-reasoning-detector-001/slot-observations/cpy-detect-request-007.repetition.json",
+              "sha256": "d418d01cfa2363812332ea8e10e4d682679e18eeffb828fa3c02bad258950de3"
+            }
+          },
+          "targeted_repair_in_next_request": true,
+          "slot": {
+            "samples": 2,
+            "first_idle_upper_bound_after_watcher_s": 0.047485549,
+            "observed_task_ids": [
+              17034
+            ]
+          },
+          "next_completed_response": {
+            "request": 8,
+            "duration_s": 19.83776064601261,
+            "reported_completion_tokens": 2832,
+            "proposed_tools": [
+              "bash"
+            ],
+            "executed": [
+              {
+                "receipt": {
+                  "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/tool-005.result.json",
+                  "sha256": "29df9331e9da2627a2e1e69798ffb38ba0096800c8befd6c208fd5efa39576e6"
+                },
+                "returncode": 0,
+                "verified_quiescence": true,
+                "command": "cd /tmp && cat > t3.c <<'EOF'\n#include <stdio.h>\n#define MAIN int main() { printf(\"real\\n\"); return 0; }\n#if 1\n#endif\nEOF\ngcc t3.c -o t3 2>&1; echo \"exit: $?\""
+              }
+            ],
+            "receipt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-008.response.bin",
+              "sha256": "a5decc261a135d93a7415487f5fbacf9c32f912aa4afb99e52189f2df133b43c"
+            }
+          }
+        },
+        {
+          "request": 9,
+          "period_paragraphs": 5,
+          "copies": 10,
+          "block_bytes": 865,
+          "reasoning_offset_bytes": 14714,
+          "detected_at_s": 29.98385316701024,
+          "interrupted_at_s": 29.98434381102561,
+          "completion_tokens": null,
+          "executed_tools_on_interrupted_request": 0,
+          "charged_reserve": 10469,
+          "remaining_allowance": 33648,
+          "interrupted_response_bin_exists": false,
+          "sse_size_bytes": 1171566,
+          "receipts": {
+            "interrupt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-009.repetition.json",
+              "sha256": "9950a6b6548b71ceb156c3e3410f81b0be5a39b9fa88e1a91eaf8c2620ed7513"
+            },
+            "wire_stream": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-009.stream.sse",
+              "sha256": "eb5fcc67d0658f05a2d99b64d65dcc21a1f1f9b56bc9ce59bcb03988a285742f"
+            },
+            "slot_samples": {
+              "path": "online-reasoning-detector-001/slot-observations/cpy-detect-request-009.repetition.json",
+              "sha256": "416950d161aa4a6dcf4ee3419322b0e70fcd482b7ebb56ea4c09d3088b2c0db1"
+            }
+          },
+          "targeted_repair_in_next_request": true,
+          "slot": {
+            "samples": 1,
+            "first_idle_upper_bound_after_watcher_s": 0.006955893,
+            "observed_task_ids": [
+              19331
+            ]
+          },
+          "next_completed_response": {
+            "request": 10,
+            "duration_s": 11.916806400986388,
+            "reported_completion_tokens": 1709,
+            "proposed_tools": [
+              "bash"
+            ],
+            "executed": [
+              {
+                "receipt": {
+                  "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/tool-006.result.json",
+                  "sha256": "129d615484196822636fb7e5c4a1b5d06350dac89e34710c38f8366ee7d10aa9"
+                },
+                "returncode": 0,
+                "verified_quiescence": true,
+                "command": "cd /tmp && cat > t4.c <<'EOF'\n#include <stdio.h>\n#if 0\n#int main() { printf(\"skip\\n\"); return 0; }\n#endif\nint main() { printf(\"real\\n\"); return 0; }\nEOF\ngcc t4.c -o t4 2>&1; echo \"exit: $?\"; ./t4 2>&1"
+              }
+            ],
+            "receipt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-010.response.bin",
+              "sha256": "4bec8157d532473dd71a8a2cede9f2d5564a2441a6b54f321bf06eed53f7b946"
+            }
+          }
+        },
+        {
+          "request": 15,
+          "period_paragraphs": 14,
+          "copies": 6,
+          "block_bytes": 2436,
+          "reasoning_offset_bytes": 82598,
+          "detected_at_s": 174.94036018298357,
+          "interrupted_at_s": 174.9412119180197,
+          "completion_tokens": null,
+          "executed_tools_on_interrupted_request": 0,
+          "charged_reserve": 26150,
+          "remaining_allowance": 0,
+          "interrupted_response_bin_exists": false,
+          "sse_size_bytes": 6421743,
+          "receipts": {
+            "interrupt": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-015.repetition.json",
+              "sha256": "8bbb2c119a87612c61eb4a76a03c4d428a252af5da79c4b5ef6ecbf44ab340c2"
+            },
+            "wire_stream": {
+              "path": "online-reasoning-detector-001/trials/h79-polyglot-c-py-cpy-detect/agent/worker/request-015.stream.sse",
+              "sha256": "d9fc6617b255d3557f2e5778cb585c21eab0e692a8b45d7868f890326676c446"
+            },
+            "slot_samples": {
+              "path": "online-reasoning-detector-001/slot-observations/cpy-detect-request-015.repetition.json",
+              "sha256": "ce53e8715c2438ebe9b3b6c3a993e6b79b7dcccf863422bcd7af70e112d4b78b"
+            }
+          },
+          "targeted_repair_in_next_request": false,
+          "slot": {
+            "samples": 1,
+            "first_idle_upper_bound_after_watcher_s": 0.007734867,
+            "observed_task_ids": [
+              23777
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task": "log-summary-date-ranges",
+      "historical": {
+        "trial": "h79-log-summary-date-ranges-l1-low",
+        "task_checksum": "37752c86cee889930d7e7a41c2c85c035c6701f24a60ea4ed854fa11c818bc0a",
+        "utc_start": "2026-12-04T20:33:31.938444Z",
+        "utc_finish": "2026-12-04T20:34:17.947924Z",
+        "harbor_wall_s": 46.01015480500064,
+        "agent_s": 12.196225,
+        "verifier_s": 15.643622,
+        "upstream_reward": 1.0,
+        "agent_exit": "Submitted",
+        "handoff_disposition": "submitted",
+        "handoff_summary": "Parsed all 164 log files in /app/logs, counting bracketed ERROR/WARNING/INFO severities per file date, and wrote /app/summary.csv with today, last_7_days, last_30_days, month_to_date (from 2025-08-01) and total counts. Totals cross-checked via grep and match.",
+        "handoff_review": {
+          "status": "qualified",
+          "evidence": "The submitted CSV and cited aggregate grep counts match. Its unanchored grep of bracketed tokens cannot establish there were no lines without a token. The independent full-line audit verified all 15 rows."
+        },
+        "supplemental_pass": true,
+        "supplemental_artifacts": {},
+        "measured_complete_output_tokens": 1348,
+        "unknown_interrupted_outputs": 0,
+        "interrupted_full_request_reserve": 0,
+        "charged_budget": 1348,
+        "actual_generated_output_tokens": 1348,
+        "outcome_budget": {
+          "input_tokens": 29876,
+          "output_tokens": 1348
+        },
+        "response_examples": {
+          "completed": 5,
+          "interrupted": 0,
+          "end_reasons": [
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "tool_calls"
+          ],
+          "executed_tool_receipts": 5
+        },
+        "headers": {
+          "measured": 5,
+          "native_levels": [
+            "0.2"
+          ]
+        },
+        "images": {
+          "agent": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+          "verifier": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a"
+        },
+        "receipts": {
+          "harbor_result": {
+            "path": "harbor-effort-breadth-001/trials/h79-log-summary-date-ranges-l1-low/result.json",
+            "sha256": "1e0f1e4ec951ae86bfd7046c124695a5e4a567e974f76f129b46d1623856f7d8"
+          },
+          "timing": {
+            "path": "harbor-effort-breadth-001/trials/h79-log-summary-date-ranges-l1-low/timing.json",
+            "sha256": "f4ee82359169595d4ed497122176f6b2667e87ca32acbfbdce61e40190f7db53"
+          },
+          "supplemental_audit": {
+            "path": "harbor-effort-breadth-001/audits/h79-log-summary-date-ranges-l1-low.json",
+            "sha256": "809d59a11b53bc86543bec6873eaf6b648f3d053c63d8b4e86b742b8b7777e84"
+          },
+          "worker_handoff": {
+            "path": "harbor-effort-breadth-001/trials/h79-log-summary-date-ranges-l1-low/agent/worker/final-handoff.json",
+            "sha256": "31965d39bc01bed56c6994c9fff04239f074e0fc9d91ba323370c1a5d38a999c"
+          },
+          "worker_outcome": {
+            "path": "harbor-effort-breadth-001/trials/h79-log-summary-date-ranges-l1-low/agent/worker/outcome.json",
+            "sha256": "220fc69226e8140ba624f4f29e076092c0e5bb93e7a02e764cea748b92ae6df1"
+          },
+          "initial_rendered_template": {
+            "path": "harbor-effort-breadth-001/trials/h79-log-summary-date-ranges-l1-low/agent/worker/context-001.before.apply-template.response.json",
+            "sha256": "04ce66722187eebf1fd6015a59b329bc2fec8dd5fb830a83ae8e483338246c45"
+          },
+          "wire_request": {
+            "path": "harbor-effort-breadth-001/trials/h79-log-summary-date-ranges-l1-low/agent/worker/request-001.request.json",
+            "sha256": "d82457c872783bf5039f2b74987b865050a6f2244a82737fcdc22210d9da2010"
+          },
+          "worker_effective_config": {
+            "path": "harbor-effort-breadth-001/trials/h79-log-summary-date-ranges-l1-low/agent/worker/effective-config.json",
+            "sha256": "5f88337acc923d9c6d170d890218eb93483de9154b7055db372abbb0596bb7cd"
+          }
+        },
+        "dispatch_through_wrappers_s": 75.1926371419977,
+        "server_ready_s": 16.91427334799664,
+        "warm_http_s": 1.655327213986311
+      },
+      "treated": {
+        "trial": "h79-log-summary-date-ranges-log-detect",
+        "task_checksum": "37752c86cee889930d7e7a41c2c85c035c6701f24a60ea4ed854fa11c818bc0a",
+        "utc_start": "2026-12-04T22:20:05.992389Z",
+        "utc_finish": "2026-12-04T22:20:52.939258Z",
+        "harbor_wall_s": 46.94756655598758,
+        "agent_s": 13.172387,
+        "verifier_s": 15.713034,
+        "upstream_reward": 1.0,
+        "agent_exit": "Submitted",
+        "handoff_disposition": "submitted",
+        "handoff_summary": "Analyzed all 164 logs in /app/logs (dates 2025-07-03 through 2025-08-12), counted ERROR/WARNING/INFO per line, and wrote /app/summary.csv with today, last_7_days, last_30_days, month_to_date, and total rows (15 data rows) using the reference date 2025-08-12.",
+        "handoff_review": {
+          "status": "supported",
+          "evidence": "o0003 displays the submitted 15 data rows. o0004 counts 94,547 timestamp/severity-prefixed lines, 94,547 total lines and 94,547 bracketed levels, including DEBUG. This supports the parser completeness check. The Worker disclosed that it had not used a second CSV parser."
+        },
+        "supplemental_pass": true,
+        "supplemental_artifacts": {},
+        "measured_complete_output_tokens": 1424,
+        "unknown_interrupted_outputs": 0,
+        "interrupted_full_request_reserve": 0,
+        "charged_budget": 1424,
+        "actual_generated_output_tokens": 1424,
+        "outcome_budget": {
+          "input_tokens": 29910,
+          "output_tokens": 1424,
+          "completed_request_prompt_tokens": 29910,
+          "completed_request_output_tokens": 1424,
+          "interrupted_token_reserve": 0,
+          "completion_budget_spent": 1424
+        },
+        "response_examples": {
+          "completed": 5,
+          "interrupted": 0,
+          "end_reasons": [
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "tool_calls",
+            "tool_calls"
+          ],
+          "executed_tool_receipts": 5
+        },
+        "headers": {
+          "measured": 5,
+          "native_levels": [
+            "0.2"
+          ]
+        },
+        "images": {
+          "agent": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+          "verifier": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a"
+        },
+        "receipts": {
+          "harbor_result": {
+            "path": "online-reasoning-detector-001/trials/h79-log-summary-date-ranges-log-detect/result.json",
+            "sha256": "33ba543e6b569aa0da20bf49dae46290e9307daa2ce0ef145773e130832a8fda"
+          },
+          "timing": {
+            "path": "online-reasoning-detector-001/trials/h79-log-summary-date-ranges-log-detect/timing.json",
+            "sha256": "0ad7ca1e06ea37260023d59173526d7f630efa96238394fad574540d5606d4b3"
+          },
+          "supplemental_audit": {
+            "path": "online-reasoning-detector-001/audits/h79-log-summary-date-ranges-log-detect.json",
+            "sha256": "93370f3fa0c471d224c578a0021ac21836e8d64e38e8d42836ab18cbfbe77d4e"
+          },
+          "worker_handoff": {
+            "path": "online-reasoning-detector-001/trials/h79-log-summary-date-ranges-log-detect/agent/worker/final-handoff.json",
+            "sha256": "f4d5626fb182f2ffc043a7ae2e55de738cbcc8d31f80feda5523d1e507ad8881"
+          },
+          "worker_outcome": {
+            "path": "online-reasoning-detector-001/trials/h79-log-summary-date-ranges-log-detect/agent/worker/outcome.json",
+            "sha256": "e9fb06a34b0d03196715d8f5b0dee7283b0d7c7bde8a1051d7e8dcff71ac06c5"
+          },
+          "initial_rendered_template": {
+            "path": "online-reasoning-detector-001/trials/h79-log-summary-date-ranges-log-detect/agent/worker/context-001.before.apply-template.response.json",
+            "sha256": "04ce66722187eebf1fd6015a59b329bc2fec8dd5fb830a83ae8e483338246c45"
+          },
+          "wire_request": {
+            "path": "online-reasoning-detector-001/trials/h79-log-summary-date-ranges-log-detect/agent/worker/request-001.request.json",
+            "sha256": "6bf00e49238fed02ba4794de6f2ac0c9cebe9ecdad259b68719aaea4ae16068d"
+          },
+          "worker_effective_config": {
+            "path": "online-reasoning-detector-001/trials/h79-log-summary-date-ranges-log-detect/agent/worker/effective-config.json",
+            "sha256": "3de3526b1b7b8d50f024f0c800bfe0d8154eaf029bee87532e7cf4f49ff4aea2"
+          }
+        },
+        "dispatch_through_wrappers_s": 76.07269995799288,
+        "server_ready_s": 16.865255249023903,
+        "warm_http_s": 1.6328070129966363,
+        "runtime_weights": {
+          "target": [
+            {
+              "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+              "size": 17627940768
+            }
+          ],
+          "draft": [
+            {
+              "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0",
+              "size": 503889952
+            }
+          ]
+        }
+      },
+      "initial_render_identical": true,
+      "same_images": true,
+      "same_task_checksum": true,
+      "interruptions": []
+    }
+  ]
+}
