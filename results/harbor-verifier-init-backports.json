@@ -1,0 +1,664 @@
+{
+  "overlay": "verifier-init-v1",
+  "protocol": "Original solver and verifier image IDs, original prepared files, and original image/transfer bindings. Add tests/docker-compose.yaml enabling init. Three fresh serial CPU controls per task. Archived clocks are descriptive references on the same task digest and image IDs; host load and date may differ. The model panel on previously prepared tasks used its prior versions.",
+  "matched_verified_phase_reductions_s": {
+    "n": 30,
+    "median": 9.87,
+    "min": 7.704,
+    "max": 10.407
+  },
+  "preparations": [
+    {
+      "task": "cancel-async-tasks",
+      "prior_task_digest": "sha256:93b6a4b4d8eafe24c1993880b21612f7f604942cb219cfdc5c81f2c155b53188",
+      "derived_task_digest": "sha256:fa576c1a13a574b2593dd89ef368071c8d14de9d679972c3577036c40817b0a1",
+      "image_ids": {
+        "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+        "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+      },
+      "derivation_receipt_sha256": "cad86fd8fd255081f88e2a4e3131b63ceef1c86c1f47198496981115fb715c78",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 8,
+      "controls": {
+        "nop": {
+          "trial": "hx-cancel-async-tasks-nop-64262191cc",
+          "result_sha256": "c40b7de2abcb3dac20c2f722b0008d8026b205678d6dd414c536d99857000cd9",
+          "reward": 0.0,
+          "verifier_s": 7.387,
+          "whole_harbor_s": 22.849
+        },
+        "oracle": {
+          "trial": "hx-cancel-async-tasks-oracle-64262191cc",
+          "result_sha256": "286e3485293d692361e718cc72dbf12b74f89037e1e6a1e5102af2b9ad2b0018",
+          "reward": 1.0,
+          "verifier_s": 19.729,
+          "whole_harbor_s": 35.429
+        },
+        "worker-control": {
+          "trial": "hx-cancel-async-tasks-worker-control-64262191cc",
+          "result_sha256": "002cc7b330b5406be6b389c1c91e07f15119e915d099e1c6ebdf83961296ccac",
+          "reward": 0.0,
+          "verifier_s": 7.781,
+          "whole_harbor_s": 25.803
+        }
+      },
+      "archived_same_digest_and_images": {}
+    },
+    {
+      "task": "constraints-scheduling",
+      "prior_task_digest": "sha256:f2f9ffe6bf252877c119963cef6c1f2d5ac38dc33f7c3268fb4cf161c20d8784",
+      "derived_task_digest": "sha256:94e251acc603799d48056eb58812fe0a79f935de9b738b957574b2a7ae337ab8",
+      "image_ids": {
+        "agent": "sha256:9d6debb4f4ed3f7efc33860fc8f4b246370820055d1a0fe2a943d90ced78ba08",
+        "verifier": "sha256:1799b69c6f20ef1368bdbffcc96a9bcb6731c385a3d1f9079fe5c080d4290d02"
+      },
+      "derivation_receipt_sha256": "e49ea8804ca7aee1ba221d343871b888ef20e89a95764508158e53aba712c955",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 10,
+      "controls": {
+        "nop": {
+          "trial": "hx-constraints-scheduling-nop-1ce9897a1b",
+          "result_sha256": "6808db9b64b595b22bdeafa9b09a517db2fb4150149de7f5beddd4de2925ad5b",
+          "reward": 0.0,
+          "verifier_s": 6.498,
+          "whole_harbor_s": 22.512
+        },
+        "oracle": {
+          "trial": "hx-constraints-scheduling-oracle-1ce9897a1b",
+          "result_sha256": "1dc11ea62d4b2e8968987f1dc2cee8ab1e1a9ce9df19d03ed485b87d1bfebbbc",
+          "reward": 1.0,
+          "verifier_s": 7.251,
+          "whole_harbor_s": 23.618
+        },
+        "worker-control": {
+          "trial": "hx-constraints-scheduling-worker-control-1ce9897a1b",
+          "result_sha256": "57fcf5ba40fe5838bae01669e59281d1db912ee210ed01c772b42cc516af45f6",
+          "reward": 0.0,
+          "verifier_s": 6.515,
+          "whole_harbor_s": 25.014
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-constraints-scheduling-nop-443b27901e",
+          "result_sha256": "06cf7cdcb6459b19b4f9d94785a75ebd6f09041d9372b099aafecaa56a904bf5",
+          "reward": 0.0,
+          "verifier_s": 16.187,
+          "whole_harbor_s": 31.988
+        },
+        "oracle": {
+          "trial": "hx-constraints-scheduling-oracle-443b27901e",
+          "result_sha256": "4b081e18f7831ce2797cd56e7cd2a183a8519d9d30c5b509e1c9f4ecc8e930f8",
+          "reward": 1.0,
+          "verifier_s": 17.045,
+          "whole_harbor_s": 33.301
+        },
+        "worker-control": {
+          "trial": "hx-constraints-scheduling-worker-control-443b27901e",
+          "result_sha256": "96d689fa77fd57b4b8d5876ebeb3c788d43ea7595debb409611ff746e82d5531",
+          "reward": 0.0,
+          "verifier_s": 16.354,
+          "whole_harbor_s": 34.487
+        }
+      }
+    },
+    {
+      "task": "fix-git",
+      "prior_task_digest": "sha256:9c4770306729bfb9e8c5a42f7d093e77f8b96765ee6d4e08bfa0b3d9884c6111",
+      "derived_task_digest": "sha256:935a3a92102a13dd731b909a2f7bd63d39b88015b01341e7a3a086de86e49430",
+      "image_ids": {
+        "agent": "sha256:6b27e5e2375517c6f416329442edd9fb2f9692bcd5d0e91b6391f082aa09d622",
+        "verifier": "sha256:8c3bc1413f4bf7e64ff0332257added385ac45553d4e2ae5d6bf7d209b1ca97b"
+      },
+      "derivation_receipt_sha256": "82b19d50637f44c46a7f5bd350a809ae4c824c47a6e0162038faf185c8da2c2d",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 10,
+      "controls": {
+        "nop": {
+          "trial": "hx-fix-git-nop-305c28f69d",
+          "result_sha256": "6e5fdd5ffed23a91c2a242e1a532237a7c98e69612666047ee28c9cb0c2099b3",
+          "reward": 0.0,
+          "verifier_s": 6.354,
+          "whole_harbor_s": 21.829
+        },
+        "oracle": {
+          "trial": "hx-fix-git-oracle-305c28f69d",
+          "result_sha256": "c32d79f4f563e0e889cc68dcb48f81cb63b5f0e34d7a0e6ac7bbf17dee177ee4",
+          "reward": 1.0,
+          "verifier_s": 6.312,
+          "whole_harbor_s": 22.521
+        },
+        "worker-control": {
+          "trial": "hx-fix-git-worker-control-305c28f69d",
+          "result_sha256": "ec85670838a99e3021ff79b445a8bfeb01c280921610f6ef83655111975c13e6",
+          "reward": 0.0,
+          "verifier_s": 7.419,
+          "whole_harbor_s": 27.541
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-fix-git-nop-8e32f86b96",
+          "result_sha256": "b23f3027866f9c2a1537a605a2bf9d60fa4aedafe0c2d7a7ad7e2ce72190fb25",
+          "reward": 0.0,
+          "verifier_s": 16.073,
+          "whole_harbor_s": 31.364
+        },
+        "oracle": {
+          "trial": "hx-fix-git-oracle-8e32f86b96",
+          "result_sha256": "2bd9a288a8efacd0c39a472c29e36be097d8b48e1668645b2c5adeb87b8f900e",
+          "reward": 1.0,
+          "verifier_s": 16.08,
+          "whole_harbor_s": 31.99
+        },
+        "worker-control": {
+          "trial": "hx-fix-git-worker-control-8e32f86b96",
+          "result_sha256": "3813c2348dbe09469b6eaa879ada1df91b4dc1f57c285ebd55f88fe432af6705",
+          "reward": 0.0,
+          "verifier_s": 17.307,
+          "whole_harbor_s": 36.807
+        }
+      }
+    },
+    {
+      "task": "log-summary-date-ranges",
+      "prior_task_digest": "sha256:28ca715614c96940f784b49acd9d21e93ab5b850579432e623361ef174da6d21",
+      "derived_task_digest": "sha256:5f60a23c68949ba018a94cda88a383209715872c7cf684bc3d60c51a9bfd4233",
+      "image_ids": {
+        "agent": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+        "verifier": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a"
+      },
+      "derivation_receipt_sha256": "59af433afc2ea715ff893b859de680fd9a0d6da02655d257c2d067b11e679b34",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 8,
+      "controls": {
+        "nop": {
+          "trial": "hx-log-summary-date-ranges-nop-902e83b90f",
+          "result_sha256": "09197dbd5ee5243a5ef5b653574e545df00a3cce3961784ade93a0df5900bdba",
+          "reward": 0.0,
+          "verifier_s": 5.642,
+          "whole_harbor_s": 21.089
+        },
+        "oracle": {
+          "trial": "hx-log-summary-date-ranges-oracle-902e83b90f",
+          "result_sha256": "6721b76a9f62a38a0de099de05886f007b6c90419064d2bf6fe191f9abf6a242",
+          "reward": 1.0,
+          "verifier_s": 5.937,
+          "whole_harbor_s": 31.664
+        },
+        "worker-control": {
+          "trial": "hx-log-summary-date-ranges-worker-control-902e83b90f",
+          "result_sha256": "c9a8eb84727038dd649024804985c42affc1823712a43a8dee1525c78a2b76e2",
+          "reward": 0.0,
+          "verifier_s": 5.918,
+          "whole_harbor_s": 26.054
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-log-summary-date-ranges-nop-1111e44824",
+          "result_sha256": "56d6102b5b60f67fa6b9a7bea68e22df942f0f038c951d1a8ad3594bdd17a391",
+          "reward": 0.0,
+          "verifier_s": 15.675,
+          "whole_harbor_s": 31.098
+        },
+        "oracle": {
+          "trial": "hx-log-summary-date-ranges-oracle-1111e44824",
+          "result_sha256": "955fc1530da93ea0cead0c57c9797f381574b3dfdea74bbc661c816374629b3b",
+          "reward": 1.0,
+          "verifier_s": 16.344,
+          "whole_harbor_s": 42.661
+        },
+        "worker-control": {
+          "trial": "hx-log-summary-date-ranges-worker-control-1111e44824",
+          "result_sha256": "fe53037cbdca260d46229d6a31f304856df86d5613ee07bb065e1fb768811816",
+          "reward": 0.0,
+          "verifier_s": 15.956,
+          "whole_harbor_s": 35.861
+        }
+      }
+    },
+    {
+      "task": "multi-source-data-merger",
+      "prior_task_digest": "sha256:4cd0643bd9a23663b97e26dce9cfa3fcc1df26e3b7cf1a2293e72b9d4830dbc3",
+      "derived_task_digest": "sha256:4bbd80110eb198dc6bd5da08dd47abb4bfef603f42596a7afc232a21b3a20d37",
+      "image_ids": {
+        "agent": "sha256:5a679b857ba045b9acc1c2d8cc846ca5420c3506cb77e3c5ed0efda30493a906",
+        "verifier": "sha256:509501943576360947ebfd90ca6c392b4209c7bbae5ca327153e44293c7f4fa8"
+      },
+      "derivation_receipt_sha256": "3762ef03d281d876e708cb026d237af52bb2afd8a29a6cb3a7f9974270a1c457",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 10,
+      "controls": {
+        "nop": {
+          "trial": "hx-multi-source-data-merger-nop-a8df04b863",
+          "result_sha256": "5a8ec05e9dcca7aa0c8cb141934f4760e963840e907f1a602cb0dc55de6ff1fd",
+          "reward": 0.0,
+          "verifier_s": 6.167,
+          "whole_harbor_s": 22.08
+        },
+        "oracle": {
+          "trial": "hx-multi-source-data-merger-oracle-a8df04b863",
+          "result_sha256": "dcbe17f8fb3e7831e0c4fcb0f0194a2116fd91c1364977637a5e5b80a304568d",
+          "reward": 1.0,
+          "verifier_s": 6.832,
+          "whole_harbor_s": 23.634
+        },
+        "worker-control": {
+          "trial": "hx-multi-source-data-merger-worker-control-a8df04b863",
+          "result_sha256": "4be393e476d97967342507a78c14b1c777f7293ad4f255e9a0f42693a65016a4",
+          "reward": 0.0,
+          "verifier_s": 6.488,
+          "whole_harbor_s": 24.558
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-multi-source-data-merger-nop-722680b4c4",
+          "result_sha256": "3d6c146e8ee237a6db530661f0b26d2edc76389d89d3c43ed7bf5e727a661c91",
+          "reward": 0.0,
+          "verifier_s": 16.066,
+          "whole_harbor_s": 31.811
+        },
+        "oracle": {
+          "trial": "hx-multi-source-data-merger-oracle-722680b4c4",
+          "result_sha256": "4a98ee63d2a5573a901f6286b7e76db81bb9d8ecd5c39a7d85004dd74e9c90ba",
+          "reward": 1.0,
+          "verifier_s": 16.574,
+          "whole_harbor_s": 33.397
+        },
+        "worker-control": {
+          "trial": "hx-multi-source-data-merger-worker-control-722680b4c4",
+          "result_sha256": "6d891e9e79d3971a02e9e5e887feaa28baa2f0356217c94b1a5df22f2bbab00b",
+          "reward": 0.0,
+          "verifier_s": 16.699,
+          "whole_harbor_s": 34.876
+        }
+      }
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "prior_task_digest": "sha256:f73b2a6754bcdfd6674ba2fcdcfcf68314382b696e343603c4e04f23ac1b7ce5",
+      "derived_task_digest": "sha256:c0ce573b40be45db6e3f9de3e70a8c2a1739fd96ef81a091f94a5e0a22586c17",
+      "image_ids": {
+        "agent": "sha256:6f8f14d62f0c3c86db3a77aa6a864054fe9598b0b7bb879bbb21ef82c6ffef6c",
+        "verifier": "sha256:1e2cad61be3f1d80760999cb91f197a25ae9657e375d4d9ad62add02488a77fd"
+      },
+      "derivation_receipt_sha256": "b1eaefb56af508a2bd57f86d03540468edef76a09b6d92753fd0423c058715dc",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 7,
+      "controls": {
+        "nop": {
+          "trial": "hx-openssl-selfsigned-cert-nop-46b6257a97",
+          "result_sha256": "5d2c9197e63510e775acbc3ff6a14caf82453009d70dae11dc270131a46cb474",
+          "reward": 0.0,
+          "verifier_s": 5.683,
+          "whole_harbor_s": 21.362
+        },
+        "oracle": {
+          "trial": "hx-openssl-selfsigned-cert-oracle-46b6257a97",
+          "result_sha256": "a6ffe207b114ed3a297385b6cb95a5b634a2cb2fa3ea2cdd8b9639fe39d66bda",
+          "reward": 1.0,
+          "verifier_s": 6.328,
+          "whole_harbor_s": 22.779
+        },
+        "worker-control": {
+          "trial": "hx-openssl-selfsigned-cert-worker-control-46b6257a97",
+          "result_sha256": "a482d3ada43c94e4f9ad15442222fe73c114d539624172f7e0d801742662da46",
+          "reward": 0.0,
+          "verifier_s": 6.067,
+          "whole_harbor_s": 24.349
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-openssl-selfsigned-cert-nop-0f24b916f1",
+          "result_sha256": "86b0de2bc6b35f9b59924a206df4d62496c7cc5e8ff9443bc406ec7e4ad164f3",
+          "reward": 0.0,
+          "verifier_s": 15.576,
+          "whole_harbor_s": 31.081
+        },
+        "oracle": {
+          "trial": "hx-openssl-selfsigned-cert-oracle-0f24b916f1",
+          "result_sha256": "e19553a1bd09c952a0a02280c9d2ff73c5befeac83f112bea28042b29fb5148e",
+          "reward": 1.0,
+          "verifier_s": 16.207,
+          "whole_harbor_s": 32.555
+        },
+        "worker-control": {
+          "trial": "hx-openssl-selfsigned-cert-worker-control-0f24b916f1",
+          "result_sha256": "817ab2d66d8a043414ea76655f6d94731257b1b149c20132eb2cd5131eb5806c",
+          "reward": 0.0,
+          "verifier_s": 15.851,
+          "whole_harbor_s": 33.826
+        }
+      }
+    },
+    {
+      "task": "overfull-hbox",
+      "prior_task_digest": "sha256:05af866d9959b7deb6cbcf2341ada0bc481596d9f24b10e943710382f5fed066",
+      "derived_task_digest": "sha256:36b88c1ec6fe7f8d718d38873b6616e919f9d72859dc3be45a1279639a58649e",
+      "image_ids": {
+        "agent": "sha256:ec5147f40123feacec1b7df4c4e453f1febcae7d9deb57fe87596838be1c2a9d",
+        "verifier": "sha256:5ec3d0b3e30202b67534c33830cba38c7d3a80ca8dd5988841458d3239e244e3"
+      },
+      "derivation_receipt_sha256": "7376e188ad9f4ee60966201abcb1b28ef48f77f4029236d859721c2c4d30208f",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 14,
+      "controls": {
+        "nop": {
+          "trial": "hx-overfull-hbox-nop-9c9f6bd35f",
+          "result_sha256": "b790f2eaab4bb05c3db5e699c5ee1e44c9154287470c77559473651321d4dc40",
+          "reward": 0.0,
+          "verifier_s": 57.897,
+          "whole_harbor_s": 74.715
+        },
+        "oracle": {
+          "trial": "hx-overfull-hbox-oracle-9c9f6bd35f",
+          "result_sha256": "9da83f682824844ffadf8f83eb690a57a45f394944988f26919624a996418946",
+          "reward": 1.0,
+          "verifier_s": 57.435,
+          "whole_harbor_s": 81.734
+        },
+        "worker-control": {
+          "trial": "hx-overfull-hbox-worker-control-9c9f6bd35f",
+          "result_sha256": "d9f165a986644864b714211d34cf9ec93a70646dbcd4bd4e3a59dd7026b272a5",
+          "reward": 0.0,
+          "verifier_s": 56.812,
+          "whole_harbor_s": 75.099
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-overfull-hbox-nop-228be8e156",
+          "result_sha256": "b2a2fde0be6dac94250e0ca4e53419bb5db014c87b3233b6a0ab139d1351bf88",
+          "reward": 0.0,
+          "verifier_s": 65.601,
+          "whole_harbor_s": 81.27
+        },
+        "oracle": {
+          "trial": "hx-overfull-hbox-oracle-228be8e156",
+          "result_sha256": "6d1c67ac1dbb7f26b2dc3cf6439b0ec910615dc674fa33732a959c1b8d6643dc",
+          "reward": 1.0,
+          "verifier_s": 65.627,
+          "whole_harbor_s": 89.581
+        },
+        "worker-control": {
+          "trial": "hx-overfull-hbox-worker-control-228be8e156",
+          "result_sha256": "9a66dc2f3c66ecc8fbace7d6b7c72b4ca80eb9486bad05a182f26bf52521683c",
+          "reward": 0.0,
+          "verifier_s": 64.877,
+          "whole_harbor_s": 82.852
+        }
+      }
+    },
+    {
+      "task": "polyglot-c-py",
+      "prior_task_digest": "sha256:d11c792798de2b0365a76bfd88af79dfc0c71143940803673648927ee400d5f8",
+      "derived_task_digest": "sha256:f1925cf198a2f30ef2a4cf8c7a70a2552337dba895dd179557c7528d3edd649a",
+      "image_ids": {
+        "agent": "sha256:2743a7e32717f4099e0228bfb1e86086e82ae30ab05bf0e7e11ba5e09bce7ac7",
+        "verifier": "sha256:2ca213bfd5fd32cdc0cc1fb0c50a5da932895dfc3c3b1532deb6d061ddce18af"
+      },
+      "derivation_receipt_sha256": "1d246481464382644e09b38e38bbb7f9d8fe70cd852d7c4056d952debdff6e46",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 8,
+      "controls": {
+        "nop": {
+          "trial": "hx-polyglot-c-py-nop-a62ee9cfb6",
+          "result_sha256": "1b1259c07aaa86255fb1cf79889b147d6bd726e8f2628b6ec88087764227b6ff",
+          "reward": 0.0,
+          "verifier_s": 5.763,
+          "whole_harbor_s": 21.25
+        },
+        "oracle": {
+          "trial": "hx-polyglot-c-py-oracle-a62ee9cfb6",
+          "result_sha256": "b4d3655f306ab8a2757afa999a24487cdab75d4016cf31619cf00d8787f64bcb",
+          "reward": 1.0,
+          "verifier_s": 5.914,
+          "whole_harbor_s": 21.608
+        },
+        "worker-control": {
+          "trial": "hx-polyglot-c-py-worker-control-a62ee9cfb6",
+          "result_sha256": "c275e811ee19658f6389fdb5be74e122fd8f26785a6e76b9c195e1ca3d356786",
+          "reward": 0.0,
+          "verifier_s": 5.949,
+          "whole_harbor_s": 23.786
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-polyglot-c-py-nop-575c8e7233",
+          "result_sha256": "9d415bfabe7535720333a824b0c52d95c22c88bff8ca6febdd9cf19afeef38bc",
+          "reward": 0.0,
+          "verifier_s": 15.623,
+          "whole_harbor_s": 31.064
+        },
+        "oracle": {
+          "trial": "hx-polyglot-c-py-oracle-575c8e7233",
+          "result_sha256": "66a5f9d9c90ef258c1c380dfaaccc596ebfc16e6b5ee06c7fff5ec3a9f65c89a",
+          "reward": 1.0,
+          "verifier_s": 16.095,
+          "whole_harbor_s": 31.683
+        },
+        "worker-control": {
+          "trial": "hx-polyglot-c-py-worker-control-575c8e7233",
+          "result_sha256": "47e7b4e14275b9440268035f21ca381ccc116c4d8f4b6d5c006320af6de30f35",
+          "reward": 0.0,
+          "verifier_s": 15.984,
+          "whole_harbor_s": 33.858
+        }
+      }
+    },
+    {
+      "task": "polyglot-rust-c",
+      "prior_task_digest": "sha256:fb446cc22306f0117fbe235a60529d20c806a2698a14226ade0961abc2aa854c",
+      "derived_task_digest": "sha256:a5aed26682489287368f7cd4eef3a3186f7e239c92d1286b337b9b70c992229d",
+      "image_ids": {
+        "agent": "sha256:b60bfdf234e7be688ab63c4f8806b650f5cd3e390334b9661db5a056744305f9",
+        "verifier": "sha256:b7719bb153f28396ab8220d4639e72d8213fce73e2537c10c02432a423269a56"
+      },
+      "derivation_receipt_sha256": "76b3f64f74c172e55a05fbf30d2a236dc06964ec500c60b1c65144110d47bb34",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 7,
+      "controls": {
+        "nop": {
+          "trial": "hx-polyglot-rust-c-nop-fe8e05ec87",
+          "result_sha256": "4f568e2f2cddd79ba887a40110b5e4c398fa59f52560f7c6fb3fda973f4f390a",
+          "reward": 0.0,
+          "verifier_s": 5.625,
+          "whole_harbor_s": 22.101
+        },
+        "oracle": {
+          "trial": "hx-polyglot-rust-c-oracle-fe8e05ec87",
+          "result_sha256": "d60c59f56db47612fef8c87190fe35523d9f73f7b41d5ac49553b9ca7aa2b332",
+          "reward": 1.0,
+          "verifier_s": 6.266,
+          "whole_harbor_s": 23.014
+        },
+        "worker-control": {
+          "trial": "hx-polyglot-rust-c-worker-control-fe8e05ec87",
+          "result_sha256": "6eae3ed61e29ee501ca57c5fa7604dbb437fddad5ea98a2cb3438aefdf9606d8",
+          "reward": 0.0,
+          "verifier_s": 5.895,
+          "whole_harbor_s": 23.752
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-polyglot-rust-c-nop-5d294a5cc2",
+          "result_sha256": "50d4bab164fbfad0c447665bf07a393c2eb79292b36f438b3b80c10f932acec4",
+          "reward": 0.0,
+          "verifier_s": 15.462,
+          "whole_harbor_s": 30.707
+        },
+        "oracle": {
+          "trial": "hx-polyglot-rust-c-oracle-5d294a5cc2",
+          "result_sha256": "f608a89e2c15bdd5e2118a3ae962a25e57f1e9bf815bccbe1b42b53a82268743",
+          "reward": 1.0,
+          "verifier_s": 16.334,
+          "whole_harbor_s": 31.916
+        },
+        "worker-control": {
+          "trial": "hx-polyglot-rust-c-worker-control-5d294a5cc2",
+          "result_sha256": "2e31affbafd379bf2c7ed39eefc226d6f3bc4bcdf4b1423a23abdfed7062de57",
+          "reward": 0.0,
+          "verifier_s": 15.902,
+          "whole_harbor_s": 33.522
+        }
+      }
+    },
+    {
+      "task": "prove-plus-comm",
+      "prior_task_digest": "sha256:9ee314c226ea99037b0c30fe6b6223c6e8c916bc8946dbecbc432a0ef70bebe1",
+      "derived_task_digest": "sha256:f23ca9ad7486d1afbecdf2eec5bc55da6f1cc95093f083cc751382d10f629198",
+      "image_ids": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "derivation_receipt_sha256": "bb7f675f3d296d6c22b5b3cca9c174de7da7a25c4721ef19547b648e9e1febbe",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 8,
+      "controls": {
+        "nop": {
+          "trial": "hx-prove-plus-comm-nop-0506607700",
+          "result_sha256": "f270176584bf3fcaf454defa087151cd43f847cfee451762781bee4f6352d0c8",
+          "reward": 0.0,
+          "verifier_s": 6.187,
+          "whole_harbor_s": 21.826
+        },
+        "oracle": {
+          "trial": "hx-prove-plus-comm-oracle-0506607700",
+          "result_sha256": "e0c1e2056d99a0df53cd016c426d6e9a2746d954387ffb9356112b054263f2d5",
+          "reward": 1.0,
+          "verifier_s": 6.412,
+          "whole_harbor_s": 22.625
+        },
+        "worker-control": {
+          "trial": "hx-prove-plus-comm-worker-control-0506607700",
+          "result_sha256": "fb1c72fc832b5619b256b435b0c42528d3ef5e96428e2f4ed2d0316f6ac15076",
+          "reward": 0.0,
+          "verifier_s": 6.422,
+          "whole_harbor_s": 24.491
+        }
+      },
+      "archived_same_digest_and_images": {}
+    },
+    {
+      "task": "raman-fitting",
+      "prior_task_digest": "sha256:63f93ecd8aefcda67ec73afb5654eac8145de490acb83deee97831432fcfd7e2",
+      "derived_task_digest": "sha256:444d3e78f7a6228d3b9da7df8d2de73ef2a3a396dab4126ef6ff30bfc3cb4c05",
+      "image_ids": {
+        "agent": "sha256:24faff33c9f96ce3c71b3b632f9d78ff96da6205c048df9dff5de8d564b4316d",
+        "verifier": "sha256:cbf66a08bf249463498c9fc1a22b111c072ed6be1dfdbe608e5cede04000280b"
+      },
+      "derivation_receipt_sha256": "f6275a50999f2e278903be81e50b9df03b089db86ec16af331e300f8704e13be",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 8,
+      "controls": {
+        "nop": {
+          "trial": "hx-raman-fitting-nop-0517fecbf3",
+          "result_sha256": "019a7c1b081bb6eb0994689e24937f5301308439192852ba87a856b3c997a563",
+          "reward": 0.0,
+          "verifier_s": 5.616,
+          "whole_harbor_s": 21.026
+        },
+        "oracle": {
+          "trial": "hx-raman-fitting-oracle-0517fecbf3",
+          "result_sha256": "514be31d7e8b03546e72047006f207c8f466d9926728eedc32b19039180dca23",
+          "reward": 1.0,
+          "verifier_s": 5.98,
+          "whole_harbor_s": 23.273
+        },
+        "worker-control": {
+          "trial": "hx-raman-fitting-worker-control-0517fecbf3",
+          "result_sha256": "442dd53e808e8b75f7ec2c00ec606d21403e10b2c46141e57870fb07edb002c4",
+          "reward": 0.0,
+          "verifier_s": 5.9,
+          "whole_harbor_s": 23.756
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-raman-fitting-nop-7634ccc367",
+          "result_sha256": "9f53bc96bcefc66eeb785a5d9b2eafbe8d0823b1127eb3bfd938c6516d355228",
+          "reward": 0.0,
+          "verifier_s": 15.558,
+          "whole_harbor_s": 30.798
+        },
+        "oracle": {
+          "trial": "hx-raman-fitting-oracle-7634ccc367",
+          "result_sha256": "4b62f717dffc0246f541636dfa8dd3990aa2369b92253fa251f1e5d60c1db4b2",
+          "reward": 1.0,
+          "verifier_s": 15.728,
+          "whole_harbor_s": 32.875
+        },
+        "worker-control": {
+          "trial": "hx-raman-fitting-worker-control-7634ccc367",
+          "result_sha256": "456c9554a03fab1d1e54023c5c833f0456a3bb1de54fd7cc25a37ecf8dab84d7",
+          "reward": 0.0,
+          "verifier_s": 15.866,
+          "whole_harbor_s": 33.538
+        }
+      }
+    },
+    {
+      "task": "regex-log",
+      "prior_task_digest": "sha256:0c1ee3e22daacbc4d9fac70ae135250867caefac61777686f9cd8c21d0f2522f",
+      "derived_task_digest": "sha256:4787cfc0ef50bde7ae03e796c120e6e1fa17fc03669a3b127e1c0747811ef433",
+      "image_ids": {
+        "agent": "sha256:e6a21eae45028df204175b5e22a763c35c1ced76e33c4dff6dafa2568e044cde",
+        "verifier": "sha256:eaf2d358b60aef9198134049cb3387c835f778fd0e7e8585ce70044fcdd616d8"
+      },
+      "derivation_receipt_sha256": "b4b5a5f10accf08b7165cdedc724bb7929c29fb0594590130fe9b9f38822c5aa",
+      "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "unchanged_task_files": 7,
+      "controls": {
+        "nop": {
+          "trial": "hx-regex-log-nop-e61c0186b9",
+          "result_sha256": "45159a4663527cf0a5e241dc589936894cc4d22c4b9994735a2b5e6d3a52e625",
+          "reward": 0.0,
+          "verifier_s": 5.644,
+          "whole_harbor_s": 21.123
+        },
+        "oracle": {
+          "trial": "hx-regex-log-oracle-e61c0186b9",
+          "result_sha256": "2b6b93dc73bc4311682afbc4ebd8bb56c0a97c579ef6c91e3cc28b45b8dac784",
+          "reward": 1.0,
+          "verifier_s": 5.767,
+          "whole_harbor_s": 21.501
+        },
+        "worker-control": {
+          "trial": "hx-regex-log-worker-control-e61c0186b9",
+          "result_sha256": "70a6b8dc8713d6ad35bdd841b405f9be7074122c9c6e9053fdf2fbaf4329e1c5",
+          "reward": 0.0,
+          "verifier_s": 5.977,
+          "whole_harbor_s": 23.754
+        }
+      },
+      "archived_same_digest_and_images": {
+        "nop": {
+          "trial": "hx-regex-log-nop-959ea60be0",
+          "result_sha256": "4e8b98f5e0c025a12a1b64b7024639b12423b02820d519a031a556635ad89d6a",
+          "reward": 0.0,
+          "verifier_s": 15.478,
+          "whole_harbor_s": 30.739
+        },
+        "oracle": {
+          "trial": "hx-regex-log-oracle-959ea60be0",
+          "result_sha256": "87f4dfdaaec77a37f52ccecf056242fa76dbfb3b7172107b4db045b55332d443",
+          "reward": 1.0,
+          "verifier_s": 15.656,
+          "whole_harbor_s": 31.166
+        },
+        "worker-control": {
+          "trial": "hx-regex-log-worker-control-959ea60be0",
+          "result_sha256": "a9b9bac275eb4870c298e124c7622722b1ec829d481322bc8e6731401de1fe7c",
+          "reward": 0.0,
+          "verifier_s": 15.765,
+          "whole_harbor_s": 33.264
+        }
+      }
+    }
+  ]
+}
