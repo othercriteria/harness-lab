@@ -24,12 +24,12 @@ executor.type = "simple"
 harbor-setup = { cmd = "python examples/harbor-terminus/setup_tasks.py", help = "Fetch pinned Terminal-Bench tasks and run offline Harbor controls" }
 lint.help = "Run Ruff on maintained package, checkpoint and replay code"
 lint.cmd = """
-ruff check harness_lab scripts/harness_lab.py scripts/runtime_sources.py scripts/checkpoint_policy.py scripts/checkpoint_evidence.py scripts/fresh_context.py
+ruff check harness_lab scripts/harness_lab.py
 tests/test_checkpoint_policy.py tests/test_context_checkpoint.py tests/portable.py examples/replaying-worker-trace
 """
 test = { cmd = "python -S -m unittest tests.portable", help = "Run the portable Python tests" }
 typecheck.help = "Check types at the checkpoint policy and audit boundary"
-typecheck.cmd = "ty check scripts/checkpoint_policy.py scripts/checkpoint_evidence.py tests/test_checkpoint_policy.py"
+typecheck.cmd = "ty check harness_lab/context/checkpoint_policy.py harness_lab/evidence/checkpoint.py tests/test_checkpoint_policy.py"
 check = { sequence = ["lint", "typecheck", "test"], help = "Run lint, type checking and portable tests" }
 install-hooks = { cmd = "pre-commit install", help = "Opt this checkout into lint and type checks at commit time" }
 coverage.help = "Measure statement and branch coverage for the portable tests"
@@ -42,10 +42,6 @@ coverage.sequence = [
 branch = true
 source = ["scripts", "harness_lab"]
 relative_files = true
-
-[tool.ty.environment]
-# Resolve the package before the filename-launch bootstrap in scripts/.
-extra-paths = [".", "scripts"]
 
 [tool.coverage.report]
 precision = 2

@@ -12,9 +12,9 @@ For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`
 
 Import shared modules by their package names, such as `harness_lab.bounded_diff` and `harness_lab.observatory.diff`. This works from the repository root and when launching a script by filename with `python -S` from another directory. For filename launches, Python searches the script’s directory first. A single bootstrap there loads the sibling package. [Filename bootstrap](../scripts/harness_lab.py)
 
-Group related modules by the subsystem that uses them. Observatory projections live in `harness_lab.observatory`, and checkpoint progress reporting lives in `harness_lab.progress`. Use short module names within each package, such as `observatory.diff`. Keep code shared across subsystems at the root when it has a clear responsibility, as `bounded_diff` does for artifact export and display. Filename entry points stay in `scripts/`.
+The agent loop and sandbox live in `harness_lab.runtime`. Context recovery, inference, delegation, and Observatory have their own subpackages. Task-specific checks live in `harness_lab.task_graders`, and the outer evaluator dispatches them from `harness_lab.verification`. Tests import the implementation directly. The commands in `scripts/` remain available by filename, including standalone tools such as the issue exporter and the Git exporter copied into the evaluator.
 
-When moving a module, update its callers and mock targets in the same change and retire the old import. List the module’s package-relative path and each package’s `__init__.py` in the runtime file list so Worker registration and trial freezing copy it beside `scripts/`. Exercise the caller from the copied tree. Historical runtimes keep their own sources and hashes. The bootstrap can be retired when the supported filename launches and copied runtimes have package-aware entry points. [Runtime file list](../harness_lab/runtime-files.txt) · [Packaging pilot and replay evidence](../results/worker-package-pilot-move-001.json)
+Worker registration, campaign capture and trial freezing copy the files listed in `harness_lab/runtime-files.txt` alongside the filename entry points. Add new runtime modules and package initializers to that list and exercise the copied tree. The sandbox mounts the individual Worker payload from the frozen package. Historical runs retain their own sources and hashes. [Runtime file list](../harness_lab/runtime-files.txt) · [Package copier](../harness_lab/runtime/sources.py)
 
 ## Inkling 2 Mini on the reference workstation
 
@@ -115,7 +115,7 @@ repository root. The flake checks its five tool versions against the CI pins.
 | `poe typecheck` | ty on the checkpoint policy, its evidence auditor and the focused policy tests. The live controller also consumes the same parsed policy. |
 | `poe test` | The portable Python unittest selection in `tests/portable.py`. |
 | `poe check` | Lint, type checking and the portable Python tests. |
-| `poe coverage` | The same Python test selection under coverage.py, with statement and branch measurements for `scripts/` and a per-module report. |
+| `poe coverage` | The same Python test selection under coverage.py, with statement and branch measurements for `harness_lab/` and `scripts/` and a per-module report. |
 
 CI records covered and total statements and branches in each run summary.
 Compare runs with the same test selection and source scope. The report measures

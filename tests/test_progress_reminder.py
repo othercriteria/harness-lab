@@ -1,15 +1,13 @@
 """Test pacing decisions on the original attempt clock, through a checkpoint boundary."""
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from progress_reminder import ProgressReminder
+from harness_lab.progress.reminder import ProgressReminder
 
 
 class ReminderTests(unittest.TestCase):
@@ -37,7 +35,7 @@ class ReminderTests(unittest.TestCase):
         ]
 
     def query_at(self, when, **kwargs):
-        with patch("progress_reminder.time.monotonic", return_value=when):
+        with patch("harness_lab.progress.reminder.time.monotonic", return_value=when):
             return self.reminder.before_query(self.messages, self.model, **kwargs)
 
     def cycle(self):

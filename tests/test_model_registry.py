@@ -2,14 +2,12 @@
 
 import hashlib
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from model_registry import record_campaign, verify_weight
+from harness_lab.inference.registry import record_campaign, verify_weight
 
 
 class RegistryTests(unittest.TestCase):
@@ -122,6 +120,17 @@ class RegistryTests(unittest.TestCase):
         self.assertNotEqual(second["recipes"], third["recipes"])
         evidence = json.loads(Path(third["observation"]).read_text())
         self.assertEqual(evidence["draft_weight_verification"], draft_receipt)
+
+        files = evidence["harness_files"].copy()
+        recipes = []
+        for digest in ("a" * 64, "b" * 64):
+            files["harness_lab/bounded_diff.py"] = digest
+            write(campaign / "inputs.json", {"files": files})
+            updated = record_campaign(campaign, self.registry)
+            observation = json.loads(Path(updated["observation"]).read_text())
+            self.assertEqual(observation["harness_files"], files)
+            recipes.append(updated["recipes"])
+        self.assertNotEqual(recipes[0], recipes[1])
 
     def test_startup_failure_has_profile_but_no_invented_template_recipe_or_trials(
         self,

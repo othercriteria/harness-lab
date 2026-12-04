@@ -12,17 +12,17 @@ from pathlib import Path
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
-sys.path.insert(0, str(LAB / "scripts"))
+sys.path.insert(0, str(LAB))
 
-from coding_agent import IsolatedEnvironment, LocalModel
+from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import DeadlineExceeded, deadline
-from fresh_context import FreshContext
+from harness_lab.context.recovery import FreshContext
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
-from observations import ObservationHistory
+from harness_lab.context.observations import ObservationHistory
 from prepare import CONTROL_FILE, WORKDIR
 from harness_lab.context.resumption_digest import from_snapshots
-from run_trial import configure_agent
-from sandbox import write_json
+from harness_lab.runtime.trial import configure_agent
+from harness_lab.runtime.sandbox import write_json
 from worker_profile import INKLING_PROFILE, QWEN_PROFILE, model_name
 
 
@@ -220,7 +220,7 @@ def control_actions(task):
 
 class ControlModel(LocalModel):
     def query(self, messages):
-        from finish_attempt import actions as parse_actions
+        from harness_lab.tools.finish_attempt import actions as parse_actions
 
         # Inject context pressure only in the scripted rehearsal. Verify that
         # real cleanup receipts permit recovery and the next shell can read history.

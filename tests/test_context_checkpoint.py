@@ -3,7 +3,6 @@
 import copy
 import io
 import json
-import sys
 import tempfile
 import time
 import unittest
@@ -11,14 +10,15 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-
-from checkpoint_evidence import verify_checkpoint_evidence
-from coding_agent import IsolatedEnvironment, LocalModel
-from context_checkpoint import action, validate
-from fresh_context import FreshContext, validate_history_archive, validate_policy
-from observations import ObservationHistory
-
+from harness_lab.context.checkpoint import action, validate
+from harness_lab.context.observations import ObservationHistory
+from harness_lab.context.recovery import (
+    FreshContext,
+    validate_history_archive,
+    validate_policy,
+)
+from harness_lab.evidence.checkpoint import verify_checkpoint_evidence
+from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import DeadlineExceeded, UnsafeCleanup
 from harness_lab.runtime.mini_bootstrap import DefaultAgent, FormatError
 
@@ -327,7 +327,7 @@ class CheckpointTests(unittest.TestCase):
             wall_time_limit_seconds=10000,
             output_path=self.root / "trajectory.json",
         )
-        with patch("coding_agent.perform_tool", side_effect=perform):
+        with patch("harness_lab.runtime.coding_agent.perform_tool", side_effect=perform):
             agent.run(task="same task")
         return agent
 
@@ -393,9 +393,8 @@ class CheckpointTests(unittest.TestCase):
     def test_shared_evidence_survives_reset_with_original_outcome_and_same_budgets(
         self,
     ):
-        from finish_attempt import envelope
-
         from harness_lab.evidence.citations import resolve
+        from harness_lab.tools.finish_attempt import envelope
 
         self.limits["shared_evidence"] = True
         # Only the solver workspace belongs in the factual digest; outer run

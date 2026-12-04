@@ -12,8 +12,7 @@ from pathlib import Path
 from threading import Barrier
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import delegate_package as packages
+from harness_lab.delegation import package as packages
 from harness_lab.delegation.artifacts import create_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -356,8 +355,9 @@ class PackageRegistrationTests(unittest.TestCase):
         self.assertEqual(list(package.parent.iterdir()), [package])
 
     def test_frozen_runtime_exports_diff_without_checkout(self):
-        bootstrap = Path("scripts/harness_lab.py")
-        shutil.copyfile(ROOT / bootstrap, self.project / bootstrap)
+        for filename in ("harness_lab.py", "observe.py"):
+            launcher = Path("scripts") / filename
+            shutil.copyfile(ROOT / launcher, self.project / launcher)
         source_package = self.project / "harness_lab"
         manifest = ROOT / "harness_lab/runtime-files.txt"
         runtime_files = {"runtime-files.txt", *manifest.read_text().splitlines()}
@@ -369,6 +369,11 @@ class PackageRegistrationTests(unittest.TestCase):
         registration = self.register()
         package, _ = packages.verify_package(registration["package_id"], self.store)
         runtime = package / "runtime"
+        help_result = subprocess.run(
+            [sys.executable, "-EBS", runtime / "scripts/observe.py", "--help"],
+            cwd=self.root, capture_output=True, text=True, check=True, timeout=10,
+        )
+        self.assertIn("--example", help_result.stdout)
         self.assertEqual(
             {
                 p.relative_to(runtime / "harness_lab").as_posix()
@@ -442,15 +447,18 @@ assert sys.path == original
         packages.verify_package(registration["package_id"], self.store)
 
     def test_registration_requires_the_modern_package_and_regular_sources(self):
-        put(self.project / "scripts/runtime_sources.py", b"# modern layout")
         source = self.project / "harness_lab"
         real = self.root / "package-source"
         put(real / "runtime-files.txt", b"__init__.py\nbounded_diff.py\n")
         put(real / "__init__.py", b"")
         put(real / "bounded_diff.py", b"# regular source")
 
-        with self.assertRaises(ValueError):
-            self.register()
+        for marker in ("scripts/runtime_sources.py", "scripts/harness_lab.py"):
+            with self.subTest(marker=marker):
+                put(self.project / marker, b"# packaged layout")
+                with self.assertRaisesRegex(ValueError, "Missing package directory"):
+                    self.register()
+                (self.project / marker).unlink()
         source.symlink_to(real, target_is_directory=True)
         with self.assertRaises(ValueError):
             self.register()

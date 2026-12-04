@@ -2,19 +2,16 @@
 
 import io
 import json
-import sys
 import time
 import unittest
-from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from checkpoint_evidence import verify_checkpoint_evidence
-from fresh_context import FreshContext, validate_history_archive
+from harness_lab.evidence.checkpoint import verify_checkpoint_evidence
+from harness_lab.context.recovery import FreshContext, validate_history_archive
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
-from pressure_recovery_evidence import verify_pressure_recovery
+from harness_lab.evidence.pressure_recovery import verify_pressure_recovery
 
 from tests import test_context_checkpoint as checkpoint
 from tests.test_context_checkpoint import call
@@ -133,7 +130,7 @@ class PressureRecoveryTests(unittest.TestCase):
             wall_time_limit_seconds=10000,
             output_path=self.root / "trajectory.json",
         )
-        with patch("coding_agent.perform_tool", side_effect=perform):
+        with patch("harness_lab.runtime.coding_agent.perform_tool", side_effect=perform):
             agent.run(task="same task")
         return agent
 
@@ -201,8 +198,8 @@ class PressureRecoveryTests(unittest.TestCase):
             return archive
 
         with (
-            patch("fresh_context.time.monotonic", side_effect=lambda: clock[0]),
-            patch("fresh_context.validate_history_archive", side_effect=publish),
+            patch("harness_lab.context.recovery.time.monotonic", side_effect=lambda: clock[0]),
+            patch("harness_lab.context.recovery.validate_history_archive", side_effect=publish),
         ):
             self.sequence(finish_at=3, after_checkpoint=spend_checkpoint_time)
 

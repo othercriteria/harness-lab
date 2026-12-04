@@ -1,16 +1,14 @@
-"""Unit tests for scripts/summarize_runs.summarize using synthetic campaigns."""
+"""Unit tests for harness_lab/observatory/summarize_runs.summarize using synthetic campaigns."""
 
 import hashlib
 import json
-import sys
 import tempfile
 import unittest
 import unittest.mock
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-import summarize_runs
+from harness_lab.observatory import summarize_runs
 
 
 def write_json(path, payload):

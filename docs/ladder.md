@@ -24,7 +24,7 @@ For the cost of choosing a different recipe on a short task, see the [historical
 
 A task grader defines what a correct answer looks like for a particular task or family. Place trusted Python code that makes those decisions in `harness_lab/task_graders/`. For example, the release-channel grader compares values returned by the candidate, and the two tabreport graders check CLI output. Keep the brief, starter files, private cases and reference implementation with their task under `tasks/`.
 
-Shared verification code handles how to obtain and record evidence. The delegated verifier can seal a submission and run a supplied check plan without knowing the task's domain. It lives in `harness_lab/verification/`. Several older behavioral graders still live under `scripts/grade_*.py`; use the task-grader package as those families migrate.
+Shared verification code handles how to obtain and record evidence. The delegated verifier can seal a submission and run a supplied check plan without knowing the task's domain. The behavioral dispatcher selects the checks for each task variant and records their results. [Delegated verifier](../harness_lab/verification/delegated.py) · [Behavioral dispatcher](../harness_lab/verification/behavioral.py)
 
 Trace the task dispatcher and imports before retiring a versioned grader. In the [SQLite grader](../harness_lab/task_graders/sqlite_migrations.py), v2 through v4 use `check_cli`. The v5 and core-guided variants use `check_cli_and_container_validation`, which runs the same CLI checks and then observes how `apply()` handles invalid containers.
 

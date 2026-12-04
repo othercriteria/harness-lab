@@ -1,13 +1,12 @@
-"""Focused tests for scripts/checkpoint_policy.allow_finalization."""
+"""Focused tests for harness_lab/context/checkpoint_policy.allow_finalization."""
 
 import copy
-import sys
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-
-from checkpoint_policy import CheckpointResponses, allow_finalization
+from harness_lab.context.checkpoint_policy import (
+    CheckpointResponses,
+    allow_finalization,
+)
 
 
 def eligible_limits():

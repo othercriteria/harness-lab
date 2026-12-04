@@ -14,7 +14,7 @@ from pathlib import Path
 from replay import PREDICATE_TYPE, STATEMENT_TYPE, sha256
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 
 from harness_lab.delegation.artifacts import export_candidate, load_snapshot, read_file  # noqa: E402
 

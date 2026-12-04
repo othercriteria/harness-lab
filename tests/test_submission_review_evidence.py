@@ -1,13 +1,11 @@
 """Read-only audit boundary cases; no model or candidate code is executed."""
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from submission_review_evidence import reset_conformance
+from harness_lab.evidence.submission_review import reset_conformance
 
 
 class InterruptedReviewAuditTests(unittest.TestCase):

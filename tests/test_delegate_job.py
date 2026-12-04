@@ -13,10 +13,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import delegate_job as jobs
-import observe_jobs
-import with_ollama_released as lifecycle
+from harness_lab.delegation import job as jobs
+from harness_lab.observatory import jobs as observe_jobs
+from harness_lab.runtime import ollama as lifecycle
 from harness_lab.delegation.artifacts import create_snapshot, encoded, export_candidate
 
 

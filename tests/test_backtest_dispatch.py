@@ -2,7 +2,7 @@
 
 import unittest
 
-from scripts.backtest_dispatch import backtest, read
+from harness_lab.inference.backtest_dispatch import backtest, read
 
 
 def codec_campaigns():

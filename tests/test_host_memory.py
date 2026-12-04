@@ -1,15 +1,13 @@
-"""Tests for scripts/host_memory.py using synthetic counters; no live host reads."""
+"""Tests for harness_lab/runtime/host_memory.py using synthetic counters; no live host reads."""
 
-import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-import host_memory
+from harness_lab.runtime import host_memory
 
 MEMINFO = """\
 MemTotal:       16384000 kB
