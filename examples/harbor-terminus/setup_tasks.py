@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -78,6 +79,35 @@ async def fetch(root, names):
     return paths
 
 
+def inspect_image(task, source):
+    """Report candidate pins from the named upstream tag without executing the image."""
+    config = tomllib.loads((source / "task.toml").read_text())
+    image = config["environment"]["docker_image"]
+    if not re.fullmatch(rf"alexgshaw/{re.escape(task)}:[a-zA-Z0-9_.-]+", image):
+        raise ValueError(f"Unexpected Terminal-Bench upstream image: {image}")
+    subprocess.run(["docker", "pull", image], check=True)
+    info = json.loads(subprocess.check_output(["docker", "image", "inspect", image]))[0]
+    repo = image.split(":")[0]
+    digests = [
+        ref.split("@")[1] for ref in info["RepoDigests"] if ref.startswith(repo + "@")
+    ]
+    if len(digests) != 1:
+        raise ValueError(f"Expected one digest for {image}: {digests}")
+    print(
+        json.dumps(
+            {
+                "task": task,
+                "image": image,
+                "digest": digests[0],
+                "workdir": info["Config"]["WorkingDir"],
+                "upstream_artifacts": config["artifacts"],
+            },
+            indent=2,
+        ),
+        flush=True,
+    )
+
+
 def controls(root, tasks, env):
     label = uuid4().hex[:10]
     for task in tasks:
@@ -118,6 +148,16 @@ def main():
         action="store_true",
         help="Repeat CPU controls in an already prepared experiment",
     )
+    modes.add_argument(
+        "--inspect-image",
+        action="store_true",
+        help="Fetch a named task and report the upstream image digest, workdir and artifact declaration",
+    )
+    modes.add_argument(
+        "--stage-wheels",
+        action="store_true",
+        help="Prepare an offline pip source instead of preinstalling the declared wheels",
+    )
     args = parser.parse_args()
     tasks = list(dict.fromkeys(args.tasks))
     simple = r"[a-z0-9][a-z0-9.-]*"
@@ -127,12 +167,17 @@ def main():
         for t in tasks
     ):
         parser.error("Expected a task name or a digest-pinned Harbor package")
-    if not args.fetch_only and set(tasks).difference(TASKS):
+    if args.inspect_image and any("/" in task for task in tasks):
+        parser.error("--inspect-image accepts short names from the pinned dataset")
+    prepare_images = not (args.fetch_only or args.inspect_image or args.controls_only)
+    if (prepare_images or args.controls_only) and set(tasks).difference(TASKS):
         parser.error(
             "Supported overlays: "
             + ", ".join(sorted(TASKS))
             + ". Use --fetch-only to inspect other tasks."
         )
+    if args.stage_wheels and any(not TASKS[task].get("pip") for task in tasks):
+        parser.error("--stage-wheels requires declared pip dependencies for each task")
     root = args.root.resolve()
     home = root / "controller-home"
     home.mkdir(parents=True, exist_ok=True)
@@ -146,7 +191,7 @@ def main():
     if args.controls_only:
         controls(root, tasks, env)
         return
-    if not args.fetch_only:
+    if prepare_images:
         for task in tasks:
             if any(
                 (root / directory / task).exists()
@@ -182,9 +227,12 @@ def main():
             env,
         )
     paths = asyncio.run(fetch(root, tasks))
-    if not args.fetch_only:
+    if args.inspect_image:
         for task, source in paths.items():
-            prepare_task(root, task, source)
+            inspect_image(task, source)
+    if prepare_images:
+        for task, source in paths.items():
+            prepare_task(root, task, source, stage_wheels=args.stage_wheels)
         controls(root, tasks, env)
 
 
