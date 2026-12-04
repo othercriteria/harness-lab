@@ -37,3 +37,5 @@ tools/spec_blocker.py
 verification/__init__.py
 verification/delegated.py
 verification/release_channel.py
+verification/tabreport.py
+verification/tabreport_diff.py

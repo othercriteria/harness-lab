@@ -238,9 +238,9 @@ def verify_behavior(runtime, submission, task, output):
     elif task == "issue-selection":
         from grade_issue_selection import check
     elif task == "tabreport-maintenance":
-        from grade_tabreport import check
+        from harness_lab.verification.tabreport import check
     elif task == "tabreport-diff":
-        from grade_tabreport_diff import check
+        from harness_lab.verification.tabreport_diff import check
     elif task in {"lease-pool", "lease-pool-guided", "lease-pool-focused"}:
         from grade_lease_pool import check
     elif task in {"frame-decoder", "frame-decoder-focused"}:
