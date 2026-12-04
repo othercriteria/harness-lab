@@ -444,6 +444,25 @@ assert.match(text(elements.get('events')),/Overfull hbox/);
 assert.doesNotMatch(text(elements.get('metrics')),/Worker exit/);
 assert.equal(elements.get('source').textContent,'/evidence/trials/trial-b/agent/trajectory.json');
 
+context.harborRun.state='3 attempts · 1 with reward 0 · 1 awaiting result · 1 with invalid reward · 1 trial error';
+Object.assign(context.harborRun.trials[0],{runner:'Worker',error_type:'AgentTimeoutError',reward_status:'valid'});
+context.harborRun.trials.push({...context.harborRun.trials[0],name:'invalid-repeat',state:'invalid upstream reward',error_type:null,reward:1,reward_valid:false,reward_status:'invalid'});
+vm.runInContext("state.trial='invalid-repeat';render(harborRun,harborTrace)",context);
+assert.match(text(elements.get('metrics')),/INVALID Upstream reward/);
+assert.equal(elements.get('title').textContent,'example');
+assert.match(elements.get('subtitle').textContent,/Worker · seed 42 · smoke/);
+assert.match(text(elements.get('trials').children[0]),/trial-a.*AgentTimeoutError.*Upstream reward 0/);
+assert.match(text(elements.get('trials').children[2]),/invalid-repeat/);
+vm.runInContext("state.runs=[harborRun];state.pagination={total:1,matching:1,page:1,page_size:20,pages:1};runList()",context);
+const harborList=text(elements.get('runs'));
+assert.equal(harborList.split(context.harborRun.state).length,2);
+assert.doesNotMatch(harborList,/scored attempts/);
+for(const [step,label] of [[{tool_calls:[{function_name:'bash'}]},'bash'],[{reasoning_content:'planning'},'Reasoning only']]){
+  context.nativeStep={source:'agent',message:'',...step};
+  const summary=vm.runInContext("trajectoryCard({id:'step-2',step:nativeStep},false).firstChild",context);
+  assert.match(text(summary),new RegExp(label));
+}
+
 context.delegatedRun={name:'delegate-example',kind:'delegated',state:'complete',trials:[{name:'trial-00-delegated-task',kind:'delegated',state:'no clean submission',clean:false}],delegation:{label:'Docs <script> remains text',state:{state:'completed',cleanup_verified:true},result:{dispatch_seconds:190,result:{checks_passed:null}},outer_review:{decision:'accepted_with_repairs'},application:{applied:true}}};
 context.delegatedTrace={summary:{work_kind:'delegated_repository',clean_agent_completion:false,task_wall_seconds:165},events:[],artifacts:[]};
 vm.runInContext("state.trial='trial-00-delegated-task';render(delegatedRun,delegatedTrace)",context);

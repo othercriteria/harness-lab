@@ -7,6 +7,54 @@ from harness_lab.observatory.harbor import HarborCatalog
 
 
 class HarborObservatoryTests(unittest.TestCase):
+    def test_campaign_selector_counts_rewards_errors_and_unscored_attempts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "mixed"
+            trials = source / "trials"
+            trials.mkdir(parents=True)
+            catalog = HarborCatalog([source])
+            self.assertEqual(catalog.run("mixed")["state"], "No observed attempts")
+            for name, reward, valid in (
+                ("one", 1, True),
+                ("zero-error", 0, True),
+                ("partial", 0.5, True),
+                ("invalid", 1, False),
+                ("old", 1, None),
+                ("missing", None, None),
+                ("live", None, None),
+            ):
+                trial = trials / name
+                trial.mkdir()
+                (trial / "config.json").write_text(
+                    json.dumps(
+                        {
+                            "task": {"name": "test"},
+                            "agent": {"name": "terminus-2", "model_name": "test"},
+                        }
+                    )
+                )
+                if name == "live":
+                    continue
+                result = {"finished_at": "2026-12-04T12:00:00Z"}
+                if valid is not None:
+                    result["reward_valid"] = valid
+                if reward is not None:
+                    result["verifier_result"] = {"rewards": {"reward": reward}}
+                if name == "zero-error":
+                    result["exception_info"] = {"exception_type": "AgentTimeoutError"}
+                (trial / "result.json").write_text(json.dumps(result))
+            expected = (
+                "7 attempts · 1 with reward 1 · 1 with reward 0.5 · 1 with reward 0"
+                " · 1 awaiting result · 1 with invalid reward · 1 without reward"
+                " · 1 with unconfirmed reward · 1 trial error"
+            )
+            self.assertEqual(catalog.runs()["runs"][0]["state"], expected)
+            self.assertEqual(catalog.run("mixed")["state"], expected)
+            self.assertIn(
+                "No Terminus-2 trajectory steps were recorded",
+                catalog.trace("mixed", "missing")["trace_note"],
+            )
+
     def test_terminus_visible_before_result_and_pages_native_steps(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "panel"
