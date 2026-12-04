@@ -62,7 +62,7 @@ A pi user reported an unusually close analogue. On Terminal-Bench 2.0 with Sonne
 
 Benchmark version matters here. The Terminal-Bench team reported a 74.3 percentage-point increase in pass rate for this task between 2.0 and 2.1 across its evaluated agent-model pairs. The earlier grader could reject builds that left ordinary compilation byproducts. A separate 2.1 report identified stale binaries as a source of false positives when compiler exit codes are ignored. Our separate verifier received only `main.rs`, and the supplemental audit checked each compiler's exit status. [Terminal-Bench 2.1 release analysis](https://www.tbench.ai/news/terminal-bench-2-1) · [Grader audit](https://github.com/harbor-framework/terminal-bench/issues/631) · [2.1 verifier report](https://github.com/harbor-framework/terminal-bench-2-1/issues/185)
 
-The six local losses make this a useful diagnostic for reaching the first tool call, handling a full context and distinguishing a clean CLI exit from a finished task. They give little leverage for ranking the harnesses. A prospective budget experiment can hold the wall clock fixed and vary one limit at a time before moving to a fresh task. [Long-task token allowance follow-up](https://github.com/othercriteria/harness-lab/issues/124)
+These six losses give little leverage for ranking the harnesses. In a follow-up, Inkling/pi inspected the compilers with a smaller reasoning allowance, then stopped without a visible answer. Letting it continue once produced 12 more shell calls and compiler feedback. The verifier still received no source file. [Budget and continuation results](scheduling.md#what-happened-when-pi-could-continue-once)
 
 ### Can the same pi setup complete a terminal task?
 

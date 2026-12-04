@@ -196,9 +196,12 @@ class HarborSource(Evidence):
                     "seed": seed,
                     "agent_wall_seconds": kwargs.get("budget_seconds"),
                     "context_capacity_tokens": 32768,
-                    "reasoning_budget_tokens": 2048
-                    if (kwargs.get("worker_profile") or "").startswith("qwen38-")
-                    else None,
+                    "reasoning_budget_tokens": kwargs.get(
+                        "pi_reasoning_tokens",
+                        2048
+                        if (kwargs.get("worker_profile") or "").startswith("qwen38-")
+                        else None,
+                    ),
                 }
             timing = self.read(path / "timing.json") or {}
             agent_limit = (

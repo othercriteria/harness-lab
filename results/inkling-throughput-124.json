@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-04",
+  "hardware": "single RTX 4090",
+  "base_profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "optional_profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+  "delegate_recipe": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+  "workstation_evidence_root": "/bulk/dlk/local-harness/research/harbor-budget-124",
+  "method": {
+    "endpoint": "POST /completion with recorded token IDs, one slot, 32,768 context, fixed seed 19550, temperature 0.6, ignore_eos true and exactly 512 generated tokens per request. Other sampling controls use backend defaults.",
+    "workload": "Two prompts from the public Worker trajectory on cancel-async-tasks, two cold and two immediate repeat requests per prompt per server launch, eight requests and 4,096 generated tokens per block. Request order reverses for replicate 2. GPU sessions ran serially.",
+    "timings": "eight_requests_s sums HTTP wall time, excluding server startup. Mean wall times group the two requests of each shape. Weighted rates divide summed token counts by summed backend time in that phase. Free VRAM sampled approximately once per second.",
+    "treatments": {
+      "base": "Target microbatch 128 and Q8_0 KV",
+      "dspark2": "Baseline with Q8_0 DSpark draft on GPU, maximum of two proposed tokens",
+      "wide": "Baseline with target microbatch 512",
+      "f16": "Baseline with FP16 KV",
+      "dspark-wide2": "DSpark treatment with target microbatch 512"
+    },
+    "placement": "Backend logs record all 49 target layers on GPU for every block. DSpark adds all four draft layers. CUDA host target buffer is 469.31 MiB.",
+    "target_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+    "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+    "draft": {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+      "file": "dspark-Inkling-2-Mini-Q8_0.gguf",
+      "bytes": 503889952,
+      "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+    },
+    "source_sha256": {
+      "efficiency-design.md": "7c24bbe76c38dc67b6b3e034450467b3267e40033a057b2c28bb88b8766f5b5f",
+      "throughput.py": "e41f769f850417f7d3d95a866ed934c74bc819af5d9dd43b0480b1a96906323d",
+      "throughput_confirm.py": "18bce3ee4d33f5800af05bac142878caf747d283b1ecb2b81510b9c19e1d9272",
+      "make_speed.py": "65acedbb8bbb70d60fc024f443a36f4e0ea661e14b289a282cf67d370e1e1f6e"
+    }
+  },
+  "prompts": [
+    {
+      "name": "short",
+      "file": "context-002.before.tokenize.response.json",
+      "token_file_sha256": "ff720570fc4dee4de6991efce7a8121a96f021ed93f38742524e747c6e6db2ed",
+      "cold": {
+        "cached": 0,
+        "evaluated": 4355
+      },
+      "repeat": {
+        "cached": 4351,
+        "evaluated": 4
+      }
+    },
+    {
+      "name": "long",
+      "file": "context-012.before.tokenize.response.json",
+      "token_file_sha256": "318233529bd128f81e7d2ddc12af7cd880f589a01436fd5f19aab341535033c5",
+      "cold": {
+        "cached": 0,
+        "evaluated": 12978
+      },
+      "repeat": {
+        "cached": 12974,
+        "evaluated": 4
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "label": "a1",
+      "change": "base",
+      "eight_requests_s": 60.263,
+      "mean_wall_s": {
+        "short_cold": 7.496,
+        "short_repeat": 5.254,
+        "long_cold": 12.046,
+        "long_repeat": 5.335
+      },
+      "weighted_decode_tok_s": 99.04,
+      "weighted_cold_prefill_tok_s": 1908.18,
+      "ready_s": 15.277,
+      "min_sampled_free_mib": 2949,
+      "output_hashes_matching_a1": 8,
+      "raw_sha256": {
+        "result.json": "a97f14f6010f0d2559cb5867def93ccd78e9c67d043703f94023f489ee86f684",
+        "gpu.csv": "c59f544730fb24f770d3855a39edd2e24968a166d682cf9bdeda2bf997f6d062",
+        "server.log": "24c598a8cd34c451f48f7f7ac47e6fad319eeead76046c130c3e647701e09c6e"
+      }
+    },
+    {
+      "label": "b1",
+      "change": "dspark2",
+      "eight_requests_s": 49.288,
+      "mean_wall_s": {
+        "short_cold": 5.872,
+        "short_repeat": 3.52,
+        "long_cold": 11.058,
+        "long_repeat": 4.194
+      },
+      "weighted_decode_tok_s": 135.51,
+      "weighted_cold_prefill_tok_s": 1893.65,
+      "ready_s": 16.811,
+      "min_sampled_free_mib": 1951,
+      "output_hashes_matching_a1": 0,
+      "decode_tok_s_by_prompt": {
+        "short": 150.06,
+        "long": 123.54
+      },
+      "proposed_tokens": 3408,
+      "accepted_tokens": 2382,
+      "raw_sha256": {
+        "result.json": "ed48d09c7cc562119f55ae25a86f0af1ce7a859a87d57f6ad6c42817a81c0e5b",
+        "gpu.csv": "9db4ea9fc910f1d42e3756b92f2d65841833ec52c49f904734085847f41e31b3",
+        "server.log": "3b1101efb16b612e914f5801a8e6b45a97f8fa0eeb41fac0296c4ef4e73ed5d6"
+      }
+    },
+    {
+      "label": "c1",
+      "change": "wide",
+      "eight_requests_s": 52.607,
+      "mean_wall_s": {
+        "short_cold": 6.529,
+        "short_repeat": 5.288,
+        "long_cold": 9.134,
+        "long_repeat": 5.352
+      },
+      "weighted_decode_tok_s": 98.66,
+      "weighted_cold_prefill_tok_s": 3366.64,
+      "ready_s": 15.594,
+      "min_sampled_free_mib": 2717,
+      "output_hashes_matching_a1": 0,
+      "raw_sha256": {
+        "result.json": "a6af50e414f5594b32bf983d811a75de95c8f91222988a059cfd5a4cbb1c3bdc",
+        "gpu.csv": "39515d35b1f9396dce7fb8b6070337f5147a19446cfe1e328fb2d3d085e295ca",
+        "server.log": "5d979b7046e6a5238c1c5d4cf97137737fcca205ee3e9c241e51745b02eb0c5e"
+      }
+    },
+    {
+      "label": "d1",
+      "change": "f16",
+      "eight_requests_s": 60.274,
+      "mean_wall_s": {
+        "short_cold": 7.518,
+        "short_repeat": 5.252,
+        "long_cold": 11.991,
+        "long_repeat": 5.376
+      },
+      "weighted_decode_tok_s": 99.84,
+      "weighted_cold_prefill_tok_s": 1910.83,
+      "ready_s": 15.324,
+      "min_sampled_free_mib": 2426,
+      "output_hashes_matching_a1": 0,
+      "raw_sha256": {
+        "result.json": "7360e29d3d609239e970bb5872910b26e461f87190531ebb8f7f0503e7619a8d",
+        "gpu.csv": "3759a4808b93436e51b5594d60888a9fc5faecd3b582ec492b2bf6958efaab5b",
+        "server.log": "7783023414670f302b0602a4fe058a2eb72845d25c439530e5557026bbe47b16"
+      }
+    },
+    {
+      "label": "a2",
+      "change": "base",
+      "eight_requests_s": 59.982,
+      "mean_wall_s": {
+        "short_cold": 7.474,
+        "short_repeat": 5.2,
+        "long_cold": 12.016,
+        "long_repeat": 5.301
+      },
+      "weighted_decode_tok_s": 99.83,
+      "weighted_cold_prefill_tok_s": 1902.84,
+      "ready_s": 15.225,
+      "min_sampled_free_mib": 2947,
+      "output_hashes_matching_a1": 8,
+      "raw_sha256": {
+        "result.json": "b3d7ce48e166498d8ae5b2562b8044e877b72caa08f93454e7da1d51e2eb59ce",
+        "gpu.csv": "c307a0b9c6007ad8c2e2c6e649cb92099ebf6e9bcaf7549b342add090ffca8bd",
+        "server.log": "b293c0062cfb8176f3bf105e14be892755da32a9f8fccaaf740d7b7db7085edb"
+      }
+    },
+    {
+      "label": "b2",
+      "change": "dspark2",
+      "eight_requests_s": 47.829,
+      "mean_wall_s": {
+        "short_cold": 5.787,
+        "short_repeat": 3.444,
+        "long_cold": 10.632,
+        "long_repeat": 4.052
+      },
+      "weighted_decode_tok_s": 139.59,
+      "weighted_cold_prefill_tok_s": 1957.58,
+      "ready_s": 16.783,
+      "min_sampled_free_mib": 2001,
+      "output_hashes_matching_a1": 0,
+      "decode_tok_s_by_prompt": {
+        "short": 152.63,
+        "long": 128.61
+      },
+      "proposed_tokens": 3408,
+      "accepted_tokens": 2382,
+      "raw_sha256": {
+        "result.json": "12ea42b2467a63602ef0ce1136ab298348a9823f1d8f5eed940dce085355cf27",
+        "gpu.csv": "c8b2abfa41739e4949597966b7771e9c2a69c181ea9adb150ca32d17cbdf4011",
+        "server.log": "6aafb68cb4984320c8525829d0cbd66ce53397d01fb92e958d02d111644f01f8"
+      }
+    },
+    {
+      "label": "e1",
+      "change": "dspark-wide2",
+      "eight_requests_s": 40.506,
+      "mean_wall_s": {
+        "short_cold": 4.855,
+        "short_repeat": 3.333,
+        "long_cold": 7.841,
+        "long_repeat": 4.224
+      },
+      "weighted_decode_tok_s": 140.17,
+      "weighted_cold_prefill_tok_s": 3298.13,
+      "ready_s": 16.666,
+      "min_sampled_free_mib": 1218,
+      "output_hashes_matching_a1": 0,
+      "decode_tok_s_by_prompt": {
+        "short": 155.52,
+        "long": 127.58
+      },
+      "proposed_tokens": 3303,
+      "accepted_tokens": 2431,
+      "raw_sha256": {
+        "result.json": "33b95b2f70f3c39a52aaddccfd9cfe5565a024946be0005ce2e8d434b23064b1",
+        "gpu.csv": "af3aefcabf10daecc95125cdf81724ce1304a3aee50132f9dd85cddc21aaec3c",
+        "server.log": "a1bf40045bdcb4de6be09b5bc2a239bfd52a0b9e1b6510308ac51114769d97ce"
+      }
+    },
+    {
+      "label": "e2",
+      "change": "dspark-wide2",
+      "eight_requests_s": 41.6,
+      "mean_wall_s": {
+        "short_cold": 4.994,
+        "short_repeat": 3.424,
+        "long_cold": 8.112,
+        "long_repeat": 4.27
+      },
+      "weighted_decode_tok_s": 136.97,
+      "weighted_cold_prefill_tok_s": 3181.24,
+      "ready_s": 16.763,
+      "min_sampled_free_mib": 1123,
+      "output_hashes_matching_a1": 0,
+      "decode_tok_s_by_prompt": {
+        "short": 151.56,
+        "long": 124.94
+      },
+      "proposed_tokens": 3303,
+      "accepted_tokens": 2431,
+      "raw_sha256": {
+        "result.json": "97f0738562a6e3f6168133987f5d0f140859553984e689f8d201aafc376c5f37",
+        "gpu.csv": "47438e5c8ac521096f6921c0d24c52b0bd7670ef7b90e25c6b2e23a7e41b5846",
+        "server.log": "e945b46dfd97cfeabc1334e2e30abe9c2b0e4927cde71d3b7c105d7e121229de"
+      }
+    }
+  ],
+  "observed_baseline_worker_work_mix": [
+    {
+      "trial": "h79-polyglot-rust-c-inkling-001",
+      "completed_responses": 4,
+      "prefill_s": 0.904,
+      "decode_s": 676.86,
+      "output_tokens": 65536
+    },
+    {
+      "trial": "h79-prove-plus-comm-prove-plus-comm-ink-19603-001",
+      "completed_responses": 12,
+      "prefill_s": 2.695,
+      "decode_s": 59.108,
+      "output_tokens": 5900
+    },
+    {
+      "trial": "h79-cancel-async-tasks-cancel-async-tasks-ink-19603-001",
+      "completed_responses": 21,
+      "prefill_s": 6.524,
+      "decode_s": 135.506,
+      "output_tokens": 13261
+    },
+    {
+      "trial": "h79-openssl-selfsigned-cert-inkling-001",
+      "completed_responses": 10,
+      "prefill_s": 2.566,
+      "decode_s": 30.538,
+      "output_tokens": 3079
+    }
+  ],
+  "interpretation": "Two fixed historical prompts with forced completion lengths measure inference cost. Draft decoding and microbatch changes can alter the sampled continuations at a fixed seed. Warm Harbor task timing also includes tools, workspace operations and the number of generated tokens.",
+  "recipe_pins": {
+    "server_config_sha256": "60f2e939cdc3302e1c294323e2014fddeff64bef60a0d069cbb8dfce4e8d4a4b",
+    "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+    "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406"
+  },
+  "request_settings": "The registered delegate uses the existing Inkling sampling map and immutable 128-request protocol. The Harbor Worker uses its existing temperature-only sampling override with native medium effort and a 64-request limit. Its warm and scored paths share the same policy.",
+  "selection": {
+    "basis": "Both combined-treatment launches were faster than either baseline and either DSpark-only launch. FP16 KV alone took 60.274 s. The combined profile used more VRAM and is an optional workstation recipe.",
+    "eight_request_wall_reduction_pct_vs_mean_baseline": 31.7,
+    "combined_draft_acceptance_pct": 73.6,
+    "lowest_sampled_free_mib": 1123
+  },
+  "scheduling": {
+    "images": {
+      "agent": "sha256:9d6debb4f4ed3f7efc33860fc8f4b246370820055d1a0fe2a943d90ced78ba08",
+      "verifier": "sha256:1799b69c6f20ef1368bdbffcc96a9bcb6731c385a3d1f9079fe5c080d4290d02"
+    },
+    "calendar_audit_source_sha256": "3f521213d4098a330943e1ee136cc485bdc12da50807bc7517d3e69d4b60a345",
+    "identical_first_tools_and_arguments": true,
+    "agent_ceiling_s": 1200,
+    "total_completion_token_limit": 131072,
+    "request_limit": 64,
+    "task": "constraints-scheduling",
+    "seed": 19550,
+    "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+    "comparison": "One warm attempt per profile with the same Worker, task image, limits, seed and verifier. Backend rates reflect the generated trajectories of each attempt.",
+    "attempts": [
+      {
+        "trial": "h79-constraints-scheduling-fresh-inkling-worker-001",
+        "result_sha256": "0d02bd99a1b00d582281c72fa062263ca38abfd71ed0b174a2157bfde2672975",
+        "trajectory_sha256": "5b6b971e6be23b7d24f4b9d04956390f5b8500a149e5d0bdf5eabcfbe4898619",
+        "calendar_audit": {
+          "earliest_independent_start": "20240117T110000Z",
+          "inputs_byte_identical": {
+            "alice_calendar.ics": true,
+            "bob_calendar.ics": true,
+            "carol_calendar.ics": true
+          },
+          "output_sha256": "dc213789633c5e4ee1b19dca13eb63f36122f639653f8d1a2139f00ba7c3f92a",
+          "crlf_lines_only": false,
+          "events": 1,
+          "correct_interval": true,
+          "attendees_match": true,
+          "single_nonempty_uid": true,
+          "single_utc_dtstamp": true
+        },
+        "verifier_tests": {
+          "tests": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+        "reward": 1.0,
+        "reward_valid": true,
+        "worker_exit": "Submitted",
+        "handoff_disposition": "submitted",
+        "trial_exception": null,
+        "agent_s": 57.8,
+        "whole_trial_s": 91.296,
+        "requests": 6,
+        "completion_tokens": 5207,
+        "evaluated_prompt_tokens": 5783,
+        "cached_tokens": 47843,
+        "first_request_cache_n": 4706,
+        "first_request_prompt_n": 4,
+        "prefill_s": 3.878,
+        "decode_s": 52.276,
+        "weighted_decode_tok_s": 99.61
+      },
+      {
+        "trial": "h79-constraints-scheduling-pilot-inkling-worker-001",
+        "result_sha256": "efc463f36c0f87fd52838774be57ab715a4fe8d05c4aab6bc8e97d5694ee4705",
+        "trajectory_sha256": "02edf0976c97dc6f9e837f87ecad20b504872f5171f9b869f5af5019a821f60f",
+        "calendar_audit": {
+          "earliest_independent_start": "20240117T110000Z",
+          "inputs_byte_identical": {
+            "alice_calendar.ics": true,
+            "bob_calendar.ics": true,
+            "carol_calendar.ics": true
+          },
+          "output_sha256": "0daffec3d3ec05b2c42592c1470ad3640201ff05dea261c0ac373c762ee23fa7",
+          "crlf_lines_only": false,
+          "events": 1,
+          "correct_interval": true,
+          "attendees_match": true,
+          "single_nonempty_uid": true,
+          "single_utc_dtstamp": false
+        },
+        "verifier_tests": {
+          "tests": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+        "reward": 1.0,
+        "reward_valid": true,
+        "worker_exit": "Submitted",
+        "handoff_disposition": "submitted",
+        "trial_exception": null,
+        "agent_s": 34.892,
+        "whole_trial_s": 68.527,
+        "requests": 6,
+        "completion_tokens": 4343,
+        "evaluated_prompt_tokens": 2236,
+        "cached_tokens": 47572,
+        "first_request_cache_n": 4706,
+        "first_request_prompt_n": 4,
+        "prefill_s": 1.614,
+        "decode_s": 31.571,
+        "weighted_decode_tok_s": 137.56,
+        "proposed_tokens": 3442,
+        "accepted_tokens": 2619
+      }
+    ],
+    "interpretation": "Both attempts issued the same first shell call. Subsequent tool calls and generated token counts diverged. Both submissions passed the three upstream tests and scheduled the earliest interval. Both exported LF line endings. The accelerated submission omitted DTSTAMP."
+  },
+  "guard_receipts": {
+    "eff": {
+      "memory_passed": true,
+      "memory_sha256": "61799de0dcd756e19a1ab714f41a9830c28164461101489205663cf75f8a3adb",
+      "ollama_ok": true,
+      "ollama_sha256": "1305f6a6d59ee881d1afee41ca12446a2be3087fb8b47084d29cb1456ca2984d"
+    },
+    "eff-confirm": {
+      "memory_passed": true,
+      "memory_sha256": "337a54b7efd460b51bf1a05efc49cdd1256cbee0e582d327942c39dd21e6efa1",
+      "ollama_ok": true,
+      "ollama_sha256": "5e098884e8dc270e7c8248be47f5a9c799d15d3a7296f15632481863c36bfe0c"
+    },
+    "pilot": {
+      "memory_passed": true,
+      "memory_sha256": "e0fd1c7acd73618d7b05359bf2886349ead349be07ebce828c9321eb169450ed",
+      "ollama_ok": true,
+      "ollama_sha256": "922ecb14a49c0727fdf077b64ad54c55c8032fd460f5b7e153171754848e3105"
+    }
+  }
+}

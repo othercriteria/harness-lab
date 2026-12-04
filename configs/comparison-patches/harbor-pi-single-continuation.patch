@@ -1,0 +1,106 @@
+diff --git a/examples/harbor-terminus/pi_runner.py b/examples/harbor-terminus/pi_runner.py
+index 095aae7..2569469 100644
+--- a/examples/harbor-terminus/pi_runner.py
++++ b/examples/harbor-terminus/pi_runner.py
+@@ -10,6 +10,7 @@ import socketserver
+ import subprocess
+ import tempfile
+ import threading
++import time
+ from http.server import BaseHTTPRequestHandler
+ from pathlib import Path
+ from urllib.parse import urlsplit
+@@ -332,50 +333,57 @@ def run_pi(
+                 "--thinking",
+                 "medium",
+             ]
+-            thread = threading.Thread(target=bridge.serve_forever, daemon=True)
+-            thread.start()
+-            try:
+-                with (output / "pi.log").open("wb") as log:
+-                    child = subprocess.Popen(
+-                        args,
+-                        stdin=subprocess.PIPE,
+-                        stdout=log,
+-                        stderr=log,
+-                        start_new_session=True,
+-                    )
++            deadline = time.monotonic() + seconds
++            def invoke(command, prompt):
++                remaining = deadline - time.monotonic()
++                if remaining <= 0:
++                    raise TimeoutError("Original pi deadline elapsed")
++                with (output / "pi.log").open("ab") as log:
++                    child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=log, stderr=log, start_new_session=True)
+                     try:
+-                        child.communicate(instruction.encode(), timeout=seconds)
++                        child.communicate(prompt.encode(), timeout=remaining)
+                     finally:
+                         if child.poll() is None:
+                             os.killpg(child.pid, signal.SIGKILL)
+                             child.wait()
++                if child.returncode or bridge.error or not bridge.calls:
++                    raise RuntimeError(f"pi exit {child.returncode}, calls {bridge.calls}, bridge {bridge.error}; see {output}/pi.log")
++
++            def last_message(session):
++                last = {}
++                with session.open() as records:
++                    for line in records:
++                        event = json.loads(line)
++                        if event.get("type") == "message":
++                            last = event["message"]
++                return last
++
++            def visible(message):
++                return any(part.get("type") == "text" and part.get("text", "").strip() for part in message.get("content", []))
++
++            thread = threading.Thread(target=bridge.serve_forever, daemon=True)
++            thread.start()
++            try:
++                invoke(args, instruction)
++                if warm:
++                    if not (output / "warmup.json").is_file():
++                        raise RuntimeError("No completed backend warmup")
++                    return
++                (session,) = sessions.glob("*.jsonl")
++                last = last_message(session)
++                if (last.get("role") == "assistant" and last.get("stopReason") == "stop"
++                    and not visible(last) and any(c.get("type") == "thinking" for c in last.get("content", []))
++                    and bridge.calls < max_requests and time.monotonic() < deadline):
++                    prompt = "Your last turn ended without a visible answer. Continue the original task from its current state, or provide your final handoff if finished."
++                    (output / "continuation.json").write_text(json.dumps({"trigger":"reasoning_only_stop","prior_calls":bridge.calls,"max_calls":max_requests,"seconds_remaining":deadline-time.monotonic(),"prior_session_bytes":session.stat().st_size,"session":session.name,"prompt":prompt},indent=2))
++                    invoke([*args, "--session", "/sessions/" + session.name], prompt)
++                    assert list(sessions.glob("*.jsonl")) == [session]
++                    last = last_message(session)
++                if last.get("role") != "assistant" or last.get("stopReason") != "stop" or not visible(last):
++                    raise RuntimeError("pi stopped without a clean final assistant message")
+             finally:
+                 bridge.shutdown()
+                 thread.join()
+-            if child.returncode or bridge.error or not bridge.calls:
+-                raise RuntimeError(
+-                    f"pi exit {child.returncode}, calls {bridge.calls}, bridge {bridge.error}; see {output}/pi.log"
+-                )
+-    if warm:
+-        if not (output / "warmup.json").is_file():
+-            raise RuntimeError("No completed backend warmup")
+-        return
+-    (session,) = sessions.glob("*.jsonl")
+-    messages = [
+-        entry["message"]
+-        for line in session.read_text().splitlines()
+-        if (entry := json.loads(line)).get("type") == "message"
+-    ]
+-    last = messages[-1]
+-    if (
+-        last.get("role") != "assistant"
+-        or last.get("stopReason") != "stop"
+-        or not any(
+-            part.get("type") == "text" and part.get("text", "").strip()
+-            for part in last["content"]
+-        )
+-    ):
+-        raise RuntimeError("pi stopped without a clean final assistant message")
+
+
+ def qwen_sampling(seed, qwen, reasoning_tokens=None):

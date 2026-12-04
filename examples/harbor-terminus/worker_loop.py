@@ -15,7 +15,7 @@ LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB))
 
 from prepare import CONTROL_FILE, WORKDIR
-from worker_profile import INKLING_PROFILE, QWEN_PROFILE, model_name
+from worker_profile import QWEN_PROFILE, model_name
 
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.context.recovery import FreshContext
@@ -280,8 +280,9 @@ def main():
     limits["initial_repository"] = None
     if override:
         limits["total_completion_token_limit"] = int(override[0])
-    if profile == INKLING_PROFILE:
-        # The server template supplies native medium effort.
+    if profile != QWEN_PROFILE:
+        # The 2k reasoning cap and deadline policy belong to the Qwen recipe.
+        # Both warm and real Inkling requests use the server's native medium effort.
         limits.pop("reasoning_budget_tokens")
         limits.pop("reasoning_deadline")
     config = configure_agent(

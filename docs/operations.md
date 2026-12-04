@@ -53,6 +53,23 @@ On Footsteps #184, Inkling recovered the correct guest-board projection at 32k a
 
 For ten-minute Worker assignments, the Qwen and Inkling 32k registries offer recipes with 128 model requests. On the broad Footsteps transport task, Inkling used 111 requests and eight resets without saving an edit. On the polling-only variant its first edit came on request 82. Its five new tests passed against the session helper, while the CLI caught the helper’s final error and continued polling. Exercise the actual caller during acceptance. [Request-cap and task-scope trials](../results/worker-long-request-replay-001.json)
 
+### Optional DSpark decoding
+
+For Harbor, select `--profile inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512`. For a delegate job, select `apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1`. The target verifies up to two proposed tokens from a Q8_0 DSpark draft and processes prompts with a physical microbatch of 512. The delegate recipe reuses Inkling’s 128-request protocol.
+
+On the RTX 4090, eight requests with fixed 512-token completions took 40.5 and 41.6 s across two launches. The two baseline launches took 60.3 and 60.0 s. DSpark raised decoding from 99–100 to 137–140 tokens/s with the wider microbatch. Widening the microbatch alone raised cold prefill from about 1,905 to 3,367 tokens/s. Immediate repeats evaluated only four prompt tokens. All 49 target layers and four draft layers fit on the GPU, with 1,123 MiB free at the lowest sample for the combined recipe. [Per-block timings, draft acceptance and pinned artifacts](../results/inkling-throughput-124.json)
+
+On one warm `constraints-scheduling` attempt per profile, both Workers submitted in six requests and passed all three upstream tests. The combined profile took 34.9 s of agent time and 68.5 s for the full trial. The baseline took 57.8 and 91.3 s. Measured decoding rose from 99.6 to 137.6 tokens/s, and the accelerated Worker generated 4,343 tokens compared with 5,207 for the baseline. Both found the earliest meeting and preserved the input calendars. An independent audit found LF line endings in both exports and a missing `DTSTAMP` in the accelerated export. [Matched task clocks, token counts and calendar checks](../results/inkling-throughput-124.json)
+
+To provision the draft on the reference workstation, run the following in the outer operator shell. The launcher verifies the target and draft independently.
+
+```sh
+revision=8078d149286eec7193795413b9e0643da6d11fa1
+HF_HOME=/bulk/dlk/local-harness/cache/huggingface hf download \
+  unsloth/Inkling-2-Mini-GGUF dspark-Inkling-2-Mini-Q8_0.gguf \
+  --revision "$revision" --local-dir "/bulk/dlk/local-harness/models/inkling2-mini-dspark-q8/$revision"
+```
+
 ## Delegated work (MVP)
 
 The preparation example reconstructs a complete historical assignment offline. The portable spec identifies the starter files, allowed edits, structural check, budgets and historical recipe. The included registries resolve profile and protocol inputs relative to the project and verify their original content hashes. The launch arguments still identify hardware, weights and backend paths on the measured workstation. Registration and dispatch check the frozen Python dependency digests against the checkout’s selected virtual environment. External dependency paths retain their recorded locations and digests. A host with different inputs needs a new verified freeze. On a port, document a new recipe identity for changed model or configuration bytes. [Preparing a package](../examples/preparing-worker-package/README.md) · [Delegate recipes](../configs/delegate-recipes-v1.json) · [Review and application](delegation-artifacts.md)
@@ -101,6 +118,17 @@ From a clean clone, `python3 -S scripts/observe.py --example` opens a bundled Wo
 For live or completed Harbor Worker and Terminus-2 trials, run `python3 -S scripts/observe.py --harbor /path/to/experiment` and open the printed address. Each experiment root must contain a Harbor `trials/` directory. [Inspect Harbor traces](../examples/harbor-terminus/README.md#follow-a-harbor-trial-in-observatory)
 
 On the original workstation, `./lab observe` starts the read-only loopback dashboard. It reads the experiment store, displays timelines and tool calls, and distinguishes a submitted patch from its verified review and application. The portable examples include selected records that can be read without running that service. [Replay a trace](../examples/replaying-worker-trace/README.md)
+
+### Hosted reviewers during a campaign
+
+The outer Maintainer owns the experiment queue, the single GPU lease and session restoration. Keep a standing reviewer for each of the four areas below. They can work on CPU while a trial runs. Reuse each reviewer's thread when a relevant question comes up and rotate assignments through the available concurrency slots.
+
+- **Security and isolation** reviews changes to agent privileges, mounts, tools or artifact transfer, and investigates isolation failures.
+- **Efficiency** examines phase timings and representative traces after a panel, or earlier when retries, stalls or resource use change unexpectedly.
+- **Issues and backlog** checks open questions against current receipts when planning the next block and at handoff. It identifies duplicates and looks for small Worker assignments with a clear write boundary and an independent acceptance check.
+- **External documentation** follows the path from the README to the evidence when a panel or its reproduction steps change. It checks that counts, clocks and limitations in the guide match the recorded attempts.
+
+Record actionable findings with their evidence and next owner in the existing issue or handoff. Reviewers propose GPU work to the Maintainer, who schedules it with the other experiments.
 
 ## Portable developer checks
 

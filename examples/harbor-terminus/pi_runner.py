@@ -10,6 +10,7 @@ import socketserver
 import subprocess
 import tempfile
 import threading
+import time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -100,8 +101,14 @@ class Handler(BaseHTTPRequestHandler):
                     bridge.tool_seconds,
                     max(1, int(data.get("timeout") or bridge.tool_seconds)),
                 )
-                with bridge.tool_lock:
-                    reply = bridge.tool(data["command"], timeout)
+                if not bridge.tool_lock.acquire(timeout=bridge.remaining()):
+                    raise TimeoutError("Pi deadline elapsed waiting for a tool")
+                try:
+                    reply = bridge.tool(
+                        data["command"], min(timeout, bridge.remaining())
+                    )
+                finally:
+                    bridge.tool_lock.release()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
@@ -121,16 +128,17 @@ class Handler(BaseHTTPRequestHandler):
             if bridge.calls > (1 if bridge.warm else bridge.max_requests):
                 raise ValueError("Request limit reached")
             path = bridge.output / f"request-{bridge.calls:03d}.json"
-            path.write_text(json.dumps(data))
+            body = json.dumps(data)
+            path.write_text(body)
             with contextlib.closing(
                 http.client.HTTPConnection(
-                    "127.0.0.1", bridge.port, timeout=bridge.seconds
+                    "127.0.0.1", bridge.port, timeout=bridge.remaining()
                 )
             ) as conn:
                 conn.request(
                     "POST",
                     self.path,
-                    json.dumps(data),
+                    body,
                     {"Content-Type": "application/json"},
                 )
                 response = conn.getresponse()
@@ -185,6 +193,12 @@ class Handler(BaseHTTPRequestHandler):
 
 class Bridge(socketserver.ThreadingUnixStreamServer):
     """Join outstanding bounded operations before leaving the attempt."""
+
+    def remaining(self):
+        left = self.deadline - time.monotonic()
+        if left <= 0:
+            raise TimeoutError("Pi deadline elapsed")
+        return left
 
 
 def run_pi(
@@ -253,7 +267,7 @@ def run_pi(
         with Bridge(str(sock), Handler) as bridge:
             bridge.output, bridge.tool, bridge.warm = output, tool, warm
             bridge.port, bridge.model, bridge.sampling = addr.port, model, sampling
-            bridge.seconds, bridge.tool_seconds = seconds, tool_seconds
+            bridge.tool_seconds = tool_seconds
             bridge.max_tokens, bridge.max_requests = max_tokens, max_requests
             bridge.calls, bridge.error = 0, None
             bridge.tool_lock = threading.Lock()
@@ -333,6 +347,7 @@ def run_pi(
                 "medium",
             ]
             thread = threading.Thread(target=bridge.serve_forever, daemon=True)
+            bridge.deadline = time.monotonic() + seconds
             thread.start()
             try:
                 with (output / "pi.log").open("wb") as log:
@@ -344,7 +359,9 @@ def run_pi(
                         start_new_session=True,
                     )
                     try:
-                        child.communicate(instruction.encode(), timeout=seconds)
+                        child.communicate(
+                            instruction.encode(), timeout=bridge.remaining()
+                        )
                     finally:
                         if child.poll() is None:
                             os.killpg(child.pid, signal.SIGKILL)

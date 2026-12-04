@@ -6,7 +6,8 @@ from pathlib import Path
 LAB = Path(__file__).resolve().parents[2]
 QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
 INKLING_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536"
-MODEL_PROFILES = (QWEN_PROFILE, INKLING_PROFILE)
+INKLING_DSPARK_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512"
+MODEL_PROFILES = (QWEN_PROFILE, INKLING_PROFILE, INKLING_DSPARK_PROFILE)
 
 
 def add_budget_arguments(parser):
