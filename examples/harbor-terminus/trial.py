@@ -19,13 +19,12 @@ from harbor.models.trial.config import TrialConfig
 from harbor.trial.hooks import TrialEvent
 from harbor.trial.trial import Trial
 from prepare import ORIGINAL, TASKS
-from worker_profile import QWEN_PROFILE, WORKER_PROFILES, model_name
+from worker_profile import MODEL_PROFILES, QWEN_PROFILE, model_name
 
-MODEL = "qwen38-27b-ranalayout-q4"
 SMOKE_SECONDS = 600
 
 
-def warm(origin, instruction):
+def warm(origin, instruction, model, seed, reasoning):
     template = (
         files("harbor.agents.terminus_2")
         .joinpath("templates/terminus-json-plain.txt")
@@ -35,13 +34,13 @@ def warm(origin, instruction):
         instruction=instruction.read_text().strip(), terminal_state=""
     )
     payload = {
-        "model": MODEL,
+        "model": model,
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": 1,
-        "seed": 19550,
+        "seed": seed,
         "temperature": 0.6,
         "cache_prompt": True,
-        "reasoning_budget_tokens": 2048,
+        **reasoning,
     }
     request = urllib.request.Request(
         origin + "/v1/chat/completions",
@@ -52,6 +51,9 @@ def warm(origin, instruction):
     with urllib.request.urlopen(request, timeout=90) as response:
         result = json.load(response)
     return {
+        "model": model,
+        "seed": seed,
+        "reasoning": reasoning,
         "wall_seconds": time.monotonic() - started,
         "usage": result["usage"],
         "timings": result.get("timings"),
@@ -81,14 +83,18 @@ async def main():
         help="Use the task's declared Harbor agent timeout (smoke default: 600 seconds).",
     )
     parser.add_argument(
-        "--worker-profile", choices=WORKER_PROFILES, default=QWEN_PROFILE
+        "--profile",
+        "--worker-profile",
+        dest="worker_profile",
+        choices=MODEL_PROFILES,
+        default=QWEN_PROFILE,
     )
     parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
     if (
         args.worker_profile != QWEN_PROFILE or args.seed != 19550
-    ) and args.agent not in ("worker", "worker-control"):
-        parser.error("Custom profile and seed apply to Worker only")
+    ) and args.agent not in ("worker", "worker-control", "terminus-2"):
+        parser.error("Custom profile and seed require a model runner")
     task, agent, name = args.task, args.agent, args.name
     prepared_images = args.prepared_images or task not in ORIGINAL
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
@@ -110,10 +116,25 @@ async def main():
             or origin != f"http://127.0.0.1:{addr.port}"
         ):
             raise ValueError("Pass the owned loopback HTTP origin")
-        warmup = warm(origin, root / "prepared" / task / "instruction.md")
+        model = model_name(args.worker_profile)
+        reasoning = (
+            {"reasoning_budget_tokens": 2048}
+            if args.worker_profile == QWEN_PROFILE
+            else {}
+        )
+        warmup = warm(
+            origin,
+            root / "prepared" / task / "instruction.md",
+            model,
+            args.seed,
+            reasoning,
+        )
+        llm_options = {"seed": args.seed}
+        if reasoning:
+            llm_options["extra_body"] = {**reasoning, "reasoning_budget_message": ""}
         agent_config.update(
             exclude_logs=["*"],
-            model_name="openai/" + MODEL,
+            model_name="openai/" + model,
             kwargs={
                 "api_base": origin + "/v1",
                 "temperature": 0.6,
@@ -127,13 +148,7 @@ async def main():
                     "litellm_provider": "openai",
                     "mode": "chat",
                 },
-                "llm_call_kwargs": {
-                    "seed": 19550,
-                    "extra_body": {
-                        "reasoning_budget_tokens": 2048,
-                        "reasoning_budget_message": "",
-                    },
-                },
+                "llm_call_kwargs": llm_options,
             },
         )
     worker_agent = agent in ("worker", "worker-control")
@@ -200,7 +215,9 @@ async def main():
     if overlay_path.is_file():
         trial_artifacts = json.loads(overlay_path.read_bytes())["trial_artifacts"]
     if bool(trial_artifacts) == bool(manifest.get("artifacts")):
-        raise ValueError("Expected transfer paths in exactly one of the overlay and task manifest")
+        raise ValueError(
+            "Expected transfer paths in exactly one of the overlay and task manifest"
+        )
     config = TrialConfig.model_validate(
         {
             "task": {"path": str(root / "prepared" / task)},
@@ -251,6 +268,9 @@ async def main():
             json.dumps({"source": binding, "images": pins}, indent=2) + "\n"
         )
     if agent == "terminus-2":
+        warmup.update(
+            profile=args.worker_profile, agent_wall_seconds=trial.agent_timeout_sec
+        )
         (directory / "warmup.json").write_text(json.dumps(warmup, indent=2) + "\n")
 
     async def prepare_agent(event):

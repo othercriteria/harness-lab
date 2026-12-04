@@ -1040,7 +1040,7 @@ def main():
     parser.add_argument("--port", type=int, help="Loopback port (live default: 8765; example: automatic)")
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument("--harbor", action="append", type=Path, metavar="EXPERIMENT",
-                         help="Watch scored Harbor Worker trials in this experiment (repeatable)")
+                         help="Watch scored Worker and Terminus-2 trials in this Harbor experiment (repeatable)")
     sources.add_argument(
         "--example", action="store_true", help="Open the bundled historical Worker excerpt"
     )

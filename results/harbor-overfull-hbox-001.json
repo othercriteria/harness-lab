@@ -1,0 +1,335 @@
+{
+  "task": "overfull-hbox",
+  "package": "terminal-bench/overfull-hbox@sha256:3c3b16e4b2de5fea90ca98db242b155a6843f9cc4dfd00be3479985a34bab4f7",
+  "dataset_revision": "12b7565679ce5006230b820666353673a133db93",
+  "harbor": "0.27.0",
+  "design": "One warm attempt per configuration in order: Qwen Worker, Qwen Terminus-2, Inkling Worker, Inkling Terminus-2. The fourth cell was added during the panel; its endpoint was reloaded in a fresh restoring transaction. All at seed 19550, upstream agent/verifier limits 750/360 seconds. One GPU lease at a time. Agent time starts after setup; whole trial includes verification and transfer. Client and cold-load clocks are recorded separately.",
+  "source_sha256": {
+    "task.toml": "64680925bd47043216bffb2c44eb3620f1730e111a89ffbcc5550e5ffc89e72b",
+    "instruction.md": "91381d7490afbbf11255e22471d3ed76317353d8e1da372fbc91887e65c57f47",
+    "tests/test_outputs.py": "09756f87d1a29df533e86c5c7d5fd14f64acb17b03cabb55921bb2890d368e5d",
+    "tests/test.sh": "ab4ef5988c8694f6049eac703b7683a7f846c4714a61b764bd8e66e116abe16f",
+    "solution/solve.sh": "e0e6d40406b33ed41cebe14636f173374ed2b2d4e2ae6cf734ac7a87a42b84ba",
+    "tests/main.tex": "6c07d3203fdc3fc54317fafeee9d19b576418c9de2e142a599814b2f6cb32b2f",
+    "tests/input.tex": "7bf7dbe58dbbfb08b6a652c547daa09a57cdbccc0fd18141b4968756061326a3",
+    "tests/synonyms.txt": "bc8f7cf4b41914be036e6d4666e1550971d39b2f23b7e69e3e975f4bdb387be6"
+  },
+  "prepared": {
+    "image": "alexgshaw/overfull-hbox@sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+    "id": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+    "workdir": "/app",
+    "trial_artifacts": [
+      "/app/input.tex",
+      "/app/main.tex",
+      "/app/synonyms.txt"
+    ],
+    "prepare_seconds": 25.859861542994622
+  },
+  "image_ids": {
+    "agent": "sha256:ec5147f40123feacec1b7df4c4e453f1febcae7d9deb57fe87596838be1c2a9d",
+    "verifier": "sha256:5ec3d0b3e30202b67534c33830cba38c7d3a80ca8dd5988841458d3239e244e3"
+  },
+  "verification": "The upstream fixture reinstalls its installed texlive-latex-base package from the staged package cache, then compiles the submission using its reference driver. All three graded paths are removed from the initial verifier workdir and delivered by Harbor. The unchanged oracle tries to update apt and install pip offline; its solution uses the available python3 standard library.",
+  "independent_audit": "Compare both protected files byte-for-byte. Split input bytes into ASCII alphabetic words and intervening byte strings. Require the same token count and allow a differing pair only when both words occur together in a declared synonym family; every other byte including whitespace is preserved. Separately recompile only the three exported files, with the scored agent image, an empty temporary directory, a non-root UID, network disabled and pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error. Count overfull warnings, record the compiler exit and confirm PDF output. This reviews the three submitted files.",
+  "sessions": {
+    "inkling-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "weight_sha256": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "backend_binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "launch_sha256": "b5d10ab984d53bd4df679662f54f221c9db919119509772d1e93f8ec7574c234",
+      "ready_seconds": 15.745,
+      "server_returncode": 0
+    },
+    "inkling-terminus-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "weight_sha256": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "backend_binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "launch_sha256": "c1297068addafed24d9e3695a88b688aff84800e039667dc1ad60990c066399d",
+      "ready_seconds": 15.721,
+      "server_returncode": 0
+    },
+    "qwen-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "weight_sha256": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "launch_sha256": "f33d9864cc352db2288c4d65d3c570150864fa29f2e4437f48fbc6f8fbbeeca9",
+      "ready_seconds": 16.974,
+      "server_returncode": 0
+    }
+  },
+  "attempts": [
+    {
+      "trial": "h78-overfull-hbox-inkling-terminus-001",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 4,
+      "tests": 4,
+      "agent_seconds": 624.239,
+      "whole_trial_seconds": 705.602,
+      "verifier_seconds": 65.327,
+      "exception": null,
+      "audit": {
+        "rendering": {
+          "exit": 0,
+          "overfull_warnings": 0,
+          "wrote_pdf": true
+        },
+        "legal_text_edits": true,
+        "word_substitutions": 56,
+        "protected_files_identical": true,
+        "input_sha256": "d8e6ed5970995a07caf8e6340dc5d8488a840bcea63c26623010d6edfe6b75e7"
+      },
+      "session": "inkling-terminus-001",
+      "client_seconds": 710.649,
+      "result_sha256": "a394298c576274fc872df5e29e55077c0026f25f00451d72962b5c084ae6d5cc",
+      "agent": "Terminus-2",
+      "agent_turns": 26,
+      "trace_sha256": "1a785ba043526a1d8060d55641a7cb868c8409430cdc11c6b806b2faed7e7a18",
+      "warmup": {
+        "seconds": 0.645,
+        "usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 853,
+          "total_tokens": 854,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "receipt_sha256": "dce60b6a97c74c8fa0d58955772a2cdb9974ca62532dd93a96ae066ee068c5f7"
+      },
+      "model_alias": "openai/inkling2-mini-iq4nl"
+    },
+    {
+      "trial": "h78-overfull-hbox-qwen-001",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 4,
+      "tests": 4,
+      "agent_seconds": 461.841,
+      "whole_trial_seconds": 542.95,
+      "verifier_seconds": 65.074,
+      "exception": null,
+      "audit": {
+        "rendering": {
+          "exit": 0,
+          "overfull_warnings": 0,
+          "wrote_pdf": true
+        },
+        "legal_text_edits": true,
+        "word_substitutions": 14,
+        "protected_files_identical": true,
+        "input_sha256": "3285d530ab2c25160c51e40422309dd9d5febddd472e2e5c94ea49bd3a1fe74a"
+      },
+      "session": "qwen-001",
+      "client_seconds": 548.568,
+      "result_sha256": "907dc3976d2765074aedefa6a7d2650536b507631b24d6ff9d2545c5ff9a45fc",
+      "agent": "Terminus-2",
+      "agent_turns": 19,
+      "trace_sha256": "b8baa3b55a7dfb6d188b2cf003bf2c7e79bbfc5096c386ec5477a86045b841ea",
+      "warmup": {
+        "seconds": 1.27,
+        "usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 808,
+          "total_tokens": 809,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "receipt_sha256": "a5e1c194901226987fc6615e28edd570ed3fb6236a2035ee66ce56f5c5bb4b0a"
+      },
+      "model_alias": "openai/qwen38-27b-ranalayout-q4"
+    },
+    {
+      "trial": "h79-overfull-hbox-inkling-001",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 4,
+      "tests": 4,
+      "agent_seconds": 184.986,
+      "whole_trial_seconds": 266.788,
+      "verifier_seconds": 65.168,
+      "exception": null,
+      "audit": {
+        "rendering": {
+          "exit": 0,
+          "overfull_warnings": 0,
+          "wrote_pdf": true
+        },
+        "legal_text_edits": true,
+        "word_substitutions": 48,
+        "protected_files_identical": true,
+        "input_sha256": "aafc4eca84d71a29d5fdaf628ad2cd03d05a91973aa33195ab52b326157afa84"
+      },
+      "session": "inkling-001",
+      "client_seconds": 273.541,
+      "result_sha256": "611ed3d00d54b6d038b6b69d2d30aa0dd955414e66c6a67f9a4712e1c311dfc8",
+      "agent": "Worker",
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 20,
+        "tool_calls": 20,
+        "input_tokens": 255899,
+        "output_tokens": 15961,
+        "fresh_context_resets": 1
+      },
+      "config_sha256": "1ff7142e36914bd7d73606415e36a648c589aece12cf54d59f43cd4294f15b2b",
+      "trace_sha256": "5f629b23edc6523b77782fbcea94c74e08ab0ad1821de578ba221574d65c0f1b",
+      "warmup": {
+        "seconds": 2.376,
+        "usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 4143,
+          "total_tokens": 4144,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "receipt_sha256": "39aa361b3d6c5743cd233fe7518122f19005ed7ebc4876aa22409716ce7b9aef"
+      },
+      "model_alias": "inkling2-mini-iq4nl"
+    },
+    {
+      "trial": "h79-overfull-hbox-qwen-001",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 4,
+      "tests": 4,
+      "agent_seconds": 683.014,
+      "whole_trial_seconds": 765.45,
+      "verifier_seconds": 65.457,
+      "exception": null,
+      "audit": {
+        "rendering": {
+          "exit": 0,
+          "overfull_warnings": 0,
+          "wrote_pdf": true
+        },
+        "legal_text_edits": true,
+        "word_substitutions": 11,
+        "protected_files_identical": true,
+        "input_sha256": "5155ea54a3b0fccc70748f5089c38674e743c4d33cbb29755e124904379d2362"
+      },
+      "session": "qwen-001",
+      "client_seconds": 772.264,
+      "result_sha256": "04f638593e37eeb95f33d145d3c328a0dcaa814f78b4d892cf6d0f46df4be976",
+      "agent": "Worker",
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 58,
+        "tool_calls": 73,
+        "input_tokens": 904911,
+        "output_tokens": 49701,
+        "fresh_context_resets": 4
+      },
+      "config_sha256": "5dd01fd0e9866ed577cd616bd61c57326fbf58f6e0dfac78dadc98a3762d9b1a",
+      "trace_sha256": "6357b3e3d093aa848c3e05ca66c4d145522082ca73ff05359d64019457bf322f",
+      "warmup": {
+        "seconds": 2.096,
+        "usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 3765,
+          "total_tokens": 3766,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "receipt_sha256": "3448a940c213c32a624e9a5d99337c8ebabafe371447a184b628c70f6732fd17"
+      },
+      "model_alias": "qwen38-27b-ranalayout-q4"
+    }
+  ],
+  "controls": [
+    {
+      "trial": "hx-overfull-hbox-nop-228be8e156",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed": 3,
+      "tests": 4,
+      "agent_seconds": 0.001,
+      "whole_trial_seconds": 81.269,
+      "verifier_seconds": 65.601,
+      "exception": null,
+      "audit": {
+        "rendering": {
+          "exit": 0,
+          "overfull_warnings": 7,
+          "wrote_pdf": true
+        },
+        "legal_text_edits": true,
+        "word_substitutions": 0,
+        "protected_files_identical": true,
+        "input_sha256": "7bf7dbe58dbbfb08b6a652c547daa09a57cdbccc0fd18141b4968756061326a3"
+      }
+    },
+    {
+      "trial": "hx-overfull-hbox-oracle-228be8e156",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed": 4,
+      "tests": 4,
+      "agent_seconds": 8.385,
+      "whole_trial_seconds": 89.58,
+      "verifier_seconds": 65.627,
+      "exception": null,
+      "audit": {
+        "rendering": {
+          "exit": 0,
+          "overfull_warnings": 0,
+          "wrote_pdf": true
+        },
+        "legal_text_edits": true,
+        "word_substitutions": 6,
+        "protected_files_identical": true,
+        "input_sha256": "b656ecc5cb859d98b0f595644d7a86788dbfedd6b6e2c1cb322e7b44685600b8"
+      }
+    },
+    {
+      "trial": "hx-overfull-hbox-worker-control-228be8e156",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed": 3,
+      "tests": 4,
+      "agent_seconds": 1.468,
+      "whole_trial_seconds": 82.852,
+      "verifier_seconds": 64.877,
+      "exception": null,
+      "audit": {
+        "rendering": {
+          "exit": 0,
+          "overfull_warnings": 0,
+          "wrote_pdf": true
+        },
+        "legal_text_edits": false,
+        "word_substitutions": null,
+        "protected_files_identical": true,
+        "input_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919"
+      },
+      "transfer": {
+        "returncode": 0,
+        "output": "after\n"
+      }
+    }
+  ],
+  "model_claims_note": "Qwen Worker reported ten word replacements in its handoff. Independent byte-token comparison finds 11 changed word positions, all allowed. A green reward and the handoff are distinct evidence.",
+  "qwen_worker_baseline_shell_seconds": 0.11865305399987847,
+  "exposure": "Both vendors report evaluations on Terminal-Bench 2.1. Training exposure to this task is unknown.",
+  "bulk_root": "/bulk/dlk/local-harness/research/harbor-overfull-hbox-001",
+  "services_restored": true,
+  "fourth_services_restored": true
+}

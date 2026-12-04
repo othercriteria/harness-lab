@@ -33,3 +33,8 @@ artifacts = ["/app/run.py"]
 digest = "90101b2e815323a8da20528a1439bebc407eb9761c9c68a3d557730856c878e9"
 artifacts = ["/app/regex.txt"]
 apt = ["python3"]
+
+[overfull-hbox]
+digest = "7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799"
+artifacts = ["/app/input.tex", "/app/main.tex", "/app/synonyms.txt"]
+apt = ["python3"]

@@ -1,6 +1,6 @@
 # Run Terminus-2 and Worker on Terminal-Bench tasks
 
-Harbor runs two coding agents against the same local Qwen model and small panels of Terminal-Bench 2.1 tasks. Terminus-2 sends keystrokes to a persistent terminal. Worker uses its usual native tools and a fresh shell for each command. Both agents work in disposable containers. Harbor transfers each submitted artifact into a separate offline verifier and records the upstream reward. [Terminus-2 baseline](https://github.com/othercriteria/harness-lab/issues/78) · [Worker smoke](https://github.com/othercriteria/harness-lab/issues/79)
+Harbor runs Worker and Terminus-2 on selected Terminal-Bench 2.1 tasks using local Qwen and Inkling models. Terminus-2 sends keystrokes to a persistent terminal. Worker uses its usual native tools and a fresh shell for each command. Both agents work in disposable containers. Harbor transfers each submitted artifact into a separate offline verifier and records the upstream reward. [Terminus-2 baseline](https://github.com/othercriteria/harness-lab/issues/78) · [Worker smoke](https://github.com/othercriteria/harness-lab/issues/79)
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
@@ -29,7 +29,7 @@ We rehearsed the declarative path with a single text file, a Git repository and 
 
 For a scored run of a single supported task, append its name after the label in the [restoring GPU command](#run-one-warm-attempt-per-task). This runs Worker then Terminus-2 on the locally prepared images with task-declared timeouts. Size the outer session budgets for both attempts and their verification phases. If a pair stops early, use a fresh session label and append just the outstanding runner after the task name, for example `raman-fitting terminus-2`. Record that the backend was loaded again.
 
-For a single Worker trial, append `--worker-profile inkling2-mini-b12966-32k-q8kv-fit1536 --seed 19603` after `worker` to use the pinned Inkling backend and native medium reasoning. The warm-up and scored requests use the selected model. The default Worker recipe uses Qwen at 32k with a 2,048-token reasoning cap and seed 19550.
+To run Inkling on a single task, append `--profile inkling2-mini-b12966-32k-q8kv-fit1536` after the task name in the final `pair.py` invocation. This runs Worker and Terminus-2 on one resident backend. Insert `worker` or `terminus-2` after the task name to run just that harness. Both warm-up and scored requests use the chosen model. Inkling uses native medium reasoning. The default is Qwen at 32k with a 2,048-token reasoning cap and seed 19550. Use `--seed` for a different seed.
 
 ## Reproduce the original Git-based preparation
 
@@ -120,7 +120,9 @@ On polyglot, Worker recovered its context once, repaired a C printing error and 
 
 **Adapter history.** The first Worker polyglot attempt stopped at 196.2 seconds with reward 0. Its shell supervisor had recorded that descendants were gone, but the adapter had omitted the cleanup receipts Worker requires before context recovery. After the repair, both scripted CPU controls crossed that boundary and the pair ran once on the repaired adapter. An earlier Git control also exposed a shell resource-limit warning in a captured commit ID. The receipts retain both interruptions, the successful controls, artifact hashes and phase timings. [Worker results and audit](../../results/harbor-worker-smoke-079.json)
 
-## Follow a Harbor Worker in Observatory
+<a id="follow-a-harbor-worker-in-observatory"></a>
+
+## Follow a Harbor trial in Observatory
 
 From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. You can repeat the option to include earlier experiments.
 
@@ -128,7 +130,7 @@ From the Lab checkout, point Observatory at the experiment directory containing 
 python3 -S scripts/observe.py --harbor "$HARBOR_SMOKE_ROOT"
 ```
 
-Open the loopback address it prints. **Follow newest** selects the latest scored Worker trial. Expand a timeline row to inspect a prompt, model response, tool arguments, output or checkpoint. **Diff & verification** shows the structured handoff and Harbor’s separate upstream reward. Agent and verifier times come from Harbor’s phase records. A failed or interrupted attempt stays visible even when it earned a numeric reward. Scripted controls and Terminus runs remain in Harbor’s trial directories. Terminus writes its own trace at `agent/trajectory.json`.
+Open the loopback address it prints. **Follow newest** selects the latest scored attempt. Each trial lists its runner and model. Worker rows show model requests, tool calls, checkpoints and structured handoffs. Terminus-2 rows show the native trajectory as Harbor publishes it. Expand a turn to see its terminal actions and observed output. **Diff & verification** shows Harbor's upstream reward. Agent and verifier times come from Harbor's phase records. A failed or interrupted attempt stays visible even when it earned a numeric reward. The original Terminus trace lives at `agent/trajectory.json`. Scripted controls are available in the trial directories.
 
 ## Reproduce the two-task follow-up
 
@@ -200,3 +202,24 @@ The public brief leaves the axis units, width convention and fit windows implici
 Qwen Worker used 19 model calls and one context reset. Inkling Worker used six calls and stayed in its original context. Both submitted through the Worker handoff. Terminus confirmed completion in seven agent turns. This is one timing observation per configuration.
 
 The upstream reference passed one of the five supplemental cases. For example, it returned dates from neighboring lines when the only address was on a line by itself. It also accepted some zero-prefixed octets. We kept the upstream score and checked all four expressions independently using the brief's `re.findall` convention. The receipt includes the inputs, expected outputs, actual outputs and timing boundaries. [Panel receipt](../../results/harbor-regex-overlay-001.json)
+
+## Overfull hbox results
+
+The task allows word substitutions from specified synonym families in `input.tex`. The submitted `main.tex` must compile with no overfull boxes. Both protected files must stay byte-identical. Each configuration received one warm attempt at seed 19550 and the same 750-second agent ceiling. The Inkling/Terminus-2 attempt was added after the panel began and used a freshly loaded backend with its own warm-up.
+
+| Model and harness | Agent execution | Whole Harbor trial | Upstream checks | Changed word positions |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3.8-27B, Worker | 683.0 s | 765.5 s | 4 of 4 | 11 |
+| Qwen3.8-27B, Terminus-2 | 461.8 s | 543.0 s | 4 of 4 | 14 |
+| Inkling 2 Mini, Worker | 185.0 s | 266.8 s | 4 of 4 | 48 |
+| Inkling 2 Mini, Terminus-2 | 624.2 s | 705.6 s | 4 of 4 | 56 |
+
+Independent offline recompilation produced a PDF with zero overfull warnings for each submission. A separate byte comparison checked both protected files, validated each changed word against the allowed families, and confirmed that intervening bytes matched the original. The reference passed. The unchanged document failed on layout. The scripted transfer control compiled cleanly but failed the edit restriction. [Panel receipt, image identities and artifact checks](../../results/harbor-overfull-hbox-001.json)
+
+The original document compiled with seven overfull boxes. Qwen Worker’s first compile and log filter took 0.12 s of shell time. It tried substitutions early, then investigated TeX’s hyphenation and paragraph-tracing internals. It ultimately submitted 11 permitted word changes and reported ten in its handoff. Qwen in Terminus-2 kept testing how substitutions moved the breaks. Its last change, “weatherbeaten” to “worn”, cleared a 0.46 pt overflow farther along the paragraph. TeX can reflow an entire paragraph after a change to one word.
+
+Inkling Worker took a broader approach. It changed 48 word positions and flagged the awkward phrase “an close exposure” in its own handoff. The brief permits any substitution within a listed family. The upstream reference needed six substitutions. A green score establishes more about typesetting than editorial quality here.
+
+Inkling in Terminus-2 signaled completion after a warning-free build, reread its submission and spent another four minutes before confirming. It used the extra pass to restore “an extraordinary gift” after noticing that its substitution had produced “an remarkable skill”. Both versions compiled. The timing therefore includes an editorial decision outside the upstream checks.
+
+Both vendors report Terminal-Bench 2.1 evaluations. Training exposure to this particular task is unknown. These four traces describe one selected task on the workstation. They provide no estimate of either model’s success rate on unseen documents. [Inkling model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-27B)

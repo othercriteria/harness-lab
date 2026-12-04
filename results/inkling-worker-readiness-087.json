@@ -1,0 +1,323 @@
+{
+  "as_of_utc": "2026-12-04T13:40:00Z",
+  "scope": "Registered Inkling delegate jobs with a request, matched by the registered package profile. Every listed dispatch has a model request and an independent review. Harbor and ladder trials are separate. Labels and review decisions below are the recorded classifications.",
+  "counts": {
+    "useful_work": {
+      "accepted_with_repairs": 12,
+      "rejected": 2,
+      "accepted": 13
+    },
+    "diagnostic_replay": {
+      "rejected": 6,
+      "accepted": 4
+    }
+  },
+  "first_three_real_assignments": [
+    "87df2c2d2e204b61ac0c0588731f1ba4",
+    "3267f7b0193145c09253282439c866d3",
+    "4b7a1954df344895af8338ef7200d63c"
+  ],
+  "dispatches": [
+    {
+      "job": "87df2c2d2e204b61ac0c0588731f1ba4",
+      "assignment": "footsteps-184-inkling-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 351.3
+    },
+    {
+      "job": "3267f7b0193145c09253282439c866d3",
+      "assignment": "footsteps-28-inkling-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "rejected",
+      "dispatch_seconds": 264.3
+    },
+    {
+      "job": "81e88ff111b941699b262982261c9396",
+      "assignment": "footsteps-184-inkling-64k-replay-001",
+      "context": "64k",
+      "category": "diagnostic_replay",
+      "review": "rejected",
+      "dispatch_seconds": 299.2
+    },
+    {
+      "job": "07a1752e6ef24123864738984f41616a",
+      "assignment": "issue-90-inkling-128-001",
+      "context": "32k",
+      "category": "diagnostic_replay",
+      "review": "rejected",
+      "dispatch_seconds": 521.9
+    },
+    {
+      "job": "0412435e8f3b45ebb90d6251396641f4",
+      "assignment": "footsteps-184-paid-checkpoint-001",
+      "context": "64k",
+      "category": "diagnostic_replay",
+      "review": "rejected",
+      "dispatch_seconds": 334.6
+    },
+    {
+      "job": "4b7a1954df344895af8338ef7200d63c",
+      "assignment": "lab-28-archive-parity-inkling-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 227.4
+    },
+    {
+      "job": "8cd4f29e9820449f8ec76571ef6c9ab2",
+      "assignment": "footsteps-28-polling-only-001",
+      "context": "32k",
+      "category": "diagnostic_replay",
+      "review": "rejected",
+      "dispatch_seconds": 540.9
+    },
+    {
+      "job": "30caffc5aab14ebdbd0cee1a457733e0",
+      "assignment": "package-pilot-047-probe-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 258.5
+    },
+    {
+      "job": "fe2445cb81574a37bbba2ee260d0f9a7",
+      "assignment": "package-pilot-047-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 302.5
+    },
+    {
+      "job": "2c11c627431441c98bbe2ab3f2af0cc2",
+      "assignment": "package-observe-diff-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 126.9
+    },
+    {
+      "job": "cb129db19691430c8610ef883f9ae5a6",
+      "assignment": "package-observe-costs-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 144.9
+    },
+    {
+      "job": "71ea028588d245ee95569d606d8ccb97",
+      "assignment": "package-progress-pair-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 196.3
+    },
+    {
+      "job": "50de51a43e234b3bb8ef0fb90e987fa1",
+      "assignment": "package-evidence-pair-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 215.9
+    },
+    {
+      "job": "627df158fe1c4b5d99c854a872ef8909",
+      "assignment": "package-progress-reporting-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 229.9
+    },
+    {
+      "job": "c4d99608b19747d281c266891ce67534",
+      "assignment": "package-inference-endpoint-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 108.3
+    },
+    {
+      "job": "3bea1465db8a42539a94b475607c61bc",
+      "assignment": "package-read-tool-chain-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 161.4
+    },
+    {
+      "job": "b383ca2427bd42d69bc9b749593b6312",
+      "assignment": "package-initial-context-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 91.8
+    },
+    {
+      "job": "70ed08c7fdf444b1bee8f1072ba6b3e4",
+      "assignment": "package-check-tool-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 224.0
+    },
+    {
+      "job": "d9d80684cdf247a9b3e3b5399cbf32d4",
+      "assignment": "package-resumption-digest-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 196.0
+    },
+    {
+      "job": "421fa1dd6e04464bbe29512983d3b780",
+      "assignment": "package-delegation-artifacts-move-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "rejected",
+      "dispatch_seconds": 340.6
+    },
+    {
+      "job": "d6bb7a4a5b404bcab4c2fc638258d46e",
+      "assignment": "package-delegation-artifacts-core-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 83.4
+    },
+    {
+      "job": "9da21aea2ad447a7bd80ff81c71ca06f",
+      "assignment": "migration-request-cap-128-replay-001",
+      "context": "32k",
+      "category": "diagnostic_replay",
+      "review": "rejected",
+      "dispatch_seconds": 375.6
+    },
+    {
+      "job": "ece719f03dba4e5c87cdcd9670dc05b1",
+      "assignment": "migration-time-context-c64t420-001",
+      "context": "64k",
+      "category": "diagnostic_replay",
+      "review": "accepted",
+      "dispatch_seconds": 333.2
+    },
+    {
+      "job": "552f126211924d7b98d735fdaab7013a",
+      "assignment": "migration-time-context-c32t600-001",
+      "context": "32k",
+      "category": "diagnostic_replay",
+      "review": "rejected",
+      "dispatch_seconds": 539.4
+    },
+    {
+      "job": "34a600edbada4de0a9bd33fb406d30e0",
+      "assignment": "migration-time-context-c64t600-001",
+      "context": "64k",
+      "category": "diagnostic_replay",
+      "review": "accepted",
+      "dispatch_seconds": 238.2
+    },
+    {
+      "job": "77b452a3e2ff4778859c3cf861ee00e7",
+      "assignment": "package-runtime-inference-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 58.3
+    },
+    {
+      "job": "cbeeac75c6ad447cb01da1c3408f4e99",
+      "assignment": "package-runtime-inference-large-001",
+      "context": "64k",
+      "category": "diagnostic_replay",
+      "review": "accepted",
+      "dispatch_seconds": 64.3
+    },
+    {
+      "job": "c14188bdc83e49c381759dedf1348aa9",
+      "assignment": "package-agent-protocol-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 61.7
+    },
+    {
+      "job": "e10ba5ef78cb4d3187c6c6099c86d242",
+      "assignment": "package-verification-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 81.9
+    },
+    {
+      "job": "e0baf8e28a6b41fb912252c4ff10913a",
+      "assignment": "package-tabreport-verification-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 93.2
+    },
+    {
+      "job": "b4eb1e7e1e4c41dfabbbfdd90e813ed3",
+      "assignment": "package-task-graders-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 57.9
+    },
+    {
+      "job": "be5c6f235fd74a509d715c1b083b92d9",
+      "assignment": "package-sqlite-graders-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 101.8
+    },
+    {
+      "job": "d475e90063eb417494fbef0deeff2cf1",
+      "assignment": "package-build-flow-graders-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 127.9
+    },
+    {
+      "job": "8b54a9addea84bfb9413241dce8dba31",
+      "assignment": "package-observation-graders-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 167.2
+    },
+    {
+      "job": "2dbc336186d44558b0bff5e188d5dad4",
+      "assignment": "migration-finish-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted",
+      "dispatch_seconds": 56.3
+    },
+    {
+      "job": "b952be8d1bb948828690a85a4ce6e473",
+      "assignment": "migration-provenance-standard-001",
+      "context": "32k",
+      "category": "useful_work",
+      "review": "accepted_with_repairs",
+      "dispatch_seconds": 100.3
+    },
+    {
+      "job": "1c0231ff804f4f98abdbc8c032d30245",
+      "assignment": "migration-finish-diagnostic-001",
+      "context": "32k",
+      "category": "diagnostic_replay",
+      "review": "accepted",
+      "dispatch_seconds": 49.4
+    }
+  ],
+  "interpretation": [
+    "The first two external transfers produced a substantively repaired patch and a rejection. The third real assignment needed the maintainer to correct test fixtures. The original two-of-three trigger was missed regardless of how the third repair is graded.",
+    "Subsequent real work was concentrated in one package migration campaign, including a failed broad task and its narrower follow-up. Accepted original artifacts can still require out-of-scope integration. These correlated dispatches justify a paired experiment, not a general success rate or default change.",
+    "Prospective Maintainer review minutes and two fresh aligned maintenance snapshots are still required for the comparative experiment."
+  ]
+}
