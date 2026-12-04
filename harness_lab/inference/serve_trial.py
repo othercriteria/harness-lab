@@ -121,6 +121,14 @@ def resources():
     }
 
 
+def wait_for_client_or_next_check(client):
+    """Wake on child exit or return control for the next guard and deadline check."""
+    try:
+        client.wait(timeout=1)
+    except subprocess.TimeoutExpired:
+        pass
+
+
 def stop(process):
     if process is not None and process.poll() is None:
         process.terminate()
@@ -362,7 +370,7 @@ def main():
                             raise RuntimeError("Server exited during prefix warm-up")
                         if time.monotonic() - warm_started > TIMEOUT_SECONDS + 10:
                             raise RuntimeError("Prefix warm-up exceeded deadline")
-                        time.sleep(1)
+                        wait_for_client_or_next_check(client)
                     if client.returncode != 0:
                         raise RuntimeError("Prefix warm-up failed; see its receipt")
                 record["prefix_warmup"] = json.loads(
@@ -425,7 +433,7 @@ def main():
                             raise RuntimeError(
                                 "Trial process exceeded cleanup deadline"
                             )
-                        time.sleep(1)
+                        wait_for_client_or_next_check(client)
                     record["trials"].append(
                         {
                             "task": task,
