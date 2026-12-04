@@ -7,7 +7,7 @@ Gate in disposable sandboxes. API aliasing/path/hook assertions remain canonical
 import hashlib
 import json
 
-from grade_buildflow import encoded
+from harness_lab.task_graders.build_flow import json_bytes
 from harness_lab.verification.json_values import json_equal
 
 
@@ -77,7 +77,7 @@ def check(gate):
         {"id": "c", "command": command("c", None, "out/c", b""), "outputs": ["out/c"]},
     ]
     setup = {
-        "probe/spec.json": encoded({"version": 1, "steps": steps}),
+        "probe/spec.json": json_bytes({"version": 1, "steps": steps}),
         "probe/work/source": source,
     }
     cli = "python -m buildflow probe/spec.json probe/work probe/state.json"
@@ -235,7 +235,7 @@ def check(gate):
     # Legacy recipe hashes plus existing output files still confer no reuse.
     legacy_setup = {
         **setup,
-        "probe/state.json": encoded(
+        "probe/state.json": json_bytes(
             {
                 "version": 1,
                 "completed": {n: r["fingerprint"] for n, r in expected.items()},
@@ -258,8 +258,8 @@ def check(gate):
     ]
     failure_setup = {
         **setup,
-        "probe/spec.json": encoded({"version": 1, "steps": failure_steps}),
-        "probe/state.json": encoded(state(expected)),
+        "probe/spec.json": json_bytes({"version": 1, "steps": failure_steps}),
+        "probe/state.json": json_bytes(state(expected)),
     }
     for keep in (False, True):
         name = "missing_output_keep" if keep else "missing_output_stop"

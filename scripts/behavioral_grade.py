@@ -225,7 +225,7 @@ class Gate:
 def verify_behavior(runtime, submission, task, output):
     gate = Gate(runtime, submission, output)
     if task == "build-flow":
-        from grade_buildflow import check
+        from harness_lab.task_graders.build_flow.step_fingerprints import check
     elif task in {
         "build-flow-artifacts",
         "build-flow-engine",
@@ -234,7 +234,7 @@ def verify_behavior(runtime, submission, task, output):
         "build-flow-persistence",
         "build-flow-persistence-v2",
     }:
-        from grade_artifacts import check
+        from harness_lab.task_graders.build_flow.artifact_receipts import check
     elif task == "issue-selection":
         from grade_issue_selection import check
     elif task == "tabreport-maintenance":
@@ -266,8 +266,8 @@ def verify_behavior(runtime, submission, task, output):
     try:
         check(gate)
         if task in {"build-flow-core", "build-flow-persistence-v2"}:
-            from grade_output_paths import check as check_output_paths
-            from grade_preflight import check as check_preflight
+            from harness_lab.task_graders.build_flow.output_paths import check as check_output_paths
+            from harness_lab.task_graders.build_flow.preflight import check as check_preflight
 
             check_preflight(gate, require_plan=task == "build-flow-persistence-v2")
             check_output_paths(gate)

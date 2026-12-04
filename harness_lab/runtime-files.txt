@@ -42,3 +42,8 @@ task_graders/tabreport.py
 task_graders/tabreport_diff.py
 verification/json_values.py
 task_graders/sqlite_migrations.py
+task_graders/build_flow/__init__.py
+task_graders/build_flow/artifact_receipts.py
+task_graders/build_flow/output_paths.py
+task_graders/build_flow/preflight.py
+task_graders/build_flow/step_fingerprints.py
