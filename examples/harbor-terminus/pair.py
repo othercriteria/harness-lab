@@ -12,7 +12,12 @@ import time
 from pathlib import Path
 
 from prepare import FOLLOWUP, ORIGINAL, TASKS
-from worker_profile import MODEL_PROFILES, QWEN_PROFILE
+from worker_profile import (
+    MODEL_PROFILES,
+    QWEN_PROFILE,
+    add_budget_arguments,
+    budget_arguments,
+)
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
@@ -46,6 +51,8 @@ def run(
     *,
     worker_profile=QWEN_PROFILE,
     seed=19550,
+    worker_total_tokens=None,
+    pi_reasoning_tokens=None,
 ):
     from harness_lab.inference.endpoint import owned_listener, process_identity
     from harness_lab.inference.serve_trial import (
@@ -57,6 +64,9 @@ def run(
     from harness_lab.runtime.control import cancellation, defer_launch_signals
     from harness_lab.runtime.ollama import gpu_experiment_lock
 
+    overrides = budget_arguments(
+        single_runner, worker_total_tokens, pi_reasoning_tokens
+    )
     root = root.resolve()
     single_task = agent in TASKS
     if single_runner is not None and (
@@ -177,6 +187,7 @@ def run(
                         worker_profile,
                         "--seed",
                         str(seed),
+                        *overrides,
                         *(["--task-timeout"] if timing else []),
                         *(["--prepared-images"] if single_task else []),
                     ],
@@ -209,5 +220,6 @@ if __name__ == "__main__":
         choices=MODEL_PROFILES,
         default=QWEN_PROFILE,
     )
+    add_budget_arguments(parser)
     parser.add_argument("--seed", type=int, default=19550)
     run(**vars(parser.parse_args()))

@@ -6,6 +6,10 @@ needed repair. Worker was the only harness to deliver two fully accepted
 Tabreport changes in the additional two-seed comparison. Task choice changed
 both the timing and the reason a maintainer might reject an artifact.
 
+The three-harness Terminal-Bench 2.1 scheduling comparison times the agent
+phase. The repository repeat comparison includes in-budget verification.
+[Terminal task results](#upstream-terminal-tasks) · [Repository repeat results](#eight-seed-comparison-on-two-repository-assignments)
+
 ## How the comparisons work
 
 The repository comparisons use the same local Qwen weights on one RTX 4090. The Lab gives
@@ -183,7 +187,9 @@ Pi changed the two permitted source files. The model's claim about invoking the 
 
 ## Upstream terminal tasks
 
-A three-harness comparison crossed Worker, Terminus-2 and pi with Qwen and Inkling. All six attempts failed the Rust/C++ polyglot task, and all six earned full reward on the certificate task across two campaigns. The traces distinguish compiler failures, timeouts and reasoning that filled a response before the model took an action. [Three-harness comparison and independent checks](../examples/harbor-terminus/pi.md#a-hard-task-on-both-local-models)
+Worker, Terminus-2 and pi each ran with Qwen and Inkling at seed 19550. On the fresh calendar task all six attempts preserved the input calendars, selected the earliest valid hour and passed the upstream verifier. A separate format check found that all six invitations used LF line endings and one omitted the event timestamp. The scheduling table gives one agent time per pairing. [Calendar results and verifier coverage](../examples/harbor-terminus/scheduling.md#what-the-scheduling-verifier-sees)
+
+On the Rust/C++ polyglot task, all six original attempts failed. A follow-up Qwen/Worker run with twice the token allowance passed both compilers and all five graded inputs. It finished within the old token allowance, so the rerun leaves the effect of the higher ceiling unresolved. On the certificate task all six pairings earned full reward across two campaigns. [Original polyglot and certificate trials](../examples/harbor-terminus/pi.md#a-hard-task-on-both-local-models) · [Budget changes and trace comparison](../examples/harbor-terminus/scheduling.md#what-changing-the-budgets-bought)
 
 Worker and Harbor’s Terminus-2 both earned the upstream reward on a polyglot and a Git recovery task using the same local Qwen model. Worker finished the Git task in 40.3 seconds and Terminus in 157.7 seconds. Both submissions preserved the requested Git ancestry. On polyglot, Worker finished in 271.7 seconds and Terminus in 366.4 seconds. A follow-up check found that only Terminus’s C submission gave the correct result for `F(94)` and `F(100)`. Each task has one completed pair, and the record preserves an earlier Worker adapter interruption. [Recipe, timings and independent checks](../examples/harbor-terminus/README.md#what-changed-with-worker)
 

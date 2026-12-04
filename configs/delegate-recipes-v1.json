@@ -110,6 +110,17 @@
       "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
       "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
       "qualification": "For new 600 s Worker trials under issue #90. Model performance at the higher request limit is unmeasured."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "server_config_path": "configs/recipe-inputs/60f2e939cdc3302e-servers.json",
+      "server_config_sha256": "60f2e939cdc3302e1c294323e2014fddeff64bef60a0d069cbb8dfce4e8d4a4b",
+      "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
+      "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+      "qualification": "RTX 4090 native timing replay with a two-token Q8_0 DSpark draft and target microbatch 512. Uses the existing Inkling 128-request protocol. See results/inkling-throughput-124.json."
     }
   ]
 }

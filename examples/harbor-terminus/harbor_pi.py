@@ -31,6 +31,11 @@ class ExternalPi(Worker):
                 str(self.seed),
                 str(self.budget_seconds),
                 cid,
+                *(
+                    [str(self.pi_reasoning_tokens)]
+                    if self.pi_reasoning_tokens is not None
+                    else []
+                ),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,
                 stderr=asyncio.subprocess.STDOUT,

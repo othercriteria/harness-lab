@@ -124,7 +124,7 @@ On polyglot, Worker recovered its context once, repaired a C printing error and 
 
 ## Follow a Harbor trial in Observatory
 
-From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. You can repeat the option to include earlier experiments.
+From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. The setup command creates this directory before preparing the images, so the viewer can follow the first control as it starts. You can repeat the option to include earlier experiments.
 
 ```sh
 python3 -S scripts/observe.py --harbor "$HARBOR_SMOKE_ROOT"
@@ -240,3 +240,5 @@ Each cell used one warm attempt at seed 19550, with the upstream 900-second agen
 ## Run pi on the same images
 
 The external pi adapter stages the pinned CLI on the controller and routes its native read, edit, write and bash tools to the offline task. The three harnesses can share a prepared task, image identities, artifact transfer policy and upstream verifier. [Setup, settings and trace files](pi.md)
+
+The calendar task exercises all three agents on a fresh set of constraints and checks integrity of the inputs after submission. [Generation budgets and calendar scheduling](scheduling.md)

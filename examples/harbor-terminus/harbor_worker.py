@@ -24,6 +24,8 @@ class Worker(BaseAgent):
         control=False,
         worker_profile=QWEN_PROFILE,
         seed=19550,
+        worker_total_tokens=None,
+        pi_reasoning_tokens=None,
         **kwargs,
     ):
         self.task_key = task_key
@@ -32,6 +34,8 @@ class Worker(BaseAgent):
         self.control = control
         self.worker_profile = worker_profile
         self.seed = seed
+        self.worker_total_tokens = worker_total_tokens
+        self.pi_reasoning_tokens = pi_reasoning_tokens
         super().__init__(*args, **kwargs)
 
     @staticmethod
@@ -130,6 +134,7 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
                 str(self.budget_seconds),
                 self.worker_profile,
                 str(self.seed),
+                *([str(self.worker_total_tokens)] if self.worker_total_tokens else []),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,
                 stderr=asyncio.subprocess.STDOUT,

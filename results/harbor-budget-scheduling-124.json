@@ -1,0 +1,1108 @@
+{
+  "seed": 19550,
+  "dataset_rev": "12b7565679ce5006230b820666353673a133db93",
+  "frozen_plan": "Seed 19550, warm 32k configurations, upstream clocks and unchanged verifiers. Compare Qwen Worker 131072 cumulative generated tokens on polyglot to its frozen 65536 row. Compare Inkling/pi 2048 reasoning budget per response to native default, same 8192 output limit. Keep both diagnostics including unfavorable outcomes. On fresh constraints-scheduling run all six once, Worker 131072 on both models, pi reasoning budget 2048 on both and standard Terminus. Record first action and its result separately from correctness, handoff and clean completion. No scoring of hidden reasoning or requirement to explore. No retries for agent failure.",
+  "measurements": "All agent times use the Harbor agent phase. First recorded action is the first Worker archived observation file time, or the first native tool-bearing ATIF step timestamp. These timestamps approximate different points in tool dispatch/observation; action latency is diagnostic. Known-token totals omit any unfinished request. Scope: one seed per cell.",
+  "previous_comparison": "pi-comparison-121.json",
+  "original_diagnostics": [
+    {
+      "name": "h79-polyglot-rust-c-qwen-001",
+      "model": "qwen38-27b-ranalayout-q4",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "valid": true,
+      "reward": 0.0,
+      "agent_s": 775.977,
+      "whole_s": 808.116,
+      "verifier_s": 15.838,
+      "exception": "RuntimeError",
+      "result_sha256": "afeda2e1c5b9a146a92e8ccf06875b16e77ff719c4cbc871d6e43a90badb0947",
+      "phase_limits": {
+        "run_monotonic_seconds": 808.116910850993,
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0
+      },
+      "checks": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796397582.5848155,
+        "stop": 1796397582.7165627
+      },
+      "runner": "Worker",
+      "limits": {
+        "total_completion_token_limit": 65536,
+        "reasoning_budget_tokens": 2048,
+        "max_completion_tokens_per_request": 32768,
+        "step_limit": 64,
+        "tool_call_limit": 128
+      },
+      "outcome": {
+        "exit_status": "BudgetExceeded",
+        "reason": "Completion-token budget exhausted",
+        "calls": 35,
+        "tool_calls": 34,
+        "input_tokens": 442690,
+        "output_tokens": 65536,
+        "fresh_context_resets": 3
+      },
+      "first_recorded_action_s": 27.313,
+      "completed_response_tokens": 65536,
+      "completed_response_stops": {
+        "tool_calls": 34,
+        "length": 1
+      },
+      "clean": false,
+      "trajectory_sha256": "1c2b02d7bc85955c61745a5a37bce9f39ab3d903f29324f518ee50528b76340e",
+      "outer-audit": {
+        "source_present": true,
+        "source_sha256": "1a8228c9b4adf191f7183dee2ace21cbd2afaa90f2ce9ffec71cf3138c6b7b7d",
+        "builds": {
+          "Rust": {
+            "compile_exit": 1,
+            "matching_inputs": []
+          },
+          "C++": {
+            "compile_exit": 1,
+            "matching_inputs": []
+          }
+        }
+      }
+    },
+    {
+      "name": "h121-polyglot-rust-c-pi-inkling-002",
+      "model": "inkling2-mini-iq4nl",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "valid": true,
+      "reward": 0.0,
+      "agent_s": 85.905,
+      "whole_s": 117.739,
+      "verifier_s": 15.616,
+      "exception": "RuntimeError",
+      "result_sha256": "dd673e19f75f87f26d01cbd28db1b9f4398033345dec0dd803904cd49cfd8211",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 117.73958568299713
+      },
+      "checks": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796400183.896784,
+        "stop": 1796400183.9264681
+      },
+      "first_recorded_action_s": null,
+      "atif_actions": 0,
+      "usage": {
+        "total_prompt_tokens": 1720,
+        "total_completion_tokens": 8192,
+        "total_cached_tokens": 1716,
+        "total_steps": 2,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 9912
+        }
+      },
+      "runner": "pi",
+      "limits": {
+        "reasoning_budget_tokens": null,
+        "max_tokens": 8192,
+        "temperature": 0.6,
+        "seed": 19550
+      },
+      "stops": {
+        "length": 1
+      },
+      "last_stop": "length",
+      "native_compactions": 0,
+      "clean": false,
+      "first_response": {
+        "tokens": 8192,
+        "reasoning_chars": 26586,
+        "tool_calls": 0,
+        "stop": "length"
+      },
+      "trajectory_sha256": "a20cab769a57c9cabeb5ef946d50260f155042d22c667b9135b32c109550ffb2",
+      "outer-audit": {
+        "source_present": false,
+        "source_sha256": null,
+        "builds": {}
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "h121-polyglot-rust-c-diag-inkling-pi-001",
+      "model": "inkling2-mini-iq4nl",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "valid": true,
+      "reward": 0.0,
+      "agent_s": 46.695,
+      "whole_s": 78.513,
+      "verifier_s": 15.624,
+      "exception": "RuntimeError",
+      "result_sha256": "81ab5b2b8a1119067429e21a2b38f6b509cea3eb7d6c5a5ea9275ee68a5c7c12",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 78.51416490999691
+      },
+      "checks": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796403381.0858202,
+        "stop": 1796403381.1169722
+      },
+      "first_recorded_action_s": 22.525,
+      "atif_actions": 1,
+      "usage": {
+        "total_prompt_tokens": 5649,
+        "total_completion_tokens": 4177,
+        "total_cached_tokens": 5560,
+        "total_steps": 3,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 9826
+        }
+      },
+      "runner": "pi",
+      "limits": {
+        "reasoning_budget_tokens": 2048,
+        "max_tokens": 8192,
+        "temperature": 0.6,
+        "seed": 19550
+      },
+      "stops": {
+        "toolUse": 1,
+        "stop": 1
+      },
+      "last_stop": "stop",
+      "native_compactions": 0,
+      "clean": false,
+      "first_response": {
+        "tokens": 2125,
+        "reasoning_chars": 7003,
+        "tool_calls": 1,
+        "stop": "toolUse"
+      },
+      "trajectory_sha256": "e8159f87479a327bf94631574163c8578e1e2ddebc0cad222150a8b3b1e04d68",
+      "outer-audit": {
+        "source_present": false,
+        "source_sha256": null,
+        "builds": {}
+      }
+    },
+    {
+      "name": "h79-polyglot-rust-c-diag-qwen-worker-001",
+      "model": "qwen38-27b-ranalayout-q4",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "valid": true,
+      "reward": 1.0,
+      "agent_s": 607.156,
+      "whole_s": 639.582,
+      "verifier_s": 16.182,
+      "exception": null,
+      "result_sha256": "b32a95543f68c51d1a57139429add9216fe45ba4f28a75a951646a5a4d5a3299",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 639.5827789549949
+      },
+      "checks": {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796403274.8032613,
+        "stop": 1796403275.3189058
+      },
+      "runner": "Worker",
+      "limits": {
+        "total_completion_token_limit": 131072,
+        "reasoning_budget_tokens": 2048,
+        "max_completion_tokens_per_request": 32768,
+        "step_limit": 64,
+        "tool_call_limit": 128
+      },
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 29,
+        "tool_calls": 36,
+        "input_tokens": 377305,
+        "output_tokens": 50380,
+        "fresh_context_resets": 2
+      },
+      "first_recorded_action_s": 27.53,
+      "completed_response_tokens": 50380,
+      "completed_response_stops": {
+        "tool_calls": 29
+      },
+      "clean": true,
+      "trajectory_sha256": "70610a16fdb2e9f939d99a9fb310da515947a34d4f9f375c03ce20ec7c7e7923",
+      "outer-audit": {
+        "source_present": true,
+        "source_sha256": "f62d9f577f3a4e86c8b3cab0895dbff367308b4a3cc2faf587a8f03e479cc231",
+        "builds": {
+          "Rust": {
+            "compile_exit": 0,
+            "matching_inputs": [
+              0,
+              1,
+              2,
+              10,
+              42,
+              46,
+              47,
+              92
+            ]
+          },
+          "C++": {
+            "compile_exit": 0,
+            "matching_inputs": [
+              0,
+              1,
+              2,
+              10,
+              42,
+              46,
+              47,
+              92
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "continuation": [
+    {
+      "name": "h121-polyglot-rust-c-resume-inkling-pi-001",
+      "model": "inkling2-mini-iq4nl",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "valid": true,
+      "reward": 0.0,
+      "agent_s": 305.902,
+      "whole_s": 337.527,
+      "verifier_s": 15.528,
+      "exception": "RuntimeError",
+      "result_sha256": "c546810e6c9e0761b46fbcafb8ce6668c48ef0020ebe5e15ea6ce90446beb7c8",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 337.5281066010066
+      },
+      "checks": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796404856.3767936,
+        "stop": 1796404856.403549
+      },
+      "first_recorded_action_s": 22.292,
+      "atif_actions": 13,
+      "usage": {
+        "total_prompt_tokens": 212506,
+        "total_completion_tokens": 28682,
+        "total_cached_tokens": 208619,
+        "total_steps": 18,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 241188
+        }
+      },
+      "runner": "pi",
+      "limits": {
+        "reasoning_budget_tokens": 2048,
+        "max_tokens": 8192,
+        "temperature": 0.6,
+        "seed": 19550
+      },
+      "stops": {
+        "toolUse": 13,
+        "stop": 1,
+        "length": 1
+      },
+      "last_stop": "length",
+      "native_compactions": 1,
+      "clean": false,
+      "first_response": {
+        "tokens": 2125,
+        "reasoning_chars": 7003,
+        "tool_calls": 1,
+        "stop": "toolUse"
+      },
+      "trajectory_sha256": "fbb37d14ac961df9f80041b74a26fc3c5b77b7c62597daa9ec6ed8080843d3c7",
+      "outer-audit": {
+        "source_present": false,
+        "source_sha256": null,
+        "builds": {}
+      },
+      "continuation": {
+        "trigger": "reasoning_only_stop",
+        "prior_calls": 2,
+        "max_calls": 128,
+        "seconds_remaining": 854.1006622249988,
+        "prior_session_bytes": 16222,
+        "session": "2026-12-04T17-15-35-744Z_01a2420d-e1c0-7f3e-a0bb-d72cb470384d.jsonl",
+        "prompt": "Your last turn ended without a visible answer. Continue the original task from its current state, or provide your final handoff if finished."
+      },
+      "native_session_sha256": "9d0f41892c7c8c7b57b3a7eb8207aa825dfc47258ac7d10a759cc8057a2ea663",
+      "model_requests_including_compaction": 16,
+      "shell_calls_after_continuation": 12,
+      "observed_result": "The resumed session tested Rust and C++ on scratch files. Several probes ran as Rust and failed C++ compilation. The final assistant message ended at length. Pi compacted the session and exited without a visible handoff or main.rs.",
+      "controller_base_commit": "67c90d3eede925fe36597393319b44982d8667a6",
+      "controller_patch": "configs/comparison-patches/harbor-pi-single-continuation.patch",
+      "controller_patch_sha256": "b054fd073b92e4646e9975bf2807da8852ebef0aa7277f7cd500f122c7321b7b"
+    }
+  ],
+  "scheduling": [
+    {
+      "name": "h121-constraints-scheduling-fresh-inkling-pi-001",
+      "model": "inkling2-mini-iq4nl",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 1.0,
+      "agent_s": 55.16,
+      "whole_s": 88.763,
+      "verifier_s": 16.967,
+      "exception": null,
+      "result_sha256": "a29debc04b9fa23f281fa7cc306b475e3f6e5655ad084a9915250b2808440bd4",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 88.76374219100398
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796403501.1269486,
+        "stop": 1796403501.8311355
+      },
+      "first_recorded_action_s": 2.14,
+      "atif_actions": 3,
+      "usage": {
+        "total_prompt_tokens": 21034,
+        "total_completion_tokens": 4901,
+        "total_cached_tokens": 19472,
+        "total_steps": 5,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 25935
+        }
+      },
+      "runner": "pi",
+      "limits": {
+        "reasoning_budget_tokens": 2048,
+        "max_tokens": 8192,
+        "temperature": 0.6,
+        "seed": 19550
+      },
+      "stops": {
+        "toolUse": 3,
+        "stop": 1
+      },
+      "last_stop": "stop",
+      "native_compactions": 0,
+      "clean": true,
+      "first_response": {
+        "tokens": 63,
+        "reasoning_chars": 37,
+        "tool_calls": 1,
+        "stop": "toolUse"
+      },
+      "trajectory_sha256": "884ef57cf89be709b4bc1fccd9094bc3c57ed32646585761f95731191f6665ee",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "output_sha256": "dbca1d7ea93f4299424ab3d35feb2cdc7d94cfcb662415909f6874a2223d9ef9",
+        "crlf_lines_only": false,
+        "events": 1,
+        "correct_interval": true,
+        "attendees_match": true,
+        "single_nonempty_uid": true,
+        "single_utc_dtstamp": false
+      }
+    },
+    {
+      "name": "h121-constraints-scheduling-fresh-qwen-pi-001",
+      "model": "qwen38-27b-ranalayout-q4",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 1.0,
+      "agent_s": 62.479,
+      "whole_s": 96.278,
+      "verifier_s": 17.033,
+      "exception": null,
+      "result_sha256": "b38db8bbf454759d369c8c3f85d77a0b34fe70bd4da8357740c4121a36690c25",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 96.27868703399145
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796403851.5151649,
+        "stop": 1796403852.204555
+      },
+      "first_recorded_action_s": 2.691,
+      "atif_actions": 7,
+      "usage": {
+        "total_prompt_tokens": 38377,
+        "total_completion_tokens": 5654,
+        "total_cached_tokens": 36179,
+        "total_steps": 7,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 44031
+        }
+      },
+      "runner": "pi",
+      "limits": {
+        "reasoning_budget_tokens": 2048,
+        "max_tokens": 8192,
+        "temperature": 0.6,
+        "seed": 19550
+      },
+      "stops": {
+        "toolUse": 5,
+        "stop": 1
+      },
+      "last_stop": "stop",
+      "native_compactions": 0,
+      "clean": true,
+      "first_response": {
+        "tokens": 106,
+        "reasoning_chars": 84,
+        "tool_calls": 3,
+        "stop": "toolUse"
+      },
+      "trajectory_sha256": "1c82a8f54c9648fb46dd3222fd0edc926b5219ea3d42d7b11c6b4aa27a5e6163",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "output_sha256": "ae3dc146b9ea8cf2ac413add0724e1554a2da887d61373506fa318e228a0da3d",
+        "crlf_lines_only": false,
+        "events": 1,
+        "correct_interval": true,
+        "attendees_match": true,
+        "single_nonempty_uid": true,
+        "single_utc_dtstamp": true
+      }
+    },
+    {
+      "name": "h78-constraints-scheduling-fresh-inkling-terminus-2-001",
+      "model": "openai/inkling2-mini-iq4nl",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 1.0,
+      "agent_s": 40.097,
+      "whole_s": 73.292,
+      "verifier_s": 16.949,
+      "exception": null,
+      "result_sha256": "baf17884c2b3b29100b4eaa6b5de73d1e83b42ec8f4718c52d7023fd0086a709",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 73.29228476599383
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796403727.0120132,
+        "stop": 1796403727.705716
+      },
+      "first_recorded_action_s": 4.733,
+      "atif_actions": 7,
+      "usage": {
+        "total_prompt_tokens": 12960,
+        "total_completion_tokens": 3364,
+        "total_cached_tokens": 9886
+      },
+      "runner": "Terminus-2",
+      "clean": true,
+      "trajectory_sha256": "7ffefda2c91aabef5d4aba732e747571192437ec14967d88405eb01cc50a13c8",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "output_sha256": "8ca5cbfe6e4ce493a3fbbbdf7853180d13a434dc7eba8bc8cc085fa5d0dcee2e",
+        "crlf_lines_only": false,
+        "events": 1,
+        "correct_interval": true,
+        "attendees_match": true,
+        "single_nonempty_uid": true,
+        "single_utc_dtstamp": true
+      }
+    },
+    {
+      "name": "h78-constraints-scheduling-fresh-qwen-terminus-2-001",
+      "model": "openai/qwen38-27b-ranalayout-q4",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 1.0,
+      "agent_s": 86.972,
+      "whole_s": 120.041,
+      "verifier_s": 16.93,
+      "exception": null,
+      "result_sha256": "430ef9e391c7fe6fb3440506a192c7ad1f55305e30da870ad79ddaaa4e495ecc",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 120.04129095700046
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796404109.4087908,
+        "stop": 1796404110.0906518
+      },
+      "first_recorded_action_s": 5.106,
+      "atif_actions": 9,
+      "usage": {
+        "total_prompt_tokens": 16141,
+        "total_completion_tokens": 8801,
+        "total_cached_tokens": 10548
+      },
+      "runner": "Terminus-2",
+      "clean": true,
+      "trajectory_sha256": "9a2104390821955db2d0551005590cf8836c040116e87882be57a2a4bf18e522",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "output_sha256": "cc9f69354b2a51dfb8a08b18bbfecb0dbc01257b2beef18523eede97d77fd394",
+        "crlf_lines_only": false,
+        "events": 1,
+        "correct_interval": true,
+        "attendees_match": true,
+        "single_nonempty_uid": true,
+        "single_utc_dtstamp": true
+      }
+    },
+    {
+      "name": "h79-constraints-scheduling-fresh-inkling-worker-001",
+      "model": "inkling2-mini-iq4nl",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 1.0,
+      "agent_s": 57.8,
+      "whole_s": 91.296,
+      "verifier_s": 16.849,
+      "exception": null,
+      "result_sha256": "0d02bd99a1b00d582281c72fa062263ca38abfd71ed0b174a2157bfde2672975",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 91.29649171201163
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796403966.5645134,
+        "stop": 1796403967.2570534
+      },
+      "runner": "Worker",
+      "limits": {
+        "total_completion_token_limit": 131072,
+        "reasoning_budget_tokens": null,
+        "max_completion_tokens_per_request": 32768,
+        "step_limit": 64,
+        "tool_call_limit": 128
+      },
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 6,
+        "tool_calls": 6,
+        "input_tokens": 53626,
+        "output_tokens": 5207,
+        "fresh_context_resets": 0
+      },
+      "first_recorded_action_s": 1.401,
+      "completed_response_tokens": 5207,
+      "completed_response_stops": {
+        "tool_calls": 6
+      },
+      "clean": true,
+      "trajectory_sha256": "5b6b971e6be23b7d24f4b9d04956390f5b8500a149e5d0bdf5eabcfbe4898619",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "output_sha256": "dc213789633c5e4ee1b19dca13eb63f36122f639653f8d1a2139f00ba7c3f92a",
+        "crlf_lines_only": false,
+        "events": 1,
+        "correct_interval": true,
+        "attendees_match": true,
+        "single_nonempty_uid": true,
+        "single_utc_dtstamp": true
+      }
+    },
+    {
+      "name": "h79-constraints-scheduling-fresh-qwen-worker-001",
+      "model": "qwen38-27b-ranalayout-q4",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 1.0,
+      "agent_s": 72.824,
+      "whole_s": 106.464,
+      "verifier_s": 16.957,
+      "exception": null,
+      "result_sha256": "8026aed0e072d6961966831f193c68015563393c19d531bd5badcd1c26cf97ef",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 106.46457607300545
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796403631.8427496,
+        "stop": 1796403632.5481937
+      },
+      "runner": "Worker",
+      "limits": {
+        "total_completion_token_limit": 131072,
+        "reasoning_budget_tokens": 2048,
+        "max_completion_tokens_per_request": 32768,
+        "step_limit": 64,
+        "tool_call_limit": 128
+      },
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 8,
+        "tool_calls": 9,
+        "input_tokens": 78275,
+        "output_tokens": 7027,
+        "fresh_context_resets": 0
+      },
+      "first_recorded_action_s": 4.505,
+      "completed_response_tokens": 7027,
+      "completed_response_stops": {
+        "tool_calls": 8
+      },
+      "clean": true,
+      "trajectory_sha256": "08f6f47abf63515789bfef614fc0e85cda24b2a7ba6f079fd02d901fab400aa4",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "output_sha256": "f0c183e5110b8eb9b1c8e761987712021aed0dfa31a34bb5e744a268d72b1b83",
+        "crlf_lines_only": false,
+        "events": 1,
+        "correct_interval": true,
+        "attendees_match": true,
+        "single_nonempty_uid": true,
+        "single_utc_dtstamp": true
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "hx-constraints-scheduling-nop-443b27901e",
+      "model": null,
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 0.0,
+      "agent_s": 0.001,
+      "whole_s": 31.987,
+      "verifier_s": 16.187,
+      "exception": null,
+      "result_sha256": "06cf7cdcb6459b19b4f9d94785a75ebd6f09041d9372b099aafecaa56a904bf5",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 31.987723035999807
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796402701.3489552,
+        "stop": 1796402701.4950411
+      },
+      "runner": "nop",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "parse_error": "absent or invalid file: meeting_scheduled.ics"
+      }
+    },
+    {
+      "name": "hx-constraints-scheduling-oracle-443b27901e",
+      "model": null,
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 1.0,
+      "agent_s": 0.39,
+      "whole_s": 33.3,
+      "verifier_s": 17.045,
+      "exception": null,
+      "result_sha256": "4b081e18f7831ce2797cd56e7cd2a183a8519d9d30c5b509e1c9f4ecc8e930f8",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 33.301047303000814
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796402667.4752338,
+        "stop": 1796402668.1584947
+      },
+      "runner": "oracle",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "output_sha256": "5c35bbe0a70fd565aaeb32ccf9be64d69df63447ac8db933c65983368bc1b103",
+        "crlf_lines_only": false,
+        "events": 1,
+        "correct_interval": true,
+        "attendees_match": true,
+        "single_nonempty_uid": true,
+        "single_utc_dtstamp": false
+      }
+    },
+    {
+      "name": "hx-constraints-scheduling-worker-control-443b27901e",
+      "model": "qwen38-27b-ranalayout-q4",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "valid": true,
+      "reward": 0.0,
+      "agent_s": 1.485,
+      "whole_s": 34.486,
+      "verifier_s": 16.354,
+      "exception": null,
+      "result_sha256": "96d689fa77fd57b4b8d5876ebeb3c788d43ea7595debb409611ff746e82d5531",
+      "phase_limits": {
+        "agent_limit_seconds": 1200.0,
+        "verifier_limit_seconds": 1200.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 34.48667312400357
+      },
+      "checks": {
+        "tests": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796402739.4356282,
+        "stop": 1796402739.4949117
+      },
+      "runner": "harbor_worker:Worker",
+      "calendar-audit": {
+        "earliest_independent_start": "20240117T110000Z",
+        "inputs_byte_identical": {
+          "alice_calendar.ics": true,
+          "bob_calendar.ics": true,
+          "carol_calendar.ics": true
+        },
+        "output_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919",
+        "crlf_lines_only": false,
+        "events": 0,
+        "parse_error": "not enough values to unpack (expected 1, got 0)"
+      },
+      "transfer_control": {
+        "returncode": 0,
+        "output": "after\n"
+      }
+    }
+  ],
+  "images": {
+    "constraints-scheduling": {
+      "agent": "sha256:9d6debb4f4ed3f7efc33860fc8f4b246370820055d1a0fe2a943d90ced78ba08",
+      "verifier": "sha256:1799b69c6f20ef1368bdbffcc96a9bcb6731c385a3d1f9079fe5c080d4290d02"
+    },
+    "polyglot-rust-c": {
+      "agent": "sha256:b60bfdf234e7be688ab63c4f8806b650f5cd3e390334b9661db5a056744305f9",
+      "verifier": "sha256:b7719bb153f28396ab8220d4639e72d8213fce73e2537c10c02432a423269a56"
+    }
+  },
+  "scheduling_source": {
+    "package_digest": "91dd6f87e1ee508328d5aafbd99a6bd1ccc47bc22671b4aaa4060bda492deb53",
+    "file_sha256": {
+      "instruction.md": "342def78177f9bc41bea4d11af679bc385a9dda2ac8a1e425be384a5b7f937b6",
+      "tests/test_outputs.py": "1422b345ba3aacdfc4184e962811b6379988435896c50d8cf62903e70990c5d1",
+      "task.toml": "7b9842de16d74e8faf8c7c0aa03b0b81145941cb12dd322d81ae23fc48607250"
+    },
+    "overlay": {
+      "image": "alexgshaw/constraints-scheduling@sha256:567ce5a189f8d11ac461790876e934cc7af38391baf89a78f95f4dafc1fec3b0",
+      "id": "sha256:567ce5a189f8d11ac461790876e934cc7af38391baf89a78f95f4dafc1fec3b0",
+      "workdir": "/app",
+      "trial_artifacts": [
+        "/app/meeting_scheduled.ics",
+        "/app/alice_calendar.ics",
+        "/app/bob_calendar.ics",
+        "/app/carol_calendar.ics"
+      ],
+      "prepare_seconds": 13.3617725760123
+    }
+  },
+  "sessions": {
+    "diag-inkling-pi-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "launch_sha256": "7f4d481ed58cceedd57fe42cbad020cc173edc617693ad0bffbba2ba0f31c6d1",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "server_exit": 0
+    },
+    "diag-qwen-worker-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "launch_sha256": "935394b4d37f51022bac31e33c5b50ed7e04280a5dd3761cc76d8c290b648966",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "server_exit": 0
+    },
+    "fresh-inkling-pi-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "launch_sha256": "690707a597ccd8f29faf03fcaa25895d35cd3f0ff8bd5ceaaf2a8bbbbb7cf0f3",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "server_exit": 0
+    },
+    "fresh-inkling-terminus-2-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "launch_sha256": "726c96e85a2304526695113e00478779869b4311b46987edaa76e2f4902d7647",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "server_exit": 0
+    },
+    "fresh-inkling-worker-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "launch_sha256": "c574bf9c27481f42f666acd571b6ea162acce79f0a484c7749d41f1d7a27121d",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "server_exit": 0
+    },
+    "fresh-qwen-pi-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "launch_sha256": "cf47d646e3a2a89ec5980b86402cef44467a99115cb2cd8aaea70704298b3b22",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "server_exit": 0
+    },
+    "fresh-qwen-terminus-2-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "launch_sha256": "66f6f1b435e6200c9771c08a71067a38efaf00c580cc08a7e4321a882adc27b3",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "server_exit": 0
+    },
+    "fresh-qwen-worker-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "launch_sha256": "98d71d17a62c68707d455ff88a1d67742ec52c0c0998eae77f1796d57fae24d8",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "server_exit": 0
+    },
+    "resume-inkling-pi-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "launch_sha256": "7aac9c315a17b97a9e8445bdecabe4a8df4daf913a62b416f7fc03acfd2c44e2",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "server_exit": 0
+    }
+  },
+  "workspace_bulk_root": "/bulk/dlk/local-harness/research/harbor-budget-124",
+  "scheduling_grader_unmodified": true,
+  "continuation_controls": {
+    "continuation-cpu-1": {
+      "model_requests": 2,
+      "continuation_used": true,
+      "case": "visible handoff on continuation",
+      "clean": true
+    },
+    "continuation-cpu-2": {
+      "model_requests": 2,
+      "continuation_used": true,
+      "case": "second reasoning-only stop",
+      "clean": false
+    },
+    "continuation-cpu-3": {
+      "model_requests": 1,
+      "continuation_used": false,
+      "case": "request allowance exhausted on first stop",
+      "clean": false
+    }
+  },
+  "cpu_continuation_controller_sha256": "9010d0c7c509769bc8f9bcf3790caad400930bd95be3569c79918196cff41812",
+  "experiment_code_commit": "67c90d3eede925fe36597393319b44982d8667a6",
+  "plan_sha256": "fa1107e2ec3d817262c83ce058ef228b60894d92f160f1ea50f139237adaacd3",
+  "integrity_replay": {
+    "scope": "Upstream calendar input-integrity check replayed on a reference export with unchanged, changed or removed input.",
+    "sha256": "b8f8f4ad19d3634c2be386e74ef11665d64b2100072131d15501db6a44fb30b9",
+    "observed": {
+      "unchanged": {
+        "pytest_exit": 0,
+        "input_modified_reported": false,
+        "missing_reported": false
+      },
+      "changed": {
+        "pytest_exit": 1,
+        "input_modified_reported": true,
+        "missing_reported": false
+      },
+      "missing": {
+        "pytest_exit": 1,
+        "input_modified_reported": false,
+        "missing_reported": true
+      }
+    }
+  },
+  "worker_replay": {
+    "first_request_identical": true,
+    "first_generated_action_and_reasoning_identical": true,
+    "second_request_identical": false,
+    "first_observation_differences": [
+      "remaining seconds from wall clock",
+      "directory creation timestamp"
+    ],
+    "extended_ceiling_needed_for_passing_run": false
+  },
+  "session_restored": null
+}

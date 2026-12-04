@@ -80,6 +80,19 @@ class HarborObservatoryTests(unittest.TestCase):
                 ("pi", "qwen", "polyglot-rust-c"),
             )
             self.assertEqual(row["configuration"]["agent_wall_seconds"], 900)
+            self.assertEqual(row["configuration"]["reasoning_budget_tokens"], 2048)
+            config_path = trial / "config.json"
+            config = json.loads(config_path.read_bytes())
+            for override in (0, 1024):
+                with self.subTest(pi_reasoning_tokens=override):
+                    config["agent"]["kwargs"].update(
+                        worker_profile="inkling-test", pi_reasoning_tokens=override
+                    )
+                    config_path.write_text(json.dumps(config))
+                    (updated,) = catalog.run("grid")["trials"]
+                    self.assertEqual(
+                        updated["configuration"]["reasoning_budget_tokens"], override
+                    )
             self.assertEqual(row["agent_limit_seconds"], 900)
             self.assertIsNone(row["verifier_limit_seconds"])
             (trial / "timing.json").write_text(

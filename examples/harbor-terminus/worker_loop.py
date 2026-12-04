@@ -14,16 +14,17 @@ EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB))
 
+from prepare import CONTROL_FILE, WORKDIR
+from worker_profile import QWEN_PROFILE, model_name
+
+from harness_lab.context.observations import ObservationHistory
+from harness_lab.context.recovery import FreshContext
+from harness_lab.context.resumption_digest import from_snapshots
 from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import DeadlineExceeded, deadline
-from harness_lab.context.recovery import FreshContext
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
-from harness_lab.context.observations import ObservationHistory
-from prepare import CONTROL_FILE, WORKDIR
-from harness_lab.context.resumption_digest import from_snapshots
-from harness_lab.runtime.trial import configure_agent
 from harness_lab.runtime.sandbox import write_json
-from worker_profile import INKLING_PROFILE, QWEN_PROFILE, model_name
+from harness_lab.runtime.trial import configure_agent
 
 
 class ContainerEnvironment(IsolatedEnvironment):
@@ -258,7 +259,7 @@ class ControlModel(LocalModel):
 
 def main():
     mode, task, origin, cid, out, allowance, *recipe = sys.argv[1:]
-    profile, seed = recipe or (QWEN_PROFILE, 19550)
+    profile, seed, *override = recipe or (QWEN_PROFILE, 19550)
     budget = float(allowance)
     if budget.is_integer():
         budget = int(budget)
@@ -277,8 +278,11 @@ def main():
     # Upstream task instructions are the public input. Workspace files live in
     # the task image; there is no Lab starter-file preload.
     limits["initial_repository"] = None
-    if profile == INKLING_PROFILE:
-        # The server template supplies native medium effort.
+    if override:
+        limits["total_completion_token_limit"] = int(override[0])
+    if profile != QWEN_PROFILE:
+        # The 2k reasoning cap and deadline policy belong to the Qwen recipe.
+        # Both warm and real Inkling requests use the server's native medium effort.
         limits.pop("reasoning_budget_tokens")
         limits.pop("reasoning_deadline")
     config = configure_agent(

@@ -49,3 +49,7 @@ digest = "3ba84f0e138a4b65e58c53f920a0fc852571e6402901c3bdbb876e9dab6e6c5e"
 artifacts = ["/app/polyglot/main.rs"]
 control_file = "polyglot/main.rs"
 apt = ["python3"]
+
+[constraints-scheduling]
+digest = "567ce5a189f8d11ac461790876e934cc7af38391baf89a78f95f4dafc1fec3b0"
+artifacts = ["/app/meeting_scheduled.ics", "/app/alice_calendar.ics", "/app/bob_calendar.ics", "/app/carol_calendar.ics"]
