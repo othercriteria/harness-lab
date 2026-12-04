@@ -4,8 +4,8 @@ import json
 from types import SimpleNamespace
 
 from harness_lab.evidence.contract import bounded_text, require_fields
-from mini_bootstrap import FormatError, parse_toolcall_actions
-from spec_blocker import CATEGORIES
+from harness_lab.runtime.mini_bootstrap import FormatError, parse_toolcall_actions
+from harness_lab.tools.spec_blocker import CATEGORIES
 from harness_lab.tools.arguments import load_arguments
 
 NAME = "finish_attempt"
@@ -165,7 +165,7 @@ TOOL = {
 
 
 def failure(error, response=None):
-    from tool_repair import failure as repair_failure
+    from harness_lab.tools.repair import failure as repair_failure
 
     return repair_failure(
         error,
@@ -345,7 +345,7 @@ def actions(
                 format_error_template="{{ error }} Use bash or finish_attempt.",
                 template_kwargs={},
             )
-        from spec_blocker import reserved
+        from harness_lab.tools.spec_blocker import reserved
 
         for action in parsed:
             if action.get("tool") in (

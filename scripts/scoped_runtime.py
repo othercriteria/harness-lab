@@ -19,7 +19,7 @@ from fresh_context import (
 )
 from scoped_context import ScopedContext, capture_world, ledger, validate_return
 from harness_lab.tools.arguments import load_arguments
-from tool_repair import failure
+from harness_lab.tools.repair import failure
 
 NAME = "return_scope"
 RETURN_REQUEST = (

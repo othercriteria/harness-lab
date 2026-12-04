@@ -16,7 +16,7 @@ from harness_lab.bounded_diff import DiffView
 from check_fixtures import manifest
 from coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import RunCancelled, UnsafeCleanup, cancellation, deadline
-from mini_bootstrap import DefaultAgent
+from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from observations import ObservationHistory
 from protocol import (
     admit_tasks,
@@ -422,12 +422,12 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
                 " is available. Retrieval uses normal tool and time budgets."
             )
     if limits.get("spec_blocker_exit", False):
-        from spec_blocker import INSTRUCTION, OPEN_PROBLEM_INSTRUCTIONS
+        from harness_lab.tools.spec_blocker import INSTRUCTION, OPEN_PROBLEM_INSTRUCTIONS
 
         if not limits.get("structured_finalization", False):
             config["system_template"] += INSTRUCTION
     if "open_problem_policy" in limits:
-        from spec_blocker import OPEN_PROBLEM_INSTRUCTIONS
+        from harness_lab.tools.spec_blocker import OPEN_PROBLEM_INSTRUCTIONS
 
         config["system_template"] += OPEN_PROBLEM_INSTRUCTIONS[
             limits["open_problem_policy"]
@@ -785,7 +785,7 @@ def run(args):
             and "unsafe_cleanup" not in report
         )
         if limits.get("spec_blocker_exit", False):
-            from spec_blocker import finalize_report
+            from harness_lab.tools.spec_blocker import finalize_report
 
             finalize_report(report)
         if limits.get("structured_finalization", False):

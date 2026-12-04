@@ -6,7 +6,7 @@ from pathlib import Path
 
 from check_fixtures import manifest
 from harness_lab.evidence.citations import read_archived_message
-from mini_bootstrap import DefaultAgent
+from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from sandbox import write_json
 from scoped_context import ledger
 from scoped_runtime import ScopeRuntime

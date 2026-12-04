@@ -23,9 +23,9 @@ from context_checkpoint import (
     request,
     tool,
 )
-from mini_bootstrap import FormatError
 
 from harness_lab.evidence.citations import read_archived_message
+from harness_lab.runtime.mini_bootstrap import FormatError
 
 
 def require(condition, message):

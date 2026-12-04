@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 from harness_lab.runtime.control import DeadlineExceeded
 from harness_lab.inference.http import NoRedirect
-from mini_bootstrap import (
+from harness_lab.runtime.mini_bootstrap import (
     BASH_TOOL,
     FormatError,
     Submitted,
@@ -595,7 +595,7 @@ class LocalModel:
         if self.limits.get("spec_blocker_exit", False) and not self.limits.get(
             "structured_finalization", False
         ):
-            from spec_blocker import validate_actions
+            from harness_lab.tools.spec_blocker import validate_actions
 
             validate_actions(actions, response)
         message["extra"] = {
@@ -811,7 +811,7 @@ class IsolatedEnvironment:
                 failure,
                 validate,
             )
-            from spec_blocker import Blocked, reserved
+            from harness_lab.tools.spec_blocker import Blocked, reserved
 
             if (
                 self.agent_deadline is not None
@@ -1055,7 +1055,7 @@ class IsolatedEnvironment:
         elif action.get("tool") is not None:
             raise ValueError("Typed terminal tool is not enabled")
         if self.spec_blocker_exit:
-            from spec_blocker import Blocked, format_error, parse
+            from harness_lab.tools.spec_blocker import Blocked, format_error, parse
 
             try:
                 claim = parse(action["command"])

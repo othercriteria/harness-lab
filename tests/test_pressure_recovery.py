@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from checkpoint_evidence import verify_checkpoint_evidence
 from fresh_context import FreshContext, validate_history_archive
-from mini_bootstrap import DefaultAgent
+from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from pressure_recovery_evidence import verify_pressure_recovery
 
 from tests import test_context_checkpoint as checkpoint

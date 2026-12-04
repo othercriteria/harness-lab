@@ -29,7 +29,7 @@ git -C "$reader/smoke.git" show refs/tags/base-stable:LICENSE
 
 ## mini-SWE-agent and the Worker loop
 
-The Worker uses mini-SWE-agent 2.4.6, copyright © 2025 Kilian A. Lieret and Carlos E. Jimenez, under the MIT License. The Lab imports its agent loop, exceptions and tool-call helpers through `scripts/mini_bootstrap.py`. The local model client, isolated tool adapter and independent verifier are Lab components. The dependency is pinned in `pyproject.toml` and `uv.lock`. [Upstream release](https://github.com/SWE-agent/mini-swe-agent/tree/v2.4.6) · [Upstream license text](licenses/mini-swe-agent.txt)
+The Worker uses mini-SWE-agent 2.4.6, copyright © 2025 Kilian A. Lieret and Carlos E. Jimenez, under the MIT License. The Lab imports its agent loop, exceptions and tool-call helpers through `harness_lab/runtime/mini_bootstrap.py`. The local model client, isolated tool adapter and independent verifier are Lab components. The dependency is pinned in `pyproject.toml` and `uv.lock`. [Upstream release](https://github.com/SWE-agent/mini-swe-agent/tree/v2.4.6) · [Upstream license text](licenses/mini-swe-agent.txt)
 
 ## Historical HCAST measurements
 
