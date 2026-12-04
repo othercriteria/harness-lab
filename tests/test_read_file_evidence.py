@@ -8,9 +8,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-import read_file
+import harness_lab.tools.read_file as read_file
 from observations import ObservationHistory
-from read_file_evidence import verify_reads
+from harness_lab.evidence.reads import verify_reads
 
 
 class ReadAuditTests(unittest.TestCase):

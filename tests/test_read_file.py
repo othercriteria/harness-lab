@@ -2,13 +2,11 @@
 
 import hashlib
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import read_file
+import harness_lab.tools.read_file as read_file
 
 
 class BoundedReadTests(unittest.TestCase):

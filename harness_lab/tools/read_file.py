@@ -7,7 +7,7 @@ import os
 import stat
 from pathlib import PurePosixPath
 
-from tool_arguments import load_arguments
+from .arguments import load_arguments
 
 NAME = "read_file"
 MAX_FILE_BYTES = 16 * 1024 * 1024

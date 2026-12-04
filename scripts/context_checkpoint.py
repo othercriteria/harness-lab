@@ -3,7 +3,7 @@
 import copy
 import json
 
-from tool_arguments import load_arguments
+from harness_lab.tools.arguments import load_arguments
 
 NAME = "checkpoint_context"
 MAX_BYTES = 8192

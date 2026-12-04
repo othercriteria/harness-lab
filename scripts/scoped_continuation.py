@@ -15,7 +15,7 @@ from stage_scoped_case import bounded_copy_file, copy_initial_tree, read, sha
 
 def archive_boundary_history(source, output, through):
     """Validate closed historical tool boundaries without replay or fake receipts."""
-    from read_file import verify_receipt
+    from harness_lab.tools.read_file import verify_receipt
     from scoped_runtime import verify_return_receipt
 
     directory = output / "historical-boundaries"

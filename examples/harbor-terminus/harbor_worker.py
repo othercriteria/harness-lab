@@ -43,6 +43,7 @@ class Worker(BaseAgent):
 
     async def setup(self, environment):
         cwd = WORKDIR[self.task_key]
+        tool_dir = "/opt/harness-worker"
         # The committed upstream fixture uses the image's Git identity. Give the unprivileged
         # task account that same task-local identity, without forwarding the operator's Git config.
         command = f"""set -eu
@@ -50,7 +51,7 @@ test ! -e /tests
 test ! -e /solution
 test "$(pwd -P)" = "{cwd}"
 command -v setpriv >/dev/null
-mkdir -p /opt/harness-worker /checks /tmp/worker-home
+mkdir -p {tool_dir}/harness_lab/tools /checks /tmp/worker-home
 if test "{cwd}" != /workspace; then
     test ! -e /workspace
     test ! -L /workspace
@@ -62,20 +63,18 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
         check = await environment.exec(command=command)
         if check.return_code:
             raise RuntimeError("Worker task setup failed: " + str(check.stderr))
+        await environment.upload_file(
+            EXAMPLE / "container_tool.py", f"{tool_dir}/container_tool.py"
+        )
+        for name in ("call_budget.py", "run_checks.py", "sandbox_worker.py"):
+            await environment.upload_file(LAB / "scripts" / name, f"{tool_dir}/{name}")
+        # Ship only the package sources used by the container-side tools.
         for name in (
-            "read_file.py",
-            "tool_arguments.py",
-            "call_budget.py",
-            "run_checks.py",
-            "sandbox_worker.py",
-            "container_tool.py",
+            "__init__.py", "tools/__init__.py", "tools/arguments.py", "tools/read_file.py",
         ):
-            src = (
-                EXAMPLE / name
-                if name == "container_tool.py"
-                else LAB / "scripts" / name
+            await environment.upload_file(
+                LAB / "harness_lab" / name, f"{tool_dir}/harness_lab/{name}"
             )
-            await environment.upload_file(src, "/opt/harness-worker/" + name)
 
     async def run(self, instruction, environment, context):
         cid = subprocess.check_output(

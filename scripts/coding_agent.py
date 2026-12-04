@@ -240,7 +240,7 @@ class LocalModel:
 
             payload["tools"].append(FINISH_TOOL)
             if self.limits.get("read_file", False):
-                from read_file import TOOL as READ_TOOL
+                from harness_lab.tools.read_file import TOOL as READ_TOOL
 
                 payload["tools"].append(READ_TOOL)
             if self.limits.get("exact_text_edit", False):
@@ -770,7 +770,7 @@ class IsolatedEnvironment:
         self.scope_runtime = None
 
     def read_workspace(self, arguments):
-        from read_file import read
+        from harness_lab.tools.read_file import read
 
         return read(self.workspace, arguments)
 
@@ -895,7 +895,7 @@ class IsolatedEnvironment:
                     ),
                 }
             if action.get("tool") == "read_file" and self.read_file:
-                from read_file import validate as validate_read
+                from harness_lab.tools.read_file import validate as validate_read
 
                 arguments = validate_read(action["arguments"])
                 prefix = self.output / f"tool-{self.calls:03d}"
