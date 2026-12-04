@@ -17,6 +17,7 @@ from harness_lab.context.checkpoint_policy import (
     reset_time_floor,
 )
 from harness_lab.runtime.control import DeadlineExceeded, UnsafeCleanup
+from harness_lab.runtime.protocol import remaining_completion_tokens
 
 MAX_ENTRIES = 4 * MAX_CALLS + 1
 MAX_TOTAL_BYTES = 32 * 1024 * 1024
@@ -426,10 +427,7 @@ class FreshContext:
             or env.calls + 1 >= env.tool_call_limit
         ):
             reason = "insufficient remaining calls for repair and continuation"
-        elif (
-            model.limits["total_completion_token_limit"] - model.completion_tokens
-            <= REPLY_TOKENS
-        ):
+        elif remaining_completion_tokens(model) <= REPLY_TOKENS:
             reason = "insufficient remaining completion tokens"
         notice = {
             "role": "user",
@@ -608,7 +606,7 @@ class FreshContext:
             reason = "minimum remaining time"
         elif (
             model.calls >= model.limits["step_limit"]
-            or model.completion_tokens >= model.limits["total_completion_token_limit"]
+            or remaining_completion_tokens(model) <= 0
             or env.calls >= env.tool_call_limit
         ):
             reason = "no remaining model/tool/token allowance"
@@ -803,7 +801,7 @@ class FreshContext:
         if saved_pressure_checkpoint and (
             model.calls >= model.limits["step_limit"]
             or env.calls >= env.tool_call_limit
-            or model.completion_tokens >= model.limits["total_completion_token_limit"]
+            or remaining_completion_tokens(model) <= 0
         ):
             self.attempted = True
             return self.bypass(
@@ -825,8 +823,7 @@ class FreshContext:
             if (
                 model.calls + 1 >= model.limits["step_limit"]
                 or env.calls + 1 >= env.tool_call_limit
-                or model.completion_tokens
-                >= model.limits["total_completion_token_limit"]
+                or remaining_completion_tokens(model) <= 0
             ):
                 self.attempted = True
                 return self.bypass(
@@ -960,8 +957,7 @@ class FreshContext:
             return self.bypass(committed_timing, "after_archive_publication")
         remaining = {
             "agent_seconds": max(0, round(env.agent_deadline - time.monotonic(), 1)),
-            "completion_tokens": model.limits["total_completion_token_limit"]
-            - model.completion_tokens,
+            "completion_tokens": remaining_completion_tokens(model),
             "model_calls": max(0, model.limits["step_limit"] - model.calls),
             "tool_calls": max(0, env.tool_call_limit - env.calls),
         }

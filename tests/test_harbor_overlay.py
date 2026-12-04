@@ -191,6 +191,16 @@ class HarborBudgetTests(unittest.TestCase):
             profile.budget_arguments("pi", None, 0), ["--pi-reasoning-tokens", "0"]
         )
         self.assertEqual(profile.budget_arguments("terminus-2", None, None), [])
+        self.assertEqual(
+            profile.budget_arguments("worker", None, None, True),
+            ["--worker-reasoning-loop"],
+        )
+        with self.assertRaises(ValueError):
+            profile.budget_arguments("pi", None, None, True)
+        self.assertEqual(
+            profile.model_name(profile.INKLING_LOW_PROFILE),
+            profile.model_name(profile.INKLING_DSPARK_PROFILE),
+        )
         for runner, total, reasoning in (
             ("worker", None, 2048),
             ("pi", 131072, None),

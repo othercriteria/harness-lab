@@ -763,7 +763,18 @@ class Evidence(RunCatalog):
                 state = "returned" if response else "awaiting response"
                 request_end = None
                 end_evidence = case or summary
-                if not response and end_evidence:
+                cut = self.read(directory / (prefix + ".repetition.json")) if not response else None
+                if cut and cut.get("event") == "reasoning_repetition_interrupted":
+                    state = "reasoning loop interrupted"
+                    request_end = {
+                        "state": state,
+                        "reason": "Worker closed the stream after repeated reasoning.",
+                        "detection": cut.get("detection"),
+                        "executed_tool_calls": cut.get("executed_tool_calls"),
+                        "reserved_completion_tokens": cut.get("reserved_completion_tokens"),
+                        "accounting": "Final token usage is unknown. The reservation is the request allowance.",
+                    }
+                elif not response and end_evidence:
                     state = "attempt ended / response unavailable"
                     error = end_evidence.get("agent_error") or end_evidence.get("error")
                     error = error if isinstance(error, dict) else {"message": error}

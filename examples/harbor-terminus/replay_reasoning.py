@@ -2,43 +2,20 @@
 
 import argparse
 import json
-from collections import deque
+import sys
 from pathlib import Path
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from harness_lab.inference.repetition import ReasoningRepetition
+
+# Keep the published offline command's original default for prior receipts.
 MAX_PARAGRAPHS = 12
-MIN_COPIES = 6
-MIN_BLOCK_BYTES = 256
-MIN_REPEATED_BYTES = 8192
 
 
 def first_repeat(text, max_paragraphs=MAX_PARAGRAPHS):
-    """Return the earliest trigger observable at a complete paragraph boundary."""
-    if max_paragraphs < 1:
-        raise ValueError("Cycle length must be positive")
-    previous = deque(maxlen=max_paragraphs)
-    matched_paragraphs = [0] * (max_paragraphs + 1)
-    consumed = 0
-    for paragraph in text.encode().split(b"\n\n")[:-1]:
-        unit = paragraph + b"\n\n"
-        consumed += len(unit)
-        for period in range(1, len(previous) + 1):
-            if paragraph.strip() and previous[-period] == unit:
-                matched_paragraphs[period] += 1
-            else:
-                matched_paragraphs[period] = 0
-            copies = 1 + matched_paragraphs[period] // period
-            if copies < MIN_COPIES:
-                continue
-            size = len(unit) + sum(len(previous[-i]) for i in range(1, period))
-            if size >= MIN_BLOCK_BYTES and copies * size >= MIN_REPEATED_BYTES:
-                return dict(
-                    period_paragraphs=period,
-                    copies=copies,
-                    block_bytes=size,
-                    reasoning_position_bytes=consumed,
-                )
-        previous.append(unit)
-    return None
+    return ReasoningRepetition(max_paragraphs).feed(text)
 
 
 def inspect(path, max_paragraphs=MAX_PARAGRAPHS):

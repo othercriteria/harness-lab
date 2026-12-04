@@ -30,6 +30,8 @@ delegation/trial_evidence.py
 runtime/__init__.py
 runtime/control.py
 inference/reasoning_deadline.py
+inference/reasoning_stream.py
+inference/repetition.py
 inference/phase.py
 runtime/mini_bootstrap.py
 tools/repair.py

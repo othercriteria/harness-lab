@@ -49,3 +49,27 @@ The original replay scans periods through 12 paragraphs. Expanding it to 32 caug
 ```sh
 python3 -S examples/harbor-terminus/replay_reasoning.py --max-paragraphs 32 "$trial"/agent/worker/request-*.response.bin
 ```
+
+## Running the online detector
+
+On a prepared Harbor campaign and its owned local backend, add `--worker-reasoning-loop` to a single Worker run. The experiment used the following arguments to `pair.py` in the usual GPU session wrappers.
+
+```sh
+python examples/harbor-terminus/pair.py "$campaign" cpy-detect polyglot-c-py worker \
+  --profile inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low \
+  --seed 21841 --worker-total-tokens 131072 --worker-reasoning-loop
+```
+
+Worker scans streamed reasoning for an exact cycle of up to 32 paragraphs under the six-copy and byte thresholds above. It stops looking as soon as the model starts emitting visible text or a tool call. On a hit it closes the stream, records the trigger and asks the model for one concrete tool action. The next request sees the existing conversation and that hint. It runs under the remaining wall, request, format-repair and generation budgets. A pending checkpoint gets its checkpoint-specific repair instead.
+
+Each request preserves its received SSE bytes. A closed, complete response goes through the ordinary Worker tool parser. An interrupted response gets a `request-NNN.repetition.json` receipt with the byte offset, period, copy count, time and completion-token reservation. Harbor Observatory shows the interruption in that request's timeline entry. Only completed requests supply backend token counts. Worker charges the entire interrupted request's allowance against the cumulative limit because the server did not report final usage. A series of early cuts can therefore exhaust the allowance while wall time remains.
+
+### How selective was the rule?
+
+| Archived group | Unique responses | From successful trials | Hits through 12 paragraphs | Hits through 32 | Hit followed by a tool call |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previously examined Harbor trials | 969 | 527 | 11 | 16 | 0 |
+| Additional native coding trials | 28,165 | 15,841 | 2 | 3 | 3 |
+| IQ4 Inkling subset of those additional trials | 1,508 | 121 | 0 | 0 | 0 |
+
+The wider rule found 16 of the 19 previously examined Inkling responses that exhausted their output allowance without acting. The five extra hits all came from the polyglots that motivated the wider rule. The additional Inkling traces contained no such length-capped response, so sensitivity on a fresh stalled task remains open. All three additional hits came from BTL4 responses that went on to execute shell commands. Two commands exited successfully. The streaming and batch implementations agreed at both window sizes across all 29,134 responses. [Cohorts, trigger positions and timing estimates](../../results/reasoning-repetition-offline-replay.json)

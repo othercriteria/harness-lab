@@ -1,0 +1,185 @@
+"""Worker request, retry and budget controls with the pinned mini-SWE-agent."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from harness_lab.inference.reasoning_stream import StreamResult
+from harness_lab.runtime.coding_agent import LocalModel
+from harness_lab.runtime.control import DeadlineExceeded
+from harness_lab.runtime.mini_bootstrap import FormatError
+from harness_lab.runtime.protocol import remaining_completion_tokens
+
+
+class WorkerReasoningLoopTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.output = Path(temp.name)
+        self.model = LocalModel(
+            "http://127.0.0.1:12345",
+            "fake",
+            {},
+            {
+                "total_completion_token_limit": 50,
+                "max_completion_tokens_per_request": 32,
+                "request_timeout_seconds": 10,
+            },
+            self.output,
+        )
+        self.model.interrupt_repeated_reasoning = True
+        self.messages = [{"role": "user", "content": "inspect the workspace"}]
+
+    @staticmethod
+    def dispatched(*replies):
+        responses = iter(replies)
+
+        def send(*args, on_dispatch, **kwargs):
+            on_dispatch()
+            return next(responses)
+
+        return send
+
+    def completed(self, finish):
+        call = {
+            "id": "a",
+            "type": "function",
+            "function": {"name": "bash", "arguments": '{"command":"pwd"}'},
+        }
+        return StreamResult(
+            {
+                "usage": {"prompt_tokens": 11, "completion_tokens": 4},
+                "choices": [
+                    {
+                        "message": {
+                            "role": "assistant",
+                            "content": "",
+                            "tool_calls": [call],
+                        },
+                        "finish_reason": finish,
+                    }
+                ],
+            },
+            None,
+            False,
+        )
+
+    @patch("harness_lab.inference.reasoning_stream.stream_chat")
+    def test_cut_bills_reservation_and_leaves_repair_budget(self, stream):
+        stream.side_effect = self.dispatched(
+            StreamResult(None, {"copies": 6}, True),
+            self.completed("tool_calls"),
+        )
+        with self.assertRaises(FormatError) as failure:
+            self.model.query(self.messages)
+        self.assertEqual(self.model.calls, 1)
+        self.assertFalse((self.output / "request-001.response.bin").exists())
+        receipt = json.loads((self.output / "request-001.repetition.json").read_text())
+        self.assertEqual(
+            (
+                receipt["completion_tokens"],
+                receipt["reserved_completion_tokens"],
+                receipt["executed_tool_calls"],
+            ),
+            (None, 32, 0),
+        )
+        self.messages.extend(failure.exception.messages)
+        reply = self.model.query(self.messages)
+        body = json.loads(stream.call_args.args[1])
+        self.assertIn("interrupted", body["messages"][-1]["content"])
+        self.assertEqual(body["max_tokens"], 18)
+        self.assertEqual(reply["extra"]["actions"][0]["command"], "pwd")
+        self.assertEqual(
+            (
+                self.model.calls,
+                self.model.completion_tokens,
+                remaining_completion_tokens(self.model),
+            ),
+            (2, 4, 14),
+        )
+
+    @patch("harness_lab.inference.reasoning_stream.stream_chat")
+    def test_length_finished_bash_with_valid_arguments_never_dispatches(self, stream):
+        stream.side_effect = self.dispatched(self.completed("length"))
+        with self.assertRaises(FormatError) as failure:
+            self.model.query(self.messages)
+        self.assertIn(
+            "No calls were executed", failure.exception.messages[0]["content"]
+        )
+        self.assertEqual(self.model.completion_tokens, 4)
+        self.assertEqual(self.model.interrupted_token_reserve, 0)
+
+    @patch("harness_lab.inference.reasoning_stream.stream_chat")
+    def test_reservation_consumes_last_allowance_without_sending_again(self, stream):
+        self.model.limits["total_completion_token_limit"] = 28
+        stream.side_effect = self.dispatched(StreamResult(None, {"copies": 6}, True))
+        with self.assertRaises(FormatError):
+            self.model.query(self.messages)
+        with self.assertRaises(DeadlineExceeded):
+            self.model.query(self.messages)
+        self.assertEqual(self.model.completion_tokens, 0)
+        self.assertEqual(self.model.interrupted_token_reserve, 28)
+        self.assertEqual((self.model.calls, stream.call_count), (1, 1))
+
+    def test_deadline_accounting_at_http_dispatch_boundary(self):
+        self.model.prompt_tokens = 11
+        self.model.completion_tokens = 4
+        with patch(
+            "harness_lab.inference.reasoning_stream.http.client.HTTPConnection"
+        ) as http:
+            connection = http.return_value
+            connection.connect.side_effect = DeadlineExceeded("while connecting")
+            with self.assertRaises(DeadlineExceeded):
+                self.model.query(self.messages)
+            connection.request.assert_not_called()
+            self.assertEqual(
+                self.model.token_usage(),
+                {
+                    "input_tokens": 11,
+                    "output_tokens": 4,
+                    "completed_request_prompt_tokens": 11,
+                    "completed_request_output_tokens": 4,
+                    "interrupted_token_reserve": 0,
+                    "completion_budget_spent": 4,
+                },
+            )
+
+            connection.connect.side_effect = None
+            connection.getresponse.side_effect = DeadlineExceeded("awaiting backend")
+            with self.assertRaises(DeadlineExceeded):
+                self.model.query(self.messages)
+            connection.request.assert_called_once()
+            self.assertEqual(
+                self.model.token_usage(),
+                {
+                    "input_tokens": None,
+                    "output_tokens": None,
+                    "completed_request_prompt_tokens": 11,
+                    "completed_request_output_tokens": 4,
+                    "interrupted_token_reserve": 32,
+                    "completion_budget_spent": 36,
+                },
+            )
+            self.assertEqual(remaining_completion_tokens(self.model), 14)
+
+        # A later measured reply reconciles only its own reservation.
+        def complete(origin, body, path, *, on_dispatch, **kwargs):
+            self.assertEqual(json.loads(body)["max_tokens"], 14)
+            on_dispatch()
+            return self.completed("tool_calls")
+
+        with patch("harness_lab.inference.reasoning_stream.stream_chat", complete):
+            self.model.query(self.messages)
+        self.assertEqual(
+            self.model.token_usage(),
+            {
+                "input_tokens": None,
+                "output_tokens": None,
+                "completed_request_prompt_tokens": 22,
+                "completed_request_output_tokens": 8,
+                "interrupted_token_reserve": 32,
+                "completion_budget_spent": 40,
+            },
+        )

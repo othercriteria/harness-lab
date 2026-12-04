@@ -18,6 +18,7 @@ from harness_lab.runtime.mini_bootstrap import (
     format_toolcall_observation_messages,
     parse_toolcall_actions,
 )
+from harness_lab.runtime.protocol import remaining_completion_tokens
 from harness_lab.runtime.sandbox import ScratchState, perform_tool, write_json
 
 TOOL_OUTPUT_CHARS = 12000
@@ -82,6 +83,8 @@ class LocalModel:
             validate(limits)
         self.output = output
         self.calls = 0
+        self.interrupt_repeated_reasoning = False
+        self.interrupted_token_reserve = 0
         self.completion_tokens = 0
         self.prompt_tokens = 0
         self.history = None
@@ -95,6 +98,21 @@ class LocalModel:
         self.opener = urllib.request.build_opener(
             urllib.request.ProxyHandler({}), NoRedirect()
         )
+
+    def token_usage(self):
+        reserve = self.interrupted_token_reserve
+        reported = {
+            "input_tokens": None if reserve else self.prompt_tokens,
+            "output_tokens": None if reserve else self.completion_tokens,
+        }
+        if self.interrupt_repeated_reasoning:
+            reported.update(
+                completed_request_prompt_tokens=self.prompt_tokens,
+                completed_request_output_tokens=self.completion_tokens,
+                interrupted_token_reserve=reserve,
+                completion_budget_spent=self.completion_tokens + reserve,
+            )
+        return reported
 
     def record_http_error(self, error, prefix):
         """Keep bounded backend diagnostics without retrying or inventing usage."""
@@ -177,7 +195,7 @@ class LocalModel:
         if self.scope_runtime is not None:
             self.scope_runtime.before_query(messages)
         scoped_child = bool(self.scope_runtime and self.scope_runtime.active)
-        remaining = self.limits["total_completion_token_limit"] - self.completion_tokens
+        remaining = remaining_completion_tokens(self)
         if remaining <= 0:
             raise DeadlineExceeded("Completion-token budget exhausted")
         if self.fresh_context is not None and self.history is None:
@@ -218,6 +236,8 @@ class LocalModel:
             ),
             **self.sampling,
         }
+        if self.interrupt_repeated_reasoning:
+            payload.update(stream=True, stream_options={"include_usage": True})
         if self.limits.get("require_tool_call", False):
             # Native decoding constraint; all ordinary responses already require
             # tool use. Preserve the same setting during context measurement.
@@ -445,17 +465,23 @@ class LocalModel:
                     "effective_reasoning_cap": payload.get("reasoning_budget_tokens"),
                 },
             )
-        request = urllib.request.Request(
-            self.origin + "/v1/chat/completions",
-            data=body,
-            headers={"Content-Type": "application/json"},
-        )
         started = time.monotonic()
+        prior_reserve = self.interrupted_token_reserve
         try:
-            with self.opener.open(
-                request, timeout=self.limits["request_timeout_seconds"]
-            ) as response:
-                raw = response.read(4 * 1024 * 1024 + 1)
+            if self.interrupt_repeated_reasoning:
+                raw = self.read_guarded_completion(
+                    body, payload["max_tokens"], prefix, started
+                )
+            else:
+                request = urllib.request.Request(
+                    self.origin + "/v1/chat/completions",
+                    data=body,
+                    headers={"Content-Type": "application/json"},
+                )
+                with self.opener.open(
+                    request, timeout=self.limits["request_timeout_seconds"]
+                ) as response:
+                    raw = response.read(4 * 1024 * 1024 + 1)
         except urllib.error.HTTPError as error:
             self.record_http_error(error, prefix)
             raise
@@ -478,8 +504,15 @@ class LocalModel:
         for name in ("completion_tokens", "prompt_tokens"):
             if not isinstance(usage.get(name), int) or usage[name] < 0:
                 raise ValueError(f"Missing/invalid token usage: {name}")
+        if (
+            self.interrupt_repeated_reasoning
+            and usage["completion_tokens"] > payload["max_tokens"]
+        ):
+            raise ValueError("Backend reported more tokens than the request allowance")
         self.completion_tokens += usage["completion_tokens"]
         self.prompt_tokens += usage["prompt_tokens"]
+        # Final usage replaces this request's conservative dispatch reservation.
+        self.interrupted_token_reserve = prior_reserve
         if context_report is not None:
             context_report["observed_prompt_tokens"] = usage["prompt_tokens"]
             context_report["token_count_delta"] = (
@@ -492,6 +525,21 @@ class LocalModel:
         message = dict(choice["message"])
         max_calls = self.limits.get("max_tool_calls_per_response", 4)
         response_calls = message.get("tool_calls")
+        if (
+            self.interrupt_repeated_reasoning
+            and response_calls
+            and choice.get("finish_reason") != "tool_calls"
+        ):
+            note = "The response ended before tool completion. No calls were executed. Retry the intended call."
+            if checkpoint_request:
+                self.fresh_context.checkpoint_response(accepted=False, error=note)
+            raise FormatError(
+                {
+                    "role": "user",
+                    "content": note,
+                    "extra": {"interrupt_type": "FormatError", "response": response},
+                }
+            )
         scope_actions = (
             self.scope_runtime.actions(message, response, choice.get("finish_reason"))
             if self.scope_runtime is not None
@@ -608,6 +656,63 @@ class LocalModel:
             if action.get("tool") == "read_file":
                 action["model_request"] = self.calls
         return message
+
+    def read_guarded_completion(self, body, request_cap, prefix, started):
+        from harness_lab.inference.reasoning_stream import stream_chat
+        from harness_lab.inference.repetition import ReasoningRepetition
+
+        expires = started + self.limits["request_timeout_seconds"]
+        if self.agent_deadline is not None:
+            expires = min(expires, self.agent_deadline)
+
+        def reserve_dispatch():
+            self.interrupted_token_reserve += request_cap
+
+        result = stream_chat(
+            self.origin,
+            body,
+            prefix.with_suffix(".stream.sse"),
+            deadline=expires,
+            detector=ReasoningRepetition(),
+            on_dispatch=reserve_dispatch,
+        )
+        if not result.interrupted:
+            return json.dumps(result.response, ensure_ascii=False).encode()
+        # Disconnect precedes the final usage event. The accepted request cap
+        # bounds the debit even if generation continued briefly after close.
+        record = {
+            "event": "reasoning_repetition_interrupted",
+            "detection": result.detection,
+            "completion_tokens": None,
+            "reserved_completion_tokens": request_cap,
+            "remaining_completion_allowance": remaining_completion_tokens(self),
+            "elapsed_seconds": time.monotonic() - started,
+            "executed_tool_calls": 0,
+        }
+        write_json(prefix.with_suffix(".repetition.json"), record)
+        checkpoint = self.fresh_context and self.fresh_context.checkpoint_pending
+        message = (
+            "The harness interrupted this response after repeated reasoning. "
+            "No tool call was executed. "
+        )
+        if checkpoint:
+            message += "Return the requested checkpoint with your current evidence."
+            self.fresh_context.checkpoint_response(accepted=False, error=message)
+        else:
+            message += (
+                "Take one small, concrete step with a tool to test an idea against "
+                "the workspace. Use the result to choose the next step."
+            )
+        raise FormatError(
+            {
+                "role": "user",
+                "content": message,
+                "extra": {
+                    "interrupt_type": "FormatError",
+                    "repetition_receipt": prefix.with_suffix(".repetition.json").name,
+                },
+            }
+        )
 
     def format_message(self, **kwargs):
         return kwargs

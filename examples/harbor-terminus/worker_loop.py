@@ -2,6 +2,7 @@
 
 # The Lab scripts run in their own environment, separate from Harbor.
 # ruff: noqa: E402
+import argparse
 import hashlib
 import json
 import subprocess
@@ -278,11 +279,17 @@ def main():
     # Upstream task instructions are the public input. Workspace files live in
     # the task image; there is no Lab starter-file preload.
     limits["initial_repository"] = None
-    if override:
-        limits["total_completion_token_limit"] = int(override[0])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("token_limit", type=int, nargs="?")
+    parser.add_argument("--worker-reasoning-loop", action="store_true")
+    options = parser.parse_args(override)
+    if options.token_limit is not None:
+        limits["total_completion_token_limit"] = options.token_limit
+    if options.worker_reasoning_loop:
+        limits["interrupt_repeated_reasoning"] = True
     if profile != QWEN_PROFILE:
         # The 2k reasoning cap and deadline policy belong to the Qwen recipe.
-        # Both warm and real Inkling requests use the server's native medium effort.
+        # Both warm and real Inkling requests use the server profile's native effort.
         limits.pop("reasoning_budget_tokens")
         limits.pop("reasoning_deadline")
     config = configure_agent(
@@ -299,6 +306,7 @@ def main():
     env = ContainerEnvironment(cid, output, limits)
     cls = {"warm": WarmModel, "control": ControlModel, "model": LocalModel}[mode]
     model = cls(origin, model_name(profile), {"temperature": 0.6}, limits, output)
+    model.interrupt_repeated_reasoning = options.worker_reasoning_loop
     model.tool_environment = env
     model.history = env.history = ObservationHistory(
         output,
@@ -332,8 +340,7 @@ def main():
             **({"reason": outcome["reason"]} if "reason" in outcome else {}),
             "calls": model.calls,
             "tool_calls": env.calls,
-            "input_tokens": model.prompt_tokens,
-            "output_tokens": model.completion_tokens,
+            **model.token_usage(),
             "fresh_context_resets": model.fresh_context.reset_count,
         },
     )
