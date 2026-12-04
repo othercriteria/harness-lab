@@ -40,3 +40,5 @@ task_graders/__init__.py
 task_graders/release_channel.py
 task_graders/tabreport.py
 task_graders/tabreport_diff.py
+verification/json_values.py
+task_graders/sqlite_migrations.py

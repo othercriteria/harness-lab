@@ -7,7 +7,7 @@ the candidate process. They do not independently prove callback or hook internal
 import hashlib
 import json
 
-from grade_migrations import _same
+from harness_lab.verification.json_values import json_equal
 
 
 def encoded(value):
@@ -78,7 +78,7 @@ def check(gate):
         valid = valid and (
             stdout == "" and bool(stderr.strip())
             if error
-            else stderr == "" and _same(actual, expected)
+            else stderr == "" and json_equal(actual, expected)
         )
         gate.record(
             name,
@@ -96,7 +96,7 @@ def check(gate):
         try:
             raw = gate.read(probe, path)
             actual = json.loads(raw) if json_value else raw.decode()
-            valid = _same(actual, expected)
+            valid = json_equal(actual, expected)
         except (OSError, ValueError):
             actual, valid = None, False
         gate.record(name, valid, {"path": path, "actual": actual, "expected": expected})

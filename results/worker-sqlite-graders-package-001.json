@@ -1,0 +1,150 @@
+{
+  "job_id": "be5c6f235fd74a509d715c1b083b92d9",
+  "package_id": "bec5a727bcca59f0e296f4a83601bc914aeca4e34cf89c26fa155daa71223c9d",
+  "snapshot_id": "42f7b626b38b01f6229b1e4d726a12313f502ac33e7962dc702d2b836255919a",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19637,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 82.74022080699797,
+  "dispatch_seconds": 101.83741584299423,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "797ba126d09fc696d8c76bd83cd10374643fa00272e14cab3edaed3f65f0861f",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "264038964d92a29a58eceafff63b498c21ce2218094424ceb016401d09e94414",
+    "decision": "accepted_with_repairs",
+    "job_id": "be5c6f235fd74a509d715c1b083b92d9",
+    "notes": "Worker combined the two live SQLite contracts and extracted json_equal. The Maintainer revised the module docstring to describe the shared task family, migrated the external consumers and added the comparator regression test.",
+    "package_id": "bec5a727bcca59f0e296f4a83601bc914aeca4e34cf89c26fa155daa71223c9d",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "All grading function bodies retained their syntax trees after renaming. Replayed six isolated candidates across both SQLite contracts and both build-flow consumers. Compared named checks, inputs and verdicts, checked dispatch for 13 mapped SQLite task IDs and the unversioned control, and ran the affected tests."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "264038964d92a29a58eceafff63b498c21ce2218094424ceb016401d09e94414",
+    "job_id": "be5c6f235fd74a509d715c1b083b92d9",
+    "paths": [
+      {
+        "after_sha256": "04ab8f23fb2e86790323ca9242561364cdc8276331b7290e919b979ca61dc023",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "a1c91f03d87860d7e581e1966385381758dcd05b89d4c256b8ed58494e15a6d7",
+        "path": "harness_lab/task_graders/sqlite_migrations.py"
+      },
+      {
+        "after_sha256": "5c0bab78b550725d034b3d4bf6e7eb363d2b5174028e174bde57e2d885caeae9",
+        "path": "harness_lab/verification/json_values.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_migrations.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_migrations_v5.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "45453fc619871ec9c3b4bacac853de197d6e00f41d994ced0e8110bc947d15c3",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "ce8fb2933b35fc99925f6948a7a1a65a3d1007b6",
+  "assignment": "Package the two live SQLite grading contracts in harness_lab/task_graders/sqlite_migrations.py. Rename grade_migrations.check to check_cli and grade_migrations_v5.check to check_cli_and_container_validation; the latter must run check_cli exactly once before its additional observations. Retain the helper functions and all probe scripts, data generation order, check names, comparisons, exception behavior and recorded details. Move grade_migrations._same to harness_lab/verification/json_values.py as json_equal and import it under that descriptive name; preserve its exact comparison and failure semantics. Update module documentation to describe the two entry points. Remove both old scripts and register both new modules in harness_lab/runtime-files.txt, preserving all existing entries. The Maintainer will update all external callers, including the build-flow graders. Use Python standard-library checks on imports and JSON equality; distinguish those from the real task replays the Maintainer will perform.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Combined the two live SQLite grading contracts, named their entry points, extracted the shared JSON comparison and registered the modules."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Traced live consumers, clarified the grader docstring, rewired dispatch and build-flow callers, added the comparison regression test and reviewed the replays."
+    }
+  ],
+  "requests": 21,
+  "tool_calls": 21,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "dab24a1870ea2ac1de2a5b5c939b37846349b2c613068872699c0c78ac38871c",
+    "review_sha256": "ddfd9768e3f051af2eca18cb7400d0432a1b996514021e365c32c0407a855552",
+    "sealed_patch_sha256": "e9275e74017a4d596a8c65fc593f1abb61ad7db8bcf3fa5284af0def5cb37186",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "e2d83b5047e4610ef23a55b944c5f96e9452a2d96574e85dc6d8df17b934bd12",
+  "audit": {
+    "sqlite_cli": "The v2, v3 and v4 tasks dispatch directly to the CLI and database checks. The extended entry point also calls these checks.",
+    "sqlite_extended": "Ten v5 and core-guided task IDs add invalid-container observations to the CLI checks. The unversioned task does not select either external gate.",
+    "shared_comparison": "The basic SQLite grader, build-flow grader and build-flow artifact grader use the same JSON comparator. The event-import function differs on invalid JSON values and was kept separate."
+  },
+  "verification": {
+    "affected_tests_before": 12,
+    "affected_tests_after": 13,
+    "frozen_post_migration_package_id": "86820fa696466d29bb8967d957c628f092125c958777546ce4e088fb04239e35",
+    "routes_sha256": "8258dd86eb82744f3443a75612e6b79876653e94add3517cd810ca2cbd114a61",
+    "matrix_sha256": "d6f7bb1334207089513d1c29a0b9ab1d670e162fcae7ac09e3a8c711c581501a",
+    "normalized_observations_sha256": "7d32c2f6a800069aba642bb9d9b3f58b9edc677cd2e6667cf9f293de3eb7ca67",
+    "replay_results": {
+      "sqlite-migrations-v2-reference": {
+        "passed_checks": 24,
+        "total_checks": 24,
+        "sandbox_calls": 15,
+        "failed_checks": []
+      },
+      "sqlite-migrations-core-guided-v8-reference": {
+        "passed_checks": 32,
+        "total_checks": 32,
+        "sandbox_calls": 16,
+        "failed_checks": []
+      },
+      "sqlite-migrations-v2-starter": {
+        "passed_checks": 16,
+        "total_checks": 24,
+        "sandbox_calls": 15,
+        "failed_checks": [
+          "migration_dry_missing_absent",
+          "migration_rollback_artifacts",
+          "migration_failed_batch_plan",
+          "migration_invalid_target_result",
+          "migration_invalid_target_absent",
+          "migration_duplicate_version_result",
+          "migration_duplicate_version_absent",
+          "migration_literal_missing_absent"
+        ]
+      },
+      "sqlite-migrations-core-guided-v8-nonvalidating": {
+        "passed_checks": 29,
+        "total_checks": 32,
+        "sandbox_calls": 16,
+        "failed_checks": [
+          "migration_container_tuple_idle",
+          "migration_container_iterator_idle",
+          "migration_container_none_idle"
+        ]
+      },
+      "build-flow-reference": {
+        "passed_checks": 26,
+        "total_checks": 26,
+        "sandbox_calls": 9,
+        "failed_checks": []
+      },
+      "build-flow-artifacts-reference": {
+        "passed_checks": 34,
+        "total_checks": 34,
+        "sandbox_calls": 11,
+        "failed_checks": []
+      }
+    },
+    "method": "Compared the original and freshly registered Worker runtime using real isolated CLI calls and SQLite observers. The nonvalidating control wraps the guided-v8 reference to convert invalid containers to lists. Compared all individual named verdicts and sandbox call counts, and all recorded cases, setup and check observations after omitting wall timings and normalizing the random temporary filename in stderr for build-flow save_failure_no_success_output. Independently compared the original grading functions by syntax tree, normalizing only the intentional names and docstrings."
+  }
+}
