@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import delegate_apply as application
+import delegate_stage as staging
 from delegate_artifacts import create_snapshot, digest, export_candidate
 from delegate_job import atomic, read
 
@@ -61,6 +62,79 @@ class ApplyTests(unittest.TestCase):
 
     def apply(self):
         return application.apply(self.identifier, self.repo, self.store)
+
+    def stage(self, *, reviewed=False):
+        with patch.object(staging, "verify_package", return_value=(self.package, {})):
+            return staging.stage(
+                self.identifier,
+                self.root / "staged",
+                reviewed=reviewed,
+                store=self.store,
+            )
+
+    def seal_result(self):
+        manifest = self.job / "artifact/artifact.json"
+        atomic(
+            self.job / "result.json",
+            {
+                "result": {
+                    "artifact": {"manifest_sha256": digest(manifest.read_bytes())}
+                }
+            },
+        )
+
+    def test_stage_before_review_then_stage_outer_repair(self):
+        self.seal_result()
+        review = read(self.job / "review.json")
+        (self.job / "review.json").unlink()
+        original = self.stage()
+        staged = Path(original["destination"])
+        self.assertEqual(original["artifact"], "artifact")
+        self.assertEqual((staged / "guide.md").read_text(), "reviewed replacement")
+        self.assertEqual((staged / "context.md").read_text(), "context")
+        with self.assertRaises(FileExistsError):
+            self.stage()
+        staged.rename(self.root / "first")
+        (self.work / "guide.md").unlink()
+        export_candidate(
+            self.package / "source", self.work, self.job / "reviewed-artifact"
+        )
+        repair = self.job / "reviewed-artifact/artifact.json"
+        atomic(
+            self.job / "review.json",
+            review
+            | {
+                "artifact": "reviewed-artifact",
+                "artifact_sha256": digest(repair.read_bytes()),
+                "decision": "accepted_with_repairs",
+            },
+        )
+        reviewed = self.stage(reviewed=True)
+        self.assertEqual(reviewed["artifact"], "reviewed-artifact")
+        self.assertNotEqual(reviewed["artifact_sha256"], original["artifact_sha256"])
+        self.assertFalse((staged / "guide.md").exists())
+        self.assertEqual((self.repo / "guide.md").read_text(), "original")
+        self.assertFalse((self.job / "application.json").exists())
+
+    def test_stage_checks_seal_and_cleans_failed_materialization(self):
+        self.seal_result()
+        (self.job / "artifact/files/guide.md").write_text("changed")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            self.stage()
+        self.assertFalse((self.root / "staged").exists())
+        with (self.job / "artifact/artifact.json").open("a") as out:
+            out.write(" ")
+        with self.assertRaisesRegex(ValueError, "manifest hash mismatch"):
+            self.stage()
+
+    def test_staging_requires_closed_job_and_separate_destination(self):
+        with self.assertRaisesRegex(ValueError, "outside"):
+            staging.stage(self.identifier, self.job / "extra", store=self.store)
+        state = read(self.job / "state.json")
+        atomic(self.job / "state.json", state | {"cleanup_verified": False})
+        with self.assertRaisesRegex(ValueError, "cleanup"):
+            self.stage()
+        self.assertFalse((self.root / "staged").exists())
 
     def test_applies_only_reviewed_path_and_records_receipt(self):
         result = self.apply()

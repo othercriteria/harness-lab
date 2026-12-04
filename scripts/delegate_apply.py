@@ -10,13 +10,17 @@ import argparse
 import fcntl
 import json
 import os
+import shutil
+import tempfile
 import uuid
+from pathlib import Path
 
 from delegate_artifacts import (
     check_application_base,
     digest,
     encoded,
     export_candidate,
+    load_snapshot,
     read_file,
 )
 from delegate_job import STORE, TERMINAL, atomic, job_path, read
@@ -37,11 +41,15 @@ def publish_review(identifier, review, store=STORE):
         atomic(job / "review.json", review)
 
 
-def apply(identifier, repo=PROJECT, store=STORE):
+def closed_job(identifier, store):
     job = job_path(identifier, store)
     state = read(job / "state.json")
     if state["state"] not in TERMINAL or state.get("cleanup_verified") is not True:
         raise ValueError("Job execution and cleanup must be closed")
+    return job, state
+
+
+def accepted_review(job, identifier, package_id):
     review_bytes = read_file(job, "review.json", limit=1024 * 1024)
     review_digest = digest(review_bytes)
     review = json.loads(review_bytes)
@@ -50,30 +58,35 @@ def apply(identifier, repo=PROJECT, store=STORE):
         for k in ("reviewer", "notes", "verification")
     ):
         raise ValueError("Explicit independent outer review required")
-    if (
-        review.get("job_id") != identifier
-        or review.get("package_id") != state["package_id"]
-    ):
+    if review.get("job_id") != identifier or review.get("package_id") != package_id:
         raise ValueError("Review belongs to another job/package")
     kind = review.get("artifact", "artifact")
     if kind not in {"artifact", "reviewed-artifact"}:
         raise ValueError("Unapproved review artifact location")
-    source = job / kind
-    manifest_bytes = read_file(source, "artifact.json", limit=4 * 1024 * 1024)
-    if digest(manifest_bytes) != review.get("artifact_sha256"):
-        raise ValueError("Reviewed artifact changed")
-    manifest = json.loads(manifest_bytes)
-    package, _ = verify_package(state["package_id"], store)
-    from delegate_artifacts import load_snapshot
+    return kind, review["artifact_sha256"], review_digest
 
+
+def reconstruct(source, package, expected_digest, staged):
+    """Materialize only the verified public candidate in a new outer-owned directory."""
+    manifest_bytes = read_file(source, "artifact.json", limit=4 * 1024 * 1024)
+    if digest(manifest_bytes) != expected_digest:
+        raise ValueError("Artifact manifest hash mismatch")
+    manifest = json.loads(manifest_bytes)
+    if digest(read_file(source, "changes.diff")) != manifest.get("diff_sha256"):
+        raise ValueError("Artifact diff hash mismatch")
     snapshot, before = load_snapshot(package / "source")
     if manifest.get("snapshot_id") != snapshot["snapshot_id"]:
         raise ValueError("Artifact uses another snapshot")
-    # Reconstruct the complete proposed workspace and re-run the export policy.
-    # This verifies paths, modes, hashes and untouched dependencies independently
-    # of any assertions in the untrusted artifact manifest.
-    staged = job / ("application-stage-" + uuid.uuid4().hex)
-    staged.mkdir()
+    staged.mkdir(mode=0o700)
+    try:
+        materialize(source, package, snapshot, before, manifest, staged)
+    except BaseException:
+        shutil.rmtree(staged)
+        raise
+    return snapshot, manifest
+
+
+def materialize(source, package, snapshot, before, manifest, staged):
     for name, data in before.items():
         target = staged / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -81,8 +94,8 @@ def apply(identifier, repo=PROJECT, store=STORE):
         target.chmod(0o644 | snapshot["contract"]["executable_bits"][name])
     seen = set()
     changes = manifest.get("changes")
-    if not isinstance(changes, list) or not changes:
-        raise ValueError("No reviewed changes to apply")
+    if not isinstance(changes, list):
+        raise ValueError("Invalid changes list")
     for row in changes:
         name = row["path"]
         if name in seen or name not in snapshot["contract"]["allowed_write_paths"]:
@@ -97,12 +110,26 @@ def apply(identifier, repo=PROJECT, store=STORE):
                 raise ValueError("Reviewed content hash mismatch")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-            target.chmod(0o644 | row["executable_bits"])
-    normalized = export_candidate(
-        package / "source", staged, staged.with_name(staged.name + "-export")
-    )
+            target.chmod(0o644 | snapshot["contract"]["executable_bits"].get(name, 0))
+    with tempfile.TemporaryDirectory(dir=staged.parent) as scratch:
+        normalized = export_candidate(
+            package / "source", staged, Path(scratch) / "export"
+        )
     if encoded(normalized) != encoded(manifest):
         raise ValueError("Artifact does not match normalized proposed changes")
+
+
+def apply(identifier, repo=PROJECT, store=STORE):
+    job, state = closed_job(identifier, store)
+    kind, artifact_digest, review_digest = accepted_review(
+        job, identifier, state["package_id"]
+    )
+    package, _ = verify_package(state["package_id"], store)
+    staged = job / ("application-stage-" + uuid.uuid4().hex)
+    snapshot, manifest = reconstruct(job / kind, package, artifact_digest, staged)
+    changes = manifest["changes"]
+    if not changes:
+        raise ValueError("No reviewed changes to apply")
     with (store / "application.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if digest(read_file(job, "review.json", limit=1024 * 1024)) != review_digest:
@@ -117,7 +144,7 @@ def apply(identifier, repo=PROJECT, store=STORE):
             "applied": False,
             "state": "applying",
             "review_sha256": review_digest,
-            "artifact_sha256": digest(manifest_bytes),
+            "artifact_sha256": artifact_digest,
             "paths": [],
             "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
         }
