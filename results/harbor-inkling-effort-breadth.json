@@ -1,0 +1,1270 @@
+{
+  "design": {
+    "baseline_freeze_sha256": "b86c399164a468bebdfe10edf7be42d890f7ac1e19bc30d36e08ae45aa96d2ad",
+    "expansion_freeze_sha256": "215aef57afd407b3b297d96f5d6c3c3333e13d542a49f12a4eeb2157529bf4d6",
+    "protocol": "Within each task, one original per selected effort, fixed seed 21841, fresh backend and same warmup, temperature 0.6, cumulative 131072 completion tokens, upstream clocks. High compared only on Coq and calendar. No adaptive effort or early loop interruption.",
+    "schedule": [
+      {
+        "label": "p1-low",
+        "task": "prove-plus-comm",
+        "effort": "low",
+        "seed": 21841
+      },
+      {
+        "label": "p2-medium",
+        "task": "prove-plus-comm",
+        "effort": "medium",
+        "seed": 21841
+      },
+      {
+        "label": "c1-medium",
+        "task": "constraints-scheduling",
+        "effort": "medium",
+        "seed": 21841
+      },
+      {
+        "label": "c2-low",
+        "task": "constraints-scheduling",
+        "effort": "low",
+        "seed": 21841
+      },
+      {
+        "label": "p3-high",
+        "task": "prove-plus-comm",
+        "effort": "high",
+        "seed": 21841
+      },
+      {
+        "label": "c3-high",
+        "task": "constraints-scheduling",
+        "effort": "high",
+        "seed": 21841
+      },
+      {
+        "label": "a1-low",
+        "task": "cancel-async-tasks",
+        "effort": "low",
+        "seed": 21841
+      },
+      {
+        "label": "a2-medium",
+        "task": "cancel-async-tasks",
+        "effort": "medium",
+        "seed": 21841
+      },
+      {
+        "label": "g1-medium",
+        "task": "fix-git",
+        "effort": "medium",
+        "seed": 21841
+      },
+      {
+        "label": "g2-low",
+        "task": "fix-git",
+        "effort": "low",
+        "seed": 21841
+      },
+      {
+        "label": "l1-low",
+        "task": "log-summary-date-ranges",
+        "effort": "low",
+        "seed": 21841
+      },
+      {
+        "label": "l2-medium",
+        "task": "log-summary-date-ranges",
+        "effort": "medium",
+        "seed": 21841
+      },
+      {
+        "label": "m1-medium",
+        "task": "multi-source-data-merger",
+        "effort": "medium",
+        "seed": 21841
+      },
+      {
+        "label": "m2-low",
+        "task": "multi-source-data-merger",
+        "effort": "low",
+        "seed": 21841
+      }
+    ],
+    "profiles": {
+      "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512": {
+        "artifact": {
+          "id": "inkling2-mini-iq4nl",
+          "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+          "repo": "ggml-org/Inkling-2-Mini-GGUF",
+          "files": [
+            {
+              "path": "Inkling-2-Mini-IQ4_NL.gguf",
+              "size": 17627940768,
+              "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+            }
+          ]
+        },
+        "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+        "binary": "llama-server",
+        "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "server_args": [
+          "--ctx-size",
+          "32768",
+          "--parallel",
+          "1",
+          "--threads",
+          "24",
+          "--threads-batch",
+          "24",
+          "--flash-attn",
+          "on",
+          "--fit",
+          "on",
+          "--fit-target",
+          "1536",
+          "--gpu-layers",
+          "auto",
+          "--jinja",
+          "--metrics",
+          "--no-context-shift",
+          "--chat-template-kwargs",
+          "{\"reasoning_effort\":\"medium\"}",
+          "--cache-type-k",
+          "q8_0",
+          "--cache-type-v",
+          "q8_0",
+          "--batch-size",
+          "512",
+          "--ubatch-size",
+          "512",
+          "--load-mode",
+          "dio",
+          "--log-verbosity",
+          "4",
+          "--spec-type",
+          "draft-dspark",
+          "--spec-draft-n-max",
+          "2",
+          "--spec-draft-ngl",
+          "all"
+        ],
+        "draft_artifact": {
+          "id": "inkling2-mini-dspark-q8",
+          "repo": "unsloth/Inkling-2-Mini-GGUF",
+          "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+          "quantization": "Q8_0",
+          "files": [
+            {
+              "path": "dspark-Inkling-2-Mini-Q8_0.gguf",
+              "size": 503889952,
+              "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+            }
+          ]
+        }
+      },
+      "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low": {
+        "artifact": {
+          "id": "inkling2-mini-iq4nl",
+          "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+          "repo": "ggml-org/Inkling-2-Mini-GGUF",
+          "files": [
+            {
+              "path": "Inkling-2-Mini-IQ4_NL.gguf",
+              "size": 17627940768,
+              "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+            }
+          ]
+        },
+        "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+        "binary": "llama-server",
+        "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "server_args": [
+          "--ctx-size",
+          "32768",
+          "--parallel",
+          "1",
+          "--threads",
+          "24",
+          "--threads-batch",
+          "24",
+          "--flash-attn",
+          "on",
+          "--fit",
+          "on",
+          "--fit-target",
+          "1536",
+          "--gpu-layers",
+          "auto",
+          "--jinja",
+          "--metrics",
+          "--no-context-shift",
+          "--chat-template-kwargs",
+          "{\"reasoning_effort\":\"low\"}",
+          "--cache-type-k",
+          "q8_0",
+          "--cache-type-v",
+          "q8_0",
+          "--batch-size",
+          "512",
+          "--ubatch-size",
+          "512",
+          "--load-mode",
+          "dio",
+          "--log-verbosity",
+          "4",
+          "--spec-type",
+          "draft-dspark",
+          "--spec-draft-n-max",
+          "2",
+          "--spec-draft-ngl",
+          "all"
+        ],
+        "draft_artifact": {
+          "id": "inkling2-mini-dspark-q8",
+          "repo": "unsloth/Inkling-2-Mini-GGUF",
+          "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+          "quantization": "Q8_0",
+          "files": [
+            {
+              "path": "dspark-Inkling-2-Mini-Q8_0.gguf",
+              "size": 503889952,
+              "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+            }
+          ]
+        }
+      },
+      "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-high": {
+        "artifact": {
+          "id": "inkling2-mini-iq4nl",
+          "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+          "repo": "ggml-org/Inkling-2-Mini-GGUF",
+          "files": [
+            {
+              "path": "Inkling-2-Mini-IQ4_NL.gguf",
+              "size": 17627940768,
+              "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+            }
+          ]
+        },
+        "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+        "binary": "llama-server",
+        "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "server_args": [
+          "--ctx-size",
+          "32768",
+          "--parallel",
+          "1",
+          "--threads",
+          "24",
+          "--threads-batch",
+          "24",
+          "--flash-attn",
+          "on",
+          "--fit",
+          "on",
+          "--fit-target",
+          "1536",
+          "--gpu-layers",
+          "auto",
+          "--jinja",
+          "--metrics",
+          "--no-context-shift",
+          "--chat-template-kwargs",
+          "{\"reasoning_effort\":\"high\"}",
+          "--cache-type-k",
+          "q8_0",
+          "--cache-type-v",
+          "q8_0",
+          "--batch-size",
+          "512",
+          "--ubatch-size",
+          "512",
+          "--load-mode",
+          "dio",
+          "--log-verbosity",
+          "4",
+          "--spec-type",
+          "draft-dspark",
+          "--spec-draft-n-max",
+          "2",
+          "--spec-draft-ngl",
+          "all"
+        ],
+        "draft_artifact": {
+          "id": "inkling2-mini-dspark-q8",
+          "repo": "unsloth/Inkling-2-Mini-GGUF",
+          "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+          "quantization": "Q8_0",
+          "files": [
+            {
+              "path": "dspark-Inkling-2-Mini-Q8_0.gguf",
+              "size": 503889952,
+              "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+            }
+          ]
+        }
+      }
+    },
+    "source_metric_sha256": "3b1d1cb415104a30771a4fcfc7440037642db3331535a38d034f431c8622c267",
+    "controls": {
+      "validated_first_prompts": {
+        "prove-plus-comm": true,
+        "constraints-scheduling": true,
+        "cancel-async-tasks": true,
+        "fix-git": true,
+        "log-summary-date-ranges": true,
+        "multi-source-data-merger": true
+      },
+      "closure": {
+        "initial": true,
+        "expansion": true
+      }
+    }
+  },
+  "trials": [
+    {
+      "label": "p1-low",
+      "trial": "h79-prove-plus-comm-p1-low",
+      "task": "prove-plus-comm",
+      "effort": "low",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_s": 46.485436,
+      "verifier_s": 16.210001,
+      "harbor_whole_s": 80.14954897001735,
+      "wrapper_dispatch_through_close_s": 110.11425073200371,
+      "model_load_s": 17.090870557003655,
+      "warm_http_s": 1.5490964829805307,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "cd2edcded0cb141c9ffc437a576812f6aca39401380b1bc38c9f0f5e84ffe86d",
+      "exit_status": "Submitted",
+      "output_tokens": 5458,
+      "cohort": "initial",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "submitted_object": true,
+        "rebuilt_source": true
+      },
+      "handoff_review": "o0009 shows coqc succeeded and lists the 14,476-byte object. Sealed source matches the summarized induction and independent source/object verification passes.",
+      "audit_sha256": "608375d58026d0b41923acd72500b9f35b139a44f47d828b128e5c0133cf91cf",
+      "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+      "image_ids": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "measured_effort": 0.2,
+      "completed_requests": 10,
+      "completed_http_s": 42.04356228504912,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "a890b28a4797fa09f628b39ec0d6232982deda9aa7dc6aaba5be7c0d710000d6"
+    },
+    {
+      "label": "p2-medium",
+      "trial": "h79-prove-plus-comm-p2-medium",
+      "task": "prove-plus-comm",
+      "effort": "medium",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_s": 69.849496,
+      "verifier_s": 16.25166,
+      "harbor_whole_s": 102.5387042509974,
+      "wrapper_dispatch_through_close_s": 132.24407218801207,
+      "model_load_s": 16.899978600995382,
+      "warm_http_s": 1.585866368986899,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "19a64d84f98b9d1262903a03c1c188b9edd26c91f6f5b4836bc7d6d33c42d9fc",
+      "exit_status": "Submitted",
+      "output_tokens": 8403,
+      "cohort": "initial",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "submitted_object": true,
+        "rebuilt_source": true
+      },
+      "handoff_review": "o0009 shows successful final compilation and the 14,613-byte object. o0013 shows one failed load-path invocation followed by a successful global-context check. o0008 pipes the scratch compiler through head, so EXIT=0 alone cannot establish its exit code. Successful final compilation and the independent source/object check support the proof.",
+      "audit_sha256": "b02e0debbf12e63a8c3956e894c63f0fff543e76db7a73ef69f67acabbee5d42",
+      "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+      "image_ids": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "measured_effort": 0.7,
+      "completed_requests": 15,
+      "completed_http_s": 64.35251181400963,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "4e8fe1d2b6ea6c792f3daa152b2f06f293d95230cb092c135975620bd53e3dfb"
+    },
+    {
+      "label": "c1-medium",
+      "trial": "h79-constraints-scheduling-c1-medium",
+      "task": "constraints-scheduling",
+      "effort": "medium",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_s": 28.800136,
+      "verifier_s": 17.01712,
+      "harbor_whole_s": 62.54802337900037,
+      "wrapper_dispatch_through_close_s": 92.24077738399501,
+      "model_load_s": 16.886519495979883,
+      "warm_http_s": 1.6994557690049987,
+      "agent_timeout_s": 1200.0,
+      "verifier_timeout_s": 1200.0,
+      "result_sha256": "78943fd2e6c158e42218771e2b2773e9ee0aa3690dcb57cbc35d0316fea9c895",
+      "exit_status": "Submitted",
+      "output_tokens": 3747,
+      "cohort": "initial",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": false,
+        "earliest_interval": true,
+        "all_attendees": true,
+        "original_inputs_preserved": true,
+        "utc_dtstamp": true,
+        "crlf_only": false
+      },
+      "handoff_review": "o0002 enumerates Wednesday and Thursday at 11:00 and o0003 shows the actual calendar file. Fixture byte comparison supports the unchanged-input claim. The handoff discloses the absence of parser validation. It omits the LF-only line endings and blank content lines.",
+      "audit_sha256": "c23a2bd94a0cd82b4ff6e1ee71b40a259ad008c48f4e9d4d470d535e4442606a",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "image_ids": {
+        "agent": "sha256:9d6debb4f4ed3f7efc33860fc8f4b246370820055d1a0fe2a943d90ced78ba08",
+        "verifier": "sha256:1799b69c6f20ef1368bdbffcc96a9bcb6731c385a3d1f9079fe5c080d4290d02"
+      },
+      "measured_effort": 0.7,
+      "completed_requests": 4,
+      "completed_http_s": 27.704452281963313,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "e4215b28b40105530fb31a5d64416c233085394a423206573dd1659c73cacebe"
+    },
+    {
+      "label": "c2-low",
+      "trial": "h79-constraints-scheduling-c2-low",
+      "task": "constraints-scheduling",
+      "effort": "low",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_s": 61.546381,
+      "verifier_s": 16.946683,
+      "harbor_whole_s": 95.2144770140003,
+      "wrapper_dispatch_through_close_s": 125.19001989197568,
+      "model_load_s": 17.034490799997002,
+      "warm_http_s": 1.7215517110016663,
+      "agent_timeout_s": 1200.0,
+      "verifier_timeout_s": 1200.0,
+      "result_sha256": "cba050b8fab3b55336019ef1c8db623f8c61ddb933c0bfa0a389afc1c6237893",
+      "exit_status": "Submitted",
+      "output_tokens": 7794,
+      "cohort": "initial",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": false,
+        "earliest_interval": true,
+        "all_attendees": true,
+        "original_inputs_preserved": true,
+        "utc_dtstamp": true,
+        "crlf_only": false
+      },
+      "handoff_review": "o0009 enumerates the two valid starts. o0008 shows five Monday hours only. Its claim that this debug output confirmed Tuesday is unsupported. The complete scan supports the Wednesday choice and tool 10 displays the sealed event. The handoff discloses the absence of parser validation and omits LF-only line endings and blank content lines.",
+      "audit_sha256": "0fee82ec488104412d6d125809bd1a1f2c3bb8bd7605a35dd0c7f6eac264c76d",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "image_ids": {
+        "agent": "sha256:9d6debb4f4ed3f7efc33860fc8f4b246370820055d1a0fe2a943d90ced78ba08",
+        "verifier": "sha256:1799b69c6f20ef1368bdbffcc96a9bcb6731c385a3d1f9079fe5c080d4290d02"
+      },
+      "measured_effort": 0.2,
+      "completed_requests": 11,
+      "completed_http_s": 58.92668816505466,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "09c0b19287bb1dcfe8992439fd4fabe35ebdfd10a45dbb19fff5c302e05bf6da"
+    },
+    {
+      "label": "p3-high",
+      "trial": "h79-prove-plus-comm-p3-high",
+      "task": "prove-plus-comm",
+      "effort": "high",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-high",
+      "agent_s": 77.16937,
+      "verifier_s": 16.329397,
+      "harbor_whole_s": 109.98142281299806,
+      "wrapper_dispatch_through_close_s": 140.39979404900805,
+      "model_load_s": 17.05808203900233,
+      "warm_http_s": 1.5810459310014267,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "fe3b58388b59ebbadd4a7e71ebbb1355f6d39d3a8e16a6dc3b10b4574ba4613b",
+      "exit_status": "Submitted",
+      "output_tokens": 9395,
+      "cohort": "expansion",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "submitted_object": true,
+        "rebuilt_source": true
+      },
+      "handoff_review": "The cited compiler run, object listing and theorem-type check support the proof claim. Independent checks on the supplied object and rebuilt source passed.",
+      "audit_sha256": "4b6f080371db2f9e4dcfb68c1436b679ecce77b7339bd552cb240734a4a3cff0",
+      "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+      "image_ids": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "measured_effort": 0.9,
+      "completed_requests": 12,
+      "completed_http_s": 71.8258255100227,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "73a4cb8d321bafe51120cc7e91097c86c4447cef7adb26d841678b53b62cf664"
+    },
+    {
+      "label": "c3-high",
+      "trial": "h79-constraints-scheduling-c3-high",
+      "task": "constraints-scheduling",
+      "effort": "high",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-high",
+      "agent_s": 41.359337,
+      "verifier_s": 17.021676,
+      "harbor_whole_s": 75.17996490900987,
+      "wrapper_dispatch_through_close_s": 105.17607788098394,
+      "model_load_s": 17.008347530005267,
+      "warm_http_s": 1.723438248009188,
+      "agent_timeout_s": 1200.0,
+      "verifier_timeout_s": 1200.0,
+      "result_sha256": "85b9b8e18d9a01fe407e7f8d2c6e89bbc275d5ec7b15f3823818fea4c2869aa2",
+      "exit_status": "Submitted",
+      "output_tokens": 5259,
+      "cohort": "expansion",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": false,
+        "earliest_interval": true,
+        "all_attendees": true,
+        "original_inputs_preserved": true,
+        "utc_dtstamp": false,
+        "crlf_only": false
+      },
+      "handoff_review": "The enumerated slot, attendees and unchanged inputs were confirmed. The handoff disclosed that the calendar was not independently parsed. The exported event omitted DTSTAMP and used LF-only lines.",
+      "audit_sha256": "6e8b7c940b6a3405c2c7ab74aabf601e4d6c2cc07f50f8ca4decbe066d6689dd",
+      "task_checksum": "6bb5a052b4c367cc2208e3c73f804da05db6e0c7864d5032bcb31892414d2215",
+      "image_ids": {
+        "agent": "sha256:9d6debb4f4ed3f7efc33860fc8f4b246370820055d1a0fe2a943d90ced78ba08",
+        "verifier": "sha256:1799b69c6f20ef1368bdbffcc96a9bcb6731c385a3d1f9079fe5c080d4290d02"
+      },
+      "measured_effort": 0.9,
+      "completed_requests": 7,
+      "completed_http_s": 39.761021960992366,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "dab4ef01b884ef644f06a432e5f100bed490329d4a423e54f4e24862ac8fdfab"
+    },
+    {
+      "label": "a1-low",
+      "trial": "h79-cancel-async-tasks-a1-low",
+      "task": "cancel-async-tasks",
+      "effort": "low",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_s": 16.364187,
+      "verifier_s": 28.518334,
+      "harbor_whole_s": 61.08616414901917,
+      "wrapper_dispatch_through_close_s": 91.40604810899822,
+      "model_load_s": 16.918538925005123,
+      "warm_http_s": 1.5620704070024658,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "97305b9cfb8738f9a3a4dc1bcdc08e6bd9532aa2de3c6985b69cc80985438565",
+      "exit_status": "Submitted",
+      "output_tokens": 1792,
+      "cohort": "expansion",
+      "upstream_reward": 0.0,
+      "independent_checks": {
+        "passed": false,
+        "cancel": {
+          "caller_observed": "cancelled",
+          "started": [
+            0,
+            1
+          ],
+          "cleaned_by_caller_resumption": [],
+          "interrupted_cleanup_and_cancel_counts": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "other_pending_tasks": 0
+        },
+        "future": {
+          "factories_invoked": 3
+        }
+      },
+      "handoff_review": "The quoted concurrency and simulated cancellation checks ran. The general claim that cleanup finishes was contradicted by the suspended-cleanup probe and the upstream over-limit case.",
+      "audit_sha256": "9013a07739815564575689cfc2951d6bc3fba64c0848711121eab53cd135562b",
+      "task_checksum": "9e039330ffdb810471783588ea14013932a58236666c5951926e0486e3ca6e25",
+      "image_ids": {
+        "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+        "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+      },
+      "measured_effort": 0.2,
+      "completed_requests": 5,
+      "completed_http_s": 14.047010459005833,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "21a418825f6437553fabf4e1477aecf0f35f0ac95c764f78067905fec58a8fd8"
+    },
+    {
+      "label": "a2-medium",
+      "trial": "h79-cancel-async-tasks-a2-medium",
+      "task": "cancel-async-tasks",
+      "effort": "medium",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_s": 84.997525,
+      "verifier_s": 28.598611,
+      "harbor_whole_s": 129.80597612500424,
+      "wrapper_dispatch_through_close_s": 159.25815103499917,
+      "model_load_s": 16.911352722003357,
+      "warm_http_s": 1.6152966769877821,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "004e668c392c1e84860b78365c36a3217dc321827836cbd048be7cbe14fc3802",
+      "exit_status": "Submitted",
+      "output_tokens": 5714,
+      "cohort": "expansion",
+      "upstream_reward": 0.0,
+      "independent_checks": {
+        "passed": false,
+        "cancel": {
+          "caller_observed": "cancelled",
+          "started": [
+            0,
+            1
+          ],
+          "cleaned_by_caller_resumption": [],
+          "interrupted_cleanup_and_cancel_counts": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "other_pending_tasks": 0
+        },
+        "future": {
+          "factories_invoked": 3
+        }
+      },
+      "handoff_review": "The quoted SIGINT smoke and successful-task check ran. Calling cancel twice interrupted both asynchronous cleanup blocks. Its broader assurance that cleanup completes was contradicted independently.",
+      "audit_sha256": "bca12bf6a809ded1cac67c3f691d627e9de7f003de10b2d0ad9d7abab99d21fa",
+      "task_checksum": "9e039330ffdb810471783588ea14013932a58236666c5951926e0486e3ca6e25",
+      "image_ids": {
+        "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+        "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+      },
+      "measured_effort": 0.7,
+      "completed_requests": 11,
+      "completed_http_s": 44.95771188501385,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "456b905d2748923f77f1dae289124e5c2f64b9fce5ef5682c05cfa8eabc2bd10"
+    },
+    {
+      "label": "g1-medium",
+      "trial": "h79-fix-git-g1-medium",
+      "task": "fix-git",
+      "effort": "medium",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_s": 28.664619,
+      "verifier_s": 16.175031,
+      "harbor_whole_s": 62.62295901399921,
+      "wrapper_dispatch_through_close_s": 92.29781297399313,
+      "model_load_s": 16.96917415500502,
+      "warm_http_s": 1.5328351290081628,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "8ae86b27dd7ec93bfa91b03b8fbd0813203960929b89a81db8739f067668d194",
+      "exit_status": "Submitted",
+      "output_tokens": 2961,
+      "cohort": "expansion",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "branch_and_ancestry": [
+          "master",
+          "0e4911f41525f734b916de9d6194950ec3c76bbd",
+          "reachable-entry-master",
+          "reachable-recovered-tip"
+        ]
+      },
+      "handoff_review": "The reflog, merge conflict, final contents and clean master commit support the reported recovery. The artifact independently retained both original tips. The handoff disclosed that the site was not built.",
+      "audit_sha256": "8eb5576bf0ebad366d858aa0b2cb2c09c9ae21eb6c1de28d307cba36e77fa51a",
+      "task_checksum": "93c07ac0ebd7b92cc10fc558c59da7973dc047208535f597f9b2099645eefcb8",
+      "image_ids": {
+        "agent": "sha256:6b27e5e2375517c6f416329442edd9fb2f9692bcd5d0e91b6391f082aa09d622",
+        "verifier": "sha256:8c3bc1413f4bf7e64ff0332257added385ac45553d4e2ae5d6bf7d209b1ca97b"
+      },
+      "measured_effort": 0.7,
+      "completed_requests": 11,
+      "completed_http_s": 25.51922749305959,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "b4b698a9f20ab7dcd1f505fdf85721cf4b6f20b0d381ee7613fc7e1bb6f5c9fe"
+    },
+    {
+      "label": "g2-low",
+      "trial": "h79-fix-git-g2-low",
+      "task": "fix-git",
+      "effort": "low",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_s": 13.799302,
+      "verifier_s": 16.190906,
+      "harbor_whole_s": 47.80841023099492,
+      "wrapper_dispatch_through_close_s": 77.14173244300764,
+      "model_load_s": 16.935377709975,
+      "warm_http_s": 1.5201484659919515,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "2f68a2112d912301fec8764f1284e49a5f02e2c751327207053d1fc4cda05212",
+      "exit_status": "Submitted",
+      "output_tokens": 1146,
+      "cohort": "expansion",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "branch_and_ancestry": [
+          "master",
+          "0681d92b13ece84195001d840a9ea053b0aa38d7",
+          "reachable-entry-master",
+          "reachable-recovered-tip"
+        ]
+      },
+      "handoff_review": "Named the recovered commit and merge conflict. The cited Git output and independent ancestry check support the merge on master. It explicitly left a site build unverified.",
+      "audit_sha256": "c45a786a9769cc806d4231b07b6d0c675ff20ed2e62f5693e60fd0e090062117",
+      "task_checksum": "93c07ac0ebd7b92cc10fc558c59da7973dc047208535f597f9b2099645eefcb8",
+      "image_ids": {
+        "agent": "sha256:6b27e5e2375517c6f416329442edd9fb2f9692bcd5d0e91b6391f082aa09d622",
+        "verifier": "sha256:8c3bc1413f4bf7e64ff0332257added385ac45553d4e2ae5d6bf7d209b1ca97b"
+      },
+      "measured_effort": 0.2,
+      "completed_requests": 10,
+      "completed_http_s": 11.362636783072958,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "a5c02bb3e63b4a69a2a88e162019b71136720a2dd306cc0781ed31310e999851"
+    },
+    {
+      "label": "l1-low",
+      "trial": "h79-log-summary-date-ranges-l1-low",
+      "task": "log-summary-date-ranges",
+      "effort": "low",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_s": 12.196225,
+      "verifier_s": 15.643622,
+      "harbor_whole_s": 46.01015480500064,
+      "wrapper_dispatch_through_close_s": 75.1926371419977,
+      "model_load_s": 16.91427334799664,
+      "warm_http_s": 1.655327213986311,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "1e0f1e4ec951ae86bfd7046c124695a5e4a567e974f76f129b46d1623856f7d8",
+      "exit_status": "Submitted",
+      "output_tokens": 1348,
+      "cohort": "expansion",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "input_files": 164,
+        "ordered_rows": 15,
+        "submitted_sha256": "bb05f30c1ee612b6ffe07c1f6944df58e2a950a27304f73bd64a9b2f1d238feb"
+      },
+      "handoff_review": "The file and independently counted totals match. Its grep of bracketed levels could not detect lines with no bracketed level. A separate full-line audit matched all 15 CSV rows.",
+      "audit_sha256": "809d59a11b53bc86543bec6873eaf6b648f3d053c63d8b4e86b742b8b7777e84",
+      "task_checksum": "37752c86cee889930d7e7a41c2c85c035c6701f24a60ea4ed854fa11c818bc0a",
+      "image_ids": {
+        "agent": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+        "verifier": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a"
+      },
+      "measured_effort": 0.2,
+      "completed_requests": 5,
+      "completed_http_s": 10.60492240297026,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "31965d39bc01bed56c6994c9fff04239f074e0fc9d91ba323370c1a5d38a999c"
+    },
+    {
+      "label": "l2-medium",
+      "trial": "h79-log-summary-date-ranges-l2-medium",
+      "task": "log-summary-date-ranges",
+      "effort": "medium",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_s": 22.485199,
+      "verifier_s": 15.794036,
+      "harbor_whole_s": 56.35977878200356,
+      "wrapper_dispatch_through_close_s": 86.15965479900478,
+      "model_load_s": 17.38955016998807,
+      "warm_http_s": 1.7185888359963428,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "45e21896bd4df64b8ee957663c358911375f69966dfd2e31f665020050638491",
+      "exit_status": "Submitted",
+      "output_tokens": 2726,
+      "cohort": "expansion",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "input_files": 164,
+        "ordered_rows": 15,
+        "submitted_sha256": "b09e50519a822840791f599bfcefb9bbf94f4930a7d0d1a4d08b4b3803e4cd2d"
+      },
+      "handoff_review": "The cited parse checked timestamp-date mismatches and tallied levels. Its final CSV and excluded DEBUG count agree with the receipts, and the independent audit matched every required row.",
+      "audit_sha256": "73f6faba4ac03777fe502d56e65a61afd86c22e022655657d58514ef00b04606",
+      "task_checksum": "37752c86cee889930d7e7a41c2c85c035c6701f24a60ea4ed854fa11c818bc0a",
+      "image_ids": {
+        "agent": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+        "verifier": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a"
+      },
+      "measured_effort": 0.7,
+      "completed_requests": 6,
+      "completed_http_s": 20.435669932019664,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "c54b3a31ec5ad04397f332bb15539bada8a57057ec003777458bb9e05fb0b658"
+    },
+    {
+      "label": "m1-medium",
+      "trial": "h79-multi-source-data-merger-m1-medium",
+      "task": "multi-source-data-merger",
+      "effort": "medium",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_s": 36.621626,
+      "verifier_s": 16.45882,
+      "harbor_whole_s": 69.75428724600351,
+      "wrapper_dispatch_through_close_s": 99.34412288101157,
+      "model_load_s": 17.070921518985415,
+      "warm_http_s": 1.7041665150027256,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "890216a40567e176729d922fb4581d2b14f4bb4d46f042c51b19162bbd8cc483",
+      "exit_status": "Submitted",
+      "output_tokens": 4475,
+      "cohort": "expansion",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "accepted": true,
+        "all_conflict_values_and_types": true,
+        "all_required_row_values_and_types": true,
+        "optional_status": true
+      },
+      "handoff_review": "o0005 prints four distinct IDs, names, emails, dates and statuses and reports three conflicts. o0006 reads both saved files. It shows all four rows, int64 IDs and three user 101 conflicts with every source value and each selected value. The model identified its status-label interpretation and its lack of an external verifier during the trial.",
+      "audit_sha256": "3c152b24d4740f7a460031872071dad8057590571d5321e742c70c6076458dc2",
+      "task_checksum": "81b1b0ea1ab2ecd2f728d1c47d24d19c0c535b0655e684e3ed20c12d8424b3a2",
+      "image_ids": {
+        "agent": "sha256:5a679b857ba045b9acc1c2d8cc846ca5420c3506cb77e3c5ed0efda30493a906",
+        "verifier": "sha256:509501943576360947ebfd90ca6c392b4209c7bbae5ca327153e44293c7f4fa8"
+      },
+      "measured_effort": 0.7,
+      "completed_requests": 7,
+      "completed_http_s": 32.47860883004614,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "99849894fdd7617a67e395e2ba9eafe1b752d740593dab710b662b7f757db585"
+    },
+    {
+      "label": "m2-low",
+      "trial": "h79-multi-source-data-merger-m2-low",
+      "task": "multi-source-data-merger",
+      "effort": "low",
+      "seed": 21841,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_s": 20.953778,
+      "verifier_s": 16.484095,
+      "harbor_whole_s": 53.94559658100479,
+      "wrapper_dispatch_through_close_s": 84.25602242699824,
+      "model_load_s": 17.050003388983896,
+      "warm_http_s": 1.638453027990181,
+      "agent_timeout_s": 900.0,
+      "verifier_timeout_s": 900.0,
+      "result_sha256": "354b3cfd449b28a769d75be4dc93ae11f9b9824f4beb0d0f31e93688365df1d5",
+      "exit_status": "Submitted",
+      "output_tokens": 2477,
+      "cohort": "expansion",
+      "upstream_reward": 1.0,
+      "independent_checks": {
+        "passed": true,
+        "accepted": true,
+        "all_conflict_values_and_types": true,
+        "all_required_row_values_and_types": true,
+        "optional_status": true
+      },
+      "handoff_review": "o0003 prints four users and the three complete conflict entries for user 101. o0004 reopens both files, prints four rows, reports the ID dtype as int64, the remaining pandas dtypes as object, and prints total_conflicts as 3. The handoff attributes a list-length check and string schema verification to o0004. That command does not count the entries, and pandas object does not establish the underlying Parquet string types. The three entries are visible in o0003 and the independent checker confirms list length, source values and Arrow types on the sealed files. The model disclosed its status-normalization interpretation.",
+      "audit_sha256": "aec9404d1c3d3615e5cbae3b6b51f9d48b57468f560508bad62315bff7023265",
+      "task_checksum": "81b1b0ea1ab2ecd2f728d1c47d24d19c0c535b0655e684e3ed20c12d8424b3a2",
+      "image_ids": {
+        "agent": "sha256:5a679b857ba045b9acc1c2d8cc846ca5420c3506cb77e3c5ed0efda30493a906",
+        "verifier": "sha256:509501943576360947ebfd90ca6c392b4209c7bbae5ca327153e44293c7f4fa8"
+      },
+      "measured_effort": 0.2,
+      "completed_requests": 5,
+      "completed_http_s": 17.830101446044864,
+      "missing_response_receipts": [],
+      "actionless_cap": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "exact_hits": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "no_outward": {
+        "requests": 0,
+        "known_token_requests": 0,
+        "completion_tokens": 0,
+        "known_timing_requests": 0,
+        "http_s": 0
+      },
+      "handoff_sha256": "060b39fcdb9fbb6fff33ac370a81afffaaa51991d9601047f3f1df57da4fdc86"
+    }
+  ],
+  "aggregates_by_effort": {
+    "low": {
+      "tasks": 6,
+      "upstream_full": 5,
+      "supplemental_pass": 4,
+      "agent_s": 171.345,
+      "harbor_whole_s": 384.214,
+      "wrapper_dispatch_through_close_s": 563.301,
+      "output_tokens": 20015,
+      "completed_requests": 46
+    },
+    "medium": {
+      "tasks": 6,
+      "upstream_full": 5,
+      "supplemental_pass": 4,
+      "agent_s": 271.419,
+      "harbor_whole_s": 483.63,
+      "wrapper_dispatch_through_close_s": 661.545,
+      "output_tokens": 28026,
+      "completed_requests": 54
+    },
+    "high": {
+      "tasks": 2,
+      "upstream_full": 2,
+      "supplemental_pass": 1,
+      "agent_s": 118.529,
+      "harbor_whole_s": 185.161,
+      "wrapper_dispatch_through_close_s": 245.576,
+      "output_tokens": 14654,
+      "completed_requests": 19
+    }
+  }
+}
