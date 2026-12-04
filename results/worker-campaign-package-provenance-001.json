@@ -1,0 +1,71 @@
+{
+  "job_id": "b952be8d1bb948828690a85a4ce6e473",
+  "package_id": "b1486bf69121a03bee997972b3487d2d248e65d7244efcc10cd0f7aadfbedba1",
+  "snapshot_id": "29dfcab98733d70754e0cad2aea10e0f0cb0930eee4133a80de9e0f7f6722db2",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19641,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 76.71604618799756,
+  "dispatch_seconds": 100.28903200400237,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "4ac1c516a1306df6b06b156377b63b2a98be146d1e1844fc58e080a34c0cc2fb",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "9508fe615080ca8732bbbd1b1292a70607ea2afed2eb89b354a22be80c60214c",
+    "decision": "accepted_with_repairs",
+    "job_id": "b952be8d1bb948828690a85a4ce6e473",
+    "notes": "Accepted the production changes. Consolidated the regression into the existing registry trial fixture.",
+    "package_id": "b1486bf69121a03bee997972b3487d2d248e65d7244efcc10cd0f7aadfbedba1",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "The Worker and reviewed patches passed isolated registry tests. Intercepted the launcher at exec and verified the digests of every listed package file and the manifest itself."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "9508fe615080ca8732bbbd1b1292a70607ea2afed2eb89b354a22be80c60214c",
+    "job_id": "b952be8d1bb948828690a85a4ce6e473",
+    "paths": [
+      {
+        "after_sha256": "3e86fc51e925df88e9503fddc46e1f2087ad9fa256bd191996ad75355f2a316f",
+        "path": "scripts/launch_pilot.py"
+      },
+      {
+        "after_sha256": "d6b98797fce983d615bb31bd19a22ca34ecac91bf73b5a01b4fecc9f68326971",
+        "path": "scripts/model_registry.py"
+      },
+      {
+        "after_sha256": "da4a2d9268e97e1b78b2dc1da2463d01a1e8d3f8cb2e9a5838c56392f9990f64",
+        "path": "tests/test_model_registry.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "c24e5724ed69efe84df6f1fc3dbb33ff0af2bba45f3c85fe940a13ece92b5d8e",
+    "state": "applied"
+  },
+  "base": "3ca3c1f27b747f85c18e06a6b25fd1ad89e52ce5",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Captured registered package sources in campaign inputs and included their hashes in timing recipe identity. Wrote the two-digest regression."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Consolidated the regression fixture and exercised the full input copy through the launch boundary."
+    }
+  ],
+  "assignment": "Bind packaged Python sources to campaign evidence as the Lab migrates away from flat scripts. Before launch, scripts/launch_pilot.py must copy the package using the existing runtime_sources.copy_package into the campaign inputs before writing the file manifest. Keep dry runs side-effect free. In scripts/model_registry.py include harness_lab/ inputs in the harness files bound to recipe identity and observations, alongside the existing scripts and lock/config entries. Historical manifests with no package entries must continue to get their original identity. Add focused coverage in tests/test_model_registry.py showing that changing just a packaged file digest changes the recipe identity. Exercise what you can in this partial checkout; the Maintainer owns end-to-end checks.",
+  "admission": {
+    "mode": "blind_reviewed",
+    "review_sha256": "38c6cb5a5a6c992c229befd10d63d75f228c6008a41d5378fb0c0a9187cd02c5",
+    "sealed_patch_sha256": "8bdf2bf3e9b0cd62c3c4660b7f094c1f29701a31747d571307a17c4e5c86aca4"
+  }
+}

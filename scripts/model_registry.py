@@ -136,7 +136,9 @@ def record_campaign(campaign, registry=REGISTRY):
     harness = {
         k: v
         for k, v in inputs.items()
-        if k.startswith("scripts/") or k in ("uv.lock", "flake.lock", "pyproject.toml")
+        if k.startswith("scripts/")
+        or k.startswith("harness_lab/")
+        or k in ("uv.lock", "flake.lock", "pyproject.toml")
     }
     trial_files = sorted(exp.glob("trial-*/summary.json"))
     template_path = exp / "props.json"

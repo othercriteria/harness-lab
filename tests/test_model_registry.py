@@ -123,6 +123,17 @@ class RegistryTests(unittest.TestCase):
         evidence = json.loads(Path(third["observation"]).read_text())
         self.assertEqual(evidence["draft_weight_verification"], draft_receipt)
 
+        files = evidence["harness_files"].copy()
+        recipes = []
+        for digest in ("a" * 64, "b" * 64):
+            files["harness_lab/bounded_diff.py"] = digest
+            write(campaign / "inputs.json", {"files": files})
+            updated = record_campaign(campaign, self.registry)
+            observation = json.loads(Path(updated["observation"]).read_text())
+            self.assertEqual(observation["harness_files"], files)
+            recipes.append(updated["recipes"])
+        self.assertNotEqual(*recipes)
+
     def test_startup_failure_has_profile_but_no_invented_template_recipe_or_trials(
         self,
     ):

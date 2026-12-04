@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 from check_fixtures import manifest
+from runtime_sources import copy_package
 from protocol import (
     RUNS_ROOT,
     admit_tasks,
@@ -138,6 +139,7 @@ def main():
         )
     for name in ("uv.lock", "flake.lock", "pyproject.toml"):
         shutil.copyfile(PROJECT / name, inputs / name)
+    copy_package(PROJECT, inputs)
     write_json(output / "inputs.json", manifest(inputs))
     write_json(output / "command.json", command)
     os.execv(command[0], command)
