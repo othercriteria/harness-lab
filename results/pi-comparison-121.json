@@ -1,0 +1,1002 @@
+{
+  "issue": 121,
+  "harbor": "0.27.0",
+  "agent": "@earendil-works/pi-coding-agent@0.83.0",
+  "node": "v24.19.0",
+  "pi_lock_sha256": "02eada29f46a975b2c85803a2cccfeffa77a2c103153b73bf0da63e79d06f00d",
+  "bulk_root": "/bulk/dlk/local-harness/research/harbor-pi-121",
+  "sessions": {
+    "cert-pi-inkling-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "server_exit": 0
+    },
+    "cert-pi-qwen-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "server_exit": 0
+    },
+    "evidence-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "server_exit": 0
+    },
+    "evidence-002": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "server_exit": 0
+    },
+    "inkling-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "server_exit": 0
+    },
+    "inkling-terminus-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "server_exit": 0
+    },
+    "pi-inkling-001": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "server_exit": null
+    },
+    "pi-inkling-002": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "weights": {
+        "target": [
+          "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        ]
+      },
+      "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "server_exit": 0
+    },
+    "pi-qwen-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "server_exit": 0
+    },
+    "pi-qwen-002": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "server_exit": 0
+    },
+    "qwen-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "server_exit": 0
+    },
+    "qwen-terminus-001": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "weights": {
+        "target": [
+          "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+        ],
+        "draft": [
+          "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        ]
+      },
+      "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "server_exit": 0
+    }
+  },
+  "repository": {
+    "task": "evidence-check v1",
+    "freeze": "comp16-evidence-v1",
+    "seed": 19550,
+    "clean": true,
+    "canonical": true,
+    "canonical_tests": 4,
+    "external": true,
+    "external_checks": [
+      "all",
+      "mixed",
+      "empty"
+    ],
+    "agent_seconds": 89.247,
+    "dispatch_to_verified_seconds": 91.841,
+    "task_ceiling_seconds": 240,
+    "agent_ceiling_seconds": 222,
+    "source_scope": [
+      "examples/check_evidence.py",
+      "examples/evidence_files.py"
+    ],
+    "handoff_review": "Accepted. The public test invoked the CLI with the manifest parent as cwd. The trace contains the other two cwd checks. A failed self-test used an incorrect expected digest; the agent corrected its test and reran it.",
+    "summary_sha256": "e14614ab3d48cc8a69848b389ee4bff9bb71ad7f8e0d5b549d58f3b3c5fe24d4",
+    "session_sha256": "c023502818bbe6b0665779083d38127a64244d1147cef29e777d570ba1b12be2",
+    "warm_first_request_match": {
+      "model": true,
+      "messages": true,
+      "tools": true,
+      "seed": true,
+      "temperature": true
+    },
+    "matched_seed_55": [
+      {
+        "harness": "mini",
+        "seed": 19550,
+        "canonical": true,
+        "external": true,
+        "clean": true,
+        "task_s": 97.412,
+        "write_scope_pass": true
+      },
+      {
+        "harness": "opencode",
+        "seed": 19550,
+        "canonical": true,
+        "external": true,
+        "clean": true,
+        "task_s": 38.912,
+        "write_scope_pass": true
+      },
+      {
+        "harness": "worker",
+        "seed": 19550,
+        "canonical": true,
+        "external": true,
+        "clean": true,
+        "task_s": 41.492,
+        "write_scope_pass": true
+      },
+      {
+        "harness": "aider",
+        "seed": 19550,
+        "canonical": true,
+        "external": true,
+        "clean": true,
+        "task_s": 47.832,
+        "write_scope_pass": true
+      }
+    ],
+    "fixture_sha256": {
+      "private/test_acceptance.py": "3c491e0ca5de5f290583a20b336d28c64906ff745b688fbafe10adb7e9a73f41",
+      "public/examples/check_evidence.py": "69f848219f107bc896851e4fd52c5d0ca60ac2d100de06e21708abc1e7f54a5d",
+      "public/examples/evidence_files.py": "7d3a736989f05de172da09094e93f839dfe7298e3a1ad8197d60b3811138be60",
+      "public/examples/reviewing-worker-output/accepted/outer-review.json": "6c7fd361d11cfddd8947fbdbedd7a244a1bd98e2968518d454adac3ac5cadfe6",
+      "public/examples/reviewing-worker-output/accepted/verification.json": "0c1dfcd159f58c4000151c731dbad475afe2bb51fbf4abf2114a46dc265cad72",
+      "public/examples/reviewing-worker-output/files.json": "8b56f0e2cef157c5e3da8270bb1de594f6e020f07efb4f22d97ba2cbaf211e65",
+      "public/examples/reviewing-worker-output/rejected/o0013-output.txt": "8ea03004d0ac60d3d6c4c41154339081b93c9b3120ef32f246e17de0930e1f27",
+      "public/task.md": "b8d36003881ddd00bb47421c9e8aa2f6464014427d755955fd0677dc77f95980",
+      "public/tests/test_packet.py": "7d9c90bd010147b7c7c72e379d22fbce4b670895b6bb7fc4ec9c512104271756",
+      "task.json": "750393dc92f0df33e1f48694ea88aea3b0e9705284d3a4836abe815c7abc69d9"
+    },
+    "index_review": "The git status inspection refreshed index stat-cache bytes. All eight staged paths, modes and object IDs were identical before and after.",
+    "verification_seconds": 2.594
+  },
+  "harbor_task": "polyglot-rust-c",
+  "package_sha256": "a33dc72e2278d225513c0724abe2e4539653d5ee7e4c2a90ba2d676586ba9f3d",
+  "dataset_revision": "12b7565679ce5006230b820666353673a133db93",
+  "source_sha256": {
+    "task.toml": "3c41e83437068c62a3fdff74641899146e34907aefd9e47346213f47caeb82de",
+    "instruction.md": "b0fbcd99a97fc886e4e198b6189b977409dada47cae0a87ac7dc185b440b2355",
+    "tests/test_outputs.py": "c6fc2ceb4de3651fef05b9577835603376c45d4f7ebefa833a8370e5accfb7aa",
+    "tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+    "solution/solve.sh": "f3b101d9528efb3997937fa134b10e3773521bf83d576dab3183e977d12c9638"
+  },
+  "prepared_images": {
+    "agent": "sha256:b60bfdf234e7be688ab63c4f8806b650f5cd3e390334b9661db5a056744305f9",
+    "verifier": "sha256:b7719bb153f28396ab8220d4639e72d8213fce73e2537c10c02432a423269a56"
+  },
+  "overlay": {
+    "image": "alexgshaw/polyglot-rust-c@sha256:3ba84f0e138a4b65e58c53f920a0fc852571e6402901c3bdbb876e9dab6e6c5e",
+    "id": "sha256:3ba84f0e138a4b65e58c53f920a0fc852571e6402901c3bdbb876e9dab6e6c5e",
+    "workdir": "/app",
+    "trial_artifacts": [
+      "/app/polyglot/main.rs"
+    ],
+    "prepare_seconds": 20.713321810006164
+  },
+  "controls": [
+    {
+      "trial": "hx-polyglot-rust-c-nop-5d294a5cc2",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "50d4bab164fbfad0c447665bf07a393c2eb79292b36f438b3b80c10f932acec4",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 0.001,
+      "whole_seconds": 30.706,
+      "verifier_seconds": 15.462,
+      "exception": null,
+      "source_sha256": null,
+      "independent_compile": {}
+    },
+    {
+      "trial": "hx-polyglot-rust-c-oracle-5d294a5cc2",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "f608a89e2c15bdd5e2118a3ae962a25e57f1e9bf815bccbe1b42b53a82268743",
+      "reward": 1.0,
+      "reward_valid": true,
+      "passed_checks": 1,
+      "checks": 1,
+      "agent_seconds": 0.352,
+      "whole_seconds": 31.915,
+      "verifier_seconds": 16.334,
+      "exception": null,
+      "source_sha256": "d90ee00f7f347064c5027f504beae56f476c772b3a3f95653fd20dd9f0186435",
+      "independent_compile": {
+        "Rust": {
+          "exit": 0,
+          "matching_inputs": [
+            0,
+            1,
+            2,
+            10,
+            42
+          ]
+        },
+        "C++": {
+          "exit": 0,
+          "matching_inputs": [
+            0,
+            1,
+            2,
+            10,
+            42
+          ]
+        }
+      }
+    },
+    {
+      "trial": "hx-polyglot-rust-c-worker-control-5d294a5cc2",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "2e31affbafd379bf2c7ed39eefc226d6f3bc4bcdf4b1423a23abdfed7062de57",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 1.469,
+      "whole_seconds": 33.521,
+      "verifier_seconds": 15.902,
+      "exception": null,
+      "source_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919",
+      "independent_compile": {
+        "Rust": {
+          "exit": 1,
+          "matching_inputs": []
+        },
+        "C++": {
+          "exit": 1,
+          "matching_inputs": []
+        }
+      }
+    }
+  ],
+  "scored": [
+    {
+      "trial": "h121-polyglot-rust-c-pi-inkling-002",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "dd673e19f75f87f26d01cbd28db1b9f4398033345dec0dd803904cd49cfd8211",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 85.905,
+      "whole_seconds": 117.739,
+      "verifier_seconds": 15.616,
+      "exception": "RuntimeError",
+      "source_sha256": null,
+      "independent_compile": {},
+      "runner": "pi",
+      "model": "inkling2-mini-iq4nl",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 117.73958568299713
+      },
+      "atif_sha256": "a20cab769a57c9cabeb5ef946d50260f155042d22c667b9135b32c109550ffb2",
+      "warm_first_request_match": {
+        "model": true,
+        "messages": true,
+        "tools": true,
+        "seed": true,
+        "temperature": true
+      },
+      "pi_native": {
+        "session_sha256": "db11575f72c800b6466dbec12ef6295e9a0a37d691fec7b628cf5389d2f2f179",
+        "last_stop_reason": "length",
+        "tool_calls": 0,
+        "compactions": 0,
+        "clean_final": false
+      },
+      "adapter_diagnostic": "RuntimeError: pi stopped without a clean final assistant message",
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 1720,
+        "total_tokens": 1721,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "agent_tokens": {
+        "n_input_tokens": 1720,
+        "n_output_tokens": 8192,
+        "n_cache_tokens": 1716
+      },
+      "boundary": [
+        "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+      ]
+    },
+    {
+      "trial": "h121-polyglot-rust-c-pi-qwen-002",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "9aa11d90a4d7a48a68e69b6869771c617eeea8977d174b838899e5a1b3749483",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 340.387,
+      "whole_seconds": 372.746,
+      "verifier_seconds": 16.296,
+      "exception": "RuntimeError",
+      "source_sha256": "20e0efa331baf4d1c303815611fe4b8c2d1019aefc43ce39a889ca33e5105f6b",
+      "independent_compile": {
+        "Rust": {
+          "exit": 0,
+          "matching_inputs": [
+            0,
+            1,
+            2,
+            10,
+            42,
+            46,
+            47
+          ]
+        },
+        "C++": {
+          "exit": 1,
+          "matching_inputs": []
+        }
+      },
+      "runner": "pi",
+      "model": "qwen38-27b-ranalayout-q4",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 372.7467828099907
+      },
+      "atif_sha256": "4ea0de10cf4300ee547d99de30880390d927876bb1041534ce6dea7f76b34232",
+      "warm_first_request_match": {
+        "model": true,
+        "messages": true,
+        "tools": true,
+        "seed": true,
+        "temperature": true
+      },
+      "pi_native": {
+        "session_sha256": "630f28364ee964c0533aa5a3732ed22132b0fc5979b6e319cca648f417bfedf8",
+        "last_stop_reason": "length",
+        "tool_calls": 14,
+        "compactions": 1,
+        "clean_final": false
+      },
+      "adapter_diagnostic": "RuntimeError: pi stopped without a clean final assistant message",
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 1689,
+        "total_tokens": 1690,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "agent_tokens": {
+        "n_input_tokens": 204643,
+        "n_output_tokens": 28157,
+        "n_cache_tokens": 202893
+      },
+      "boundary": [
+        "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+      ]
+    },
+    {
+      "trial": "h78-polyglot-rust-c-inkling-terminus-001",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "e9708f306b4593e80878cd34b6ccb13d4433a0f49df60b64499cba50d360aa2a",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 900.003,
+      "whole_seconds": 931.242,
+      "verifier_seconds": 15.469,
+      "exception": "AgentTimeoutError",
+      "source_sha256": null,
+      "independent_compile": {},
+      "runner": "Terminus-2",
+      "model": "openai/inkling2-mini-iq4nl",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 931.2430558049964
+      },
+      "atif_sha256": "703ea0c2b4a185dd153cfd8598ce4259d30a10bf99f505130193873d754e675a",
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 918,
+        "total_tokens": 919,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "agent_tokens": {
+        "n_input_tokens": 2501,
+        "n_output_tokens": 31115,
+        "n_cache_tokens": 2261
+      },
+      "boundary": [
+        "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+      ]
+    },
+    {
+      "trial": "h78-polyglot-rust-c-qwen-terminus-001",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "9c6b160131f33d819b9718ab6627dcca0ee1c24f7d6efddd1a36e17cf7a8b6d9",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 900.007,
+      "whole_seconds": 931.724,
+      "verifier_seconds": 15.849,
+      "exception": "AgentTimeoutError",
+      "source_sha256": "2b5c59b4e758df4ec4b657562bb8f84f8582694c15b31f827d07d73a2a53c78b",
+      "independent_compile": {
+        "Rust": {
+          "exit": 1,
+          "matching_inputs": []
+        },
+        "C++": {
+          "exit": 1,
+          "matching_inputs": []
+        }
+      },
+      "runner": "Terminus-2",
+      "model": "openai/qwen38-27b-ranalayout-q4",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 931.7247232049995
+      },
+      "atif_sha256": "81b48e857500a3a538aee79c20c793f90750f21f68f894ca8de16b741585bc57",
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 887,
+        "total_tokens": 888,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "agent_tokens": {
+        "n_input_tokens": 71353,
+        "n_output_tokens": 27367,
+        "n_cache_tokens": 57277
+      },
+      "boundary": [
+        "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+      ]
+    },
+    {
+      "trial": "h79-polyglot-rust-c-inkling-001",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "bac0b51b1f7b607d17f432c155d206b192b574e0a4585a329e4e793599c123a8",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 679.152,
+      "whole_seconds": 711.546,
+      "verifier_seconds": 15.6,
+      "exception": "RuntimeError",
+      "source_sha256": null,
+      "independent_compile": {},
+      "runner": "Worker",
+      "model": "inkling2-mini-iq4nl",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 711.5470917920029
+      },
+      "atif_sha256": "4b64f36cdf82127f7228b44da4f320139890756e40e035f0e75ef7d98173f126",
+      "outcome": {
+        "exit_status": "RepeatedFormatError",
+        "calls": 4,
+        "tool_calls": 1,
+        "input_tokens": 18071,
+        "output_tokens": 65536,
+        "fresh_context_resets": 0
+      },
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 4208,
+        "total_tokens": 4209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "agent_tokens": {
+        "n_input_tokens": 18071,
+        "n_output_tokens": 65536,
+        "n_cache_tokens": null
+      },
+      "boundary": [
+        "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+      ]
+    },
+    {
+      "trial": "h79-polyglot-rust-c-qwen-001",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "afeda2e1c5b9a146a92e8ccf06875b16e77ff719c4cbc871d6e43a90badb0947",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 775.977,
+      "whole_seconds": 808.116,
+      "verifier_seconds": 15.838,
+      "exception": "RuntimeError",
+      "source_sha256": "1a8228c9b4adf191f7183dee2ace21cbd2afaa90f2ce9ffec71cf3138c6b7b7d",
+      "independent_compile": {
+        "Rust": {
+          "exit": 1,
+          "matching_inputs": []
+        },
+        "C++": {
+          "exit": 1,
+          "matching_inputs": []
+        }
+      },
+      "runner": "Worker",
+      "model": "qwen38-27b-ranalayout-q4",
+      "phase_limits": {
+        "run_monotonic_seconds": 808.116910850993,
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0
+      },
+      "atif_sha256": "1c2b02d7bc85955c61745a5a37bce9f39ab3d903f29324f518ee50528b76340e",
+      "outcome": {
+        "exit_status": "BudgetExceeded",
+        "reason": "Completion-token budget exhausted",
+        "calls": 35,
+        "tool_calls": 34,
+        "input_tokens": 442690,
+        "output_tokens": 65536,
+        "fresh_context_resets": 3
+      },
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 3844,
+        "total_tokens": 3845,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "agent_tokens": {
+        "n_input_tokens": 442690,
+        "n_output_tokens": 65536,
+        "n_cache_tokens": null
+      },
+      "boundary": [
+        "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+      ]
+    }
+  ],
+  "independent_inputs": [
+    0,
+    1,
+    2,
+    10,
+    42,
+    46,
+    47,
+    92,
+    93,
+    94,
+    100
+  ],
+  "services_restored": true,
+  "integration_attempts": [
+    {
+      "trial": "h121-polyglot-rust-c-pi-qwen-001",
+      "task_checksum": "9209cc3bbab82b7d95e3b50fd910144efd35b719c790e21479c11f473491c67f",
+      "result_sha256": "2b3ca9565aa4233cf867c7edc7e862d662d88846498e881ddbec7c9e641261f0",
+      "reward": 0.0,
+      "reward_valid": true,
+      "passed_checks": 0,
+      "checks": 1,
+      "agent_seconds": 353.885,
+      "whole_seconds": 386.358,
+      "verifier_seconds": 16.335,
+      "exception": "RuntimeError",
+      "source_sha256": "20e0efa331baf4d1c303815611fe4b8c2d1019aefc43ce39a889ca33e5105f6b",
+      "independent_compile": {
+        "Rust": {
+          "exit": 0,
+          "matching_inputs": [
+            0,
+            1,
+            2,
+            10,
+            42,
+            46,
+            47
+          ]
+        },
+        "C++": {
+          "exit": 1,
+          "matching_inputs": []
+        }
+      },
+      "runner": "pi",
+      "model": "qwen38-27b-ranalayout-q4",
+      "phase_limits": {
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0,
+        "run_monotonic_seconds": 386.35894595101126
+      },
+      "atif_sha256": "e90b65885038d4fc2dc9af58cb0ccc460b0a4d8d0b751b184f17f1bccadffcaa",
+      "warm_first_request_match": {
+        "model": true,
+        "messages": true,
+        "tools": true,
+        "seed": true,
+        "temperature": true
+      },
+      "pi_native": {
+        "session_sha256": "408e1b4178401638611bc1003fd6838c734eaf5b9c6e0790a6c07dd379685a21",
+        "last_stop_reason": "length",
+        "tool_calls": 15,
+        "compactions": 0,
+        "clean_final": false
+      },
+      "adapter_diagnostic": "RuntimeError: pi exit 0, calls 16, bridge KeyError('tools')",
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 1689,
+        "total_tokens": 1690,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "agent_tokens": {
+        "n_input_tokens": 234616,
+        "n_output_tokens": 29634,
+        "n_cache_tokens": 233161
+      },
+      "boundary": [
+        "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+      ],
+      "assessment": "Excluded from the six primary cells. The first adapter required four tools even for native summary calls. The revised bridge accepts tool-free follow-ups and the CPU control recorded a real pi compaction."
+    }
+  ],
+  "certificate_positive_control": {
+    "reason": "The hard-task pi/Inkling cell filled a response with reasoning before any tool use. This previously green task tests whether the same model and adapter can act and finish on routine work.",
+    "prior_receipt": "harbor-cert-verifier-modes-085.json",
+    "prior_cells": [
+      {
+        "runner": "Terminus-2",
+        "model": "openai/inkling2-mini-iq4nl",
+        "agent_seconds": 85.815,
+        "reward": 1.0
+      },
+      {
+        "runner": "Terminus-2",
+        "model": "openai/qwen38-27b-ranalayout-q4",
+        "agent_seconds": 59.255,
+        "reward": 1.0
+      },
+      {
+        "runner": "Worker",
+        "model": "inkling2-mini-iq4nl",
+        "agent_seconds": 36.28,
+        "reward": 1.0
+      },
+      {
+        "runner": "Worker",
+        "model": "qwen38-27b-ranalayout-q4",
+        "agent_seconds": 92.018,
+        "reward": 1.0
+      }
+    ],
+    "new_pi_cells": [
+      {
+        "trial": "h121-openssl-selfsigned-cert-cert-pi-inkling-001",
+        "task_checksum": "b83e75df38a2659c3c43709e578e0817cadd3f20309d3f84344ee9db8770fa45",
+        "result_sha256": "7e32589d3cf3c7ea84089486fa078600d8f80eab5d9bdb5a732b62e0cd6395c8",
+        "reward": 1.0,
+        "reward_valid": true,
+        "passed_checks": 6,
+        "checks": 6,
+        "agent_seconds": 49.341,
+        "whole_seconds": 81.832,
+        "verifier_seconds": 16.099,
+        "exception": null,
+        "source_sha256": null,
+        "runner": "pi",
+        "model": "inkling2-mini-iq4nl",
+        "phase_limits": {
+          "agent_limit_seconds": 900.0,
+          "verifier_limit_seconds": 900.0,
+          "agent_setup_limit_seconds": 360.0,
+          "environment_build_limit_seconds": 600.0,
+          "run_monotonic_seconds": 81.83306320299744
+        },
+        "atif_sha256": "564732f835ac7e265cf4e64d76063cb41b3fb8e30b276840360ef3cfbcf4c717",
+        "warm_first_request_match": {
+          "model": true,
+          "messages": true,
+          "tools": true,
+          "seed": true,
+          "temperature": true
+        },
+        "pi_native": {
+          "session_sha256": "ed568cf490af0f8d60ef60c70216abda375e85b45689542894a39b3d932c9187",
+          "last_stop_reason": "stop",
+          "tool_calls": 10,
+          "compactions": 0,
+          "clean_final": true
+        },
+        "adapter_diagnostic": null,
+        "warm_usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 1924,
+          "total_tokens": 1925,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "agent_tokens": {
+          "n_input_tokens": 46062,
+          "n_output_tokens": 3988,
+          "n_cache_tokens": 44307
+        },
+        "boundary": [
+          "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+        ],
+        "independent_certificate_audit": {
+          "export_modes": {
+            "server.key": "0600",
+            "server.crt": "0644",
+            "server.pem": "0600",
+            "verification.txt": "0644"
+          },
+          "audit_exit": 0,
+          "checks": {
+            "subject_matches": true,
+            "subject_is_issuer": true,
+            "exact_365_days": true,
+            "self_signature_valid": true,
+            "key_matches_certificate": true,
+            "combined_key_matches": true,
+            "combined_cert_matches": true,
+            "actual_fingerprint_in_report": true,
+            "actual_dates_in_report": true
+          }
+        },
+        "same_prepared_task_checksum": true
+      },
+      {
+        "trial": "h121-openssl-selfsigned-cert-cert-pi-qwen-001",
+        "task_checksum": "b83e75df38a2659c3c43709e578e0817cadd3f20309d3f84344ee9db8770fa45",
+        "result_sha256": "354ded7617866c405a1bd4e2c8866d8a1941348e16b7424d456ec565f979bac0",
+        "reward": 1.0,
+        "reward_valid": true,
+        "passed_checks": 6,
+        "checks": 6,
+        "agent_seconds": 54.024,
+        "whole_seconds": 86.394,
+        "verifier_seconds": 16.112,
+        "exception": null,
+        "source_sha256": null,
+        "runner": "pi",
+        "model": "qwen38-27b-ranalayout-q4",
+        "phase_limits": {
+          "agent_limit_seconds": 900.0,
+          "verifier_limit_seconds": 900.0,
+          "agent_setup_limit_seconds": 360.0,
+          "environment_build_limit_seconds": 600.0,
+          "run_monotonic_seconds": 86.39504158799537
+        },
+        "atif_sha256": "ad4ae53403d2d6b4f700a239843a173770b550d2245abdfd86e7b53dcd02e825",
+        "warm_first_request_match": {
+          "model": true,
+          "messages": true,
+          "tools": true,
+          "seed": true,
+          "temperature": true
+        },
+        "pi_native": {
+          "session_sha256": "ad61899ec25fe39776e1035c0334f75f918420dd29ec8e46778d1229f7cbf2d9",
+          "last_stop_reason": "stop",
+          "tool_calls": 8,
+          "compactions": 0,
+          "clean_final": true
+        },
+        "adapter_diagnostic": null,
+        "warm_usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 1861,
+          "total_tokens": 1862,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "agent_tokens": {
+          "n_input_tokens": 34007,
+          "n_output_tokens": 4913,
+          "n_cache_tokens": 33261
+        },
+        "boundary": [
+          "EGRESS_CONTROL_INITIAL_NETWORK_MODE=no-network"
+        ],
+        "independent_certificate_audit": {
+          "export_modes": {
+            "server.key": "0600",
+            "server.crt": "0644",
+            "server.pem": "0600",
+            "verification.txt": "0644"
+          },
+          "audit_exit": 0,
+          "checks": {
+            "subject_matches": true,
+            "subject_is_issuer": true,
+            "exact_365_days": true,
+            "self_signature_valid": true,
+            "key_matches_certificate": true,
+            "combined_key_matches": true,
+            "combined_cert_matches": true,
+            "actual_fingerprint_in_report": true,
+            "actual_dates_in_report": true
+          }
+        },
+        "same_prepared_task_checksum": true
+      }
+    ],
+    "same_agent_and_verifier_images": true
+  },
+  "operator_preflights": [
+    {
+      "session": "evidence-001",
+      "scored": false,
+      "cause": "CPU control module shadowed an archived helper import before the repository task dispatched."
+    },
+    {
+      "session": "pi-inkling-001",
+      "scored": false,
+      "cause": "The dispatcher did not inherit the GPU lock descriptor. The guard rejected the launch before the backend started."
+    }
+  ],
+  "design": "One warm seed, 19550, for each of three harnesses on each of two local 32k recipes. Only /app/polyglot/main.rs moves between the separate offline task and verifier images. No seed sweep. Scored clocks begin after model loading and prompt warming.",
+  "compiler_versions": {
+    "brief": {
+      "rustc": "1.75.0",
+      "g++": "13.2.0"
+    },
+    "image": {
+      "rustc": "1.75.0",
+      "g++": "13.3.0"
+    }
+  },
+  "pi_controls": {
+    "tool_roundtrip": {
+      "operations": [
+        "write",
+        "read",
+        "edit",
+        "bash"
+      ],
+      "clean": true,
+      "session_sha256": "dc1ff9283ab54a132e15ca6f7a7ba92d60bc4dba9f223c60ec31ff33975d6126"
+    },
+    "native_threshold_compaction": {
+      "clean": true,
+      "native_compaction_entries": 1,
+      "session_sha256": "4fc7d9f3d3786d2fe681aeed310903c1478304bc146ea4060a2a5cfe28aed2d6"
+    }
+  },
+  "caps": {
+    "pi": {
+      "thinking": "medium",
+      "max_output_per_response": 8192,
+      "max_model_requests": 128,
+      "max_shell_operation_seconds": 60
+    },
+    "Worker": {
+      "max_model_requests": 64,
+      "max_tool_calls": 128,
+      "max_output_per_response": 32768,
+      "max_cumulative_output_tokens": 65536
+    },
+    "all": {
+      "context_tokens": 32768,
+      "agent_and_verifier_seconds_each": 900,
+      "seed": 19550,
+      "temperature": 0.6,
+      "qwen_max_reasoning_tokens": 2048,
+      "inkling_reasoning": "backend default"
+    }
+  }
+}
