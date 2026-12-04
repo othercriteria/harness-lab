@@ -65,6 +65,37 @@ source $HOME/.local/bin/env
         with self.assertRaises(ValueError):
             prepare.offline_verifier(original.replace("8.4.1", "9.0.0"))
 
+    def test_merger_verifier_recognizes_only_its_declared_installer(self):
+        extra = prepare.TASKS["multi-source-data-merger"]["verifier_extra"]
+        self.assertEqual(extra, ["pandas==2.3.3", "pyarrow==22.0.0"])
+        bootstrap = (
+            "# Install curl\napt-get update\napt-get install -y curl\n\n"
+            "# Install uv\ncurl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh\n"
+            "\nsource $HOME/.local/bin/env\n"
+        )
+        launcher = " \\\n  ".join(
+            [
+                "uvx",
+                "-p 3.13",
+                "-w pytest==8.4.1",
+                "-w pandas==2.3.3",
+                "-w pyarrow==22.0.0",
+                "-w pytest-json-ctrf==0.3.5",
+                "pytest",
+            ]
+        )
+        script = bootstrap + launcher + " /tests/test_outputs.py -rA\n"
+        self.assertEqual(
+            prepare.offline_verifier(script, extra),
+            "/usr/local/bin/python3.13 -m pytest /tests/test_outputs.py -rA\n",
+        )
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(script)
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(
+                script.replace("pyarrow==22", "pyarrow==23"), extra
+            )
+
 
 class PiRequestTests(unittest.TestCase):
     def test_native_agent_then_tool_free_compaction(self):

@@ -244,3 +244,5 @@ The external pi adapter stages the pinned CLI on the controller and routes its n
 The calendar task exercises all three agents on a fresh set of constraints and checks integrity of the inputs after submission. [Generation budgets and calendar scheduling](scheduling.md)
 
 The Inkling Coq replay measures the effect of native reasoning effort and shows when the inference server releases a slot after a client interrupts repetitive output. [Reasoning repetition and cancellation](reasoning-repetition.md)
+
+The offline multi-source data merger uses separate pinned agent and verifier images. Its supplemental audit checks all four merged rows and all three conflict records. [Prepare and audit the data merger](merger.md)
