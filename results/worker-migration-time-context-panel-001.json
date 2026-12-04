@@ -1,0 +1,371 @@
+{
+  "question": "On the original 24-path migration, does extending time, doubling context capacity, or doing both produce useful work under the 128-request policy?",
+  "design": {
+    "cells": {
+      "c32t600": {
+        "changed_files": [
+          "runtime/configs/protocols/delegated-v1.json"
+        ],
+        "changed_protocol_fields": {
+          "agent_wall_seconds": [
+            395,
+            575
+          ],
+          "request_timeout_seconds": [
+            395,
+            575
+          ],
+          "task_wall_seconds": [
+            420,
+            600
+          ]
+        },
+        "package_id": "00a50df7d21afb7c2c8e73b52963dcdfa9172426647a8c78ef4ed1f25d720505"
+      },
+      "c64t420": {
+        "changed_files": [
+          "runtime/configs/protocols/delegated-v1.json",
+          "runtime/configs/servers.json"
+        ],
+        "changed_protocol_fields": {
+          "context_capacity_tokens": [
+            32768,
+            65536
+          ]
+        },
+        "package_id": "ab7244964ae4dd1804f6c84f9670472b1ac82f5cc52bcf8fa267726edaa41b63"
+      },
+      "c64t600": {
+        "changed_files": [
+          "runtime/configs/protocols/delegated-v1.json",
+          "runtime/configs/servers.json"
+        ],
+        "changed_protocol_fields": {
+          "agent_wall_seconds": [
+            395,
+            575
+          ],
+          "context_capacity_tokens": [
+            32768,
+            65536
+          ],
+          "request_timeout_seconds": [
+            395,
+            575
+          ],
+          "task_wall_seconds": [
+            420,
+            600
+          ]
+        },
+        "package_id": "69b21a9c6f8951bd90341121df43b35074c43ccae61a5b72321001c05c67a444"
+      }
+    },
+    "control_job": "9da21aea2ad447a7bd80ff81c71ca06f",
+    "control_package": "f1190e589b102313e208a3df53911b413524323a03cce08d607100325e5bf343",
+    "max_completion_tokens_per_request": 32768,
+    "outer_overhead_allowance_seconds": 180,
+    "prior_64k_profile_package": "0d5708da0010207a967993509ca13e03fbd9631176c398bea2fb75e31d2fabdd",
+    "purpose": "One attempt per cell on the original 24-path migration. Independently review any nonempty submission; no reapplication or promotion based on the panel.",
+    "request_limit": 128,
+    "seed": 19621,
+    "snapshot_id": "c60512c7bff23a22c0c90cb27b5a2c76812ab6461fd32f868bdf5773cf53560e",
+    "tool_call_limit": 128,
+    "verification_reserve_seconds": 25,
+    "shared_model": {
+      "id": "inkling2-mini-iq4nl",
+      "weights_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      }
+    },
+    "first_request_comparison": "At fixed time, doubling context changed only max_tokens in the first wire request (27,744 to 32,768). At fixed context, extending the ceiling changed three numbers in the first messages: the task ceiling, agent allowance and threshold for prioritizing the final handoff (42 to 60 seconds).",
+    "same_across_cells": [
+      "Public assignment, editable paths, starter snapshot and frozen evaluator",
+      "Model weights, backend, GPU placement flags, sampling and seed",
+      "128 model requests, 128 tools, 65,536 cumulative completion tokens and a 25-second verification reserve"
+    ]
+  },
+  "cells": {
+    "c32t420": {
+      "unsent_request_context": {
+        "capacity_tokens": 32768,
+        "input_tokens_after": 34521,
+        "available_completion_tokens": -2009,
+        "safety_tokens": 256
+      },
+      "job_id": "9da21aea2ad447a7bd80ff81c71ca06f",
+      "package_id": "f1190e589b102313e208a3df53911b413524323a03cce08d607100325e5bf343",
+      "request_cap": 128,
+      "context_capacity": 32768,
+      "task_ceiling_seconds": 420,
+      "agent_ceiling_seconds": 395,
+      "agent_seconds": 349.469,
+      "worker_seconds": 351.222,
+      "dispatch_seconds": 375.581,
+      "requests": 70,
+      "tool_calls": 64,
+      "completion_tokens": 20824,
+      "prompt_tokens": 1079616,
+      "context_resets": 5,
+      "reset_request_counts": [
+        14,
+        26,
+        39,
+        47,
+        56
+      ],
+      "changed_paths_at_resets": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reset_summary_statuses": [
+        "retained",
+        "fallback_without_summary",
+        "retained",
+        "retained",
+        "fallback_without_summary"
+      ],
+      "bypassed_resets": [
+        [
+          "minimum remaining time",
+          57.7
+        ]
+      ],
+      "outcome": "no_submission",
+      "agent_error": {
+        "type": "DeadlineExceeded",
+        "message": "No context headroom after observation policy"
+      },
+      "clean_completion": false,
+      "frozen_check_passed": false,
+      "changed_paths": 0,
+      "artifact_sha256": "8af33b6bca5d6b2fb806010d76bfdc630e89357df7446147737d3be38260bf58",
+      "first_changed_workspace": null,
+      "first_change_request_estimate": null,
+      "first_change_seconds_from_first_request_estimate": null,
+      "max_changed_paths_in_retained_workspace": 0,
+      "cleanup_verified": true,
+      "first_wire_max_tokens": 27744,
+      "gpu_layers": [
+        49,
+        49
+      ],
+      "cuda_kv_buffers_mib": [
+        544.0,
+        106.25
+      ],
+      "timed_responses": 70,
+      "backend_timing": {
+        "prompt_tokens_per_second": 1566.74,
+        "predicted_tokens_per_second": 96.77
+      },
+      "outer_decision": "rejected",
+      "review_source": "results/worker-migration-request-cap-replay-001.json"
+    },
+    "c32t600": {
+      "unsent_request_context": {
+        "capacity_tokens": 32768,
+        "input_tokens_after": 32813,
+        "available_completion_tokens": -301,
+        "safety_tokens": 256
+      },
+      "job_id": "552f126211924d7b98d735fdaab7013a",
+      "package_id": "00a50df7d21afb7c2c8e73b52963dcdfa9172426647a8c78ef4ed1f25d720505",
+      "request_cap": 128,
+      "context_capacity": 32768,
+      "task_ceiling_seconds": 600,
+      "agent_ceiling_seconds": 575,
+      "agent_seconds": 516.646,
+      "worker_seconds": 518.422,
+      "dispatch_seconds": 539.389,
+      "requests": 109,
+      "tool_calls": 101,
+      "completion_tokens": 28541,
+      "prompt_tokens": 1660756,
+      "context_resets": 8,
+      "reset_request_counts": [
+        12,
+        23,
+        35,
+        48,
+        59,
+        70,
+        82,
+        94
+      ],
+      "changed_paths_at_resets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reset_summary_statuses": [
+        "retained",
+        "retained",
+        "fallback_without_summary",
+        "fallback_without_summary",
+        "fallback_without_summary",
+        "fallback_without_summary",
+        "retained",
+        "fallback_without_summary"
+      ],
+      "bypassed_resets": [],
+      "outcome": "no_submission",
+      "agent_error": {
+        "type": "DeadlineExceeded",
+        "message": "No context headroom after observation policy"
+      },
+      "clean_completion": false,
+      "frozen_check_passed": false,
+      "changed_paths": 0,
+      "artifact_sha256": "8af33b6bca5d6b2fb806010d76bfdc630e89357df7446147737d3be38260bf58",
+      "first_changed_workspace": null,
+      "first_change_request_estimate": null,
+      "first_change_seconds_from_first_request_estimate": null,
+      "max_changed_paths_in_retained_workspace": 0,
+      "cleanup_verified": true,
+      "first_wire_max_tokens": 27744,
+      "gpu_layers": [
+        49,
+        49
+      ],
+      "cuda_kv_buffers_mib": [
+        544.0,
+        106.25
+      ],
+      "timed_responses": 109,
+      "backend_timing": {
+        "prompt_tokens_per_second": 1535.81,
+        "predicted_tokens_per_second": 94.54
+      },
+      "outer_decision": "rejected",
+      "verification": "Staged the sealed submission, checked the normalized change list and inspected the frozen verification result and retained workspace deltas.",
+      "review_notes": "Empty artifact on a migration assignment."
+    },
+    "c64t420": {
+      "unsent_request_context": null,
+      "job_id": "ece719f03dba4e5c87cdcd9670dc05b1",
+      "package_id": "ab7244964ae4dd1804f6c84f9670472b1ac82f5cc52bcf8fa267726edaa41b63",
+      "request_cap": 128,
+      "context_capacity": 65536,
+      "task_ceiling_seconds": 420,
+      "agent_ceiling_seconds": 395,
+      "agent_seconds": 310.225,
+      "worker_seconds": 312.073,
+      "dispatch_seconds": 333.211,
+      "requests": 61,
+      "tool_calls": 59,
+      "completion_tokens": 18442,
+      "prompt_tokens": 1850411,
+      "context_resets": 1,
+      "reset_request_counts": [
+        40
+      ],
+      "changed_paths_at_resets": [
+        24
+      ],
+      "reset_summary_statuses": [
+        "fallback_without_summary"
+      ],
+      "bypassed_resets": [],
+      "outcome": "Submitted",
+      "agent_error": null,
+      "clean_completion": true,
+      "frozen_check_passed": true,
+      "changed_paths": 24,
+      "artifact_sha256": "a9aabcdd36ff59e08a21fe3ff97f9ed01b595959f6667c44954d0233a66a7cc7",
+      "first_changed_workspace": 22,
+      "first_change_request_estimate": 22,
+      "first_change_seconds_from_first_request_estimate": 110.9,
+      "max_changed_paths_in_retained_workspace": 24,
+      "cleanup_verified": true,
+      "first_wire_max_tokens": 32768,
+      "gpu_layers": [
+        49,
+        49
+      ],
+      "cuda_kv_buffers_mib": [
+        1088.0,
+        106.25
+      ],
+      "timed_responses": 61,
+      "backend_timing": {
+        "prompt_tokens_per_second": 1346.02,
+        "predicted_tokens_per_second": 91.77
+      },
+      "outer_decision": "accepted",
+      "verification": "Replayed the frozen checker in isolation, ran 138 affected tests on the complete integration tree in isolation, and byte-compared the isolated export replay to the pre-migration baseline. The maintained Ruff target passed. Independently inspected all differences against the shipped migration and checked that ordinary caller AST changes were confined to imports.",
+      "review_notes": "Complete as submitted. Differences from the merged migration were a docstring, import spelling, and equivalent construction of a fixture path. Worker identified the integration tests unavailable in its partial checkout. Diagnostic artifact only."
+    },
+    "c64t600": {
+      "unsent_request_context": null,
+      "job_id": "34a600edbada4de0a9bd33fb406d30e0",
+      "package_id": "69b21a9c6f8951bd90341121df43b35074c43ccae61a5b72321001c05c67a444",
+      "request_cap": 128,
+      "context_capacity": 65536,
+      "task_ceiling_seconds": 600,
+      "agent_ceiling_seconds": 575,
+      "agent_seconds": 216.288,
+      "worker_seconds": 218.198,
+      "dispatch_seconds": 238.177,
+      "requests": 38,
+      "tool_calls": 38,
+      "completion_tokens": 12993,
+      "prompt_tokens": 1401385,
+      "context_resets": 0,
+      "reset_request_counts": [],
+      "changed_paths_at_resets": [],
+      "reset_summary_statuses": [],
+      "bypassed_resets": [],
+      "outcome": "Submitted",
+      "agent_error": null,
+      "clean_completion": true,
+      "frozen_check_passed": true,
+      "changed_paths": 24,
+      "artifact_sha256": "c53b72c05d5d5d746b5eb66a16a0c044d45e10a5f814dd0d20216851965c7000",
+      "first_changed_workspace": 22,
+      "first_change_request_estimate": 22,
+      "first_change_seconds_from_first_request_estimate": 110.7,
+      "max_changed_paths_in_retained_workspace": 24,
+      "cleanup_verified": true,
+      "first_wire_max_tokens": 32768,
+      "gpu_layers": [
+        49,
+        49
+      ],
+      "cuda_kv_buffers_mib": [
+        1088.0,
+        106.25
+      ],
+      "timed_responses": 38,
+      "backend_timing": {
+        "prompt_tokens_per_second": 1330.39,
+        "predicted_tokens_per_second": 90.13
+      },
+      "outer_decision": "accepted",
+      "verification": "Replayed the frozen checker in isolation, ran 138 affected tests on the complete integration tree in isolation, and byte-compared the isolated export replay to the pre-migration baseline. The maintained Ruff target passed. Independently inspected all differences against the shipped migration and checked that ordinary caller AST changes were confined to imports.",
+      "review_notes": "Complete as submitted. Compared with the merged migration, it used a different initializer docstring, runtime manifest order, equivalent import spelling and a one-element loop to copy the fixture bootstrap. Worker distinguished the focused checks it ran from full integration checks unavailable in its checkout. Diagnostic artifact only."
+    }
+  },
+  "interpretation": "Both 64k attempts made their first durable changes around request 22, about 111 seconds from first dispatch, and completed the full 24-path migration without outer repair. Neither 32k attempt changed an allowed file at any retained tool boundary. At 32k the longer allowance bought 39 more requests and three more context resets before the next input exceeded capacity. At 64k both attempts finished within 420 seconds, including verification. The 600-second attempt took fewer calls and avoided a reset; the difference between these two trajectories does not establish that advertising more time makes Worker faster. All four attempts offloaded 49 of 49 layers, and the larger window added 544 MiB across the logged CUDA KV buffers. On a broad migration where the trace repeatedly resets before saving edits, a 64k replay is a useful alternative to narrowing the assignment. Keep ordinary migration defaults and consider the extra time independently.",
+  "measurement": "Worker seconds include the frozen verification, while agent seconds measure the agent phase. Timed response throughput divides aggregate backend token counts by their corresponding prompt or generation time, across returned primary model responses with timings. It excludes tool, context preparation and cleanup time. The first-change request is estimated from ordered request-dispatch and workspace-export times. File counts compare only allowed edit paths at retained workspace boundaries. The time to first change is measured from the first wire request to the first differing tool export. Timings are rounded.",
+  "limits": "One attempt per configuration on one historical task and seed. The control ran in the preceding session. Different trajectories, time feedback, cache reuse and context-derived output allowances limit causal and speed comparisons. No promotion, default recipe change or application of replay edits.",
+  "related": [
+    "results/worker-migration-request-cap-replay-001.json",
+    "results/worker-delegation-artifacts-package-001.json"
+  ]
+}
