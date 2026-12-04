@@ -1,8 +1,11 @@
 """Offline preparation keeps upstream grading and task budgets intact."""
 
+import json
+import tempfile
 import tomllib
 import unittest
 from importlib import import_module
+from pathlib import Path
 
 prepare = import_module("examples.harbor-terminus.prepare")
 
@@ -95,6 +98,48 @@ source $HOME/.local/bin/env
             prepare.offline_verifier(
                 script.replace("pyarrow==22", "pyarrow==23"), extra
             )
+
+    def test_upgrade_retains_transfer_policy_images_and_original_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, target = root / "old", root / "new"
+            task = "fix-git"
+            old = source / "prepared" / task
+            (old / "tests").mkdir(parents=True)
+            (old / "tests/test.sh").write_text("run upstream assertions\n")
+            (old / "task.toml").write_text(
+                '[environment]\ndocker_image="agent:a"\nallow_internet=false\n'
+                '[verifier.environment]\ndocker_image="verifier:b"\nallow_internet=false\n'
+            )
+            build = source / "build" / task
+            build.mkdir(parents=True)
+            (build / "images.json").write_text('{"agent":"a","verifier":"b"}')
+            (build / "overlay.json").write_text('{"trial_artifacts":["/app/out"]}')
+            prepare.upgrade_verifier(target, task, source)
+            updated = target / "prepared" / task
+            self.assertFalse((old / prepare.VERIFIER_COMPOSE).exists())
+            self.assertEqual(
+                (updated / prepare.VERIFIER_COMPOSE).read_text(), prepare.VERIFIER_INIT
+            )
+            for name in ("task.toml", "tests/test.sh"):
+                self.assertEqual(
+                    (updated / name).read_bytes(), (old / name).read_bytes()
+                )
+            derived_build = target / "build" / task
+            for name in ("images.json", "overlay.json"):
+                self.assertEqual(
+                    (derived_build / name).read_bytes(), (build / name).read_bytes()
+                )
+            receipt = json.loads((derived_build / "derivation.json").read_bytes())
+            self.assertEqual(
+                set(receipt["original_prepared_files_sha256"]),
+                {"task.toml", "tests/test.sh"},
+            )
+            with self.assertRaisesRegex(ValueError, "fresh destination"):
+                prepare.upgrade_verifier(target, task, source)
+            with self.assertRaisesRegex(ValueError, "already defines"):
+                prepare.upgrade_verifier(root / "another", task, target)
+            self.assertFalse((root / "another/prepared").exists())
 
 
 class PiRequestTests(unittest.TestCase):
