@@ -12,7 +12,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from sandbox import Runtime  # noqa: E402
-from harness_lab.verification.release_channel import verify  # noqa: E402
+from harness_lab.task_graders.release_channel import verify  # noqa: E402
 
 
 def stage(candidate, task, workspace):

@@ -36,6 +36,7 @@ tools/repair.py
 tools/spec_blocker.py
 verification/__init__.py
 verification/delegated.py
-verification/release_channel.py
-verification/tabreport.py
-verification/tabreport_diff.py
+task_graders/__init__.py
+task_graders/release_channel.py
+task_graders/tabreport.py
+task_graders/tabreport_diff.py
