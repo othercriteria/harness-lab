@@ -22,3 +22,5 @@ evidence/contract.py
 evidence/reads.py
 context/__init__.py
 context/initial_repository.py
+context/json_text.py
+context/resumption_digest.py

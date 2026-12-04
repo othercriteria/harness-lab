@@ -780,7 +780,7 @@ class IsolatedEnvironment:
         return identity(self.workspace, cwd)
 
     def public_state(self, history):
-        from resumption_digest import build
+        from harness_lab.context.resumption_digest import build
 
         return build(self.initial_workspace, self.workspace, history)
 

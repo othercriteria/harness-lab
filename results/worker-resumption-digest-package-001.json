@@ -1,0 +1,133 @@
+{
+  "job_id": "d9d80684cdf247a9b3e3b5399cbf32d4",
+  "package_id": "2a2f3b06506dea1a905c49f2142fb605fc22951d09ea3113a3cdc18fe7357429",
+  "snapshot_id": "ca0eedaa07cfc79681c0e2df1189f400e6ed9a12f1e3bffebdc4d4ad67eb91b4",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19620,
+  "task_ceiling_seconds": 360,
+  "worker_seconds": 175.32632888598891,
+  "dispatch_seconds": 195.9627078850026,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "733c6ff8859a340301f810ff71fef54ed3b5f5938dfd03d6eb7e7508b46a2112",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "651321c95f70eaea6d509f1e844765a6e635f207bba1effd944c992aeb302392",
+    "decision": "accepted_with_repairs",
+    "job_id": "d9d80684cdf247a9b3e3b5399cbf32d4",
+    "notes": "Worker migrated both modules, callers, test imports, runtime manifest and documentation link. The Maintainer sorted the digest imports and removed an unnecessary repository-root sys.path insertion from the Harbor loop. Its existing scripts entry already provides the package bootstrap.",
+    "package_id": "2a2f3b06506dea1a905c49f2142fb605fc22951d09ea3113a3cdc18fe7357429",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Reviewed the changed files and preserved implementation bodies and helper bindings. The repaired submission passed the isolated seven-test checker and 56 affected tests. The actual Harbor public_state method reproduced both archived handoff digests with archived inputs and local snapshot and identity transport."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "651321c95f70eaea6d509f1e844765a6e635f207bba1effd944c992aeb302392",
+    "job_id": "d9d80684cdf247a9b3e3b5399cbf32d4",
+    "paths": [
+      {
+        "after_sha256": "4a9d0bdd8c80b982264de200f36a4e89a919fad50c960ce677126dd09498f3f7",
+        "path": "docs/handoff-receipts.md"
+      },
+      {
+        "after_sha256": "0172e9595b86563fbea5f49ba8b5b0137d1329f2644992498999232fbb75dd85",
+        "path": "examples/harbor-terminus/worker_loop.py"
+      },
+      {
+        "after_sha256": "2151cb501af689fff74311d24af894bd0bd170ab955e457ec305adcc1864c34b",
+        "path": "harness_lab/context/json_text.py"
+      },
+      {
+        "after_sha256": "c64d174136d0fb1176679d96aea5821eb2589a5e86c48098c67cbe46cba3f3f1",
+        "path": "harness_lab/context/resumption_digest.py"
+      },
+      {
+        "after_sha256": "4e4508479f77431041763104436454053815779044b26e6bdc69eb915696b5d6",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "315fad363a50312a7b95b34f15f3494ea300798655212d58746f729187fac629",
+        "path": "scripts/coding_agent.py"
+      },
+      {
+        "after_sha256": "8757a6733dcdcadaba2f1b2c2febe9a24013bd16fc447555f7ac0dcaa3a93727",
+        "path": "scripts/finish_attempt.py"
+      },
+      {
+        "after_sha256": "6b5945118af34be2fd755140ee3f2f50059014e4ef00910be6e007e1e7582c8b",
+        "path": "scripts/fresh_context.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/json_text.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/resumption_digest.py"
+      },
+      {
+        "after_sha256": "71c4b4fe171c5cff1afb3aaa5955363b96f67f3e3724fa5e557f50f911b797d4",
+        "path": "tests/test_elapsed_context.py"
+      },
+      {
+        "after_sha256": "102467a920730a99082f00fa18e32e6deaeb9d037da46d8f38803192d18c6369",
+        "path": "tests/test_resumption_digest.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "498cf0c99afa355bd1e4a8738ec8667fe1ca3cbae6b4ecd905f7b4ac2f8bca23",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "77878a18f2ed3570c8a92624e0de149fb3df7248",
+  "assignment": "Move scripts/resumption_digest.py and scripts/json_text.py into harness_lab/context/ under their existing filenames. Retire the old modules. Preserve implementations, digest and encoding formats, and the bindings of encoded and text_field in the moved digest module. Use a relative sibling import there. Update imports in the supplied callers, including the Harbor Worker loop and tests; preserve aliases and eager or local import sites. In test_resumption_digest.py remove the now-obsolete scripts path setup and imports used solely by it. Preserve all test cases. Register both modules in the package runtime manifest and update the source link (label and target) in docs/handoff-receipts.md. Preserve all other content. The checkout is a subset; report what you verified.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "migrated the resumption digest, bounded JSON helpers, callers, tests, runtime list and documentation link"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "sorted digest imports, removed redundant Harbor path setup and independently replayed two archived handoffs"
+    }
+  ],
+  "identity_source": "Frozen Worker recipe, profile and target weight digest. Hosted Maintainer identity from the session.",
+  "original_patch_sha256": "5c6c3a67a21f21f882c05b569380db3e087ed72ec37704882af66fb119e34175",
+  "requests": 37,
+  "tool_calls": 38,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "f849b03b2b6508f2b41db80ff8d0cc9d340bf7e46d3562a9bf3ac2d85b4e4255",
+    "review_sha256": "192fecbe1512ac34195cc1fd01d68ee3442d727306ed3082a384fe4912e5a62c",
+    "sealed_patch_sha256": "459935e01e920c055374854cbc7afd98889bcecbe36cf2ff9d5d3d301bdfa575",
+    "reference_withheld": true
+  },
+  "verification": "The original passed the frozen checker. The repaired artifact passed the seven-test isolated checker and 56 affected tests. Two resumed-state digests equaled the original saved values on both the frozen trial and Harbor controller paths. Ruff, ty and all 310 portable tests passed.",
+  "runtime_replay": {
+    "after_package_id": "a06d1de39c9910b9f073523fff8b4e3efd2f83004cbff4c7482f2f7ae640969d",
+    "cases": [
+      {
+        "job_id": "70ed08c7fdf444b1bee8f1072ba6b3e4",
+        "canonical_json_sha256": "e92cf53e9e9a21d91f5bc7a5cf6b0080e0d587c4bc7a8396b2b2194d308ff6ee",
+        "changed_files_total": 19,
+        "recent_checks": 0
+      },
+      {
+        "job_id": "b383ca2427bd42d69bc9b749593b6312",
+        "canonical_json_sha256": "2c66b3eff791d9346f34bdf39f70848ff56084ee857232bea7bb9bcecaa2b1e1",
+        "changed_files_total": 7,
+        "recent_checks": 1
+      }
+    ],
+    "method": "Compared the complete digest objects to the saved handoff fields, using both revisions. Each registered runtime produced a fresh trial freeze and exercised IsolatedEnvironment.public_state. Harbor ContainerEnvironment.public_state used recorded workspace inputs with local snapshot and identity transport. The replay required no model call or live Harbor container."
+  }
+}

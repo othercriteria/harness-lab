@@ -20,7 +20,7 @@ from fresh_context import FreshContext
 from mini_bootstrap import DefaultAgent
 from observations import ObservationHistory
 from prepare import CONTROL_FILE, WORKDIR
-from resumption_digest import from_snapshots
+from harness_lab.context.resumption_digest import from_snapshots
 from run_trial import configure_agent
 from sandbox import write_json
 from worker_profile import INKLING_PROFILE, QWEN_PROFILE, model_name

@@ -384,7 +384,7 @@ def envelope(
     if state_provider is not None and history is not None:
         receipt["current_public_state"] = state_provider(history)
     elif workspace is not None and history is not None:
-        from resumption_digest import build
+        from harness_lab.context.resumption_digest import build
 
         receipt["current_public_state"] = build(initial_workspace, workspace, history)
     return {

@@ -935,7 +935,7 @@ class FreshContext:
             return False
         facts = None
         if model.limits.get("shared_evidence", False):
-            from resumption_digest import build
+            from harness_lab.context.resumption_digest import build
 
             if hasattr(env, "public_state"):
                 facts = env.public_state(model.history)
@@ -979,7 +979,7 @@ class FreshContext:
             ),
         }
         if facts is not None:
-            from resumption_digest import encoded as encode_facts
+            from harness_lab.context.resumption_digest import encoded as encode_facts
 
             notice["content"] += (
                 "\nHarness-recorded file/check facts:\n" + encode_facts(facts)
