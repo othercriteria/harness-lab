@@ -74,7 +74,7 @@ def tool(shared=False, *, progress=False):
         " cite failures as well as successes when useful."
     )
     if progress:
-        from progress_report import schema
+        from harness_lab.progress.report import schema
 
         properties["progress"] = schema(properties.pop("evidence"))
         result["function"]["parameters"]["required"].append("progress")
@@ -150,7 +150,7 @@ def validate(value, *, shared=False, history=None, progress=False):
     ):
         raise ValueError("Checkpoint summary must be 1..4096 UTF-8 bytes")
     if progress:
-        from progress_report import validate as validate_progress
+        from harness_lab.progress.report import validate as validate_progress
 
         if "progress" not in value:
             raise ValueError("Checkpoint requires a progress report")
