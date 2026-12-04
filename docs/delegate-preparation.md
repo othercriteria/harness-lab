@@ -28,6 +28,8 @@ calls. Set `verification_seconds` to 30 for the matched ten-minute trial, leavin
 corresponding `apprentice-qwen-32k-v1` or `apprentice-inkling-iq4nl-32k-v1`
 recipe. Registration freezes that choice in the package. [Request-budget experiment](https://github.com/othercriteria/harness-lab/issues/90)
 
+For broad migrations, check the trace for saved edits before increasing the cap. On one 24-path assignment, Inkling used 64 requests with no edits. A matched replay reached 70 requests under a cap of 128 and then ran out of context, still with no edits. Worker completed the narrower eight-path portion in 59 seconds, with the Maintainer handling the other callers. [Matched migration replay](../results/worker-migration-request-cap-replay-001.json) · [Scoped assignment](../results/worker-delegation-artifacts-package-001.json)
+
 **Select actual dependencies, not a whole tree.** The snapshot contains exactly
 the files you select. Include every file the change reads or imports, plus the
 existing tests and fixtures that already cover the touched behavior. `task.md` is
