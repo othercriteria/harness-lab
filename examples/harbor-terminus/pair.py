@@ -53,6 +53,7 @@ def run(
     seed=19550,
     worker_total_tokens=None,
     pi_reasoning_tokens=None,
+    worker_reasoning_loop=False,
 ):
     from harness_lab.inference.endpoint import owned_listener, process_identity
     from harness_lab.inference.serve_trial import (
@@ -65,7 +66,7 @@ def run(
     from harness_lab.runtime.ollama import gpu_experiment_lock
 
     overrides = budget_arguments(
-        single_runner, worker_total_tokens, pi_reasoning_tokens
+        single_runner, worker_total_tokens, pi_reasoning_tokens, worker_reasoning_loop
     )
     root = root.resolve()
     single_task = agent in TASKS

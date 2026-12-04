@@ -184,6 +184,28 @@ class HarborObservatoryTests(unittest.TestCase):
                     }
                 )
             )
+            cut = worker / "request-000.request.json"
+            cut.write_text('{"messages":[]}')
+            cut.with_name("request-000.repetition.json").write_text(
+                json.dumps(
+                    {
+                        "event": "reasoning_repetition_interrupted",
+                        "reserved_completion_tokens": 240,
+                        "detection": {"copies": 6},
+                        "executed_tool_calls": 0,
+                    }
+                )
+            )
+            recovered = next(
+                e
+                for e in data.trace("smoke", "run-a")["events"]
+                if e["id"] == "request-000"
+            )
+            self.assertEqual(recovered["state"], "reasoning loop interrupted")
+            self.assertEqual(
+                recovered["request_end"]["reserved_completion_tokens"], 240
+            )
+            self.assertIsNone(recovered["usage"])
             (worker / "request-001.request.json").write_text('{"messages":[]}')
             row = data.runs()["runs"][0]["trials"][0]
             self.assertEqual(row["model"], "qwen")
@@ -195,7 +217,7 @@ class HarborObservatoryTests(unittest.TestCase):
                 "run_checks",
             )
             self.assertEqual(
-                next(e for e in events if e["kind"] == "model")["state"],
+                next(e for e in events if e["id"] == "request-001")["state"],
                 "awaiting response",
             )
             (trial / "result.json").write_text(
@@ -221,7 +243,7 @@ class HarborObservatoryTests(unittest.TestCase):
             self.assertEqual(trace["cost_breakdown"]["task_seconds"], 60)
             self.assertEqual(trace["cost_breakdown"]["status"], "recorded Harbor trial")
             self.assertEqual(
-                next(e for e in trace["events"] if e["kind"] == "model")["state"],
+                next(e for e in trace["events"] if e["id"] == "request-001")["state"],
                 "attempt deadline reached",
             )
             saved = json.loads((trial / "result.json").read_text())
@@ -239,7 +261,7 @@ class HarborObservatoryTests(unittest.TestCase):
                 trace["summary"]["trial_error"]["type"], "VerifierTimeoutError"
             )
             self.assertEqual(
-                next(e for e in trace["events"] if e["kind"] == "model")["state"],
+                next(e for e in trace["events"] if e["id"] == "request-001")["state"],
                 "attempt ended / response unavailable",
             )
             with self.assertRaises(ValueError):

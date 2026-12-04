@@ -12,6 +12,15 @@ RUNS_ROOT = Path("/bulk/dlk/local-harness/runs")
 RETIRED_OPTIONS_SOURCE_COMMIT = "7ab9ff805a86d9587393a7c20ee436ace793563b"
 
 
+def remaining_completion_tokens(model):
+    """Subtract confirmed usage and reservations for calls lacking final usage."""
+    return (
+        model.limits["total_completion_token_limit"]
+        - model.completion_tokens
+        - getattr(model, "interrupted_token_reserve", 0)
+    )
+
+
 def retired_options(data):
     """False split metadata is inert; activating either retired path is refused."""
     return [

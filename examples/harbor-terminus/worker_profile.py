@@ -7,10 +7,21 @@ LAB = Path(__file__).resolve().parents[2]
 QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
 INKLING_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536"
 INKLING_DSPARK_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512"
-MODEL_PROFILES = (QWEN_PROFILE, INKLING_PROFILE, INKLING_DSPARK_PROFILE)
+INKLING_LOW_PROFILE = INKLING_DSPARK_PROFILE + "-effort-low"
+MODEL_PROFILES = (
+    QWEN_PROFILE,
+    INKLING_PROFILE,
+    INKLING_DSPARK_PROFILE,
+    INKLING_LOW_PROFILE,
+)
 
 
 def add_budget_arguments(parser):
+    parser.add_argument(
+        "--worker-reasoning-loop",
+        action="store_true",
+        help="Stream Worker responses and interrupt sustained exact reasoning loops",
+    )
     parser.add_argument(
         "--worker-total-tokens", type=int, help="Cumulative Worker generation allowance"
     )
@@ -21,8 +32,14 @@ def add_budget_arguments(parser):
     )
 
 
-def budget_arguments(runner, worker_total_tokens, pi_reasoning_tokens):
+def budget_arguments(
+    runner, worker_total_tokens, pi_reasoning_tokens, worker_reasoning_loop=False
+):
     args = []
+    if worker_reasoning_loop:
+        if runner != "worker":
+            raise ValueError("--worker-reasoning-loop requires the worker runner")
+        args.append("--worker-reasoning-loop")
     for flag, value, allowed, minimum in (
         ("--worker-total-tokens", worker_total_tokens, "worker", 1),
         ("--pi-reasoning-tokens", pi_reasoning_tokens, "pi", 0),

@@ -99,7 +99,12 @@ async def main():
     add_budget_arguments(parser)
     parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
-    budget_arguments(args.agent, args.worker_total_tokens, args.pi_reasoning_tokens)
+    budget_arguments(
+        args.agent,
+        args.worker_total_tokens,
+        args.pi_reasoning_tokens,
+        args.worker_reasoning_loop,
+    )
     if (
         args.worker_profile != QWEN_PROFILE or args.seed != 19550
     ) and args.agent not in ("worker", "worker-control", "terminus-2", "pi"):
@@ -210,6 +215,7 @@ async def main():
             "exclude_logs": ["*"],
             "kwargs": {
                 "task_key": task,
+                **({"reasoning_loop": True} if args.worker_reasoning_loop else {}),
                 "worker_profile": args.worker_profile,
                 "seed": args.seed,
                 **(
