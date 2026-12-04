@@ -236,7 +236,7 @@ def verify_behavior(runtime, submission, task, output):
     }:
         from harness_lab.task_graders.build_flow.artifact_receipts import check
     elif task == "issue-selection":
-        from grade_issue_selection import check
+        from harness_lab.task_graders.issue_selection import check
     elif task == "tabreport-maintenance":
         from harness_lab.task_graders.tabreport import check
     elif task == "tabreport-diff":
@@ -246,13 +246,13 @@ def verify_behavior(runtime, submission, task, output):
     elif task in {"frame-decoder", "frame-decoder-focused"}:
         from harness_lab.task_graders.frame_decoder import check
     elif task == "bundle-reader":
-        from grade_bundle_reader import check
+        from harness_lab.task_graders.bundle_reader import check
     elif task in {"pagination", "pagination-guided", "pagination-focused"}:
         from harness_lab.task_graders.pagination import check
     elif task in {"file-index", "file-index-scan-guided"}:
-        from grade_fileindex import check
+        from harness_lab.task_graders.file_index import check
     elif task in {"event-import", "event-import-guided", "event-import-guided-v2", "event-import-guided-v3", "event-import-guided-v4", "event-import-guided-v5", "event-import-guided-v6", "event-import-guided-v7", "event-import-guided-v8", "event-import-guided-v9", "event-import-guided-v10", "event-import-guided-v11", "event-import-guided-v12"}:
-        from grade_events import check
+        from harness_lab.task_graders.event_import import check
     elif task in {"sqlite-migrations-v5", "sqlite-migrations-v5-guided", "sqlite-migrations-core-guided", "sqlite-migrations-core-guided-v2", "sqlite-migrations-core-guided-v3", "sqlite-migrations-core-guided-v4", "sqlite-migrations-core-guided-v5", "sqlite-migrations-core-guided-v6", "sqlite-migrations-core-guided-v7", "sqlite-migrations-core-guided-v8"}:
         from harness_lab.task_graders.sqlite_migrations import check_cli_and_container_validation as check
     elif task in {
