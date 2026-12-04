@@ -250,3 +250,5 @@ The offline multi-source data merger uses separate pinned agent and verifier ima
 A six-task comparison of Inkling at different native effort levels includes timing, shorter proof loops, the two failed cancellation implementations and independently verified data-merger outputs. [Inkling effort on terminal tasks](inkling-effort.md)
 
 The SPARQL university task submits one text query. Its supplemental graph distinguishes a department with more than ten current students from several smaller departments whose student counts add up to eleven or more. [Task preparation and query audit](sparql.md)
+
+The expanded low-effort panel covers the twelve previously admitted tasks and a fresh SPARQL comparison across Worker, Terminus-2 and pi. It includes the three-harness cancellation probe and the long exact reasoning cycles observed on the two polyglots. [Low-effort Inkling across tasks and harnesses](inkling-low-cross.md)

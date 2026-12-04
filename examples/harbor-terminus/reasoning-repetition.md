@@ -39,3 +39,13 @@ Two warm pairs on the same 720-token control yielded identical messages, tool ar
 Priming the immediately preceding prompt reproduced a loop on saved request 15. The slot was busy when the streaming client disconnected after 29.12 seconds and was first observed idle 22 ms after close. A separate forced disconnect was first observed idle after 93 ms; the subsequent ordinary request returned a complete tool proposal. The probes executed zero tool calls. Final token counts for both interrupted requests are unknown. A production retry would need to preserve the time and request costs, debit the consumed tokens with an explicit accounting rule and execute only a complete follow-up tool call.
 
 There is an economic reason to pursue this selectively. In the development sample, the five flagged Inkling requests used 814 of 2,270 seconds across 207 completed requests. If the measured 2.6% transport overhead applied to all 207, streaming would cost about 59 seconds in total. Recovering about 12 net seconds per flagged response would offset it. This break-even calculation uses a sample that deliberately includes difficult runs, the overhead measurement covers one request shape, and interrupted work still needs a useful continuation. None of the 441 Qwen responses in the same sample triggered.
+
+### Longer cycles at low effort
+
+On the low-effort Rust/C++ polyglot trial, four actionless responses generated 112,052 tokens in 803.9 seconds. The only other response used 73 tokens to inspect the compiler versions. The first response began repeating a block of 16 paragraphs at paragraph 125 and made 34 complete passes through it. Its rendered system marker was 0.2 and its request allowed 28,304 output tokens. It used all of them.
+
+The original replay scans periods through 12 paragraphs. Expanding it to 32 caught cycles of 16, 25 and 31 paragraphs in three of those four responses. Neither window fired on any of the 119 saved responses from the earlier six-task effort comparison. These are retrospective triggers. Recovering time or producing a better artifact after interruption would require a live test. [Low-effort panel](inkling-low-cross.md)
+
+```sh
+python3 -S examples/harbor-terminus/replay_reasoning.py --max-paragraphs 32 "$trial"/agent/worker/request-*.response.bin
+```

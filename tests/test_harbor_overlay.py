@@ -142,6 +142,16 @@ source $HOME/.local/bin/env
             self.assertFalse((root / "another/prepared").exists())
 
 
+class ReasoningReplayTests(unittest.TestCase):
+    def test_opt_in_longer_cycle_preserves_the_original_replay(self):
+        replay = import_module("examples.harbor-terminus.replay_reasoning")
+        block = "\n\n".join(str(i) + " paragraph" * 10 for i in range(16)) + "\n\n"
+        self.assertIsNone(replay.first_repeat(block * 6))
+        self.assertIsNone(replay.first_repeat(block * 5, max_paragraphs=32))
+        hit = replay.first_repeat(block * 6, max_paragraphs=32)
+        self.assertEqual((hit["period_paragraphs"], hit["copies"]), (16, 6))
+
+
 class PiRequestTests(unittest.TestCase):
     def test_native_agent_then_tool_free_compaction(self):
         pi = import_module("examples.harbor-terminus.pi_runner")
