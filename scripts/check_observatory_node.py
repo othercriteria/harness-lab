@@ -4,7 +4,7 @@ import argparse
 import hashlib
 from pathlib import Path
 
-from delegate_artifacts import read_file
+from harness_lab.delegation.artifacts import read_file
 from sandbox import Runtime, write_json
 
 RENDERER = "observatory/app.js"

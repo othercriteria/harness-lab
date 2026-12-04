@@ -4,7 +4,7 @@ import argparse
 import json
 
 from delegate_apply import accepted_review, closed_job
-from delegate_artifacts import MAX_METADATA_BYTES, digest, encoded, read_file
+from harness_lab.delegation.artifacts import MAX_METADATA_BYTES, digest, encoded, read_file
 from delegate_job import STORE, read
 from delegate_package import verify_package
 

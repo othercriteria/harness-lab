@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import delegate_apply as application
 import delegate_landing as landing
 import delegate_stage as staging
-from delegate_artifacts import create_snapshot, digest, encoded, export_candidate
+from harness_lab.delegation.artifacts import create_snapshot, digest, encoded, export_candidate
 from delegate_job import atomic, read
 
 

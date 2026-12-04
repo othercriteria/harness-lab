@@ -12,7 +12,7 @@ import shutil
 import uuid
 from pathlib import Path
 
-from delegate_artifacts import create_snapshot, digest, encoded, load_snapshot
+from harness_lab.delegation.artifacts import create_snapshot, digest, encoded, load_snapshot
 from delegate_verify import validate_plan
 from protocol import load_protocol, require_task_protocol
 from runtime_sources import copy_package

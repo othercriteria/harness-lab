@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 
-from delegate_artifacts import read_file
+from harness_lab.delegation.artifacts import read_file
 from delegate_job import RUNS, STORE, TERMINAL, job_path, read, result_envelope, status
 
 

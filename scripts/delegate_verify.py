@@ -5,7 +5,7 @@ import shutil
 import time
 
 from control import deadline
-from delegate_artifacts import digest, encoded, export_candidate, tree_files
+from harness_lab.delegation.artifacts import digest, encoded, export_candidate, tree_files
 
 
 def validate_plan(plan):

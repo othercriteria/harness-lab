@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import delegate_package as packages
-from delegate_artifacts import create_snapshot
+from harness_lab.delegation.artifacts import create_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -356,8 +356,8 @@ class PackageRegistrationTests(unittest.TestCase):
         self.assertEqual(list(package.parent.iterdir()), [package])
 
     def test_frozen_runtime_exports_diff_without_checkout(self):
-        for name in ("delegate_artifacts.py", "harness_lab.py"):
-            shutil.copyfile(ROOT / "scripts" / name, self.project / "scripts" / name)
+        bootstrap = Path("scripts/harness_lab.py")
+        shutil.copyfile(ROOT / bootstrap, self.project / bootstrap)
         source_package = self.project / "harness_lab"
         manifest = ROOT / "harness_lab/runtime-files.txt"
         runtime_files = {"runtime-files.txt", *manifest.read_text().splitlines()}
@@ -417,7 +417,7 @@ assert sys.path == original
             return subprocess.run(
                 [
                     sys.executable, "-EBS", "-c",
-                    "import sys; from delegate_artifacts import export_candidate; "
+                    "import sys; from harness_lab.delegation.artifacts import export_candidate; "
                     "export_candidate(*sys.argv[1:])",
                     str(snapshot), str(workspace), str(destination),
                 ],

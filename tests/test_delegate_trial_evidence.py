@@ -9,14 +9,11 @@ clean_agent_completion) and never candidate acceptance or verification.
 
 import hashlib
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-
-from delegate_trial_evidence import trial_evidence  # noqa: E402
+from harness_lab.delegation.trial_evidence import trial_evidence
 
 TRIAL = "experiment/trial-00-delegated-task"
 REQUEST = TRIAL + "/request-001.request.json"

@@ -1,6 +1,6 @@
 # Delegation artifact helpers: maintainer guide
 
-`scripts/delegate_artifacts.py` and `harness_lab/bounded_diff.py` produce bounded,
+`harness_lab/delegation/artifacts.py` and `harness_lab/bounded_diff.py` produce bounded,
 reviewable artifacts for trusted outer delegation. Nothing in them imports
 candidate code, runs a shell, reads Git metadata, or writes to a checkout. The
 outer caller selects every input and writable path; a successful export is
@@ -38,7 +38,7 @@ data, not approval.
    modifies the checkout and is not an atomic application operation.
 
 ```python
-from delegate_artifacts import create_snapshot, export_candidate, check_application_base
+from harness_lab.delegation.artifacts import create_snapshot, export_candidate, check_application_base
 
 record = create_snapshot(repo, ["src/app.py", "src/lib.py"],
                          ["src/app.py", "tests/test_app.py"], "snapshots/job-1")
