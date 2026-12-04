@@ -130,7 +130,7 @@ class RegistryTests(unittest.TestCase):
             observation = json.loads(Path(updated["observation"]).read_text())
             self.assertEqual(observation["harness_files"], files)
             recipes.append(updated["recipes"])
-        self.assertNotEqual(*recipes)
+        self.assertNotEqual(recipes[0], recipes[1])
 
     def test_startup_failure_has_profile_but_no_invented_template_recipe_or_trials(
         self,

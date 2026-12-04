@@ -1,6 +1,7 @@
 """Exercise the campaign entry points with public config and synthetic host state."""
 
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -84,6 +85,31 @@ class CampaignStartupTests(unittest.TestCase):
             warm["serve_trial"][-5:],
             ["--seeds", "7", "8", "--prefix-warmup-request", str(request)],
         )
+
+    def test_launch_manifest_binds_packaged_sources(self):
+        project = self.root / "checkout"
+        for name in ("scripts", "configs", "tasks/config-overlay", "harness_lab"):
+            (project / name).mkdir(parents=True)
+        for name in ("configs/servers.json", "tasks/config-overlay/task.json"):
+            (project / name).write_bytes((launch_pilot.PROJECT / name).read_bytes())
+        for name in ("uv.lock", "flake.lock", "pyproject.toml"):
+            (project / name).touch()
+        package = project / "harness_lab"
+        (package / "runtime-files.txt").write_text("__init__.py\nprobe.py\n")
+        (package / "__init__.py").touch()
+        (package / "probe.py").write_bytes(b"VALUE = 42\n")
+        (package / "unlisted.py").touch()
+        with (
+            patch.object(launch_pilot, "PROJECT", project),
+            patch.object(launch_pilot, "RUNS_ROOT", self.root),
+            patch.object(sys, "argv", [*self.args, "--output", str(self.campaign)]),
+            patch.object(os, "execv") as launch,
+        ):
+            launch_pilot.main()
+        launch.assert_called_once()
+        files = json.loads((self.campaign / "inputs.json").read_bytes())["files"]
+        self.assertEqual(files["harness_lab/probe.py"], hashlib.sha256(b"VALUE = 42\n").hexdigest())
+        self.assertNotIn("harness_lab/unlisted.py", files)
 
     def test_guard_records_crossing_before_launch_and_closes_campaign(self):
         mib = 2**20

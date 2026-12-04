@@ -1,0 +1,44 @@
+{
+  "source_revision": "90a60d60720c4c4c209c43cb2c315e8dd0630354",
+  "original": {
+    "job_id": "2dbc336186d44558b0bff5e188d5dad4",
+    "package_id": "fa80069fc76effd06c82bdb48c1b025477704d8e124ce25521879dbab624ddea",
+    "snapshot_id": "fc12e19360102d7fff2c1c37d0bb8a9ca18c25019fa579d74c6655174722b019",
+    "config_seed": 19640,
+    "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+    "patch_sha256": "747f6b0f17c65eaaf802f03602e15fb6e6747e3bb8f2b3c41a63586086ec4767",
+    "agent_wall_seconds": 29.96806371200364,
+    "request_wall_seconds": 23.924341288002324,
+    "requests": 10,
+    "clean_completion": true,
+    "cleanup_verified": true
+  },
+  "migrated": {
+    "job_id": "1c0231ff804f4f98abdbc8c032d30245",
+    "package_id": "71a56214a0b9c31640f80385e77bcaf3812f622a283a19a69784aa8446c40e1c",
+    "snapshot_id": "fc12e19360102d7fff2c1c37d0bb8a9ca18c25019fa579d74c6655174722b019",
+    "config_seed": 19640,
+    "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+    "patch_sha256": "747f6b0f17c65eaaf802f03602e15fb6e6747e3bb8f2b3c41a63586086ec4767",
+    "agent_wall_seconds": 23.01774472699617,
+    "request_wall_seconds": 19.10448001199984,
+    "requests": 8,
+    "clean_completion": true,
+    "cleanup_verified": true
+  },
+  "public_assignment_receipt": "results/worker-remaining-graders-package-001.json",
+  "scope": "Same public assignment, model recipe and seed on two runtime snapshots. One paired run. Token generation and request counts varied. Wall times are descriptive.",
+  "fresh_runtime_checks": {
+    "manifest_modules_imported_from_frozen_tree": 103,
+    "continuation_snapshot_controls": [
+      "contents",
+      "executable_mode",
+      "empty_directory",
+      "alias_rejection"
+    ],
+    "real_worker_artifact_matches_original": true,
+    "real_worker_diagnostic_patch_applied": false,
+    "git_reference": "Both backport tips passed public, canonical, behavioral and delivery checks.",
+    "release_channel": "Nine published cases matched the public and canonical matrix."
+  }
+}
