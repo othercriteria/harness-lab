@@ -14,6 +14,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import behavioral_grade as grade
 import grade_issue_selection
 from harness_lab.runtime.control import UnsafeCleanup
+from harness_lab.verification.json_values import json_equal
+
+
+class JsonComparisonTests(unittest.TestCase):
+    def test_compares_json_types_and_rejects_unserializable_values(self):
+        self.assertTrue(json_equal({"a": 1, "b": 2}, {"b": 2, "a": 1}))
+        for actual, expected in (
+            ({"value": True}, {"value": 1}),
+            (1.0, 1),
+            (float("nan"), float("nan")),
+            (set(), set()),
+        ):
+            with self.subTest(actual=actual, expected=expected):
+                self.assertFalse(json_equal(actual, expected))
 
 
 class BehavioralGradeTests(unittest.TestCase):

@@ -8,7 +8,7 @@ import hashlib
 import json
 
 from grade_buildflow import encoded
-from grade_migrations import _same
+from harness_lab.verification.json_values import json_equal
 
 
 def digest(data):
@@ -113,7 +113,7 @@ def check(gate):
             and probe.result["returncode"] == code
             and not probe.result.get("stderr")
             and probe.result.get("stopped_by") is None
-            and _same(actual, expected)
+            and json_equal(actual, expected)
         )
         gate.record(
             name,
@@ -131,7 +131,7 @@ def check(gate):
             raw = gate.read(probe, path)
             actual = json.loads(raw) if json_value else raw.hex()
             value = expected if json_value else expected.hex()
-            valid = _same(actual, value)
+            valid = json_equal(actual, value)
         except (ValueError, OSError):
             actual = None
             value = expected if json_value else expected.hex()

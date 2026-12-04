@@ -254,13 +254,13 @@ def verify_behavior(runtime, submission, task, output):
     elif task in {"event-import", "event-import-guided", "event-import-guided-v2", "event-import-guided-v3", "event-import-guided-v4", "event-import-guided-v5", "event-import-guided-v6", "event-import-guided-v7", "event-import-guided-v8", "event-import-guided-v9", "event-import-guided-v10", "event-import-guided-v11", "event-import-guided-v12"}:
         from grade_events import check
     elif task in {"sqlite-migrations-v5", "sqlite-migrations-v5-guided", "sqlite-migrations-core-guided", "sqlite-migrations-core-guided-v2", "sqlite-migrations-core-guided-v3", "sqlite-migrations-core-guided-v4", "sqlite-migrations-core-guided-v5", "sqlite-migrations-core-guided-v6", "sqlite-migrations-core-guided-v7", "sqlite-migrations-core-guided-v8"}:
-        from grade_migrations_v5 import check
+        from harness_lab.task_graders.sqlite_migrations import check_cli_and_container_validation as check
     elif task in {
         "sqlite-migrations-v2",
         "sqlite-migrations-v3",
         "sqlite-migrations-v4",
     }:
-        from grade_migrations import check
+        from harness_lab.task_graders.sqlite_migrations import check_cli as check
     else:
         raise ValueError(f"No external behavioral gate for {task}")
     try:
