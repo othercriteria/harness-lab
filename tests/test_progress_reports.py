@@ -2,6 +2,7 @@
 
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -9,9 +10,8 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import progress_inspect
-import progress_report
+from harness_lab.progress import inspection
+from harness_lab.progress.report import validate as validate_report
 
 
 def report(**changes):
@@ -40,7 +40,7 @@ class ProgressReportTests(unittest.TestCase):
     def inspect(self, directory):
         output = io.StringIO()
         with redirect_stdout(output):
-            status = progress_inspect.main([str(directory)])
+            status = inspection.main([str(directory)])
         return status, json.loads(output.getvalue())
 
     def test_partial_inspection_retains_claims_in_numeric_order(self):
@@ -100,11 +100,11 @@ class ProgressReportTests(unittest.TestCase):
         evidence = [{"kind": "observation", "observation_id": "o0007"}]
         value = report(evidence=evidence)
         history = SimpleNamespace(expose_ids=True, records={"o0007": {}})
-        self.assertEqual(progress_report.validate(value, history), value)
+        self.assertEqual(validate_report(value, history), value)
         with self.assertRaisesRegex(ValueError, "not from this attempt"):
-            progress_report.validate(value)
+            validate_report(value)
         with self.assertRaisesRegex(ValueError, "Duplicate observation"):
-            progress_report.validate(report(evidence=evidence * 2), history)
+            validate_report(report(evidence=evidence * 2), history)
         self.checkpoint(1, {"progress": value})
         status, result = self.inspect(self.trial)
         self.assertEqual(status, 0)
@@ -121,13 +121,22 @@ class ProgressReportTests(unittest.TestCase):
             report(obstacle="  "),
             report(implemented=["line\x00break"]),
         ]
-        self.assertEqual(progress_report.validate(valid), valid)
+        self.assertEqual(validate_report(valid), valid)
         accepted = self.checkpoint(0, {"progress": valid})
         for n, value in enumerate(invalid, start=1):
             with self.subTest(n=n), self.assertRaises(ValueError):
-                progress_report.validate(value)
+                validate_report(value)
             self.checkpoint(n, {"progress": value})
         status, result = self.inspect(self.trial)
         self.assertEqual(status, 1)
         self.assertEqual(result["report_files"], [accepted])
         self.assertEqual(result["counts"]["malformed_report_count"], len(invalid))
+
+    def test_cli_script_runs_from_outside_checkout_without_site_packages(self):
+        script = Path(__file__).resolve().parents[1] / "scripts" / "progress_inspect.py"
+        result = subprocess.run(
+            [sys.executable, "-EBS", str(script), "."],
+            cwd=self.trial, capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["counts"]["report_count"], 0)

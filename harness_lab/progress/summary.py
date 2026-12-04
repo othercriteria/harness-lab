@@ -15,8 +15,8 @@ and not a futility or termination decision. Truth, relevance, and
 next-action concreteness remain outer review, not mechanical rules here.
 
 The module is data only: standard library plus the shared,
-dependency-free progress_values vocabulary, no I/O, no execution, no
-model calls, no import of progress_report, no validation of individual
+dependency-free values module, no I/O, no execution, no
+model calls, no import of the report validator, no validation of individual
 reports, no evidence resolution, and no mutation of, or retained
 mutable references to, its inputs.
 """

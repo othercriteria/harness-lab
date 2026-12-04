@@ -17,10 +17,11 @@ import json
 
 from harness_lab.evidence.citations import validate_evidence
 from harness_lab.evidence.contract import bounded_text, require_fields
-from harness_lab.progress.values import (
+
+from .values import (
     CHANGE_VALUES,
-    CHECKS_MAX_ITEMS,
     CHECK_RESULT_VALUES,
+    CHECKS_MAX_ITEMS,
     IMPLEMENTED_MAX_ITEMS,
     PAYLOAD_UTF8_BYTES,
     REMAINING_MAX_ITEMS,

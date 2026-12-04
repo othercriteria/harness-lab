@@ -1,0 +1,135 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Move the implementation of scripts/progress_report.py into harness_lab/progress/report.py and scripts/progress_inspect.py into harness_lab/progress/inspection.py. Preserve all implementation behavior and the existing CLI help, output, and exit codes. The packaged inspection module owns main(argv=None); keep scripts/progress_inspect.py as a thin filename entry point that imports main and runs it under the __main__ guard. Remove the old progress_report.py. Use package-relative imports for sibling progress modules. Update context_checkpoint.py and the existing progress-report tests to use the packaged APIs. Remove the now-unneeded scripts/ sys.path setup from those tests and avoid colliding with their report() fixture. Add both package paths to the runtime manifest.\nFor the new CLI boundary, add just one targeted regression in tests/test_progress_reports.py: launch the documented script by absolute filename under Python without site packages from a temporary directory outside the checkout, inspect that empty directory, and verify it succeeds and reports zero progress reports. Retain existing test cases. The Maintainer will compare the richer CLI cases and exercise a real frozen runtime. Your snapshot contains selected sources only.",
+  "base": "77d708e959af2dcdc2861e7e0b1bd6628e8f71a1",
+  "job_id": "627df158fe1c4b5d99c854a872ef8909",
+  "package_id": "1771a004ed5c2119a75a4aa2406eef049aee1e0f52a1353f327c93e260dd84aa",
+  "snapshot_id": "9abf94fdd5969c378e781a9dc9ac4f5e3f2b90f13b654ea06463f1e81abf70fd",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19615,
+  "task_ceiling_seconds": 300,
+  "worker_seconds": 209.796,
+  "dispatch_seconds": 229.916,
+  "requests": 39,
+  "tool_calls": 39,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "d4933fbe5f894269d23e5d2f2bd0509d782f6722335447c5d33af652ccd8929b",
+    "review_sha256": "c08e33fdb2c5d854249e33baa40403884b1e8730ccd1f1ff414914be5aa89f5c",
+    "sealed_patch_sha256": "c46d3ae70e0f1bc17e88458c4807068d0e42141f5abc94d9bcb3ad5cfffdcc99",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "42d4d59c18032364c99392562de53553c3fa0453179d6c56855a4ba7ed720acb",
+  "review": {
+    "decision": "accepted_with_repairs",
+    "artifact": "reviewed-artifact",
+    "notes": "Accepted the two implementations, lazy checkpoint imports, manifest, test migration and CLI launcher. Removed the launcher's redundant package import and lint suppression, sorted imports and made the subprocess test reuse its empty fixture, ignore inherited Python paths and enforce a timeout.",
+    "verification": "Both original and reviewed patches passed the isolated source and external CLI checker. Six CLI cases matched baseline stdout, stderr and exit status on both patches.",
+    "job_id": "627df158fe1c4b5d99c854a872ef8909",
+    "package_id": "1771a004ed5c2119a75a4aa2406eef049aee1e0f52a1353f327c93e260dd84aa",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "711069f1a494509522cb8f3e78b8055788e730b1846c56c2d1e3d6a276ebb429"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "moved the progress report and inspection APIs, retained the filename launcher, updated checkpoint callers and added the CLI regression"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "simplified the launcher, tightened the subprocess regression, sorted imports, updated documentation and verified frozen-runtime and CLI parity"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "The original submission and independently reviewed patch passed the isolated source and CLI checker and preserved stdout, stderr and exit status across six CLI cases. A newly registered Worker runtime reproduced those results and the baseline checkpoint schema/validation digest. The real trial freezer copied both package modules and the filename launcher and ran both consumers from frozen inputs. Ruff, ty, 306 portable tests and 55 affected tests passed.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "711069f1a494509522cb8f3e78b8055788e730b1846c56c2d1e3d6a276ebb429",
+    "job_id": "627df158fe1c4b5d99c854a872ef8909",
+    "paths": [
+      {
+        "after_sha256": "a6496161307e9a0d300a97056fa41273cfdc9c97297e95df7b9629dedd57d536",
+        "path": "harness_lab/progress/inspection.py"
+      },
+      {
+        "after_sha256": "b5cfce5657ce9d28db343ce4dcdfc34287aa5f302817fc466c79cca109638649",
+        "path": "harness_lab/progress/report.py"
+      },
+      {
+        "after_sha256": "34f099d409c1100ea8a3387660158cf41853c62a97792bb822ef97c60b04c0da",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "dc878f87abc83451485e419631de36ac480c1e9e7a6794574ab9cf436a63e9bf",
+        "path": "scripts/context_checkpoint.py"
+      },
+      {
+        "after_sha256": "13afb3ebf00bdf93d3913b6ec0e4fc7cf26851d42a1e8502400d2152874ddb14",
+        "path": "scripts/progress_inspect.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/progress_report.py"
+      },
+      {
+        "after_sha256": "d72bb4661380bc0db88b5d41c9b16046366e9449032239b18c649ccf18995548",
+        "path": "tests/test_progress_reports.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "62195fa69d0d3fad859571b6ede682202163564f8b64ced58fbe62e8c6516c48",
+    "state": "applied"
+  },
+  "integration": {
+    "new_registration": {
+      "package_id": "bac6cca2de8ed0558e3159d157e0088a3312b3c7cdb77ef7d6d803865f5c3c06",
+      "label": "Harness Lab packaged progress reporting move",
+      "snapshot_id": "9abf94fdd5969c378e781a9dc9ac4f5e3f2b90f13b654ea06463f1e81abf70fd"
+    },
+    "checkpoint_schema_and_validation_sha256": "cdc4d75844e0655baeba3d6840ba3b7d1589a989ff177634e0f304ea7dcf2f15",
+    "inspector_before_and_after": [
+      {
+        "fixture": "help",
+        "exit_status": 0,
+        "stdout_sha256": "46bfabcdb2eb3e814c3ec3bc86b17677ea3c1b37c33d700bcbfd61f69e62dfc7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "fixture": "missing argument",
+        "exit_status": 2,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "69d1122a4a185cbd6c38efa2803806a8678a536d413dadba50a379ebc39ab6e6"
+      },
+      {
+        "fixture": "missing directory",
+        "exit_status": 2,
+        "stdout_sha256": "50aace9083afc0c1f547eee391ea195135e3c268c5674ccbca44d1be011654b9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "fixture": "empty",
+        "exit_status": 0,
+        "stdout_sha256": "5ec84a46915297f5232cbb581f06363c2712c7bbe75b6114dad9c7970e726d39",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "fixture": "valid",
+        "exit_status": 0,
+        "stdout_sha256": "30b65c2828110a5cc05b45894c820cc0b05a1b245f4c545c31ae845940dffe0f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "fixture": "mixed",
+        "exit_status": 1,
+        "stdout_sha256": "16dc79644a355ca1de142cdb4df33668e6a615e7836cf0c25e88b99b5cba1e56",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  }
+}

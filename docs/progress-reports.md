@@ -53,6 +53,8 @@ The report's cost is included in the checkpoint request's recorded time and toke
 
 ## Inspecting saved trials
 
+Python callers can use `harness_lab.progress.inspection.inspect_trial` to read a saved trial or `harness_lab.progress.report.validate` to validate a report at submission.
+
 Run `python scripts/progress_inspect.py /path/to/saved/trial` (or supply any trial
 folder). The standard-library CLI prints one JSON object to stdout. It reads
 only immediate entries named `context-checkpoint-NNN.json`, where NNN is at

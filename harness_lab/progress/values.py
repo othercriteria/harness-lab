@@ -1,8 +1,8 @@
 """Shared progress vocabulary for model-authored progress reports.
 
 Single authoritative source for the change and check-result value
-tuples and the text/payload size bounds, shared by progress_report,
-progress_summary, and progress_inspect. Dependency-free and
+tuples and the text/payload size bounds, shared by the report,
+summary, and inspection modules. Dependency-free and
 standard-library-only: plain constants with no import-time work, no
 I/O, and no evidence or framework imports.
 """
@@ -21,8 +21,8 @@ TEXT_BOUND = 300
 # is within its own cap.
 PAYLOAD_UTF8_BYTES = 4096
 # Per-array item-count maxima for the implemented, checks, and remaining
-# report arrays, shared by progress_report (schema maxima, descriptive
-# count text and validation) and progress_inspect (shape validation and
+# report arrays, shared by report (schema maxima, descriptive
+# count text and validation) and inspection (shape validation and
 # associated diagnostics).
 IMPLEMENTED_MAX_ITEMS = 2
 CHECKS_MAX_ITEMS = 2
