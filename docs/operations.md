@@ -78,6 +78,16 @@ A live operator must schedule one GPU workload at a time, check active requests,
 
 A live rehearsal on the reference RTX 4090 used a clean public clone and a fresh virtual environment installed from its lockfile. The Worker corrected the walkthrough’s landing-commit link. The independent evaluator checked the entire edited file, and the Maintainer verified the public destination before applying the patch. Worker time was 34.5 seconds and dispatch through cleanup was 55.9 seconds. The run used the workstation’s existing model store, inference backend and service controls. [Rehearsal receipt](../results/public-worker-rehearsal-001.json)
 
+### Ask Worker to review a proposed change
+
+The Maintainer can give Worker a frozen diff, the relevant callers and the public contract as a normal delegated assignment. Include the consuming code when the change affects a value another component reads. Record the source revision and the exact files in the packet so the Maintainer can reproduce a finding against the same revision.
+
+Allow one new file, `review.json`. Ask for a source location, triggering input, expected and observed behavior, and a check that would distinguish them. An empty findings list is valid. Keep the maximum number of findings small so each one can be checked. Worker needs only its ordinary isolated workspace. The Maintainer owns the GitHub review and merge decision.
+
+The package verifier can check the file shape. Before acting on a finding, follow the cited path through the code or reproduce the behavior in an isolated check. Record confirmed findings, false alarms and known misses independently of the job's clean finish. Report anytime a limited packet leaves the question unresolved.
+
+In a matched review of two actual revisions, Qwen found the incorrect Observatory display in the original and returned zero findings on the fixed reader. Its second illustrative number needed correction. In a separate prospective review of a reproduction guide, Worker reached its deadline after 20 model requests and submitted no review file. A missing file carries no recommendation. [Reviewed packets, independent controls and outcomes](../results/worker-advisory-review-132.json)
+
 ### Attribution for landed Worker contributions
 
 For new contributions, put the model and the part it wrote in the landing commit and PR. This also applies when a hosted agent writes the change directly. The [model credit guide](model-credit.md) gives examples, receipt fields and the squash-merge check.
