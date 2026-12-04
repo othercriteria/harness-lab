@@ -2,7 +2,7 @@
 
 import json
 
-from delegate_artifacts import digest, read_file
+from .artifacts import digest, read_file
 
 TRIAL_PATH = "experiment/trial-00-delegated-task"
 

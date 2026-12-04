@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import delegate_job as jobs
 import observe_jobs
 import with_ollama_released as lifecycle
-from delegate_artifacts import create_snapshot, encoded, export_candidate
+from harness_lab.delegation.artifacts import create_snapshot, encoded, export_candidate
 
 
 class DelegateJobTests(unittest.TestCase):

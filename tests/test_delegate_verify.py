@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import delegate_artifacts as artifacts
+from harness_lab.delegation import artifacts
 import delegate_verify
 
 

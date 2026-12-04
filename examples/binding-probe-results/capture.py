@@ -16,7 +16,7 @@ from replay import PREDICATE_TYPE, STATEMENT_TYPE, sha256
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from delegate_artifacts import export_candidate, load_snapshot, read_file  # noqa: E402
+from harness_lab.delegation.artifacts import export_candidate, load_snapshot, read_file  # noqa: E402
 
 # The Maintainer reviewed this historical host-side launcher before reusing it.
 LAUNCHER = "17dcc66fea19143c270ff8f9cd5e6acc7b6021d106620677c96f74e57bf25af9"

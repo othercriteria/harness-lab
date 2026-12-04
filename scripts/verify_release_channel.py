@@ -4,7 +4,7 @@ import json
 import shutil
 
 from control import deadline
-from delegate_artifacts import tree_files
+from harness_lab.delegation.artifacts import tree_files
 
 
 def verify(runtime, workspace, task, output, remaining):

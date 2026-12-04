@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from delegate_artifacts import create_snapshot, digest, encoded, load_snapshot
+from harness_lab.delegation.artifacts import create_snapshot, digest, encoded, load_snapshot
 from delegate_job import validate_request
 from delegate_package import public_contract_id, register, task_text
 from delegate_verify import validate_plan

@@ -15,7 +15,7 @@ import tempfile
 import uuid
 from pathlib import Path
 
-from delegate_artifacts import (
+from harness_lab.delegation.artifacts import (
     check_application_base,
     digest,
     encoded,

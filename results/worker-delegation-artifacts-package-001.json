@@ -1,0 +1,123 @@
+{
+  "job_id": "d6bb7a4a5b404bcab4c2fc638258d46e",
+  "package_id": "39251921f079b64d4ed212f28f603ad7c99133c6e1c11d206d887f6f49d9c0c8",
+  "snapshot_id": "88a1c67381ab96c78421c029d944ebe71a2b377e123bce1af5496f3a7ff64dfe",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19621,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 59.34998366799846,
+  "dispatch_seconds": 83.39190340800269,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "d45cce2c0a771879048b15e40866bc30c422b7c6031c165bd25be8d8dbef3374",
+  "review": {
+    "artifact": "artifact",
+    "artifact_sha256": "d45cce2c0a771879048b15e40866bc30c422b7c6031c165bd25be8d8dbef3374",
+    "decision": "accepted",
+    "job_id": "d6bb7a4a5b404bcab4c2fc638258d46e",
+    "notes": "The artifact module is byte-identical. The only change inside trial evidence is its relative sibling import. Focused test bodies are unchanged, the initializer is docstring-only and the three files are registered. The other caller, example, integration-test and documentation edits are Maintainer work.",
+    "package_id": "39251921f079b64d4ed212f28f603ad7c99133c6e1c11d206d887f6f49d9c0c8",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Staged and inspected the sealed original. Independently ran the 25 focused tests in isolation. The combined tree passed the 138 affected integration tests; a replay reproduced the original and repaired manifests and diffs and the recorded execution facts from an earlier Worker job."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "d45cce2c0a771879048b15e40866bc30c422b7c6031c165bd25be8d8dbef3374",
+    "job_id": "d6bb7a4a5b404bcab4c2fc638258d46e",
+    "paths": [
+      {
+        "after_sha256": "2dc5a59f942b23842b82b99f01ac1271cbaf97eadc76527a979c4e51705d28c9",
+        "path": "harness_lab/delegation/__init__.py"
+      },
+      {
+        "after_sha256": "abfe4cb6c24211256ef020257375ca101acf95fa8743c31da2ff1104f8f2be58",
+        "path": "harness_lab/delegation/artifacts.py"
+      },
+      {
+        "after_sha256": "5c5dddf0ccf99541149991b5e82361ab6dd0625262c6ce3c10f4af3264e5295e",
+        "path": "harness_lab/delegation/trial_evidence.py"
+      },
+      {
+        "after_sha256": "70157b3cfffe6465e9d599ccf7e89d273bf78cb62bc8ff2287601b5d65d5d8b5",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/delegate_artifacts.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/delegate_trial_evidence.py"
+      },
+      {
+        "after_sha256": "24a5dabb3832778760a398d1c7ee27327871248f3fbc8a9eeea5be1560a0480a",
+        "path": "tests/test_delegate_artifacts.py"
+      },
+      {
+        "after_sha256": "147116eb7d2ef4652e111ff2359c03b7b26c0d756a3d18bd927d8bec412371db",
+        "path": "tests/test_delegate_trial_evidence.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "7721bb2840408e497936349f05f9fc80b5526a150e053b70a014ae79c3e9e198",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "cd5be7e596da2036c21173e16658c624e379dc09",
+  "assignment": "Create the harness_lab.delegation package. Move scripts/delegate_artifacts.py unchanged to harness_lab/delegation/artifacts.py. Move scripts/delegate_trial_evidence.py to harness_lab/delegation/trial_evidence.py, replacing its import from delegate_artifacts with a relative import from .artifacts. Create a docstring-only __init__.py and list all three package files in harness_lab/runtime-files.txt. Remove the old script files. In the two supplied tests replace the old imports with normal package imports, preserving local bindings. Remove obsolete scripts path setup and imports used solely by it, and keep all existing tests. The Maintainer is updating other callers separately. Using mv for the files preserves the implementation. Verify with the two focused unittest modules and report what you checked.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "migrated the artifact and trial evidence modules, package initializer, runtime manifest and two focused test modules"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "migrated the other callers, examples, frozen-runtime integration test and documentation and verified the archived artifacts and trial evidence"
+    }
+  ],
+  "identity_source": "Frozen Worker recipe, profile and target weight digest. Hosted Maintainer identity from the session.",
+  "original_patch_sha256": "b4fdca81258c62090dde96c977cd6f681c0ac22d28b69c04ec028ed9ebfd7148",
+  "requests": 15,
+  "tool_calls": 15,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "e30a385ed1d5c9960019a928195d19f0e9506bd82fc5ddc7842923c1f9546d3f",
+    "review_sha256": "308558345711524e332aefbe759ffb5aa44a7f15c1935cc27d7a5d26c1e7a1e5",
+    "sealed_patch_sha256": "a25ef0934cffbf6ff4557d935cbec8e52ccf952e7ac8b7ff3b03d93980fab786",
+    "reference_withheld": true
+  },
+  "verification": "The first attempt produced an empty artifact and was rejected. The scoped retry passed the isolated 25-test checker and was accepted as submitted. All 138 affected tests passed on both revisions in isolation. The integrated source tree and newly registered runtime reproduced the same archived artifacts and trial evidence. The offline package preparation example and reviewed staging command passed. Ruff, ty and 310 portable tests passed.",
+  "runtime_replay": {
+    "after_package_id": "255983f58159e1e3a2b0ea45289a07dff7cff37f72feacc5fa81a196ee0f0865",
+    "archived_job_id": "627df158fe1c4b5d99c854a872ef8909",
+    "original_artifact_sha256": "bbdface19fb7fb4fdd253c16e4368e65906add94720345dde464dc79eb762a92",
+    "original_diff_sha256": "42d4d59c18032364c99392562de53553c3fa0453179d6c56855a4ba7ed720acb",
+    "reviewed_artifact_sha256": "711069f1a494509522cb8f3e78b8055788e730b1846c56c2d1e3d6a276ebb429",
+    "reviewed_diff_sha256": "d41c3cda770deeafd2cd6399a31d44642b20cbe0b74c75be383d8e953c677bca",
+    "trial_summary_sha256": "cd332d3ce9e6e8294ecd1964c5aecbd9fde2ff66566691225754025fcfd11114",
+    "method": "Re-exported both public trees from one frozen snapshot through the verifier import. The serialized manifests and diffs matched the archived bytes. The job evidence reader reproduced the four recorded execution facts with the trial path rebased to the isolated fixture."
+  },
+  "earlier_attempt": {
+    "job_id": "421fa1dd6e04464bbe29512983d3b780",
+    "package_id": "c3e40ca00cccc082d5ea89b8f632f1eb77f612bf7be8160ecc3bf12b79979228",
+    "original_assignment": "Move scripts/delegate_artifacts.py and scripts/delegate_trial_evidence.py to harness_lab/delegation/artifacts.py and harness_lab/delegation/trial_evidence.py respectively. Create a docstring-only package initializer and list all three files in harness_lab/runtime-files.txt. Remove the two old files. Preserve implementations, contract checks and formats. Use a relative sibling import in trial_evidence. Update maintained import sites in the supplied scripts, examples and tests; keep local bindings and existing launch behavior. The filename-launch package bootstrap is supplied read-only. In the two focused tests for artifacts and trial evidence, remove the obsolete scripts-path setup and imports used solely by it. In tests/test_delegate_package.py adapt the frozen export test (its fixture copy and its embedded Python invocation) so it still exercises real export with only the copied runtime, retaining the negative control and all existing cases. Update the artifact path and example import in docs/delegation-artifacts.md. Limit edits to the migration and report the scope of verification on this partial checkout.",
+    "disposition": "LimitsExceeded",
+    "requests": 64,
+    "worker_seconds": 315.49866236100206,
+    "clean_completion": false,
+    "frozen_check_passed": false,
+    "changed_files": 0,
+    "decision": "rejected",
+    "applied": false,
+    "cleanup_verified": true
+  }
+}
