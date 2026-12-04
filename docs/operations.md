@@ -82,6 +82,18 @@ Use `clean` when Worker completed its handoff. If it timed out with useful edits
 - **Accepted as submitted.** Worker supplied the checkpoint eligibility predicate and 14 tests. The Maintainer verified the helper in isolation and checked that implementations that always allowed or always denied finalization failed the controls. Caller integration was separate Maintainer work. [Landing commit](https://github.com/othercriteria/harness-lab/commit/1410543b7ca025d219d6d9400272a64d9ca01d0f) · [Receipt](../results/checkpoint-finalization-worker-landing-001.json)
 - **Accepted with repairs.** Worker supplied the residency estimator's adjacency and pricing tests. The Maintainer corrected inconsistent timings, consolidated duplicate cases, expanded boundary and batch coverage, and registered the reviewed suite in portable CI. The original tests caught eight faulty implementations. The landed suite caught nine. [Landing commit](https://github.com/othercriteria/harness-lab/commit/967265eeaf33f72fa0f7501fd7ba007bfa66e5e5) · [Receipt](../results/worker-residency-accounting-tests-001.json)
 
+## Stage a Worker submission for review
+
+On the Worker host, give the staging command a closed job ID and a new directory under an existing parent. It verifies the frozen package and the original submission, reconstructs the public files with their execute bits, and prints the package, snapshot and artifact identities and changed paths. This works before an outer review has been written.
+
+```sh
+python3 -S scripts/delegate_stage.py "$job_id" ./candidate
+```
+
+To replay the version selected by a recorded acceptance decision, pass `--reviewed` and a different destination. For an acceptance with repairs the two trees can differ. Inspect the files as data and run candidate checks in the isolated evaluator. Staging leaves the checkout, review decision and application journal alone.
+
+After applying the reviewed patch, run `python3 -S scripts/delegate_landing.py "$job_id"` to start a landing receipt. The JSON joins the frozen recipe and target files, request seed, recorded times, completion and checks, original artifact digest, accepted review and application journal. Inspect the output before publishing it. Add the receiving checkout's base commit, contribution scopes, verification performed outside the job and any repairs when preparing the credit trailers.
+
 ## Watch the outer harness
 
 From a clean clone, `python3 -S scripts/observe.py --example` opens a bundled Worker job with the same timeline and review displays. [Inspect the recorded job](../examples/replaying-worker-trace/README.md#open-the-job-in-observatory)

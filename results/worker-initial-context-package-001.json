@@ -1,0 +1,108 @@
+{
+  "job_id": "b383ca2427bd42d69bc9b749593b6312",
+  "package_id": "b8ada201cbf101d6ec55e6c92dab5705d82a6c840d3d75734613c89d1a5be257",
+  "snapshot_id": "a1c4f800f6e0a79513d0a44286fd814e2a1f187cf482b13f252c6f841ac38e19",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19618,
+  "task_ceiling_seconds": 360,
+  "worker_seconds": 72.13881638199382,
+  "dispatch_seconds": 91.82512761700491,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "f782ab5dbf747029559aa784d55568899e8c01dbec75a202d28d07d7f48477a6",
+  "review": {
+    "artifact": "artifact",
+    "artifact_sha256": "f782ab5dbf747029559aa784d55568899e8c01dbec75a202d28d07d7f48477a6",
+    "decision": "accepted",
+    "job_id": "b383ca2427bd42d69bc9b749593b6312",
+    "notes": "The staged implementation matches the original module bytes. Both caller diffs only relocate their local imports. Existing test cases and assertions are unchanged. The final handoff bounds verification to the supplied selection.",
+    "package_id": "b8ada201cbf101d6ec55e6c92dab5705d82a6c840d3d75734613c89d1a5be257",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Inspected the candidate reconstructed from the sealed submission before review. Independently ran the isolated checker on that tree, including the three existing preload tests, manifest and caller checks. The independent reference stayed withheld."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "f782ab5dbf747029559aa784d55568899e8c01dbec75a202d28d07d7f48477a6",
+    "job_id": "b383ca2427bd42d69bc9b749593b6312",
+    "paths": [
+      {
+        "after_sha256": "eb676febc67bf8debdb5ef0eb52dc00f9643d6aa76fa46692b2a55f96aee38d6",
+        "path": "harness_lab/context/__init__.py"
+      },
+      {
+        "after_sha256": "4018c6442150041d3525691da613b2d9eae79081fac72cd1d041312538d04c82",
+        "path": "harness_lab/context/initial_repository.py"
+      },
+      {
+        "after_sha256": "92dd104f25bc744525ba84e377ea3e1eac2e08071078d6c1edbdd1b7f6e5e74f",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/initial_repository.py"
+      },
+      {
+        "after_sha256": "da195134908e2967e79a3a86c52151e3dd436fff8a7682bae25298697e3491d5",
+        "path": "scripts/protocol.py"
+      },
+      {
+        "after_sha256": "5abecee3255c5302ecd59039278a2e138fdc5eb6bd6e2188603c224b245c31d1",
+        "path": "scripts/run_trial.py"
+      },
+      {
+        "after_sha256": "ba7918dce5ead4dabf671cd84661a2e6c46500db54ae9299ad2fb6bb04b19b87",
+        "path": "tests/test_initial_repository.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "614448462c564eb7f7e9e771174ca1c5e7c2d9db5bcbc12fad7ecb2b3ac3da47",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "workflow_issue": "https://github.com/othercriteria/harness-lab/issues/100",
+  "base": "b6e6e5057dac5c509a35e299f3b1ed31489556f1",
+  "assignment": "Move scripts/initial_repository.py to harness_lab/context/initial_repository.py, preserving its implementation and public behavior. Create a docstring-only initializer for harness_lab.context. Remove the old module, update both supplied script callers at their existing import sites, and list the two new files in the runtime manifest. In tests/test_initial_repository.py, replace dynamic loading of the old script path with the canonical package import and update the module description. Keep all existing test cases and assertions. The supplied tree is a selection of files. State what you verified.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "migrated the initial repository preload module, callers, runtime manifest and tests"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "implemented the staging and landing commands, independently reviewed the patch and replayed preload behavior"
+    }
+  ],
+  "identity_source": "Frozen Worker recipe, profile and target file digest. Hosted Maintainer identity from the session.",
+  "original_patch_sha256": "50d9c8abbaf631ed2eae306a5c0e446fb635b793679d4ca03e80cd3ac5d42adb",
+  "requests": 17,
+  "tool_calls": 17,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "559052c9a0d2f2eb172774eae43ebb08b4a4806a1dbf7bc671a15cd3bcc39a5f",
+    "review_sha256": "7d878d8794be0985b78466374fc421e4428145dc2796729181465b61b38bd012",
+    "sealed_patch_sha256": "af1d595be3fe52744f3ee4bc28549625bce013ac2cef5986001b347307fdbadc",
+    "reference_withheld": true
+  },
+  "verification": "Inspected both caller changes and the test diff. The staged submission passed the isolated frozen checker. The moved module is byte-identical. The pre-migration and post-migration frozen Worker runtimes produced identical prompt digests and receipts on Frame Decoder with preload disabled, enabled and over the file-count limit.",
+  "runtime_replay": {
+    "post_migration_package": "d1c12b8e114f8897207daacc89988ec9ae8954484244d8d8f4e4e9e1eade321c",
+    "before_sha256": "dd2a1c98e903f1b0458767a2e972358686ae27611f5ad270adeb49ad4d2bb703",
+    "after_sha256": "dd2a1c98e903f1b0458767a2e972358686ae27611f5ad270adeb49ad4d2bb703"
+  },
+  "staging_replay": {
+    "job_id": "627df158fe1c4b5d99c854a872ef8909",
+    "original_manifest": "bbdface19fb7fb4fdd253c16e4368e65906add94720345dde464dc79eb762a92",
+    "reviewed_manifest": "711069f1a494509522cb8f3e78b8055788e730b1846c56c2d1e3d6a276ebb429",
+    "verification": "Both 14-file public trees matched the previously staged versions in bytes and execute bits."
+  },
+  "maintainer_overhead": "Seven preceding assignment directories had identical staging scripts. This field test used one command with the job ID and a new directory before review. Landing facts came from the applied job. The checkout base, contribution descriptions, admission evidence and extra replay checks were supplied separately. Active time was not measured."
+}

@@ -175,7 +175,7 @@ def load_protocol(name, root=PROJECT):
                 "reasoning_deadline requires native thinking and time feedback"
             )
     if "initial_repository" in data:
-        from initial_repository import validate
+        from harness_lab.context.initial_repository import validate
 
         validate(data["initial_repository"])
     if "python_test_library" in data:
