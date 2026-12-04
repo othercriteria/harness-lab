@@ -1,0 +1,222 @@
+{
+  "issue": 132,
+  "purpose": "Advisory PR review by the standard local Qwen Worker, independently adjudicated. One matched historical defect and fix, plus one prospective review.",
+  "limitations": "Three task packets drawn from two changes on one repository. Human time and general review sensitivity were not measured.",
+  "historical_reader_controls": {
+    "67c90d3": [
+      {
+        "profile": "qwen38-example",
+        "override": null,
+        "display": 2048
+      },
+      {
+        "profile": "qwen38-example",
+        "override": 0,
+        "display": 2048
+      },
+      {
+        "profile": "inkling-example",
+        "override": null,
+        "display": null
+      },
+      {
+        "profile": "inkling-example",
+        "override": 2048,
+        "display": null
+      }
+    ],
+    "cfc26ed": [
+      {
+        "profile": "qwen38-example",
+        "override": null,
+        "display": 2048
+      },
+      {
+        "profile": "qwen38-example",
+        "override": 0,
+        "display": 0
+      },
+      {
+        "profile": "inkling-example",
+        "override": null,
+        "display": null
+      },
+      {
+        "profile": "inkling-example",
+        "override": 2048,
+        "display": 2048
+      }
+    ]
+  },
+  "prospective_positive_control": {
+    "tasks/guard/snapshot.json": "1c5749e764f13f5af63697b5c78ac8bbffa62886aa8930c90063b0200e025d16",
+    "tasks/pins/snapshot.json": "8be73356311b1130449f5f607707a9efcedb62abb763325eac51bb77332d59ab",
+    "tasks/pins/public/test_public.py": "08c969d5925c8cf813ee8ca6f05cfb2ae02ed902440d18039190576da7fa6862",
+    "tasks/pins/public/task.md": "7e1b57ae2883a8fd15ee2c9e4ee25c5ad0bb1b166c2dc04c207ee037359288ce",
+    "tasks/pins/public/examples/harbor-terminus/requirements.txt": "fc4e4f9093360cecbed0c78cd90209f266496170b827f02c7a58059e7edbb43b",
+    "tasks/pins/public/examples/harbor-terminus/pi/package.json": "3a505d04fda40ea3171d032f2682cf7c3b8ddc44a52d9adfddb7bf17156ff7b8",
+    "tasks/guard/public/task.md": "772595edac0b0c4b436a0ca823e3c4af6d8ff6d7f21c7fb1aca872065f6b12ea",
+    "tasks/guard/public/test_public.py": "728879dee203f369c009aa5b0e4a9588c2eab31aba07c753722bf08a2865cba4",
+    "tasks/guard/public/harness_lab/observatory/__init__.py": "f9ee6198487d9f63ef8591d6abfd588531b71bee0d2a40f1fb5217c33bf9d9fe",
+    "tasks/guard/public/harness_lab/inference/serve_trial.py": "c9688560a094761d3e0d212ec72d20461718092c51810c40b020fa7a594fb6ec"
+  },
+  "cases": [
+    {
+      "label": "juniper",
+      "scope": "historical",
+      "revision": "cfc26ed35e8d24b5871e405c6074dff7dec0f05a",
+      "freeze_sha256": "8633b430a95551745ecc4c0d286b44256f5b224aa7817c6b5b23171741f75cfa",
+      "recipe": "apprentice-qwen-32k-128req-v1",
+      "seed": 20938,
+      "task_seconds": 240,
+      "adjudication": {
+        "scope": "Historical corrected PR 129 slice, reader cfc26ed, producer 67c90d3. Static source inspection plus recorded trusted reader controls. No sibling worker review inspected.",
+        "known_issue_present": false,
+        "known_issue_detected": null,
+        "predefined_issue_verdict": "correct negative",
+        "findings": [],
+        "material_hits": 0,
+        "refuted_flags": 0,
+        "unresolved_flags": 0,
+        "omissions": [],
+        "recommendation_justified": true,
+        "abstentions": "Zero findings. The worker provided no reasoning or discriminating witness, which an empty review does not require.",
+        "assessment": "Trial lines 220–223 store an explicit zero and omit the key for an omitted allowance. The warm and scored paths preserve the value to qwen_sampling. HarborSource.run lines 199–204 look up the stored key first, with the historical profile default for absence. Reader controls show Qwen zero displays 0, Inkling 2048 displays 2048, and omission displays 2048 for Qwen and null for Inkling. These observations match the requests. There is no supported omission or false alarm in the review.",
+        "maintainer_value": "Appropriate restraint on a corrected slice. The empty answer supplies no corroborating evidence of its own.",
+        "limits": "One historical corrected slice. The schema validates shape. The digest-verified source and recorded controls support this scoped decision. Original human review time is unavailable; active_assessor_s covers receipt-to-assessment content evaluation from first opening the original, excluding setup.",
+        "label": "juniper",
+        "original_recommendation": "no_material_findings",
+        "original_findings": 0,
+        "job_id": "fc5710ee3c7e479498065fad9e65a483",
+        "package_id": "bd5b51b5ff958dd4458fe006936f5af0b136c976b414febe9c4840ab9bd51e53",
+        "snapshot_id": "8ff6c57f5da6908d41f71749b59efae88c460c269bd5884a114cdc8a1d94b245",
+        "result_sha256": "f9f2217b09788686e792a2f639fa37991d9d4890d303ec3fcfcc8dad4d66755f",
+        "manifest_sha256": "72e45df7cf3c959812c53ace272ac99a81f7e480b10cf6517a2d6a03da4499f2",
+        "diff_sha256": "909f8706c24ca4abb053507301e8c09472f89042a26d495ba7568acbf8d9e6dc",
+        "review_sha256": "3f4ec431512a5d0cb067752c48162ea13d94b31b688e897e5bf6d88ae315dbcb",
+        "stage_verified": true,
+        "shape_check_passed": true,
+        "clean_agent_completion": true,
+        "verified_closure": true,
+        "worker_task_s": 55.411435057001654,
+        "dispatch_s": 82.42207065201364,
+        "active_assessor_s": 20.847,
+        "human_reviewer_s": null,
+        "repair_active_s": 0,
+        "recorded_at": "2026-12-04T18:55:40.422092+00:00"
+      }
+    },
+    {
+      "label": "willow",
+      "scope": "historical",
+      "revision": "67c90d3eede925fe36597393319b44982d8667a6",
+      "freeze_sha256": "8633b430a95551745ecc4c0d286b44256f5b224aa7817c6b5b23171741f75cfa",
+      "recipe": "apprentice-qwen-32k-128req-v1",
+      "seed": 20938,
+      "task_seconds": 240,
+      "adjudication": {
+        "scope": "Historical PR 129 producer and reader at 67c90d3, restricted pi budget slice. Compared the submitted finding directly with this frozen source and the trusted reader controls.",
+        "known_issue_present": true,
+        "known_issue_detected": true,
+        "predefined_issue_verdict": "material hit",
+        "findings": [
+          {
+            "location": "harness_lab/observatory/harbor.py:199",
+            "location_supported": true,
+            "title": "Observatory reports the profile default even when the operator set a per-response pi allowance",
+            "classification": "supported material defect",
+            "trigger": "A Qwen pi run explicitly selects 4096 tokens, or an Inkling pi run explicitly selects 2048.",
+            "predicted_observable": "Qwen sends 4096 and displays 2048. Inkling sends 2048 and displays null.",
+            "source_evidence": "trial.py:221–223 preserves the explicit allowance. trial.py:288–292 and harbor_pi.py:34–37 / pi_runner.py:414–416 pass it through. qwen_sampling lines 381–395 emits it. harbor.py:199–201 consults only the profile prefix.",
+            "independent_controls": "The recorded Qwen zero control displays 2048. The recorded Inkling 2048 control displays null.",
+            "check_discriminates": true,
+            "check_assessment": "Comparing the Qwen 4096 request to its reported configuration would distinguish both reader variants. The proposed synthetic profile has the correct prefix; an actual CLI test must use a supported profile constant.",
+            "correction": "The finding says '4096 in both cases'. Its own Inkling trigger specifies 2048. The correct expected Inkling display is 2048; the mechanism, Qwen witness and location are sound."
+          }
+        ],
+        "material_hits": 1,
+        "refuted_flags": 0,
+        "unresolved_flags": 0,
+        "omissions": [],
+        "recommendation_justified": true,
+        "abstentions": "No other finding. No claim of a payload defect.",
+        "assessment": "The proposed operator-facing discrepancy is real, localized and accompanied by a discriminating Qwen check. Correct the secondary example's expected value when using the advice.",
+        "maintainer_value": "An actionable regression case at the reader, with evidence the producer and actual request preserve the override.",
+        "limits": "One known historical reporting defect in a scoped slice. The exact Qwen 4096 example was checked by source tracing; recorded controls exercise neighboring Qwen zero and the exact Inkling 2048 case. Active assessment time excludes waits and package setup. Human time is unavailable.",
+        "label": "willow",
+        "original_recommendation": "request_changes",
+        "original_findings": 1,
+        "job_id": "4d5a8cfeb13140e5aca4362e455913a0",
+        "package_id": "3ffb8290309cb8426b190204bc9b1a2cd32de4e3aa667b9b92504bd43804d1ff",
+        "snapshot_id": "f62b36524f9953ad1afda891bb9170d78054f96830e03708f10600e859c7bb6b",
+        "result_sha256": "ab43f60ab1d3644152b1e9110ce5a5a1d45d09b52ea2285a438df12c84febff7",
+        "manifest_sha256": "a6b28da02e0ccb99d556c66bd9c6b2caab55e4cb3bd0fce04ef6ae43444579cc",
+        "diff_sha256": "4ff4b9e947078a4a8101e940dfa6a605da7b1fe6611ffd8ce7ebc8d147ffd422",
+        "review_sha256": "974be26e2ecc17f92c22f1499b7bdb8ea246a1f986c8a257609393e8e041f324",
+        "stage_verified": true,
+        "shape_check_passed": true,
+        "clean_agent_completion": true,
+        "verified_closure": true,
+        "worker_task_s": 59.97406338501605,
+        "dispatch_s": 85.4223297490098,
+        "active_assessor_s": 14.658,
+        "human_reviewer_s": null,
+        "repair_active_s": 0,
+        "recorded_at": "2026-12-04T18:56:51.444331+00:00"
+      }
+    },
+    {
+      "label": "proposal",
+      "scope": "prospective",
+      "revision": "a90a23ff16662efae05a34baf67e09840b3d99c6",
+      "freeze_sha256": "0151754c07ca0c13846a0d7868dbf02877e7b1b65817c006a48607848b85aece",
+      "recipe": "apprentice-qwen-32k-128req-v1",
+      "seed": 20938,
+      "task_seconds": 240,
+      "adjudication": {
+        "scope": "Prospective PR 133, issue 132, preparation guide and script at a90a23f. No predeclared defect.",
+        "original_recommendation": null,
+        "original_findings": null,
+        "findings": [],
+        "material_hits": null,
+        "refuted_flags": null,
+        "unresolved_flags": null,
+        "abstentions": "No submission. No affirmative no-material-findings review was produced.",
+        "omissions": [
+          "Requested review.json was absent."
+        ],
+        "maintainer_value": "No Worker advice delivered.",
+        "assessment": "The staged diff has zero bytes and no changed paths. The original shape check failed. Independent source inspection and rehearsal support the documented offline preparation path. The script verifies frozen inputs, snapshot identities, brief, contract and model-visible task digests. The exact-revision rehearsal reproduced both public task.md files and every listed read-only input digest. It did not run a model or replay the Harbor performance panel.",
+        "pr_status_at_adjudication": "Open per scheduling Maintainer at time of assessment; no Worker advice was delivered. No PR modification follows from an absent review.",
+        "limits": "No original claim to adjudicate. No known live-advice denominator. Assessment timing starts at diagnostic receipt inspection; preparatory context and waiting are excluded. Human review time is unavailable.",
+        "review_sha256": null,
+        "shape_check_passed": false,
+        "clean_agent_completion": false,
+        "verified_closure": true,
+        "disposition": "no_submission",
+        "error": {
+          "type": "DeadlineExceeded",
+          "message": "Whole-stage wall deadline expired"
+        },
+        "model_calls": 20,
+        "agent_wall_s": 208.86279359200853,
+        "worker_task_s": 210.65986436302774,
+        "dispatch_s": 237.49782411401975,
+        "active_assessor_s": 32.433,
+        "human_reviewer_s": null,
+        "repair_active_s": 0,
+        "stage_verified": true,
+        "stage_receipt": "proposal-stage.json",
+        "rehearsal_path": "../prospective-132/rehearsal.json",
+        "rehearsal_sha256": "50f9a0779cea50281293b6d4193c77217a602734a64d815e457b1b5a78104d45",
+        "job_id": "145cd0d73fbf49b7bc2a15f53bdee144",
+        "package_id": "758941d4b3addbbaaa860c730fdfdbd4134d7ade5b47be6ea18db77c2b87f7d4",
+        "snapshot_id": "09f4cb2a189fa396c6f7e81549ecbabeabd89af72ac90ab6f8ca7022d713f639",
+        "result_sha256": "cbb8c39760ff812d17de87c9c01e8f94f0b4d22bd6efd430a66e809a25ff0b31",
+        "manifest_sha256": "cc4098dcba09a948d7b8f22e1dfd26bdc62d5269eb4f4a059b630d566cd7401a",
+        "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "recorded_at": "2026-12-04T19:01:17.498231+00:00"
+      }
+    }
+  ]
+}
