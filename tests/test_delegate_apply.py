@@ -9,8 +9,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import delegate_apply as application
+import delegate_landing as landing
 import delegate_stage as staging
-from delegate_artifacts import create_snapshot, digest, export_candidate
+from delegate_artifacts import create_snapshot, digest, encoded, export_candidate
 from delegate_job import atomic, read
 
 
@@ -135,6 +136,55 @@ class ApplyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cleanup"):
             self.stage()
         self.assertFalse((self.root / "staged").exists())
+
+    def test_landing_facts_bind_original_review_application_and_frozen_recipe(self):
+        self.seal_result()
+        self.apply()
+        state = read(self.job / "state.json")
+        request = {"package_id": state["package_id"], "seed": 42}
+        atomic(self.job / "request.json", request)
+        snapshot_id = read(self.package / "source/snapshot.json")["snapshot_id"]
+        atomic(
+            self.job / "state.json",
+            state
+            | {
+                "request_sha256": digest(encoded(request)),
+                "snapshot_id": snapshot_id,
+                "dispatch_seconds": 85,
+            },
+        )
+        result = read(self.job / "result.json")["result"]
+        atomic(
+            self.job / "result.json",
+            {
+                "result": result
+                | {
+                    "worker_task_seconds": 72,
+                    "clean_agent_completion": False,
+                    "checks_passed": True,
+                }
+            },
+        )
+        config = self.package / "runtime/configs"
+        config.mkdir(parents=True)
+        atomic(config / "servers.json", {"test": {"artifact": {"files": []}}})
+        registration = {
+            "snapshot_id": snapshot_id,
+            "recipe_source": {"task": "old-recipe"},
+            "profile": "test",
+            "task_seconds": 90,
+        }
+        with patch.object(
+            landing, "verify_package", return_value=(self.package, registration)
+        ):
+            facts = landing.landing_facts(self.identifier, self.store)
+            self.assertEqual(facts["recipe_task"], "old-recipe")
+            self.assertTrue(facts["frozen_check_passed"])
+            self.assertFalse(facts["clean_completion"])
+            journal = read(self.job / "application.json")
+            atomic(self.job / "application.json", journal | {"review_sha256": "stale"})
+            with self.assertRaisesRegex(ValueError, "bound to this review"):
+                landing.landing_facts(self.identifier, self.store)
 
     def test_applies_only_reviewed_path_and_records_receipt(self):
         result = self.apply()

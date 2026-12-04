@@ -92,6 +92,8 @@ python3 -S scripts/delegate_stage.py "$job_id" ./candidate
 
 To replay the version selected by a recorded acceptance decision, pass `--reviewed` and a different destination. For an acceptance with repairs the two trees can differ. Inspect the files as data and run candidate checks in the isolated evaluator. Staging leaves the checkout, review decision and application journal alone.
 
+After applying the reviewed patch, run `python3 -S scripts/delegate_landing.py "$job_id"` to start a landing receipt. The JSON joins the frozen recipe and target files, request seed, recorded times, completion and checks, original artifact digest, accepted review and application journal. Inspect the output before publishing it. Add the receiving checkout's base commit, contribution scopes, verification performed outside the job and any repairs when preparing the credit trailers.
+
 ## Watch the outer harness
 
 From a clean clone, `python3 -S scripts/observe.py --example` opens a bundled Worker job with the same timeline and review displays. [Inspect the recorded job](../examples/replaying-worker-trace/README.md#open-the-job-in-observatory)

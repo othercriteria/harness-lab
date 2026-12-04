@@ -63,7 +63,7 @@ def accepted_review(job, identifier, package_id):
     kind = review.get("artifact", "artifact")
     if kind not in {"artifact", "reviewed-artifact"}:
         raise ValueError("Unapproved review artifact location")
-    return kind, review["artifact_sha256"], review_digest
+    return review, review_digest
 
 
 def reconstruct(source, package, expected_digest, staged):
@@ -121,9 +121,9 @@ def materialize(source, package, snapshot, before, manifest, staged):
 
 def apply(identifier, repo=PROJECT, store=STORE):
     job, state = closed_job(identifier, store)
-    kind, artifact_digest, review_digest = accepted_review(
-        job, identifier, state["package_id"]
-    )
+    review, review_digest = accepted_review(job, identifier, state["package_id"])
+    kind = review.get("artifact", "artifact")
+    artifact_digest = review["artifact_sha256"]
     package, _ = verify_package(state["package_id"], store)
     staged = job / ("application-stage-" + uuid.uuid4().hex)
     snapshot, manifest = reconstruct(job / kind, package, artifact_digest, staged)

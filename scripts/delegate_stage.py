@@ -16,7 +16,9 @@ def stage(identifier, destination, *, reviewed=False, store=STORE):
     job, state = closed_job(identifier, store)
     package_id = state["package_id"]
     if reviewed:
-        kind, artifact_digest, _ = accepted_review(job, identifier, package_id)
+        review, _ = accepted_review(job, identifier, package_id)
+        kind = review.get("artifact", "artifact")
+        artifact_digest = review["artifact_sha256"]
     else:
         kind = "artifact"
         result = read(job / "result.json")["result"]
