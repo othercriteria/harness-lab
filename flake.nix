@@ -10,12 +10,19 @@
     flake-utils.lib.eachSystem [ "x86_64-linux" ] (system:
       let
         pkgs = import nixpkgs { inherit system; };
+        workerRuntimeStore = import ./nix/worker-runtime-store.nix { inherit pkgs; };
+        workerTestStore = import ./nix/worker-runtime-store.nix {
+          inherit pkgs;
+          extraRoots = with pkgs.python313Packages; [ hypothesis attrs sortedcontainers ];
+        };
         devTools = {
           inherit (pkgs) poethepoet pre-commit ruff ty;
           inherit (pkgs.python313Packages) coverage;
         };
         pipPins = pkgs.lib.mapAttrsToList (name: tool: "${name}==${tool.version}") devTools;
       in {
+        packages.worker-runtime-store = workerRuntimeStore;
+        packages.worker-hypothesis-store = workerTestStore;
         packages.inkling-llama-server = let
           cudaPkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
         in cudaPkgs.callPackage ./nix/inkling-llama-server.nix { };
@@ -30,6 +37,8 @@
               util-linux procps time
               opencode aider-chat
             ]);
+            HARNESS_LAB_WORKER_RUNTIME_STORE = workerRuntimeStore;
+            HARNESS_LAB_WORKER_HYPOTHESIS_STORE = workerTestStore;
             UV_PYTHON = "${pkgs.python313}/bin/python3.13";
             UV_PYTHON_PREFERENCE = "only-system";
             UV_PYTHON_DOWNLOADS = "never";
