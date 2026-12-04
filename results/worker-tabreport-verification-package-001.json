@@ -1,0 +1,209 @@
+{
+  "job_id": "e0baf8e28a6b41fb912252c4ff10913a",
+  "package_id": "ba5df9b840d1a7b1f5c3c818a29ee0c83be5be248edc4468e39e160bdd7be3f3",
+  "snapshot_id": "bce5dc77260c5b8f9942c4bf831026344d12edd424193c2ebc798fc3931bc86e",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19635,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 68.71624967599928,
+  "dispatch_seconds": 93.25109468100709,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "146480729c72725baeb6d97a11b4d7dbfb43f9e001c435a84d1893b8f529d121",
+  "review": {
+    "artifact": "artifact",
+    "artifact_sha256": "146480729c72725baeb6d97a11b4d7dbfb43f9e001c435a84d1893b8f529d121",
+    "decision": "accepted",
+    "job_id": "e0baf8e28a6b41fb912252c4ff10913a",
+    "notes": "Accepted original. Both grader files match their original bytes. The two dispatcher imports and manifest entries bind them to their new package paths.",
+    "package_id": "ba5df9b840d1a7b1f5c3c818a29ee0c83be5be248edc4468e39e160bdd7be3f3",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Independently checked the sealed submission and ran 12 affected tests before and after integration. Replayed the maintenance and diff starters and references via the real dispatch and isolated CLI runtime before the move and from a newly frozen Worker runtime. The full ordered case/setup/check observations matched after omitting wall timings."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "146480729c72725baeb6d97a11b4d7dbfb43f9e001c435a84d1893b8f529d121",
+    "job_id": "e0baf8e28a6b41fb912252c4ff10913a",
+    "paths": [
+      {
+        "after_sha256": "cd63801218711e0eec85bc9176ee5d75727f02e1810ae0bee2147e0b1a4b6738",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "c889ee98b469d222a6f86a2117e17a697749f90010c0428d0f55942cd36b3209",
+        "path": "harness_lab/verification/tabreport.py"
+      },
+      {
+        "after_sha256": "e599d2eba5894d39eaae7b53317b7cd39037ab795ad6e7b5f34935755ae5c624",
+        "path": "harness_lab/verification/tabreport_diff.py"
+      },
+      {
+        "after_sha256": "c5681ce49948b697568c983d2efb15ddc10a473ede0dc7900b30ab503f941ab9",
+        "path": "scripts/behavioral_grade.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_tabreport.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_tabreport_diff.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "b0dca8e35114c6cb535780538f0890e03059e4a1e629f9aba9aaf0b07e4df09b",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "b56060ba21a5a2ca1b796c2176722df2544cb948",
+  "assignment": "Move scripts/grade_tabreport.py to harness_lab/verification/tabreport.py and scripts/grade_tabreport_diff.py to harness_lab/verification/tabreport_diff.py. Keep the two module files byte-for-byte identical to their respective sources. Remove the old files. In scripts/behavioral_grade.py update only the two corresponding local imports so tabreport-maintenance and tabreport-diff dispatch to their respective packaged checks. Register each new package-relative path once in harness_lab/runtime-files.txt, preserving existing entries. Use standard-library checks in this partial checkout to verify the moves, imports and CSV behavior. Full sandbox dispatch with the two task fixtures is handled by the Maintainer. Report the scope of your verification.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Moved both tabreport behavioral graders, updated their dispatcher imports and registered the package paths."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Scoped the move and reviewed the sealed patch and the before/after isolated CLI behavior."
+    }
+  ],
+  "requests": 14,
+  "tool_calls": 14,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "3ae3f800ccbf43c049d4440e14ec2816abcd82861bf8d4b85be7ac8ae7062961",
+    "review_sha256": "eb25df1aa1304b60d05da7517e1e1aa1a3b600791fe6bc1087f02c80fbeed139",
+    "sealed_patch_sha256": "57d7329709390e91aa47cd4c130870ceb2e41f38b08b2ff276f84a2c33032e91",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "17e2effbaa18300bd54a85e4c221b9635f5e0e3e6b2e7bcbf43f04752122ea21",
+  "verification": {
+    "affected_tests_before_and_after": 12,
+    "frozen_post_migration_package_id": "614abb90370ed55e7fe57c74f619d0550f5d72001dd3b945f77d32aac5e9f71e",
+    "method": "Compared current public starter and supplied reference for each task through the existing behavioral dispatcher, with every task CLI call executed in the real sandbox. Compared the original runtime with a newly registered runtime. Case and setup receipts and every check record were compared after removing wall_seconds and worker_wall_seconds. Each runner retained its original receipts.",
+    "normalized_observations_sha256": "6e24a0dc6e1db9f38119309bf6a227248a7166bb5fb7df018844559ac3f76f06",
+    "matrix": {
+      "tabreport-maintenance-starter": {
+        "checks": [
+          [
+            "combined-selection-and-effort",
+            false
+          ],
+          [
+            "markdown-file-output",
+            false
+          ],
+          [
+            "csv-ties-and-no-total",
+            false
+          ],
+          [
+            "bad-duration",
+            true
+          ],
+          [
+            "whitespace-header",
+            true
+          ],
+          [
+            "header-only",
+            false
+          ]
+        ],
+        "passed": false,
+        "sandbox_calls": 6
+      },
+      "tabreport-maintenance-reference": {
+        "checks": [
+          [
+            "combined-selection-and-effort",
+            true
+          ],
+          [
+            "markdown-file-output",
+            true
+          ],
+          [
+            "csv-ties-and-no-total",
+            true
+          ],
+          [
+            "bad-duration",
+            true
+          ],
+          [
+            "whitespace-header",
+            true
+          ],
+          [
+            "header-only",
+            true
+          ]
+        ],
+        "passed": true,
+        "sandbox_calls": 6
+      },
+      "tabreport-diff-starter": {
+        "checks": [
+          [
+            "file-json",
+            false
+          ],
+          [
+            "stdin-before",
+            false
+          ],
+          [
+            "csv-output",
+            false
+          ],
+          [
+            "duplicate-preserves-output",
+            false
+          ],
+          [
+            "empty-csv",
+            false
+          ]
+        ],
+        "passed": false,
+        "sandbox_calls": 5
+      },
+      "tabreport-diff-reference": {
+        "checks": [
+          [
+            "file-json",
+            true
+          ],
+          [
+            "stdin-before",
+            true
+          ],
+          [
+            "csv-output",
+            true
+          ],
+          [
+            "duplicate-preserves-output",
+            true
+          ],
+          [
+            "empty-csv",
+            true
+          ]
+        ],
+        "passed": true,
+        "sandbox_calls": 5
+      }
+    }
+  }
+}
