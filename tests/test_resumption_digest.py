@@ -5,17 +5,11 @@ logic from run_checks; no shell commands, services, or Git are involved.
 """
 
 import os
-import sys
 import tempfile
 import unittest
 
-sys.path.insert(
-    0,
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "scripts"),
-)
-
-from json_text import encoded
-from resumption_digest import MAX_BYTES, MAX_FILES, build
+from harness_lab.context.json_text import encoded
+from harness_lab.context.resumption_digest import MAX_BYTES, MAX_FILES, build
 from harness_lab.tools.run_checks import identity, snapshot
 
 # "inner original\n" and "inner modified\n" are the same byte length, so a

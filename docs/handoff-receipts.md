@@ -5,7 +5,7 @@ A maintainer guide for outer reviewers who receive a delegated attempt's
 authoritative: [`scripts/finish_attempt.py`](../scripts/finish_attempt.py)
 builds the envelope, [`harness_lab/evidence/citations.py`](../harness_lab/evidence/citations.py) renders the
 bounded observation view, and
-[`scripts/resumption_digest.py`](../scripts/resumption_digest.py) builds the
+[`harness_lab/context/resumption_digest.py`](../harness_lab/context/resumption_digest.py) builds the
 current-state facts. This guide describes what the receipt records and what it
 deliberately does not say.
 
