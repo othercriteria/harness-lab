@@ -173,6 +173,7 @@ def control_actions(task):
     target = CONTROL_FILE[task]
     setup = {
         "polyglot-c-py": "mkdir -p polyglot",
+        "polyglot-rust-c": "mkdir -p polyglot",
         "fix-git": "git switch -c harbor-control",
     }.get(task, "true")
     actions = [

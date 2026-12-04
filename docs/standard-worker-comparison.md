@@ -1,4 +1,4 @@
-# Four coding harnesses on the same local model
+# Comparing coding harnesses on the same local model
 
 Worker, Aider and OpenCode took similar time on a small evidence reader. Aider
 was much faster on an issue exporter, where almost every implementation still
@@ -8,7 +8,7 @@ both the timing and the reason a maintainer might reject an artifact.
 
 ## How the comparisons work
 
-All four harnesses talk to the same local model on one RTX 4090. The Lab gives
+The repository comparisons use the same local Qwen weights on one RTX 4090. The Lab gives
 each a disposable workspace, then runs the submitted code in a separate
 evaluator. The **warm time** starts with the model ready and ends after the
 attempt and any in-budget verification. Loading the weights, priming the first
@@ -173,7 +173,17 @@ Issue-selection evaluator v2 now checks that issue 7 spelled with 4,500 leading 
 
 The same CPU study compared the first green workspace with the final submission for all 20 Worker attempts. [What changed after the public tests passed](worker-handoff-decisions.md#what-happened-after-the-first-green-suite)
 
+## A matched pi attempt on the evidence reader
+
+Pi 0.83.0 completed the frozen evidence-reader assignment in **91.8 seconds** from workspace preparation through verification. It passed all four canonical tests and all three external cases. At the same seed, OpenCode took 38.9 seconds, Worker 41.5 seconds, Aider 47.8 seconds and mini-SWE-agent 97.4 seconds. All five passed those machine checks. Pi has one observation here.
+
+The pi run used seed 19550, the same Qwen weights, backend arguments, 32k context, 2,048-token reasoning cap and 240-second task ceiling as the earlier comparison. Its first scored messages and tool definitions matched the warm-up. Pi used its native tools across a remote-operation boundary. Its workspace and the two evaluators came from the original workstation freeze.
+
+Pi changed the two permitted source files. The model's claim about invoking the CLI from three working directories initially looked more specific than its shell history supported. The passing public test supplied the third invocation, from the manifest's parent. In a self-test, pi used an incorrect expected digest, inspected the mismatch and reran the check with the corrected input. The final handoff was supported. [Comparison receipt](../results/pi-comparison-121.json) · [pi setup and traces](../examples/harbor-terminus/pi.md)
+
 ## Upstream terminal tasks
+
+A three-harness comparison crossed Worker, Terminus-2 and pi with Qwen and Inkling. All six attempts failed the Rust/C++ polyglot task, and all six earned full reward on the certificate task across two campaigns. The traces distinguish compiler failures, timeouts and reasoning that filled a response before the model took an action. [Three-harness comparison and independent checks](../examples/harbor-terminus/pi.md#a-hard-task-on-both-local-models)
 
 Worker and Harbor’s Terminus-2 both earned the upstream reward on a polyglot and a Git recovery task using the same local Qwen model. Worker finished the Git task in 40.3 seconds and Terminus in 157.7 seconds. Both submissions preserved the requested Git ancestry. On polyglot, Worker finished in 271.7 seconds and Terminus in 366.4 seconds. A follow-up check found that only Terminus’s C submission gave the correct result for `F(94)` and `F(100)`. Each task has one completed pair, and the record preserves an earlier Worker adapter interruption. [Recipe, timings and independent checks](../examples/harbor-terminus/README.md#what-changed-with-worker)
 

@@ -1,0 +1,76 @@
+# Run pi on a prepared Harbor task
+
+The Lab runs pi 0.83.0 with its own system prompt, conversation loop, tool schemas, file editing and final response. Each of its four tools operates inside the offline task container. The verifier receives the same submitted files as it does from Worker and Terminus-2.
+
+## Prepare the controller
+
+Use the Lab dev shell with Node 24.19.0. Set `HARBOR_SMOKE_ROOT` to a new bulk directory. Stage the controller while network access is available.
+
+```sh
+example="$PWD/examples/harbor-terminus"
+poe harbor-setup "$HARBOR_SMOKE_ROOT" polyglot-rust-c
+mkdir -p "$HARBOR_SMOKE_ROOT/pi"
+cp "$example/pi/package.json" "$example/pi/package-lock.json" "$HARBOR_SMOKE_ROOT/pi/"
+npm ci --prefix "$HARBOR_SMOKE_ROOT/pi" --cache "$HARBOR_SMOKE_ROOT/npm-cache" \
+  --ignore-scripts --no-audit --no-fund
+```
+
+Under the restoring GPU transaction described in the [Harbor guide](README.md), use this as the client command. Each invocation needs a fresh label. The default profile loads Qwen. The Inkling invocation selects its 32k profile explicitly.
+
+```sh
+"$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" pi-qwen-001 polyglot-rust-c pi
+"$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" pi-inkling-001 polyglot-rust-c pi \
+  --profile inkling2-mini-b12966-32k-q8kv-fit1536
+```
+
+The task declares a 900-second agent phase. Model loading, a one-token warm-up using pi's first prompt and tools, and verifier execution have separate clocks. The scored CLI starts a fresh session. The controller requests medium thinking in pi. The local provider uses the backend's thinking template and sends the Qwen recipe's 2,048-token reasoning budget. Inkling uses its backend default. Both use temperature 0.6 and seed 19550. The Harbor pi adapter allows 8,192 generated tokens per response, 128 model requests and up to 60 seconds per shell operation, all subject to the agent deadline.
+
+## Inspect an attempt
+
+Harbor Observatory shows pi's model, phase limits and native ATIF steps. For the underlying evidence, open these paths under `trials/<name>/`.
+
+| File | What it records |
+| --- | --- |
+| `timing.json` | Effective Harbor phase limits and, after completion, elapsed trial time |
+| `agent/pi/request-001.json` | Effective request to the owned model endpoint, including the four tool definitions |
+| `agent/pi/sessions/*.jsonl` | pi's native append-only session, including tool observations and the final message |
+| `agent/trajectory.json` | ATIF projection using Harbor 0.27.0's pi session reader |
+| `result.json` and `verifier/ctrf.json` | Independent verifier reward, individual checks and phase timestamps |
+
+Harbor's installed pi adapter places the client in the task environment. Here the client runs in a separate bubblewrap namespace with the immutable Node closure, staged dependencies, empty working directory and private session log. A private Unix socket carries model requests and tool operations. The agent-controlled shell has access only to the disposable task environment. Commands run as the Worker task user under the same descendant cleanup. The two environments share neither a mount nor a network. Pi reads text files remotely, and its native edit tool computes replacements in the controller. Shell output arrives on command completion. Task-local extension discovery is disabled. [Upstream pi remote-operations example](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/ssh.ts) · [Harbor pi adapter](https://github.com/harbor-framework/harbor/blob/main/src/harbor/agents/installed/pi.py)
+
+## A hard task on both local models
+
+All six scored attempts earned zero on `polyglot-rust-c` at seed 19550. The task asks for one source file that compiles as both Rust and C++ and calculates Fibonacci numbers. The independent verifier received only that source. Its oracle passed, its empty submission failed, and its scripted transfer control delivered the marker and failed grading as expected. The image contains rustc 1.75.0 and g++ 13.3.0. The brief names g++ 13.2.0.
+
+| Model | Harness | Agent time | What reached the verifier |
+| --- | --- | ---: | --- |
+| Qwen3.8-27B | Worker | 776.0 s | Both compilers rejected the file. The agent used 65,536 generated tokens. |
+| Qwen3.8-27B | Terminus-2 | 900.0 s | Both compilers rejected the file. The agent timed out. |
+| Qwen3.8-27B | pi | 340.4 s | Rust passed the five upstream inputs. C++ compilation failed. |
+| Inkling 2 Mini | Worker | 679.2 s | No source. One shell inspection, followed by three length-limited reasoning-only responses. |
+| Inkling 2 Mini | Terminus-2 | 900.0 s | No source. The agent timed out. |
+| Inkling 2 Mini | pi | 85.9 s | No source. The first response spent all 8,192 tokens reasoning without a tool call. |
+
+Qwen/pi's last agent message ended at the context boundary. Pi successfully summarized the session and exited with code zero. The trace ended there, without a completed handoff. An earlier Qwen/pi attempt uncovered a bridge bug on the tool-free summary request. Its 353.9-second trace is retained as integration evidence and excluded from the table. A scripted CPU session exercised native compaction before the corrected run.
+
+The Rust-only result is independently reproducible from the submitted file. Fresh, unprivileged recompilation succeeded and the binary also returned the correct values at inputs 46 and 47. Both language versions of the upstream oracle passed all five graded cases and failed the supplemental check at 46. The task's reward covers a smaller input range than unrestricted Fibonacci. [Receipts, clocks and independent checks](../../results/pi-comparison-121.json)
+
+### What other evaluators saw
+
+A pi user reported an unusually close analogue. On Terminal-Bench 2.0 with Sonnet 4.6 and pi 0.53.0, this same task consumed 34,048 tokens in a single response and produced zero tool calls. Our Inkling/pi ceiling was a Lab setting of 8,192. The recurrence makes tokens spent before the first action worth measuring. It leaves open whether more output, an earlier reasoning cutoff, or another turn would help. [Firsthand pi report](https://github.com/earendil-works/pi/discussions/1606)
+
+Benchmark version matters here. The Terminal-Bench team reported a 74.3 percentage-point increase in pass rate for this task between 2.0 and 2.1 across its evaluated agent-model pairs. The earlier grader could reject builds that left ordinary compilation byproducts. A separate 2.1 report identified stale binaries as a source of false positives when compiler exit codes are ignored. Our separate verifier received only `main.rs`, and the supplemental audit checked each compiler's exit status. [Terminal-Bench 2.1 release analysis](https://www.tbench.ai/news/terminal-bench-2-1) · [Grader audit](https://github.com/harbor-framework/terminal-bench/issues/631) · [2.1 verifier report](https://github.com/harbor-framework/terminal-bench-2-1/issues/185)
+
+The six local losses make this a useful diagnostic for reaching the first tool call, handling a full context and distinguishing a clean CLI exit from a finished task. They give little leverage for ranking the harnesses. A prospective budget experiment can hold the wall clock fixed and vary one limit at a time before moving to a fresh task. [Long-task token allowance follow-up](https://github.com/othercriteria/harness-lab/issues/124)
+
+### Can the same pi setup complete a terminal task?
+
+Both pi runs on `openssl-selfsigned-cert` finished with a final handoff and passed all six upstream checks. The earlier Worker and Terminus-2 runs used the same prepared task checksum and the same agent and verifier images. Each cell is one observation. Times cover the agent phase.
+
+| Model | Worker (earlier) | Terminus-2 (earlier) | pi |
+| --- | ---: | ---: | ---: |
+| Qwen3.8-27B | 92.0 s | 59.3 s | 54.0 s |
+| Inkling 2 Mini | 36.3 s | 85.8 s | 49.3 s |
+
+Inkling/pi made ten tool calls and Qwen/pi made eight. A separate offline check confirmed both self-signatures, key and certificate matches, 365-day validity periods, and the dates and fingerprints in the reports. Both submissions stored the key and combined PEM with mode `0600`. This establishes that both local models can use pi’s tools and finish a multi-step task under the tested configuration. [Earlier certificate comparison](../../results/harbor-cert-verifier-modes-085.json) · [New pi attempts and audits](../../results/pi-comparison-121.json)

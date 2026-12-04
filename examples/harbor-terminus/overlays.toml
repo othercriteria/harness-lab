@@ -43,3 +43,9 @@ apt = ["python3"]
 digest = "4c948a4e630af2435ae0a19108fc0814a946ac2fa29a512469e0fc77b38c8c12"
 artifacts = ["/app/ssl", "/app/check_cert.py"]
 control_file = "check_cert.py"
+
+[polyglot-rust-c]
+digest = "3ba84f0e138a4b65e58c53f920a0fc852571e6402901c3bdbb876e9dab6e6c5e"
+artifacts = ["/app/polyglot/main.rs"]
+control_file = "polyglot/main.rs"
+apt = ["python3"]

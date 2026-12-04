@@ -60,9 +60,11 @@ def run(
     root = root.resolve()
     single_task = agent in TASKS
     if single_runner is not None and (
-        not single_task or single_runner not in {"worker", "terminus-2"}
+        not single_task or single_runner not in {"worker", "terminus-2", "pi"}
     ):
-        raise ValueError("A runner selection requires a task and worker or terminus-2")
+        raise ValueError(
+            "A runner selection requires a task and worker, terminus-2 or pi"
+        )
     if (worker_profile != QWEN_PROFILE or seed != 19550) and not single_task:
         raise ValueError("Custom model or seed requires a single task")
     if not single_task and agent not in {"terminus-2", "worker", "followup", "timing"}:
@@ -158,7 +160,8 @@ def run(
                     (second, "worker"),
                 ]
             for task, agent in schedule:
-                name = f"h{79 if agent == 'worker' else 78}-{task}-{label}"
+                prefix = {"worker": "h79", "terminus-2": "h78", "pi": "h121"}[agent]
+                name = f"{prefix}-{task}-{label}"
                 if not owned_listener(identity, port):
                     raise RuntimeError("Owned backend listener disappeared")
                 log_name = name if followup else task
