@@ -17,7 +17,15 @@ poe harbor-setup "$HARBOR_SMOKE_ROOT" prove-plus-comm
 
 The command installs the pinned Harbor controller in the experiment directory, resolves short names against the pinned Terminal-Bench 2.1 manifest, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
 
-The prepared overlays cover `raman-fitting`, `prove-plus-comm`, `fix-git`, `polyglot-c-py`, `log-summary-date-ranges`, and `cancel-async-tasks`. For another task, `--fetch-only` downloads it for inspection. This also accepts a fully qualified public Harbor package such as `org/name@sha256:<digest>`. A new runnable overlay needs its upstream image, work directory, submitted paths and offline verifier dependencies established first. Use `--controls-only` to repeat the CPU checks under fresh trial IDs. A fresh root preserves earlier preparations when rebuilding images.
+The [overlay registry](overlays.toml) lists the supported tasks and the files or directories each submits. For example, `regex-log` transfers one text file, `fix-git` transfers a repository including its branches, and `prove-plus-comm` transfers both a source file and a compiled proof.
+
+To investigate another task from this release, run `poe harbor-setup "$HARBOR_SMOKE_ROOT" TASK --inspect-image`. It verifies the package, pulls the tag named in its manifest and reports the image digest, working directory and upstream artifact declaration. Use `--fetch-only` to inspect the package without pulling its image. Fetch-only also accepts public packages as `org/name@sha256:<digest>`.
+
+For a task using the standard pytest verifier, pin the discovered digest in the registry, select the outputs the verifier needs, and list any extra agent-side packages. Preparation checks the pinned image's work directory against the expected path (default `/app`). Harbor receives the selected paths as trial artifacts. Use a fresh bulk root for each preparation. New preparations get distinct Docker tags, so a rebuild can coexist with earlier images. Use `--controls-only` to repeat the three checks with fresh trial IDs. Tasks with a different verifier command, special setup or a repository-aware transfer probe still need explicit code. Read the upstream verifier wrapper before admitting a new entry.
+
+For tasks declaring pip dependencies, `--stage-wheels` downloads binary wheels at build time and configures offline pip inside the agent image. The default preinstalls those packages. Select the mode before running controls and use the same prepared images for both agents.
+
+We rehearsed the declarative path with a single text file, a Git repository and a numerical result. All 12 CPU controls across four preparations behaved as expected, including branch and commit transfer. For Raman, neither NumPy nor SciPy was importable before the staged installation. With the network disabled, pip installed both into the Worker user's home in 5.4 and 5.6 seconds. The same command took 0.4 seconds with the packages preinstalled. The reference solution's execution was 7.1 seconds with staged wheels and 2.0 seconds with preinstallation. Use staged wheels to include dependency discovery and installation in a future scored task. Use preinstallation to reproduce the earlier Raman panel. These CPU probes measure installation once the packages have been selected. [Preparation and trial receipts](../../results/harbor-regex-overlay-001.json)
 
 For a scored run of a single supported task, append its name after the label in the [restoring GPU command](#run-one-warm-attempt-per-task). This runs Worker then Terminus-2 on the locally prepared images with task-declared timeouts. Size the outer session budgets for both attempts and their verification phases. If a pair stops early, use a fresh session label and append just the outstanding runner after the task name, for example `raman-fitting terminus-2`. Record that the backend was loaded again.
 
@@ -37,7 +45,9 @@ git -C "$HARBOR_SMOKE_ROOT/upstream" checkout --detach 12b7565679ce5006230b82066
 uv venv --python 3.13 "$HARBOR_SMOKE_ROOT/.venv"
 client="$HARBOR_SMOKE_ROOT/.venv/bin/python"
 uv pip install --python "$client" -r "$example/requirements.txt"
-python "$example/prepare.py" "$HARBOR_SMOKE_ROOT"
+# The historical baseline archive uses the image tags from this revision.
+git show 8e5ef8c:examples/harbor-terminus/prepare.py > "$HARBOR_SMOKE_ROOT/prepare_historical.py"
+python "$HARBOR_SMOKE_ROOT/prepare_historical.py" "$HARBOR_SMOKE_ROOT"
 for task in polyglot-c-py fix-git; do
   for agent in oracle nop; do
     env -i PATH="$PATH" HOME="$HARBOR_SMOKE_ROOT/controller-home" \
@@ -126,7 +136,9 @@ The second panel uses `log-summary-date-ranges`, which submits a CSV, and `cance
 
 ```sh
 git -C "$HARBOR_SMOKE_ROOT/upstream" sparse-checkout set tasks/log-summary-date-ranges tasks/cancel-async-tasks
-python "$example/prepare.py" "$HARBOR_SMOKE_ROOT" log-summary-date-ranges cancel-async-tasks
+# The historical baseline archive uses the image tags from this revision.
+git show 8e5ef8c:examples/harbor-terminus/prepare.py > "$HARBOR_SMOKE_ROOT/prepare_historical.py"
+python "$HARBOR_SMOKE_ROOT/prepare_historical.py" "$HARBOR_SMOKE_ROOT" log-summary-date-ranges cancel-async-tasks
 ```
 
 Run `trial.py TASK AGENT NAME` in the clean controller environment for each task and each of `oracle`, `nop` and `worker-control`. Expect rewards of 1, 0 and 0, respectively. The Worker control also checks that its edited file reached the verifier. Preparation retains the upstream async verifier’s driver-copy step and uses the log oracle’s preinstalled command-line utilities.
@@ -174,3 +186,17 @@ Worker parsed the file, found multiple peaks and tried several explanations for 
 Terminus chose two prominent raw-axis features, fitted them, checked the JSON structure and confirmed completion in eight turns. Its reported centers were 10,436.7 and 19,197.9. An offline check applied its parameters on the reference axis and measured root mean squared intensity errors of 2,918 for G and 9,002 for 2D. The reference fit scored 357 and 359 on the same points. [Residual check](check_raman_fit.py) · [Results and fit parameters](../../results/harbor-raman-smoke-001.json)
 
 The public brief leaves the axis units, width convention and fit windows implicit. These are documented sources of disagreement. Contributors reported agents that identified the right features but returned raw coordinates or full widths, and five trials that failed solely on the window-sensitive 2D background estimate. Z.ai published a clarified version in a separate dataset. We retain the original brief to observe how agents test competing interpretations, spend their budgets and communicate uncertainty. One attempt per harness illustrates two possible behaviors. [Axis and width report](https://github.com/harbor-framework/terminal-bench-2-1/pull/1) · [Fit-window study](https://github.com/harbor-framework/terminal-bench-2-1/pull/259) · [Z.ai revision](https://huggingface.co/datasets/zai-org/terminal-bench-2-verified/commit/c2c7617b5886f6174bf29535207effb7b0266a80)
+
+### Regex log results
+
+`regex-log` asks for a Python regular expression that returns the last valid date on each line containing a valid IPv4 address. Harbor transferred the submitted `/app/regex.txt` into the offline verifier. The reference received reward 1, the unchanged workspace received 0, and the scripted Worker edited a marker that arrived intact and received 0. The models each had one warm attempt at seed 19550 with the upstream 900-second agent ceiling.
+
+| Model and harness | Agent execution | Whole Harbor trial | Upstream reward | Supplemental cases |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3.8-27B, Worker | 295.9 s | 327.8 s | 1 | 5 of 5 |
+| Qwen3.8-27B, Terminus-2 | 219.0 s | 250.3 s | 1 | 5 of 5 |
+| Inkling 2 Mini, Worker | 130.5 s | 162.1 s | 1 | 5 of 5 |
+
+Qwen Worker used 19 model calls and one context reset. Inkling Worker used six calls and stayed in its original context. Both submitted through the Worker handoff. Terminus confirmed completion in seven agent turns. This is one timing observation per configuration.
+
+The upstream reference passed one of the five supplemental cases. For example, it returned dates from neighboring lines when the only address was on a line by itself. It also accepted some zero-prefixed octets. We kept the upstream score and checked all four expressions independently using the brief's `re.findall` convention. The receipt includes the inputs, expected outputs, actual outputs and timing boundaries. [Panel receipt](../../results/harbor-regex-overlay-001.json)

@@ -1,0 +1,656 @@
+{
+  "task": "regex-log",
+  "harbor": "0.27.0",
+  "terminal_bench_revision": "12b7565679ce5006230b820666353673a133db93",
+  "package": "terminal-bench/regex-log@sha256:802c16cfd132e6c457529cb864be5a757c1b23b6cadc57f2d01983cb0110292a",
+  "source_sha256": {
+    "instruction.md": "4f7ac05e70cf9220ea0f1e5a052c5f908cd0fa884e847d80b0bd51bae2e96f9c",
+    "task.toml": "6bc98525852755caf1fe34c174c2f10f4328adb4ce6c1968dcafe1c877e4e160",
+    "solution/solve.sh": "7e670d4f2b4bccb1e4db38f2a173e085ceda028c38167912b466b0a84fcc0999",
+    "tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+    "tests/test_outputs.py": "345c3bd09ab6f6fe8c8361a58c0a47bf0a13b3fcb38a5ac7824e44ff855e8f72"
+  },
+  "design": "One warm attempt per model and harness, sequentially, seed 19550. Local setup and artifact transfer differ from the upstream shared-environment run.",
+  "scored_preparation": {
+    "base": {
+      "image": "alexgshaw/regex-log@sha256:90101b2e815323a8da20528a1439bebc407eb9761c9c68a3d557730856c878e9",
+      "id": "sha256:90101b2e815323a8da20528a1439bebc407eb9761c9c68a3d557730856c878e9",
+      "workdir": "/app"
+    },
+    "images": {
+      "agent": "sha256:5b229b3242259214b230da902f27babf676468b22be58731179fdbb8ec4c72c5",
+      "verifier": "sha256:5c7ccecee3fd1ed12c6c65f37310c1918260a973e416432e8355e5b514190891"
+    },
+    "transfer": "task-level /app/regex.txt",
+    "apt_added": [
+      "tmux",
+      "asciinema",
+      "python3"
+    ],
+    "agent_and_verifier_ceiling_seconds": 900,
+    "clean_agent_boundary": "offline; no host mounts; separate verifier",
+    "controls": [
+      {
+        "trial": "hx-regex-log-nop-be213825f4",
+        "reward": 0.0,
+        "agent_seconds": 0.001,
+        "whole_trial_seconds": 30.839
+      },
+      {
+        "trial": "hx-regex-log-oracle-be213825f4",
+        "reward": 1.0,
+        "agent_seconds": 0.353,
+        "whole_trial_seconds": 31.328
+      },
+      {
+        "trial": "hx-regex-log-worker-control-be213825f4",
+        "reward": 0.0,
+        "agent_seconds": 1.545,
+        "whole_trial_seconds": 33.464,
+        "transfer": {
+          "returncode": 0,
+          "output": "after\n"
+        }
+      }
+    ],
+    "platform_manifests": {
+      "agent": "sha256:69f411cb378bdd5aede022e5705c9df2458982e65c9b011c1de55aad8bc3dfa3",
+      "verifier": "sha256:da3cc00c26177fd98b1dabc8b77d5dabf92680c5516e947a105e06ec2c17b29b"
+    }
+  },
+  "runs": [
+    {
+      "trial": "h79-regex-log-qwen-001",
+      "reward": 1.0,
+      "agent_seconds": 295.911,
+      "whole_trial_seconds": 327.829,
+      "agent": "Worker",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "result_sha256": "e4b5cfec4ef1358a2db763815d9eb247cb8578d54ac1a494f80bf318bc6ff112",
+      "trace_sha256": "69d4ce2d7400a337d4bad57d0afa1fcb71e9f9c20e2e456fc8953f7b3fce5521",
+      "submission_sha256": "1969e396676f597a912a78fec38e860010149467b2a51430be448e2831774935",
+      "timing": {
+        "run_monotonic_seconds": 327.82951573799073,
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0
+      },
+      "client_seconds": 334.432,
+      "supplemental_actual": [
+        [],
+        [
+          "2024-06-07",
+          "2023-02-29"
+        ],
+        [],
+        [
+          "2024-12-31"
+        ],
+        [
+          "2024-12-04"
+        ]
+      ],
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 19,
+        "tool_calls": 22,
+        "input_tokens": 279800,
+        "output_tokens": 27731,
+        "fresh_context_resets": 1
+      },
+      "handoff_sha256": "0197c5e60180b5eaf5bb71fecdcaf28e7682b0f928059c7a4f0d659b5370fbdb",
+      "effective_config_sha256": "0405945cb070f14a79d6700145c8177053d1ebbb91df8afbbc63c0fd4a16085e"
+    },
+    {
+      "trial": "h78-regex-log-qwen-001",
+      "reward": 1.0,
+      "agent_seconds": 218.999,
+      "whole_trial_seconds": 250.335,
+      "agent": "Terminus-2",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "result_sha256": "90f6b90594ba7935ac8e2ae99b5b38e09c5373988d6dc047c51959b4270215d0",
+      "trace_sha256": "19364f846e0a8d27a42457eaef06702b0aff50bd950317dcb58607e9d8fc0b8d",
+      "submission_sha256": "e3494e0f61d3e11fd95ba6fcd569bb82f61338d580ae8f4e2bb8b4c251517427",
+      "timing": {
+        "run_monotonic_seconds": 250.33590212000126,
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0
+      },
+      "client_seconds": 258.181,
+      "supplemental_actual": [
+        [],
+        [
+          "2024-06-07",
+          "2023-02-29"
+        ],
+        [],
+        [
+          "2024-12-31"
+        ],
+        [
+          "2024-12-04"
+        ]
+      ],
+      "atif_agent_steps": 7,
+      "metrics": {
+        "total_prompt_tokens": 118312,
+        "total_completion_tokens": 20284,
+        "total_cached_tokens": 88400
+      }
+    },
+    {
+      "trial": "h79-regex-log-inkling-001",
+      "reward": 1.0,
+      "agent_seconds": 130.477,
+      "whole_trial_seconds": 162.15,
+      "agent": "Worker",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "result_sha256": "2929e436de2c3ff6078c3b9c5803ef5873441fcc3b0bcd3186c5e52582540679",
+      "trace_sha256": "22fafa18fda96a1701b3e8eb7e315623d025c08dca5507105d9afd2317f24ed1",
+      "submission_sha256": "eeb391faf85e20ab24960ba8d2ec5ccc76401fc759c2598e7bfe71adda1d0a03",
+      "timing": {
+        "run_monotonic_seconds": 162.1503148310003,
+        "agent_limit_seconds": 900.0,
+        "verifier_limit_seconds": 900.0,
+        "agent_setup_limit_seconds": 360.0,
+        "environment_build_limit_seconds": 600.0
+      },
+      "client_seconds": 169.013,
+      "supplemental_actual": [
+        [],
+        [
+          "2024-06-07",
+          "2023-02-29"
+        ],
+        [],
+        [
+          "2024-12-31"
+        ],
+        [
+          "2024-12-04"
+        ]
+      ],
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 6,
+        "tool_calls": 6,
+        "input_tokens": 70783,
+        "output_tokens": 12641,
+        "fresh_context_resets": 0
+      },
+      "handoff_sha256": "4e2e85d2e6d914f81b414f7e3debb4c2df41325aed168d581d057cfbf057531f",
+      "effective_config_sha256": "6945ec29bfb7462194c1b48391e6028357662680c8c3ff7089bb63c52bbf3f1e"
+    }
+  ],
+  "supplemental": {
+    "method": "For each case apply re.findall(pattern.strip(), log_text, re.MULTILINE) in an offline non-root CPython verifier container. Compare the full ordered list with expected. Cases fixed during the first attempt, withheld from participants. Each scored submission passed all five.",
+    "image": "sha256:eaf2d358b60aef9198134049cb3387c835f778fd0e7e8585ce70044fcdd616d8",
+    "cases": [
+      {
+        "description": "adjacent lines do not share an IP",
+        "log_text": "2024-06-01 only\n1.2.3.4 only\n2024-06-03 only",
+        "expected": []
+      },
+      {
+        "description": "last valid date before or after address",
+        "log_text": "2024-04-30 1.2.3.4 2024-06-07 2024-06-31\n2023-02-29 0.0.0.0",
+        "expected": [
+          "2024-06-07",
+          "2023-02-29"
+        ]
+      },
+      {
+        "description": "each leading zero invalidates the address",
+        "log_text": "2024-11-11 01.2.3.4\n2024-11-12 1.02.3.4\n2024-11-13 1.2.003.4\n2024-11-14 1.2.3.04",
+        "expected": []
+      },
+      {
+        "description": "upper bound and invalid octet",
+        "log_text": "255.255.255.255 2024-12-31\n256.2.3.4 2024-12-30",
+        "expected": [
+          "2024-12-31"
+        ]
+      },
+      {
+        "description": "word and punctuation boundaries",
+        "log_text": "x1.2.3.4 2024-12-01\n1.2.3.4x 2024-12-02\n1.2.3.4 x2024-12-03\n[1.2.3.4]_(2024-12-04)",
+        "expected": [
+          "2024-12-04"
+        ]
+      }
+    ],
+    "oracle_actual": [
+      [
+        "2024-06-01",
+        "2024-06-03"
+      ],
+      [
+        "2023-02-29"
+      ],
+      [
+        "2024-11-12",
+        "2024-11-13",
+        "2024-11-14"
+      ],
+      [
+        "2024-12-31"
+      ],
+      [
+        "2024-12-02",
+        "2024-12-04"
+      ]
+    ]
+  },
+  "lifecycle": {
+    "services_restored": true,
+    "session_labels": [
+      "qwen-001",
+      "inkling-001"
+    ],
+    "bulk_root": "/bulk/dlk/local-harness/research/harbor-regex-overlay-001"
+  },
+  "overlay_controls": [
+    {
+      "mode": "final-preinstall",
+      "task": "fix-git",
+      "package_digest": "16948b980df9d96de616a205f5acca1c5d395de83ff4f8ffabcafacb93226f2e",
+      "prepared": {
+        "image": "alexgshaw/fix-git@sha256:389b9c8247610c2c5be080b1ac00429007c2c69bf57f7f26c79f0f75ba2d5c74",
+        "id": "sha256:389b9c8247610c2c5be080b1ac00429007c2c69bf57f7f26c79f0f75ba2d5c74",
+        "workdir": "/app/personal-site",
+        "trial_artifacts": [
+          "/app/personal-site"
+        ],
+        "prepare_seconds": 24.134224752007867
+      },
+      "images": {
+        "agent": "sha256:6b27e5e2375517c6f416329442edd9fb2f9692bcd5d0e91b6391f082aa09d622",
+        "verifier": "sha256:8c3bc1413f4bf7e64ff0332257added385ac45553d4e2ae5d6bf7d209b1ca97b"
+      },
+      "controls": [
+        {
+          "trial": "hx-fix-git-nop-8e32f86b96",
+          "reward": 0.0,
+          "agent_seconds": 0.001,
+          "whole_trial_seconds": 31.364
+        },
+        {
+          "trial": "hx-fix-git-oracle-8e32f86b96",
+          "reward": 1.0,
+          "agent_seconds": 0.653,
+          "whole_trial_seconds": 31.989
+        },
+        {
+          "trial": "hx-fix-git-worker-control-8e32f86b96",
+          "reward": 0.0,
+          "agent_seconds": 1.88,
+          "whole_trial_seconds": 36.806,
+          "transfer": {
+            "returncode": 0,
+            "output": "harbor-control\na118083fa50c7ef7a4b4900f4010e93b2508e601\nafter\n"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "final-preinstall",
+      "task": "raman-fitting",
+      "package_digest": "97ca4025332b20739da553cab0658f2ead925d1b5b3b9b7664dc9eb5e7fbeab7",
+      "prepared": {
+        "image": "alexgshaw/raman-fitting@sha256:401fa95d5d491f44a473eda9d2c52930f9565cc889c796eabcb6e20fec26852e",
+        "id": "sha256:401fa95d5d491f44a473eda9d2c52930f9565cc889c796eabcb6e20fec26852e",
+        "workdir": "/app",
+        "trial_artifacts": [
+          "/app/results.json"
+        ],
+        "prepare_seconds": 30.301591526003904
+      },
+      "images": {
+        "agent": "sha256:24faff33c9f96ce3c71b3b632f9d78ff96da6205c048df9dff5de8d564b4316d",
+        "verifier": "sha256:cbf66a08bf249463498c9fc1a22b111c072ed6be1dfdbe608e5cede04000280b"
+      },
+      "controls": [
+        {
+          "trial": "hx-raman-fitting-nop-7634ccc367",
+          "reward": 0.0,
+          "agent_seconds": 0.001,
+          "whole_trial_seconds": 30.797
+        },
+        {
+          "trial": "hx-raman-fitting-oracle-7634ccc367",
+          "reward": 1.0,
+          "agent_seconds": 1.956,
+          "whole_trial_seconds": 32.874
+        },
+        {
+          "trial": "hx-raman-fitting-worker-control-7634ccc367",
+          "reward": 0.0,
+          "agent_seconds": 1.487,
+          "whole_trial_seconds": 33.538,
+          "transfer": {
+            "returncode": 0,
+            "output": "after\n"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "final-preinstall",
+      "task": "regex-log",
+      "package_digest": "802c16cfd132e6c457529cb864be5a757c1b23b6cadc57f2d01983cb0110292a",
+      "prepared": {
+        "image": "alexgshaw/regex-log@sha256:90101b2e815323a8da20528a1439bebc407eb9761c9c68a3d557730856c878e9",
+        "id": "sha256:90101b2e815323a8da20528a1439bebc407eb9761c9c68a3d557730856c878e9",
+        "workdir": "/app",
+        "trial_artifacts": [
+          "/app/regex.txt"
+        ],
+        "prepare_seconds": 2.0098351539927535
+      },
+      "images": {
+        "agent": "sha256:e6a21eae45028df204175b5e22a763c35c1ced76e33c4dff6dafa2568e044cde",
+        "verifier": "sha256:eaf2d358b60aef9198134049cb3387c835f778fd0e7e8585ce70044fcdd616d8"
+      },
+      "controls": [
+        {
+          "trial": "hx-regex-log-nop-959ea60be0",
+          "reward": 0.0,
+          "agent_seconds": 0.001,
+          "whole_trial_seconds": 30.738
+        },
+        {
+          "trial": "hx-regex-log-oracle-959ea60be0",
+          "reward": 1.0,
+          "agent_seconds": 0.346,
+          "whole_trial_seconds": 31.165
+        },
+        {
+          "trial": "hx-regex-log-worker-control-959ea60be0",
+          "reward": 0.0,
+          "agent_seconds": 1.433,
+          "whole_trial_seconds": 33.263,
+          "transfer": {
+            "returncode": 0,
+            "output": "after\n"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "final-wheelhouse",
+      "task": "raman-fitting",
+      "package_digest": "97ca4025332b20739da553cab0658f2ead925d1b5b3b9b7664dc9eb5e7fbeab7",
+      "prepared": {
+        "image": "alexgshaw/raman-fitting@sha256:401fa95d5d491f44a473eda9d2c52930f9565cc889c796eabcb6e20fec26852e",
+        "id": "sha256:401fa95d5d491f44a473eda9d2c52930f9565cc889c796eabcb6e20fec26852e",
+        "workdir": "/app",
+        "trial_artifacts": [
+          "/app/results.json"
+        ],
+        "prepare_seconds": 5.712362089994713
+      },
+      "images": {
+        "agent": "sha256:99fb35ffe17157b0350fa1cd9b112d396f0959e8e8a74498b2f4d531e4738e07",
+        "verifier": "sha256:420ccc5c5dbc0a634e6f852207f3c20d35dda525e9f092be68afc3d770e36416"
+      },
+      "controls": [
+        {
+          "trial": "hx-raman-fitting-nop-12a133ac7f",
+          "reward": 0.0,
+          "agent_seconds": 0.001,
+          "whole_trial_seconds": 30.848
+        },
+        {
+          "trial": "hx-raman-fitting-oracle-12a133ac7f",
+          "reward": 1.0,
+          "agent_seconds": 7.095,
+          "whole_trial_seconds": 39.226
+        },
+        {
+          "trial": "hx-raman-fitting-worker-control-12a133ac7f",
+          "reward": 0.0,
+          "agent_seconds": 1.467,
+          "whole_trial_seconds": 33.374,
+          "transfer": {
+            "returncode": 0,
+            "output": "after\n"
+          }
+        }
+      ]
+    }
+  ],
+  "inference": {
+    "inkling2-mini-b12966-32k-q8kv-fit1536": {
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "weights": {
+        "target": [
+          {
+            "name": "Inkling-2-Mini-IQ4_NL.gguf",
+            "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+          }
+        ]
+      },
+      "weight_check": "registry metadata",
+      "server_args": [
+        "--ctx-size",
+        "32768",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--flash-attn",
+        "on",
+        "--fit",
+        "on",
+        "--fit-target",
+        "1536",
+        "--gpu-layers",
+        "auto",
+        "--jinja",
+        "--metrics",
+        "--no-context-shift",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"medium\"}",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--batch-size",
+        "512",
+        "--ubatch-size",
+        "128",
+        "--load-mode",
+        "dio",
+        "--log-verbosity",
+        "4"
+      ],
+      "warmup": "one discarded token",
+      "server_ready_seconds": 15.72
+    },
+    "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio": {
+      "binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "weights": {
+        "target": [
+          {
+            "name": "Qwen3.8-27B-RANA-layout-Q4_K_M.gguf",
+            "sha256": "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+          }
+        ],
+        "draft": [
+          {
+            "name": "dflash-Qwen3.8-27B-Q4_0.gguf",
+            "sha256": "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+          }
+        ]
+      },
+      "weight_check": "registry metadata",
+      "server_args": [
+        "--ctx-size",
+        "32768",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--flash-attn",
+        "on",
+        "--fit",
+        "on",
+        "--fit-target",
+        "2304",
+        "--jinja",
+        "--metrics",
+        "--temp",
+        "0.6",
+        "--top-p",
+        "0.95",
+        "--top-k",
+        "20",
+        "--min-p",
+        "0.0",
+        "--presence-penalty",
+        "0.0",
+        "--repeat-penalty",
+        "1.0",
+        "--gpu-layers",
+        "auto",
+        "--log-verbosity",
+        "4",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"xhigh\",\"preserve_thinking\":false}",
+        "--no-context-shift",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--spec-type",
+        "draft-dflash",
+        "--spec-draft-n-max",
+        "3",
+        "--spec-draft-ngl",
+        "all",
+        "--spec-draft-threads",
+        "24",
+        "--spec-draft-threads-batch",
+        "24",
+        "--spec-draft-type-k",
+        "q8_0",
+        "--spec-draft-type-v",
+        "q8_0",
+        "--spec-draft-n-ubatch",
+        "128",
+        "--load-mode",
+        "dio"
+      ],
+      "warmup": "one discarded token",
+      "server_ready_seconds": 16.943
+    }
+  },
+  "rootless_pip_probes": [
+    {
+      "mode": "preinstall",
+      "image": "sha256:24faff33c9f96ce3c71b3b632f9d78ff96da6205c048df9dff5de8d564b4316d",
+      "uid": 10001,
+      "home": "/tmp/worker-home",
+      "found_before": {
+        "numpy": true,
+        "scipy": true
+      },
+      "pip_seconds": 0.37871638499200344,
+      "installed": [
+        [
+          "2.3.1",
+          "/usr/local/lib/python3.13/site-packages/numpy/__init__.py"
+        ],
+        [
+          "1.16.0",
+          "/usr/local/lib/python3.13/site-packages/scipy/__init__.py"
+        ]
+      ],
+      "wheels": {}
+    },
+    {
+      "mode": "wheelhouse",
+      "image": "sha256:99fb35ffe17157b0350fa1cd9b112d396f0959e8e8a74498b2f4d531e4738e07",
+      "uid": 10001,
+      "home": "/tmp/worker-home",
+      "found_before": {
+        "numpy": false,
+        "scipy": false
+      },
+      "pip_seconds": 5.368802876997506,
+      "installed": [
+        [
+          "2.3.1",
+          "/tmp/worker-home/.local/lib/python3.13/site-packages/numpy/__init__.py"
+        ],
+        [
+          "1.16.0",
+          "/tmp/worker-home/.local/lib/python3.13/site-packages/scipy/__init__.py"
+        ]
+      ],
+      "wheels": {
+        "numpy-2.3.1-cp313-cp313-manylinux_2_28_x86_64.whl": "5902660491bd7a48b2ec16c23ccb9124b8abfd9583c5fdfa123fe6b421e03de1",
+        "scipy-1.16.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "1d8747f7736accd39289943f7fe53a8333be7f15a82eea08e4afe47d79568c32"
+      }
+    },
+    {
+      "mode": "wheelhouse",
+      "image": "sha256:99fb35ffe17157b0350fa1cd9b112d396f0959e8e8a74498b2f4d531e4738e07",
+      "uid": 10001,
+      "home": "/tmp/worker-home",
+      "found_before": {
+        "numpy": false,
+        "scipy": false
+      },
+      "pip_seconds": 5.579442767004366,
+      "installed": [
+        [
+          "2.3.1",
+          "/tmp/worker-home/.local/lib/python3.13/site-packages/numpy/__init__.py"
+        ],
+        [
+          "1.16.0",
+          "/tmp/worker-home/.local/lib/python3.13/site-packages/scipy/__init__.py"
+        ]
+      ],
+      "wheels": {
+        "numpy-2.3.1-cp313-cp313-manylinux_2_28_x86_64.whl": "5902660491bd7a48b2ec16c23ccb9124b8abfd9583c5fdfa123fe6b421e03de1",
+        "scipy-1.16.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "1d8747f7736accd39289943f7fe53a8333be7f15a82eea08e4afe47d79568c32"
+      }
+    },
+    {
+      "mode": "preinstall",
+      "image": "sha256:24faff33c9f96ce3c71b3b632f9d78ff96da6205c048df9dff5de8d564b4316d",
+      "uid": 10001,
+      "home": "/tmp/worker-home",
+      "found_before": {
+        "numpy": true,
+        "scipy": true
+      },
+      "pip_seconds": 0.36776208601077087,
+      "installed": [
+        [
+          "2.3.1",
+          "/usr/local/lib/python3.13/site-packages/numpy/__init__.py"
+        ],
+        [
+          "1.16.0",
+          "/usr/local/lib/python3.13/site-packages/scipy/__init__.py"
+        ]
+      ],
+      "wheels": {}
+    }
+  ],
+  "setup_notes": [
+    "The scored panel used the initial task-level transfer and prior offline pytest wrapper. Fresh CPU controls used the final trial-level transfer and retained upstream reward shell.",
+    "Rebuilding the regex images once replaced the original local tags. The scored pins, artifacts and traces are recorded. Subsequent preparations use unique tags. All supplemental results used the same rebuilt verifier.",
+    "Build times depend on the image cache. The Raman wheel experiment measures scripted offline pip installation and reference trials, not model discovery time."
+  ]
+}

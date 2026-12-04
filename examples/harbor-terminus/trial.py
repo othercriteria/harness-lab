@@ -96,6 +96,7 @@ async def main():
     directory = root / "trials" / name
     if directory.exists():
         raise FileExistsError(directory)
+    manifest = tomllib.loads((root / "prepared" / task / "task.toml").read_text())
     agent_config = {"name": agent}
     if agent == "terminus-2":
         if args.origin is None:
@@ -161,8 +162,11 @@ async def main():
                 "{{.Descriptor.Digest}}",
             ]
             binding = "baseline Linux/amd64 platform manifests"
-        for role in ("agent", "verifier"):
-            image = f"harness078/{task}-{role}:1"
+        images = {
+            "agent": manifest["environment"]["docker_image"],
+            "verifier": manifest["verifier"]["environment"]["docker_image"],
+        }
+        for role, image in images.items():
             actual = subprocess.check_output(
                 ["docker", "image", "inspect", image, *options], text=True
             ).strip()
@@ -171,8 +175,7 @@ async def main():
     if worker_agent:
         budget = SMOKE_SECONDS
         if args.task_timeout:
-            with (root / "prepared" / task / "task.toml").open("rb") as file:
-                budget = tomllib.load(file).get("agent", {}).get("timeout_sec")
+            budget = manifest.get("agent", {}).get("timeout_sec")
             if budget is None or not math.isfinite(budget) or budget <= 0:
                 parser.error("Worker requires a finite positive task ceiling")
         agent_config = {
@@ -190,9 +193,18 @@ async def main():
         }
     if not args.task_timeout:
         agent_config["override_timeout_sec"] = SMOKE_SECONDS
+    # Older preparations embedded transfer paths in task.toml. New preparations
+    # freeze them as trial-level inputs so the upstream declaration stays intact.
+    overlay_path = root / "build" / task / "overlay.json"
+    trial_artifacts = []
+    if overlay_path.is_file():
+        trial_artifacts = json.loads(overlay_path.read_bytes())["trial_artifacts"]
+    if bool(trial_artifacts) == bool(manifest.get("artifacts")):
+        raise ValueError("Expected transfer paths in exactly one of the overlay and task manifest")
     config = TrialConfig.model_validate(
         {
             "task": {"path": str(root / "prepared" / task)},
+            "artifacts": trial_artifacts,
             "environment": {"type": "docker", "kwargs": {"auto_mounting": False}},
             "agent": agent_config,
             **(

@@ -1,0 +1,35 @@
+# Terminal-Bench 2.1 output transfers and immutable upstream image pins.
+[raman-fitting]
+digest = "401fa95d5d491f44a473eda9d2c52930f9565cc889c796eabcb6e20fec26852e"
+artifacts = ["/app/results.json"]
+pip = ["numpy==2.3.1", "scipy==1.16.0"]
+
+[prove-plus-comm]
+digest = "e26741d01681a9da1beeff8b7b7b65fe2b921b8b122a306a3707a81ebd051f73"
+artifacts = ["/workspace/plus_comm.v", "/workspace/plus_comm.vo"]
+workdir = "/workspace"
+control_file = "plus_comm.vo"
+
+[polyglot-c-py]
+digest = "0f1c3b7816d70cf5551573fd6aeef76893f2ae3000be2419997b6871b5d987ed"
+artifacts = ["/app/polyglot"]
+control_file = "polyglot/harbor-control.txt"
+
+[fix-git]
+digest = "389b9c8247610c2c5be080b1ac00429007c2c69bf57f7f26c79f0f75ba2d5c74"
+artifacts = ["/app/personal-site"]
+workdir = "/app/personal-site"
+control_file = "harbor-control.txt"
+
+[log-summary-date-ranges]
+digest = "cbeb6ba905c2fec294f16cd5e16e3ea7f2e04d38ac2484d51a11de262aa7dc51"
+artifacts = ["/app/summary.csv"]
+
+[cancel-async-tasks]
+digest = "84c7fae6b256dcc56a350790e2a9715eefc7dad662a9d8e8a472363aa71ef18d"
+artifacts = ["/app/run.py"]
+
+[regex-log]
+digest = "90101b2e815323a8da20528a1439bebc407eb9761c9c68a3d557730856c878e9"
+artifacts = ["/app/regex.txt"]
+apt = ["python3"]

@@ -1,61 +1,75 @@
 """Prepare offline task overlays from a clean Terminal-Bench 2.1 checkout."""
 
 import json
+import re
 import shutil
 import subprocess
 import sys
+import time
+import tomllib
 from pathlib import Path
+from uuid import uuid4
 
 REVISION = "12b7565679ce5006230b820666353673a133db93"
 PYTHON_IMAGE = "python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72"
-TASKS = {
-    "raman-fitting": (
-        "20251031",
-        "401fa95d5d491f44a473eda9d2c52930f9565cc889c796eabcb6e20fec26852e",
-        ["/app/results.json"],
-    ),
-    "prove-plus-comm": (
-        "20251031",
-        "e26741d01681a9da1beeff8b7b7b65fe2b921b8b122a306a3707a81ebd051f73",
-        ["/workspace/plus_comm.v", "/workspace/plus_comm.vo"],
-    ),
-    "polyglot-c-py": (
-        "20251031",
-        "0f1c3b7816d70cf5551573fd6aeef76893f2ae3000be2419997b6871b5d987ed",
-        ["/app/polyglot"],
-    ),
-    "fix-git": (
-        "20260403",
-        "389b9c8247610c2c5be080b1ac00429007c2c69bf57f7f26c79f0f75ba2d5c74",
-        ["/app/personal-site"],
-    ),
-    "log-summary-date-ranges": (
-        "20251031",
-        "cbeb6ba905c2fec294f16cd5e16e3ea7f2e04d38ac2484d51a11de262aa7dc51",
-        ["/app/summary.csv"],
-    ),
-    "cancel-async-tasks": (
-        "20251031",
-        "84c7fae6b256dcc56a350790e2a9715eefc7dad662a9d8e8a472363aa71ef18d",
-        ["/app/run.py"],
-    ),
-}
-
-
+TASKS = tomllib.loads(Path(__file__).with_name("overlays.toml").read_text())
 ORIGINAL = ("polyglot-c-py", "fix-git")
 FOLLOWUP = ("log-summary-date-ranges", "cancel-async-tasks")
-WORKDIR = {
-    **dict.fromkeys(TASKS, "/app"),
-    "fix-git": "/app/personal-site",
-    "prove-plus-comm": "/workspace",
-}
+WORKDIR = {name: overlay.get("workdir", "/app") for name, overlay in TASKS.items()}
 CONTROL_FILE = {
-    "polyglot-c-py": "polyglot/harbor-control.txt",
-    "fix-git": "harbor-control.txt",
-    "prove-plus-comm": "plus_comm.vo",
-    "raman-fitting": "results.json",
-    **{task: Path(TASKS[task][2][0]).name for task in FOLLOWUP},
+    name: overlay.get("control_file", Path(overlay["artifacts"][0]).name)
+    for name, overlay in TASKS.items()
 }
+
+
+def offline_manifest(config, task, image_tag="1"):
+    parsed = tomllib.loads(config)
+    upstream = parsed["environment"]["docker_image"]
+    if not upstream.startswith(f"alexgshaw/{task}:"):
+        raise ValueError(f"Unexpected upstream image for {task}: {upstream}")
+    if parsed.get("artifacts") != [] or "environment" in parsed["verifier"]:
+        raise ValueError(f"Expected a legacy shared-environment manifest for {task}")
+    replacements = {
+        "allow_internet = true": "allow_internet = false",
+        f'docker_image = "{upstream}"': f'docker_image = "harness078/{task}-agent:{image_tag}"',
+    }
+    for old, new in replacements.items():
+        if config.count(old) != 1:
+            raise ValueError(
+                f"Unsupported upstream manifest for {task}: expected {old}"
+            )
+        config = config.replace(old, new)
+    config += f'\n[verifier.environment]\ndocker_image = "harness078/{task}-verifier:{image_tag}"\nallow_internet = false\n'
+    # Make structural changes explicit, including when upstream adds new sections.
+    parsed["environment"].update(
+        docker_image=f"harness078/{task}-agent:{image_tag}", allow_internet=False
+    )
+    parsed["verifier"]["environment"] = {
+        "docker_image": f"harness078/{task}-verifier:{image_tag}",
+        "allow_internet": False,
+    }
+    if tomllib.loads(config) != parsed:
+        raise ValueError(f"Unexpected manifest changes for {task}")
+    return config
+
+
+def offline_verifier(script):
+    # Remove only the admitted upstream installer. Preserve task-specific setup,
+    # pytest arguments, working-directory checks and the original reward logic.
+    bootstrap = (
+        "# Install curl\napt-get update\napt-get install -y curl\n\n"
+        "# Install uv\ncurl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh\n"
+    )
+    installer = re.escape(bootstrap) + r"\n?source \$HOME/\.local/bin/env\n"
+    script, removed = re.subn(installer, "", script)
+    uvx = " \\\n  ".join(
+        ["uvx", "-p 3.13", "-w pytest==8.4.1", "-w pytest-json-ctrf==0.3.5", "pytest"]
+    )
+    if removed != 1 or script.count(uvx) != 1:
+        raise ValueError(
+            "Unknown verifier installer or dependency set; review the upstream test.sh"
+        )
+    return script.replace(uvx, "/usr/local/bin/python3.13 -m pytest")
 
 
 def prepare(root, tasks=ORIGINAL):
@@ -72,32 +86,53 @@ def prepare(root, tasks=ORIGINAL):
         prepare_task(root, task, checkout / "tasks" / task)
 
 
-def prepare_task(root, task, source):
-    tag, digest, artifacts = TASKS[task]
+def prepare_task(root, task, source, *, stage_wheels=False):
+    started = time.monotonic()
+    verifier = offline_verifier((source / "tests/test.sh").read_text())
+    overlay = TASKS[task]
+    if stage_wheels and not overlay.get("pip"):
+        raise ValueError(f"No wheel dependencies declared for {task}")
+    # A fresh experiment must leave all earlier preparations runnable.
+    image_tag = uuid4().hex
+    config = offline_manifest((source / "task.toml").read_text(), task, image_tag)
+    base = f"alexgshaw/{task}@sha256:{overlay['digest']}"
+    # Resolve the immutable reference before using any task image metadata.
+    if subprocess.run(
+        ["docker", "image", "inspect", base],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    ).returncode:
+        subprocess.run(["docker", "pull", base], check=True)
+    info = json.loads(subprocess.check_output(["docker", "image", "inspect", base]))[0]
+    workdir = info["Config"]["WorkingDir"]
+    if base not in info["RepoDigests"] or workdir != WORKDIR[task]:
+        raise ValueError(
+            f"Unexpected image digest or working directory for {task}: {workdir}"
+        )
+
     dest = root / "prepared" / task
     shutil.copytree(source, dest)
     build = root / "build" / task
     shutil.copytree(source / "tests", build / "tests")
-    base = f"alexgshaw/{task}@sha256:{digest}"
-    # The upstream reference installs these at runtime. Make the same wheels
-    # available to both scored agents and the reference before network isolation.
+    apt = " ".join(["tmux", "asciinema", *overlay.get("apt", [])])
+    wheels = " ".join(overlay.get("pip", []))
     agent_dependencies = (
-        "RUN python -m pip install --no-cache-dir numpy==2.3.1 scipy==1.16.0\n"
-        if task == "raman-fitting"
-        else ""
+        f"RUN python -m pip install --no-cache-dir {wheels}\n" if wheels else ""
     )
+    if stage_wheels:
+        agent_dependencies = (
+            f"RUN python -m pip download --no-cache-dir --only-binary=:all: --dest /opt/wheels {wheels}\n"
+            "ENV PIP_NO_INDEX=1 PIP_FIND_LINKS=/opt/wheels\n"
+        )
     (build / "Dockerfile").write_text(
         f"FROM {base} AS agent\n"
-        "RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tmux asciinema && rm -rf /var/lib/apt/lists/*\n"
+        f"RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends {apt} && rm -rf /var/lib/apt/lists/*\n"
         f"{agent_dependencies}"
         f"FROM {PYTHON_IMAGE} AS deps\n"
         "RUN python -m pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5\n"
         f"FROM {base} AS verifier\nCOPY --from=deps /usr/local /usr/local\n"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
-    # Keep test_outputs.py byte-identical. Move installation out of timed,
-    # offline verification and retain the upstream pytest arguments and reward.
-    setup = "cp /tests/test.py /app/test.py\n" if task == "cancel-async-tasks" else ""
     if task == "log-summary-date-ranges":
         # The oracle needs grep and coreutils, already available offline.
         oracle = dest / "solution/solve.sh"
@@ -106,12 +141,10 @@ def prepare_task(root, task, source):
         oracle.write_text(
             oracle.read_text().replace(install, "command -v grep date find >/dev/null")
         )
-    (build / "tests/test.sh").write_text(
-        f"#!/bin/bash\n{setup}if /usr/local/bin/python3.13 -m pytest --ctrf /logs/verifier/ctrf.json /tests/test_outputs.py -rA; then echo 1 > /logs/verifier/reward.txt; else echo 0 > /logs/verifier/reward.txt; fi\n"
-    )
+    (build / "tests/test.sh").write_text(verifier)
     images = {}
     for role in ("agent", "verifier"):
-        image = f"harness078/{task}-{role}:1"
+        image = f"harness078/{task}-{role}:{image_tag}"
         subprocess.run(
             ["docker", "build", "--target", role, "-t", image, build], check=True
         )
@@ -119,12 +152,20 @@ def prepare_task(root, task, source):
             ["docker", "image", "inspect", "-f", "{{.Id}}", image], text=True
         ).strip()
     (build / "images.json").write_text(json.dumps(images, indent=2) + "\n")
-    config = (source / "task.toml").read_text()
-    config = config.replace("artifacts = []", f"artifacts = {json.dumps(artifacts)}")
-    config = config.replace("allow_internet = true", "allow_internet = false")
-    config = config.replace(f"alexgshaw/{task}:{tag}", f"harness078/{task}-agent:1")
-    config += f'\n[verifier.environment]\ndocker_image = "harness078/{task}-verifier:1"\nallow_internet = false\n'
     (dest / "task.toml").write_text(config)
+    (build / "overlay.json").write_text(
+        json.dumps(
+            {
+                "image": base,
+                "id": info["Id"],
+                "workdir": workdir,
+                "trial_artifacts": overlay["artifacts"],
+                "prepare_seconds": time.monotonic() - started,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
 
 if __name__ == "__main__":
