@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from harness_lab.evidence.contract import bounded_text, require_fields
 from mini_bootstrap import FormatError, parse_toolcall_actions
 from spec_blocker import CATEGORIES
-from tool_arguments import load_arguments
+from harness_lab.tools.arguments import load_arguments
 
 NAME = "finish_attempt"
 MAX_BYTES = 8192
@@ -307,7 +307,7 @@ def actions(
             if finish_reason != "tool_calls":
                 raise ValueError("Edits require a complete tool_calls response")
             from edit_file import action as edit_action
-            from read_file import action as read_action
+            from harness_lab.tools.read_file import action as read_action
             from run_checks import action as check_action
             from write_file import action as write_action
 

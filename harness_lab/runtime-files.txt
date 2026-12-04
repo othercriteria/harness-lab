@@ -11,6 +11,10 @@ progress/inspection.py
 progress/report.py
 progress/summary.py
 progress/values.py
+tools/__init__.py
+tools/arguments.py
+tools/read_file.py
 evidence/__init__.py
 evidence/citations.py
 evidence/contract.py
+evidence/reads.py

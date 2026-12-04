@@ -469,7 +469,7 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
 
         config["system_template"] += WRITE_INSTRUCTION
     if limits.get("read_file", False):
-        from read_file import INSTRUCTION as READ_INSTRUCTION
+        from harness_lab.tools.read_file import INSTRUCTION as READ_INSTRUCTION
 
         config["system_template"] += READ_INSTRUCTION
     if limits.get("run_checks", False):

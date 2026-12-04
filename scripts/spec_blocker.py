@@ -1,7 +1,7 @@
 """Opt-in data-only blocked claim; no model-controlled paths or executable fields."""
 
 from mini_bootstrap import FormatError, exceptions
-from tool_arguments import load_arguments
+from harness_lab.tools.arguments import load_arguments
 
 COMMAND = "REPORT_SPEC_BLOCKER"
 MAX_BYTES = 8192

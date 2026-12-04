@@ -1,0 +1,173 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Migrate this connected chain in one change: scripts/tool_arguments.py to harness_lab/tools/arguments.py, scripts/read_file.py to harness_lab/tools/read_file.py and scripts/read_file_evidence.py to harness_lab/evidence/reads.py. Add a docstring-only initializer for harness_lab.tools. Retire the three old files. Preserve implementations, public tool name/schema and receipt formats; change only imports required by the relocation. Use a relative sibling import for the argument decoder inside the read tool. In all supplied scripts, tests and the Harbor container helper, update imports of these three modules to the canonical package names while preserving their aliases and eager/lazy locations. Unrelated functions or data fields named read_file keep their original meaning. Register the four new package files in the explicit runtime manifest. In test_read_file.py remove its scripts-path setup if made obsolete. Retain all regression cases; no new tests requested. The Maintainer owns the Harbor upload layout and will replay the real container helper and evaluate archived read receipts separately. Only selected sources are supplied; state your verification scope.",
+  "base": "5f426e8e2efd9fa95a92cbc8010bfc05fb78ce66",
+  "job_id": "3bea1465db8a42539a94b475607c61bc",
+  "package_id": "72b8aa5c8538ba2fede538a296506391958b8d21afbaf3fe3fedcbe83a6ef67d",
+  "snapshot_id": "407de26da8bbe81f98b50aa6ede0d49c551be556a48a203b7b97230e7d5546af",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19617,
+  "task_ceiling_seconds": 360,
+  "worker_seconds": 136.667,
+  "dispatch_seconds": 161.437,
+  "requests": 31,
+  "tool_calls": 32,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "a5f5eebedfaaca3e785e08d2f5f3b1e4c0b6d38c65de2114dfd576060f1d93c2",
+    "review_sha256": "f165aaf1773e84401fe189e1a9e5157919a9b9e789fe35ec0861094ff1f4e8a6",
+    "sealed_patch_sha256": "1e25f01fc732cdc3708a16fa9daabb43e9148d7dbfc590b0de3c412b1630ef16",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "89ee795233999ab53331851f40447f39a7576a4a1907f3589b69d547c71d1ff3",
+  "review": {
+    "decision": "accepted",
+    "artifact": "artifact",
+    "notes": "Accepted the original submission. All three module bodies differ only in imports, the caller syntax comparison preserved aliases and import scopes, and the existing test edits only migrate imports and remove obsolete path setup. The Harbor upload mapping is separate Maintainer integration.",
+    "verification": "Checked all changed paths, compared the parser and implementation sources, verified the frozen file list, independently ran the sealed checker and inspected the handoff limitations.",
+    "job_id": "3bea1465db8a42539a94b475607c61bc",
+    "package_id": "72b8aa5c8538ba2fede538a296506391958b8d21afbaf3fe3fedcbe83a6ef67d",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "4c45162fa51b39097f8da605fdd120162eb8e30d7790a29b951710ceaf92270e"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "relocated the argument decoder, read tool and receipt auditor, migrated their callers and tests, and updated the runtime manifest"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "adapted the Harbor helper upload layout, independently verified the migration, and recorded the replay evidence"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "Original submission passed the isolated checker. All production and container-helper callers differed only in import paths. The new Worker runtime reproduced the baseline eight-read audit from an archived attempt. The actual trial freezer preserved the sources and their module identities. Harbor's Worker.setup and actual container_tool.py returned the identical read response before and after on the cached cancel-async-tasks image, using a Docker transport adapter in disposable network-disabled containers. Ruff, ty, 306 portable tests and 65 affected tests passed.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "4c45162fa51b39097f8da605fdd120162eb8e30d7790a29b951710ceaf92270e",
+    "job_id": "3bea1465db8a42539a94b475607c61bc",
+    "paths": [
+      {
+        "after_sha256": "e360cb30bdc3d284283fbc62d2ea9eec488f33fb4e69a056cddf5c3ed706cf0e",
+        "path": "examples/harbor-terminus/container_tool.py"
+      },
+      {
+        "after_sha256": "839ff575d90e4d68b3c05ff7067a72061428b44e3cc27c263a78b37dd907ae11",
+        "path": "harness_lab/evidence/reads.py"
+      },
+      {
+        "after_sha256": "6ef74dda038477322e6ba658501dfc57055fca952d320b0c33431391864c9532",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "a40b17bba9fb92f3541399df922e4db14102cfe1e304c4775b0d10d8ff46759f",
+        "path": "harness_lab/tools/__init__.py"
+      },
+      {
+        "after_sha256": "ab377ca3bd02da787224bba5a90cc930210739a0a2310e917e8de91910fb9af4",
+        "path": "harness_lab/tools/arguments.py"
+      },
+      {
+        "after_sha256": "abb383fe59253a557ca0badcd7527465aebc18e4c52ce3cd486d67b7859ed1d4",
+        "path": "harness_lab/tools/read_file.py"
+      },
+      {
+        "after_sha256": "066fa92cc7fef934edc71b90385ef87ab994d8b1b8b806785421854af04dabb3",
+        "path": "scripts/coding_agent.py"
+      },
+      {
+        "after_sha256": "7b187c0324ae5e0e5965c677b3278e4de58e84475a17c15f71b5fff8dd60c437",
+        "path": "scripts/context_checkpoint.py"
+      },
+      {
+        "after_sha256": "bd955033fa66b7452edda37ad884a1f1438af25608cb67b57354348f639c4bbe",
+        "path": "scripts/edit_file.py"
+      },
+      {
+        "after_sha256": "765eb10974a9c78dd3c068a440c45409d78be491a322a39b40722ca3025b56c8",
+        "path": "scripts/finish_attempt.py"
+      },
+      {
+        "after_sha256": "c3c494820ce7e272558c00e2695999c32c7964ca86a37ebca980e6ace483bb91",
+        "path": "scripts/fresh_context.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/read_file.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/read_file_evidence.py"
+      },
+      {
+        "after_sha256": "00f044f5e6f5c8f22e202c32270c967b21cd23229ad932dac756c48b727eae3e",
+        "path": "scripts/run_checks.py"
+      },
+      {
+        "after_sha256": "2d909d996de37fe6148041f798edd34b650de8d10f2f7bd48f2ca8b48c94a7f7",
+        "path": "scripts/run_trial.py"
+      },
+      {
+        "after_sha256": "9a9de6478a1a975f2f806ecb0405494f2be80b399eaa77306bf26356eb5643e4",
+        "path": "scripts/scoped_continuation.py"
+      },
+      {
+        "after_sha256": "219df67cad02118c8581a3f6aca6c0023a3086d971fa3b5f9ba44ea661f2978d",
+        "path": "scripts/scoped_runtime.py"
+      },
+      {
+        "after_sha256": "1ec390951e3b9681d491acd63a524fc290519bc2bb96664a6816510bda11f128",
+        "path": "scripts/spec_blocker.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/tool_arguments.py"
+      },
+      {
+        "after_sha256": "9945f62f00284e0f4bda345c0395b9c2fc62222d181ca4bbd33a747190a02308",
+        "path": "scripts/write_file.py"
+      },
+      {
+        "after_sha256": "aaf83b3c73db9348bdfd0b5753569fa9573011011bacb98fde05a138ba826659",
+        "path": "tests/test_read_file.py"
+      },
+      {
+        "after_sha256": "33186c4043ee697fce399543fa7d8294276ece3808a509c8df64380b4d03ded6",
+        "path": "tests/test_read_file_evidence.py"
+      },
+      {
+        "after_sha256": "2d2f242a5ef2d7679f3ee1e8f9679b69e957d88ef2239e36132a682e26e2ff90",
+        "path": "tests/test_read_observations.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "ed3338e71ad3647883cc2df15fac7fb957767e010561247f3fb38033cb2e8146",
+    "state": "applied"
+  },
+  "integration": {
+    "new_registration": {
+      "package_id": "00d747be52483035e01a5c3638638efd0542c899ed995c6c0ef7b473a10d6583",
+      "label": "Harness Lab packaged read tool chain move",
+      "snapshot_id": "407de26da8bbe81f98b50aa6ede0d49c551be556a48a203b7b97230e7d5546af"
+    },
+    "archive_job": "fe2445cb81574a37bbba2ee260d0f9a7",
+    "archive_replay": {
+      "reads": 8,
+      "sha256": "b23228200fd46f95a73db30c590dd12803c23e174d3e620d150fa23e12a1c4c1"
+    },
+    "harbor_setup_replay": {
+      "task": "cancel-async-tasks",
+      "cached_agent_image_id_prefix": "cbfc6c941b52",
+      "tool": "read_file",
+      "network": "none",
+      "normalized_output_sha256": "f771e63a75ec9fe9ee1ae79eb55c74337d6a83d6d007d3e37f4924046e017234",
+      "scope": "Real setup method via a Docker exec/upload adapter and real unprivileged container helper; checked exact uploaded allowlist and compared sorted JSON. No inference or benchmark scoring."
+    }
+  }
+}

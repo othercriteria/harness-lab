@@ -38,7 +38,7 @@ def quiesce(process):
 
 
 def main():
-    import read_file
+    import harness_lab.tools.read_file as read_file
     import run_checks
     import sandbox_worker
 

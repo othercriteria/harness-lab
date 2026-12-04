@@ -730,7 +730,7 @@ class FreshContext:
                     raise UnsafeCleanup("Invalid scope-return boundary") from error
                 continue
             if number in getattr(env, "read_tools", set()):
-                from read_file import verify_receipt
+                from harness_lab.tools.read_file import verify_receipt
 
                 try:
                     verify_receipt(self.output / f"tool-{number:03d}")

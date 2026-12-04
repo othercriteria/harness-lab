@@ -3,7 +3,7 @@
 import json
 
 from sandbox_worker import validate_write_arguments
-from tool_arguments import load_arguments
+from harness_lab.tools.arguments import load_arguments
 
 NAME = "write_file"
 INSTRUCTION = (

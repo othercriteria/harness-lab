@@ -4,8 +4,8 @@ import json
 import re
 
 from harness_lab.evidence.citations import read_archived_message
-from read_file import action, verify_receipt
-from read_file import read as read_file
+from harness_lab.tools.read_file import action, verify_receipt
+from harness_lab.tools.read_file import read as read_file
 
 
 def load(path):

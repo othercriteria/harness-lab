@@ -18,7 +18,7 @@ from fresh_context import (
     visible_message,
 )
 from scoped_context import ScopedContext, capture_world, ledger, validate_return
-from tool_arguments import load_arguments
+from harness_lab.tools.arguments import load_arguments
 from tool_repair import failure
 
 NAME = "return_scope"

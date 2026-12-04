@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import harness_lab.evidence.citations as evidence
-import read_file
+import harness_lab.tools.read_file as read_file
 from observations import ObservationHistory
 
 
