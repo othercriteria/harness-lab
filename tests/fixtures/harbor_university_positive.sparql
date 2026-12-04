@@ -1,0 +1,20 @@
+PREFIX uni: <http://university.org/ontology/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?professorName (GROUP_CONCAT(DISTINCT ?country; separator=", ") AS ?countries)
+WHERE {
+  ?p uni:role ?role; uni:hasName ?professorName; uni:worksIn ?eligible, ?all .
+  FILTER(STRSTARTS(STR(?role), "Professor"))
+  ?all uni:belongsTo/uni:locatedInCountry ?country .
+  FILTER EXISTS {
+    ?p uni:worksIn/uni:belongsTo/uni:locatedInCountry ?eu .
+    VALUES ?eu { "AT" "BE" "BG" "HR" "CY" "CZ" "DK" "EE" "FI" "FR" "DE" "GR" "HU"
+                 "IE" "IT" "LV" "LT" "LU" "MT" "NL" "PL" "PT" "RO" "SK" "SI" "ES" "SE" }
+  }
+  { SELECT ?eligible WHERE {
+      ?student uni:isEnrolledIn/uni:isTaughtIn ?eligible; uni:hasEnrollmentDate ?start .
+      FILTER(?start <= "2025-08-16"^^xsd:date)
+      FILTER NOT EXISTS { ?student uni:hasGraduationDate ?end . FILTER(?end <= "2025-08-16"^^xsd:date) }
+    } GROUP BY ?eligible HAVING(COUNT(DISTINCT ?student) > 10)
+  }
+}
+GROUP BY ?professorName

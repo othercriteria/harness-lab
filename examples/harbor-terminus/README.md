@@ -248,3 +248,5 @@ The Inkling Coq replay measures the effect of native reasoning effort and shows 
 The offline multi-source data merger uses separate pinned agent and verifier images. Its supplemental audit checks all four merged rows and all three conflict records. [Prepare and audit the data merger](merger.md)
 
 A six-task comparison of Inkling at different native effort levels includes timing, shorter proof loops, the two failed cancellation implementations and independently verified data-merger outputs. [Inkling effort on terminal tasks](inkling-effort.md)
+
+The SPARQL university task submits one text query. Its supplemental graph distinguishes a department with more than ten current students from several smaller departments whose student counts add up to eleven or more. [Task preparation and query audit](sparql.md)
