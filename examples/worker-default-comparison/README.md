@@ -50,3 +50,18 @@ The Harbor Worker adapter sent temperature 0.6 and inherited the other sampler s
 | Delegate on the two maintenance assignments | Fresh backend for each dispatch. The task's first model request sees a cold prompt cache. | The ordinary 128-request recipe uses a 360-second task ceiling with 40 seconds reserved for verification, and a 540-second end-to-end deadline. The dispatch clock runs from job submission through terminal state and verified cleanup. |
 
 To repeat a Harbor cell on a prepared workstation, use its task, profile and seed from the freeze with `pair.py ROOT FRESH_LABEL TASK worker --profile PROFILE --seed SEED --worker-total-tokens 131072` inside the restoring GPU wrapper. The recorded agent and verifier image IDs are in the identity file. A newly prepared build can produce different image IDs. [Harbor setup and wrapper](../harbor-terminus/README.md#run-one-warm-attempt-per-task) · [Harbor phase clocks](../harbor-terminus/timing.md)
+
+## Separate graded ladder
+
+Both models delivered four independently accepted originals across six known local tasks. Both correctly reported the impossible contract. Inkling was faster on all six fresh matched seeds. Across the panel its full dispatches totaled 533 seconds, compared with 1,241 seconds for Qwen. SQLite accounted for most of the difference in ready-task time. One seed per rung provides a routing lead; it cannot establish a reliability rate. [Reviewed arms, clocks and linked receipt hashes](../../results/graded-worker-ladder-087.json) · [What accounts for the time between GPU requests](overhead.md)
+
+| Graded task | Qwen ready-task seconds | Inkling ready-task seconds | Independent original result for both |
+| --- | ---: | ---: | --- |
+| Short Git backport | 43.4 | 29.5 | Accepted |
+| Frame Decoder | 56.1 | 27.9 | Accepted |
+| Feasible byte codec | 44.7 | 17.9 | Accepted, including exhaustive checks |
+| Impossible byte codec | 35.9 | 14.8 | Accepted blocker with a counting argument |
+| SQLite migrations | 585.5 | 123.7 | Both missed an existing ledger with a case-equivalent table name |
+| Dual-branch Git backport | 305.2 | 157.1 | Both legacy branches swallowed an unrelated exception |
+
+Both SQLite submissions passed the existing canonical and behavioral checks. The same supplemental probe reproduced the failure in both sealed originals and passed on the frozen reference. Both long Git submissions passed canonical checks and failed the independent behavioral test on the legacy branch. No repairs entered this screen. CPU verification and timing probes overlapped portions of the long attempts. Each GPU dispatch ran alone. [SQLite grading follow-up](https://github.com/othercriteria/harness-lab/issues/140)
