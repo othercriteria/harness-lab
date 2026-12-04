@@ -2,7 +2,7 @@
 
 import json
 
-from mini_bootstrap import FormatError
+from harness_lab.runtime.mini_bootstrap import FormatError
 
 
 def rejected_excerpt(response):

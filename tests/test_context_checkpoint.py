@@ -17,10 +17,10 @@ from checkpoint_evidence import verify_checkpoint_evidence
 from coding_agent import IsolatedEnvironment, LocalModel
 from context_checkpoint import action, validate
 from fresh_context import FreshContext, validate_history_archive, validate_policy
-from mini_bootstrap import DefaultAgent, FormatError
 from observations import ObservationHistory
 
 from harness_lab.runtime.control import DeadlineExceeded, UnsafeCleanup
+from harness_lab.runtime.mini_bootstrap import DefaultAgent, FormatError
 
 POLICY = {
     "after_elapsed_agent_fraction": 0.5,

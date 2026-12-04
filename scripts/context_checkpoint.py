@@ -165,7 +165,7 @@ def validate(value, *, shared=False, history=None, progress=False):
 
 
 def failure(error, response):
-    from tool_repair import failure as repair_failure
+    from harness_lab.tools.repair import failure as repair_failure
 
     return repair_failure(
         error,

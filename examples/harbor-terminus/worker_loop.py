@@ -17,7 +17,7 @@ sys.path.insert(0, str(LAB / "scripts"))
 from coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import DeadlineExceeded, deadline
 from fresh_context import FreshContext
-from mini_bootstrap import DefaultAgent
+from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from observations import ObservationHistory
 from prepare import CONTROL_FILE, WORKDIR
 from harness_lab.context.resumption_digest import from_snapshots

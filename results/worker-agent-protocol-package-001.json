@@ -1,0 +1,99 @@
+{
+  "job_id": "c14188bdc83e49c381759dedf1348aa9",
+  "package_id": "718ed72039b3b121552c0b0f820bb4ba3fdf98002ad85166f35845aa0a73edbe",
+  "snapshot_id": "9aaffc9a15aac5970cdefa0d681c33366353edf739f50625703587f35ae41182",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19633,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 42.065060209992225,
+  "dispatch_seconds": 61.74536014799378,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "a31096fbc183ceb1a7e516209d8ef25c463617b0b6f1d466d0ec93ec15c81389",
+  "review": {
+    "artifact": "artifact",
+    "artifact_sha256": "a31096fbc183ceb1a7e516209d8ef25c463617b0b6f1d466d0ec93ec15c81389",
+    "decision": "accepted",
+    "job_id": "c14188bdc83e49c381759dedf1348aa9",
+    "notes": "Accepted original. All three implementations retained their behavior, with the two bootstrap imports updated. Callers and the dependency attribution page were migrated separately.",
+    "package_id": "718ed72039b3b121552c0b0f820bb4ba3fdf98002ad85166f35845aa0a73edbe",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Independently staged and inspected original, ran frozen checker and 92 affected tests on both base and integrated trees. Isolated probe with pinned mini-SWE-agent 2.4.6 compared bootstrap identities, blocker and FormatError handling, repair feedback, and report adjudication. Probe output matched on base, integrated tree and freshly registered Worker runtime."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "a31096fbc183ceb1a7e516209d8ef25c463617b0b6f1d466d0ec93ec15c81389",
+    "job_id": "c14188bdc83e49c381759dedf1348aa9",
+    "paths": [
+      {
+        "after_sha256": "95c4d0645a6392f7b292c580f65bb79203b7546a841e1f59196bc1aeea10dcd7",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "0593445a8ec3c2a6a098d6af7d2e85b4b4b7d5d4faf61975bbd8d06701213420",
+        "path": "harness_lab/runtime/mini_bootstrap.py"
+      },
+      {
+        "after_sha256": "157e4b33b0c39d063d908a40da6d32e8c4b24ecbd528c01aabf15ee8c831fa7b",
+        "path": "harness_lab/tools/repair.py"
+      },
+      {
+        "after_sha256": "4ab7fe46304b907361d76a7dd99a4a80496c164ce11e51d943ac1c7119abca8a",
+        "path": "harness_lab/tools/spec_blocker.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/mini_bootstrap.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/spec_blocker.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/tool_repair.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "6e0f04f0a950eb90734a1ac39f2b68addb111c6aec1d5179f96ad9621cf572f6",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "742afc9cd44086f6b98e29975c7282cac4f513ca",
+  "assignment": "Move scripts/mini_bootstrap.py to harness_lab/runtime/mini_bootstrap.py, scripts/tool_repair.py to harness_lab/tools/repair.py and scripts/spec_blocker.py to harness_lab/tools/spec_blocker.py. Preserve their implementations, including mini-SWE-agent startup behavior, tool feedback and blocker protocol text. Update imports inside the moved files to the new package paths. Remove the three old scripts and list each new file exactly once in harness_lab/runtime-files.txt, preserving all existing entries. The Maintainer will migrate external callers. This is a partial checkout without the pinned mini-SWE-agent dependency. Use standard-library static checks to verify syntax, imports and the manifest, and distinguish those checks from runtime tests in your handoff.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Packaged the mini-SWE-agent bootstrap, repair feedback and specification blocker modules and registered the new paths."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Selected the boundaries, migrated callers and attribution documentation, and compared the original and frozen runtimes."
+    }
+  ],
+  "requests": 8,
+  "tool_calls": 11,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "35fa4cc95b01517c658c2f80e5abb49768ae9e515093da2b00a01c721efc45ff",
+    "review_sha256": "b605562d02bf908a281f2c9ca79f3c5ec30b25451962eea71a1bab776c5a2196",
+    "sealed_patch_sha256": "d6ce96cc10fee536c5c2d33ab2fea6fd8e356f01f5c8714f2f4dce9132f27756",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "9abe86244b2502e3920eb35357ed623ed69d126fccfd6d10b7cb82f75189ec87",
+  "verification": {
+    "affected_tests_before_and_after": 92,
+    "behavior_replay_sha256": "b1355a6a7eb40373ceb2f6a991ebb0e2c8c907b7634b03c76aee3d94b6706bc7",
+    "frozen_post_migration_package_id": "b48960d567bb9516d2e9af2f840a44d5f966089ba3c1d4331c48d2ec55098d29",
+    "method": "Compared isolated real-dependency probes on the base tree, integrated tree and freshly frozen runtime. Checked shared agent/exception identities and startup environment, rejected mixed blocker batches, unadjudicated blocker finalization and bounded repair feedback. Output matched byte for byte."
+  }
+}
