@@ -21,8 +21,8 @@ from control import defer_launch_signals
 from delegate_artifacts import encoded, export_candidate
 from delegate_package import STORE, TASK, package_path, register, sha, verify_package
 from delegate_trial_evidence import TRIAL_PATH, trial_evidence
-from server_endpoint import EndpointOwnershipError
-from server_endpoint import process_identity as endpoint_process_identity
+from harness_lab.inference.endpoint import EndpointOwnershipError
+from harness_lab.inference.endpoint import process_identity as endpoint_process_identity
 
 RUNS = Path("/bulk/dlk/local-harness/runs")
 SESSIONS = Path("/bulk/dlk/local-harness/sessions")

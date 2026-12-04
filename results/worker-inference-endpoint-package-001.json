@@ -1,0 +1,123 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Move scripts/local_http.py to harness_lab/inference/http.py and scripts/server_endpoint.py to harness_lab/inference/endpoint.py. Preserve both implementations byte for byte. Create harness_lab/inference/__init__.py with a package docstring. Retire the original paths and update imports in all supplied callers (including the Harbor example). Preserve imported names, aliases, lazy import locations and existing script entry points. List the three new package-relative paths in harness_lab/runtime-files.txt. This is a relocation only; keep unrelated helpers, tests and caller behavior unchanged. The Maintainer will replay real caller and listener behavior separately. The selected snapshot omits dependencies from the full checkout; report what you verified.",
+  "base": "15c4190c2086b47e20c26a38b0bd831229c01f00",
+  "job_id": "c4d99608b19747d281c266891ce67534",
+  "package_id": "935cf5786ab1799f9728e2266db6d6efa35b5097f7a930e40ca1313145c1d404",
+  "snapshot_id": "683106c3d1ebd55883df0517e230bca1ee704dfb49d90fd93f2949d21f02a063",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19616,
+  "task_ceiling_seconds": 300,
+  "worker_seconds": 84.33,
+  "dispatch_seconds": 108.285,
+  "requests": 19,
+  "tool_calls": 19,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "1a47742c33b97e26ea92bd78f3cb8a63849d79e80ea39bfa1f81e5f28dfcf260",
+    "review_sha256": "cae660ad010acfc0348c4979f7f55b70b1169c80cd2c09333133444f2d10be25",
+    "sealed_patch_sha256": "eb30b1c6b304ee59bc5252a424e7d599f5a31f3289ec9edda6f1ee9444674cda",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "f673f3bec7b53ad5c89df31ab6bf03fc7bd6fb1fff5874441e5dc9c9a00d75e6",
+  "review": {
+    "decision": "accepted",
+    "artifact": "artifact",
+    "notes": "Both implementations retain byte identity. All five callers, including Harbor, have only the expected module-name substitutions. The package initializer and runtime list are correct. Accepted the original submission without repairs.",
+    "verification": "Ran the independent sealed checker in isolation, compared caller syntax trees while retaining scope and aliases, and inspected the initializer and manifest diff.",
+    "job_id": "c4d99608b19747d281c266891ce67534",
+    "package_id": "935cf5786ab1799f9728e2266db6d6efa35b5097f7a930e40ca1313145c1d404",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "491861060a6934989c83e819760e4a862e147e3178901be248e250033ffa7c34"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "moved the two inference helpers, added the package and manifest entries, and migrated all five callers including the Harbor example"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "selected the package boundary, independently verified the artifact and recorded the replay evidence"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "Source hashes and caller syntax comparisons passed. A newly registered Worker runtime reproduced the baseline redirect error and listener ownership transitions in an isolated loopback namespace. A real frozen trial child resolved both helper identities. The Harbor runner's lazy imports were exercised up to argument validation. The 51 affected tests passed before and after the move. Ruff, ty and all 306 portable tests passed.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "491861060a6934989c83e819760e4a862e147e3178901be248e250033ffa7c34",
+    "job_id": "c4d99608b19747d281c266891ce67534",
+    "paths": [
+      {
+        "after_sha256": "f4f4d7094afd0344a7799c0e1c9271999644f9c27c6999f4955c49d758eb0aa8",
+        "path": "examples/harbor-terminus/pair.py"
+      },
+      {
+        "after_sha256": "972e90b099b29e3da16b198867108b67ab253eb4621f3720c139e86a5add8875",
+        "path": "harness_lab/inference/__init__.py"
+      },
+      {
+        "after_sha256": "5c22019027156b35d2928cb9cfb1b293133e3314826ad5b3e8f396b47029dba0",
+        "path": "harness_lab/inference/endpoint.py"
+      },
+      {
+        "after_sha256": "dd7673c7f25e9ab4121887425bdeb9d73d8f6aec485c9468cd9b1797f18e81a2",
+        "path": "harness_lab/inference/http.py"
+      },
+      {
+        "after_sha256": "f7722be48f2ca058944eccf0f3b8baff28e3a400e4e907e22356dfb6d0fd2945",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "75a0f661b07a753498bdb95ae10e624ed4a66a0034f43ea025087b939ab0efb3",
+        "path": "scripts/coding_agent.py"
+      },
+      {
+        "after_sha256": "3f353f4ea572e1d92439e12b86e6cea073d298eccce61d97e91d21a02c5b306e",
+        "path": "scripts/delegate_job.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/local_http.py"
+      },
+      {
+        "after_sha256": "bd19ba566f42440d881dab2dcccc2a0853a439f4ea6c683454b7df2025a5b189",
+        "path": "scripts/prefix_warmup.py"
+      },
+      {
+        "after_sha256": "caa89377e3993ee5ebdfa3b0cc803bdd1d372e6c7917b96dd5d2402c1d60a459",
+        "path": "scripts/serve_trial.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/server_endpoint.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "394e449dd2d47ef97e4ff985be6e89eebf456bbabdb44c3012c8d520cb5a2552",
+    "state": "applied"
+  },
+  "integration": {
+    "registered_runtime": {
+      "package_id": "59f44dafdc487e3b9901cc719c0f27a64daeb2d35937c356b205c4d9b0faa352",
+      "label": "Harness Lab packaged inference endpoint move",
+      "snapshot_id": "683106c3d1ebd55883df0517e230bca1ee704dfb49d90fd93f2949d21f02a063"
+    },
+    "before_and_after": {
+      "owned_listener": [
+        false,
+        "owned by this process",
+        false
+      ],
+      "redirect": "Redirects disabled for local model requests",
+      "same_handler": true
+    },
+    "listener_replay": "The process bound a loopback socket, listened, then closed it. The check validated the actual PID identity, port and single listener inode before normalizing the receipt for comparison.",
+    "harbor_scope": "Reached runner selection validation through lazy imports; no Harbor inference trial was launched."
+  }
+}

@@ -1,5 +1,8 @@
 __init__.py
 bounded_diff.py
+inference/__init__.py
+inference/endpoint.py
+inference/http.py
 observatory/__init__.py
 observatory/costs.py
 observatory/diff.py

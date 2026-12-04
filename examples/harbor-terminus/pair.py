@@ -54,7 +54,7 @@ def run(
         verified_model_args,
         verify_profile_weights,
     )
-    from server_endpoint import owned_listener, process_identity
+    from harness_lab.inference.endpoint import owned_listener, process_identity
     from with_ollama_released import gpu_experiment_lock
 
     root = root.resolve()

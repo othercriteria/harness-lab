@@ -239,7 +239,7 @@ def main():
                 "External Ollama residency detected during exclusive trial"
             )
         if server_identity is not None:
-            from server_endpoint import owned_listener
+            from harness_lab.inference.endpoint import owned_listener
 
             listener = owned_listener(server_identity, port)
             if record.get("endpoint_ownership") and not listener:
@@ -301,7 +301,7 @@ def main():
                 server = subprocess.Popen(
                     argv, stdout=log, stderr=subprocess.STDOUT, env=env, close_fds=True
                 )
-            from server_endpoint import owned_listener, process_identity
+            from harness_lab.inference.endpoint import owned_listener, process_identity
 
             server_identity = process_identity(server.pid)
             write_json(output / "server-pid.json", server_identity)
