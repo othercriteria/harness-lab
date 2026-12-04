@@ -1,0 +1,83 @@
+{
+  "base_revision": "c659558d2ebbcaa905a796c9ef9448ceb4f2a893",
+  "stage_one_freeze_sha256": "9da0356a742e71a0aa5539537af8fe7d152c7948e2223d7101641cc4806476de",
+  "design_sha256": "5421d2e37d9d2b657459890c0cac39a04183a157e96baa09d891bcab6e3b17d2",
+  "cases": {
+    "guard": {
+      "read_only_inputs": {
+        "harness_lab/inference/serve_trial.py": "c9688560a094761d3e0d212ec72d20461718092c51810c40b020fa7a594fb6ec",
+        "harness_lab/observatory/__init__.py": "f9ee6198487d9f63ef8591d6abfd588531b71bee0d2a40f1fb5217c33bf9d9fe",
+        "test_public.py": "728879dee203f369c009aa5b0e4a9588c2eab31aba07c753722bf08a2865cba4"
+      },
+      "writable_paths": [
+        "harness_lab/observatory/guard_evidence.py",
+        "tests/test_guard_evidence.py"
+      ],
+      "snapshot_id": "a41204eb53cd27c75ed4653f1970a111bb808f140a0bd1287bf9e06396ef9ca0",
+      "brief_sha256": "116dd6bac4b35a354bd145965ad7a2381f13333b1d45bb2bdda7124c72147171",
+      "private_checker_sha256": "28ef6329e1f1c52c3e267b3cb2dc698141951ea48a4d04c453db2c00749c8b5f",
+      "packages": {
+        "qwen": "18d54efc25d96696b2953c67e59cdeae61c4159d4544f8a936b4d0c2beb865d8",
+        "inkling": "9b6d3658f503206ffd42434078654db11d965a10e3fc99f89bc0c2cb56681725"
+      },
+      "public_contract_sha256": "848ac31eb9afed2546245373cf5bf3a29512cb841f054854e00959b66faa4c4a",
+      "model_visible_task_sha256": "772595edac0b0c4b436a0ca823e3c4af6d8ff6d7f21c7fb1aca872065f6b12ea"
+    },
+    "pins": {
+      "read_only_inputs": {
+        "examples/harbor-terminus/pi/package.json": "3a505d04fda40ea3171d032f2682cf7c3b8ddc44a52d9adfddb7bf17156ff7b8",
+        "examples/harbor-terminus/requirements.txt": "fc4e4f9093360cecbed0c78cd90209f266496170b827f02c7a58059e7edbb43b",
+        "test_public.py": "08c969d5925c8cf813ee8ca6f05cfb2ae02ed902440d18039190576da7fa6862"
+      },
+      "writable_paths": [
+        "harness_lab/inference/adapter_pins.py",
+        "tests/test_adapter_pins.py"
+      ],
+      "snapshot_id": "de910ae01d1b7e71aa947971e258caf86a2e5a6391089a83991a33d43286d877",
+      "brief_sha256": "bdfb8e3c92bf75e47c9c295b2751bdb7514eba1683fc4b253dec5eafda051e7e",
+      "private_checker_sha256": "b1ec8842f9cff344d80213ee3abdaca66fe63502c0c0b5b42eaa4e7f91b01502",
+      "packages": {
+        "qwen": "098a4fdfd6af3dea264db08841b0513c5ce311526a3972b8703c925517f79704",
+        "inkling": "f6b7557361b2291d2edf38aa70118e8f8a2323dea909e254f85f33b3e5770dab"
+      },
+      "public_contract_sha256": "ad1d78c0d6ce3e0ca732a09d07ea9ad5e23ed27466cd24eafbb26fbbdaf1ce37",
+      "model_visible_task_sha256": "7e1b57ae2883a8fd15ee2c9e4ee25c5ad0bb1b166c2dc04c207ee037359288ce"
+    }
+  },
+  "recipes": {
+    "qwen": {
+      "id": "apprentice-qwen-32k-128req-v1",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "server_config_path": "configs/recipe-inputs/2e562a10a26b9377-servers.json",
+      "server_config_sha256": "2e562a10a26b93775969ed2140b6b353206fc3270d12f0466dff7a4a18339d61",
+      "protocol_path": "configs/recipe-inputs/661d61d6ecf79343-protocol.json",
+      "protocol_sha256": "661d61d6ecf793434ac8e66ab005fa61157bbb6f75fd9324e508069327e5afe7",
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406"
+    },
+    "inkling": {
+      "id": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "server_config_path": "configs/recipe-inputs/60f2e939cdc3302e-servers.json",
+      "server_config_sha256": "60f2e939cdc3302e1c294323e2014fddeff64bef60a0d069cbb8dfce4e8d4a4b",
+      "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
+      "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406"
+    }
+  },
+  "harbor_images": {
+    "prove-plus-comm": {
+      "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+      "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+    },
+    "cancel-async-tasks": {
+      "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+      "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+    },
+    "overfull-hbox": {
+      "agent": "sha256:ec5147f40123feacec1b7df4c4e453f1febcae7d9deb57fe87596838be1c2a9d",
+      "verifier": "sha256:5ec3d0b3e30202b67534c33830cba38c7d3a80ca8dd5988841458d3239e244e3"
+    }
+  }
+}

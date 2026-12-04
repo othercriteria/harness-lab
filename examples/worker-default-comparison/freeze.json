@@ -1,0 +1,477 @@
+{
+  "cells": [
+    {
+      "task": "prove-plus-comm",
+      "model": "qwen",
+      "seed": 20731,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "harbor"
+    },
+    {
+      "task": "prove-plus-comm",
+      "model": "inkling",
+      "seed": 20731,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "harbor"
+    },
+    {
+      "task": "cancel-async-tasks",
+      "model": "inkling",
+      "seed": 20731,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "harbor"
+    },
+    {
+      "task": "cancel-async-tasks",
+      "model": "qwen",
+      "seed": 20731,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "harbor"
+    },
+    {
+      "task": "overfull-hbox",
+      "model": "qwen",
+      "seed": 20731,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "harbor"
+    },
+    {
+      "task": "overfull-hbox",
+      "model": "inkling",
+      "seed": 20731,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "harbor"
+    },
+    {
+      "task": "guard",
+      "model": "inkling",
+      "seed": 20731,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "delegate",
+      "package": "9b6d3658f503206ffd42434078654db11d965a10e3fc99f89bc0c2cb56681725"
+    },
+    {
+      "task": "guard",
+      "model": "qwen",
+      "seed": 20731,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "delegate",
+      "package": "18d54efc25d96696b2953c67e59cdeae61c4159d4544f8a936b4d0c2beb865d8"
+    },
+    {
+      "task": "pins",
+      "model": "qwen",
+      "seed": 20731,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "delegate",
+      "package": "098a4fdfd6af3dea264db08841b0513c5ce311526a3972b8703c925517f79704"
+    },
+    {
+      "task": "pins",
+      "model": "inkling",
+      "seed": 20731,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "delegate",
+      "package": "f6b7557361b2291d2edf38aa70118e8f8a2323dea909e254f85f33b3e5770dab"
+    },
+    {
+      "task": "prove-plus-comm",
+      "model": "inkling",
+      "seed": 20732,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "harbor"
+    },
+    {
+      "task": "prove-plus-comm",
+      "model": "qwen",
+      "seed": 20732,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "harbor"
+    },
+    {
+      "task": "cancel-async-tasks",
+      "model": "qwen",
+      "seed": 20732,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "harbor"
+    },
+    {
+      "task": "cancel-async-tasks",
+      "model": "inkling",
+      "seed": 20732,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "harbor"
+    },
+    {
+      "task": "overfull-hbox",
+      "model": "inkling",
+      "seed": 20732,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "harbor"
+    },
+    {
+      "task": "overfull-hbox",
+      "model": "qwen",
+      "seed": 20732,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "harbor"
+    },
+    {
+      "task": "guard",
+      "model": "qwen",
+      "seed": 20732,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "delegate",
+      "package": "18d54efc25d96696b2953c67e59cdeae61c4159d4544f8a936b4d0c2beb865d8"
+    },
+    {
+      "task": "guard",
+      "model": "inkling",
+      "seed": 20732,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "delegate",
+      "package": "9b6d3658f503206ffd42434078654db11d965a10e3fc99f89bc0c2cb56681725"
+    },
+    {
+      "task": "pins",
+      "model": "inkling",
+      "seed": 20732,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "kind": "delegate",
+      "package": "f6b7557361b2291d2edf38aa70118e8f8a2323dea909e254f85f33b3e5770dab"
+    },
+    {
+      "task": "pins",
+      "model": "qwen",
+      "seed": 20732,
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "kind": "delegate",
+      "package": "098a4fdfd6af3dea264db08841b0513c5ce311526a3972b8703c925517f79704"
+    }
+  ],
+  "policies": {
+    "qwen": {
+      "source_profile": "qwen38-27b-low-32k-history-temp06",
+      "source_profile_sha256": "1eb7eb2cc246f95bce3473be7a01f1a564a67bee3b6c498d5258397dc57273ac",
+      "changes": [
+        "Context capacity 32768 to 16384; explicit stage and seed chosen by client. Inherit q8_0 K/V, low reasoning effort and fit policy; local quality and 16K placement require measurement.",
+        "Context capacity 16384 to 32768 after observed 16K context exhaustion; distinct profile.",
+        "Auto-fit target margin 3072 to 1536 MiB to improve GPU placement; not a fixed offload guarantee. Actual placement preserved in server log.",
+        "Native preserve_thinking=false: omit reasoning before latest genuine user boundary; current segment and all nonreasoning history retained. Outer trace unchanged. Separate pinned live render/parser control passed.",
+        "Explicit development sampler experiment: temperature1.0 to0.6 only; no established quality benefit.",
+        "DFlash Q4 draft,15 proposed tokens,all draft layers GPU,q8 KV,24 threads. Target sampler/context/headroom unchanged. Measure actual fit, acceptance and throughput; no synthetic acceptance.",
+        "Draft microbatch512(default)\u2192128 after118 CUDA compute-buffer startup OOM; target settings unchanged.",
+        "Target fit headroom1536\u21923072 after119 draft OOM; reserve draft allocations omitted by auto-fit, retain microbatch128 and all other settings.",
+        "DFlash nmax15\u21923 (trained max7),context32K\u219216K,fit3072\u21922048 to recover target GPU placement. Microbatch128 retained.120 observed only53/65 target layers and recurrent storage for15 despite effective draft7. Deployment recipe change, not single-factor attribution.",
+        "Native template reasoning_effort low\u2192xhigh. In this phase protocol, thinking is disabled during drafting and enabled only after committed review, so effort prose changes only review requests.",
+        "Context16K\u219224K and fit-target2048\u21921792MiB (256MiB reduction) to test more context while preserving GPU placement. All other settings unchanged; actual placement/stability measured, not assumed.",
+        "New local same-base Q4_K_M artifact with exact RANA precision layout and base-derived imatrix; fit reserve1792->2304, actual GPU placement must be verified. All other inference settings retained.",
+        "Use direct-I/O model loading to reduce page-cache pressure during full-GPU startup. Inference settings unchanged.",
+        "Prospective32K deployment follow-up: context24576->32768; base reserve1792->2048 matches established32K policy, smaller artifacts retain2304. Record actual target/draft offload; no all-GPU assumption. All arms direct-I/O loading, common draft/sampler/2K reasoning."
+      ],
+      "artifact": {
+        "repo": "local/Qwen3.8-27B-RANA-layout",
+        "revision": "bc45e98fe6a40df70a6721141ed72011924a55cc",
+        "quantization": "Q4_K_M",
+        "files": [
+          {
+            "path": "Qwen3.8-27B-RANA-layout-Q4_K_M.gguf",
+            "size": 16547400448,
+            "sha256": "91c34c55de4defcc5891f08997b7d4543a171d7e2aa6ab752bff4eec27279ba6"
+          }
+        ],
+        "total_bytes": 16547400448,
+        "id": "qwen38-27b-ranalayout-q4",
+        "name": "Qwen3.8-27B with RANA tensor precision layout",
+        "catalog_repo": "local/Qwen3.8-27B-RANA-layout",
+        "status": "locally-quantized-verified-not-runtime-validated",
+        "source_model": {
+          "repo": "Qwen/Qwen3.8-27B",
+          "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+          "provenance_note": "Pinned .src_sha PRIMARY entry matches this original source revision.",
+          "provenance_url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/a316ea527fde32c12487be7574e2db5ac2ad2a7e/.src_sha"
+        },
+        "architecture": "qwen35",
+        "license": {
+          "id": "apache-2.0",
+          "name": null
+        },
+        "settings_source_url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md",
+        "notes": [
+          "Local quantization from pinned original BF16; RANA layout only, no RANA model weights.",
+          "See explicit recipe, calibration provenance and performance goal; quality not inherited from existing base artifact."
+        ],
+        "chat_template": {
+          "source": "repository API gguf metadata; use embedded template in selected GGUF and verify at runtime",
+          "present": true,
+          "sha256_of_api_template_text": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+        },
+        "recommended_sampling": {
+          "thinking": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repetition_penalty": 1.0
+          },
+          "non_thinking": {
+            "temperature": 0.7,
+            "top_p": 0.8,
+            "top_k": 20,
+            "min_p": 0.0,
+            "presence_penalty": 1.5,
+            "repetition_penalty": 1.0
+          }
+        },
+        "optional_vision_files": [
+          {
+            "path": "mmproj-Qwen3.8-27B-BF16.gguf",
+            "size": 931145888,
+            "sha256": "de2a49866988ea272c43dc2a43ee2662c25725a717ca5b9059ea420a97f53fe8"
+          },
+          {
+            "path": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+            "size": 629247008,
+            "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb"
+          }
+        ],
+        "storage_root": "/bulk/dlk/local-harness",
+        "quantization_recipe": "/bulk/dlk/local-harness/models/qwen38-27b-ranalayout-q4/bc45e98fe6a40df70a6721141ed72011924a55cc/recipe.json"
+      },
+      "binary": "/nix/store/szszkf7z2psfrp91m9194hhdn30d3ilf-llama-cpp-skaia-2026-10-31-ddf48f85/bin/llama-server",
+      "binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+      "server_args": [
+        "--ctx-size",
+        "32768",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--flash-attn",
+        "on",
+        "--fit",
+        "on",
+        "--fit-target",
+        "2304",
+        "--jinja",
+        "--metrics",
+        "--temp",
+        "0.6",
+        "--top-p",
+        "0.95",
+        "--top-k",
+        "20",
+        "--min-p",
+        "0.0",
+        "--presence-penalty",
+        "0.0",
+        "--repeat-penalty",
+        "1.0",
+        "--gpu-layers",
+        "auto",
+        "--log-verbosity",
+        "4",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"xhigh\",\"preserve_thinking\":false}",
+        "--no-context-shift",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--spec-type",
+        "draft-dflash",
+        "--spec-draft-n-max",
+        "3",
+        "--spec-draft-ngl",
+        "all",
+        "--spec-draft-threads",
+        "24",
+        "--spec-draft-threads-batch",
+        "24",
+        "--spec-draft-type-k",
+        "q8_0",
+        "--spec-draft-type-v",
+        "q8_0",
+        "--spec-draft-n-ubatch",
+        "128",
+        "--load-mode",
+        "dio"
+      ],
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      },
+      "draft_artifact": {
+        "id": "qwen38-27b-dflash-q4",
+        "repo": "ggml-org/Qwen3.8-27B-GGUF",
+        "revision": "a316ea527fde32c12487be7574e2db5ac2ad2a7e",
+        "quantization": "Q4_0",
+        "storage_root": "/bulk/dlk/local-harness",
+        "files": [
+          {
+            "path": "dflash-Qwen3.8-27B-Q4_0.gguf",
+            "size": 1094346080,
+            "sha256": "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+          }
+        ],
+        "total_bytes": 1094346080,
+        "role": "DFlash draft for pinned Qwen3.8-27B target; target verifies proposals",
+        "status": "sha256-verified-runtime-unvalidated"
+      }
+    },
+    "inkling": {
+      "artifact": {
+        "id": "inkling2-mini-iq4nl",
+        "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+        "storage_root": "/bulk/dlk/local-harness",
+        "repo": "ggml-org/Inkling-2-Mini-GGUF",
+        "files": [
+          {
+            "path": "Inkling-2-Mini-IQ4_NL.gguf",
+            "size": 17627940768,
+            "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+          }
+        ]
+      },
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "binary": "/nix/store/12przbpg2jbzbpxv6vfdsn9z5js3j6zq-inkling-llama-server-b12966/libexec/llama/llama-server",
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "server_args": [
+        "--ctx-size",
+        "32768",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--flash-attn",
+        "on",
+        "--fit",
+        "on",
+        "--fit-target",
+        "1536",
+        "--gpu-layers",
+        "auto",
+        "--jinja",
+        "--metrics",
+        "--no-context-shift",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"medium\"}",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--batch-size",
+        "512",
+        "--ubatch-size",
+        "512",
+        "--load-mode",
+        "dio",
+        "--log-verbosity",
+        "4",
+        "--spec-type",
+        "draft-dspark",
+        "--spec-draft-n-max",
+        "2",
+        "--spec-draft-ngl",
+        "all"
+      ],
+      "draft_artifact": {
+        "id": "inkling2-mini-dspark-q8",
+        "repo": "unsloth/Inkling-2-Mini-GGUF",
+        "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+        "storage_root": "/bulk/dlk/local-harness",
+        "quantization": "Q8_0",
+        "files": [
+          {
+            "path": "dspark-Inkling-2-Mini-Q8_0.gguf",
+            "size": 503889952,
+            "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+          }
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "prepared/cancel-async-tasks/README.md": "9adf86b1279cc44f83fe16e6d340595aa992240f1d87243d204cae32e453693b",
+    "prepared/cancel-async-tasks/environment/Dockerfile": "1ee7bdb4a7536f5f114c11a3ac6ff42790abfea901fcba6b2a8ea8685f19140e",
+    "prepared/cancel-async-tasks/instruction.md": "23d22f7039b50682941652c716f96dac314b8585c32c133614cac77dc067f47e",
+    "prepared/cancel-async-tasks/solution/solve.sh": "4938ca4ad5b7dcd36b414b42a1abb10c058ecefce7462b678f9bd05c9fae1844",
+    "prepared/cancel-async-tasks/task.toml": "230e91546abd5690595b003ff1a22087816219a1076603f763e5e55978d6529e",
+    "prepared/cancel-async-tasks/tests/test.py": "f533c0a64db068f582b4733c5b81f2e66b8fa52fcd3efa65752e6bd6d24780aa",
+    "prepared/cancel-async-tasks/tests/test.sh": "79600a6b863def31b4daa008297423010cd2d6243e689d67503e118e4dc53397",
+    "prepared/cancel-async-tasks/tests/test_outputs.py": "d6f510b51fafc81b4e9b5cc95535aa13491c8753e0e4171db42c45f4de460ee7",
+    "prepared/overfull-hbox/README.md": "15dd9a788fbec54d66b97d82d1fefefd6852004c835dcd11aa83319dbfe4b779",
+    "prepared/overfull-hbox/environment/Dockerfile": "2f22800e8bcf9a1a56a052604750653dbacc44f81d84569c9268db557cace9c8",
+    "prepared/overfull-hbox/environment/tests/input.tex": "7bf7dbe58dbbfb08b6a652c547daa09a57cdbccc0fd18141b4968756061326a3",
+    "prepared/overfull-hbox/environment/tests/main.tex": "6c07d3203fdc3fc54317fafeee9d19b576418c9de2e142a599814b2f6cb32b2f",
+    "prepared/overfull-hbox/environment/tests/synonyms.txt": "bc8f7cf4b41914be036e6d4666e1550971d39b2f23b7e69e3e975f4bdb387be6",
+    "prepared/overfull-hbox/environment/tests/test_outputs.py": "09756f87d1a29df533e86c5c7d5fd14f64acb17b03cabb55921bb2890d368e5d",
+    "prepared/overfull-hbox/instruction.md": "91381d7490afbbf11255e22471d3ed76317353d8e1da372fbc91887e65c57f47",
+    "prepared/overfull-hbox/solution/solve.sh": "e0e6d40406b33ed41cebe14636f173374ed2b2d4e2ae6cf734ac7a87a42b84ba",
+    "prepared/overfull-hbox/task.toml": "d390958ceb450399b766d6f1c13e482c653c192caf2e7d048c7ec5148162abb8",
+    "prepared/overfull-hbox/tests/input.tex": "7bf7dbe58dbbfb08b6a652c547daa09a57cdbccc0fd18141b4968756061326a3",
+    "prepared/overfull-hbox/tests/main.tex": "6c07d3203fdc3fc54317fafeee9d19b576418c9de2e142a599814b2f6cb32b2f",
+    "prepared/overfull-hbox/tests/synonyms.txt": "bc8f7cf4b41914be036e6d4666e1550971d39b2f23b7e69e3e975f4bdb387be6",
+    "prepared/overfull-hbox/tests/test.sh": "ab4ef5988c8694f6049eac703b7683a7f846c4714a61b764bd8e66e116abe16f",
+    "prepared/overfull-hbox/tests/test_outputs.py": "09756f87d1a29df533e86c5c7d5fd14f64acb17b03cabb55921bb2890d368e5d",
+    "prepared/prove-plus-comm/README.md": "90a9214c19dc6ed9014095a5fa15760d8ddaa4b8fe3085d69fa7d5b591935893",
+    "prepared/prove-plus-comm/environment/Dockerfile": "6daf1ee29aa4647b06c965d86cf963c21af96d8f0b8f5e0fd4afd31ffd5ebd89",
+    "prepared/prove-plus-comm/environment/partial_proof.v": "e95366c795a3b4746acaf38b527996eecb03c7d0ceb0132a9f24c3686a6965c3",
+    "prepared/prove-plus-comm/instruction.md": "7618ac930d942f27376189fe6535d0e69150fa3eba2db24759ae86b2675d21fe",
+    "prepared/prove-plus-comm/solution/solve.sh": "efac67daf424d3add515a45ad6e9a6f89ce2639dcc8476dcc106076d956ee422",
+    "prepared/prove-plus-comm/task.toml": "36d6833d2b2cf4b17cc92f9ec1741a59b8ca868821ae76a6c15c871449ac890a",
+    "prepared/prove-plus-comm/tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+    "prepared/prove-plus-comm/tests/test_outputs.py": "02df5d8f2ab15eb9ec39493c5ce57b8699853304cd8dd5b853e1dcb8c4a13327",
+    "build/cancel-async-tasks/Dockerfile": "d338982dffc1e54a1809c49e97f24382f9c0f7b9fd33afce0c6d864476820e2a",
+    "build/cancel-async-tasks/images.json": "2460145ef56dd987d747453903fb837a34a2f614137cda89d6c6a554054494db",
+    "build/cancel-async-tasks/tests/test.py": "f533c0a64db068f582b4733c5b81f2e66b8fa52fcd3efa65752e6bd6d24780aa",
+    "build/cancel-async-tasks/tests/test.sh": "6e23ba0227b92e02ff41b85cee20098e203fd05acea7e58436bb0b8e8e8af144",
+    "build/cancel-async-tasks/tests/test_outputs.py": "d6f510b51fafc81b4e9b5cc95535aa13491c8753e0e4171db42c45f4de460ee7",
+    "build/overfull-hbox/Dockerfile": "72372d209871844662138cdde69c7b979e8fc329cdb680cb66ec4455431da221",
+    "build/overfull-hbox/images.json": "dcf6adfa2b7f77be9306637fa16eca514622ff204fbba9d72d133943d1e54316",
+    "build/overfull-hbox/overlay.json": "dcc3fcdaa0bc24fa83e1ce45d95dfb5c1e4b032aba648424a825f6cd30918e7b",
+    "build/overfull-hbox/tests/input.tex": "7bf7dbe58dbbfb08b6a652c547daa09a57cdbccc0fd18141b4968756061326a3",
+    "build/overfull-hbox/tests/main.tex": "6c07d3203fdc3fc54317fafeee9d19b576418c9de2e142a599814b2f6cb32b2f",
+    "build/overfull-hbox/tests/synonyms.txt": "bc8f7cf4b41914be036e6d4666e1550971d39b2f23b7e69e3e975f4bdb387be6",
+    "build/overfull-hbox/tests/test.sh": "5d3fba608e1bdc68b9704ac5616efa2d8dc4fa46d4921c4865f47371adeebf35",
+    "build/overfull-hbox/tests/test_outputs.py": "09756f87d1a29df533e86c5c7d5fd14f64acb17b03cabb55921bb2890d368e5d",
+    "build/prove-plus-comm/Dockerfile": "ae74ac8fa792aa56db83b778dd1faf1af4100782bbb550e386b0c748dc5e5c30",
+    "build/prove-plus-comm/images.json": "94641a70d8d5f442a9dd659b525ed50fe3aeb11b1b60326441e6957418c3879d",
+    "build/prove-plus-comm/tests/test.sh": "cfe88714ef8f6c550ec1d6a97e844898e25cfa2e11bcd1b22fccd0e1f1b0e823",
+    "build/prove-plus-comm/tests/test_outputs.py": "02df5d8f2ab15eb9ec39493c5ce57b8699853304cd8dd5b853e1dcb8c4a13327",
+    "design.md": "5421d2e37d9d2b657459890c0cac39a04183a157e96baa09d891bcab6e3b17d2",
+    "panel.py": "caa13a0a1804afe74466424e0db0f1ea4c919b6ebd55e161bef1bc4fd1e74392",
+    "guard/checker.py": "28ef6329e1f1c52c3e267b3cb2dc698141951ea48a4d04c453db2c00749c8b5f",
+    "guard/public/brief.md": "116dd6bac4b35a354bd145965ad7a2381f13333b1d45bb2bdda7124c72147171",
+    "guard/blind/first-submission.patch": "486aeea95e55632b9e1ae1746f8dc126ee36cae94c099392b36ffbcb0ffd34f3",
+    "guard/wording-review.txt": "25c507f5892c864c714fdec91e01b2677d380c0ea95a88573d707423d5f0a244",
+    "pins/checker.py": "b1ec8842f9cff344d80213ee3abdaca66fe63502c0c0b5b42eaa4e7f91b01502",
+    "pins/public/brief.md": "bdfb8e3c92bf75e47c9c295b2751bdb7514eba1683fc4b253dec5eafda051e7e",
+    "pins/blind/first-submission.patch": "52995fd50b1e04fab2a9237bd94a93da6a6024f3e56ed08f8fc2a46e67dc7bf0",
+    "pins/wording-review.txt": "7a7961224d34a657572a1a8f8bbf0c4c5c9e9fe8864d3c8e5c201b503f50ef11",
+    "examples/harbor-terminus/trial.py": "92886ce2d821a020a3afde3c22e629410cf57d83735874f45700dcfed7d8535e",
+    "examples/harbor-terminus/pair.py": "70c81ebd1b01fa0680957bcf9a48d87cb1176905c09689334bb55903c08b07be",
+    "examples/harbor-terminus/worker_profile.py": "29776ccac6e9621e50a407dee8154230119a96260520c6451d0b15cf27bd0118",
+    "examples/harbor-terminus/worker_loop.py": "5e24c0d44eb138897edd7346f5291e4733688d96908d70ca3b4260d1bb02f0d7",
+    "examples/harbor-terminus/harbor_worker.py": "5b60ea63fc5ace53c76d143972ff5c358695468bb43b022648389daaf4c55833",
+    "examples/harbor-terminus/container_tool.py": "c039ef2a62e06d0f0e51535eb128581529df60a635285c2021851cf4b25c70c7"
+  }
+}
