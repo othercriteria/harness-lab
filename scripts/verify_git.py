@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 
 from behavioral_grade import require_cleanup
-from control import deadline
+from harness_lab.runtime.control import deadline
 from git_task import specification
 from sandbox import write_json
 

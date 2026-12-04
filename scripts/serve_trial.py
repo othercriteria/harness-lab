@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 import with_ollama_released as lifecycle
-from control import RunCancelled, cancellation, defer_launch_signals
+from harness_lab.runtime.control import RunCancelled, cancellation, defer_launch_signals
 from host_memory import sample as host_memory_sample
 from model_registry import record_campaign, verify_weight
 from protocol import (

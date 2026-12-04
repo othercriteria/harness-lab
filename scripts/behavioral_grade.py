@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from control import UnsafeCleanup
+from harness_lab.runtime.control import UnsafeCleanup
 from sandbox import perform_tool, write_json
 
 

@@ -17,7 +17,7 @@ from pathlib import Path
 import with_background_released as background
 import with_ollama_released as lifecycle
 import with_speech_released as voice
-from control import defer_launch_signals
+from harness_lab.runtime.control import defer_launch_signals
 from harness_lab.delegation.artifacts import encoded, export_candidate
 from delegate_package import STORE, TASK, package_path, register, sha, verify_package
 from harness_lab.delegation.trial_evidence import TRIAL_PATH, trial_evidence

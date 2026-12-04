@@ -164,7 +164,7 @@ def load_protocol(name, root=PROJECT):
         if type(value) is not int or not 1 <= value <= 32768:
             raise ValueError("Invalid reasoning_budget_tokens")
     if "reasoning_deadline" in data:
-        from reasoning_deadline import validate
+        from harness_lab.inference.reasoning_deadline import validate
 
         validate(data["reasoning_deadline"])
         if (
@@ -183,7 +183,7 @@ def load_protocol(name, root=PROJECT):
 
         validate(data["python_test_library"])
     if "review_reasoning_only" in data:
-        from inference_phase import validate
+        from harness_lab.inference.phase import validate
 
         validate(data)
     if "max_tool_calls_per_response" in data:

@@ -319,7 +319,7 @@ def _verify_checkpoint(
             if index in checkpoint_indices:
                 expected = min(expected, THINK_TOKENS)
             if "reasoning_deadline" in limits:
-                from reasoning_deadline import allocate
+                from harness_lab.inference.reasoning_deadline import allocate
 
                 allocation = read(root / f"request-{index:03d}.reasoning-budget.json")
                 expected_allocation = allocate(

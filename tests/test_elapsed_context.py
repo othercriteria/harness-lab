@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import fresh_context as fresh
 from harness_lab.context import resumption_digest
 import harness_lab.tools.run_checks as run_checks
-from control import DeadlineExceeded
+from harness_lab.runtime.control import DeadlineExceeded
 from observations import ObservationHistory
 
 POLICY = {"after_elapsed_agent_fraction": 0.5, "min_remaining_agent_seconds": 180}

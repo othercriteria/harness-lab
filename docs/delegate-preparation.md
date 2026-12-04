@@ -32,6 +32,8 @@ For broad migrations, check the trace for saved edits before increasing the cap.
 
 If a broad assignment repeatedly resets before its first edit, a larger context window is worth a replay. On that same migration with 128 requests available, both 64k attempts passed independent review in 312 and 218 seconds under 420- and 600-second ceilings, respectively. At 32k, extending the ceiling to 600 seconds gave Worker eight resets and 109 requests, with zero saved edits. These four attempts used one seed. [Time and context comparison](../results/worker-migration-time-context-panel-001.json)
 
+For a compact three-module move, the ordinary 32k recipe finished in 34 seconds. A same-seed 64k replay took 40 seconds and used 544 MiB more GPU cache. Both had 64 requests available, completed without a reset and produced equivalent code. [Compact migration comparison](../results/worker-runtime-inference-package-001.json)
+
 **Select actual dependencies, not a whole tree.** The snapshot contains exactly
 the files you select. Include every file the change reads or imports, plus the
 existing tests and fixtures that already cover the touched behavior. `task.md` is
