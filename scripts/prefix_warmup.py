@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 
 from control import cancellation, deadline
-from local_http import NoRedirect
+from harness_lab.inference.http import NoRedirect
 from sandbox import write_json
 
 BYTE_CAP = 4 * 1024 * 1024
