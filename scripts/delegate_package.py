@@ -13,7 +13,7 @@ import uuid
 from pathlib import Path
 
 from harness_lab.delegation.artifacts import create_snapshot, digest, encoded, load_snapshot
-from delegate_verify import validate_plan
+from harness_lab.verification.delegated import validate_plan
 from protocol import load_protocol, require_task_protocol
 from runtime_sources import copy_package
 

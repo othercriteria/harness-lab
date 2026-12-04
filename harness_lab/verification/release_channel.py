@@ -3,8 +3,8 @@
 import json
 import shutil
 
-from harness_lab.runtime.control import deadline
 from harness_lab.delegation.artifacts import tree_files
+from harness_lab.runtime.control import deadline
 
 
 def verify(runtime, workspace, task, output, remaining):
