@@ -1,6 +1,7 @@
 """Read Harbor's outer results and reuse Observatory's native Worker trace reader."""
 
 import json
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -14,6 +15,38 @@ def seconds(phase):
             - datetime.fromisoformat(phase["started_at"])
         ).total_seconds()
     return None
+
+
+def reward_status(summary):
+    if summary.get("reward_valid") is False:
+        return "invalid"
+    if summary.get("upstream_reward") is not None:
+        return "valid" if summary.get("reward_valid") is True else "unconfirmed"
+    return "missing" if summary.get("result_recorded") else "pending"
+
+
+def campaign_state(trials):
+    if not trials:
+        return "No observed attempts"
+    statuses = Counter(t["reward_status"] for t in trials)
+    rewards = Counter(t["reward"] for t in trials if t["reward_status"] == "valid")
+    parts = [f"{len(trials)} attempt{'s' if len(trials) != 1 else ''}"]
+    parts.extend(
+        f"{count} with reward {value:g}"
+        for value, count in sorted(rewards.items(), reverse=True)
+    )
+    for key, label in (
+        ("pending", "awaiting result"),
+        ("invalid", "with invalid reward"),
+        ("missing", "without reward"),
+        ("unconfirmed", "with unconfirmed reward"),
+    ):
+        if statuses[key]:
+            parts.append(f"{statuses[key]} {label}")
+    errors = sum(t["error_type"] is not None for t in trials)
+    if errors:
+        parts.append(f"{errors} trial error{'s' if errors != 1 else ''}")
+    return " · ".join(parts)
 
 
 class HarborSource(Evidence):
@@ -57,12 +90,14 @@ class HarborSource(Evidence):
                     rows.append(((path / "config.json").stat().st_mtime, path, agent))
         return sorted(rows)
 
-    def trace_summary(self, root):
+    def trace_summary(self, root, *, include_evidence=True):
         trial = root.parent if root.name == "agent" else root.parents[1]
         result = self.read(trial / "result.json") or {}
         outcome = self.read(root / "outcome.json") or {}
-        handoff = self.read(root / "final-handoff.json")
-        checks = self.read(trial / "verifier/ctrf.json") or {}
+        handoff = self.read(root / "final-handoff.json") if include_evidence else None
+        checks = (
+            (self.read(trial / "verifier/ctrf.json") or {}) if include_evidence else {}
+        )
         error = result.get("exception_info") or {}
         if not (result or outcome or handoff):
             return {}
@@ -72,6 +107,7 @@ class HarborSource(Evidence):
             else None
         )
         return {
+            "result_recorded": bool(result),
             "upstream_reward": (result.get("verifier_result") or {})
             .get("rewards", {})
             .get("reward"),
@@ -105,9 +141,16 @@ class HarborSource(Evidence):
                     raise ValueError("Invalid trajectory steps")
                 steps = candidates
             except (KeyError, ValueError, TypeError):
-                note = "Waiting for a complete native trajectory."
+                note = "Native trajectory could not be read."
         else:
-            note = f"Waiting for the first {runner} trajectory step."
+            note = None
+        summary = self.trace_summary(root)
+        if not note and not steps:
+            note = (
+                f"No {runner} trajectory steps were recorded."
+                if summary.get("result_recorded")
+                else f"Waiting for the first {runner} trajectory step."
+            )
         total = len(steps)
         latest = start is None
         first = max(0, total - 80) if latest else min(start, total)
@@ -120,7 +163,7 @@ class HarborSource(Evidence):
             "events": events,
             "trace_note": note,
             "artifacts": [],
-            "summary": self.trace_summary(root),
+            "summary": summary,
             "runner": runner,
             "event_window": {
                 "total_events": total,
@@ -159,19 +202,44 @@ class HarborSource(Evidence):
         attempts = self.attempts()
         for _, path, agent in attempts:
             w = self.trial(name, path.name)
-            summary = self.trace_summary(w)
+            summary = self.trace_summary(w, include_evidence=False)
             reward = summary.get("upstream_reward")
             error = summary.get("trial_error")
-            state = (
-                "stopped with error"
-                if error
-                else f"upstream reward {reward:g}"
-                if reward is not None
-                else "awaiting verifier"
-                if summary.get("agent_outcome")
-                else "awaiting Harbor result"
-            )
+            score = reward_status(summary)
+            if error:
+                state = "stopped with error"
+            elif score == "valid":
+                state = f"upstream reward {reward:g}"
+            elif score == "pending":
+                state = (
+                    "awaiting verifier"
+                    if summary.get("agent_outcome")
+                    else "result pending"
+                )
+            else:
+                state = {
+                    "invalid": "invalid upstream reward",
+                    "unconfirmed": "reward validity unrecorded",
+                    "missing": "result without reward",
+                }[score]
             models.add(agent["model_name"])
+            row = {
+                "name": path.name,
+                "kind": "harbor",
+                "has_trace": w.is_dir(),
+                "task": agent["task"],
+                "runner": agent["runner"],
+                "model": agent["model_name"],
+                "state": state,
+                "reward": reward,
+                "reward_status": score,
+                "error_type": error["type"] if error else None,
+                "reward_valid": summary.get("reward_valid"),
+                "outcome": (summary.get("agent_outcome") or {}).get("exit_status"),
+            }
+            trials.append(row)
+            if not details:
+                continue
             config = self.read(w / "effective-config.json") or {}
             limits = config.get("limits") or {}
             kwargs = agent.get("kwargs") or {}
@@ -209,18 +277,8 @@ class HarborSource(Evidence):
                 or limits.get("agent_wall_seconds")
                 or kwargs.get("budget_seconds")
             )
-            trials.append(
+            row.update(
                 {
-                    "name": path.name,
-                    "kind": "harbor",
-                    "has_trace": w.is_dir(),
-                    "task": agent["task"],
-                    "runner": agent["runner"],
-                    "model": agent["model_name"],
-                    "state": state,
-                    "reward": reward,
-                    "reward_valid": summary.get("reward_valid"),
-                    "outcome": (summary.get("agent_outcome") or {}).get("exit_status"),
                     "seed": seed,
                     "configuration": {
                         "model": agent["model_name"],
@@ -251,7 +309,7 @@ class HarborSource(Evidence):
             "model": ", ".join(sorted(models)),
             "protocol": "Harbor",
             "trials": trials,
-            "state": trials[-1]["state"] if trials else "waiting for a scored runner",
+            "state": campaign_state(trials),
             "source": str(self.root),
             "modified": attempts[-1][0] if attempts else None,
             "config": {
