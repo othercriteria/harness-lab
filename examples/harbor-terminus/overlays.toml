@@ -64,3 +64,12 @@ artifacts = [
 ]
 control_file = "conflicts.json"
 verifier_extra = ["pandas==2.3.3", "pyarrow==22.0.0"]
+
+[sparql-university]
+digest = "92fa4304e51167f9fb4466144eba33ef9272a7df0ac1cab9fc3986bccd1ab708"
+artifacts = [
+  "/app/solution.sparql",
+  { source = "/logs/artifacts", exclude = ["*"] },
+]
+apt = ["python3"]
+verifier_extra = ["rdflib==7.1.4"]
