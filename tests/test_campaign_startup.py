@@ -5,15 +5,46 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from harness_lab.runtime import campaign as launch_pilot
 from harness_lab.inference import registry as model_registry
 from harness_lab.inference import serve_trial
+from harness_lab.runtime import campaign as launch_pilot
+from harness_lab.runtime.control import DeadlineExceeded, RunCancelled
+
+
+class ClientWaitTests(unittest.TestCase):
+    def test_short_child_is_reaped_during_wait_with_its_exit_status(self):
+        command = [sys.executable, "-I", "-S", "-c", "raise SystemExit(7)"]
+        with subprocess.Popen(command) as client:
+            serve_trial.wait_for_client_or_next_check(client)
+            self.assertEqual(client.returncode, 7)
+
+    def test_live_child_yields_to_next_guard_after_one_interval(self):
+        command = [sys.executable, "-I", "-S", "-c", "import time; time.sleep(30)"]
+        with subprocess.Popen(command) as client:
+            try:
+                started = time.monotonic()
+                serve_trial.wait_for_client_or_next_check(client)
+                self.assertGreaterEqual(time.monotonic() - started, 0.95)
+                self.assertIsNone(client.poll())
+            finally:
+                client.kill()
+
+    def test_cancellation_and_outer_deadline_propagate_during_wait(self):
+        for error in (RunCancelled, DeadlineExceeded):
+            with self.subTest(error=error):
+                client = Mock()
+                client.wait.side_effect = error
+                with self.assertRaises(error):
+                    serve_trial.wait_for_client_or_next_check(client)
+                client.wait.assert_called_once_with(timeout=1)
 
 
 class CampaignStartupTests(unittest.TestCase):
