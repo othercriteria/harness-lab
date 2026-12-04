@@ -10,6 +10,18 @@ On the second Coq seed of the Worker default comparison, Inkling spent 234.5 sec
 
 The fresh submissions contained identical source bytes. The independent evaluator checked the submitted object and rebuilt the source. The treatment changed the server's native chat-template `reasoning_effort` from `medium` to `low`. Prompt receipts confirm 0.7 and 0.2. All three attempts used temperature 0.6, the accelerated 32k Inkling profile, the same task images and the upstream time ceiling. These timings exclude model startup and verification.
 
+For a single request on the pinned b12966 server, the following JSON fields selected low effort. The probe checked `/apply-template` against the original renderer output and verified that the only prompt change was `Thinking effort level: 0.7` becoming `Thinking effort level: 0.2`. The complete trial made the same choice in the server profile so context measurement, warmup and generation used the same template.
+
+```json
+{"temperature": 0.6, "chat_template_kwargs": {"reasoning_effort": "low"}}
+```
+
+## A matched test on the recurring loop
+
+A fresh backend for each effort setting processed the immediately preceding call before replaying request 15. Both target prompts were 20,842 tokens long and actually reused the same number of cached tokens (20,765). Medium repeated the same 552-byte block 15 times. The client interrupted it at byte 10,307 after 28.8 seconds, the same detection position as the earlier primed replay. Low finished in 11.6 seconds with a complete bash proposal and 1,575 generated tokens. Its proposed temporary proof rechecked a hypothesis that earlier compiler output had partly settled; its shell pipeline also hid the compiler's exit status. This action was a weak diagnostic. The separate complete trials above establish which proofs actually passed.
+
+Low effort is the first model-scoped setting to try on this class of failure. A second saved position, request 14, produced a plausible diagnostic with *both* efforts when replayed, including medium in 880 tokens. The 2,048-token hard-cap fallback was conditional on low failing to produce a well-formed action and was not exercised. More tasks and seeds would be needed to set a general Inkling default. A general Worker interrupt still needs an end-to-end recovery check and a tested policy for charging partial generations. [Recorded configurations, timing and checks](../../results/inkling-reasoning-repetition-134.json)
+
 ## Inspect a saved response
 
 The offline reader accepts native Worker chat response receipts. It prints the earliest byte position where a substantial block recurred and whether the complete response eventually emitted a tool call. From the repository root, set `trial` to the Harbor trial directory before invoking the reader.
@@ -25,3 +37,5 @@ The reader compares complete blank-line-delimited paragraphs in the reasoning ch
 Two warm pairs on the same 720-token control yielded identical messages, tool arguments and usage over blocking and streamed transport. Average HTTP service time rose from 5.88 to 6.04 seconds with streaming (2.6%). These timings cover a single request shape and four measurements.
 
 Priming the immediately preceding prompt reproduced a loop on saved request 15. The slot was busy when the streaming client disconnected after 29.12 seconds and was first observed idle 22 ms after close. A separate forced disconnect was first observed idle after 93 ms; the subsequent ordinary request returned a complete tool proposal. The probes executed zero tool calls. Final token counts for both interrupted requests are unknown. A production retry would need to preserve the time and request costs, debit the consumed tokens with an explicit accounting rule and execute only a complete follow-up tool call.
+
+There is an economic reason to pursue this selectively. In the development sample, the five flagged Inkling requests used 814 of 2,270 seconds across 207 completed requests. If the measured 2.6% transport overhead applied to all 207, streaming would cost about 59 seconds in total. Recovering about 12 net seconds per flagged response would offset it. This break-even calculation uses a sample that deliberately includes difficult runs, the overhead measurement covers one request shape, and interrupted work still needs a useful continuation. None of the 441 Qwen responses in the same sample triggered.
