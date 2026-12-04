@@ -3,14 +3,12 @@
 import hashlib
 import json
 import shutil
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from harness_lab.delegation import artifacts
-import delegate_verify
+from harness_lab.verification import delegated
 
 
 def sha256(data):
@@ -67,7 +65,7 @@ class DelegateVerifyTests(unittest.TestCase):
             json.dumps({"version": 1, "checks": checks})
         )
         runtime = RecordingRuntime(outcomes)
-        result = delegate_verify.verify(
+        result = delegated.verify(
             runtime, self.workspace, self.task, self.output, 120
         )
         return runtime.calls, result
@@ -138,7 +136,7 @@ class DelegateVerifyTests(unittest.TestCase):
     def test_successful_checks_still_require_outer_review(self):
         _, evidence = self.verify([check("version")], [{"ok": True}])
         report = {"verification": evidence}
-        delegate_verify.pending_review(report)
+        delegated.pending_review(report)
         self.assertIs(report["independent_checks_passed"], True)
         self.assertIsNone(report["canonical_correctness"])
         self.assertIsNone(report["verified_correctness"])
@@ -171,7 +169,7 @@ class DelegateVerifyTests(unittest.TestCase):
                 (self.private / "checks.json").write_text(json.dumps(plan))
                 runtime = RecordingRuntime([])
                 with self.assertRaises(ValueError):
-                    delegate_verify.verify(
+                    delegated.verify(
                         runtime, self.workspace, self.task, self.output, 120
                     )
                 self.assertEqual(runtime.calls, [])

@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from harness_lab.delegation.artifacts import create_snapshot, digest, encoded, load_snapshot
 from delegate_job import validate_request
 from delegate_package import public_contract_id, register, task_text
-from delegate_verify import validate_plan
+from harness_lab.verification.delegated import validate_plan
 
 FILES = ["observatory/app.js", "tests/test_observe_ui.js"]
 

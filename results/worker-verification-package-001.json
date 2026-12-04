@@ -1,0 +1,101 @@
+{
+  "job_id": "e10ba5ef78cb4d3187c6c6099c86d242",
+  "package_id": "ab35ef15b78f54d63ccbc03f6f3dd04400afda165a656e9915b4d409b58dea56",
+  "snapshot_id": "01cc60a0cf6fb8811591d5b8972154ac5dfb81c08adfb773a49d6b5ce144022c",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19634,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 61.75177826599975,
+  "dispatch_seconds": 81.88939299699268,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "6fd227c99fc6c22203f3356d7a029848944ce5ecb57904f8c59d6b2833230209",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "ce10dd868233d73c15892be79694d6ef9d084ecfff12aac12fe0cba39c94f1a8",
+    "decision": "accepted_with_repairs",
+    "job_id": "e10ba5ef78cb4d3187c6c6099c86d242",
+    "notes": "Worker supplied both verifier moves, initializer, registration and focused test import migration. The Maintainer sorted the two moved import blocks for package lint and separately migrated four external callers.",
+    "package_id": "ab35ef15b78f54d63ccbc03f6f3dd04400afda165a656e9915b4d409b58dea56",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Original and reviewed submissions passed the isolated frozen checker. All 76 affected tests passed before and after. The real isolated Node replay returned a byte-identical nine-candidate matrix, including public, canonical, per-case and witness observations. Both task-dispatch branch results were byte-identical on the original tree, integrated tree and freshly registered Worker runtime with a deterministic transport fixture."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "ce10dd868233d73c15892be79694d6ef9d084ecfff12aac12fe0cba39c94f1a8",
+    "job_id": "e10ba5ef78cb4d3187c6c6099c86d242",
+    "paths": [
+      {
+        "after_sha256": "a2cb9847a48941453beab1117ec379ec3e5918828d22278813142baba43b9ebd",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "4be2aeaa20a201460bca5865b255c50a92ac6da4f35d81a1185fc3104b7da368",
+        "path": "harness_lab/verification/__init__.py"
+      },
+      {
+        "after_sha256": "b7610be5e03d6cc62923b4eb327fa721a70d479653f2d9144bbbd362e7524b1a",
+        "path": "harness_lab/verification/delegated.py"
+      },
+      {
+        "after_sha256": "aae2b03878ab31d93708d17a7819906ba8478d8cc798c65775f54e41bd24518d",
+        "path": "harness_lab/verification/release_channel.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/delegate_verify.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/verify_release_channel.py"
+      },
+      {
+        "after_sha256": "bca896c51a391c87d401110568131c06539d52736967730f73e53a919a264fa1",
+        "path": "tests/test_delegate_verify.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "77171c456f231d5750c9df4696a6b359de7e81da5d300bb3d7ee00bcf82b606f",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "2177b3eb7a190c48bcba2ed2811b0a6a68c8f4a2",
+  "assignment": "Move scripts/delegate_verify.py to harness_lab/verification/delegated.py and scripts/verify_release_channel.py to harness_lab/verification/release_channel.py. Create a docstring-only verification package initializer. Preserve both verifier implementations, imports and behavior; you may reorder imports. Remove the old files. Add the three new package-relative paths exactly once to harness_lab/runtime-files.txt, preserving existing entries. In tests/test_delegate_verify.py switch to the packaged verifier, remove the obsolete scripts path setup and its sys import, and preserve all test cases and assertions. The Maintainer handles external callers outside this partial checkout. Run the focused unittest suite from the workspace root and report the scope of verification.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Moved the delegated and release-channel verifiers, registered the verification package and migrated the focused tests."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Selected the package boundary, sorted verifier imports, migrated four external callers and verified the submission."
+    }
+  ],
+  "requests": 20,
+  "tool_calls": 20,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "ccc73df43b7a9e42f137456e8623d60ecbcfb9920acb8be890561dc80cef5d2a",
+    "review_sha256": "1f08f44fee890a3878dcdf8f4a1599733eb42973546becdd4aa498c076235a2b",
+    "sealed_patch_sha256": "2c906d155498fa4974dab423a024605d706c0c2f9f1c50ac36bb67e9c7ff76a3",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "9de51a526c9f341f4501a7244038086cfcc6f201a518891cf180b5adb73c253e",
+  "verification": {
+    "affected_tests_before_and_after": 76,
+    "node_panel_candidates": 9,
+    "release_panel_matrix_sha256": "a1bf5f80ec15f4746c4eb006ae85351e0cf27e7e699f16457502292cc2d3f707",
+    "behavior_replay_sha256": "f328e1be3bc044541e3740c77e7d5d02e5fd30eb17173fcf9ecbb7c5e068f468",
+    "frozen_post_migration_package_id": "58d69e114ac8acbe762f76d32c88dbeb508960f4feed736ac769c756ba27b1c0",
+    "method": "Replayed the sealed release-channel panel through the actual isolated Node runtime before and after. Both full matrices matched byte for byte. With a recorded-shape transport fixture, both normal verify dispatch branches returned identical output on the base, integrated tree and freshly frozen runtime."
+  }
+}

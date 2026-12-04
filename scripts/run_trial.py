@@ -151,7 +151,7 @@ def freeze(output, task):
 def verify(runtime, workspace, task, output, remaining):
     metadata = json.loads((task / "task.json").read_text())
     if metadata.get("kind") == "delegated-repository":
-        from delegate_verify import verify as verify_delegated
+        from harness_lab.verification.delegated import verify as verify_delegated
 
         return verify_delegated(runtime, workspace, task, output, remaining)
     if metadata.get("kind") == "git-backport":
@@ -159,7 +159,7 @@ def verify(runtime, workspace, task, output, remaining):
 
         return verify_git(runtime, workspace, task, output, remaining)
     if metadata.get("kind") == "javascript-release-selection":
-        from verify_release_channel import verify as verify_js
+        from harness_lab.verification.release_channel import verify as verify_js
 
         return verify_js(runtime, workspace, task, output, remaining)
     evaluator = metadata.get("evaluator")
@@ -808,7 +808,7 @@ def run(args):
                 report["verified_correctness"] = False
                 report["success"] = False
         if metadata.get("kind") == "delegated-repository":
-            from delegate_verify import pending_review
+            from harness_lab.verification.delegated import pending_review
 
             pending_review(report)
         report["final_workspace"] = str(env.workspace)
