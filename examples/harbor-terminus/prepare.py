@@ -53,7 +53,7 @@ def offline_manifest(config, task, image_tag="1"):
     return config
 
 
-def offline_verifier(script):
+def offline_verifier(script, extra=()):
     # Remove only the admitted upstream installer. Preserve task-specific setup,
     # pytest arguments, working-directory checks and the original reward logic.
     bootstrap = (
@@ -63,7 +63,14 @@ def offline_verifier(script):
     installer = re.escape(bootstrap) + r"\n?source \$HOME/\.local/bin/env\n"
     script, removed = re.subn(installer, "", script)
     uvx = " \\\n  ".join(
-        ["uvx", "-p 3.13", "-w pytest==8.4.1", "-w pytest-json-ctrf==0.3.5", "pytest"]
+        [
+            "uvx",
+            "-p 3.13",
+            "-w pytest==8.4.1",
+            *(f"-w {pin}" for pin in extra),
+            "-w pytest-json-ctrf==0.3.5",
+            "pytest",
+        ]
     )
     if removed != 1 or script.count(uvx) != 1:
         raise ValueError(
@@ -88,8 +95,10 @@ def prepare(root, tasks=ORIGINAL):
 
 def prepare_task(root, task, source, *, stage_wheels=False):
     started = time.monotonic()
-    verifier = offline_verifier((source / "tests/test.sh").read_text())
     overlay = TASKS[task]
+    verifier = offline_verifier(
+        (source / "tests/test.sh").read_text(), overlay.get("verifier_extra", ())
+    )
     if stage_wheels and not overlay.get("pip"):
         raise ValueError(f"No wheel dependencies declared for {task}")
     # A fresh experiment must leave all earlier preparations runnable.
@@ -136,7 +145,7 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     if task == "constraints-scheduling":
         # A missing or changed calendar must be graded as the agent left it.
         verifier_setup = "RUN rm /app/alice_calendar.ics /app/bob_calendar.ics /app/carol_calendar.ics\n"
-    (build / "Dockerfile").write_text(
+    dockerfile = (
         f"FROM {base} AS agent\n"
         f"RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends {apt} && rm -rf /var/lib/apt/lists/*\n"
         f"{agent_dependencies}"
@@ -146,6 +155,26 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
+    if task == "multi-source-data-merger":
+        # The pinned agent already contains the requested readers and terminal tools.
+        # The verifier consumes only the transferred outputs, in its own Python image.
+        lock = Path(__file__).with_name("merger-verifier-linux-amd64.txt")
+        shutil.copyfile(lock, build / "requirements.lock")
+        dockerfile = (
+            f"FROM {base} AS agent\n"
+            "RUN command -v tmux && command -v asciinema\n"
+            f"FROM {PYTHON_IMAGE} AS wheels\n"
+            "COPY requirements.lock /requirements.lock\n"
+            "RUN python -m pip download --no-cache-dir --only-binary=:all: --require-hashes "
+            "--dest /wheelhouse -r /requirements.lock\n"
+            f"FROM {PYTHON_IMAGE} AS verifier\n"
+            "COPY --from=wheels /requirements.lock /requirements.lock\n"
+            "RUN --network=none --mount=type=bind,from=wheels,source=/wheelhouse,target=/wheelhouse "
+            "python -m pip install --no-cache-dir --no-index --only-binary=:all: --require-hashes "
+            "--find-links /wheelhouse -r /requirements.lock\n"
+            "WORKDIR /app\nCOPY tests /tests\n"
+        )
+    (build / "Dockerfile").write_text(dockerfile)
     if task == "log-summary-date-ranges":
         # The oracle needs grep and coreutils, already available offline.
         oracle = dest / "solution/solve.sh"

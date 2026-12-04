@@ -1,0 +1,178 @@
+{
+  "agent_timeout_seconds": 900,
+  "controller": "harbor==0.27.0",
+  "controls": {
+    "nop": {
+      "agent_mounts": [],
+      "agent_privileged": false,
+      "artifacts": {
+        "conflicts.json": null,
+        "merged_users.parquet": null
+      },
+      "audit": {
+        "accepted": false,
+        "all_conflict_values_and_types": false,
+        "all_required_row_values_and_types": false,
+        "conflicts_error": "FileNotFoundError",
+        "rows_error": "FileNotFoundError"
+      },
+      "initial_egress": "no-network",
+      "trial": "hx-multi-source-data-merger-nop-722680b4c4",
+      "upstream_passed": 0,
+      "upstream_reward": 0,
+      "upstream_tests": 3,
+      "whole_trial_seconds": 31.811
+    },
+    "oracle": {
+      "agent_mounts": [],
+      "agent_privileged": false,
+      "artifacts": {
+        "conflicts.json": {
+          "bytes": 698,
+          "sha256": "bce88c8209de60948edbca4c34caea4c8544e2f6f486aa30506d27ed2672a40a"
+        },
+        "merged_users.parquet": {
+          "bytes": 3780,
+          "sha256": "39c8e4f447c9e56fa2a37cc30adb9f88ac193d7a56ee8faf96906a82fb921e0b"
+        }
+      },
+      "audit": {
+        "accepted": true,
+        "all_conflict_values_and_types": true,
+        "all_required_row_values_and_types": true,
+        "optional_status": true
+      },
+      "initial_egress": "no-network",
+      "trial": "hx-multi-source-data-merger-oracle-722680b4c4",
+      "upstream_passed": 3,
+      "upstream_reward": 1,
+      "upstream_tests": 3,
+      "whole_trial_seconds": 33.397
+    },
+    "worker-control": {
+      "agent_mounts": [],
+      "agent_privileged": false,
+      "artifacts": {
+        "conflicts.json": {
+          "bytes": 6,
+          "sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919"
+        },
+        "merged_users.parquet": null
+      },
+      "audit": {
+        "accepted": false,
+        "all_conflict_values_and_types": false,
+        "all_required_row_values_and_types": false,
+        "conflicts_error": "JSONDecodeError",
+        "rows_error": "FileNotFoundError"
+      },
+      "initial_egress": "no-network",
+      "trial": "hx-multi-source-data-merger-worker-control-722680b4c4",
+      "upstream_passed": 0,
+      "upstream_reward": 0,
+      "upstream_tests": 3,
+      "verifier_observed_marker": "after\n",
+      "whole_trial_seconds": 34.876,
+      "worker": {
+        "calls": 6,
+        "exit_status": "Submitted",
+        "fresh_context_resets": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": 6
+      }
+    }
+  },
+  "dataset_revision": "12b7565679ce5006230b820666353673a133db93",
+  "development_notes": [
+    "An earlier development Worker control failed before its first tool when the checkout lacked the required Worker interpreter. The corrected control and all final controls completed.",
+    "The initial development rehearsal had Harbor's implicit convention directory. The final preparation excludes all its contents. A symlinked package cache ancestor failed the final package preflight before image creation; using an ordinary verified directory resolved it."
+  ],
+  "images": {
+    "agent": "sha256:5a679b857ba045b9acc1c2d8cc846ca5420c3506cb77e3c5ed0efda30493a906",
+    "verifier": "sha256:509501943576360947ebfd90ca6c392b4209c7bbae5ca327153e44293c7f4fa8"
+  },
+  "package_sha256": "70367c38732e1beda7b229968a48d60242277c2fa4db91339c3f064c4c230d49",
+  "public_sources": {
+    "environment/data/source_a/users.json": "75e51e2d3ab0bdba2269d7cf3757576f84f3ee2c13407d2db94289a5958a1778",
+    "environment/data/source_b/users.csv": "8e87d16dc47d166edd8e56165955bad265b630d53d02762367c816affb5fa760",
+    "environment/data/source_c/users.parquet": "23d1ea51c4170bdba53febb885a0f495e28de525a52667347b2932136b9a72fe"
+  },
+  "seals": {
+    "audit": "e4a634901ab30714dee245375f5f569db61dd7204f922bedeb247d09b3954f7f",
+    "audit_controller": "2591fb064e01c972a2901e16bf816d30219f30c6f754cdc483f9f35084dffa69",
+    "brief": "d1d28bb6e37f7a255a1b7f78aae8591f35c0494f33e4913392424ad954aab944",
+    "control_solution": "1b3d0d50e31930d042495d48f4c8e95f1a9c1a979c803b7f7cec651322537e1e",
+    "dockerfile": "7dcd66ba66fdef29d83ee82cf836f9e0df58a428d56c3b4f739a257ff673d924",
+    "images_json": "d4d439c1295c32cb97b2f7234b9bbcf905c5334c0eb6d44d8660f6f0a7f2edaa",
+    "offline_test_launcher": "5f885ba19f71658368d62f1483323282229eed14419d56610f58fc68f1a63285",
+    "overlay_json": "c17b7db4c0765304ca14d723ce559f0d2e079a67225d0cae9557b404db4e8429",
+    "prepared_task_toml": "5de6afb301eb06137fd0ddf93b2a7157b0d2e72d8683d3aa6028e09c53bcadd7",
+    "upstream_test_launcher": "d5a00e64413c0e1ae452f38a1aa1a47c3ed7b4416bbfccae1a4c053025a336d1",
+    "upstream_tests": "a070888930cf829aeca039771260b1386bda990ea805f313468d381ba3608ca5",
+    "variant_generator": "65f30fad58da51bdfaaaf9fe786ac9d922dbd218b829329036f59d04dae1319a",
+    "wheel_lock": "102882c99dbf6b10b22065cce02483bd8ada8f10a330f454d550f709396b9762"
+  },
+  "stage": "CPU admission",
+  "task": "multi-source-data-merger",
+  "trial_artifacts": [
+    "/app/merged_users.parquet",
+    "/app/conflicts.json",
+    {
+      "exclude": [
+        "*"
+      ],
+      "source": "/logs/artifacts"
+    }
+  ],
+  "upstream_agent_image": "alexgshaw/multi-source-data-merger@sha256:8b32782078ff7383a1b4e5d3cecca8ce287e30f50bb4c0e5db009a18064e666e",
+  "variants": {
+    "missing-email-conflict": {
+      "audit": {
+        "accepted": false,
+        "all_conflict_values_and_types": false,
+        "all_required_row_values_and_types": true,
+        "optional_status": true
+      },
+      "upstream_reward": 1
+    },
+    "valid-unordered-no-status": {
+      "audit": {
+        "accepted": true,
+        "all_conflict_values_and_types": true,
+        "all_required_row_values_and_types": true,
+        "optional_status": null
+      },
+      "upstream_reward": 1
+    },
+    "wrong-id-type": {
+      "audit": {
+        "accepted": false,
+        "all_conflict_values_and_types": true,
+        "all_required_row_values_and_types": false,
+        "optional_status": null
+      },
+      "upstream_reward": 1
+    },
+    "wrong-secondary-value": {
+      "audit": {
+        "accepted": false,
+        "all_conflict_values_and_types": false,
+        "all_required_row_values_and_types": true,
+        "optional_status": true
+      },
+      "upstream_reward": 1
+    },
+    "wrong-unchecked-row": {
+      "audit": {
+        "accepted": false,
+        "all_conflict_values_and_types": true,
+        "all_required_row_values_and_types": false,
+        "optional_status": true
+      },
+      "upstream_reward": 1
+    }
+  },
+  "verifier_python_base_image": "python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72",
+  "verifier_timeout_seconds": 900
+}

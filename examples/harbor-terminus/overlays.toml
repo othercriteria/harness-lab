@@ -53,3 +53,14 @@ apt = ["python3"]
 [constraints-scheduling]
 digest = "567ce5a189f8d11ac461790876e934cc7af38391baf89a78f95f4dafc1fec3b0"
 artifacts = ["/app/meeting_scheduled.ics", "/app/alice_calendar.ics", "/app/bob_calendar.ics", "/app/carol_calendar.ics"]
+
+[multi-source-data-merger]
+digest = "8b32782078ff7383a1b4e5d3cecca8ce287e30f50bb4c0e5db009a18064e666e"
+# Harbor otherwise adds its convention publish directory to the two task outputs.
+artifacts = [
+  "/app/merged_users.parquet",
+  "/app/conflicts.json",
+  { source = "/logs/artifacts", exclude = ["*"] },
+]
+control_file = "conflicts.json"
+verifier_extra = ["pandas==2.3.3", "pyarrow==22.0.0"]
