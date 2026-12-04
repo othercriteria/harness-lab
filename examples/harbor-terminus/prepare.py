@@ -1,10 +1,12 @@
 """Prepare offline task overlays from a clean Terminal-Bench 2.1 checkout."""
 
+import hashlib
 import json
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 from pathlib import Path
@@ -93,6 +95,72 @@ def prepare(root, tasks=ORIGINAL):
         prepare_task(root, task, checkout / "tasks" / task)
 
 
+VERIFIER_INIT = "services:\n  main:\n    init: true\n"
+VERIFIER_COMPOSE = Path("tests/docker-compose.yaml")
+
+
+def upgrade_verifier(root, task, source_root):
+    """Derive a runnable preparation from trusted Lab inputs and retained images."""
+    source = (source_root / "prepared" / task).resolve(strict=True)
+    source_build = source_root / "build" / task
+    dest = root / "prepared" / task
+    build = root / "build" / task
+    if dest.exists() or build.exists() or root.resolve().is_relative_to(source):
+        raise ValueError(f"Choose a fresh destination for {task}")
+    if any(
+        p.is_symlink() or not (p.is_file() or p.is_dir()) for p in source.rglob("*")
+    ):
+        raise ValueError(f"Unexpected entry in {source}")
+    manifest = tomllib.loads((source / "task.toml").read_text())
+    agent = manifest["environment"]
+    verifier = manifest["verifier"].get("environment", {})
+    if (
+        agent.get("allow_internet") is not False
+        or verifier.get("allow_internet") is not False
+        or not verifier.get("docker_image")
+        or agent["docker_image"] == verifier["docker_image"]
+    ):
+        raise ValueError(f"Expected separate offline environments in {source}")
+    if (source / VERIFIER_COMPOSE).exists():
+        raise ValueError(f"Verifier already defines {VERIFIER_COMPOSE} in {source}")
+
+    root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=root) as tmp:
+        staged = Path(tmp) / "prepared"
+        shutil.copytree(source, staged)
+        # Provenance hashes exclude the one added file and cover every original file.
+        files = {
+            str(p.relative_to(staged)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(staged.rglob("*"))
+            if p.is_file()
+        }
+        (staged / VERIFIER_COMPOSE).write_text(VERIFIER_INIT)
+        bindings = Path(tmp) / "build"
+        bindings.mkdir()
+        shutil.copy2(source_build / "images.json", bindings / "images.json")
+        if (source_build / "overlay.json").exists():
+            shutil.copy2(source_build / "overlay.json", bindings / "overlay.json")
+        receipt = {
+            "revision": "verifier-init-v1",
+            "original_prepared_files_sha256": files,
+            "added_file": str(VERIFIER_COMPOSE),
+            "added_sha256": hashlib.sha256(VERIFIER_INIT.encode()).hexdigest(),
+            "binding_sha256": {
+                p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in sorted(bindings.iterdir())
+            },
+        }
+        (bindings / "derivation.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        build.parent.mkdir(exist_ok=True)
+        dest.parent.mkdir(exist_ok=True)
+        bindings.rename(build)
+        try:
+            staged.rename(dest)
+        except OSError:
+            build.rename(bindings)
+            raise
+
+
 def prepare_task(root, task, source, *, stage_wheels=False):
     started = time.monotonic()
     overlay = TASKS[task]
@@ -125,9 +193,9 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     shutil.copytree(source / "tests", build / "tests")
     # Harbor reads the separate verifier's Compose definition from tests/.
     # Forward TERM to its keepalive after artifact and reward collection.
-    verifier_compose = dest / "tests/docker-compose.yaml"
+    verifier_compose = dest / VERIFIER_COMPOSE
     if not verifier_compose.exists():
-        verifier_compose.write_text("services:\n  main:\n    init: true\n")
+        verifier_compose.write_text(VERIFIER_INIT)
     apt = " ".join(["tmux", "asciinema", *overlay.get("apt", [])])
     wheels = " ".join(overlay.get("pip", []))
     agent_dependencies = (

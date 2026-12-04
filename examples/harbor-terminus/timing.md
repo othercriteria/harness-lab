@@ -74,3 +74,13 @@ On one Git recovery trial, the upstream tests took 0.02 seconds and Harbor recor
 Two paired CPU controls kept the images, network policy, reward checks, timeouts and separate verifier. Enabling Docker's init process in the verifier reduced the Git oracle's verifier phase from 16.23 to 6.38 seconds. The scripted transfer control went from 17.40 to 6.27 seconds and its submitted marker arrived intact. Both controls kept their expected rewards. With init, the main verifier exited within 0.08 seconds of TERM in both runs. Each agent and verifier still starts in a fresh environment. [Timing and shutdown events](../../results/harbor-verifier-shutdown.json) · [Docker stop semantics](https://docs.docker.com/reference/cli/docker/container/stop/)
 
 New preparations use this setting for the separate verifier when the task has no verifier Compose definition of its own. Published trials keep the timings of their original preparations.
+
+### Upgrade an existing preparation
+
+Choose a new root and point the setup command at the trusted Lab preparation whose Docker image tags and IDs are still installed. This runs the reference, empty-workspace and scripted transfer controls on the derivative.
+
+```sh
+poe harbor-setup "$NEW_ROOT" fix-git --upgrade-verifier-from "$OLD_ROOT"
+```
+
+The derivative adds `tests/docker-compose.yaml` to the prepared task and records the original file digests, the added file digest and the image and artifact binding digests in `build/fix-git/derivation.json`. Use its new Harbor task digest when reporting results. The original trials retain their measured clocks. A preparation with its own verifier Compose file needs individual inspection. For a fresh model comparison, point every harness at the same preparation.

@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 from uuid import uuid4
 
-from prepare import REVISION, TASKS, prepare_task
+from prepare import REVISION, TASKS, prepare_task, upgrade_verifier
 
 EXAMPLE = Path(__file__).resolve().parent
 MANIFEST_SHA256 = "d90b4389992d07ed6f4ab8de963a70241eaa4b60072eeaec4c3b261b6c4a6dd8"
@@ -158,6 +158,12 @@ def main():
         action="store_true",
         help="Prepare an offline pip source instead of preinstalling the declared wheels",
     )
+    modes.add_argument(
+        "--upgrade-verifier-from",
+        type=Path,
+        metavar="EXISTING_ROOT",
+        help="Reuse a trusted separate-verifier preparation and its installed images, add graceful verifier shutdown and run CPU controls",
+    )
     args = parser.parse_args()
     tasks = list(dict.fromkeys(args.tasks))
     simple = r"[a-z0-9][a-z0-9.-]*"
@@ -228,6 +234,11 @@ def main():
             [str(python), "-B", str(Path(__file__).resolve()), *sys.argv[1:]],
             env,
         )
+    if args.upgrade_verifier_from:
+        for task in tasks:
+            upgrade_verifier(root, task, args.upgrade_verifier_from)
+        controls(root, tasks, env)
+        return
     paths = asyncio.run(fetch(root, tasks))
     if args.inspect_image:
         for task, source in paths.items():
