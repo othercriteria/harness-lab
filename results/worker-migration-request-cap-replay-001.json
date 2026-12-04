@@ -1,0 +1,99 @@
+{
+  "question": "Does lifting only the model request cap rescue the original 24-path migration under its existing wall clock?",
+  "design": {
+    "agent_seconds": 395,
+    "baseline_job_id": "421fa1dd6e04464bbe29512983d3b780",
+    "baseline_package_id": "c3e40ca00cccc082d5ea89b8f632f1eb77f612bf7be8160ecc3bf12b79979228",
+    "changed_package_files": [
+      "runtime/configs/protocols/delegated-v1.json"
+    ],
+    "changed_protocol_fields": {
+      "step_limit": [
+        64,
+        128
+      ]
+    },
+    "decision": "Accept a full migration after independent review, allowing only minor mechanical cleanup, as grounds for a prospective longer-run recipe and a fresh migration. Partial output is diagnostic. Do not apply replay to main.",
+    "job_seconds": 600,
+    "replay_package_id": "f1190e589b102313e208a3df53911b413524323a03cce08d607100325e5bf343",
+    "seed": 19621,
+    "snapshot_id": "c60512c7bff23a22c0c90cb27b5a2c76812ab6461fd32f868bdf5773cf53560e",
+    "task_seconds": 420,
+    "tool_calls": 128
+  },
+  "named_recipe_equivalence": {
+    "identical_files": 199,
+    "package_id": "f318251a05fbf2ce6fb61dfeb029187b56232b6c24835f6554433b592854a3a1",
+    "recipe_id": "apprentice-inkling-iq4nl-32k-128req-v1",
+    "runtime_dependencies_equal": true
+  },
+  "first_request_comparison": "The complete first wire request matched after substituting the displayed request allowance in the system message.",
+  "baseline": {
+    "job_id": "421fa1dd6e04464bbe29512983d3b780",
+    "package_id": "c3e40ca00cccc082d5ea89b8f632f1eb77f612bf7be8160ecc3bf12b79979228",
+    "request_cap": 64,
+    "requests": 64,
+    "tool_calls": 62,
+    "context_resets": 4,
+    "prompt_tokens": 990222,
+    "completion_tokens": 18049,
+    "worker_seconds": 315.499,
+    "agent_seconds": 313.783,
+    "dispatch_seconds": 340.568,
+    "outcome": "LimitsExceeded",
+    "error_type": null,
+    "clean_completion": false,
+    "frozen_check_passed": false,
+    "cleanup_verified": true,
+    "changed_paths": 0,
+    "manifest_sha256": "8af33b6bca5d6b2fb806010d76bfdc630e89357df7446147737d3be38260bf58",
+    "first_changed_workspace": null,
+    "workspace_snapshots": 61,
+    "outer_decision": "rejected"
+  },
+  "replay": {
+    "job_id": "9da21aea2ad447a7bd80ff81c71ca06f",
+    "package_id": "f1190e589b102313e208a3df53911b413524323a03cce08d607100325e5bf343",
+    "request_cap": 128,
+    "requests": 70,
+    "tool_calls": 64,
+    "context_resets": 5,
+    "prompt_tokens": 1079616,
+    "completion_tokens": 20824,
+    "worker_seconds": 351.222,
+    "agent_seconds": 349.469,
+    "dispatch_seconds": 375.581,
+    "outcome": "no_submission",
+    "error_type": "DeadlineExceeded",
+    "clean_completion": false,
+    "frozen_check_passed": false,
+    "cleanup_verified": true,
+    "changed_paths": 0,
+    "manifest_sha256": "8af33b6bca5d6b2fb806010d76bfdc630e89357df7446147737d3be38260bf58",
+    "first_changed_workspace": null,
+    "workspace_snapshots": 58,
+    "agent_error": {
+      "type": "DeadlineExceeded",
+      "message": "No context headroom after observation policy"
+    },
+    "last_recovery_decision": {
+      "reason": "minimum remaining time",
+      "remaining_agent_seconds": 57.7,
+      "minimum_remaining_agent_seconds": 60
+    },
+    "unsent_request_71": {
+      "mode": "none",
+      "input_tokens_after": 34521,
+      "capacity_tokens": 32768,
+      "safety_tokens": 256,
+      "available_completion_tokens": -2009
+    },
+    "outer_decision": "rejected"
+  },
+  "interpretation": "The replay used six requests beyond the old limit. Its last input outgrew the context window after another recovery was bypassed below the time floor. Both runs had zero changes to writable paths in every retained tool workspace. Keep the existing 64-request recipe for ordinary migration assignments and the existing 128-request option for longer work. This pair does not support a general cap increase or identify the effect of changing recovery.",
+  "scope": "One historical control and one new attempt on the same machine and seed. The model could see the allowance from its first turn. Workspace comparisons concern the allowed paths at tool boundaries. Scratch work and edits reverted within one command are outside this measurement.",
+  "related": [
+    "results/worker-delegation-artifacts-package-001.json",
+    "results/worker-long-request-replay-001.json"
+  ]
+}
