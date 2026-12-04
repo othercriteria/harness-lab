@@ -99,6 +99,27 @@ class BehavioralGradeTests(unittest.TestCase):
         self.assertEqual(rows, [[[7]]])
         self.assertEqual(gate.finish()["sandbox_calls"], 1)
 
+    def test_pagination_grades_matching_stdout_only_on_clean_success(self):
+        stdout = json.dumps({"construction_lazy": [[], []]})
+        for name, result, actual, passed in (
+            ("clean", {"stdout": stdout, "stderr": "", "ok": True}, [[], []], True),
+            ("failed", {"stdout": stdout, "stderr": "", "ok": False}, [[], []], False),
+            ("stderr", {"stdout": stdout, "stderr": "warn", "ok": True}, [[], []], False),
+            ("malformed", {"stdout": "[", "stderr": "", "ok": True}, None, False),
+            ("nonmapping", {"stdout": "[]", "stderr": "", "ok": True}, None, False),
+        ):
+            with self.subTest(name=name), patch.object(
+                grade.Gate, "case", return_value=grade.Probe(result, self.source)
+            ):
+                report = grade.verify_behavior(
+                    self.runtime, self.source, "pagination", self.root / name
+                )
+                first, *others = report["checks"]
+                self.assertEqual(first["name"], "construction_lazy")
+                self.assertIs(first["passed"], passed)
+                self.assertEqual(first["details"], {"expected": [[], []], "actual": actual})
+                self.assertFalse(any(check["passed"] for check in others))
+
     def test_empty_and_mixed_check_summaries(self):
         gate = self.gate()
         self.assertFalse(gate.finish()["passed"])
