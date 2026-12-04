@@ -378,14 +378,19 @@ def run_pi(
         raise RuntimeError("pi stopped without a clean final assistant message")
 
 
-def qwen_sampling(seed, qwen):
+def qwen_sampling(seed, qwen, reasoning_tokens=None):
+    if reasoning_tokens is None and qwen:
+        reasoning_tokens = 2048
     return {
         "seed": seed,
         "temperature": 0.6,
         "cache_prompt": True,
         **(
-            {"reasoning_budget_tokens": 2048, "reasoning_budget_message": ""}
-            if qwen
+            {
+                "reasoning_budget_tokens": reasoning_tokens,
+                "reasoning_budget_message": "",
+            }
+            if reasoning_tokens is not None
             else {}
         ),
     }
@@ -398,7 +403,7 @@ if __name__ == "__main__":
     from prepare import WORKDIR
     from worker_profile import QWEN_PROFILE, model_name
 
-    root, output, task, origin, profile, seed, seconds, cid = sys.argv[1:]
+    root, output, task, origin, profile, seed, seconds, cid, *reasoning = sys.argv[1:]
     run_pi(
         Path(root),
         Path(output),
@@ -406,7 +411,9 @@ if __name__ == "__main__":
         WORKDIR[task],
         origin,
         model_name(profile),
-        qwen_sampling(int(seed), profile == QWEN_PROFILE),
+        qwen_sampling(
+            int(seed), profile == QWEN_PROFILE, int(reasoning[0]) if reasoning else None
+        ),
         seconds=float(seconds),
         tool=partial(docker_tool, cid),
     )

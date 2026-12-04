@@ -19,7 +19,13 @@ from harbor.models.trial.config import TrialConfig
 from harbor.trial.hooks import TrialEvent
 from harbor.trial.trial import Trial
 from prepare import ORIGINAL, TASKS
-from worker_profile import MODEL_PROFILES, QWEN_PROFILE, model_name
+from worker_profile import (
+    MODEL_PROFILES,
+    QWEN_PROFILE,
+    add_budget_arguments,
+    budget_arguments,
+    model_name,
+)
 
 SMOKE_SECONDS = 600
 
@@ -90,8 +96,10 @@ async def main():
         choices=MODEL_PROFILES,
         default=QWEN_PROFILE,
     )
+    add_budget_arguments(parser)
     parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
+    budget_arguments(args.agent, args.worker_total_tokens, args.pi_reasoning_tokens)
     if (
         args.worker_profile != QWEN_PROFILE or args.seed != 19550
     ) and args.agent not in ("worker", "worker-control", "terminus-2", "pi"):
@@ -204,6 +212,16 @@ async def main():
                 "task_key": task,
                 "worker_profile": args.worker_profile,
                 "seed": args.seed,
+                **(
+                    {"worker_total_tokens": args.worker_total_tokens}
+                    if args.worker_total_tokens
+                    else {}
+                ),
+                **(
+                    {"pi_reasoning_tokens": args.pi_reasoning_tokens}
+                    if args.pi_reasoning_tokens is not None
+                    else {}
+                ),
                 "budget_seconds": budget,
                 "endpoint": origin,
                 "control": agent == "worker-control",
@@ -267,7 +285,11 @@ async def main():
                 WORKDIR[task],
                 origin,
                 model_name(args.worker_profile),
-                qwen_sampling(args.seed, args.worker_profile == QWEN_PROFILE),
+                qwen_sampling(
+                    args.seed,
+                    args.worker_profile == QWEN_PROFILE,
+                    args.pi_reasoning_tokens,
+                ),
                 seconds=90,
             )
         if agent == "worker":
@@ -285,6 +307,11 @@ async def main():
                     str(budget),
                     args.worker_profile,
                     str(args.seed),
+                    *(
+                        [str(args.worker_total_tokens)]
+                        if args.worker_total_tokens
+                        else []
+                    ),
                 ],
                 input=(root / "prepared" / task / "instruction.md").read_bytes(),
                 check=True,

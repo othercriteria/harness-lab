@@ -124,7 +124,7 @@ On polyglot, Worker recovered its context once, repaired a C printing error and 
 
 ## Follow a Harbor trial in Observatory
 
-From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. You can repeat the option to include earlier experiments.
+From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. The setup command creates this directory before preparing the images, so the viewer can follow the first control as it starts. You can repeat the option to include earlier experiments.
 
 ```sh
 python3 -S scripts/observe.py --harbor "$HARBOR_SMOKE_ROOT"

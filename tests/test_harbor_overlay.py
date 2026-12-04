@@ -88,3 +88,35 @@ class PiRequestTests(unittest.TestCase):
                 first=False,
                 **opts,
             )
+
+
+class HarborBudgetTests(unittest.TestCase):
+    def test_runner_specific_overrides(self):
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        self.assertEqual(
+            profile.budget_arguments("worker", 131072, None),
+            ["--worker-total-tokens", "131072"],
+        )
+        self.assertEqual(
+            profile.budget_arguments("pi", None, 2048),
+            ["--pi-reasoning-tokens", "2048"],
+        )
+        self.assertEqual(
+            profile.budget_arguments("pi", None, 0), ["--pi-reasoning-tokens", "0"]
+        )
+        self.assertEqual(profile.budget_arguments("terminus-2", None, None), [])
+        for runner, total, reasoning in (
+            ("worker", None, 2048),
+            ("pi", 131072, None),
+            ("pi", None, -1),
+        ):
+            with self.assertRaises(ValueError):
+                profile.budget_arguments(runner, total, reasoning)
+
+    def test_pi_sampling_retains_each_models_default(self):
+        pi = import_module("examples.harbor-terminus.pi_runner")
+        self.assertNotIn("reasoning_budget_tokens", pi.qwen_sampling(42, False))
+        self.assertEqual(pi.qwen_sampling(42, True)["reasoning_budget_tokens"], 2048)
+        self.assertEqual(
+            pi.qwen_sampling(42, False, 2048)["reasoning_budget_tokens"], 2048
+        )

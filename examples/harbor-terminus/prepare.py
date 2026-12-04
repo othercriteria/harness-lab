@@ -133,6 +133,9 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             "apt-get download texlive-latex-base=$(dpkg-query -W -f='${Version}' texlive-latex-base) && "
             "rm -f /app/input.tex /app/main.tex /app/synonyms.txt\n"
         )
+    if task == "constraints-scheduling":
+        # A missing or changed calendar must be graded as the agent left it.
+        verifier_setup = "RUN rm /app/alice_calendar.ics /app/bob_calendar.ics /app/carol_calendar.ics\n"
     (build / "Dockerfile").write_text(
         f"FROM {base} AS agent\n"
         f"RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends {apt} && rm -rf /var/lib/apt/lists/*\n"

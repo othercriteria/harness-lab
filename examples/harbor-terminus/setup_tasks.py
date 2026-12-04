@@ -200,6 +200,8 @@ def main():
                 parser.error(
                     f"Preparation exists for {task}. Use --controls-only for a completed preparation or choose a fresh root."
                 )
+        # Observatory can follow preparation before Harbor creates its first trial.
+        (root / "trials").mkdir(exist_ok=True)
     venv = root / ".venv"
     if Path(sys.prefix).resolve() != venv.resolve():
         if venv.is_symlink():
