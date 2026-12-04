@@ -7,11 +7,8 @@ the candidate process. They do not independently prove callback or hook internal
 import hashlib
 import json
 
+from harness_lab.task_graders.build_flow import json_bytes
 from harness_lab.verification.json_values import json_equal
-
-
-def encoded(value):
-    return json.dumps(value, sort_keys=True).encode()
 
 
 def fingerprints(steps, contents):
@@ -58,7 +55,7 @@ def check(gate):
         {"id": "a", "command": command("a", token), "inputs": ["input.bin"]},
     ]
     setup = {
-        "probe/spec.json": encoded({"version": 1, "steps": steps}),
+        "probe/spec.json": json_bytes({"version": 1, "steps": steps}),
         "probe/work/input.bin": source,
     }
     cli = "python -m buildflow probe/spec.json probe/work probe/state.json"
@@ -165,7 +162,7 @@ def check(gate):
     ]
     failure_setup = {
         **setup,
-        "probe/spec.json": encoded({"version": 1, "steps": failed_steps}),
+        "probe/spec.json": json_bytes({"version": 1, "steps": failed_steps}),
     }
     failure_fp = fingerprints(failed_steps, {})
     for keep_going in (False, True):
@@ -219,11 +216,11 @@ def check(gate):
     for name, modifications in (
         (
             "invalid_spec",
-            {"probe/spec.json": encoded({"version": True, "steps": steps})},
+            {"probe/spec.json": json_bytes({"version": True, "steps": steps})},
         ),
         (
             "invalid_state",
-            {"probe/state.json": encoded({"version": True, "completed": {}})},
+            {"probe/state.json": json_bytes({"version": True, "completed": {}})},
         ),
     ):
         probe = gate.case(name, {**setup, **modifications}, cli)

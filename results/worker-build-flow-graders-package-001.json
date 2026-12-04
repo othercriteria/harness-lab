@@ -1,0 +1,208 @@
+{
+  "job_id": "d475e90063eb417494fbef0deeff2cf1",
+  "package_id": "fb6535f7653f65ecca177c0a721af499e1b60bdc28bc4afeec4a0cd2a8442114",
+  "snapshot_id": "89d25e1f5ee205fc1beebd53d0af8f16d859c7f95407f764d7c937655975b7f4",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19638,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 107.959893887004,
+  "dispatch_seconds": 127.94623201200739,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "eb31111dba4cfde97b84be89523100b967353d6fac5e22716dd9c62f36b15614",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "c505540b51dff154673df634490e5c856e2b6b163eeee617b86d0cee185595e4",
+    "decision": "accepted_with_repairs",
+    "job_id": "d475e90063eb417494fbef0deeff2cf1",
+    "notes": "Sorted two imports in step_fingerprints.py to satisfy Ruff. Verified both supplemental graders byte for byte and all primary grader function bodies modulo the shared encoder rename. The Maintainer migrated the dispatcher.",
+    "package_id": "fb6535f7653f65ecca177c0a721af499e1b60bdc28bc4afeec4a0cd2a8442114",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "The frozen checker passed. All seven build-flow IDs selected the same ordered checks and arguments in both runtimes. Compared five real isolated replays on the original and newly frozen runtimes, including the starter control. All 13 affected tests passed before and after."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "c505540b51dff154673df634490e5c856e2b6b163eeee617b86d0cee185595e4",
+    "job_id": "d475e90063eb417494fbef0deeff2cf1",
+    "paths": [
+      {
+        "after_sha256": "64c29ead8bdb18fe2771a13837a652c608b9b328b03a912b4efd969a33a68115",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "ca69409370ddf3c9cf5192cf2d595b4921233a35af58ed3f73c6435c461a533c",
+        "path": "harness_lab/task_graders/build_flow/__init__.py"
+      },
+      {
+        "after_sha256": "c7f81a4635947be5c00fb93839bf4487d8f2f1a9759908df31edf63b939ccc93",
+        "path": "harness_lab/task_graders/build_flow/artifact_receipts.py"
+      },
+      {
+        "after_sha256": "73252c2f3331feaeec3349d60e1d3d3259db67578b89ce9be6f4b48c266eea55",
+        "path": "harness_lab/task_graders/build_flow/output_paths.py"
+      },
+      {
+        "after_sha256": "46a6d4372edbc811eb22a7f3ab50d87e63f217dc01207020ffe85f99cd32e720",
+        "path": "harness_lab/task_graders/build_flow/preflight.py"
+      },
+      {
+        "after_sha256": "8b4e1833f4b7d81d5fb1b02972dbf1a8b5e8b7e0b56a4721382a67349e51f065",
+        "path": "harness_lab/task_graders/build_flow/step_fingerprints.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_artifacts.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_buildflow.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_output_paths.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/grade_preflight.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "8959f50481794439b81ef28f929772b23ee0bbddc9bf44984172bf9c30d29d78",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "2837554ee45b9df1645d270d093ec65e60ca70b5",
+  "assignment": "Package the four build-flow behavioral graders in harness_lab/task_graders/build_flow/. Move scripts/grade_buildflow.py to step_fingerprints.py, grade_artifacts.py to artifact_receipts.py, grade_preflight.py to preflight.py and grade_output_paths.py to output_paths.py. The latter two modules should be byte-for-byte moves. Put their family\u2019s shared JSON fixture encoder (currently grade_buildflow.encoded) in the new package __init__.py as json_bytes, with the same serialization behavior. Have step_fingerprints and artifact_receipts import and use it; remove their dependency on the old module names. Preserve all checks, function behavior, sandbox driver strings, gate observations, data generation order and recorded results. Remove the four old scripts and register all five new modules once in harness_lab/runtime-files.txt, preserving the existing entries. The Maintainer will migrate the external dispatcher. Report your focused verification on this partial checkout; the Maintainer will run the full isolated task replays.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Packaged the four build-flow graders, shared their JSON fixture encoder and registered the new modules."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Sorted two imports for Ruff, traced the seven task routes, updated the dispatcher and verified the frozen runtime against the original."
+    }
+  ],
+  "requests": 26,
+  "tool_calls": 26,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "171c584a71ec711a0a63eece8c77d9654148b05afca7ff5203e8e2dbab6153c8",
+    "review_sha256": "88921c5688c44eb64c6830d951e77bd3d8d3561d5787f29cca3c8aa37e2947e6",
+    "sealed_patch_sha256": "eb37cdb25ba3b4bc52225f769cc17163ec81311de2409e1b1bd80ebd8c66fdac",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "200dd41003d89cf762af04dda6ae1b790ca9cf3048121a9c3097dd0831cd9560",
+  "verification": {
+    "affected_tests_before_and_after": 13,
+    "frozen_post_migration_package_id": "a0c78b4522942f10ae8d8532710dba58268b6994c1b6c87c10919b445f8f509c",
+    "routes": {
+      "build-flow": [
+        [
+          "step_fingerprints",
+          {}
+        ]
+      ],
+      "build-flow-artifacts": [
+        [
+          "artifact_receipts",
+          {}
+        ]
+      ],
+      "build-flow-core": [
+        [
+          "artifact_receipts",
+          {}
+        ],
+        [
+          "preflight",
+          {
+            "require_plan": false
+          }
+        ],
+        [
+          "output_paths",
+          {}
+        ]
+      ],
+      "build-flow-engine": [
+        [
+          "artifact_receipts",
+          {}
+        ]
+      ],
+      "build-flow-engine-v2": [
+        [
+          "artifact_receipts",
+          {}
+        ]
+      ],
+      "build-flow-persistence": [
+        [
+          "artifact_receipts",
+          {}
+        ]
+      ],
+      "build-flow-persistence-v2": [
+        [
+          "artifact_receipts",
+          {}
+        ],
+        [
+          "preflight",
+          {
+            "require_plan": true
+          }
+        ],
+        [
+          "output_paths",
+          {}
+        ]
+      ]
+    },
+    "replays": {
+      "build-flow-reference": {
+        "passed_checks": 26,
+        "total_checks": 26,
+        "sandbox_calls": 9,
+        "passed": true
+      },
+      "build-flow-artifacts-reference": {
+        "passed_checks": 34,
+        "total_checks": 34,
+        "sandbox_calls": 11,
+        "passed": true
+      },
+      "build-flow-core-reference": {
+        "passed_checks": 41,
+        "total_checks": 41,
+        "sandbox_calls": 14,
+        "passed": true
+      },
+      "build-flow-persistence-v2-reference": {
+        "passed_checks": 43,
+        "total_checks": 43,
+        "sandbox_calls": 14,
+        "passed": true
+      },
+      "build-flow-persistence-v2-starter": {
+        "passed_checks": 15,
+        "total_checks": 43,
+        "sandbox_calls": 14,
+        "passed": false
+      }
+    },
+    "matrix_sha256": "1ba7a8c6d2babb0ffe908b80075778adec571436a60bba22fac47d229a1805d8",
+    "observations_sha256": "132c98a5f387c61f57a5c666065450ba7c7a3f1c599071c5c805370c2f521074",
+    "method": "Inspected current dispatch and helper uses. Confirmed the original step and artifact grader function bodies survived modulo the encoder rename, and both supplemental modules matched their original source bytes. Compared routes for all seven maintained task variants. Replayed four references covering the four distinct routes and the persistence-v2 starter through the real sandbox. Compared case inputs, setup receipts, verdicts and check observations after dropping wall timings and normalizing the generated temporary filename in the original build-flow save-failure diagnostic."
+  }
+}
