@@ -19,3 +19,11 @@ The eight historical recipe rows retain their original task selection, timing an
 The JavaScript rung was measured separately. It covers the 60-second budget with an authored task. Ten confirmation attempts produced correct code within the ceiling, and seven earned full handoff acceptance. The retired HCAST Markdown task had a published human-effort label. Only the model-time rung carries over.
 
 For the cost of choosing a different recipe on a short task, see the [historical dispatch backtest](dispatch-backtest.md).
+
+## Where grading code belongs
+
+A task grader defines what a correct answer looks like for a particular task or family. Place trusted Python code that makes those decisions in `harness_lab/task_graders/`. For example, the release-channel grader compares values returned by the candidate, and the two tabreport graders check CLI output. Keep the brief, starter files, private cases and reference implementation with their task under `tasks/`.
+
+Shared verification code handles how to obtain and record evidence. The delegated verifier can seal a submission and run a supplied check plan without knowing the task's domain. It lives in `harness_lab/verification/`. Several older behavioral graders still live under `scripts/grade_*.py`; use the task-grader package as those families migrate.
+
+The trusted trial runner selects the grader explicitly. List packaged modules in `harness_lab/runtime-files.txt` so frozen runs carry their exact source. [Separately frozen grader bundles](https://github.com/othercriteria/harness-lab/issues/112) are tracked as follow-up work.

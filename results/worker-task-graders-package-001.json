@@ -1,0 +1,105 @@
+{
+  "job_id": "b4eb1e7e1e4c41dfabbbfdd90e813ed3",
+  "package_id": "ff9b432bd16bd8b3361b1b72e65941ba28661573320458829ed6e6b54609d49d",
+  "snapshot_id": "9c558e0e8e1afcefeb63ac387d7395c8842607c106200147628ee121f3eb5a01",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19636,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 38.73630165398936,
+  "dispatch_seconds": 57.88448380000773,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "7cb22cce2b04ad682e0aec40ea57545a3a88cb2c023952ae2e1699d9a8aa3b97",
+  "review": {
+    "artifact": "artifact",
+    "artifact_sha256": "7cb22cce2b04ad682e0aec40ea57545a3a88cb2c023952ae2e1699d9a8aa3b97",
+    "decision": "accepted",
+    "job_id": "b4eb1e7e1e4c41dfabbbfdd90e813ed3",
+    "notes": "Accepted original. Three task graders moved byte for byte, the shared delegated verifier was preserved, and the Worker registered the new paths. The Maintainer updated callers and documented the distinction.",
+    "package_id": "ff9b432bd16bd8b3361b1b72e65941ba28661573320458829ed6e6b54609d49d",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "The frozen checker passed on the independent reference and original Worker artifact. All 33 affected tests passed before and after. Replayed both tabreport starters and references in a freshly registered runtime and nine JS candidates in the integrated tree. Normalized tabreport observations and the complete JS matrix matched the originals. A transport fixture additionally exercised both normal run_trial dispatch branches in the fresh freeze."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "7cb22cce2b04ad682e0aec40ea57545a3a88cb2c023952ae2e1699d9a8aa3b97",
+    "job_id": "b4eb1e7e1e4c41dfabbbfdd90e813ed3",
+    "paths": [
+      {
+        "after_sha256": "cc9c993c7adbc9ea388c082f46d7027aeae42cb384593b6c3d29fb8845e23bd8",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "d39ce65c0c61b1ad9eaecba082de76edd2f5ceab59373f3838f8ff0de2c4d8f1",
+        "path": "harness_lab/task_graders/__init__.py"
+      },
+      {
+        "after_sha256": "aae2b03878ab31d93708d17a7819906ba8478d8cc798c65775f54e41bd24518d",
+        "path": "harness_lab/task_graders/release_channel.py"
+      },
+      {
+        "after_sha256": "c889ee98b469d222a6f86a2117e17a697749f90010c0428d0f55942cd36b3209",
+        "path": "harness_lab/task_graders/tabreport.py"
+      },
+      {
+        "after_sha256": "e599d2eba5894d39eaae7b53317b7cd39037ab795ad6e7b5f34935755ae5c624",
+        "path": "harness_lab/task_graders/tabreport_diff.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "harness_lab/verification/release_channel.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "harness_lab/verification/tabreport.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "harness_lab/verification/tabreport_diff.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "ebbbd830b2aba1aae846b38eb6b4db961381c54552ba5b2fbb7643d8920ab661",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "ce4bf4636c8d866372939f100e423db6bebeafa6",
+  "assignment": "Separate the three task-specific graders from reusable verification. Move release_channel.py, tabreport.py and tabreport_diff.py from harness_lab/verification/ into a new harness_lab/task_graders/ package, preserving each module byte for byte and removing its old path. Create a docstring-only task_graders/__init__.py describing task-specific grading. Keep verification/delegated.py and the verification package intact. Update harness_lab/runtime-files.txt to list the four new package paths exactly once in place of the three obsolete paths, preserving all other entries and their relative order. The Maintainer will update external callers. Verify the new imports and manifest in this partial checkout and report what was verified.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Moved the three task-specific graders into their own package and updated the frozen runtime manifest."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Selected the grading boundary, migrated the callers, documented the convention and independently replayed grading behavior."
+    }
+  ],
+  "requests": 11,
+  "tool_calls": 11,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "fb5dd66fbc868d61bede8907417e74a5c5ff8e62ac0b18391dff0820160a5a23",
+    "review_sha256": "6a1d8a62f07ca7881a4cfb17f0a539d6851e8fc96830c9f2e9e8cb1d5abe2ec4",
+    "sealed_patch_sha256": "fc423b22df50fbbdc8b10c7163d7cfa48b38bf8462f3bf17a8763a03d17668ad",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "f6542afc759fe950c3bc203fea4d47b2b88aed88fa1c8eb58d9202c4d538cc96",
+  "verification": {
+    "affected_tests_before_and_after": 33,
+    "tabreport_observations_sha256": "6e24a0dc6e1db9f38119309bf6a227248a7166bb5fb7df018844559ac3f76f06",
+    "release_panel_matrix_sha256": "a1bf5f80ec15f4746c4eb006ae85351e0cf27e7e699f16457502292cc2d3f707",
+    "behavior_replay_sha256": "f328e1be3bc044541e3740c77e7d5d02e5fd30eb17173fcf9ecbb7c5e068f468",
+    "frozen_post_migration_package_id": "62882cb211d34e75ab25ffef64e6b40e9c835892014122a26c95a2ec4d362839",
+    "method": "The tabreport maintenance and diff starters and references produced matching case inputs and check observations after omitting wall timings. Nine isolated Node candidates produced a byte-identical release-channel matrix. A deterministic transport fixture exercised the normal JS and delegated verification dispatch in the original tree and freshly registered runtime."
+  }
+}

@@ -159,7 +159,7 @@ def verify(runtime, workspace, task, output, remaining):
 
         return verify_git(runtime, workspace, task, output, remaining)
     if metadata.get("kind") == "javascript-release-selection":
-        from harness_lab.verification.release_channel import verify as verify_js
+        from harness_lab.task_graders.release_channel import verify as verify_js
 
         return verify_js(runtime, workspace, task, output, remaining)
     evaluator = metadata.get("evaluator")
