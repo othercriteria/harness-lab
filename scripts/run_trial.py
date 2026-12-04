@@ -689,7 +689,7 @@ def run(args):
                     if model.progress_reminder is not None:
                         model.progress_reminder.start(env.agent_deadline, budget)
                 with deadline(budget):
-                    from initial_repository import build_task
+                    from harness_lab.context.initial_repository import build_task
 
                     if continuation:
                         prefix = json.loads(

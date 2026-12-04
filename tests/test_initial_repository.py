@@ -1,24 +1,16 @@
-"""Tests for build_task in scripts/initial_repository.py.
+"""Tests for build_task in harness_lab/context/initial_repository.py.
 
 Covers the in-budget preload (contents and hashes), the file-count overflow,
 and the JSON-rendered byte overflow (raw data fits, rendered payload does not).
 """
 
 import hashlib
-import importlib.util
 import json
 import pathlib
 import tempfile
 import unittest
 
-# Load the module under test by path so the suite runs with `python -B -S`
-# (no site, no package import machinery beyond the standard library).
-_MODULE_PATH = (
-    pathlib.Path(__file__).resolve().parent.parent / "scripts" / "initial_repository.py"
-)
-_spec = importlib.util.spec_from_file_location("initial_repository", _MODULE_PATH)
-initial_repository = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(initial_repository)
+from harness_lab.context import initial_repository
 
 BRIEF = "Do the thing.\n"
 
