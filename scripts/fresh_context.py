@@ -12,9 +12,9 @@ import time
 from pathlib import Path
 
 from checkpoint_policy import MIN_CHECKPOINT_HEADROOM_TOKENS, reset_time_floor
-from control import DeadlineExceeded, UnsafeCleanup
 
 from harness_lab.call_budget import MAX_CALLS
+from harness_lab.runtime.control import DeadlineExceeded, UnsafeCleanup
 
 MAX_ENTRIES = 4 * MAX_CALLS + 1
 MAX_TOTAL_BYTES = 32 * 1024 * 1024

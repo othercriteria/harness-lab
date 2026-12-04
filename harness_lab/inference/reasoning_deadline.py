@@ -2,7 +2,7 @@
 
 import math
 
-from control import DeadlineExceeded
+from harness_lab.runtime.control import DeadlineExceeded
 
 
 def validate(policy):

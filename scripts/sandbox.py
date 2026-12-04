@@ -23,7 +23,7 @@ from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
 from harness_lab.call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES
-from control import UnsafeCleanup, defer_launch_signals
+from harness_lab.runtime.control import UnsafeCleanup, defer_launch_signals
 from fresh_context import validate_history_archive
 
 WORKER = Path(__file__).with_name("sandbox_worker.py").resolve()

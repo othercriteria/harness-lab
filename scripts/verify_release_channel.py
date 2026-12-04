@@ -3,7 +3,7 @@
 import json
 import shutil
 
-from control import deadline
+from harness_lab.runtime.control import deadline
 from harness_lab.delegation.artifacts import tree_files
 
 

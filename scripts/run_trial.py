@@ -15,7 +15,7 @@ import sandbox
 from harness_lab.bounded_diff import DiffView
 from check_fixtures import manifest
 from coding_agent import IsolatedEnvironment, LocalModel
-from control import RunCancelled, UnsafeCleanup, cancellation, deadline
+from harness_lab.runtime.control import RunCancelled, UnsafeCleanup, cancellation, deadline
 from mini_bootstrap import DefaultAgent
 from observations import ObservationHistory
 from protocol import (

@@ -1,0 +1,176 @@
+{
+  "job_id": "77b452a3e2ff4778859c3cf861ee00e7",
+  "package_id": "7b83ea0134e635895a2bb476cc7f4eb3b3b40365820a5005f9f87ee9a75df9a8",
+  "snapshot_id": "603c90d5856e274378476cc674f3356cc37284d88719d94b98658c039316fc94",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "seed": 19632,
+  "task_ceiling_seconds": 420,
+  "worker_seconds": 34.057247381002526,
+  "dispatch_seconds": 58.2660179539962,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "4c9217cf2f82904f3088ce20f1c8dea3acc3db45e99e31a1e1616900675d1de5",
+  "review": {
+    "artifact": "artifact",
+    "artifact_sha256": "4c9217cf2f82904f3088ce20f1c8dea3acc3db45e99e31a1e1616900675d1de5",
+    "decision": "accepted",
+    "job_id": "77b452a3e2ff4778859c3cf861ee00e7",
+    "notes": "Accepted original. Control and phase were byte-identical moves. The deadline module changed only the exception import. Initializer and four manifest entries meet the brief. The Maintainer migrated callers separately.",
+    "package_id": "7b83ea0134e635895a2bb476cc7f4eb3b3b40365820a5005f9f87ee9a75df9a8",
+    "reviewer": "Harness Lab Maintainer",
+    "verification": "Independently replayed the checker in isolation. Ran 122 affected tests before and after integration. The signal-delivery and policy probe was byte-identical on the base, integrated tree and newly frozen runtime. Checked shared exception and handler identity across actual frozen-runtime callers."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "4c9217cf2f82904f3088ce20f1c8dea3acc3db45e99e31a1e1616900675d1de5",
+    "job_id": "77b452a3e2ff4778859c3cf861ee00e7",
+    "paths": [
+      {
+        "after_sha256": "b6ad445573392dbb7968e14079cd5df57be3a8941b9852f514bd320991b048bd",
+        "path": "harness_lab/inference/phase.py"
+      },
+      {
+        "after_sha256": "a03291d0cd4ed5219e6822a66e7cad9cc6cc6de91975572f0a94db76b6626c7a",
+        "path": "harness_lab/inference/reasoning_deadline.py"
+      },
+      {
+        "after_sha256": "2250bba73b68185c6f369514ecae0f03aaedc5f15f2ddceb60ae9aa4290e3151",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "d0f6aa92f773663fbceec3bb9018ad9a5a348d5eb475a2e474510713a5333e0f",
+        "path": "harness_lab/runtime/__init__.py"
+      },
+      {
+        "after_sha256": "1a8bca635acf4a13cbcd3f9552a26db7191b201d605b5531d6448c8393c78d74",
+        "path": "harness_lab/runtime/control.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/control.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/inference_phase.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/reasoning_deadline.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "32808647578228cbafa38920d007e75a687bf24b2f0b381928856f44bbbc272d",
+    "state": "applied"
+  },
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "base": "2f00cb8294ff5b8b947f26622c9149b9beaa4d74",
+  "assignment": "Move scripts/control.py to harness_lab/runtime/control.py, scripts/reasoning_deadline.py to harness_lab/inference/reasoning_deadline.py, and scripts/inference_phase.py to harness_lab/inference/phase.py. Create a docstring-only harness_lab/runtime/__init__.py. Preserve module contents and behavior, updating reasoning_deadline to import DeadlineExceeded from harness_lab.runtime.control so all users share the same exception class. Remove the three old files. List each new Python file exactly once in harness_lab/runtime-files.txt and preserve existing entries. The Maintainer will update callers outside this partial checkout separately. Verify package imports, exception identity and an inference policy example using the standard library. Report what you verified.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "Moved three implementations, updated the exception import, created the runtime initializer and registered the new paths."
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Designed the package boundary, migrated 22 callers and independently verified and reviewed the submissions."
+    }
+  ],
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "2f93b914df4ef99979c3623943180835cf1417df3aa7bdb450823dd9f108c272",
+    "review_sha256": "57c317e7e8d0b136bd2bd5c052ee66d14fa2f472f817b79a7bba389294bea6eb",
+    "sealed_patch_sha256": "57f567a3c3bfb8b94b411d8121be5d8cfa1e7d5224137869633cb08f8f83bfc3",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "8ad005f406db886c34011fa204fd2e87f48e4e40365b5be44de18680b1402ad7",
+  "verification": {
+    "affected_tests_before_and_after": 122,
+    "signals_and_policy_replay_sha256": "b3618ff168ec65c4fc3d75ba443c41b399110a9cc3bf1cd991dbcd4c7fb32d05",
+    "frozen_post_migration_package_id": "f02538e19b23f92894db12d658b6107ec88cb2d80a3413869bf71c503e9aca5d",
+    "checks": "Byte-compared the pre-migration, integrated and freshly frozen runtime probe outputs for reasoning allocation, phase selection, deferred cancellation, deadline delivery and handler restoration. Checked shared exception and handler identity across real callers in the newly registered runtime. Verified retained module implementations and caller changes."
+  },
+  "context_probe": {
+    "design": "One compact three-module migration, same public snapshot, blind admission, private checker, seed, 420-second ceiling and 64 requests. Only frozen runtime differences: context capacity and server profile/context size. Land the ordinary recipe if accepted. Larger-window replay is diagnostic. Record dispatch, Worker wall, calls, resets, cache buffers and backend throughput; one paired trial cannot justify a default change.",
+    "standard": {
+      "job_id": "77b452a3e2ff4778859c3cf861ee00e7",
+      "package_id": "7b83ea0134e635895a2bb476cc7f4eb3b3b40365820a5005f9f87ee9a75df9a8",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "seed": 19632,
+      "request_limit": 64,
+      "first_wire_max_tokens": 25350,
+      "context_tokens": 32768,
+      "wall_ceiling_seconds": 420,
+      "worker_seconds": 34.057,
+      "dispatch_seconds": 58.264,
+      "requests": 8,
+      "completion_tokens": 2121,
+      "tool_calls": 8,
+      "context_resets": 0,
+      "gpu_layers": [
+        49,
+        49
+      ],
+      "cuda_kv_buffers_mib": [
+        544.0,
+        106.25
+      ],
+      "returned_response_rates": {
+        "prompt_tokens_per_second": 1527.86,
+        "predicted_tokens_per_second": 98.73
+      },
+      "clean_completion": true,
+      "frozen_check_passed": true,
+      "cleanup_verified": true,
+      "review": "accepted",
+      "artifact_sha256": "4c9217cf2f82904f3088ce20f1c8dea3acc3db45e99e31a1e1616900675d1de5",
+      "applied": true
+    },
+    "large": {
+      "job_id": "cbeeac75c6ad447cb01da1c3408f4e99",
+      "package_id": "aadec8c19c10c685849d5aa2e66f088ae0e0d29ba5632a560b32297cb9548d01",
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536",
+      "seed": 19632,
+      "request_limit": 64,
+      "first_wire_max_tokens": 32768,
+      "context_tokens": 65536,
+      "wall_ceiling_seconds": 420,
+      "worker_seconds": 40.068,
+      "dispatch_seconds": 64.282,
+      "requests": 11,
+      "completion_tokens": 2379,
+      "tool_calls": 11,
+      "context_resets": 0,
+      "gpu_layers": [
+        49,
+        49
+      ],
+      "cuda_kv_buffers_mib": [
+        1088.0,
+        106.25
+      ],
+      "returned_response_rates": {
+        "prompt_tokens_per_second": 1441.9,
+        "predicted_tokens_per_second": 97.98
+      },
+      "clean_completion": true,
+      "frozen_check_passed": true,
+      "cleanup_verified": true,
+      "review": "accepted",
+      "artifact_sha256": "dc65f09a39660601872cb067c59551d2720637cae9c92e7de401911a7398bab4",
+      "applied": false
+    },
+    "interpretation": "Both passed with zero resets. End-to-end dispatch took about six seconds longer at 64k, including three additional requests. The two submissions differed only in initializer wording. The logged GPU KV buffers used 544 MiB more at 64k. One same-seed pair, run in fixed order on one compact assignment, measures realized cost on these paths and cannot isolate a context-size speed penalty. Keep the ordinary 32k recipe; the broad migration panel supports a selective 64k retry."
+  },
+  "related": [
+    "results/worker-migration-time-context-panel-001.json"
+  ]
+}

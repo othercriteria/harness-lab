@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from control import cancellation, deadline
+from harness_lab.runtime.control import cancellation, deadline
 from harness_lab.inference.http import NoRedirect
 from sandbox import write_json
 

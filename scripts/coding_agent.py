@@ -9,7 +9,7 @@ import urllib.parse
 import urllib.request
 from types import SimpleNamespace
 
-from control import DeadlineExceeded
+from harness_lab.runtime.control import DeadlineExceeded
 from harness_lab.inference.http import NoRedirect
 from mini_bootstrap import (
     BASH_TOOL,
@@ -77,7 +77,7 @@ class LocalModel:
         reject_retired_options(limits)
         self.limits = limits
         if "review_reasoning_only" in limits:
-            from inference_phase import validate
+            from harness_lab.inference.phase import validate
 
             validate(limits)
         self.output = output
@@ -225,7 +225,7 @@ class LocalModel:
         inference_phase = None
         thinking_enabled = True
         if self.limits.get("review_reasoning_only", False):
-            from inference_phase import select
+            from harness_lab.inference.phase import select
 
             inference_phase = select(self.fresh_context)
             thinking_enabled = inference_phase["enable_thinking"]
@@ -277,7 +277,7 @@ class LocalModel:
 
             payload["tools"].append(scope_return_tool())
         if thinking_enabled and "reasoning_deadline" in self.limits:
-            from reasoning_deadline import allocate
+            from harness_lab.inference.reasoning_deadline import allocate
 
             allocation = allocate(
                 self.limits["reasoning_deadline"],

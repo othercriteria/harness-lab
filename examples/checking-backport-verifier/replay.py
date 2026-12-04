@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from behavioral_grade import require_cleanup  # noqa: E402
-from control import cancellation  # noqa: E402
+from harness_lab.runtime.control import cancellation  # noqa: E402
 from git_task import prepare  # noqa: E402
 from sandbox import Runtime, perform_tool  # noqa: E402
 from verify_git import verify  # noqa: E402

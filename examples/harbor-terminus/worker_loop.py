@@ -15,7 +15,7 @@ LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB / "scripts"))
 
 from coding_agent import IsolatedEnvironment, LocalModel
-from control import DeadlineExceeded, deadline
+from harness_lab.runtime.control import DeadlineExceeded, deadline
 from fresh_context import FreshContext
 from mini_bootstrap import DefaultAgent
 from observations import ObservationHistory

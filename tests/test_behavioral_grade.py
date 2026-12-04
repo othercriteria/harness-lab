@@ -13,7 +13,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import behavioral_grade as grade
 import grade_issue_selection
-from control import UnsafeCleanup
+from harness_lab.runtime.control import UnsafeCleanup
 
 
 class BehavioralGradeTests(unittest.TestCase):

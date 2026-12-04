@@ -4,7 +4,7 @@ import json
 import shutil
 import time
 
-from control import deadline
+from harness_lab.runtime.control import deadline
 from harness_lab.delegation.artifacts import digest, encoded, export_candidate, tree_files
 
 

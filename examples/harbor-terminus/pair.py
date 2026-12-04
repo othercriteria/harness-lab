@@ -47,7 +47,7 @@ def run(
     worker_profile=QWEN_PROFILE,
     seed=19550,
 ):
-    from control import cancellation, defer_launch_signals
+    from harness_lab.runtime.control import cancellation, defer_launch_signals
     from serve_trial import (
         local_json,
         stop,
