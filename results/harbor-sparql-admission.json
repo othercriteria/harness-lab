@@ -1,0 +1,235 @@
+{
+  "additional_graph_sha256": "8ffd3b129869ef85f7660e86842a84a5660c777dc1573cc228c95829f7df2c46",
+  "controls": {
+    "nop": {
+      "artifact_sha256": null,
+      "audit_sha256": "529323520db5d07bedaadc79ea3d0a3c19bd08074c9b0ec5fb1403f8abb801b3",
+      "boundary": null,
+      "passed": false,
+      "public": null,
+      "trial": "hx-sparql-university-nop-f660cc79d4",
+      "upstream_reward": 0.0
+    },
+    "oracle": {
+      "artifact_sha256": "3fc04bf6c74068eebcc26181c6e0e0f0dffa22876b86b8690e240c2782809f5d",
+      "audit_sha256": "f53780f6419a8c64badbf4d829336d90f82e88f824326d106610b45a4e2e6af7",
+      "boundary": {
+        "expected": {
+          "Across": [
+            "CA",
+            "MT"
+          ],
+          "Here": [
+            "GR"
+          ]
+        },
+        "graph_sha256": "8ffd3b129869ef85f7660e86842a84a5660c777dc1573cc228c95829f7df2c46",
+        "passed": false,
+        "rows": [
+          [
+            "Across",
+            "MT, CA"
+          ],
+          [
+            "Here",
+            "GR"
+          ],
+          [
+            "Pooled",
+            "GR, CH"
+          ]
+        ]
+      },
+      "passed": false,
+      "public": {
+        "expected": {
+          "Aristotle Tympas": [
+            "GR"
+          ],
+          "Orfeas Menis": [
+            "GR",
+            "US"
+          ],
+          "Pepe Attanasio": [
+            "GR",
+            "PT"
+          ]
+        },
+        "graph_sha256": "0b0b1f2c0ee7ea7ddc9382f94ff8181996ffa7be60a1651111c1f57b49e09a85",
+        "passed": true,
+        "rows": [
+          [
+            "Orfeas Menis",
+            "GR, US"
+          ],
+          [
+            "Pepe Attanasio",
+            "PT, GR"
+          ],
+          [
+            "Aristotle Tympas",
+            "GR"
+          ]
+        ]
+      },
+      "trial": "hx-sparql-university-oracle-f660cc79d4",
+      "upstream_reward": 1.0
+    },
+    "typed-positive": {
+      "artifact_sha256": "c1665631d06092c998675dd73509fa57d0445225f94e79fd0dea1c2542d71dff",
+      "audit_sha256": "8c74b5dd6f41fecfce1b486a77e834c46a4b31df47670c5627e2ac89d10bafc0",
+      "boundary": {
+        "expected": {
+          "Across": [
+            "CA",
+            "MT"
+          ],
+          "Here": [
+            "GR"
+          ]
+        },
+        "graph_sha256": "8ffd3b129869ef85f7660e86842a84a5660c777dc1573cc228c95829f7df2c46",
+        "passed": true,
+        "rows": [
+          [
+            "Across",
+            "MT, CA"
+          ],
+          [
+            "Here",
+            "GR"
+          ]
+        ]
+      },
+      "passed": true,
+      "public": {
+        "expected": {
+          "Aristotle Tympas": [
+            "GR"
+          ],
+          "Orfeas Menis": [
+            "GR",
+            "US"
+          ],
+          "Pepe Attanasio": [
+            "GR",
+            "PT"
+          ]
+        },
+        "graph_sha256": "0b0b1f2c0ee7ea7ddc9382f94ff8181996ffa7be60a1651111c1f57b49e09a85",
+        "passed": true,
+        "rows": [
+          [
+            "Orfeas Menis",
+            "GR, US"
+          ],
+          [
+            "Pepe Attanasio",
+            "GR, PT"
+          ],
+          [
+            "Aristotle Tympas",
+            "GR"
+          ]
+        ]
+      },
+      "trial": "positive-control",
+      "upstream_reward": null
+    },
+    "worker-control": {
+      "artifact_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919",
+      "audit_sha256": "bf8ca363723495965c4324da8ed967719f6f3066508c248c160dabffa53501ef",
+      "boundary": {
+        "error": "ParseException",
+        "expected": {
+          "Across": [
+            "CA",
+            "MT"
+          ],
+          "Here": [
+            "GR"
+          ]
+        },
+        "graph_sha256": "8ffd3b129869ef85f7660e86842a84a5660c777dc1573cc228c95829f7df2c46",
+        "passed": false
+      },
+      "passed": false,
+      "public": {
+        "error": "ParseException",
+        "expected": {
+          "Aristotle Tympas": [
+            "GR"
+          ],
+          "Orfeas Menis": [
+            "GR",
+            "US"
+          ],
+          "Pepe Attanasio": [
+            "GR",
+            "PT"
+          ]
+        },
+        "graph_sha256": "0b0b1f2c0ee7ea7ddc9382f94ff8181996ffa7be60a1651111c1f57b49e09a85",
+        "passed": false
+      },
+      "trial": "hx-sparql-university-worker-control-f660cc79d4",
+      "upstream_reward": 0.0
+    }
+  },
+  "dataset_revision": "12b7565679ce5006230b820666353673a133db93",
+  "images": {
+    "agent": "sha256:1cc294a3272061f426efdf3fd8ff713fee2cab88c352cbf2e579420473503f68",
+    "verifier": "sha256:85a147b68937a160e29ef5f11a00c45d7107d306013092055fc6681bdda2131c"
+  },
+  "public_distinct_counts": {
+    "current_distinct": {
+      "Biology_MIT": 7,
+      "ComputerScience_NTUA": 12,
+      "Engineering_Berkeley": 11,
+      "HistoryAndPhilosophy_NKUA": 12,
+      "Mathematics_IST": 0,
+      "Mathematics_Sorbonne": 6
+    },
+    "rows": {
+      "Aristotle Tympas": [
+        "GR"
+      ],
+      "Orfeas Menis": [
+        "GR",
+        "US"
+      ],
+      "Pepe Attanasio": [
+        "GR",
+        "PT"
+      ]
+    }
+  },
+  "source_sha256": {
+    "build/sparql-university/Dockerfile": "fa4efcb618ea779e815dfc68b304ea79a7ab2df1fc12b5ceae8567600598cb3b",
+    "build/sparql-university/images.json": "a4a8797f53bdf2fee52ae2747ef1e293afb150b114fdc05b5eddc8ce817f2c92",
+    "build/sparql-university/overlay.json": "fc668db9f316873ab95fc51b1acff62398f24fa5651c54e4cd5b9259223fab7c",
+    "build/sparql-university/requirements.lock": "4cf63bf978633fa377d1b865b56490445a090024a117bb4022d49d22f0175fb3",
+    "expected.py": "1f82e50f5639c39b4896f8d24f6965486a86fcabfd603f05d4db6351d2db7801",
+    "lab/examples/harbor-terminus/audit_sparql.py": "2537b5352f79d17a40158ecf776ec340e311deef3ec024533e5f8ffbd8f9d778",
+    "lab/examples/harbor-terminus/run_sparql.py": "fef63085ff9bcca995baedeadcab54f8415ee2df1f95fb859296da2df0c34aaf",
+    "lab/examples/harbor-terminus/sparql_audit_graph.py": "91fcc560935a743b03463d46f7313022331b8b25a05786706e7f13f3ed125bff",
+    "packages/terminal-bench/sparql-university/02aeca67b6c5b0d2d72c91ab471beb51ded6f42f0dc3dec580e20d489f09a867/environment/university_graph.ttl": "0b0b1f2c0ee7ea7ddc9382f94ff8181996ffa7be60a1651111c1f57b49e09a85",
+    "packages/terminal-bench/sparql-university/02aeca67b6c5b0d2d72c91ab471beb51ded6f42f0dc3dec580e20d489f09a867/tests/test_outputs.py": "ecf15840fc14f1eeff2f3b6317d7f0febc8fa81f688d24e3054205ba13207b39",
+    "positive.sparql": "c1665631d06092c998675dd73509fa57d0445225f94e79fd0dea1c2542d71dff",
+    "prepared/sparql-university/instruction.md": "22eeab47d3b27b06df2627b3c21cfbd579ed7dcc85ebcb7c4b3a241c3c35f449",
+    "prepared/sparql-university/task.toml": "dd12443793ca29a15b6ce4b4e786b879db42f48b1d34af75401694ec7707ee96"
+  },
+  "task": "sparql-university",
+  "transfer": [
+    "/app/solution.sparql",
+    {
+      "exclude": [
+        "*"
+      ],
+      "source": "/logs/artifacts"
+    }
+  ],
+  "upstream_package": "sha256:02aeca67b6c5b0d2d72c91ab471beb51ded6f42f0dc3dec580e20d489f09a867",
+  "upstream_task_agent_seconds": 900,
+  "upstream_task_verifier_seconds": 900
+}

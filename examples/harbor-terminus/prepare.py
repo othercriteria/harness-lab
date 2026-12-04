@@ -160,14 +160,32 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
-    if task == "multi-source-data-merger":
-        # The pinned agent already contains the requested readers and terminal tools.
-        # The verifier consumes only the transferred outputs, in its own Python image.
-        lock = Path(__file__).with_name("merger-verifier-linux-amd64.txt")
-        shutil.copyfile(lock, build / "requirements.lock")
+    if task in ("multi-source-data-merger", "sparql-university"):
+        if task == "multi-source-data-merger":
+            lock_name = "merger-verifier-linux-amd64.txt"
+            agent_stage = (
+                f"FROM {base} AS agent\nRUN command -v tmux && command -v asciinema\n"
+            )
+        else:
+            lock_name = "sparql-verifier-linux-amd64.txt"
+            # Share the same pure-Python query engine across all offline agents.
+            # Solver images contain neither the upstream tests nor their data.
+            agent_stage = (
+                f"FROM {PYTHON_IMAGE} AS querytools\n"
+                "COPY requirements.lock /requirements.lock\n"
+                "RUN grep -E '^(rdflib|pyparsing)==' /requirements.lock > /query.lock && "
+                "python -m pip install --no-cache-dir --require-hashes --only-binary=:all: "
+                "--no-compile --target /querylib -r /query.lock && rm -rf /querylib/bin\n"
+                f"FROM {base} AS agent\n"
+                f"RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends {apt} && rm -rf /var/lib/apt/lists/*\n"
+                "COPY --from=querytools /querylib /usr/lib/python3/dist-packages/\n"
+                "RUN python3 -c 'import rdflib; assert rdflib.__version__ == \"7.1.4\"'\n"
+            )
+        shutil.copyfile(
+            Path(__file__).with_name(lock_name), build / "requirements.lock"
+        )
         dockerfile = (
-            f"FROM {base} AS agent\n"
-            "RUN command -v tmux && command -v asciinema\n"
+            f"{agent_stage}"
             f"FROM {PYTHON_IMAGE} AS wheels\n"
             "COPY requirements.lock /requirements.lock\n"
             "RUN python -m pip download --no-cache-dir --only-binary=:all: --require-hashes "
