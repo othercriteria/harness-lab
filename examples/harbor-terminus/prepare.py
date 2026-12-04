@@ -124,6 +124,15 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             f"RUN python -m pip download --no-cache-dir --only-binary=:all: --dest /opt/wheels {wheels}\n"
             "ENV PIP_NO_INDEX=1 PIP_FIND_LINKS=/opt/wheels\n"
         )
+    verifier_setup = ""
+    if task == "overfull-hbox":
+        # The upstream fixture reinstalls the compiler offline. Preserve its exact
+        # installed version and leave all three graded files to artifact transfer.
+        verifier_setup = (
+            "RUN apt-get update && cd /var/cache/apt/archives && "
+            "apt-get download texlive-latex-base=$(dpkg-query -W -f='${Version}' texlive-latex-base) && "
+            "rm -f /app/input.tex /app/main.tex /app/synonyms.txt\n"
+        )
     (build / "Dockerfile").write_text(
         f"FROM {base} AS agent\n"
         f"RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends {apt} && rm -rf /var/lib/apt/lists/*\n"
@@ -131,6 +140,7 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         f"FROM {PYTHON_IMAGE} AS deps\n"
         "RUN python -m pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5\n"
         f"FROM {base} AS verifier\nCOPY --from=deps /usr/local /usr/local\n"
+        f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
     if task == "log-summary-date-ranges":

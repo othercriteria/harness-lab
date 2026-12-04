@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from prepare import FOLLOWUP, ORIGINAL, TASKS
-from worker_profile import QWEN_PROFILE, WORKER_PROFILES
+from worker_profile import MODEL_PROFILES, QWEN_PROFILE
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
@@ -47,14 +47,14 @@ def run(
     worker_profile=QWEN_PROFILE,
     seed=19550,
 ):
-    from harness_lab.runtime.control import cancellation, defer_launch_signals
+    from harness_lab.inference.endpoint import owned_listener, process_identity
     from harness_lab.inference.serve_trial import (
         local_json,
         stop,
         verified_model_args,
         verify_profile_weights,
     )
-    from harness_lab.inference.endpoint import owned_listener, process_identity
+    from harness_lab.runtime.control import cancellation, defer_launch_signals
     from harness_lab.runtime.ollama import gpu_experiment_lock
 
     root = root.resolve()
@@ -63,8 +63,8 @@ def run(
         not single_task or single_runner not in {"worker", "terminus-2"}
     ):
         raise ValueError("A runner selection requires a task and worker or terminus-2")
-    if (worker_profile != QWEN_PROFILE or seed != 19550) and single_runner != "worker":
-        raise ValueError("Custom model or seed requires a single-task Worker run")
+    if (worker_profile != QWEN_PROFILE or seed != 19550) and not single_task:
+        raise ValueError("Custom model or seed requires a single task")
     if not single_task and agent not in {"terminus-2", "worker", "followup", "timing"}:
         raise ValueError("Unknown Harbor agent")
     if "BIG_MODELS_GPU_LOCK_FD" not in os.environ:
@@ -170,11 +170,10 @@ def run(
                         agent,
                         name,
                         origin,
-                        *(
-                            ["--worker-profile", worker_profile, "--seed", str(seed)]
-                            if agent == "worker"
-                            else []
-                        ),
+                        "--profile",
+                        worker_profile,
+                        "--seed",
+                        str(seed),
                         *(["--task-timeout"] if timing else []),
                         *(["--prepared-images"] if single_task else []),
                     ],
@@ -201,7 +200,11 @@ if __name__ == "__main__":
     parser.add_argument("agent", nargs="?", default="terminus-2")
     parser.add_argument("single_runner", nargs="?")
     parser.add_argument(
-        "--worker-profile", choices=WORKER_PROFILES, default=QWEN_PROFILE
+        "--profile",
+        "--worker-profile",
+        dest="worker_profile",
+        choices=MODEL_PROFILES,
+        default=QWEN_PROFILE,
     )
     parser.add_argument("--seed", type=int, default=19550)
     run(**vars(parser.parse_args()))

@@ -7,6 +7,50 @@ from harness_lab.observatory.harbor import HarborCatalog
 
 
 class HarborObservatoryTests(unittest.TestCase):
+    def test_terminus_visible_before_result_and_pages_native_steps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "panel"
+            trial = source / "trials/inkling-terminus"
+            agent = trial / "agent"
+            agent.mkdir(parents=True)
+            (trial / "config.json").write_text(
+                json.dumps(
+                    {
+                        "task": {"path": "prepared/overfull-hbox"},
+                        "agent": {
+                            "name": "terminus-2",
+                            "model_name": "openai/inkling",
+                            "kwargs": {"llm_call_kwargs": {"seed": 42}},
+                        },
+                    }
+                )
+            )
+            catalog = HarborCatalog([source])
+            (row,) = catalog.run("panel")["trials"]
+            self.assertEqual(
+                (row["runner"], row["task"], row["seed"]),
+                ("Terminus-2", "overfull-hbox", 42),
+            )
+            self.assertIsNone(row["reward"])
+            path = agent / "trajectory.json"
+            path.write_text('{"steps":')
+            self.assertEqual(catalog.trace("panel", trial.name)["events"], [])
+            steps = [
+                {"source": "agent", "message": str(i), "observation": {"results": []}}
+                for i in range(82)
+            ]
+            path.write_text(json.dumps({"steps": steps}))
+            latest = catalog.trace("panel", trial.name)
+            self.assertEqual(latest["event_window"]["total_events"], 82)
+            self.assertEqual(latest["events"][0]["step"], steps[2])
+            self.assertEqual(
+                catalog.trace("panel", trial.name, 0)["events"][-1]["step"], steps[79]
+            )
+            path.unlink()
+            path.symlink_to(Path(tmp) / "outside.json")
+            with self.assertRaises(ValueError):
+                catalog.trace("panel", trial.name)
+
     def test_live_trace_then_interrupted_attempt_with_zero_reward(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "smoke"

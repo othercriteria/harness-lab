@@ -431,6 +431,15 @@ vm.runInContext("state.trial='trial-b';render(harborRun,harborTrace)",context);
 assert.match(elements.get('subtitle').textContent,/^inkling · /);
 assert.equal(elements.get('run-state').textContent,'awaiting verifier');
 
+context.harborRun.trials[1].runner='Terminus-2';
+context.terminusTrace={runner:'Terminus-2',events:[{kind:'atif',id:'step-2',step:{source:'agent',message:'Check the document',tool_calls:[{function_name:'keystrokes'}],observation:{results:[{content:'Overfull hbox'}]}}}],artifacts:[]};
+vm.runInContext('render(harborRun,terminusTrace)',context);
+assert.match(text(elements.get('trials').children[1]),/Terminus-2 · inkling/);
+assert.match(text(elements.get('events')),/Check the document/);
+assert.match(text(elements.get('events')),/Overfull hbox/);
+assert.doesNotMatch(text(elements.get('metrics')),/Worker exit/);
+assert.equal(elements.get('source').textContent,'/evidence/trials/trial-b/agent/trajectory.json');
+
 context.delegatedRun={name:'delegate-example',kind:'delegated',state:'complete',trials:[{name:'trial-00-delegated-task',kind:'delegated',state:'no clean submission',clean:false}],delegation:{label:'Docs <script> remains text',state:{state:'completed',cleanup_verified:true},result:{dispatch_seconds:190,result:{checks_passed:null}},outer_review:{decision:'accepted_with_repairs'},application:{applied:true}}};
 context.delegatedTrace={summary:{work_kind:'delegated_repository',clean_agent_completion:false,task_wall_seconds:165},events:[],artifacts:[]};
 vm.runInContext("state.trial='trial-00-delegated-task';render(delegatedRun,delegatedTrace)",context);

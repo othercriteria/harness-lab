@@ -1,6 +1,8 @@
 """Read Harbor's outer results and reuse Observatory's native Worker trace reader."""
 
+import json
 from datetime import datetime
+from pathlib import Path
 
 from harness_lab.observatory.server import NAME, Evidence, RunCatalog
 
@@ -22,14 +24,29 @@ class HarborSource(Evidence):
             agent.get("import_path") == "harbor_worker:Worker"
             and agent.get("kwargs", {}).get("control") is False
         ):
-            return agent
+            return {
+                **agent,
+                "runner": "Worker",
+                "task": agent["kwargs"].get("task_key"),
+            }
+        if agent.get("name") == "terminus-2":
+            task = config.get("task") or {}
+            return {
+                **agent,
+                "runner": "Terminus-2",
+                "task": task.get("name") or Path(task.get("path") or "").name,
+            }
         return None
 
     def trial(self, run, trial):
         root = self.child(self.root, trial)
-        if not self.config(root):
-            raise ValueError("Not a scored Harbor Worker trial")
-        return self.child(self.child(root, "agent"), "worker")
+        config = self.config(root)
+        if not config:
+            raise ValueError("Not a scored Harbor trial")
+        agent = self.child(root, "agent")
+        return (
+            agent if config["runner"] == "Terminus-2" else self.child(agent, "worker")
+        )
 
     def attempts(self):
         rows = []
@@ -41,10 +58,11 @@ class HarborSource(Evidence):
         return sorted(rows)
 
     def trace_summary(self, root):
-        result = self.read(root.parents[1] / "result.json") or {}
+        trial = root.parent if root.name == "agent" else root.parents[1]
+        result = self.read(trial / "result.json") or {}
         outcome = self.read(root / "outcome.json") or {}
         handoff = self.read(root / "final-handoff.json")
-        checks = self.read(root.parents[1] / "verifier/ctrf.json") or {}
+        checks = self.read(trial / "verifier/ctrf.json") or {}
         error = result.get("exception_info") or {}
         if not (result or outcome or handoff):
             return {}
@@ -70,7 +88,55 @@ class HarborSource(Evidence):
             else None,
         }
 
+    def terminus_trace(self, root, start):
+        if start is not None and (type(start) is not int or not 0 <= start <= 10**9):
+            raise ValueError("Invalid trajectory offset")
+        raw, clipped = self.text(root / "trajectory.json", 16 * 1024 * 1024)
+        note = None
+        steps = []
+        if clipped:
+            note = "Native trajectory exceeds the 16 MiB viewer limit."
+        elif raw:
+            try:
+                candidates = json.loads(raw)["steps"]
+                if not isinstance(candidates, list) or not all(
+                    isinstance(step, dict) for step in candidates
+                ):
+                    raise ValueError("Invalid trajectory steps")
+                steps = candidates
+            except (KeyError, ValueError, TypeError):
+                note = "Waiting for a complete native trajectory."
+        else:
+            note = "Waiting for the first Terminus-2 trajectory step."
+        total = len(steps)
+        latest = start is None
+        first = max(0, total - 80) if latest else min(start, total)
+        end = min(first + 80, total)
+        events = [
+            {"id": f"step-{i + 1}", "kind": "atif", "step": step}
+            for i, step in enumerate(steps[first:end], first)
+        ]
+        return {
+            "events": events,
+            "trace_note": note,
+            "artifacts": [],
+            "summary": self.trace_summary(root),
+            "runner": "Terminus-2",
+            "event_window": {
+                "total_events": total,
+                "start": first,
+                "end": end,
+                "limit": 80,
+                "latest": latest,
+                "older_start": max(0, first - 80) if first else None,
+                "newer_start": end if end < total else None,
+            },
+        }
+
     def trace(self, run, trial, start=None):
+        root = self.trial(run, trial)
+        if root.name == "agent":
+            return self.terminus_trace(root, start)
         trace = super().trace(run, trial, start)
         cost = trace["cost_breakdown"]
         summary = trace["summary"] or {}
@@ -108,23 +174,39 @@ class HarborSource(Evidence):
             models.add(agent["model_name"])
             config = self.read(w / "effective-config.json") or {}
             limits = config.get("limits") or {}
+            kwargs = agent.get("kwargs") or {}
+            llm = kwargs.get("llm_call_kwargs") or {}
+            seed = limits.get("seed", kwargs.get("seed", llm.get("seed")))
+            if agent["runner"] == "Terminus-2":
+                config = self.read(path / "warmup.json") or {}
+                limits = {
+                    "agent_wall_seconds": config.get(
+                        "agent_wall_seconds", agent.get("override_timeout_sec")
+                    ),
+                    "context_capacity_tokens": (kwargs.get("model_info") or {}).get(
+                        "max_input_tokens"
+                    ),
+                    "reasoning_budget_tokens": (llm.get("extra_body") or {}).get(
+                        "reasoning_budget_tokens"
+                    ),
+                    "seed": seed,
+                }
             trials.append(
                 {
                     "name": path.name,
                     "kind": "harbor",
                     "has_trace": w.is_dir(),
-                    "task": agent["kwargs"]["task_key"],
+                    "task": agent["task"],
+                    "runner": agent["runner"],
                     "model": agent["model_name"],
                     "state": state,
                     "reward": reward,
                     "reward_valid": summary.get("reward_valid"),
                     "outcome": (summary.get("agent_outcome") or {}).get("exit_status"),
-                    "seed": limits.get("seed", agent["kwargs"].get("seed")),
+                    "seed": seed,
                     "configuration": {
                         "model": agent["model_name"],
-                        "profile": config.get(
-                            "profile", agent["kwargs"].get("worker_profile")
-                        ),
+                        "profile": config.get("profile", kwargs.get("worker_profile")),
                         **{
                             key: limits.get(key)
                             for key in (
@@ -147,12 +229,14 @@ class HarborSource(Evidence):
             "name": name,
             "kind": "harbor",
             "model": ", ".join(sorted(models)),
-            "protocol": "Harbor · Worker",
+            "protocol": "Harbor",
             "trials": trials,
-            "state": trials[-1]["state"] if trials else "waiting for Worker",
+            "state": trials[-1]["state"] if trials else "waiting for a scored runner",
             "source": str(self.root),
             "modified": attempts[-1][0] if attempts else None,
-            "config": {"source": "Harbor trial and Worker effective configuration"},
+            "config": {
+                "source": "Harbor trial configuration and available runner receipts"
+            },
             "lifecycle": {},
         }
 
