@@ -1,0 +1,121 @@
+{
+  "task": "fix-git",
+  "harbor": "0.27.0",
+  "comparison": "Fresh isolated CPU controls with identical pinned task images, four runs in the order listed. The only change was services.main.init=true in tests/docker-compose.yaml in the treatment preparation. The solver kept the default keepalive.",
+  "images": {
+    "agent": "sha256:6b27e5e2375517c6f416329442edd9fb2f9692bcd5d0e91b6391f082aa09d622",
+    "verifier": "sha256:8c3bc1413f4bf7e64ff0332257added385ac45553d4e2ae5d6bf7d209b1ca97b"
+  },
+  "rows": [
+    {
+      "arm": "control",
+      "agent": "oracle",
+      "verifier_s": 16.2326,
+      "whole_s": 32.3362,
+      "reward": 1.0,
+      "separate": "separate",
+      "marker": false,
+      "main_shutdown_events": [
+        {
+          "action": "kill",
+          "after_term_s": 0.0,
+          "signal": "15"
+        },
+        {
+          "action": "kill",
+          "after_term_s": 10.0119,
+          "signal": "9"
+        },
+        {
+          "action": "die",
+          "after_term_s": 10.0895,
+          "exit_code": "137"
+        },
+        {
+          "action": "destroy",
+          "after_term_s": 10.1431
+        }
+      ]
+    },
+    {
+      "arm": "init",
+      "agent": "oracle",
+      "verifier_s": 6.3794,
+      "whole_s": 22.5537,
+      "reward": 1.0,
+      "separate": "separate",
+      "marker": false,
+      "main_shutdown_events": [
+        {
+          "action": "kill",
+          "after_term_s": 0.0,
+          "signal": "15"
+        },
+        {
+          "action": "die",
+          "after_term_s": 0.0654,
+          "exit_code": "143"
+        },
+        {
+          "action": "destroy",
+          "after_term_s": 0.1197
+        }
+      ]
+    },
+    {
+      "arm": "init",
+      "agent": "worker-control",
+      "verifier_s": 6.2727,
+      "whole_s": 26.1277,
+      "reward": 0.0,
+      "separate": "separate",
+      "marker": true,
+      "main_shutdown_events": [
+        {
+          "action": "kill",
+          "after_term_s": 0.0,
+          "signal": "15"
+        },
+        {
+          "action": "die",
+          "after_term_s": 0.0718,
+          "exit_code": "143"
+        },
+        {
+          "action": "destroy",
+          "after_term_s": 0.1228
+        }
+      ]
+    },
+    {
+      "arm": "control",
+      "agent": "worker-control",
+      "verifier_s": 17.3973,
+      "whole_s": 37.1685,
+      "reward": 0.0,
+      "separate": "separate",
+      "marker": true,
+      "main_shutdown_events": [
+        {
+          "action": "kill",
+          "after_term_s": 0.0,
+          "signal": "15"
+        },
+        {
+          "action": "kill",
+          "after_term_s": 10.0154,
+          "signal": "9"
+        },
+        {
+          "action": "die",
+          "after_term_s": 10.0703,
+          "exit_code": "137"
+        },
+        {
+          "action": "destroy",
+          "after_term_s": 10.1192
+        }
+      ]
+    }
+  ]
+}
