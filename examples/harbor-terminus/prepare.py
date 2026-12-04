@@ -123,6 +123,11 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     shutil.copytree(source, dest)
     build = root / "build" / task
     shutil.copytree(source / "tests", build / "tests")
+    # Harbor reads the separate verifier's Compose definition from tests/.
+    # Forward TERM to its keepalive after artifact and reward collection.
+    verifier_compose = dest / "tests/docker-compose.yaml"
+    if not verifier_compose.exists():
+        verifier_compose.write_text("services:\n  main:\n    init: true\n")
     apt = " ".join(["tmux", "asciinema", *overlay.get("apt", [])])
     wheels = " ".join(overlay.get("pip", []))
     agent_dependencies = (
