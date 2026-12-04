@@ -23,8 +23,9 @@ from context_checkpoint import (
     request,
     tool,
 )
-from evidence import read_archived_message
 from mini_bootstrap import FormatError
+
+from harness_lab.evidence.citations import read_archived_message
 
 
 def require(condition, message):
@@ -456,7 +457,7 @@ def _verify_checkpoint(
                 "Saved progress measurement differs",
             )
         if shared:
-            from evidence import resolve
+            from harness_lab.evidence.citations import resolve
 
             expected = citations(accepted["payload"])
             require(
@@ -508,7 +509,7 @@ def _verify_checkpoint(
         if saved and accepted is not None:
             suffix = json.dumps(accepted["payload"], ensure_ascii=False)
             if shared:
-                from evidence import render
+                from harness_lab.evidence.citations import render
 
                 suffix += "\nHistorical evidence:\n" + render(
                     citations(accepted["payload"]), history

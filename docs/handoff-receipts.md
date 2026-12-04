@@ -3,7 +3,7 @@
 A maintainer guide for outer reviewers who receive a delegated attempt's
 `final-handoff.json` artifact and its compact summary. The supplied source is
 authoritative: [`scripts/finish_attempt.py`](../scripts/finish_attempt.py)
-builds the envelope, [`scripts/evidence.py`](../scripts/evidence.py) renders the
+builds the envelope, [`harness_lab/evidence/citations.py`](../harness_lab/evidence/citations.py) renders the
 bounded observation view, and
 [`scripts/resumption_digest.py`](../scripts/resumption_digest.py) builds the
 current-state facts. This guide describes what the receipt records and what it

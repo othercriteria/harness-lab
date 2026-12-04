@@ -156,7 +156,7 @@ def validate(value, *, shared=False, history=None, progress=False):
             raise ValueError("Checkpoint requires a progress report")
         validate_progress(value["progress"], history)
     elif shared:
-        from evidence import validate_evidence
+        from harness_lab.evidence.citations import validate_evidence
 
         validate_evidence(value.get("evidence", []), history)
     if len(json.dumps(value, ensure_ascii=False).encode()) > MAX_BYTES:

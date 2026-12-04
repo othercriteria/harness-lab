@@ -18,7 +18,7 @@ import time
 from pathlib import Path
 
 from control import DeadlineExceeded
-from evidence import render, validate_evidence
+from harness_lab.evidence.citations import render, validate_evidence
 from fresh_context import (
     MAX_ENTRIES,
     MAX_TOTAL_BYTES,

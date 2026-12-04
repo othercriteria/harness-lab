@@ -3,7 +3,7 @@
 import json
 from types import SimpleNamespace
 
-from evidence_contract import bounded_text, require_fields
+from harness_lab.evidence.contract import bounded_text, require_fields
 from mini_bootstrap import FormatError, parse_toolcall_actions
 from spec_blocker import CATEGORIES
 from tool_arguments import load_arguments
@@ -203,7 +203,7 @@ def validate(value, history):
         raise ValueError("At most four evidence and four unverified entries")
     if not evidence and not gaps:
         raise ValueError("Empty evidence requires an explicit unverified explanation")
-    from evidence import validate_evidence
+    from harness_lab.evidence.citations import validate_evidence
 
     validate_evidence(evidence, history)
     for gap in gaps:
@@ -372,7 +372,7 @@ def envelope(
     value, history, *, workspace=None, initial_workspace=None, state_provider=None
 ):
     validate(value, history)
-    from evidence import render, resolve
+    from harness_lab.evidence.citations import render, resolve
 
     citations = resolve(value["evidence"], history)
     receipt = {

@@ -15,8 +15,8 @@ plus the supplied read-only evidence modules only.
 import copy
 import json
 
-from evidence import validate_evidence
-from evidence_contract import bounded_text, require_fields
+from harness_lab.evidence.citations import validate_evidence
+from harness_lab.evidence.contract import bounded_text, require_fields
 from harness_lab.progress.values import (
     CHANGE_VALUES,
     CHECKS_MAX_ITEMS,
@@ -178,8 +178,8 @@ def validate(value, history=None):
 
     Raises ValueError for invalid values. Enforces the exact required
     fields, field types, enum values, array counts, all text limits and
-    control-character rules via evidence_contract.bounded_text, and the
-    attempt-local evidence citations via evidence.validate_evidence.
+    control-character rules via harness_lab.evidence.contract.bounded_text, and the
+    attempt-local evidence citations via harness_lab.evidence.citations.validate_evidence.
     The whole-report byte cap applies to the serialized payload even
     when every individual field is within its own cap. No mutation,
     normalization, or inferred truth/freshness; reference validity does

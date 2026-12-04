@@ -1,0 +1,148 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/47",
+  "assignment": "Move scripts/evidence.py to harness_lab/evidence/citations.py and scripts/evidence_contract.py to harness_lab/evidence/contract.py together. Add a package initializer containing only a docstring. Preserve the files byte for byte except for the citations module's sibling import from .contract. Retire the old paths and use the canonical package imports at every existing caller in the supplied scripts and tests, including imports inside functions. Keep existing names and behavior at call sites (a local import alias is fine).\nList the three new package files in harness_lab/runtime-files.txt. In the existing two-directory frozen-runtime import probe in tests/test_delegate_package.py, import the two modules and assert their source paths in the frozen package. That is the whole test change: the Maintainer will replay citation behavior and run the existing suites in the full checkout. The supplied sources are a subset of the repository. Report the scope of your verification accurately.",
+  "base": "af5480f43ed3bc66b7bb914d492c485a770bbd78",
+  "job_id": "50de51a43e234b3bb8ef0fb90e987fa1",
+  "package_id": "313a8e7a8ed99b6735b88c97d6c1e3148a6c0d1636a1fde74dd84c6ed6f68265",
+  "snapshot_id": "1102e4ef454d1f28ac7c9b174c7abe215d7ba647d15275cf9ada4201750d0308",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+  "model": "Inkling 2 Mini IQ4_NL",
+  "weight_sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+  "seed": 19614,
+  "task_ceiling_seconds": 300,
+  "worker_seconds": 195.521,
+  "dispatch_seconds": 215.939,
+  "requests": 40,
+  "tool_calls": 39,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "admission": {
+    "mode": "blind_reviewed",
+    "public_contract_sha256": "4df4165ba47159dc5f685d41c042c97cf3a32a967deaef42e49b5823df9c15e5",
+    "review_sha256": "17fd52a2f5a7da9186d2536bdd899de302f1bf5b6a63ba34dc42e9790f5787fb",
+    "sealed_patch_sha256": "910e85949ad6365fd27547c071bc5e52edb9b6d531916d4f01fe3fa488586e20",
+    "reference_withheld": true
+  },
+  "original_patch_sha256": "1125852e1d8aa4d3f84adc1134f1953f2f74a7b08f4d9b114b91df52db963113",
+  "review": {
+    "decision": "accepted",
+    "artifact": "artifact",
+    "notes": "Both module bodies match the originals apart from the required relative import. Reviewed the caller and docstring updates, runtime file list and original three-line import probe addition. Accepted as submitted.",
+    "verification": "Independent source and caller comparisons and the isolated sealed contract checker passed. The frozen checker also passed on the original run.",
+    "job_id": "50de51a43e234b3bb8ef0fb90e987fa1",
+    "package_id": "313a8e7a8ed99b6735b88c97d6c1e3148a6c0d1636a1fde74dd84c6ed6f68265",
+    "reviewer": "Harness Lab Maintainer",
+    "artifact_sha256": "64defe86d794f362bf214f8757612f13f86ce5a2926257ad05808619767f93ab"
+  },
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini IQ4_NL",
+      "contribution": "packaged the citation and validation modules, migrated their callers and tests, and extended the frozen-runtime origin probe"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "corrected type checker package discovery, applied import sorting, updated the handoff guide and independently verified the migration"
+    }
+  ],
+  "identity_source": "Worker registration, pinned recipe profile and target digest; outer Codex runner.",
+  "verification": "The original submission passed an independent isolated source and import check. Its integration tree passed all 65 affected checks and preserved the pre-move replay. After import sorting and the type checker configuration fix, Ruff, ty and 305 portable tests passed. The 65 affected tests passed again in isolation, a child loaded the new modules from actual frozen trial inputs, and a newly registered Worker runtime reproduced the pre-move digest for citation resolution, rendering and validation errors.",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "64defe86d794f362bf214f8757612f13f86ce5a2926257ad05808619767f93ab",
+    "job_id": "50de51a43e234b3bb8ef0fb90e987fa1",
+    "paths": [
+      {
+        "after_sha256": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "path": "harness_lab/evidence/__init__.py"
+      },
+      {
+        "after_sha256": "0c168f453e186e975fdc52c7eeb5423f7a25018db9cfc51696083fc554379f50",
+        "path": "harness_lab/evidence/citations.py"
+      },
+      {
+        "after_sha256": "d0b176c7796fde0eeb9e8f0b5ecfc8c1175ad2a876b5ca26d44a8feb2f772088",
+        "path": "harness_lab/evidence/contract.py"
+      },
+      {
+        "after_sha256": "418ab7a02876b469039de9f9297db0b1a8fe44819b46738f33a617288d61ad9d",
+        "path": "harness_lab/runtime-files.txt"
+      },
+      {
+        "after_sha256": "bceda062772bed8c4c98b610bd50d2707ea87bc773af3b4fc08d7d64542170ef",
+        "path": "scripts/checkpoint_evidence.py"
+      },
+      {
+        "after_sha256": "f66a9a972fbd6080d5151188d004f7f9bfb424e956dc31f2a3de212abb764b84",
+        "path": "scripts/context_checkpoint.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/evidence.py"
+      },
+      {
+        "after_sha256": null,
+        "path": "scripts/evidence_contract.py"
+      },
+      {
+        "after_sha256": "e981dafe6420ce80c56646cc089533def089f192311ed7467ce6e5526ff2a683",
+        "path": "scripts/finish_attempt.py"
+      },
+      {
+        "after_sha256": "26c3cf2673aae94e79d3d2108ed34a6b3da59a8a1c3b876a59c7b0075868d0b4",
+        "path": "scripts/fresh_context.py"
+      },
+      {
+        "after_sha256": "f5735b928f5feb5ac4d5dcd3dd7e0e122a8f531f3fe8da951c870adca85091ff",
+        "path": "scripts/progress_report.py"
+      },
+      {
+        "after_sha256": "27a0cfa23e7c43e55b9f351ff26b74aeeabf0850889e9dd95542bd37e56340ce",
+        "path": "scripts/read_file_evidence.py"
+      },
+      {
+        "after_sha256": "5bbbce6b69baba131b88ab1038e04813553611d3492f29ddb2efc7cc371c5aaa",
+        "path": "scripts/scoped_context.py"
+      },
+      {
+        "after_sha256": "a664d064b4b23f685e393c76c639af2033c6e159fcdc54e92f7aa42cacf22f81",
+        "path": "scripts/scoped_continuation.py"
+      },
+      {
+        "after_sha256": "a6fea49e85bb3b465c6b8cafb516964073e2cdcc76076c151f9c3b27d1f32fe9",
+        "path": "scripts/scoped_runtime.py"
+      },
+      {
+        "after_sha256": "50cfaa11907ac58d97af147343740044d73b1383b1bb7e8fbab95ecccf84268e",
+        "path": "tests/test_context_checkpoint.py"
+      },
+      {
+        "after_sha256": "438045f544d62402ef9566b19b9fd1ebcfe2071b269a89a339cab2d6d6e3635b",
+        "path": "tests/test_delegate_package.py"
+      },
+      {
+        "after_sha256": "1363968c72e8947fc538fbd03a977aaed24daf296a51f8fcb038e6f4a54fbcc9",
+        "path": "tests/test_read_observations.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "c3efb118c68be5faf8aa1ed03ebbe22814503bb7df71eacd0ae1b368e0683323",
+    "state": "applied"
+  },
+  "integration": {
+    "new_registration": {
+      "package_id": "230f81591ea0e65f2ab156f76eee40a37cbaade06e5934f2d53fc38b8e5716dd",
+      "label": "Harness Lab packaged evidence pair move",
+      "snapshot_id": "1102e4ef454d1f28ac7c9b174c7abe215d7ba647d15275cf9ada4201750d0308"
+    },
+    "citation_replay_sha256": "96f4e28050b565eecd419409a6d86668593ca3933b0a1cf99bff15fa01d2589c",
+    "replay_cases": [
+      "resolution of mixed observation and public-contract entries",
+      "rendering a clipped UTF-8 tool result",
+      "rejection of duplicate and missing observation IDs",
+      "rejection of changed observation bytes"
+    ],
+    "post_application_changes": "Sorted imports in three files, corrected ty search order in pyproject.toml, and updated the handoff guide."
+  }
+}

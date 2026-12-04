@@ -44,7 +44,8 @@ source = ["scripts", "harness_lab"]
 relative_files = true
 
 [tool.ty.environment]
-extra-paths = ["scripts"]
+# Resolve the package before the filename-launch bootstrap in scripts/.
+extra-paths = [".", "scripts"]
 
 [tool.coverage.report]
 precision = 2

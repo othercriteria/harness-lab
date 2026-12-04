@@ -392,8 +392,9 @@ class CheckpointTests(unittest.TestCase):
     def test_shared_evidence_survives_reset_with_original_outcome_and_same_budgets(
         self,
     ):
-        from evidence import resolve
         from finish_attempt import envelope
+
+        from harness_lab.evidence.citations import resolve
 
         self.limits["shared_evidence"] = True
         # Only the solver workspace belongs in the factual digest; outer run
@@ -482,7 +483,7 @@ class CheckpointTests(unittest.TestCase):
         verify_checkpoint_evidence(self.root, self.limits)
 
     def test_progress_survives_reset_with_historical_evidence_and_no_new_budget(self):
-        from evidence import resolve
+        from harness_lab.evidence.citations import resolve
 
         self.limits["shared_evidence"] = True
         self.limits["checkpoint_progress"] = True
