@@ -39,6 +39,16 @@ Here the 8,192-byte floor protected all three eventual tool calls. At that floor
 
 We separately replayed 98 newer streams, setting aside two with duplicate eligible reasoning. With within-line detection held fixed, both policies caught the same 18 streams among the remaining 96. Three copies moved eight of those triggers earlier by 3–22 seconds of recorded server time. These eight streams had already been cut under the shipped rule. They span three polyglot attempts. The timestamps measure how much earlier the client could have intervened; the retry would still consume workstation time. This makes three copies with the existing byte floor a candidate for a future live comparison. [Thresholds, source digests and per-stream offsets](../../results/inkling-paragraph-thresholds.json)
 
+### Run the three-copy treatment
+
+For a prepared Harbor task, pass all three options to the usual guarded Worker launch:
+
+```sh
+--worker-reasoning-loop --worker-paragraph-copies 3 --worker-preloop-recovery
+```
+
+The first option enables streaming detection. The second lowers the minimum paragraph count from six to three while retaining the 8,192-byte repeat floor and the existing within-line rule. The third returns the interrupted reasoning through the first copy, with a warning that the notes are unverified and a request for a concrete next step. Exact interrupted text remains in the outer trace. The recovered excerpt must fit the native context, and each recovery receipt records whether the full prefix, a suffix, or only the warning fit. Replay a complete saved response with `replay_reasoning.py --max-paragraphs 32 --min-copies 3 --inline` to inspect the same rule.
+
 ## Would one rule across newlines work better?
 
 An offline prototype looked for exact periodic bytes across paragraph boundaries, covering periods up to 4,608 bytes. We froze the rule and a 308-record sample before running it. It caught all 20 existing positives with uncensored completions, and caught the Rust single-line case at the same offset. On 14 measurable earlier triggers, its timing advance rounded to zero or one second. It found no additional natural case among 36 previously missed actionless caps and would have interrupted none of the 155 selected long, productive controls.
