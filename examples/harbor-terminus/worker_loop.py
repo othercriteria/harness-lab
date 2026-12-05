@@ -35,6 +35,11 @@ from harness_lab.runtime.control import DeadlineExceeded, deadline
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from harness_lab.runtime.sandbox import write_json
 from harness_lab.runtime.trial import configure_agent
+from harness_lab.tools.command_timeout import effective_timeout
+
+MAX_COMMAND_SECONDS = 60
+# Container cleanup allows three seconds. Leave time to return the observation.
+COMMAND_RETURN_RESERVE_SECONDS = 5
 
 
 class ContainerEnvironment(IsolatedEnvironment):
@@ -57,7 +62,8 @@ class ContainerEnvironment(IsolatedEnvironment):
         self.published_checks = set()
         self.initial_snapshot = self.remote("snapshot", {"cwd": "."}) if cid else {}
 
-    def remote(self, mode, args):
+    def remote(self, mode, args, *, timeout=None):
+        timeout = self.timeout if timeout is None else timeout
         completed = subprocess.run(
             [
                 "docker",
@@ -73,11 +79,9 @@ class ContainerEnvironment(IsolatedEnvironment):
                 "-S",
                 "/opt/harness-worker/container_tool.py",
             ],
-            input=json.dumps(
-                {"mode": mode, "args": args, "timeout": self.timeout}
-            ).encode(),
+            input=json.dumps({"mode": mode, "args": args, "timeout": timeout}).encode(),
             capture_output=True,
-            timeout=self.timeout + 10,
+            timeout=timeout + 10,
             check=True,
         )
         return json.loads(completed.stdout)
@@ -116,15 +120,61 @@ class ContainerEnvironment(IsolatedEnvironment):
                     check=True,
                 )
                 self.published_checks.add(path.name)
+        budget = {}
+        effective = None
+        if mode == "execute":
+            requested = options.get("command_timeout")
+            remaining = (
+                self.agent_deadline - time.monotonic()
+                if self.agent_deadline is not None
+                else None
+            )
+            effective = effective_timeout(
+                requested,
+                self.timeout,
+                MAX_COMMAND_SECONDS,
+                remaining,
+                reserve=COMMAND_RETURN_RESERVE_SECONDS,
+            )
+            budget = {
+                "command_budget": {
+                    "requested_seconds": requested,
+                    "effective_seconds": effective,
+                }
+            }
         write_json(
             prefix.with_suffix(".request.json"),
             {
                 "mode": mode,
                 "arguments": arguments,
+                **budget,
                 "interface": options.get("public_interface"),
             },
         )
-        result = self.remote(mode, arguments)
+        if mode == "execute" and effective == 0:
+            result = {
+                **budget,
+                "executed": False,
+                "cleanup_required": False,
+                "returncode": -1,
+                "stdout": "",
+                "stderr": "Command not started. Remaining agent time is reserved for handoff.",
+                "stopped_by": "agent_time_reserve",
+            }
+            write_json(prefix.with_suffix(".result.json"), result)
+            write_json(
+                prefix.with_suffix(".cleanup.json"),
+                {
+                    "verified": True,
+                    "executed": False,
+                    "boundary": "command was not dispatched",
+                },
+            )
+            return result
+        result = {
+            **self.remote(mode, arguments, timeout=effective),
+            **budget,
+        }
         write_json(prefix.with_suffix(".result.json"), result)
         # Docker exec has returned. Shells can spawn children, so require the
         # trusted supervisor's separate evidence that it also reaped descendants.
@@ -283,6 +333,7 @@ def main():
         agent_wall_seconds=budget,
         task_wall_seconds=budget,
         verification_reserve_seconds=0,
+        max_command_timeout_seconds=MAX_COMMAND_SECONDS,
         request_timeout_seconds=budget,
     )
     # Upstream task instructions are the public input. Workspace files live in

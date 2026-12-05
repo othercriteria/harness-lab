@@ -100,6 +100,12 @@ For a single newly built task on an owned endpoint, use `trial.py TASK worker NA
 
 New Harbor Worker runs allow 128 model requests and 128 tool calls. A response can issue several tools. For a historical 64-request run, pass `--worker-request-limit 64` with the `worker` runner. The resolved budgets are recorded in `agent/worker/effective-config.json`.
 
+### Synchronous shell timeouts
+
+Harbor Worker gives `bash` and `run_checks` 10 seconds by default. Pass an integer `timeout_seconds` from 1 to 60 for a particular command, for example `{"command":"make test","cwd":".","timeout_seconds":45}` with `run_checks`. The controller clamps the wait to the time available at dispatch, reserving five seconds for cleanup and returning control. A command can finish early. An inner shell utility such as GNU `timeout` can also stop it earlier.
+
+A harness cutoff returns the captured stdout and stderr with `exception_info=tool_wall_limit`. The supervisor reaps the command's descendants. A command declined at the reserve returns `agent_time_reserve` and creates no check evidence. The per-tool trace records requested and effective time for shell commands. The model sees those numbers on a stop or when it requested a limit. On replay, a concurrency probe returned a measurement at 15.3 seconds and exposed a flaw in its test. Two G-code renders still produced no image with extra time. [Audit and isolated replays](../../results/harbor-tool-timeout-audit-041.json) · [Asynchronous command proposal](https://github.com/othercriteria/harness-lab/issues/162)
+
 ## Terminus-2 results on the reference workstation
 
 | Task | Agent | Environment + agent setup | Verification phase | Whole Harbor trial | Upstream reward |

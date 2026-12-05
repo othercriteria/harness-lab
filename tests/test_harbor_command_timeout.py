@@ -1,0 +1,61 @@
+import json
+import unittest
+
+from harness_lab.tools.command_timeout import (
+    command_timeouts,
+    effective_timeout,
+    with_timeout,
+)
+
+
+class CommandTimeoutTests(unittest.TestCase):
+    def test_batch_preserves_model_input_and_only_extracts_command_budgets(self):
+        def call(name, args):
+            return {
+                "id": name,
+                "function": {"name": name, "arguments": json.dumps(args)},
+            }
+
+        calls = [
+            call("bash", {"command": "pwd", "timeout_seconds": 60}),
+            call("run_checks", {"command": "true", "cwd": ".", "timeout_seconds": 1}),
+            call("finish_attempt", {"timeout_seconds": 0}),
+        ]
+        normalized, limits = command_timeouts(calls, 60)
+        self.assertEqual(limits, {"bash": 60, "run_checks": 1})
+        self.assertEqual(
+            json.loads(normalized[1]["function"]["arguments"]),
+            {"cwd": ".", "command": "true"},
+        )
+        self.assertEqual(normalized[2], calls[2])
+        self.assertIn("timeout_seconds", calls[0]["function"]["arguments"])
+        for invalid in [0, 61, True, 1.5, "5", None]:
+            with self.subTest(value=invalid), self.assertRaises(ValueError):
+                command_timeouts(
+                    [calls[0], call("run_checks", {"timeout_seconds": invalid})], 60
+                )
+
+    def test_bounds_and_legacy_schemas(self):
+        schema = {
+            "function": {"parameters": {"properties": {"command": {"type": "string"}}}}
+        }
+        self.assertIs(with_timeout(schema, None), schema)
+        self.assertEqual(
+            with_timeout(schema, 60)["function"]["parameters"]["properties"][
+                "timeout_seconds"
+            ]["maximum"],
+            60,
+        )
+        self.assertNotIn(
+            "timeout_seconds", schema["function"]["parameters"]["properties"]
+        )
+        for requested, remaining, expected in [
+            (None, 100, 10),
+            (60, 100, 60),
+            (1, 40, 1),
+            (60, 15.2, 10),
+            (4, 4, 0),
+        ]:
+            self.assertEqual(
+                effective_timeout(requested, 10, 60, remaining, reserve=5), expected
+            )
