@@ -25,7 +25,20 @@ GPT-OSS returned two native blocker calls in its first two requests. It describe
 
 In request 003 the model sketched a Fibonacci implementation and noticed that its Rust single-line comment could only hide one line. It then wrote nine occurrences of `finish_attempt` into visible text while trying to end its response. “Done” occurred 274 times in reasoning and 982 times in visible text. The backend logged 915 natural reasoning-block endings and 914 reactivations. No block exhausted its allowance. The eighth reopening came 189.5 seconds into the request. None of the four scored control requests reopened reasoning. The request exhausted its 21,291-token output allowance in about 728 seconds and returned zero native tool calls. Exact repetition detection also missed both returned text fields in offline replay. The verifier found no source file.
 
-This case motivates a short, inert replay of the repair turn. Its two controls show the model can make a native tool call under this recipe. The failed turn leaves open how the required-tool setting, the repair history and the native channel parser interact. [Harmony follow-up](https://github.com/othercriteria/harness-lab/issues/169) · [Native message and stop tokens](https://developers.openai.com/cookbook/articles/openai-harmony/#message-format) · [Pinned backend budget implementation](https://github.com/ggml-org/llama.cpp/blob/ddf48f85c933c1f438212a02eb21e7b001d2d37d/common/reasoning-budget.cpp#L137-L151)
+We replayed the same next turn three ways, with a ceiling of 3,072 output tokens each and no action execution. The original rendered prompt with required tool choice yielded a native blocker (536 tokens). With automatic choice, it returned ordinary text containing a blocker (544 tokens). Representing the two rejected calls as native assistant calls and tool errors with explicit state feedback yielded another native blocker (490 tokens). Both native calls passed the argument validator. Every reply still classified the feasible task as an open problem without testing either compiler. None reproduced the long channel loop. These were cold, capped continuations at one seed, and the original scored request reused 2,786 prompt tokens. The results give us no reason to change the general repair interface or add an abort rule. [Inert replay results](../../results/gpt-oss-repair-169.json) · [Harmony follow-up](https://github.com/othercriteria/harness-lab/issues/169) · [Native message and stop tokens](https://developers.openai.com/cookbook/articles/openai-harmony/#message-format) · [Pinned backend budget implementation](https://github.com/ggml-org/llama.cpp/blob/ddf48f85c933c1f438212a02eb21e7b001d2d37d/common/reasoning-budget.cpp#L137-L151)
+
+## Buying throughput with two more GPU expert layers
+
+On the RTX 4090, the registered baseline keeps 28 of 36 routed-expert layers on the CPU. Moving two of those layers to the GPU (`--n-cpu-moe 26 --fit-target 1408`) raised its model buffer from 14,550.73 to 17,786.52 MiB. We alternated fresh baseline and treatment servers in A/B/B/A order, reversing the two inputs in the second replicate. Each input had an uncached and a cached request with a ceiling of 256 generated tokens. No generated tool calls executed.
+
+| Measure | 28 CPU expert layers | 26 CPU expert layers |
+| --- | ---: | ---: |
+| Aggregate decode, generated tokens / backend generation seconds | 29.5 tok/s | 32.2 tok/s |
+| Aggregate cold prefill, evaluated tokens / backend prefill seconds | 189.0 tok/s | 207.7 tok/s |
+| Wall time on an uncached 9,934-token prompt | 57.1–60.9 s | 53.4–54.0 s |
+| Minimum sampled free VRAM across both servers | 4,466 MiB | 1,333 MiB |
+
+Both placements reused all but one prompt token on every warm request. The second baseline server decoded more slowly than the first. Returned text and natural stop length also varied on the longer input. The two replicate pairs favor the tighter placement for controlled runs. Task success and desktop headroom during competing workloads remain separate questions. [Placement timings and restoration receipt](../../results/gpt-oss-expert-placement-165.json)
 
 ## DeepSeek cold prompt on the retained weights
 
