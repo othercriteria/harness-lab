@@ -64,7 +64,7 @@ class PreloopRecovery:
         return [*messages[:index], self.message, *messages[index:]]
 
     def candidate(self, start):
-        # Choose a complete UTF-8 suffix. Both detector boundaries are paragraph ends.
+        # Choose a complete UTF-8 suffix. Both detector offsets already fall on code point boundaries.
         while start < self.first_end and self.raw[start] & 0xC0 == 0x80:
             start += 1
         heading = (
