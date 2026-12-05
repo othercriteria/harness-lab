@@ -11,7 +11,14 @@ import sys
 import time
 from pathlib import Path
 
-from prepare import FOLLOWUP, NATIVE_LAYOUT, ORIGINAL, TASKS
+from prepare import (
+    FOLLOWUP,
+    NATIVE_LAYOUT,
+    ORIGINAL,
+    TASKS,
+    add_exact_preparation_argument,
+    check_verifier_reuse,
+)
 from worker_profile import (
     MODEL_PROFILES,
     QWEN_PROFILE,
@@ -58,6 +65,7 @@ def run(
     worker_request_limit=None,
     worker_tool_limit=None,
     native_agent_seconds=None,
+    exact_preparation=False,
     pi_reasoning_tokens=None,
     worker_reasoning_loop=None,
     worker_preloop_recovery=None,
@@ -110,10 +118,28 @@ def run(
         raise ValueError("Custom model or seed requires a single task")
     if not single_task and agent not in {"terminus-2", "worker", "followup", "timing"}:
         raise ValueError("Unknown Harbor agent")
-    if "BIG_MODELS_GPU_LOCK_FD" not in os.environ:
-        raise RuntimeError("Launch through the restoring GPU transaction")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", label):
         raise ValueError("Use a fresh lowercase session label with optional hyphens")
+    schedule = [(task, agent) for task in ORIGINAL]
+    timing = agent == "timing" or single_task
+    followup = agent == "followup" or timing
+    if single_task:
+        runners = (single_runner,) if single_runner else ("worker", "terminus-2")
+        schedule = [(agent, runner) for runner in runners]
+    elif followup:
+        first, second = ("fix-git", "log-summary-date-ranges") if timing else FOLLOWUP
+        schedule = [
+            (first, "worker"),
+            (first, "terminus-2"),
+            (second, "terminus-2"),
+            (second, "worker"),
+        ]
+    for task in dict.fromkeys(task for task, _ in schedule):
+        check_verifier_reuse(root, task, exact_preparation)
+    if exact_preparation:
+        overrides.append("--exact-preparation")
+    if "BIG_MODELS_GPU_LOCK_FD" not in os.environ:
+        raise RuntimeError("Launch through the restoring GPU transaction")
     output = root / "sessions" / label
     output.mkdir(parents=True, exist_ok=False)
     profile = json.loads((LAB / "configs/servers.json").read_text())[worker_profile]
@@ -191,24 +217,6 @@ def run(
             )
             if account_cuts and owner:
                 client_env["HARNESS_LAB_CANCELLATION_OWNER"] = json.dumps(owner)
-            schedule = [(task, agent) for task in ORIGINAL]
-            timing = agent == "timing" or single_task
-            followup = agent == "followup" or timing
-            if single_task:
-                runners = (
-                    (single_runner,) if single_runner else ("worker", "terminus-2")
-                )
-                schedule = [(agent, runner) for runner in runners]
-            elif followup:
-                first, second = (
-                    ("fix-git", "log-summary-date-ranges") if timing else FOLLOWUP
-                )
-                schedule = [
-                    (first, "worker"),
-                    (first, "terminus-2"),
-                    (second, "terminus-2"),
-                    (second, "worker"),
-                ]
             for task, agent in schedule:
                 prefix = {"worker": "h79", "terminus-2": "h78", "pi": "h121"}[agent]
                 name = f"{prefix}-{task}-{label}"
@@ -262,5 +270,6 @@ if __name__ == "__main__":
         default=QWEN_PROFILE,
     )
     add_budget_arguments(parser)
+    add_exact_preparation_argument(parser)
     parser.add_argument("--seed", type=int, default=19550)
     run(**vars(parser.parse_args()))
