@@ -31,3 +31,9 @@ Pi stopped after 23 scored calls without a clean final assistant message. As its
 Qwen stopped after 40 model requests and 45 tool calls. Its Worker reported insufficient context headroom after processing observations. It generated 67,998 tokens, reset context four times and submitted no file or final handoff. All five scored runs therefore missed the required output file.
 
 The first Worker’s outer guard received SIGTERM after Harbor and its backend closed. Its full guard-return time is unavailable. The operator recovered the voice group and verified all eight original service states. The pi session also restored after its evidence collector stopped. The pending Qwen arm ran in a fresh session. All scored submissions and verifier results were retained. [Portable results and receipt digests](../../results/harbor-gcode-to-text-084.json)
+
+## A 64K context
+
+A follow-up held the 128-request Inkling Worker recipe fixed and doubled the server and Worker context windows. Both configurations kept all 49 target layers and all 4 draft layers on the GPU. The first rendered prompts and tool actions were identical. On the first request, available output capacity rose from 28,398 to 32,768 tokens.
+
+At 64K, the Worker wrote and read back a 13-byte file on request 27 with 31,228 input tokens. Its final handoff on request 29 was the first input above 32K, at 33,224 tokens. It finished in 181.22 agent seconds, generated 18,892 tokens and had zero context resets. The 32K run peaked at 27,505 input tokens, reset seven times and exhausted its 128 requests. The 64K submission mistook an object name for the printed text. The grader returned 0, and the submitted text was 24 edits from the sealed transcription. This is one realized trajectory per context size. [Context comparison and receipt digests](../../results/harbor-gcode-context-064.json)
