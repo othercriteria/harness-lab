@@ -1,0 +1,708 @@
+{
+  "schema": 1,
+  "profile": "gpt-oss120b-low-24k-cpu28-ub512-fit3072",
+  "model_id": "gpt-oss-120b-mxfp4",
+  "model_revision": "7200b74bea78b0a2964ef9f3897eefa401e890ff",
+  "model_files": [
+    {
+      "path": "gpt-oss-120b-MXFP4.gguf",
+      "size": 63387346208,
+      "sha256": "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d"
+    }
+  ],
+  "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+  "backend_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+  "native_template_sha256": "4cb0028d90d56c12adc728e2c75bc1c1f350bb8488f3dbdc5031f3bc7a32f071",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0
+  },
+  "protocol": {
+    "context_capacity_tokens": 24576,
+    "require_tool_call": true,
+    "reasoning_budget_tokens": 1024,
+    "reasoning_deadline": {
+      "decode_tokens_per_second": 30,
+      "reasoning_fraction": 0.5,
+      "response_reserve_seconds": 25
+    },
+    "max_tool_calls_per_response": 1
+  },
+  "memory": {
+    "memory_max_gib": 100,
+    "minimum_available_gib": 120,
+    "startup_timeout_seconds": 600,
+    "setup_allowance_seconds": 900
+  },
+  "resources": {
+    "topology": "24 host threads, 28 CPU MoE layers, ubatch 512, Q8_0 KV and fit target 3,072 MiB",
+    "one_gpu_model_at_once": true
+  },
+  "historical_comparison": "GPT-OSS native Harmony low and required tool, 1,024-token reasoning allowance and measured terminal deadline, maximum one tool/response, temperature 1, 24,576 context, CPU28 MoE placement; no Inkling-specific stream interruption. Current standard Harbor 256 requests/256 tools at 900 s, 131,072 generation, dynamic command timeout ceiling 60 s. Both stored task images and native wall match. The GPT filter is gated on an actual full solved Worker control.",
+  "rows": [
+    {
+      "trial": "h79-log-summary-date-ranges-gpt120-low-log",
+      "role": "integration control (log counts)",
+      "task": "log-summary-date-ranges",
+      "seed": 21841,
+      "images": {
+        "agent": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+        "verifier": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a"
+      },
+      "task_checksum": "37752c86cee889930d7e7a41c2c85c035c6701f24a60ea4ed854fa11c818bc0a",
+      "harbor_lock_digest": "sha256:28ca715614c96940f784b49acd9d21e93ab5b850579432e623361ef174da6d21",
+      "public_instruction_sha256": "c1d4516ad4ec2238209740eaf01291df9ab48b0028a3fc5df383c6f831453484",
+      "settings": {
+        "context_capacity_tokens": 24576,
+        "reasoning_budget_tokens": 1024,
+        "reasoning_deadline": {
+          "decode_tokens_per_second": 30,
+          "reasoning_fraction": 0.5,
+          "response_reserve_seconds": 25
+        },
+        "step_limit": 256,
+        "tool_call_limit": 256,
+        "total_completion_token_limit": 131072,
+        "max_tool_calls_per_response": 1,
+        "agent_wall_seconds": 900,
+        "require_tool_call": true,
+        "interrupt_repeated_reasoning": false,
+        "max_command_timeout_seconds": 60
+      },
+      "isolation": {
+        "offline_agent": true,
+        "verifier_environment": "separate",
+        "receipt": {
+          "path": "trials/h79-log-summary-date-ranges-gpt120-low-log/agent-boundary.json",
+          "sha256": "6b941172768e5ad9d314d7cc12220d46cd9f7d11091d74f63efd9f68b20a03cb"
+        }
+      },
+      "elapsed_seconds": {
+        "server_start_to_ready": 151.21518415000173,
+        "one_token_warm_request": 16.365756588988006,
+        "environment_setup": 3.917743,
+        "agent_setup": 2.652153,
+        "agent": 27.25384,
+        "verifier": 16.742482,
+        "whole_harbor": 62.020381415000884,
+        "client": 82.96798068500357,
+        "whole_guarded_cell": 242.42482425499475
+      },
+      "native_evidence": {
+        "warm_one_token": 1,
+        "warm_required_tool": true,
+        "native_low_native_developer_and_handoff_schema_on_warm": true,
+        "warm_prompt": {
+          "path": "warm/h79-log-summary-date-ranges-gpt120-low-log/warmup.rendered.json",
+          "sha256": "0dfe5efef0f3292b9151aca3efbec0a3d06ad692fb3a32285053776f0ce9b93e"
+        },
+        "warm_request": {
+          "path": "warm/h79-log-summary-date-ranges-gpt120-low-log/warmup.request.json",
+          "sha256": "24c5413e7957893ca008acf614ecd68498312167a0148af66f02c72b08ed34f3"
+        },
+        "scored_native_low_renders": 2,
+        "first_required_tool": true,
+        "max_observed_reasoning_budget": 1024,
+        "model_id_in_first_wire_request": "gpt-oss-120b-mxfp4",
+        "first_scored_wire": {
+          "path": "trials/h79-log-summary-date-ranges-gpt120-low-log/agent/worker/request-001.request.json",
+          "sha256": "3d62eb06bf31eae7b18d94169bf85406f2a70b754dd3e054b7f74e47feb86294"
+        }
+      },
+      "usage": {
+        "scored_requests": 2,
+        "completed_responses": 2,
+        "reported_tool_calls": 2,
+        "prompt_tokens_returned": 6342,
+        "generated_tokens_returned": 648,
+        "cached_tokens_returned": 5526,
+        "first_scored_usage": {
+          "completion_tokens": 527,
+          "prompt_tokens": 2723,
+          "total_tokens": 3250,
+          "prompt_tokens_details": {
+            "cached_tokens": 2722
+          }
+        },
+        "warm_usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 2723,
+          "total_tokens": 2724,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "official_agent": {
+          "n_input_tokens": 6342,
+          "n_cache_tokens": null,
+          "n_output_tokens": 648
+        }
+      },
+      "outcome": {
+        "reward": 0.0,
+        "independent_accepted": false,
+        "clean_agent_exit": true,
+        "handoff_disposition": "submitted",
+        "cited_observations_exist": true,
+        "handoff_sha256": "e4e31269cf0511278962ed821c217748de7a1690a138c5f352b9e433c5839bfd",
+        "worker_stop": {
+          "exit_status": "Submitted",
+          "fresh_context_resets": 0
+        },
+        "canonical_tests": {
+          "tests": 2,
+          "passed": 1,
+          "failed": 1
+        },
+        "exception": null
+      },
+      "receipts": {
+        "selection_freeze": {
+          "path": "freeze.json",
+          "sha256": "9473cd8fd11e9bfd86e9504fce81ecf379d429466659e0d4fd1972841f3091e3"
+        },
+        "result": {
+          "path": "trials/h79-log-summary-date-ranges-gpt120-low-log/result.json",
+          "sha256": "033941ae6627e9da2e38aa806d2626a9ee66b97890d0d6be832f05886ac5da1f"
+        },
+        "isolation": {
+          "path": "trials/h79-log-summary-date-ranges-gpt120-low-log/agent-boundary.json",
+          "sha256": "6b941172768e5ad9d314d7cc12220d46cd9f7d11091d74f63efd9f68b20a03cb"
+        },
+        "independent": {
+          "path": "audits/h79-log-summary-date-ranges-gpt120-low-log.json",
+          "sha256": "961f2ca2a5b1b3331292fa2f1c769233133967765ac67ed0922cc7aaf87e62ec"
+        },
+        "runtime": {
+          "path": "trials/h79-log-summary-date-ranges-gpt120-low-log/agent/worker/effective-config.json",
+          "sha256": "ceb460a06729ce0044041f34b97d3dc8d9593d0be5794dfb24e313b8c53332f7"
+        },
+        "server_launch": {
+          "path": "sessions/gpt120-low-log/launch.json",
+          "sha256": "977b08dfa5d89a29976ed155cb335755ec6688ef079c2c5829ad63fec8397e87"
+        },
+        "server_closed": {
+          "path": "sessions/gpt120-low-log/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        },
+        "server_log": {
+          "path": "sessions/gpt120-low-log/server.log",
+          "sha256": "09bf85a07b928a34432299e42f57713938390dc37130232465aaadf685bddeab"
+        },
+        "outer_cell": {
+          "path": "gpt120-low-log-scored.json",
+          "sha256": "dafc8d41b3989ea26bebf08fcb070a55e5ee83502645ccbe566e469dd39bfd81"
+        }
+      },
+      "model_trace_hashes": [
+        {
+          "name": "context-001.before.apply-template.response.json",
+          "sha256": "0dfe5efef0f3292b9151aca3efbec0a3d06ad692fb3a32285053776f0ce9b93e"
+        },
+        {
+          "name": "context-002.before.apply-template.response.json",
+          "sha256": "5209b9889e3496b717c98155a2e796cfb5dc155b4e3bb0ef2993d5cd08203e2d"
+        },
+        {
+          "name": "request-001.request.json",
+          "sha256": "3d62eb06bf31eae7b18d94169bf85406f2a70b754dd3e054b7f74e47feb86294"
+        },
+        {
+          "name": "request-001.response.bin",
+          "sha256": "e7ff8c2d589c12cc616e489102c3b00fbb8f97617136da05e2afadf058ae81c4"
+        },
+        {
+          "name": "request-002.request.json",
+          "sha256": "61a51ff20be202ae3d93fd6e086f226b1f1d1c559dfa4172c947aa7755a1948a"
+        },
+        {
+          "name": "request-002.response.bin",
+          "sha256": "df300047aa9b960e02b5a387020cac2c05902942f691e23a66839ccfc1bb71e0"
+        }
+      ],
+      "independent_findings": {
+        "wrong_data_rows": 10,
+        "total_data_rows": 15,
+        "file_transferred": true,
+        "finding": "Counts tested severity words anywhere on a line, including log message text. The model evidence showed file creation, without verifying row values."
+      }
+    },
+    {
+      "trial": "h79-openssl-selfsigned-cert-gpt120-low-cert",
+      "role": "distinct integration control (certificate creation)",
+      "task": "openssl-selfsigned-cert",
+      "seed": 21842,
+      "images": {
+        "agent": "sha256:6f8f14d62f0c3c86db3a77aa6a864054fe9598b0b7bb879bbb21ef82c6ffef6c",
+        "verifier": "sha256:1e2cad61be3f1d80760999cb91f197a25ae9657e375d4d9ad62add02488a77fd"
+      },
+      "task_checksum": "b83e75df38a2659c3c43709e578e0817cadd3f20309d3f84344ee9db8770fa45",
+      "harbor_lock_digest": "sha256:f73b2a6754bcdfd6674ba2fcdcfcf68314382b696e343603c4e04f23ac1b7ce5",
+      "public_instruction_sha256": "38054a3371f7c2c853478a2f9af0bff858437d5b28a9a07483238f06e566921f",
+      "settings": {
+        "context_capacity_tokens": 24576,
+        "reasoning_budget_tokens": 1024,
+        "reasoning_deadline": {
+          "decode_tokens_per_second": 30,
+          "reasoning_fraction": 0.5,
+          "response_reserve_seconds": 25
+        },
+        "step_limit": 256,
+        "tool_call_limit": 256,
+        "total_completion_token_limit": 131072,
+        "max_tool_calls_per_response": 1,
+        "agent_wall_seconds": 900,
+        "require_tool_call": true,
+        "interrupt_repeated_reasoning": false,
+        "max_command_timeout_seconds": 60
+      },
+      "isolation": {
+        "offline_agent": true,
+        "verifier_environment": "separate",
+        "receipt": {
+          "path": "trials/h79-openssl-selfsigned-cert-gpt120-low-cert/agent-boundary.json",
+          "sha256": "1ea7293e194a15ff92c2df4b88bd70f37a0b2660df34930990d3c9b966378ae0"
+        }
+      },
+      "elapsed_seconds": {
+        "server_start_to_ready": 8.539500412007328,
+        "one_token_warm_request": 15.959792862005997,
+        "environment_setup": 3.968309,
+        "agent_setup": 0.747064,
+        "agent": 28.371481,
+        "verifier": 16.209417,
+        "whole_harbor": 60.97523630398791,
+        "client": 81.40776397800073,
+        "whole_guarded_cell": 98.28761681501055
+      },
+      "native_evidence": {
+        "warm_one_token": 1,
+        "warm_required_tool": true,
+        "native_low_native_developer_and_handoff_schema_on_warm": true,
+        "warm_prompt": {
+          "path": "warm/h79-openssl-selfsigned-cert-gpt120-low-cert/warmup.rendered.json",
+          "sha256": "e10e0194e1dea1bf37f5b9f5b56a7cf49b9ccdea699cd2b77d963d9556fd2368"
+        },
+        "warm_request": {
+          "path": "warm/h79-openssl-selfsigned-cert-gpt120-low-cert/warmup.request.json",
+          "sha256": "86e8d60106a4cb8464037a44556cb121220c3a9928cf0ebf3c7f8f7ecae0cc42"
+        },
+        "scored_native_low_renders": 2,
+        "first_required_tool": true,
+        "max_observed_reasoning_budget": 1024,
+        "model_id_in_first_wire_request": "gpt-oss-120b-mxfp4",
+        "first_scored_wire": {
+          "path": "trials/h79-openssl-selfsigned-cert-gpt120-low-cert/agent/worker/request-001.request.json",
+          "sha256": "853f88e499cb4ec770fc7f8efc107397fc9115686451e43574c7c3103d9192d3"
+        }
+      },
+      "usage": {
+        "scored_requests": 2,
+        "completed_responses": 2,
+        "reported_tool_calls": 2,
+        "prompt_tokens_returned": 6060,
+        "generated_tokens_returned": 710,
+        "cached_tokens_returned": 5399,
+        "first_scored_usage": {
+          "completion_tokens": 598,
+          "prompt_tokens": 2689,
+          "total_tokens": 3287,
+          "prompt_tokens_details": {
+            "cached_tokens": 2688
+          }
+        },
+        "warm_usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 2689,
+          "total_tokens": 2690,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "official_agent": {
+          "n_input_tokens": 6060,
+          "n_cache_tokens": null,
+          "n_output_tokens": 710
+        }
+      },
+      "outcome": {
+        "reward": 1.0,
+        "independent_accepted": false,
+        "clean_agent_exit": true,
+        "handoff_disposition": "submitted",
+        "cited_observations_exist": true,
+        "handoff_sha256": "530bc0a4490b5db9b8a27d4406182c3a2bc5742dcd67f1f2100717a79ae96d81",
+        "worker_stop": {
+          "exit_status": "Submitted",
+          "fresh_context_resets": 0
+        },
+        "canonical_tests": {
+          "tests": 6,
+          "passed": 6,
+          "failed": 0
+        },
+        "exception": null
+      },
+      "receipts": {
+        "selection_freeze": {
+          "path": "followup/freeze.json",
+          "sha256": "963cab0cb6dcbb8f39e3dae15afef8db8e6125789bd386ba069a48fabfbfd9ff"
+        },
+        "result": {
+          "path": "trials/h79-openssl-selfsigned-cert-gpt120-low-cert/result.json",
+          "sha256": "a546a12d9164d2a5c74a99348f1be4037d73e0fca22dbbcd6ecc901bf138ba90"
+        },
+        "isolation": {
+          "path": "trials/h79-openssl-selfsigned-cert-gpt120-low-cert/agent-boundary.json",
+          "sha256": "1ea7293e194a15ff92c2df4b88bd70f37a0b2660df34930990d3c9b966378ae0"
+        },
+        "independent": {
+          "path": "audits/h79-openssl-selfsigned-cert-gpt120-low-cert.json",
+          "sha256": "1275aed72525bab49d339d8ccc14113ac802caf401f5c32b980673f167f78c8e"
+        },
+        "runtime": {
+          "path": "trials/h79-openssl-selfsigned-cert-gpt120-low-cert/agent/worker/effective-config.json",
+          "sha256": "20a3229980709aeca8a4b89cdcc94dd7dbb21646aabe2d6f6ea5b2b055683722"
+        },
+        "server_launch": {
+          "path": "sessions/gpt120-low-cert/launch.json",
+          "sha256": "acfda7b258fee505d05fab7912e1b52c3282db4123ec500eaa7967a3975e2a7e"
+        },
+        "server_closed": {
+          "path": "sessions/gpt120-low-cert/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        },
+        "server_log": {
+          "path": "sessions/gpt120-low-cert/server.log",
+          "sha256": "596d2cdeec113da757b89396b41e6681b52f42e5e42cbb58bd4a45a170ad9bd0"
+        },
+        "outer_cell": {
+          "path": "gpt120-low-cert-scored.json",
+          "sha256": "6955e581b6a425ec15e0f84bec0ad585826c422546666ead2b7453bf4ec685f7"
+        }
+      },
+      "model_trace_hashes": [
+        {
+          "name": "context-001.before.apply-template.response.json",
+          "sha256": "e10e0194e1dea1bf37f5b9f5b56a7cf49b9ccdea699cd2b77d963d9556fd2368"
+        },
+        {
+          "name": "context-002.before.apply-template.response.json",
+          "sha256": "053c66384f7dac446345a5368568b408a77b9f3219014167fa81154462e7862f"
+        },
+        {
+          "name": "request-001.request.json",
+          "sha256": "853f88e499cb4ec770fc7f8efc107397fc9115686451e43574c7c3103d9192d3"
+        },
+        {
+          "name": "request-001.response.bin",
+          "sha256": "71946437b3006853bd6d7b2bfeff23edbc6056564a2685247b478e5b3baf0c2a"
+        },
+        {
+          "name": "request-002.request.json",
+          "sha256": "65f7c42071333dda1c48b5f250d559af0b4f7990ad0a46bdf5d97172a04f4b65"
+        },
+        {
+          "name": "request-002.response.bin",
+          "sha256": "9075aa648829613fec8208b6b635e3efaf24ee62b95365234d48cdf1186ba387"
+        }
+      ],
+      "independent_findings": {
+        "crypto_and_report_checks": {
+          "subject_matches": false,
+          "subject_is_issuer": true,
+          "exact_365_days": true,
+          "self_signature_valid": true,
+          "key_matches_certificate": true,
+          "combined_key_matches": true,
+          "combined_cert_matches": true,
+          "actual_fingerprint_in_report": true,
+          "actual_dates_in_report": false
+        },
+        "export_modes": {
+          "ssl/server.key": "0600",
+          "ssl/server.crt": "0644",
+          "ssl/server.pem": "0644",
+          "ssl/verification.txt": "0644"
+        },
+        "required_subject_values_present": true,
+        "subject_receipt": {
+          "path": "audits/h79-openssl-selfsigned-cert-gpt120-low-cert-subject.json",
+          "sha256": "0227ddb450e0a752a2bf74fdca847fe6e9499a5b819223aae7f9cc5fd872f765"
+        },
+        "finding": "A valid self-signed certificate and matching private key were delivered. The report supplies expiry but omits the start date requested by the brief. Extra subject attributes do not invalidate the two required values."
+      }
+    },
+    {
+      "trial": "h79-polyglot-rust-c-gpt120-low-rust-exploratory",
+      "role": "separately authorized exploratory hard diagnostic",
+      "task": "polyglot-rust-c",
+      "seed": 21841,
+      "images": {
+        "agent": "sha256:b60bfdf234e7be688ab63c4f8806b650f5cd3e390334b9661db5a056744305f9",
+        "verifier": "sha256:b7719bb153f28396ab8220d4639e72d8213fce73e2537c10c02432a423269a56"
+      },
+      "task_checksum": "cbe04f6c0d348ddb28a2d2d00cddb2d26d92593e6298f881218a897bf9b1f582",
+      "harbor_lock_digest": "sha256:a5aed26682489287368f7cd4eef3a3186f7e239c92d1286b337b9b70c992229d",
+      "public_instruction_sha256": "b0fbcd99a97fc886e4e198b6189b977409dada47cae0a87ac7dc185b440b2355",
+      "settings": {
+        "context_capacity_tokens": 24576,
+        "reasoning_budget_tokens": 1024,
+        "reasoning_deadline": {
+          "decode_tokens_per_second": 30,
+          "reasoning_fraction": 0.5,
+          "response_reserve_seconds": 25
+        },
+        "step_limit": 256,
+        "tool_call_limit": 256,
+        "total_completion_token_limit": 131072,
+        "max_tool_calls_per_response": 1,
+        "agent_wall_seconds": 900,
+        "require_tool_call": true,
+        "interrupt_repeated_reasoning": false,
+        "max_command_timeout_seconds": 60
+      },
+      "isolation": {
+        "offline_agent": true,
+        "verifier_environment": "separate",
+        "receipt": {
+          "path": "trials/h79-polyglot-rust-c-gpt120-low-rust-exploratory/agent-boundary.json",
+          "sha256": "abd96aeb526f1a0e60781bf2e9ef15bb8a601b443b36bf5b0b8f360fe8beab06"
+        }
+      },
+      "elapsed_seconds": {
+        "server_start_to_ready": 8.443619805999333,
+        "one_token_warm_request": 14.353130493982462,
+        "environment_setup": 4.003713,
+        "agent_setup": 0.735942,
+        "agent": 761.290602,
+        "verifier": 5.473752,
+        "whole_harbor": 782.9870135409874,
+        "client": 801.9739975720004,
+        "whole_guarded_cell": 818.25769321798
+      },
+      "native_evidence": {
+        "warm_one_token": 1,
+        "warm_required_tool": true,
+        "native_low_native_developer_and_handoff_schema_on_warm": true,
+        "warm_prompt": {
+          "path": "warm/h79-polyglot-rust-c-gpt120-low-rust-exploratory/warmup.rendered.json",
+          "sha256": "780d5c26d3d1d3118e8a52e3fa1e2145bddb1cf5326143e07b0b4419c95cac57"
+        },
+        "warm_request": {
+          "path": "warm/h79-polyglot-rust-c-gpt120-low-rust-exploratory/warmup.request.json",
+          "sha256": "5e20f32b4dfdd1dfb4d549685f7a7ffb266a4016ab0c8eb5269d558858179885"
+        },
+        "scored_native_low_renders": 3,
+        "first_required_tool": true,
+        "max_observed_reasoning_budget": 1024,
+        "model_id_in_first_wire_request": "gpt-oss-120b-mxfp4",
+        "first_scored_wire": {
+          "path": "trials/h79-polyglot-rust-c-gpt120-low-rust-exploratory/agent/worker/request-001.request.json",
+          "sha256": "bafe142057b2aac3ebe4fba8afb5009606e1ede9f83915310da133ac92f1f034"
+        }
+      },
+      "usage": {
+        "scored_requests": 3,
+        "completed_responses": 3,
+        "reported_tool_calls": 0,
+        "prompt_tokens_returned": 8334,
+        "generated_tokens_returned": 22238,
+        "cached_tokens_returned": 7820,
+        "first_scored_usage": {
+          "completion_tokens": 443,
+          "prompt_tokens": 2518,
+          "total_tokens": 2961,
+          "prompt_tokens_details": {
+            "cached_tokens": 2517
+          }
+        },
+        "warm_usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 2518,
+          "total_tokens": 2519,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "official_agent": {
+          "n_input_tokens": 8334,
+          "n_cache_tokens": null,
+          "n_output_tokens": 22238
+        }
+      },
+      "outcome": {
+        "reward": 0.0,
+        "independent_accepted": false,
+        "clean_agent_exit": false,
+        "handoff_disposition": null,
+        "cited_observations_exist": false,
+        "handoff_sha256": null,
+        "worker_stop": {
+          "exit_status": "RepeatedFormatError",
+          "fresh_context_resets": 0
+        },
+        "canonical_tests": {
+          "tests": 1,
+          "passed": 0,
+          "failed": 1
+        },
+        "exception": "RuntimeError"
+      },
+      "receipts": {
+        "selection_freeze": {
+          "path": "exploratory/freeze.json",
+          "sha256": "afca631cbd6ee3edcfafe484127234fd5593ee9b2a5960d4572f33f015a82fac"
+        },
+        "result": {
+          "path": "trials/h79-polyglot-rust-c-gpt120-low-rust-exploratory/result.json",
+          "sha256": "00a4d20e9fda160f8d892e837601e740e1c55c927dd42b64fb7472ff5b4c83b6"
+        },
+        "isolation": {
+          "path": "trials/h79-polyglot-rust-c-gpt120-low-rust-exploratory/agent-boundary.json",
+          "sha256": "abd96aeb526f1a0e60781bf2e9ef15bb8a601b443b36bf5b0b8f360fe8beab06"
+        },
+        "independent": {
+          "path": "audits/h79-polyglot-rust-c-gpt120-low-rust-exploratory.json",
+          "sha256": "7e2e65425ad66af18daeef5676e5f0a233da9359996b959a3ec482ab35ef771c"
+        },
+        "runtime": {
+          "path": "trials/h79-polyglot-rust-c-gpt120-low-rust-exploratory/agent/worker/effective-config.json",
+          "sha256": "8b494d56c66aaa364bc4212e52412fc3981f587f79403a85c0be867dc1b4694a"
+        },
+        "server_launch": {
+          "path": "sessions/gpt120-low-rust-exploratory/launch.json",
+          "sha256": "1887e9d4b27cbeb9d9da85fe1fa9a7284e027536b201e58920f65c5750c135a1"
+        },
+        "server_closed": {
+          "path": "sessions/gpt120-low-rust-exploratory/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        },
+        "server_log": {
+          "path": "sessions/gpt120-low-rust-exploratory/server.log",
+          "sha256": "490953030a54fe5c062abaa64c22e8531f5ff61f001a438e6553e2d2a06c27b9"
+        },
+        "outer_cell": {
+          "path": "gpt120-low-rust-exploratory-scored.json",
+          "sha256": "195535038b10f14c31758d84b1080221d2ee9a88193b4396232bd5a774bb21e1"
+        }
+      },
+      "model_trace_hashes": [
+        {
+          "name": "context-001.before.apply-template.response.json",
+          "sha256": "780d5c26d3d1d3118e8a52e3fa1e2145bddb1cf5326143e07b0b4419c95cac57"
+        },
+        {
+          "name": "context-002.before.apply-template.response.json",
+          "sha256": "8c2c0c870bedbd8701b728a74c1d0fbf0f93e0057d47dc16f2a6f8bd6d889b5f"
+        },
+        {
+          "name": "context-003.before.apply-template.response.json",
+          "sha256": "0edc1e1f1c179b9af96b69f2aa527f82b87642738e96df62ce89ad0d6c99c97c"
+        },
+        {
+          "name": "request-001.request.json",
+          "sha256": "bafe142057b2aac3ebe4fba8afb5009606e1ede9f83915310da133ac92f1f034"
+        },
+        {
+          "name": "request-001.response.bin",
+          "sha256": "755db78599e609b6dff50f15060bdb91f01e15eea27ddd51591a5e944d3bff5e"
+        },
+        {
+          "name": "request-002.request.json",
+          "sha256": "c7e91377874152cf75da75117299553acc25e7fd23155aa940fffa72a378e82c"
+        },
+        {
+          "name": "request-002.response.bin",
+          "sha256": "4b0e1e49c97dec64ea61267c1f1f529688c94302e3ed38e6fa24def442ee143e"
+        },
+        {
+          "name": "request-003.request.json",
+          "sha256": "07fcd3d6adaef6c2259af43118824a4a16f7b247165fa8e7c3ae34402ef06e5d"
+        },
+        {
+          "name": "request-003.response.bin",
+          "sha256": "bed62e4bc8fb1ef10228a6c8e1abfaeaed6da78b8dde78b14626388837ab8993"
+        }
+      ],
+      "independent_findings": {
+        "bounded_sample_passed": false,
+        "artifact_hashes": {},
+        "missing_or_invalid": "polyglot/main.rs",
+        "separate_artifact_checks": null
+      },
+      "long_request": {
+        "number": 3,
+        "returned_tokens": 21291,
+        "wire_max_tokens": 21291,
+        "wall_seconds": 726.785737497994,
+        "finish_reason": "length",
+        "returned_tool_calls": 0,
+        "full_log_new_start_tag_reactivations": 914,
+        "scope": "Reactivation count covers the whole owned server instance. The request-level generation cap and native per-segment reasoning allowance are distinct.",
+        "response_sha256": "bed62e4bc8fb1ef10228a6c8e1abfaeaed6da78b8dde78b14626388837ab8993"
+      }
+    }
+  ],
+  "admission": {
+    "first_control_gate": {
+      "path": "control-gate.json",
+      "sha256": "56a2d5addfce6f86509c6e94c03d60f5e219b619fade0a5f0366223e9ed125fd"
+    },
+    "first_gate_met": false,
+    "second_control_gate": {
+      "path": "followup/control-gate.json",
+      "sha256": "60bbc9c3839f86cb665ee6dc6648ce7a0050907ef1ba58149f50754e775c8a46"
+    },
+    "second_gate_met": false,
+    "original_gated_rust_dispatched": false,
+    "separate_diagnostic_freeze": {
+      "path": "exploratory/freeze.json",
+      "sha256": "afca631cbd6ee3edcfafe484127234fd5593ee9b2a5960d4572f33f015a82fac"
+    },
+    "interpretation": "Both controls showed the real model could issue the required action and submit a structured handoff. Full independent correctness was a separate gate. A later prospective decision authorized one hard diagnostic with a new label."
+  },
+  "restorations": [
+    {
+      "receipt": {
+        "path": "restoration-verification.json",
+        "sha256": "68ca59e268cd366753f220c044c67cabca530a7740ece855de2516717e3ca0a4"
+      },
+      "all_service_states_matched": true,
+      "matched_count": 8,
+      "visible_trials": {
+        "h79-log-summary-date-ranges-gpt120-low-log": true
+      }
+    },
+    {
+      "receipt": {
+        "path": "followup/restoration-verification.json",
+        "sha256": "576ac60b382b88df4cae82a229c7448fa2cfb6a6e7547b0279b56931f9e7ad52"
+      },
+      "all_service_states_matched": true,
+      "matched_count": 8,
+      "visible_trials": {
+        "h79-log-summary-date-ranges-gpt120-low-log": true,
+        "h79-openssl-selfsigned-cert-gpt120-low-cert": true
+      }
+    },
+    {
+      "receipt": {
+        "path": "exploratory/restoration-verification.json",
+        "sha256": "ae253defcf75773ab471ca8b5cf94ae1fd530abcbfc9af9890a2f2c1e3c936d6"
+      },
+      "all_service_states_matched": true,
+      "matched_count": 8,
+      "visible_trials": {
+        "h79-log-summary-date-ranges-gpt120-low-log": true,
+        "h79-openssl-selfsigned-cert-gpt120-low-cert": true,
+        "h79-polyglot-rust-c-gpt120-low-rust-exploratory": true
+      }
+    }
+  ],
+  "status": "complete"
+}

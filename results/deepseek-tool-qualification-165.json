@@ -1,0 +1,567 @@
+{
+  "issue": 165,
+  "type": "bounded optional DeepSeek native Worker transport qualification; no scored Harbor task",
+  "model": "DeepSeek-V4.1-Flash-1017 UD-Q2_K_XL",
+  "model_revision": "8a6ec9cf118e785a362ea94ee123c61c70553be6",
+  "total_shard_bytes": 334793544836,
+  "backend_sha256": "c628db127cd26c38bfe63d60a92ca926da19dd5c84ae6c055d6d17a38a07766c",
+  "design": {
+    "tools": 7,
+    "slot_context": 8192,
+    "native_reasoning": "historical high",
+    "model_calls": 2,
+    "max_output_tokens_per_turn": 512,
+    "cold_deadline_s": 900,
+    "continuation_deadline_s": 180,
+    "scope_memory_max_gib": 150,
+    "scope_swap_max_bytes": 0,
+    "minimum_host_admission_gib": 170,
+    "reason_for_limits": "Original protected paging diagnostic reached its 150 GiB cgroup cap and 88.875 MiB global swap-out. Same admission and host protection; raise context from 4096 to 8192 for authentic tool schema plus generation. Prior cold hash receipt and current filesystem fingerprints; no live full-shard byte scan."
+  },
+  "scope_counter_definitions": "memory.peak is the cgroup charge, memory.swap.current is cgroup swap and sampled MemAvailable, pswpout and full PSI are host-wide. A host guard alone cannot attribute pressure to this model. Measured admission is before the whole-command guard also checks its own floor.",
+  "cache_interpretation": "A new server starts with an empty slot. CPU rendering/tokenization do not warm model KV. Disk page-cache coldness was not controlled. A real second-turn cache claim requires backend cache_n or cached_tokens. Prompt size at admission is distinct from actual completed prefill progress.",
+  "v3_sparse_residency_observations": {
+    "source": "resident-samples-v2.jsonl",
+    "timespan_s": 225.01208046198008,
+    "samples": 10,
+    "preexisting_cgroup_guard_samples_are_separate": true,
+    "clock_ticks_per_second": 100,
+    "scope_io_stat_available": false,
+    "process_state_histogram": {
+      "D": 4,
+      "R": 6
+    },
+    "first": {
+      "utc": "2026-12-05T17:56:05.223669+00:00",
+      "monotonic_s": 215839.200277841,
+      "pid_read_bytes": 85400723456,
+      "pid_major_faults": 9718426,
+      "pid_minor_faults": 564517,
+      "pid_user_ticks": 1153,
+      "pid_system_ticks": 9297,
+      "pid_rss_file_kib": 56571008,
+      "pid_rss_anon_kib": 576152,
+      "pid_swap_kib": 0,
+      "pid_state": "D",
+      "scope_file_bytes": 39834431488,
+      "scope_file_refaults": 0,
+      "scope_pgscan": 0,
+      "scope_pgsteal": 0,
+      "scope_major_faults": 9718395,
+      "scope_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+      "host_pswpout_pages": 3757213,
+      "host_memavailable_kib": 181690828
+    },
+    "last": {
+      "utc": "2026-12-05T17:59:50.235745+00:00",
+      "monotonic_s": 216064.212358303,
+      "pid_read_bytes": 188487385088,
+      "pid_major_faults": 21243226,
+      "pid_minor_faults": 564518,
+      "pid_user_ticks": 2093,
+      "pid_system_ticks": 20062,
+      "pid_rss_file_kib": 102670212,
+      "pid_rss_anon_kib": 576152,
+      "pid_swap_kib": 0,
+      "pid_state": "R",
+      "scope_file_bytes": 87039959040,
+      "scope_file_refaults": 0,
+      "scope_pgscan": 0,
+      "scope_pgsteal": 0,
+      "scope_major_faults": 21243181,
+      "scope_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+      "host_pswpout_pages": 3757213,
+      "host_memavailable_kib": 190887696
+    },
+    "deltas": {
+      "pid_read_bytes": 103086661632,
+      "pid_major_faults": 11524800,
+      "pid_minor_faults": 1,
+      "pid_user_ticks": 940,
+      "pid_system_ticks": 10765,
+      "scope_file_refaults": 0,
+      "scope_pgscan": 0,
+      "scope_pgsteal": 0,
+      "scope_major_faults": 11524786,
+      "host_pswpout_pages": 0
+    },
+    "pid_read_mib_per_s": 436.91477080099025,
+    "limitations": "Sparse late-start process/cgroup samples, not direct GPU telemetry or token progress. Kernel major fault and read_bytes counters are not counts of unique weight data or physical device bytes. MemAvailable and pswpout are host-wide; cgroup pressure/pgscan/refault apply only to this cgroup."
+  },
+  "v3_sparse_residency_file_sha256": "927e336f2a295c81b90041518b9c3ef04cf0d556dea7e9b7343e8964684b11be",
+  "terminal_attempts": [
+    {
+      "directory": "deepseek",
+      "scope_detail": {
+        "start": {
+          "anon": 9060352,
+          "file": 0,
+          "pgmajfault": 0,
+          "pgfault": 2563,
+          "workingset_refault_file": 0,
+          "pgscan": 0,
+          "pgsteal": 0
+        },
+        "last": {
+          "anon": 9093120,
+          "file": 5079040,
+          "pgmajfault": 1240,
+          "pgfault": 61379,
+          "workingset_refault_file": 0,
+          "pgscan": 0,
+          "pgsteal": 0
+        },
+        "delta": {
+          "anon": 32768,
+          "file": 5079040,
+          "pgmajfault": 1240,
+          "pgfault": 58816,
+          "workingset_refault_file": 0,
+          "pgscan": 0,
+          "pgsteal": 0
+        },
+        "admission_to_child_start_unknown_if_no_ready_receipt": true,
+        "guard_baseline_pswpout_pages": 3757213,
+        "page_size_bytes": 4096,
+        "guard_trigger_from_cold_dispatch_s": null,
+        "inner_command_returncode": 3,
+        "phase_names": [
+          "prelaunch_verifying",
+          "admission",
+          "verifying",
+          "loading",
+          "probe_terminated",
+          "terminated"
+        ]
+      },
+      "freeze_sha256": "ae8f2d74943034dae1ed556a4b0600c677474a1bad12ac8fef6d13f259ab9170",
+      "stage": "loading",
+      "protocol_success": false,
+      "basis": {
+        "freeze.json": "ae8f2d74943034dae1ed556a4b0600c677474a1bad12ac8fef6d13f259ab9170",
+        "launch.sh": "82d433cd30d5c2334603a7f02eae124a059b6a89ecb1ed4cddaecfcbb8cea4b9",
+        "progress.jsonl": "0972ab15ac29c7f2d88d848953c321ef7e41e8ef9a824ad636c92d9a6ff2b0bd",
+        "result.json": "beb0402c14289b69b7f9b0703e68d056af3389eb600e9616a7aed38fe64e5f71",
+        "run/server.log": "a801dec0e822d0e11889789409a2ee112039dfabc01c3df7698d0808005bf29e",
+        "run/launch.json": "553e58722a31bb2614d9c6cf5c630cd45e4ae07dcfc066759e0d0d61b7f8e8d1",
+        "run/verified.json": "8133e7f707bccb8197eb6c04a721c7b22e73201e7297dfd75c29bc8c6b2ae719",
+        "run/outcome.json": "3800a3bf6a81e06743377230eaa25d9962306fd5e857efb01d6c2a643d04dcaa",
+        "memory/result.json": "6890254511e35aff985cfba81a557889163837143eb3fa6e5ca8fb30e8607f22",
+        "memory/whole-command-global-guard.json": "ac8ec8e9f6d4cc8906909fa1cf0897cbeb33ad076af3d923b851ce5ed1b27c01",
+        "memory/scope-start.json": "d6c5813d6dc94313a5e38c54157a3f1127aba50245508dba63f8c9549a44bced",
+        "memory/cleanup.json": "900f2f70e0dc72537e14f528067bf9bce55f5264d41a91ea66d98672d2e401f3"
+      },
+      "scope": {
+        "admission_available_gib": 174.086,
+        "limits": {
+          "memory_max_gib": 150,
+          "swap_max": 0,
+          "admit_gib": 170,
+          "global_swap_out_mib": 128,
+          "max_full_psi": 0.1,
+          "availability_floor_gib": 16
+        },
+        "peak_cgroup_charge_gib": 0.28,
+        "max_scope_swap_bytes": 0,
+        "max_global_swap_growth_mib": 0.0,
+        "min_global_available_gib": 173.96480178833008,
+        "max_global_full_psi_fraction": 0.0,
+        "global_trigger": null,
+        "wrapper_failure": null,
+        "scope_quiescence_verified": true,
+        "resource_evidence": {
+          "maximum_observed_memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "oom_observed": false,
+          "event_counters_observed": true,
+          "note": "A vanished cgroup may prevent a final read; zero last-observed counters do not prove no later OOM."
+        }
+      },
+      "weight_verification": {
+        "method": "Seven previously full-hashed shards. At freeze each size and mtime/ctime predates the saved verification receipt. At dispatch match exactly dev, inode, size, ctime_ns, mtime_ns and effective path. No fresh byte-hash of weights; host filesystem and prior receipt trusted. No priming generation.",
+        "prelaunch_seconds": 0.0016352710081264377,
+        "inside_scope_seconds": 0.0020959879911970347
+      },
+      "startup_to_health_s": null,
+      "error": "'function' object has no attribute 'client'",
+      "turns": {
+        "cold": {
+          "dispatch": false,
+          "complete_response": false,
+          "http_wall_s": null,
+          "template_input_tokens": null,
+          "rendered_sha256": null,
+          "finish_reason": null,
+          "backend_timing": {},
+          "usage": {}
+        },
+        "cached": {
+          "dispatch": false,
+          "complete_response": false,
+          "http_wall_s": null,
+          "template_input_tokens": null,
+          "rendered_sha256": null,
+          "finish_reason": null,
+          "backend_timing": {},
+          "usage": {}
+        }
+      },
+      "cold_time_to_first_completed_valid_tool_s": null,
+      "sandbox_file_read_accepted": false,
+      "sandbox_read_receipt_sha256": null,
+      "finish_argument_and_observation_accepted": false,
+      "complete_assistant_message_was_forwarded": null,
+      "native_reasoning_preserved_in_render": null,
+      "rendered_common_prefix_tokens": null,
+      "backend_slots": [],
+      "interpretation": "Controller HTTP module shadowing before health check; zero model dispatches."
+    },
+    {
+      "directory": "deepseek-v2",
+      "scope_detail": {
+        "start": {
+          "anon": 9052160,
+          "file": 0,
+          "pgmajfault": 0,
+          "pgfault": 2561,
+          "workingset_refault_file": 0,
+          "pgscan": 0,
+          "pgsteal": 0
+        },
+        "last": {
+          "anon": 9080832,
+          "file": 25094963200,
+          "pgmajfault": 6126741,
+          "pgfault": 6299670,
+          "workingset_refault_file": 0,
+          "pgscan": 0,
+          "pgsteal": 0
+        },
+        "delta": {
+          "anon": 28672,
+          "file": 25094963200,
+          "pgmajfault": 6126741,
+          "pgfault": 6297109,
+          "workingset_refault_file": 0,
+          "pgscan": 0,
+          "pgsteal": 0
+        },
+        "admission_to_child_start_unknown_if_no_ready_receipt": true,
+        "guard_baseline_pswpout_pages": 3757213,
+        "page_size_bytes": 4096,
+        "guard_trigger_from_cold_dispatch_s": null,
+        "inner_command_returncode": 3,
+        "phase_names": [
+          "prelaunch_verifying",
+          "admission",
+          "verifying",
+          "loading",
+          "rendering",
+          "cold_dispatch",
+          "cold_returned",
+          "probe_terminated",
+          "terminated"
+        ]
+      },
+      "freeze_sha256": "7d2e8e0cbb94490d96eaf0c42e7f282e391eaae48eddb83d69ea906b9c21bd77",
+      "stage": "cold_request",
+      "protocol_success": false,
+      "basis": {
+        "freeze.json": "7d2e8e0cbb94490d96eaf0c42e7f282e391eaae48eddb83d69ea906b9c21bd77",
+        "launch.sh": "82d433cd30d5c2334603a7f02eae124a059b6a89ecb1ed4cddaecfcbb8cea4b9",
+        "progress.jsonl": "33d5b8a1b6a66750ceb4522e3c8c274bf7aa6f47d9c048ac22d25933f2a83fc4",
+        "result.json": "a404e693312a606ed43671d931104a4edce5dae445be5d9901adc10ef8e08af1",
+        "run/server.log": "8c20b3aaf0f997164a760a66f891dfe002e988f0742e1f309bf0b501e1fe9110",
+        "run/launch.json": "14d1e15dc7c3ed88bd9613c7d914e3fd68f1c54d80b337e3eb35e17850aae732",
+        "run/ready.json": "2f7198ea2af23a60366893419b551f6cefb37d21cf422535d154c5eaf072584c",
+        "run/verified.json": "832fa1e20a6539af0944cf8121ffaf8c0315bbb4e95be5ef4164194cd6e14b90",
+        "run/cold.request.json": "99ec99c2fd4ff3f116b34fadc3a57eae9dc325a3776d3f780fde0fee42999afd",
+        "run/cold.render.txt": "6602062159f26d84dbe8fa1e35ca56b6dac33a3c4b7008e435216a10104ceecc",
+        "run/cold.template.json": "5abff32d191acf375ac4a06ab1e23c46fbf1964870260171ed43d50802d58c67",
+        "run/cold.timing.json": "fc845f7e8537e28c7bedf0927d80f9bc42f90db840f0db2334e4d917c4b823da",
+        "run/outcome.json": "0cd62802ef71ab46ca292c36f766557a5aa0e5518eaa2f78b48d20fbcb05be8f",
+        "memory/result.json": "7bdf5bd1ec8ae5db7dc6c6da4caf39edc62b56ab0300dee68ae7429a75a7f17b",
+        "memory/whole-command-global-guard.json": "d826a1a98c292be78eb542b697da42a1b22840fa7b93ad3133bb9444af7d15f7",
+        "memory/scope-start.json": "b4fbc6aa2cfca19b30da56104308e8575504a71998bc3ee25020e2c7c49ba91f",
+        "memory/cleanup.json": "fb82453fd8165e32db997c604faaf9280c96744819ff018451e04c6064b5cd2f"
+      },
+      "scope": {
+        "admission_available_gib": 174.213,
+        "limits": {
+          "memory_max_gib": 150,
+          "swap_max": 0,
+          "admit_gib": 170,
+          "global_swap_out_mib": 128,
+          "max_full_psi": 0.1,
+          "availability_floor_gib": 16
+        },
+        "peak_cgroup_charge_gib": 24.166,
+        "max_scope_swap_bytes": 0,
+        "max_global_swap_growth_mib": 0.0,
+        "min_global_available_gib": 173.07897567749023,
+        "max_global_full_psi_fraction": 0.0,
+        "global_trigger": null,
+        "wrapper_failure": null,
+        "scope_quiescence_verified": true,
+        "resource_evidence": {
+          "maximum_observed_memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "oom_observed": false,
+          "event_counters_observed": true,
+          "note": "A vanished cgroup may prevent a final read; zero last-observed counters do not prove no later OOM."
+        }
+      },
+      "weight_verification": {
+        "method": "Seven previously full-hashed shards. At freeze each size and mtime/ctime predates the saved verification receipt. At dispatch match exactly dev, inode, size, ctime_ns, mtime_ns and effective path. No fresh byte-hash of weights; host filesystem and prior receipt trusted. No priming generation.",
+        "prelaunch_seconds": 0.0014370170247275382,
+        "inside_scope_seconds": 0.001688390999333933
+      },
+      "startup_to_health_s": 31.26989299399429,
+      "error": "Owner signal 15",
+      "turns": {
+        "cold": {
+          "dispatch": true,
+          "complete_response": false,
+          "http_wall_s": 37.06903876399156,
+          "template_input_tokens": 3667,
+          "rendered_sha256": "6602062159f26d84dbe8fa1e35ca56b6dac33a3c4b7008e435216a10104ceecc",
+          "finish_reason": null,
+          "backend_timing": {},
+          "usage": {}
+        },
+        "cached": {
+          "dispatch": false,
+          "complete_response": false,
+          "http_wall_s": null,
+          "template_input_tokens": null,
+          "rendered_sha256": null,
+          "finish_reason": null,
+          "backend_timing": {},
+          "usage": {}
+        }
+      },
+      "cold_time_to_first_completed_valid_tool_s": null,
+      "sandbox_file_read_accepted": false,
+      "sandbox_read_receipt_sha256": null,
+      "finish_argument_and_observation_accepted": false,
+      "complete_assistant_message_was_forwarded": null,
+      "native_reasoning_preserved_in_render": null,
+      "rendered_common_prefix_tokens": null,
+      "backend_slots": [
+        {
+          "slot_context": 8192,
+          "retained_prefix_limit": 0,
+          "admitted_prompt_tokens": 3667,
+          "cache_at_start_tokens": 0,
+          "last_reported_cached_tokens": 0
+        }
+      ],
+      "interpretation": "GPU owner deliberately stopped the earlier client to supersede its incomplete continuation policy. Cold request censored; no tool or cached continuation result.",
+      "operator_stop": {
+        "utc": "2026-12-05T17:38:27.983603+00:00",
+        "record_sha256": "f6a77dfc686561aaced54deceb6e35dc837d525741b3c002d1ffd0dbab434fc7"
+      }
+    },
+    {
+      "directory": "deepseek-v3",
+      "scope_detail": {
+        "start": {
+          "anon": 9043968,
+          "file": 0,
+          "pgmajfault": 0,
+          "pgfault": 2564,
+          "workingset_refault_file": 0,
+          "pgscan": 0,
+          "pgsteal": 0
+        },
+        "last": {
+          "anon": 628682752,
+          "file": 114527784960,
+          "pgmajfault": 27990193,
+          "pgfault": 28565600,
+          "workingset_refault_file": 300,
+          "pgscan": 36117,
+          "pgsteal": 36117
+        },
+        "delta": {
+          "anon": 619638784,
+          "file": 114527784960,
+          "pgmajfault": 27990193,
+          "pgfault": 28563036,
+          "workingset_refault_file": 300,
+          "pgscan": 36117,
+          "pgsteal": 36117
+        },
+        "admission_to_child_start_unknown_if_no_ready_receipt": true,
+        "guard_baseline_pswpout_pages": 3757213,
+        "page_size_bytes": 4096,
+        "guard_trigger_from_cold_dispatch_s": 569.4854377479933,
+        "inner_command_returncode": null,
+        "phase_names": [
+          "prelaunch_verifying",
+          "admission",
+          "verifying",
+          "loading",
+          "rendering",
+          "cold_dispatch",
+          "cold_returned",
+          "terminated"
+        ]
+      },
+      "freeze_sha256": "0266b6bfe09d2f33b6567a19a2e3dbac00936b105b75972690767a2d26813d81",
+      "stage": "guard_or_startup_ended",
+      "protocol_success": false,
+      "basis": {
+        "freeze.json": "0266b6bfe09d2f33b6567a19a2e3dbac00936b105b75972690767a2d26813d81",
+        "launch.sh": "82d433cd30d5c2334603a7f02eae124a059b6a89ecb1ed4cddaecfcbb8cea4b9",
+        "progress.jsonl": "ea754bd44e9d0f7b527e2747800772ab03fe8aa3f4c9df72ab66d7339e50f8aa",
+        "result.json": "e59334df8c7ef91a2b59b0f274840b7499ed9dbdf8613fb2b31c6076f3350381",
+        "run/server.log": "62902036cd5669c4edd6ee3775962d1e76c13e66669ea365d0b382256cb8af3a",
+        "run/launch.json": "aef64e9d0829c21b9ed3d008454f6b99e2b1b4283ff51da0f508b40dd5c5bf33",
+        "run/ready.json": "fc17e838f0485e9552f5adb7fdb8f9d073688926ab185f17d792467bbad34c74",
+        "run/verified.json": "5c11ecfab19cc8fd85d64a30109b9a38f064b6dfc02811a46f2daf4e1580aca1",
+        "run/cold.request.json": "99ec99c2fd4ff3f116b34fadc3a57eae9dc325a3776d3f780fde0fee42999afd",
+        "run/cold.render.txt": "6602062159f26d84dbe8fa1e35ca56b6dac33a3c4b7008e435216a10104ceecc",
+        "run/cold.template.json": "5abff32d191acf375ac4a06ab1e23c46fbf1964870260171ed43d50802d58c67",
+        "run/cold.timing.json": "dbc9141c25d489adf28a0b737121444fa143d9d846cb1fb01cc8c0a7f4f04a35",
+        "run/cold.tokens.json": "44bd2d8761ed65fcc02c83060947a994c9d03c653321cb2952f5a459b22adfc5",
+        "memory/result.json": "66451ae35be98436950b345445e736a265830cf6fa54d7c2888a22ecc0bd6b5c",
+        "memory/whole-command-global-guard.json": "d49785f92fca4f1890422a3032f86106599d6079a05f509c4b3cef302a02b085",
+        "memory/scope-start.json": "2a3cfc19f8a3f15f48d432960b6887cc1636f356900233d71dccd2103c027716",
+        "memory/cleanup.json": "ecaa9414733fc526b3518cef82f8dbefce1b1ab1e7a19d42a8d8228429915e47"
+      },
+      "scope": {
+        "admission_available_gib": 174.047,
+        "limits": {
+          "memory_max_gib": 150,
+          "swap_max": 0,
+          "admit_gib": 170,
+          "global_swap_out_mib": 128,
+          "max_full_psi": 0.1,
+          "availability_floor_gib": 16
+        },
+        "peak_cgroup_charge_gib": 107.992,
+        "max_scope_swap_bytes": 0,
+        "max_global_swap_growth_mib": 266.15625,
+        "min_global_available_gib": 171.25273513793945,
+        "max_global_full_psi_fraction": 0.17677233377116638,
+        "global_trigger": {
+          "sample": {
+            "monotonic": 216226.266380505,
+            "available_bytes": 209471664128,
+            "swap_out_pages": 3792828,
+            "page_size_bytes": 4096,
+            "memory_full_total_us": 29331315
+          },
+          "swap_out_growth_mib": 139.12109375,
+          "memory_full_stall_fraction": 0.043573171394067085,
+          "pressure_streak": 0,
+          "reasons": [
+            {
+              "limit": "maximum_swap_out_mib",
+              "measured": 139.12109375,
+              "threshold": 128
+            }
+          ],
+          "attribution": "System-wide counters, not process- or scope-attributed. Scope swap=0 does not prevent another workload from swapping."
+        },
+        "wrapper_failure": {
+          "type": "WholeCommandGlobalGuardExceeded",
+          "message": "Whole-command global resource guard stopped the owned scope; see whole-command-global-guard.json"
+        },
+        "scope_quiescence_verified": true,
+        "resource_evidence": {
+          "maximum_observed_memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          },
+          "oom_observed": false,
+          "event_counters_observed": true,
+          "note": "A vanished cgroup may prevent a final read; zero last-observed counters do not prove no later OOM."
+        }
+      },
+      "weight_verification": {
+        "method": "Seven previously full-hashed shards. At freeze each size and mtime/ctime predates the saved verification receipt. At dispatch match exactly dev, inode, size, ctime_ns, mtime_ns and effective path. No fresh byte-hash of weights; host filesystem and prior receipt trusted. No priming generation.",
+        "prelaunch_seconds": 0.0014664719928987324,
+        "inside_scope_seconds": 0.0013086549879517406
+      },
+      "startup_to_health_s": 2.572663443017518,
+      "error": null,
+      "turns": {
+        "cold": {
+          "dispatch": true,
+          "complete_response": false,
+          "http_wall_s": 569.7199316440092,
+          "template_input_tokens": 3667,
+          "rendered_sha256": "6602062159f26d84dbe8fa1e35ca56b6dac33a3c4b7008e435216a10104ceecc",
+          "finish_reason": null,
+          "backend_timing": {},
+          "usage": {}
+        },
+        "cached": {
+          "dispatch": false,
+          "complete_response": false,
+          "http_wall_s": null,
+          "template_input_tokens": null,
+          "rendered_sha256": null,
+          "finish_reason": null,
+          "backend_timing": {},
+          "usage": {}
+        }
+      },
+      "cold_time_to_first_completed_valid_tool_s": null,
+      "sandbox_file_read_accepted": false,
+      "sandbox_read_receipt_sha256": null,
+      "finish_argument_and_observation_accepted": false,
+      "complete_assistant_message_was_forwarded": null,
+      "native_reasoning_preserved_in_render": null,
+      "rendered_common_prefix_tokens": null,
+      "backend_slots": [
+        {
+          "slot_context": 8192,
+          "retained_prefix_limit": 0,
+          "admitted_prompt_tokens": 3667,
+          "cache_at_start_tokens": 0,
+          "last_reported_cached_tokens": 768,
+          "native_prompt_progress_points": [
+            {
+              "processed_tokens": 256,
+              "fraction_rounded": 0.07,
+              "elapsed_s": 370.73,
+              "tokens_per_s": 0.69
+            },
+            {
+              "processed_tokens": 512,
+              "fraction_rounded": 0.14,
+              "elapsed_s": 473.53,
+              "tokens_per_s": 1.08
+            },
+            {
+              "processed_tokens": 768,
+              "fraction_rounded": 0.21,
+              "elapsed_s": 533.58,
+              "tokens_per_s": 1.44
+            }
+          ]
+        }
+      ],
+      "interpretation": "Global guard interrupted ongoing prefill before the cold deadline. The native log establishes the last completed prompt chunk, not the exact prompt count when the guard fired; no complete first response or continuation. No task-quality judgment."
+    }
+  ]
+}
