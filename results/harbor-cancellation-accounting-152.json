@@ -2226,9 +2226,5 @@
     "task_outcome": "The useful-reasoning regex control passed upstream and all five supplemental groups, with zero cuts. Its largest productive reply contained 12,090 reasoning bytes. Accounting extended matched C/Python to the 900 s wall, 285.28 s longer than full reservation, without required source. Rust/C++ had no submitted source at the requested early stop. The separate verifier on the empty export returned 0; no original Harbor reward is available.",
     "timing": "At the operator stop, the two unresolved polyglots had already spent about 1,622 s versus 1,421 s in the comparison originals (about 14% more). This exceeds the 10% predeclared descriptive threshold even on observed partial time. The natural Rust duration and eventual outcome remain unknown.",
     "recommendation": "Retain explicit opt-in for this policy with full-reservation fallback. The backend-accounting mechanism worked; this slate does not support enabling the combined loop handling by default for this recipe."
-  },
-  "review_notes": {
-    "host_interruption": "An outer diagnostic tokenizer-path search reached approximately 166 GiB RSS. The whole-command guard observed 506 MiB of swap-out growth against its 256 MiB limit during the Rust verifier. The operator stopped that process and verified memory release. A separate offline run used the sealed export and the exact verifier image.",
-    "verifier_preparation": "This matched panel froze the original task and image identities. In particular polyglot-c-py used the earlier preparation without the Docker init Compose override. Its Harbor verifier phase took 15.731 s and pytest took 0.03 s. Upgraded preparation and controls are recorded in harbor-verifier-init-backports.json."
   }
 }
