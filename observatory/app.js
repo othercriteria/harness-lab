@@ -4,8 +4,8 @@ const state={run:null,trial:null,runs:[],paused:false,busy:false,signature:'',vi
 function node(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
 function json(value){return JSON.stringify(value,null,2);}
 function secs(n){return typeof n==='number'?`${n.toFixed(1)}s`:'—';}
-function statusClass(s){return ['passed','complete'].includes(s)?'good':['failed','runtime nonconformance','correct code / handoff failed','supported blocker / handoff failed','unsupported blocker','stopped with error','read failed','transport stopped','attempt ended / tool receipt unavailable','attempt deadline reached','request timed out','attempt ended / response unavailable'].includes(s)?'bad':['live','in progress','executing','reading','adapter pending','awaiting response'].includes(s)?'live':'';}
-function badge(s){return node('span',s,`badge ${statusClass(s)}`);}
+function statusClass(s,stopKind){if(stopKind)return stopKind==='error'?'bad':'limited';return ['passed','complete'].includes(s)?'good':['failed','runtime nonconformance','correct code / handoff failed','supported blocker / handoff failed','unsupported blocker','stopped with error','read failed','transport stopped','attempt ended / tool receipt unavailable','attempt deadline reached','request timed out','attempt ended / response unavailable'].includes(s)?'bad':['live','in progress','executing','reading','adapter pending','awaiting response'].includes(s)?'live':'';}
+function badge(s,stopKind){return node('span',s,`badge ${statusClass(s,stopKind)}`);}
 async function api(path,args={}){const r=await fetch(`/api/${path}?${new URLSearchParams(args)}`,{cache:'no-store'});const d=await r.json();if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);return d;}
 function requestRefresh(){state.revision++;refresh(true);}
 function select(run,trial=null){state.run=run;state.trial=trial;state.signature='';resetEvents();resetArtifact();$('follow').checked=false;runList();requestRefresh();}
@@ -303,7 +303,7 @@ function render(run,trace){const scope=json([run.name,state.trial]);if(scope!==s
 const headerModel=run.kind==='harbor'&&current?current.model:run.model;
 if(run.kind==='harbor'&&current)$('title').textContent=current.task;
 const trialIdentity=run.kind==='harbor'&&current?[current.runner,current.seed!=null?`seed ${current.seed}`:null,run.name]:[];
-$('subtitle').textContent=[headerModel||(run.kind==='control'?'':'Model not recorded'),...trialIdentity,run.protocol||(run.kind==='control'?'Parser-only control':'Original MVP protocol'),run.kind==='harbor'&&current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s agent ceiling`:run.kind==='continuation'?'Controlled fixed-world continuations; original budgets retained':run.budget?`${run.budget}s task ceiling`:''].filter(Boolean).join(' · ');const displayState=run.kind==='harbor'&&current?current.state:run.state;$('run-state').textContent=displayState;$('run-state').className=`badge ${statusClass(displayState)}`;
+$('subtitle').textContent=[headerModel||(run.kind==='control'?'':'Model not recorded'),...trialIdentity,run.protocol||(run.kind==='control'?'Parser-only control':'Original MVP protocol'),run.kind==='harbor'&&current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s agent ceiling`:run.kind==='continuation'?'Controlled fixed-world continuations; original budgets retained':run.budget?`${run.budget}s task ceiling`:''].filter(Boolean).join(' · ');const displayState=run.kind==='harbor'&&current?current.state:run.state;$('run-state').textContent=displayState;$('run-state').className=`badge ${statusClass(displayState,current?.stop_kind)}`;
 const summary=trace?.summary;const control=current?.kind==='control';const adjudication=current?.adjudication??trace?.outer_adjudication??summary?.task_adjudication;const pending=['pending_outer_rubric','pending_outer_review'].includes(adjudication?.status);const reviewed=adjudication?.status==='adjudicated';const blocker=reviewed&&adjudication?.disposition==='supported_blocker';const rejectedBlocker=reviewed&&adjudication?.disposition==='unsupported_blocker';const nonconforming=reviewed&&adjudication?.disposition==='nonconforming_run';const metrics=run.kind==='harbor'&&!current?[]:run.kind==='harbor'?[
   ['Upstream reward',current?.reward_valid===false?'INVALID':current?.reward??'—',current?.reward_valid===false?(current.reward==null?'Harbor recorded no usable reward.':`Harbor marked the recorded value ${current.reward} invalid.`):current?.reward_status==='unconfirmed'?'Harbor did not record validity.':'Reported by the separate Harbor verifier.'],
   ...(['Terminus-2','pi'].includes(current?.runner)?[]:[['Worker exit',current?.outcome??'—']]),['Agent time',secs(current?.seconds),current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s execution limit`:undefined],['Verifier phase',secs(current?.verifier_seconds),current?.verifier_limit_seconds!=null?`${current.verifier_limit_seconds}s verification limit`:undefined],['Whole Harbor trial',secs(current?.whole_trial_seconds),'Includes setup, transfer, grading and teardown. Model loading and prompt warming precede the trial.']
@@ -319,11 +319,11 @@ $('trials').replaceChildren(...run.trials.map(t=>{
     if(run.trials.some(other=>other!==t&&other.task===t.task&&other.seed===t.seed&&other.model===t.model&&other.runner===t.runner)){
       identity.append(node('small',t.name,'meta'));
     }
-    if(t.error_type)identity.append(node('small',t.error_type,'meta'));
-    if(t.error_type&&t.reward_status==='valid')identity.append(node('small',`Upstream reward ${t.reward}`,'meta'));
-    if(t.error_type&&t.reward_status==='invalid')identity.append(node('small','Invalid upstream reward','meta'));
+    if(t.stop_kind==='error'&&t.error_type)identity.append(node('small',t.error_type,'meta'));
+    if(t.stop_kind&&t.reward_status==='valid')identity.append(node('small',`Upstream reward ${t.reward}`,'meta'));
+    if(t.stop_kind&&t.reward_status==='invalid')identity.append(node('small','Invalid upstream reward','meta'));
   }
-  button.append(identity,badge(t.state),node('span',secs(t.seconds),'meta'));
+  button.append(identity,badge(t.state,t.stop_kind),node('span',secs(t.seconds),'meta'));
   button.onclick=()=>select(run.name,t.name);
   return button;
 }));

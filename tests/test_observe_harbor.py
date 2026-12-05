@@ -3,10 +3,95 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from harness_lab.observatory.harbor import HarborCatalog
+from harness_lab.observatory.harbor import HarborCatalog, HarborSource
 
 
 class HarborObservatoryTests(unittest.TestCase):
+    def test_controlled_worker_stops_and_separate_infrastructure_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = HarborSource(root)
+            for status, reason, expected in (
+                (
+                    "LimitsExceeded",
+                    "Model request limit reached (128/128)",
+                    "model request limit reached (128/128)",
+                ),
+                ("LimitsExceeded", None, "Worker limit reached"),
+                (
+                    "BudgetExceeded",
+                    "No context headroom after observation policy",
+                    "context limit reached",
+                ),
+                (
+                    "BudgetExceeded",
+                    "Tool-call budget exhausted",
+                    "tool-call limit reached",
+                ),
+                (
+                    "BudgetExceeded",
+                    "Completion-token budget exhausted",
+                    "generated-token limit reached",
+                ),
+                (
+                    "BudgetExceeded",
+                    "Whole-stage wall deadline expired",
+                    "agent deadline reached",
+                ),
+                ("RepeatedFormatError", None, "format retries exhausted"),
+            ):
+                with self.subTest(reason=reason, status=status):
+                    outcome = {"exit_status": status, "reason": reason}
+                    wrapper = {
+                        "type": "RuntimeError",
+                        "message": f"Worker stopped: {reason or status}",
+                    }
+                    kind = "harness" if status == "RepeatedFormatError" else "limit"
+                    self.assertEqual(
+                        source.trial_stop(root, "Worker", wrapper, outcome),
+                        (kind, expected),
+                    )
+            self.assertEqual(
+                source.trial_stop(
+                    root,
+                    "Worker",
+                    {
+                        "type": "RuntimeError",
+                        "message": "Worker stopped: Completion-token budget exhausted",
+                    },
+                    {},
+                ),
+                ("limit", "generated-token limit reached"),
+            )
+            other = {"type": "RuntimeError", "message": "verifier container failed"}
+            self.assertEqual(
+                source.trial_stop(root, "Worker", other, outcome),
+                ("error", "trial error"),
+            )
+
+    def test_pi_length_stop_requires_a_terminal_agent_record_and_matching_wrapper(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = HarborSource(root)
+            error = {
+                "type": "RuntimeError",
+                "message": "pi exited 1; see agent/pi-runner.log",
+            }
+
+            def observed():
+                return source.trial_stop(root, "pi", error, {})
+
+            trace = root / "trajectory.json"
+            last = {"source": "agent", "extra": {"stop_reason": "length"}}
+            trace.write_text(json.dumps({"steps": [last]}))
+            self.assertEqual(observed(), ("error", "trial error"))
+            (root / "pi-runner.log").write_text(
+                "RuntimeError: pi stopped without a clean final assistant message\n"
+            )
+            self.assertEqual(observed(), ("limit", "response length limit reached"))
+            trace.write_text(json.dumps({"steps": [last, {"source": "system"}]}))
+            self.assertEqual(observed(), ("harness", "pi final response incomplete"))
+
     def test_campaign_selector_counts_rewards_errors_and_unscored_attempts(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "mixed"
@@ -46,7 +131,7 @@ class HarborObservatoryTests(unittest.TestCase):
             expected = (
                 "7 attempts · 1 with reward 1 · 1 with reward 0.5 · 1 with reward 0"
                 " · 1 awaiting result · 1 with invalid reward · 1 without reward"
-                " · 1 with unconfirmed reward · 1 trial error"
+                " · 1 with unconfirmed reward · 1 limit stop"
             )
             self.assertEqual(catalog.runs()["runs"][0]["state"], expected)
             self.assertEqual(catalog.run("mixed")["state"], expected)
@@ -321,7 +406,7 @@ class HarborObservatoryTests(unittest.TestCase):
             row = data.run("smoke")["trials"][0]
             self.assertEqual(
                 (row["state"], row["reward"], row["outcome"]),
-                ("stopped with error", 0, None),
+                ("agent deadline reached", 0, None),
             )
             trace = data.trace("smoke", "run-a")
             self.assertEqual(trace["cost_breakdown"]["task_seconds"], 60)
@@ -337,7 +422,7 @@ class HarborObservatoryTests(unittest.TestCase):
             row = data.run("smoke")["trials"][0]
             self.assertEqual(
                 (row["state"], row["reward"], row["whole_trial_seconds"]),
-                ("stopped with error", None, 60),
+                ("verifier deadline reached", None, 60),
             )
             trace = data.trace("smoke", "run-a")
             self.assertIsNone(trace["summary"]["agent_error"])

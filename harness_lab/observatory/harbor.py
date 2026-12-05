@@ -1,6 +1,7 @@
 """Read Harbor's outer results and reuse Observatory's native Worker trace reader."""
 
 import json
+import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -43,13 +44,83 @@ def campaign_state(trials):
     ):
         if statuses[key]:
             parts.append(f"{statuses[key]} {label}")
-    errors = sum(t["error_type"] is not None for t in trials)
-    if errors:
-        parts.append(f"{errors} trial error{'s' if errors != 1 else ''}")
+    stops = Counter(t["stop_kind"] for t in trials)
+    for kind, label in (
+        ("limit", "limit stop"),
+        ("harness", "harness stop"),
+        ("error", "trial error"),
+    ):
+        if count := stops[kind]:
+            parts.append(f"{count} {label}{'s' if count != 1 else ''}")
     return " · ".join(parts)
 
 
 class HarborSource(Evidence):
+    def trial_stop(self, root, runner, error, outcome):
+        """Classify a terminal receipt without inferring a limit from elapsed time."""
+        error_type = (error or {}).get("type")
+        if error_type in {"AgentTimeoutError", "VerifierTimeoutError"}:
+            phase = "agent" if error_type == "AgentTimeoutError" else "verifier"
+            return "limit", f"{phase} deadline reached"
+        if (
+            runner == "pi"
+            and error_type == "RuntimeError"
+            and re.fullmatch(
+                r"pi exited [0-9]+; see agent/pi-runner\.log", str(error.get("message"))
+            )
+        ):
+            return self.pi_stop(root)
+        # A separate verifier or infrastructure exception takes precedence over
+        # a controlled Worker exit. Older wrappers can preserve the only reason.
+        fallback = ("error", "trial error") if error else (None, None)
+        if runner != "Worker":
+            return fallback
+        reason = outcome.get("reason")
+        status = outcome.get("exit_status")
+        if error:
+            message = str(error.get("message"))
+            if error_type != "RuntimeError" or not message.startswith(
+                "Worker stopped: "
+            ):
+                return fallback
+            detail = message.removeprefix("Worker stopped: ")
+            reason = reason or detail
+            status = status or detail
+        if isinstance(reason, str):
+            if re.fullmatch(r"Model request limit reached \(\d+/\d+\)", reason):
+                return "limit", reason.lower()
+            labels = {
+                "Completion-token budget exhausted": "generated-token limit reached",
+                "Tool-call budget exhausted": "tool-call limit reached",
+                "Whole-stage wall deadline expired": "agent deadline reached",
+                "Agent wall budget exhausted": "agent deadline reached",
+                "No context headroom after observation policy": "context limit reached",
+            }
+            if reason in labels:
+                return "limit", labels[reason]
+        if status in {"BudgetExceeded", "LimitsExceeded"}:
+            return "limit", "Worker limit reached"
+        if status == "RepeatedFormatError":
+            return "harness", "format retries exhausted"
+        return fallback
+
+    def pi_stop(self, root):
+        # The pi adapter propagates a process exit, which can also be a crash.
+        log = self.tail(root / "pi-runner.log", 1024)
+        if log.rstrip().splitlines()[-1:] != [
+            "RuntimeError: pi stopped without a clean final assistant message"
+        ]:
+            return "error", "trial error"
+        # The normal bounded reader skips large or incomplete ATIF files.
+        trajectory = self.read(root / "trajectory.json")
+        steps = trajectory.get("steps") if isinstance(trajectory, dict) else None
+        last = steps[-1] if isinstance(steps, list) and steps else None
+        if isinstance(last, dict) and last.get("source") == "agent":
+            extra = last.get("extra")
+            if isinstance(extra, dict) and extra.get("stop_reason") == "length":
+                return "limit", "response length limit reached"
+        return "harness", "pi final response incomplete"
+
     def config(self, root):
         config = self.read(root / "config.json") or {}
         agent = config.get("agent") or {}
@@ -206,8 +277,15 @@ class HarborSource(Evidence):
             reward = summary.get("upstream_reward")
             error = summary.get("trial_error")
             score = reward_status(summary)
-            if error:
-                state = "stopped with error"
+            stop_kind, stop_label = (
+                self.trial_stop(
+                    w, agent["runner"], error, summary.get("agent_outcome") or {}
+                )
+                if summary.get("result_recorded")
+                else (None, None)
+            )
+            if stop_label:
+                state = stop_label
             elif score == "valid":
                 state = f"upstream reward {reward:g}"
             elif score == "pending":
@@ -234,6 +312,7 @@ class HarborSource(Evidence):
                 "reward": reward,
                 "reward_status": score,
                 "error_type": error["type"] if error else None,
+                "stop_kind": stop_kind,
                 "reward_valid": summary.get("reward_valid"),
                 "outcome": (summary.get("agent_outcome") or {}).get("exit_status"),
             }

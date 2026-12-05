@@ -140,6 +140,8 @@ On polyglot, Worker recovered its context once, repaired a C printing error and 
 
 ## Follow a Harbor trial in Observatory
 
+A trial’s badge shows which recorded limit ended it, such as the request ceiling, context capacity or verifier deadline. Campaign totals count these exits separately from format-retry stops and trial errors. The verifier reward and raw exception remain available even when the agent stopped early.
+
 From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. The setup command creates this directory before preparing the images, so the viewer can follow the first control as it starts. You can repeat the option to include earlier experiments.
 
 ```sh
