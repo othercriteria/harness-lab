@@ -1,5 +1,6 @@
 """One retained native Inkling history turn, fitted to the measured next request."""
 
+import argparse
 import hashlib
 import unittest
 from importlib import import_module
@@ -113,24 +114,70 @@ class PreloopTests(unittest.TestCase):
         with self.assertRaises(DeadlineExceeded):
             self.cut.fit(self.payload, self.notes, self.report, 100000, late)
 
-    def test_flag_contract(self):
+    def test_resolved_defaults_and_comparison_flags_survive_forwarding(self):
         p = import_module("examples.harbor-terminus.worker_profile")
-        args = p.budget_arguments(
-            "worker", None, None, True, True, p.INKLING_LOW_PROFILE
-        )
-        self.assertEqual(args, ["--worker-reasoning-loop", "--worker-preloop-recovery"])
-        self.assertEqual(
-            p.budget_arguments(
-                "worker", None, None, True, True, p.INKLING_LOW_PROFILE, 3
-            ),
-            args + ["--worker-paragraph-copies", "3"],
-        )
+        parser = argparse.ArgumentParser()
+        p.add_budget_arguments(parser)
+
+        def resolve(profile, flags):
+            opts = parser.parse_args(flags)
+            return p.loop_policy(
+                "worker",
+                profile,
+                opts.worker_reasoning_loop,
+                opts.worker_preloop_recovery,
+                opts.worker_paragraph_copies,
+            )
+
+        off = {"reasoning_loop": False, "preloop_recovery": False}
+        for profile in (p.INKLING_LOW_PROFILE, p.INKLING_DSPARK_PROFILE):
+            for flags, expected in [
+                (
+                    [],
+                    {
+                        "reasoning_loop": True,
+                        "preloop_recovery": True,
+                        "paragraph_copies": 3,
+                    },
+                ),
+                (["--no-worker-reasoning-loop"], off),
+                (
+                    ["--worker-paragraph-copies", "6", "--no-worker-preloop-recovery"],
+                    {
+                        "reasoning_loop": True,
+                        "preloop_recovery": False,
+                        "paragraph_copies": 6,
+                    },
+                ),
+            ]:
+                with self.subTest(profile=profile, flags=flags):
+                    self.assertEqual(resolve(profile, flags), expected)
+                    self.assertEqual(
+                        resolve(profile, p.loop_flags(**expected)), expected
+                    )
+        for profile in (p.QWEN_PROFILE, p.INKLING_PROFILE):
+            self.assertEqual(resolve(profile, []), off)
+            self.assertEqual(
+                resolve(profile, ["--worker-reasoning-loop"]),
+                {
+                    "reasoning_loop": True,
+                    "preloop_recovery": False,
+                    "paragraph_copies": 6,
+                },
+            )
         with self.assertRaises(ValueError):
-            p.budget_arguments("worker", None, None, worker_paragraph_copies=3)
-        for runner, loop, model in [
-            ("pi", True, p.INKLING_LOW_PROFILE),
-            ("worker", False, p.INKLING_LOW_PROFILE),
-            ("worker", True, p.QWEN_PROFILE),
-        ]:
+            resolve(
+                p.INKLING_LOW_PROFILE,
+                ["--no-worker-reasoning-loop", "--worker-paragraph-copies", "3"],
+            )
+
+    def test_nonworker_and_incompatible_recovery(self):
+        p = import_module("examples.harbor-terminus.worker_profile")
+        for runner in ("pi", "terminus-2", "worker-control", "warm"):
+            self.assertEqual(p.loop_policy(runner, p.INKLING_LOW_PROFILE), {})
             with self.assertRaises(ValueError):
-                p.budget_arguments(runner, None, None, loop, True, model)
+                p.loop_policy(runner, p.INKLING_LOW_PROFILE, reasoning_loop=True)
+        with self.assertRaises(ValueError):
+            p.loop_policy("worker", p.QWEN_PROFILE, True, True)
+        with self.assertRaises(ValueError):
+            p.loop_policy("worker", p.INKLING_LOW_PROFILE, False, True)

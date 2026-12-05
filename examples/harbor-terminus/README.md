@@ -245,7 +245,7 @@ The external pi adapter stages the pinned CLI on the controller and routes its n
 
 The calendar task exercises all three agents on a fresh set of constraints and checks integrity of the inputs after submission. [Generation budgets and calendar scheduling](scheduling.md)
 
-Worker can interrupt repeated reasoning on the owned local server and ask for one concrete tool action. The Coq replay and live pilot give the observed trigger positions, costs and outcomes. [Running the detector and interpreting its results](reasoning-repetition.md#running-the-online-detector)
+On the accelerated Inkling profiles, Worker interrupts exact reasoning loops by default and returns working notes through one copy with a warning. Use `--no-worker-reasoning-loop` for a blocking comparison. The Coq replay and live pilot give the observed trigger positions, costs and outcomes. [Running the detector and interpreting its results](reasoning-repetition.md#running-the-online-detector)
 
 The offline multi-source data merger uses separate pinned agent and verifier images. Its supplemental audit checks all four merged rows and all three conflict records. [Prepare and audit the data merger](merger.md)
 

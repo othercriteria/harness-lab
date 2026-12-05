@@ -9,7 +9,6 @@ from unittest.mock import patch
 
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.inference.reasoning_stream import StreamResult
-from harness_lab.inference.repetition import ReasoningRepetition
 from harness_lab.runtime.coding_agent import LocalModel
 from harness_lab.runtime.control import DeadlineExceeded
 from harness_lab.runtime.mini_bootstrap import FormatError
@@ -224,8 +223,7 @@ class WorkerReasoningLoopTests(unittest.TestCase):
         reconcile.assert_called_once()
 
     def test_cut_retry_following_action_and_eviction(self):
-        reason = "prior reasoning\n\n" + ("repeat" * 290 + "\n\n") * 7
-        hit = ReasoningRepetition().feed(reason)
+        reason = "prior reasoning\n\n" + ("repeat" * 460 + "\n\n") * 3
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder)
             model = LocalModel(
@@ -233,6 +231,8 @@ class WorkerReasoningLoopTests(unittest.TestCase):
                 "fake",
                 {},
                 dict(
+                    interrupt_repeated_reasoning=True,
+                    paragraph_repetition_min_copies=3,
                     preloop_recovery=True,
                     total_completion_token_limit=22000,
                     max_completion_tokens_per_request=4000,
@@ -244,7 +244,6 @@ class WorkerReasoningLoopTests(unittest.TestCase):
             model.history = ObservationHistory(
                 output, dict(mode="none", keep_recent=2, safety_tokens=256)
             )
-            model.interrupt_repeated_reasoning = True
             model.agent_deadline = time.monotonic() + 30
             messages = [{"role": "user", "content": "task"}]
             fired = False
@@ -255,6 +254,8 @@ class WorkerReasoningLoopTests(unittest.TestCase):
                 self.assertTrue(kwargs["retain_interrupted_reasoning"])
                 if not fired:
                     fired = True
+                    hit = kwargs["detector"].feed(reason)
+                    self.assertEqual(hit["copies"], 3)
                     return StreamResult(None, hit, True, reason)
                 return StreamResult(
                     dict(

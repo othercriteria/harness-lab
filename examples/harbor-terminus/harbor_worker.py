@@ -8,7 +8,7 @@ from pathlib import Path
 from harbor.agents.base import BaseAgent
 from harbor.verifier.verifier import Verifier
 from prepare import CONTROL_FILE, WORKDIR
-from worker_profile import QWEN_PROFILE
+from worker_profile import QWEN_PROFILE, loop_flags
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
@@ -25,8 +25,8 @@ class Worker(BaseAgent):
         worker_profile=QWEN_PROFILE,
         seed=19550,
         worker_total_tokens=None,
-        reasoning_loop=False,
-        preloop_recovery=False,
+        reasoning_loop=None,
+        preloop_recovery=None,
         paragraph_copies=None,
         pi_reasoning_tokens=None,
         **kwargs,
@@ -141,12 +141,8 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
                 self.worker_profile,
                 str(self.seed),
                 *([str(self.worker_total_tokens)] if self.worker_total_tokens else []),
-                *(["--worker-reasoning-loop"] if self.reasoning_loop else []),
-                *(["--worker-preloop-recovery"] if self.preloop_recovery else []),
-                *(
-                    ["--worker-paragraph-copies", str(self.paragraph_copies)]
-                    if self.paragraph_copies is not None
-                    else []
+                *loop_flags(
+                    self.reasoning_loop, self.preloop_recovery, self.paragraph_copies
                 ),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,

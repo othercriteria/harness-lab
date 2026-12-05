@@ -89,7 +89,9 @@ class LocalModel:
             validate(limits)
         self.output = output
         self.calls = 0
-        self.interrupt_repeated_reasoning = False
+        self.interrupt_repeated_reasoning = limits.get(
+            "interrupt_repeated_reasoning", False
+        )
         self.interrupted_token_reserve = 0
         self.cancellation_owner = None
         self.preloop = None

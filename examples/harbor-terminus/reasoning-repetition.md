@@ -27,7 +27,7 @@ Low effort is the first model-scoped setting to try on this class of failure. A 
 The offline reader accepts native Worker chat response receipts. It prints the earliest byte position where a substantial block recurred and whether the complete response eventually emitted a tool call. From the repository root, set `trial` to the Harbor trial directory before invoking the reader.
 
 ```sh
-python3 -S examples/harbor-terminus/replay_reasoning.py "$trial"/agent/worker/request-*.response.bin
+python3 -S examples/harbor-terminus/replay_reasoning.py --max-paragraphs 12 --min-copies 6 --no-inline "$trial"/agent/worker/request-*.response.bin
 ```
 
 The reader compares complete blank-line-delimited paragraphs in the reasoning channel. It looks for a block of 1–12 paragraphs totaling at least 256 UTF-8 bytes, repeated at least six consecutive times and accounting for at least 8,192 bytes. All five triggers in 648 development responses were length-capped. A separate set of 58 archived responses had zero triggers. We selected the thresholds after inspecting failures. A more sensitive three-copy rule would also have interrupted two responses that eventually requested useful actions. Repetition in generated source and visible tool arguments is outside this rule.
@@ -47,20 +47,20 @@ On the low-effort Rust/C++ polyglot trial, four actionless responses generated 1
 The original replay scans periods through 12 paragraphs. Expanding it to 32 caught cycles of 16, 25 and 31 paragraphs in three of those four responses. Neither window fired on any of the 119 saved responses from the earlier six-task effort comparison. These are retrospective triggers. Recovering time or producing a better artifact after interruption would require a live test. [Low-effort panel](inkling-low-cross.md)
 
 ```sh
-python3 -S examples/harbor-terminus/replay_reasoning.py --max-paragraphs 32 "$trial"/agent/worker/request-*.response.bin
+python3 -S examples/harbor-terminus/replay_reasoning.py --max-paragraphs 32 --min-copies 6 --no-inline "$trial"/agent/worker/request-*.response.bin
 ```
 
 ## Running the online detector
 
-On a prepared Harbor campaign and its owned local backend, add `--worker-reasoning-loop` to a single Worker run. The experiment used the following arguments to `pair.py` in the usual GPU session wrappers.
+Accelerated Inkling Workers stream and recover by default on the prepared Harbor campaign. This example uses the low-effort profile with the usual GPU session wrappers. [Current policy and comparison flags](productive-recovery.md#run-the-three-copy-treatment)
 
 ```sh
 python examples/harbor-terminus/pair.py "$campaign" cpy-detect polyglot-c-py worker \
   --profile inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low \
-  --seed 21841 --worker-total-tokens 131072 --worker-reasoning-loop
+  --seed 21841 --worker-total-tokens 131072
 ```
 
-Worker scans streamed reasoning for an exact cycle of up to 32 paragraphs under the six-copy and byte thresholds above. It stops looking as soon as the model starts emitting visible text or a tool call. On a hit it closes the stream, records the trigger and asks the model for one concrete tool action. With ordinary recovery, the next request sees the pre-interruption conversation and that hint. All reasoning from the interrupted response, including the lead-up to the first repetition, stays in the outer trace. The model resumes with the workspace as it stood before that response. It runs under the remaining wall, request, format-repair and generation budgets. A pending checkpoint gets its checkpoint-specific repair instead.
+Worker scans streamed reasoning for an exact cycle of up to 32 paragraphs with at least three copies and 8,192 repeated bytes on accelerated Inkling. It stops looking as soon as the model starts emitting visible text or a tool call. On a hit it closes the stream, records the trigger and asks the model for one concrete tool action. The next request also receives fitted historical working notes through the first copy. With `--no-worker-preloop-recovery` it receives the hint alone alongside the pre-interruption conversation. All reasoning from the interrupted response, including the lead-up to the first repetition, stays in the outer trace. The model resumes with the workspace as it stood before that response. It runs under the remaining wall, request, format-repair and generation budgets. A pending checkpoint gets its checkpoint-specific repair instead.
 
 Each request preserves its received SSE bytes. A closed, complete response goes through the ordinary Worker tool parser. An interrupted response gets a `request-NNN.repetition.json` receipt with the byte offset, period, copy count, time and completion-token reservation. In Harbor Observatory, open the interruption event and expand **Reasoning emitted before interruption** to read the recorded text through the trigger. Only completed requests supply backend token counts. Worker initially reserves the entire interrupted request's allowance. On the qualified, owned Inkling backend it can reduce that debit once the server proves an upper bound. Both numbers appear in the interruption receipt. Whole-trial token usage remains unknown after a cut. [Cancellation accounting](#how-worker-accounts-for-a-cancellation)
 
@@ -108,7 +108,7 @@ At low effort and seed 21841, all ten live interruptions on the two polyglot tas
 | Rust/C++ polyglot | 805.88 s with blocking transport | 721.99 s from first dispatch to operator stop | The saved workspace lacked the source. Separate replay scored 0. The original Harbor verifier was interrupted. |
 | Log regex | 57.28 s with blocking transport | 47.45 s | Both passed. The new trial passed all five independent checks and its longest productive reasoning response stayed uninterrupted. |
 
-The two still-unsolved tasks had already taken 1,622 s at the Rust stop, against 1,421 s for their closest references (+14.2%) and 1,616 s for the two blocking references (+0.3%). The predeclared threshold for a substantial increase was 10% against the closest references. Rust’s uninterrupted duration and outcome remain unknown. C/Python supplies the only comparison that isolates the accounting change. **Keep the detector opt-in.** Correct cancellation accounting paid for additional attempts, but this panel found no new verified capability on either hard task. [Frozen configuration, accounting and reviews](../../results/harbor-cancellation-accounting-152.json)
+The two still-unsolved tasks had already taken 1,622 s at the Rust stop, against 1,421 s for their closest references (+14.2%) and 1,616 s for the two blocking references (+0.3%). The predeclared threshold for a substantial increase was 10% against the closest references. Rust’s uninterrupted duration and outcome remain unknown. C/Python supplies the only comparison that isolates the accounting change. At that stage we kept detection opt-in. Correct cancellation accounting paid for additional attempts, but this panel found no new verified capability on either hard task. [Frozen configuration, accounting and reviews](../../results/harbor-cancellation-accounting-152.json)
 
 An outer tokenizer-path lookup consumed about 166 GiB of host RAM during the Rust trial. The host guard measured 506 MiB of swap-out growth and stopped the verifier before Harbor recorded a reward. The separate verifier replay used the empty directory that Harbor had already exported and failed on the missing source. Standalone delegated jobs support cancellation. A scoped Harbor operator stop that records censoring and allows verification to complete is tracked in [issue 156](https://github.com/othercriteria/harness-lab/issues/156).
 
@@ -116,7 +116,7 @@ The matched panel reused historical verifier preparations. The C/Python verifier
 
 ### Keeping work through the first repeated passage
 
-For a single accelerated Inkling Worker trial, add `--worker-preloop-recovery` alongside `--worker-reasoning-loop` to try retaining earlier work after a cut. At a trigger position of `T` UTF-8 bytes with `C` copies of a `B`-byte passage, the first copy ends at `T - (C - 1) * B`. The recovery includes working notes up to that point and marks where the first copy began. A separate harness message identifies them as unverified historical thinking and asks the Worker to test a concrete step against the workspace. Checkpoint requests keep their checkpoint instruction.
+Accelerated Inkling Worker trials retain earlier work after a cut by default. At a trigger position of `T` UTF-8 bytes with `C` copies of a `B`-byte passage, the first copy ends at `T - (C - 1) * B`. The recovery includes working notes up to that point and marks where the first copy began. A separate harness message identifies them as unverified historical thinking and asks the Worker to test a concrete step against the workspace. Checkpoint requests keep their checkpoint instruction.
 
 The next request places the excerpt in a native assistant thinking turn. The adapter escapes literal Inkling control-token prefixes in the excerpt and checks the rendered thinking and following user-message boundary. The excerpt contains no tool-call fields. The Worker first measures the full prefix using the actual template and tokenizer. It preserves the existing context safety margin and aims to leave at least 1,024 reply tokens, subject to the available allowance. When the full prefix exceeds the byte or context budget, it tests at most one shorter suffix, capped at 4,096 source bytes and marked with the omitted length. If neither candidate fits, the Worker receives the short recovery instruction.
 
@@ -130,7 +130,7 @@ A cut before an eventual useful tool call identifies a *potential* disruption. W
 
 ### Repetition within one line
 
-With the detector enabled, accelerated Inkling profiles also scan for a short phrase repeated verbatim within one line of reasoning. A candidate must have a period of 16–128 UTF-8 bytes, contain whitespace and at least three distinct words, and repeat for at least 32 copies and 4,096 bytes. The detector checks every 64 Unicode characters. The first rule to trigger interrupts the request. Add `--inline --max-paragraphs 32` to the replay command to reproduce both rules.
+With the detector enabled, accelerated Inkling profiles also scan for a short phrase repeated verbatim within one line of reasoning. A candidate must have a period of 16–128 UTF-8 bytes, contain whitespace and at least three distinct words, and repeat for at least 32 copies and 4,096 bytes. The detector checks every 64 Unicode characters. The first rule to trigger interrupts the request. The current replay checks both rules by default.
 
 Rust/C++ request 017 generated 11,867 tokens in 81.71 s and returned no action. The paragraph rule missed it. Replaying its streamed fragments triggered the inline rule at byte 6,674 of 28,366, after 148 copies of a 28-byte phrase. The remaining stream occupied about 64 seconds of server time. A live recovery would consume part of that time and could change subsequent work.
 

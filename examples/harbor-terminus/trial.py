@@ -24,6 +24,7 @@ from worker_profile import (
     QWEN_PROFILE,
     add_budget_arguments,
     budget_arguments,
+    loop_policy,
     model_name,
 )
 
@@ -99,13 +100,12 @@ async def main():
     add_budget_arguments(parser)
     parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
-    budget_arguments(
+    budget_arguments(args.agent, args.worker_total_tokens, args.pi_reasoning_tokens)
+    policy = loop_policy(
         args.agent,
-        args.worker_total_tokens,
-        args.pi_reasoning_tokens,
+        args.worker_profile,
         args.worker_reasoning_loop,
         args.worker_preloop_recovery,
-        args.worker_profile,
         args.worker_paragraph_copies,
     )
     if (
@@ -218,13 +218,7 @@ async def main():
             "exclude_logs": ["*"],
             "kwargs": {
                 "task_key": task,
-                **({"reasoning_loop": True} if args.worker_reasoning_loop else {}),
-                **(
-                    {"paragraph_copies": args.worker_paragraph_copies}
-                    if args.worker_paragraph_copies is not None
-                    else {}
-                ),
-                **({"preloop_recovery": True} if args.worker_preloop_recovery else {}),
+                **policy,
                 "worker_profile": args.worker_profile,
                 "seed": args.seed,
                 **(
