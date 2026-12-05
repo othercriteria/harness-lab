@@ -49,6 +49,29 @@ For a prepared Harbor task, pass all three options to the usual guarded Worker l
 
 The first option enables streaming detection. The second lowers the minimum paragraph count from six to three while retaining the 8,192-byte repeat floor and the existing within-line rule. The third returns the interrupted reasoning through the first copy, with a warning that the notes are unverified and a request for a concrete next step. Exact interrupted text remains in the outer trace. The recovered excerpt must fit the native context, and each recovery receipt records whether the full prefix, a suffix, or only the warning fit. Replay a complete saved response with `replay_reasoning.py --max-paragraphs 32 --min-copies 3 --inline` to inspect the same rule.
 
+## What happened when Worker tried the previous tasks again?
+
+We ran one new trial per task on the accelerated 32k Inkling profile. Coq used medium reasoning (seed 20732). The other five used low (seed 21841). These choices matched their earlier traces, including the initial rendered prompts. Each run had a 900 s agent ceiling and a cumulative 131,072-token completion allowance. We selected the three controls and two polyglots before dispatch. A retrospective scan of 505 archived responses from 13 tasks identified Raman fitting as the only other task with a qualifying paragraph loop. We registered it separately before its run.
+
+| Task | Effort | Agent time | Verifier time | Cuts | Outcome |
+| --- | --- | ---: | ---: | ---: | --- |
+| Regex log | Low | 45.5 s | 15.92 s | 0 | Passed upstream and five independent cases. |
+| Log summary | Low | 13.7 s | 15.88 s | 0 | Passed. All counts matched an independent recomputation over 164 files. |
+| Coq proof | Medium | 92.9 s | 16.38 s | 0 | Passed. Both the submitted object and a fresh build verified. |
+| C/Python polyglot | Low | 187.6 s | 15.62 s | 4 | Worker stopped. No source file. |
+| Rust/C++ polyglot | Low | 230.4 s | 5.64 s | 2 | Operator stopped. No source file. |
+| Raman fitting | Low | 327.6 s | 5.78 s | 4 | Submitted JSON. Both numerical checks failed. |
+
+The first four trials used the historical verifier preparation. Before running Rust/C++ and Raman, we switched to the validated verifier with Docker init. Only the verifier Compose file changed in the prepared tasks. We recorded new task digests and verified the same images, artifact bindings and initial agent prompts. The table separates agent time from the resulting change in verifier shutdown time. [Verifier controls and backport procedure](timing.md#upgrade-an-existing-preparation)
+
+On C/Python, the first recovery added **10,365 input tokens** and elicited a compiler and interpreter version check. The next two recoveries added 2,866 and 2,384 tokens. Each retry entered a different exact cycle. The fourth cut was the third consecutive one without an intervening successful step, which exhausted Worker's format-error allowance. The run ended with no source file while substantial time and token allowance remained. The six-copy rule would also have cut the first two requests at the same position. On the last two requests the three-copy rule fired earlier on the observed stream.
+
+On Rust/C++, the retries elicited compiler probes. The model repeatedly hid the Rust entry point from rustc or exposed it to g++, reproducing the same diagnostics with renamed scratch files. An operator stopped the run after two recoveries and verified that the required source file was still absent. The earlier six-copy Rust trial was also operator-stopped. These timings describe when observation ended. They cannot establish a speedup or predict either full-budget outcome.
+
+Raman was the clearest case where recovery returned the model to relevant work. Each of its four retries immediately requested a tool. One inspected the raw delimiters. The model still treated decimal commas as field separators and fitted four integer columns in place of two real-valued columns. It submitted in 327.6 s against 623.9 s on the earlier low-effort run. On the reference fitting windows its G-band error increased from 476,990 to 792,485 and its 2D-band error fell from 516,700 to 472,519. The reference fit scores about 357 and 359. The handoff acknowledged an unphysical fit, but its claim that the spectrum lacked peaks was unsupported.
+
+**Keep the policy opt-in.** Across ten cuts, the three-copy threshold triggered before six would have on three observed prefixes. Nine subsequent requests received the entire prefix through one copy and the warning, verified on the native model input. Seven of those requests returned a tool call, and two entered another loop. None of the three interrupted tasks earned a reward. The three untouched controls passed, with Coq taking 92.9 s against 60.6 s previously even though neither run triggered the detector. These exposed single seeds show that retention can get an agent acting again. They leave the effects on reliability and typical task time open. [Trial identities, cut-by-cut replay, submitted artifacts and independent checks](../../results/inkling-three-copy-harbor.json)
+
 ## Would one rule across newlines work better?
 
 An offline prototype looked for exact periodic bytes across paragraph boundaries, covering periods up to 4,608 bytes. We froze the rule and a 308-record sample before running it. It caught all 20 existing positives with uncensored completions, and caught the Rust single-line case at the same offset. On 14 measurable earlier triggers, its timing advance rounded to zero or one second. It found no additional natural case among 36 previously missed actionless caps and would have interrupted none of the 155 selected long, productive controls.
