@@ -95,22 +95,38 @@ def loop_flags(reasoning_loop=None, preloop_recovery=None, paragraph_copies=None
 
 
 DEFAULT_WORKER_REQUEST_LIMIT = 128
+DEFAULT_WORKER_TOTAL_TOKENS = 131072
 
 
-def add_request_limit(parser, *, default=None):
+def default_call_limit(agent_seconds):
+    return 256 if agent_seconds >= 900 else DEFAULT_WORKER_REQUEST_LIMIT
+
+
+def add_call_limits(parser):
     parser.add_argument(
         "--worker-request-limit",
         type=int,
-        default=default,
-        help=f"Maximum model requests in a Worker trial (default {DEFAULT_WORKER_REQUEST_LIMIT})",
+        help="Maximum model requests (default 128, or 256 for 900 s and longer)",
+    )
+    parser.add_argument(
+        "--worker-tool-limit",
+        type=int,
+        help="Maximum tool calls (same defaults as requests)",
     )
 
 
 def add_budget_arguments(parser):
-    add_loop_arguments(parser)
-    add_request_limit(parser)
     parser.add_argument(
-        "--worker-total-tokens", type=int, help="Cumulative Worker generation allowance"
+        "--native-agent-seconds",
+        type=int,
+        help="Agent phase ceiling for a native layout model trial (default 240 seconds)",
+    )
+    add_loop_arguments(parser)
+    add_call_limits(parser)
+    parser.add_argument(
+        "--worker-total-tokens",
+        type=int,
+        help=f"Cumulative Worker generation allowance (default {DEFAULT_WORKER_TOTAL_TOKENS})",
     )
     parser.add_argument(
         "--pi-reasoning-tokens",
@@ -120,13 +136,18 @@ def add_budget_arguments(parser):
 
 
 def budget_arguments(
-    runner, worker_total_tokens, pi_reasoning_tokens, worker_request_limit=None
+    runner,
+    worker_total_tokens,
+    pi_reasoning_tokens,
+    worker_request_limit=None,
+    worker_tool_limit=None,
 ):
     args = []
     for flag, value, allowed, minimum in (
         ("--worker-total-tokens", worker_total_tokens, "worker", 1),
         ("--pi-reasoning-tokens", pi_reasoning_tokens, "pi", 0),
         ("--worker-request-limit", worker_request_limit, "worker", 1),
+        ("--worker-tool-limit", worker_tool_limit, "worker", 1),
     ):
         if value is not None:
             if runner != allowed or value < minimum:
