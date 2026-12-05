@@ -620,6 +620,25 @@ class Evidence(RunCatalog):
     def trial(self, run, trial):
         return self.child(self.child(self.child(self.root, run), "experiment"), trial)
 
+    def interrupted_reasoning(self, run, trial, event):
+        from harness_lab.inference.reasoning_stream import read_interrupted_reasoning
+
+        if not re.fullmatch(r"(?:[\w-]+/)?request-[0-9]+", event) or not self.allowed_artifact(event + ".request.json"):
+            raise ValueError("Invalid interrupted request identifier")
+        root = self.trial(run, trial)
+        for component in event.split("/")[:-1]:
+            root = self.child(root, component)
+        prefix = event.split("/")[-1]
+        receipt = self.read(self.child(root, prefix + ".repetition.json"))
+        if not receipt or receipt.get("event") != "reasoning_repetition_interrupted":
+            raise ValueError("No recorded reasoning interruption")
+        raw = self.child(root, prefix + ".stream.sse")
+        if not raw.is_file():
+            raise ValueError("Recorded stream unavailable")
+        position = (receipt.get("detection") or {}).get("reasoning_position_bytes")
+        with raw.open("rb") as stream:
+            return {"text": read_interrupted_reasoning(stream, position), "bytes": position}
+
     def artifact(self, run, trial, name):
         if not self.allowed_artifact(name):
             raise ValueError("Artifact is not in the read-only allowlist")
@@ -766,6 +785,7 @@ class Evidence(RunCatalog):
                 cut = self.read(directory / (prefix + ".repetition.json")) if not response else None
                 if cut and cut.get("event") == "reasoning_repetition_interrupted":
                     state = "reasoning loop interrupted"
+                    record["interrupted_reasoning"] = True
                     request_end = {
                         "state": state,
                         "reason": "Worker closed the stream after repeated reasoning.",
@@ -1008,6 +1028,8 @@ class Handler(BaseHTTPRequestHandler):
                     arg("trial"),
                     start=int(arg("start")) if arg("start") else None,
                 )
+            elif route.path == "/api/interrupted-reasoning":
+                data = self.evidence.interrupted_reasoning(arg("run"), arg("trial"), arg("event"))
             elif route.path == "/api/artifact":
                 data = self.evidence.artifact(arg("run"), arg("trial"), arg("name"))
             elif route.path in ("/", "/app.js", "/style.css"):

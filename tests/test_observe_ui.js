@@ -571,6 +571,24 @@ assert.equal(vm.runInContext('runOutcomeSummary(fullComparisonRun)',context),'1/
 console.log('Partial comparison reviews count only explicit accepted rows (issue #39).');
 
 async function paginationRefreshChecks(){
+  const priorFetch = context.fetch;
+  let reasoningFetches = 0;
+  context.fetch = async url => {
+    assert.match(url, /interrupted-reasoning.*event=request-017/);
+    reasoningFetches++;
+    return {ok:true,json:async()=>({text:'<script>recorded thought</script>'})};
+  };
+  const cut = {id:'request-017',kind:'model',state:'reasoning loop interrupted',interrupted_reasoning:true};
+  context.cutEvent = cut;
+  assert.match(text(vm.runInContext('eventCard(cutEvent,true)',context)), /Reasoning emitted before interruption/);
+  const details = vm.runInContext('interruptedReasoning(cutEvent)',context);
+  assert.equal(reasoningFetches,0);
+  details.open = true; await details.toggle();
+  assert.match(text(details), /<script>recorded thought<\/script>/);
+  const refreshed = vm.runInContext('interruptedReasoning(cutEvent)',context);
+  refreshed.open = true; await refreshed.toggle();
+  assert.equal(reasoningFetches,1);
+  context.fetch = priorFetch;
   const calls=[];
   let hold=null;
   context.fetch=async url=>{

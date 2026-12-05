@@ -213,7 +213,8 @@ def _events(response, wire, deadline):
     while True:
         data = response.read1(16384)
         available = WIRE_LIMIT - total
-        wire.write(data[:available])
+        if wire is not None:
+            wire.write(data[:available])
         total += len(data)
         if time.monotonic() >= deadline:
             raise TimeoutError("Streaming completion deadline expired")
@@ -241,6 +242,40 @@ def _events(response, wire, deadline):
         del pending[:pos]
         if len(pending) + frame_bytes > EVENT_LIMIT:
             raise ValueError("SSE event byte limit exceeded")
+
+
+def read_interrupted_reasoning(stream, byte_count):
+    """Decode reasoning through the recorded trigger position, excluding read-ahead."""
+    if type(byte_count) is not int or not 0 < byte_count <= MESSAGE_LIMIT:
+        raise ValueError("Missing or invalid interruption byte position")
+    reasoning = bytearray()
+    for frame in _events(stream, None, math.inf):
+        if frame == b"[DONE]":
+            break
+        chunk = json.loads(frame)
+        choices = chunk.get("choices") if isinstance(chunk, dict) else None
+        if (
+            not isinstance(choices, list)
+            or len(choices) != 1
+            or not isinstance(choices[0], dict)
+        ):
+            break
+        delta = choices[0].get("delta")
+        if (
+            not isinstance(delta, dict)
+            or delta.get("content")
+            or delta.get("tool_calls")
+        ):
+            break
+        part = delta.get("reasoning_content")
+        if part is None:
+            continue
+        if not isinstance(part, str):
+            break
+        reasoning.extend(part.encode("utf-8")[: byte_count - len(reasoning)])
+        if len(reasoning) == byte_count:
+            return reasoning.decode("utf-8")
+    raise ValueError("Recorded stream does not contain reasoning through the trigger")
 
 
 def _shutdown(sock):
