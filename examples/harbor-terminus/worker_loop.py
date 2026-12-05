@@ -17,7 +17,12 @@ LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB))
 
 from prepare import CONTROL_FILE, WORKDIR
-from worker_profile import QWEN_PROFILE, model_name
+from worker_profile import (
+    INKLING_DSPARK_PROFILE,
+    INKLING_LOW_PROFILE,
+    QWEN_PROFILE,
+    model_name,
+)
 
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.context.recovery import FreshContext
@@ -294,6 +299,8 @@ def main():
         limits["total_completion_token_limit"] = options.token_limit
     if options.worker_reasoning_loop:
         limits["interrupt_repeated_reasoning"] = True
+        if profile in (INKLING_DSPARK_PROFILE, INKLING_LOW_PROFILE):
+            limits["inline_reasoning_repetition"] = True
     if profile != QWEN_PROFILE:
         # The 2k reasoning cap and deadline policy belong to the Qwen recipe.
         # Both warm and real Inkling requests use the server profile's native effort.

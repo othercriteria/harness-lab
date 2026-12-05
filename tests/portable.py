@@ -36,6 +36,7 @@ CASES = (
     "tests.test_host_memory",
     "tests.test_model_registry",
     "tests.test_reasoning_repetition",
+    "tests.test_inline_repetition",
     "tests.test_preloop_recovery",
     "tests.test_reasoning_stream",
     "tests.test_cancellation_accounting",
