@@ -150,6 +150,8 @@ From the Lab checkout, point Observatory at the experiment directory containing 
 python3 -S scripts/observe.py --harbor "$HARBOR_SMOKE_ROOT"
 ```
 
+When both a parent campaign and its recovery directory are registered, search for the parent name to find both. The recovery appears as `parent/recovery`. To open it directly, append `?run=parent%2Frecovery` to the viewer address. A Worker can appear as soon as Harbor writes its trial lock. Its prefix warmup shows the request until a completion receipt arrives, then shows the elapsed time and prompt tokens. A request alone cannot establish that the model is still running.
+
 Open the loopback address it prints. **Follow newest** selects the latest scored attempt. Each trial lists its runner and model. Worker rows show model requests, tool calls, checkpoints and structured handoffs. Terminus-2 rows show the native trajectory as Harbor publishes it. Expand a turn to see its terminal actions and observed output. **Diff & verification** shows Harbor's upstream reward. Agent and verifier times come from Harbor's phase records. A failed or interrupted attempt stays visible even when it earned a numeric reward. The original Terminus trace lives at `agent/trajectory.json`. Scripted controls are available in the trial directories.
 
 ## Reproduce the two-task follow-up
