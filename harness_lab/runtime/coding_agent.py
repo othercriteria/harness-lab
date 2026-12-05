@@ -26,6 +26,7 @@ from harness_lab.runtime.mini_bootstrap import (
 )
 from harness_lab.runtime.protocol import remaining_completion_tokens
 from harness_lab.runtime.sandbox import ScratchState, perform_tool, write_json
+from harness_lab.tools.command_timeout import with_timeout
 
 TOOL_OUTPUT_CHARS = 12000
 
@@ -33,9 +34,11 @@ TOOL_OUTPUT_CHARS = 12000
 def bash_tool(limits):
     """Describe this runtime without mutating the upstream tool schema."""
     tool = copy.deepcopy(BASH_TOOL)
+    maximum = limits.get("max_command_timeout_seconds")
+    duration = "Default" if maximum is not None else "At most"
     tool["function"]["description"] = (
         "Run bash in a fresh shell in /workspace. "
-        f"At most {limits.get('tool_timeout_seconds', 10)} seconds per call, "
+        f"{duration} {limits.get('tool_timeout_seconds', 10)} seconds per call, "
         "within remaining agent time. "
         f"Output is stdout then stderr, limited to {TOOL_OUTPUT_CHARS} characters "
         "(truncated=true omits the tail). Save long output under /workspace and read "
@@ -57,7 +60,7 @@ def bash_tool(limits):
             " Use run_checks for verification commands; it displays bounded beginning/end"
             " output and records command/file evidence."
         )
-    return tool
+    return with_timeout(tool, maximum)
 
 
 class LocalModel:
@@ -288,7 +291,11 @@ class LocalModel:
             if self.limits.get("run_checks", False):
                 from harness_lab.tools.run_checks import TOOL as CHECK_TOOL
 
-                payload["tools"].append(CHECK_TOOL)
+                payload["tools"].append(
+                    with_timeout(
+                        CHECK_TOOL, self.limits.get("max_command_timeout_seconds")
+                    )
+                )
         if self.fresh_context and self.fresh_context.summary_enabled:
             from harness_lab.context.checkpoint import REPLY_TOKENS, THINK_TOKENS
             from harness_lab.context.checkpoint import tool as checkpoint_tool
@@ -661,6 +668,7 @@ class LocalModel:
                     write_file_enabled=self.limits.get("whole_file_write", False),
                     read_file_enabled=self.limits.get("read_file", False),
                     run_checks_enabled=self.limits.get("run_checks", False),
+                    max_command_timeout=self.limits.get("max_command_timeout_seconds"),
                     max_calls=max_calls,
                 )
             except FormatError as error:
@@ -1345,6 +1353,8 @@ class IsolatedEnvironment:
                 "tool": "run_checks",
                 "arguments": check_arguments,
             }
+        if "timeout_seconds" in action:
+            options["command_timeout"] = action["timeout_seconds"]
         if editing:
             from harness_lab.runtime.sandbox_worker import validate_edit_arguments
 
@@ -1376,7 +1386,12 @@ class IsolatedEnvironment:
             output["remaining_agent_seconds"] = max(
                 0.0, round(self.agent_deadline - time.monotonic(), 1)
             )
-        if checking:
+        if "command_budget" in result and (
+            result.get("stopped_by")
+            or result["command_budget"]["requested_seconds"] is not None
+        ):
+            output["command_budget"] = result["command_budget"]
+        if checking and result.get("executed", True):
             output["output"], output["output_window"] = bounded_output(
                 text, TOOL_OUTPUT_CHARS
             )

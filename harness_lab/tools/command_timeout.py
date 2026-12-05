@@ -1,0 +1,51 @@
+"""Optional synchronous command budgets for a controller that can enforce them."""
+
+import copy
+import json
+
+from harness_lab.tools.arguments import load_arguments
+
+
+def with_timeout(tool, maximum):
+    if maximum is None:
+        return tool
+    tool = copy.deepcopy(tool)
+    tool["function"]["parameters"]["properties"]["timeout_seconds"] = {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": maximum,
+        "description": "Shell time limit for this call. Ends earlier if agent time runs low.",
+    }
+    return tool
+
+
+def command_timeouts(calls, maximum):
+    """Remove the controller argument before handing commands to their parsers."""
+    commands = []
+    overrides = {}
+    for call in calls:
+        function = call["function"]
+        if function["name"] in ("bash", "run_checks"):
+            args = load_arguments(function["arguments"])
+            if isinstance(args, dict) and "timeout_seconds" in args:
+                seconds = args.pop("timeout_seconds")
+                if type(seconds) is not int or not 1 <= seconds <= maximum:
+                    raise ValueError(
+                        f"timeout_seconds must be an integer from 1 to {maximum}"
+                    )
+                overrides[call["id"]] = seconds
+                call = {**call, "function": {**function, "arguments": json.dumps(args)}}
+        commands.append(call)
+    return commands, overrides
+
+
+def effective_timeout(requested, default, maximum, remaining, *, reserve):
+    """Admit a synchronous command using the time available at dispatch."""
+    if requested is not None and (
+        type(requested) is not int or not 1 <= requested <= maximum
+    ):
+        raise ValueError("Invalid command timeout")
+    seconds = default if requested is None else requested
+    if remaining is None:
+        return seconds
+    return max(0, min(seconds, int(remaining - reserve)))

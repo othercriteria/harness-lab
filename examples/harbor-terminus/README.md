@@ -96,6 +96,12 @@ done
 
 For a single newly built task on an owned endpoint, use `trial.py TASK worker NAME http://127.0.0.1:PORT --prepared-images` in the clean controller environment above. For the reference scored Worker pair, choose a fresh label and receipts directory in the GPU command above and append `worker` to the final `pair.py` invocation. The warm-up sends one request with Worker’s actual tools, system prompt and public task and discards the single generated token. Each trial records its trajectory and handoff under `agent/worker/`. The model can read historical checks and work in the original image directory through `/workspace`. Bash commands run as an unprivileged user. Files in the workspace and `/tmp` persist between calls. The supervisor reaps background processes at the end of each call.
 
+### Synchronous shell timeouts
+
+Harbor Worker gives `bash` and `run_checks` 10 seconds by default. Pass an integer `timeout_seconds` from 1 to 60 for a particular command, for example `{"command":"make test","cwd":".","timeout_seconds":45}` with `run_checks`. The controller clamps the wait to the time available at dispatch, reserving five seconds for cleanup and returning control. A command can finish early. An inner shell utility such as GNU `timeout` can also stop it earlier.
+
+A harness cutoff returns the captured stdout and stderr with `exception_info=tool_wall_limit`. The supervisor reaps the command's descendants. A command declined at the reserve returns `agent_time_reserve` and creates no check evidence. The per-tool trace records requested and effective time for shell commands. The model sees those numbers on a stop or when it requested a limit. On replay, a concurrency probe returned a measurement at 15.3 seconds and exposed a flaw in its test. Two G-code renders still produced no image with extra time. [Audit and isolated replays](../../results/harbor-tool-timeout-audit-041.json) · [Asynchronous command proposal](https://github.com/othercriteria/harness-lab/issues/162)
+
 ## Terminus-2 results on the reference workstation
 
 | Task | Agent | Environment + agent setup | Verification phase | Whole Harbor trial | Upstream reward |
