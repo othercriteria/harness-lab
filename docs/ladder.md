@@ -28,4 +28,6 @@ Shared verification code handles how to obtain and record evidence. The delegate
 
 Trace the task dispatcher and imports before retiring a versioned grader. In the [SQLite grader](../harness_lab/task_graders/sqlite_migrations.py), v2 through v4 use `check_cli`. The v5 and core-guided variants use `check_cli_and_container_validation`, which runs the same CLI checks and then observes how `apply()` handles invalid containers.
 
+For new `sqlite-migrations-core-guided-v8` trials, select `--protocol sqlite-600-32k-ledger-case-v2`. It runs the 32 earlier behavioral checks and compares two real planner calls with the same applied migration. SQLite resolves both `schema_migrations` and `SCHEMA_MIGRATIONS` to the ledger. The planner must report version 1 as applied in both databases. The new protocol allows 128 requests and reserves 30 of its 600 seconds for verification. The December 4 trials used `cli-state-v1`. [Replay and original scores](../results/sqlite-ledger-case-140.json)
+
 The trusted trial runner selects the grader explicitly. List packaged modules in `harness_lab/runtime-files.txt` so frozen runs carry their exact source. [Separately frozen grader bundles](https://github.com/othercriteria/harness-lab/issues/112) are tracked as follow-up work.

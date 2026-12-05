@@ -45,9 +45,10 @@ class Probe:
 
 
 class Gate:
-    def __init__(self, runtime, submission, output):
+    def __init__(self, runtime, submission, output, *, revision="cli-state-v1"):
         if output.resolve().is_relative_to(submission.resolve()):
             raise ValueError("Gate output must be outside the submission tree")
+        self.revision = revision
         self.runtime = (
             runtime.for_evaluation()
             if getattr(runtime, "test_library", None) is not None
@@ -65,6 +66,7 @@ class Gate:
             output / "protocol.json",
             {
                 "version": 1,
+                "behavioral_gate": revision,
                 "fixture_generator_seed": 20261102,
                 "limits": "Ordinary solver resource limits; no private tests or observations mounted",
                 "authority": "Outer comparisons, never candidate test-report fields",
@@ -208,6 +210,7 @@ class Gate:
 
     def finish(self):
         report = {
+            "behavioral_gate": self.revision,
             "passed": bool(self.records) and all(r["passed"] for r in self.records),
             "checks": self.records,
             "sandbox_calls": self.calls,
@@ -222,8 +225,12 @@ class Gate:
         return report
 
 
-def verify_behavior(runtime, submission, task, output):
-    gate = Gate(runtime, submission, output)
+def verify_behavior(runtime, submission, task, output, *, revision="cli-state-v1"):
+    if revision not in ("cli-state-v1", "sqlite-ledger-case-v2"):
+        raise ValueError(f"Unknown external behavioral gate: {revision}")
+    if revision == "sqlite-ledger-case-v2" and task != "sqlite-migrations-core-guided-v8":
+        raise ValueError(f"Ledger casing verification has not been admitted for {task}")
+    gate = Gate(runtime, submission, output, revision=revision)
     if task == "build-flow":
         from harness_lab.task_graders.build_flow.step_fingerprints import check
     elif task in {
@@ -267,6 +274,12 @@ def verify_behavior(runtime, submission, task, output):
         raise ValueError(f"No external behavioral gate for {task}")
     try:
         check(gate)
+        if revision == "sqlite-ledger-case-v2":
+            from harness_lab.task_graders.sqlite_ledger_case import (
+                check_ledger_spelling,
+            )
+
+            check_ledger_spelling(gate)
         if task in {"build-flow-core", "build-flow-persistence-v2"}:
             from harness_lab.task_graders.build_flow.output_paths import (
                 check as check_output_paths,

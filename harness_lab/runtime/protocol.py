@@ -222,7 +222,7 @@ def load_protocol(name, root=PROJECT):
         raise ValueError("Agent ceiling must preserve verification reserve")
     if data["max_completion_tokens_per_request"] > data["total_completion_token_limit"]:
         raise ValueError("Per-request cap exceeds total token budget")
-    if data.get("behavioral_gate") not in (None, "cli-state-v1"):
+    if data.get("behavioral_gate") not in (None, "cli-state-v1", "sqlite-ledger-case-v2"):
         raise ValueError("Unknown external behavioral gate")
     policy = data.get("context_policy")
     if policy is not None:
@@ -283,6 +283,11 @@ def requires_outer_adjudication(metadata):
 
 
 def require_task_protocol(metadata, limits):
+    if (
+        limits.get("behavioral_gate") == "sqlite-ledger-case-v2"
+        and metadata.get("id") != "sqlite-migrations-core-guided-v8"
+    ):
+        raise ValueError("Ledger casing verification is admitted only for sqlite-migrations-core-guided-v8")
     if metadata.get("kind") == "delegated-repository":
         if metadata.get("admission_status") != "admitted":
             raise ValueError("Delegated public-contract review is not complete")
