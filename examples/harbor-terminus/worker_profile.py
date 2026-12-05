@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parents[2]
+FLASH_NEXT_PROFILE = "flash-next-mapped-32k"
 GPT_OSS_LOW_PROFILE = "gpt-oss120b-low-24k-cpu28-ub512-fit3072"
 QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
 INKLING_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536"
@@ -12,6 +13,7 @@ INKLING_DSPARK_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512"
 INKLING_LOW_PROFILE = INKLING_DSPARK_PROFILE + "-effort-low"
 ACCELERATED_INKLING = (INKLING_DSPARK_PROFILE, INKLING_LOW_PROFILE)
 MODEL_PROFILES = (
+    FLASH_NEXT_PROFILE,
     GPT_OSS_LOW_PROFILE,
     QWEN_PROFILE,
     INKLING_PROFILE,
@@ -21,8 +23,11 @@ MODEL_PROFILES = (
 
 
 def validate_runner(profile, runner):
-    if profile == GPT_OSS_LOW_PROFILE and runner not in {"worker", "worker-control"}:
-        raise ValueError("The GPT-OSS profile requires an explicit Worker runner")
+    if profile in (GPT_OSS_LOW_PROFILE, FLASH_NEXT_PROFILE) and runner not in {
+        "worker",
+        "worker-control",
+    }:
+        raise ValueError(f"{profile} requires an explicit Worker runner")
 
 
 def worker_inference(profile, limits):
@@ -47,6 +52,12 @@ def worker_inference(profile, limits):
     if profile != QWEN_PROFILE:
         limits.pop("reasoning_budget_tokens")
         limits.pop("reasoning_deadline")
+    if profile == FLASH_NEXT_PROFILE:
+        # The pinned template enables thinking, xhigh effort and history by default.
+        # Leave template kwargs absent, as in the qualified mapped requests.
+        return json.loads((LAB / "configs/servers.json").read_bytes())[profile][
+            "sampling"
+        ]
     return {"temperature": 0.6}
 
 

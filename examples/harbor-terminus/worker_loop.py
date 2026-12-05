@@ -20,6 +20,7 @@ from prepare import CONTROL_FILE, WORKDIR
 from worker_profile import (
     ACCELERATED_INKLING,
     DEFAULT_WORKER_TOTAL_TOKENS,
+    FLASH_NEXT_PROFILE,
     QWEN_PROFILE,
     add_call_limits,
     add_loop_arguments,
@@ -212,18 +213,31 @@ class WarmModel(LocalModel):
     def count_tokens(self, payload, phase):
         request = {**payload, "max_tokens": 1}
         write_json(self.output / "warmup.request.json", request)
+        timeout = self.limits.get("prefix_warmup_timeout_seconds", 90)
+        if "prefix_warmup_timeout_seconds" in self.limits:
+            rendered = self.context_post("apply-template", request, "warmup")["prompt"]
+            if (
+                "Reasoning effort is set to xhigh." not in rendered
+                or not rendered.endswith("<|im_start|>assistant\n<think>\n")
+            ):
+                raise ValueError("Unexpected Flash-Next native thinking template")
         started = time.monotonic()
         req = urllib.request.Request(
             self.origin + "/v1/chat/completions",
             data=json.dumps(request).encode(),
             headers={"Content-Type": "application/json"},
         )
-        with self.opener.open(req, timeout=90) as response:
+        with self.opener.open(req, timeout=timeout) as response:
             result = json.load(response)
         write_json(
             self.output / "warmup.json",
             {
                 "usage": result["usage"],
+                **(
+                    {"timings": result.get("timings"), "http_timeout_seconds": timeout}
+                    if "prefix_warmup_timeout_seconds" in self.limits
+                    else {}
+                ),
                 "seconds": time.monotonic() - started,
                 "messages_sha256": hashlib.sha256(
                     json.dumps(request["messages"]).encode()
@@ -377,6 +391,9 @@ def main():
         if profile in ACCELERATED_INKLING:
             limits["inline_reasoning_repetition"] = True
     sampling = worker_inference(profile, limits)
+    if mode == "warm" and profile == FLASH_NEXT_PROFILE:
+        # The largest prior mapped cold start took 240 s for only 1,245 tokens.
+        limits["prefix_warmup_timeout_seconds"] = 900
     config = configure_agent(
         json.loads((LAB / "configs/agent.json").read_text()),
         limits,
@@ -411,7 +428,7 @@ def main():
     env.agent_deadline = model.agent_deadline = time.monotonic() + budget
     model.fresh_context.start(env.agent_deadline, budget)
     try:
-        with deadline(budget):
+        with deadline(limits.get("prefix_warmup_timeout_seconds", budget)):
             outcome = agent.run(task_text)
     except Warmed:
         if mode == "warm":
