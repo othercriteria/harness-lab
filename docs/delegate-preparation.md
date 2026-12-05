@@ -154,6 +154,9 @@ for a stated role and task range. Prior ladder success is a reason to try an
 apprentice task, not evidence that the model can review or hand off work well.
 Qualification never grants the local model more host access.
 
+For a worked decision about when to stop qualifying a candidate, see the
+[Flint comparison on graded tasks and delegated maintenance](flint-worker-qualification.md).
+
 1. **Establish operational fit.** Reuse known weights and placement evidence;
    record exact identities, resource limits and session restoration ownership.
    Diff effective inference settings against the prior working recipe, including

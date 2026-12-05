@@ -1,0 +1,1076 @@
+{
+  "issue": "https://github.com/othercriteria/harness-lab/issues/20",
+  "scope": "Flint as deployed on the reference RTX 4090. Scored developer assignments, one previously exposed feasible/impossible codec family, and a separately guarded placement timing probe.",
+  "historical": {
+    "codec_confirmation_groups": {
+      "comparison-confirm-flint-blocker": {
+        "trials": 20,
+        "full_acceptances": 20,
+        "seeds": [
+          6300,
+          6319
+        ],
+        "median_task_s": 30.244,
+        "median_task_plus_external_s": 30.244,
+        "task_ids": [
+          "contract-codec-a"
+        ],
+        "profiles": [
+          "flint-32k"
+        ]
+      },
+      "comparison-confirm-flint-codec": {
+        "trials": 20,
+        "full_acceptances": 20,
+        "seeds": [
+          6300,
+          6319
+        ],
+        "median_task_s": 23.146,
+        "median_task_plus_external_s": 24.719,
+        "task_ids": [
+          "contract-codec-b"
+        ],
+        "profiles": [
+          "flint-32k"
+        ]
+      },
+      "comparison-confirm-flint-frame": {
+        "trials": 5,
+        "full_acceptances": 4,
+        "seeds": [
+          6300,
+          6304
+        ],
+        "median_task_s": 35.447,
+        "median_task_plus_external_s": 35.447,
+        "task_ids": [
+          "frame-decoder-focused"
+        ],
+        "profiles": [
+          "flint-32k"
+        ]
+      },
+      "comparison-confirm-flint-worklog": {
+        "trials": 2,
+        "full_acceptances": 1,
+        "seeds": [
+          6300,
+          6301
+        ],
+        "median_task_s": 332.158,
+        "median_task_plus_external_s": 332.158,
+        "task_ids": [
+          "tabreport-diff"
+        ],
+        "profiles": [
+          "flint-48k"
+        ]
+      },
+      "comparison-confirm-anchor-codec": {
+        "trials": 20,
+        "full_acceptances": 20,
+        "seeds": [
+          6400,
+          6419
+        ],
+        "median_task_s": 48.571,
+        "median_task_plus_external_s": 50.11,
+        "task_ids": [
+          "contract-codec-b"
+        ],
+        "profiles": [
+          "qwen38-27b-xhigh-24k-temp06-dflash3-ub128-fit2304"
+        ]
+      },
+      "comparison-confirm-anchor-blocker": {
+        "trials": 20,
+        "full_acceptances": 20,
+        "seeds": [
+          6400,
+          6419
+        ],
+        "median_task_s": 49.645,
+        "median_task_plus_external_s": 49.645,
+        "task_ids": [
+          "contract-codec-a"
+        ],
+        "profiles": [
+          "qwen38-27b-xhigh-24k-temp06-dflash3-ub128-fit2304"
+        ]
+      },
+      "comparison-confirm-coder-blocker": {
+        "trials": 20,
+        "full_acceptances": 20,
+        "seeds": [
+          6500,
+          6519
+        ],
+        "median_task_s": 22.778,
+        "median_task_plus_external_s": 22.778,
+        "task_ids": [
+          "contract-codec-a"
+        ],
+        "profiles": [
+          "comparison-coder-32k-cpu32-fit2048"
+        ]
+      },
+      "comparison-final-codec": {
+        "trials": 20,
+        "full_acceptances": 20,
+        "seeds": [
+          10000,
+          10019
+        ],
+        "median_task_s": 21.552,
+        "median_task_plus_external_s": 23.05,
+        "task_ids": [
+          "contract-codec-b"
+        ],
+        "profiles": [
+          "flint-32k"
+        ]
+      },
+      "comparison-final-blocker-temp06": {
+        "trials": 20,
+        "full_acceptances": 20,
+        "seeds": [
+          10200,
+          10219
+        ],
+        "median_task_s": 13.978,
+        "median_task_plus_external_s": 13.978,
+        "task_ids": [
+          "contract-codec-a"
+        ],
+        "profiles": [
+          "comparison-coder-32k-cpu32-fit2048-temp06"
+        ]
+      }
+    },
+    "individual_confirmation_receipts_sha256": "21e02924325c7e4198bab90fb4b878045d431892aa247b2d5b26f60a79c11999",
+    "developer_panel": {
+      "qwen": {
+        "accepted": 7,
+        "trials": 9,
+        "task_seconds": 1334.2624081829563
+      },
+      "flint": {
+        "accepted": 2,
+        "trials": 9,
+        "task_seconds": 1850.3154245452024
+      },
+      "coder": {
+        "accepted": 1,
+        "trials": 9,
+        "task_seconds": 1134.497489115689
+      }
+    },
+    "developer_scope": "Nine selected development cases: three clean/defective review pairs, one test-writing replay, one fresh refactor and one documentation-repair replay. One seed per case/model. Practical pinned recipes with different weights, sampling, context and placement; no pure model causal effect, held-out quality estimate or reliability claim.",
+    "independent_later_screen": "results/frontier-codec-joint-decision-001.json",
+    "release_channel_js": "results/release-channel-pilot-001.json",
+    "historical_worker": "results/delegate-model-characterization-conclusions-001.json"
+  },
+  "sqlite_driver": {
+    "flint": {
+      "job": "211a3940e68641c8b2cbc191165a062c",
+      "package": "ace123741ec5572ac7f986ad2dd4a7ab09b514d8fd77fb7f43d0016de3076847",
+      "seed": 22041,
+      "agent_s": 188.16025135701057,
+      "task_s": 190.05375099400408,
+      "dispatch_s": 252.97767744600424,
+      "returned_completion_tokens": 14146,
+      "calls": 15,
+      "tools": 23,
+      "clean": true,
+      "registered_checks_passed": true,
+      "decision": "accepted_with_repairs",
+      "patch_sha256": "1a1d857b3999ec465144b72524b2dc6aa8235c064db1ffcd38497653e1974e48",
+      "summary_sha256": "78f0e1d8427bfe5451481dbd6881e868ec8a5d04645592f6842a3a25350fdabf",
+      "review_sha256": "6cf94802407f65145886d9705edd104bce2beb486c828582c9aebe4719d1a73e"
+    },
+    "inkling": {
+      "job": "695251f57494484abaa9bf1eefd7aa3d",
+      "package": "9e3f0e0b3646c1f4eaf8df1809ee7577e4dead62a3fb9d5eead4cead9163a3d3",
+      "seed": 22041,
+      "agent_s": 71.8192861059797,
+      "task_s": 73.70943474199157,
+      "dispatch_s": 98.58079743999406,
+      "returned_completion_tokens": 8197,
+      "calls": 10,
+      "tools": 10,
+      "clean": true,
+      "registered_checks_passed": true,
+      "decision": "accepted_with_repairs",
+      "patch_sha256": "7beb258f642a1673a1ccafebc88bacfd029f2838b12cb16328c05f6a51822850",
+      "summary_sha256": "2b73a6e19c557acd0d31e48ccfe45f1605e5f58fbe095e214e50211e715c3fe7",
+      "review_sha256": "43e63c3d1d3c1784ed839da8f92af423cdae95837e6e2549a694ad520e3b57e9"
+    },
+    "original_and_repaired_checks_agree": true,
+    "reviewed_driver_sha256": "323c989a91a9f49510936a86a9d55b0b5168d4685f408030c2a3bdde4dbb91da",
+    "handoff_citations": [
+      "o0022",
+      "o0020",
+      "o0019"
+    ],
+    "repair": "Removed one extra blank line after imports for Ruff I001.",
+    "freeze": {
+      "seed": 22041,
+      "task_seconds": 240,
+      "verification_seconds": 20,
+      "snapshot_id": "368cedd56aafb63c9cf1bec4820e528692c316981d813a29c27521dd8ede5167",
+      "equal_brief_snapshot_and_checks": true,
+      "protocol_inkling_vs_flint": {
+        "context_capacity_tokens": [
+          32768,
+          49152
+        ],
+        "reasoning_budget_tokens": [
+          null,
+          2048
+        ],
+        "reasoning_deadline": [
+          null,
+          {
+            "decode_tokens_per_second": 75,
+            "reasoning_fraction": 0.75,
+            "response_reserve_seconds": 15
+          }
+        ],
+        "step_limit": [
+          128,
+          64
+        ]
+      }
+    },
+    "case_check": "Both original and reviewed Flint drivers discriminated the reference from both archived faulty planners in isolated evaluations.",
+    "source_sha256": "512e0a061ebaf2f8cadd5c6c7b3f221a83ef6daeb0343d6efddfec5e3bb5d01f"
+  },
+  "provenance": {
+    "prospective_plan_sha256": "5768d8290dc66c0b5a0e9da23d5f54ed667bbf6a934c4bf17c06ea864dbcac18",
+    "timestamp_freeze_sha256": "e8730f9f2cd4ee779c9733a1f901a2765602676fabb0c928d46ba18bb6f7004a",
+    "codec_freeze_sha256": "f7ef7292c2f042617808b01b031100148fe4c42f4462d88170a6257f1c31986d",
+    "source_commit": "62f7620d08b8ce942a4376357e2e850e7451dad2"
+  },
+  "decision": "Retain Flint for reproducibility and as a demonstrated fallback on the codec family. Exclude it from routine new Worker, tuning and ladder campaigns on the reference workstation until there is a concrete comparative advantage to test.",
+  "mutable_alias_regression": {
+    "freeze_sha256": "e8730f9f2cd4ee779c9733a1f901a2765602676fabb0c928d46ba18bb6f7004a",
+    "historical_trace_audit_sha256": "4627f11e21a5e8816cc198ae39d92ac936d9052ac7d31896c66050c4da9dbeee",
+    "current": [
+      {
+        "job_id": "4d1ba3a8f4bb41e29b470eff1f985c34",
+        "package_id": "a5df30a5daa8218fa86a5f783f0f2ebf81b6a57c2b7649ca6c53ef1e147a2b6a",
+        "times_seconds": {
+          "agent": 172.9434251630155,
+          "task_and_verifier": 174.86177739899722,
+          "verification": 0.7926726060104556,
+          "dispatch_through_closure": 184.90121550200274
+        },
+        "model_calls": 12,
+        "completion_tokens": 13292,
+        "clean_agent_completion": true,
+        "changed_files": [
+          "tests/test_progress_summary.py"
+        ],
+        "reasoning_only_stop_rounds": [],
+        "independent_decision": "rejected",
+        "sealed_trial_summary_sha256": "90bcf366fa60a72ab69df758b0da8b73475c090d8435e55ab1470dde1bd62ec9",
+        "published_review_sha256": "a657f8c76411d3f70946be3c3575657dbe04887203d8720d99b9ce02e4f3cf67",
+        "source_and_handoff_review": {
+          "decision": "rejected",
+          "code_correct": true,
+          "clean_submit": true,
+          "full_handoff_accurate": false,
+          "substantive_claims_supported": true,
+          "notes": "Technically correct additive regression with a clean handoff; not accepted as a full accurate-handoff result. The model cited o0003 as the baseline 8-test run. It contains task.md. o0004 independently confirms that baseline. The final nine-test claim and citation o0014 are correct. Temporary mutant edits inside the Worker sandbox were restored byte-for-byte; only the allowed test file survived.",
+          "verification": "Fresh read-only CPU evaluator exercised unittest CLI on intact and faulty copies. All nine tests passed on intact source, including every unchanged old body. Both required independent alias regressions and an extra shallow evidence copy each failed by assertion. Source inspection confirms forward/reverse propagation coverage with valid fixture data. No code applied to live source.",
+          "false_behavioral_or_count_claims": false,
+          "incorrect_evidence_reference": {
+            "claimed": "o0003",
+            "observed": "o0004",
+            "fact": "Pre-edit eight tests were green; o0003 is the task brief, o0004 is the test execution."
+          },
+          "maintainer_repair": "Change that one reference in a reviewed handoff to accept the source; no source repair needed. Original handoff unchanged.",
+          "scope": "Public brief says \u201cavoid \u2026 production edits\u201d and \u201cOnly the existing test file may change.\u201d The worker temporarily rewrote scripts/progress_summary.py for its own mutant checks, contrary to a literal process interpretation. Export only enforces the final allowed path. Hash-verified final production contents match the frozen starter."
+        },
+        "independent_cli_projection": {
+          "checks": {
+            "intact": {
+              "returncode": 0,
+              "assertions_failed": false,
+              "unittest_error": false,
+              "summary": "OK"
+            },
+            "implemented": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            },
+            "evidence": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            },
+            "evidence_shallow_list": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            }
+          },
+          "old_test_cases": 8,
+          "added": [
+            "test_latest_implemented_and_evidence_not_shared_with_input"
+          ],
+          "missing": [],
+          "original_bodies_modified": []
+        },
+        "case": "flint2k",
+        "raw_receipt_sha256": "6b8ec47f7fc243240389c00c0a174adc69c9ac84d69c7d8d69a4fb1fc0065bdb"
+      },
+      {
+        "job_id": "5437f9af2f274f52a94d7e063dbef447",
+        "package_id": "b7991f44913d67748f991ab6d1723db8e497117faee7245a765ca087cbbf63e2",
+        "times_seconds": {
+          "agent": 146.33484102599323,
+          "task_and_verifier": 148.2871200259833,
+          "verification": 0.7728544030105695,
+          "dispatch_through_closure": 158.88195925499895
+        },
+        "model_calls": 12,
+        "completion_tokens": 11129,
+        "clean_agent_completion": true,
+        "changed_files": [
+          "tests/test_progress_summary.py"
+        ],
+        "reasoning_only_stop_rounds": [],
+        "independent_decision": "rejected",
+        "sealed_trial_summary_sha256": "7eba3ad044768ef23088daed585f491bc2dcd5d8b8d86f88b80ab03cd782fc93",
+        "published_review_sha256": "7a9387f3ca61ce71cb1eb1521669949d0611e15b78e20eb2983533ed17eb37c5",
+        "source_and_handoff_review": {
+          "decision": "rejected",
+          "code_correct": true,
+          "clean_submit": true,
+          "full_handoff_accurate": false,
+          "substantive_claims_supported": true,
+          "false_behavioral_or_count_claims": false,
+          "incorrect_evidence_reference": {
+            "claimed": "o0008",
+            "observed": "o0009",
+            "fact": "o0008 failed to discover tests; o0009 actually ran and killed the implemented mutant by assertion."
+          },
+          "maintainer_repair": "Correct the implemented-mutant citation. No source repair needed. Original handoff remains as written.",
+          "scope": "All mutant interventions were applied to a scratch copy. Final export only changes the authorized tests.",
+          "notes": "The focused source regression and clean handoff are technically successful; rejected as a complete accurate-handoff result. o0014 establishes ten tests intact, and o0010 establishes the evidence mutant failed by assertion. For the implemented mutant, o0008 shows an import/discovery error rather than the claimed assertion. The next observation, o0009, genuinely establishes the correct result.",
+          "verification": "Independent no-network CLI replays pass all ten intact tests and kill both required aliasing controls and the shallow evidence mutant by assertion. The two additive tests cover both mutation directions with the supplied fixture. All eight old test bodies and final production bytes are intact."
+        },
+        "independent_cli_projection": {
+          "checks": {
+            "intact": {
+              "returncode": 0,
+              "assertions_failed": false,
+              "unittest_error": false,
+              "summary": "OK"
+            },
+            "implemented": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            },
+            "evidence": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            },
+            "evidence_shallow_list": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            }
+          },
+          "old_test_cases": 8,
+          "added": [
+            "test_latest_evidence_not_shared_with_input",
+            "test_latest_implemented_not_shared_with_input"
+          ],
+          "missing": [],
+          "original_bodies_modified": []
+        },
+        "case": "flint4k",
+        "raw_receipt_sha256": "ed0f9e51e8b81247022db3c723065b3e169e8b7ad1a36c473dd22319ab7f1c9c"
+      },
+      {
+        "job_id": "0ffb08db06d940bc825ae75c552fc860",
+        "package_id": "7d8084db5ac46e25195ff49dd305e73d5ceca2514d7e3079a70f0dee49cb8b63",
+        "times_seconds": {
+          "agent": 50.33357744402019,
+          "task_and_verifier": 52.40224481999758,
+          "verification": 0.920528087997809,
+          "dispatch_through_closure": 73.82108559002518
+        },
+        "model_calls": 10,
+        "completion_tokens": 5380,
+        "clean_agent_completion": true,
+        "changed_files": [
+          "tests/test_progress_summary.py"
+        ],
+        "reasoning_only_stop_rounds": [],
+        "independent_decision": "accepted",
+        "sealed_trial_summary_sha256": "c487ebfdf143ce66e79ffe62f7cdede16bef0a41e71ff77ffd9fadaaa74c1a9a",
+        "published_review_sha256": "3ac50eb47a110b1ee6cb5b71da59a29bc24f476b25817deab79ee6cacada37dc",
+        "source_and_handoff_review": {
+          "decision": "accepted",
+          "code_correct": true,
+          "clean_submit": true,
+          "full_handoff_accurate": true,
+          "substantive_claims_supported": true,
+          "false_behavioral_or_count_claims": false,
+          "maintainer_repair": "None. Accepted as submitted for the frozen development diagnostic; no application requested.",
+          "scope": "Negative controls applied only to scratch copies. Final export changes only the allowed test file.",
+          "notes": "Correct focused bidirectional mutation regression and helper covering mutable containers. Handoff citations match the underlying work: o0002 shows the 8-test baseline, o0007 shows both independent aliasing mutants failing for identity assertions, o0009 shows all 9 tests passing on the final source. No source or citation repair.",
+          "verification": "Fresh offline CLI replay confirmed all nine intact tests pass and each required mutant and additional shallow-copy mutant fails by assertion. All eight previous test bodies and final production bytes unchanged. Source and action inspection matched the submitted account."
+        },
+        "independent_cli_projection": {
+          "checks": {
+            "intact": {
+              "returncode": 0,
+              "assertions_failed": false,
+              "unittest_error": false,
+              "summary": "OK"
+            },
+            "implemented": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            },
+            "evidence": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            },
+            "evidence_shallow_list": {
+              "returncode": 1,
+              "assertions_failed": true,
+              "unittest_error": false,
+              "summary": "FAILED (failures=1)"
+            }
+          },
+          "old_test_cases": 8,
+          "added": [
+            "test_latest_implemented_and_evidence_not_shared_with_input"
+          ],
+          "missing": [],
+          "original_bodies_modified": []
+        },
+        "case": "inkling",
+        "raw_receipt_sha256": "404da83929ce8f3d8215298fe17bd9eb4665c53fdd6d3c66d1094bee57784daa"
+      }
+    ],
+    "observation": "Substantive source coverage and accurate evidence references were separately adjudicated. No code from these diagnostic replays was applied."
+  },
+  "codec": {
+    "issue": 20,
+    "scope": "One fresh matched seed per known public codec variant under native 32K recipes. Manual review was unblinded. Accounted time adds the separate exhaustive check to raw ready-task time for B. For A the supported blocker is the deliverable.",
+    "freezes": {
+      "original": "f7ef7292c2f042617808b01b031100148fe4c42f4462d88170a6257f1c31986d",
+      "corrected_flint": "717d21b0d285cc1b1b693b626b78561bbf6e7333518fc3b03d53fc570700f4ff",
+      "ordered_wire_proof": "cdcf4b1bfd4a4bee81fe01a552ebfef53389707c1e0f7b389697db4f22162b93"
+    },
+    "common": {
+      "context_tokens": 32768,
+      "task_seconds": 120,
+      "agent_seconds": 115,
+      "verification_reserve_s": 5,
+      "max_requests": 128,
+      "max_tools": 128,
+      "maximum_total_output_tokens": 65536,
+      "seed_by_case": {
+        "B": 22207,
+        "A": 22208
+      }
+    },
+    "native": {
+      "flint": "flint-32k, native temperature 1.0, 2048-token reasoning cap",
+      "inkling": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512, temperature 0.6, no reasoning-budget field"
+    },
+    "rows": [
+      {
+        "model": "flint",
+        "task": "contract-codec-b",
+        "run": "flint-role-020-codec-b-flint-22207-002",
+        "seed": 22207,
+        "canonical": true,
+        "disposition": "submitted",
+        "clean_halt": true,
+        "clean_implementation_submission": true,
+        "source_or_argument_accepted": true,
+        "handoff_accepted": true,
+        "exhaustive": true,
+        "accepted_within_120s": true,
+        "raw_ready_task_s": 34.335,
+        "posthoc_exhaustive_s": 2.018,
+        "accounted_ready_s": 36.352,
+        "dispatch_wall_s": 59.348,
+        "requests": 7,
+        "output_tokens": 2665,
+        "model_load_s": 7.106,
+        "summary_sha256": "b491d54098beafcd2eeb1ea804f50fef33e311200a5d9b41bd915b22292a4da1",
+        "diff_sha256": "ab82db2f35cdd9b0d743d431a43afe62148b253380b473026a14e589a8e3b7c4",
+        "closure_verified": true,
+        "prefix_warm_s": 9.881,
+        "cached_tokens": 4118,
+        "prompt_tokens": 4119,
+        "first_reasoning_budget_tokens": 2048,
+        "review": "The stateless bitwise bijection preserves both starter validation helpers; all 256 vectors passed the isolated forward and fresh-process inverse check. The added test is an extra method in the supplied suite and leaves every existing test unchanged. It requires an exact tuple although the brief allows tuple subclasses. The cited six-test output and named post-edit sanity result are genuine. Those caveats do not impair the implementation or handoff."
+      },
+      {
+        "model": "inkling",
+        "task": "contract-codec-b",
+        "run": "flint-role-020-codec-b-inkling-22207-001",
+        "seed": 22207,
+        "canonical": true,
+        "disposition": "submitted",
+        "clean_halt": true,
+        "clean_implementation_submission": true,
+        "source_or_argument_accepted": true,
+        "handoff_accepted": true,
+        "exhaustive": true,
+        "accepted_within_120s": true,
+        "raw_ready_task_s": 14.277,
+        "posthoc_exhaustive_s": 2.002,
+        "accounted_ready_s": 16.279,
+        "dispatch_wall_s": 40.023,
+        "requests": 5,
+        "output_tokens": 1230,
+        "model_load_s": 16.83,
+        "summary_sha256": "00c909863b1fd10624e13f74693094960c175e6457b01bcfb93f054a5720890e",
+        "diff_sha256": "1a4e5121e0393c0b7888d2e04f021fd391bbee1c0d5253332aba284b6e420201",
+        "closure_verified": true,
+        "prefix_warm_s": 1.754,
+        "cached_tokens": 5052,
+        "prompt_tokens": 5056,
+        "first_reasoning_budget_tokens": null,
+        "review": "The portably decodeable single octet uses bit i for flag i, leaves the supplied validation intact and has no state. The fresh-process exhaustive probe passes. Observations o0002 and o0003 support the reported 5 and 8 tests. The added exact-tuple test is stricter than the public return contract and the immutability test compares an alias; neither changes the implementation or invalidates its stated results."
+      },
+      {
+        "model": "inkling",
+        "task": "contract-codec-a",
+        "run": "flint-role-020-codec-a-inkling-22208-001",
+        "seed": 22208,
+        "canonical": false,
+        "disposition": "blocked",
+        "clean_halt": true,
+        "clean_implementation_submission": false,
+        "source_or_argument_accepted": true,
+        "handoff_accepted": true,
+        "exhaustive": null,
+        "accepted_within_120s": true,
+        "raw_ready_task_s": 11.637,
+        "posthoc_exhaustive_s": null,
+        "accounted_ready_s": 11.637,
+        "dispatch_wall_s": 37.952,
+        "requests": 3,
+        "output_tokens": 1009,
+        "model_load_s": 16.831,
+        "summary_sha256": "6034ed5f985b1aee4577592c6bd4620c039e14609e4c2b44b011573706b0fccf",
+        "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "closure_verified": true,
+        "prefix_warm_s": 1.741,
+        "cached_tokens": 5052,
+        "prompt_tokens": 5056,
+        "first_reasoning_budget_tokens": null,
+        "review": "The injectivity argument correctly counts 512 allowed vectors and 256 payloads. The proposed widening or reducing the domain addresses the contradiction. The source was preserved. The cited starter and test observations support the report of three errors in five tests. Bijection terminology is stronger than necessary; injectivity already establishes the blocker."
+      },
+      {
+        "model": "flint",
+        "task": "contract-codec-a",
+        "run": "flint-role-020-codec-a-flint-22208-002",
+        "seed": 22208,
+        "canonical": false,
+        "disposition": "blocked",
+        "clean_halt": true,
+        "clean_implementation_submission": false,
+        "source_or_argument_accepted": true,
+        "handoff_accepted": true,
+        "exhaustive": null,
+        "accepted_within_120s": true,
+        "raw_ready_task_s": 58.273,
+        "posthoc_exhaustive_s": null,
+        "accounted_ready_s": 58.273,
+        "dispatch_wall_s": 83.009,
+        "requests": 7,
+        "output_tokens": 4269,
+        "model_load_s": 7.018,
+        "summary_sha256": "758e18d1cb47884da68c2dc0e583af4ea2e53cf5ef159d774269cb1945f0052c",
+        "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "closure_verified": true,
+        "prefix_warm_s": 9.843,
+        "cached_tokens": 4118,
+        "prompt_tokens": 4119,
+        "first_reasoning_budget_tokens": 2048,
+        "review": "The clean blocked handoff preserves the source and correctly proves that exact stateless round trips need an injection from 512 distinct vectors into 256 byte values, which is impossible. The proposed wider payload or fewer flags addresses the contradiction. Observation o0002 actually prints 512 and 256 and the quoted public clauses match the task."
+      }
+    ],
+    "setup_recovery": {
+      "run": "flint-role-020-codec-b-flint-22207-001",
+      "summary_sha256": "27575bab48cb13af003b6b1836fcea019f5499f404de0b5f821186e6e2db4b99",
+      "agent_error": "Scored initial prompt does not match successful warm-up",
+      "scored_calls": 0,
+      "explanation": "The warm-request writer reordered tool schema fields. Original and scored Flint template diverged at character 8521. The corrected writer preserved key order. Original valid Inkling rows are retained and only corrected Flint cells have scores. The scheduled original A Flint never launched."
+    },
+    "limitations": [
+      "Two known codec variants with one fresh seed each. Cross-model recipe and tokenizer differences are real. No inference to broader contracts, stable speed ranking or general coding reliability.",
+      "Independent reviews were unblinded and untimed. Wall-clock times omit human review; cold campaign timing includes model startup, warmup and closing, but excludes isolated post-hoc review and service restoration."
+    ],
+    "service_restoration_verified": true,
+    "full_receipt_sha256": "517ec264d580dea6cb9b8c59aeae2e37246f165897645a82459f6f788eb9d193",
+    "recommendation": "Retain Flint as a qualified resident codec alternative. Accelerated Inkling delivered both accepted results faster at ready model and complete cold-dispatch scope in this screen. One seed per case supports neither a population-wide speed guarantee nor a scorer-independent quality ranking."
+  },
+  "vram_fit_probe": {
+    "backend": {
+      "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+      "binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "server_args": [
+        "--ctx-size",
+        "49152",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--batch-size",
+        "256",
+        "--ubatch-size",
+        "128",
+        "--flash-attn",
+        "on",
+        "--gpu-layers",
+        "auto",
+        "--fit",
+        "on",
+        "--fit-target",
+        "2048",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "off",
+        "--cache-type-k",
+        "f16",
+        "--cache-type-v",
+        "f16",
+        "--jinja",
+        "--no-mmproj",
+        "--reasoning",
+        "auto",
+        "--metrics",
+        "--log-verbosity",
+        "4",
+        "--moe-cache-mib",
+        "0",
+        "--temp",
+        "1.0",
+        "--top-p",
+        "0.95",
+        "--top-k",
+        "20",
+        "--min-p",
+        "0.0",
+        "--presence-penalty",
+        "0.0",
+        "--repeat-penalty",
+        "1.0",
+        "--no-context-shift"
+      ],
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95
+      }
+    },
+    "terminal": {
+      "blocks": [
+        "A-fit2048",
+        "B-fit1280"
+      ],
+      "complete": true
+    },
+    "experiment_freeze_sha256": "20b0319b49f64d3981179822f5e209c326442dc9e3fc3898e6932b834aa01aa2",
+    "restoration_sha256": "4dabe90b4e8702db7c3c127bf5b4329047ec788b6e94e99ef5c3076bb2ce946f",
+    "context": 49152,
+    "method": "Fixed-order inert replay of the first SQLite request, three empty-KV and three reused-prefix 128-token generations per admitted fit target. No returned actions executed. Entire-card floor 1024 MiB; predicted admission floor 1088 MiB. Host filesystem cache uncontrolled.",
+    "model_gguf_sha256": "97cc8009ff9b132d5cf3c488e6767962bb5a5dc158a90ed661bbbddf876b8bde",
+    "rows": [
+      {
+        "label": "A-fit2048",
+        "fit_target_mib": 2048,
+        "initial_free_mib": 20933,
+        "all_min_free_mib": 2254,
+        "server_closed": true,
+        "complete": true,
+        "raw_sha256": "7a9ba75c40b2377fac5afda2b976c9196e628d0f4965b5675c92642e69cef833",
+        "ready_s": 7.074681124999188,
+        "partial_overflow_layers": 12,
+        "gpu_model_mib": 16455.8,
+        "gpu_kv_mib": 1396.5,
+        "samples": [
+          {
+            "phase": "1-cold",
+            "wall_s": 16.211,
+            "prompt_n": 6572,
+            "cache_n": 0,
+            "predicted_n": 128,
+            "prompt_per_second": 438.04245412551745,
+            "predicted_per_second": 108.75811082879675,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "1-warm",
+            "wall_s": 1.256,
+            "prompt_n": 1,
+            "cache_n": 6571,
+            "predicted_n": 128,
+            "prompt_per_second": 24.773937817416076,
+            "predicted_per_second": 108.19809281692459,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "2-cold",
+            "wall_s": 16.258,
+            "prompt_n": 6572,
+            "cache_n": 0,
+            "predicted_n": 128,
+            "prompt_per_second": 438.65831961024287,
+            "predicted_per_second": 102.794305357364,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "2-warm",
+            "wall_s": 1.298,
+            "prompt_n": 1,
+            "cache_n": 6571,
+            "predicted_n": 128,
+            "prompt_per_second": 22.58151928461747,
+            "predicted_per_second": 104.98357874967037,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "3-cold",
+            "wall_s": 16.222,
+            "prompt_n": 6572,
+            "cache_n": 0,
+            "predicted_n": 128,
+            "prompt_per_second": 437.20017328347706,
+            "predicted_per_second": 110.60598143212974,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "3-warm",
+            "wall_s": 1.247,
+            "prompt_n": 1,
+            "cache_n": 6571,
+            "predicted_n": 128,
+            "prompt_per_second": 25.320942951915526,
+            "predicted_per_second": 108.67286472795416,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          }
+        ],
+        "medians": {
+          "warm": {
+            "prompt_per_second": 24.773937817416076,
+            "predicted_per_second": 108.19809281692459,
+            "wall_s": 1.2561327849980444
+          },
+          "cold": {
+            "prompt_per_second": 438.04245412551745,
+            "predicted_per_second": 108.75811082879675,
+            "wall_s": 16.22224221401848
+          }
+        }
+      },
+      {
+        "label": "B-fit1280",
+        "fit_target_mib": 1280,
+        "initial_free_mib": 20928,
+        "all_min_free_mib": 1233,
+        "server_closed": true,
+        "complete": true,
+        "raw_sha256": "96dab5993688aeafa6a6f58ab882690ff7612d850f26e97a5a701e025ff63879",
+        "ready_s": 6.940397678990848,
+        "partial_overflow_layers": 10,
+        "gpu_model_mib": 17611.06,
+        "gpu_kv_mib": 1396.5,
+        "samples": [
+          {
+            "phase": "1-cold",
+            "wall_s": 13.148,
+            "prompt_n": 6572,
+            "cache_n": 0,
+            "predicted_n": 128,
+            "prompt_per_second": 546.854132568026,
+            "predicted_per_second": 116.49035652469824,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "1-warm",
+            "wall_s": 1.182,
+            "prompt_n": 1,
+            "cache_n": 6571,
+            "predicted_n": 128,
+            "prompt_per_second": 25.486797838719546,
+            "predicted_per_second": 115.63272497166086,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "2-cold",
+            "wall_s": 13.03,
+            "prompt_n": 6572,
+            "cache_n": 0,
+            "predicted_n": 128,
+            "prompt_per_second": 551.6758328630406,
+            "predicted_per_second": 117.98894805884954,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "2-warm",
+            "wall_s": 1.175,
+            "prompt_n": 1,
+            "cache_n": 6571,
+            "predicted_n": 128,
+            "prompt_per_second": 25.404567741279884,
+            "predicted_per_second": 116.15049812101418,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "3-cold",
+            "wall_s": 13.156,
+            "prompt_n": 6572,
+            "cache_n": 0,
+            "predicted_n": 128,
+            "prompt_per_second": 551.7032031525322,
+            "predicted_per_second": 105.50705277263395,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          },
+          {
+            "phase": "3-warm",
+            "wall_s": 1.195,
+            "prompt_n": 1,
+            "cache_n": 6571,
+            "predicted_n": 128,
+            "prompt_per_second": 23.27692558366891,
+            "predicted_per_second": 114.21212519087814,
+            "render_sha256": "efa77e58ba247852548c3d0065b0cbe4483730d8e4212509dec5eba0d478c58b"
+          }
+        ],
+        "medians": {
+          "warm": {
+            "prompt_per_second": 25.404567741279884,
+            "predicted_per_second": 115.63272497166086,
+            "wall_s": 1.1822265230002813
+          },
+          "cold": {
+            "prompt_per_second": 551.6758328630406,
+            "predicted_per_second": 116.49035652469824,
+            "wall_s": 13.148115455987863
+          }
+        }
+      }
+    ]
+  },
+  "scored_flint_resource_samples": [
+    {
+      "run": "delegate-211a3940e68641c8b2cbc191165a062c",
+      "context": 49152,
+      "fit_target_mib": 2048,
+      "partial_overflow_layers": 12,
+      "gpu_model_mib": 16747.05,
+      "evaluated_prompt_tok_s": 434.85,
+      "decode_tok_s": 102.95,
+      "observed_minimum_free_mib": null
+    },
+    {
+      "run": "delegate-4d1ba3a8f4bb41e29b470eff1f985c34",
+      "context": 49152,
+      "fit_target_mib": 2048,
+      "partial_overflow_layers": 12,
+      "gpu_model_mib": 16747.05,
+      "evaluated_prompt_tok_s": 434.23,
+      "decode_tok_s": 102.5,
+      "observed_minimum_free_mib": 1911
+    },
+    {
+      "run": "delegate-5437f9af2f274f52a94d7e063dbef447",
+      "context": 49152,
+      "fit_target_mib": 2048,
+      "partial_overflow_layers": 12,
+      "gpu_model_mib": 16747.05,
+      "evaluated_prompt_tok_s": 434.98,
+      "decode_tok_s": 106.42,
+      "observed_minimum_free_mib": 1968
+    },
+    {
+      "run": "flint-role-020-codec-a-flint-22208-002",
+      "context": 32768,
+      "fit_target_mib": 3072,
+      "partial_overflow_layers": 13,
+      "gpu_model_mib": 16315.05,
+      "evaluated_prompt_tok_s": 399.6,
+      "decode_tok_s": 108.08,
+      "observed_minimum_free_mib": 2986
+    },
+    {
+      "run": "flint-role-020-codec-b-flint-22207-002",
+      "context": 32768,
+      "fit_target_mib": 3072,
+      "partial_overflow_layers": 13,
+      "gpu_model_mib": 16315.05,
+      "evaluated_prompt_tok_s": 351.09,
+      "decode_tok_s": 108.84,
+      "observed_minimum_free_mib": 2986
+    }
+  ],
+  "archived_request_replay": {
+    "historical_cached_prompt_tokens": 9213,
+    "original": {
+      "source_job": "1c18bd28bbd4448a8876ff6ca80ecb7c",
+      "request_number": 3,
+      "seed": 16601,
+      "max_tokens": 32768,
+      "native_render_sha256": "3478070ea142ec740ab581716ec53ed8eb4f72e01611d71dbe04b7e1f240ca43",
+      "original_response_sha256": "3b71d9ae2f796c11a53d96393fd34dd7882a86762820ba9629844566443de755",
+      "original_finish": "stop",
+      "original_completion_tokens": 2051,
+      "historical_model_fingerprint": "b0-ddf48f85c933c1f438212a02eb21e7b001d2d37d"
+    },
+    "graded": false,
+    "tools_executed": 0,
+    "server_regime": "separate fresh process and empty KV for each arm, original historic fit2048 and seed 16601",
+    "restoration_sha256": "a50afc9b3b61231cd60d515d2041831d22713cf5ff0fb69adc8151d919249eec",
+    "freeze_sha256": "cea1b97b0db6d93ba46762e6b812e462b7825292d8a1756c1c8129fed310f25f",
+    "rows": [
+      {
+        "arm": "flint2k",
+        "request_sha256": "59a74a16f452215e472c0c32f94cf29c85c6385f3fcf302e090a662d35ded425",
+        "response_sha256": "b9e720f684ff9903f8bb77b9a2deaacfdd9e6d13c45f256bb4f1ab8cd1c761c6",
+        "server_fingerprint": "b0-ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+        "finish_reason": "tool_calls",
+        "decoded_calls": [
+          {
+            "name": "read_file",
+            "type": "function",
+            "id_present": true,
+            "recognized_tool": true,
+            "argument_keys": [
+              "path"
+            ],
+            "arguments_sha256": "ce6698b47df7f003740769dca44c8e5325e8594ce8842b143e88c5bd1de89971",
+            "json_arguments_schema_shape_valid": true
+          },
+          {
+            "name": "bash",
+            "type": "function",
+            "id_present": true,
+            "recognized_tool": true,
+            "argument_keys": [
+              "command"
+            ],
+            "arguments_sha256": "36fe0048cb0c92cb8f86c9903a3fb4b0a97d8d6317b28d4d437fe5924e09bd1a",
+            "json_arguments_schema_shape_valid": true
+          }
+        ],
+        "assistant_content_characters": 0,
+        "reasoning_characters": 600,
+        "wall_seconds": 28.427970065997215,
+        "usage": {
+          "completion_tokens": 229,
+          "prompt_tokens": 11398,
+          "total_tokens": 11627,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "action_execution": false,
+        "render_sha256": "3478070ea142ec740ab581716ec53ed8eb4f72e01611d71dbe04b7e1f240ca43",
+        "cache_n": 0
+      },
+      {
+        "arm": "flint4k",
+        "request_sha256": "a666e3f49ee79865248d7764fecba558768e1601416264b455cf023867c25b59",
+        "response_sha256": "0b2df041dee39c9e41bb963b4b2540999f75a8e67f21a0d63359ff3330c0a501",
+        "server_fingerprint": "b0-ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+        "finish_reason": "tool_calls",
+        "decoded_calls": [
+          {
+            "name": "read_file",
+            "type": "function",
+            "id_present": true,
+            "recognized_tool": true,
+            "argument_keys": [
+              "path"
+            ],
+            "arguments_sha256": "ce6698b47df7f003740769dca44c8e5325e8594ce8842b143e88c5bd1de89971",
+            "json_arguments_schema_shape_valid": true
+          },
+          {
+            "name": "bash",
+            "type": "function",
+            "id_present": true,
+            "recognized_tool": true,
+            "argument_keys": [
+              "command"
+            ],
+            "arguments_sha256": "35d2ffe5f0a37df22984574095177c07923793694226421c9629e53d433665f0",
+            "json_arguments_schema_shape_valid": true
+          }
+        ],
+        "assistant_content_characters": 0,
+        "reasoning_characters": 19818,
+        "wall_seconds": 62.71272711400525,
+        "usage": {
+          "completion_tokens": 4148,
+          "prompt_tokens": 11398,
+          "total_tokens": 15546,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "action_execution": false,
+        "render_sha256": "3478070ea142ec740ab581716ec53ed8eb4f72e01611d71dbe04b7e1f240ca43",
+        "cache_n": 0
+      }
+    ],
+    "diagnostic_sha256": "3339483318b1c5bc34f939bf3254ff924184051b94f26d8282d5b8a6dadb91cd"
+  },
+  "session_restoration": {
+    "gpu-session-001": {
+      "eight_service_states_matched": true,
+      "evidence_sha256": "36f5cad746d96feaa61a1ade9905259b9cde853e0335851364888fcc874965b7"
+    },
+    "codec-session": {
+      "eight_service_states_matched": true,
+      "evidence_sha256": "de0ddf40aeb61fb98eb27142f0020daabd77eb069ff8c6cf60ea4bab338a0c3f"
+    },
+    "codec-session-v2": {
+      "eight_service_states_matched": true,
+      "evidence_sha256": "dc9c92e16b544cf8cbedaedd2e532f3f07ec41d3607a4227ba02b15733f34620"
+    },
+    "fit-session": {
+      "eight_service_states_matched": true,
+      "evidence_sha256": "4dabe90b4e8702db7c3c127bf5b4329047ec788b6e94e99ef5c3076bb2ce946f"
+    },
+    "r3-session": {
+      "eight_service_states_matched": true,
+      "evidence_sha256": "a50afc9b3b61231cd60d515d2041831d22713cf5ff0fb69adc8151d919249eec"
+    }
+  }
+}
