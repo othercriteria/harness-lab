@@ -7,6 +7,100 @@ from harness_lab.observatory.harbor import HarborCatalog, HarborSource
 
 
 class HarborObservatoryTests(unittest.TestCase):
+    def test_search_nested_campaign_and_open_trace_by_id_or_legacy_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp) / "harbor-flash-next"
+            child = parent / "recovery"
+            (parent / "trials").mkdir(parents=True)
+            trial = child / "trials/first"
+            (trial / "agent").mkdir(parents=True)
+            (trial / "config.json").write_text(
+                json.dumps(
+                    {
+                        "agent": {"name": "terminus-2", "model_name": "test"},
+                        "task": {"name": "test"},
+                    }
+                )
+            )
+            catalog = HarborCatalog([child, parent])
+            canonical = "harbor-flash-next/recovery"
+            rows = catalog.runs(query="FLASH-NEXT")
+            self.assertEqual(
+                [r["name"] for r in rows["runs"]], [canonical, parent.name]
+            )
+            self.assertEqual(rows["newest"], canonical)
+            self.assertEqual(catalog.run("recovery")["name"], canonical)
+            self.assertEqual(
+                catalog.trace(canonical, "first"), catalog.trace("recovery", "first")
+            )
+            with self.assertRaises(KeyError):
+                catalog.run("../recovery")
+
+    def test_duplicate_leaf_names_are_order_independent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            roots = [Path(tmp) / n / "same" / "recovery" for n in ("a", "b")]
+            for root in roots:
+                (root / "trials").mkdir(parents=True)
+            for order in (roots, reversed(roots)):
+                catalog = HarborCatalog(order)
+                self.assertEqual(
+                    set(catalog.sources), {"a/same/recovery", "b/same/recovery"}
+                )
+                with self.assertRaises(KeyError):
+                    catalog.run("recovery")
+
+    def test_warmup_visible_before_trial_start_and_separate_from_result(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "panel"
+            trial = root / "trials/first"
+            trial.mkdir(parents=True)
+            warm = root / "warm/first"
+            warm.mkdir(parents=True)
+            (trial / "lock.json").write_text(
+                json.dumps(
+                    {
+                        "agent": {
+                            "import_path": "harbor_worker:Worker",
+                            "model_name": "test",
+                            "kwargs": {"control": False, "task_key": "task", "seed": 8},
+                        }
+                    }
+                )
+            )
+            catalog = HarborCatalog([root])
+
+            def first():
+                return catalog.run("panel")["trials"][0]
+
+            self.assertFalse(first()["has_trace"])
+            (warm / "warmup.request.json").write_text("{}")
+            row = first()
+            self.assertEqual(
+                row["state"], "prefix warmup requested · completion unrecorded"
+            )
+            self.assertEqual(row["prefix_warmup"], {"state": "requested"})
+            receipt = {
+                "usage": {"prompt_tokens": 80, "completion_tokens": 1},
+                "seconds": 8,
+            }
+            (warm / "warmup.json").write_text(json.dumps(receipt))
+            self.assertEqual(
+                first()["state"], "prefix warmup complete · awaiting trial start"
+            )
+            self.assertEqual(first()["prefix_warmup"]["prompt_tokens"], 80)
+            (trial / "config.json").write_bytes((trial / "lock.json").read_bytes())
+            self.assertEqual(first()["state"], "result pending")
+            (trial / "result.json").write_text(
+                json.dumps(
+                    {
+                        "reward_valid": True,
+                        "verifier_result": {"rewards": {"reward": 1}},
+                    }
+                )
+            )
+            self.assertEqual(first()["state"], "upstream reward 1")
+            self.assertEqual(first()["prefix_warmup"]["seconds"], 8)
+
     def test_controlled_worker_stops_and_separate_infrastructure_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

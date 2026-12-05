@@ -22,9 +22,12 @@ const document={
   querySelectorAll() { return []; },
   body:{scrollHeight:1000},
 };
-const context=vm.createContext({document,window:{innerHeight:800,scrollY:0,scrollTo(){}},
+const context=vm.createContext({document,window:{location:{search:"?run=parent%2Frecovery&trial=first"},innerHeight:800,scrollY:0,scrollTo(){}},
   fetch:()=>new Promise(()=>{}),setInterval(){},setTimeout,clearTimeout,URLSearchParams});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../observatory/app.js'),'utf8'),context);
+assert.equal(vm.runInContext('state.run',context),'parent/recovery');
+assert.equal(vm.runInContext('state.trial',context),'first');
+assert.equal(elements.get('follow').checked,false);
 const text=e=>[e.textContent??'',...e.children.map(text)].join(' ');
 context.costSample={status:'recorded trial',task_seconds:120,model_request_seconds:100,
   checkpoint_request_seconds:12,finalization_request_seconds:8,backend_prompt_seconds:15,
