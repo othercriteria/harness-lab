@@ -121,6 +121,17 @@
       "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
       "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
       "qualification": "RTX 4090 native timing replay with a two-token Q8_0 DSpark draft and target microbatch 512. Uses the existing Inkling 128-request protocol. See results/inkling-throughput-124.json."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-inkling-iq4nl-64k-dspark2-ub512-128req-v1",
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512",
+      "server_config_path": "configs/recipe-inputs/8ae65654774c66e9-servers.json",
+      "server_config_sha256": "8ae65654774c66e93d765d07a2f78337bc1b54f5e9e73eaaaf0e0527f222535b",
+      "protocol_path": "configs/recipe-inputs/1e523616e1bd730f-protocol.json",
+      "protocol_sha256": "1e523616e1bd730fec968b16c335982bbe7b48b7720bd69e5937cab3aea990ed",
+      "qualification": "Context-only replay of the accelerated 32K delegate recipe. The backend window and Worker token accounting both use 65,536 tokens. Per-request output, cumulative generation, checkpoint headroom, sampling and draft settings are unchanged."
     }
   ]
 }
