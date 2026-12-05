@@ -121,8 +121,13 @@ class HarborSource(Evidence):
                 return "limit", "response length limit reached"
         return "harness", "pi final response incomplete"
 
+    def config_path(self, root):
+        # Harbor publishes its lock at trial creation, before external warming.
+        config = root / "config.json"
+        return config if config.exists() else root / "lock.json"
+
     def config(self, root):
-        config = self.read(root / "config.json") or {}
+        config = self.read(self.config_path(root)) or {}
         agent = config.get("agent") or {}
         if (
             agent.get("import_path") == "harbor_worker:Worker"
@@ -158,8 +163,31 @@ class HarborSource(Evidence):
             if NAME.fullmatch(path.name) and path.is_dir() and not path.is_symlink():
                 agent = self.config(path)
                 if agent:
-                    rows.append(((path / "config.json").stat().st_mtime, path, agent))
+                    rows.append((self.config_path(path).stat().st_mtime, path, agent))
         return sorted(rows)
+
+    def prefix_warmup(self, trial_name):
+        directory = self.root.parent / "warm"
+        if (
+            self.root.name != "trials"
+            or directory.is_symlink()
+            or not directory.is_dir()
+        ):
+            return None
+        warm = Evidence(directory)
+        trial = warm.child(directory, trial_name)
+        receipt = warm.read(trial / "warmup.json")
+        if isinstance(receipt, dict) and isinstance(receipt.get("usage"), dict):
+            return {
+                "state": "complete",
+                "seconds": receipt.get("seconds"),
+                "prompt_tokens": receipt["usage"].get("prompt_tokens"),
+                "completion_tokens": receipt["usage"].get("completion_tokens"),
+            }
+        request = trial / "warmup.request.json"
+        if not request.is_symlink() and request.is_file():
+            return {"state": "requested"}
+        return None
 
     def trace_summary(self, root, *, include_evidence=True):
         trial = root.parent if root.name == "agent" else root.parents[1]
@@ -284,10 +312,19 @@ class HarborSource(Evidence):
                 if summary.get("result_recorded")
                 else (None, None)
             )
+            warmup = (
+                self.prefix_warmup(path.name) if agent["runner"] == "Worker" else None
+            )
             if stop_label:
                 state = stop_label
             elif score == "valid":
                 state = f"upstream reward {reward:g}"
+            elif score == "pending" and warmup and not (path / "config.json").exists():
+                state = (
+                    "prefix warmup requested · completion unrecorded"
+                    if warmup["state"] == "requested"
+                    else "prefix warmup complete · awaiting trial start"
+                )
             elif score == "pending":
                 state = (
                     "awaiting verifier"
@@ -305,6 +342,7 @@ class HarborSource(Evidence):
                 "name": path.name,
                 "kind": "harbor",
                 "has_trace": w.is_dir(),
+                "prefix_warmup": warmup,
                 "task": agent["task"],
                 "runner": agent["runner"],
                 "model": agent["model_name"],
@@ -400,19 +438,35 @@ class HarborSource(Evidence):
 
 class HarborCatalog(RunCatalog):
     def __init__(self, directories):
-        self.sources = {}
-        for directory in directories:
-            directory = directory.resolve()
-            if not NAME.fullmatch(directory.name) or directory.name in self.sources:
-                raise ValueError(
-                    "Harbor experiment roots need distinct valid directory names"
-                )
-            if (
-                not (directory / "trials").is_dir()
-                or (directory / "trials").is_symlink()
-            ):
+        roots = sorted({directory.resolve() for directory in directories})
+        widths = {}
+        for root in roots:
+            trials = root / "trials"
+            if not trials.is_dir() or trials.is_symlink():
                 raise ValueError("Harbor experiment requires a trials directory")
-            self.sources[directory.name] = HarborSource(directory / "trials")
+            # Start nested sources at their outermost registered parent.
+            outer = next((p for p in roots if root.is_relative_to(p)), root)
+            widths[root] = 1 + len(root.relative_to(outer).parts)
+        while True:
+            names = {p: "/".join(p.parts[-width:]) for p, width in widths.items()}
+            counts = Counter(names.values())
+            collisions = [p for p, name in names.items() if counts[name] > 1]
+            if not collisions:
+                break
+            for p in collisions:
+                if widths[p] < len(p.parts) - 1:
+                    widths[p] += 1
+        self.sources = {}
+        for root, name in names.items():
+            if not all(NAME.fullmatch(part) for part in name.split("/")):
+                raise ValueError(
+                    "Harbor experiment roots need valid identifier components"
+                )
+            self.sources[name] = HarborSource(root / "trials")
+        leaves = Counter(p.name for p in roots)
+        self.aliases = {
+            p.name: name for p, name in names.items() if leaves[p.name] == 1
+        }
 
     def run_index(self):
         return [
@@ -421,13 +475,16 @@ class HarborCatalog(RunCatalog):
         ]
 
     def run(self, run, details=True):
+        run = self.aliases.get(run, run)
         return self.sources[run].run(run, details)
 
     def trace(self, run, trial, start=None):
-        return self.sources[run].trace(run, trial, start)
+        return self.sources[self.aliases.get(run, run)].trace(run, trial, start)
 
     def interrupted_reasoning(self, run, trial, event):
-        return self.sources[run].interrupted_reasoning(run, trial, event)
+        return self.sources[self.aliases.get(run, run)].interrupted_reasoning(
+            run, trial, event
+        )
 
     def artifact(self, run, trial, name):
-        return self.sources[run].artifact(run, trial, name)
+        return self.sources[self.aliases.get(run, run)].artifact(run, trial, name)
