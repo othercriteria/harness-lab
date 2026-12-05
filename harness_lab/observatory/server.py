@@ -772,7 +772,13 @@ class Evidence(RunCatalog):
                         "detection": cut.get("detection"),
                         "executed_tool_calls": cut.get("executed_tool_calls"),
                         "reserved_completion_tokens": cut.get("reserved_completion_tokens"),
-                        "accounting": "Final token usage is unknown. The reservation is the request allowance.",
+                        "request_completion_cap": cut.get("request_completion_cap"),
+                        "cancellation_accounting": cut.get("cancellation_accounting"),
+                        "accounting": (
+                            "Final usage is unknown. The debit is an upper bound from the owned backend."
+                            if (cut.get("cancellation_accounting") or {}).get("basis") == "owned_metrics_upper_bound"
+                            else "Final token usage is unknown. The reservation is the request allowance."
+                        ),
                     }
                 elif not response and end_evidence:
                     state = "attempt ended / response unavailable"

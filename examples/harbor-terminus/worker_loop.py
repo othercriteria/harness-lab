@@ -5,6 +5,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -307,6 +308,10 @@ def main():
     cls = {"warm": WarmModel, "control": ControlModel, "model": LocalModel}[mode]
     model = cls(origin, model_name(profile), {"temperature": 0.6}, limits, output)
     model.interrupt_repeated_reasoning = options.worker_reasoning_loop
+    if mode == "model" and options.worker_reasoning_loop:
+        owner = os.environ.get("HARNESS_LAB_CANCELLATION_OWNER")
+        if owner:
+            model.cancellation_owner = json.loads(owner)
     model.tool_environment = env
     model.history = env.history = ObservationHistory(
         output,

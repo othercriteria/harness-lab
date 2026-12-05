@@ -177,6 +177,26 @@ class PiRequestTests(unittest.TestCase):
 
 
 class HarborBudgetTests(unittest.TestCase):
+    def test_cancellation_requires_qualified_single_slot_binary(self):
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        config = json.loads((profile.LAB / "configs/servers.json").read_bytes())[
+            profile.INKLING_LOW_PROFILE
+        ]
+        qualified = profile.supports_cancellation_accounting
+        self.assertTrue(qualified(profile.INKLING_LOW_PROFILE, config))
+        self.assertFalse(qualified(profile.QWEN_PROFILE, config))
+        self.assertFalse(
+            qualified(
+                profile.INKLING_LOW_PROFILE, config | {"binary_sha256": "unknown"}
+            )
+        )
+        self.assertFalse(
+            qualified(
+                profile.INKLING_LOW_PROFILE,
+                config | {"server_args": ["--metrics", "--parallel", "2"]},
+            )
+        )
+
     def test_runner_specific_overrides(self):
         profile = import_module("examples.harbor-terminus.worker_profile")
         self.assertEqual(

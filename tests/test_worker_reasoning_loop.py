@@ -183,3 +183,39 @@ class WorkerReasoningLoopTests(unittest.TestCase):
                 "completion_budget_spent": 40,
             },
         )
+
+    @patch("harness_lab.inference.cancellation.reconcile_cancellation")
+    @patch("harness_lab.inference.cancellation.begin_accounting")
+    @patch("harness_lab.inference.reasoning_stream.stream_chat")
+    def test_proven_upper_bound_releases_allowance_and_preserves_unknown_usage(
+        self, stream, begin, reconcile
+    ):
+        self.model.cancellation_owner = {"port": 12345}
+        begin.return_value = {"ok": True}
+        stream.side_effect = self.dispatched(
+            StreamResult(None, {"reasoning_position_bytes": 8192}, True),
+            self.completed("tool_calls"),
+        )
+        reconcile.return_value = {
+            "basis": "owned_metrics_upper_bound",
+            "charge": 12,
+            "usage_exact": False,
+        }
+        with self.assertRaises(FormatError) as error:
+            self.model.query(self.messages)
+        receipt = json.loads((self.output / "request-001.repetition.json").read_bytes())
+        self.assertEqual(
+            (
+                receipt["request_completion_cap"],
+                receipt["reserved_completion_tokens"],
+                receipt["remaining_completion_allowance"],
+            ),
+            (32, 12, 38),
+        )
+        self.assertIsNone(receipt["completion_tokens"])
+        self.messages.extend(error.exception.messages)
+        self.model.query(self.messages)
+        self.assertEqual(json.loads(stream.call_args.args[1])["max_tokens"], 32)
+        self.assertEqual(self.model.token_usage()["completion_budget_spent"], 16)
+        self.assertIsNone(self.model.token_usage()["output_tokens"])
+        reconcile.assert_called_once()

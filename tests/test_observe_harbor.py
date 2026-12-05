@@ -206,6 +206,20 @@ class HarborObservatoryTests(unittest.TestCase):
                 recovered["request_end"]["reserved_completion_tokens"], 240
             )
             self.assertIsNone(recovered["usage"])
+            receipt = cut.with_name("request-000.repetition.json")
+            bounded = json.loads(receipt.read_bytes()) | {
+                "request_completion_cap": 500,
+                "cancellation_accounting": {"basis": "owned_metrics_upper_bound"},
+            }
+            receipt.write_text(json.dumps(bounded))
+            event = next(
+                e
+                for e in data.trace("smoke", "run-a")["events"]
+                if e["id"] == "request-000"
+            )
+            self.assertIn("upper bound", event["request_end"]["accounting"])
+            self.assertEqual(event["request_end"]["request_completion_cap"], 500)
+            self.assertIsNone(event["usage"])
             (worker / "request-001.request.json").write_text('{"messages":[]}')
             row = data.runs()["runs"][0]["trials"][0]
             self.assertEqual(row["model"], "qwen")
