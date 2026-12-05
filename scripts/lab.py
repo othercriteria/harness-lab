@@ -158,6 +158,18 @@ def doctor(probe_write=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("codex", help="Run outer Codex under a 32 GiB memory ceiling")
+    sub.add_parser("diagnose", help="Run a bounded outer Bash diagnostic from stdin")
+    if sys.argv[1:2] in (["codex"], ["diagnose"]):
+        os.execv(
+            sys.executable,
+            [
+                sys.executable,
+                "-I",
+                str(PROJECT / "scripts/guarded_host.py"),
+                *sys.argv[1:],
+            ],
+        )
     preflight = sub.add_parser("doctor", help="Inspect host access; no service changes")
     preflight.add_argument("--require-access", action="store_true")
     preflight.add_argument(
