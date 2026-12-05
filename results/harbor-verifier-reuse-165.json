@@ -1,0 +1,193 @@
+{
+  "purpose": "Paired artifact replay of the original heavy log and certificate submissions with the qualified verifier-init-v1 preparation. The old and new clocks are Harbor verifier phases from separate trials.",
+  "controller": "Harbor 0.27.0",
+  "original_model": "GPT-OSS-120B, low effort",
+  "cpu_replay": "The replay agent copied the original exported files into the original agent image. Harbor collected the files and restored them to the separate network-isolated verifier. No model was called. The verifier stage includes artifact restoration, tests and verifier environment shutdown. The agent stage was file transfer.",
+  "conditions": "Package comparisons matched every original file and both image and transfer bindings. The qualified derivative adds only tests/docker-compose.yaml enabling Docker init in the verifier. The unchanged test body graded byte-identical artifacts. Different wall-clock slots limit use as a performance estimate.",
+  "workstation_relative_roots": {
+    "original": "research/harbor-heavy-165",
+    "qualified": "research/harbor-verifier-init-v1",
+    "replay": "research/harbor-verifier-reuse-165"
+  },
+  "observer_preflight_failure": {
+    "trial": "cpu-exact-log-summary-date-ranges",
+    "result_sha256": "9795dee48026819f8a123c62a121df55fcaacb67968a88385146c115355a0bf1",
+    "observation": "An initial CPU observer indexed an omitted optional Docker Init field on the agent before copying any output. The attempt was kept, excluded from the comparison, then replayed under a fresh trial name using a tolerant read. Both scored verifier boundaries reported init true."
+  },
+  "upstream_derivation_inventory": "harbor-verifier-init-backports.json",
+  "replay_script_sha256": "b62515d0310079b14bb4a565ba59a8759c3f6b795c10e7d3ccfb65ccd826ad1f",
+  "rows": [
+    {
+      "task": "log-summary-date-ranges",
+      "artifact_sha256_relative_to_app": {
+        "summary.csv": "ce5e4a21c515e11ea3aadc5dcb7957a26aec21de2f2917229a001c6b273361b3"
+      },
+      "artifact_modes_relative_to_app": {
+        "summary.csv": "0o644"
+      },
+      "original_files_checked": 8,
+      "assertion_file_sha256": "2fc06a6ce1944ad82f84fb437395fa75ed8c0eadd385b92e375c27e5bc9cb2b4",
+      "added_file": "tests/docker-compose.yaml",
+      "added_file_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "build_binding_sha256": {
+        "images.json": "0d03854e8b0c6b9032efa7ad53b9e165d84267188f886e326daadc41a9fb6a01",
+        "overlay.json": "4a31294ba9253b8ea3f263ebff737ef42fe41c8c22840752c1474d906d9daf89"
+      },
+      "derivation_receipt_sha256": "59af433afc2ea715ff893b859de680fd9a0d6da02655d257c2d067b11e679b34",
+      "prior_reference_oracle_nop_worker_control_rewards": {
+        "nop": 0.0,
+        "oracle": 1.0,
+        "worker-control": 0.0
+      },
+      "replay_boundaries": {
+        "agent": {
+          "image": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+          "mounts": [],
+          "privileged": false,
+          "device_requests": null,
+          "network_initial": "no-network",
+          "init": null
+        },
+        "verifier": {
+          "image": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a",
+          "mounts": [],
+          "privileged": false,
+          "device_requests": null,
+          "network_initial": "no-network",
+          "init": true
+        }
+      },
+      "original_model_trial": {
+        "trial": "h79-log-summary-date-ranges-gpt120-low-log",
+        "task_checksum": "37752c86cee889930d7e7a41c2c85c035c6701f24a60ea4ed854fa11c818bc0a",
+        "lock_digest": "sha256:28ca715614c96940f784b49acd9d21e93ab5b850579432e623361ef174da6d21",
+        "upstream_reward": 0.0,
+        "reward_valid": true,
+        "verifier_environment_mode": "separate",
+        "exception_type": null,
+        "assertions": {
+          "test_outputs.py::test_summary_file_exists": "passed",
+          "test_outputs.py::test_summary_structure_and_counts": "failed"
+        },
+        "verifier_seconds": 16.742,
+        "whole_harbor_seconds": 62.018,
+        "result_sha256": "033941ae6627e9da2e38aa806d2626a9ee66b97890d0d6be832f05886ac5da1f",
+        "ctrf_sha256": "689fe4763b446b1da5dc7a18e0672f773dc990cdb5eb1a3795fb709f28184a24",
+        "artifact_manifest_sha256": "27a27f049af1af49b0dac6e502d5851ee363b1c5ab1e9d662ec157279b60bd95"
+      },
+      "sealed_artifact_regrade": {
+        "trial": "cpu-exact-log-summary-date-ranges-02",
+        "task_checksum": "594dbc7d29f0992cba91687d209ed1ef28995c5889efa13857f9f40b7473005f",
+        "lock_digest": "sha256:5f60a23c68949ba018a94cda88a383209715872c7cf684bc3d60c51a9bfd4233",
+        "upstream_reward": 0.0,
+        "reward_valid": true,
+        "verifier_environment_mode": "separate",
+        "exception_type": null,
+        "assertions": {
+          "test_outputs.py::test_summary_file_exists": "passed",
+          "test_outputs.py::test_summary_structure_and_counts": "failed"
+        },
+        "verifier_seconds": 5.975,
+        "whole_harbor_seconds": 21.344,
+        "result_sha256": "d803d8202021d0a9bd6b46b30a80340b1695464fd731ac894f17d5b66b0aece4",
+        "ctrf_sha256": "0c2a3e4a9ae7151ec23a42458258b8abb5ca4dbf45b16ff75410d513b041ddba",
+        "artifact_manifest_sha256": "27a27f049af1af49b0dac6e502d5851ee363b1c5ab1e9d662ec157279b60bd95"
+      },
+      "observed_verifier_reduction_seconds": 10.767
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "artifact_sha256_relative_to_app": {
+        "check_cert.py": "465b66e786d26fb9d3666da3e28b27f7ad745c789d17b1a00002f55a076d300b",
+        "ssl/server.crt": "4943940835a0ac56f994431732a33a36b51f9ecc95385c7d1c33ff697263bc1f",
+        "ssl/server.key": "c22adf1c32cd082c8eb24880199f175eb8ea5f49b343aadc319e2a7b01f4d566",
+        "ssl/server.pem": "689bf19403b90c94abef3e27fd01ee9e2e091934ace622c4c2c0d43c7145a289",
+        "ssl/verification.txt": "98bb715975952581f8f498505e878723653e18f9fcd6607e7008ad7fa93c7566"
+      },
+      "artifact_modes_relative_to_app": {
+        "check_cert.py": "0o644",
+        "ssl/server.crt": "0o644",
+        "ssl/server.key": "0o600",
+        "ssl/server.pem": "0o644",
+        "ssl/verification.txt": "0o644"
+      },
+      "original_files_checked": 7,
+      "assertion_file_sha256": "90970bb3c372e8e7fb6bb9ac5f649ba73eb38e1a5ea2e922a9057a72b6b4192d",
+      "added_file": "tests/docker-compose.yaml",
+      "added_file_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+      "build_binding_sha256": {
+        "images.json": "ab0becfbe9a84a528a6a19c3e37a667dee4795052de21097574d6f30ce7162e8",
+        "overlay.json": "fb48bcaa98bab10b55e55850fa1e6d2bb2319e019209a66bfd3b82c21e0fc210"
+      },
+      "derivation_receipt_sha256": "b1eaefb56af508a2bd57f86d03540468edef76a09b6d92753fd0423c058715dc",
+      "prior_reference_oracle_nop_worker_control_rewards": {
+        "nop": 0.0,
+        "oracle": 1.0,
+        "worker-control": 0.0
+      },
+      "replay_boundaries": {
+        "agent": {
+          "image": "sha256:6f8f14d62f0c3c86db3a77aa6a864054fe9598b0b7bb879bbb21ef82c6ffef6c",
+          "mounts": [],
+          "privileged": false,
+          "device_requests": null,
+          "network_initial": "no-network",
+          "init": null
+        },
+        "verifier": {
+          "image": "sha256:1e2cad61be3f1d80760999cb91f197a25ae9657e375d4d9ad62add02488a77fd",
+          "mounts": [],
+          "privileged": false,
+          "device_requests": null,
+          "network_initial": "no-network",
+          "init": true
+        }
+      },
+      "original_model_trial": {
+        "trial": "h79-openssl-selfsigned-cert-gpt120-low-cert",
+        "task_checksum": "b83e75df38a2659c3c43709e578e0817cadd3f20309d3f84344ee9db8770fa45",
+        "lock_digest": "sha256:f73b2a6754bcdfd6674ba2fcdcfcf68314382b696e343603c4e04f23ac1b7ce5",
+        "upstream_reward": 1.0,
+        "reward_valid": true,
+        "verifier_environment_mode": "separate",
+        "exception_type": null,
+        "assertions": {
+          "test_outputs.py::test_directory_structure": "passed",
+          "test_outputs.py::test_key_file": "passed",
+          "test_outputs.py::test_certificate_file": "passed",
+          "test_outputs.py::test_combined_pem_file": "passed",
+          "test_outputs.py::test_verification_file": "passed",
+          "test_outputs.py::test_python_verification_script": "passed"
+        },
+        "verifier_seconds": 16.209,
+        "whole_harbor_seconds": 60.974,
+        "result_sha256": "a546a12d9164d2a5c74a99348f1be4037d73e0fca22dbbcd6ecc901bf138ba90",
+        "ctrf_sha256": "0b1cc2562161502ecd0bbbdeebe9d95ac32c6863e614537839d335cfbadaa14c",
+        "artifact_manifest_sha256": "bee98e0e5aaaed3d7b53c4efdd72004f02c52426622fff90053b95bd4b0f1429"
+      },
+      "sealed_artifact_regrade": {
+        "trial": "cpu-exact-openssl-selfsigned-cert-02",
+        "task_checksum": "2c8dd8f461316b19813e6afd20e6b8370ee0888a661248238a3fc9135b2b0a15",
+        "lock_digest": "sha256:c0ce573b40be45db6e3f9de3e70a8c2a1739fd96ef81a091f94a5e0a22586c17",
+        "upstream_reward": 1.0,
+        "reward_valid": true,
+        "verifier_environment_mode": "separate",
+        "exception_type": null,
+        "assertions": {
+          "test_outputs.py::test_directory_structure": "passed",
+          "test_outputs.py::test_key_file": "passed",
+          "test_outputs.py::test_certificate_file": "passed",
+          "test_outputs.py::test_combined_pem_file": "passed",
+          "test_outputs.py::test_verification_file": "passed",
+          "test_outputs.py::test_python_verification_script": "passed"
+        },
+        "verifier_seconds": 6.259,
+        "whole_harbor_seconds": 21.821,
+        "result_sha256": "57caab5feb9e654c0221d59cbb6034c322fac6152a7699b4994bd9295f82971f",
+        "ctrf_sha256": "678c84d444a760b4ebb03cf57889a5b03feed9597c35400695235fd6f7e41265",
+        "artifact_manifest_sha256": "bee98e0e5aaaed3d7b53c4efdd72004f02c52426622fff90053b95bd4b0f1429"
+      },
+      "observed_verifier_reduction_seconds": 9.95
+    }
+  ]
+}

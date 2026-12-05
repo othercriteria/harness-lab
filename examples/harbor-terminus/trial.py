@@ -18,7 +18,13 @@ from urllib.parse import urlparse
 from harbor.models.trial.config import TrialConfig
 from harbor.trial.hooks import TrialEvent
 from harbor.trial.trial import Trial
-from prepare import NATIVE_LAYOUT, ORIGINAL, TASKS
+from prepare import (
+    NATIVE_LAYOUT,
+    ORIGINAL,
+    TASKS,
+    add_exact_preparation_argument,
+    check_verifier_reuse,
+)
 from worker_profile import (
     MODEL_PROFILES,
     QWEN_PROFILE,
@@ -100,6 +106,7 @@ async def main():
         default=QWEN_PROFILE,
     )
     add_budget_arguments(parser)
+    add_exact_preparation_argument(parser)
     parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
     validate_runner(args.worker_profile, args.agent)
@@ -122,6 +129,8 @@ async def main():
     ) and args.agent not in ("worker", "worker-control", "terminus-2", "pi"):
         parser.error("Custom profile and seed require a model runner")
     task, agent, name = args.task, args.agent, args.name
+    if agent in ("worker", "terminus-2", "pi"):
+        check_verifier_reuse(root, task, args.exact_preparation)
     native = task == NATIVE_LAYOUT
     if native:
         from native_layout import check_source

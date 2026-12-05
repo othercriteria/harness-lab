@@ -1,11 +1,13 @@
 """Offline preparation keeps upstream grading and task budgets intact."""
 
+import hashlib
 import json
 import tempfile
 import tomllib
 import unittest
 from importlib import import_module
 from pathlib import Path
+from unittest.mock import patch
 
 prepare = import_module("examples.harbor-terminus.prepare")
 
@@ -140,6 +142,61 @@ source $HOME/.local/bin/env
             with self.assertRaisesRegex(ValueError, "already defines"):
                 prepare.upgrade_verifier(root / "another", task, target)
             self.assertFalse((root / "another/prepared").exists())
+
+    def test_model_dispatch_only_rejects_exact_admitted_legacy_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = "log-summary-date-ranges"
+            source = root / "prepared" / task
+            bindings = root / "build" / task
+            (source / "tests").mkdir(parents=True)
+            bindings.mkdir(parents=True)
+            script = source / "tests/test.sh"
+            script.write_text("exit 0\n")
+            images = {"agent": "agent-id", "verifier": "verifier-id"}
+            (bindings / "images.json").write_text(json.dumps(images))
+            overlay = bindings / "overlay.json"
+            overlay.write_text('{"trial_artifacts":["/app/summary.csv"]}')
+            receipt = (
+                json.dumps(prepare.verifier_derivation(source, bindings), indent=2)
+                + "\n"
+            )
+            catalog = root / "backports.json"
+            catalog.write_text(
+                json.dumps(
+                    {
+                        "preparations": [
+                            {
+                                "task": task,
+                                "image_ids": images,
+                                "derived_task_digest": "sha256:test",
+                                "derivation_receipt_sha256": hashlib.sha256(
+                                    receipt.encode()
+                                ).hexdigest(),
+                            }
+                        ]
+                    }
+                )
+            )
+            with patch.object(prepare, "VERIFIER_BACKPORTS", catalog):
+                with self.assertRaisesRegex(
+                    ValueError, "--upgrade-verifier-from"
+                ) as error:
+                    prepare.check_verifier_reuse(root, task)
+                self.assertIn("--exact-preparation", str(error.exception))
+                prepare.check_verifier_reuse(root, task, exact_preparation=True)
+                prepare.check_verifier_reuse(root, prepare.NATIVE_LAYOUT)
+                compose = source / prepare.VERIFIER_COMPOSE
+                compose.write_text("services: {main: {init: false}}")
+                prepare.check_verifier_reuse(root, task)
+                compose.write_text(prepare.VERIFIER_INIT)
+                prepare.check_verifier_reuse(root, task)
+                compose.unlink()
+                script.write_text("exit 1\n")
+                prepare.check_verifier_reuse(root, task)
+                script.write_text("exit 0\n")
+                overlay.write_text('{"trial_artifacts":["/app/other.csv"]}')
+                prepare.check_verifier_reuse(root, task)
 
 
 class ReasoningReplayTests(unittest.TestCase):
