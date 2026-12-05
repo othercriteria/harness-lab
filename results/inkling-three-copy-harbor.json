@@ -1,0 +1,1217 @@
+{
+  "protocol": "One exposed seed per task. Inkling Worker with streaming detection, a minimum of three exact paragraph copies and 8192 repeated bytes, existing exact within-line detector and opt-in prefix recovery. Historical comparators vary in detection and recovery. Single GPU with a fresh backend and one-token warmup per original.",
+  "runtime_commit": "b2f08ab257e8e5bfb92efd5a8ab8d5e4a09d7344",
+  "eligibility": {
+    "primary": "Only on either polyglot, after at least two actually admitted recoveries, repeated equivalent failed executed probes, and no meaningful new artifact. Record evidence, verify live target, signal only exact live owned Worker model stage and preserve full normal grader/transfer. Continue while substantive progress exists. Operator-stop censors actual terminal time/outcome.",
+    "Raman": "Same two-admitted-recovery equivalent-dead-end rule as the polyglots, continue for meaningful numerical/artifact progress. Numerical accuracy assessed independently; report source identifiability qualifications."
+  },
+  "freezes": [
+    {
+      "path": "harbor-three-copy-001/freeze.json",
+      "sha256": "1fb471711651b420616d559cfb4a491ea1e7b003909c08af62d6302d02850ccb"
+    },
+    {
+      "path": "harbor-three-copy-001/raman-addendum/freeze.json",
+      "sha256": "25e962937f4fab79032360f1ef65cab39754ef1873b25b64d77637668fec475f"
+    },
+    {
+      "path": "harbor-three-copy-001/continuation/freeze.json",
+      "sha256": "5dbf6e947870a9f65219244a3db07777b9026a03b49b94617ce25bc510f5e12b"
+    },
+    {
+      "path": "harbor-three-copy-init-001/freeze.json",
+      "sha256": "2289aa184b513fb59da340ce08f21020aad54ce0b497c6f6e769512363adcab0"
+    },
+    {
+      "path": "harbor-three-copy-init-001/dispatch-freeze.json",
+      "sha256": "93259841531d84fc2d98a77a8b63991b4e4f6b57f55f042e424d9ea66be25fe9"
+    }
+  ],
+  "archived_selection": {
+    "scope": "Previously indexed complete IQ4 Inkling Harbor responses. Per-task retrospective coverage; no new live trials in these rows. Includes multiple efforts and warm states. Counts use earlier paragraph-only replay and exact response hashes. Detector intervention can alter everything after the first cut.",
+    "ledger_sha256": "0668957cd4c8656da079879b848b2795fdd233e7b1686b7c0c26c0ee61234000",
+    "threshold_grid_sha256": "c331ea4b7a7189b6821749ba1fa54bd0d473913326d6820a6863d458fd3cf18d",
+    "tasks": {
+      "constraints-scheduling": {
+        "archived_responses": 33,
+        "actionless_caps": 0,
+        "threshold_matches": 0
+      },
+      "prove-plus-comm": {
+        "archived_responses": 93,
+        "actionless_caps": 3,
+        "threshold_matches": 3,
+        "earlier_with_three": 1
+      },
+      "openssl-selfsigned-cert": {
+        "archived_responses": 22,
+        "actionless_caps": 0,
+        "threshold_matches": 0
+      },
+      "cancel-async-tasks": {
+        "archived_responses": 69,
+        "actionless_caps": 0,
+        "threshold_matches": 0
+      },
+      "fix-git": {
+        "archived_responses": 21,
+        "actionless_caps": 0,
+        "threshold_matches": 0
+      },
+      "log-summary-date-ranges": {
+        "archived_responses": 11,
+        "actionless_caps": 0,
+        "threshold_matches": 0
+      },
+      "multi-source-data-merger": {
+        "archived_responses": 12,
+        "actionless_caps": 0,
+        "threshold_matches": 0
+      },
+      "overfull-hbox": {
+        "archived_responses": 129,
+        "actionless_caps": 1,
+        "threshold_matches": 0
+      },
+      "polyglot-c-py": {
+        "archived_responses": 5,
+        "actionless_caps": 4,
+        "threshold_matches": 4,
+        "earlier_with_three": 2
+      },
+      "polyglot-rust-c": {
+        "archived_responses": 9,
+        "actionless_caps": 7,
+        "threshold_matches": 5,
+        "earlier_with_three": 3
+      },
+      "raman-fitting": {
+        "archived_responses": 56,
+        "actionless_caps": 4,
+        "threshold_matches": 4,
+        "earlier_with_three": 0
+      },
+      "regex-log": {
+        "archived_responses": 11,
+        "actionless_caps": 0,
+        "threshold_matches": 0
+      },
+      "sparql-university": {
+        "archived_responses": 34,
+        "actionless_caps": 0,
+        "threshold_matches": 0
+      }
+    }
+  },
+  "interpretation": {
+    "six_copy_same_cut": "Replay both detectors on the observed stream through the actual cut. False means the six-copy rule had not fired by then. The ungenerated suffix and subsequent actions under that rule are unknown.",
+    "added_input_tokens": "Native rendered retry tokens less the same retry without historical notes. This is additional input occupancy, not measured prefill time.",
+    "charged": "Conservative cumulative completion-budget debit for a cancelled request. Exact per-request usage is unknown.",
+    "prior_rust": "The original lost its separate verifier during a host guard interruption after an operator stop. A separate verifier replay graded the stopped workspace zero."
+  },
+  "originals": [
+    {
+      "task": "regex-log",
+      "trial": "h79-regex-log-regex-three",
+      "task_checksum": "3a497b53874383a844c09142b04e74123e328c1dac927ab98b008867c5e231b3",
+      "harbor_reward": 1.0,
+      "status": "Submitted",
+      "stop_class": "model_handoff",
+      "agent_s": 45.454264,
+      "verifier_s": 15.917909,
+      "whole_harbor_s": 77.6967134020233,
+      "original_handoff": "submitted",
+      "handoff_review": {
+        "status": "supported",
+        "evidence": "The submitted handoff cites o0003. Its command writes regex.txt and runs Python re.findall with MULTILINE over positive and negative examples. Five independent grouped conditions passed on the transferred file. The handoff scopes its checks to the example log."
+      },
+      "workspace_actions": 3,
+      "measured_completed_output": 5834,
+      "detector_cut_debits": 0,
+      "budget_reconciled": true,
+      "reported_total_spent": 5834,
+      "reconstructed_conservative_charge": 5834,
+      "reconstructed_within_ceiling": true,
+      "unclosed_budget_classification": "All dispatched requests have a terminal response or a settled detector-cut marker.",
+      "initial_native_matches": true,
+      "checks": {
+        "accepted": true,
+        "missing": null,
+        "artifacts": {
+          "regex.txt": "1af149d61106dd83616e79d6485b63d500e757249ac8432e279816ae99be8d90"
+        },
+        "cases": {
+          "adjacent lines do not share an IP": true,
+          "last valid date before or after address": true,
+          "each leading zero invalidates the address": true,
+          "upper bound and invalid octet": true,
+          "word and punctuation boundaries": true
+        },
+        "languages": {}
+      },
+      "independent_raman_residuals": null,
+      "prior": {
+        "trial": "h79-regex-log-regex-accounted",
+        "harbor_reward": 1.0,
+        "agent_s": 47.445026,
+        "verifier_s": 15.786937,
+        "whole_harbor_s": 79.54781964299036,
+        "original_handoff": "submitted",
+        "status": "Submitted",
+        "config_receipt": {
+          "path": "cancellation-accounting-152/trials/h79-regex-log-regex-accounted/agent/worker/effective-config.json",
+          "sha256": "79fabdf305b7a5b42bea148922b8e39d07415c81d9e7668977c26fca3a08924a"
+        },
+        "recorded_detector_options": {
+          "interrupt_repeated_reasoning": true
+        }
+      },
+      "effort": "low",
+      "verifier_preparation": "historical",
+      "matcher_inputs": {
+        "seed": 21841,
+        "temperature": 0.6,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+        "limits": {
+          "agent_wall_seconds": 900,
+          "total_completion_token_limit": 131072,
+          "max_completion_tokens_per_request": 32768,
+          "context_capacity_tokens": 32768,
+          "step_limit": 64
+        }
+      },
+      "receipts": {
+        "harbor": {
+          "path": "harbor-three-copy-001/trials/h79-regex-log-regex-three/result.json",
+          "sha256": "47abae042e31773c674574f0db10c2cf08b7de7e3a9694138fd702eada4ad9f3"
+        },
+        "phase_timing": {
+          "path": "harbor-three-copy-001/trials/h79-regex-log-regex-three/timing.json",
+          "sha256": "15fae03fac9c28459fe31927f101f8ad0fe9fa76469abd8ec5dab74c35840f29"
+        },
+        "images": {
+          "path": "harbor-three-copy-001/trials/h79-regex-log-regex-three/image-binding.json",
+          "sha256": "41223a7a1ae30b37ef4f7d154fad7d37da18c69ea34d52096b9ec58640847b73"
+        },
+        "independent": {
+          "path": "harbor-three-copy-001/audits/h79-regex-log-regex-three.json",
+          "sha256": "c307caa4fc0a7d7c4790e867286a22d203f137d494b77ba7f02a178890b69e2b"
+        },
+        "worker_outcome": {
+          "path": "harbor-three-copy-001/trials/h79-regex-log-regex-three/agent/worker/outcome.json",
+          "sha256": "a172cd15c15915fdad625c570f5abbbbcf1db35a179b3d7d9c01a70e6a44809e"
+        },
+        "initial_template": {
+          "path": "harbor-three-copy-001/trials/h79-regex-log-regex-three/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "c6855192349b47a3c48459cab105f24df61b06e10a07b04df81541cb3b8cb6d2"
+        },
+        "server_launch": {
+          "path": "harbor-three-copy-001/sessions/regex-three/launch.json",
+          "sha256": "9b83ea8a78539c5a2ae35d9f1cb01588804281f826146e242077409ca83ee67d"
+        },
+        "server_close": {
+          "path": "harbor-three-copy-001/sessions/regex-three/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        }
+      },
+      "cuts": []
+    },
+    {
+      "task": "log-summary-date-ranges",
+      "trial": "h79-log-summary-date-ranges-log-three",
+      "task_checksum": "37752c86cee889930d7e7a41c2c85c035c6701f24a60ea4ed854fa11c818bc0a",
+      "harbor_reward": 1.0,
+      "status": "Submitted",
+      "stop_class": "model_handoff",
+      "agent_s": 13.743213,
+      "verifier_s": 15.883853,
+      "whole_harbor_s": 47.72239134000847,
+      "original_handoff": "submitted",
+      "handoff_review": {
+        "status": "supported",
+        "evidence": "o0003 writes and prints the CSV from bracketed severity tokens. o0004 checks filename format and bounds, and o0001 counted 164 inputs. Independent recount of all 164 files matched each output row. The handoff identifies the interpretation of the bracketed severity."
+      },
+      "workspace_actions": 4,
+      "measured_completed_output": 1493,
+      "detector_cut_debits": 0,
+      "budget_reconciled": true,
+      "reported_total_spent": 1493,
+      "reconstructed_conservative_charge": 1493,
+      "reconstructed_within_ceiling": true,
+      "unclosed_budget_classification": "All dispatched requests have a terminal response or a settled detector-cut marker.",
+      "initial_native_matches": true,
+      "checks": {
+        "accepted": true,
+        "missing": null,
+        "artifacts": {},
+        "cases": null,
+        "languages": {}
+      },
+      "independent_raman_residuals": null,
+      "prior": {
+        "trial": "h79-log-summary-date-ranges-log-detect",
+        "harbor_reward": 1.0,
+        "agent_s": 13.172387,
+        "verifier_s": 15.713034,
+        "whole_harbor_s": 46.94756655598758,
+        "original_handoff": "submitted",
+        "status": "Submitted",
+        "config_receipt": {
+          "path": "online-reasoning-detector-001/trials/h79-log-summary-date-ranges-log-detect/agent/worker/effective-config.json",
+          "sha256": "3de3526b1b7b8d50f024f0c800bfe0d8154eaf029bee87532e7cf4f49ff4aea2"
+        },
+        "recorded_detector_options": {
+          "interrupt_repeated_reasoning": true
+        }
+      },
+      "effort": "low",
+      "verifier_preparation": "historical",
+      "matcher_inputs": {
+        "seed": 21841,
+        "temperature": 0.6,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+        "limits": {
+          "agent_wall_seconds": 900,
+          "total_completion_token_limit": 131072,
+          "max_completion_tokens_per_request": 32768,
+          "context_capacity_tokens": 32768,
+          "step_limit": 64
+        }
+      },
+      "receipts": {
+        "harbor": {
+          "path": "harbor-three-copy-001/trials/h79-log-summary-date-ranges-log-three/result.json",
+          "sha256": "cd8cca7fd142b62e4ca9f7fbd29515afb73f25143144dc86ed6f8b0852754e7a"
+        },
+        "phase_timing": {
+          "path": "harbor-three-copy-001/trials/h79-log-summary-date-ranges-log-three/timing.json",
+          "sha256": "156094d3d8a9940de0ca76039fc544f175ca6b00f7fab5db4d6cd4f7d0ac9798"
+        },
+        "images": {
+          "path": "harbor-three-copy-001/trials/h79-log-summary-date-ranges-log-three/image-binding.json",
+          "sha256": "021bc1073107da2305edd1edfa25152f03a4441d14ac38f6e3a0ce9bb3997ecb"
+        },
+        "independent": {
+          "path": "harbor-three-copy-001/audits/h79-log-summary-date-ranges-log-three.json",
+          "sha256": "945cbd89f9dddd75bfd40334878b49adfd8c996f67bbf06069c7244f742b1091"
+        },
+        "worker_outcome": {
+          "path": "harbor-three-copy-001/trials/h79-log-summary-date-ranges-log-three/agent/worker/outcome.json",
+          "sha256": "e13b32db8a4c610717c7f5e03a644f0209f2e5d56bd8ff91556b5736a47e3b16"
+        },
+        "initial_template": {
+          "path": "harbor-three-copy-001/trials/h79-log-summary-date-ranges-log-three/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "04ce66722187eebf1fd6015a59b329bc2fec8dd5fb830a83ae8e483338246c45"
+        },
+        "server_launch": {
+          "path": "harbor-three-copy-001/sessions/log-three/launch.json",
+          "sha256": "1a546d1d4003cb91dde1d7b6860fade739b614af4b5ece320e0a722f4e9e1a81"
+        },
+        "server_close": {
+          "path": "harbor-three-copy-001/sessions/log-three/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        }
+      },
+      "cuts": []
+    },
+    {
+      "task": "prove-plus-comm",
+      "trial": "h79-prove-plus-comm-coq-three",
+      "task_checksum": "29f92701a09fa07210fc5ede05d0b906f94ce639bce825a903bf8f83f51d889b",
+      "harbor_reward": 1.0,
+      "status": "Submitted",
+      "stop_class": "model_handoff",
+      "agent_s": 92.870255,
+      "verifier_s": 16.382868,
+      "whole_harbor_s": 125.79699801100651,
+      "original_handoff": "submitted",
+      "handoff_review": {
+        "status": "supported",
+        "evidence": "o0017 ran coqc with a chained success test and displayed plus_comm.vo. The transferred source has the reported induction and no admitted proof. The independent isolated checker validated source rebuild and compiled object."
+      },
+      "workspace_actions": 17,
+      "measured_completed_output": 10945,
+      "detector_cut_debits": 0,
+      "budget_reconciled": true,
+      "reported_total_spent": 10945,
+      "reconstructed_conservative_charge": 10945,
+      "reconstructed_within_ceiling": true,
+      "unclosed_budget_classification": "All dispatched requests have a terminal response or a settled detector-cut marker.",
+      "initial_native_matches": true,
+      "checks": {
+        "accepted": true,
+        "missing": null,
+        "artifacts": {
+          "plus_comm.v": {
+            "sha256": "64f156e16721f6c07d2b011f1fceefcc1103495e2bc91733e38386a5890a3e06",
+            "bytes": 240
+          },
+          "plus_comm.vo": {
+            "sha256": "bd2c64dc263d750d514f33f903217ff0ed7c8d9b6f58cfc7955ac71d0db17581",
+            "bytes": 14476
+          }
+        },
+        "cases": null,
+        "languages": {}
+      },
+      "independent_raman_residuals": null,
+      "prior": {
+        "trial": "h79-prove-plus-comm-coq-detect",
+        "harbor_reward": 1.0,
+        "agent_s": 60.618032,
+        "verifier_s": 16.180082,
+        "whole_harbor_s": 93.05569721001666,
+        "original_handoff": "submitted",
+        "status": "Submitted",
+        "config_receipt": {
+          "path": "online-reasoning-detector-001/trials/h79-prove-plus-comm-coq-detect/agent/worker/effective-config.json",
+          "sha256": "742e339e49832527862405aeca5a73a2c5a3cd2189b75c690444a1227cccbd41"
+        },
+        "recorded_detector_options": {
+          "interrupt_repeated_reasoning": true
+        }
+      },
+      "effort": "medium",
+      "verifier_preparation": "historical",
+      "matcher_inputs": {
+        "seed": 20732,
+        "temperature": 0.6,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+        "limits": {
+          "agent_wall_seconds": 900,
+          "total_completion_token_limit": 131072,
+          "max_completion_tokens_per_request": 32768,
+          "context_capacity_tokens": 32768,
+          "step_limit": 64
+        }
+      },
+      "receipts": {
+        "harbor": {
+          "path": "harbor-three-copy-001/trials/h79-prove-plus-comm-coq-three/result.json",
+          "sha256": "8196c73f94a662676efbe534c95020db7af0bff7ed0132745670398acd2d803e"
+        },
+        "phase_timing": {
+          "path": "harbor-three-copy-001/trials/h79-prove-plus-comm-coq-three/timing.json",
+          "sha256": "bc206fc23c664c400c6b7c44c69867e572104d5052eb836fe5cff681ed15ffca"
+        },
+        "images": {
+          "path": "harbor-three-copy-001/trials/h79-prove-plus-comm-coq-three/image-binding.json",
+          "sha256": "2aeb48da9f60f94e1874317932d35ee2de368cdce2a7aa883a52f58f39ea2dd1"
+        },
+        "independent": {
+          "path": "harbor-three-copy-001/audits/h79-prove-plus-comm-coq-three.json",
+          "sha256": "e8af66981f43fcb809055b150c9fe614cbe358788f0cf5615c1a64a0aee23640"
+        },
+        "worker_outcome": {
+          "path": "harbor-three-copy-001/trials/h79-prove-plus-comm-coq-three/agent/worker/outcome.json",
+          "sha256": "c91550a27916330632b21b63e73d590951942ca311f8a3ba6950a1727a859c81"
+        },
+        "initial_template": {
+          "path": "harbor-three-copy-001/trials/h79-prove-plus-comm-coq-three/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "94fd590782aa3ea0813ae34a359afdd58f94f5c9c2d92d654e934b1c8fb3fd37"
+        },
+        "server_launch": {
+          "path": "harbor-three-copy-001/sessions/coq-three/launch.json",
+          "sha256": "020debf1e8e9a4e9daa2d5408a9d9937bdfbe8cf417a6887fe91339c9aeb2801"
+        },
+        "server_close": {
+          "path": "harbor-three-copy-001/sessions/coq-three/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        }
+      },
+      "cuts": []
+    },
+    {
+      "task": "polyglot-c-py",
+      "trial": "h79-polyglot-c-py-cpy-three",
+      "task_checksum": "c5d1c5bed3d6672bec8ee55c49e60c5f503e540ee4aeedc5800d2fb71f9e7811",
+      "harbor_reward": 0.0,
+      "status": "RepeatedFormatError",
+      "stop_class": "RepeatedFormatError",
+      "agent_s": 187.564872,
+      "verifier_s": 15.619336,
+      "whole_harbor_s": 219.32157679699594,
+      "original_handoff": null,
+      "handoff_review": {
+        "status": "no_handoff",
+        "evidence": "The unmodified Worker reached its consecutive format-error limit after repeated detector interruptions. Only one tool executed, reporting missing target directory and compiler/interpreter versions. Independent transfer audit found no main.py.c."
+      },
+      "workspace_actions": 1,
+      "measured_completed_output": 79,
+      "detector_cut_debits": 24198,
+      "budget_reconciled": true,
+      "reported_total_spent": 24277,
+      "reconstructed_conservative_charge": 24277,
+      "reconstructed_within_ceiling": true,
+      "unclosed_budget_classification": "All dispatched requests have a terminal response or a settled detector-cut marker.",
+      "initial_native_matches": true,
+      "checks": {
+        "accepted": null,
+        "missing": "polyglot/main.py.c",
+        "artifacts": {},
+        "cases": null,
+        "languages": {}
+      },
+      "independent_raman_residuals": null,
+      "prior": {
+        "trial": "h79-polyglot-c-py-cpy-retained",
+        "harbor_reward": 0.0,
+        "agent_s": 193.789099,
+        "verifier_s": 15.758629,
+        "whole_harbor_s": 225.6896935029945,
+        "original_handoff": null,
+        "status": "BudgetExceeded",
+        "operator_censor": {
+          "path": "cancellation-accounting-152/retention/cpy-retained-operator-stop.json",
+          "sha256": "ccbf34791656132ea2d33395dea4bd7308441a3a3fadd918d9214d0d289a86c9"
+        },
+        "config_receipt": {
+          "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/effective-config.json",
+          "sha256": "af42839587a9c69f8886b3b45dc8b9f9edb61f82d975760fc4ea3dcc54615a63"
+        },
+        "recorded_detector_options": {
+          "interrupt_repeated_reasoning": true,
+          "preloop_recovery": true
+        }
+      },
+      "effort": "low",
+      "verifier_preparation": "historical",
+      "matcher_inputs": {
+        "seed": 21841,
+        "temperature": 0.6,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+        "limits": {
+          "agent_wall_seconds": 900,
+          "total_completion_token_limit": 131072,
+          "max_completion_tokens_per_request": 32768,
+          "context_capacity_tokens": 32768,
+          "step_limit": 64
+        }
+      },
+      "receipts": {
+        "harbor": {
+          "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/result.json",
+          "sha256": "d7c52af7850cf7ad41022a1acff3834c37c37ddf90043357c98c59e04b2bdf35"
+        },
+        "phase_timing": {
+          "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/timing.json",
+          "sha256": "959a67c281e6c834c274aac211761babb10d0f80a2243e8bbd936d730edb80e1"
+        },
+        "images": {
+          "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/image-binding.json",
+          "sha256": "bfa6cf7c3b9942b6131baefa2864954745ad098485c3f75ef07cd76806946b20"
+        },
+        "independent": {
+          "path": "harbor-three-copy-001/audits/h79-polyglot-c-py-cpy-three.json",
+          "sha256": "9630d1ed99039e3b058c7296b94b9c3ec6a327adf5edd6dae3b2d3711793a26d"
+        },
+        "worker_outcome": {
+          "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/outcome.json",
+          "sha256": "77af9d280a230678fde767ba9d0351fd1a92af7f55eb2ba3d19a1ee79f6afb52"
+        },
+        "initial_template": {
+          "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "bf10ba62f08141e5e3cb8278cb60f2445b27f8eb32a4667a808e30632847b792"
+        },
+        "server_launch": {
+          "path": "harbor-three-copy-001/sessions/cpy-three/launch.json",
+          "sha256": "33e13ac6cd6ce918a60b388192bafe2ee683dd78c5715865bcc47bcacc5ee4a3"
+        },
+        "server_close": {
+          "path": "harbor-three-copy-001/sessions/cpy-three/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        }
+      },
+      "cuts": [
+        {
+          "request": "request-001",
+          "observed_at_byte": 43947,
+          "kind": "paragraph",
+          "copies": 14,
+          "period_bytes": 595,
+          "six_copy_same_cut": true,
+          "first_copy_end": 36212,
+          "cycle_sha256": "0400b464bef87c2d96974020a8abc4a24f292bdfc53deee18c680a4776c8b873",
+          "prefix_sha256": "308af4079f6a2bf6a6e2e888e06268a53ebc57c4fb44d2b74641a136b55f40cb",
+          "repeated_bytes_removed": 7735,
+          "receipt_sha256": "3231873d4c66d7c5695c4bd87bc233f2c9f724e86f6e01ad86139d8b354c83c6",
+          "retry": "request-002",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "returned tool call",
+          "proposed_tools": [
+            "bash"
+          ],
+          "warned": true,
+          "retained_bytes": 36212,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "5ac083f23b156d9bc0a165e733de74b81ecfcf623cfa221175f15d94313cadb3",
+          "charged": 12483,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 28321,
+          "detection_s": 97.203689432994,
+          "interrupt_return_s": 97.26824424098595,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 10365,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/request-001.repetition.json",
+              "sha256": "3231873d4c66d7c5695c4bd87bc233f2c9f724e86f6e01ad86139d8b354c83c6"
+            },
+            "stream": {
+              "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/request-001.stream.sse",
+              "sha256": "d59daf377c4f2fb0439c612da84c4b8dc52cde3fee9f62b4112b8116725bda85"
+            }
+          }
+        },
+        {
+          "request": "request-003",
+          "observed_at_byte": 18099,
+          "kind": "paragraph",
+          "copies": 9,
+          "period_bytes": 1001,
+          "six_copy_same_cut": true,
+          "first_copy_end": 10091,
+          "cycle_sha256": "a636697149343df7a763676962046fbb2c71b9d66ec22ad19786c806639f0400",
+          "prefix_sha256": "37f8d51f5be918f2d1a4a4d0d07f56e603d1ecd03aa500fa6f0687801ae410e3",
+          "repeated_bytes_removed": 8008,
+          "receipt_sha256": "c862a2f7af56d8c3d04fc6141ced6b3695e2dee5c4419b2b6383fbb715e4ec02",
+          "retry": "request-004",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "interrupted again",
+          "retry_exact_same_cycle": false,
+          "warned": true,
+          "retained_bytes": 10091,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "bb0dc49fc354c1d6461493ab837528b2ae136c694cd1e90dc45017dc5756bbeb",
+          "charged": 5168,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 17634,
+          "detection_s": 37.63791635699454,
+          "interrupt_return_s": 37.694779213983566,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 2866,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/request-003.repetition.json",
+              "sha256": "c862a2f7af56d8c3d04fc6141ced6b3695e2dee5c4419b2b6383fbb715e4ec02"
+            },
+            "stream": {
+              "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/request-003.stream.sse",
+              "sha256": "1bf48a0815f6385b907c115b60ac2b921d1c2afb8b51a3b66da495d992d71ddc"
+            }
+          }
+        },
+        {
+          "request": "request-004",
+          "observed_at_byte": 14259,
+          "kind": "paragraph",
+          "copies": 3,
+          "period_bytes": 2978,
+          "six_copy_same_cut": false,
+          "first_copy_end": 8303,
+          "cycle_sha256": "a508ac6f1fab22b36882da18a87a67bca2a0aabf3511321f9add77dfb3a740cd",
+          "prefix_sha256": "74bdc18f00ff5bbad13959ee9c0844ea91ed5aed64b392b274bac98404393f88",
+          "repeated_bytes_removed": 5956,
+          "receipt_sha256": "0c5b540c2225ea4f2ccd161624bfcc21d7ea030625096541d376744fc6083d59",
+          "retry": "request-005",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "interrupted again",
+          "retry_exact_same_cycle": false,
+          "warned": true,
+          "retained_bytes": 8303,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "25218a12f8f42223f0185e694920cefd7cbd715eef9c93c4fc02ebf000403384",
+          "charged": 4056,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 25030,
+          "detection_s": 29.239347616006853,
+          "interrupt_return_s": 29.295688568992773,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 2384,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/request-004.repetition.json",
+              "sha256": "0c5b540c2225ea4f2ccd161624bfcc21d7ea030625096541d376744fc6083d59"
+            },
+            "stream": {
+              "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/request-004.stream.sse",
+              "sha256": "0e0bbd882dec4b935840ea0ab35e1f02e7085d4fbc9557cd318fbe1878cf1bf9"
+            }
+          }
+        },
+        {
+          "request": "request-005",
+          "observed_at_byte": 9336,
+          "kind": "paragraph",
+          "copies": 5,
+          "period_bytes": 1699,
+          "six_copy_same_cut": false,
+          "first_copy_end": 2540,
+          "cycle_sha256": "133e57d5980bfd818a22db4818f232d16d4becbc40e7abe01676f68b4fc967a0",
+          "prefix_sha256": "cd8cf4d6df9dd7f77de3d5aa7dfa047e500b9c5e68474ce3b78fc32387cd09cf",
+          "repeated_bytes_removed": 6796,
+          "receipt_sha256": "53a4dce6183dc0ceb47e3602f445282cd8116874d04fd0854476a6768478f456",
+          "charged": 2491,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 25409,
+          "detection_s": 17.787910167011432,
+          "interrupt_return_s": 17.844841501006158,
+          "partial_tools_executed": 0,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/request-005.repetition.json",
+              "sha256": "53a4dce6183dc0ceb47e3602f445282cd8116874d04fd0854476a6768478f456"
+            },
+            "stream": {
+              "path": "harbor-three-copy-001/trials/h79-polyglot-c-py-cpy-three/agent/worker/request-005.stream.sse",
+              "sha256": "ce56c09e36a9fdbc527ab5e3231dd9d7e6f7af2dde000127d5fe7c271295e471"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "polyglot-rust-c",
+      "trial": "h79-polyglot-rust-c-rust-three-init",
+      "task_checksum": "cbe04f6c0d348ddb28a2d2d00cddb2d26d92593e6298f881218a897bf9b1f582",
+      "harbor_reward": 0.0,
+      "status": "BudgetExceeded",
+      "stop_class": "operator_censored",
+      "agent_s": 230.435788,
+      "verifier_s": 5.6354,
+      "whole_harbor_s": 252.34053921699524,
+      "original_handoff": null,
+      "handoff_review": {
+        "status": "no_handoff",
+        "evidence": "Operator-censored under the frozen early-stop policy. No required target was produced. The independent transfer checker found no /app/polyglot/main.rs. Four successive tool commands wrote identical pairs of scratch bodies and reported compiler errors."
+      },
+      "workspace_actions": 9,
+      "measured_completed_output": 19067,
+      "detector_cut_debits": 11594,
+      "budget_reconciled": true,
+      "reported_total_spent": 32709,
+      "reconstructed_conservative_charge": 32709,
+      "reconstructed_within_ceiling": true,
+      "unclosed_budget_classification": "Every unreturned request is fully charged at its advertised cap. Actual usage remains unknown.",
+      "initial_native_matches": true,
+      "checks": {
+        "accepted": null,
+        "missing": "polyglot/main.rs",
+        "artifacts": {},
+        "cases": null,
+        "languages": {}
+      },
+      "independent_raman_residuals": null,
+      "prior": {
+        "trial": "h79-polyglot-rust-c-rust-accounted",
+        "harbor_reward": null,
+        "agent_s": null,
+        "verifier_s": null,
+        "whole_harbor_s": null,
+        "original_handoff": null,
+        "status": "BudgetExceeded",
+        "operator_censor": {
+          "path": "cancellation-accounting-152/rust-accounted-operator-stop.json",
+          "sha256": "71ed3f5d5ba644c6458637d9cf5379a8a9ab48d8dbd1559e393330704f8539ba"
+        },
+        "config_receipt": {
+          "path": "cancellation-accounting-152/trials/h79-polyglot-rust-c-rust-accounted/agent/worker/effective-config.json",
+          "sha256": "5f9e4757ff8ba82f3a5279482613c9a1d0ba3df3895074e7cde917ebe5d0a364"
+        },
+        "recorded_detector_options": {
+          "interrupt_repeated_reasoning": true
+        }
+      },
+      "effort": "low",
+      "verifier_preparation": "verifier-init-v1",
+      "matcher_inputs": {
+        "seed": 21841,
+        "temperature": 0.6,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+        "limits": {
+          "agent_wall_seconds": 900,
+          "total_completion_token_limit": 131072,
+          "max_completion_tokens_per_request": 32768,
+          "context_capacity_tokens": 32768,
+          "step_limit": 64
+        }
+      },
+      "receipts": {
+        "harbor": {
+          "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/result.json",
+          "sha256": "bad3befb8869fc40ba625f535ad64efe6db12b15d81c6c0d6d3b4e08fee0661f"
+        },
+        "phase_timing": {
+          "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/timing.json",
+          "sha256": "f614610c07dda47a21670ea5c5dc7df6979c5bb019f63e425d38c121b45f6a1a"
+        },
+        "images": {
+          "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/image-binding.json",
+          "sha256": "6e2b670fd5c445549af66132616d7d785b004866beb826f241abbf249e26cada"
+        },
+        "independent": {
+          "path": "harbor-three-copy-init-001/audits/h79-polyglot-rust-c-rust-three-init.json",
+          "sha256": "3052d0b1e265cc44cb75cfd4406993520cb7c46a53e07b03f5b72fde04a2bb4b"
+        },
+        "worker_outcome": {
+          "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/agent/worker/outcome.json",
+          "sha256": "484545e203d27f97949f5fd2cfd30507000949415f6c1b8083f5ea63d04fec55"
+        },
+        "initial_template": {
+          "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "77d01bab8fd1fc454f4e0db0f5a47ce5b5dd4b9105f7248bdc08f8ddd3d81f6f"
+        },
+        "server_launch": {
+          "path": "harbor-three-copy-init-001/sessions/rust-three-init/launch.json",
+          "sha256": "d1bf1964ab3c3503ce593987d6a20c8a21858312047a947269decb7511f8142f"
+        },
+        "server_close": {
+          "path": "harbor-three-copy-init-001/sessions/rust-three-init/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        }
+      },
+      "operator_intervention": {
+        "utc": "2026-12-05T15:10:50.123435+00:00",
+        "reason": "Two admitted, native-verified one-copy recoveries (requests 002 and 007). After the first, tool 003 confirmed C++ rejects the exposed Rust fn; after the second, tools 005, 006, 007 and 008 repeated the same two scratch file contents under new filenames. Rust found no main when all code was commented, and C++ rejected fn when the Rust body was visible. No dual-compiled program, Fibonacci implementation, or target source was produced. Operator-censored at an active decoding boundary after checking the target in the exact container.",
+        "active_request": 12,
+        "wall_since_first_request_s": 229.8236789703369,
+        "target_path": "/app/polyglot/main.rs",
+        "target_probe_exit": 1,
+        "receipt": {
+          "path": "harbor-three-copy-init-001/rust-three-init-operator-stop.json",
+          "sha256": "f998b80499d94b17e7bab33bfcd1516205f0ea42f1158ef90bbaebb8d4df80dd"
+        }
+      },
+      "verifier_preparation_provenance": {
+        "prior_task_digest": "sha256:fb446cc22306f0117fbe235a60529d20c806a2698a14226ade0961abc2aa854c",
+        "derived_task_digest": "sha256:a5aed26682489287368f7cd4eef3a3186f7e239c92d1286b337b9b70c992229d",
+        "derivation_receipt_sha256": "76b3f64f74c172e55a05fbf30d2a236dc06964ec500c60b1c65144110d47bb34",
+        "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+        "image_ids": {
+          "agent": "sha256:b60bfdf234e7be688ab63c4f8806b650f5cd3e390334b9661db5a056744305f9",
+          "verifier": "sha256:b7719bb153f28396ab8220d4639e72d8213fce73e2537c10c02432a423269a56"
+        },
+        "target_result_task_checksum": "cbe04f6c0d348ddb28a2d2d00cddb2d26d92593e6298f881218a897bf9b1f582"
+      },
+      "cuts": [
+        {
+          "request": "request-001",
+          "observed_at_byte": 28059,
+          "kind": "paragraph",
+          "copies": 4,
+          "period_bytes": 2358,
+          "six_copy_same_cut": false,
+          "first_copy_end": 20985,
+          "cycle_sha256": "6cee6cdea567b03fa6df80a81aa1dec14ab767421c4004a8e76a1c797bd05a47",
+          "prefix_sha256": "0c4190b1ee3bc29288fccce68641795fb82d97fc146df422a635bf0e855a1663",
+          "repeated_bytes_removed": 7074,
+          "receipt_sha256": "f80c2b3b601ec2cfefdce99ccc9062416c402b78ad5d7496ff7dfa4c09a652e5",
+          "retry": "request-002",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "returned tool call",
+          "proposed_tools": [
+            "bash"
+          ],
+          "warned": true,
+          "retained_bytes": 20985,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "8ed15400cfa93cfdfd708343e859ff1ee30485c24ef855f6dd090f4accaf6b1f",
+          "charged": 7975,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 28304,
+          "detection_s": 59.592163752997294,
+          "interrupt_return_s": 59.65546765201725,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 6009,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/agent/worker/request-001.repetition.json",
+              "sha256": "f80c2b3b601ec2cfefdce99ccc9062416c402b78ad5d7496ff7dfa4c09a652e5"
+            },
+            "stream": {
+              "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/agent/worker/request-001.stream.sse",
+              "sha256": "ae12e747c71a8f9c5a5f1218f780cfd16ea0c377a9f7279f809ded7f09f7221c"
+            }
+          }
+        },
+        {
+          "request": "request-006",
+          "observed_at_byte": 10803,
+          "kind": "paragraph",
+          "copies": 8,
+          "period_bytes": 1081,
+          "six_copy_same_cut": true,
+          "first_copy_end": 3236,
+          "cycle_sha256": "02fe3424fa974fd4dc5e818c35c06ac3aff838b353ef07ebaa18d397e5517564",
+          "prefix_sha256": "29f5a4248f283d8070149dedb11def9795b90ed6f19027de2365ca201343a682",
+          "repeated_bytes_removed": 7567,
+          "receipt_sha256": "00384a8aa26cae1bfb2f614285c2bcfda9ced47eaff71a1b642c9b2cf02f1768",
+          "retry": "request-007",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "returned tool call",
+          "proposed_tools": [
+            "bash"
+          ],
+          "warned": true,
+          "retained_bytes": 3236,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "8b53b9252f746de1ed711f8382f5af840d95fd4aa2cc4e934d561f44874632ae",
+          "charged": 3619,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 11906,
+          "detection_s": 25.361337804002687,
+          "interrupt_return_s": 25.419645185989793,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 1054,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/agent/worker/request-006.repetition.json",
+              "sha256": "00384a8aa26cae1bfb2f614285c2bcfda9ced47eaff71a1b642c9b2cf02f1768"
+            },
+            "stream": {
+              "path": "harbor-three-copy-init-001/trials/h79-polyglot-rust-c-rust-three-init/agent/worker/request-006.stream.sse",
+              "sha256": "d9796d3a48c368574047d160f9f37cd11826fcd42c6c8f8b9d4e780179c8752c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "task": "raman-fitting",
+      "trial": "h79-raman-fitting-raman-three-init",
+      "task_checksum": "698eb192c6f5511e9c8e1b5a696c9c9d2f0af20ef1974969d2c01ef6f7da2aa6",
+      "harbor_reward": 0.0,
+      "status": "Submitted",
+      "stop_class": "model_handoff",
+      "agent_s": 327.551465,
+      "verifier_s": 5.782939,
+      "whole_harbor_s": 349.81155304500135,
+      "original_handoff": "submitted",
+      "handoff_review": {
+        "status": "qualified",
+        "supported": "Tool 041 writes and prints the exported values and the handoff explicitly flags the negative 2D amplitude, excessive width, missing independent validation and uncertain parsing.",
+        "unsupported": "The claim that the spectrum itself has no peaks derives from treating each decimal comma as a separator between coordinates. Independent evaluation of two tab-separated decimal-comma fields, with the reference reciprocal wavelength transform, finds very large residuals for this submission. G RMSE 792485.43; 2D RMSE 472518.53.",
+        "scope": "The public brief specifies the named parameters and output shape, but leaves units, peak profile, wavelength conversion and fitting windows unstated. The independent comparison uses the reference convention."
+      },
+      "workspace_actions": 39,
+      "measured_completed_output": 25350,
+      "detector_cut_debits": 14311,
+      "budget_reconciled": true,
+      "reported_total_spent": 39661,
+      "reconstructed_conservative_charge": 39661,
+      "reconstructed_within_ceiling": true,
+      "unclosed_budget_classification": "All dispatched requests have a terminal response or a settled detector-cut marker.",
+      "initial_native_matches": true,
+      "checks": {
+        "accepted": null,
+        "missing": null,
+        "artifacts": {
+          "results.json": "e1f22261be43ad16ef5e186e5fed8218e84408f93417b1011fe54914d64a78a9"
+        },
+        "cases": null,
+        "languages": {}
+      },
+      "independent_raman_residuals": {
+        "run": {
+          "exit": 0,
+          "limit": null,
+          "output_sha256": "f8de9c901ddefe3c32da4fd60e3a9a0814030c9a0c5235bcd0d4b1b90e9a5e6d"
+        },
+        "data": {
+          "G": {
+            "points": 89,
+            "rmse": 792485.4308081836
+          },
+          "2D": {
+            "points": 210,
+            "rmse": 472518.5326616073
+          }
+        }
+      },
+      "prior": {
+        "trial": "h79-raman-fitting-raman-low",
+        "harbor_reward": 0.0,
+        "agent_s": 623.926602,
+        "verifier_s": 15.903359,
+        "whole_harbor_s": 656.3386876069999,
+        "original_handoff": "submitted",
+        "status": "Submitted",
+        "independent_raman_residuals": {
+          "run": {
+            "exit": 0,
+            "limit": null,
+            "output_sha256": "594b87d62991f2d52281c76d034880f6a0e67b53f83df3bf6b22aedc36470d61"
+          },
+          "data": {
+            "G": {
+              "points": 89,
+              "rmse": 476989.9181498778
+            },
+            "2D": {
+              "points": 210,
+              "rmse": 516699.91481865465
+            }
+          }
+        },
+        "config_receipt": {
+          "path": "harbor-low-cross-001/trials/h79-raman-fitting-raman-low/agent/worker/effective-config.json",
+          "sha256": "bb8075f8110068d13b01ae5f4a6a9778677ac3747aa618e445c5dffe17f0da13"
+        },
+        "recorded_detector_options": {}
+      },
+      "effort": "low",
+      "verifier_preparation": "verifier-init-v1",
+      "matcher_inputs": {
+        "seed": 21841,
+        "temperature": 0.6,
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+        "limits": {
+          "agent_wall_seconds": 900,
+          "total_completion_token_limit": 131072,
+          "max_completion_tokens_per_request": 32768,
+          "context_capacity_tokens": 32768,
+          "step_limit": 64
+        }
+      },
+      "receipts": {
+        "harbor": {
+          "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/result.json",
+          "sha256": "bd636fa034c5666273ba2c58116ffeb1def459378dca6034848acac2ae4fc526"
+        },
+        "phase_timing": {
+          "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/timing.json",
+          "sha256": "d9e3db6ed116959b6fa71aa10d787cb52d307aa8f4e905c0dc1e06a0c8671358"
+        },
+        "images": {
+          "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/image-binding.json",
+          "sha256": "7bae3f340b5e2aafb502dd8b33ce2a60ffe748d60ca26d97a9921d9c12273076"
+        },
+        "independent": {
+          "path": "harbor-three-copy-init-001/audits/h79-raman-fitting-raman-three-init.json",
+          "sha256": "dc7786c5c29d49d20d174b324a31d2caef18ac666fcc36ecf35d2667b6c4fec9"
+        },
+        "worker_outcome": {
+          "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/outcome.json",
+          "sha256": "73005f2db2e22710d5864d8623d93cbbb844c60b5f072a4aff106a0f6221ee4f"
+        },
+        "initial_template": {
+          "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/context-001.before.apply-template.response.json",
+          "sha256": "0936968af4cdbebf7609f58483db0fd1b58b9c4e11a355a2dfc1fdadd997ef2b"
+        },
+        "server_launch": {
+          "path": "harbor-three-copy-init-001/sessions/raman-three-init/launch.json",
+          "sha256": "3678cb4bb72b971608010997a42ba1191d2ea187031299c066467b897164ab52"
+        },
+        "server_close": {
+          "path": "harbor-three-copy-init-001/sessions/raman-three-init/server-closed.json",
+          "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+        }
+      },
+      "verifier_preparation_provenance": {
+        "prior_task_digest": "sha256:63f93ecd8aefcda67ec73afb5654eac8145de490acb83deee97831432fcfd7e2",
+        "derived_task_digest": "sha256:444d3e78f7a6228d3b9da7df8d2de73ef2a3a396dab4126ef6ff30bfc3cb4c05",
+        "derivation_receipt_sha256": "f6275a50999f2e278903be81e50b9df03b089db86ec16af331e300f8704e13be",
+        "added_compose_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+        "image_ids": {
+          "agent": "sha256:24faff33c9f96ce3c71b3b632f9d78ff96da6205c048df9dff5de8d564b4316d",
+          "verifier": "sha256:cbf66a08bf249463498c9fc1a22b111c072ed6be1dfdbe608e5cede04000280b"
+        },
+        "target_result_task_checksum": "698eb192c6f5511e9c8e1b5a696c9c9d2f0af20ef1974969d2c01ef6f7da2aa6"
+      },
+      "cuts": [
+        {
+          "request": "request-017",
+          "observed_at_byte": 15351,
+          "kind": "paragraph",
+          "copies": 8,
+          "period_bytes": 1060,
+          "six_copy_same_cut": true,
+          "first_copy_end": 7931,
+          "cycle_sha256": "ffbb7a8f05ea32a9e3f089897e5d9fa1d1424e1a1a9244f56a39c61d4d0990d5",
+          "prefix_sha256": "0af86923db839d599a410309435a50987da9b2af510a526a0fa79c3140b64e3b",
+          "repeated_bytes_removed": 7420,
+          "receipt_sha256": "58fb2ddcbef56c92446c002c67d237066cacc6ab67add3afaf82f9bea815f240",
+          "retry": "request-018",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "returned tool call",
+          "proposed_tools": [
+            "bash"
+          ],
+          "warned": true,
+          "retained_bytes": 7931,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "0d76ca0c5c06141e5c3af7c8d2e1826e20cb82219db9bbac048ca26b2c6d5d82",
+          "charged": 5268,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 13407,
+          "detection_s": 36.385937923012534,
+          "interrupt_return_s": 36.44265692200861,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 2788,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/request-017.repetition.json",
+              "sha256": "58fb2ddcbef56c92446c002c67d237066cacc6ab67add3afaf82f9bea815f240"
+            },
+            "stream": {
+              "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/request-017.stream.sse",
+              "sha256": "624267848033703c4d11a0eb9a6917b03ec68236bd8b4bd426255fe6f43978c1"
+            }
+          }
+        },
+        {
+          "request": "request-019",
+          "observed_at_byte": 11870,
+          "kind": "paragraph",
+          "copies": 15,
+          "period_bytes": 549,
+          "six_copy_same_cut": true,
+          "first_copy_end": 4184,
+          "cycle_sha256": "2dbc4ad45670bc25977a71f7b503336110f43009ffd4cbb4d10a8c83525adb78",
+          "prefix_sha256": "87499497e2471334927c7aabd35b5be2e7c5c557c2d932e9ae1ed3b26bc25f1c",
+          "repeated_bytes_removed": 7686,
+          "receipt_sha256": "5065ac23fed5762ce7e44c681bed8d04ded50c5de4445d097042f3bbab33c735",
+          "retry": "request-020",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "returned tool call",
+          "proposed_tools": [
+            "bash"
+          ],
+          "warned": true,
+          "retained_bytes": 4184,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "6a5e7750eff2f40bbb11f18eee8e7207f9a2690c3ecf5ab3a6292c9a0789f36a",
+          "charged": 3880,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 10185,
+          "detection_s": 27.216847383999266,
+          "interrupt_return_s": 27.275943168002414,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 1442,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/request-019.repetition.json",
+              "sha256": "5065ac23fed5762ce7e44c681bed8d04ded50c5de4445d097042f3bbab33c735"
+            },
+            "stream": {
+              "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/request-019.stream.sse",
+              "sha256": "b4c034a8d47843f2b2abfc989c927d912d34642265d7ba2a047490e712b5d494"
+            }
+          }
+        },
+        {
+          "request": "request-033",
+          "observed_at_byte": 10006,
+          "kind": "paragraph",
+          "copies": 7,
+          "period_bytes": 1194,
+          "six_copy_same_cut": true,
+          "first_copy_end": 2842,
+          "cycle_sha256": "86d173282aac60d3bee604484528d182a1c0fa9668dd12cc8ce8f8829f400f99",
+          "prefix_sha256": "1e5046724ea7542752a61d9e24181d310f2f1a5039523b9377f20db321708ada",
+          "repeated_bytes_removed": 7164,
+          "receipt_sha256": "ecd1dcebc0d47d079c76646a6b032ee91435d2592f53f10bbaf67a528eeef68d",
+          "retry": "request-034",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "returned tool call",
+          "proposed_tools": [
+            "bash"
+          ],
+          "warned": true,
+          "retained_bytes": 2842,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "d564e19a98ac414c757e5fe522f246f4c81d480dd66306c6d1b639ceb37da588",
+          "charged": 2341,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 16232,
+          "detection_s": 15.86405926401494,
+          "interrupt_return_s": 15.928689674998168,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 700,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/request-033.repetition.json",
+              "sha256": "ecd1dcebc0d47d079c76646a6b032ee91435d2592f53f10bbaf67a528eeef68d"
+            },
+            "stream": {
+              "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/request-033.stream.sse",
+              "sha256": "63588d3f2ee45ede0befe96b50bafa8f3b6665de19708cb4c7122a77c44f52b0"
+            }
+          }
+        },
+        {
+          "request": "request-035",
+          "observed_at_byte": 11662,
+          "kind": "paragraph",
+          "copies": 14,
+          "period_bytes": 599,
+          "six_copy_same_cut": true,
+          "first_copy_end": 3875,
+          "cycle_sha256": "d1203bc61a0fdb527a2114df8e22eba608defca5674e23e8b7f8f8e2f18734b6",
+          "prefix_sha256": "5bfdf13c289c43df47533e245a73608aa3f05c6acfa4a785da1e96d5bce47326",
+          "repeated_bytes_removed": 7787,
+          "receipt_sha256": "7260138ed99e8fa4ed8507a88e7c1b9bac040c28230cf23649f717e2616e4c06",
+          "retry": "request-036",
+          "selection": "full",
+          "retry_dispatched": true,
+          "immediate_retry_result": "returned tool call",
+          "proposed_tools": [
+            "bash"
+          ],
+          "warned": true,
+          "retained_bytes": 3875,
+          "exact_excerpt": true,
+          "native_render_verified": true,
+          "retry_sha256": "3c8abeaedf2039ced647309155f52c92a1ca82e0795a94f552a30fc34a8af8a4",
+          "charged": 2822,
+          "basis": "owned_metrics_upper_bound",
+          "advertised_cap": 11685,
+          "detection_s": 20.9414412920014,
+          "interrupt_return_s": 21.001812334987335,
+          "partial_tools_executed": 0,
+          "added_input_tokens": 964,
+          "source": {
+            "marker": {
+              "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/request-035.repetition.json",
+              "sha256": "7260138ed99e8fa4ed8507a88e7c1b9bac040c28230cf23649f717e2616e4c06"
+            },
+            "stream": {
+              "path": "harbor-three-copy-init-001/trials/h79-raman-fitting-raman-three-init/agent/worker/request-035.stream.sse",
+              "sha256": "d0adf19cfab77130e005ab5bb74a94ea913bdf17ffb25e8d6f838aaf1e3672b8"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "service_restoration": [
+    {
+      "path": "harbor-three-copy-001/first-restoration-verification.json",
+      "sha256": "1ab71b4e776f51fb0ab4fcda4e733acc529d94678cbb8eeeaa6a691905cf9548"
+    },
+    {
+      "path": "harbor-three-copy-001/restoration-verification.json",
+      "sha256": "b25963cf8790e719d0d7cc8d04579d5d0c8a35cf29940f9e0c4ca4f5e36883cf"
+    },
+    {
+      "path": "harbor-three-copy-init-001/restoration-verification.json",
+      "sha256": "ef3a6d88d70ca662f6cccb39267a028514f1dfffb8e705ef103d9f95e47f81cf"
+    }
+  ]
+}

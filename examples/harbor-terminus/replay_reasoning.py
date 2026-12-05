@@ -14,11 +14,13 @@ from harness_lab.inference.repetition import ReasoningRepetition
 MAX_PARAGRAPHS = 12
 
 
-def first_repeat(text, max_paragraphs=MAX_PARAGRAPHS, *, inline=False):
-    return ReasoningRepetition(max_paragraphs, inline=inline).feed(text)
+def first_repeat(text, max_paragraphs=MAX_PARAGRAPHS, *, inline=False, min_copies=6):
+    return ReasoningRepetition(
+        max_paragraphs, inline=inline, min_copies=min_copies
+    ).feed(text)
 
 
-def inspect(path, max_paragraphs=MAX_PARAGRAPHS, *, inline=False):
+def inspect(path, max_paragraphs=MAX_PARAGRAPHS, *, inline=False, min_copies=6):
     choice = json.loads(path.read_bytes())["choices"][0]
     message = choice["message"]
     return {
@@ -26,7 +28,10 @@ def inspect(path, max_paragraphs=MAX_PARAGRAPHS, *, inline=False):
         "finish_reason": choice["finish_reason"],
         "eventual_tool_calls": len(message.get("tool_calls") or []),
         "trigger": first_repeat(
-            message.get("reasoning_content") or "", max_paragraphs, inline=inline
+            message.get("reasoning_content") or "",
+            max_paragraphs,
+            inline=inline,
+            min_copies=min_copies,
         ),
     }
 
@@ -45,8 +50,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Also test exact short cycles inside a line of reasoning",
     )
+    parser.add_argument("--min-copies", type=int, choices=(3, 6), default=6)
     args = parser.parse_args()
     if args.max_paragraphs < 1:
         parser.error("--max-paragraphs must be positive")
     for response in args.responses:
-        print(json.dumps(inspect(response, args.max_paragraphs, inline=args.inline)))
+        print(
+            json.dumps(
+                inspect(
+                    response,
+                    args.max_paragraphs,
+                    inline=args.inline,
+                    min_copies=args.min_copies,
+                )
+            )
+        )

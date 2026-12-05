@@ -119,6 +119,14 @@ class PreloopTests(unittest.TestCase):
             "worker", None, None, True, True, p.INKLING_LOW_PROFILE
         )
         self.assertEqual(args, ["--worker-reasoning-loop", "--worker-preloop-recovery"])
+        self.assertEqual(
+            p.budget_arguments(
+                "worker", None, None, True, True, p.INKLING_LOW_PROFILE, 3
+            ),
+            args + ["--worker-paragraph-copies", "3"],
+        )
+        with self.assertRaises(ValueError):
+            p.budget_arguments("worker", None, None, worker_paragraph_copies=3)
         for runner, loop, model in [
             ("pi", True, p.INKLING_LOW_PROFILE),
             ("worker", False, p.INKLING_LOW_PROFILE),
