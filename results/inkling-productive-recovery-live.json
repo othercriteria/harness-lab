@@ -1,0 +1,483 @@
+{
+  "scope": "Bounded next-action probes, one generation per Coq arm; one single-call Rust probe with at most one recovery. No full benchmark rewards or handoff scores.",
+  "freeze": {
+    "path": "runtime-freeze.json",
+    "sha256": "f153a9892ddf051214b2d9baf5d859a5defffbbc8053b14b2e4a53d062a26e3d"
+  },
+  "selection": {
+    "path": "selection.json",
+    "sha256": "74ff40c29c83929ca42d43fe36ce789c4a88044a926f8437bf7d7959e17e07b1"
+  },
+  "continuation_dispatch": {
+    "path": "continuation/dispatch.json",
+    "sha256": "fe7a3d4831095decc203b120388b0461b124ca1758fe30ba9354281edba41e03"
+  },
+  "service_lease_count": 2,
+  "first_lease_outcome": "Coq A completed. Exclusive owner note collision stopped orchestration before B. All eight units restored, no scored repeats.",
+  "at": "2026-12-05T14:47:44.420099+00:00",
+  "method": "Both Coq next calls were separately warmed on the preceding saved request with a one-token cap. B emulates a relaxed archive-only three-copy interruption; natural Rust uses the shipped combined rule.",
+  "historical": {
+    "coq": {
+      "prior_request": 10,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "sampling": {
+        "model": "inkling2-mini-iq4nl",
+        "temperature": 0.6,
+        "seed": 20732,
+        "cache_prompt": true,
+        "max_tokens": 17775
+      },
+      "raw_body_sha256": "88438ffc98a5a72efc6c25f5b03d2c52aa6534079bc4949a7c6153df5574d22a",
+      "reference_body_sha256": "86b5f7252a01457e789be29c4f1ca597444873a2ff34316fd2b7fa584a76a41b",
+      "historical_finish": "tool_calls",
+      "historical_usage": {
+        "completion_tokens": 3995,
+        "prompt_tokens": 14737,
+        "total_tokens": 18732,
+        "prompt_tokens_details": {
+          "cached_tokens": 14615
+        }
+      },
+      "historical_http_s": 26.695307029003743,
+      "images": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "boundary": {
+        "period_paragraphs": 5,
+        "copies": 3,
+        "block_bytes": 1061,
+        "reasoning_position_bytes": 7896
+      },
+      "charged_tokens_to_fork": null,
+      "observed_archive_fork_seconds": null,
+      "independent_action": {
+        "proposed": [
+          "bash"
+        ],
+        "executed": [
+          "bash"
+        ],
+        "artifacts": [
+          {
+            "path": "/tmp/dbg6.v",
+            "source_sha256": "7ed1b828e5ccd4a0b0465d9b206ae99f2124410fb4c83dcbaa2bab76344fcc66",
+            "object_present": true,
+            "checks": [
+              {
+                "phase": "rebuilt",
+                "exit": 0,
+                "closed_base_proof": true,
+                "matched": [
+                  "CHECKED_base_dbg"
+                ],
+                "output_sha256": "72323558e9955018307747617da6281bc9d391543bcdf3387814c51079b7b4e7"
+              },
+              {
+                "phase": "object",
+                "exit": 0,
+                "closed_base_proof": true,
+                "matched": [
+                  "CHECKED_base_dbg"
+                ],
+                "output_sha256": "72323558e9955018307747617da6281bc9d391543bcdf3387814c51079b7b4e7"
+              }
+            ]
+          }
+        ],
+        "initial_files": "a34531e87c1add5fb5a4f50898a1d7dd7c95420235f2989c5159e9587023f366",
+        "actions_sha256": "4f1ec8da4bdb126741e6dfbe8be63165a5d4b02df9e177b1fac78f52d38b84d3"
+      },
+      "evidence": {
+        "path": "historical-effect.json",
+        "sha256": "bbed8c0687ca8d23e2d790139944e77082a789fec9de3b71caa9dae9452aefbe"
+      }
+    },
+    "rust": {
+      "prior_request": 17,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "sampling": {
+        "model": "inkling2-mini-iq4nl",
+        "temperature": 0.6,
+        "seed": 21841,
+        "cache_prompt": true,
+        "max_tokens": 11867
+      },
+      "raw_body_sha256": "1484ec46a2cd060b71d358acd2c30516015d0535821342d44a948c41dcb2f177",
+      "reference_body_sha256": "57992edabcc8b3ac7f3bfcb1f87585d69eb35abbfabeed020614025f933e96ca",
+      "historical_finish": "length",
+      "historical_usage": {
+        "completion_tokens": 11867,
+        "prompt_tokens": 20645,
+        "total_tokens": 32512,
+        "prompt_tokens_details": {
+          "cached_tokens": 20482
+        }
+      },
+      "historical_http_s": 81.70899122799165,
+      "images": {
+        "agent": "sha256:b60bfdf234e7be688ab63c4f8806b650f5cd3e390334b9661db5a056744305f9",
+        "verifier": "sha256:b7719bb153f28396ab8220d4639e72d8213fce73e2537c10c02432a423269a56"
+      },
+      "trial": "h79-polyglot-rust-c-rust-accounted"
+    }
+  },
+  "live": {
+    "coq-control": {
+      "stage_seconds_including_server_lifecycle": 104.0388224380149,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 12874,
+        "total_tokens": 12875,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "warm_seconds": 4.289580984011991,
+      "calls": [
+        {
+          "seconds": 54.734286307008006,
+          "detection": null,
+          "interrupted": false,
+          "request_cap": 8192,
+          "request_sha256": "91e5ac24a628fe7646da20d906c658682f7627fe715f2973a37af9442eb14f55",
+          "historical_fork_seconds": null,
+          "first_diverging_utf8_byte": 61,
+          "relaxed_live_hit": {
+            "period": 6,
+            "position_bytes": 4149,
+            "seconds": 10.957921868015546
+          },
+          "usage": {
+            "completion_tokens": 8192,
+            "prompt_tokens": 14737,
+            "total_tokens": 22929,
+            "prompt_tokens_details": {
+              "cached_tokens": 12874
+            }
+          },
+          "finish": "length",
+          "backend_timings": {
+            "cache_n": 12874,
+            "prompt_n": 1863,
+            "prompt_ms": 805.206,
+            "prompt_per_token_ms": 0.43220933977455717,
+            "prompt_per_second": 2313.6936386465077,
+            "predicted_n": 8192,
+            "predicted_ms": 53856.327,
+            "predicted_per_token_ms": 6.575061286778171,
+            "predicted_per_second": 152.08983709564896,
+            "draft_n": 5586,
+            "draft_n_accepted": 5397
+          },
+          "outward_tools": [],
+          "raw_stream": {
+            "path": "sessions/coq-control/call-1.stream.sse",
+            "sha256": "a501ad2ba9a8efb60ae14497378c4f42cdfdfa099bea9d65defda60935608ef8"
+          },
+          "request": {
+            "path": "sessions/coq-control/call-1.request.json",
+            "sha256": "91e5ac24a628fe7646da20d906c658682f7627fe715f2973a37af9442eb14f55"
+          },
+          "response": {
+            "path": "sessions/coq-control/call-1.response.json",
+            "sha256": "302d8a387f2d1bac2fcf3a7d0b16866d6df248d984e97bb1975d1b7e005bcb80"
+          }
+        }
+      ],
+      "artifacts": {
+        "proposed": [],
+        "executed": [],
+        "artifacts": [],
+        "initial_files": "a34531e87c1add5fb5a4f50898a1d7dd7c95420235f2989c5159e9587023f366",
+        "actions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "terminal_effect_receipt": {
+        "path": "sessions/coq-control/audited.json",
+        "sha256": "866bea57bbdf044c17f12c3f4fe747bbf72611a63060d45caf8b088e8f8728fe"
+      },
+      "launcher": {
+        "path": "sessions/coq-control/launch.json",
+        "sha256": "2144d144c265073b8917ea5680109adc64bfdb689d75268f618c82a8202a94b3"
+      },
+      "native_template": {
+        "sha256": "f03d3ba30378fd67f40c94d6c39c0b33dd189cc87bdef9eac6be6c20e7134f2e",
+        "tokens": 14737,
+        "native_effort": "0.7"
+      },
+      "original_native_prompt_matches_archive": true,
+      "prior_executed_commands": {
+        "count": 9,
+        "matching_exits": 9,
+        "matching_output": 8,
+        "evidence": {
+          "path": "sessions/coq-control/isolated/reconstruction.json",
+          "sha256": "6d5130ab8bf1cc07b3035b4e348a98ea52d2e7fde90587d4d8e783751d592000"
+        }
+      },
+      "interpretation": "Fresh decoded reasoning diverged at UTF-8 byte 61. At the bounded output cap it had issued no tool, so no proof was produced."
+    },
+    "coq-retained": {
+      "stage_seconds_including_server_lifecycle": 31.334029154997552,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 12874,
+        "total_tokens": 12875,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "warm_seconds": 4.234483631007606,
+      "calls": [
+        {
+          "seconds": 3.0233819690183736,
+          "detection": null,
+          "interrupted": false,
+          "request_cap": 8192,
+          "request_sha256": "308e76aa244c7f483e2af6f6841b8ba5f831fdec4f410fe6bfb1187b02d8b8d7",
+          "usage": {
+            "completion_tokens": 184,
+            "prompt_tokens": 16811,
+            "total_tokens": 16995,
+            "prompt_tokens_details": {
+              "cached_tokens": 12874
+            }
+          },
+          "finish": "tool_calls",
+          "backend_timings": {
+            "cache_n": 12874,
+            "prompt_n": 3937,
+            "prompt_ms": 1661.859,
+            "prompt_per_token_ms": 0.42211303022606045,
+            "prompt_per_second": 2369.0337146532893,
+            "predicted_n": 184,
+            "predicted_ms": 1281.525,
+            "predicted_per_token_ms": 7.002868852459017,
+            "predicted_per_second": 142.79861883303096,
+            "draft_n": 130,
+            "draft_n_accepted": 119
+          },
+          "outward_tools": [
+            "bash"
+          ],
+          "raw_stream": {
+            "path": "sessions/coq-retained/call-1.stream.sse",
+            "sha256": "351e394d067babf52e85497c1ecb5567738ff6c28e04618143c267ff8a6138cb"
+          },
+          "request": {
+            "path": "sessions/coq-retained/call-1.request.json",
+            "sha256": "308e76aa244c7f483e2af6f6841b8ba5f831fdec4f410fe6bfb1187b02d8b8d7"
+          },
+          "response": {
+            "path": "sessions/coq-retained/call-1.response.json",
+            "sha256": "906c8583767c291f37444881f54b93d291a4b9c559bff11bba5c9f37af8efb9a"
+          }
+        }
+      ],
+      "artifacts": {
+        "proposed": [
+          "bash"
+        ],
+        "executed": [
+          "bash"
+        ],
+        "artifacts": [
+          {
+            "path": "/tmp/full.v",
+            "source_sha256": "58e2cd354bb8e0f16d21595dbab61010be3d5efa58ee849cd75a8ff9e1c7b804",
+            "object_present": false,
+            "checks": [
+              {
+                "phase": "rebuilt",
+                "exit": 1,
+                "closed_base_proof": false,
+                "matched": [],
+                "output_sha256": "8cd1c0a9064986525241015521f840a5a1c00eb7e4a4f4a9e63aea070c7956cd"
+              }
+            ]
+          }
+        ],
+        "initial_files": "a34531e87c1add5fb5a4f50898a1d7dd7c95420235f2989c5159e9587023f366",
+        "actions_sha256": "c7fcd39a9d13876d5a91971dd464850140d58ed2804d06e1df28b32c78a0c127"
+      },
+      "terminal_effect_receipt": {
+        "path": "sessions/coq-retained/audited.json",
+        "sha256": "a44926de490cd3394d976f35f147a08bef6fe1f8f1916091282beab1c836f6f7"
+      },
+      "launcher": {
+        "path": "sessions/coq-retained/launch.json",
+        "sha256": "f28335d47c573ccaa94a5e43595e124bc8ab735b3ab632435eaa62522f390f9c"
+      },
+      "native_template": {
+        "sha256": "f03d3ba30378fd67f40c94d6c39c0b33dd189cc87bdef9eac6be6c20e7134f2e",
+        "tokens": 14737,
+        "native_effort": "0.7"
+      },
+      "original_native_prompt_matches_archive": true,
+      "prior_executed_commands": {
+        "count": 9,
+        "matching_exits": 9,
+        "matching_output": 8,
+        "evidence": {
+          "path": "sessions/coq-retained/isolated/reconstruction.json",
+          "sha256": "cfda4335dc91b3da19814043a4355fa32eb99d78a1bb691abf7c0865f021d4c6"
+        }
+      },
+      "recovery": {
+        "fit": {
+          "source_receipt": "cut.repetition.json",
+          "trigger_byte": 7896,
+          "loop_start_byte": 4713,
+          "first_copy_end_byte": 5774,
+          "source_prefix_sha256": "4b40ac8183be10a6a280db9ed3296c6be994d45a5a6e64a7b8aecd6548023bd0",
+          "copies": 3,
+          "probes": [
+            {
+              "start_byte": 0,
+              "input_tokens": 16811,
+              "available_completion_tokens": 15701
+            }
+          ],
+          "status": "full",
+          "minimum_reply_tokens": 1024,
+          "start_byte": 0,
+          "retained_bytes": 5774
+        },
+        "context": {
+          "capacity_tokens": 32768,
+          "safety_tokens": 256,
+          "available_completion_tokens": 15701,
+          "requested_completion_tokens": 8192,
+          "input_tokens_after": 16811,
+          "effective_completion_tokens": 8192
+        },
+        "repair_prompt_tokens_without_retained_history": 14840,
+        "added_input_tokens_by_retained_history": 1971
+      },
+      "interpretation": "The retry proposed and executed a scratch proof. coqc reported the unfinished induction base at the next bullet. The shell pipeline exited zero; independent rebuild failed and no .vo was present."
+    },
+    "rust-inline": {
+      "stage_seconds_including_server_lifecycle": 41.537348704994656,
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "warm_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 19983,
+        "total_tokens": 19984,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "warm_seconds": 7.350713101011934,
+      "calls": [
+        {
+          "seconds": 9.92226538999239,
+          "detection": null,
+          "interrupted": false,
+          "request_cap": 11867,
+          "request_sha256": "e391bda16459d1e085e0e2fdd6dd82d0730aac192eab0678fee86f1d87ea95c2",
+          "usage": {
+            "completion_tokens": 1192,
+            "prompt_tokens": 20645,
+            "total_tokens": 21837,
+            "prompt_tokens_details": {
+              "cached_tokens": 19983
+            }
+          },
+          "finish": "tool_calls",
+          "backend_timings": {
+            "cache_n": 19983,
+            "prompt_n": 662,
+            "prompt_ms": 436.041,
+            "prompt_per_token_ms": 0.6586722054380665,
+            "prompt_per_second": 1518.2058567886966,
+            "predicted_n": 1192,
+            "predicted_ms": 9374.843,
+            "predicted_per_token_ms": 7.871404701931151,
+            "predicted_per_second": 127.0421275321624,
+            "draft_n": 956,
+            "draft_n_accepted": 713
+          },
+          "outward_tools": [
+            "bash"
+          ],
+          "raw_stream": {
+            "path": "sessions/rust-inline/call-1.stream.sse",
+            "sha256": "fefbf8ba3e7a98059405a1b9d8beae4a669cfea854d71af70b88d244c4dc4b5a"
+          },
+          "request": {
+            "path": "sessions/rust-inline/call-1.request.json",
+            "sha256": "e391bda16459d1e085e0e2fdd6dd82d0730aac192eab0678fee86f1d87ea95c2"
+          },
+          "response": {
+            "path": "sessions/rust-inline/call-1.response.json",
+            "sha256": "0dcd482ae3cbd95819f5e1abbc2556506c6caf6873def46830c190ee570a21e3"
+          }
+        }
+      ],
+      "artifacts": {
+        "proposed": [
+          "bash"
+        ],
+        "executed": [
+          "bash"
+        ],
+        "artifacts": [],
+        "initial_files": "2cf33ea88c10dd58f495716ec328ca81c8a080941a78dfbc2d42a7f24955e05f",
+        "actions_sha256": "b2ab2abb1e172587abf897cd4b5eb8e4c43494e936dece8de00af06fbfa01fdf"
+      },
+      "terminal_effect_receipt": {
+        "path": "sessions/rust-inline/audited.json",
+        "sha256": "4ca7953387c4b68e5662199301129de1867850b316a33a8041a63bc93f96bd22"
+      },
+      "launcher": {
+        "path": "sessions/rust-inline/launch.json",
+        "sha256": "32b340d0ff4899378d79a97071e16c3784545442c4b8517e429a39dfc049d8ad"
+      },
+      "native_template": {
+        "sha256": "90ab140cd489d0e4738126788a37566b59ed1f9361f6cb4747e1158b09c6cd83",
+        "tokens": 20645,
+        "native_effort": "0.2"
+      },
+      "original_native_prompt_matches_archive": true,
+      "prior_executed_commands": {
+        "count": 13,
+        "matching_exits": 13,
+        "matching_output": 6,
+        "evidence": {
+          "path": "sessions/rust-inline/isolated/reconstruction.json",
+          "sha256": "2b6dd1ddcf87751912b12c0ef5501959222f4cfd7e0aa2e0ea93fc0cdf431645"
+        }
+      },
+      "unchanged_scratch": {
+        "path": "/tmp/t.rs",
+        "sha256": "962ae4dbfb29536ae93b40c73ec1f32bd5e1ebbfe322f28111f3dd0eefe4e665",
+        "rust_compiles": true,
+        "cpp_compiles": false,
+        "bounded_fibonacci_both": false,
+        "output_sha256": "f483efce0013bdf48995ee17705729380a624a9ed511bb24be6e6ca4a72a870f",
+        "unchanged_source": true,
+        "explanation": "Source submitted by the live action is exactly the scratch file present before and after its shell. Supplemental isolated dual-compiler probe."
+      },
+      "scratch_evidence": {
+        "path": "sessions/rust-inline/unchanged-scratch-check/receipt.json",
+        "sha256": "aba864d8dfecd7a80c6c5fa8b56e6f9c3a2e2930dbbd943caf5a383e1a3f784f"
+      },
+      "interpretation": "No natural hit; no retained retry. The first action rewrote identical scratch bytes and observed a C++ error. Isolated rustc compiled and returned 1, 1, 2, 21 for 0, 1, 2, 7. g++ rejected this source. No new artifact or capability."
+    }
+  },
+  "restoration": {
+    "path": "restoration-verification.json",
+    "sha256": "9f5dd27590dd6bfe4ab2cc3a68f9854144fc2e0f3db86bdf2609f78362d8081b"
+  },
+  "coq_model_time": {
+    "emulated_historical_cut_seconds": null,
+    "retained_retry_only_seconds": 3.0233819690183736,
+    "matched_control_fork_seconds": null,
+    "end_to_end_recovery_seconds": null,
+    "limitations": "Retry begins on a fresh similarly warmed server. Historical time to the emulated cut and its exact tokens are unknown."
+  },
+  "comparability": "Prompt rendering at original request is byte-identical on all three arms. Historical prefix caching differs: 14,615 vs 12,874 Coq, 20,482 vs 19,983 Rust. All reconstructed prior shell exits matched, while 8/9 Coq and 6/13 Rust stdout/stderr concatenations matched. The two Coq initial file hash manifests match the independent archive-action control."
+}
