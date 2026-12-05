@@ -73,3 +73,12 @@ artifacts = [
 ]
 apt = ["python3"]
 verifier_extra = ["rdflib==7.1.4"]
+
+[gcode-to-text]
+digest = "0979ef40c6a3e8c4e7ab5b6c2524c74625a84799e15cd45dd98dcf83b11efd4d"
+artifacts = [
+  "/app/out.txt",
+  { source = "/logs/artifacts", exclude = ["*"] },
+]
+apt = ["tesseract-ocr", "libtesseract-dev", "python3-opencv"]
+pip = ["matplotlib==3.10.7", "pytesseract==0.3.13", "pillow==12.0.0", "opencv-python==4.12.0.88"]

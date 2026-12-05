@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 from harbor.models.trial.config import TrialConfig
 from harbor.trial.hooks import TrialEvent
 from harbor.trial.trial import Trial
-from prepare import ORIGINAL, TASKS
+from prepare import NATIVE_LAYOUT, ORIGINAL, TASKS
 from worker_profile import (
     MODEL_PROFILES,
     QWEN_PROFILE,
@@ -29,6 +29,7 @@ from worker_profile import (
 )
 
 SMOKE_SECONDS = 600
+NATIVE_LAYOUT_SMOKE_SECONDS = 240
 
 
 def warm(origin, instruction, model, seed, reasoning):
@@ -71,7 +72,7 @@ def warm(origin, instruction, model, seed, reasoning):
 async def main():
     root = Path(os.environ["HARBOR_SMOKE_ROOT"]).resolve()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=TASKS)
+    parser.add_argument("task", choices=[*TASKS, NATIVE_LAYOUT])
     parser.add_argument(
         "agent",
         choices=("terminus-2", "nop", "oracle", "worker", "worker-control", "pi"),
@@ -100,7 +101,12 @@ async def main():
     add_budget_arguments(parser)
     parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
-    budget_arguments(args.agent, args.worker_total_tokens, args.pi_reasoning_tokens)
+    budget_arguments(
+        args.agent,
+        args.worker_total_tokens,
+        args.pi_reasoning_tokens,
+        args.worker_request_limit,
+    )
     policy = loop_policy(
         args.agent,
         args.worker_profile,
@@ -113,6 +119,15 @@ async def main():
     ) and args.agent not in ("worker", "worker-control", "terminus-2", "pi"):
         parser.error("Custom profile and seed require a model runner")
     task, agent, name = args.task, args.agent, args.name
+    native = task == NATIVE_LAYOUT
+    if native:
+        from native_layout import check_source
+
+        if agent not in ("worker", "terminus-2", "oracle", "nop"):
+            parser.error(
+                "The native layout pilot supports Worker, Terminus-2 and upstream controls"
+            )
+        check_source(root / "prepared" / task)
     prepared_images = args.prepared_images or task not in ORIGINAL
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
         parser.error("Use a lowercase alphanumeric trial name with optional hyphens")
@@ -177,7 +192,18 @@ async def main():
             parser.error("Worker requires an owned loopback endpoint")
     example = Path(__file__).resolve().parent
     if worker_agent or prepared_images or args.task_timeout:
-        if prepared_images:
+        if native:
+            from native_layout import IMAGES
+
+            pins = IMAGES
+            options = [
+                "--platform",
+                "linux/amd64",
+                "--format",
+                "{{.Descriptor.Digest}}",
+            ]
+            binding = "upstream native image digests"
+        elif prepared_images:
             pins = json.loads((root / "build" / task / "images.json").read_bytes())
             options = ["--format", "{{.Id}}"]
             binding = "local preparation image IDs"
@@ -210,6 +236,8 @@ async def main():
             budget = manifest.get("agent", {}).get("timeout_sec")
             if budget is None or not math.isfinite(budget) or budget <= 0:
                 parser.error("Worker requires a finite positive task ceiling")
+        if native:
+            budget = NATIVE_LAYOUT_SMOKE_SECONDS
         agent_config = {
             "import_path": "harbor_pi:ExternalPi"
             if agent == "pi"
@@ -227,6 +255,11 @@ async def main():
                     else {}
                 ),
                 **(
+                    {"worker_request_limit": args.worker_request_limit}
+                    if args.worker_request_limit is not None
+                    else {}
+                ),
+                **(
                     {"pi_reasoning_tokens": args.pi_reasoning_tokens}
                     if args.pi_reasoning_tokens is not None
                     else {}
@@ -238,6 +271,14 @@ async def main():
         }
     if not args.task_timeout:
         agent_config["override_timeout_sec"] = SMOKE_SECONDS
+    if native and agent in ("worker", "terminus-2"):
+        # The upstream task allows eight hours. This is a four-minute integration smoke.
+        agent_config["override_timeout_sec"] = NATIVE_LAYOUT_SMOKE_SECONDS
+    environment = {"type": "docker", "kwargs": {"auto_mounting": False}}
+    if native:
+        environment["import_path"] = "native_layout:" + (
+            "TerminalLayout" if agent == "terminus-2" else "OfflineLayout"
+        )
     # Older preparations embedded transfer paths in task.toml. New preparations
     # freeze them as trial-level inputs so the upstream declaration stays intact.
     overlay_path = root / "build" / task / "overlay.json"
@@ -252,7 +293,7 @@ async def main():
         {
             "task": {"path": str(root / "prepared" / task)},
             "artifacts": trial_artifacts,
-            "environment": {"type": "docker", "kwargs": {"auto_mounting": False}},
+            "environment": environment,
             "agent": agent_config,
             **(
                 {
@@ -319,6 +360,11 @@ async def main():
                     *(
                         [str(args.worker_total_tokens)]
                         if args.worker_total_tokens
+                        else []
+                    ),
+                    *(
+                        ["--worker-request-limit", str(args.worker_request_limit)]
+                        if args.worker_request_limit is not None
                         else []
                     ),
                 ],

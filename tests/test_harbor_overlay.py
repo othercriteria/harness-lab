@@ -214,6 +214,14 @@ class HarborBudgetTests(unittest.TestCase):
             profile.budget_arguments("pi", None, 0), ["--pi-reasoning-tokens", "0"]
         )
         self.assertEqual(profile.budget_arguments("terminus-2", None, None), [])
+        self.assertEqual(profile.DEFAULT_WORKER_REQUEST_LIMIT, 128)
+        self.assertEqual(
+            profile.budget_arguments("worker", None, None, 64),
+            ["--worker-request-limit", "64"],
+        )
+        for runner, limit in [("worker", 0), ("terminus-2", 128)]:
+            with self.assertRaises(ValueError):
+                profile.budget_arguments(runner, None, None, limit)
         self.assertEqual(
             profile.model_name(profile.INKLING_LOW_PROFILE),
             profile.model_name(profile.INKLING_DSPARK_PROFILE),
