@@ -4,6 +4,8 @@ Harbor runs Worker and Terminus-2 on selected Terminal-Bench 2.1 tasks using loc
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
+The [G-code transcription panel](gcode-to-text.md) compares Inkling across Worker, Terminus-2 and pi, plus Qwen on Worker, against one independently solved Terminal-Bench 2.1 fixture.
+
 For a Harbor package that already declares artifacts and a separate verifier, see the [original-image layout smoke](native-layout.md).
 
 ## Set up a task by name
