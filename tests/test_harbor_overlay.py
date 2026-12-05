@@ -237,6 +237,38 @@ class PiRequestTests(unittest.TestCase):
 
 
 class HarborBudgetTests(unittest.TestCase):
+    def test_gpt_oss_uses_qualified_worker_inference_for_warm_and_scored_calls(self):
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        recipe = profile.GPT_OSS_LOW_PROFILE
+        profile.validate_runner(recipe, "worker")
+        for runner in (None, "pi", "terminus-2"):
+            with self.subTest(runner=runner), self.assertRaises(ValueError):
+                profile.validate_runner(recipe, runner)
+        protocol = json.loads(
+            (
+                profile.LAB / "configs/recipe-inputs/166f69c7c3ef2da7-protocol.json"
+            ).read_bytes()
+        )
+        limits = dict(protocol)
+        sampling = profile.worker_inference(recipe, limits)
+        self.assertEqual(profile.model_name(recipe), "gpt-oss-120b-mxfp4")
+        self.assertEqual(limits["context_capacity_tokens"], 24576)
+        self.assertEqual(limits["reasoning_budget_tokens"], 1024)
+        self.assertEqual(limits["reasoning_deadline"]["decode_tokens_per_second"], 30)
+        self.assertTrue(limits["require_tool_call"])
+        self.assertEqual(limits["max_tool_calls_per_response"], 1)
+        self.assertEqual(limits["fresh_context"], protocol["fresh_context"])
+        self.assertEqual(sampling["temperature"], 1.0)
+        self.assertEqual(sampling["top_k"], 0)
+        for recipe in (profile.QWEN_PROFILE, profile.INKLING_LOW_PROFILE):
+            limits = dict(protocol)
+            self.assertEqual(
+                profile.worker_inference(recipe, limits), {"temperature": 0.6}
+            )
+            self.assertEqual(
+                "reasoning_budget_tokens" in limits, recipe == profile.QWEN_PROFILE
+            )
+
     def test_cancellation_requires_qualified_single_slot_binary(self):
         profile = import_module("examples.harbor-terminus.worker_profile")
         config = json.loads((profile.LAB / "configs/servers.json").read_bytes())[

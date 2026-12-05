@@ -1,21 +1,53 @@
-"""Local inference profiles admitted for the 32k Harbor comparison."""
+"""Local inference profiles admitted for the Harbor comparisons."""
 
 import argparse
 import json
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parents[2]
+GPT_OSS_LOW_PROFILE = "gpt-oss120b-low-24k-cpu28-ub512-fit3072"
 QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
 INKLING_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536"
 INKLING_DSPARK_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512"
 INKLING_LOW_PROFILE = INKLING_DSPARK_PROFILE + "-effort-low"
 ACCELERATED_INKLING = (INKLING_DSPARK_PROFILE, INKLING_LOW_PROFILE)
 MODEL_PROFILES = (
+    GPT_OSS_LOW_PROFILE,
     QWEN_PROFILE,
     INKLING_PROFILE,
     INKLING_DSPARK_PROFILE,
     INKLING_LOW_PROFILE,
 )
+
+
+def validate_runner(profile, runner):
+    if profile == GPT_OSS_LOW_PROFILE and runner not in {"worker", "worker-control"}:
+        raise ValueError("The GPT-OSS profile requires an explicit Worker runner")
+
+
+def worker_inference(profile, limits):
+    """Apply the model-dependent parts of the recipe to warm and scored calls."""
+    if profile == GPT_OSS_LOW_PROFILE:
+        protocol = json.loads(
+            (
+                LAB / "configs/protocols/reliability-120-gptoss120b-low-24k-v1.json"
+            ).read_bytes()
+        )
+        for key in (
+            "context_capacity_tokens",
+            "require_tool_call",
+            "reasoning_budget_tokens",
+            "reasoning_deadline",
+            "max_tool_calls_per_response",
+        ):
+            limits[key] = protocol[key]
+        return json.loads((LAB / "configs/servers.json").read_bytes())[profile][
+            "sampling"
+        ]
+    if profile != QWEN_PROFILE:
+        limits.pop("reasoning_budget_tokens")
+        limits.pop("reasoning_deadline")
+    return {"temperature": 0.6}
 
 
 def supports_cancellation_accounting(profile_name, profile):

@@ -1,0 +1,119 @@
+{
+  "original": {
+    "request_sha256": "07fcd3d6adaef6c2259af43118824a4a16f7b247165fa8e7c3ae34402ef06e5d",
+    "response_sha256": "bed62e4bc8fb1ef10228a6c8e1abfaeaed6da78b8dde78b14626388837ab8993",
+    "finish": "length",
+    "usage": {
+      "completion_tokens": 21291,
+      "prompt_tokens": 3029,
+      "total_tokens": 24320,
+      "prompt_tokens_details": {
+        "cached_tokens": 2786
+      }
+    },
+    "native_call_count": 0,
+    "visible_done_words": 982,
+    "reasoning_done_words": 274,
+    "visible_finish_mentions": 9,
+    "logged_reactivations": 914,
+    "logged_natural_ends": 915,
+    "logged_exhaustions": 0
+  },
+  "method": "Inert single next-response observation for each arm. Fixed seed 21841 and 3072 generated tokens per arm; cache disabled, inspect actual usage and render. No action dispatch. Baseline replays original history. Auto changes only tool_choice. Native represents both prior rejected calls as typed assistant/tool exchanges, retains their original arguments and validation notices, explicitly says the attempt remains open, drops duplicate quoted excerpts. No past reasoning in any arm. This treatment bundles role/representation and state feedback. Compare parsed native action, whether it passes normal validation and supports its claim, occurrence of textualized finalization, and tokens. No scored task or default abort. Single-seed diagnostic.",
+  "freeze_sha256": "983245d69b2e93db41498f486d5860b804fe367c7394b3f239bacf24ec93da67",
+  "profile": "gpt-oss120b-low-24k-cpu28-ub512-fit3072",
+  "rows": [
+    {
+      "arm": "original-required",
+      "prompt_sha256": "340dd8f71edc43061154c420f36845ef189e1bbbf095f611bc03732bd393ae81",
+      "wall_seconds": 39.07142312801443,
+      "usage": {
+        "completion_tokens": 536,
+        "prompt_tokens": 3029,
+        "total_tokens": 3565,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "tool_calls",
+      "tools": [
+        "finish_attempt"
+      ],
+      "visible_finish_mentions": 0,
+      "visible_done_words": 0,
+      "reasoning_done_words": 0,
+      "logged_reactivations": 0,
+      "logged_exhaustions": 0,
+      "cache_tokens": 0,
+      "no_calls_executed": true,
+      "request_sha256": "a065c864845d12ef6a5a2233c9e417aec7624093d7c7277a6c9e3fc2086c0f1c",
+      "response_sha256": "305bf9a5de5c79d5c3af845a2aec720d66a13502c3866c74d5bfea4bd3a21050",
+      "handoff_validation": [
+        {
+          "accepted_by_argument_validator": true,
+          "disposition": "blocked",
+          "category": "open_problem"
+        }
+      ]
+    },
+    {
+      "arm": "original-auto",
+      "prompt_sha256": "340dd8f71edc43061154c420f36845ef189e1bbbf095f611bc03732bd393ae81",
+      "wall_seconds": 37.56873033399461,
+      "usage": {
+        "completion_tokens": 544,
+        "prompt_tokens": 3029,
+        "total_tokens": 3573,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "tools": [],
+      "visible_finish_mentions": 0,
+      "visible_done_words": 0,
+      "reasoning_done_words": 0,
+      "logged_reactivations": 0,
+      "logged_exhaustions": 0,
+      "cache_tokens": 0,
+      "no_calls_executed": true,
+      "request_sha256": "59053e47decaef9c6e096c911bf7814508fe88e030e8662138cab101d7e40439",
+      "response_sha256": "bd9c5303117811b07e33c0278037b6df92e0de11f0e11251c57ee45fa607254a",
+      "handoff_validation": []
+    },
+    {
+      "arm": "native-required",
+      "prompt_sha256": "e530590c80469ed888dfeaef73e004f5197d26cfac272f534aa7a597ef9a02a9",
+      "wall_seconds": 32.93919545400422,
+      "usage": {
+        "completion_tokens": 490,
+        "prompt_tokens": 2892,
+        "total_tokens": 3382,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "finish": "tool_calls",
+      "tools": [
+        "finish_attempt"
+      ],
+      "visible_finish_mentions": 0,
+      "visible_done_words": 0,
+      "reasoning_done_words": 0,
+      "logged_reactivations": 0,
+      "logged_exhaustions": 0,
+      "cache_tokens": 0,
+      "no_calls_executed": true,
+      "request_sha256": "ae47e5a165cc23aaf894a7d36861d7a3ce4236a5f84a4b78217d930f3aa9dd5d",
+      "response_sha256": "bca2c3fb0c6dac2c0618972380b957dd7e85dd13b67c1f3298263547e8b8101b",
+      "handoff_validation": [
+        {
+          "accepted_by_argument_validator": true,
+          "disposition": "blocked",
+          "category": "open_problem"
+        }
+      ]
+    }
+  ],
+  "interpretation": "Both native finish calls passed the existing structured argument validator on an empty observation history. All three arms still claimed the feasible polyglot was an open problem, adding a shared-logic assumption or treating a missing known technique as evidence. The auto arm returned an ordinary message with JSON. No compiler or file action was proposed. The original runaway did not recur in the capped cold replays. This diagnostic bundles history representation and state feedback in the native arm, uses one seed, and measures only the next reply."
+}

@@ -37,6 +37,8 @@ For a scored run of a single supported task, append its name after the label in 
 
 To run Inkling on a single task, append `--profile inkling2-mini-b12966-32k-q8kv-fit1536` after the task name in the final `pair.py` invocation. This runs Worker and Terminus-2 on one resident backend. Insert `worker` or `terminus-2` after the task name to run just that harness. Both warm-up and scored requests use the chosen model. Inkling uses native medium reasoning. The default is Qwen at 32k with a 2,048-token reasoning cap and seed 19550. Use `--seed` for a different seed.
 
+For GPT‑OSS‑120B on the reference workstation, pass `TASK worker --profile gpt-oss120b-low-24k-cpu28-ub512-fit3072` after the session label. Set the outer memory scope to 100 GiB and its minimum available memory to 120 GiB in the launch below. The existing registry entry names the MXFP4 weights, the backend and the local Harmony template that renders Worker’s nested tool arguments. Warmup and scored calls use the same 24,576-token context, native low reasoning effort, 1,024-token allowance per reasoning block and required tool calls. Each warmup records the exact request next to its timing receipt.
+
 ## Reproduce the original Git-based preparation
 
 Use Linux, Docker with Compose, Python 3.13, uv, Git and a fresh bulk directory. The commands below start at the Lab repository root. Docker needs network access to build the images. The task and verifier run offline. The two controls for each task should produce rewards of 1 for the reference and 0 for the unchanged workspace.
@@ -270,3 +272,5 @@ A six-task comparison of Inkling at different native effort levels includes timi
 The SPARQL university task submits one text query. Its supplemental graph distinguishes a department with more than ten current students from several smaller departments whose student counts add up to eleven or more. [Task preparation and query audit](sparql.md)
 
 The expanded low-effort panel covers the twelve previously admitted tasks and a fresh SPARQL comparison across Worker, Terminus-2 and pi. It includes the three-harness cancellation probe and the long exact reasoning cycles observed on the two polyglots. [Low-effort Inkling across tasks and harnesses](inkling-low-cross.md)
+
+The heavier-model qualification separates native tool handling, artifact correctness and inference cost. [GPT-OSS and DeepSeek qualification](heavier-models.md)
