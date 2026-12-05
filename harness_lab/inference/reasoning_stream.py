@@ -21,6 +21,7 @@ class StreamResult:
     response: dict | None
     detection: dict | None
     interrupted: bool
+    interrupted_reasoning: str | None = None
 
 
 def _unique(pairs):
@@ -291,7 +292,15 @@ def _remaining(deadline):
 
 
 def stream_chat(
-    origin, body, raw_path, *, deadline, detector, interrupt=True, on_dispatch=None
+    origin,
+    body,
+    raw_path,
+    *,
+    deadline,
+    detector,
+    interrupt=True,
+    on_dispatch=None,
+    retain_interrupted_reasoning=False,
 ):
     """Return a complete reply or a detector-only cut. The caller owns the deadline.
 
@@ -375,7 +384,14 @@ def stream_chat(
                             and state.finish_reason is None
                         ):
                             _shutdown(guard)
-                            return StreamResult(None, state.detection, True)
+                            return StreamResult(
+                                None,
+                                state.detection,
+                                True,
+                                "".join(state.reasoning)
+                                if retain_interrupted_reasoning
+                                else None,
+                            )
             except (OSError, ValueError, http.client.HTTPException) as exc:
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Streaming completion deadline expired") from exc

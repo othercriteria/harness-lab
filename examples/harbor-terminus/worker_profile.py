@@ -39,6 +39,11 @@ def add_budget_arguments(parser):
         help="Stream Worker responses and interrupt sustained exact reasoning loops",
     )
     parser.add_argument(
+        "--worker-preloop-recovery",
+        action="store_true",
+        help="Retain the latest interrupted Inkling reasoning prefix",
+    )
+    parser.add_argument(
         "--worker-total-tokens", type=int, help="Cumulative Worker generation allowance"
     )
     parser.add_argument(
@@ -49,13 +54,21 @@ def add_budget_arguments(parser):
 
 
 def budget_arguments(
-    runner, worker_total_tokens, pi_reasoning_tokens, worker_reasoning_loop=False
+    runner,
+    worker_total_tokens,
+    pi_reasoning_tokens,
+    worker_reasoning_loop=False,
+    worker_preloop_recovery=False,
+    worker_profile=None,
 ):
     args = []
     if worker_reasoning_loop:
         if runner != "worker":
             raise ValueError("--worker-reasoning-loop requires the worker runner")
         args.append("--worker-reasoning-loop")
+    if worker_preloop_recovery:
+        validate_preloop(worker_profile, worker_reasoning_loop)
+        args.append("--worker-preloop-recovery")
     for flag, value, allowed, minimum in (
         ("--worker-total-tokens", worker_total_tokens, "worker", 1),
         ("--pi-reasoning-tokens", pi_reasoning_tokens, "pi", 0),
@@ -67,6 +80,16 @@ def budget_arguments(
                 )
             args.extend([flag, str(value)])
     return args
+
+
+def validate_preloop(profile, reasoning_loop):
+    if not reasoning_loop or profile not in (
+        INKLING_DSPARK_PROFILE,
+        INKLING_LOW_PROFILE,
+    ):
+        raise ValueError(
+            "--worker-preloop-recovery requires --worker-reasoning-loop and accelerated Inkling"
+        )
 
 
 def model_name(profile):

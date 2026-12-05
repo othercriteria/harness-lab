@@ -10,6 +10,12 @@ import urllib.request
 from types import SimpleNamespace
 
 from harness_lab.inference.http import NoRedirect
+from harness_lab.inference.preloop import (
+    REPLY_FLOOR,
+    ContextRequestTooLarge,
+    MissingHistoricalThinking,
+    PreloopRecovery,
+)
 from harness_lab.runtime.control import DeadlineExceeded
 from harness_lab.runtime.mini_bootstrap import (
     BASH_TOOL,
@@ -86,6 +92,7 @@ class LocalModel:
         self.interrupt_repeated_reasoning = False
         self.interrupted_token_reserve = 0
         self.cancellation_owner = None
+        self.preloop = None
         self.completion_tokens = 0
         self.prompt_tokens = 0
         self.history = None
@@ -142,7 +149,9 @@ class LocalModel:
         write_json(self.output / (name + ".request.json"), data)
         body = json.dumps(data).encode()
         if len(body) > self.limits.get("max_request_bytes", 131072):
-            raise DeadlineExceeded("Context measurement request byte cap exceeded")
+            raise ContextRequestTooLarge(
+                "Context measurement request byte cap exceeded"
+            )
         request = urllib.request.Request(
             self.origin + "/" + endpoint,
             data=body,
@@ -168,7 +177,7 @@ class LocalModel:
                 {"wall_seconds": time.monotonic() - started},
             )
 
-    def count_tokens(self, payload, phase):
+    def count_tokens(self, payload, phase, *, required_render=None):
         def post(endpoint, data):
             return self.context_post(
                 endpoint, data, f"context-{self.calls + 1:03d}.{phase}"
@@ -177,6 +186,8 @@ class LocalModel:
         rendered = post("apply-template", payload)
         if not isinstance(rendered.get("prompt"), str):
             raise ValueError("Backend did not provide a rendered prompt")
+        if required_render is not None and required_render not in rendered["prompt"]:
+            raise MissingHistoricalThinking("Native assistant thinking turn missing")
         tokens = post(
             "tokenize",
             {"content": rendered["prompt"], "add_special": True, "parse_special": True},
@@ -188,9 +199,9 @@ class LocalModel:
     def request_messages(self, messages):
         """One projection for every initial preparation and notice recount."""
         base = self.fresh_context.project(messages) if self.fresh_context else messages
-        return (
-            self.scope_runtime.project(messages, base) if self.scope_runtime else base
-        )
+        if self.scope_runtime:
+            base = self.scope_runtime.project(messages, base)
+        return self.preloop.project(base) if self.preloop else base
 
     def query(self, messages):
         if self.scope_runtime is not None:
@@ -326,12 +337,48 @@ class LocalModel:
                     },
                     "reset-before",
                 )
-            payload, context_report = self.history.prepare(
-                self.request_messages(messages),
-                payload,
-                self.count_tokens,
-                self.limits["context_capacity_tokens"],
-            )
+            current = self.request_messages(messages)
+            if self.preloop and self.preloop.marker_index(current) is None:
+                write_json(
+                    self.output / f"request-{self.calls + 1:03d}.preloop-eviction.json",
+                    {
+                        "source_receipt": self.preloop.receipt,
+                        "reason": "marker outside active context",
+                    },
+                )
+                self.preloop = None
+            retained = self.preloop is not None and self.preloop.message is not None
+            try:
+                prepared, context_report = self.history.prepare(
+                    current,
+                    payload,
+                    self.count_tokens,
+                    self.limits["context_capacity_tokens"],
+                )
+                evict = retained and prepared["max_tokens"] < min(
+                    REPLY_FLOOR, payload["max_tokens"]
+                )
+            except ContextRequestTooLarge:
+                if not retained:
+                    raise
+                evict = True
+            if evict:
+                # An excerpt can fit the first retry and later displace useful tool output.
+                write_json(
+                    self.output / f"request-{self.calls + 1:03d}.preloop-eviction.json",
+                    {
+                        "source_receipt": self.preloop.receipt,
+                        "reason": "context pressure",
+                    },
+                )
+                self.preloop = None
+                prepared, context_report = self.history.prepare(
+                    self.request_messages(messages),
+                    payload,
+                    self.count_tokens,
+                    self.limits["context_capacity_tokens"],
+                )
+            payload = prepared
             if (
                 self.fresh_context is not None
                 and not scoped_child
@@ -428,6 +475,23 @@ class LocalModel:
                     available_completion_tokens=available,
                     effective_completion_tokens=payload["max_tokens"],
                 )
+            if self.preloop and self.preloop.message is None:
+                payload, selection = self.preloop.fit(
+                    payload,
+                    self.request_messages(messages),
+                    context_report,
+                    self.limits.get("max_request_bytes", 131072),
+                    self.count_tokens,
+                )
+                write_json(
+                    self.output / f"request-{self.calls + 1:03d}.preloop.json",
+                    selection,
+                )
+                if self.preloop.message is None:
+                    self.preloop = None
+                else:
+                    # Selection is final. Subsequent projections reuse the admitted message.
+                    self.preloop.raw = b""
             context_report["preparation_seconds"] = time.monotonic() - started
             context_report["wire_sha256"] = hashlib.sha256(
                 json.dumps(payload).encode()
@@ -689,6 +753,7 @@ class LocalModel:
             deadline=expires,
             detector=ReasoningRepetition(),
             on_dispatch=reserve_dispatch,
+            retain_interrupted_reasoning=self.limits.get("preloop_recovery", False),
         )
         if not result.interrupted:
             return json.dumps(result.response, ensure_ascii=False).encode()
@@ -735,6 +800,13 @@ class LocalModel:
             "The harness interrupted this response after repeated reasoning. "
             "No tool call was executed. "
         )
+        if self.limits.get("preloop_recovery"):
+            self.preloop = PreloopRecovery(
+                prefix.with_suffix(".repetition.json").name,
+                result.interrupted_reasoning,
+                result.detection,
+            )
+            message += self.preloop.notice()
         if checkpoint:
             message += "Return the requested checkpoint with your current evidence."
             self.fresh_context.checkpoint_response(accepted=False, error=message)

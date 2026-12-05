@@ -283,7 +283,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("token_limit", type=int, nargs="?")
     parser.add_argument("--worker-reasoning-loop", action="store_true")
+    parser.add_argument("--worker-preloop-recovery", action="store_true")
     options = parser.parse_args(override)
+    if options.worker_preloop_recovery:
+        from worker_profile import validate_preloop
+
+        validate_preloop(profile, options.worker_reasoning_loop)
+        limits["preloop_recovery"] = True
     if options.token_limit is not None:
         limits["total_completion_token_limit"] = options.token_limit
     if options.worker_reasoning_loop:
