@@ -67,7 +67,22 @@ Flash-Next inspected the log format and checked its result with a second impleme
 
 On the polyglot, the model ran small compiler experiments in scratch files to check how the two languages parsed comments. Its fifth response explored a line-splicing technique and wrote out portions of a possible implementation in reasoning. That response used 15,154 tokens and 620 seconds of decode, then issued one shell call to create and list the destination directory. A separate reader found 23 fenced blocks in that response. Its full-file outline contained literal omissions, and subsequent blocks supplied separate fragments. There was no complete verbatim candidate to send to the verifier. The required source file was absent. Both attempts used separate servers and cold KV warmups. On Rust, the weights had recently been used, startup took 2.1 seconds, and a 3,930-token warmup took 32.4 seconds. This difference makes host and file residency important to report alongside first-prompt rates. The verifier phases took 5.9 and 5.6 seconds. [Frozen experiments and independent checks](../../results/harbor-flash-next-172.json)
 
-### What to try for Flash-Next throughput
+### Expert placement on this workstation
+
+These three fresh servers used the same IQ4_NL weights, native xhigh sampling, seed and 32K context. The latter two spent about 12,150 MiB of additional VRAM. The timing probes kept generated tool calls inert. Each server saw the same full 4,158-token Worker prompt, a short prompt, and the full prompt again with output capped at 128 tokens. A cold KV cache can coexist with resident weight pages.
+
+| Measure | CPU experts, no cache | 9 expert layers on GPU | Individual-expert cache |
+| --- | ---: | ---: | ---: |
+| First full prompt, backend prefill | 32.80 s | 27.58 s | 31.65 s |
+| Repeated full prompt, explicitly uncached prefill | 29.86 s | 24.92 s | 23.39 s |
+| First cached full prompt, decode | 26.48 tok/s | 28.99 tok/s | 25.80 tok/s |
+| Repeated cached full prompt, decode | 25.81 tok/s | 30.97 tok/s | 29.68 tok/s |
+| Full-prompt output length with a 128-token ceiling | 124 | 128 | 76 |
+| Minimum observed free VRAM | 14,118 MiB | 1,982 MiB | 2,027 MiB |
+
+The fixed placement used `--n-cpu-moe 39` in place of `--cpu-moe`. Both fixed placements explicitly disabled repacking and matched the expected mapped buffers. The dynamic treatment kept CPU experts and used `--moe-cache-mib 12150`. It cached 4,607 expert slots and logged a 77.4% hit rate for small microbatches and 22.8% for large ones. It had the fastest repeated prefill. The fixed GPU layers had the fastest first prefill and both cached decode rates, so we selected them for the scored follow-up. Output lengths differed even with the same seed. These single sequential measurements support a recipe choice for this host and workload. [Placement, cache and resource receipts](../../results/flash-next-expert-placement-172.json)
+
+### Other Flash-Next performance evidence
 
 Flash-Next has 125B main parameters, of which 6B are active per token, plus 51B n-gram embedding parameters and a 4B multi-token prediction component. Keep the large lookup table off the accelerator while comparing ways to spend VRAM on the routed experts. The retained profile already uses the publisher’s thinking-mode sampling settings. Native low and medium effort are separate model treatments that can change the number and usefulness of generated tokens. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Qwen architecture paper](https://arxiv.org/abs/2608.30320)
 
