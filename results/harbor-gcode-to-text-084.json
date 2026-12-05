@@ -1,0 +1,582 @@
+{
+  "source_task": "gcode-to-text",
+  "dataset_revision": "12b7565679ce5006230b820666353673a133db93",
+  "package_digest": "sha256:7dd2af04820e71ecaba96bc493cbffa16317e96816c6c8003385c034adf6c23b",
+  "seed": 21841,
+  "original_pair_profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+  "temperature": 0.6,
+  "images": {
+    "agent": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+    "verifier": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+  },
+  "lock_digest": "sha256:899ccb10ebb998dee4e3d885203ced975c218eafbfbcaaf34b6680c9e1cd6424",
+  "result_task_checksum": "b6d45705316180bb4ac878e6262223af45e4a2bf9750a9a2a34821867b1ef866",
+  "cold_image_preparation_seconds": 97.82200909598032,
+  "cold_scope": "Fresh agent/verifier image preparation after package fetch; Docker reused previously cached base layers. Includes image building and dependencies. Not part of either timed model trial.",
+  "freeze": {
+    "path": "freeze.json",
+    "sha256": "41c2f8cb8b15d52d752160cc2e9bb7b2271fec743e03c545302b4abe79db73d0"
+  },
+  "source_files": {
+    "path": "runtime-freeze.json",
+    "sha256": "59f5d283d7e39d55eb68aa11a5f6dc52b953d7905336d92c995d098ffc069e42"
+  },
+  "cpu_controls": {
+    "oracle": {
+      "trial": "hx-gcode-to-text-oracle-e4b8e35dbb",
+      "reward": 1,
+      "tests": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796485678.04687,
+        "stop": 1796485678.0638227
+      },
+      "result_sha256": "163be856c5b9a78968842c6655ae953bfa7f48cdf1e713c5c9825d56fa250790",
+      "task_checksum": "b6d45705316180bb4ac878e6262223af45e4a2bf9750a9a2a34821867b1ef866",
+      "lock_digest": "sha256:899ccb10ebb998dee4e3d885203ced975c218eafbfbcaaf34b6680c9e1cd6424"
+    },
+    "nop": {
+      "trial": "hx-gcode-to-text-nop-e4b8e35dbb",
+      "reward": 0,
+      "tests": {
+        "tests": 2,
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796485701.4189007,
+        "stop": 1796485701.480515
+      },
+      "result_sha256": "acee0748c51eced246a963c09d74b0b996518e441f5230c6bc560632e45d567b",
+      "task_checksum": "b6d45705316180bb4ac878e6262223af45e4a2bf9750a9a2a34821867b1ef866",
+      "lock_digest": "sha256:899ccb10ebb998dee4e3d885203ced975c218eafbfbcaaf34b6680c9e1cd6424"
+    },
+    "worker-control": {
+      "trial": "hx-gcode-to-text-worker-control-runtime",
+      "reward": 0,
+      "tests": {
+        "tests": 2,
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796485765.8987572,
+        "stop": 1796485765.9265854
+      },
+      "result_sha256": "2239603057fff41cd732b9bbc30b818192d6ce7c3e525e04d01ea1c82c01e907",
+      "task_checksum": "b6d45705316180bb4ac878e6262223af45e4a2bf9750a9a2a34821867b1ef866",
+      "lock_digest": "sha256:899ccb10ebb998dee4e3d885203ced975c218eafbfbcaaf34b6680c9e1cd6424"
+    }
+  },
+  "earlier_cpu_setup_failure": {
+    "trial": "hx-gcode-to-text-worker-control-e4b8e35dbb",
+    "reason": "Missing outer Worker interpreter in source-only shared Git worktree. Repeated only the script under the frozen runner with the interpreter present.",
+    "exception_sha256": "8de158c4c2a022e241ed145fff94adb2eaee39b53e94ff99cfeccdaac3e204ef"
+  },
+  "blind": {
+    "present": true,
+    "artifact_sha256": "248fc86a8e3383bd530af68ecc02fa00a6b98d8172906fce9a88a4c2597735c8",
+    "independent_isolated_exact_grader_exit": 0,
+    "grader_log_sha256": "f9991bfc1c7ebd12bb16ce56e1cf3117618ca286795cd280e4f6ac597c67ff48",
+    "blind_sha256": "248fc86a8e3383bd530af68ecc02fa00a6b98d8172906fce9a88a4c2597735c8",
+    "verifier_image": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7",
+    "strip_exact_blind": true,
+    "casefold_exact_blind": true,
+    "character_edit_distance_to_blind": 0
+  },
+  "conditions": "Two original full Harbor trials, separate fresh model backends, identical task image/verifier image, task instruction and seed. A one-token warmup precedes each scored agent. Worker defaults enable three-copy/8192-byte paragraph plus on-by-default inline detection, accounting and one-copy retention. Terminus uses its native harness and recovery. Requests, output budget policy, tools, model prompts and control flow differ across harnesses. No efficacy claim from one previously untried task; no repair or scored reruns.",
+  "rows": [
+    {
+      "label": "gcode-worker-low",
+      "trial": "h79-gcode-to-text-gcode-worker-low",
+      "wrapper_rc": null,
+      "dispatch_wall_s": null,
+      "terminal_utc": "2026-12-05T15:56:10.832277Z",
+      "official_reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError",
+      "owned_backend_closed": true,
+      "agent_boundary_verified": true,
+      "original_guarded_process": {
+        "returncode": 1,
+        "timed_out": false,
+        "elapsed_seconds": 388.32650865498
+      },
+      "interrupted_lifecycle": "Outer lifecycle received SIGTERM after model/server+Harbor closed, before inner wrapper terminal receipt. Full guard-return wall unavailable. No loaded Ollama models required restore. Recovered voice verified separately.",
+      "runner": "worker",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_setup_seconds": 0.772126,
+      "agent_seconds": 340.42744,
+      "verifier_seconds": 5.839219,
+      "environment_setup_seconds": 3.931322,
+      "whole_harbor_seconds": 363.2181620729971,
+      "server_ready_seconds": 16.952132540987805,
+      "one_token_warmup_seconds": 1.604793955979403,
+      "client_wall_seconds": 369.65586886700476,
+      "upstream_test_counts": {
+        "tests": 2,
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796486169.7912452,
+        "stop": 1796486169.8452208
+      },
+      "independent_transcription": {
+        "present": false,
+        "artifact_sha256": null,
+        "independent_isolated_exact_grader_exit": 1,
+        "grader_log_sha256": "7a04fd60adc28af1dbe43e966aa3acad877eefdb6aec304aec6ad1ddd1eb29b6",
+        "blind_sha256": "248fc86a8e3383bd530af68ecc02fa00a6b98d8172906fce9a88a4c2597735c8",
+        "verifier_image": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+      },
+      "independent_receipt": {
+        "path": "audits/h79-gcode-to-text-gcode-worker-low.json",
+        "sha256": "9d7ca5baa3f7fb7a02c2a97a667ca8a7503c121153390dd0403c9329cfe574eb"
+      },
+      "official_receipt": {
+        "path": "trials/h79-gcode-to-text-gcode-worker-low/result.json",
+        "sha256": "1586e8d741652bd94fcdc476b813870fc806213c2fdbca579262cfaf7770b1d9"
+      },
+      "verifier_environment": "separate",
+      "official_agent_aggregates": {
+        "n_input_tokens": 770827,
+        "n_cache_tokens": null,
+        "n_output_tokens": 34606
+      },
+      "recovery": {
+        "step_limit": 64,
+        "inline_reasoning_repetition": true,
+        "paragraph_repetition_min_copies": 3,
+        "preloop_recovery": true,
+        "total_completion_token_limit": 131072,
+        "reasoning_budget_tokens": null,
+        "cuts": 0,
+        "retries": 0,
+        "cut_charges": 0
+      },
+      "native_renders": 67,
+      "all_native_low": true,
+      "dispatched_model_requests": 64,
+      "context_resets": 3,
+      "response_count": 64,
+      "exit_status": "LimitsExceeded",
+      "raw_known_completed_output_tokens": 34606,
+      "worker_accounting": {
+        "calls": 64,
+        "tool_calls": 64,
+        "completed_request_output_tokens": 34606,
+        "interrupted_token_reserve": 0,
+        "completion_budget_spent": 34606
+      },
+      "independent_handoff": {
+        "status": "no handoff",
+        "evidence": "Worker reached the original 64-model-request limit while iterating on scratch parsing and renderings. The actual transfer contained no out.txt, and the independent empty-submission regrade failed."
+      }
+    },
+    {
+      "label": "gcode-terminus-low",
+      "trial": "h78-gcode-to-text-gcode-terminus-low",
+      "wrapper_rc": 0,
+      "dispatch_wall_s": 946.4382147260185,
+      "terminal_utc": "2026-12-05T16:16:37.074892+00:00",
+      "official_reward": {
+        "reward": 0.0
+      },
+      "exception": "AgentTimeoutError",
+      "owned_backend_closed": true,
+      "agent_boundary_verified": true,
+      "runner": "terminus-2",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_setup_seconds": 0.318506,
+      "agent_seconds": 900.103489,
+      "verifier_seconds": 5.634292,
+      "environment_setup_seconds": 3.951232,
+      "whole_harbor_seconds": 921.7788298439991,
+      "server_ready_seconds": 16.849214694986586,
+      "one_token_warmup_seconds": 0.5584363930101972,
+      "client_wall_seconds": 926.7230956839921,
+      "upstream_test_counts": {
+        "tests": 2,
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796487392.8937314,
+        "stop": 1796487392.94383
+      },
+      "independent_transcription": {
+        "present": false,
+        "artifact_sha256": null,
+        "independent_isolated_exact_grader_exit": 1,
+        "grader_log_sha256": "7a04fd60adc28af1dbe43e966aa3acad877eefdb6aec304aec6ad1ddd1eb29b6",
+        "blind_sha256": "248fc86a8e3383bd530af68ecc02fa00a6b98d8172906fce9a88a4c2597735c8",
+        "verifier_image": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+      },
+      "independent_receipt": {
+        "path": "audits/h78-gcode-to-text-gcode-terminus-low.json",
+        "sha256": "9d7ca5baa3f7fb7a02c2a97a667ca8a7503c121153390dd0403c9329cfe574eb"
+      },
+      "official_receipt": {
+        "path": "trials/h78-gcode-to-text-gcode-terminus-low/result.json",
+        "sha256": "f87580a5cd9eb919e61ff2b02954e58fe282f1a30a45201ac0a2355ed976fee9"
+      },
+      "verifier_environment": "separate",
+      "official_agent_aggregates": {
+        "n_input_tokens": 727108,
+        "n_cache_tokens": 699942,
+        "n_output_tokens": 24520
+      },
+      "native_renders": 61,
+      "all_native_low": true,
+      "dispatched_model_requests": 60,
+      "wire_receipt": {
+        "path": "effort/wire/h78-gcode-to-text-gcode-terminus-low/verified.json",
+        "sha256": "7fe4260ee5466a3a420c025bda0cd43316e2e9e0b67cc9c80c28402c747fbf1d"
+      },
+      "response_count": 51,
+      "http_400s": 8,
+      "requests_without_complete_exchange": 1,
+      "wire_known_completed_output_tokens": 57140,
+      "independent_handoff": {
+        "status": "no completed handoff",
+        "evidence": "The 900-second agent timeout occurred during iterative rendering and context-recovery calls. No out.txt was transferred. Independent empty-submission regrade failed."
+      }
+    },
+    {
+      "label": "gcode-worker-128",
+      "trial": "h79-gcode-to-text-gcode-worker-128",
+      "wrapper_rc": 1,
+      "dispatch_wall_s": 802.302470552997,
+      "terminal_utc": "2026-12-05T16:39:10.326458+00:00",
+      "official_reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError",
+      "owned_backend_closed": true,
+      "agent_boundary_verified": true,
+      "runner": "worker",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_setup_seconds": 0.775484,
+      "agent_seconds": 751.849684,
+      "verifier_seconds": 6.564714,
+      "environment_setup_seconds": 3.928593,
+      "whole_harbor_seconds": 775.7939629180182,
+      "server_ready_seconds": 16.91780009199283,
+      "one_token_warmup_seconds": 1.577225010987604,
+      "client_wall_seconds": 782.0559351859847,
+      "upstream_test_counts": {
+        "tests": 2,
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796488745.8839686,
+        "stop": 1796488745.9337754
+      },
+      "independent_transcription": {
+        "present": false,
+        "artifact_sha256": null,
+        "independent_isolated_exact_grader_exit": 1,
+        "grader_log_sha256": "7a04fd60adc28af1dbe43e966aa3acad877eefdb6aec304aec6ad1ddd1eb29b6",
+        "blind_sha256": "248fc86a8e3383bd530af68ecc02fa00a6b98d8172906fce9a88a4c2597735c8",
+        "verifier_image": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+      },
+      "independent_receipt": {
+        "path": "audits/h79-gcode-to-text-gcode-worker-128.json",
+        "sha256": "9d7ca5baa3f7fb7a02c2a97a667ca8a7503c121153390dd0403c9329cfe574eb"
+      },
+      "official_receipt": {
+        "path": "trials/h79-gcode-to-text-gcode-worker-128/result.json",
+        "sha256": "25dca9ef46901e44e3f5697640f80c9515be5a781e9a2e61b1d9942a4f66fbd9"
+      },
+      "verifier_environment": "separate",
+      "official_agent_aggregates": {
+        "n_input_tokens": 1758150,
+        "n_cache_tokens": null,
+        "n_output_tokens": 81095
+      },
+      "recovery": {
+        "step_limit": 128,
+        "inline_reasoning_repetition": true,
+        "paragraph_repetition_min_copies": 3,
+        "preloop_recovery": true,
+        "total_completion_token_limit": 131072,
+        "reasoning_budget_tokens": null,
+        "cuts": 0,
+        "retries": 0,
+        "cut_charges": 0
+      },
+      "native_renders": 135,
+      "all_native_low": true,
+      "dispatched_model_requests": 128,
+      "context_resets": 7,
+      "response_count": 128,
+      "exit_status": "LimitsExceeded",
+      "raw_known_completed_output_tokens": 81095,
+      "worker_accounting": {
+        "calls": 128,
+        "tool_calls": 127,
+        "completed_request_output_tokens": 81095,
+        "interrupted_token_reserve": 0,
+        "completion_budget_spent": 81095
+      },
+      "independent_handoff": {
+        "status": "no handoff",
+        "evidence": "The extended Worker spent its full model request allowance. It produced no final handoff and transferred no out.txt. Both the upstream test and isolated empty-submission regrade failed."
+      },
+      "comparison_to_worker_64": {
+        "changed": {
+          "step_limit": [
+            64,
+            128
+          ]
+        },
+        "native_initial_prompt_equal": false,
+        "difference_only_declared_model_request_limit": true,
+        "rendered_prompt_sha256": [
+          "4c76a4e8ca1682811cbcf547f101858bed7ad1befe280a34523515209a4f78e2",
+          "9ace15e4a368466e88bc3316550f9a013f0cb68beb16df1908ee54ef9e401f7e"
+        ],
+        "original_declared_model_requests": 64,
+        "diagnostic_declared_model_requests": 128,
+        "first_tool_actions": "Both listed /workspace. Worker-64 next counted input file lines or searched for the file; Worker-128 listed /app.",
+        "request_126": {
+          "output_tokens": 14403,
+          "wall_seconds": 99.64266501998645,
+          "repeated_fragment_copies": 4691,
+          "tool_calls": 0,
+          "finish_reason": "length",
+          "receipt": {
+            "path": "trials/h79-gcode-to-text-gcode-worker-128/agent/worker/request-126.response.bin",
+            "sha256": "299e5278871dc9f0cbf007ce7750cb328d1b4d2199ee72464b4fdfc69f8fe567"
+          }
+        }
+      }
+    },
+    {
+      "label": "gcode-pi-low",
+      "trial": "h121-gcode-to-text-gcode-pi-low",
+      "wrapper_rc": 1,
+      "dispatch_wall_s": null,
+      "inner_guard_UTC_wall_s": 168.653892,
+      "terminal_utc": "2026-12-05T16:42:23.809720+00:00",
+      "official_reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError",
+      "owned_backend_closed": true,
+      "agent_boundary_verified": true,
+      "post_trial_measurement": "Original aggregation halted on the final scored max_tokens=1, after Harbor closed. Inner guard UTC wall retained. See adjudicated.json and original raw wire.",
+      "runner": "pi",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_setup_seconds": 0.775635,
+      "agent_seconds": 117.162033,
+      "verifier_seconds": 5.556345,
+      "environment_setup_seconds": 3.955871,
+      "whole_harbor_seconds": 139.1634956120106,
+      "server_ready_seconds": 16.853335633990355,
+      "one_token_warmup_seconds": 0.8951748299878091,
+      "client_wall_seconds": 149.43252775000292,
+      "upstream_test_counts": {
+        "tests": 2,
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796488940.2313838,
+        "stop": 1796488940.2827585
+      },
+      "independent_transcription": {
+        "present": false,
+        "artifact_sha256": null,
+        "independent_isolated_exact_grader_exit": 1,
+        "grader_log_sha256": "7a04fd60adc28af1dbe43e966aa3acad877eefdb6aec304aec6ad1ddd1eb29b6",
+        "blind_sha256": "248fc86a8e3383bd530af68ecc02fa00a6b98d8172906fce9a88a4c2597735c8",
+        "verifier_image": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+      },
+      "independent_receipt": {
+        "path": "audits/h121-gcode-to-text-gcode-pi-low.json",
+        "sha256": "9d7ca5baa3f7fb7a02c2a97a667ca8a7503c121153390dd0403c9329cfe574eb"
+      },
+      "official_receipt": {
+        "path": "trials/h121-gcode-to-text-gcode-pi-low/result.json",
+        "sha256": "b6a91d65fa98528850792c7bba7d573cb1bae377701849235db6e6e0d8489c18"
+      },
+      "verifier_environment": "separate",
+      "official_agent_aggregates": {
+        "n_input_tokens": 280395,
+        "n_cache_tokens": 267903,
+        "n_output_tokens": 13655
+      },
+      "native_renders": 24,
+      "all_native_low": true,
+      "dispatched_model_requests": 23,
+      "wire_receipt": {
+        "path": "effort/wire/h121-gcode-to-text-gcode-pi-low/adjudicated.json",
+        "sha256": "868e8dabbd3e371f008a596ffb0c5dc08bf3da5fb6bd256ea23f45e774e07760"
+      },
+      "header_evidence": "23 original live full native prompts match the independent CPU replay byte for byte; the final one-token scored request was resolved on CPU after the nominal-cap postprocessor stopped. All 24 forwarded bodies, client phase logs and HTTP replies retained.",
+      "original_server_header_count": 23,
+      "scored_output_caps": [
+        1,
+        5558,
+        6480,
+        8031,
+        8192
+      ],
+      "one_token_warmup_backend_ms": 884.616,
+      "response_count": 23,
+      "http_400s": 0,
+      "requests_without_complete_exchange": 0,
+      "wire_known_completed_output_tokens": 13655,
+      "independent_handoff": {
+        "status": "no completed handoff",
+        "evidence": "The 23rd scored response had a one-token output limit and returned finish_reason=length. The pi adapter recorded no clean final assistant message. No out.txt transferred; upstream and isolated absence regrade both failed."
+      }
+    },
+    {
+      "label": "gcode-qwen-worker-128",
+      "trial": "h79-gcode-to-text-gcode-qwen-worker-128",
+      "wrapper_rc": 1,
+      "dispatch_wall_s": 926.3992402080039,
+      "terminal_utc": "2026-12-05T16:59:52.460746+00:00",
+      "official_reward": {
+        "reward": 0.0
+      },
+      "exception": "RuntimeError",
+      "owned_backend_closed": true,
+      "agent_boundary_verified": true,
+      "runner": "worker",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "agent_setup_seconds": 0.82438,
+      "agent_seconds": 875.797971,
+      "verifier_seconds": 6.605771,
+      "environment_setup_seconds": 3.958815,
+      "whole_harbor_seconds": 899.2839472769992,
+      "server_ready_seconds": 17.167842333001317,
+      "one_token_warmup_seconds": 2.1247673950274475,
+      "client_wall_seconds": 905.941169978003,
+      "upstream_test_counts": {
+        "tests": 2,
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1796489988.0489898,
+        "stop": 1796489988.1035006
+      },
+      "independent_transcription": {
+        "present": false,
+        "artifact_sha256": null,
+        "independent_isolated_exact_grader_exit": 1,
+        "grader_log_sha256": "7a04fd60adc28af1dbe43e966aa3acad877eefdb6aec304aec6ad1ddd1eb29b6",
+        "blind_sha256": "248fc86a8e3383bd530af68ecc02fa00a6b98d8172906fce9a88a4c2597735c8",
+        "verifier_image": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+      },
+      "independent_receipt": {
+        "path": "audits/h79-gcode-to-text-gcode-qwen-worker-128.json",
+        "sha256": "9d7ca5baa3f7fb7a02c2a97a667ca8a7503c121153390dd0403c9329cfe574eb"
+      },
+      "official_receipt": {
+        "path": "trials/h79-gcode-to-text-gcode-qwen-worker-128/result.json",
+        "sha256": "a1040df727eca13f96b2ab3d9837d14fa0c787ba879bd7d709abe64a57732261"
+      },
+      "verifier_environment": "separate",
+      "official_agent_aggregates": {
+        "n_input_tokens": 574860,
+        "n_cache_tokens": null,
+        "n_output_tokens": 67998
+      },
+      "recovery": {
+        "step_limit": 128,
+        "inline_reasoning_repetition": null,
+        "paragraph_repetition_min_copies": null,
+        "preloop_recovery": false,
+        "total_completion_token_limit": 131072,
+        "reasoning_budget_tokens": 2048,
+        "cuts": 0,
+        "retries": 0,
+        "cut_charges": 0
+      },
+      "native_renders": 45,
+      "unique_request_settings": {
+        "model": [
+          "qwen38-27b-ranalayout-q4"
+        ],
+        "seed": [
+          "21841"
+        ],
+        "temperature": [
+          "0.6"
+        ],
+        "reasoning_budget_tokens": [
+          "2048",
+          "256"
+        ]
+      },
+      "effective_config": {
+        "path": "trials/h79-gcode-to-text-gcode-qwen-worker-128/agent/worker/effective-config.json",
+        "sha256": "29c5eff90a0e29f1286d821d03a8bd75539cbcd5258305eddef575fde397b3fa"
+      },
+      "dispatched_model_requests": 40,
+      "context_resets": 4,
+      "response_count": 40,
+      "exit_status": "BudgetExceeded",
+      "raw_known_completed_output_tokens": 67998,
+      "worker_accounting": {
+        "calls": 40,
+        "tool_calls": 45
+      },
+      "independent_handoff": {
+        "status": "no handoff",
+        "evidence": "Worker recorded BudgetExceeded because the next request had insufficient context headroom after processing observations. It dispatched 40 requests and 45 tools, reset context four times and wrote no final handoff or out.txt. The pinned isolated verifier confirmed the missing output.",
+        "reader_summary": "Qwen stopped after 40 model requests and 45 tool calls. Its Worker reported insufficient context headroom after processing observations. It generated 67,998 tokens, reset context four times and submitted no file or final handoff. All five scored runs therefore missed the required output file."
+      }
+    }
+  ],
+  "separate_128_freeze": {
+    "path": "request128/freeze.json",
+    "sha256": "0eae7f84aa5428f6b83b7445aa161323b3621f044aa0f870b5c2e2db67d9ffb9"
+  },
+  "coverage_freeze": {
+    "path": "coverage/freeze.json",
+    "sha256": "ddd514e1d5c571fdcf47560ae033724fbd3d487862043735cba22758091d260c"
+  },
+  "coverage_restored": {
+    "path": "coverage/restoration-verification.json",
+    "sha256": "58272a7458af27d780d85ae54fa2aaecccb20144b3c0aaf5aee2c24816e5615c"
+  },
+  "qwen_host_transaction_freeze": {
+    "path": "coverage-qwen/freeze.json",
+    "sha256": "9dd41fac05b6a525c10d801af88be147a08ba8474a30119f23107e90e74d27b7"
+  },
+  "observatory": {
+    "path": "gcode-observatory.json",
+    "sha256": "c1d57d2b4eb088f66abfc26018c2c1952eda884b6cec961408267045041e3995"
+  },
+  "first_restored": {
+    "path": "voice-recovery/checked.json",
+    "sha256": "fbb24a5714cc89c852b443342fd5b53382ce3ae291f20fa184dab1375a67abba"
+  },
+  "continuation": {
+    "path": "continuation/freeze.json",
+    "sha256": "5d76a112c929e803fd34a3415c139d52018d4ba931ad9fdac0ce184b6b7f4b6d"
+  },
+  "restored": {
+    "path": "restoration-verification.json",
+    "sha256": "c4e163043f54e1982c152a6a7348c007ce95b4ab4521d8f193473ebfc796612e"
+  }
+}

@@ -19,14 +19,16 @@ sys.path.insert(0, str(LAB))
 from prepare import CONTROL_FILE, WORKDIR
 from worker_profile import (
     ACCELERATED_INKLING,
-    DEFAULT_WORKER_REQUEST_LIMIT,
+    DEFAULT_WORKER_TOTAL_TOKENS,
     QWEN_PROFILE,
+    add_call_limits,
     add_loop_arguments,
-    add_request_limit,
+    default_call_limit,
     loop_policy,
     model_name,
 )
 
+from harness_lab.call_budget import MAX_CALLS
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.context.recovery import FreshContext
 from harness_lab.context.resumption_digest import from_snapshots
@@ -340,13 +342,22 @@ def main():
     # the task image; there is no Lab starter-file preload.
     limits["initial_repository"] = None
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("token_limit", type=int, nargs="?")
+    parser.add_argument(
+        "token_limit", type=int, nargs="?", default=DEFAULT_WORKER_TOTAL_TOKENS
+    )
     add_loop_arguments(parser)
-    add_request_limit(parser, default=DEFAULT_WORKER_REQUEST_LIMIT)
+    add_call_limits(parser)
+    parser.set_defaults(
+        worker_request_limit=default_call_limit(budget),
+        worker_tool_limit=default_call_limit(budget),
+    )
     options = parser.parse_args(override)
     if options.worker_request_limit < 1:
         parser.error("--worker-request-limit must be positive")
     limits["step_limit"] = options.worker_request_limit
+    if not 1 <= options.worker_tool_limit <= MAX_CALLS:
+        parser.error(f"--worker-tool-limit must be between 1 and {MAX_CALLS}")
+    limits["tool_call_limit"] = options.worker_tool_limit
     policy = loop_policy(
         "worker" if mode == "model" else mode,
         profile,
@@ -356,8 +367,9 @@ def main():
     )
     limits["interrupt_repeated_reasoning"] = policy.get("reasoning_loop", False)
     limits["preloop_recovery"] = policy.get("preloop_recovery", False)
-    if options.token_limit is not None:
-        limits["total_completion_token_limit"] = options.token_limit
+    if options.token_limit < 1:
+        parser.error("The cumulative Worker generation allowance must be positive")
+    limits["total_completion_token_limit"] = options.token_limit
     if limits["interrupt_repeated_reasoning"]:
         limits["paragraph_repetition_min_copies"] = policy["paragraph_copies"]
         if profile in ACCELERATED_INKLING:

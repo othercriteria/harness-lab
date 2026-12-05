@@ -56,6 +56,8 @@ def run(
     seed=19550,
     worker_total_tokens=None,
     worker_request_limit=None,
+    worker_tool_limit=None,
+    native_agent_seconds=None,
     pi_reasoning_tokens=None,
     worker_reasoning_loop=None,
     worker_preloop_recovery=None,
@@ -75,8 +77,22 @@ def run(
     single_task = agent in TASKS or agent == NATIVE_LAYOUT
     paired = single_task and single_runner is None
     overrides = budget_arguments(
-        single_runner, worker_total_tokens, pi_reasoning_tokens, worker_request_limit
+        single_runner,
+        worker_total_tokens,
+        pi_reasoning_tokens,
+        worker_request_limit,
+        worker_tool_limit,
     )
+    if native_agent_seconds is not None:
+        if (
+            agent != NATIVE_LAYOUT
+            or native_agent_seconds < 1
+            or single_runner not in (None, "worker", "terminus-2")
+        ):
+            raise ValueError(
+                "--native-agent-seconds requires a positive limit for a native layout model trial"
+            )
+        overrides.extend(["--native-agent-seconds", str(native_agent_seconds)])
     policy = loop_policy(
         "worker" if paired else single_runner,
         worker_profile,

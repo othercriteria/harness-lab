@@ -1,0 +1,337 @@
+{
+  "question": "How did a 65,536-token context behave on one exposed G-code task compared with the archived 32,768-token run at the same 128-request limit?",
+  "task": "gcode-to-text",
+  "seed": 21841,
+  "warmup": "One-token harness-specific warmup on a fresh owned backend per original.",
+  "profiles": {
+    "baseline": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+    "treatment": "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512-effort-low"
+  },
+  "model_revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+  "backend_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+  "images": {
+    "agent": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+    "verifier": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+  },
+  "package_digest": "sha256:7dd2af04820e71ecaba96bc493cbffa16317e96816c6c8003385c034adf6c23b",
+  "worker_limits_diff": {
+    "context_capacity_tokens": [
+      32768,
+      65536
+    ]
+  },
+  "same_settings": {
+    "request_limit": 128,
+    "tool_limit": 128,
+    "generated_token_budget": 131072,
+    "request_output_ceiling": 32768,
+    "shell_seconds": 10,
+    "agent_seconds": 900,
+    "temperature": 0.6,
+    "kv_types": [
+      "q8_0",
+      "q8_0"
+    ],
+    "fit_target_mib": 1536,
+    "speculation": "draft-dspark, max 2, requested GPU layers all",
+    "repetition_recovery": {
+      "reasoning_loop": true,
+      "preloop_recovery": true,
+      "paragraph_copies": 3
+    }
+  },
+  "first_turn": {
+    "rendered_initial_prompts_identical": true,
+    "first_request_different_keys": [
+      "max_tokens"
+    ],
+    "first_request_wire_max_tokens": [
+      28398,
+      32768
+    ],
+    "first_tool_and_arguments_identical": true
+  },
+  "placement": {
+    "baseline": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "server_context": 32768,
+      "slot_contexts": [
+        32768
+      ],
+      "contexts_per_sequence": [
+        32768,
+        32768
+      ],
+      "gpu_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "model_buffers_mib": [
+        [
+          "CUDA0",
+          "16330.65"
+        ],
+        [
+          "CUDA_Host",
+          "469.31"
+        ],
+        [
+          "CUDA0",
+          "469.11"
+        ],
+        [
+          "CUDA_Host",
+          "0.06"
+        ]
+      ],
+      "kv_buffers_mib": [
+        [
+          "CUDA0",
+          "544.00"
+        ],
+        [
+          "CUDA0",
+          "127.50"
+        ],
+        [
+          "CUDA0",
+          "128.00"
+        ],
+        [
+          "CUDA0",
+          "14.00"
+        ]
+      ],
+      "server_log_sha256": "083f2d76e3640040e40a65d931d1416f38966aef2d7a4f39dc99a3b57e817194"
+    },
+    "treatment": {
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "server_context": 65536,
+      "slot_contexts": [
+        65536
+      ],
+      "contexts_per_sequence": [
+        65536,
+        65536
+      ],
+      "gpu_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "model_buffers_mib": [
+        [
+          "CUDA0",
+          "16330.65"
+        ],
+        [
+          "CUDA_Host",
+          "469.31"
+        ],
+        [
+          "CUDA0",
+          "469.11"
+        ],
+        [
+          "CUDA_Host",
+          "0.06"
+        ]
+      ],
+      "kv_buffers_mib": [
+        [
+          "CUDA0",
+          "1088.00"
+        ],
+        [
+          "CUDA0",
+          "127.50"
+        ],
+        [
+          "CUDA0",
+          "256.00"
+        ],
+        [
+          "CUDA0",
+          "14.00"
+        ]
+      ],
+      "server_log_sha256": "c44f18bd72006c92cf1b5bdc68a80feb395966f363aae97c484228bd3776eecb"
+    }
+  },
+  "rows": [
+    {
+      "trial": "h79-gcode-to-text-gcode-worker-128",
+      "context": 32768,
+      "agent_seconds": 751.849684,
+      "verifier_seconds": 6.564714,
+      "whole_harbor_seconds": 775.7939629180182,
+      "environment_setup_seconds": 3.928593,
+      "agent_setup_seconds": 0.775484,
+      "server_ready_seconds": 16.91780009199283,
+      "warm_seconds": 1.577225010987604,
+      "client_wall_seconds": 782.0559351859847,
+      "wrapper_dispatch_wall_seconds": 802.302470552997,
+      "official_reward": 0.0,
+      "exception": "RuntimeError",
+      "verified_file": {
+        "present": false,
+        "artifact_sha256": null,
+        "independent_isolated_exact_grader_exit": 1
+      },
+      "outcome": {
+        "exit_status": "LimitsExceeded",
+        "reason": "Model request limit reached (128/128)",
+        "calls": 128,
+        "tool_calls": 127,
+        "output_tokens": 81095,
+        "interrupted_token_reserve": 0,
+        "completion_budget_spent": 81095
+      },
+      "requested_calls": 128,
+      "completed_responses": 128,
+      "raw_completed_output_tokens": 81095,
+      "recorded_cut_count": 0,
+      "native_low_observed": true,
+      "native_render_count": 135,
+      "context_measurements": {
+        "peak_input_tokens_before": 27505,
+        "first_request_over_32768_before": null,
+        "effective_request_completion_allowance_min": 2048,
+        "effective_request_completion_allowance_max": 28398,
+        "first_turn_effective_allowance": 28398
+      },
+      "applied_reset_count": 7,
+      "largest_prompt_tokens": 27505,
+      "reset_after_requests": [
+        25,
+        43,
+        55,
+        75,
+        88,
+        104,
+        117
+      ],
+      "reset_cause": [
+        "measured context headroom at a completed tool-cycle boundary",
+        "measured context headroom at a completed tool-cycle boundary",
+        "measured context headroom at a completed tool-cycle boundary",
+        "measured context headroom at a completed tool-cycle boundary",
+        "measured context headroom at a completed tool-cycle boundary",
+        "measured context headroom at a completed tool-cycle boundary",
+        "measured context headroom at a completed tool-cycle boundary"
+      ],
+      "max_context_seen": 32768,
+      "receipt": {
+        "path": "trials/h79-gcode-to-text-gcode-worker-128/result.json",
+        "sha256": "25dca9ef46901e44e3f5697640f80c9515be5a781e9a2e61b1d9942a4f66fbd9"
+      },
+      "independent_audit_receipt": {
+        "path": "audits/h79-gcode-to-text-gcode-worker-128.json",
+        "sha256": "9d7ca5baa3f7fb7a02c2a97a667ca8a7503c121153390dd0403c9329cfe574eb"
+      },
+      "binding": {
+        "path": "trials/h79-gcode-to-text-gcode-worker-128/image-binding.json",
+        "sha256": "2747721ac0ce6d4a50c29a710ca9b5a8268803a9a172f1cb636573a9a9943e07"
+      },
+      "task_lock": {
+        "path": "trials/h79-gcode-to-text-gcode-worker-128/lock.json",
+        "sha256": "36749a0fe68453276a3c4cbf117011d3682606c4dbb46550775ab22367fbb409"
+      },
+      "completion_handoff_present": false
+    },
+    {
+      "trial": "h79-gcode-to-text-gcode-inkling-worker-64k",
+      "context": 65536,
+      "agent_seconds": 181.215602,
+      "verifier_seconds": 5.68538,
+      "whole_harbor_seconds": 203.3831242019951,
+      "environment_setup_seconds": 3.922131,
+      "agent_setup_seconds": 0.778976,
+      "server_ready_seconds": 16.993154561001575,
+      "warm_seconds": 1.64438910401077,
+      "client_wall_seconds": 209.53818583401153,
+      "wrapper_dispatch_wall_seconds": 233.49297572500654,
+      "official_reward": 0.0,
+      "exception": null,
+      "verified_file": {
+        "present": true,
+        "artifact_sha256": "29c28daf08a7236cf8fa7d2c7d951387d618a0c9dacf81b8bc4a882b2d8c821c",
+        "independent_isolated_exact_grader_exit": 1,
+        "strip_exact_blind": false,
+        "casefold_exact_blind": false,
+        "character_edit_distance_to_blind": 24
+      },
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 29,
+        "tool_calls": 29,
+        "output_tokens": 18892,
+        "interrupted_token_reserve": 0,
+        "completion_budget_spent": 18892
+      },
+      "requested_calls": 29,
+      "completed_responses": 29,
+      "raw_completed_output_tokens": 18892,
+      "recorded_cut_count": 0,
+      "native_low_observed": true,
+      "native_render_count": 29,
+      "context_measurements": {
+        "peak_input_tokens_before": 33224,
+        "first_request_over_32768_before": {
+          "request_number": 29,
+          "input_tokens_before": 33224
+        },
+        "effective_request_completion_allowance_min": 32056,
+        "effective_request_completion_allowance_max": 32768,
+        "first_turn_effective_allowance": 32768
+      },
+      "applied_reset_count": 0,
+      "largest_prompt_tokens": 33224,
+      "reset_after_requests": [],
+      "reset_cause": [],
+      "max_context_seen": 65536,
+      "receipt": {
+        "path": "trials/h79-gcode-to-text-gcode-inkling-worker-64k/result.json",
+        "sha256": "29112df4fab312e22cc8b70d753909efc6c99eef5067ea83d81cf6782da3e9f7"
+      },
+      "independent_audit_receipt": {
+        "path": "audits/h79-gcode-to-text-gcode-inkling-worker-64k.json",
+        "sha256": "59b45101fd75bb2073c7c86eb4d3bbbe29623c4b118faec0a9a0f84ad39cb1d6"
+      },
+      "binding": {
+        "path": "trials/h79-gcode-to-text-gcode-inkling-worker-64k/image-binding.json",
+        "sha256": "2747721ac0ce6d4a50c29a710ca9b5a8268803a9a172f1cb636573a9a9943e07"
+      },
+      "task_lock": {
+        "path": "trials/h79-gcode-to-text-gcode-inkling-worker-64k/lock.json",
+        "sha256": "8880a7160a25f71d41289e926d08a63b6024f1994a4654f244ff1407b185b785"
+      },
+      "completion_handoff_present": true
+    }
+  ],
+  "interpretation": {
+    "independent_artifact": "The 64K original transferred a regular 13-byte out.txt. The separate pinned verifier rejected it and the stripped text was 24 character edits from the blind reader's accepted transcription. Its case-folded text also differed.",
+    "progress": "Worker-128 at 32K submitted no file and exhausted 128 requests. At 64K the Worker finished with a file and model handoff on request 29, without resetting its context.",
+    "handoff": "Clean model submission and verified file creation. The handoff interpreted the M486 object name Embossed text as the printed glyphs and attributed rendering to firmware. The cited observations show object names and selected outlines. They do not establish the claimed transcription. The independent reader recovered the accepted text from the G-code geometry.",
+    "scope": "The longer window was used on the final request. The two single-seed paths have different available per-call completion allowances and can diverge. This sample establishes successful handoff and file submission at 64K, with transcription accuracy still failing.",
+    "artifact_timing": {
+      "write_and_readback_request": 27,
+      "input_tokens_before_write": 31228,
+      "handoff_request": 29,
+      "input_tokens_before_handoff": 33224,
+      "finding": "The output file was written and read back before the run first crossed 32,768 input tokens. The final handoff was the only request above that point."
+    }
+  },
+  "limit": "One prospective run against one previously exposed baseline at one seed; changes in trajectories and automatic placement are reported separately.",
+  "prospective_freeze": {
+    "path": "context64/freeze.json",
+    "sha256": "dd6358e0666e77463e4b67f3d012780caa4ff46dcb38c629b5d89c6541763db7"
+  },
+  "separate_isolation": {
+    "path": "context64/binding.json",
+    "sha256": "305ec693c72b35e2eeabb9a4ac51c6386f2c1b4c8eb0007b92775d9c438d26d6"
+  },
+  "restoration_and_observatory": {
+    "path": "context64/restoration-verification.json",
+    "sha256": "74cb43bcdefca9006b06570252019ae6c76c9c81cc2a881f65b718f678b40da7"
+  }
+}
