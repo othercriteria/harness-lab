@@ -1,0 +1,127 @@
+{
+  "method": "One model Worker per Harbor trial UUID or original path; configuration control=false and dispatch receipt required. Scanned top-level experiment trials directories and nested roots in the prior detector catalogue. Counts include one externally interrupted original and three more runs without Worker outcome, using consecutive dispatch receipts when needed. Excludes the live native-084 campaign. Empirical distribution is right-censored at the original limit.",
+  "total": 74,
+  "scripted_controls_excluded": 32,
+  "completed_harbor_records": 73,
+  "worker_outcomes": 70,
+  "configured_request_and_tool_caps": {
+    "64/128": 74
+  },
+  "model_request_count": {
+    "min": 4,
+    "p25": 6,
+    "median": 11,
+    "p75": 19,
+    "p90": 40,
+    "p95": 56,
+    "max": 64
+  },
+  "tool_request_count": {
+    "min": 1,
+    "p25": 6,
+    "median": 11,
+    "p75": 18,
+    "p90": 39,
+    "p95": 55,
+    "max": 73
+  },
+  "exit_status": {
+    "AgentTimeoutError": 2,
+    "BudgetExceeded": 5,
+    "Submitted": 59,
+    "LimitsExceeded": 1,
+    "RepeatedFormatError": 5,
+    "RuntimeError": 2
+  },
+  "groups": {
+    "cancellation-accounting-152": 4,
+    "efficiency-138-139/harbor-canary": 4,
+    "harbor-budget-124": 4,
+    "harbor-cert-modes-001": 2,
+    "harbor-coq-panel-001": 1,
+    "harbor-effort-breadth-001": 10,
+    "harbor-followup-001": 2,
+    "harbor-gcode-084": 1,
+    "harbor-low-cross-001": 7,
+    "harbor-overfull-hbox-001": 2,
+    "harbor-pi-121": 2,
+    "harbor-raman-panel-001": 1,
+    "harbor-regex-overlay-001": 2,
+    "harbor-three-copy-001": 4,
+    "harbor-three-copy-init-001": 2,
+    "harbor-timing-083": 2,
+    "harbor-worker-079": 3,
+    "inkling-qualification-harbor-001": 4,
+    "online-reasoning-detector-001": 3,
+    "worker-default-087": 12,
+    "worker-reasoning-recovery-134/full": 2
+  },
+  "request_cap_hits": [
+    {
+      "trial": "h79-gcode-to-text-gcode-worker-low",
+      "archive": "harbor-gcode-084",
+      "status": "LimitsExceeded",
+      "upstream_reward": 0.0,
+      "agent_phase_seconds": 340.427,
+      "configured_agent_seconds": 900,
+      "calls": 64,
+      "tools": 64,
+      "completion_spend": 34606,
+      "completion_remaining": 96466,
+      "limit_feedback": {
+        "exception_info": "",
+        "remaining_agent_seconds": 560.0,
+        "remaining_model_calls": 0,
+        "remaining_tool_calls": 64,
+        "returncode": 0,
+        "truncated": false,
+        "observation_id": "o0064"
+      },
+      "last_observation_sha256": "810a1dded0b321e96c678219c95974019fd2066431ac8b29b5397cf3cce30f0b"
+    }
+  ],
+  "tool_cap_hits": 0,
+  "request_bins": {
+    "1\u201316": 53,
+    "33\u201348": 5,
+    "17\u201332": 10,
+    "64": 1,
+    "49\u201363": 5
+  },
+  "highest_voluntary_submission": [
+    {
+      "trial": "h79-overfull-hbox-s20732-inkling-overfull-hbox",
+      "requests": 63,
+      "tools": 60,
+      "reward": 0.0
+    }
+  ],
+  "non_harbor_registry": "configs/delegate-recipes-v1.json",
+  "non_harbor_report": "results/worker-long-request-replay-001.json",
+  "non_harbor_policy": {
+    "64 requests / 128 tools": 8,
+    "128 requests / 128 tools": 3,
+    "256 requests": 0
+  },
+  "comparison": {
+    "broad_cap64": {
+      "requests": 64,
+      "tools": 65,
+      "clean": false
+    },
+    "broad_cap128": {
+      "requests": 111,
+      "tools": 119,
+      "clean": false,
+      "edit": false
+    },
+    "scoped_cap128": {
+      "requests": 95,
+      "tools": 103,
+      "first_edit": 82,
+      "clean": true,
+      "caller_behavior_incomplete": true
+    }
+  },
+  "interpretation": "128 model requests with 128 tools is a bounded next test. The only observed cap exit had 64 tool calls left. Counts identify an opportunity to act, not likely reward or verified improvement. None of these Harbor originals could measure demand above 64, and the non-Harbor evidence does not show demand above 128."
+}

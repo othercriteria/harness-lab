@@ -19,8 +19,10 @@ sys.path.insert(0, str(LAB))
 from prepare import CONTROL_FILE, WORKDIR
 from worker_profile import (
     ACCELERATED_INKLING,
+    DEFAULT_WORKER_REQUEST_LIMIT,
     QWEN_PROFILE,
     add_loop_arguments,
+    add_request_limit,
     loop_policy,
     model_name,
 )
@@ -340,7 +342,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("token_limit", type=int, nargs="?")
     add_loop_arguments(parser)
+    add_request_limit(parser, default=DEFAULT_WORKER_REQUEST_LIMIT)
     options = parser.parse_args(override)
+    if options.worker_request_limit < 1:
+        parser.error("--worker-request-limit must be positive")
+    limits["step_limit"] = options.worker_request_limit
     policy = loop_policy(
         "worker" if mode == "model" else mode,
         profile,
@@ -405,6 +411,13 @@ def main():
         if mode != "model":
             raise
         outcome = {"exit_status": "BudgetExceeded", "reason": str(error)}
+    if (
+        outcome.get("exit_status") == "LimitsExceeded"
+        and agent.n_calls >= limits["step_limit"]
+    ):
+        outcome["reason"] = (
+            f"Model request limit reached ({agent.n_calls}/{limits['step_limit']})"
+        )
     write_json(
         output / "outcome.json",
         {

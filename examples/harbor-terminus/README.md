@@ -4,6 +4,8 @@ Harbor runs Worker and Terminus-2 on selected Terminal-Bench 2.1 tasks using loc
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
+For a Harbor package that already declares artifacts and a separate verifier, see the [original-image layout smoke](native-layout.md).
+
 ## Set up a task by name
 
 From the Lab dev shell on Linux with Docker Compose, prepare the locked Worker environment once, then give the setup command a bulk directory and one or more task names.
@@ -95,6 +97,8 @@ done
 ```
 
 For a single newly built task on an owned endpoint, use `trial.py TASK worker NAME http://127.0.0.1:PORT --prepared-images` in the clean controller environment above. For the reference scored Worker pair, choose a fresh label and receipts directory in the GPU command above and append `worker` to the final `pair.py` invocation. The warm-up sends one request with Worker’s actual tools, system prompt and public task and discards the single generated token. Each trial records its trajectory and handoff under `agent/worker/`. The model can read historical checks and work in the original image directory through `/workspace`. Bash commands run as an unprivileged user. Files in the workspace and `/tmp` persist between calls. The supervisor reaps background processes at the end of each call.
+
+New Harbor Worker runs allow 128 model requests and 128 tool calls. A response can issue several tools. To use the earlier 64-request cap, pass `--worker-request-limit 64` with the `worker` runner. The resolved budgets are recorded in `agent/worker/effective-config.json`.
 
 ### Synchronous shell timeouts
 

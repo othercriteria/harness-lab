@@ -94,8 +94,21 @@ def loop_flags(reasoning_loop=None, preloop_recovery=None, paragraph_copies=None
     return args
 
 
+DEFAULT_WORKER_REQUEST_LIMIT = 128
+
+
+def add_request_limit(parser, *, default=None):
+    parser.add_argument(
+        "--worker-request-limit",
+        type=int,
+        default=default,
+        help=f"Maximum model requests in a Worker trial (default {DEFAULT_WORKER_REQUEST_LIMIT})",
+    )
+
+
 def add_budget_arguments(parser):
     add_loop_arguments(parser)
+    add_request_limit(parser)
     parser.add_argument(
         "--worker-total-tokens", type=int, help="Cumulative Worker generation allowance"
     )
@@ -106,11 +119,14 @@ def add_budget_arguments(parser):
     )
 
 
-def budget_arguments(runner, worker_total_tokens, pi_reasoning_tokens):
+def budget_arguments(
+    runner, worker_total_tokens, pi_reasoning_tokens, worker_request_limit=None
+):
     args = []
     for flag, value, allowed, minimum in (
         ("--worker-total-tokens", worker_total_tokens, "worker", 1),
         ("--pi-reasoning-tokens", pi_reasoning_tokens, "pi", 0),
+        ("--worker-request-limit", worker_request_limit, "worker", 1),
     ):
         if value is not None:
             if runner != allowed or value < minimum:

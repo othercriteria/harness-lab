@@ -18,6 +18,8 @@ TASKS = tomllib.loads(Path(__file__).with_name("overlays.toml").read_text())
 ORIGINAL = ("polyglot-c-py", "fix-git")
 FOLLOWUP = ("log-summary-date-ranges", "cancel-async-tasks")
 WORKDIR = {name: overlay.get("workdir", "/app") for name, overlay in TASKS.items()}
+NATIVE_LAYOUT = "layout-config-recreation2"
+WORKDIR[NATIVE_LAYOUT] = "/app"
 CONTROL_FILE = {
     name: overlay.get("control_file", Path(overlay["artifacts"][0]).name)
     for name, overlay in TASKS.items()

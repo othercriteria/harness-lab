@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-from prepare import FOLLOWUP, ORIGINAL, TASKS
+from prepare import FOLLOWUP, NATIVE_LAYOUT, ORIGINAL, TASKS
 from worker_profile import (
     MODEL_PROFILES,
     QWEN_PROFILE,
@@ -55,6 +55,7 @@ def run(
     worker_profile=QWEN_PROFILE,
     seed=19550,
     worker_total_tokens=None,
+    worker_request_limit=None,
     pi_reasoning_tokens=None,
     worker_reasoning_loop=None,
     worker_preloop_recovery=None,
@@ -71,10 +72,10 @@ def run(
     from harness_lab.runtime.ollama import gpu_experiment_lock
 
     root = root.resolve()
-    single_task = agent in TASKS
+    single_task = agent in TASKS or agent == NATIVE_LAYOUT
     paired = single_task and single_runner is None
     overrides = budget_arguments(
-        single_runner, worker_total_tokens, pi_reasoning_tokens
+        single_runner, worker_total_tokens, pi_reasoning_tokens, worker_request_limit
     )
     policy = loop_policy(
         "worker" if paired else single_runner,

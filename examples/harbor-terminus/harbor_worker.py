@@ -25,6 +25,7 @@ class Worker(BaseAgent):
         worker_profile=QWEN_PROFILE,
         seed=19550,
         worker_total_tokens=None,
+        worker_request_limit=None,
         reasoning_loop=None,
         preloop_recovery=None,
         paragraph_copies=None,
@@ -38,6 +39,7 @@ class Worker(BaseAgent):
         self.worker_profile = worker_profile
         self.seed = seed
         self.worker_total_tokens = worker_total_tokens
+        self.worker_request_limit = worker_request_limit
         self.preloop_recovery = preloop_recovery
         self.paragraph_copies = paragraph_copies
         self.reasoning_loop = reasoning_loop
@@ -141,6 +143,11 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
                 self.worker_profile,
                 str(self.seed),
                 *([str(self.worker_total_tokens)] if self.worker_total_tokens else []),
+                *(
+                    ["--worker-request-limit", str(self.worker_request_limit)]
+                    if self.worker_request_limit is not None
+                    else []
+                ),
                 *loop_flags(
                     self.reasoning_loop, self.preloop_recovery, self.paragraph_copies
                 ),
