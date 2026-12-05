@@ -1,0 +1,733 @@
+{
+  "scope": "Frozen pre-native-084 Harbor model Worker inventory plus the previously indexed non-Harbor model trial catalogue. Scripted controls excluded. Evidence is operational frequency in these correlated runs, not an incidence estimate for new work.",
+  "input_paths": {
+    "harbor_inventory": "results/harbor-worker-request-caps-084.json",
+    "non_harbor_catalogue": "online-reasoning-detector-001/catalog.json",
+    "original": "harbor-gcode-084/trials/h79-gcode-to-text-gcode-worker-low/agent/worker",
+    "bulk_replay": "harbor-tool-timeout-041"
+  },
+  "method": "Count shell-backed execute requests (including run_checks dispatch), one result per numbered request. File or checkpoint adapters are excluded. Explicit cutoff requires stopped_by=tool_wall_limit. A near ceiling is >=90% of the effective recorded or nominal per-command ceiling; shell return code 124 remains distinct from a harness cutoff. Agent-time headroom is the model-visible clock after the command. Unknown or over-300 kB structured receipts are not imputed. Shell-timeout classification uses a literal timeout command at shell command boundaries, not arbitrary string matches.",
+  "harbor": {
+    "denominators": {
+      "attempts": 74,
+      "shell_requests": 1022,
+      "shell_results": 1022,
+      "recorded_stop_field": 1022,
+      "recorded_wall_seconds": 1022,
+      "shell_results_with_remaining_agent_clock": 1022,
+      "other_tool_requests": 186,
+      "shell_commands_with_explicit_timeout": 40,
+      "shell_results_with_at_most_10s_agent_remaining": 1,
+      "tool_wall_stops_with_at_most_10s_agent_remaining": 0
+    },
+    "nominal_ceiling_seconds_by_attempt": {
+      "10": 74
+    },
+    "stop_labels": {
+      "tool_wall_limit": 13
+    },
+    "attempts_with_wall_timeout": 9,
+    "timeout_rate_per_recorded_stop_field": 0.01272,
+    "timeouts_with_nonempty_partial_output": 3,
+    "timeouts_with_shell_timeout_command": 5,
+    "timeout_remaining_agent_seconds": {
+      "measured": 13,
+      "min": 258.4,
+      "median": 681.5,
+      "max": 871.4
+    },
+    "confirmed_wall_stops": [
+      {
+        "trial": "h79-cancel-async-tasks-a2-medium",
+        "source": "harbor-effort-breadth-001",
+        "tool": 3,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.053,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 871.4,
+        "remaining_tools": 125,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "81362bab115a2724986d466e7540f3278a49a57ce4cd7ee47c194fae0899c837"
+      },
+      {
+        "trial": "h79-cancel-async-tasks-quartet-001",
+        "source": "harbor-followup-001",
+        "tool": 28,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.011,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 258.4,
+        "remaining_tools": 100,
+        "partial_stdout_bytes": 780,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "579d5f55e8a063975821fe5a698d1e0a49fe420e02c57dea1fe8806b218573b4"
+      },
+      {
+        "trial": "h79-gcode-to-text-gcode-worker-low",
+        "source": "harbor-gcode-084",
+        "tool": 45,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.012,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 681.5,
+        "remaining_tools": 83,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "b37674565dc520e56d586e8f8c4e31a1db7757569304fc907b3a78a9f9d539c1"
+      },
+      {
+        "trial": "h79-gcode-to-text-gcode-worker-low",
+        "source": "harbor-gcode-084",
+        "tool": 46,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.032,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 664.6,
+        "remaining_tools": 82,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "e8c1ccb01dcd0e948a7cfa2a0daf13ca02e40bff6018b66e7d0ef3b0c933c224"
+      },
+      {
+        "trial": "h79-overfull-hbox-qwen-001",
+        "source": "harbor-overfull-hbox-001",
+        "tool": 47,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.051,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 312.7,
+        "remaining_tools": 81,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "0b633a084d95abb5bce5b431055277a260b83c83697cbc2809a329d378d4d546"
+      },
+      {
+        "trial": "h79-cancel-async-tasks-cancel-async-tasks-ink-19603-001",
+        "source": "inkling-qualification-harbor-001",
+        "tool": 5,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.032,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 855.5,
+        "remaining_tools": 123,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "be61ca9a5c0d331f0691fc7e9e48e84442d1f15da7559319bc3937028b82a9b1"
+      },
+      {
+        "trial": "h79-cancel-async-tasks-cancel-async-tasks-ink-19603-001",
+        "source": "inkling-qualification-harbor-001",
+        "tool": 16,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.043,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 749.5,
+        "remaining_tools": 112,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "86ebe9e6396062207f9abb4335243150bb186e620e50a2299c6984f9174a7fb2"
+      },
+      {
+        "trial": "h79-cancel-async-tasks-s20731-qwen-cancel-async-tasks",
+        "source": "worker-default-087",
+        "tool": 5,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.032,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 782.7,
+        "remaining_tools": 123,
+        "partial_stdout_bytes": 199,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "45085c661c1e8bda75d0dd493b7c48a4eb4c563d7b8fcb2ac18d7d28d70e9c10"
+      },
+      {
+        "trial": "h79-cancel-async-tasks-s20732-inkling-cancel-async-tasks",
+        "source": "worker-default-087",
+        "tool": 4,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.033,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 866.2,
+        "remaining_tools": 124,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "0ecbc5372af94de02744bd960301d2b650f249023f2cfe7501ed3207aa64ee60"
+      },
+      {
+        "trial": "h79-cancel-async-tasks-s20732-inkling-cancel-async-tasks",
+        "source": "worker-default-087",
+        "tool": 7,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.022,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 825.1,
+        "remaining_tools": 121,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "c7fcf92efb5fafdc15ba213f4272c5aa73b3d2d364e4f6b16f25cf1a0d9886e3"
+      },
+      {
+        "trial": "h79-overfull-hbox-s20731-inkling-overfull-hbox",
+        "source": "worker-default-087",
+        "tool": 5,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.031,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 681.5,
+        "remaining_tools": 123,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "01f4bb7f018d5a6ff86ed383784829ac920137f1e5ba30783afb72e77d44fafd"
+      },
+      {
+        "trial": "h79-overfull-hbox-s20731-inkling-overfull-hbox",
+        "source": "worker-default-087",
+        "tool": 6,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.042,
+        "returncode": 0,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 670.2,
+        "remaining_tools": 122,
+        "partial_stdout_bytes": 8,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "43ae7bab296671b40d3e6e403275959fc47db91c5d7469228de22083d72cf935"
+      },
+      {
+        "trial": "h79-overfull-hbox-s20732-qwen-overfull-hbox",
+        "source": "worker-default-087",
+        "tool": 11,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.062,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 658.4,
+        "remaining_tools": 117,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "803c912af82759a02c1d54f745b39c34706c59770540a67b77d306c2d70f3fa5"
+      }
+    ],
+    "other_results_near_ceiling_or_rc124": [
+      {
+        "trial": "h79-cancel-async-tasks-a2-medium",
+        "source": "harbor-effort-breadth-001",
+        "tool": 6,
+        "limit_seconds": 10,
+        "elapsed_seconds": 9.033,
+        "returncode": 0,
+        "stopped_by": null,
+        "remaining_agent_seconds": 847.8,
+        "remaining_tools": 122,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "c8bed222887b6101210647ae6dd9f4957a97c4a608af465051d1d04d999e29e0"
+      },
+      {
+        "trial": "h79-overfull-hbox-s20731-inkling-overfull-hbox",
+        "source": "worker-default-087",
+        "tool": 10,
+        "limit_seconds": 10,
+        "elapsed_seconds": 9.027,
+        "returncode": 0,
+        "stopped_by": null,
+        "remaining_agent_seconds": 627.6,
+        "remaining_tools": 118,
+        "partial_stdout_bytes": 7,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "2dfecfd9262ef36572429e0c6879d5105bcebd7916d49078fefd704d84568a1c"
+      },
+      {
+        "trial": "h79-overfull-hbox-s20731-inkling-overfull-hbox",
+        "source": "worker-default-087",
+        "tool": 28,
+        "limit_seconds": 10,
+        "elapsed_seconds": 9.149,
+        "returncode": 0,
+        "stopped_by": null,
+        "remaining_agent_seconds": 483.1,
+        "remaining_tools": 100,
+        "partial_stdout_bytes": 240,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "a97ed8826606fc753d044c889e237a9a3a2fa977f22e2b211e1eb020980081f7"
+      },
+      {
+        "trial": "h79-overfull-hbox-s20731-inkling-overfull-hbox",
+        "source": "worker-default-087",
+        "tool": 29,
+        "limit_seconds": 10,
+        "elapsed_seconds": 9.139,
+        "returncode": 1,
+        "stopped_by": null,
+        "remaining_agent_seconds": 471.5,
+        "remaining_tools": 99,
+        "partial_stdout_bytes": 107,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "9a9a95040a8914eb4f91652df1009a8833ecb2e667bb9c0bf48c82a223f380e9"
+      }
+    ]
+  },
+  "indexed_non_harbor": {
+    "denominators": {
+      "attempts": 2201,
+      "shell_requests": 22263,
+      "shell_results": 22254,
+      "recorded_stop_field": 22232,
+      "recorded_wall_seconds": 22232,
+      "shell_results_with_remaining_agent_clock": 19268,
+      "other_tool_requests": 13331,
+      "shell_results_with_at_most_10s_agent_remaining": 249,
+      "shell_commands_with_explicit_timeout": 81,
+      "missing_or_oversize_shell_results": 9,
+      "missing_or_oversize_tool_requests": 529,
+      "tool_wall_stops_with_at_most_10s_agent_remaining": 0
+    },
+    "nominal_ceiling_seconds_by_attempt": {
+      "10": 2201
+    },
+    "stop_labels": {
+      "tool_wall_limit": 9,
+      "tool_output_limit": 1
+    },
+    "attempts_with_wall_timeout": 5,
+    "timeout_rate_per_recorded_stop_field": 0.000405,
+    "timeouts_with_nonempty_partial_output": 1,
+    "timeouts_with_shell_timeout_command": 4,
+    "timeout_remaining_agent_seconds": {
+      "measured": 5,
+      "min": 30.2,
+      "median": 190.5,
+      "max": 223.3
+    },
+    "confirmed_wall_stops": [
+      {
+        "trial": "trial-00-event-import-guided-v10",
+        "source": "comparison-final-event-acquisition-batch3-resume-001",
+        "tool": 2,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.008,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 217.0,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "4d55ea5aa2c10c7b792b58b4e1ac8dafa9d805778660af8cc566a619ac14f87c"
+      },
+      {
+        "trial": "trial-04-event-import-guided-v10",
+        "source": "comparison-final-event-acquisition-batch3-resume-001",
+        "tool": 1,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.007,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 223.3,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 15,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "7cedca5ea6d78dd7baf97593105285f89c855abe329ce0c70a03bc2805125c44"
+      },
+      {
+        "trial": "trial-00-build-flow-core",
+        "source": "core-qwen27-600-seed42-001",
+        "tool": 10,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.058,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": null,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "e6fb326c47b586fa953fda358900a9735c21e29b039f8e2a07d99b5b23959a62"
+      },
+      {
+        "trial": "trial-00-build-flow-core",
+        "source": "core-qwen27-600-seed42-001",
+        "tool": 11,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.044,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": null,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "f17293b19fcc160d0e4f9c738a9eeac97aad998ca13837e3b7f662e3d00ce0c2"
+      },
+      {
+        "trial": "trial-00-build-flow-core",
+        "source": "core-qwen27-600-seed42-001",
+        "tool": 13,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.043,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": null,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "1a2f98e136a095ec0046822c940a863e2ad77e410318759e31951757c2eb96fb"
+      },
+      {
+        "trial": "trial-00-build-flow-core",
+        "source": "core-qwen27-600-seed42-001",
+        "tool": 14,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.043,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": null,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "e3121a3dea0f5ab662f96ce2ead49690697b20efb2ecb457a7a66f3b8021e614"
+      },
+      {
+        "trial": "trial-01-event-import-guided-v12",
+        "source": "quantrepfg-layout-event-import-guided-v12-seeds14520-14521-001",
+        "tool": 7,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.007,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 190.5,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "8ceafd34261a6bb2fa0bd98fced30e0555be48d34faf299dd72790a7d01d1939"
+      },
+      {
+        "trial": "trial-05-pagination",
+        "source": "reliability-120-coder-next-development-seeds505-506-002",
+        "tool": 10,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.044,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 42.9,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": false,
+        "result_sha256": "1f765f5e53fe110c972308d58ec664ae396b9ffd9dcd96d48810ec3325f34712"
+      },
+      {
+        "trial": "trial-05-pagination",
+        "source": "reliability-120-coder-next-development-seeds505-506-002",
+        "tool": 11,
+        "limit_seconds": 10,
+        "elapsed_seconds": 10.045,
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "remaining_agent_seconds": 30.2,
+        "remaining_tools": null,
+        "partial_stdout_bytes": 0,
+        "partial_stderr_bytes": 0,
+        "quiescence_verified": true,
+        "explicit_shell_timeout": true,
+        "result_sha256": "308d51bc216b44a9501d581b0a798209d6baf06d45d88b1023b6f27b1bd86203"
+      }
+    ],
+    "other_results_near_ceiling_or_rc124": []
+  },
+  "non_harbor_exclusions": {
+    "unreadable_or_nonmodel_or_missing_count": 14
+  },
+  "matched_replay": {
+    "setup": "Each original command was submitted byte-for-byte through the archived container_tool.py and sandbox_worker.py, with its own fresh pinned agent image, 1 CPU, 512 MiB/no swap, 96 PIDs, network none, no mounts, no evaluator and UID 10001. Original image manifest allowed 2,048 MiB. Both commands read the original /workspace/text.gcode and write their own scratch script. No prior scratch state was needed. Fresh controller image lifecycle and root setup are excluded from tool duration. The original submitted trial is unchanged. An initial diagnostic supervisor reached 60 s before writing a replay receipt; its uniquely identified container was removed, then the complete serial pair was run under a dedicated 235 s supervisor.",
+    "arms": [
+      {
+        "tool": 45,
+        "source_command_sha256": "a86c3d1a0a946c860ab375fd539abad0303813fad36017c30595a58a6f3e2e67",
+        "source_request_sha256": "cafdf6b3ba2af0a4af2f4aded88b653ea2b3bc13ad73b8ae2bcdfe2a4062e1df",
+        "original_result_sha256": "b37674565dc520e56d586e8f8c4e31a1db7757569304fc907b3a78a9f9d539c1",
+        "original_observation": {
+          "exception_info": "tool_wall_limit",
+          "remaining_agent_seconds": 681.5,
+          "remaining_model_calls": 19,
+          "remaining_tool_calls": 83,
+          "returncode": -9,
+          "truncated": false,
+          "observation_id": "o0045"
+        },
+        "original_result": {
+          "stdout": "",
+          "stderr": "",
+          "returncode": -9,
+          "wall_seconds": 10.012487361993408,
+          "stopped_by": "tool_wall_limit",
+          "quiescence": {
+            "verified": true,
+            "reaped_descendants": 0
+          }
+        },
+        "replay_user_shell_timeout_seconds": null,
+        "replay_outer_cap_seconds": 90,
+        "replay_result": {
+          "stdout": "",
+          "stderr": "",
+          "returncode": -9,
+          "wall_seconds": 90.01129447799758,
+          "stopped_by": "tool_wall_limit",
+          "quiescence": {
+            "verified": true,
+            "reaped_descendants": 0
+          }
+        },
+        "replay_render_png": null,
+        "replay_controller_wall_seconds": 90.129,
+        "agent_image": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "public_gcode_sha256": "17f1dfca4f3b02bf8917c02b32688282b92af51e4d1351cde0f814cbe85c6193",
+        "archived_runner_sha256": "c039ef2a62e06d0f0e51535eb128581529df60a635285c2021851cf4b25c70c7",
+        "archived_sandbox_sha256": "26c9e35a73b0dc0b7c47cc92c26477abf0979c23e8c13fa66773a7ccc0f5ca6f"
+      },
+      {
+        "tool": 46,
+        "source_command_sha256": "9fa4dfaabb74137111fab1c4afc716e20526c4549952adb642389edcfcf23700",
+        "source_request_sha256": "38927adcd8d96eba4f037feb6c68827062062776e8db4bb5de389a766a6ceb9c",
+        "original_result_sha256": "e8c1ccb01dcd0e948a7cfa2a0daf13ca02e40bff6018b66e7d0ef3b0c933c224",
+        "original_observation": {
+          "exception_info": "tool_wall_limit",
+          "remaining_agent_seconds": 664.6,
+          "remaining_model_calls": 18,
+          "remaining_tool_calls": 82,
+          "returncode": -9,
+          "truncated": false,
+          "observation_id": "o0046"
+        },
+        "original_result": {
+          "stdout": "",
+          "stderr": "",
+          "returncode": -9,
+          "wall_seconds": 10.032076564995805,
+          "stopped_by": "tool_wall_limit",
+          "quiescence": {
+            "verified": true,
+            "reaped_descendants": 1
+          }
+        },
+        "replay_user_shell_timeout_seconds": 60,
+        "replay_outer_cap_seconds": 90,
+        "replay_result": {
+          "stdout": "",
+          "stderr": "",
+          "returncode": 124,
+          "wall_seconds": 60.00928609498078,
+          "stopped_by": null,
+          "quiescence": {
+            "verified": true,
+            "reaped_descendants": 0
+          }
+        },
+        "replay_render_png": null,
+        "replay_controller_wall_seconds": 60.135,
+        "agent_image": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "public_gcode_sha256": "17f1dfca4f3b02bf8917c02b32688282b92af51e4d1351cde0f814cbe85c6193",
+        "archived_runner_sha256": "c039ef2a62e06d0f0e51535eb128581529df60a635285c2021851cf4b25c70c7",
+        "archived_sandbox_sha256": "26c9e35a73b0dc0b7c47cc92c26477abf0979c23e8c13fa66773a7ccc0f5ca6f"
+      }
+    ]
+  },
+  "interpretation": "Keep 10 s as the ordinary tool allowance; an explicit bounded synchronous request can spend available agent time on a longer command and expose shell-level results. Enforce the effective deadline against whole-agent headroom, preserve output and verified descendant quiescence. A larger allowance can still end without an artifact. These replays do not measure changes in the Worker decision, final submission, or verifier reward.",
+  "synchronous_interface_controls": {
+    "image": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+    "network": "none",
+    "bind_mounts": false,
+    "gpu": false,
+    "scope": "Scripted calls through Worker structured-action admission, its live Docker adapter, unprivileged task shell and check recorder.",
+    "controls": [
+      {
+        "description": "Partial output on a 1 s shell cutoff",
+        "budget": {
+          "requested_seconds": 1,
+          "effective_seconds": 1
+        },
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "stdout": "partial\n",
+        "cleanup": {
+          "verified": true,
+          "reaped_descendants": 1
+        },
+        "check_record": false,
+        "wall_seconds": 1.0317608549958095,
+        "result_sha256": "283e5ec0cc3523cee8947c066b4c80c362138fbc8108ad3680b407f6474a24dd"
+      },
+      {
+        "description": "Completed 11 s check and recorded file identity",
+        "budget": {
+          "requested_seconds": 16,
+          "effective_seconds": 16
+        },
+        "returncode": 0,
+        "stopped_by": null,
+        "stdout": "done\n",
+        "cleanup": {
+          "verified": true,
+          "reaped_descendants": 0
+        },
+        "check_record": true,
+        "wall_seconds": 11.00425324801472,
+        "result_sha256": "7203ef8f79c628efd1b7ba24a2b1a82347d5f8997e673968dbf7c7eb50230d01"
+      },
+      {
+        "description": "60 s requested for a quick command near deadline",
+        "budget": {
+          "requested_seconds": 60,
+          "effective_seconds": 4
+        },
+        "returncode": 0,
+        "stopped_by": null,
+        "stdout": "fast\n",
+        "cleanup": {
+          "verified": true,
+          "reaped_descendants": 0
+        },
+        "check_record": false,
+        "wall_seconds": 0.0037373639934230596,
+        "result_sha256": "e1255c4df01c396d61624afa8606ad9437b37b544b63d38070a39dba66cca1e3"
+      },
+      {
+        "description": "Check declined at the handoff reserve",
+        "budget": {
+          "requested_seconds": null,
+          "effective_seconds": 0
+        },
+        "returncode": -1,
+        "stopped_by": "agent_time_reserve",
+        "stdout": "",
+        "cleanup": {
+          "verified": true,
+          "executed": false,
+          "boundary": "command was not dispatched"
+        },
+        "check_record": false,
+        "wall_seconds": null,
+        "result_sha256": "24b6805af129313d596faa28798e57bcfdc8be4772e2851af583d4388d814012"
+      }
+    ],
+    "added_tool_schema_json_bytes": 294,
+    "prompt_cost_measure": "Difference in compact JSON bytes for the two exported tool definitions. Backend rendering and token count depend on the model template."
+  },
+  "longer_command_positive_control": {
+    "source_trial": "h79-cancel-async-tasks-a2-medium",
+    "original_call": 3,
+    "image": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+    "archived_write_sha256": "8bc0989d7d96e0fa4c6d42d439b5d4a416705a3f637bcc93cbb03ef18aa54adb",
+    "command_sha256": "473a27ae50395961fb8b09850bee41c2b3e49e6b6c4c4c7d8b023d4e56100806",
+    "original": {
+      "stdout": "",
+      "stderr": "",
+      "returncode": -9,
+      "wall_seconds": 10.053065540996613,
+      "stopped_by": "tool_wall_limit",
+      "quiescence": {
+        "verified": true,
+        "reaped_descendants": 3
+      }
+    },
+    "replay": {
+      "stdout": "completed normally\nmax_seen: 2\ncleaned: ['t5', 't5', 't5', 't5', 't5', 't5']\n",
+      "stderr": "",
+      "returncode": 0,
+      "wall_seconds": 15.277634635975119,
+      "stopped_by": null,
+      "quiescence": {
+        "verified": true,
+        "reaped_descendants": 0
+      },
+      "command_budget": {
+        "requested_seconds": 25,
+        "effective_seconds": 25
+      }
+    },
+    "observation": {
+      "returncode": 0,
+      "output": "completed normally\nmax_seen: 2\ncleaned: ['t5', 't5', 't5', 't5', 't5', 't5']\n",
+      "truncated": false,
+      "exception_info": "",
+      "remaining_agent_seconds": 24.6,
+      "command_budget": {
+        "requested_seconds": 25,
+        "effective_seconds": 25
+      }
+    },
+    "checks": {
+      "exited_successfully": true,
+      "all_six_cleaned": false,
+      "peak_two": true,
+      "quiescent": true,
+      "budget_propagated": true
+    },
+    "tested_sources": {
+      "examples/harbor-terminus/worker_loop.py": "f47ef5e455d14be75e40c10fc7a17a3de1fd755e3ee0dd3c0c9b8206c7f039cf",
+      "harness_lab/tools/command_timeout.py": "1fe47810ba41cc1aa3d517bd965886ef1ac8a5cd238ca29352d76376350b1422",
+      "harness_lab/runtime/coding_agent.py": "3a9513cd0d786e988177ef7c582862d34084982921e76a096ee5919feed5828c",
+      "harness_lab/tools/finish_attempt.py": "07fd9c0396dd4d2e8c3f76e84b69be5ca640d3c4a632fcfc48115a4331636b52"
+    },
+    "note": "Same original shell and exact preceding run.py. Model flags were added by the reviewer. This tests bounded concurrency and ordinary finally cleanup. The shell sent no effective interrupt in this replay; do not count as proof of SIGINT behavior."
+  }
+}

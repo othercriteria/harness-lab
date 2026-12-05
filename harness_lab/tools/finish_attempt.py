@@ -240,6 +240,7 @@ def actions(
     write_file_enabled=False,
     read_file_enabled=False,
     run_checks_enabled=False,
+    max_command_timeout=None,
     max_calls=4,
 ):
     """Admission of complete action batch before DefaultAgent executes any action."""
@@ -298,6 +299,11 @@ def actions(
                     "tool_call_id": call["id"],
                 }
             ]
+        timeouts = {}
+        if max_command_timeout is not None:
+            from harness_lab.tools.command_timeout import command_timeouts
+
+            calls, timeouts = command_timeouts(calls, max_command_timeout)
         edits = any(
             c["function"]["name"]
             in ("edit_file", "write_file", "read_file", "run_checks")
@@ -348,6 +354,8 @@ def actions(
         from harness_lab.tools.spec_blocker import reserved
 
         for action in parsed:
+            if action["tool_call_id"] in timeouts:
+                action["timeout_seconds"] = timeouts[action["tool_call_id"]]
             if action.get("tool") in (
                 "edit_file",
                 "write_file",
