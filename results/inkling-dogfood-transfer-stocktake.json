@@ -1,0 +1,711 @@
+{
+  "purpose": "Two ordinary Inkling Worker assignments. Independent rejection of the external submission triggered the matched 64K replay, and rejection of that replay triggered the standard Qwen comparison.",
+  "lab_source_base": "86e30943060d00279e1f3317e55badf9a37f2e1a",
+  "footsteps_source_base": "604720e72f3e3d60f728049c661d92b1a366e576",
+  "inkling_recipe_settings": "Inkling 2 Mini IQ4_NL, native medium, two-token Q8_0 DSpark draft, microbatch 512; 128 requests and 128 tool calls.",
+  "assignments": {
+    "footsteps": "https://github.com/othercriteria/footsteps/issues/28",
+    "lab": "https://github.com/othercriteria/harness-lab/issues/140"
+  },
+  "footsteps_comparison": {
+    "seed": 19606,
+    "task_seconds": 600,
+    "verification_reserve_seconds": 30,
+    "snapshot": "23e2b30f21617be9c9e1f7449e8f6b04f8941d3a441947625e74d4a862c95da1",
+    "context_pair_package_changes": [
+      "runtime/configs/protocols/delegated-v1.json",
+      "runtime/configs/servers.json"
+    ],
+    "effective_recipe_changes": {
+      "backend.ctx-size": [
+        32768,
+        65536
+      ],
+      "protocol.context_capacity_tokens": [
+        32768,
+        65536
+      ]
+    },
+    "public_brief_snapshot_and_frozen_checks_identical": true,
+    "first_request_keys_with_different_values": [
+      "max_tokens"
+    ],
+    "first_request_max_tokens": [
+      27660,
+      32768
+    ],
+    "private_verifier_hashes": {
+      "ballot.py": "d68e5adf4f631f99048dd6c9dc649827f824ee2abf2dda72473fab03e5b77c89",
+      "polling.py": "bde5f5354a0265d9f951aa1f46b22a29f393234d78ad4d1dabb244d44b3d22e6"
+    },
+    "historical_base": "a7d469cac0dfd301869cad08049d90fcef13eff9",
+    "historical_inputs_changed": [
+      "footsteps/seat_tools.py",
+      "footsteps/session.py"
+    ],
+    "new_inputs_since_historical_attempt": [
+      "README.md",
+      "tests/test_ollama.py",
+      "tests/test_table.py"
+    ],
+    "historical_attempts": "worker-long-request-replay-001.json",
+    "measured_context": {
+      "32k": {
+        "initial_context": 4852,
+        "max_measured_context": 33265,
+        "first_exceeding_32768": {
+          "record": "context-103.json",
+          "input_tokens_before": 33265
+        },
+        "first_effective_output_cap": 27660,
+        "first_native_prompt_sha256": "d9bf603a2d9cbaecbe8f7dd1b73649dd268966db1dab77cf7c3ce145c36e4fe4"
+      },
+      "64k": {
+        "initial_context": 4852,
+        "max_measured_context": 59549,
+        "first_exceeding_32768": {
+          "record": "context-013.json",
+          "input_tokens_before": 33062
+        },
+        "first_effective_output_cap": 32768,
+        "first_native_prompt_sha256": "d9bf603a2d9cbaecbe8f7dd1b73649dd268966db1dab77cf7c3ce145c36e4fe4"
+      },
+      "first_request_different_fields": [
+        "max_tokens"
+      ],
+      "first_messages_matched": true
+    },
+    "placement_64k": {
+      "target_layers_offloaded": [
+        49,
+        49
+      ],
+      "draft_layers_offloaded": [
+        4,
+        4
+      ],
+      "native_contexts": [
+        65536,
+        65536
+      ],
+      "speculative_decoder_ready": true,
+      "harness_context": 65536,
+      "launch_sha256": "59047b40c1a9db7f00bb2798fbeb71499aade958751a25302ca71c2a319437b0",
+      "protocol_sha256": "4a5ad3fa5a4f330a1235df2a4b12af2965c80cac9ee239513742395c4d29ebfc",
+      "wire_seed": 19606
+    }
+  },
+  "qwen_comparison": {
+    "recipe": "apprentice-qwen-32k-128req-v1",
+    "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+    "baseline": "footsteps_32k",
+    "snapshot": "23e2b30f21617be9c9e1f7449e8f6b04f8941d3a441947625e74d4a862c95da1",
+    "public_brief_snapshot_and_frozen_checks_identical": true,
+    "protocol_differences_from_inkling32": {
+      "reasoning_budget_tokens": [
+        null,
+        2048
+      ],
+      "reasoning_deadline": [
+        null,
+        {
+          "decode_tokens_per_second": 75,
+          "reasoning_fraction": 0.75,
+          "response_reserve_seconds": 15
+        }
+      ]
+    }
+  },
+  "runs": {
+    "footsteps_32k": {
+      "job_id": "5f26c1a4e024486e882d0d2b7e58a236",
+      "package_id": "fc1a1b5bbb8bb90ce7aa41f452ce42b062a3995aa554caaf5c57a79e90fb75ee",
+      "seed": 19606,
+      "model": "inkling2-mini-iq4nl",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "summary_sha256": "937133f1f9d62cadf0a5cd8704ea17e5278135edc9e2f6162147db86553b1806",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changed_files": 0,
+      "calls": 102,
+      "completion_tokens": 14563,
+      "context_resets": 8,
+      "agent_s": 264.923,
+      "verification_s": 1.412,
+      "task_s": 267.526,
+      "dispatch_s": 293.764,
+      "disposition": "no_submission",
+      "frozen_checks": false,
+      "clean_handoff": false,
+      "cleanup_verified": true,
+      "review_decision": "rejected",
+      "review_receipt_sha256": "8c88bc4cda0e46c46a32e1d5492ad5fb50d047c6d798f36f80d093459de2e8e7",
+      "trace_measures": {
+        "first_changed_retained_workspace": null,
+        "resets": [
+          {
+            "reset_after_call": 12,
+            "checkpoint_output_tokens": 631,
+            "checkpoint_request_wall_s": 7.254
+          },
+          {
+            "reset_after_call": 22,
+            "checkpoint_output_tokens": 658,
+            "checkpoint_request_wall_s": 7.063
+          },
+          {
+            "reset_after_call": 32,
+            "checkpoint_output_tokens": 697,
+            "checkpoint_request_wall_s": 6.399
+          },
+          {
+            "reset_after_call": 41,
+            "checkpoint_output_tokens": 901,
+            "checkpoint_request_wall_s": 8.726
+          },
+          {
+            "reset_after_call": 49,
+            "checkpoint_output_tokens": 958,
+            "checkpoint_request_wall_s": 9.221
+          },
+          {
+            "reset_after_call": 61,
+            "checkpoint_output_tokens": 911,
+            "checkpoint_request_wall_s": 7.048
+          },
+          {
+            "reset_after_call": 74,
+            "checkpoint_output_tokens": 938,
+            "checkpoint_request_wall_s": 8.877
+          },
+          {
+            "reset_after_call": 89,
+            "checkpoint_output_tokens": 1037,
+            "checkpoint_request_wall_s": 9.662
+          }
+        ],
+        "checkpoint_request_wall_s": 64.25,
+        "checkpoint_output_tokens": 6731
+      },
+      "read_tool_use": {
+        "requests_with_both_read_schema_and_system_instruction": 102,
+        "requests_recorded": 102,
+        "bash": 79,
+        "read_file": 22,
+        "read_file_success": 22,
+        "read_file_returned_contents": 22,
+        "read_file_truncated": 5,
+        "read_file_model_requests": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          14,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20,
+          21,
+          24,
+          24,
+          92,
+          93,
+          94,
+          95,
+          96
+        ],
+        "read_file_calls_per_path": {
+          "footsteps/session.py": 15,
+          "footsteps/ollama.py": 1,
+          "tests/test_session.py": 3,
+          "footsteps/table.py": 3
+        },
+        "standalone_shell_cat_or_numeric_sed_ranges": 35,
+        "shell_examples": [
+          "tool-030",
+          "tool-033",
+          "tool-039",
+          "tool-040"
+        ]
+      },
+      "dedup_replay_on_recorded_wire": {
+        "exact_repeat_reads_ignoring_context": 7,
+        "would_suppress_on_recorded_wire": [],
+        "displayed_output_characters_avoided_before_metadata": 0
+      },
+      "requests_dispatched": 102,
+      "responses_returned": 102,
+      "tool_calls": 109,
+      "longest_returned_request_by_output_tokens": {
+        "request": "request-089",
+        "output_tokens": 1037,
+        "finish_reason": "tool_calls",
+        "returned_tools": [
+          "checkpoint_context"
+        ]
+      },
+      "length_stops_without_a_tool_call": 0,
+      "agent_error": {
+        "type": "DeadlineExceeded",
+        "message": "No context headroom after observation policy"
+      },
+      "recipe": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+      "package_manifest_sha256": "af015ca54b1a2faadae9289bb70c493a6a9c82772a3f2806ea13114e0848ba02",
+      "exact_artifact_replay": {
+        "receipt_sha256": "8d27a095f85b30f424f22eca727db6167d3956d620dbb7b2a3e2446edcb572b7",
+        "checks": [
+          {
+            "name": "Lost sealed ballot, privacy and later actions at the CLI",
+            "passed": true
+          },
+          {
+            "name": "Transient, unavailable and unauthorized ongoing CLI polling",
+            "passed": false
+          }
+        ],
+        "retained_workspace_generations_checked": 80,
+        "retained_generations_with_writable_changes": 0,
+        "final_paths": []
+      }
+    },
+    "lab_140": {
+      "job_id": "695251f57494484abaa9bf1eefd7aa3d",
+      "package_id": "9e3f0e0b3646c1f4eaf8df1809ee7577e4dead62a3fb9d5eead4cead9163a3d3",
+      "seed": 22041,
+      "model": "inkling2-mini-iq4nl",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "summary_sha256": "2b73a6e19c557acd0d31e48ccfe45f1605e5f58fbe095e214e50211e715c3fe7",
+      "diff_sha256": "7beb258f642a1673a1ccafebc88bacfd029f2838b12cb16328c05f6a51822850",
+      "changed_files": 1,
+      "calls": 10,
+      "completion_tokens": 8197,
+      "context_resets": 0,
+      "agent_s": 71.819,
+      "verification_s": 0.702,
+      "task_s": 73.709,
+      "dispatch_s": 98.581,
+      "disposition": "Submitted",
+      "frozen_checks": true,
+      "clean_handoff": true,
+      "cleanup_verified": true,
+      "review_decision": "accepted_with_repairs",
+      "review_receipt_sha256": "43e63c3d1d3c1784ed839da8f92af423cdae95837e6e2549a694ad520e3b57e9",
+      "trace_measures": {
+        "first_changed_retained_workspace": {
+          "generation": "0003",
+          "allowed_paths": [
+            "harness_lab/task_graders/sqlite_ledger_case_probe_v2.py"
+          ]
+        },
+        "resets": [],
+        "checkpoint_request_wall_s": 0,
+        "checkpoint_output_tokens": 0
+      },
+      "read_tool_use": {
+        "requests_with_both_read_schema_and_system_instruction": 10,
+        "requests_recorded": 10,
+        "bash": 9,
+        "read_file": 0,
+        "read_file_success": 0,
+        "read_file_returned_contents": 0,
+        "read_file_truncated": 0,
+        "read_file_model_requests": [],
+        "read_file_calls_per_path": {},
+        "standalone_shell_cat_or_numeric_sed_ranges": 1,
+        "shell_examples": [
+          "tool-009"
+        ]
+      },
+      "dedup_replay_on_recorded_wire": {
+        "exact_repeat_reads_ignoring_context": 0,
+        "would_suppress_on_recorded_wire": [],
+        "displayed_output_characters_avoided_before_metadata": 0
+      },
+      "requests_dispatched": 10,
+      "responses_returned": 10,
+      "tool_calls": 10,
+      "longest_returned_request_by_output_tokens": {
+        "request": "request-003",
+        "output_tokens": 4080,
+        "finish_reason": "tool_calls",
+        "returned_tools": [
+          "bash"
+        ]
+      },
+      "length_stops_without_a_tool_call": 0,
+      "agent_error": null,
+      "recipe": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+      "package_manifest_sha256": "6f55b4fcfcea12188ff5d4387bf442bc180b08a76ac179629aacbfdb6c563508"
+    },
+    "footsteps_64k": {
+      "job_id": "9f169487cce049a682674925f5875d86",
+      "package_id": "3ad75acd77b7c1f147804e26a8bd7c3d8c7662badd29672af5e24f6ce38720fe",
+      "seed": 19606,
+      "model": "inkling2-mini-iq4nl",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "summary_sha256": "084067e28d1541b279cad0d2e1333c536f228ab778d35d8fed0e627ad39c88ec",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changed_files": 0,
+      "calls": 75,
+      "completion_tokens": 42348,
+      "context_resets": 2,
+      "agent_s": 568.942,
+      "verification_s": 1.568,
+      "task_s": 571.583,
+      "dispatch_s": 597.084,
+      "disposition": "no_submission",
+      "frozen_checks": false,
+      "clean_handoff": false,
+      "cleanup_verified": true,
+      "review_decision": "rejected",
+      "review_receipt_sha256": "5da962b7679ed43ad0f80aa81a9ced20d55352d8f8b4b34583a300b5d3edda9d",
+      "trace_measures": {
+        "first_changed_retained_workspace": null,
+        "resets": [
+          {
+            "reset_after_call": 24,
+            "checkpoint_output_tokens": 993,
+            "checkpoint_request_wall_s": 12.485
+          },
+          {
+            "reset_after_call": 47,
+            "summary_status": "fallback_without_summary",
+            "summary_skipped_insufficient_headroom": true
+          }
+        ],
+        "checkpoint_request_wall_s": 12.485,
+        "checkpoint_output_tokens": 993
+      },
+      "read_tool_use": {
+        "requests_with_both_read_schema_and_system_instruction": 75,
+        "requests_recorded": 75,
+        "bash": 63,
+        "read_file": 9,
+        "read_file_success": 9,
+        "read_file_returned_contents": 9,
+        "read_file_truncated": 2,
+        "read_file_model_requests": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          18,
+          20,
+          21
+        ],
+        "read_file_calls_per_path": {
+          "footsteps/session.py": 4,
+          "footsteps/ollama.py": 1,
+          "tests/test_session.py": 1,
+          "footsteps/table.py": 1,
+          "footsteps/table_server.py": 1,
+          "experiments/persistent_runtime.py": 1
+        },
+        "standalone_shell_cat_or_numeric_sed_ranges": 27,
+        "shell_examples": [
+          "tool-011",
+          "tool-012",
+          "tool-014",
+          "tool-016"
+        ]
+      },
+      "dedup_replay_on_recorded_wire": {
+        "exact_repeat_reads_ignoring_context": 0,
+        "would_suppress_on_recorded_wire": [],
+        "displayed_output_characters_avoided_before_metadata": 0
+      },
+      "requests_dispatched": 75,
+      "responses_returned": 74,
+      "tool_calls": 73,
+      "longest_returned_request_by_output_tokens": {
+        "request": "request-045",
+        "output_tokens": 13723,
+        "finish_reason": "length",
+        "returned_tools": []
+      },
+      "length_stops_without_a_tool_call": 1,
+      "agent_error": {
+        "type": "DeadlineExceeded",
+        "message": "Whole-stage wall deadline expired"
+      },
+      "recipe": "apprentice-inkling-iq4nl-64k-dspark2-ub512-128req-v1",
+      "package_manifest_sha256": "b13a6d7198bb500ca9c36f90435f63f8b14f55a93b43e9d1fd4811bba5ce5e70",
+      "exact_artifact_replay": {
+        "receipt_sha256": "b6b8a3cb5a697a9de796ee11da69c692db8b54e281770e757c7626f22f5d36da",
+        "checks": [
+          {
+            "name": "Lost sealed ballot, privacy and later actions at the CLI",
+            "passed": true
+          },
+          {
+            "name": "Transient, unavailable and unauthorized ongoing CLI polling",
+            "passed": false
+          }
+        ],
+        "retained_workspace_generations_checked": 64,
+        "retained_generations_with_writable_changes": 0,
+        "final_paths": []
+      }
+    },
+    "footsteps_qwen_32k": {
+      "job_id": "c1e93c79085c4716986417a6b82f6a8b",
+      "package_id": "b1199588da8ac5d9f2c090b0935fe9dbe72900423079878087d69b09f2a34c43",
+      "seed": 19606,
+      "model": "qwen38-27b-ranalayout-q4",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "summary_sha256": "cb55e6e4a3da3b6817a422a74ae2b5e416b7a9aa39b811e641bd2b2db75ee2ec",
+      "diff_sha256": "bb60ce8c1a1aae2f086c1d4eb7d87f642cb8e3cbc5f9291a9549cf2227bd60e7",
+      "changed_files": 1,
+      "calls": 68,
+      "completion_tokens": 34208,
+      "context_resets": 6,
+      "agent_s": 568.856,
+      "verification_s": 1.387,
+      "task_s": 571.404,
+      "dispatch_s": 597.039,
+      "disposition": "no_submission",
+      "frozen_checks": false,
+      "clean_handoff": false,
+      "cleanup_verified": true,
+      "review_decision": "rejected",
+      "review_receipt_sha256": "921934883c0fc4ba697d7a5aa620424e9154c7d9b1bdef36860ebe27b31d7395",
+      "trace_measures": {
+        "first_changed_retained_workspace": {
+          "generation": "0033",
+          "allowed_paths": [
+            "footsteps/session.py"
+          ]
+        },
+        "resets": [
+          {
+            "reset_after_call": 11,
+            "checkpoint_output_tokens": 986,
+            "checkpoint_request_wall_s": 25.247
+          },
+          {
+            "reset_after_call": 21,
+            "checkpoint_output_tokens": 949,
+            "checkpoint_request_wall_s": 23.401
+          },
+          {
+            "reset_after_call": 30,
+            "checkpoint_output_tokens": 727,
+            "checkpoint_request_wall_s": 20.294
+          },
+          {
+            "reset_after_call": 45,
+            "checkpoint_output_tokens": 1017,
+            "checkpoint_request_wall_s": 23.191
+          },
+          {
+            "reset_after_call": 58,
+            "checkpoint_output_tokens": 946,
+            "checkpoint_request_wall_s": 23.136
+          },
+          {
+            "reset_after_call": 65,
+            "checkpoint_output_tokens": 940,
+            "checkpoint_request_wall_s": 18.974
+          }
+        ],
+        "checkpoint_request_wall_s": 134.243,
+        "checkpoint_output_tokens": 5565
+      },
+      "read_tool_use": {
+        "requests_with_both_read_schema_and_system_instruction": 68,
+        "requests_recorded": 68,
+        "bash": 32,
+        "read_file": 51,
+        "read_file_success": 51,
+        "read_file_returned_contents": 51,
+        "read_file_truncated": 4,
+        "read_file_model_requests": [
+          2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          7,
+          9,
+          10,
+          10,
+          12,
+          12,
+          13,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          22,
+          24,
+          24,
+          25,
+          26,
+          28,
+          29,
+          34,
+          39,
+          41,
+          42,
+          43,
+          44,
+          46,
+          47,
+          48,
+          54,
+          55,
+          56,
+          57,
+          57,
+          59,
+          59,
+          60,
+          61,
+          62,
+          66,
+          67
+        ],
+        "read_file_calls_per_path": {
+          "task.md": 1,
+          "README.md": 1,
+          "footsteps/session.py": 28,
+          "footsteps/ollama.py": 3,
+          "tests/test_session.py": 10,
+          "footsteps/table.py": 5,
+          "footsteps/table_server.py": 2,
+          "examples/crossing.json": 1
+        },
+        "standalone_shell_cat_or_numeric_sed_ranges": 2,
+        "shell_examples": [
+          "tool-067",
+          "tool-083"
+        ]
+      },
+      "dedup_replay_on_recorded_wire": {
+        "exact_repeat_reads_ignoring_context": 7,
+        "would_suppress_on_recorded_wire": [],
+        "displayed_output_characters_avoided_before_metadata": 0
+      },
+      "requests_dispatched": 68,
+      "responses_returned": 67,
+      "tool_calls": 90,
+      "longest_returned_request_by_output_tokens": {
+        "request": "request-066",
+        "output_tokens": 2188,
+        "finish_reason": "tool_calls",
+        "returned_tools": [
+          "read_file",
+          "bash"
+        ]
+      },
+      "length_stops_without_a_tool_call": 0,
+      "agent_error": {
+        "type": "DeadlineExceeded",
+        "message": "Whole-stage wall deadline expired"
+      },
+      "recipe": "apprentice-qwen-32k-128req-v1",
+      "package_manifest_sha256": "59a886cd9ed6d09c54a7facac8ab60ea3cd528e2c8157386560a112693b8b825",
+      "exact_artifact_replay": {
+        "receipt_sha256": "0ceb846bc91afaac478be8ee10b20dd3b50d8e79040a59b4f379130770ad6d32",
+        "checks": [
+          {
+            "name": "Lost sealed ballot, privacy and later actions at the CLI",
+            "passed": true
+          },
+          {
+            "name": "Transient, unavailable and unauthorized ongoing CLI polling",
+            "passed": false
+          }
+        ],
+        "retained_workspace_generations_checked": 34,
+        "retained_generations_with_writable_changes": 1,
+        "final_paths": [
+          "footsteps/session.py"
+        ]
+      }
+    }
+  },
+  "interpretation_limits": [
+    "One seed and one observed trajectory per arm. The historical Footsteps packages used a different source selection, brief and inference configuration.",
+    "Checkpoint request seconds include the complete HTTP round trip for calls that returned checkpoint_context. Rereading and orientation in later requests are not attributed to this measure."
+  ],
+  "sessions": {
+    "first_two": {
+      "terminal_receipt_sha256": "ccedb59b4757a83c715220b31695630b207d43b817f3a3bc41df08cf27d98f92",
+      "session_id": "delegate-apprentice-footsteps28-harness140-001",
+      "eight_service_states_restored": true,
+      "restoration_sha256": "5586eb2f10128acfbcd457fc039c92107c0152d0f8358dd11acff6a0d6a73ceb"
+    },
+    "inkling_64k": {
+      "terminal_receipt_sha256": "783e356b993fa9b410e4ffae2dcbc694210ec1ad199d17036e11fbcc00730287",
+      "session_id": "footsteps64-phase",
+      "eight_service_states_restored": true,
+      "restoration_sha256": "e154f91c068f70508a007eb39f4a74ad60b6888fadb76feb2e4247ca4be399cf"
+    },
+    "qwen": {
+      "terminal_receipt_sha256": "cef4e69b2411d4d09d93efcc19326cb8a4dd3eaaac64f91fc0b89155b3257818",
+      "session_id": "qwen-phase",
+      "eight_service_states_restored": true,
+      "restoration_sha256": "e0ef7efc22396409f9ec4e631797d609be5dd743e2f00a736c20dc785b430e94"
+    }
+  },
+  "setup_incident": {
+    "before_either_initial_job_was_submitted": true,
+    "description": "The first supervisor attempted a second exclusive creation of its owner-status file. The replacement resumed the original gated session after confirming no job had started.",
+    "sha256": "9c687d0234511b9e7de4aceefe076db31a18e26c6ff71a1a5d28096a825887dc"
+  },
+  "lab_acceptance": {
+    "issue": "https://github.com/othercriteria/harness-lab/issues/140",
+    "pr": "https://github.com/othercriteria/harness-lab/pull/176",
+    "receipt": "sqlite-ledger-case-140.json",
+    "receipt_sha256": "8144270b4be6930769804f8c0df1c25df7cd5aec7a09f612c21e90ee00313821",
+    "work_split": "Inkling wrote the observation driver. Maintainer corrected one unnecessary f-string prefix and integrated and replayed the versioned grader."
+  },
+  "read_measurement_method": {
+    "standalone_shell_reads": "Exact cat PATH or sed -n START,ENDp PATH (also single-line sed), optionally after cd /workspace &&. Excludes shells containing pipelines, redirection or multiple commands.",
+    "deduplication": "Frozen-trace replay of each original read_file request against its exact outgoing tool messages. Requires the original complete unchanged path, whole-file digest, start and requested count, no forced reread, and a shorter replacement notice. Bash reads are outside the rule."
+  },
+  "footsteps_outcome": "The lost sealed ballot, privacy and later-action check passed on the starter and on every submitted artifact. The independent ongoing-poll test exceeded its 80-poll guard on all three. Inkling left no edit in either context. Qwen introduced an unused retry-limit constant in footsteps/session.py, and its candidate also passed all 28 existing session tests. No Footsteps change was accepted or proposed upstream.",
+  "follow_up": "https://github.com/othercriteria/harness-lab/issues/177"
+}
