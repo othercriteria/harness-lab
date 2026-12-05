@@ -17,6 +17,7 @@ from worker_profile import (
     QWEN_PROFILE,
     add_budget_arguments,
     budget_arguments,
+    supports_cancellation_accounting,
 )
 
 EXAMPLE = Path(__file__).resolve().parent
@@ -106,6 +107,12 @@ def run(
         profile["artifact"]["id"],
         *profile["server_args"],
     ]
+    account_cuts = worker_reasoning_loop and supports_cancellation_accounting(
+        worker_profile, profile
+    )
+    if account_cuts:
+        # Sleeping endpoints may expose cached counters and idle gauges.
+        argv.extend(["--sleep-idle-seconds", "-1"])
     save(
         output / "launch.json",
         {"profile": worker_profile, "argv": argv, "weights": weights},
@@ -145,13 +152,16 @@ def run(
                 time.sleep(0.5)
             else:
                 raise RuntimeError("Backend failed to become ready")
+            owner = owned_listener(identity, port)
             save(
                 output / "ready.json",
                 {
                     "seconds": time.monotonic() - started,
-                    "owner": owned_listener(identity, port),
+                    "owner": owner,
                 },
             )
+            if account_cuts and owner:
+                client_env["HARNESS_LAB_CANCELLATION_OWNER"] = json.dumps(owner)
             schedule = [(task, agent) for task in ORIGINAL]
             timing = agent == "timing" or single_task
             followup = agent == "followup" or timing

@@ -85,6 +85,7 @@ class LocalModel:
         self.calls = 0
         self.interrupt_repeated_reasoning = False
         self.interrupted_token_reserve = 0
+        self.cancellation_owner = None
         self.completion_tokens = 0
         self.prompt_tokens = 0
         self.history = None
@@ -466,11 +467,12 @@ class LocalModel:
                 },
             )
         started = time.monotonic()
+        accounting_timing = {}
         prior_reserve = self.interrupted_token_reserve
         try:
             if self.interrupt_repeated_reasoning:
                 raw = self.read_guarded_completion(
-                    body, payload["max_tokens"], prefix, started
+                    body, payload["max_tokens"], prefix, started, accounting_timing
                 )
             else:
                 request = urllib.request.Request(
@@ -488,7 +490,7 @@ class LocalModel:
         finally:
             write_json(
                 prefix.with_suffix(".timing.json"),
-                {"wall_seconds": time.monotonic() - started},
+                {"wall_seconds": time.monotonic() - started, **accounting_timing},
             )
         prefix.with_suffix(".response.bin").write_bytes(raw)
         if len(raw) > 4 * 1024 * 1024:
@@ -657,7 +659,7 @@ class LocalModel:
                 action["model_request"] = self.calls
         return message
 
-    def read_guarded_completion(self, body, request_cap, prefix, started):
+    def read_guarded_completion(self, body, request_cap, prefix, started, timing):
         from harness_lab.inference.reasoning_stream import stream_chat
         from harness_lab.inference.repetition import ReasoningRepetition
 
@@ -668,6 +670,18 @@ class LocalModel:
         def reserve_dispatch():
             self.interrupted_token_reserve += request_cap
 
+        before = None
+        if self.cancellation_owner:
+            from harness_lab.inference.cancellation import begin_accounting
+
+            probe_started = time.monotonic()
+            before = begin_accounting(
+                self.origin,
+                self.cancellation_owner,
+                deadline=min(expires, time.monotonic() + 0.25),
+            )
+            timing["cancellation_baseline_seconds"] = time.monotonic() - probe_started
+            timing["cancellation_baseline_available"] = before["ok"]
         result = stream_chat(
             self.origin,
             body,
@@ -678,13 +692,39 @@ class LocalModel:
         )
         if not result.interrupted:
             return json.dumps(result.response, ensure_ascii=False).encode()
-        # Disconnect precedes the final usage event. The accepted request cap
-        # bounds the debit even if generation continued briefly after close.
+        # The dispatch reservation stands until we can prove a tighter bound.
+        accounting = {
+            "charge": request_cap,
+            "basis": "full_reservation",
+            "usage_exact": False,
+            "reason": "No qualified owned backend",
+        }
+        if before is not None:
+            from harness_lab.inference.cancellation import reconcile_cancellation
+
+            settlement_started = time.monotonic()
+            accounting = reconcile_cancellation(
+                self.origin,
+                self.cancellation_owner,
+                before,
+                cap=request_cap,
+                reasoning_bytes=result.detection["reasoning_position_bytes"],
+                deadline=min(expires, time.monotonic() + 1),
+            )
+            timing["cancellation_settlement_seconds"] = (
+                time.monotonic() - settlement_started
+            )
+        charge = accounting["charge"]
+        if type(charge) is not int or not 0 < charge <= request_cap:
+            raise ValueError("Invalid interrupted completion debit")
+        self.interrupted_token_reserve -= request_cap - charge
         record = {
             "event": "reasoning_repetition_interrupted",
             "detection": result.detection,
             "completion_tokens": None,
-            "reserved_completion_tokens": request_cap,
+            "reserved_completion_tokens": charge,
+            "request_completion_cap": request_cap,
+            "cancellation_accounting": accounting,
             "remaining_completion_allowance": remaining_completion_tokens(self),
             "elapsed_seconds": time.monotonic() - started,
             "executed_tool_calls": 0,

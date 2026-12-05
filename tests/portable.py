@@ -37,6 +37,7 @@ CASES = (
     "tests.test_model_registry",
     "tests.test_reasoning_repetition",
     "tests.test_reasoning_stream",
+    "tests.test_cancellation_accounting",
     "tests.test_prefix_warmup.PrefixWarmupTests",
     "tests.test_campaign_startup",
     "tests.test_delegate_job",

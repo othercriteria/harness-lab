@@ -16,6 +16,22 @@ MODEL_PROFILES = (
 )
 
 
+def supports_cancellation_accounting(profile_name, profile):
+    """The aggregate counter and idle snapshot were verified on this build."""
+    args = profile["server_args"]
+    return (
+        profile_name in (INKLING_DSPARK_PROFILE, INKLING_LOW_PROFILE)
+        and profile["backend_revision"] == "9a811bab3c4242226acfcdff4b75e64d590a1e0f"
+        and profile["binary_sha256"]
+        == "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356"
+        and profile["binary"]
+        == "/nix/store/12przbpg2jbzbpxv6vfdsn9z5js3j6zq-inkling-llama-server-b12966/libexec/llama/llama-server"
+        and "--metrics" in args
+        and args.count("--parallel") == 1
+        and ("--parallel", "1") in zip(args, args[1:], strict=False)
+    )
+
+
 def add_budget_arguments(parser):
     parser.add_argument(
         "--worker-reasoning-loop",
