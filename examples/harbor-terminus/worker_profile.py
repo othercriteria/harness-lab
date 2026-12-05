@@ -32,7 +32,17 @@ def supports_cancellation_accounting(profile_name, profile):
     )
 
 
+def add_paragraph_argument(parser):
+    parser.add_argument(
+        "--worker-paragraph-copies",
+        type=int,
+        choices=(3, 6),
+        help="Minimum exact paragraph copies (default 6; repeated-byte floor 8192)",
+    )
+
+
 def add_budget_arguments(parser):
+    add_paragraph_argument(parser)
     parser.add_argument(
         "--worker-reasoning-loop",
         action="store_true",
@@ -60,6 +70,7 @@ def budget_arguments(
     worker_reasoning_loop=False,
     worker_preloop_recovery=False,
     worker_profile=None,
+    worker_paragraph_copies=None,
 ):
     args = []
     if worker_reasoning_loop:
@@ -69,6 +80,12 @@ def budget_arguments(
     if worker_preloop_recovery:
         validate_preloop(worker_profile, worker_reasoning_loop)
         args.append("--worker-preloop-recovery")
+    if worker_paragraph_copies is not None:
+        if not worker_reasoning_loop or worker_paragraph_copies not in (3, 6):
+            raise ValueError(
+                "--worker-paragraph-copies requires loop detection and 3 or 6 copies"
+            )
+        args.extend(["--worker-paragraph-copies", str(worker_paragraph_copies)])
     for flag, value, allowed, minimum in (
         ("--worker-total-tokens", worker_total_tokens, "worker", 1),
         ("--pi-reasoning-tokens", pi_reasoning_tokens, "pi", 0),

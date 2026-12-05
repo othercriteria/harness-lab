@@ -50,6 +50,18 @@ class RepetitionTests(unittest.TestCase):
             self.assertEqual(hits, [expected], width)
             self.assertIsNone(detector.feed(text))
 
+    def test_three_copy_rule_preserves_byte_floor_and_default(self):
+        for block_size, expected in [(3000, 3), (2048, 4)]:
+            block = "x" * (block_size - 2) + "\n\n"
+            refined = ReasoningRepetition(min_copies=3)
+            original = ReasoningRepetition()
+            for _ in range(expected - 1):
+                self.assertIsNone(refined.feed(block))
+            self.assertEqual(refined.feed(block)["copies"], expected)
+            self.assertIsNone(original.feed(block * expected))
+        with self.assertRaises(ValueError):
+            ReasoningRepetition(min_copies=1)
+
     def test_thresholds_and_incomplete_delimiters(self):
         detector = ReasoningRepetition(1)
         unit = "x" * 1022 + "\n\n"

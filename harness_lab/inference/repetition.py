@@ -7,9 +7,12 @@ from collections import deque
 class ReasoningRepetition:
     """Emit one hit. Positions count UTF-8 bytes through the qualifying repeat."""
 
-    def __init__(self, max_paragraphs=32, *, inline=False):
+    def __init__(self, max_paragraphs=32, *, inline=False, min_copies=6):
         if type(max_paragraphs) is not int or max_paragraphs < 1:
             raise ValueError("Maximum paragraph period must be a positive integer")
+        if type(min_copies) is not int or min_copies < 2:
+            raise ValueError("At least two complete paragraph copies are required")
+        self._min_copies = min_copies
         self._inline = None
         if inline:
             from harness_lab.inference.inline_repetition import (
@@ -42,7 +45,11 @@ class ReasoningRepetition:
             else:
                 self._matches[period] = 0
             copies = 1 + self._matches[period] // period
-            if copies >= 6 and block_bytes >= 256 and copies * block_bytes >= 8192:
+            if (
+                copies >= self._min_copies
+                and block_bytes >= 256
+                and copies * block_bytes >= 8192
+            ):
                 self._triggered = True
                 return {
                     "period_paragraphs": period,

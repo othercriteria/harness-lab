@@ -752,7 +752,8 @@ class LocalModel:
             prefix.with_suffix(".stream.sse"),
             deadline=expires,
             detector=ReasoningRepetition(
-                inline=self.limits.get("inline_reasoning_repetition", False)
+                inline=self.limits.get("inline_reasoning_repetition", False),
+                min_copies=self.limits.get("paragraph_repetition_min_copies", 6),
             ),
             on_dispatch=reserve_dispatch,
             retain_interrupted_reasoning=self.limits.get("preloop_recovery", False),

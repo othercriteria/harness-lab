@@ -21,6 +21,7 @@ from worker_profile import (
     INKLING_DSPARK_PROFILE,
     INKLING_LOW_PROFILE,
     QWEN_PROFILE,
+    add_paragraph_argument,
     model_name,
 )
 
@@ -289,7 +290,12 @@ def main():
     parser.add_argument("token_limit", type=int, nargs="?")
     parser.add_argument("--worker-reasoning-loop", action="store_true")
     parser.add_argument("--worker-preloop-recovery", action="store_true")
+    add_paragraph_argument(parser)
     options = parser.parse_args(override)
+    if options.worker_paragraph_copies is not None:
+        if not options.worker_reasoning_loop:
+            parser.error("--worker-paragraph-copies requires --worker-reasoning-loop")
+        limits["paragraph_repetition_min_copies"] = options.worker_paragraph_copies
     if options.worker_preloop_recovery:
         from worker_profile import validate_preloop
 

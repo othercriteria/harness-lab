@@ -56,6 +56,7 @@ def run(
     pi_reasoning_tokens=None,
     worker_reasoning_loop=False,
     worker_preloop_recovery=False,
+    worker_paragraph_copies=None,
 ):
     from harness_lab.inference.endpoint import owned_listener, process_identity
     from harness_lab.inference.serve_trial import (
@@ -74,6 +75,7 @@ def run(
         worker_reasoning_loop,
         worker_preloop_recovery,
         worker_profile,
+        worker_paragraph_copies,
     )
     root = root.resolve()
     single_task = agent in TASKS
