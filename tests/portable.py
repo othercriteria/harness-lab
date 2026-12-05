@@ -34,6 +34,7 @@ CASES = (
     "tests.test_read_observations",
     "tests.test_check_records",
     "tests.test_host_memory",
+    "tests.test_guarded_host.GuardValidationTests",
     "tests.test_model_registry",
     "tests.test_reasoning_repetition",
     "tests.test_inline_repetition",

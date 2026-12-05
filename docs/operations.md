@@ -8,6 +8,24 @@ For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`
 
 `./lab doctor` inspects the workstation setup. `./lab setup` is specific to the original storage layout. Check the paths and guard conditions before using it on a new machine. [Host checks](../scripts/lab.py) · [Sandbox boundary](isolation.md)
 
+## Guarding the outer session on a Linux workstation
+
+Start a new interactive session with `./lab codex`, or resume one with `./lab codex resume`. The launcher puts the installed Codex CLI and its inherited shell processes in a user systemd scope with a 32 GiB aggregate RAM ceiling and zero swap allowance. Codex receives its ordinary arguments, terminal, environment and working directory. Separately managed jobs such as Docker containers and inference services need their own limits. Both launchers check the kernel settings before running their payload and require a user manager with delegated cgroup v2 memory control.
+
+Run ad hoc host searches, tokenization utilities and trace diagnostics with `./lab diagnose`. It accepts trusted Bash from standard input, prints the owned unit name, and streams output and the exit status back to the caller. Quote the heredoc delimiter so expansions take place inside the guard. For example, this checks which executable the current development shell selected.
+
+```sh
+./lab diagnose <<'SH'
+command -v llama-server
+SH
+```
+
+For Nix tools and headers, start with the dependency path in the recipe or launch receipt, the package output link, or the closure of that specific output. A store-wide shell glob expands before the first pipeline command starts. Piping its result into `head` cannot bound the expansion.
+
+Diagnostics have a 512 MiB ceiling shared by the shell and its children, zero swap and a 60-second deadline. Use `--memory-mib` or `--seconds` to lower those ceilings. A group OOM, timeout, or explicit `systemctl --user stop UNIT` stops the entire diagnostic. For incident cleanup, verify the owning unit is inactive and its cgroup is empty or gone before declaring closure. Checking a single PID missed a parent shell which continued to a second expansion in the original incident. These are outer operator commands. Model-generated code belongs in the usual disposable sandbox and independent verifier.
+
+On a systemd workstation, `LAB_TEST_HOST_GUARD=1 python -S -m unittest tests.test_guarded_host` exercises an actual group OOM, cancellation, timeout, and normal exit. The OOM test requests at most 64 MiB.
+
 ## Importing shared Python code
 
 Import shared modules by their package names, such as `harness_lab.bounded_diff` and `harness_lab.observatory.diff`. This works from the repository root and when launching a script by filename with `python -S` from another directory. For filename launches, Python searches the script’s directory first. A single bootstrap there loads the sibling package. [Filename bootstrap](../scripts/harness_lab.py)
