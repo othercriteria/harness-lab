@@ -1,0 +1,487 @@
+{
+  "design_sha256": "f4588094ede5029d599eebd0254aefc44a0211da6f367ecd68c4a0c775098588",
+  "ledgers": {
+    "exposed": "0668957cd4c8656da079879b848b2795fdd233e7b1686b7c0c26c0ee61234000",
+    "additional_native": "78404c3542a2a1f0dfa69a4d54f4bad45a2537cd3610f2f67f4b40aa80138c6f"
+  },
+  "cohorts": {
+    "exposed": {
+      "population": {
+        "responses": 505,
+        "outward": 486,
+        "actionless_caps": 19
+      },
+      "rules": {
+        "3/0": {
+          "hits": 19,
+          "outward": 3,
+          "actionless_caps": 16
+        },
+        "3/4096": {
+          "hits": 17,
+          "outward": 1,
+          "actionless_caps": 16
+        },
+        "3/8192": {
+          "hits": 16,
+          "outward": 0,
+          "actionless_caps": 16
+        },
+        "6/0": {
+          "hits": 18,
+          "outward": 2,
+          "actionless_caps": 16
+        },
+        "6/4096": {
+          "hits": 17,
+          "outward": 1,
+          "actionless_caps": 16
+        },
+        "6/8192": {
+          "hits": 16,
+          "outward": 0,
+          "actionless_caps": 16
+        }
+      }
+    },
+    "additional_native": {
+      "population": {
+        "responses": 1508,
+        "outward": 1508,
+        "actionless_caps": 0
+      },
+      "rules": {
+        "3/0": {},
+        "3/4096": {},
+        "3/8192": {},
+        "6/0": {},
+        "6/4096": {},
+        "6/8192": {}
+      }
+    }
+  },
+  "cases": [
+    {
+      "trial": "h79-polyglot-c-py-cpy-low",
+      "request": "request-001.response.bin",
+      "raw_sha256": "1f1e2b4d3c35cdf547562e74263dbce591830afa374c04f33a47ea8f035fd6da",
+      "reasoning_bytes": 101086,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 37402,
+        "6/0": 39187,
+        "3/4096": 39782,
+        "6/4096": 39782,
+        "3/8192": 43947,
+        "6/8192": 43947
+      }
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-low",
+      "request": "request-003.response.bin",
+      "raw_sha256": "1e9777bac5813875ecde956fbc460db1c48681f1e833688f826ac43cfa4bd40e",
+      "reasoning_bytes": 78744,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 47727,
+        "3/4096": 60288,
+        "6/0": 62384,
+        "6/4096": 62384,
+        "3/8192": 64480,
+        "6/8192": 64480
+      }
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-low",
+      "request": "request-004.response.bin",
+      "raw_sha256": "73c3654bf529693a7f2305e94c094e625fa62bb735e1e16e60e2f6dfa30db32b",
+      "reasoning_bytes": 97062,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 52975,
+        "3/4096": 52975,
+        "3/8192": 52975,
+        "6/0": 65830,
+        "6/4096": 65830,
+        "6/8192": 65830
+      }
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-low",
+      "request": "request-005.response.bin",
+      "raw_sha256": "44915424dff14fda02d283873786a2ba7d3c6b919f162fde9580bd801a7d6000",
+      "reasoning_bytes": 84483,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 48540,
+        "3/4096": 48540,
+        "3/8192": 50782,
+        "6/0": 55266,
+        "6/4096": 55266,
+        "6/8192": 55266
+      }
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-low",
+      "request": "request-001.response.bin",
+      "raw_sha256": "eec6a00c47b6d0f2a228e81ec8d5adae4836178b0f2bd531d7d105ebb0cc593d",
+      "reasoning_bytes": 100364,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 25701,
+        "3/4096": 25701,
+        "3/8192": 28059,
+        "6/0": 32775,
+        "6/4096": 32775,
+        "6/8192": 32775
+      }
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-low",
+      "request": "request-004.response.bin",
+      "raw_sha256": "4cf73c24dd46eba8ef6a9c11d22bf771781a731e1ef8adefa9e59bd53e61d100",
+      "reasoning_bytes": 89995,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 41985,
+        "3/4096": 41985,
+        "3/8192": 44485,
+        "6/0": 49485,
+        "6/4096": 49485,
+        "6/8192": 49485
+      }
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-low",
+      "request": "request-005.response.bin",
+      "raw_sha256": "d3a2fbcd3bce2117aa4b59e7d83ee2af9f9fb49880dcf9f9ed7023c55c383334",
+      "reasoning_bytes": 84919,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 43081,
+        "3/4096": 43081,
+        "3/8192": 43081,
+        "6/0": 55204,
+        "6/4096": 55204,
+        "6/8192": 55204
+      }
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-015.response.bin",
+      "raw_sha256": "f04cca4554c2cb5348f09aea378a65dff708071ee768850109b1e4cf25c1b4c0",
+      "reasoning_bytes": 51574,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 4824,
+        "6/0": 6642,
+        "3/4096": 7248,
+        "6/4096": 7248,
+        "3/8192": 11490,
+        "6/8192": 11490
+      }
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-019.response.bin",
+      "raw_sha256": "f60f95391b69669e2a9c4518fe48132888ba5c2cf21170c39b8b415a0751e103",
+      "reasoning_bytes": 31853,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 5078,
+        "3/4096": 6365,
+        "6/0": 8939,
+        "6/4096": 8939,
+        "3/8192": 10226,
+        "6/8192": 10226
+      }
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-020.response.bin",
+      "raw_sha256": "6f684e5efe328ea97679f33fa3af8879abc8ab29890b3415768bb0987c3be591",
+      "reasoning_bytes": 32595,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 3291,
+        "3/4096": 5490,
+        "6/0": 5490,
+        "6/4096": 5490,
+        "3/8192": 9888,
+        "6/8192": 9888
+      }
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-021.response.bin",
+      "raw_sha256": "4bebe670bb7765c8eca1d3952744f5dfb7ab6df2ba6f1fbf865d5f5cf723aacb",
+      "reasoning_bytes": 6427,
+      "tool": true,
+      "visible": false,
+      "finish": "tool_calls",
+      "first_hit_utf8_bytes": {
+        "3/0": 2987,
+        "6/0": 4007
+      }
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-034.response.bin",
+      "raw_sha256": "0b93be8991b4beb5e72325b5ec8cf5ae99e15a463f918957ccc0eec0173d7c65",
+      "reasoning_bytes": 46965,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 7282,
+        "3/4096": 9126,
+        "6/0": 17387,
+        "6/4096": 17387,
+        "3/8192": 20318,
+        "6/8192": 20318
+      }
+    },
+    {
+      "trial": "h79-polyglot-rust-c-inkling-001",
+      "request": "request-002.response.bin",
+      "raw_sha256": "1fba027a7a859a804f2f68dd180ec99a81005e3327e182165e2fafc67777d973",
+      "reasoning_bytes": 73209,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 15958,
+        "6/0": 17620,
+        "3/4096": 25137,
+        "6/4096": 25137,
+        "3/8192": 29037,
+        "6/8192": 29037
+      }
+    },
+    {
+      "trial": "h79-polyglot-rust-c-inkling-001",
+      "request": "request-003.response.bin",
+      "raw_sha256": "7a63b28c4a2cb32922470dfe0c6a6a8c0639e5a69dab4cb91f48dc5133565e9e",
+      "reasoning_bytes": 79126,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 24184,
+        "3/4096": 25930,
+        "6/0": 26803,
+        "6/4096": 26803,
+        "3/8192": 30295,
+        "6/8192": 30295
+      }
+    },
+    {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "request": "request-009.response.bin",
+      "raw_sha256": "ca8dbb7d195a8ef7f348c3c829689a5b91608467417533fac828917f516fa353",
+      "reasoning_bytes": 4009,
+      "tool": true,
+      "visible": false,
+      "finish": "tool_calls",
+      "first_hit_utf8_bytes": {
+        "3/0": 2279
+      }
+    },
+    {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "request": "request-010.response.bin",
+      "raw_sha256": "86b5f7252a01457e789be29c4f1ca597444873a2ff34316fd2b7fa584a76a41b",
+      "reasoning_bytes": 11383,
+      "tool": true,
+      "visible": false,
+      "finish": "tool_calls",
+      "first_hit_utf8_bytes": {
+        "3/0": 7896,
+        "3/4096": 8957,
+        "6/0": 11079,
+        "6/4096": 11079
+      }
+    },
+    {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "request": "request-014.response.bin",
+      "raw_sha256": "a83c5b7e48781389587492b84aafad1bfbb0ed8b8898e0513759d752a89445f2",
+      "reasoning_bytes": 30966,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 3364,
+        "3/4096": 5428,
+        "6/0": 5428,
+        "6/4096": 5428,
+        "3/8192": 9556,
+        "6/8192": 9556
+      }
+    },
+    {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "request": "request-015.response.bin",
+      "raw_sha256": "8414c9b3f15213b17dc501a2eff6269e35005b6de049331d88aa36bd144769d5",
+      "reasoning_bytes": 34584,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 8698,
+        "3/4096": 8698,
+        "3/8192": 12162,
+        "6/0": 13894,
+        "6/4096": 13894,
+        "6/8192": 13894
+      }
+    },
+    {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "request": "request-016.response.bin",
+      "raw_sha256": "28aabcb097a12184840477eb04198dc0ee76bc2756a22af2b85d4ec8726093eb",
+      "reasoning_bytes": 28293,
+      "tool": false,
+      "visible": false,
+      "finish": "length",
+      "first_hit_utf8_bytes": {
+        "3/0": 3047,
+        "6/0": 4217,
+        "3/4096": 6167,
+        "6/4096": 6167,
+        "3/8192": 10457,
+        "6/8192": 10457
+      }
+    }
+  ],
+  "description": "Same indexed IQ4 Inkling responses across all rules. Each uses a period of 1 to 32 complete paragraphs and a minimum block size of 256 UTF-8 bytes. Keys report minimum copies / minimum repeated bytes. Empty rule counts mean zero detections. A tool or visible response is a potential displaced action. Threshold grid selected retrospectively; no policy changed.",
+  "stream_replay": {
+    "design_sha256": "fa00034fd9e747229d98c07a512a0149fef0a4806092bc60e1c20fe3c8c1f41e",
+    "summary": {
+      "primary_streams": 96,
+      "primary_old": 18,
+      "primary_new": 18,
+      "duplicate_streams": 2,
+      "duplicate_old": 2,
+      "duplicate_new": 2
+    },
+    "changed": [
+      {
+        "trial": "h79-polyglot-c-py-cpy-detect",
+        "request": "request-003.stream.sse",
+        "record_sha256": "638503692da9e18d193fd226c62b03d3d9723f024eb5c1baae9cc83433ff1655",
+        "duplicate": false,
+        "original_cut": 43651,
+        "terminal": false,
+        "outward_observed": false,
+        "current_byte": 43651,
+        "candidate_byte": 39477,
+        "server_seconds_earlier": 9
+      },
+      {
+        "trial": "h79-polyglot-c-py-cpy-detect",
+        "request": "request-015.stream.sse",
+        "record_sha256": "d9fc6617b255d3557f2e5778cb585c21eab0e692a8b45d7868f890326676c446",
+        "duplicate": false,
+        "original_cut": 82598,
+        "terminal": false,
+        "outward_observed": false,
+        "current_byte": 82598,
+        "candidate_byte": 77726,
+        "server_seconds_earlier": 10
+      },
+      {
+        "trial": "h79-polyglot-c-py-cpy-accounted",
+        "request": "request-005.stream.sse",
+        "record_sha256": "5208f6c9025ee2fbc8abcc4068f8fcb0879334abe59851dedd13b3d7f4b27093",
+        "duplicate": false,
+        "original_cut": 45414,
+        "terminal": false,
+        "outward_observed": false,
+        "current_byte": 45414,
+        "candidate_byte": 40000,
+        "server_seconds_earlier": 11
+      },
+      {
+        "trial": "h79-polyglot-c-py-cpy-accounted",
+        "request": "request-007.stream.sse",
+        "record_sha256": "ce71ce012717bbb480a9210aec91992219bedd7791ea29c22c9059a0111c6e31",
+        "duplicate": false,
+        "original_cut": 29577,
+        "terminal": false,
+        "outward_observed": false,
+        "current_byte": 29577,
+        "candidate_byte": 20226,
+        "server_seconds_earlier": 18
+      },
+      {
+        "trial": "h79-polyglot-c-py-cpy-accounted",
+        "request": "request-012.stream.sse",
+        "record_sha256": "395fa475b86d773b4f5bc13d41a5d53c973a2c19149156f961a72d51c63186f2",
+        "duplicate": false,
+        "original_cut": 68062,
+        "terminal": false,
+        "outward_observed": false,
+        "current_byte": 68062,
+        "candidate_byte": 57340,
+        "server_seconds_earlier": 22
+      },
+      {
+        "trial": "h79-polyglot-rust-c-rust-accounted",
+        "request": "request-001.stream.sse",
+        "record_sha256": "0fc8b7f4e4962d3fd30efd676c45b90dedff75be08a0e5b0579046e6f641a848",
+        "duplicate": false,
+        "original_cut": 32775,
+        "terminal": false,
+        "outward_observed": false,
+        "current_byte": 32775,
+        "candidate_byte": 28059,
+        "server_seconds_earlier": 8
+      },
+      {
+        "trial": "h79-polyglot-rust-c-rust-accounted",
+        "request": "request-008.stream.sse",
+        "record_sha256": "d62cace68a089d4100af71c3267d4a7ef82697b9efb77a77a26734904c39aa03",
+        "duplicate": false,
+        "original_cut": 25893,
+        "terminal": false,
+        "outward_observed": false,
+        "current_byte": 25893,
+        "candidate_byte": 24133,
+        "server_seconds_earlier": 4
+      },
+      {
+        "trial": "h79-polyglot-rust-c-rust-accounted",
+        "request": "request-027.stream.sse",
+        "record_sha256": "99d187eb5eb21c9765c4b4c0703849f1cd4469c77cff7862672be6c28ef12877",
+        "duplicate": false,
+        "original_cut": 39519,
+        "terminal": false,
+        "outward_observed": false,
+        "current_byte": 39519,
+        "candidate_byte": 37696,
+        "server_seconds_earlier": 3
+      }
+    ]
+  }
+}
