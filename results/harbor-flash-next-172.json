@@ -1,0 +1,1203 @@
+{
+  "profile": "flash-next-mapped-32k",
+  "backend_sha256": "c628db127cd26c38bfe63d60a92ca926da19dd5c84ae6c055d6d17a38a07766c",
+  "profile_sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0
+  },
+  "model_revision": "91fb00353e766eb43944ed223665ea4fb87dad47",
+  "weights": [
+    {
+      "path": "Qwen3.8-Flash-Next-IQ4_NL-00001-of-00002.gguf",
+      "size": 10945504,
+      "sha256": "d63aed7c235572b3ce9ae2fa710d6c846a883db9b54a70f52d140a943e684274"
+    },
+    {
+      "path": "Qwen3.8-Flash-Next-IQ4_NL-00002-of-00002.gguf",
+      "size": 102037973504,
+      "sha256": "0299b147e42517ff8fa3a4fa66d370c77ce01c44ed8cbc3451b7a42caad5fc10"
+    }
+  ],
+  "setup_allowances": {
+    "memory_max_gib": 140,
+    "minimum_available_gib": 160,
+    "startup_timeout_seconds": 1200,
+    "setup_allowance_seconds": 1800
+  },
+  "task_time_limit_seconds": 900,
+  "technical_gate": {
+    "met": true,
+    "basis": "Public technical/latency gate, independent from task quality",
+    "control": "h79-log-summary-date-ranges-flash-next-log",
+    "control_reward": 1.0,
+    "independent_accepted": true
+  },
+  "schema": 1,
+  "frozen_selection": {
+    "path": "recovery/selection.json",
+    "sha256": "15bcc2fdeeebb2c927a6c625c5e2d8e0a6046783e6d074460b2fb005a1a5728e"
+  },
+  "freeze": {
+    "path": "recovery/freeze.json",
+    "sha256": "f351b520ef5d4b810bdb6446dbbacd266bb81d21b7939ef2669a181dc380b11d"
+  },
+  "runner_commit": "49c400330ded7b4c02e8fb7bca2a57f27207bac4",
+  "native_ready": {
+    "path": "worker-ready.json",
+    "sha256": "9a5f15410564228eaf5d0ce5815a2d32056941925b5d55a75ea0f6dee0f2f381"
+  },
+  "launcher_preflights": {
+    "path": "recovery/launcher-preflight.json",
+    "sha256": "cb84eef0fcc1288bda1fb4d5786e588209274a6a0b6a9663042285a205a0ab70"
+  },
+  "queue": {
+    "gate": {
+      "met": true,
+      "basis": "Public technical/latency gate, independent from task quality",
+      "control": "h79-log-summary-date-ranges-flash-next-log",
+      "control_reward": 1.0,
+      "independent_accepted": true
+    },
+    "hard": "scored",
+    "at": "2026-12-05T18:50:51.182720+00:00"
+  },
+  "full_scored_receipt": {
+    "path": "recovery/flash-qualification.json",
+    "sha256": "9ae9b96f3aaef844f0c9ff97f6ddcd9b8723e7f85da5b5162b750cf75a9e6cf8"
+  },
+  "initial_setup": {
+    "note": "The first transaction exited before model startup because its controller snapshot omitted the verifier reuse catalog.",
+    "trial": "h79-log-summary-date-ranges-flash-next-log",
+    "terminal": "no scored Harbor result",
+    "wrapper_rc": 1,
+    "guard_s": 6.336677248007618,
+    "memory_failure": null,
+    "server_started": false,
+    "server_closed": false,
+    "warm_completed": false,
+    "diagnostic": {
+      "path": "flash-next-log-memory/command.log",
+      "sha256": "556be736c6d81bb6d95582100c3e96ce0d7d5debec332c4988bce51a8af8ae11"
+    },
+    "freeze": {
+      "path": "freeze.json",
+      "sha256": "560b3fabf37fde1da2f064dc72259f4b7aea1ace211503f202f46fe763eb9fa0"
+    },
+    "restoration": {
+      "receipt": {
+        "path": "restoration-verification.json",
+        "sha256": "df28fe8118700c9e244b1cef7bdea58085ec4f2f098c1d53909d996ab6fa1f47"
+      },
+      "matched": 8,
+      "all_matched": true,
+      "closed_servers": [],
+      "observatory": {}
+    }
+  },
+  "restoration": {
+    "receipt": {
+      "path": "recovery/restoration-verification.json",
+      "sha256": "6e7fbd0205b2c35886808d62ebfd442a885f4e8161827fea1d7b642f6572a7fa"
+    },
+    "matched": 8,
+    "all_matched": true,
+    "closed_servers": [
+      "flash-next-log",
+      "flash-next-rust"
+    ],
+    "observatory": {
+      "h79-log-summary-date-ranges-flash-next-log": true,
+      "h79-polyglot-rust-c-flash-next-rust": true
+    }
+  },
+  "rows": [
+    {
+      "terminal": "scored",
+      "trial": "h79-log-summary-date-ranges-flash-next-log",
+      "seed": 21841,
+      "official_reward": 1.0,
+      "independent_accepted": true,
+      "independent_sha256": "20c28d2338ad5fff18faa46759aaad103f0536c422576711e013d2c166f12752",
+      "harbor_result_sha256": "e2dd5eb4ee13e5c477bc5fcfb240a77953d6c1b62490af3a9d164b93ea53b702",
+      "task_checksum": "594dbc7d29f0992cba91687d209ed1ef28995c5889efa13857f9f40b7473005f",
+      "images": {
+        "agent": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+        "verifier": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a"
+      },
+      "wrapper_rc": 0,
+      "wrapper_wall_s": 884.7087926069798,
+      "server_ready_s": 20.39916009301669,
+      "warmup_seconds": 307.92018242398626,
+      "warm_prompt_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 4158,
+        "total_tokens": 4159,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "warm_prompt_schemas": 7,
+      "validated_profile": "flash-next-mapped-32k",
+      "native_embedded_xhigh_warm": true,
+      "warm_native_render_sha256": "2d7939c27bc18926402c53db91e55001c81836b94bc42a564fc750841e8a45f1",
+      "native_embedded_xhigh_scored": 16,
+      "warm_matches_full_first_scored_render": true,
+      "native_scored_renders": 16,
+      "native_prompt_sha256": [
+        "2d7939c27bc18926402c53db91e55001c81836b94bc42a564fc750841e8a45f1",
+        "929dcea70ef21900ed69eb5aad468016604c6f24f48887a51402cdceef9a0e5f",
+        "d3c4af1147a8ebb36c01cbe8020be564c2f1db63d68cad254da4fb3a3caa9808",
+        "b6a0b22a4bf15c01c0bdbed8293c5aed4a19de4ab214576aa91614c5f76cd4ec",
+        "a352ebeedd2e011bc642c1e611d30f17e559e778a580d10783be2f1ffddcc8fb",
+        "126f931bbef59b67d3dd1bd01bbe49425782af7d4346adcf68c0a2f22a54b83e",
+        "d1374ed9dee2d0b6b20b1e13e36a0bea3ff5496812d38e74fe41a0342d9e41d9",
+        "4dfc5f206e3759b6cd7c533d1e866740705f6fb3e2321dc89256f49e42e6e2f9",
+        "8cf455b58ddc90f6a97df38cf871e48f4f8ee2e85dcead44842cf877bbc2292c",
+        "ad3f43c1d0c8a6e847369d92d7bf838b582d7760bb538cd3d00efd9d3e2cbbf1",
+        "78609ddee89d7c83e5e306d74f9ab85beeb3af8e4d58dfed96ef2009499d9396",
+        "a24942b9b1da3b676942bbbc39b88a461c896fe7d88bf2256a284a3c5c389ffa",
+        "0ea73831cadb4819062e9a8580a28edc46b95efd9f60be2caed9a90798320160",
+        "91f3d5a8fc79cccc3ace63c19d91868f77a13d7db4f65c417a593e77da6be6b0",
+        "98843cbf7169e29530f76f90dee5f678de373acbd2562d5310b5a56b95d68f26",
+        "564e0e4169adef62b75159f2e737d3a5d2e79a41b9c408a65b25d7a5d97a7964"
+      ],
+      "first_effect_after_agent_start_s": 7.928104,
+      "effect_clock": "host filesystem timestamp of first successful tool result with verified descendant quiescence, minus Harbor agent start UTC",
+      "observations_support_handoff": true,
+      "handoff_disposition": "submitted",
+      "outcome": {
+        "exit_status": "Submitted"
+      },
+      "agent_s": 396.254414,
+      "verify_s": 5.902586,
+      "harbor_s": 420.4845287220087,
+      "requests": 16,
+      "responses": 16,
+      "role_cache": [
+        4154,
+        4281,
+        7903,
+        9638,
+        10436,
+        12083,
+        12310,
+        12997,
+        13767,
+        14545,
+        14891,
+        15098,
+        15398,
+        15618,
+        16698,
+        17387
+      ],
+      "first_scored_cache_tokens": 4154,
+      "returned_output_tokens": 7393,
+      "exception": null,
+      "clean_submit": true,
+      "server_closed": true,
+      "evidence": {
+        "path": "recovery/flash-next-log-evidence.json",
+        "sha256": "4116a6ca25c63d660a9f4e392f51588f849367e4c7712feb6cefc32aad4f6cde"
+      },
+      "canonical": {
+        "path": "recovery/trials/h79-log-summary-date-ranges-flash-next-log/result.json",
+        "sha256": "e2dd5eb4ee13e5c477bc5fcfb240a77953d6c1b62490af3a9d164b93ea53b702"
+      },
+      "server_log": {
+        "path": "recovery/sessions/flash-next-log/server.log",
+        "sha256": "13a5d87782120ba12c7ecd298fb8030a529d6fcc0d2e61d1569172e644a9a1c7"
+      },
+      "cold_ready": {
+        "path": "recovery/sessions/flash-next-log/ready.json",
+        "sha256": "df525c544c387d2f40488513b8e2c275f1dcb1a4598f41c8d2cebfe37db344a7"
+      },
+      "independent": {
+        "path": "recovery/audits/h79-log-summary-date-ranges-flash-next-log.json",
+        "sha256": "20c28d2338ad5fff18faa46759aaad103f0536c422576711e013d2c166f12752"
+      },
+      "wire_hashes": {
+        "request-001.request.json": "48e42b626ac73dc927af79dc7518bfeff1e65fafde6938d12d3c7b48be490c81",
+        "request-001.response.bin": "63d6b295eb622c582c0f7b85bb8b63eb566a8211903551d2cbe68aae7970a3e1",
+        "request-002.request.json": "f9143dc88c671212704a4cebd7a30226ec467db362376b12466a50633cafb229",
+        "request-002.response.bin": "553bb5d79eb9bd0d0e3d8112fcf38eb607ce4d56065e16497c20ae56139f85d5",
+        "request-003.request.json": "a737509335a884768e2f5057c56ac3075db4b697a042ddbae8076e2691422aed",
+        "request-003.response.bin": "3a78c59508d5a81bbd0680771ba466c81031534932e7af9e321a18a23b7a262a",
+        "request-004.request.json": "2cb306174cb8d47e87ec656610e7c61317783f941742124ce8a80a7561a6dd33",
+        "request-004.response.bin": "b25ecfa8b4cc59f5a5743b05cdbf6db77a5227d5d78c36085008ff6a546fa37d",
+        "request-005.request.json": "732c00d3ee50b5bfe98c468669cc9bd8ecd0cd2fbd83e892654c91fd27913d4b",
+        "request-005.response.bin": "2b0e2171ba73f8d9756a2a17ffb9f84bca5da33553eb3703544a03c1906cc569",
+        "request-006.request.json": "91d7e68e49c60b142509484e4612628c106b5041ff3f3e59a4e3ed5c1615441b",
+        "request-006.response.bin": "aa46f648c50554debcc89591b75fd30cae05a1e41043b449eb59539e740a558f",
+        "request-007.request.json": "34480e1e975a168ef6e03ac5b80e00413374d21b09f6c2a3c5273644d48cc4e2",
+        "request-007.response.bin": "95cad93e3e15250db5794df51c4a851f5890f7a1c5bc7cb919a6dfcb8c6561fe",
+        "request-008.request.json": "4335c155088339fda1db98f13af5ac1838c390fbd230039fa051abd7c780a041",
+        "request-008.response.bin": "ee1cac86a414c895e5a7688cef348f90c3acd91d2200f213efca0384ac1eb701",
+        "request-009.request.json": "62a6c7ec33025fa622c434fa98f7fa3da8770377977f27bcfca4c0409f5652bc",
+        "request-009.response.bin": "88ad5a4669b8d8b2618efc91adea5e8a9bdef6ec99237569fef79a3c16ffe8e7",
+        "request-010.request.json": "7255c2f99638c35480e61e378d668f13375d0281232321d43445c9c62fa9ad53",
+        "request-010.response.bin": "65ef62ce98f7b39989c63902db68301ade540332820421af8f8db392eb8fd837",
+        "request-011.request.json": "0be7390b95f9dc401cbadd5f1b00750e6dfbe7a2b2a2ee2cd1b21b04499ceb6c",
+        "request-011.response.bin": "426f0661854789b31265cc1533da5bc292bda3e325ec4014aa613237f5a0b16d",
+        "request-012.request.json": "3e52d025a7634bcfee85fb67c5e4c5dc88a2a34ac3fd50c0217198f625f0f55a",
+        "request-012.response.bin": "85c8242002d23fc492df4bf37d160544a9c9e4549d1f9bea1c5dc8243f398e22",
+        "request-013.request.json": "1e5b750918af331deefc9b4f9bcacacc360fed6cf170ab7fa9f1dc13506175a3",
+        "request-013.response.bin": "7235cd7d7940ef7209d1189d2f8896bffe9958481a64a8f89ee20b3d33bc90ce",
+        "request-014.request.json": "37cfcc8d42a5ceea0daf6bc2ee9df9369f57743677bdc33412f409b8331aa282",
+        "request-014.response.bin": "6f2f8531ca1d0d68dbf08a15a977ce5cb9cf63cdc7bcf78abe09d1389ee3ddac",
+        "request-015.request.json": "7f41930f8a9f202d7b02b959bfaa9990b22ee65f995177a8bafb1215aa2af33b",
+        "request-015.response.bin": "5c7618d6d35a89a11f0e9bb52248f44ceac21d0b182322d67f1d7449970b7866",
+        "request-016.request.json": "2322d3ca3f054720793b1aaee9988dda639462d11ec6491ce9cd8a827a0bcead",
+        "request-016.response.bin": "c439e6eacd68303c8ce8c2f6af4e9bb1889e1db4453a9a0a2ebe4f903c14f184"
+      },
+      "dispatched": true,
+      "task": "log-summary-date-ranges",
+      "weight_verification": [
+        {
+          "method": "metadata",
+          "size": 10945504,
+          "sha256": "d63aed7c235572b3ce9ae2fa710d6c846a883db9b54a70f52d140a943e684274",
+          "seconds": 0.0016893089923541993,
+          "full_verification_id": "40eefc8bec46cb9ffc25814c6647ba3296ec2d49da309411d4ba51398d62eb59"
+        },
+        {
+          "method": "full",
+          "size": 102037973504,
+          "sha256": "0299b147e42517ff8fa3a4fa66d370c77ce01c44ed8cbc3451b7a42caad5fc10",
+          "seconds": 120.38129279599525,
+          "full_verification_id": "89c6cb133d270a54a584ec7692336689505c59cfdc1751502ee4d1e808334ef3"
+        }
+      ],
+      "memory": {
+        "receipt": {
+          "path": "recovery/flash-next-log-memory/result.json",
+          "sha256": "a90b552c87eb0ee091d26e84ac2719c18c0a5cbd158e8cc174eb2e65ced7a603"
+        },
+        "guard_passed": true,
+        "guard_trigger": null,
+        "failure": null,
+        "contained_elapsed_s": 878.7810377150017,
+        "cgroup_cleanup_verified": true,
+        "oom_observed": false
+      },
+      "prefix_warmup": {
+        "usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 4158,
+          "total_tokens": 4159,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 4158,
+          "prompt_ms": 307896.945,
+          "prompt_per_token_ms": 74.04928932178932,
+          "prompt_per_second": 13.504518532978624,
+          "predicted_n": 1,
+          "predicted_ms": 0.001,
+          "predicted_per_token_ms": 0.0,
+          "predicted_per_second": 0.0
+        },
+        "http_timeout_seconds": 900,
+        "seconds": 307.92018242398626
+      },
+      "isolation": {
+        "path": "recovery/trials/h79-log-summary-date-ranges-flash-next-log/agent-boundary.json",
+        "sha256": "3d49bdc61dd27b0383c8c555cf50174baac35434beabe5a97fe2577bbc1bf8f1"
+      },
+      "handoff_receipt": {
+        "path": "recovery/trials/h79-log-summary-date-ranges-flash-next-log/agent/worker/final-handoff.json",
+        "sha256": "a44ada6b2e98799586cec912d7cf5cdb4d5439dfb200b24503d04c280f824c6b"
+      },
+      "outcome_receipt": {
+        "path": "recovery/trials/h79-log-summary-date-ranges-flash-next-log/agent/worker/outcome.json",
+        "sha256": "cc850e52e5ce1ed9c7e7f5baf0ab2a3ef047783b58d13aa12dab083b452f92b1"
+      },
+      "returned_native_calls": [
+        {
+          "request": "request-001",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash",
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 124,
+            "prompt_tokens": 4158,
+            "total_tokens": 4282,
+            "prompt_tokens_details": {
+              "cached_tokens": 4154
+            }
+          },
+          "backend_timings": {
+            "cache_n": 4154,
+            "prompt_n": 4,
+            "prompt_ms": 193.915,
+            "prompt_per_token_ms": 48.47875,
+            "prompt_per_second": 20.627594564628833,
+            "predicted_n": 124,
+            "predicted_ms": 6897.384,
+            "predicted_per_token_ms": 56.07629268292683,
+            "predicted_per_second": 17.832847931911576
+          }
+        },
+        {
+          "request": "request-002",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash",
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 237,
+            "prompt_tokens": 7667,
+            "total_tokens": 7904,
+            "prompt_tokens_details": {
+              "cached_tokens": 4281
+            }
+          },
+          "backend_timings": {
+            "cache_n": 4281,
+            "prompt_n": 3386,
+            "prompt_ms": 31643.647,
+            "prompt_per_token_ms": 9.345436207914943,
+            "prompt_per_second": 107.00410101275621,
+            "predicted_n": 237,
+            "predicted_ms": 10353.612,
+            "predicted_per_token_ms": 43.87123728813559,
+            "predicted_per_second": 22.793977599315102
+          }
+        },
+        {
+          "request": "request-003",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash",
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 733,
+            "prompt_tokens": 8906,
+            "total_tokens": 9639,
+            "prompt_tokens_details": {
+              "cached_tokens": 7903
+            }
+          },
+          "backend_timings": {
+            "cache_n": 7903,
+            "prompt_n": 1003,
+            "prompt_ms": 8147.436,
+            "prompt_per_token_ms": 8.123066799601196,
+            "prompt_per_second": 123.10621402856064,
+            "predicted_n": 733,
+            "predicted_ms": 31896.835,
+            "predicted_per_token_ms": 43.57491120218579,
+            "predicted_per_second": 22.948985377389324
+          }
+        },
+        {
+          "request": "request-004",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 562,
+            "prompt_tokens": 9875,
+            "total_tokens": 10437,
+            "prompt_tokens_details": {
+              "cached_tokens": 9638
+            }
+          },
+          "backend_timings": {
+            "cache_n": 9638,
+            "prompt_n": 237,
+            "prompt_ms": 2872.36,
+            "prompt_per_token_ms": 12.119662447257385,
+            "prompt_per_second": 82.51054881700065,
+            "predicted_n": 562,
+            "predicted_ms": 23644.685,
+            "predicted_per_token_ms": 42.14738859180036,
+            "predicted_per_second": 23.72626237143781
+          }
+        },
+        {
+          "request": "request-005",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "write_file"
+          ],
+          "usage": {
+            "completion_tokens": 1502,
+            "prompt_tokens": 10582,
+            "total_tokens": 12084,
+            "prompt_tokens_details": {
+              "cached_tokens": 10436
+            }
+          },
+          "backend_timings": {
+            "cache_n": 10436,
+            "prompt_n": 146,
+            "prompt_ms": 2653.511,
+            "prompt_per_token_ms": 18.17473287671233,
+            "prompt_per_second": 55.02144140348391,
+            "predicted_n": 1502,
+            "predicted_ms": 64394.775,
+            "predicted_per_token_ms": 42.901249167221856,
+            "predicted_per_second": 23.30934458579908
+          }
+        },
+        {
+          "request": "request-006",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 97,
+            "prompt_tokens": 12214,
+            "total_tokens": 12311,
+            "prompt_tokens_details": {
+              "cached_tokens": 12083
+            }
+          },
+          "backend_timings": {
+            "cache_n": 12083,
+            "prompt_n": 131,
+            "prompt_ms": 2558.792,
+            "prompt_per_token_ms": 19.532763358778624,
+            "prompt_per_second": 51.19603312813234,
+            "predicted_n": 97,
+            "predicted_ms": 4110.91,
+            "predicted_per_token_ms": 42.821979166666665,
+            "predicted_per_second": 23.35249373009869
+          }
+        },
+        {
+          "request": "request-007",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 340,
+            "prompt_tokens": 12658,
+            "total_tokens": 12998,
+            "prompt_tokens_details": {
+              "cached_tokens": 12310
+            }
+          },
+          "backend_timings": {
+            "cache_n": 12310,
+            "prompt_n": 348,
+            "prompt_ms": 3391.159,
+            "prompt_per_token_ms": 9.744709770114943,
+            "prompt_per_second": 102.6197827940241,
+            "predicted_n": 340,
+            "predicted_ms": 13729.134,
+            "predicted_per_token_ms": 40.4989203539823,
+            "predicted_per_second": 24.69201626264264
+          }
+        },
+        {
+          "request": "request-008",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 483,
+            "prompt_tokens": 13285,
+            "total_tokens": 13768,
+            "prompt_tokens_details": {
+              "cached_tokens": 12997
+            }
+          },
+          "backend_timings": {
+            "cache_n": 12997,
+            "prompt_n": 288,
+            "prompt_ms": 3175.315,
+            "prompt_per_token_ms": 11.025399305555556,
+            "prompt_per_second": 90.6996628680934,
+            "predicted_n": 483,
+            "predicted_ms": 19717.656,
+            "predicted_per_token_ms": 40.908,
+            "predicted_per_second": 24.44509631367948
+          }
+        },
+        {
+          "request": "request-009",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "write_file"
+          ],
+          "usage": {
+            "completion_tokens": 658,
+            "prompt_tokens": 13888,
+            "total_tokens": 14546,
+            "prompt_tokens_details": {
+              "cached_tokens": 13767
+            }
+          },
+          "backend_timings": {
+            "cache_n": 13767,
+            "prompt_n": 121,
+            "prompt_ms": 2323.926,
+            "prompt_per_token_ms": 19.206,
+            "prompt_per_second": 52.06706237634073,
+            "predicted_n": 658,
+            "predicted_ms": 27173.58,
+            "predicted_per_token_ms": 41.360091324200916,
+            "predicted_per_second": 24.17789632429735
+          }
+        },
+        {
+          "request": "request-010",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "edit_file"
+          ],
+          "usage": {
+            "completion_tokens": 218,
+            "prompt_tokens": 14674,
+            "total_tokens": 14892,
+            "prompt_tokens_details": {
+              "cached_tokens": 14545
+            }
+          },
+          "backend_timings": {
+            "cache_n": 14545,
+            "prompt_n": 129,
+            "prompt_ms": 2360.037,
+            "prompt_per_token_ms": 18.294860465116276,
+            "prompt_per_second": 54.660159989017124,
+            "predicted_n": 218,
+            "predicted_ms": 8893.779,
+            "predicted_per_token_ms": 40.98515668202765,
+            "predicted_per_second": 24.399077152692907
+          }
+        },
+        {
+          "request": "request-011",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 75,
+            "prompt_tokens": 15024,
+            "total_tokens": 15099,
+            "prompt_tokens_details": {
+              "cached_tokens": 14891
+            }
+          },
+          "backend_timings": {
+            "cache_n": 14891,
+            "prompt_n": 133,
+            "prompt_ms": 2555.587,
+            "prompt_per_token_ms": 19.21493984962406,
+            "prompt_per_second": 52.04283790769009,
+            "predicted_n": 75,
+            "predicted_ms": 3009.556,
+            "predicted_per_token_ms": 40.66967567567568,
+            "predicted_per_second": 24.588344593023024
+          }
+        },
+        {
+          "request": "request-012",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "edit_file"
+          ],
+          "usage": {
+            "completion_tokens": 198,
+            "prompt_tokens": 15201,
+            "total_tokens": 15399,
+            "prompt_tokens_details": {
+              "cached_tokens": 15098
+            }
+          },
+          "backend_timings": {
+            "cache_n": 15098,
+            "prompt_n": 103,
+            "prompt_ms": 2265.734,
+            "prompt_per_token_ms": 21.997417475728156,
+            "prompt_per_second": 45.45988187492442,
+            "predicted_n": 198,
+            "predicted_ms": 7909.163,
+            "predicted_per_token_ms": 40.148035532994925,
+            "predicted_per_second": 24.90781894367331
+          }
+        },
+        {
+          "request": "request-013",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 15531,
+            "total_tokens": 15619,
+            "prompt_tokens_details": {
+              "cached_tokens": 15398
+            }
+          },
+          "backend_timings": {
+            "cache_n": 15398,
+            "prompt_n": 133,
+            "prompt_ms": 2531.573,
+            "prompt_per_token_ms": 19.034383458646616,
+            "prompt_per_second": 52.536505958943316,
+            "predicted_n": 88,
+            "predicted_ms": 3506.484,
+            "predicted_per_token_ms": 40.30441379310345,
+            "predicted_per_second": 24.81117837697249
+          }
+        },
+        {
+          "request": "request-014",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 660,
+            "prompt_tokens": 16039,
+            "total_tokens": 16699,
+            "prompt_tokens_details": {
+              "cached_tokens": 15618
+            }
+          },
+          "backend_timings": {
+            "cache_n": 15618,
+            "prompt_n": 421,
+            "prompt_ms": 3711.916,
+            "prompt_per_token_ms": 8.816902612826604,
+            "prompt_per_second": 113.41851485863364,
+            "predicted_n": 660,
+            "predicted_ms": 28759.802,
+            "predicted_per_token_ms": 43.641581183611535,
+            "predicted_per_second": 22.91392687613079
+          }
+        },
+        {
+          "request": "request-015",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 511,
+            "prompt_tokens": 16877,
+            "total_tokens": 17388,
+            "prompt_tokens_details": {
+              "cached_tokens": 16698
+            }
+          },
+          "backend_timings": {
+            "cache_n": 16698,
+            "prompt_n": 179,
+            "prompt_ms": 2789.89,
+            "prompt_per_token_ms": 15.585977653631284,
+            "prompt_per_second": 64.16023570821788,
+            "predicted_n": 511,
+            "predicted_ms": 22050.291,
+            "predicted_per_token_ms": 43.235864705882356,
+            "predicted_per_second": 23.128946461522887
+          }
+        },
+        {
+          "request": "request-016",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "finish_attempt"
+          ],
+          "usage": {
+            "completion_tokens": 907,
+            "prompt_tokens": 17769,
+            "total_tokens": 18676,
+            "prompt_tokens_details": {
+              "cached_tokens": 17387
+            }
+          },
+          "backend_timings": {
+            "cache_n": 17387,
+            "prompt_n": 382,
+            "prompt_ms": 3296.4,
+            "prompt_per_token_ms": 8.62931937172775,
+            "prompt_per_second": 115.88399466084213,
+            "predicted_n": 907,
+            "predicted_ms": 38530.013,
+            "predicted_per_token_ms": 42.52760816777042,
+            "predicted_per_second": 23.514136888560095
+          }
+        }
+      ],
+      "server_work_by_task_id": {
+        "8": {
+          "last_logged_generated": 100,
+          "last_logged_tokens_per_second": 17.23
+        },
+        "133": {
+          "last_logged_generated": 173,
+          "last_logged_tokens_per_second": 22.9
+        },
+        "374": {
+          "last_logged_generated": 666,
+          "last_logged_tokens_per_second": 22.94
+        },
+        "1110": {
+          "last_logged_generated": 530,
+          "last_logged_tokens_per_second": 23.63
+        },
+        "1674": {
+          "last_logged_generated": 1439,
+          "last_logged_tokens_per_second": 23.35
+        },
+        "3277": {
+          "last_logged_generated": 326,
+          "last_logged_tokens_per_second": 24.64
+        },
+        "3619": {
+          "last_logged_generated": 470,
+          "last_logged_tokens_per_second": 24.44
+        },
+        "4104": {
+          "last_logged_generated": 616,
+          "last_logged_tokens_per_second": 24.12
+        },
+        "4764": {
+          "last_logged_generated": 177,
+          "last_logged_tokens_per_second": 24.03
+        },
+        "5061": {
+          "last_logged_generated": 176,
+          "last_logged_tokens_per_second": 24.75
+        },
+        "5351": {
+          "last_logged_generated": 655,
+          "last_logged_tokens_per_second": 22.89
+        },
+        "6013": {
+          "last_logged_generated": 445,
+          "last_logged_tokens_per_second": 22.91
+        },
+        "6526": {
+          "last_logged_generated": 881,
+          "last_logged_tokens_per_second": 23.52
+        }
+      },
+      "output_count_basis": "Returned output tokens are exact API usage; a server-progress sample on a discarded response is a lower bound and is separate."
+    },
+    {
+      "terminal": "scored",
+      "trial": "h79-polyglot-rust-c-flash-next-rust",
+      "seed": 21841,
+      "official_reward": 0.0,
+      "independent_accepted": false,
+      "independent_sha256": "f9d4cd104c32fd323ae964ed25b3c83c0fbb86b169f03ecbe3be0f21516a4804",
+      "harbor_result_sha256": "8f9dfb2f5ed2ea0f90c3cb2e02f8c651d0f7509994d6f97d482756e6bcf77a4a",
+      "task_checksum": "cbe04f6c0d348ddb28a2d2d00cddb2d26d92593e6298f881218a897bf9b1f582",
+      "images": {
+        "agent": "sha256:b60bfdf234e7be688ab63c4f8806b650f5cd3e390334b9661db5a056744305f9",
+        "verifier": "sha256:b7719bb153f28396ab8220d4639e72d8213fce73e2537c10c02432a423269a56"
+      },
+      "wrapper_rc": 0,
+      "wrapper_wall_s": 971.4521490499901,
+      "server_ready_s": 2.106932369992137,
+      "warmup_seconds": 32.42867189500248,
+      "warm_prompt_usage": {
+        "completion_tokens": 1,
+        "prompt_tokens": 3930,
+        "total_tokens": 3931,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "warm_prompt_schemas": 7,
+      "validated_profile": "flash-next-mapped-32k",
+      "native_embedded_xhigh_warm": true,
+      "warm_native_render_sha256": "86fdbcea33a56a3785259dcce01df6245f83d924d436d4086cb011821c63ea6f",
+      "native_embedded_xhigh_scored": 6,
+      "warm_matches_full_first_scored_render": true,
+      "native_scored_renders": 6,
+      "native_prompt_sha256": [
+        "86fdbcea33a56a3785259dcce01df6245f83d924d436d4086cb011821c63ea6f",
+        "0bb6b83ed47b3931b65fe968c49899b93bf1f158ff5c7e654aabd5a2c7a739dc",
+        "1ffc48dde7d8f8db24a191fb5a9657a2dcf66a5e8d51f0b831f6a101a68e6e61",
+        "0de0452a5889eb095d8fd57a52559a26b51d1e0076b9f21a8549056caddd34a0",
+        "db8f219a6d02b6539df42ab1d2bfa9fcd8afcd6c12920cc6c63d5076ac8f92ec",
+        "0f2679abfced2d4dad46dce877339b65051fbc37b0ce73e816b864e9c7b4d37d"
+      ],
+      "first_effect_after_agent_start_s": 7.586975,
+      "effect_clock": "host filesystem timestamp of first successful tool result with verified descendant quiescence, minus Harbor agent start UTC",
+      "observations_support_handoff": false,
+      "handoff_disposition": null,
+      "outcome": {},
+      "agent_s": 900.108867,
+      "verify_s": 5.591315,
+      "harbor_s": 922.0454265890003,
+      "requests": 6,
+      "responses": 5,
+      "role_cache": [
+        3926,
+        4083,
+        8053,
+        10077,
+        10383
+      ],
+      "first_scored_cache_tokens": 3926,
+      "returned_output_tokens": 20773,
+      "exception": "AgentTimeoutError",
+      "clean_submit": false,
+      "server_closed": true,
+      "evidence": {
+        "path": "recovery/flash-next-rust-evidence.json",
+        "sha256": "bde3097b3d74848b8a25ce757feb36f8adc5391b1cf8d17d7a5a219f1eeedcc1"
+      },
+      "canonical": {
+        "path": "recovery/trials/h79-polyglot-rust-c-flash-next-rust/result.json",
+        "sha256": "8f9dfb2f5ed2ea0f90c3cb2e02f8c651d0f7509994d6f97d482756e6bcf77a4a"
+      },
+      "server_log": {
+        "path": "recovery/sessions/flash-next-rust/server.log",
+        "sha256": "73cc4c75c51d539369b2167db0b0e36a53e5a78bc9270b71704401e90149457b"
+      },
+      "cold_ready": {
+        "path": "recovery/sessions/flash-next-rust/ready.json",
+        "sha256": "aa293a8ebcd939aa1c13ff4aa9a04c6a5812a47f6d7fc58c72236768c879dd99"
+      },
+      "independent": {
+        "path": "recovery/audits/h79-polyglot-rust-c-flash-next-rust.json",
+        "sha256": "f9d4cd104c32fd323ae964ed25b3c83c0fbb86b169f03ecbe3be0f21516a4804"
+      },
+      "wire_hashes": {
+        "request-001.request.json": "69fa4ce24def82de4a4bea1c93b487cf8f10064b3b070e13d576e1e087b88470",
+        "request-001.response.bin": "2996b9889986925e557ea01b7c9f7b5e64bf469a34387e6d03539b4054697800",
+        "request-002.request.json": "a639e3fa4f37cc8eba3810055dbeb2984a46565ce2cb7101dc36cce05bee6183",
+        "request-002.response.bin": "1435932a0a008edd36c2ee4bb9f8071778d838cb70330b9ec1e2c4a366304413",
+        "request-003.request.json": "64022cfc0bd5a2e079e8fd8cd26d7260a89872011c79fa8b23162a42664e2c2c",
+        "request-003.response.bin": "ee8e1471a785db38b0abd980e880875cbf685321b1d6aceddcf8bb778a67b303",
+        "request-004.request.json": "478fc7c8a0091abbf4273ac9397f0fe94a580dfca471124cbf156ac6898eb949",
+        "request-004.response.bin": "ee9fd29237f0e8eb288cc026f5c49d0d4868f483e7bb1c630de9a73e6e4577e6",
+        "request-005.request.json": "3dc1d69a31d5dd37ab86b94e01a6a57bc690e7a782b289ec0c7d28fbe5ffa0a2",
+        "request-005.response.bin": "df1b9c5138faaa249f94a279c453ceb08cbeadc9e0f3a6795a4128a6e9fc829f",
+        "request-006.request.json": "f8a4b27f0b088cb298f3ab422a2ea12696223d177633fe8c17286e05b3077084"
+      },
+      "dispatched": true,
+      "task": "polyglot-rust-c",
+      "weight_verification": [
+        {
+          "method": "metadata",
+          "size": 10945504,
+          "sha256": "d63aed7c235572b3ce9ae2fa710d6c846a883db9b54a70f52d140a943e684274",
+          "seconds": 0.0004253390070516616,
+          "full_verification_id": "40eefc8bec46cb9ffc25814c6647ba3296ec2d49da309411d4ba51398d62eb59"
+        },
+        {
+          "method": "metadata",
+          "size": 102037973504,
+          "sha256": "0299b147e42517ff8fa3a4fa66d370c77ce01c44ed8cbc3451b7a42caad5fc10",
+          "seconds": 0.0003815969976130873,
+          "full_verification_id": "89c6cb133d270a54a584ec7692336689505c59cfdc1751502ee4d1e808334ef3"
+        }
+      ],
+      "memory": {
+        "receipt": {
+          "path": "recovery/flash-next-rust-memory/result.json",
+          "sha256": "3a708fb2c43cbcd6809266abe41a58696edb40029549fb2bbf152f87b4eed6fb"
+        },
+        "guard_passed": true,
+        "guard_trigger": null,
+        "failure": null,
+        "contained_elapsed_s": 965.4468617019884,
+        "cgroup_cleanup_verified": true,
+        "oom_observed": false
+      },
+      "prefix_warmup": {
+        "usage": {
+          "completion_tokens": 1,
+          "prompt_tokens": 3930,
+          "total_tokens": 3931,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 3930,
+          "prompt_ms": 32408.383,
+          "prompt_per_token_ms": 8.246407888040713,
+          "prompt_per_second": 121.26492086939356,
+          "predicted_n": 1,
+          "predicted_ms": 0.001,
+          "predicted_per_token_ms": 0.0,
+          "predicted_per_second": 0.0
+        },
+        "http_timeout_seconds": 900,
+        "seconds": 32.42867189500248
+      },
+      "isolation": {
+        "path": "recovery/trials/h79-polyglot-rust-c-flash-next-rust/agent-boundary.json",
+        "sha256": "58444b1163e9d613cc07fc6177d8367960df534b7126eec22dacbcc9e695924e"
+      },
+      "returned_native_calls": [
+        {
+          "request": "request-001",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash",
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 154,
+            "prompt_tokens": 3930,
+            "total_tokens": 4084,
+            "prompt_tokens_details": {
+              "cached_tokens": 3926
+            }
+          },
+          "backend_timings": {
+            "cache_n": 3926,
+            "prompt_n": 4,
+            "prompt_ms": 191.25,
+            "prompt_per_token_ms": 47.8125,
+            "prompt_per_second": 20.915032679738562,
+            "predicted_n": 154,
+            "predicted_ms": 6560.723,
+            "predicted_per_token_ms": 42.88054248366013,
+            "predicted_per_second": 23.32060048869614
+          }
+        },
+        {
+          "request": "request-002",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash",
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 3548,
+            "prompt_tokens": 4506,
+            "total_tokens": 8054,
+            "prompt_tokens_details": {
+              "cached_tokens": 4083
+            }
+          },
+          "backend_timings": {
+            "cache_n": 4083,
+            "prompt_n": 423,
+            "prompt_ms": 4275.395,
+            "prompt_per_token_ms": 10.107316784869978,
+            "prompt_per_second": 98.93822676033442,
+            "predicted_n": 3548,
+            "predicted_ms": 148883.294,
+            "predicted_per_token_ms": 41.97442740343953,
+            "predicted_per_second": 23.824029578496564
+          }
+        },
+        {
+          "request": "request-003",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 1772,
+            "prompt_tokens": 8306,
+            "total_tokens": 10078,
+            "prompt_tokens_details": {
+              "cached_tokens": 8053
+            }
+          },
+          "backend_timings": {
+            "cache_n": 8053,
+            "prompt_n": 253,
+            "prompt_ms": 3287.407,
+            "prompt_per_token_ms": 12.993703557312253,
+            "prompt_per_second": 76.96035203429328,
+            "predicted_n": 1772,
+            "predicted_ms": 73483.582,
+            "predicted_per_token_ms": 41.4927058159232,
+            "predicted_per_second": 24.100621551083346
+          }
+        },
+        {
+          "request": "request-004",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 145,
+            "prompt_tokens": 10239,
+            "total_tokens": 10384,
+            "prompt_tokens_details": {
+              "cached_tokens": 10077
+            }
+          },
+          "backend_timings": {
+            "cache_n": 10077,
+            "prompt_n": 162,
+            "prompt_ms": 2843.0,
+            "prompt_per_token_ms": 17.549382716049383,
+            "prompt_per_second": 56.982061202954625,
+            "predicted_n": 145,
+            "predicted_ms": 5732.972,
+            "predicted_per_token_ms": 39.812305555555554,
+            "predicted_per_second": 25.11786207921476
+          }
+        },
+        {
+          "request": "request-005",
+          "finish_reason": "tool_calls",
+          "tool_names": [
+            "bash"
+          ],
+          "usage": {
+            "completion_tokens": 15154,
+            "prompt_tokens": 10634,
+            "total_tokens": 25788,
+            "prompt_tokens_details": {
+              "cached_tokens": 10383
+            }
+          },
+          "backend_timings": {
+            "cache_n": 10383,
+            "prompt_n": 251,
+            "prompt_ms": 3382.825,
+            "prompt_per_token_ms": 13.477390438247012,
+            "prompt_per_second": 74.19834014470155,
+            "predicted_n": 15154,
+            "predicted_ms": 620008.173,
+            "predicted_per_token_ms": 40.91652959809938,
+            "predicted_per_second": 24.44000040625271
+          }
+        }
+      ],
+      "server_work_by_task_id": {
+        "6": {
+          "last_logged_generated": 100,
+          "last_logged_tokens_per_second": 23.23
+        },
+        "161": {
+          "last_logged_generated": 3484,
+          "last_logged_tokens_per_second": 23.79
+        },
+        "3711": {
+          "last_logged_generated": 1707,
+          "last_logged_tokens_per_second": 24.11
+        },
+        "5485": {
+          "last_logged_generated": 100,
+          "last_logged_tokens_per_second": 24.91
+        },
+        "5632": {
+          "last_logged_generated": 15096,
+          "last_logged_tokens_per_second": 24.44
+        }
+      },
+      "output_count_basis": "Returned output tokens are exact API usage; a server-progress sample on a discarded response is a lower bound and is separate."
+    }
+  ],
+  "scored_receipt_sha256": "5e4c00fbeb03726280368edee494210f801999a361f2e1e17effe90f99a78559",
+  "posthoc_verbatim_candidate_review": {
+    "scope": "Retrospective inspection of request 005 only; no extraction, execution or scoring of a reconstructed file.",
+    "campaign": "harbor-flash-next/recovery",
+    "trial": "h79-polyglot-rust-c-flash-next-rust",
+    "archive": {
+      "path_relative_to_campaign": "trials/h79-polyglot-rust-c-flash-next-rust/agent/worker/request-005.response.bin",
+      "bytes": 52372,
+      "sha256": "df1b9c5138faaa249f94a279c453ceb08cbeadc9e0f3a6795a4128a6e9fc829f",
+      "finish_reason": "tool_calls",
+      "assistant_content_bytes": 65,
+      "reasoning_utf8_bytes": 50321,
+      "reasoning_sha256": "fd777b90cf6d7aac1fb43a32257bd86ed8e3e71498a5bca37de4d5e1cd096edb",
+      "tool_names": [
+        "bash"
+      ],
+      "tool_effect_requested": "Create and list the submission directory."
+    },
+    "fenced_blocks_examined": 23,
+    "selected_regions": [
+      {
+        "block": 7,
+        "reasoning_lines_inclusive": [
+          158,
+          164
+        ],
+        "classification": "Annotated outline with named placeholders",
+        "utf8_bytes": 536,
+        "sha256": "a029d1249aa3a1c518d77688ed1067d60e68b2c9061d1cc2a47cff4e6ab631c0"
+      },
+      {
+        "block": 11,
+        "reasoning_lines_inclusive": [
+          289,
+          297
+        ],
+        "classification": "Combined outline with omitted implementations",
+        "utf8_bytes": 199,
+        "sha256": "d32e8169143ab816c55521fa1c2a879dc714d02ce9438a75c52c4a2c2fe56c13"
+      },
+      {
+        "block": 17,
+        "reasoning_lines_inclusive": [
+          506,
+          535
+        ],
+        "classification": "File header and abbreviated bodies with literal omissions in both sections",
+        "utf8_bytes": 1298,
+        "sha256": "3cb76008bd0932fac67b602fbd5460b6e784886ba65e0c19d2cb887e13b63365"
+      },
+      {
+        "block": 18,
+        "reasoning_lines_inclusive": [
+          543,
+          606
+        ],
+        "classification": "C++ section ending at the language boundary",
+        "utf8_bytes": 1585,
+        "sha256": "62accc05ad14a1ed4274e87e897dca6e8da4bfc60e07c08fbe72151205d8b06d"
+      },
+      {
+        "block": 22,
+        "reasoning_lines_inclusive": [
+          662,
+          686
+        ],
+        "classification": "Rust arithmetic and formatting helpers",
+        "utf8_bytes": 834,
+        "sha256": "aa493b095ddf1735c2982441fdfa53605985460e9ab0e459a51227ca8bc9e412"
+      },
+      {
+        "block": 23,
+        "reasoning_lines_inclusive": [
+          696,
+          726
+        ],
+        "classification": "Rust argument parsing and entry point, calling helpers from another block",
+        "utf8_bytes": 900,
+        "sha256": "b371602fcbc55bd5f0d133177d20934e82cf7939a58b8c92c631c9d4c0bc2bd1"
+      }
+    ],
+    "region_definition": "One-based reasoning_content line numbers, excluding fence lines. Hashes cover decoded UTF-8 content between fences, including its represented final newline.",
+    "finding": "No single complete verbatim Rust/C++ source block. Combined outlines contain placeholders. The last C++ section and Rust helpers and entry point occupy separate blocks. Testing any proposed full source would require editorial assembly.",
+    "canonical": {
+      "reward": 0,
+      "reward_valid": true,
+      "missing_artifact": "polyglot/main.rs",
+      "result_sha256": "8f9dfb2f5ed2ea0f90c3cb2e02f8c651d0f7509994d6f97d482756e6bcf77a4a",
+      "original_artifact_audit_sha256": "f9d4cd104c32fd323ae964ed25b3c83c0fbb86b169f03ecbe3be0f21516a4804"
+    },
+    "candidate_extracted": false,
+    "retrospective_verifier_run": false
+  }
+}

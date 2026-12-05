@@ -269,6 +269,38 @@ class HarborBudgetTests(unittest.TestCase):
                 "reasoning_budget_tokens" in limits, recipe == profile.QWEN_PROFILE
             )
 
+    def test_flash_next_uses_only_the_mapped_native_worker_recipe(self):
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        recipe = profile.FLASH_NEXT_PROFILE
+        for runner in ("worker", "worker-control"):
+            profile.validate_runner(recipe, runner)
+        for runner in (None, "pi", "terminus-2", "oracle"):
+            with self.subTest(runner=runner), self.assertRaises(ValueError):
+                profile.validate_runner(recipe, runner)
+        self.assertNotIn("flash-next-32k", profile.MODEL_PROFILES)
+        self.assertEqual(profile.model_name(recipe), "qwen38-flash-next")
+        limits = json.loads(
+            (
+                profile.LAB / "configs/recipe-inputs/166f69c7c3ef2da7-protocol.json"
+            ).read_bytes()
+        )
+        self.assertEqual(
+            profile.worker_inference(recipe, limits),
+            {
+                "temperature": 1.0,
+                "top_p": 0.95,
+                "top_k": 20,
+                "min_p": 0.0,
+                "presence_penalty": 0.0,
+                "repeat_penalty": 1.0,
+            },
+        )
+        self.assertEqual(limits["context_capacity_tokens"], 32768)
+        self.assertNotIn("reasoning_budget_tokens", limits)
+        self.assertNotIn("reasoning_deadline", limits)
+        self.assertFalse(limits.get("require_tool_call"))
+        self.assertFalse(profile.loop_policy("worker", recipe)["reasoning_loop"])
+
     def test_cancellation_requires_qualified_single_slot_binary(self):
         profile = import_module("examples.harbor-terminus.worker_profile")
         config = json.loads((profile.LAB / "configs/servers.json").read_bytes())[

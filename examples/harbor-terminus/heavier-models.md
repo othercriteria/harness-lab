@@ -49,3 +49,49 @@ The guard stopped the run before any generated token, native tool call or cached
 [DeepSeek qualification and timings](../../results/deepseek-tool-qualification-165.json) · [GPT-OSS qualification and audit receipts](../../results/harbor-gpt-oss-120b-165.json)
 
 Xolotl reports 178 prompt tokens/s at 6.1K tokens on a 24 GB RTX 4090, using its own mixed quant and NVMe. Its 8K-prompt ablation found a gain from 54 to 103 tokens/s when a layer’s experts were loaded once for the whole prompt. The retained Lab weights were on SATA SSD RAIDZ1 and ran with CPU experts, a 128-token microbatch and no explicit expert cache. The coding-pruned ISTA weights offer a different experiment with a 72.1 GB transformer and separate 110.6 GB lookup tables. The next admission should measure cold prompt, tool execution and cached continuation under the same host guard. [Single-card results](https://github.com/BarachielFallen/xolotl/tree/f7c561b7d4e1ca4ae9c7303adf253cc52fc28e16) · [DeepSeek follow-up and candidate weights](https://github.com/othercriteria/harness-lab/issues/171)
+
+## Qwen3.8-Flash-Next mapped Worker
+
+Select `--profile flash-next-mapped-32k` with an explicit Worker. The profile uses both retained IQ4_NL shards (102.05 GB total), CPU experts and the pinned 32,768-token mapped configuration. The native template defaults to xhigh thinking and preserves historical assistant reasoning. Sampling uses temperature 1, top-p 0.95, top-k 20, min-p 0, presence penalty 0 and repeat penalty 1. Tool choice is automatic. The normal Harbor Worker limits apply to generated tokens, requests and tools.
+
+Before each scored trial, Worker renders and warms its seven-tool task prompt with one output token. The cold warmup permits 900 seconds outside the scored agent clock. Prior mapped runs needed 87 and 240 seconds for their first 1,211 and 1,245 input tokens. Inspect `warm/<trial>/warmup.json` for server timings and `trials/<trial>/agent/worker/request-001.response.bin` for prefix reuse. Launch through the restoring transaction with a 140 GiB scope, zero scope swap, at least 160 GiB available on entry and the 128 MiB global swap-out guard.
+
+### What the two scored attempts did
+
+| Task | Agent time | Returned output tokens | Reward | Independent result |
+| --- | ---: | ---: | ---: | --- |
+| Log summary | 396.3 s | 7,393 | 1 | All 15 counts and the evidence-backed handoff passed. |
+| Rust/C++ polyglot | 900.1 s | 20,773 | 0 | No source file or final handoff. The sixth request timed out. |
+
+Flash-Next inspected the log format and checked its result with a second implementation using shell and awk. It demonstrated why counting severity words anywhere in a message gives the wrong answer. Its 16 model calls took 391.7 seconds, including 314.6 seconds of generation and 76.5 seconds of prompt evaluation. The first successful workspace action came 7.9 seconds into scored time. The separate initial weights check took 120.4 seconds, server startup took 20.4 seconds, and the one-token warmup processed 4,158 input tokens in 307.9 seconds. The first scored response reused 4,154 of them.
+
+On the polyglot, the model ran small compiler experiments in scratch files to check how the two languages parsed comments. Its fifth response explored a line-splicing technique and wrote out portions of a possible implementation in reasoning. That response used 15,154 tokens and 620 seconds of decode, then issued one shell call to create and list the destination directory. A separate reader found 23 fenced blocks in that response. Its full-file outline contained literal omissions, and subsequent blocks supplied separate fragments. There was no complete verbatim candidate to send to the verifier. The required source file was absent. Both attempts used separate servers and cold KV warmups. On Rust, the weights had recently been used, startup took 2.1 seconds, and a 3,930-token warmup took 32.4 seconds. This difference makes host and file residency important to report alongside first-prompt rates. The verifier phases took 5.9 and 5.6 seconds. [Frozen experiments and independent checks](../../results/harbor-flash-next-172.json)
+
+### Expert placement on this workstation
+
+These three fresh servers used the same IQ4_NL weights, native xhigh sampling, seed and 32K context. The latter two spent about 12,150 MiB of additional VRAM. The timing probes kept generated tool calls inert. Each server saw the same full 4,158-token Worker prompt, a short prompt, and the full prompt again with output capped at 128 tokens. A cold KV cache can coexist with resident weight pages.
+
+| Measure | CPU experts, no cache | 9 expert layers on GPU | Individual-expert cache |
+| --- | ---: | ---: | ---: |
+| First full prompt, backend prefill | 32.80 s | 27.58 s | 31.65 s |
+| Repeated full prompt, explicitly uncached prefill | 29.86 s | 24.92 s | 23.39 s |
+| First cached full prompt, decode | 26.48 tok/s | 28.99 tok/s | 25.80 tok/s |
+| Repeated cached full prompt, decode | 25.81 tok/s | 30.97 tok/s | 29.68 tok/s |
+| Full-prompt output length with a 128-token ceiling | 124 | 128 | 76 |
+| Minimum observed free VRAM | 14,118 MiB | 1,982 MiB | 2,027 MiB |
+
+The fixed placement used `--n-cpu-moe 39` in place of `--cpu-moe`. Both fixed placements explicitly disabled repacking and matched the expected mapped buffers. The dynamic treatment kept CPU experts and used `--moe-cache-mib 12150`. It cached 4,607 expert slots and logged a 77.4% hit rate for small microbatches and 22.8% for large ones. It had the fastest repeated prefill. The fixed GPU layers had the fastest first prefill and both cached decode rates, so we selected them for the scored follow-up. Output lengths differed even with the same seed. These single sequential measurements support a recipe choice for this host and workload. [Placement, cache and resource receipts](../../results/flash-next-expert-placement-172.json)
+
+### Scored Rust/C++ run with nine GPU expert layers
+
+The selected placement solved `polyglot-rust-c` in **728.7 seconds** of the 900-second agent budget. Harbor awarded 1.0, and Worker submitted a handoff supported by its tool observations. An independent evaluator compiled the same 3,545-byte file with both compilers and checked both executables on 14 inputs, including 92, 93, 94 and 100. The verifier phase took 6.2 seconds. The full wrapper took 797.2 seconds, including a fresh server and a 26.8-second prompt warmup.
+
+The two Rust runs used identical first-request bytes, native prompt renders, seed, task and image identities, sampling and harness limits. Across returned requests, decode rose from 24.3 to 28.8 tokens/s. Even at the higher rate the second response spent 448 seconds generating 12,803 tokens before issuing `mkdir`. Subsequent requests wrote the source, compiled it both ways, compared outputs and finalized. The improved attempt used 18,079 returned tokens in 11 requests. The baseline used 20,773 across five returned requests and timed out in its sixth. The improved run had at least 1,957 MiB of free VRAM across 892 samples. This pair establishes a verified solve on this workstation. The trajectories diverged on the first turn, so the difference in score cannot be attributed to throughput alone. [Matched Rust attempts and resource measurements](../../results/harbor-flash-next-cpu39-172.json)
+
+### Other Flash-Next performance evidence
+
+Flash-Next has 125B main parameters, of which 6B are active per token, plus 51B n-gram embedding parameters and a 4B multi-token prediction component. Keep the large lookup table off the accelerator while comparing ways to spend VRAM on the routed experts. The retained profile already uses the publisher’s thinking-mode sampling settings. Native low and medium effort are separate model treatments that can change the number and usefulness of generated tokens. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Qwen architecture paper](https://arxiv.org/abs/2608.30320)
+
+The pinned llama.cpp supports a GPU cache of individual experts and reports hits, misses and bytes uploaded separately for small and large microbatches. A previous 4K-slot smoke with an 8 GiB cache decoded its coding and planning replies at 21.35 and 24.10 tokens/s. The earlier mapped baseline measured 12.72 and 21.07 tokens/s on the same short prompts, with uncontrolled file residency. For a direct comparison, hold the quant, native sampling, observed device memory, and Worker prompt constant across cache and fixed-layer placements. Measure prefill and generation separately. [Pinned expert cache](https://github.com/ggml-org/llama.cpp/blob/ddf48f85c933c1f438212a02eb21e7b001d2d37d/src/llama-moe-cache.cpp#L602-L614)
+
+Alternative backends provide testable ideas and different operating points. NInfer reports 6.4% faster decode on a geometric mean across 45 paired 4090 measurements when pacing expert-cache updates, with identical generated tokens. Its experiments used IQ3_S and greedy sampling. Xolotl reports 127.8 decode tokens/s on a 24 GB RTX 4090 with a modified Swift 1.5 IQ3_XXS model. Reproducing that setup would be a joint model and runtime experiment. A separate llama.cpp fork found that default draft acceptance of 33–42% made native multi-token prediction slower than unassisted sampling under its tested conditions. For the Lab, qualify the actual draft weights and count accepted target tokens per wall second before adopting speculation. [NInfer measurements](https://github.com/iamwavecut/ninfer-all/blob/master/docs/qwen3-8-flash-next.md) · [Xolotl model identity and benchmark](https://github.com/BarachielFallen/xolotl/blob/f7c561b7d4e1ca4ae9c7303adf253cc52fc28e16/docs/xolotl/BENCHMARKS.md) · [Draft acceptance measurements](https://github.com/holden093/llama.cpp-qwen3.8-flash-next/tree/qwen3.8-flash-next)
