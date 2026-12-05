@@ -26,6 +26,7 @@ class Worker(BaseAgent):
         seed=19550,
         worker_total_tokens=None,
         reasoning_loop=False,
+        preloop_recovery=False,
         pi_reasoning_tokens=None,
         **kwargs,
     ):
@@ -36,6 +37,7 @@ class Worker(BaseAgent):
         self.worker_profile = worker_profile
         self.seed = seed
         self.worker_total_tokens = worker_total_tokens
+        self.preloop_recovery = preloop_recovery
         self.reasoning_loop = reasoning_loop
         self.pi_reasoning_tokens = pi_reasoning_tokens
         super().__init__(*args, **kwargs)
@@ -138,6 +140,7 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
                 str(self.seed),
                 *([str(self.worker_total_tokens)] if self.worker_total_tokens else []),
                 *(["--worker-reasoning-loop"] if self.reasoning_loop else []),
+                *(["--worker-preloop-recovery"] if self.preloop_recovery else []),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,
                 stderr=asyncio.subprocess.STDOUT,

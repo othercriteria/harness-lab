@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "at": "2026-12-05T14:19:44.583014+00:00",
+  "scope": "One additive matched C/Python original, retained prefix + first cycle versus #152 accounting with ordinary targeted-retry text. Exposed seed. Do not interpret more generated tokens as acceptance.",
+  "selection": {
+    "path": "cancellation-accounting-152/retention/selection.json",
+    "sha256": "64ea11bcbfad19c1b9420e040e1394943f4775aedbcbcfbf90bbc925a13ce6e0"
+  },
+  "feature_freeze": {
+    "path": "cancellation-accounting-152/retention/freeze.json",
+    "sha256": "f09635ba88195beb46feca536294b71377a4f958ad18668f78183cc571f3ce29"
+  },
+  "restoration": {
+    "path": "cancellation-accounting-152/retention/restoration-verification.json",
+    "sha256": "cb5a9e933bd5ed5feec1a5190c756956ffb6e7bffd5c6bf5eb965618b53de86e"
+  },
+  "calibration_and_baseline": {
+    "path": "cancellation-accounting-152/portable-results.json",
+    "sha256": "95fa0dd50b3b60a7cf94d944977cb222fd3358227a4b22f095430b6c42814a36"
+  },
+  "context_recoveries": [
+    {
+      "on_retry": 2,
+      "source_cut": 1,
+      "status": "full",
+      "fallback_reason": null,
+      "marker_offset": 43947,
+      "first_copy_start": 35617,
+      "first_copy_end": 36212,
+      "trace_cycles": 14,
+      "excluded_cycle_bytes": 7735,
+      "retained_bytes": 36212,
+      "omitted_earlier_bytes": 0,
+      "raw_source_prefix_sha256": "308af4079f6a2bf6a6e2e888e06268a53ebc57c4fb44d2b74641a136b55f40cb",
+      "min_reply_tokens": 1024,
+      "probes": [
+        {
+          "start_byte": 0,
+          "input_tokens": 14659,
+          "available_completion_tokens": 17853
+        }
+      ],
+      "receipt": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-002.preloop.json",
+        "sha256": "c1751211674182216baa052746d6ed9f4a2acdab8f8e88c7c13b6e3256cf5d71"
+      },
+      "on_wire": true,
+      "partial_tools_at_cut": 0,
+      "one_completed_copy_or_labelled_tail": true,
+      "prefix_and_cycle_match_original_bytes": true,
+      "native_renders_matched": [
+        {
+          "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/context-002.preloop-full.apply-template.response.json",
+          "sha256": "6e63cb76c534fcf11d2d214d8b17dca63bc1546fecb4b761500421977e847dd3"
+        }
+      ],
+      "same_messages_without_history_cost": {
+        "baseline": [
+          [
+            "context-002.before.apply-template.request.json",
+            4294
+          ]
+        ],
+        "with_history": [
+          [
+            "context-002.preloop-full.apply-template.request.json",
+            14659
+          ]
+        ],
+        "input_token_delta": 10365
+      },
+      "outgoing_request_sha256": "5ac083f23b156d9bc0a165e733de74b81ecfcf623cfa221175f15d94313cadb3",
+      "context_after_tokens": 14659
+    },
+    {
+      "on_retry": 4,
+      "source_cut": 3,
+      "status": "full",
+      "fallback_reason": null,
+      "marker_offset": 17525,
+      "first_copy_start": 9245,
+      "first_copy_end": 9935,
+      "trace_cycles": 12,
+      "excluded_cycle_bytes": 7590,
+      "retained_bytes": 9935,
+      "omitted_earlier_bytes": 0,
+      "raw_source_prefix_sha256": "806de352a95591e7117ba6e86a7204d1dc2e1d06e36564783f7f1bacec634214",
+      "min_reply_tokens": 1024,
+      "probes": [
+        {
+          "start_byte": 0,
+          "input_tokens": 7430,
+          "available_completion_tokens": 25082
+        }
+      ],
+      "receipt": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-004.preloop.json",
+        "sha256": "0a9351b4b9cf95cfff7b7891636d931a60eb13561acca922764bb1009ab1c037"
+      },
+      "on_wire": true,
+      "partial_tools_at_cut": 0,
+      "one_completed_copy_or_labelled_tail": true,
+      "prefix_and_cycle_match_original_bytes": true,
+      "native_renders_matched": [
+        {
+          "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/context-004.preloop-full.apply-template.response.json",
+          "sha256": "8a206b57d820c58cfc1fa085cc0ca59b58bea40a3bd2149d563884b6ac212885"
+        }
+      ],
+      "same_messages_without_history_cost": {
+        "baseline": [
+          [
+            "context-004.before.apply-template.request.json",
+            4616
+          ]
+        ],
+        "with_history": [
+          [
+            "context-004.preloop-full.apply-template.request.json",
+            7430
+          ]
+        ],
+        "input_token_delta": 2814
+      },
+      "outgoing_request_sha256": "2d8ae7b77acff59f2570146255807f73e8e41862fa1ab422d5fab18bde66ba12",
+      "context_after_tokens": 7430
+    },
+    {
+      "on_retry": 6,
+      "source_cut": 5,
+      "status": "full",
+      "fallback_reason": null,
+      "marker_offset": 10272,
+      "first_copy_start": 1488,
+      "first_copy_end": 2220,
+      "trace_cycles": 12,
+      "excluded_cycle_bytes": 8052,
+      "retained_bytes": 2220,
+      "omitted_earlier_bytes": 0,
+      "raw_source_prefix_sha256": "48309aaafc5e5a23a761a938209444229906999a58f8cefb59f340644a02f857",
+      "min_reply_tokens": 1024,
+      "probes": [
+        {
+          "start_byte": 0,
+          "input_tokens": 5660,
+          "available_completion_tokens": 26852
+        }
+      ],
+      "receipt": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-006.preloop.json",
+        "sha256": "37bcea48c4619bc070c385f9ac93b1eb44ab09a68fd09abe250d6c24ec163bb6"
+      },
+      "on_wire": true,
+      "partial_tools_at_cut": 0,
+      "one_completed_copy_or_labelled_tail": true,
+      "prefix_and_cycle_match_original_bytes": true,
+      "native_renders_matched": [
+        {
+          "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/context-006.preloop-full.apply-template.response.json",
+          "sha256": "2ae4adee321529bb63c285b054d96c5a659f9e695bac202a0c5e1492f5e88740"
+        }
+      ],
+      "same_messages_without_history_cost": {
+        "baseline": [
+          [
+            "context-006.before.apply-template.request.json",
+            5034
+          ]
+        ],
+        "with_history": [
+          [
+            "context-006.preloop-full.apply-template.request.json",
+            5660
+          ]
+        ],
+        "input_token_delta": 626
+      },
+      "outgoing_request_sha256": "95261c6281e1f9fed52989f35530f21701d457fc0fa111f564417d0ac85eaac8",
+      "context_after_tokens": 5660
+    },
+    {
+      "on_retry": 8,
+      "source_cut": 7,
+      "status": "full",
+      "fallback_reason": null,
+      "marker_offset": 12558,
+      "first_copy_start": 4046,
+      "first_copy_end": 5110,
+      "trace_cycles": 8,
+      "excluded_cycle_bytes": 7448,
+      "retained_bytes": 5110,
+      "omitted_earlier_bytes": 0,
+      "raw_source_prefix_sha256": "323b0fccb221398899a277a8b81711dc40dd5a0dfc281b611a1f5c4dc2995b50",
+      "min_reply_tokens": 1024,
+      "probes": [
+        {
+          "start_byte": 0,
+          "input_tokens": 6795,
+          "available_completion_tokens": 25717
+        }
+      ],
+      "receipt": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-008.preloop.json",
+        "sha256": "529c060418e02d79deb851a69393a54af7e4a83872290d824e9d267e4f69598d"
+      },
+      "on_wire": true,
+      "partial_tools_at_cut": 0,
+      "one_completed_copy_or_labelled_tail": true,
+      "prefix_and_cycle_match_original_bytes": true,
+      "native_renders_matched": [
+        {
+          "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/context-008.preloop-full.apply-template.response.json",
+          "sha256": "919c2c753cbce28e59197b844deeb698ce344b505e084d893d0d3d07bcd8c76b"
+        }
+      ],
+      "same_messages_without_history_cost": {
+        "baseline": [
+          [
+            "context-008.before.apply-template.request.json",
+            5433
+          ]
+        ],
+        "with_history": [
+          [
+            "context-008.preloop-full.apply-template.request.json",
+            6795
+          ]
+        ],
+        "input_token_delta": 1362
+      },
+      "outgoing_request_sha256": "0b11e7d3800e32cd6d60f7e0ed510250d923433f842b3089e8aa266e30983a8d",
+      "context_after_tokens": 6795
+    }
+  ],
+  "cuts_without_new_retry_selection": [],
+  "accounting_only": {
+    "trial": "h79-polyglot-c-py-cpy-accounted",
+    "task_checksum": "c5d1c5bed3d6672bec8ee55c49e60c5f503e540ee4aeedc5800d2fb71f9e7811",
+    "utc_start": "2026-12-05T13:39:01.213233Z",
+    "utc_finish": "2026-12-05T13:54:33.176756Z",
+    "whole_harbor_s": 931.9642167809943,
+    "agent_s": 900.012827,
+    "verifier_s": 15.730734,
+    "harbor_reward": 0.0,
+    "status": null,
+    "reason": null,
+    "exception": "AgentTimeoutError",
+    "measured_completed_output": 29173,
+    "original_handoff": null,
+    "calls_in_outcome": null,
+    "workspace_actions": 8,
+    "all_tool_receipts_by_mode": {
+      "execute": 8
+    },
+    "fresh_context_resets": null,
+    "receipts": {
+      "harbor": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/result.json",
+        "sha256": "9027bf70dd18089b4f7ccf13c47bd3b14c3a72f6a8c442193d8b571d8bb3a59c"
+      },
+      "phase_timing": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/timing.json",
+        "sha256": "8e50247e0c1b2bdb8b7c00502aa7044af1e2288bdd3af327c2efefb6a0beeea2"
+      },
+      "initial_template": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/context-001.before.apply-template.response.json",
+        "sha256": "bf10ba62f08141e5e3cb8278cb60f2445b27f8eb32a4667a808e30632847b792"
+      },
+      "images": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/image-binding.json",
+        "sha256": "bfa6cf7c3b9942b6131baefa2864954745ad098485c3f75ef07cd76806946b20"
+      },
+      "server_launch": {
+        "path": "cancellation-accounting-152/sessions/cpy-accounted/launch.json",
+        "sha256": "8bbcc89a1515820246349a0f27d62ba6eb95bbc98a30f0a76f6b50dad109a217"
+      },
+      "server_close": {
+        "path": "cancellation-accounting-152/sessions/cpy-accounted/server-closed.json",
+        "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+      },
+      "cell": {
+        "path": "cancellation-accounting-152/cpy-accounted-cell.json",
+        "sha256": "5284cc18b150383e25857f76aa879bbe313481407c7f892f64f4f3033802dda8"
+      },
+      "scored_server_log": {
+        "path": "cancellation-accounting-152/sessions/cpy-accounted/server.log",
+        "sha256": "1c7a7b32d9db258f2c6bb6b2e2db26693fe1dc2b40b7a2324de28d73816cd9b6"
+      },
+      "independent": {
+        "path": "cancellation-accounting-152/audits/h79-polyglot-c-py-cpy-accounted.json",
+        "sha256": "4f937ca7dc1824bd7576b793708b1a8b8f3730a33efa172c2de8e901067ed1bd"
+      }
+    },
+    "dispatch_to_wrapper_return_s": 957.382437488006,
+    "server_ready_s": 16.794254859007197,
+    "warm_http_s": 1.597297061001882,
+    "image_ids": {
+      "agent": "sha256:2743a7e32717f4099e0228bfb1e86086e82ae30ab05bf0e7e11ba5e09bce7ac7",
+      "verifier": "sha256:2ca213bfd5fd32cdc0cc1fb0c50a5da932895dfc3c3b1532deb6d061ddce18af"
+    },
+    "same_task_images": true,
+    "same_task_checksum": true,
+    "same_initial_template": true,
+    "requests": [
+      {
+        "request": 1,
+        "advertised_cap": 28321,
+        "wall_s": 96.37165350600844,
+        "baseline_s": 0.013265544985188171,
+        "baseline_available": true,
+        "settlement_s": 0.04396570901735686,
+        "wire_sha256": "4cd5b9bb320b2e0408a61f36f0add77dafb91197a9bdd5db1257fe61cf2c9537",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 12483
+      },
+      {
+        "request": 2,
+        "advertised_cap": 28275,
+        "wall_s": 0.9639795389957726,
+        "baseline_s": 0.013471913000103086,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "2499fb49dab0662c80450c26c1da439edcd17b84770b3c6dd61e6a67386610fe",
+        "state": "complete",
+        "measured_output": 60,
+        "reasoning_bytes": 35,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "c9ba621a0a0e00d4947ada0723998e218a78231412b9f97c0d1a68e5a2768b23"
+      },
+      {
+        "request": 3,
+        "advertised_cap": 28108,
+        "wall_s": 104.65652466498432,
+        "baseline_s": 0.01231575701967813,
+        "baseline_available": true,
+        "settlement_s": 0.04624721402069554,
+        "wire_sha256": "5eefbbaab644eb3dd3dfc1cd4216b21b52192de9f6a7afa2f6cd3c0ae08ca435",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 13810
+      },
+      {
+        "request": 4,
+        "advertised_cap": 28062,
+        "wall_s": 0.9963636499887798,
+        "baseline_s": 0.012566509016323835,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "450ae3196adf4c60cb40ed4d4c3028c8e32281dd796886e138d6165688e0d485",
+        "state": "complete",
+        "measured_output": 67,
+        "reasoning_bytes": 60,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "76c18c67e69c7baec9bb2efd3870638e43e41161e61d61b27d16ce11001b9835"
+      },
+      {
+        "request": 5,
+        "advertised_cap": 27804,
+        "wall_s": 102.15537994899205,
+        "baseline_s": 0.011855380987981334,
+        "baseline_available": true,
+        "settlement_s": 0.046945089008659124,
+        "wire_sha256": "d302bb2265c16ba115989e8ce791eff4faf1a23694e39804e843fc4228c7204a",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 13772
+      },
+      {
+        "request": 6,
+        "advertised_cap": 27758,
+        "wall_s": 34.222992188995704,
+        "baseline_s": 0.012684761983109638,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "85db713dc6d828159a34829d21e97db4f3ed89a72b380407e45858efe12b1531",
+        "state": "complete",
+        "measured_output": 4055,
+        "reasoning_bytes": 13699,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "795233dff1a17bd54c66b8a9491b885c1c46b2a616cfbc6582652af47cf7940d"
+      },
+      {
+        "request": 7,
+        "advertised_cap": 23573,
+        "wall_s": 65.13823315899936,
+        "baseline_s": 0.013463197014061734,
+        "baseline_available": true,
+        "settlement_s": 0.046074949990725145,
+        "wire_sha256": "3f1acc6894251bd020491ab17ed30b63266b1b3d09d3f8a1b9ff9a454aca5977",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 9093
+      },
+      {
+        "request": 8,
+        "advertised_cap": 23527,
+        "wall_s": 1.3661838019907009,
+        "baseline_s": 0.012653574987780303,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "62995062ed5275ff9fc3f3185a5e0f7063b3e35fda880ac5242de90d445f1145",
+        "state": "complete",
+        "measured_output": 130,
+        "reasoning_bytes": 44,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "a374e2628c2595a53c3c1bf9be7c00aef33a80e823acc3dde85fac29bb604fb3"
+      },
+      {
+        "request": 9,
+        "advertised_cap": 23251,
+        "wall_s": 144.12658791200374,
+        "baseline_s": 0.012762430007569492,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "2ecfa53e1473c32fdb37f63da2a484510552176170800c2d2676a2f00a43b2c0",
+        "state": "complete",
+        "measured_output": 19652,
+        "reasoning_bytes": 56831,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "e10bb8f7528fa6d2e302ace662c44122b21d6810b36e92c6c7b680b6d5975862"
+      },
+      {
+        "request": 10,
+        "advertised_cap": 2048,
+        "wall_s": 16.16722005599877,
+        "baseline_s": 0.014255268004490063,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "9f4724afea71d793907aedab23ff7223c2acffd7cc8203383f10a40e4db81862",
+        "state": "complete",
+        "measured_output": 1761,
+        "reasoning_bytes": 40,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "checkpoint_context"
+        ],
+        "response_sha256": "5b9418762354e68636b0833e0e96df9f311397c7f02a6afb152279ac081d7a99"
+      },
+      {
+        "request": 11,
+        "advertised_cap": 27935,
+        "wall_s": 1.1408561769931111,
+        "baseline_s": 0.011871397000504658,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "c17689fdba6da24a225caecb89a14f5bc2a0ed1c7ce38d5c0698cafea21bd2cd",
+        "state": "complete",
+        "measured_output": 67,
+        "reasoning_bytes": 29,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "abe2070fa80574ee59351a108eadfd505b48eddea2cce5db64edeff02ba762a4"
+      },
+      {
+        "request": 12,
+        "advertised_cap": 27017,
+        "wall_s": 153.43281999701867,
+        "baseline_s": 0.011106677004136145,
+        "baseline_available": true,
+        "settlement_s": 0.04383005198906176,
+        "wire_sha256": "6050553d5c03bcc1072b42c9d47f71d24753aefb2602ea05bd42a2702fca8ddd",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 20436
+      },
+      {
+        "request": 13,
+        "advertised_cap": 26971,
+        "wall_s": 27.9457029440091,
+        "baseline_s": 0.011235156009206548,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "693f2d30ac2743ad7c0e08223ec8624dbfbcfba70b8a776d8cb0b28b41d89dfe",
+        "state": "complete",
+        "measured_output": 3232,
+        "reasoning_bytes": 11040,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "bb873adec7bbf380d50fc1305d311becbe5deac2e849d0ab95cf51f521e3ba3e"
+      },
+      {
+        "request": 14,
+        "advertised_cap": 23636,
+        "wall_s": 123.76808316301322,
+        "baseline_s": 0.01202211799682118,
+        "baseline_available": true,
+        "settlement_s": 0.04495615398627706,
+        "wire_sha256": "1a0847a25c2a36b974a96d1bbc49e14cd35027e7695850e3f376cb699ac47ad7",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 16450
+      },
+      {
+        "request": 15,
+        "advertised_cap": 16004,
+        "wall_s": 1.7815369489835575,
+        "baseline_s": 0.012995829019928351,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "8fa6706ed17d88cbcbd40a3c6409691dad7e3669d8b659b06cfb9b77edbf59e0",
+        "state": "complete",
+        "measured_output": 149,
+        "reasoning_bytes": 79,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "b18305349c0f8d67a31b7eb5363d350499402f8be9344976a3854a96ed40df31"
+      },
+      {
+        "request": 16,
+        "advertised_cap": 15855,
+        "wall_s": null,
+        "baseline_s": null,
+        "baseline_available": null,
+        "settlement_s": null,
+        "wire_sha256": "0868526f59b926531e7202a0979319b8eeec0117d216d916d298e8f2971ad18d",
+        "state": "no_terminal_usage_or_cut",
+        "wire_bytes": 654766
+      }
+    ],
+    "cuts": [
+      {
+        "request": 1,
+        "advertised_cap": 28321,
+        "charged": 12483,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 15838,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 118589,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 6,
+        "copies": 14,
+        "block_bytes": 595,
+        "reasoning_offset_bytes": 43947,
+        "detection_s": 96.30510482902173,
+        "interrupt_return_s": 96.37135639699409,
+        "pre_total": 1,
+        "post_total": 12484,
+        "global_delta": 12483,
+        "reconciliation_s": 0.04396570901735686,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-001.repetition.json",
+            "sha256": "c308976de3308dc87cff2cb121ae92850cbca029516266da4a531f2b15ecdac5"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-001.stream.sse",
+            "sha256": "18be48c3eadab552556dc04e163ea68afdc88a18300fc333a98f2b9fce6be49c"
+          }
+        },
+        "next_completed_request": 2,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "ls -la /app/polyglot/ 2>&1; ls /app 2>&1",
+            "exit": 0,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/tool-001.result.json",
+              "sha256": "733e97930161aea184775f91912dd896c8e5fefaa1fb8e65fb4084e02031ae16"
+            }
+          }
+        ]
+      },
+      {
+        "request": 3,
+        "advertised_cap": 28108,
+        "charged": 13810,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 14298,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 104719,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 7,
+        "copies": 11,
+        "block_bytes": 799,
+        "reasoning_offset_bytes": 46677,
+        "detection_s": 104.59703000000445,
+        "interrupt_return_s": 104.65622099398752,
+        "pre_total": 12544,
+        "post_total": 26354,
+        "global_delta": 13810,
+        "reconciliation_s": 0.04624721402069554,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-003.repetition.json",
+            "sha256": "26d59bc458bf8c0f96d385e976de12a68fd7e2bd0b8ca5b02ac9ac4943b57c8f"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-003.stream.sse",
+            "sha256": "1b144415fc5214acb19e7c2e9f8233cd9e6f8a17d860bf655da8e5ec5a684eb1"
+          }
+        },
+        "next_completed_request": 4,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "ls -la /app; which python3 gcc; python3 --version; gcc --version | head -1",
+            "exit": 0,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/tool-002.result.json",
+              "sha256": "adba1282faae02bf4bfebb62b0b6c47bf1d0aeaaf1744d48f9a6bb9fe7bb8c57"
+            }
+          }
+        ]
+      },
+      {
+        "request": 5,
+        "advertised_cap": 27804,
+        "charged": 13772,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 14032,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 90880,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 21,
+        "copies": 6,
+        "block_bytes": 2707,
+        "reasoning_offset_bytes": 45414,
+        "detection_s": 102.09552873199573,
+        "interrupt_return_s": 102.15508796001086,
+        "pre_total": 26421,
+        "post_total": 40193,
+        "global_delta": 13772,
+        "reconciliation_s": 0.046945089008659124,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-005.repetition.json",
+            "sha256": "a8f58345f7dfbc861b1969d864ae825e8f7838800150b274276446438fbe4b41"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-005.stream.sse",
+            "sha256": "5208f6c9025ee2fbc8abcc4068f8fcb0879334abe59851dedd13b3d7f4b27093"
+          }
+        },
+        "next_completed_request": 6,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "mkdir -p /app/polyglot && cd /tmp && cat > t.c <<'EOF'",
+            "exit": 0,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/tool-003.result.json",
+              "sha256": "543ae710b2350f2cfc926a08e10ea389de1dc01d498d7801402d7f0ef5fc0297"
+            }
+          }
+        ]
+      },
+      {
+        "request": 7,
+        "advertised_cap": 23573,
+        "charged": 9093,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 14480,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 77732,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 21,
+        "copies": 6,
+        "block_bytes": 3117,
+        "reasoning_offset_bytes": 29577,
+        "detection_s": 65.07775620400207,
+        "interrupt_return_s": 65.13790781598072,
+        "pre_total": 44248,
+        "post_total": 53341,
+        "global_delta": 9093,
+        "reconciliation_s": 0.046074949990725145,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-007.repetition.json",
+            "sha256": "c61cf8b30bbbd1d4a52c932c4de8fd03a2152f579a9b6183824e291ea9b4197c"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-007.stream.sse",
+            "sha256": "ce71ce012717bbb480a9210aec91992219bedd7791ea29c22c9059a0111c6e31"
+          }
+        },
+        "next_completed_request": 8,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "cd /tmp && cat > t.c <<'EOF'",
+            "exit": 127,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/tool-004.result.json",
+              "sha256": "1b48cd637f53f0a4b6618b4a24a384c853c41fe557ba435cf4a9894575044f41"
+            }
+          }
+        ]
+      },
+      {
+        "request": 12,
+        "advertised_cap": 27017,
+        "charged": 20436,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 6581,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 35686,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 25,
+        "copies": 6,
+        "block_bytes": 3574,
+        "reasoning_offset_bytes": 68062,
+        "detection_s": 153.37670485899434,
+        "interrupt_return_s": 153.43249272101093,
+        "pre_total": 74951,
+        "post_total": 95387,
+        "global_delta": 20436,
+        "reconciliation_s": 0.04383005198906176,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-012.repetition.json",
+            "sha256": "e37995c8033e807e54a2c9618372ae2cd53d53a1c25ee061487d5944eec3f8fc"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-012.stream.sse",
+            "sha256": "395fa475b86d773b4f5bc13d41a5d53c973a2c19149156f961a72d51c63186f2"
+          }
+        },
+        "next_completed_request": 13,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "cd /tmp && cat > t.py <<'EOF'",
+            "exit": 0,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/tool-007.result.json",
+              "sha256": "31ff97cf14d81c3ba719449273cf767462f7bf656eb18bddb25ba0147bf8e042"
+            }
+          }
+        ]
+      },
+      {
+        "request": 14,
+        "advertised_cap": 23636,
+        "charged": 16450,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 7186,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 16004,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 4,
+        "copies": 17,
+        "block_bytes": 503,
+        "reasoning_offset_bytes": 50374,
+        "detection_s": 123.71004375402117,
+        "interrupt_return_s": 123.76776251901174,
+        "pre_total": 98619,
+        "post_total": 115069,
+        "global_delta": 16450,
+        "reconciliation_s": 0.04495615398627706,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-014.repetition.json",
+            "sha256": "935d8105370081e5ed6ba463c85ecacc01fa44e79548eb6b607c2e68e224fbc4"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/request-014.stream.sse",
+            "sha256": "c2950fc9db1cdef936ba0321c74c1bda634e1e94b03c7dcedb6b567d85ccfa93"
+          }
+        },
+        "next_completed_request": 15,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "cd /tmp && cat > t4.py <<'EOF'",
+            "exit": 0,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-accounted/agent/worker/tool-008.result.json",
+              "sha256": "782757821d99546f00e7f24aff34bfaf18dd0e372cde0b4966d0444e62bc9e18"
+            }
+          }
+        ]
+      }
+    ],
+    "detector_cuts": 6,
+    "unclosed_requests": [
+      {
+        "request": 16,
+        "advertised_cap": 15855,
+        "wall_s": null,
+        "baseline_s": null,
+        "baseline_available": null,
+        "settlement_s": null,
+        "wire_sha256": "0868526f59b926531e7202a0979319b8eeec0117d216d916d298e8f2971ad18d",
+        "state": "no_terminal_usage_or_cut",
+        "wire_bytes": 654766
+      }
+    ],
+    "base_probe": {
+      "available": 15,
+      "missing": 0,
+      "timed": 15,
+      "median_s": 0.012653574987780303,
+      "sum_s": 0.18852551403688267,
+      "settlement_sum_s": 0.2720191680127755,
+      "settlements_timed": 6
+    },
+    "detector_cut_debits": 86044,
+    "allowance_released_vs_each_advertised_cap": 72415,
+    "reported_cut_or_transport_reserve": null,
+    "reported_total_spent": null,
+    "unexplained_or_non_detector_reserve": null,
+    "budget_reconciled": null,
+    "aggregate_actual_output": null,
+    "unclosed_advertised_cap_total": 15855,
+    "reconstructed_full_debit_for_unreturned_streams": 15855,
+    "reconstructed_conservative_charge": 131072,
+    "reconstructed_within_ceiling": true,
+    "unclosed_budget_classification": "Nonempty SSE proves dispatch. The full advertised maximum remains reserved by the frozen on-dispatch policy; the agent exited before persisting an aggregate, so this is reconstructed accounting. Actual usage is unknown.",
+    "stop_class": "time_limit",
+    "native_headers": {
+      "renders": 17,
+      "low": 17
+    },
+    "server_args_no_sleep": true,
+    "weights": {
+      "target": [
+        {
+          "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+          "bytes": 17627940768
+        }
+      ],
+      "draft": [
+        {
+          "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0",
+          "bytes": 503889952
+        }
+      ]
+    },
+    "checks": {
+      "accepted": false,
+      "missing": "polyglot/main.py.c",
+      "artifacts": {},
+      "cases": null,
+      "languages": {}
+    },
+    "review": {
+      "handoff": "absent",
+      "implementation": "rejected",
+      "evidence": "The requested /app/polyglot/main.py.c was missing from the sealed transfer. The agent explored temporary compile examples and inspected the workspace; it did not deliver a runnable program. Upstream reward 0, independent file-presence check failed. No documented partial capability on the required submitted artifact."
+    },
+    "known_prompt_tokens_completed_responses": 80273,
+    "all_dispatched_prompt_token_measurements": 126047
+  },
+  "retention": {
+    "trial": "h79-polyglot-c-py-cpy-retained",
+    "task_checksum": "c5d1c5bed3d6672bec8ee55c49e60c5f503e540ee4aeedc5800d2fb71f9e7811",
+    "utc_start": "2026-12-05T14:15:17.936210Z",
+    "utc_finish": "2026-12-05T14:19:03.619984Z",
+    "whole_harbor_s": 225.6896935029945,
+    "agent_s": 193.789099,
+    "verifier_s": 15.758629,
+    "harbor_reward": 0.0,
+    "status": "BudgetExceeded",
+    "reason": "Whole-stage wall deadline expired",
+    "exception": "RuntimeError",
+    "measured_completed_output": 382,
+    "original_handoff": null,
+    "calls_in_outcome": 8,
+    "workspace_actions": 3,
+    "all_tool_receipts_by_mode": {
+      "execute": 3
+    },
+    "fresh_context_resets": 0,
+    "receipts": {
+      "harbor": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/result.json",
+        "sha256": "3c3cdb53208455625441785b7eefd9bdd9e34bd22bbcddcb2b3873a16a593c43"
+      },
+      "phase_timing": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/timing.json",
+        "sha256": "44b65e24104c4d4b4030a016fcc295645af6e02a6aa558a0400281fd3a80a66d"
+      },
+      "worker_outcome": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/outcome.json",
+        "sha256": "a6a3551056111961d88e5f1d821ebc3f9564dbf8a48dee76c6f729f1ab1028d7"
+      },
+      "initial_template": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/context-001.before.apply-template.response.json",
+        "sha256": "bf10ba62f08141e5e3cb8278cb60f2445b27f8eb32a4667a808e30632847b792"
+      },
+      "images": {
+        "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/image-binding.json",
+        "sha256": "bfa6cf7c3b9942b6131baefa2864954745ad098485c3f75ef07cd76806946b20"
+      },
+      "server_launch": {
+        "path": "cancellation-accounting-152/sessions/cpy-retained/launch.json",
+        "sha256": "5056c8bc0b3173c3ad621bf9e6f86be6d9f47121b7538d731bab73fb36e84b81"
+      },
+      "server_close": {
+        "path": "cancellation-accounting-152/sessions/cpy-retained/server-closed.json",
+        "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+      },
+      "cell": {
+        "path": "cancellation-accounting-152/cpy-retained-cell.json",
+        "sha256": "af93270c78da98a7e4bf224d432b3afb3a068d7ef4123b4b7c654502dca96a55"
+      },
+      "scored_server_log": {
+        "path": "cancellation-accounting-152/sessions/cpy-retained/server.log",
+        "sha256": "76de291adc06e605a30ee192db69912252a16f9d76375eb698f4772ced2a002e"
+      },
+      "independent": {
+        "path": "cancellation-accounting-152/audits/h79-polyglot-c-py-cpy-retained.json",
+        "sha256": "e659bdec3b0886b9bc829ab3a3253da25e30f5fd617440e52953300b8ffe145c"
+      }
+    },
+    "dispatch_to_wrapper_return_s": 255.25770971298334,
+    "server_ready_s": 17.06145283198566,
+    "warm_http_s": 1.6066914449911565,
+    "image_ids": {
+      "agent": "sha256:2743a7e32717f4099e0228bfb1e86086e82ae30ab05bf0e7e11ba5e09bce7ac7",
+      "verifier": "sha256:2ca213bfd5fd32cdc0cc1fb0c50a5da932895dfc3c3b1532deb6d061ddce18af"
+    },
+    "same_task_images": true,
+    "same_task_checksum": true,
+    "same_initial_template": true,
+    "requests": [
+      {
+        "request": 1,
+        "advertised_cap": 28321,
+        "wall_s": 96.83520211599534,
+        "baseline_s": 0.015200952009763569,
+        "baseline_available": true,
+        "settlement_s": 0.04680270500830375,
+        "wire_sha256": "4cd5b9bb320b2e0408a61f36f0add77dafb91197a9bdd5db1257fe61cf2c9537",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 12483
+      },
+      {
+        "request": 2,
+        "advertised_cap": 17853,
+        "wall_s": 4.438961646985263,
+        "baseline_s": 0.012654459016630426,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "5ac083f23b156d9bc0a165e733de74b81ecfcf623cfa221175f15d94313cadb3",
+        "state": "complete",
+        "measured_output": 79,
+        "reasoning_bytes": 94,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "78316631a9273aa899d3dd1b7492add27c8c1df1049e95650038f65492628c13"
+      },
+      {
+        "request": 3,
+        "advertised_cap": 17634,
+        "wall_s": 34.99808632399072,
+        "baseline_s": 0.01320550698437728,
+        "baseline_available": true,
+        "settlement_s": 0.0465894139779266,
+        "wire_sha256": "8751f4b5fd7b56fab401079d222413bcccd488d78cab2cdee4db6142573b28d8",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 4922
+      },
+      {
+        "request": 4,
+        "advertised_cap": 25082,
+        "wall_s": 2.5901331799977925,
+        "baseline_s": 0.013241523993201554,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "2d8ae7b77acff59f2570146255807f73e8e41862fa1ab422d5fab18bde66ba12",
+        "state": "complete",
+        "measured_output": 158,
+        "reasoning_bytes": 95,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "98bcd3a21d56f63128481290764a3252ae70a58849ad57ccd56a6e5757388078"
+      },
+      {
+        "request": 5,
+        "advertised_cap": 24767,
+        "wall_s": 17.84079561199178,
+        "baseline_s": 0.012177630997030064,
+        "baseline_available": true,
+        "settlement_s": 0.04623419500421733,
+        "wire_sha256": "ff98baa45a8d1fe4c1bdb7108a189c0cc4e5f9f32be8f5070c61093b43c3ce66",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 2845
+      },
+      {
+        "request": 6,
+        "advertised_cap": 26852,
+        "wall_s": 1.7803380850236863,
+        "baseline_s": 0.012985422014025971,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "95261c6281e1f9fed52989f35530f21701d457fc0fa111f564417d0ac85eaac8",
+        "state": "complete",
+        "measured_output": 145,
+        "reasoning_bytes": 95,
+        "end": "tool_calls",
+        "proposed_tools": [
+          "bash"
+        ],
+        "response_sha256": "277f119d7a91cb54004222f120d34262c5a8a945f33c042adc820c4a8c01e3c8"
+      },
+      {
+        "request": 7,
+        "advertised_cap": 26556,
+        "wall_s": 20.56091693500639,
+        "baseline_s": 0.012331211008131504,
+        "baseline_available": true,
+        "settlement_s": 0.04715115099679679,
+        "wire_sha256": "a0588b5f96998ae01dc62a72b7eae004760e149b23c1fcae7b50063e7567d250",
+        "state": "detector_cut",
+        "measured_output": null,
+        "charge": 3143
+      },
+      {
+        "request": 8,
+        "advertised_cap": 25717,
+        "wall_s": 13.329789982002694,
+        "baseline_s": 0.011784770991653204,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "0b11e7d3800e32cd6d60f7e0ed510250d923433f842b3089e8aa266e30983a8d",
+        "state": "no_terminal_usage_or_cut",
+        "wire_bytes": 518191
+      }
+    ],
+    "cuts": [
+      {
+        "request": 1,
+        "advertised_cap": 28321,
+        "charged": 12483,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 15838,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 118589,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 6,
+        "copies": 14,
+        "block_bytes": 595,
+        "reasoning_offset_bytes": 43947,
+        "detection_s": 96.75921451600152,
+        "interrupt_return_s": 96.82970283500617,
+        "pre_total": 1,
+        "post_total": 12484,
+        "global_delta": 12483,
+        "reconciliation_s": 0.04680270500830375,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-001.repetition.json",
+            "sha256": "d82ca4db9884b493927d8f84f53e2f5055008f42af5b8d112444264ce66e58e3"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-001.stream.sse",
+            "sha256": "7031cc9f3c1fd3512fcef624fd36db97986afa1df2263717bb3289a946ca9287"
+          }
+        },
+        "next_completed_request": 2,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "ls -la /app/polyglot/ 2>&1; python3 --version; gcc --version | head -1",
+            "exit": 0,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/tool-001.result.json",
+              "sha256": "9a5fb8d3eab73f5c896beb75e1678799f42f7cafb26fa0593d1e6e5c44532bba"
+            }
+          }
+        ]
+      },
+      {
+        "request": 3,
+        "advertised_cap": 17634,
+        "charged": 4922,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 12712,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 113588,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 4,
+        "copies": 12,
+        "block_bytes": 690,
+        "reasoning_offset_bytes": 17525,
+        "detection_s": 34.9322162779863,
+        "interrupt_return_s": 34.992544852982974,
+        "pre_total": 12563,
+        "post_total": 17485,
+        "global_delta": 4922,
+        "reconciliation_s": 0.0465894139779266,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-003.repetition.json",
+            "sha256": "91c45fc916619e9bab72a70f8a5d54fb52fa7e9b6beeedc0a92457e78883b020"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-003.stream.sse",
+            "sha256": "94675244a264d7e8fbd7eb2e60bc71f0686ba42704baa85d950066a3d2f77d96"
+          }
+        },
+        "next_completed_request": 4,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "mkdir -p /app/polyglot && cat > /tmp/test1.py.c <<'EOF'",
+            "exit": 0,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/tool-002.result.json",
+              "sha256": "b46c21989848995fea97c93eb26cdaf65dcc7b950066f13a2413c3e66de44511"
+            }
+          }
+        ]
+      },
+      {
+        "request": 5,
+        "advertised_cap": 24767,
+        "charged": 2845,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 21922,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 110585,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 5,
+        "copies": 12,
+        "block_bytes": 732,
+        "reasoning_offset_bytes": 10272,
+        "detection_s": 17.780062837002333,
+        "interrupt_return_s": 17.83893468900351,
+        "pre_total": 17643,
+        "post_total": 20488,
+        "global_delta": 2845,
+        "reconciliation_s": 0.04623419500421733,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-005.repetition.json",
+            "sha256": "59a70008f30d8beae685aa82d8f4f1fcee34c1ff6a50e2e58769f07edb049fa1"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-005.stream.sse",
+            "sha256": "fe7ebb947e243c7256a3b0f90dbd269970e9635f34be8f13766b40a74c8d8841"
+          }
+        },
+        "next_completed_request": 6,
+        "next_actions_executed": [
+          {
+            "tool": "execute",
+            "command_first_line": "cat > /tmp/test2.py.c <<'EOF'",
+            "exit": 0,
+            "quiescent": true,
+            "receipt": {
+              "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/tool-003.result.json",
+              "sha256": "fa887cf4395b6482e5320aa1a25f0249021027e49a7faeb984f376d1c5198f42"
+            }
+          }
+        ]
+      },
+      {
+        "request": 7,
+        "advertised_cap": 26556,
+        "charged": 3143,
+        "basis": "owned_metrics_upper_bound",
+        "unused_reservation": 23413,
+        "actual_per_request_completion_tokens": null,
+        "remaining_after": 107297,
+        "reason": "lifetime generation delta across idle endpoints",
+        "period_paragraphs": 8,
+        "copies": 8,
+        "block_bytes": 1064,
+        "reasoning_offset_bytes": 12558,
+        "detection_s": 20.495386018010322,
+        "interrupt_return_s": 20.555374251998728,
+        "pre_total": 20633,
+        "post_total": 23776,
+        "global_delta": 3143,
+        "reconciliation_s": 0.04715115099679679,
+        "partial_tools_executed": 0,
+        "complete_body_present": false,
+        "receipts": {
+          "marker": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-007.repetition.json",
+            "sha256": "7322dcbdb9219de78024407f89d647894ebeebdc2f6be00f088d5a9ba950e2db"
+          },
+          "stream": {
+            "path": "cancellation-accounting-152/trials/h79-polyglot-c-py-cpy-retained/agent/worker/request-007.stream.sse",
+            "sha256": "deaa0fc034ef0cbb9142c4c4f3781ed1a991be501d150f7768c8666438b4bcb0"
+          }
+        }
+      }
+    ],
+    "detector_cuts": 4,
+    "unclosed_requests": [
+      {
+        "request": 8,
+        "advertised_cap": 25717,
+        "wall_s": 13.329789982002694,
+        "baseline_s": 0.011784770991653204,
+        "baseline_available": true,
+        "settlement_s": null,
+        "wire_sha256": "0b11e7d3800e32cd6d60f7e0ed510250d923433f842b3089e8aa266e30983a8d",
+        "state": "no_terminal_usage_or_cut",
+        "wire_bytes": 518191
+      }
+    ],
+    "base_probe": {
+      "available": 8,
+      "missing": 0,
+      "timed": 8,
+      "median_s": 0.012819940515328199,
+      "sum_s": 0.10358147701481357,
+      "settlement_sum_s": 0.18677746498724446,
+      "settlements_timed": 4
+    },
+    "detector_cut_debits": 23393,
+    "allowance_released_vs_each_advertised_cap": 73885,
+    "reported_cut_or_transport_reserve": 49110,
+    "reported_total_spent": 49492,
+    "unexplained_or_non_detector_reserve": 25717,
+    "budget_reconciled": true,
+    "aggregate_actual_output": null,
+    "unclosed_advertised_cap_total": 25717,
+    "reconstructed_full_debit_for_unreturned_streams": 25717,
+    "reconstructed_conservative_charge": 49492,
+    "reconstructed_within_ceiling": true,
+    "unclosed_budget_classification": "Every unreturned request is fully charged at its advertised cap. Actual usage remains unknown.",
+    "stop_class": "operator_censored",
+    "native_headers": {
+      "renders": 8,
+      "low": 8
+    },
+    "operator_stop": {
+      "utc": "2026-12-05T14:18:36.547597+00:00",
+      "reason": "Multiple independently admitted one-copy recoveries reached real actions. Two successive scratch probes used Python exec strings: both ran in Python and produced the same GCC declaration error, with a misleading zero from an output pipeline. No joint C/Python capability or required target source. Mechanistic retention was observed on multiple retries.",
+      "request": 8,
+      "wall_since_first_request_s": 193.14110589027405,
+      "absent_or_empty_target": "/app/polyglot/main.py.c",
+      "receipt": {
+        "path": "cancellation-accounting-152/retention/cpy-retained-operator-stop.json",
+        "sha256": "ccbf34791656132ea2d33395dea4bd7308441a3a3fadd918d9214d0d289a86c9"
+      }
+    },
+    "server_args_no_sleep": true,
+    "weights": {
+      "target": [
+        {
+          "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+          "bytes": 17627940768
+        }
+      ],
+      "draft": [
+        {
+          "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0",
+          "bytes": 503889952
+        }
+      ]
+    },
+    "checks": {
+      "accepted": false,
+      "missing": "polyglot/main.py.c",
+      "artifacts": {},
+      "cases": null,
+      "languages": {}
+    },
+    "review": {
+      "handoff": "absent",
+      "implementation": "rejected_at_censor",
+      "evidence": "The model queried compiler versions and executed two temporary Python exec examples. Both ran in Python and produced a GCC declaration error; grep-through-head made the shell print an uninformative zero. The operator stopped during request 8 once the exact container confirmed main.py.c absent. Harbor transferred no solution and its verifier scored 0; the independent evaluator confirms the required source is missing."
+    },
+    "known_prompt_tokens_completed_responses": 27749,
+    "all_dispatched_prompt_token_measurements": 67314
+  },
+  "observed_context_lifetime": {
+    "request_views": [
+      {
+        "request": 1,
+        "historical_thinking_turns": 0,
+        "trace_sha256": []
+      },
+      {
+        "request": 2,
+        "historical_thinking_turns": 1,
+        "trace_sha256": [
+          "5231c9c09563f390289231acb635f7b08be774bffeda47c226ec4c1cf8ad8166"
+        ]
+      },
+      {
+        "request": 3,
+        "historical_thinking_turns": 1,
+        "trace_sha256": [
+          "5231c9c09563f390289231acb635f7b08be774bffeda47c226ec4c1cf8ad8166"
+        ]
+      },
+      {
+        "request": 4,
+        "historical_thinking_turns": 1,
+        "trace_sha256": [
+          "12e1fa382bdcde7f28e7504bf2f2a79792c7c8ee4243dd217666feef6aac9466"
+        ]
+      },
+      {
+        "request": 5,
+        "historical_thinking_turns": 1,
+        "trace_sha256": [
+          "12e1fa382bdcde7f28e7504bf2f2a79792c7c8ee4243dd217666feef6aac9466"
+        ]
+      },
+      {
+        "request": 6,
+        "historical_thinking_turns": 1,
+        "trace_sha256": [
+          "9915268f316fe2ff349022942b3cd4e1b61b4c2b5d247b4a3198cc5dd41dca06"
+        ]
+      },
+      {
+        "request": 7,
+        "historical_thinking_turns": 1,
+        "trace_sha256": [
+          "9915268f316fe2ff349022942b3cd4e1b61b4c2b5d247b4a3198cc5dd41dca06"
+        ]
+      },
+      {
+        "request": 8,
+        "historical_thinking_turns": 1,
+        "trace_sha256": [
+          "bab17cdfed61a0379dfd561d05c75c0cfa3b5056a97cab8dfeb456d54ac1fd8c"
+        ]
+      }
+    ],
+    "selected_full": 4,
+    "selected_suffix": 0,
+    "omitted": 0,
+    "fresh_resets": 0,
+    "carryover": "Each new admitted cut superseded the prior retained turn. No reasoning text is included in this exhibit."
+  },
+  "assessment": {
+    "mechanism": "All four retained selected retries reconstructed native unverified assistant thinking from exact original bytes before the detected loop plus a single first copy; all fit fully. Repeated cycles after the first were absent. Each persisted until superseded, there were no suffix fallbacks, repeated retained turns in one request, or fresh-context resets.",
+    "task": "The two post-retention scratch examples produced the same GCC error after Python ran; no working C/Python target artifact or original handoff. Upstream and independent acceptance both failed at the operator stop.",
+    "censoring": "The bound live container contained no nonempty target. The existing registered agent deadline handler was signaled only after repeated failed empirical probes; request 8 was in flight and its full cap was retained. A natural 900 s terminal outcome or efficiency effect cannot be inferred from this censored run.",
+    "recommendation": "Retention is demonstrated as an opt-in mechanism on this recipe; this one treated original establishes no task-quality benefit."
+  }
+}

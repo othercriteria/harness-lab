@@ -104,6 +104,8 @@ async def main():
         args.worker_total_tokens,
         args.pi_reasoning_tokens,
         args.worker_reasoning_loop,
+        args.worker_preloop_recovery,
+        args.worker_profile,
     )
     if (
         args.worker_profile != QWEN_PROFILE or args.seed != 19550
@@ -216,6 +218,7 @@ async def main():
             "kwargs": {
                 "task_key": task,
                 **({"reasoning_loop": True} if args.worker_reasoning_loop else {}),
+                **({"preloop_recovery": True} if args.worker_preloop_recovery else {}),
                 "worker_profile": args.worker_profile,
                 "seed": args.seed,
                 **(

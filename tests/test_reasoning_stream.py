@@ -145,7 +145,7 @@ class ReasoningStreamTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.raw = Path(directory.name) / "raw.sse"
 
-    def call(self, probe=None, interrupt=True, timeout=2):
+    def call(self, probe=None, interrupt=True, timeout=2, retain=False):
         return stream.stream_chat(
             "http://127.0.0.1:5711",
             BODY,
@@ -153,6 +153,7 @@ class ReasoningStreamTests(unittest.TestCase):
             deadline=time.monotonic() + timeout,
             detector=probe or Probe(),
             interrupt=interrupt,
+            retain_interrupted_reasoning=retain,
         )
 
     def test_split_unicode_tools_count_cache_and_reasoning(self):
@@ -248,6 +249,21 @@ class ReasoningStreamTests(unittest.TestCase):
         self.assertIsNone(r.response)
         self.assertGreaterEqual(r.detection["elapsed_seconds"], 0)
         self.assertEqual(self.raw.read_bytes(), wire)
+        self.assertIsNone(r.interrupted_reasoning)
+
+    def test_opt_in_retains_only_received_reasoning_until_hit(self):
+        wire = event(choice({"reasoning_content": "café "})) + event(
+            choice({"reasoning_content": "repeat"})
+        )
+
+        def reply(sock):
+            sock.sendall(DEFAULT_HEADERS + wire + event(choice({"content": "outward"})))
+            self.assertEqual(sock.recv(1), b"")
+
+        with backend(reply):
+            result = self.call(Probe("repeat"), retain=True)
+        self.assertIsNone(result.response)
+        self.assertEqual(result.interrupted_reasoning, "café repeat")
 
     def test_visible_or_action_suppresses_detection_including_same_chunk(self):
         for i, delta in enumerate(
