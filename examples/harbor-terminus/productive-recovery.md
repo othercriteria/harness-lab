@@ -1,6 +1,6 @@
 # What an interruption can cost
 
-A response can repeat for several paragraphs and still arrive at a useful command. We examined a saved Inkling Coq turn that would have been interrupted by an earlier experimental threshold. The shipped opt-in rule let it finish. We also checked which features of the threshold protect other productive responses.
+A response can repeat for several paragraphs and still arrive at a useful command. We examined a saved Inkling Coq turn that would have been interrupted by an earlier experimental threshold. The six-copy rule in use at the time let it finish. We also checked which features of the threshold protect other productive responses.
 
 ## Can the retry recover a productive proof step?
 
@@ -18,7 +18,7 @@ The fresh control diverged at UTF-8 byte 61. Both live arms started with a fresh
 
 ## Does the Rust within-line loop recur?
 
-The original low-effort Rust/C++ request 017 used 11,867 tokens in 81.71 s and emitted no action. With the shipped opt-in detector listening, the fresh request instead used 1,192 tokens in 9.92 s and proposed a compiler probe. Both had the same rendered prompt and cap. This replay produced no qualifying repetition, so no interruption or retained retry took place. The time difference cannot be attributed to the detector.
+The original low-effort Rust/C++ request 017 used 11,867 tokens in 81.71 s and emitted no action. With the six-copy detector listening, the fresh request instead used 1,192 tokens in 9.92 s and proposed a compiler probe. Both had the same rendered prompt and cap. This replay produced no qualifying repetition, so no interruption or retained retry took place. The time difference cannot be attributed to the detector.
 
 The command matched five previous executions in the saved history. It rewrote the same bytes to `/tmp/t.rs` and ran g++ again. An isolated check confirmed the unchanged source compiled as Rust and gave the expected four sample outputs. The C++ compiler rejected it, and the workspace gained no dual-language program. An action can itself repeat a dead end even when the reasoning detector stays quiet. [Model and compiler receipts](../../results/inkling-productive-recovery-live.json) · [Progress calibration follow-up](https://github.com/othercriteria/harness-lab/issues/27#issuecomment-7439871731)
 
@@ -33,21 +33,24 @@ We varied the minimum number of copies and the minimum total repeated bytes inde
 | 3 | 4,096 | 16 | 1 |
 | 6 | 4,096 | 16 | 1 |
 | 3 | 8,192 | 16 | 0 |
-| 6 (shipped) | 8,192 | 16 | 0 |
+| 6 (earlier rule) | 8,192 | 16 | 0 |
 
 Here the 8,192-byte floor protected all three eventual tool calls. At that floor, reducing the minimum from six copies to three caught six of the same 16 stalled responses earlier. The two thresholds made identical decisions about *which* responses to interrupt across all 2,013 completions.
 
-We separately replayed 98 newer streams, setting aside two with duplicate eligible reasoning. With within-line detection held fixed, both policies caught the same 18 streams among the remaining 96. Three copies moved eight of those triggers earlier by 3–22 seconds of recorded server time. These eight streams had already been cut under the shipped rule. They span three polyglot attempts. The timestamps measure how much earlier the client could have intervened; the retry would still consume workstation time. This makes three copies with the existing byte floor a candidate for a future live comparison. [Thresholds, source digests and per-stream offsets](../../results/inkling-paragraph-thresholds.json)
+We separately replayed 98 newer streams, setting aside two with duplicate eligible reasoning. With within-line detection held fixed, both policies caught the same 18 streams among the remaining 96. Three copies moved eight of those triggers earlier by 3–22 seconds of recorded server time. These eight streams had already been cut under the earlier rule. They span three polyglot attempts. The timestamps measure how much earlier the client could have intervened; the retry would still consume workstation time. This makes three copies with the existing byte floor the candidate we took into the live panel below. [Thresholds, source digests and per-stream offsets](../../results/inkling-paragraph-thresholds.json)
 
 ### Run the three-copy treatment
 
-For a prepared Harbor task, pass all three options to the usual guarded Worker launch:
+New Harbor Worker trials on the accelerated Inkling low- and medium-effort profiles enable streaming detection and recovery by default. Worker looks for at least three copies and at least 8,192 repeated bytes across paragraphs. It also checks for exact repetition within a line. On a cut, Worker records the received stream and retries with a warning and the reasoning through one copy, subject to context fit. The first cut is an opportunity to redirect the model. The existing time, token and consecutive-error limits still apply.
 
-```sh
---worker-reasoning-loop --worker-paragraph-copies 3 --worker-preloop-recovery
-```
+| Comparison on accelerated Inkling | Worker options |
+| --- | --- |
+| Current default | None |
+| Blocking transport, with detection off | `--no-worker-reasoning-loop` |
+| Detection with a warning alone | `--no-worker-preloop-recovery` |
+| Six-copy paragraph threshold with retention | `--worker-paragraph-copies 6` |
 
-The first option enables streaming detection. The second lowers the minimum paragraph count from six to three while retaining the 8,192-byte repeat floor and the existing within-line rule. The third returns the interrupted reasoning through the first copy, with a warning that the notes are unverified and a request for a concrete next step. Exact interrupted text remains in the outer trace. The recovered excerpt must fit the native context, and each recovery receipt records whether the full prefix, a suffix, or only the warning fit. Replay a complete saved response with `replay_reasoning.py --max-paragraphs 32 --min-copies 3 --inline` to inspect the same rule.
+The options work on a single Worker run and on the Worker arm of a paired task. The trial records the resolved policy. Replay a saved complete response with `replay_reasoning.py RESPONSE` to locate the default trigger. Use the original commit for exact historical reproductions.
 
 ## What happened when Worker tried the previous tasks again?
 
@@ -70,7 +73,9 @@ On Rust/C++, the retries elicited compiler probes. The model repeatedly hid the 
 
 Raman was the clearest case where recovery returned the model to relevant work. Each of its four retries immediately requested a tool. One inspected the raw delimiters. The model still treated decimal commas as field separators and fitted four integer columns in place of two real-valued columns. It submitted in 327.6 s against 623.9 s on the earlier low-effort run. On the reference fitting windows its G-band error increased from 476,990 to 792,485 and its 2D-band error fell from 516,700 to 472,519. The reference fit scores about 357 and 359. The handoff acknowledged an unphysical fit, but its claim that the spectrum lacked peaks was unsupported.
 
-**Keep the policy opt-in.** Across ten cuts, the three-copy threshold triggered before six would have on three observed prefixes. Nine subsequent requests received the entire prefix through one copy and the warning, verified on the native model input. Seven of those requests returned a tool call, and two entered another loop. None of the three interrupted tasks earned a reward. The three untouched controls passed, with Coq taking 92.9 s against 60.6 s previously even though neither run triggered the detector. These exposed single seeds show that retention can get an agent acting again. They leave the effects on reliability and typical task time open. [Trial identities, cut-by-cut replay, submitted artifacts and independent checks](../../results/inkling-three-copy-harbor.json)
+Across ten cuts, the three-copy threshold triggered before six would have on three observed prefixes. Nine subsequent requests received the entire prefix through one copy and the warning, verified on the native model input. Seven of those requests returned a tool call, and two entered another loop. None of the three interrupted tasks earned a reward. The three untouched controls passed, with Coq taking 92.9 s against 60.6 s previously even though neither run triggered the detector. These exposed single seeds show that retention can get an agent acting again. They leave the effects on reliability and typical task time open. [Trial identities, cut-by-cut replay, submitted artifacts and independent checks](../../results/inkling-three-copy-harbor.json)
+
+We adopted the refined policy to collect a prospective signal of stalled work and give Worker a chance to redirect. The panel used exposed tasks and several interruptions came from the same trial. To assess a future first-cut stopping policy, count trials with a first cut that subsequently pass, and measure how much agent time remained after that first cut. In this panel, the interval from writing the first interruption receipt to the end of the agent phase was about 90 s on C/Python, 170 s on Rust/C++ and 225 s on Raman. That totals about 8.1 minutes of observed post-cut work. Rust ended at the operator stop, and Raman produced its submitted, failing artifact during that interval. Future passes after a first cut will show what immediate termination would sacrifice.
 
 ## Would one rule across newlines work better?
 

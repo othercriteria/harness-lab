@@ -1,5 +1,6 @@
 """Local inference profiles admitted for the 32k Harbor comparison."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -8,6 +9,7 @@ QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
 INKLING_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536"
 INKLING_DSPARK_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512"
 INKLING_LOW_PROFILE = INKLING_DSPARK_PROFILE + "-effort-low"
+ACCELERATED_INKLING = (INKLING_DSPARK_PROFILE, INKLING_LOW_PROFILE)
 MODEL_PROFILES = (
     QWEN_PROFILE,
     INKLING_PROFILE,
@@ -20,7 +22,7 @@ def supports_cancellation_accounting(profile_name, profile):
     """The aggregate counter and idle snapshot were verified on this build."""
     args = profile["server_args"]
     return (
-        profile_name in (INKLING_DSPARK_PROFILE, INKLING_LOW_PROFILE)
+        profile_name in ACCELERATED_INKLING
         and profile["backend_revision"] == "9a811bab3c4242226acfcdff4b75e64d590a1e0f"
         and profile["binary_sha256"]
         == "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356"
@@ -32,27 +34,68 @@ def supports_cancellation_accounting(profile_name, profile):
     )
 
 
-def add_paragraph_argument(parser):
+def add_loop_arguments(parser):
+    parser.add_argument(
+        "--worker-reasoning-loop",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Interrupt exact reasoning loops (default on accelerated Inkling Worker)",
+    )
+    parser.add_argument(
+        "--worker-preloop-recovery",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Return the prefix through one copy with a warning (default with accelerated Inkling detection)",
+    )
     parser.add_argument(
         "--worker-paragraph-copies",
         type=int,
         choices=(3, 6),
-        help="Minimum exact paragraph copies (default 6; repeated-byte floor 8192)",
+        help="Minimum exact copies (3 on accelerated Inkling, otherwise 6; repeated-byte floor 8192)",
     )
+
+
+def loop_policy(
+    runner, profile, reasoning_loop=None, preloop_recovery=None, paragraph_copies=None
+):
+    if runner != "worker":
+        if any(
+            v is not None for v in (reasoning_loop, preloop_recovery, paragraph_copies)
+        ):
+            raise ValueError("Worker loop options require the worker runner")
+        return {}
+    accelerated = profile in ACCELERATED_INKLING
+    enabled = accelerated if reasoning_loop is None else reasoning_loop
+    retain = (enabled and accelerated) if preloop_recovery is None else preloop_recovery
+    if retain and not (enabled and accelerated):
+        raise ValueError(
+            "Prefix recovery requires loop detection on accelerated Inkling"
+        )
+    if paragraph_copies is not None and (not enabled or paragraph_copies not in (3, 6)):
+        raise ValueError(
+            "--worker-paragraph-copies requires loop detection and 3 or 6 copies"
+        )
+    policy = {"reasoning_loop": enabled, "preloop_recovery": retain}
+    if enabled:
+        policy["paragraph_copies"] = paragraph_copies or (3 if accelerated else 6)
+    return policy
+
+
+def loop_flags(reasoning_loop=None, preloop_recovery=None, paragraph_copies=None):
+    args = []
+    for name, value in (
+        ("worker-reasoning-loop", reasoning_loop),
+        ("worker-preloop-recovery", preloop_recovery),
+    ):
+        if value is not None:
+            args.append(f"--{name}" if value else f"--no-{name}")
+    if paragraph_copies is not None:
+        args.extend(["--worker-paragraph-copies", str(paragraph_copies)])
+    return args
 
 
 def add_budget_arguments(parser):
-    add_paragraph_argument(parser)
-    parser.add_argument(
-        "--worker-reasoning-loop",
-        action="store_true",
-        help="Stream Worker responses and interrupt sustained exact reasoning loops",
-    )
-    parser.add_argument(
-        "--worker-preloop-recovery",
-        action="store_true",
-        help="Retain the latest interrupted Inkling reasoning prefix",
-    )
+    add_loop_arguments(parser)
     parser.add_argument(
         "--worker-total-tokens", type=int, help="Cumulative Worker generation allowance"
     )
@@ -63,29 +106,8 @@ def add_budget_arguments(parser):
     )
 
 
-def budget_arguments(
-    runner,
-    worker_total_tokens,
-    pi_reasoning_tokens,
-    worker_reasoning_loop=False,
-    worker_preloop_recovery=False,
-    worker_profile=None,
-    worker_paragraph_copies=None,
-):
+def budget_arguments(runner, worker_total_tokens, pi_reasoning_tokens):
     args = []
-    if worker_reasoning_loop:
-        if runner != "worker":
-            raise ValueError("--worker-reasoning-loop requires the worker runner")
-        args.append("--worker-reasoning-loop")
-    if worker_preloop_recovery:
-        validate_preloop(worker_profile, worker_reasoning_loop)
-        args.append("--worker-preloop-recovery")
-    if worker_paragraph_copies is not None:
-        if not worker_reasoning_loop or worker_paragraph_copies not in (3, 6):
-            raise ValueError(
-                "--worker-paragraph-copies requires loop detection and 3 or 6 copies"
-            )
-        args.extend(["--worker-paragraph-copies", str(worker_paragraph_copies)])
     for flag, value, allowed, minimum in (
         ("--worker-total-tokens", worker_total_tokens, "worker", 1),
         ("--pi-reasoning-tokens", pi_reasoning_tokens, "pi", 0),
@@ -97,16 +119,6 @@ def budget_arguments(
                 )
             args.extend([flag, str(value)])
     return args
-
-
-def validate_preloop(profile, reasoning_loop):
-    if not reasoning_loop or profile not in (
-        INKLING_DSPARK_PROFILE,
-        INKLING_LOW_PROFILE,
-    ):
-        raise ValueError(
-            "--worker-preloop-recovery requires --worker-reasoning-loop and accelerated Inkling"
-        )
 
 
 def model_name(profile):

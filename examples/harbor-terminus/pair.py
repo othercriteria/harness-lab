@@ -17,6 +17,8 @@ from worker_profile import (
     QWEN_PROFILE,
     add_budget_arguments,
     budget_arguments,
+    loop_flags,
+    loop_policy,
     supports_cancellation_accounting,
 )
 
@@ -54,8 +56,8 @@ def run(
     seed=19550,
     worker_total_tokens=None,
     pi_reasoning_tokens=None,
-    worker_reasoning_loop=False,
-    worker_preloop_recovery=False,
+    worker_reasoning_loop=None,
+    worker_preloop_recovery=None,
     worker_paragraph_copies=None,
 ):
     from harness_lab.inference.endpoint import owned_listener, process_identity
@@ -68,17 +70,19 @@ def run(
     from harness_lab.runtime.control import cancellation, defer_launch_signals
     from harness_lab.runtime.ollama import gpu_experiment_lock
 
-    overrides = budget_arguments(
-        single_runner,
-        worker_total_tokens,
-        pi_reasoning_tokens,
-        worker_reasoning_loop,
-        worker_preloop_recovery,
-        worker_profile,
-        worker_paragraph_copies,
-    )
     root = root.resolve()
     single_task = agent in TASKS
+    paired = single_task and single_runner is None
+    overrides = budget_arguments(
+        single_runner, worker_total_tokens, pi_reasoning_tokens
+    )
+    policy = loop_policy(
+        "worker" if paired else single_runner,
+        worker_profile,
+        worker_reasoning_loop,
+        worker_preloop_recovery,
+        worker_paragraph_copies,
+    )
     if single_runner is not None and (
         not single_task or single_runner not in {"worker", "terminus-2", "pi"}
     ):
@@ -115,7 +119,7 @@ def run(
         profile["artifact"]["id"],
         *profile["server_args"],
     ]
-    account_cuts = worker_reasoning_loop and supports_cancellation_accounting(
+    account_cuts = policy.get("reasoning_loop") and supports_cancellation_accounting(
         worker_profile, profile
     )
     if account_cuts:
@@ -207,6 +211,7 @@ def run(
                         "--seed",
                         str(seed),
                         *overrides,
+                        *(loop_flags(**policy) if agent == "worker" else []),
                         *(["--task-timeout"] if timing else []),
                         *(["--prepared-images"] if single_task else []),
                     ],

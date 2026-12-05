@@ -18,10 +18,10 @@ sys.path.insert(0, str(LAB))
 
 from prepare import CONTROL_FILE, WORKDIR
 from worker_profile import (
-    INKLING_DSPARK_PROFILE,
-    INKLING_LOW_PROFILE,
+    ACCELERATED_INKLING,
     QWEN_PROFILE,
-    add_paragraph_argument,
+    add_loop_arguments,
+    loop_policy,
     model_name,
 )
 
@@ -288,24 +288,22 @@ def main():
     limits["initial_repository"] = None
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("token_limit", type=int, nargs="?")
-    parser.add_argument("--worker-reasoning-loop", action="store_true")
-    parser.add_argument("--worker-preloop-recovery", action="store_true")
-    add_paragraph_argument(parser)
+    add_loop_arguments(parser)
     options = parser.parse_args(override)
-    if options.worker_paragraph_copies is not None:
-        if not options.worker_reasoning_loop:
-            parser.error("--worker-paragraph-copies requires --worker-reasoning-loop")
-        limits["paragraph_repetition_min_copies"] = options.worker_paragraph_copies
-    if options.worker_preloop_recovery:
-        from worker_profile import validate_preloop
-
-        validate_preloop(profile, options.worker_reasoning_loop)
-        limits["preloop_recovery"] = True
+    policy = loop_policy(
+        "worker" if mode == "model" else mode,
+        profile,
+        options.worker_reasoning_loop,
+        options.worker_preloop_recovery,
+        options.worker_paragraph_copies,
+    )
+    limits["interrupt_repeated_reasoning"] = policy.get("reasoning_loop", False)
+    limits["preloop_recovery"] = policy.get("preloop_recovery", False)
     if options.token_limit is not None:
         limits["total_completion_token_limit"] = options.token_limit
-    if options.worker_reasoning_loop:
-        limits["interrupt_repeated_reasoning"] = True
-        if profile in (INKLING_DSPARK_PROFILE, INKLING_LOW_PROFILE):
+    if limits["interrupt_repeated_reasoning"]:
+        limits["paragraph_repetition_min_copies"] = policy["paragraph_copies"]
+        if profile in ACCELERATED_INKLING:
             limits["inline_reasoning_repetition"] = True
     if profile != QWEN_PROFILE:
         # The 2k reasoning cap and deadline policy belong to the Qwen recipe.
@@ -326,8 +324,7 @@ def main():
     env = ContainerEnvironment(cid, output, limits)
     cls = {"warm": WarmModel, "control": ControlModel, "model": LocalModel}[mode]
     model = cls(origin, model_name(profile), {"temperature": 0.6}, limits, output)
-    model.interrupt_repeated_reasoning = options.worker_reasoning_loop
-    if mode == "model" and options.worker_reasoning_loop:
+    if model.interrupt_repeated_reasoning:
         owner = os.environ.get("HARNESS_LAB_CANCELLATION_OWNER")
         if owner:
             model.cancellation_owner = json.loads(owner)

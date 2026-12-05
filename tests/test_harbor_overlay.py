@@ -143,13 +143,16 @@ source $HOME/.local/bin/env
 
 
 class ReasoningReplayTests(unittest.TestCase):
-    def test_opt_in_longer_cycle_preserves_the_original_replay(self):
+    def test_default_replay_and_explicit_historical_settings(self):
         replay = import_module("examples.harbor-terminus.replay_reasoning")
-        block = "\n\n".join(str(i) + " paragraph" * 10 for i in range(16)) + "\n\n"
-        self.assertIsNone(replay.first_repeat(block * 6))
-        self.assertIsNone(replay.first_repeat(block * 5, max_paragraphs=32))
-        hit = replay.first_repeat(block * 6, max_paragraphs=32)
-        self.assertEqual((hit["period_paragraphs"], hit["copies"]), (16, 6))
+        block = "\n\n".join(str(i) + " paragraph" * 22 for i in range(16)) + "\n\n"
+        hit = replay.first_repeat(block * 3)
+        self.assertEqual((hit["period_paragraphs"], hit["copies"]), (16, 3))
+        self.assertIsNone(replay.first_repeat(block * 5, min_copies=6, inline=False))
+        self.assertIsNone(
+            replay.first_repeat(block * 6, 12, min_copies=6, inline=False)
+        )
+        self.assertEqual(replay.first_repeat(block * 6, min_copies=6)["copies"], 6)
 
 
 class PiRequestTests(unittest.TestCase):
@@ -211,12 +214,6 @@ class HarborBudgetTests(unittest.TestCase):
             profile.budget_arguments("pi", None, 0), ["--pi-reasoning-tokens", "0"]
         )
         self.assertEqual(profile.budget_arguments("terminus-2", None, None), [])
-        self.assertEqual(
-            profile.budget_arguments("worker", None, None, True),
-            ["--worker-reasoning-loop"],
-        )
-        with self.assertRaises(ValueError):
-            profile.budget_arguments("pi", None, None, True)
         self.assertEqual(
             profile.model_name(profile.INKLING_LOW_PROFILE),
             profile.model_name(profile.INKLING_DSPARK_PROFILE),

@@ -10,17 +10,16 @@ if __package__ in (None, ""):
 
 from harness_lab.inference.repetition import ReasoningRepetition
 
-# Keep the published offline command's original default for prior receipts.
-MAX_PARAGRAPHS = 12
+MAX_PARAGRAPHS = 32
 
 
-def first_repeat(text, max_paragraphs=MAX_PARAGRAPHS, *, inline=False, min_copies=6):
+def first_repeat(text, max_paragraphs=MAX_PARAGRAPHS, *, inline=True, min_copies=3):
     return ReasoningRepetition(
         max_paragraphs, inline=inline, min_copies=min_copies
     ).feed(text)
 
 
-def inspect(path, max_paragraphs=MAX_PARAGRAPHS, *, inline=False, min_copies=6):
+def inspect(path, max_paragraphs=MAX_PARAGRAPHS, *, inline=True, min_copies=3):
     choice = json.loads(path.read_bytes())["choices"][0]
     message = choice["message"]
     return {
@@ -43,14 +42,15 @@ if __name__ == "__main__":
         "--max-paragraphs",
         type=int,
         default=MAX_PARAGRAPHS,
-        help="Maximum paragraph cycle length for retrospective replay (default 12)",
+        help="Maximum paragraph cycle length for retrospective replay (default 32)",
     )
     parser.add_argument(
         "--inline",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
+        default=True,
         help="Also test exact short cycles inside a line of reasoning",
     )
-    parser.add_argument("--min-copies", type=int, choices=(3, 6), default=6)
+    parser.add_argument("--min-copies", type=int, choices=(3, 6), default=3)
     args = parser.parse_args()
     if args.max_paragraphs < 1:
         parser.error("--max-paragraphs must be positive")
