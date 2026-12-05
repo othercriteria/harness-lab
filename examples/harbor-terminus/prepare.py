@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -99,6 +100,75 @@ def prepare(root, tasks=ORIGINAL):
 
 VERIFIER_INIT = "services:\n  main:\n    init: true\n"
 VERIFIER_COMPOSE = Path("tests/docker-compose.yaml")
+VERIFIER_BACKPORTS = (
+    Path(__file__).resolve().parents[2] / "results/harbor-verifier-init-backports.json"
+)
+
+
+def verifier_derivation(source, bindings):
+    """Reconstruct the published receipt from original files and transfer bindings."""
+
+    def digest(path):
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
+    return {
+        "revision": "verifier-init-v1",
+        "original_prepared_files_sha256": {
+            p.relative_to(source).as_posix(): digest(p)
+            for p in sorted(source.rglob("*"))
+            if p.is_file()
+        },
+        "added_file": str(VERIFIER_COMPOSE),
+        "added_sha256": hashlib.sha256(VERIFIER_INIT.encode()).hexdigest(),
+        "binding_sha256": {
+            name: digest(bindings / name)
+            for name in ("images.json", "overlay.json")
+            if (bindings / name).is_file()
+        },
+    }
+
+
+def add_exact_preparation_argument(parser):
+    parser.add_argument(
+        "--exact-preparation",
+        action="store_true",
+        help="Reproduce a historical task on its exact verifier preparation",
+    )
+
+
+def check_verifier_reuse(root, task, exact_preparation=False):
+    """Before model startup, identify an exact match to an admitted legacy preparation."""
+    source = root / "prepared" / task
+    bindings = root / "build" / task
+    if exact_preparation or task not in TASKS or (source / VERIFIER_COMPOSE).exists():
+        return
+    if not (bindings / "images.json").is_file():
+        return
+    catalog = json.loads(VERIFIER_BACKPORTS.read_bytes())["preparations"]
+    match = next((item for item in catalog if item["task"] == task), None)
+    if (
+        not match
+        or json.loads((bindings / "images.json").read_bytes()) != match["image_ids"]
+    ):
+        return
+    if any(
+        p.is_symlink() or not (p.is_file() or p.is_dir()) for p in source.rglob("*")
+    ):
+        return
+    receipt = json.dumps(verifier_derivation(source, bindings), indent=2) + "\n"
+    if (
+        hashlib.sha256(receipt.encode()).hexdigest()
+        == match["derivation_receipt_sha256"]
+    ):
+        raise ValueError(
+            f"{task} matches a historical preparation with a validated faster verifier "
+            f"({match['derived_task_digest']}). Use the already upgraded prepared/build pair "
+            f'or prepare a fresh root with\npoe harbor-setup "$NEW_ROOT" {shlex.quote(task)} '
+            f"--upgrade-verifier-from {shlex.quote(str(root))}\n"
+            "Freeze that preparation before dispatch. For a deliberate historical "
+            "reproduction pass --exact-preparation."
+        )
 
 
 def upgrade_verifier(root, task, source_root):
@@ -130,28 +200,13 @@ def upgrade_verifier(root, task, source_root):
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         staged = Path(tmp) / "prepared"
         shutil.copytree(source, staged)
-        # Provenance hashes exclude the one added file and cover every original file.
-        files = {
-            str(p.relative_to(staged)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(staged.rglob("*"))
-            if p.is_file()
-        }
-        (staged / VERIFIER_COMPOSE).write_text(VERIFIER_INIT)
         bindings = Path(tmp) / "build"
         bindings.mkdir()
         shutil.copy2(source_build / "images.json", bindings / "images.json")
         if (source_build / "overlay.json").exists():
             shutil.copy2(source_build / "overlay.json", bindings / "overlay.json")
-        receipt = {
-            "revision": "verifier-init-v1",
-            "original_prepared_files_sha256": files,
-            "added_file": str(VERIFIER_COMPOSE),
-            "added_sha256": hashlib.sha256(VERIFIER_INIT.encode()).hexdigest(),
-            "binding_sha256": {
-                p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                for p in sorted(bindings.iterdir())
-            },
-        }
+        receipt = verifier_derivation(staged, bindings)
+        (staged / VERIFIER_COMPOSE).write_text(VERIFIER_INIT)
         (bindings / "derivation.json").write_text(json.dumps(receipt, indent=2) + "\n")
         build.parent.mkdir(exist_ok=True)
         dest.parent.mkdir(exist_ok=True)
