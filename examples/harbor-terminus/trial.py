@@ -106,6 +106,7 @@ async def main():
         args.worker_total_tokens,
         args.pi_reasoning_tokens,
         args.worker_request_limit,
+        args.worker_tool_limit,
     )
     policy = loop_policy(
         args.agent,
@@ -135,6 +136,17 @@ async def main():
     if directory.exists():
         raise FileExistsError(directory)
     manifest = tomllib.loads((root / "prepared" / task / "task.toml").read_text())
+    native_budget = NATIVE_LAYOUT_SMOKE_SECONDS
+    if args.native_agent_seconds is not None:
+        if not (
+            native
+            and agent in ("worker", "terminus-2")
+            and 1 <= args.native_agent_seconds <= manifest["agent"]["timeout_sec"]
+        ):
+            parser.error(
+                "--native-agent-seconds must be positive, within the upstream ceiling and used with a native layout model runner"
+            )
+        native_budget = args.native_agent_seconds
     agent_config = {"name": agent}
     if agent == "terminus-2":
         if args.origin is None:
@@ -237,7 +249,7 @@ async def main():
             if budget is None or not math.isfinite(budget) or budget <= 0:
                 parser.error("Worker requires a finite positive task ceiling")
         if native:
-            budget = NATIVE_LAYOUT_SMOKE_SECONDS
+            budget = native_budget
         agent_config = {
             "import_path": "harbor_pi:ExternalPi"
             if agent == "pi"
@@ -260,6 +272,11 @@ async def main():
                     else {}
                 ),
                 **(
+                    {"worker_tool_limit": args.worker_tool_limit}
+                    if args.worker_tool_limit is not None
+                    else {}
+                ),
+                **(
                     {"pi_reasoning_tokens": args.pi_reasoning_tokens}
                     if args.pi_reasoning_tokens is not None
                     else {}
@@ -272,8 +289,7 @@ async def main():
     if not args.task_timeout:
         agent_config["override_timeout_sec"] = SMOKE_SECONDS
     if native and agent in ("worker", "terminus-2"):
-        # The upstream task allows eight hours. This is a four-minute integration smoke.
-        agent_config["override_timeout_sec"] = NATIVE_LAYOUT_SMOKE_SECONDS
+        agent_config["override_timeout_sec"] = native_budget
     environment = {"type": "docker", "kwargs": {"auto_mounting": False}}
     if native:
         environment["import_path"] = "native_layout:" + (
@@ -362,10 +378,12 @@ async def main():
                         if args.worker_total_tokens
                         else []
                     ),
-                    *(
-                        ["--worker-request-limit", str(args.worker_request_limit)]
-                        if args.worker_request_limit is not None
-                        else []
+                    *budget_arguments(
+                        "worker",
+                        None,
+                        None,
+                        args.worker_request_limit,
+                        args.worker_tool_limit,
                     ),
                 ],
                 input=(root / "prepared" / task / "instruction.md").read_bytes(),

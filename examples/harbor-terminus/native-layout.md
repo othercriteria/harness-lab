@@ -56,6 +56,8 @@ label=layout-terminus-01
 set -- "$task" terminus-2 --profile "$profile" --seed 22084
 ```
 
+For a longer native trial, add `--native-agent-seconds 900` to the runner arguments. This sets both Harbor’s agent timeout and Worker’s internal clock. The brief and upstream verifier keep their original settings.
+
 Each arm had 240 seconds of agent time. The upstream task allows 28,800 seconds and its verifier allows 180 seconds. The original trials used the shell interface from before [#163](https://github.com/othercriteria/harness-lab/pull/163). To use that interface with these commands, use the Lab at `d88fac9`. See the receipt for the exact experiment inputs and controller hashes.
 
 ## What happened in four minutes

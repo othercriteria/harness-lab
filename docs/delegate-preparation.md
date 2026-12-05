@@ -19,14 +19,16 @@ and whose blast radius is small if it fails: a focused fix, a documentation
 correction, a test extension, or a small refactor. If it needs a broad
 contract redesign to describe, split it.
 
-**Choose the request budget when preparing a long assignment.** For new 600 s Worker
-trials, set `recipe_id` to `apprentice-qwen-32k-128req-v1` or
-`apprentice-inkling-iq4nl-32k-128req-v1`. Both allow 128 model requests,
-128 tool calls and 65,536 generated tokens. A response can request multiple tool
-calls. Set `verification_seconds` to 30 for the matched ten-minute trial, leaving
-570 s for the agent. For shorter assignments or a 64-request control, select the
-corresponding `apprentice-qwen-32k-v1` or `apprentice-inkling-iq4nl-32k-v1`
-recipe. Registration freezes that choice in the package. [Request-budget experiment](https://github.com/othercriteria/harness-lab/issues/90)
+**Select a recipe when preparing the assignment.** For new Qwen or Inkling
+32k Worker packages, start with 128 model requests. Select
+`apprentice-qwen-32k-128req-v1`, `apprentice-inkling-iq4nl-32k-128req-v1`
+or the accelerated `apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1`.
+Each also allows 128 tool calls and 65,536 generated tokens. A response can
+request multiple tools. Set `task_seconds` and `verification_seconds` for the
+assignment, including short jobs. The ten-minute comparison used 600 and 30
+seconds respectively, leaving 570 seconds for the agent. Registration freezes
+these choices. To reproduce a 64-request control, use its original recipe ID.
+[Registered recipes](../configs/delegate-recipes-v1.json) · [Request-budget experiment](https://github.com/othercriteria/harness-lab/issues/90)
 
 For broad migrations, check the trace for saved edits before increasing the cap. On one 24-path assignment, Inkling used 64 requests with no edits. A matched replay reached 70 requests under a cap of 128 and then ran out of context, still with no edits. Worker completed the narrower eight-path portion in 59 seconds, with the Maintainer handling the other callers. [Matched migration replay](../results/worker-migration-request-cap-replay-001.json) · [Scoped assignment](../results/worker-delegation-artifacts-package-001.json)
 

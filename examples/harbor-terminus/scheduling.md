@@ -34,12 +34,12 @@ Prepare each task in a fresh bulk experiment directory using `poe harbor-setup`.
 ```sh
 pair=examples/harbor-terminus/pair.py
 "$py" "$pair" "$HARBOR_SMOKE_ROOT" budget-qwen-worker polyglot-rust-c worker \
-  --worker-total-tokens 131072
+  --worker-request-limit 64 --worker-tool-limit 128 --worker-total-tokens 131072
 "$py" "$pair" "$HARBOR_SMOKE_ROOT" budget-inkling-pi polyglot-rust-c pi \
   --profile inkling2-mini-b12966-32k-q8kv-fit1536 --pi-reasoning-tokens 2048
 ```
 
-The Worker override changes the cumulative generated-token allowance. The pi override asks the backend to bound reasoning within each model response. Pi’s 8,192-token output limit still covers both reasoning and the visible answer or action. Omitting these flags reproduces the respective runner defaults. The upstream agent ceilings were 900 seconds on polyglot and 1,200 seconds on scheduling. Harbor timed verification separately.
+The Worker command selects the recorded 64-request allowance and the larger cumulative output budget. To reproduce the earlier Worker allowances, pass `--worker-request-limit 64 --worker-tool-limit 128 --worker-total-tokens 65536`. The pi override asks the backend to bound reasoning within each model response. Omit `--pi-reasoning-tokens` to use pi’s earlier backend-default reasoning setting. Pi’s 8,192-token output limit covers both reasoning and the visible answer or action. The upstream agent ceilings were 900 seconds on polyglot and 1,200 seconds on scheduling. Harbor timed verification separately.
 
 ## What the scheduling verifier sees
 

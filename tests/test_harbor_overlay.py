@@ -214,7 +214,19 @@ class HarborBudgetTests(unittest.TestCase):
             profile.budget_arguments("pi", None, 0), ["--pi-reasoning-tokens", "0"]
         )
         self.assertEqual(profile.budget_arguments("terminus-2", None, None), [])
-        self.assertEqual(profile.DEFAULT_WORKER_REQUEST_LIMIT, 128)
+        self.assertEqual(
+            (
+                profile.default_call_limit(240),
+                profile.default_call_limit(899),
+                profile.default_call_limit(900),
+            ),
+            (128, 128, 256),
+        )
+        self.assertEqual(
+            profile.budget_arguments("worker", None, None, 64, 128),
+            ["--worker-request-limit", "64", "--worker-tool-limit", "128"],
+        )
+        self.assertEqual(profile.DEFAULT_WORKER_TOTAL_TOKENS, 131072)
         self.assertEqual(
             profile.budget_arguments("worker", None, None, 64),
             ["--worker-request-limit", "64"],

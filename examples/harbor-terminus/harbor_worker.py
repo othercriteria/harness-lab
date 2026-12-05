@@ -8,7 +8,7 @@ from pathlib import Path
 from harbor.agents.base import BaseAgent
 from harbor.verifier.verifier import Verifier
 from prepare import CONTROL_FILE, WORKDIR
-from worker_profile import QWEN_PROFILE, loop_flags
+from worker_profile import QWEN_PROFILE, budget_arguments, loop_flags
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
@@ -26,6 +26,7 @@ class Worker(BaseAgent):
         seed=19550,
         worker_total_tokens=None,
         worker_request_limit=None,
+        worker_tool_limit=None,
         reasoning_loop=None,
         preloop_recovery=None,
         paragraph_copies=None,
@@ -40,6 +41,7 @@ class Worker(BaseAgent):
         self.seed = seed
         self.worker_total_tokens = worker_total_tokens
         self.worker_request_limit = worker_request_limit
+        self.worker_tool_limit = worker_tool_limit
         self.preloop_recovery = preloop_recovery
         self.paragraph_copies = paragraph_copies
         self.reasoning_loop = reasoning_loop
@@ -143,10 +145,12 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
                 self.worker_profile,
                 str(self.seed),
                 *([str(self.worker_total_tokens)] if self.worker_total_tokens else []),
-                *(
-                    ["--worker-request-limit", str(self.worker_request_limit)]
-                    if self.worker_request_limit is not None
-                    else []
+                *budget_arguments(
+                    "worker",
+                    None,
+                    None,
+                    self.worker_request_limit,
+                    self.worker_tool_limit,
                 ),
                 *loop_flags(
                     self.reasoning_loop, self.preloop_recovery, self.paragraph_copies
