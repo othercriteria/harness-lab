@@ -70,3 +70,9 @@ Each arm had 240 seconds of agent time. The upstream task allows 28,800 seconds 
 | Inkling / Terminus-2 | 0 | 1/9 | Absent at the 240-second agent deadline. |
 
 Worker's canvas matched 56.51% of the target pixels on an independent replay. A separate public-only reader's sealed reconstruction matched 84.96% and passed 8 of 9 checks. The upstream verifier requires all checks to pass. These results establish that the artifact and grading path works under both harnesses, including when the required file is missing. They give little evidence about how either agent would perform at the upstream eight-hour ceiling. [Trial and replay receipts](../../results/harbor-native-layout-084.json)
+
+## What the larger budget bought
+
+A fresh Inkling Worker started with the same task, seed, model and 32K context. The agent ceiling rose from 240 to 900 seconds and the request limit from 64 to 128. Worker used all 128 requests in 669.4 seconds and reset context eight times. The agent stopped without finalizing. Harbor collected its intermediate JSON, which contained six image layers and no editable text.
+
+An independent render reproduced 500,639 exact matches out of 861,696 pixels (58.10%). Against the empty canvas from the shorter run, the six layers recovered 57,902 foreground pixels and displaced 44,187 correct background pixels, a net gain of 13,715. Eight of nine checks passed. The 98% pixel requirement kept the upstream reward at zero. Each budget has one attempt, and both time and request allowance changed. [Larger-budget trial and independent render](../../results/harbor-native-layout-budget-084.json)
