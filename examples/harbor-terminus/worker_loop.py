@@ -26,6 +26,7 @@ from worker_profile import (
     default_call_limit,
     loop_policy,
     model_name,
+    worker_inference,
 )
 
 from harness_lab.call_budget import MAX_CALLS
@@ -210,6 +211,7 @@ class Warmed(Exception):
 class WarmModel(LocalModel):
     def count_tokens(self, payload, phase):
         request = {**payload, "max_tokens": 1}
+        write_json(self.output / "warmup.request.json", request)
         started = time.monotonic()
         req = urllib.request.Request(
             self.origin + "/v1/chat/completions",
@@ -374,11 +376,7 @@ def main():
         limits["paragraph_repetition_min_copies"] = policy["paragraph_copies"]
         if profile in ACCELERATED_INKLING:
             limits["inline_reasoning_repetition"] = True
-    if profile != QWEN_PROFILE:
-        # The 2k reasoning cap and deadline policy belong to the Qwen recipe.
-        # Both warm and real Inkling requests use the server profile's native effort.
-        limits.pop("reasoning_budget_tokens")
-        limits.pop("reasoning_deadline")
+    sampling = worker_inference(profile, limits)
     config = configure_agent(
         json.loads((LAB / "configs/agent.json").read_text()),
         limits,
@@ -392,7 +390,7 @@ def main():
     )
     env = ContainerEnvironment(cid, output, limits)
     cls = {"warm": WarmModel, "control": ControlModel, "model": LocalModel}[mode]
-    model = cls(origin, model_name(profile), {"temperature": 0.6}, limits, output)
+    model = cls(origin, model_name(profile), sampling, limits, output)
     if model.interrupt_repeated_reasoning:
         owner = os.environ.get("HARNESS_LAB_CANCELLATION_OWNER")
         if owner:

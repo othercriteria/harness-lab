@@ -20,6 +20,7 @@ from worker_profile import (
     loop_flags,
     loop_policy,
     supports_cancellation_accounting,
+    validate_runner,
 )
 
 EXAMPLE = Path(__file__).resolve().parent
@@ -73,6 +74,7 @@ def run(
     from harness_lab.runtime.control import cancellation, defer_launch_signals
     from harness_lab.runtime.ollama import gpu_experiment_lock
 
+    validate_runner(worker_profile, single_runner)
     root = root.resolve()
     single_task = agent in TASKS or agent == NATIVE_LAYOUT
     paired = single_task and single_runner is None
@@ -171,7 +173,12 @@ def run(
                 )
             identity = process_identity(server.pid)
             started = time.monotonic()
-            while server.poll() is None and time.monotonic() - started < 120:
+            startup_timeout = profile.get("server_resources", {}).get(
+                "startup_timeout_seconds", 120
+            )
+            while (
+                server.poll() is None and time.monotonic() - started < startup_timeout
+            ):
                 if owned_listener(identity, port):
                     try:
                         if local_json(origin, "/health")["status"] == "ok":

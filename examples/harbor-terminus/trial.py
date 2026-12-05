@@ -26,6 +26,7 @@ from worker_profile import (
     budget_arguments,
     loop_policy,
     model_name,
+    validate_runner,
 )
 
 SMOKE_SECONDS = 600
@@ -101,6 +102,7 @@ async def main():
     add_budget_arguments(parser)
     parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
+    validate_runner(args.worker_profile, args.agent)
     budget_arguments(
         args.agent,
         args.worker_total_tokens,
