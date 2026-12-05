@@ -62,25 +62,18 @@ class OfflineLayout(DockerEnvironment):
             raise RuntimeError("Expected one layout task container")
         info = json.loads(subprocess.check_output(["docker", "inspect", ids[0]]))[0]
         host = info["HostConfig"]
-        pinned_id = {
-            role: subprocess.check_output(
-                [
-                    "docker",
-                    "image",
-                    "inspect",
-                    "--format",
-                    "{{.Id}}",
-                    f"harborframework/terminal-bench@{digest}",
-                ],
-                text=True,
-            ).strip()
-            for role, digest in IMAGES.items()
-        }
-        role = next(
-            (r for r, image in pinned_id.items() if info["Image"] == image), None
-        )
+        image = self.task_env_config.docker_image
+        digest = (image or "").rpartition("@")[2]
+        role = next((name for name, pin in IMAGES.items() if pin == digest), None)
+        if role is None:
+            raise RuntimeError(
+                "The configured layout environment has no matching image pin"
+            )
+        pinned_id = subprocess.check_output(
+            ["docker", "image", "inspect", "--format", "{{.Id}}", image], text=True
+        ).strip()
         if (
-            not role
+            info["Image"] != pinned_id
             or host["NetworkMode"] != "none"
             or info["Mounts"]
             or host["Privileged"]
@@ -98,6 +91,7 @@ class OfflineLayout(DockerEnvironment):
         receipt = {
             "role": role,
             "image": info["Image"],
+            "configured_digest": digest,
             "network": host["NetworkMode"],
             "init": host["Init"],
             "privileged": host["Privileged"],

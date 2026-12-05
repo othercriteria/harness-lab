@@ -41,4 +41,30 @@ for agent in nop oracle; do
 done
 ```
 
-Use the [restoring GPU launch](README.md#run-one-warm-attempt-per-task) for scored trials. Pass the task name to `pair.py` with profile `inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low`. This pilot caps each model's agent phase at 240 seconds. The upstream task allows 28,800 seconds and its verifier allows 180 seconds. A score here describes the shorter smoke conditions.
+Use the [restoring GPU launch](README.md#run-one-warm-attempt-per-task) for scored trials. Set the label and runner arguments below for each invocation, then end the launch command with `"$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" "$label" "$@"`. Use a fresh lifecycle directory for each label. Both arms used seed 22084 and a freshly warmed accelerated Inkling backend at low effort.
+
+```sh
+profile=inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low
+
+# Worker
+label=layout-worker-01
+set -- "$task" worker --profile "$profile" --seed 22084 --worker-request-limit 64 --worker-total-tokens 131072
+# Run the restoring launch, then select the second arm.
+
+# Terminus-2
+label=layout-terminus-01
+set -- "$task" terminus-2 --profile "$profile" --seed 22084
+```
+
+Each arm had 240 seconds of agent time. The upstream task allows 28,800 seconds and its verifier allows 180 seconds. The original trials used the shell interface from before [#163](https://github.com/othercriteria/harness-lab/pull/163). To use that interface with these commands, use the Lab at `d88fac9`. See the receipt for the exact experiment inputs and controller hashes.
+
+## What happened in four minutes
+
+| Run | Upstream reward | Checks passed | Submitted artifact |
+| --- | ---: | ---: | --- |
+| Upstream oracle, CPU | 1 | 9/9 | Reference JSON, pixel-exact render |
+| Unchanged workspace, CPU | 0 | 1/9 | Absent |
+| Inkling / Worker | 0 | 7/9 | Canvas with an empty component list. Worker submitted after 228.8 seconds. |
+| Inkling / Terminus-2 | 0 | 1/9 | Absent at the 240-second agent deadline. |
+
+Worker's canvas matched 56.51% of the target pixels on an independent replay. A separate public-only reader's sealed reconstruction matched 84.96% and passed 8 of 9 checks. The upstream verifier requires all checks to pass. These results establish that the artifact and grading path works under both harnesses, including when the required file is missing. They give little evidence about how either agent would perform at the upstream eight-hour ceiling. [Trial and replay receipts](../../results/harbor-native-layout-084.json)
