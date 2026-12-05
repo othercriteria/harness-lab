@@ -347,5 +347,8 @@ class HarborCatalog(RunCatalog):
     def trace(self, run, trial, start=None):
         return self.sources[run].trace(run, trial, start)
 
+    def interrupted_reasoning(self, run, trial, event):
+        return self.sources[run].interrupted_reasoning(run, trial, event)
+
     def artifact(self, run, trial, name):
         return self.sources[run].artifact(run, trial, name)

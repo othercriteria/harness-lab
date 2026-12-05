@@ -162,6 +162,76 @@ class HarborObservatoryTests(unittest.TestCase):
                 (trace["runner"], trace["events"][0]["step"]["message"]), ("pi", "done")
             )
 
+    def test_cut_trace_loads_recorded_reasoning_only_through_trigger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "cuts"
+            trial = source / "trials/run-a"
+            worker = trial / "agent/worker"
+            worker.mkdir(parents=True)
+            (trial / "config.json").write_text(
+                json.dumps(
+                    {
+                        "agent": {
+                            "import_path": "harbor_worker:Worker",
+                            "kwargs": {"task_key": "t", "control": False},
+                        }
+                    }
+                )
+            )
+            prefix = worker / "request-007"
+            prefix.with_suffix(".request.json").write_text('{"messages":[]}')
+            trace = "think 🧪\n\n<script>"
+            position = len(trace.encode())
+            prefix.with_suffix(".repetition.json").write_text(
+                json.dumps(
+                    {
+                        "event": "reasoning_repetition_interrupted",
+                        "detection": {"reasoning_position_bytes": position},
+                    }
+                )
+            )
+
+            def frame(delta):
+                return (
+                    "data: "
+                    + json.dumps({"choices": [{"delta": delta}]}, ensure_ascii=False)
+                    + "\r\n\r\n"
+                )
+
+            stream = prefix.with_suffix(".stream.sse")
+            stream.write_text(
+                frame({"role": "assistant"})
+                + frame({"reasoning_content": "think 🧪"})
+                + frame({"reasoning_content": "\n\n<script>unseen read-ahead"})
+                + frame({"tool_calls": [{"function": {"arguments": "hidden"}}]})
+            )
+            catalog = HarborCatalog([source])
+            event = catalog.trace("cuts", "run-a")["events"][0]
+            self.assertTrue(event["interrupted_reasoning"])
+            self.assertFalse(event["reasoning"])
+
+            def read(identifier):
+                return catalog.interrupted_reasoning("cuts", "run-a", identifier)
+
+            self.assertEqual(read("request-007"), {"bytes": position, "text": trace})
+            for identifier in (
+                "../request-007",
+                "missing/request-007",
+                "tool-007",
+                "request-001",
+            ):
+                with self.assertRaises(ValueError):
+                    read(identifier)
+            stream.write_text(
+                frame({"reasoning_content": "short"}) + frame({"content": "visible"})
+            )
+            with self.assertRaises(ValueError):
+                read("request-007")
+            stream.unlink()
+            stream.symlink_to(trial / "config.json")
+            with self.assertRaises(ValueError):
+                read("request-007")
+
     def test_live_trace_then_interrupted_attempt_with_zero_reward(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "smoke"
