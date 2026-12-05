@@ -56,6 +56,17 @@ Select `--profile flash-next-mapped-32k` with an explicit Worker. The profile us
 
 Before each scored trial, Worker renders and warms its seven-tool task prompt with one output token. The cold warmup permits 900 seconds outside the scored agent clock. Prior mapped runs needed 87 and 240 seconds for their first 1,211 and 1,245 input tokens. Inspect `warm/<trial>/warmup.json` for server timings and `trials/<trial>/agent/worker/request-001.response.bin` for prefix reuse. Launch through the restoring transaction with a 140 GiB scope, zero scope swap, at least 160 GiB available on entry and the 128 MiB global swap-out guard.
 
+### What the two scored attempts did
+
+| Task | Agent time | Returned output tokens | Reward | Independent result |
+| --- | ---: | ---: | ---: | --- |
+| Log summary | 396.3 s | 7,393 | 1 | All 15 counts and the evidence-backed handoff passed. |
+| Rust/C++ polyglot | 900.1 s | 20,773 | 0 | No source file or final handoff. The sixth request timed out. |
+
+Flash-Next inspected the log format and checked its result with a second implementation using shell and awk. It demonstrated why counting severity words anywhere in a message gives the wrong answer. Its 16 model calls took 391.7 seconds, including 314.6 seconds of generation and 76.5 seconds of prompt evaluation. The first successful workspace action came 7.9 seconds into scored time. The separate initial weights check took 120.4 seconds, server startup took 20.4 seconds, and the one-token warmup processed 4,158 input tokens in 307.9 seconds. The first scored response reused 4,154 of them.
+
+On the polyglot, the model ran small compiler experiments in scratch files to check how the two languages parsed comments. Its fifth response explored a line-splicing technique and wrote out portions of a possible implementation in reasoning. That response used 15,154 tokens and 620 seconds of decode, then issued one shell call to create and list the destination directory. A separate reader found 23 fenced blocks in that response. Its full-file outline contained literal omissions, and subsequent blocks supplied separate fragments. There was no complete verbatim candidate to send to the verifier. The required source file was absent. Both attempts used separate servers and cold KV warmups. On Rust, the weights had recently been used, startup took 2.1 seconds, and a 3,930-token warmup took 32.4 seconds. This difference makes host and file residency important to report alongside first-prompt rates. The verifier phases took 5.9 and 5.6 seconds. [Frozen experiments and independent checks](../../results/harbor-flash-next-172.json)
+
 ### What to try for Flash-Next throughput
 
 Flash-Next has 125B main parameters, of which 6B are active per token, plus 51B n-gram embedding parameters and a 4B multi-token prediction component. Keep the large lookup table off the accelerator while comparing ways to spend VRAM on the routed experts. The retained profile already uses the publisher’s thinking-mode sampling settings. Native low and medium effort are separate model treatments that can change the number and usefulness of generated tokens. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Qwen architecture paper](https://arxiv.org/abs/2608.30320)
