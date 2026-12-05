@@ -1,0 +1,807 @@
+{
+  "design_sha256": "32c42b0958e13af82509efabf393e12168fc83f9f6f5ad42e48d5779238b29cd",
+  "sample_sha256": "ea5a1ef723d4182fec9748435c7ccad9c65ac41cda42c159dc4576b59227eb33",
+  "candidate_sha256": "358a438d047f34cfa5f810115649832435eda5c40b17469432ebfe4f1ab48c56",
+  "unit": "reasoning UTF-8 bytes",
+  "tallies": {
+    "known positive": {
+      "rows": 35,
+      "earlier": 26,
+      "outward": 3,
+      "later_or_new_on_outward": 1,
+      "same": 2,
+      "later": 3,
+      "censored_earlier": 11,
+      "miss": 4,
+      "censored_miss": 4
+    },
+    "all": {
+      "rows": 308,
+      "earlier": 29,
+      "outward": 232,
+      "later_or_new_on_outward": 1,
+      "same": 2,
+      "later": 3,
+      "censored_earlier": 14,
+      "miss": 5,
+      "censored_miss": 5,
+      "neither": 269,
+      "censored_neither": 3
+    },
+    "original stream control": {
+      "rows": 90,
+      "earlier": 11,
+      "outward": 71,
+      "later_or_new_on_outward": 0,
+      "censored_earlier": 11,
+      "miss": 4,
+      "censored_miss": 4,
+      "same": 1,
+      "neither": 74,
+      "censored_neither": 2
+    },
+    "previously missed actionless cap": {
+      "rows": 36,
+      "neither": 36,
+      "outward": 0,
+      "later_or_new_on_outward": 0
+    },
+    "productive sample: additional_native IQ4 Inkling": {
+      "rows": 43,
+      "neither": 43,
+      "outward": 43,
+      "later_or_new_on_outward": 0
+    },
+    "productive sample: additional_native other models": {
+      "rows": 64,
+      "neither": 64,
+      "outward": 64,
+      "later_or_new_on_outward": 0
+    },
+    "productive sample: exposed IQ4 Inkling": {
+      "rows": 48,
+      "neither": 48,
+      "outward": 48,
+      "later_or_new_on_outward": 0
+    },
+    "later retained C/Python stream": {
+      "rows": 8,
+      "earlier": 3,
+      "outward": 3,
+      "later_or_new_on_outward": 0,
+      "censored_earlier": 3,
+      "neither": 4,
+      "miss": 1,
+      "censored_miss": 1,
+      "censored_neither": 1
+    }
+  },
+  "comparison": [
+    {
+      "trial": "h79-polyglot-c-py-cpy-low",
+      "request": "request-001.response.bin",
+      "source_sha256": "1f1e2b4d3c35cdf547562e74263dbce591830afa374c04f33a47ea8f035fd6da",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 43947,
+      "candidate_end": 43816,
+      "current_period": 595,
+      "candidate_period": 595,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-low",
+      "request": "request-003.response.bin",
+      "source_sha256": "1e9777bac5813875ecde956fbc460db1c48681f1e833688f826ac43cfa4bd40e",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 64480,
+      "candidate_end": 64474,
+      "current_period": 1048,
+      "candidate_period": 1048,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-low",
+      "request": "request-004.response.bin",
+      "source_sha256": "73c3654bf529693a7f2305e94c094e625fa62bb735e1e16e60e2f6dfa30db32b",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 65830,
+      "candidate_end": 65792,
+      "current_period": 4285,
+      "candidate_period": 4285,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-low",
+      "request": "request-005.response.bin",
+      "source_sha256": "44915424dff14fda02d283873786a2ba7d3c6b919f162fde9580bd801a7d6000",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 55266,
+      "candidate_end": 55086,
+      "current_period": 2242,
+      "candidate_period": 2242,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-low",
+      "request": "request-001.response.bin",
+      "source_sha256": "eec6a00c47b6d0f2a228e81ec8d5adae4836178b0f2bd531d7d105ebb0cc593d",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 32775,
+      "candidate_end": 32730,
+      "current_period": 2358,
+      "candidate_period": 2358,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-low",
+      "request": "request-004.response.bin",
+      "source_sha256": "4cf73c24dd46eba8ef6a9c11d22bf771781a731e1ef8adefa9e59bd53e61d100",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 49485,
+      "candidate_end": 49344,
+      "current_period": 2500,
+      "candidate_period": 2500,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-low",
+      "request": "request-005.response.bin",
+      "source_sha256": "d3a2fbcd3bce2117aa4b59e7d83ee2af9f9fb49880dcf9f9ed7023c55c383334",
+      "outward": false,
+      "censored": false,
+      "comparison": "same",
+      "current_end": 55204,
+      "candidate_end": 55204,
+      "current_period": 4041,
+      "candidate_period": 4041,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-015.response.bin",
+      "source_sha256": "f04cca4554c2cb5348f09aea378a65dff708071ee768850109b1e4cf25c1b4c0",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 11490,
+      "candidate_end": 11381,
+      "current_period": 606,
+      "candidate_period": 606,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-019.response.bin",
+      "source_sha256": "f60f95391b69669e2a9c4518fe48132888ba5c2cf21170c39b8b415a0751e103",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 10226,
+      "candidate_end": 10182,
+      "current_period": 1287,
+      "candidate_period": 1287,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-020.response.bin",
+      "source_sha256": "6f684e5efe328ea97679f33fa3af8879abc8ab29890b3415768bb0987c3be591",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 9888,
+      "candidate_end": 9742,
+      "current_period": 733,
+      "candidate_period": 733,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-raman-fitting-raman-low",
+      "request": "request-034.response.bin",
+      "source_sha256": "0b93be8991b4beb5e72325b5ec8cf5ae99e15a463f918957ccc0eec0173d7c65",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 20318,
+      "candidate_end": 20086,
+      "current_period": 977,
+      "candidate_period": 977,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-rust-c-inkling-001",
+      "request": "request-002.response.bin",
+      "source_sha256": "1fba027a7a859a804f2f68dd180ec99a81005e3327e182165e2fafc67777d973",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 29037,
+      "candidate_end": 28920,
+      "current_period": 780,
+      "candidate_period": 780,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-rust-c-inkling-001",
+      "request": "request-003.response.bin",
+      "source_sha256": "7a63b28c4a2cb32922470dfe0c6a6a8c0639e5a69dab4cb91f48dc5133565e9e",
+      "outward": false,
+      "censored": false,
+      "comparison": "later",
+      "current_end": 30295,
+      "candidate_end": 30340,
+      "current_period": 873,
+      "candidate_period": 873,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "request": "request-014.response.bin",
+      "source_sha256": "a83c5b7e48781389587492b84aafad1bfbb0ed8b8898e0513759d752a89445f2",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 9556,
+      "candidate_end": 9474,
+      "current_period": 688,
+      "candidate_period": 688,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "request": "request-015.response.bin",
+      "source_sha256": "8414c9b3f15213b17dc501a2eff6269e35005b6de049331d88aa36bd144769d5",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 13894,
+      "candidate_end": 13844,
+      "current_period": 1732,
+      "candidate_period": 1732,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-prove-plus-comm-s20732-inkling-prove-plus-comm",
+      "request": "request-016.response.bin",
+      "source_sha256": "28aabcb097a12184840477eb04198dc0ee76bc2756a22af2b85d4ec8726093eb",
+      "outward": false,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 10457,
+      "candidate_end": 10358,
+      "current_period": 390,
+      "candidate_period": 390,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "btl4-core-submission-review-600-seed42-001",
+      "request": "request-015.response.bin",
+      "source_sha256": "20c1ae99ac23813f8c5dde5096d889cea993eb7e32833db71eacb218c176ae5e",
+      "outward": true,
+      "censored": false,
+      "comparison": "later",
+      "current_end": 11727,
+      "candidate_end": 11776,
+      "current_period": 1523,
+      "candidate_period": 1523,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "btl4-core-submission-review-600-seed42-001",
+      "request": "request-016.response.bin",
+      "source_sha256": "8a873566d38f41ebb97cc93b0f3034a99494203316de432351530e88a0332f2a",
+      "outward": true,
+      "censored": false,
+      "comparison": "later",
+      "current_end": 10861,
+      "candidate_end": 10880,
+      "current_period": 811,
+      "candidate_period": 811,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "btl4-placement-think4k-300-seed97-001",
+      "request": "request-016.response.bin",
+      "source_sha256": "5ee1b427a22752148c89f6447b52de443824402051164eb5e93ba9f4afb17316",
+      "outward": true,
+      "censored": false,
+      "comparison": "earlier",
+      "current_end": 9909,
+      "candidate_end": 9792,
+      "current_period": 1075,
+      "candidate_period": 1075,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-detect",
+      "request": "request-001.stream.sse",
+      "source_sha256": "3b14c3ae96af2cc4d7978c480831f24e9aa0a32f5db131a1a0470ea1c40ea5f1",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 43947,
+      "candidate_end": 43816,
+      "current_period": 595,
+      "candidate_period": 595,
+      "earlier_server_seconds": 1
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-detect",
+      "request": "request-003.stream.sse",
+      "source_sha256": "638503692da9e18d193fd226c62b03d3d9723f024eb5c1baae9cc83433ff1655",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 43651,
+      "candidate_end": 43638,
+      "current_period": 2087,
+      "candidate_period": 2087,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-detect",
+      "request": "request-007.stream.sse",
+      "source_sha256": "47fb09ebbb86058e80b0ef1e5d46c8ec148550a95b716474009fa707a3ae22db",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 11834,
+      "candidate_end": 11624,
+      "current_period": 476,
+      "candidate_period": 476,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-detect",
+      "request": "request-009.stream.sse",
+      "source_sha256": "eb5fcc67d0658f05a2d99b64d65dcc21a1f1f9b56bc9ce59bcb03988a285742f",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 14714,
+      "candidate_end": 14534,
+      "current_period": 865,
+      "candidate_period": 865,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-detect",
+      "request": "request-015.stream.sse",
+      "source_sha256": "d9fc6617b255d3557f2e5778cb585c21eab0e692a8b45d7868f890326676c446",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 82598,
+      "candidate_end": 82546,
+      "current_period": 2436,
+      "candidate_period": 2436,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-accounted",
+      "request": "request-001.stream.sse",
+      "source_sha256": "18be48c3eadab552556dc04e163ea68afdc88a18300fc333a98f2b9fce6be49c",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 43947,
+      "candidate_end": 43816,
+      "current_period": 595,
+      "candidate_period": 595,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-accounted",
+      "request": "request-003.stream.sse",
+      "source_sha256": "1b144415fc5214acb19e7c2e9f8233cd9e6f8a17d860bf655da8e5ec5a684eb1",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 46677,
+      "candidate_end": 46620,
+      "current_period": 799,
+      "candidate_period": 799,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-accounted",
+      "request": "request-005.stream.sse",
+      "source_sha256": "5208f6c9025ee2fbc8abcc4068f8fcb0879334abe59851dedd13b3d7f4b27093",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 45414,
+      "candidate_end": 45242,
+      "current_period": 2707,
+      "candidate_period": 2707,
+      "earlier_server_seconds": 1
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-accounted",
+      "request": "request-007.stream.sse",
+      "source_sha256": "ce71ce012717bbb480a9210aec91992219bedd7791ea29c22c9059a0111c6e31",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 29577,
+      "candidate_end": 29378,
+      "current_period": 3117,
+      "candidate_period": 3117,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-accounted",
+      "request": "request-012.stream.sse",
+      "source_sha256": "395fa475b86d773b4f5bc13d41a5d53c973a2c19149156f961a72d51c63186f2",
+      "outward": false,
+      "censored": true,
+      "comparison": "miss",
+      "current_end": 68062,
+      "candidate_end": null,
+      "current_period": 3574,
+      "candidate_period": null,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-accounted",
+      "request": "request-014.stream.sse",
+      "source_sha256": "c2950fc9db1cdef936ba0321c74c1bda634e1e94b03c7dcedb6b567d85ccfa93",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 50374,
+      "candidate_end": 50298,
+      "current_period": 503,
+      "candidate_period": 503,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-accounted",
+      "request": "request-001.stream.sse",
+      "source_sha256": "0fc8b7f4e4962d3fd30efd676c45b90dedff75be08a0e5b0579046e6f641a848",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 32775,
+      "candidate_end": 32730,
+      "current_period": 2358,
+      "candidate_period": 2358,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-accounted",
+      "request": "request-003.stream.sse",
+      "source_sha256": "b7a11d9a208cc78bed8dd9a73c08a92b5343cc051dfc141def1ecf2413b2c335",
+      "outward": false,
+      "censored": true,
+      "comparison": "miss",
+      "current_end": 32519,
+      "candidate_end": null,
+      "current_period": 1555,
+      "candidate_period": null,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-accounted",
+      "request": "request-008.stream.sse",
+      "source_sha256": "d62cace68a089d4100af71c3267d4a7ef82697b9efb77a77a26734904c39aa03",
+      "outward": false,
+      "censored": true,
+      "comparison": "miss",
+      "current_end": 25893,
+      "candidate_end": null,
+      "current_period": 1760,
+      "candidate_period": null,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-accounted",
+      "request": "request-017.stream.sse",
+      "source_sha256": "3af1a7611ed1badab85913cf1de5cf3b481ab048121a44b5c79c4f99371a243e",
+      "outward": false,
+      "censored": false,
+      "comparison": "same",
+      "current_end": 6674,
+      "candidate_end": 6674,
+      "current_period": 28,
+      "candidate_period": 28,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-rust-c-rust-accounted",
+      "request": "request-027.stream.sse",
+      "source_sha256": "99d187eb5eb21c9765c4b4c0703849f1cd4469c77cff7862672be6c28ef12877",
+      "outward": false,
+      "censored": true,
+      "comparison": "miss",
+      "current_end": 39519,
+      "candidate_end": null,
+      "current_period": 1823,
+      "candidate_period": null,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-retained",
+      "request": "request-001.stream.sse",
+      "source_sha256": "7031cc9f3c1fd3512fcef624fd36db97986afa1df2263717bb3289a946ca9287",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 43947,
+      "candidate_end": 43816,
+      "current_period": 595,
+      "candidate_period": 595,
+      "earlier_server_seconds": 1
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-retained",
+      "request": "request-003.stream.sse",
+      "source_sha256": "94675244a264d7e8fbd7eb2e60bc71f0686ba42704baa85d950066a3d2f77d96",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 17525,
+      "candidate_end": 17466,
+      "current_period": 690,
+      "candidate_period": 690,
+      "earlier_server_seconds": 0
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-retained",
+      "request": "request-005.stream.sse",
+      "source_sha256": "fe7ebb947e243c7256a3b0f90dbd269970e9635f34be8f13766b40a74c8d8841",
+      "outward": false,
+      "censored": true,
+      "comparison": "miss",
+      "current_end": 10272,
+      "candidate_end": null,
+      "current_period": 732,
+      "candidate_period": null,
+      "earlier_server_seconds": null
+    },
+    {
+      "trial": "h79-polyglot-c-py-cpy-retained",
+      "request": "request-007.stream.sse",
+      "source_sha256": "deaa0fc034ef0cbb9142c4c4f3781ed1a991be501d150f7768c8666438b4bcb0",
+      "outward": false,
+      "censored": true,
+      "comparison": "earlier",
+      "current_end": 12558,
+      "candidate_end": 12488,
+      "current_period": 1064,
+      "candidate_period": 1064,
+      "earlier_server_seconds": 0
+    }
+  ],
+  "censored_diagnostics": {
+    "misses": [
+      {
+        "trial": "h79-polyglot-c-py-cpy-accounted",
+        "request": "request-012.stream.sse",
+        "period": 3574,
+        "actual_extra_received_bytes": 0,
+        "end_of_observed_source_off_grid_hit": {
+          "kind": "character",
+          "copies": 6,
+          "block_bytes": 3574,
+          "reasoning_position_bytes": 68062
+        },
+        "hypothetical_more_chars_until_hit": 46,
+        "synthetic_hit": {
+          "kind": "character",
+          "copies": 6,
+          "block_bytes": 3574,
+          "reasoning_position_bytes": 68108
+        }
+      },
+      {
+        "trial": "h79-polyglot-rust-c-rust-accounted",
+        "request": "request-003.stream.sse",
+        "period": 1555,
+        "actual_extra_received_bytes": 0,
+        "end_of_observed_source_off_grid_hit": {
+          "kind": "character",
+          "copies": 6,
+          "block_bytes": 1555,
+          "reasoning_position_bytes": 32519
+        },
+        "hypothetical_more_chars_until_hit": 29,
+        "synthetic_hit": {
+          "kind": "character",
+          "copies": 6,
+          "block_bytes": 1555,
+          "reasoning_position_bytes": 32548
+        }
+      },
+      {
+        "trial": "h79-polyglot-rust-c-rust-accounted",
+        "request": "request-008.stream.sse",
+        "period": 1760,
+        "actual_extra_received_bytes": 0,
+        "end_of_observed_source_off_grid_hit": {
+          "kind": "character",
+          "copies": 6,
+          "block_bytes": 1760,
+          "reasoning_position_bytes": 25893
+        },
+        "hypothetical_more_chars_until_hit": 5,
+        "synthetic_hit": {
+          "kind": "character",
+          "copies": 6,
+          "block_bytes": 1760,
+          "reasoning_position_bytes": 25898
+        }
+      },
+      {
+        "trial": "h79-polyglot-rust-c-rust-accounted",
+        "request": "request-027.stream.sse",
+        "period": 1823,
+        "actual_extra_received_bytes": 0,
+        "end_of_observed_source_off_grid_hit": {
+          "kind": "character",
+          "copies": 6,
+          "block_bytes": 1823,
+          "reasoning_position_bytes": 39519
+        },
+        "hypothetical_more_chars_until_hit": 33,
+        "synthetic_hit": {
+          "kind": "character",
+          "copies": 6,
+          "block_bytes": 1823,
+          "reasoning_position_bytes": 39552
+        }
+      },
+      {
+        "trial": "h79-polyglot-c-py-cpy-retained",
+        "request": "request-005.stream.sse",
+        "period": 732,
+        "actual_extra_received_bytes": 0,
+        "end_of_observed_source_off_grid_hit": {
+          "kind": "character",
+          "copies": 12,
+          "block_bytes": 732,
+          "reasoning_position_bytes": 10272
+        },
+        "hypothetical_more_chars_until_hit": 2,
+        "synthetic_hit": {
+          "kind": "character",
+          "copies": 12,
+          "block_bytes": 732,
+          "reasoning_position_bytes": 10274
+        }
+      }
+    ],
+    "heap_fixture": {
+      "input_bytes": 1026986,
+      "retained_bytes": 28714,
+      "peak_bytes_measured_by_tracemalloc": 66010,
+      "hit": false,
+      "scope": "Python allocations during feed loop; precreated text chunk excluded"
+    }
+  },
+  "synthetic": [
+    {
+      "label": "deliberate repeated fixture inside reasoning",
+      "bytes": 46516,
+      "baseline": null,
+      "candidate": {
+        "kind": "character",
+        "copies": 6,
+        "block_bytes": 3872,
+        "reasoning_position_bytes": 23296,
+        "created": null,
+        "event": null
+      },
+      "saturated": 191,
+      "possible_purposeful_displacement": true
+    },
+    {
+      "label": "natural-language across single newlines",
+      "bytes": 27727,
+      "baseline": null,
+      "candidate": {
+        "kind": "character",
+        "copies": 66,
+        "block_bytes": 63,
+        "reasoning_position_bytes": 4224,
+        "created": null,
+        "event": null
+      },
+      "saturated": 2,
+      "possible_purposeful_displacement": false
+    },
+    {
+      "label": "dense ambiguous anchors",
+      "bytes": 54000,
+      "baseline": null,
+      "candidate": null,
+      "saturated": 44,
+      "possible_purposeful_displacement": false
+    },
+    {
+      "label": "long single paragraph with highly repetitive numbers",
+      "bytes": 38400,
+      "baseline": null,
+      "candidate": null,
+      "saturated": 0,
+      "possible_purposeful_displacement": false
+    }
+  ],
+  "cpu_qualification": "The CPU samples were taken during an unrelated diagnostic-shell host memory pressure episode caused by the reviewer. The parent later stopped the full shell chain. Timing is exploratory. No pressure-free retiming or production change.",
+  "cpu": [
+    {
+      "label": "ordinary short tool turn",
+      "common": 93,
+      "baseline_fragments": 93,
+      "candidate_fragments": 93,
+      "baseline_cpu_ms": 0.12920749999999998,
+      "candidate_cpu_ms": 0.049122,
+      "median_increment_ms": -0.08189399999999998,
+      "baseline_p95_us": 2.033,
+      "candidate_p95_us": 1.002,
+      "http_seconds": 2.0736664260039106
+    },
+    {
+      "label": "ordinary long tool turn",
+      "common": 12943,
+      "baseline_fragments": 12943,
+      "candidate_fragments": 12943,
+      "baseline_cpu_ms": 21.8700835,
+      "candidate_cpu_ms": 9.1085575,
+      "median_increment_ms": -12.798639,
+      "baseline_p95_us": 2.876,
+      "candidate_p95_us": 1.072,
+      "http_seconds": 98.7633216510003
+    },
+    {
+      "label": "moderate proof tool turn",
+      "common": 1709,
+      "baseline_fragments": 1709,
+      "candidate_fragments": 1709,
+      "baseline_cpu_ms": 2.557252,
+      "candidate_cpu_ms": 0.8738085,
+      "median_increment_ms": -1.62099,
+      "baseline_p95_us": 2.334,
+      "candidate_p95_us": 0.812,
+      "http_seconds": 14.325722256995505
+    },
+    {
+      "label": "paragraph cut positive",
+      "common": 12445,
+      "baseline_fragments": 12475,
+      "candidate_fragments": 12445,
+      "baseline_cpu_ms": 21.5038455,
+      "candidate_cpu_ms": 9.105332,
+      "median_increment_ms": -12.4030205,
+      "baseline_p95_us": 2.935,
+      "candidate_p95_us": 3.14,
+      "http_seconds": 96.37165350600844
+    },
+    {
+      "label": "inline motivating miss",
+      "common": 2569,
+      "baseline_fragments": 2569,
+      "candidate_fragments": 2569,
+      "baseline_cpu_ms": 3.7634935,
+      "candidate_cpu_ms": 1.8094540000000001,
+      "median_increment_ms": -1.946305,
+      "baseline_p95_us": 1.693,
+      "candidate_p95_us": 0.641,
+      "http_seconds": 81.70899122799165
+    }
+  ],
+  "natural_saturated_checkpoints": 174,
+  "natural_sources_with_saturation": 13
+}
