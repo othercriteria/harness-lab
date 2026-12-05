@@ -2,11 +2,14 @@
 
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from harness_lab.context.observations import ObservationHistory
 from harness_lab.inference.reasoning_stream import StreamResult
+from harness_lab.inference.repetition import ReasoningRepetition
 from harness_lab.runtime.coding_agent import LocalModel
 from harness_lab.runtime.control import DeadlineExceeded
 from harness_lab.runtime.mini_bootstrap import FormatError
@@ -219,3 +222,107 @@ class WorkerReasoningLoopTests(unittest.TestCase):
         self.assertEqual(self.model.token_usage()["completion_budget_spent"], 16)
         self.assertIsNone(self.model.token_usage()["output_tokens"])
         reconcile.assert_called_once()
+
+    def test_cut_retry_following_action_and_eviction(self):
+        reason = "prior reasoning\n\n" + ("repeat" * 290 + "\n\n") * 7
+        hit = ReasoningRepetition().feed(reason)
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            model = LocalModel(
+                "http://127.0.0.1:12345",
+                "fake",
+                {},
+                dict(
+                    preloop_recovery=True,
+                    total_completion_token_limit=22000,
+                    max_completion_tokens_per_request=4000,
+                    request_timeout_seconds=10,
+                    context_capacity_tokens=8000,
+                ),
+                output,
+            )
+            model.history = ObservationHistory(
+                output, dict(mode="none", keep_recent=2, safety_tokens=256)
+            )
+            model.interrupt_repeated_reasoning = True
+            model.agent_deadline = time.monotonic() + 30
+            messages = [{"role": "user", "content": "task"}]
+            fired = False
+
+            def send(origin, wire, path, *, on_dispatch, **kwargs):
+                nonlocal fired
+                on_dispatch()
+                self.assertTrue(kwargs["retain_interrupted_reasoning"])
+                if not fired:
+                    fired = True
+                    return StreamResult(None, hit, True, reason)
+                return StreamResult(
+                    dict(
+                        usage=dict(prompt_tokens=expected_count, completion_tokens=3),
+                        choices=[
+                            dict(
+                                finish_reason="tool_calls",
+                                message=dict(
+                                    role="assistant",
+                                    content="",
+                                    tool_calls=[
+                                        dict(
+                                            id="t",
+                                            type="function",
+                                            function=dict(
+                                                name="bash",
+                                                arguments='{"command":"pwd"}',
+                                            ),
+                                        )
+                                    ],
+                                ),
+                            )
+                        ],
+                    ),
+                    None,
+                    False,
+                )
+
+            expensive = False
+
+            def count(p, phase, *, required_render=None):
+                exists = any(m.get("reasoning_content") for m in p["messages"])
+                if required_render:
+                    self.assertIn(
+                        "<|message_model|><|content_thinking|>", required_render
+                    )
+                return (7500 if expensive else 2500) if exists else 1000
+
+            with (
+                patch.object(model, "count_tokens", count),
+                patch("harness_lab.inference.reasoning_stream.stream_chat", send),
+            ):
+                with self.assertRaises(FormatError) as error:
+                    model.query(messages)
+                messages.extend(error.exception.messages)
+                self.assertIn("cycle began", messages[-1]["content"])
+                expected_count = 2500
+                reply = model.query(messages)
+                self.assertEqual(reply["extra"]["actions"][0]["command"], "pwd")
+                messages.extend(
+                    [
+                        reply,
+                        dict(role="tool", content="workspace-path", tool_call_id="t"),
+                    ]
+                )
+                model.query(messages)
+                for n in [2, 3]:
+                    p = json.loads(
+                        (output / f"request-{n:03}.request.json").read_bytes()
+                    )
+                    self.assertEqual(
+                        sum("reasoning_content" in m for m in p["messages"]), 1
+                    )
+                self.assertFalse((output / "request-003.preloop.json").exists())
+                expensive = True
+                expected_count = 1000
+                model.query(messages)
+                self.assertTrue(
+                    (output / "request-004.preloop-eviction.json").is_file()
+                )
+                self.assertIsNone(model.preloop)

@@ -33,6 +33,8 @@ inference/reasoning_deadline.py
 inference/cancellation.py
 inference/reasoning_stream.py
 inference/repetition.py
+inference/inline_repetition.py
+inference/preloop.py
 inference/phase.py
 runtime/mini_bootstrap.py
 tools/repair.py

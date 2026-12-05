@@ -7,6 +7,27 @@ from harness_lab.inference.repetition import ReasoningRepetition
 
 
 class RepetitionTests(unittest.TestCase):
+    def test_combined_windows_choose_first_hit_and_leave_legacy_replay_intact(self):
+        phrase = " compare the prior result again"
+        inline_text = phrase * 250
+        paragraphs = ("é" * 300 + "\n\n") * 20
+        self.assertIsNone(ReasoningRepetition().feed(inline_text))
+        for text, kind in (
+            (inline_text + "\n\n" + paragraphs, "inline"),
+            (paragraphs + inline_text, "paragraph"),
+        ):
+            full = ReasoningRepetition(inline=True)
+            hit = full.feed(text)
+            self.assertEqual(hit.get("kind", "paragraph"), kind)
+            self.assertIsNone(full.feed(text))
+            split = ReasoningRepetition(inline=True)
+            stream_hit = next(
+                value
+                for pos in range(0, len(text), 7)
+                if (value := split.feed(text[pos : pos + 7]))
+            )
+            self.assertEqual(stream_hit, hit)
+
     def test_earliest_utf8_position_is_independent_of_fragmentation(self):
         cycle = "".join(f"{i:02d}: " + "é" * 63 + "\n\n" for i in range(16))
         preface = "🧪\n\n"

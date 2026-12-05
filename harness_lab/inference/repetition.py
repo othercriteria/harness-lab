@@ -5,11 +5,18 @@ from collections import deque
 
 
 class ReasoningRepetition:
-    """Emit one hit. Positions count UTF-8 bytes through the qualifying blank line."""
+    """Emit one hit. Positions count UTF-8 bytes through the qualifying repeat."""
 
-    def __init__(self, max_paragraphs=32):
+    def __init__(self, max_paragraphs=32, *, inline=False):
         if type(max_paragraphs) is not int or max_paragraphs < 1:
             raise ValueError("Maximum paragraph period must be a positive integer")
+        self._inline = None
+        if inline:
+            from harness_lab.inference.inline_repetition import (
+                InlineReasoningRepetition,
+            )
+
+            self._inline = InlineReasoningRepetition()
         self._previous = deque(maxlen=max_paragraphs)
         self._matches = [0] * (max_paragraphs + 1)
         self._digest = hashlib.sha256()
@@ -54,6 +61,20 @@ class ReasoningRepetition:
     def feed(self, text: str) -> dict | None:
         if self._triggered:
             return None
+        paragraph = self._paragraphs(text)
+        if self._inline is None:
+            return paragraph
+        inline = self._inline.feed(text)
+        if inline and (
+            paragraph is None
+            or inline["reasoning_position_bytes"]
+            < paragraph["reasoning_position_bytes"]
+        ):
+            self._triggered = True
+            return inline
+        return paragraph
+
+    def _paragraphs(self, text):
         # Keep temporary encoding storage bounded even for a single huge delta.
         for offset in range(0, len(text), 4096):
             chunk = text[offset : offset + 4096]
