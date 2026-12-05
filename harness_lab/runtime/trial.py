@@ -756,7 +756,8 @@ def run(args):
                     else:
                         with deadline(end - time.monotonic()):
                             report["behavioral_verification"] = verify_behavior(
-                                runtime, env.workspace, args.task, output / "behavioral"
+                                runtime, env.workspace, args.task, output / "behavioral",
+                                revision=limits["behavioral_gate"],
                             )
                     report["behavioral_correctness"] = report[
                         "behavioral_verification"

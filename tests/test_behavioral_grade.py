@@ -12,6 +12,7 @@ from unittest.mock import Mock, patch
 
 from harness_lab.verification import behavioral as grade
 from harness_lab.runtime.control import UnsafeCleanup
+from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 from harness_lab.task_graders import issue_selection
 from harness_lab.verification.json_values import json_equal
 
@@ -47,6 +48,62 @@ class BehavioralGradeTests(unittest.TestCase):
             return grade.verify_behavior(
                 self.runtime, self.source, "issue-selection", self.output
             )
+
+    def test_versioned_sqlite_protocol_selects_only_its_registered_task(self):
+        limits = load_protocol("sqlite-600-32k-ledger-case-v2")
+        task = {"id": "sqlite-migrations-core-guided-v8"}
+        self.assertEqual(limits["behavioral_gate"], "sqlite-ledger-case-v2")
+        require_task_protocol(task, limits)
+        with self.assertRaises(ValueError):
+            require_task_protocol({"id": "sqlite-migrations-core-guided-v7"}, limits)
+
+    def test_ledger_extension_preserves_prior_checks_and_observes_both_plans(self):
+        task = "sqlite-migrations-core-guided-v8"
+        good = {"applied": [1], "pending": [], "target": 1}
+        bad = {"applied": [], "pending": [1], "target": 1}
+
+        def legacy(gate):
+            gate.record("prior", True, {})
+
+        with patch(
+            "harness_lab.task_graders.sqlite_migrations.check_cli_and_container_validation",
+            legacy,
+        ):
+            with patch.object(grade.Gate, "case") as run_probe:
+                report = grade.verify_behavior(
+                    self.runtime, self.source, task, self.output
+                )
+                self.assertTrue(report["passed"])
+                run_probe.assert_not_called()
+                for n, (second, code, expected) in enumerate(
+                    ((good, 0, True), (bad, 0, False), (good, 1, False))
+                ):
+                    run_probe.return_value = grade.Probe(
+                        {
+                            "returncode": code,
+                            "stderr": "",
+                            "stdout": json.dumps(
+                                {"schema_migrations": good, "SCHEMA_MIGRATIONS": second}
+                            ),
+                        },
+                        self.source,
+                    )
+                    report = grade.verify_behavior(
+                        self.runtime,
+                        self.source,
+                        task,
+                        self.root / str(n),
+                        revision="sqlite-ledger-case-v2",
+                    )
+                    self.assertEqual(report["passed"], expected)
+                    self.assertEqual(
+                        [(c["name"], c["passed"]) for c in report["checks"]],
+                        [
+                            ("prior", True),
+                            ("migration_ledger_case_equivalence", expected),
+                        ],
+                    )
+                    self.assertEqual(report["behavioral_gate"], "sqlite-ledger-case-v2")
 
     def test_fresh_cases_replace_fixture_roots_and_steps_use_returned_workspace(self):
         (self.source / "probe").mkdir()

@@ -47,6 +47,8 @@ task_graders/release_channel.py
 task_graders/tabreport.py
 task_graders/tabreport_diff.py
 verification/json_values.py
+task_graders/sqlite_ledger_case.py
+task_graders/sqlite_ledger_case_probe_v2.py
 task_graders/sqlite_migrations.py
 task_graders/build_flow/__init__.py
 task_graders/build_flow/artifact_receipts.py

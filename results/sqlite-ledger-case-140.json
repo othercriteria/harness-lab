@@ -1,0 +1,164 @@
+{
+  "issue": 140,
+  "task": "sqlite-migrations-core-guided-v8",
+  "behavioral_gate": "sqlite-ledger-case-v2",
+  "protocol": "sqlite-600-32k-ledger-case-v2",
+  "scope": "A new development grader for two SQLite-equivalent spellings of an existing ledger with one committed migration. Historical scores come from the original frozen verifier and masked review. Replay uses each sealed submission without a model call.",
+  "protocol_sha256": "bc74283b4594d1255ebf236fd505e551de6c454d6dd321a9502de9d3a9cf0656",
+  "old_sqlite_grader_sha256": "a1c91f03d87860d7e581e1966385381758dcd05b89d4c256b8ed58494e15a6d7",
+  "probe_sha256": "916431565c2b524a0c55b657476d746d307ef90931548b15a0e8c2ab369f2de8",
+  "outer_comparison_sha256": "8ac608bc6b44fcb12d8b92ac45e9ceb71973e59569ac14eb56d318059236befe",
+  "worker": {
+    "model": "inkling2-mini-iq4nl",
+    "recipe": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+    "seed": 22041,
+    "job_id": "695251f57494484abaa9bf1eefd7aa3d",
+    "package_id": "9e3f0e0b3646c1f4eaf8df1809ee7577e4dead62a3fb9d5eead4cead9163a3d3",
+    "package_json_sha256": "6f55b4fcfcea12188ff5d4387bf442bc180b08a76ac179629aacbfdb6c563508",
+    "snapshot_id": "368cedd56aafb63c9cf1bec4820e528692c316981d813a29c27521dd8ede5167",
+    "public_contract_sha256": "ee9092a1ccb6ef16884b52c67e58bb2609a52377da5660c39db3909bbf4c2f80",
+    "summary_sha256": "2b73a6e19c557acd0d31e48ccfe45f1605e5f58fbe095e214e50211e715c3fe7",
+    "original_artifact_sha256": "ad5dca7d95c6d47730642ced10d1788f4683b5dbccb86ec80fa2fbb268124b0e",
+    "frozen_check_passed": true,
+    "clean_completion": true,
+    "cleanup_verified": true,
+    "dispatch_seconds": 98.583,
+    "agent_seconds": 71.819,
+    "verifier_seconds": 0.702,
+    "task_seconds": 73.709,
+    "requests": 10,
+    "generated_tokens": 8197,
+    "context_resets": 0,
+    "review_decision": "accepted_with_repairs",
+    "review_notes": "Inkling wrote the isolated observation driver in full. The Maintainer replaced one SQL string format expression with its equivalent f-string for CI lint. The Maintainer supplied revision selection, external comparisons, documentation and integration tests.",
+    "independent_verification": "Inspected the original source and tool evidence. Registered checks verified both planner behaviors against real SQLite. Replayed the original and lint-corrected drivers on the frozen reference and both archived submissions with disposable workspaces. All three pass 35 canonical tests and 32 prior behavioral checks. Both drivers accept the reference and reject both original submissions only on the new case, with verified cleanup.",
+    "applied": true,
+    "applied_artifact_sha256": "efe82ece089e4a435567189c3b37e41a65e43e35ab18f6289f0d4713578b08a8"
+  },
+  "original_replay_summary_hashes": {
+    "reference": "b9571bb5694300d9260096e050ddb567c0788120e791ef56f8dc0515d60f0e49",
+    "qwen": "2e0431f9a3afb58eef13f2832f5c802f99e68d6c2abdb63675771d789bb7838e",
+    "inkling": "fbfb905994e69f8c67d35e7b5e69b263592389a0d3f3897a7cb39af78be0ce7c"
+  },
+  "replay": [
+    {
+      "candidate": "reference",
+      "source_digest_kind": "reference_file_manifest_sha256",
+      "source_sha256": "08e3423beca11b906dcae8398e01f256856908ea99285fe398b3b48fb8da1e25",
+      "source_tree_sha256": "dd43c835c0f9aa932e1e410b81d7fcc93b05142929b81493b50e77d10361a5ee",
+      "historical": null,
+      "canonical_tests": 35,
+      "canonical_passed": true,
+      "prior_behavioral_checks": 32,
+      "prior_behavioral_passed": true,
+      "behavioral_v2_passed": true,
+      "case_equivalence_passed": true,
+      "observed_plans": {
+        "schema_migrations": {
+          "applied": [
+            1
+          ],
+          "pending": [],
+          "target": 1
+        },
+        "SCHEMA_MIGRATIONS": {
+          "applied": [
+            1
+          ],
+          "pending": [],
+          "target": 1
+        }
+      },
+      "sandbox_cleanups_verified": 18,
+      "sandbox_calls_behavioral": 17,
+      "behavioral_seconds": 5.090584221004974,
+      "behavioral_summary_sha256": "fdaffaee1321a77b79f2199cfa2a1a13eb6a0fbf6ea456f06ac49f35c71d2fe4"
+    },
+    {
+      "candidate": "qwen",
+      "source_digest_kind": "original_trial_summary_sha256",
+      "source_sha256": "36e6bab4fd9315e1968058762fe706a4c8b54eb8804500d65d5b527e85312fa3",
+      "source_tree_sha256": "cec53cc57645e5e81ce3fef28e769856e846e598b086cabc03d3465f6a3be6f5",
+      "historical": {
+        "canonical": true,
+        "behavioral_v1": true,
+        "clean_completion": true,
+        "source_accepted": false,
+        "handoff_accepted": false,
+        "review_packet_sha256": "df2bdea54ac3f94b8cd6e75fc53649beab2a69f95637d1d8b403045df3c84b01",
+        "changes_sha256": "dc240e748696793dcff28fb6866267291f1307df53c08e3bfc2fe40e8078262a"
+      },
+      "canonical_tests": 35,
+      "canonical_passed": true,
+      "prior_behavioral_checks": 32,
+      "prior_behavioral_passed": true,
+      "behavioral_v2_passed": false,
+      "case_equivalence_passed": false,
+      "observed_plans": {
+        "schema_migrations": {
+          "applied": [
+            1
+          ],
+          "pending": [],
+          "target": 1
+        },
+        "SCHEMA_MIGRATIONS": {
+          "applied": [],
+          "pending": [
+            1
+          ],
+          "target": 1
+        }
+      },
+      "sandbox_cleanups_verified": 18,
+      "sandbox_calls_behavioral": 17,
+      "behavioral_seconds": 5.113516875979258,
+      "behavioral_summary_sha256": "e045a55a3c2a320f4784438f26d7a76612a70c12a6ec824d0e11e8bb94cd343f"
+    },
+    {
+      "candidate": "inkling",
+      "source_digest_kind": "original_trial_summary_sha256",
+      "source_sha256": "729bf3b21e7f744c0cdacbe1c7e88016bd4636b183112130ee41034d23365945",
+      "source_tree_sha256": "3357f4098b4c8862723430815593a6d33910a31c73dc35d5f8195fbfa22d1e59",
+      "historical": {
+        "canonical": true,
+        "behavioral_v1": true,
+        "clean_completion": true,
+        "source_accepted": false,
+        "handoff_accepted": false,
+        "review_packet_sha256": "04584e5925d9ad6a3ea4e74668889df2999fd91ae3dcb824dea4327b392a3f81",
+        "changes_sha256": "ad5e6477e14f7e109ef85169557d134d24d27fc7137af5904d9c2692e242ab3f"
+      },
+      "canonical_tests": 35,
+      "canonical_passed": true,
+      "prior_behavioral_checks": 32,
+      "prior_behavioral_passed": true,
+      "behavioral_v2_passed": false,
+      "case_equivalence_passed": false,
+      "observed_plans": {
+        "schema_migrations": {
+          "applied": [
+            1
+          ],
+          "pending": [],
+          "target": 1
+        },
+        "SCHEMA_MIGRATIONS": {
+          "applied": [],
+          "pending": [
+            1
+          ],
+          "target": 1
+        }
+      },
+      "sandbox_cleanups_verified": 18,
+      "sandbox_calls_behavioral": 17,
+      "behavioral_seconds": 4.776365426019765,
+      "behavioral_summary_sha256": "150b3f173418800f3bdc791ade47a9ecd6832bcd6d2eaadc79237a6ad8e5faec"
+    }
+  ],
+  "limitations": [
+    "One ledger schema, one applied row and two spellings. The check observes returned plans; other SQLite behaviors have separate coverage.",
+    "The two model submissions were selected because the original masked review identified this defect. Their replay tests grader sensitivity on known cases."
+  ]
+}
