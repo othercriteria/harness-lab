@@ -113,3 +113,10 @@ invokes the submitted function on mutable and frozen inputs in a separate
 read-only Node sandbox, compares typed results outside the sandbox and checks
 the submitted file set.
 [Operating procedure](operations.md)
+
+## Run the same task in Harbor
+
+The native Harbor package stages version 2 from these frozen fixtures and
+grades the transferred workspace in a fresh container. Its CPU controls let
+an outside runner check the canonical result and the edit boundary.
+[Run the Harbor controls and interpret their rewards](../examples/harbor-release-channel/README.md)

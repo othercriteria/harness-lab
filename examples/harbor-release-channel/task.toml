@@ -1,0 +1,31 @@
+schema_version = "1.1"
+artifacts = ["/workspace", { source = "/logs/artifacts", exclude = ["*"] }]
+
+[task]
+name = "local-harness/release-channel"
+description = "Repair current release selection in an unordered channel index."
+
+[metadata]
+difficulty = "easy"
+category = "software-engineering"
+tags = ["javascript", "regression"]
+
+[agent]
+timeout_sec = 55
+
+[verifier]
+timeout_sec = 18
+
+[environment]
+cpus = 1
+memory_mb = 512
+storage_mb = 2048
+gpus = 0
+allow_internet = false
+
+[verifier.environment]
+allow_internet = false
+cpus = 1
+memory_mb = 512
+storage_mb = 2048
+gpus = 0

@@ -37,6 +37,45 @@ def recipe_bytes(root, row, path_key, digest_key):
 
 
 class PublicPinTests(unittest.TestCase):
+    def test_release_channel_harbor_build_context_contains_only_public_inputs(self):
+        source = ROOT / "tasks/release-channel"
+        with tempfile.TemporaryDirectory() as tmp:
+            task = Path(tmp) / "release-channel"
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-S",
+                    ROOT / "examples/harbor-release-channel/stage.py",
+                    task,
+                ],
+                check=True,
+            )
+            build = task / "environment"
+            public = (
+                "public/task.md",
+                "public/current-release.cjs",
+                "public/tests/public.cjs",
+            )
+            self.assertEqual(
+                {
+                    p.relative_to(build).as_posix()
+                    for p in build.rglob("*")
+                    if p.is_file()
+                },
+                {"Dockerfile", "docker-compose.yaml", *public},
+            )
+            for name in public:
+                self.assertEqual(
+                    (build / name).read_bytes(), (source / name).read_bytes()
+                )
+                self.assertEqual(
+                    (task / "tests" / name).read_bytes(), (source / name).read_bytes()
+                )
+            self.assertEqual(
+                (task / "instruction.md").read_bytes(),
+                (source / public[0]).read_bytes(),
+            )
+
     def test_walkthrough_files_match_their_public_source_revisions(self):
         for directory, revision, files in (
             (
