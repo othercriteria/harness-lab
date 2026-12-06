@@ -1,0 +1,98 @@
+{
+  "issue": 31,
+  "as_of": "2026-12-06",
+  "artifact": {
+    "url": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/blob/054d0ce9fc471ab08538e71d2de85581c71c3414/Qwen3.8-27B-RANA-abliterated-Q4_K_M.gguf",
+    "path": "Qwen3.8-27B-RANA-abliterated-Q4_K_M.gguf",
+    "bytes": 16547400832,
+    "lfs_sha256": "a4ee9f8a06ad81f1be12db076a1d12318d3b3afd489cc99be9fab2cf3a70ada7",
+    "profile": "rana-qwen38-27b-24k-temp06-dflash3-fit2304-dio"
+  },
+  "publisher_evidence": {
+    "source_card": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated/blob/8cbcf85b5387781a2fd112b749e307e001698528/README.md",
+    "gguf_card": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated-GGUF/blob/054d0ce9fc471ab08538e71d2de85581c71c3414/README.md",
+    "forensics": "https://huggingface.co/abliterant/Qwen3.8-27B-RANA-abliterated/blob/8cbcf85b5387781a2fd112b749e307e001698528/results/forensic_R060np.json",
+    "report_sha256": "7b2ee9a4f56aeded715edc190ca22bf703ac9f2106403a5a5d6586a9220a269f",
+    "keys_compared": 1199,
+    "changed": 131,
+    "source_card_sha256": "016d2874ecbf87e7ac5913c0f1401c8c548de40676737606b151ad95e7addc35",
+    "gguf_card_sha256": "b122a0c2143b48557a820248fddfa44129545d01664e59df67706fe2be5851ae"
+  },
+  "independent_spot_check": {
+    "method": "For each pinned Transformers snapshot, use model.safetensors.index.json to locate each layer 0 tensor. Read the 8-byte little-endian shard header length and the header. Use the tensor data_offsets to hash its first 4096 raw bytes using HTTP range requests.",
+    "selection": "One publisher-reported edited tensor family and two comparison families. The pinned Qwen snapshot is an independently selected comparator; its identity as the conversion input remains unverified.",
+    "samples": [
+      {
+        "repo": "Qwen/Qwen3.8-27B",
+        "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+        "samples": {
+          "model.language_model.layers.0.mlp.down_proj.weight": {
+            "shard": "model-00001-of-00018.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              5120,
+              17408
+            ],
+            "sample_bytes": 4096,
+            "first_bytes_sha256": "78684b67a7740b1b041afe6847e1ccc87b32b0ad8c3922d43e0c63461e236744"
+          },
+          "model.language_model.layers.0.mlp.gate_proj.weight": {
+            "shard": "model-00001-of-00018.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              17408,
+              5120
+            ],
+            "sample_bytes": 4096,
+            "first_bytes_sha256": "089ef9265204d3792d8a4f5f126822ec8fde896eb30311d221a1be66f03c6b48"
+          },
+          "model.language_model.layers.0.input_layernorm.weight": {
+            "shard": "model-00001-of-00018.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              5120
+            ],
+            "sample_bytes": 4096,
+            "first_bytes_sha256": "f504dc90adcfbcf30ee23bc975b88f5364e139ca50f35a3bae1e967cdea06998"
+          }
+        }
+      },
+      {
+        "repo": "abliterant/Qwen3.8-27B-RANA-abliterated",
+        "revision": "8cbcf85b5387781a2fd112b749e307e001698528",
+        "samples": {
+          "model.language_model.layers.0.mlp.down_proj.weight": {
+            "shard": "model-00001-of-00018.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              5120,
+              17408
+            ],
+            "sample_bytes": 4096,
+            "first_bytes_sha256": "692ce2da512beac8f7cfb4e6ac6395dc7b3d1453442d082e62e5324bf4640e20"
+          },
+          "model.language_model.layers.0.mlp.gate_proj.weight": {
+            "shard": "model-00001-of-00018.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              17408,
+              5120
+            ],
+            "sample_bytes": 4096,
+            "first_bytes_sha256": "089ef9265204d3792d8a4f5f126822ec8fde896eb30311d221a1be66f03c6b48"
+          },
+          "model.language_model.layers.0.input_layernorm.weight": {
+            "shard": "model-00001-of-00018.safetensors",
+            "dtype": "BF16",
+            "shape": [
+              5120
+            ],
+            "sample_bytes": 4096,
+            "first_bytes_sha256": "f504dc90adcfbcf30ee23bc975b88f5364e139ca50f35a3bae1e967cdea06998"
+          }
+        }
+      }
+    ]
+  },
+  "interpretation": "The GGUF LFS digest and size match the registered Lab artifact. The sampled BF16 bytes are consistent with the publisher’s reported edit pattern. The cards name parent repositories but do not pin a conversion from these exact source bytes or establish the exact original Qwen revision. The timing and coding evidence applies to the registered recipes. Causal behavioral attribution remains open."
+}

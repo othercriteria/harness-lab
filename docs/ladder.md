@@ -1,6 +1,51 @@
 # Public task ladder
 
-Ceilings are workstation model budgets. They do not measure human effort. Select a task to inspect its public brief.
+These are budgets for a ready model on the reference RTX 4090. A ceiling includes workspace preparation, agent work and independent timed verification. Cold model loading, prefix warmup, teardown and Maintainer review have separate clocks. Human task duration is unmeasured.
+
+## Working ceilings
+
+The screen used the same accelerated Inkling 2 Mini IQ4_NL profile at 32K context and medium reasoning effort on all nine known fixtures. It used three fresh seeds per task, with matched Coder-Next controls on both codecs and Qwen controls on Frame. A second panel tested shorter clocks on three short tasks and the incumbent RANA recipe on Tabreport. A full result requires the correct artifact or supported blocker, a truthful handoff and a clean finish inside budget. The two codec variants share a dispatch choice because feasibility is unknown at the start.
+
+RANA is the community Qwen3.8-27B variant published as abliterated. The Qwen entries use the base weights. The RANA GGUF matches its published file digest. Three independent BF16 weight samples agree with the publisher’s reported edit pattern. The exact GGUF conversion chain remains unverified. [Artifact and lineage check](../results/rana-lineage-031.json)
+
+| Task | Previous → working | Working model | Evidence for the decision |
+| --- | ---: | --- | --- |
+| [Release channel](../tasks/release-channel/public/task.md) | 60 → **30 s** | Inkling | 3/3 full, 7.7–12.6 s |
+| [Git backport, one branch](../tasks/git-config-backport-smoke-basic/public/task.md) | 90 → **60 s** | Inkling | 3/3 full, 20.2–25.5 s |
+| [Codec A, infeasible](../tasks/contract-codec-a/public/task.md) | 120 → **45 s** | Inkling | 3/3 full, 12.2–14.3 s |
+| [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 120 → **45 s** | Inkling | 3/3 full, 15.4–15.9 s |
+| [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 180 → **60 s** | Inkling | 3/3 full, 18.1–24.1 s |
+| [Event importer](../tasks/event-import-guided-v12/public/task.md) | 300 → **150 s** | Inkling | 2/3 full, 71.7–109.2 s |
+| [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 450 → **300 s** | RANA | 2/2 full, 209.6–258.0 s |
+| [SQLite migrations](../tasks/sqlite-migrations-core-guided-v8/public/task.md) | 600 → **600 s** | Qwen3.8-27B | Shorter Inkling screen at 300 s: 0/3 full, 88.2–101.4 s. Retain previous budget. |
+| [Git backport, two branches](../tasks/git-config-backport-dual-public-tests/public/task.md) | 720 → **720 s** | Qwen3.8-27B | Shorter Inkling screen at 420 s: 0/3 full, 135.0–179.3 s. Retain previous budget. |
+
+The 16 guarded campaigns occupied the workstation’s inference slot for a total of 46 min 31 s, including 6 min 7 s to load models and 1 min 1 s for prefix warmup. Ready-model time summed to 38 min across all 44 attempts. Every first scored request reused cached tokens.
+
+Ranges include every attempt in the named cohort. For the feasible codec they include the additional fresh-process exhaustive replay. The initial decision rule required at least two full results on three seeds. The additional 30-second screen required three of three on each task and success on both sides of the codec pair. The separate 300-second Tabreport incumbent screen required both handoffs and both artifacts. These are provisional budgets on familiar tasks. Repeated task seeds measure variation in the recipe and leave transfer to different tasks open. [Per-trial clocks, claims, reviews and historical controls](../results/ladder-ceilings-022.json) · [Working task selections](../configs/ladder-recipes-v2.json)
+
+From a project dev shell on the reference workstation, preview a launch with the selected profile, split, tool configuration, ceiling and warmup. With the usual GPU preflight complete, omit `--dry-run` to run it. Give each campaign a fresh output directory. These trials used metadata verification for previously hashed weights. The launcher defaults to full verification.
+
+```sh
+python scripts/lab.py ladder frame-decoder-focused --seeds 23301 23302 \
+  --output /bulk/dlk/local-harness/runs/frame-local-001 --dry-run
+```
+
+## What review changed
+
+The archived 120 s Frame screen accepted seven of ten across 46.3–112.0 s. The two 60 s Qwen Frame controls each produced correct code. Inkling completed in 18–24 s and had three supported handoffs. Qwen took 49–52 s and had one supported handoff in two attempts. One claimed that a second call to `finish()` raises, although its cited check twice observed the required return value of `None`.
+
+At 45 s, Coder-Next also produced two correct feasible codecs but reached the agent deadline before submitting either. All three 30 s blocker proofs correctly counted 512 vectors and 256 payloads. One handoff attributed the test loops to an observation that listed the filename and tailed the test summary. The model had seen the loops in its initial context. All three 30 s feasible codecs also passed exhaustive replay. One handoff cited only the post-edit check for both its before and after results. Each variant therefore finished 2/3 on full acceptance, with all six accounted times under 16 s. The stricter gate retained 45 s for both.
+
+One Event importer ran its tests successfully and passed the timed independent checks. When an owned source raised during `close()`, its sequential cleanup skipped closing the store. The reference and the other two submissions closed both handles under the same isolated witness. [Ownership follow-up](https://github.com/othercriteria/harness-lab/issues/24#issuecomment-7460419345)
+
+All three Inkling Tabreport implementations passed the timed checks and the separate CSV carriage-return witness. Two handoffs overstated their evidence. One attributed a command-line CSV smoke test to a post-edit observation that only invoked JSON output. Another described a module-import warning as unavoidable. A sibling submission demonstrated a warning-free implementation with the same public exports. The incumbent RANA recipe passed both new source and handoff reviews at 300 s, including the same CSV witness.
+
+SQLite used the case-equivalent ledger gate. All three Inkling implementations passed the 35 canonical checks and then treated an existing uppercase-spelled ledger as missing. Both archived 450 s submissions failed the same supplemental probe. Replaying just that probe on the five archived 600 s submissions left two passing artifacts, one of which had already failed handoff review. The three new submissions finished in 88–101 s of their 300 s budget.
+
+The two-branch Git task used verifier v6. The five published historical results were reviewed with an earlier grader. On v6 only one of those five artifacts passes. All three shorter trials delivered the right branch shapes and passed 19 canonical tests on each branch. The stable branches passed v6. Each legacy branch converted an unrelated writer exception to status 2 and nevertheless reported that such exceptions propagate. [Verifier v6 replay](../examples/checking-backport-verifier/README.md)
+
+## Earlier workstation measurements
 
 | Task | Model ceiling | Evidence |
 | --- | ---: | --- |
@@ -28,6 +73,6 @@ Shared verification code handles how to obtain and record evidence. The delegate
 
 Trace the task dispatcher and imports before retiring a versioned grader. In the [SQLite grader](../harness_lab/task_graders/sqlite_migrations.py), v2 through v4 use `check_cli`. The v5 and core-guided variants use `check_cli_and_container_validation`, which runs the same CLI checks and then observes how `apply()` handles invalid containers.
 
-For new `sqlite-migrations-core-guided-v8` trials, select `--protocol sqlite-600-32k-ledger-case-v2`. It runs the 32 earlier behavioral checks and compares two real planner calls with the same applied migration. SQLite resolves both `schema_migrations` and `SCHEMA_MIGRATIONS` to the ledger. The planner must report version 1 as applied in both databases. The new protocol allows 128 requests and reserves 30 of its 600 seconds for verification. The December 4 trials used `cli-state-v1`. [Replay and original scores](../results/sqlite-ledger-case-140.json)
+For the retained SQLite budget, the launcher selects `--protocol sqlite-600-32k-ledger-case-v2`. It runs the 32 earlier behavioral checks and compares two real planner calls with the same applied migration. SQLite resolves both `schema_migrations` and `SCHEMA_MIGRATIONS` to the ledger. The planner must report version 1 as applied in both databases. The new protocol allows 128 requests and reserves 30 of its 600 seconds for verification. The December 4 trials used `cli-state-v1`. [Replay and original scores](../results/sqlite-ledger-case-140.json)
 
 The trusted trial runner selects the grader explicitly. List packaged modules in `harness_lab/runtime-files.txt` so frozen runs carry their exact source. [Separately frozen grader bundles](https://github.com/othercriteria/harness-lab/issues/112) are tracked as follow-up work.

@@ -153,6 +153,61 @@ class PublicPinTests(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertRegex(run.stderr, r"Ran 14 tests in [^\n]+\s+OK\s*$")
 
+    def test_working_ladder_binds_the_selected_clocks_and_public_warmups(self):
+        from harness_lab.inference.prefix_warmup import initial_request
+        from harness_lab.runtime.protocol import load_protocol, require_task_protocol
+
+        ladder = json.loads((ROOT / "configs/ladder-recipes-v2.json").read_bytes())[
+            "tasks"
+        ]
+        historical = json.loads(
+            (ROOT / "configs/frontier-practical-recipes-v1.json").read_bytes()
+        )
+        self.assertEqual(
+            set(ladder),
+            {r["task"] for r in historical["recipes"]} | {"release-channel"},
+        )
+        profiles = json.loads((ROOT / "configs/servers.json").read_bytes())
+        evidence = json.loads((ROOT / "results/ladder-ceilings-022.json").read_bytes())
+        cohorts = {run["run"]: run for run in evidence["cohorts"]}
+        for task, row in ladder.items():
+            with self.subTest(task=task):
+                protocol = load_protocol(row["protocol"], ROOT)
+                metadata = json.loads(
+                    (ROOT / "tasks" / task / "task.json").read_bytes()
+                )
+                require_task_protocol(metadata, protocol)
+                self.assertEqual(protocol["task_wall_seconds"], row["ceiling_seconds"])
+                if row["selection_run"]:
+                    cohort = cohorts[row["selection_run"]]
+                    self.assertEqual(
+                        (cohort["task"], cohort["profile"]), (task, row["profile"])
+                    )
+                    self.assertEqual(cohort["protocol"], row["protocol"])
+                    protocol_file = (
+                        ROOT / "configs/protocols" / (row["protocol"] + ".json")
+                    )
+                    self.assertEqual(
+                        hashlib.sha256(protocol_file.read_bytes()).hexdigest(),
+                        cohort["protocol_sha256"],
+                    )
+                    self.assertEqual(
+                        cohort["prefix_request_sha256"], row["warm_request_sha256"]
+                    )
+                warm = json.loads(
+                    recipe_bytes(ROOT, row, "warm_request", "warm_request_sha256")
+                )
+                initial_request(warm)
+                self.assertEqual(
+                    warm["model"], profiles[row["profile"]]["artifact"]["id"]
+                )
+                brief = (ROOT / "tasks" / task / "public/task.md").read_text().strip()
+                self.assertIn(brief, warm["messages"][1]["content"])
+        for field in ("profile", "protocol", "ceiling_seconds"):
+            self.assertEqual(
+                ladder["contract-codec-a"][field], ladder["contract-codec-b"][field]
+            )
+
     def test_published_recipe_bindings(self):
         launch = json.loads((ROOT / "configs/servers.json").read_bytes())
         for registry, selector in (
