@@ -77,5 +77,19 @@
     "verification": "Checked original diff and walkthrough, source and isolation documentation, and file existence in the full receiving checkout; Qwen disclosed its syntax-only inspection. No renderer result claimed here."
   },
   "reviewed_readme_sha256": "9a727fbe41a244399fd70fcbe38c8ff792e79ad9c7d73b152e398bc23578fcec",
-  "reviewer_report_sha256": "af8c5e2d49afca723928b62fef1085c1cfd287b209231466933a1080440196a1"
+  "reviewer_report_sha256": "af8c5e2d49afca723928b62fef1085c1cfd287b209231466933a1080440196a1",
+  "publication": {
+    "readme_revision": "4a775cd805e64b7c0071cd86b245458dfc6c0ee0",
+    "readme_sha256": "e463dfc9d1e914a8e6bd9554998deca210b3422357b836da3b17088b1f3a8c4d",
+    "maintainer_changes_after_reviewed_application": "Shortened labels, routed submitted files to verification and the handoff and check results to review, linked the example directly, and moved the application endpoint away from the phone viewer controls. The original README outside the insertion matched the source revision byte for byte.",
+    "github_preview": {
+      "renderer": "https://viewscreen.githubusercontent.com/markdown/mermaid",
+      "viewport_widths_css_px": [
+        1280,
+        390
+      ],
+      "observed": "Eight nodes rendered at both widths. The separate verification path, rejection and current-input requirement were visible. At phone width the final Apply patch label clears the pan controls."
+    },
+    "verification_scope": "The two frozen Worker checks and Qwen review describe the original jobs. The final Mermaid block uses YAML layout configuration before the flowchart, outside the original shape checker’s accepted prefix. The Maintainer checked the final graph, walkthrough link and rendering on GitHub."
+  }
 }
