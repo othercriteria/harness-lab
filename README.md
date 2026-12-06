@@ -32,19 +32,19 @@ config:
   flowchart:
     rankSpacing: 20
     padding: 8
-    diagramPadding: 20
+    diagramPadding: 28
     wrappingWidth: 220
 ---
 flowchart TD
+    accTitle: How a Worker submission reaches the repository
     M["Maintainer selects files<br/>and allowed edits"] --> D[Delegate freezes snapshot]
     D --> W["Worker edits an<br/>isolated workspace"]
     W -->|Submitted files| V["Verifier checks in<br/>a separate sandbox"]
     W -->|Patch and handoff| R[Maintainer reviews]
     V -->|Check results| R
+    R -->|Accept| C[Recheck inputs. Stop if stale.]
     R -->|Reject| X[No application]
-    R -->|Accept| C[Recheck original inputs]
     C -->|Inputs current| A[Apply patch]
-    C -->|Stale inputs| X
 ```
 
 [Follow one accepted submission and one rejected handoff.](examples/reviewing-worker-output/README.md)
