@@ -1,0 +1,16 @@
+{
+  "id": "event-import-guided-v13",
+  "version": 1,
+  "kind": "repository-feature",
+  "split": "development",
+  "test_counts": {
+    "public": 16,
+    "acceptance": 12
+  },
+  "entrypoint": "public/task.md",
+  "derived_from": "event-import-guided-v12",
+  "fixture_validation": "isolated-only",
+  "exposure": "Development derivative of exposed task; no heldout or calibrated human-duration claim.",
+  "admission_status": "See results/event-v13-admission-024.json for the sealed public submissions and isolated controls.",
+  "revision_note": "Clarifies setup and cleanup ownership. Adds two public and two independent canonical cases; permits equivalent transaction and CLI error strategies."
+}

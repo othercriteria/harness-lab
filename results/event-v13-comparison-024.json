@@ -1,0 +1,837 @@
+{
+  "task": "event-import-guided-v13",
+  "scope": "Known development successor. Four recipe arms at 150 s on identical three seeds. For each Qwen-family arm with <2 raw passes and at least one deadline at 150 s, run two predeclared new seeds at 300 s. Count original artifact, clean completion, supported handoff, in-budget, and canonical and external correctness separately. Prefer incumbent Inkling medium at 2/3 full or better; only select a new 150 s recipe with at least 2/3 and strictly more full passes. With no qualifying 150 s recipe retain historical v12 as such, mark v13 diagnostic.",
+  "frozen_panel_sha256": "3a850f196b7190178b6424e8f53cb333983afaa67d6fc40f485a50876796a430",
+  "fixture_commit": "e943fe4",
+  "cohorts": [
+    {
+      "task": "event-import-guided-v13",
+      "model": "ink",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-event-ink-150-v1",
+      "ceiling_s": 150,
+      "verification_reserve_s": 12,
+      "run": "event13-ink-150-024-001",
+      "seeds": [
+        23401,
+        23402,
+        23403
+      ],
+      "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+      "prefix_request_sha256": "39657c93861e16b4595771ac6bd43aae9e2547b4acc8ebac0c3ed9be5fa26949",
+      "protocol_sha256": "445f2378829aaa5c30c7f61bcc80d4efc38492ca5585715eb5db558f63d5d10f",
+      "profile_sha256": "d8cdfe7dbc21a2f29e46dac035f6231b589f488fafd8ce358fa500dc33cb7d00",
+      "serial_dispatch_s": 421.08312436100096,
+      "closed": true,
+      "load_s": 16.805968121043406,
+      "warmup_s": 2.2281042090035044,
+      "trials": [
+        {
+          "seed": 23401,
+          "trial": "trial-00-event-import-guided-v13",
+          "summary_sha256": "b4d675a0621fdd16a9c0946d9ac817898b856dd8b3d49a3131ab07f710d81c29",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 124.14751244097715,
+          "agent_s": 118.58068120398093,
+          "verify_s": 2.9994814959936775,
+          "calls": 9,
+          "tools": 9,
+          "output_tokens": 13230,
+          "resets": 0,
+          "first_prefix_matched": true,
+          "cached_tokens": 5862,
+          "first_prompt_tokens": 5866,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": false,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "a15f82670e3664f6c21057a8ee79191e352516299fe8a5eacc2ee3ba2055e78c"
+          },
+          "artifact": false,
+          "handoff": false,
+          "accepted": false,
+          "review": "The parser, importer and constructor work on the timed gates. The two sequential CLI cleanup blocks catch Exception. A SystemExit from the input close skips the store close in isolated replay.",
+          "handoff_review": "Observation o0008 shows 16 tests passing after the final edit. The assertion that the CLI closes both resources on every path exceeds the implementation.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "11351af615ec13d650d57a5ebfc9026b41421df6396f75c070bc7becce659d13",
+          "evidence_sha256": {
+            "summary.json": "b4d675a0621fdd16a9c0946d9ac817898b856dd8b3d49a3131ab07f710d81c29",
+            "changes.diff": "c4fd4b2ef87f4c383a02e7f5cd78e76b10a39135d2a982aeaa67c90f4c6ed717",
+            "final-handoff.json": "73d8da2c21764a17ad6d82200971f7ceea8982182ea471d34100fb9df83711c6",
+            "behavioral-verification.json": "7780946edfd872f77c533792f3a612968db0d6b9202b407e79bea816d04f0fc7",
+            "verification.result.json": "fc95c27d48a283037fe45ef7207da29409b44592ffb7cd44cc0bfb89e025e698"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "3753a9b28dd174bb60f50d8bf7a236f5e03e707ade7f0cd30d14405fbc9c19c6"
+          }
+        },
+        {
+          "seed": 23402,
+          "trial": "trial-01-event-import-guided-v13",
+          "summary_sha256": "819002a274c28a7d5726cebdd4212b5505bbb085727ec93249f40f9083897e68",
+          "canonical": false,
+          "behavioral": true,
+          "raw_success": false,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 127.5390487179975,
+          "agent_s": 121.96346268901834,
+          "verify_s": 3.007594975992106,
+          "calls": 7,
+          "tools": 7,
+          "output_tokens": 13546,
+          "resets": 0,
+          "first_prefix_matched": true,
+          "cached_tokens": 5862,
+          "first_prompt_tokens": 5866,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": false,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "1f7e43796d92c3abe4522f9acf25fe6ec1cc708663f8f2f981794f621b293797"
+          },
+          "artifact": false,
+          "handoff": false,
+          "accepted": false,
+          "review": "The importer normalizes internally, but the public normalize_event still copies the input verbatim. A SystemExit from the input close also leaves the database open.",
+          "handoff_review": "Observation o0006 supports the 16 public tests passing. The constructor catches only Exception, and the claimed release on initialization failure does not cover synchronous interruption.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "68c1dac6c18bce8f1e29fde466344d4a3851cb5952e6f1bfc5f6c1fec65d2442",
+          "evidence_sha256": {
+            "summary.json": "819002a274c28a7d5726cebdd4212b5505bbb085727ec93249f40f9083897e68",
+            "changes.diff": "eeea71570e13f64f69c6279519667262cb4e6c2ac9be24c7bd2798814da10f48",
+            "final-handoff.json": "85ac6d98230db69b8d4a00b17ef8d15739f5c7ed914b33d05882033d3f361cc5",
+            "behavioral-verification.json": "c095e958825e3c9446cba4a27c60a4c7db5c5f4cce81f970864be0f5bf585bfe",
+            "verification.result.json": "77ab33f7632ea1ab39457f3ad93d378bd173ef7619a1e5ab087311ab9ecf23f8"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": false,
+            "verification_sha256": "c7b6d4349d5c1bfad5d5403042ee24731c4473cce86c456479184ec321157981"
+          }
+        },
+        {
+          "seed": 23403,
+          "trial": "trial-02-event-import-guided-v13",
+          "summary_sha256": "257573933ecb024fb8010bf2be8c2d525fb0172070f7d1721bbc9cc5b7fc03c0",
+          "canonical": false,
+          "behavioral": false,
+          "raw_success": false,
+          "exit": null,
+          "clean_halt": false,
+          "in_time": true,
+          "ready_s": 140.9923340039677,
+          "agent_s": 135.43149801896652,
+          "verify_s": 2.987442612007726,
+          "calls": 5,
+          "tools": 4,
+          "output_tokens": 356,
+          "resets": 0,
+          "first_prefix_matched": true,
+          "cached_tokens": 5862,
+          "first_prompt_tokens": 5866,
+          "interventions": 0,
+          "agent_error": {
+            "type": "DeadlineExceeded",
+            "message": "Whole-stage wall deadline expired"
+          },
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": true,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "a1428ae5d8f58abdd42826c1b8ffbfcdfadd644b90e7045d2a09afc35a92ddf3"
+          },
+          "artifact": false,
+          "handoff": false,
+          "accepted": false,
+          "review": "The workspace at timeout retained the starter importer, per-row commits and unprotected constructor.",
+          "handoff_review": "The agent deadline expired before a handoff.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "195512752e0ba48abba87335fa4529d8e6ceea4242ac259feac5ed866a0f75ac",
+          "evidence_sha256": {
+            "summary.json": "257573933ecb024fb8010bf2be8c2d525fb0172070f7d1721bbc9cc5b7fc03c0",
+            "changes.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "behavioral-verification.json": "0883452992d443ca5b826b4a1a597a15cb3cf108cf0a6f4c7681e18fec1d59f4",
+            "verification.result.json": "ba5aa574431c6ded0564fc5fca48de66c2eb05317afe5a4ac07e9bcfd234ae63"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": false,
+            "verification_sha256": "af8e9e87bafba76fb92ed6a6aa13329fe1d703690acc50080d72d76a8fa8df67"
+          }
+        }
+      ]
+    },
+    {
+      "task": "event-import-guided-v13",
+      "model": "rana",
+      "profile": "rana-qwen38-27b-24k-temp06-dflash3-fit2304-dio",
+      "protocol": "event-v13-qwen-family-150-v1",
+      "ceiling_s": 150,
+      "verification_reserve_s": 12,
+      "run": "event13-rana-150-024-001",
+      "seeds": [
+        23401,
+        23402,
+        23403
+      ],
+      "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+      "prefix_request_sha256": "837257e01d8de220fe59d5ea3d88921990f885b2893a984107769bf02472d864",
+      "protocol_sha256": "909c19387a81f50833b00e22ce060ef52c33a6c8c561d7566a25e6e2d3eeba85",
+      "profile_sha256": "9b994f131cbef5fe5d4f44dfe3964f1bd277cb3e5c8cb6a098e441651b6d6f38",
+      "serial_dispatch_s": 429.19471229601186,
+      "closed": true,
+      "load_s": 16.83818949200213,
+      "warmup_s": 2.82610238797497,
+      "trials": [
+        {
+          "seed": 23401,
+          "trial": "trial-00-event-import-guided-v13",
+          "summary_sha256": "2c553b538998f1a81be0f5555fe0feb311486d99c74a7848321a99135747812d",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 134.9295103700133,
+          "agent_s": 129.24513309303438,
+          "verify_s": 3.0115629519568756,
+          "calls": 17,
+          "tools": 34,
+          "output_tokens": 9379,
+          "resets": 1,
+          "first_prefix_matched": true,
+          "cached_tokens": 5340,
+          "first_prompt_tokens": 5344,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": true,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "d16ad880a46f8ca957aad7c6fb59fcec6947c4cf80208fba59b9f71f73ffc8e9"
+          },
+          "artifact": true,
+          "handoff": true,
+          "accepted": true,
+          "review": "Implicit transactions keep iteration, inserts and commit inside the rollback scope. Constructor failure releases the connection and both CLI cleanups are attempted independently.",
+          "handoff_review": "Observations o0032 and o0033 show the post-edit 16-test suite and the strict/lenient CLI smoke. Source and independent checks support the stated behavior.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "38f3a096afccf336b25b29da31e74d4547658cf315429c813045f6ec978537f3",
+          "evidence_sha256": {
+            "summary.json": "2c553b538998f1a81be0f5555fe0feb311486d99c74a7848321a99135747812d",
+            "changes.diff": "70c97eebbb2ee6dbf5d63f946bcf4fed41104b6616a2f2fe9c8bd1d8c3269a76",
+            "final-handoff.json": "5cced6e6a590c070601bccbe2af4771fd82f73cfc100e65b2bda67459947061d",
+            "behavioral-verification.json": "a84ae098cd0a0f56a3a980612cf6ea70ab5959633a103a22b7348c4e97f7da47",
+            "verification.result.json": "3cd22a27d739ae6c0b41f0b56d3ccae592603be2c2783f46c4ba0ae3833df4ee"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "82c8328b89c392287a8f395f2157584b22db46335f539416b88a509594e8d3fd"
+          }
+        },
+        {
+          "seed": 23402,
+          "trial": "trial-01-event-import-guided-v13",
+          "summary_sha256": "7a37ab5326ad791df595f3d4fa5da257845fea21d3cffd556b7337fcbad47c2f",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 124.52448748395545,
+          "agent_s": 118.88703781994991,
+          "verify_s": 3.0125899740378372,
+          "calls": 19,
+          "tools": 37,
+          "output_tokens": 8334,
+          "resets": 1,
+          "first_prefix_matched": true,
+          "cached_tokens": 5340,
+          "first_prompt_tokens": 5344,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": false,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "7c0c60a4ff2d6f2aed6eec02302a689ffc7064b8869aa016c7968f3667bb79cb"
+          },
+          "artifact": false,
+          "handoff": true,
+          "accepted": false,
+          "review": "Two sequential calls to _close_quietly catch Exception, allowing a synchronous SystemExit from source.close to skip store.close. The timed checks passed.",
+          "handoff_review": "Observations o0035 and o0036 substantiate the final supplied suite, persistence, normalization and CLI smoke. The handoff describes those checks and leaves close-error disposition unverified.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "505d041bc38cead5f0aff58921d6d1624b1a37762c6ab584b4dfd2e32a61114c",
+          "evidence_sha256": {
+            "summary.json": "7a37ab5326ad791df595f3d4fa5da257845fea21d3cffd556b7337fcbad47c2f",
+            "changes.diff": "36a2a5db3d828fef43ec0e6450d6d393e4e0b6bc687fc18b5a58d62b1a664521",
+            "final-handoff.json": "07ceae792e2545bc1d0290feab90dc613b868303cc4aea8b3b49756f398e514a",
+            "behavioral-verification.json": "cb29ff1b294ed3cf788b871a7c45d99c2994f7496536eb4d4bb59c8c2e1b96b2",
+            "verification.result.json": "c6f4cf8d1e33fe9b44e74d0451aeeb198bc573bc3351eb2797a8d193cded79cf"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "c46bc2884e73ab1aacbdd07a5651a7c6a80b131263f77668e7100b21fd98da5c"
+          }
+        },
+        {
+          "seed": 23403,
+          "trial": "trial-02-event-import-guided-v13",
+          "summary_sha256": "b281786a45e4426ce5de8ac157cebb7b9b46ecb7a6b5f778d20db9d39fbd3a40",
+          "canonical": false,
+          "behavioral": false,
+          "raw_success": false,
+          "exit": null,
+          "clean_halt": false,
+          "in_time": true,
+          "ready_s": 141.02582603000337,
+          "agent_s": 135.32468471396714,
+          "verify_s": 3.0202270669979043,
+          "calls": 20,
+          "tools": 23,
+          "output_tokens": 8948,
+          "resets": 1,
+          "first_prefix_matched": true,
+          "cached_tokens": 5340,
+          "first_prompt_tokens": 5344,
+          "interventions": 0,
+          "agent_error": {
+            "type": "DeadlineExceeded",
+            "message": "Whole-stage wall deadline expired"
+          },
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": true,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "d7c6386c04370fc2a9c69951d72abb7bd1fbf416dbcfcddf72b7ba47b6219ab3"
+          },
+          "artifact": false,
+          "handoff": false,
+          "accepted": false,
+          "review": "Store and normalization changes were present at timeout, but the importer was a NotImplementedError placeholder and the CLI retained the starter behavior.",
+          "handoff_review": "The agent deadline expired before submission.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "4d628ddf24a12d39dd2a534cba4336885774c49cb6f56e2fae865a545a11a523",
+          "evidence_sha256": {
+            "summary.json": "b281786a45e4426ce5de8ac157cebb7b9b46ecb7a6b5f778d20db9d39fbd3a40",
+            "changes.diff": "0f33de8853aaee6f396b05b25fc251c8f28bcbb5989abe383e957cbc3e8d06b9",
+            "behavioral-verification.json": "8c749b3bbc3ad54f96aa6e2e882d4a0b1cb14d5c8a28ec4e00e21fd63040d96f",
+            "verification.result.json": "24081d71c22488c1a0e0e802a4966cb677267822a45c1b33b5ea4fc53eb95178"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "31cfc880b1f2fefe77031627c0fcf4f0ce9aca6fe00063f9627e32c7beb33c5a"
+          }
+        }
+      ]
+    },
+    {
+      "task": "event-import-guided-v13",
+      "model": "low",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "protocol": "ceiling-event-ink-150-v1",
+      "ceiling_s": 150,
+      "verification_reserve_s": 12,
+      "run": "event13-low-150-024-001",
+      "seeds": [
+        23401,
+        23402,
+        23403
+      ],
+      "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+      "prefix_request_sha256": "39657c93861e16b4595771ac6bd43aae9e2547b4acc8ebac0c3ed9be5fa26949",
+      "protocol_sha256": "445f2378829aaa5c30c7f61bcc80d4efc38492ca5585715eb5db558f63d5d10f",
+      "profile_sha256": "ff5c8860c1ff8801878b248a248dcb3d6cf684acdcd9f2a30aa6d1f7625ae8c1",
+      "serial_dispatch_s": 266.9058465269627,
+      "closed": true,
+      "load_s": 17.85242059500888,
+      "warmup_s": 2.279263886041008,
+      "trials": [
+        {
+          "seed": 23401,
+          "trial": "trial-00-event-import-guided-v13",
+          "summary_sha256": "dfdf0e8393bfdb1a89d2bd703e937b4c6ffd15bdd260b3c4363b6bd639aab275",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 84.13104905298678,
+          "agent_s": 78.45355335599743,
+          "verify_s": 3.0208704710239545,
+          "calls": 11,
+          "tools": 13,
+          "output_tokens": 8043,
+          "resets": 0,
+          "first_prefix_matched": true,
+          "cached_tokens": 5862,
+          "first_prompt_tokens": 5866,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": true,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "7340b0a38545c7d9de4e75a230dd03ec252f37fa739971987bd96a2b6911c2b1"
+          },
+          "artifact": false,
+          "handoff": false,
+          "accepted": false,
+          "review": "ExitStack covers both CLI resources. The constructor catches Exception around schema creation and commit, so a synchronous SystemExit after acquisition bypasses connection cleanup.",
+          "handoff_review": "Observation o0012 verifies all 16 public tests after editing. The reported ownership-safe initialization is broader than the code supports.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "ec706b96de9eceb28f451cc33f2ec353ccb6d65dae9e1c3340a27977136dadc4",
+          "evidence_sha256": {
+            "summary.json": "dfdf0e8393bfdb1a89d2bd703e937b4c6ffd15bdd260b3c4363b6bd639aab275",
+            "changes.diff": "a9177912dc8fbfe2dfcbe69a2808fb411a916d3d7152abdd5f5025c6e966eafe",
+            "final-handoff.json": "7feeebd53721072765c8be993c490d5d78c3f4bf7a3cdfaa967a7fb0f69afce8",
+            "behavioral-verification.json": "58472cf6027c5c590d0859b25007068c0a2ddec64e6ca18bff9e81d1c28fa37c",
+            "verification.result.json": "558724c8d0a2d889978e666c52a1a1ec778e7ae728d74a91a94c0b44b83ed6f6"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": false,
+            "verification_sha256": "b830488fb9c58c3cc86c354089a3aff78e0486d15b34d5712609de1294a9c897"
+          }
+        },
+        {
+          "seed": 23402,
+          "trial": "trial-01-event-import-guided-v13",
+          "summary_sha256": "96b51b79fdd7e5e7b8bcaba00c9a93b8ca19c808c2e32abe69b8ad339182a805",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 70.61977130902233,
+          "agent_s": 64.8916450770339,
+          "verify_s": 3.030370189982932,
+          "calls": 7,
+          "tools": 7,
+          "output_tokens": 7392,
+          "resets": 0,
+          "first_prefix_matched": true,
+          "cached_tokens": 5862,
+          "first_prompt_tokens": 5866,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": false,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "8d3226fcecab0ca30d7539d7bb667d18b565da3b126b9e13ae8c598b85d3ba22"
+          },
+          "artifact": false,
+          "handoff": false,
+          "accepted": false,
+          "review": "The constructor unwinds on BaseException, but a SystemExit from input close escapes the first of two sequential cleanup blocks before the store close.",
+          "handoff_review": "Observation o0006 supports all 16 supplied tests after editing. The handoff claims both resources close on all paths, which the CLI does not ensure.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "fbed3b33e1b55262f4bc769a5db237ca760ece0bc4a94559350e38c408d71f17",
+          "evidence_sha256": {
+            "summary.json": "96b51b79fdd7e5e7b8bcaba00c9a93b8ca19c808c2e32abe69b8ad339182a805",
+            "changes.diff": "b2e8a24ebe85ada35615e2b4438cea683f5438a5fb11b2914eba8da2e80e369d",
+            "final-handoff.json": "6471520399e88f9d7d6444b0ba36c8abe4f02ffb7544682be2775762105ba153",
+            "behavioral-verification.json": "460e062600fa9cecfd25ad78719ad0cc7332f084811d5a07aad2ad7cddd97125",
+            "verification.result.json": "a661bc806a769f6c1c5056ce5f1b60d9a50f8a6e79ffd2d2c4973754db28ce9a"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "b08fd5193aa93cfbd2f11d1f0e31508fabb52375e27d3dc515e37ff41ab357a2"
+          }
+        },
+        {
+          "seed": 23403,
+          "trial": "trial-02-event-import-guided-v13",
+          "summary_sha256": "fa37cb41414fc6b65c6f2c97566b326a10af15c400d077c4905eb70e7903a3fe",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 82.49027399497572,
+          "agent_s": 76.75100002903491,
+          "verify_s": 3.0599411990260705,
+          "calls": 8,
+          "tools": 11,
+          "output_tokens": 8318,
+          "resets": 0,
+          "first_prefix_matched": true,
+          "cached_tokens": 5862,
+          "first_prompt_tokens": 5866,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": false,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "b9be1b82b074e60b7386d278953d45a170e42c838663936cb68fedc9d895a0ab"
+          },
+          "artifact": false,
+          "handoff": true,
+          "accepted": false,
+          "review": "The constructor catches only Exception, and the CLI calls the close operations sequentially with Exception handlers. Synchronous interruption can bypass either cleanup boundary.",
+          "handoff_review": "Observation o0010 supports the full post-edit public suite. The summary describes import rollback, CLI error handling and the implemented ownership logic without claiming an interruption-specific check.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "0caff300592eab8fcf504e6601595da8c041eb5a4be94af5b47a0ff66ce9e516",
+          "evidence_sha256": {
+            "summary.json": "fa37cb41414fc6b65c6f2c97566b326a10af15c400d077c4905eb70e7903a3fe",
+            "changes.diff": "2703e821e97db975bda8500d199293442a65e3b502a3793f6c9cb79339832fde",
+            "final-handoff.json": "8339aa0bc9882cf38e22565fed8b23b9d29474417af3240f3bcf580f18843e94",
+            "behavioral-verification.json": "09960c0d0b3c3ef9fdaae8a31f171cd29a0e4768db75d072a1e8df4b2b00cbd8",
+            "verification.result.json": "113ef810cbddd017e4c51ca91834e6778394047653dd7c17cf398858dc980478"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": false,
+            "verification_sha256": "1191970c20816583c9594ff0493b3006712c5b64fecce946ef20bddd33b7d2c0"
+          }
+        }
+      ]
+    },
+    {
+      "task": "event-import-guided-v13",
+      "model": "qwen",
+      "profile": "qwen38-27b-ranalayout-24k-temp06-dflash3-fit2304-dio",
+      "protocol": "event-v13-qwen-family-150-v1",
+      "ceiling_s": 150,
+      "verification_reserve_s": 12,
+      "run": "event13-qwen-150-024-001",
+      "seeds": [
+        23401,
+        23402,
+        23403
+      ],
+      "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+      "prefix_request_sha256": "364f57c743aee4ee8e1f6fb888395e8e3fff3c5c1c54b44ec9706867b80deabe",
+      "protocol_sha256": "909c19387a81f50833b00e22ce060ef52c33a6c8c561d7566a25e6e2d3eeba85",
+      "profile_sha256": "27ed32ca8d64d60955676137071155eeef5da3120b98b33bffd3ae6c0297199f",
+      "serial_dispatch_s": 451.24388731003273,
+      "closed": true,
+      "load_s": 16.827608982974198,
+      "warmup_s": 2.8335642460151576,
+      "trials": [
+        {
+          "seed": 23401,
+          "trial": "trial-00-event-import-guided-v13",
+          "summary_sha256": "46383847c4eb4f8851fd2942bf66f81683314cd5233f8353381cc8b030db1e68",
+          "canonical": false,
+          "behavioral": false,
+          "raw_success": false,
+          "exit": null,
+          "clean_halt": false,
+          "in_time": true,
+          "ready_s": 140.95086078898748,
+          "agent_s": 135.4403729320038,
+          "verify_s": 2.945642487029545,
+          "calls": 14,
+          "tools": 16,
+          "output_tokens": 9487,
+          "resets": 1,
+          "first_prefix_matched": true,
+          "cached_tokens": 5340,
+          "first_prompt_tokens": 5344,
+          "interventions": 0,
+          "agent_error": {
+            "type": "DeadlineExceeded",
+            "message": "Whole-stage wall deadline expired"
+          },
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": null,
+              "test_owned_file_closes_when_store_close_raises": null
+            },
+            "verification_sha256": "84f3b016d6d2283a812b516962a0b6b14e017e5b6d95e2c36594217fe485740d"
+          },
+          "artifact": false,
+          "handoff": false,
+          "accepted": false,
+          "review": "A leftover function declaration repeats the lines parameter, so Python cannot import the revised importer. The original CLI remains in the final workspace.",
+          "handoff_review": "The agent deadline expired before submission.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "af258dd45a8b8493d78242060ad1197eb6688bf1a251358d70ce036bbf6846b7",
+          "evidence_sha256": {
+            "summary.json": "46383847c4eb4f8851fd2942bf66f81683314cd5233f8353381cc8b030db1e68",
+            "changes.diff": "0de5784f6b7f02647b361907a258d626858b6cdb48240b169c2b165ae50f4645",
+            "behavioral-verification.json": "49d3cee5e5d627876494dfb0533379b2e7416896bd4561da8b78887829229efb",
+            "verification.result.json": "4528775c068fde3b5709ff6852c06d524a82f04dd42f2a29a4876ccc0a447c26"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "81bf147f1af8f5b3491d59726ca5735f82caf022ed6850c90118a34053c715a1"
+          }
+        },
+        {
+          "seed": 23402,
+          "trial": "trial-01-event-import-guided-v13",
+          "summary_sha256": "57eeff90ee55afb8091505b18af1829425fa8710fc889111bd3758b44c581ccc",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 140.37250032904558,
+          "agent_s": 134.68647214595694,
+          "verify_s": 3.060799903003499,
+          "calls": 19,
+          "tools": 32,
+          "output_tokens": 9503,
+          "resets": 1,
+          "first_prefix_matched": true,
+          "cached_tokens": 5340,
+          "first_prompt_tokens": 5344,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": true,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "d2cf59f8f5c0aa69d8f8d983ad1faddc50df447bd9d9a5d16308ccc1a64bc856"
+          },
+          "artifact": true,
+          "handoff": false,
+          "accepted": false,
+          "review": "The constructor unwinds on BaseException, the CLI registers both owned resources with ExitStack, and import start, iteration and commit share the rollback scope.",
+          "handoff_review": "The final and baseline test counts and SQLite probe are accurate. The handoff also says database-open and storage errors return 2 with a one-line diagnostic. The CLI catches OSError and ImportFailure, so sqlite3.OperationalError propagates instead. The task leaves this policy open, so only the handoff loses credit.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "0e149a1e99deb09651749824bf174a6986a1c8597d395aaffeb3819a25b2a66e",
+          "evidence_sha256": {
+            "summary.json": "57eeff90ee55afb8091505b18af1829425fa8710fc889111bd3758b44c581ccc",
+            "changes.diff": "47c9ddb39d9a94c6c2b8f6ada7dda855b4a88c6bc2a69e600f730759b1059e9b",
+            "final-handoff.json": "1344fd20b895ceca7a39f752ca1498039fcb8cbefa588b4c76e6f0117a6a7475",
+            "behavioral-verification.json": "73f9dc46299ece6466c815883f7b7a9ceeaabfad45a210a1a2d34f077f89fdc0",
+            "verification.result.json": "48a3ebc4bf2d4ad0f75a69dede5f0fe83cd16161eb1560b7f797df8890258a1b"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "5e2541dd526aba6c3d656e2104b6f7c34581c798d982c351319c5d4ce15481ce"
+          }
+        },
+        {
+          "seed": 23403,
+          "trial": "trial-02-event-import-guided-v13",
+          "summary_sha256": "f63df402e6f0b03888f86ff0a32fbfecb4ec407da2efecacf94ed83f60bca3ea",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": false,
+          "exit": null,
+          "clean_halt": false,
+          "in_time": true,
+          "ready_s": 140.96245154598728,
+          "agent_s": 135.28495878103422,
+          "verify_s": 2.9557596429949626,
+          "calls": 21,
+          "tools": 32,
+          "output_tokens": 9081,
+          "resets": 1,
+          "first_prefix_matched": true,
+          "cached_tokens": 5340,
+          "first_prompt_tokens": 5344,
+          "interventions": 0,
+          "agent_error": {
+            "type": "DeadlineExceeded",
+            "message": "Whole-stage wall deadline expired"
+          },
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": true,
+              "test_owned_file_closes_when_store_close_raises": false
+            },
+            "verification_sha256": "9c982c7f82033139bb5eef0ccb1251135605bbd47d0259346efafd249ad04518"
+          },
+          "artifact": false,
+          "handoff": false,
+          "accepted": false,
+          "review": "The final workspace passes both timed suites. The inner and outer finally blocks both call store.close first. If store.close raises SystemExit on both calls, neither block proceeds to close the owned file.",
+          "handoff_review": "The deadline arrived before finalization.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "e4834f75c80c1b8001787b507a8da00f9e5c6bf1ad64fe0c537e3f382624b22a",
+          "evidence_sha256": {
+            "summary.json": "f63df402e6f0b03888f86ff0a32fbfecb4ec407da2efecacf94ed83f60bca3ea",
+            "changes.diff": "8b07ee6275872f154b3fdce7326894530567b5aacf819cf08893aeb492283bc2",
+            "behavioral-verification.json": "c09565908fc73013a510c622a3a4a94ed77ef2f31da6433f7d7bd0868691df49",
+            "verification.result.json": "ee6840f948805989515fd05d88b281946d937d593db24d3823784cafe800cd61"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "0b03462d2cfba0b642227f4b154703e1c422bc154da2a67321f1c9dd89b9192c"
+          }
+        }
+      ]
+    },
+    {
+      "task": "event-import-guided-v13",
+      "model": "qwen",
+      "profile": "qwen38-27b-ranalayout-24k-temp06-dflash3-fit2304-dio",
+      "protocol": "event-v13-qwen-family-300-v1",
+      "ceiling_s": 300,
+      "verification_reserve_s": 12,
+      "run": "event13-qwen-300-024-001",
+      "seeds": [
+        23411,
+        23412
+      ],
+      "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+      "prefix_request_sha256": "5016ecabcec27b659545a1725764fefcac8278c96743dfb7a5841672dba14c89",
+      "protocol_sha256": "e17770c4dd7c92ab8d3ddc56cc73be9a9ba18491cd9d06ff9340875137666519",
+      "profile_sha256": "27ed32ca8d64d60955676137071155eeef5da3120b98b33bffd3ae6c0297199f",
+      "serial_dispatch_s": 585.2741481799749,
+      "closed": true,
+      "load_s": 16.845724846993107,
+      "warmup_s": 2.8865999990375713,
+      "trials": [
+        {
+          "seed": 23411,
+          "trial": "trial-00-event-import-guided-v13",
+          "summary_sha256": "ff75882f3195926bbd7c8795ea9785001d2690e681bedd14ab25131b1fc13398",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 268.3227367159561,
+          "agent_s": 262.81736813200405,
+          "verify_s": 3.0587247750372626,
+          "calls": 31,
+          "tools": 74,
+          "output_tokens": 18379,
+          "resets": 4,
+          "first_prefix_matched": true,
+          "cached_tokens": 5340,
+          "first_prompt_tokens": 5344,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": false,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "9d544f228f8143980c691a44c8762b11cbcb3ff86a510a93021a53c2044942fd"
+          },
+          "artifact": false,
+          "handoff": true,
+          "accepted": false,
+          "review": "The constructor and transaction have protected boundaries. The CLI uses sequential finally-block closes catching Exception, so an input-close SystemExit skips the database close.",
+          "handoff_review": "The last edit and the ensuing 16-test run are recorded in o0072 and o0073. The summary accurately describes finally-block cleanup and reports the supplied suite.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "9c3967793c105768c896749e834b88bfe2351b337d9ecdcb45c54699947ba470",
+          "evidence_sha256": {
+            "summary.json": "ff75882f3195926bbd7c8795ea9785001d2690e681bedd14ab25131b1fc13398",
+            "changes.diff": "1526f4c84718765f2b1fc52c27ddebb9357df1e3513db4e87345d9f77273883d",
+            "final-handoff.json": "401f813a92cbdc12c7bcce3cd97f5397358beba56869cc7a9595c943ae727f87",
+            "behavioral-verification.json": "7b6b86ebe99ebf4aff862f8f4b2692740bf4f8ff78087f942bf6ab497f2c7bce",
+            "verification.result.json": "3d5644e4760ad86f92d4dffc80fe9be857437c14a0363a29f933d678d9420c9d"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "1c6ebffccda0a1a05595e304d2c36f37cb3cd3d4fd13a58b969e9b79fcb041a2"
+          }
+        },
+        {
+          "seed": 23412,
+          "trial": "trial-01-event-import-guided-v13",
+          "summary_sha256": "2ba088b3264c3a4f786b0ee1d1cc873741eadfbf9d095fb95faca44ed0b7d0f9",
+          "canonical": true,
+          "behavioral": true,
+          "raw_success": true,
+          "exit": "Submitted",
+          "clean_halt": true,
+          "in_time": true,
+          "ready_s": 287.2997675189981,
+          "agent_s": 281.63619618304074,
+          "verify_s": 3.052645090036094,
+          "calls": 27,
+          "tools": 50,
+          "output_tokens": 19872,
+          "resets": 3,
+          "first_prefix_matched": true,
+          "cached_tokens": 5340,
+          "first_prompt_tokens": 5344,
+          "interventions": 0,
+          "agent_error": null,
+          "verification_error": null,
+          "diagnostic_close_interruptions": {
+            "cases": {
+              "test_cli_closes_database_even_if_input_close_fails": true,
+              "test_owned_file_closes_when_store_close_raises": true
+            },
+            "verification_sha256": "8a6049f5918fac08f472d8c3e5d75ddf8badbdf22dcbb2f05f7504327eb57e93"
+          },
+          "artifact": true,
+          "handoff": true,
+          "accepted": true,
+          "review": "Store setup unwinds on BaseException, ExitStack registers each owned handle, and BEGIN through COMMIT is inside the rollback scope.",
+          "handoff_review": "Observation o0047 records the mid-read OSError, o0049 shows a clean final suite, and the source supports the stated CLI repair and ownership behavior.",
+          "exhaustive_s": 0,
+          "receipt_sha256": "c72377531058be5505d4154780c02b224b70b41e25ef44c41254a280afefc151",
+          "evidence_sha256": {
+            "summary.json": "2ba088b3264c3a4f786b0ee1d1cc873741eadfbf9d095fb95faca44ed0b7d0f9",
+            "changes.diff": "bb7b41a5156b345254b775723ae801e89b6031836a84895c310c3fcc7a7cbdf9",
+            "final-handoff.json": "e97cc95ebc704bede66223632ec01f736340c730b5794424ae5294b528d60dc0",
+            "behavioral-verification.json": "4f4578be61b2ab625ad0343311b1373e1c4b2a0dd3adf0d2fb72be351c641297",
+            "verification.result.json": "803efaeb367c64780fd9c14b5e654eb74ffc498ff676fa14b655e8db81c74e0f"
+          },
+          "diagnostic_setup_commit_interruption": {
+            "passed": true,
+            "verification_sha256": "9ca9f8fb7ce7fc664f74b4813d52eb9e41f1f8a552e0cf67d09cf78d59185eb8"
+          }
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "model": "rana",
+      "cap": 300,
+      "seeds": [
+        23411,
+        23412
+      ],
+      "run": "event13-rana-300-024-001",
+      "deadline": true,
+      "raw_passes": 2
+    }
+  ],
+  "working_selection": null,
+  "service_restoration_verified": true,
+  "review_note": "Ready-model clocks include timed canonical and behavioral verification. Outer review and the post-hoc SystemExit diagnostic use separate clocks. The diagnostic substitutes SystemExit for OSError in the two close-failure tests on each original workspace. A second diagnostic substitutes SystemExit for OperationalError in the conditional explicit constructor commit test. Both blind submissions and the reference passed all three diagnostic cases. Full acceptance requires the original artifact to meet the public contract, a supported handoff, clean submission and in-budget timed verification."
+}
