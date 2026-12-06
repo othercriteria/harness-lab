@@ -24,13 +24,19 @@ python3 examples/check_evidence.py examples/reviewing-worker-output/files.json
 
 ## How work reaches the repository
 
-The Maintainer selects the source files the Worker can see and the paths it can edit. **Delegate** packages that snapshot, dispatches the job and collects the proposed changes. The Worker uses a coding loop built on mini-SWE-agent. A separate **Verifier** runs checks outside the Worker’s workspace. The Maintainer can then inspect the diff and handoff, accept or reject the work, and apply an accepted patch after checking that its inputs are still current. [Delegation mechanics](docs/delegation-artifacts.md) · [Isolation and limits](docs/isolation.md)
+- **Maintainer** chooses the input files and allowed edits, then reviews the patch, handoff and check results to decide whether the change should land.
+- **Delegate** freezes the selected files, dispatches the job and collects the proposal. On approval, it checks that the original inputs still match before writing to the checkout.
+- **Worker** edits an isolated copy using a coding loop built on mini-SWE-agent and returns its changes with a handoff.
+- **Verifier** runs the submitted work against the task’s checks in a separate sandbox and reports the results.
+
+[Delegation mechanics](docs/delegation-artifacts.md) · [Isolation and limits](docs/isolation.md)
 
 ```mermaid
 ---
 config:
   sequence:
     mirrorActors: false
+    diagramMarginY: 90
     actorMargin: 14
     width: 78
     height: 36
