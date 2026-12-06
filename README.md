@@ -41,19 +41,17 @@ sequenceDiagram
     participant D as Delegate
     participant W as Worker
     participant V as Verifier
-    M->>D: Brief, files and allowed edits
-    D->>W: Frozen inputs in an isolated workspace
+    M->>D: Brief, files<br/>and edit scope
+    D->>W: Frozen snapshot
+    Note over W: Edit an<br/>isolated copy
     W-->>D: Edits and handoff
     D->>V: Submitted files
     Note over V: Run checks in a<br/>separate sandbox
     V-->>D: Check results
-    D-->>M: Patch, handoff and results
-    alt Maintainer accepts
-        M->>D: Apply reviewed patch
-        Note over D: Recheck inputs.<br/>Apply only if current.
-    else Maintainer rejects
-        Note over M: Leave checkout unchanged.
-    end
+    D-->>M: Patch, handoff<br/>and results
+    Note over M: Review. Stop<br/>if rejected.
+    M->>D: If accepted,<br/>apply the patch
+    Note over D: Write only if<br/>inputs still match.
 ```
 
 [Follow one accepted submission and one rejected handoff.](examples/reviewing-worker-output/README.md)
