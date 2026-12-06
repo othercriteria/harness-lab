@@ -26,6 +26,7 @@ function eventNavigation(trace, archived=false){
 }
 function runOutcomeSummary(run){
   const trials=run.trials;
+  if(run.kind==='replay')return replayOutcome(run.replay);
   if(run.kind==='harbor')return run.state;
   if(run.kind==='delegated')return `Delegated work · ${trials.at(-1)?.state||'preparing'}`;
   if(run.kind==='diagnostic')return `${trials.filter(t=>t.state==='diagnostic reviewed').length}/${trials.length} diagnostics reviewed`;
@@ -86,7 +87,7 @@ function runList(){
   const signature=json([state.runs,state.run,p.query]);if(signature===state.listSignature)return;
   state.listSignature=signature;
   const frag=document.createDocumentFragment();
-  for(const r of state.runs){const b=node('button',undefined,`run ${r.name===state.run?'selected':''}`);b.append(node('span',r.name,'run-name'),node('span',r.kind==='harbor'?runOutcomeSummary(r):`${r.state} · ${runOutcomeSummary(r)}`,'run-meta'));b.onclick=()=>select(r.name);frag.append(b);}
+  for(const r of state.runs){const b=node('button',undefined,`run ${r.name===state.run?'selected':''}`);b.append(node('span',r.name,'run-name'),node('span',r.kind==='harbor'?runOutcomeSummary(r):`${r.kind==='replay'?replayState(r):r.state} · ${runOutcomeSummary(r)}`,'run-meta'));b.onclick=()=>select(r.name);frag.append(b);}
   if(!p.matching)frag.append(node('p',p.query?'No matching campaigns.':'No campaigns yet.','hint'));
   $('runs').replaceChildren(frag);
 }
@@ -299,7 +300,88 @@ function jobDetails(run,trace){
   $('record-type').textContent=delegated?(run.delegation?.classification?.kind==='lifecycle_acceptance'?'DELEGATION LIFECYCLE ACCEPTANCE':'DELEGATED REPOSITORY WORK'):run.kind==='harbor'?'HARBOR TRIAL':run.kind==='continuation'?'CONTROLLED CONTINUATION EXPERIMENT':'EXPERIMENT RECORD';
   $('timing-note').textContent=delegated?'Dispatch includes setup, task, verification and cleanup; outer review is separate':run.kind==='harbor'?'Agent and verifier times are phases of the whole Harbor trial. Backend loading and prompt warming precede it.':run.kind==='continuation'?'Timings begin at a saved boundary; earlier work and priming are reported separately':'Refreshes every 2 seconds · task timing excludes model loading';
 }
-function render(run,trace){const scope=json([run.name,state.trial]);if(scope!==state.artifactScope){resetArtifact();state.artifactScope=scope;}if(scope===state.eventScope){for(const row of document.querySelectorAll('details.event'))state.eventOpen.set(row.dataset.event,row.open);for(const d of document.querySelectorAll('details.event details'))state.eventNested.set(json([d.closest('.event').dataset.event,d.querySelector('summary').textContent]),d.open);}else{state.eventOpen.clear();state.eventNested.clear();state.eventScope=scope;}const beforeOpen=new Set([...state.eventOpen].filter(([,open])=>open).map(([id])=>id));const nestedOpen=[...state.eventNested].filter(([,open])=>open).map(([key])=>JSON.parse(key));eventNavigation(trace,run.archived_example);handoffEvidence(trace?.summary?.final_handoff);costBreakdown(trace?.cost_breakdown);jobDetails(run,trace);const closeToBottom=state.signature&&window.innerHeight+window.scrollY>=document.body.scrollHeight-160;const scroll=window.scrollY;$('title').textContent=run.delegation?.label||run.name;const current=run.trials.find(t=>t.name===state.trial);
+function replayState(run){
+  const {counts,comparison_complete}=run.replay;
+  if(comparison_complete===false && counts.measured && counts.skipped && !counts.failed && run.restored===true){
+    return 'incomplete comparison';
+  }
+  return run.state;
+}
+
+function replayOutcome(replay){
+  const counts=Object.entries(replay.counts).filter(([,count])=>count>0);
+  return counts.length?counts.map(([label,count])=>count+' '+label).join(' · '):'Diagnostic replay';
+}
+
+function replayCallTable(calls){
+  const table=node('table',undefined,'replay-calls');
+  const header=node('tr');
+  for(const label of ['Request','Prompt tokens evaluated','Cached tokens','Output tokens','Prefill tok/s','Decode tok/s','Wall time']){
+    const th=node('th',label);
+    th.setAttribute('scope','col');
+    header.append(th);
+  }
+  const head=node('thead');
+  head.append(header);
+  table.append(head);
+  const body=node('tbody');
+  for(const call of calls){
+    const timing=call.timings??call.server_timings??{};
+    const rate=n=>Number.isFinite(n)?n.toFixed(1):'—';
+    const row=node('tr');
+    for(const value of [call.phase??call.arm??'—',timing.prompt_n,timing.cache_n,timing.predicted_n,
+      rate(timing.prompt_per_second),rate(timing.predicted_per_second),secs(call.wall_s??call.wall_seconds)]){
+      row.append(node('td',value??'—'));
+    }
+    body.append(row);
+  }
+  table.append(body);
+  return table;
+}
+
+function renderReplay(run){
+  const panel=$('replay-panel'), replay=run.replay;
+  const experiment=run.lifecycle?.experiment??{};
+  const blocks=experiment.blocks??experiment.rows??[];
+  const background=run.lifecycle?.background??{};
+  $('record-type').textContent='DIAGNOSTIC REPLAY';
+  $('title').textContent=run.name;
+  $('subtitle').textContent=[run.model,replay.context_tokens?replay.context_tokens.toLocaleString('en-US')+'-token context':null,typeof replay.description==='string'?replay.description:null].filter(Boolean).join(' · ');
+  $('run-state').textContent=replayState(run);
+  $('run-state').className='badge '+statusClass(replayState(run));
+  $('excerpt-note').hidden=true;
+  $('source').textContent=run.source??run.name;
+  $('timing-note').textContent='Times are per recorded inference request.';
+  const meta=[replayOutcome(replay)];
+  if(replay.tools_executed!=null)meta.push(replay.tools_executed+' tools executed');
+  if(background.command_exit_code!=null)meta.push('wrapper exit '+background.command_exit_code);
+  if(run.restored!=null)meta.push(run.restored?'background restored':'background restoration failed');
+  panel.replaceChildren(node('p',meta.join(' · '),'hint'));
+  for(const arm of replay.arms){
+    const receipt=blocks[arm.index];
+    const section=node('section',undefined,'replay-arm');
+    section.append(node('h2',(receipt.label??'Measurement')+' · '+arm.state));
+    if(arm.state==='skipped'){
+      if(receipt.predicted_free_mib!=null)section.append(node('p','Projected free VRAM: '+receipt.predicted_free_mib+' MiB'));
+    }else if(receipt.all_min_free_mib!=null){
+      section.append(node('p','Minimum sampled free VRAM: '+receipt.all_min_free_mib+' MiB'));
+    }
+    if(receipt.error)section.append(node('p',receipt.error));
+    if(Array.isArray(receipt.calls)&&receipt.calls.length)section.append(replayCallTable(receipt.calls));
+    rawDetails(section,'Recorded measurement',receipt);
+    panel.append(section);
+  }
+  if(!replay.arms.length)panel.append(node('p',Object.keys(background).length?'No arm measurements were recorded.':'Waiting for the measurement receipt.'));
+  rawDetails(panel,'Setup and restoration',{configuration:run.config,freeze_sha256:replay.freeze_sha256,background,
+    voice:run.lifecycle?.voice,ollama:run.lifecycle?.ollama,terminal:experiment.terminal,restoration_sha256:experiment.restoration_sha256});
+}
+
+function render(run,trace){
+  const replay=run.kind==='replay';
+  $('trial-panels').hidden=replay;
+  $('replay-panel').hidden=!replay;
+  if(replay){renderReplay(run);return;}
+  const scope=json([run.name,state.trial]);if(scope!==state.artifactScope){resetArtifact();state.artifactScope=scope;}if(scope===state.eventScope){for(const row of document.querySelectorAll('details.event'))state.eventOpen.set(row.dataset.event,row.open);for(const d of document.querySelectorAll('details.event details'))state.eventNested.set(json([d.closest('.event').dataset.event,d.querySelector('summary').textContent]),d.open);}else{state.eventOpen.clear();state.eventNested.clear();state.eventScope=scope;}const beforeOpen=new Set([...state.eventOpen].filter(([,open])=>open).map(([id])=>id));const nestedOpen=[...state.eventNested].filter(([,open])=>open).map(([key])=>JSON.parse(key));eventNavigation(trace,run.archived_example);handoffEvidence(trace?.summary?.final_handoff);costBreakdown(trace?.cost_breakdown);jobDetails(run,trace);const closeToBottom=state.signature&&window.innerHeight+window.scrollY>=document.body.scrollHeight-160;const scroll=window.scrollY;$('title').textContent=run.delegation?.label||run.name;const current=run.trials.find(t=>t.name===state.trial);
 const headerModel=run.kind==='harbor'&&current?current.model:run.model;
 if(run.kind==='harbor'&&current)$('title').textContent=current.task;
 const trialIdentity=run.kind==='harbor'&&current?[current.runner,current.seed!=null?`seed ${current.seed}`:null,run.name]:[];

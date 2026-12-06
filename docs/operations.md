@@ -8,6 +8,13 @@ For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`
 
 `./lab doctor` inspects the workstation setup. `./lab setup` is specific to the original storage layout. Check the paths and guard conditions before using it on a new machine. [Host checks](../scripts/lab.py) · [Sandbox boundary](isolation.md)
 
+## Publishing an unscored inference replay
+
+For a campaign that measures inference without executing returned tools, set `classification` to `diagnostic_replay` in `command.json` and include a short `command` description. Observatory recognizes that record before a result exists. An optional `experiment/profile.json` can identify the common `artifact.name` and `context_capacity_tokens`. Keep settings that vary across arms in each arm’s receipt.
+
+Publish measurement updates atomically to `experiment/summary.json` as arms finish if readers need live timings. The placement replays use `blocks`, each with a `label`, `calls`, and an explicit `complete` or `prospective_skip` outcome. The UI shows the recorded timings and any skip reason. With a final-only writer, measurements first appear at closure. The campaign wrapper exit and restoration receipt remain separate from the measurements.
+
+
 ## Guarding the outer session on a Linux workstation
 
 Start a new interactive session with `./lab codex`, or resume one with `./lab codex resume`. The launcher puts the installed Codex CLI and its inherited shell processes in a user systemd scope with a 32 GiB aggregate RAM ceiling and zero swap allowance. Codex receives its ordinary arguments, terminal, environment and working directory. Separately managed jobs such as Docker containers and inference services need their own limits. Both launchers check the kernel settings before running their payload and require a user manager with delegated cgroup v2 memory control.

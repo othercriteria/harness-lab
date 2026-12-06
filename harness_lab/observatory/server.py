@@ -379,6 +379,46 @@ class Evidence(RunCatalog):
             for path in files
         )
 
+    def replay_measurements(self, root, summary, details):
+        """Project campaign-level replay receipts that have no coding trial directories."""
+        command = self.read(root / "command.json") or {}
+        if not isinstance(command, dict) or command.get("classification") != "diagnostic_replay":
+            return None
+        if summary.get("task_scored") is True or summary.get("graded") is True:
+            return None
+        counts = {"measured": 0, "skipped": 0, "failed": 0, "unfinished": 0}
+        arms = []
+        blocks = summary.get("blocks", summary.get("rows"))
+        if isinstance(blocks, list):
+            for index, block in enumerate(blocks):
+                if not isinstance(block, dict):
+                    continue
+                if block.get("prospective_skip") is True:
+                    state = "skipped"
+                elif block.get("complete") is True:
+                    state = "measured"
+                elif block.get("error") or block.get("complete") is False:
+                    state = "failed"
+                else:
+                    state = "unfinished"
+                counts[state] += 1
+                if details:
+                    arms.append({"state": state, "index": index})
+        terminal = summary.get("terminal") or {}
+        result = {
+            "description": command.get("command"),
+            "counts": counts,
+            "comparison_complete": terminal.get("complete", terminal.get("completed"))
+            if isinstance(terminal, dict) else None,
+        }
+        if details:
+            result.update(
+                arms=arms,
+                tools_executed=summary.get("returned_tools_executed", summary.get("tools_executed")),
+                freeze_sha256=command.get("freeze_sha256"),
+            )
+        return result
+
     def run(self, name, details=True):
         root = self.child(self.root, name)
         delegated = bool(re.fullmatch(r"delegate-[a-f0-9]{32}", name))
@@ -574,6 +614,11 @@ class Evidence(RunCatalog):
             "budget": protocol.get("task_wall_seconds"),
             "restored": bg.get("restored"),
         }
+        if not delegated and not trials:
+            replay = self.replay_measurements(root, exp, details)
+            if replay is not None:
+                replay["context_tokens"] = profile.get("context_capacity_tokens")
+                result.update(kind="replay", replay=replay)
         if details:
             result["archived_example"] = self.archived_example
             result["source"] = str(root.relative_to(PROJECT) if root.is_relative_to(PROJECT) else root)

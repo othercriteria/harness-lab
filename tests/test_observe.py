@@ -1151,6 +1151,30 @@ class ObservatoryTests(unittest.TestCase):
         (self.run / "command.json").write_text("[]")
         self.data = Evidence(self.root)
 
+    def test_campaign_level_replay_counts_measurements_without_task_trials(self):
+        self.trial.rmdir()
+        (self.run / "command.json").write_text(json.dumps({
+            "command": "Example placement comparison", "classification": "diagnostic_replay",
+        }))
+        self.assertEqual(self.data.run("campaign")["kind"], "replay")
+        blocks = [
+            {"label": "baseline", "complete": True, "calls": [{"wall_s": 1}]},
+            {"label": "candidate", "complete": False, "prospective_skip": True, "error": "fit margin"},
+            {"label": "bad load", "complete": False, "error": "startup failed"},
+        ]
+        summary = {"task_scored": False, "returned_tools_executed": 0, "blocks": blocks}
+        (self.run / "experiment/summary.json").write_text(json.dumps(summary))
+        listing = self.data.runs()["runs"][0]
+        self.assertEqual(listing["trials"], [])
+        self.assertEqual(listing["replay"]["counts"], {"measured": 1, "skipped": 1, "failed": 1, "unfinished": 0})
+        self.assertNotIn("arms", listing["replay"])
+        detail = self.data.run("campaign")
+        self.assertEqual([arm["state"] for arm in detail["replay"]["arms"]], ["measured", "skipped", "failed"])
+        self.assertEqual(detail["replay"]["tools_executed"], 0)
+        self.assertEqual(detail["lifecycle"]["experiment"], summary)
+        self.trial.mkdir()
+        self.assertEqual(self.data.run("campaign")["kind"], "coding")
+
     def test_profile_id_identifies_models_without_a_display_name(self):
         profile = self.run / "experiment/profile.json"
         for artifact, expected in [
