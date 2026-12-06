@@ -7,6 +7,7 @@ are still untrusted observations, not a clean data-only database verification.
 """
 
 import json
+from pathlib import Path
 
 
 def same(actual, expected):
@@ -240,3 +241,46 @@ finally:
                 {"actual": actual, "expected": expected,
                  "stderr_requirement": "nonempty diagnostic without traceback",
                  "transport": probe.result})
+
+
+def ownership_observed(mode, observed):
+    if not isinstance(observed, dict):
+        return False
+    if (
+        type(observed.get("connections")) is not int
+        or observed["connections"] < 1
+        or observed.get("all_connections_closed") is not True
+    ):
+        return False
+    if mode == "setup-commit":
+        # A constructor can legitimately finish without calling Connection.commit.
+        if observed.get("injected") is False:
+            return observed.get("constructor_returned") is True
+        return (
+            observed.get("injected") is True
+            and observed.get("constructor_returned") is False
+            and observed.get("original_exception") is True
+        )
+    return (
+        observed.get("injected") is True
+        and type(observed.get("files")) is int
+        and observed["files"] > 0
+        and observed.get("all_files_closed") is True
+    )
+
+
+def check_ownership(gate):
+    driver = Path(__file__).with_name("event_ownership_probe.py").read_bytes()
+    for mode in ("setup-commit", "file-close", "store-close"):
+        name = f"event-{mode}-interruption"
+        case = gate.case(
+            name,
+            {"probe/ownership.py": driver, "probe/events.jsonl": b""},
+            "python -I -S probe/ownership.py " + mode,
+        )
+        observed = decoded(case)
+        gate.record(
+            name,
+            transport(case) and ownership_observed(mode, observed),
+            {"observation": observed, "transport": case.result},
+        )

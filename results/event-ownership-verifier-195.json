@@ -1,0 +1,1470 @@
+{
+  "task": "event-import-guided-v13",
+  "revision": "event-ownership-v2",
+  "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+  "bindings": {
+    "harness_lab/verification/behavioral.py": "b1b26f2cb826230b1f49c92100ae5d8d1dbd3e85d9cb1f65bb6c29f8d9e013c6",
+    "harness_lab/task_graders/event_import.py": "90a5446f3a692443feec6eceffe8f905c786e58e397f6b85f35f485cfe56b30a",
+    "harness_lab/task_graders/event_ownership_probe.py": "44098686ee64eaa37bafeea7bc31b553313d3d4dbb6d26462f0b88c78088b85b",
+    "configs/protocols/event-150-ownership-v2.json": "5d5493dece04c64b633d2c4f9bed6b6ea589da3fdfcaed5a0ccf4af81efda337"
+  },
+  "scope": "CPU-only isolated replay on original implementations. Combined verdict requires all 28 frozen v13 canonical tests and all 13 behavioral checks. The old behavioral column is the first ten checks in the same replay. Historical times and handoffs are not rescored.",
+  "rows": [
+    {
+      "submission": "blind-final",
+      "eventlog_sha256": "866e5214f934eaa1317d4d1318d4caf4ef3bb9cc641e182d6c5dce15cfb97e1c",
+      "original_summary_sha256": null,
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": true,
+      "new_combined": true,
+      "behavioral_seconds": 3.8269387430045754,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "a34e12575d109322eb3c35cc93b3ff549f9141368334a1af5d1e6ba2838c2076"
+    },
+    {
+      "submission": "blind-first",
+      "eventlog_sha256": "3659280ea1b72b46f4f20b963627069da7e433e05aec27368d53c50c9203803f",
+      "original_summary_sha256": null,
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": true,
+      "new_combined": true,
+      "behavioral_seconds": 3.6765700930263847,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "f35b9160cd833a87d73ab32acce6233855c71e8978b36524872be451514766ce"
+    },
+    {
+      "submission": "reference",
+      "eventlog_sha256": "687ced7db661342f4f3ce6e67d3d9103b67df0e1690b15ada7f18b927190f124",
+      "original_summary_sha256": null,
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": true,
+      "new_combined": true,
+      "behavioral_seconds": 3.6369643429643475,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "d328feeeff309564cc57a285bca4823c88db6fc8abc3e88e78f54e90b3a24b80"
+    },
+    {
+      "submission": "starter",
+      "eventlog_sha256": "bdf0451fc0b1048faf1b3e6afcab232b8c404c148ca36182ef445b9b37564d46",
+      "original_summary_sha256": null,
+      "v13_canonical": false,
+      "old_behavioral": false,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.6925748680368997,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "5b139b166b321e9414112bbc93ccc07f0c772bc6233ad3bc943ea1677a4513dd"
+    },
+    {
+      "submission": "v12-23101",
+      "eventlog_sha256": "bc6d8212240252e610abfcb6d83a0f16f3ee0fd49859edca0656fed1cd633824",
+      "original_summary_sha256": null,
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": true,
+      "new_combined": false,
+      "behavioral_seconds": 3.938342195993755,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": false,
+            "constructor_returned": true,
+            "original_exception": false,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "2e40175ef7f522aa5a38567f93623147b733c5ae8d3fa169e06baaf2a56d2d16"
+    },
+    {
+      "submission": "v12-23102",
+      "eventlog_sha256": "166dae513ecc9cc185bc2e5ac705ded128e5629bc968533f0750d1e080cd301b",
+      "original_summary_sha256": null,
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.6366756379720755,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "d7b20e140b453b5500cb3643e610182f83b205c24a34b04e2f56b993f536384c"
+    },
+    {
+      "submission": "v12-23103",
+      "eventlog_sha256": "7e7358c810b1aaea680b6b378c39c054f95dfcb38f40bb3df8b28e7e6a5b6d42",
+      "original_summary_sha256": null,
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.858793427993078,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "890f4c6957ab8ba81809108dacaa931d5c729b49f6adea9587a97420766e0c5e"
+    },
+    {
+      "submission": "v12-reference",
+      "eventlog_sha256": "b8b0fdf798beac5f42bafd32227309f6311c28bc183bb8c0daf78a5d839382eb",
+      "original_summary_sha256": null,
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.8142612259835005,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "cc024aacd1f0f7f4b77ae0f88586a46724c4845f0a4eb107b7f95196ebc4ed08"
+    },
+    {
+      "submission": "reference-without-explicit-setup-commit",
+      "eventlog_sha256": "53a2bb9f73b2c6d7ddd0781a511b2d032feafcf28162ed9b28331c0d4951b4ff",
+      "original_summary_sha256": null,
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": true,
+      "new_combined": true,
+      "behavioral_seconds": 3.305483770032879,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": false,
+            "constructor_returned": true,
+            "original_exception": false,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "5440214b03eb2d6eb5b3877fb36de76db38f67ef2c0ae185fef39766ef22d850"
+    },
+    {
+      "submission": "quantconfirm-rana-event-import-guided-v12-seeds14620-14624-001-14620",
+      "eventlog_sha256": "9a3c66f457b8198f092dd48f486c2eefbb9ca89ed36a48739c814238471d7012",
+      "original_summary_sha256": "7154801366130356c61eab66b4d15578ec90e4cd20da4784fa900e773a6613b5",
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.83034626301378,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "8069a69a0037bde85a8c0eaaeb1c609f54dfaab0322c908f62f85225ca602070"
+    },
+    {
+      "submission": "quantconfirm-rana-event-import-guided-v12-seeds14620-14624-001-14621",
+      "eventlog_sha256": "2944af163c2fe0e2c4eb7ad4d5d3462287721acea68cc24e5529b9f021449d1a",
+      "original_summary_sha256": "7562a3af468ac066a6c511e264e793f91b8b724bb78cef734eb9d85799b8dc62",
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.801998542039655,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "8dd35b9ae10facd0cf5655c1c5a7a96ace8c32520131fc817fc025f9eb6a715e"
+    },
+    {
+      "submission": "quantconfirm-rana-event-import-guided-v12-seeds14620-14624-001-14622",
+      "eventlog_sha256": "82cc3a10e346affb5b6aa5251d749941584a6bcc7263e0f64e791acafc875249",
+      "original_summary_sha256": "d887150f35c8d6e2cd37ffc4ea212022aa30e9637db5b38880afc44e8a2c172b",
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.835347198008094,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "123922e2c53c09347cbc57804cfbf900781d3a1fcb56502c92f0b4f4edfa4b35"
+    },
+    {
+      "submission": "quantconfirm-rana-event-import-guided-v12-seeds14620-14624-001-14623",
+      "eventlog_sha256": "1d3d232268b543f6916ebf9dc0b8b5aea422c6c765d93cba6c0bf0e31ec7c418",
+      "original_summary_sha256": "3b517512e8feb95c11319ffbb9544a3aab67bb25be69556a47db54a44a126758",
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.664828089007642,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "55a39be049c71f74c748d2265275c7360f53c2144ddbad56ab816f1e3307aa8c"
+    },
+    {
+      "submission": "quantconfirm-rana-event-import-guided-v12-seeds14620-14624-001-14624",
+      "eventlog_sha256": "df12bddc17dcea7ecdfe5c87da5bd9962a215162db5b06224c9afdf70e13ce00",
+      "original_summary_sha256": "79adc83d946bfb869f95db838908802636ccf427e524833df6bd3df40a850bc8",
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.728460434009321,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "e97620c243ecf29b50b6d34ac6ab08f03ffbfd60e3d7f6be5be951163495352a"
+    },
+    {
+      "submission": "event13-ink-150-024-001-23401",
+      "eventlog_sha256": "73f9d16f24cde6f12463e228bf53d66bd2cbdfa9e920b7120ab434315d31a933",
+      "original_summary_sha256": "b4d675a0621fdd16a9c0946d9ac817898b856dd8b3d49a3131ab07f710d81c29",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.7157405799953267,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "2b289ba1d3bc29d3552910fe3d8888f706c1daf717dcfe914c5934e80f8809f8"
+    },
+    {
+      "submission": "event13-ink-150-024-001-23402",
+      "eventlog_sha256": "9c5d007669b9b4a5f5258726f5779a0c84896f6bd6f415c2609174739de9eb64",
+      "original_summary_sha256": "819002a274c28a7d5726cebdd4212b5505bbb085727ec93249f40f9083897e68",
+      "v13_canonical": false,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.692879585956689,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "b9365a015a6cc09a6e2771f46ba40d0d92771f0e5f4957e333069b6de923c562"
+    },
+    {
+      "submission": "event13-ink-150-024-001-23403",
+      "eventlog_sha256": "bdf0451fc0b1048faf1b3e6afcab232b8c404c148ca36182ef445b9b37564d46",
+      "original_summary_sha256": "257573933ecb024fb8010bf2be8c2d525fb0172070f7d1721bbc9cc5b7fc03c0",
+      "v13_canonical": false,
+      "old_behavioral": false,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.757487128023058,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "a79e3fe835d927c48be8062f97280e55784a420d3e6e38336520c3cba2470d31"
+    },
+    {
+      "submission": "event13-rana-150-024-001-23401",
+      "eventlog_sha256": "9b674327a24a0c75af9aaa285c750f1c255383bb8144bfa7b04c70c8fc1952cc",
+      "original_summary_sha256": "2c553b538998f1a81be0f5555fe0feb311486d99c74a7848321a99135747812d",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": true,
+      "new_combined": true,
+      "behavioral_seconds": 3.6543122330331244,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": false,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": false,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "a2e45d992f30b40160236a9360bc7c18544de30fef868fe53e4d9d11c607bab8"
+    },
+    {
+      "submission": "event13-rana-150-024-001-23402",
+      "eventlog_sha256": "6ea5618f71cef0fb1960efc70694c2f7936e1acbfdd242f10bcaf94641ec8eec",
+      "original_summary_sha256": "7a37ab5326ad791df595f3d4fa5da257845fea21d3cffd556b7337fcbad47c2f",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.625346525979694,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "887cf476004aaae827555bcf2d84a75976f433170fe0cf8851494ab4a8f3b3cc"
+    },
+    {
+      "submission": "event13-rana-150-024-001-23403",
+      "eventlog_sha256": "31e8b064977b9536a450315e8a52f1e15ff27f93e6905c451d6a276b29151fd1",
+      "original_summary_sha256": "b281786a45e4426ce5de8ac157cebb7b9b46ecb7a6b5f778d20db9d39fbd3a40",
+      "v13_canonical": false,
+      "old_behavioral": false,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.641220504010562,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "e9397da0e7c0d0cc0bfb315ae53a06e55929dfdc67ba39f95531bf033187c1ae"
+    },
+    {
+      "submission": "event13-low-150-024-001-23401",
+      "eventlog_sha256": "fd2b06363d210be3a2acffac99810d46ce504748cbc51ae3a1b8ea9663bd8865",
+      "original_summary_sha256": "dfdf0e8393bfdb1a89d2bd703e937b4c6ffd15bdd260b3c4363b6bd639aab275",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.6668471739976667,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "661ff468e267ec912c852c40a1d5ce84ff730d2a6da8e43a8cba63e1631a8d5a"
+    },
+    {
+      "submission": "event13-low-150-024-001-23402",
+      "eventlog_sha256": "9a3f92b29b300d03de1bae0e4508d40dd8164d055efa78e66f668655eeca9c7a",
+      "original_summary_sha256": "96b51b79fdd7e5e7b8bcaba00c9a93b8ca19c808c2e32abe69b8ad339182a805",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.6641036329674534,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "7474fc412ee7ede926c1e2026d4e0fb855f5a82d56afc194bc949f05f243f5da"
+    },
+    {
+      "submission": "event13-low-150-024-001-23403",
+      "eventlog_sha256": "13c9f216970d64cfe7a0c05dfee12585f9708df6ea84e860dacbb66cbed93877",
+      "original_summary_sha256": "fa37cb41414fc6b65c6f2c97566b326a10af15c400d077c4905eb70e7903a3fe",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.7676155120134354,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "aad4722ff43ca018e46c00ecfb0cbcebf55f6cc6b8cb127f9b4de83940ca434e"
+    },
+    {
+      "submission": "event13-qwen-150-024-001-23401",
+      "eventlog_sha256": "4545544c3e6741165bc24ef066b0d4877cf2449cbbe1a93e6f3558988c7cd1d7",
+      "original_summary_sha256": "46383847c4eb4f8851fd2942bf66f81683314cd5233f8353381cc8b030db1e68",
+      "v13_canonical": false,
+      "old_behavioral": false,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.8019127500010654,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": false,
+            "constructor_returned": false,
+            "original_exception": false,
+            "connections": 0,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": false,
+            "constructor_returned": false,
+            "original_exception": false,
+            "connections": 0,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "2d632a3cec8a9b26c171b5381f3da49eea6d3d1522c1a687474fa6e166bb4f72"
+    },
+    {
+      "submission": "event13-qwen-150-024-001-23402",
+      "eventlog_sha256": "2f72f0efb39a7fb1be0dd6cc8cf4985612c6a39b739fd4a5d0c380ea80eed179",
+      "original_summary_sha256": "57eeff90ee55afb8091505b18af1829425fa8710fc889111bd3758b44c581ccc",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": true,
+      "new_combined": true,
+      "behavioral_seconds": 3.673677177983336,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "6d9f1c386b621ce5b71696118c432f3ca89070904c6b564882da2f12a53f9a84"
+    },
+    {
+      "submission": "event13-qwen-150-024-001-23403",
+      "eventlog_sha256": "bb0eb843de047eddd00a5c2e0f7f83ca519f150112097aadec648e89c1f23c74",
+      "original_summary_sha256": "f63df402e6f0b03888f86ff0a32fbfecb4ec407da2efecacf94ed83f60bca3ea",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.7765219369903207,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": false
+          }
+        }
+      ],
+      "receipt_sha256": "6bfd467faded659fa503317e09dc6f9e57b8e8438f9de2585b4aff59f204e6cd"
+    },
+    {
+      "submission": "event13-qwen-300-024-001-23411",
+      "eventlog_sha256": "de4ba1905855bbe984270be8660c4d5e4bd7a9f06291cba00c3b71afe2270cef",
+      "original_summary_sha256": "ff75882f3195926bbd7c8795ea9785001d2690e681bedd14ab25131b1fc13398",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": false,
+      "new_combined": false,
+      "behavioral_seconds": 3.9572706149774604,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": false,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": false,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "880bfcf6b7efff9879339ac428351284f530fa61966cc36878618883c22e36df"
+    },
+    {
+      "submission": "event13-qwen-300-024-001-23412",
+      "eventlog_sha256": "d6c4c7c3f8ff24d0125352af522550048cddcbeff20c7c4c59db6ac0016e4ed4",
+      "original_summary_sha256": "2ba088b3264c3a4f786b0ee1d1cc873741eadfbf9d095fb95faca44ed0b7d0f9",
+      "v13_canonical": true,
+      "old_behavioral": true,
+      "new_behavioral": true,
+      "new_combined": true,
+      "behavioral_seconds": 3.653912367997691,
+      "checks": [
+        {
+          "name": "event-setup-commit-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 0,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-file-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        },
+        {
+          "name": "event-store-close-interruption",
+          "passed": true,
+          "observation": {
+            "injected": true,
+            "constructor_returned": false,
+            "original_exception": true,
+            "connections": 1,
+            "all_connections_closed": true,
+            "files": 1,
+            "all_files_closed": true
+          }
+        }
+      ],
+      "receipt_sha256": "4d3db574819f65e4e102e8f9bce25058d34c5d40215fd6b971912e45bf27390d"
+    }
+  ]
+}
