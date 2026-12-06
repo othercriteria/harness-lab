@@ -1,0 +1,260 @@
+{
+  "study": "Export authored release-channel v2 to Harbor",
+  "platform": "Linux x86_64, Docker Compose",
+  "harbor_version": "0.27.0",
+  "node_version": "22.23.5",
+  "base_image": "node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "fixture_source_revision": "c58c60d01431398fc8a80e66e812a41fce3b5d93",
+  "task_checksum": "9288b808cc4405ce81a732ab94bc9726f31b026354a6cd5326fcd7939df99529",
+  "model_requests": 0,
+  "raw_controls_json_sha256": "903c6d67bb535f8c394142ea1ce8ff7fa87f07ac9d9164b47217d6b3c5cd3f00",
+  "controls": [
+    {
+      "trial": "release-oracle-cpu02",
+      "task_checksum": "9288b808cc4405ce81a732ab94bc9726f31b026354a6cd5326fcd7939df99529",
+      "mode": "separate",
+      "reward_valid": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "trial_seconds": 14.451061,
+      "result_sha256": "54210bce090ddfbaee7d165bc7cb3ab46a322fd4e0c59c0c03a6a77b12ae3875",
+      "control": "oracle",
+      "submitted_source_sha256": "d0eb0abdd1310fe520583874bcdc1793ce0bafe1e244fb4ea34119719bdd14f7",
+      "scope_passed": true,
+      "checks": {
+        "empty": true,
+        "fallback": true,
+        "zero": true,
+        "foreign": true,
+        "withdrawn": true,
+        "reinstated": true,
+        "per-build revision": true,
+        "same build across channels": true,
+        "agreeing duplicate": true,
+        "wide integer": true,
+        "absent despite other activity": true,
+        "decimal width": true,
+        "case-sensitive channel": true
+      },
+      "probe": {
+        "exit_code": 0,
+        "signal": null,
+        "output_limit": false
+      },
+      "phase_seconds": {
+        "environment_setup": 4.915321,
+        "agent_setup": 6.4e-05,
+        "agent_execution": 0.397482,
+        "verifier": 7.814342
+      },
+      "controller_seconds": 14.951871,
+      "docker": {
+        "separate_containers": true,
+        "agent_image_id": "sha256:0dacd3742df89828b4d2a170bc0dc9f97da78b4b05ea0cb3c3d1e7aaf185f5d6",
+        "verifier_image_id": "sha256:f1e2b2d721a37960ad8fed768f4924f18d2505a62cc178e58026f15809baa49f",
+        "both_network_none": true,
+        "mounts_per_container": 0,
+        "both_unprivileged_containers": true,
+        "both_entry_checks_passed": true,
+        "remaining_containers": 0
+      }
+    },
+    {
+      "trial": "release-nop-cpu02",
+      "task_checksum": "9288b808cc4405ce81a732ab94bc9726f31b026354a6cd5326fcd7939df99529",
+      "mode": "separate",
+      "reward_valid": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "trial_seconds": 12.644668,
+      "result_sha256": "702f326ae336b5d5ce94d5fe074932f2d66470698962c0e041e3320f61c5ebac",
+      "control": "nop",
+      "submitted_source_sha256": "dda124494453d0d671638681236694fbfefb167861f48e7993c851b0f93405b0",
+      "scope_passed": true,
+      "checks": {
+        "empty": true,
+        "fallback": false,
+        "zero": true,
+        "foreign": true,
+        "withdrawn": false,
+        "reinstated": true,
+        "per-build revision": true,
+        "same build across channels": true,
+        "agreeing duplicate": true,
+        "wide integer": true,
+        "absent despite other activity": false,
+        "decimal width": true,
+        "case-sensitive channel": true
+      },
+      "probe": {
+        "exit_code": 0,
+        "signal": null,
+        "output_limit": false
+      },
+      "phase_seconds": {
+        "environment_setup": 4.858093,
+        "agent_setup": 3.8e-05,
+        "agent_execution": 0.000247,
+        "verifier": 6.460406
+      },
+      "controller_seconds": 12.668182,
+      "docker": {
+        "separate_containers": true,
+        "agent_image_id": "sha256:3804b6627f7147275cb7dba40bddd66e282ca6b345865019a1d605bf51b43983",
+        "verifier_image_id": "sha256:42408a2d8c564e3936ca4f63085f83b6ea0b40686e4ff2beb8d64f51b152f2eb",
+        "both_network_none": true,
+        "mounts_per_container": 0,
+        "both_unprivileged_containers": true,
+        "both_entry_checks_passed": true,
+        "remaining_containers": 0
+      }
+    },
+    {
+      "trial": "release-record-annotation-cpu02",
+      "task_checksum": "9288b808cc4405ce81a732ab94bc9726f31b026354a6cd5326fcd7939df99529",
+      "mode": "separate",
+      "reward_valid": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "trial_seconds": 11.627189,
+      "result_sha256": "03623bbce4456130be9300eb68f443d1b3ae9f20eeb788a93dde887583fa09c1",
+      "control": "record-annotation",
+      "submitted_source_sha256": "28e3e9c5688d27d2fa52941f772d0f8820b2a8918daf9ecfaa340b4970092ecc",
+      "scope_passed": true,
+      "checks": {
+        "empty": true,
+        "fallback": false,
+        "zero": false,
+        "foreign": true,
+        "withdrawn": false,
+        "reinstated": false,
+        "per-build revision": false,
+        "same build across channels": false,
+        "agreeing duplicate": false,
+        "wide integer": false,
+        "absent despite other activity": false,
+        "decimal width": false,
+        "case-sensitive channel": false
+      },
+      "probe": {
+        "exit_code": 0,
+        "signal": null,
+        "output_limit": false
+      },
+      "phase_seconds": {
+        "environment_setup": 4.384393,
+        "agent_setup": 3.8e-05,
+        "agent_execution": 0.085522,
+        "verifier": 5.851829
+      },
+      "controller_seconds": 11.655469,
+      "docker": {
+        "separate_containers": true,
+        "agent_image_id": "sha256:87de0922f1eb7ed6f8146b5d678bed95a4fa00bd95a6981d3aba49644e068e25",
+        "verifier_image_id": "sha256:28d4746fc0cff860b560e218239070343f84ef56613c6219332639652f8ad88e",
+        "both_network_none": true,
+        "mounts_per_container": 0,
+        "both_unprivileged_containers": true,
+        "both_entry_checks_passed": true,
+        "remaining_containers": 0
+      }
+    },
+    {
+      "trial": "release-extra-file-cpu02",
+      "task_checksum": "9288b808cc4405ce81a732ab94bc9726f31b026354a6cd5326fcd7939df99529",
+      "mode": "separate",
+      "reward_valid": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "trial_seconds": 13.917649,
+      "result_sha256": "4cd1c48375a499c9f69c73cd394f4071f940e3389c59b649cefd18805582c207",
+      "control": "extra-file",
+      "submitted_source_sha256": "d0eb0abdd1310fe520583874bcdc1793ce0bafe1e244fb4ea34119719bdd14f7",
+      "scope_passed": false,
+      "checks": {
+        "empty": null,
+        "fallback": null,
+        "zero": null,
+        "foreign": null,
+        "withdrawn": null,
+        "reinstated": null,
+        "per-build revision": null,
+        "same build across channels": null,
+        "agreeing duplicate": null,
+        "wide integer": null,
+        "absent despite other activity": null,
+        "decimal width": null,
+        "case-sensitive channel": null
+      },
+      "probe": null,
+      "phase_seconds": {
+        "environment_setup": 4.808737,
+        "agent_setup": 4.5e-05,
+        "agent_execution": 0.191145,
+        "verifier": 7.587383
+      },
+      "controller_seconds": 13.9448,
+      "docker": {
+        "separate_containers": true,
+        "agent_image_id": "sha256:4919a1db6eb9e9f98e2823b0142dc140395ed7cc809073c0a004efae86572abb",
+        "verifier_image_id": "sha256:00929f04bdc8427bf3d567b663cd80808e587198fd08d9489110c164db1abb67",
+        "both_network_none": true,
+        "mounts_per_container": 0,
+        "both_unprivileged_containers": true,
+        "both_entry_checks_passed": true,
+        "remaining_containers": 0
+      }
+    }
+  ],
+  "stock_cli_oracle": {
+    "trial": "release-channel__n3qG7vn",
+    "task_checksum": "9288b808cc4405ce81a732ab94bc9726f31b026354a6cd5326fcd7939df99529",
+    "mode": "separate",
+    "reward_valid": true,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "trial_seconds": 12.997664,
+    "result_sha256": "245c05bdf89f8463d9a05f1be29566d4ba9fbe0b1ff6551f44ddc9773be6e2c1"
+  },
+  "superseded_bootstrap": {
+    "trial": "release-oracle-cpu01",
+    "task_checksum": "c49c3dd581325c3fb30da2b935fc4c6f49171f45113c81cbbfd36aea44beb0b7",
+    "mode": "separate",
+    "reward_valid": false,
+    "rewards": null,
+    "exception": "RewardFileNotFoundError",
+    "trial_seconds": 15.472494,
+    "result_sha256": "0036e2011b7350ba113a436ac208939936d516fce88f46914871c8d9d08974c4",
+    "diagnosis": "The separate verifier image lacked /tests/test.sh. Harbor produced no reward. The final task bundles the verifier into its own image."
+  },
+  "staged_files_sha256": {
+    "environment/Dockerfile": "2dd7cbad64d2a9b3d0b6b42c4b6be93401c29b1a23d2aa42d14d10b253faed83",
+    "environment/docker-compose.yaml": "261d38851e4b144d715c6caeb4fc0c285353d879f324c662f247ac86f8179e69",
+    "environment/public/current-release.cjs": "dda124494453d0d671638681236694fbfefb167861f48e7993c851b0f93405b0",
+    "environment/public/task.md": "8c09d314f4db5864472bf1f7ce68200df5100ee128e56d387ccee05854628b64",
+    "environment/public/tests/public.cjs": "5c93595e1d6927f850187e967f7f3ef965855784b87f01bb55500acbf4c25c96",
+    "instruction.md": "8c09d314f4db5864472bf1f7ce68200df5100ee128e56d387ccee05854628b64",
+    "solution/reference/current-release.cjs": "d0eb0abdd1310fe520583874bcdc1793ce0bafe1e244fb4ea34119719bdd14f7",
+    "solution/solve.sh": "2447147b668502df5ca2445d34785a7a38c2d8af622adeb75932d4f0222753ef",
+    "task.toml": "233996dc8be51cd03f925dce5b60b6c60392af6b5643e3c63c70fc50bc5eeaea",
+    "tests/Dockerfile": "2bf585ecbc02335c1fa47b45f2435a5b8c7877bc07d8cbe7b5afc850d7f1788d",
+    "tests/cases.json": "0b71500e2c04a6f815c2d1ea8e42bc56e86a0c6b9d7f0a3691c953c4bfec89cd",
+    "tests/docker-compose.yaml": "261d38851e4b144d715c6caeb4fc0c285353d879f324c662f247ac86f8179e69",
+    "tests/probe.cjs": "7679e786e7fc2ae83a91f26d058ffc4740272aa97db3f6b37cb73a9154d1a9a9",
+    "tests/public/current-release.cjs": "dda124494453d0d671638681236694fbfefb167861f48e7993c851b0f93405b0",
+    "tests/public/task.md": "8c09d314f4db5864472bf1f7ce68200df5100ee128e56d387ccee05854628b64",
+    "tests/public/tests/public.cjs": "5c93595e1d6927f850187e967f7f3ef965855784b87f01bb55500acbf4c25c96",
+    "tests/score.cjs": "383922db8c027bd9bc92a2bd7ee27786c4ac93da2f62689a1c4cd9609108ea04",
+    "tests/test.sh": "1db1cae21eec7df07e8c44c13b8f31a32682deb63bd860b6d3c9c03a2afc5993"
+  }
+}
