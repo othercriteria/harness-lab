@@ -29,22 +29,31 @@ The Maintainer selects the source files the Worker can see and the paths it can 
 ```mermaid
 ---
 config:
-  flowchart:
-    rankSpacing: 20
-    padding: 8
-    diagramPadding: 28
-    wrappingWidth: 220
+  sequence:
+    mirrorActors: false
+    actorMargin: 14
+    width: 78
+    height: 36
 ---
-flowchart TD
-    accTitle: How a Worker submission reaches the repository
-    M["Maintainer selects files<br/>and allowed edits"] --> D[Delegate freezes snapshot]
-    D --> W["Worker edits an<br/>isolated workspace"]
-    W -->|Submitted files| V["Verifier checks in<br/>a separate sandbox"]
-    W -->|Patch and handoff| R[Maintainer reviews]
-    V -->|Check results| R
-    R -->|Accept| C[Recheck inputs. Stop if stale.]
-    R -->|Reject| X[No application]
-    C -->|Inputs current| A[Apply patch]
+sequenceDiagram
+    accTitle: Who prepares, edits, checks and applies a Worker submission
+    participant M as Maintainer
+    participant D as Delegate
+    participant W as Worker
+    participant V as Verifier
+    M->>D: Brief, files and allowed edits
+    D->>W: Frozen inputs in an isolated workspace
+    W-->>D: Edits and handoff
+    D->>V: Submitted files
+    Note over V: Run checks in a<br/>separate sandbox
+    V-->>D: Check results
+    D-->>M: Patch, handoff and results
+    alt Maintainer accepts
+        M->>D: Apply reviewed patch
+        Note over D: Recheck inputs.<br/>Apply only if current.
+    else Maintainer rejects
+        Note over M: Leave checkout unchanged.
+    end
 ```
 
 [Follow one accepted submission and one rejected handoff.](examples/reviewing-worker-output/README.md)
