@@ -761,3 +761,27 @@ assert.match(text(vm.runInContext('eventCard(scopeEvent,true)',context)),/CONTIN
 context.scopeEvent.phase='scope';
 assert.match(text(vm.runInContext('eventCard(scopeEvent,true)',context)),/SCOPE/);
 console.log('Scoped returns remain distinct from task finalization.');
+
+const replay={
+  name:'placement',kind:'replay',state:'stopped with error',restored:true,trials:[],
+  replay:{description:'Fixed-output probe',comparison_complete:false,tools_executed:0,counts:{measured:1,skipped:1,failed:0,unfinished:0},
+    arms:[{index:0,state:'measured'},{index:1,state:'skipped'}]},
+  lifecycle:{background:{command_exit_code:1},experiment:{terminal:{complete:false},blocks:[
+    {label:'CPU36',calls:[{phase:'1-cold',wall_s:3.6,timings:{cache_n:0,prompt_n:64,predicted_n:128}}]},
+    {label:'CPU34',predicted_free_mib:1142,prospective_skip:true,error:'fit margin'}
+  ]}}
+};
+context.replayRun=replay;
+assert.equal(vm.runInContext('runOutcomeSummary(replayRun)',context),'1 measured · 1 skipped');
+vm.runInContext('render(replayRun,null)',context);
+assert.equal(elements.get('trial-panels').hidden,true);
+assert.equal(elements.get('replay-panel').hidden,false);
+assert.equal(elements.get('run-state').textContent,'incomplete comparison');
+assert.match(text(elements.get('replay-panel')),/CPU36 · measured/);
+assert.match(text(elements.get('replay-panel')),/CPU34 · skipped/);
+assert.match(text(elements.get('replay-panel')),/1-cold.*64.*0.*128/);
+assert.match(text(elements.get('replay-panel')),/wrapper exit 1/);
+assert.doesNotMatch(text(elements.get('replay-panel')),/0\/0 trials|pending correctness/i);
+vm.runInContext('render(delegatedRun,null)',context);
+assert.equal(elements.get('trial-panels').hidden,false);
+assert.equal(elements.get('replay-panel').hidden,true);

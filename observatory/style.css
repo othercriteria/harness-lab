@@ -5,3 +5,8 @@ aside{min-width:0}.artifact-bar{flex-wrap:wrap}@media(max-width:850px){.shell{gr
 
 .event-pagination{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.event-pagination button{font-size:12px}.event-pagination .hint{margin-left:8px}
 .cost-breakdown{border:1px solid var(--line);border-radius:7px;padding:14px;margin-bottom:24px;background:var(--panel)}.cost-breakdown>summary{cursor:pointer;font-size:13px}.cost-breakdown>summary .hint{margin-left:12px}.cost-breakdown .metrics{margin-top:16px;margin-bottom:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.cost-breakdown .metric{padding:12px}.cost-breakdown .metric strong{font-size:19px}
+
+.replay-arm{margin:1.3rem 0;overflow-x:auto}
+.replay-calls{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.6rem 0}
+.replay-calls th,.replay-calls td{text-align:right;padding:.4rem .8rem;border-bottom:1px solid var(--line)}
+.replay-calls th:first-child,.replay-calls td:first-child{text-align:left}
