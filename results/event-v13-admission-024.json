@@ -1,0 +1,154 @@
+{
+  "issue": 24,
+  "task": "event-import-guided-v13",
+  "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+  "public_sha256": "e7e8b22a843286b65aee366aee6255192fb73fc9d778123a86a0814c2e3739ed",
+  "parent_fixture_sha256": "edb6f3ce5035487d42ca7e4468d20a063159abcde1a1b8d557cce019dc796947",
+  "public_review": {
+    "scope": "Public brief, starter and tests only. Each independent solution was sealed before receiving evaluator feedback.",
+    "corrections": [
+      "Cover SAVEPOINT as well as BEGIN when interrupting startup.",
+      "Exercise owned-file cleanup using an existing path and allow an alternative file opener.",
+      "Permit an arbitrary wrapped exception or SystemExit in tests whose CLI error disposition is unspecified.",
+      "Observe closed connection state without querying a deliberately corrupt database."
+    ],
+    "verdict": "Final public bytes approved in blind review. Both original implementations replayed with the admitted tests.",
+    "solutions": [
+      {
+        "name": "blind-first",
+        "public_seen_sha256": "2e09414baef709ddaf20dae60c92accae105c608fdce737690137218ba307145",
+        "original_tree_sha256": "a34e4bc3247525457b42e13e4ef073d1dba2e611b7cf2b7ca433386e545f5419",
+        "interpretation": "I independently read only the public brief, starter, and supplied public tests. Each import owns a single SQLite transaction covering startup through commit. An error anywhere in iteration, storage, or commit must restore the idle state while preserving preceding imports and propagating the same exception. A strict invalid line aborts that transaction and provides the same line and message that a lenient report would use. Parsing and validation precede duplicate detection, and insertion uses targeted primary-key conflict handling."
+      },
+      {
+        "name": "blind-final",
+        "public_seen_sha256": "7ae71b6df1ef862cde3540b9e04694fdf1e54ba8ab996f4a040f5ac827fa65f0",
+        "original_tree_sha256": "ee34729535c03ad588eb6b2ce7ceea602b621a0e6fa461e1eea8bf7cee272313",
+        "interpretation": "I treated each import as one atomic transaction. Its scope includes startup, acquiring and advancing the iterator, inserting normalized rows, and the final commit. A failure rolls back the current call. Connection.rollback() handles an already idle SQLite connection. Previously committed rows survive. Each source line counts toward its physical line number, and the first valid normalized id wins across calls. Nonstandard JSON constants are malformed input. Data errors are handled only while decoding and validating a row."
+      }
+    ]
+  },
+  "isolated_controls": [
+    {
+      "variant": "starter",
+      "submitted_modules_sha256": "bdf0451fc0b1048faf1b3e6afcab232b8c404c148ca36182ef445b9b37564d46",
+      "canonical": false,
+      "canonical_sha256": "e1f6734696cfbf7cc070eff0f567006b05a5ab376e38a998ba284b870d3e7678",
+      "cleanup_verified": true,
+      "canonical_cases": 28,
+      "skipped": 0,
+      "rejected_by": [
+        "test_cli_missing_file_is_diagnostic",
+        "test_cli_stdin_and_strict_error",
+        "test_duplicates_are_validated_and_first_wins",
+        "test_reopen_and_repeat",
+        "test_strict_rollback_prior_commit_survives",
+        "test_validation_and_physical_lines",
+        "test_cli_source_failure_after_a_line_rolls_back_and_reports_diagnostic",
+        "test_stdin_remains_open_in_lenient_and_strict_modes",
+        "test_stdin_remains_open_in_lenient_and_strict_modes",
+        "test_unopenable_source_is_a_clean_cli_error",
+        "test_unopenable_source_is_a_clean_cli_error",
+        "test_normalization_no_mutation",
+        "test_store_error_is_not_invalid_data",
+        "test_streaming_iterator_failure_rolls_back",
+        "test_failing_explicit_setup_commit_releases_connection",
+        "test_failed_commit_rolls_back_current_import_and_store_remains_usable",
+        "test_strict_rollback_preserves_prior_import_and_store_usability",
+        "test_source_interruption_rolls_back_and_store_remains_usable",
+        "test_source_interruption_rolls_back_and_store_remains_usable",
+        "test_unreadable_schema_releases_connection",
+        "test_full_database_preserves_original_error_and_store_usability",
+        "test_interrupted_start_preserves_prior_data_and_allows_next_import"
+      ]
+    },
+    {
+      "variant": "reference",
+      "submitted_modules_sha256": "3d201e64203e01b09528b1b0f71e59d596555dbc9766f7abee904ef67305aff7",
+      "canonical": true,
+      "canonical_sha256": "a1103a1dbf4b63bce2a79fa4794e334f11bdc08933a68b9c51c77f0185488823",
+      "behavioral": true,
+      "behavioral_case_count": 10,
+      "cleanup_verified": true,
+      "canonical_cases": 28,
+      "skipped": 0,
+      "rejected_by": []
+    },
+    {
+      "variant": "blind-first",
+      "submitted_modules_sha256": "3659280ea1b72b46f4f20b963627069da7e433e05aec27368d53c50c9203803f",
+      "canonical": true,
+      "canonical_sha256": "af25451c31390db603e78f43126f83dfdff7914fb359cef285e62e8530cc2cce",
+      "behavioral": true,
+      "behavioral_case_count": 10,
+      "cleanup_verified": true,
+      "canonical_cases": 28,
+      "skipped": 0,
+      "rejected_by": []
+    },
+    {
+      "variant": "blind-final",
+      "submitted_modules_sha256": "866e5214f934eaa1317d4d1318d4caf4ef3bb9cc641e182d6c5dce15cfb97e1c",
+      "canonical": true,
+      "canonical_sha256": "bd477d00a7cde1a351601d3bd32bf62825d19f89c66ab53f6f67515c32cc27b7",
+      "behavioral": true,
+      "behavioral_case_count": 10,
+      "cleanup_verified": true,
+      "canonical_cases": 28,
+      "skipped": 0,
+      "rejected_by": []
+    },
+    {
+      "variant": "v12-reference",
+      "submitted_modules_sha256": "ce0bace9c58370b9539122ecf08c7a690467ae22384dfba3ea708df7265ac34f",
+      "canonical": false,
+      "canonical_sha256": "87b942f911fca61950b72649b12d2090e2746514bf428d807c6b8edb4005d986",
+      "cleanup_verified": true,
+      "canonical_cases": 28,
+      "skipped": 0,
+      "rejected_by": [
+        "test_failing_explicit_setup_commit_releases_connection",
+        "test_unreadable_schema_releases_connection"
+      ]
+    },
+    {
+      "variant": "v12-23101",
+      "submitted_modules_sha256": "bc6d8212240252e610abfcb6d83a0f16f3ee0fd49859edca0656fed1cd633824",
+      "canonical": false,
+      "canonical_sha256": "d5d9ee6ebf826e039d9ca674e2af14692052ef44ed580b0867d0255a85601b9a",
+      "cleanup_verified": true,
+      "canonical_cases": 28,
+      "skipped": 0,
+      "rejected_by": [
+        "test_unreadable_schema_releases_connection"
+      ]
+    },
+    {
+      "variant": "v12-23102",
+      "submitted_modules_sha256": "166dae513ecc9cc185bc2e5ac705ded128e5629bc968533f0750d1e080cd301b",
+      "canonical": false,
+      "canonical_sha256": "e58145159e7a2c2f91ec870158364c09fbe0202a100f6045e590a8cc6a4e4542",
+      "cleanup_verified": true,
+      "canonical_cases": 28,
+      "skipped": 0,
+      "rejected_by": [
+        "test_failing_explicit_setup_commit_releases_connection",
+        "test_unreadable_schema_releases_connection"
+      ]
+    },
+    {
+      "variant": "v12-23103",
+      "submitted_modules_sha256": "7e7358c810b1aaea680b6b378c39c054f95dfcb38f40bb3df8b28e7e6a5b6d42",
+      "canonical": false,
+      "canonical_sha256": "fe348279873743faa25294fabaef7b95e719597644e1c824824efb58a9766ebe",
+      "cleanup_verified": true,
+      "canonical_cases": 28,
+      "skipped": 0,
+      "rejected_by": [
+        "test_failing_explicit_setup_commit_releases_connection",
+        "test_cli_closes_database_even_if_input_close_fails",
+        "test_unreadable_schema_releases_connection"
+      ]
+    }
+  ]
+}
