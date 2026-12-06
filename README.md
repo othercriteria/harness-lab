@@ -24,27 +24,40 @@ python3 examples/check_evidence.py examples/reviewing-worker-output/files.json
 
 ## How work reaches the repository
 
-The Maintainer selects the source files the Worker can see and the paths it can edit. **Delegate** packages that snapshot, dispatches the job and collects the proposed changes. The Worker uses a coding loop built on mini-SWE-agent. A separate **Verifier** runs checks outside the Worker’s workspace. The Maintainer can then inspect the diff and handoff, accept or reject the work, and apply an accepted patch after checking that its inputs are still current. [Delegation mechanics](docs/delegation-artifacts.md) · [Isolation and limits](docs/isolation.md)
+- **Maintainer** chooses the input files and allowed edits, then reviews the patch, handoff and check results to decide whether the change should land.
+- **Delegate** freezes the selected files, dispatches the job and collects the proposal. On approval, it checks that the original inputs still match before writing to the checkout.
+- **Worker** edits an isolated copy using a coding loop built on mini-SWE-agent and returns its changes with a handoff.
+- **Verifier** checks the submission in a separate sandbox and reports the results.
+
+[Delegation mechanics](docs/delegation-artifacts.md) · [Isolation and limits](docs/isolation.md)
 
 ```mermaid
 ---
 config:
-  flowchart:
-    rankSpacing: 20
-    padding: 8
-    diagramPadding: 28
-    wrappingWidth: 220
+  sequence:
+    mirrorActors: false
+    diagramMarginY: 90
+    actorMargin: 14
+    width: 78
+    height: 36
 ---
-flowchart TD
-    accTitle: How a Worker submission reaches the repository
-    M["Maintainer selects files<br/>and allowed edits"] --> D[Delegate freezes snapshot]
-    D --> W["Worker edits an<br/>isolated workspace"]
-    W -->|Submitted files| V["Verifier checks in<br/>a separate sandbox"]
-    W -->|Patch and handoff| R[Maintainer reviews]
-    V -->|Check results| R
-    R -->|Accept| C[Recheck inputs. Stop if stale.]
-    R -->|Reject| X[No application]
-    C -->|Inputs current| A[Apply patch]
+sequenceDiagram
+    accTitle: Who prepares, edits, checks and applies a Worker submission
+    participant M as Maintainer
+    participant D as Delegate
+    participant W as Worker
+    participant V as Verifier
+    M->>D: Brief, files<br/>and edit scope
+    D->>W: Frozen snapshot
+    Note over W: Edit an<br/>isolated copy
+    W-->>D: Edits and handoff
+    D->>V: Submitted files
+    Note over V: Run checks in a<br/>separate sandbox
+    V-->>D: Check results
+    D-->>M: Patch, handoff<br/>and results
+    Note over M: Review. Stop<br/>if rejected.
+    M->>D: Authorize<br/>application
+    Note over D: Write only if<br/>inputs still match.
 ```
 
 [Follow one accepted submission and one rejected handoff.](examples/reviewing-worker-output/README.md)
