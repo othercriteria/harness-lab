@@ -24,6 +24,8 @@ The 16 guarded campaigns occupied the workstation’s inference slot for a total
 
 Ranges include every attempt in the named cohort. For the feasible codec they include the additional fresh-process exhaustive replay. The initial decision rule required at least two full results on three seeds. The additional 30-second screen required three of three on each task and success on both sides of the codec pair. The separate 300-second Tabreport incumbent screen required both handoffs and both artifacts. These are provisional budgets on familiar tasks. Repeated task seeds measure variation in the recipe and leave transfer to different tasks open. [Per-trial clocks, claims, reviews and historical controls](../results/ladder-ceilings-022.json) · [Working task selections](../configs/ladder-recipes-v2.json)
 
+The Event ownership revision has a separate four-recipe screen. Event v13 stays diagnostic. The working ladder retains its 150 s v12 selection under its original qualification. [Event v13 comparison](event-importer-v13.md)
+
 From a project dev shell on the reference workstation, preview a launch with the selected profile, split, tool configuration, ceiling and warmup. With the usual GPU preflight complete, omit `--dry-run` to run it. Give each campaign a fresh output directory. These trials used metadata verification for previously hashed weights. The launcher defaults to full verification.
 
 ```sh
