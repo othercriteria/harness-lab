@@ -27,7 +27,7 @@ python3 examples/check_evidence.py examples/reviewing-worker-output/files.json
 - **Maintainer** chooses the input files and allowed edits, then reviews the patch, handoff and check results to decide whether the change should land.
 - **Delegate** freezes the selected files, dispatches the job and collects the proposal. On approval, it checks that the original inputs still match before writing to the checkout.
 - **Worker** edits an isolated copy using a coding loop built on mini-SWE-agent and returns its changes with a handoff.
-- **Verifier** runs the submitted work against the task’s checks in a separate sandbox and reports the results.
+- **Verifier** checks the submission in a separate sandbox and reports the results.
 
 [Delegation mechanics](docs/delegation-artifacts.md) · [Isolation and limits](docs/isolation.md)
 
@@ -56,7 +56,7 @@ sequenceDiagram
     V-->>D: Check results
     D-->>M: Patch, handoff<br/>and results
     Note over M: Review. Stop<br/>if rejected.
-    M->>D: If accepted,<br/>apply the patch
+    M->>D: Authorize<br/>application
     Note over D: Write only if<br/>inputs still match.
 ```
 
