@@ -1,0 +1,81 @@
+{
+  "author": {
+    "job_id": "e809410b881345f386e0c6eadd49329c",
+    "package_id": "f6d50cbe2f9f86de676168f2e52b6cecd8ade82d24d07687fbf19533e84d627c",
+    "snapshot_id": "c2f6e486f10eb012309ae930c45606b41764d3d3c79b2e1140df96e9c06fa7ec",
+    "artifact_sha256": "00a740bf9f7ea403df54caf91f2a7b2c5751a25a4ae200cd8aaccb77859cc0e0",
+    "recipe_id": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+    "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+    "seed": 22069,
+    "dispatch_seconds": 54.87041232601041,
+    "worker_seconds": 34.31327953201253,
+    "agent_seconds": 32.544103381980676,
+    "verifier_seconds": 0.6536819059983827,
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "summary_sha256": "0ab5dfaa10ea413e37f29ea905d7133cda7d7354ce7c1e6c35813d7711258ac9",
+    "diff_sha256": "e045e09bdac106a0fc2a93f0b5fd078bce8dcf8fa8fc7aca36d596814f81347c"
+  },
+  "reviewer": {
+    "job_id": "0a1b2aa4a6b24d988e1ab820407d93b2",
+    "package_id": "3cf8b220866c36ffb0af14f6108e83f07c27878a4cd5e25f16075a46b69a9f98",
+    "snapshot_id": "f966b5f14ed9ef9a70e845d6490da16aae186dd817e92bbd5387a5a55a3f326f",
+    "artifact_sha256": "460f7f7da79c73dccd579fd4e0f9f7f279219d072048d5534fe26e49bae43395",
+    "recipe_id": "apprentice-qwen-32k-128req-v1",
+    "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+    "seed": 22070,
+    "dispatch_seconds": 124.87124030204723,
+    "worker_seconds": 104.1697468389757,
+    "agent_seconds": 102.44284150900785,
+    "verifier_seconds": 0.5943579549784772,
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "summary_sha256": "5858af1c4425870c5f3d97a6606292e4b267f72ec860978478df387ce9a4389b",
+    "diff_sha256": "33c2d90298aee4d7094e0877354959f265b66ef82134fbc8a116246a88251db6"
+  },
+  "review_verdict": "accept",
+  "review_findings": [],
+  "review_followup_resolution": "docs/model-credit.md exists in the receiving tree.",
+  "application": {
+    "job_id": "e809410b881345f386e0c6eadd49329c",
+    "applied": true,
+    "state": "applied",
+    "review_sha256": "c8ced3df3a9cf26ee75de5e41da690035bd521a044099ee93865c3b93428c40d",
+    "artifact_sha256": "d8e9c21a834b43c648aedd550227fa1e597e5eb085bcb858a121aa4bb037057e",
+    "paths": [
+      {
+        "path": "README.md",
+        "after_sha256": "f8c9b9a79b4f84bf1bc4f6f00c6486733b3def721746ade8dfb0f876d8d824ca"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+  },
+  "reviewed_diff_sha256": "e6b41e01f331330714ded696da1f6ef61333aef58a2a70dd6a982b43676df8a5",
+  "all_eight_states_restored": true,
+  "verified_restoration_record_sha256": "bb064e1dcd0375d0f23eccd2cebda27fdfa559ca58aeeae84113635e98c64a1f",
+  "base_commit": "68e01c54067db7e14f1f60ef56fece530a0a88b1",
+  "author_review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "d8e9c21a834b43c648aedd550227fa1e597e5eb085bcb858a121aa4bb037057e",
+    "decision": "accepted_with_repairs",
+    "job_id": "e809410b881345f386e0c6eadd49329c",
+    "notes": "Inkling authored the graph and walkthrough link. Maintainer clarified two labels: the Verifier runs checks in a separate sandbox and the Maintainer checks the original inputs again after acceptance. The fresh Qwen review accepted the original; its optional link concern was resolved in the full checkout.",
+    "package_id": "f6d50cbe2f9f86de676168f2e52b6cecd8ade82d24d07687fbf19533e84d627c",
+    "reviewer": "Outer Maintainer, issue 69",
+    "verification": "Original isolated package checker passed; compared the graph with docs/delegation-artifacts.md, docs/isolation.md and the accepted/rejected worked example. Original prose lines remain in order, only README.md changes, and the walkthrough exists. The graph has explicit rejection and stale-input branches. Fresh-base verification is enforced by the native apply journal. Graphical rendering is separately owned by the publishing Maintainer."
+  },
+  "reviewer_disposition": {
+    "job_id": "0a1b2aa4a6b24d988e1ab820407d93b2",
+    "package_id": "3cf8b220866c36ffb0af14f6108e83f07c27878a4cd5e25f16075a46b69a9f98",
+    "artifact": "artifact",
+    "artifact_sha256": "460f7f7da79c73dccd579fd4e0f9f7f279219d072048d5534fe26e49bae43395",
+    "reviewer": "Outer Maintainer, issue 69",
+    "decision": "accepted",
+    "notes": "Accepted as advisory evidence. The submitted graph labels the Verifier but its isolation is explicit only in adjacent prose; the report overstates that boundary as depicted in the original graph. The suggested missing credit guide exists in the receiving repository. No change needed for that link.",
+    "verification": "Checked original diff and walkthrough, source and isolation documentation, and file existence in the full receiving checkout; Qwen disclosed its syntax-only inspection. No renderer result claimed here."
+  },
+  "reviewed_readme_sha256": "9a727fbe41a244399fd70fcbe38c8ff792e79ad9c7d73b152e398bc23578fcec",
+  "reviewer_report_sha256": "af8c5e2d49afca723928b62fef1085c1cfd287b209231466933a1080440196a1"
+}
