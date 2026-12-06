@@ -156,6 +156,8 @@ Qualification never grants the local model more host access.
 
 For a worked decision about when to stop qualifying a candidate, see the
 [Flint comparison on graded tasks and delegated maintenance](flint-worker-qualification.md).
+The [Tinfield 1 Compact comparison](tinfield-worker-qualification.md) also shows how to
+count unsuccessful model loads separately from the work a loaded model can deliver.
 
 1. **Establish operational fit.** Reuse known weights and placement evidence;
    record exact identities, resource limits and session restoration ownership.
