@@ -18,6 +18,7 @@ from harness_lab.delegation.artifacts import (
     encoded,
     load_snapshot,
 )
+from harness_lab.delegation.conditions import MemoLength
 from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 from harness_lab.runtime.sources import copy_package
 from harness_lab.verification.delegated import validate_plan
@@ -63,23 +64,42 @@ def package_path(identifier, store=STORE):
     return path
 
 
-def public_contract_id(snapshot_id, brief):
-    return digest(
-        encoded({"snapshot_id": snapshot_id, "brief_sha256": digest(brief.encode())})
+def public_contract_id(snapshot_id, brief, *, public_conditions=None):
+    condition = (
+        MemoLength.from_conditions(public_conditions)
+        if public_conditions is not None
+        else None
     )
+    return _contract_id(snapshot_id, brief, condition)
 
 
-def task_text(brief, snapshot, apprentice_notes=False):
-    """Deterministic model-visible brief: the raw brief plus the exact edit scope.
+def _contract_id(snapshot_id, brief, condition):
+    identity = {"snapshot_id": snapshot_id, "brief_sha256": digest(brief.encode())}
+    if condition is not None:
+        identity["public_conditions"] = condition.contract()
+    return digest(encoded(identity))
 
-    The scope lists only the snapshot contract's allowed_write_paths and marks
-    every other supplied file read-only. The contract is the same policy export
-    enforces, so the worker is told its permissions without restating them and
-    without weakening any outer check.
-    """
+
+def task_text(brief, snapshot, apprentice_notes=False, *, public_conditions=None):
+    """Render the public assignment for preview with the same rules as registration."""
+    condition = (
+        MemoLength.from_conditions(public_conditions)
+        if public_conditions is not None
+        else None
+    )
+    return _task_text(brief, snapshot, apprentice_notes, condition)
+
+
+def _task_text(brief, snapshot, apprentice_notes, condition):
     contract = snapshot["contract"]
-    lines = [brief.rstrip("\n"), "", "## Edit scope", "",
-             "Only the listed paths may be added, modified, or deleted; no other file changes are accepted.", ""]
+    lines = [
+        brief.rstrip("\n"),
+        "",
+        "## Edit scope",
+        "",
+        "Only the listed paths may be added, modified, or deleted; no other file changes are accepted.",
+        "",
+    ]
     lines += [f"- editable: {name}" for name in contract["allowed_write_paths"]]
     read_only = sorted(set(contract["inputs"]) - set(contract["allowed_write_paths"]))
     if read_only:
@@ -103,6 +123,8 @@ def task_text(brief, snapshot, apprentice_notes=False):
                 " the proposed revision in your handoff. Revisions require outer"
                 " review before use in later jobs. No revision is required."
             )
+    if condition is not None:
+        lines.extend(condition.brief_lines())
     return "\n".join(lines) + "\n"
 
 
@@ -168,7 +190,8 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
         not isinstance(specification, dict)
         or not required <= set(specification)
         or set(specification) - required - {
-            "checkpoint_progress", "apprentice_notes", "recipe_task", "recipe_id"
+            "checkpoint_progress", "apprentice_notes", "recipe_task", "recipe_id",
+            "public_conditions",
         }
     ):
         raise ValueError("Invalid outer job specification")
@@ -214,7 +237,12 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
                 raise ValueError("Missing or changed blind admission evidence")
     else:
         raise ValueError("Unsupported delegated admission mode")
-    validate_plan({"version": 1, "checks": s["checks"]})
+    plan = validate_plan({"version": 1, "checks": s["checks"]})
+    condition = MemoLength.from_conditions(s.get("public_conditions", {}))
+    if condition is not None:
+        plan = validate_plan(
+            {"version": 1, "checks": [condition.verifier_check(), *plan["checks"]]}
+        )
     if not isinstance(s["check_files"], dict) or len(s["check_files"]) > 32:
         raise ValueError("Invalid private check selection")
     for name in s["check_files"]:
@@ -255,8 +283,10 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
                 raise ValueError("Enabled apprentice notes require SUBAGENTS.md as an explicit input")
         elif "SUBAGENTS.md" in contract["base"]:
             raise ValueError("Disabled apprentice notes require omitting SUBAGENTS.md from inputs and writes")
-        if admission.get("public_contract_sha256") != public_contract_id(
-            snapshot["snapshot_id"], s["brief"]
+        if condition is not None and condition.path not in contract["allowed_write_paths"]:
+            raise ValueError("memo-length path must be an allowed write path")
+        if admission.get("public_contract_sha256") != _contract_id(
+            snapshot["snapshot_id"], s["brief"], condition
         ):
             raise ValueError("Admission describes a different public contract")
         runtime = pending / "runtime"
@@ -292,14 +322,14 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
         task = runtime / "tasks" / TASK
         shutil.copytree(pending / "source/public", task / "public")
         (task / "public/task.md").write_text(
-            task_text(s["brief"], snapshot, notes_enabled)
+            _task_text(s["brief"], snapshot, notes_enabled, condition)
         )
         (task / "private").mkdir()
         # The export policy is outer-only. Check it before running any evaluator.
         shutil.copytree(pending / "source", task / "private/snapshot")
-        (task / "private/checks.json").write_bytes(
-            encoded({"version": 1, "checks": s["checks"]})
-        )
+        (task / "private/checks.json").write_bytes(encoded(plan))
+        if condition is not None:
+            condition.install(task)
         for name, source in s["check_files"].items():
             p = Path(source)
             if p.is_symlink() or p.stat().st_size > 1024 * 1024:
@@ -335,6 +365,8 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
             "runtime_dependencies": freeze["runtime_dependencies"],
             "files": file_manifest(pending),
         }
+        if condition is not None:
+            record["public_conditions"] = condition.contract()
         identifier = hashlib.sha256(encoded(record)).hexdigest()
         (pending / "package.json").write_bytes(encoded(record) + b"\n")
         (runtime / ".venv").symlink_to(project / ".venv")

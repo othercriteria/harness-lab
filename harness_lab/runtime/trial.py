@@ -594,10 +594,16 @@ def run(args):
         copy_initial_tree(continuation["directory"] / "workspace", workspace)
     else:
         shutil.copytree(task / "public", workspace)
+    memo_checker = task / "public-conditions/memo_length.py"
     runtime = Runtime(
         python_test_library=limits.get("python_test_library"),
         library_catalog=inputs / "configs/python-test-libraries.json",
         node=node,
+        memo_length_checker=(
+            memo_checker
+            if metadata.get("kind") == "delegated-repository" and memo_checker.is_file()
+            else None
+        ),
     )
     if metadata.get("kind") == "git-backport" and not continuation:
         from harness_lab.verification.git_task import prepare

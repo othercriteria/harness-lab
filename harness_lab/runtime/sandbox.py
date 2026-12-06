@@ -113,8 +113,15 @@ def tool_path(name):
 
 class Runtime:
     def __init__(
-        self, bwrap=None, *, python_test_library=None, library_catalog=None, node=False
+        self,
+        bwrap=None,
+        *,
+        python_test_library=None,
+        library_catalog=None,
+        node=False,
+        memo_length_checker=None,
     ):
+        self.memo_length_checker = memo_length_checker
         candidates = sorted(Path("/nix/store").glob("*-bubblewrap-0.11.2/bin/bwrap"))
         self.bwrap = (
             str(Path(bwrap).resolve())
@@ -254,9 +261,10 @@ class Runtime:
         Behavioral probes use tool transport, so request mode alone does not
         identify the evaluator. Keep this view separate from the agent runtime.
         """
-        if self.test_library is None:
+        if self.test_library is None and self.memo_length_checker is None:
             return self
         runtime = copy.copy(self)
+        runtime.memo_length_checker = None
         runtime.test_library = None
         runtime.library_store_view = None
         runtime.manifest = self.manifest.copy()
@@ -513,6 +521,14 @@ class Runtime:
             )
         export_path = None
         if request["mode"] == "tool":
+            if self.memo_length_checker is not None:
+                command.extend(
+                    (
+                        "--ro-bind",
+                        str(self.memo_length_checker),
+                        "/conditions/memo_length.py",
+                    )
+                )
             if observations is not None:
                 archive = validate_observation_archive(observations, prefix)
                 command.extend(("--ro-bind", str(archive), "/observations"))

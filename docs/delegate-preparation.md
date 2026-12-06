@@ -63,6 +63,34 @@ brief. Provide authoritative current context explicitly: if the job touches
 status or planning text, include the current status entry point and say which
 statements are current and which are historical.
 
+### Give Worker a checkable word limit
+
+For an assignment that asks for a memo under 400 words, put the limit in the
+job specification. Include the target in `allowed_write_paths`.
+
+```json
+{
+  "public_conditions": {
+    "memo-length": {"path": "editorial-review.md", "max_words": 399}
+  }
+}
+```
+
+Pass `public_conditions=spec["public_conditions"]` to `task_text` when
+previewing the assignment and to `public_contract_id` when preparing admission.
+The admission binds the path, inclusive maximum and checker bytes. Delegate adds
+the rule and exact command to Worker's brief. Worker can run it from `cwd="."`
+with `run_checks` to record the result, or use the same command in bash.
+
+The checker counts runs of non-whitespace characters in a UTF-8 file.
+Punctuation attached to a word counts with that word. An empty file has zero
+words. A missing file, invalid encoding or excess word count fails.
+After submission, Verifier runs the same checker on the sealed candidate and
+records its exit status and diagnostic. An earlier passing check can become
+stale after an edit. Worker can still hand off an overlong memo and explain
+what remains. The Maintainer reviews both the measured limit and the substance
+of the memo before accepting it.
+
 ### Include GitHub Issues in a planning assignment
 
 From the authenticated Maintainer shell, select the issues needed for the assignment. To write issues 34 and 35 to a new file in the staging directory named by `$packet`, run
