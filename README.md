@@ -26,6 +26,29 @@ python3 examples/check_evidence.py examples/reviewing-worker-output/files.json
 
 The Maintainer selects the source files the Worker can see and the paths it can edit. **Delegate** packages that snapshot, dispatches the job and collects the proposed changes. The Worker uses a coding loop built on mini-SWE-agent. A separate **Verifier** runs checks outside the Worker’s workspace. The Maintainer can then inspect the diff and handoff, accept or reject the work, and apply an accepted patch after checking that its inputs are still current. [Delegation mechanics](docs/delegation-artifacts.md) · [Isolation and limits](docs/isolation.md)
 
+```mermaid
+---
+config:
+  flowchart:
+    rankSpacing: 20
+    padding: 8
+    diagramPadding: 28
+    wrappingWidth: 220
+---
+flowchart TD
+    accTitle: How a Worker submission reaches the repository
+    M["Maintainer selects files<br/>and allowed edits"] --> D[Delegate freezes snapshot]
+    D --> W["Worker edits an<br/>isolated workspace"]
+    W -->|Submitted files| V["Verifier checks in<br/>a separate sandbox"]
+    W -->|Patch and handoff| R[Maintainer reviews]
+    V -->|Check results| R
+    R -->|Accept| C[Recheck inputs. Stop if stale.]
+    R -->|Reject| X[No application]
+    C -->|Inputs current| A[Apply patch]
+```
+
+[Follow one accepted submission and one rejected handoff.](examples/reviewing-worker-output/README.md)
+
 For new model-assisted changes, `git log --grep='^Model-Author:'` shows which model wrote which part of a landing and where to find its evidence. [Model credit guide](docs/model-credit.md)
 
 ## Explore the lab
