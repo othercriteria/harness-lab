@@ -1,4 +1,4 @@
-"""Local Harness Lab project conveniences. Only pilot launches inference and changes GPU services."""
+"""Local Harness Lab project conveniences. The pilot and ladder commands launch guarded GPU work."""
 
 import argparse
 import datetime
@@ -191,6 +191,16 @@ def main():
     memory.add_argument(
         "--seconds", type=int, default=5, help="Observation interval (default 5)"
     )
+    ladder = sub.add_parser(
+        "ladder", help="Run one task with its current workstation recipe"
+    )
+    ladder.add_argument("task")
+    ladder.add_argument("--output", type=Path, required=True)
+    ladder.add_argument("--seeds", nargs="+", type=int, default=[42])
+    ladder.add_argument("--dry-run", action="store_true")
+    ladder.add_argument(
+        "--weight-verification", choices=("full", "metadata"), default="full"
+    )
     pilot = sub.add_parser("pilot", help="Run a guarded, restoring GPU campaign")
     pilot.add_argument("--profile", choices=profiles(), required=True)
     pilot.add_argument("--output", type=Path, required=True)
@@ -241,8 +251,24 @@ def main():
                 *(["--example"] if args.example else []),
             ],
         )
-    if args.action in ("pilot", "results"):
-        if args.action == "pilot":
+    warmup = None
+    if args.action == "ladder":
+        selections = json.loads(
+            (PROJECT / "configs/ladder-recipes-v2.json").read_text()
+        )["tasks"]
+        if args.task not in selections:
+            parser.error(
+                f"Unknown ladder task {args.task!r}. Choose from {', '.join(selections)}"
+            )
+        selected = selections[args.task]
+        args.profile, args.protocol = selected["profile"], selected["protocol"]
+        args.tasks = [args.task]
+        args.split = json.loads(
+            (PROJECT / "tasks" / args.task / "task.json").read_text()
+        )["split"]
+        warmup = PROJECT / selected["warm_request"]
+    if args.action in ("pilot", "ladder", "results"):
+        if args.action in ("pilot", "ladder"):
             argv = [
                 str(PROJECT / ".venv/bin/python"),
                 str(PROJECT / "scripts/launch_pilot.py"),
@@ -261,6 +287,8 @@ def main():
                 "--seeds",
                 *map(str, args.seeds),
             ]
+            if warmup is not None:
+                argv.extend(["--prefix-warmup-request", str(warmup)])
             if args.dry_run:
                 argv.append("--dry-run")
         else:

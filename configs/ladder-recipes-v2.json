@@ -1,0 +1,87 @@
+{
+  "evidence": "results/ladder-ceilings-022.json",
+  "scope": "Working reference workstation budgets for these named fixtures. Retained rows have not qualified at the shorter ceiling. The historical registry remains available for frozen trials.",
+  "tasks": {
+    "release-channel": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-release-ink-30-v1",
+      "ceiling_seconds": 30,
+      "warm_request": "configs/ladder-prefixes/ceiling-release-ink-30-v1-release-channel.json",
+      "warm_request_sha256": "fd9552c8218e868694ad2a91a5fa19a4c97ce3f6b01c298aee087cece3e74e15",
+      "status": "provisional",
+      "selection_run": "ceiling022-release-ink-30-001"
+    },
+    "git-config-backport-smoke-basic": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-git-smoke-ink-60-v1",
+      "ceiling_seconds": 60,
+      "warm_request": "configs/ladder-prefixes/ceiling-git-smoke-ink-60-v1-git-config-backport-smoke-basic.json",
+      "warm_request_sha256": "398e46915e0e56f4b2cf21070e5d2887d38c0644349ab643d799acfd07e18ffc",
+      "status": "provisional",
+      "selection_run": "ceiling022-git-smoke-ink-60-001"
+    },
+    "contract-codec-a": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "ceiling_seconds": 45,
+      "warm_request": "configs/ladder-prefixes/ceiling-codec-ink-45-v1-contract-codec-a.json",
+      "warm_request_sha256": "650e02efe7c0a80b9ea1938c55b73158f3bffd64ffc6c3d92f4bb665c29c45ec",
+      "status": "provisional",
+      "selection_run": "ceiling022-codeca-ink-45-001"
+    },
+    "contract-codec-b": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "ceiling_seconds": 45,
+      "warm_request": "configs/ladder-prefixes/ceiling-codec-ink-45-v1-contract-codec-b.json",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "provisional",
+      "selection_run": "ceiling022-codecb-ink-45-001"
+    },
+    "frame-decoder-focused": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-frame-ink-60-v1",
+      "ceiling_seconds": 60,
+      "warm_request": "configs/ladder-prefixes/ceiling-frame-ink-60-v1-frame-decoder-focused.json",
+      "warm_request_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91",
+      "status": "provisional",
+      "selection_run": "ceiling022-frame-ink-60-001"
+    },
+    "event-import-guided-v12": {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-event-ink-150-v1",
+      "ceiling_seconds": 150,
+      "warm_request": "configs/ladder-prefixes/ceiling-event-ink-150-v1-event-import-guided-v12.json",
+      "warm_request_sha256": "9b7c48aab487c667bac878b1f2e7ecb2f141b982e7a0a5cd8c5be895d12a9abe",
+      "status": "provisional",
+      "selection_run": "ceiling022-event-ink-150-001"
+    },
+    "tabreport-diff": {
+      "profile": "rana-qwen38-27b-24k-temp06-dflash3-fit2304-dio",
+      "protocol": "ceiling-tabreport-rana-300-v1",
+      "ceiling_seconds": 300,
+      "warm_request": "configs/ladder-prefixes/ceiling-tabreport-rana-300-v1-tabreport-diff.json",
+      "warm_request_sha256": "83e2dbe33d3efa4a5032dfb9e62fe4653df6278281b8bfe62b1826f1b0cadcce",
+      "status": "provisional",
+      "selection_run": "ceiling022-tabreport-rana-300-001"
+    },
+    "sqlite-migrations-core-guided-v8": {
+      "profile": "qwen38-27b-xhigh-32k-temp06-dflash3-ub128-fit1536-dio",
+      "protocol": "sqlite-600-32k-ledger-case-v2",
+      "ceiling_seconds": 600,
+      "warm_request": "configs/ladder-prefixes/sqlite-600-32k-ledger-case-v2-sqlite-migrations-core-guided-v8.json",
+      "warm_request_sha256": "7374fdf981cdae2e05435a526dac7348444b77aa6619146377113fb1e1851f23",
+      "status": "retained",
+      "selection_run": null
+    },
+    "git-config-backport-dual-public-tests": {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "protocol": "git-backport-720-2k-32k-checks-v1",
+      "ceiling_seconds": 720,
+      "warm_request": "configs/ladder-prefixes/git-backport-720-2k-32k-checks-v1-git-config-backport-dual-public-tests.json",
+      "warm_request_sha256": "10df634e9ff5bd192e64072d4ea5e7849c8c804a54dd2ab651a5b8809a3ffd7a",
+      "status": "retained",
+      "selection_run": null
+    }
+  }
+}
