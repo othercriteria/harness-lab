@@ -144,6 +144,14 @@ The `Reviewed integration on main` ruleset covers `refs/heads/main`, requires a 
 
 **December 4 pilot.** While a GPU panel ran, CPU review and documentation work overlapped. PR #129 merged 115 seconds after opening. Its portable job began after 6 seconds, ran for 22 seconds and finished 87 seconds before merge. The base was already an ancestor of the topic, the merged tree matched the topic, and the PR recorded no review findings. An earlier direct push of Harbor work (`8d6a376`) ran the same named job in 18 seconds, after the change had reached `main`. These were different changes. The records give no matched estimate of integration overhead, prevented conflicts or review catches. The pilot supports keeping the pre-merge check while parallel work continues. [PR #129](https://github.com/othercriteria/harness-lab/pull/129) · [PR check](https://github.com/othercriteria/harness-lab/actions/runs/47387434976/job/145231443927) · [Direct-push check](https://github.com/othercriteria/harness-lab/actions/runs/45278992816/job/138058151254)
 
+### Retire merged topic branches
+
+GitHub automatically deletes the remote head branch after a pull request merges. Use a new topic branch from current `origin/main` for the next change. Local branches, worktrees and the durable Worker evidence have independent lifetimes. Run `git fetch --prune origin` to refresh local remote-tracking refs.
+
+For an older remote branch, check that it is unprotected, has no open PR and still points at the exact head of a PR merged into `main`. Verify that the head is an ancestor of current `origin/main`. A squash merge can have a different commit ID. In that case, verify that the PR landing is on `origin/main` and compare the complete tree IDs with `git rev-parse '<head>^{tree}' '<landing>^{tree}'`. Matching trees establish that the tracked contents and file modes reached the landing. Preserve ambiguous branches and any tip with subsequent work.
+
+When pruning a verified remote ref, bind the deletion to the checked head SHA. For example, `git push --force-with-lease=refs/heads/TOPIC:CHECKED_SHA origin :refs/heads/TOPIC` rejects a deletion if someone has since moved the tip. Check linked worktrees and uncommitted files separately before retiring a local checkout.
+
 ## Stage a Worker submission for review
 
 On the Worker host, give the staging command a closed job ID and a new directory under an existing parent. It verifies the frozen package and the original submission, reconstructs the public files with their execute bits, and prints the package, snapshot and artifact identities and changed paths. This works before an outer review has been written.
