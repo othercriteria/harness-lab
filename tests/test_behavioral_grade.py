@@ -49,6 +49,56 @@ class BehavioralGradeTests(unittest.TestCase):
                 self.runtime, self.source, "issue-selection", self.output
             )
 
+    def test_event_ownership_revision_keeps_the_original_gate_and_fails_unobserved_cleanup(
+        self,
+    ):
+        task = "event-import-guided-v13"
+        limits = load_protocol("event-150-ownership-v2")
+        require_task_protocol({"id": task}, limits)
+        with self.assertRaises(ValueError):
+            require_task_protocol({"id": "event-import-guided-v12"}, limits)
+        revision = limits["behavioral_gate"]
+        with self.assertRaises(ValueError):
+            grade.verify_behavior(
+                self.runtime,
+                self.source,
+                "event-import-guided-v12",
+                self.output,
+                revision=revision,
+            )
+
+        def original(gate):
+            gate.record("original", True, {})
+
+        def unobserved(gate, name, setup, command):
+            # A clean transport alone must not count as an exercised close.
+            observation = dict(
+                connections=1,
+                all_connections_closed=True,
+                injected=False,
+                constructor_returned=True,
+                files=0,
+                all_files_closed=True,
+            )
+            return grade.Probe(
+                dict(returncode=0, stdout=json.dumps(observation), stderr=""),
+                self.source,
+            )
+
+        with (
+            patch("harness_lab.task_graders.event_import.check", original),
+            patch.object(grade.Gate, "case", unobserved),
+        ):
+            old = grade.verify_behavior(self.runtime, self.source, task, self.output)
+            new = grade.verify_behavior(
+                self.runtime, self.source, task, self.root / "v2", revision=revision
+            )
+        self.assertTrue(old["passed"])
+        self.assertEqual(
+            [c["passed"] for c in new["checks"]], [True, True, False, False]
+        )
+        self.assertFalse(new["passed"])
+
     def test_versioned_sqlite_protocol_selects_only_its_registered_task(self):
         limits = load_protocol("sqlite-600-32k-ledger-case-v2")
         task = {"id": "sqlite-migrations-core-guided-v8"}

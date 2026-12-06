@@ -222,7 +222,7 @@ def load_protocol(name, root=PROJECT):
         raise ValueError("Agent ceiling must preserve verification reserve")
     if data["max_completion_tokens_per_request"] > data["total_completion_token_limit"]:
         raise ValueError("Per-request cap exceeds total token budget")
-    if data.get("behavioral_gate") not in (None, "cli-state-v1", "sqlite-ledger-case-v2"):
+    if data.get("behavioral_gate") not in (None, "cli-state-v1", "sqlite-ledger-case-v2", "event-ownership-v2"):
         raise ValueError("Unknown external behavioral gate")
     policy = data.get("context_policy")
     if policy is not None:
@@ -283,6 +283,8 @@ def requires_outer_adjudication(metadata):
 
 
 def require_task_protocol(metadata, limits):
+    if limits.get("behavioral_gate") == "event-ownership-v2" and metadata.get("id") != "event-import-guided-v13":
+        raise ValueError("Event ownership verification is admitted only for event-import-guided-v13")
     if (
         limits.get("behavioral_gate") == "sqlite-ledger-case-v2"
         and metadata.get("id") != "sqlite-migrations-core-guided-v8"

@@ -226,10 +226,12 @@ class Gate:
 
 
 def verify_behavior(runtime, submission, task, output, *, revision="cli-state-v1"):
-    if revision not in ("cli-state-v1", "sqlite-ledger-case-v2"):
+    if revision not in ("cli-state-v1", "sqlite-ledger-case-v2", "event-ownership-v2"):
         raise ValueError(f"Unknown external behavioral gate: {revision}")
     if revision == "sqlite-ledger-case-v2" and task != "sqlite-migrations-core-guided-v8":
         raise ValueError(f"Ledger casing verification has not been admitted for {task}")
+    if revision == "event-ownership-v2" and task != "event-import-guided-v13":
+        raise ValueError(f"Event ownership verification has not been admitted for {task}")
     gate = Gate(runtime, submission, output, revision=revision)
     if task == "build-flow":
         from harness_lab.task_graders.build_flow.step_fingerprints import check
@@ -274,6 +276,10 @@ def verify_behavior(runtime, submission, task, output, *, revision="cli-state-v1
         raise ValueError(f"No external behavioral gate for {task}")
     try:
         check(gate)
+        if revision == "event-ownership-v2":
+            from harness_lab.task_graders.event_import import check_ownership
+
+            check_ownership(gate)
         if revision == "sqlite-ledger-case-v2":
             from harness_lab.task_graders.sqlite_ledger_case import (
                 check_ledger_spelling,
