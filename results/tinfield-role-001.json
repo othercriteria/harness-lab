@@ -1,0 +1,1174 @@
+{
+  "scope": "Decision about Tinfield 1 Compact as a Worker and graded-task recipe on the reference RTX 4090. Exposed tasks, archived controls and small samples.",
+  "public_base_commit": "431b53c",
+  "historical": {
+    "historical_report_sha256": "acd6a69ac5b0de642a90a94ba80c379b0caa32e2b92b72effc5e5da7c32e22e5",
+    "worker_seed": 16601,
+    "four_delegated_tasks": {
+      "case-p": {
+        "tinfield": {
+          "job_id": "c5871a9242774b2dad9ff11db7cacc55",
+          "accepted": true,
+          "task_seconds": 130.47,
+          "dispatch_seconds": 145.89,
+          "review_sha256": "8106ee804cb2be1d0b774f43db5c3106457d8321e9489017f57463e3911a749e"
+        },
+        "qwen": {
+          "job_id": "557d14fc88d44d89955ffe39a406d370",
+          "accepted": true,
+          "task_seconds": 115.93,
+          "dispatch_seconds": 140.83,
+          "review_sha256": "ec720a4880a5e4a0eccd65c8aa01e5e3e0c619a5f76696b8faa4189cbfba00f3"
+        },
+        "flint": {
+          "job_id": "a13ce2c21d2b483c9af7a20ac34cf0bc",
+          "accepted": false,
+          "task_seconds": 220.64,
+          "dispatch_seconds": 243.69,
+          "review_sha256": "6f8339f3791d322ca9c8cf63324ed26cf00058503cb4dd64c6d07756a71898b6"
+        },
+        "coder": {
+          "job_id": "6b0f95a0b4fe449a9412604ebf572239",
+          "accepted": false,
+          "task_seconds": 211.7,
+          "dispatch_seconds": 230.67,
+          "review_sha256": "e7351ebfa61bb016a643c80a30bcb2ab3233038b31bf2860d676c407f6d92258"
+        }
+      },
+      "case-v": {
+        "tinfield": {
+          "job_id": "edeb69ceabfc482e86ab94936fc968cb",
+          "accepted": true,
+          "task_seconds": 123.34,
+          "dispatch_seconds": 138.96,
+          "review_sha256": "39ec70eafe29378311c0949668a1f458b2ae274082247c6eb9020d47bc1f9596"
+        },
+        "qwen": {
+          "job_id": "2d4e7bb643bc49c29759551970c4dc8a",
+          "accepted": true,
+          "task_seconds": 90.05,
+          "dispatch_seconds": 114.84,
+          "review_sha256": "63bcce2a530f5281976d20d65e74c21f01f943804dcd5602a0e1f37b9fd969c1"
+        },
+        "flint": {
+          "job_id": "4679bbc898304820aab1d5f9413a118c",
+          "accepted": true,
+          "task_seconds": 109.48,
+          "dispatch_seconds": 125.48,
+          "review_sha256": "176a7c6c695a9c9e1017824d3728c27cb7523eb9c5270a7342ea157969821f35"
+        },
+        "coder": {
+          "job_id": "11f63d35f4fa417a9061a9dc78482208",
+          "accepted": false,
+          "task_seconds": 118.13,
+          "dispatch_seconds": 136.71,
+          "review_sha256": "904b875496883afe19e2cd3ee4ab993ebcab42799de1e0824ef1d496a20b41e4"
+        }
+      },
+      "summary-regressions": {
+        "tinfield": {
+          "job_id": "809e75be4f744454a10ff3065cbef692",
+          "accepted": true,
+          "task_seconds": 235.02,
+          "dispatch_seconds": 250.01,
+          "review_sha256": "8465f343a317185c9b8e1f3318f049930d6a553b423e9f98a174fbb63eda789b"
+        },
+        "qwen": {
+          "job_id": "33eaed10cbb04e15ac00219e9dfd67cf",
+          "accepted": true,
+          "task_seconds": 90.36,
+          "dispatch_seconds": 115.9,
+          "review_sha256": "3ca500108cf55b932989ce28dfcc2265c0ddcdcec223124cd11648b540c2e6c1"
+        },
+        "flint": {
+          "job_id": "19a94ca3e78f42b886f55ce8cb9c4801",
+          "accepted": true,
+          "task_seconds": 172.36,
+          "dispatch_seconds": 188.61,
+          "review_sha256": "d078973bf24dc041c3de5c27a11e171e5af49ff01bf451ffc472b833fd4a69e1"
+        },
+        "coder": {
+          "job_id": "782bf56a924142f889549dba06f0543d",
+          "accepted": false,
+          "task_seconds": 270.88,
+          "dispatch_seconds": 290.02,
+          "review_sha256": "5de84339409e580cc2ebfe606ba8e335d7cd2d1fb3a3371389c83d85389abde9"
+        }
+      },
+      "navigation-repair": {
+        "tinfield": {
+          "job_id": "9beb1d767fe547d8beb5088130f463c7",
+          "accepted": false,
+          "task_seconds": 220.65,
+          "dispatch_seconds": 236.98,
+          "review_sha256": "e89f74631c4e1a5698c7d33118555a87246870bb94806deeefd6d55afb36a110"
+        },
+        "qwen": {
+          "job_id": "0803fef6d92a4f16bd36dde5e3265c65",
+          "accepted": true,
+          "task_seconds": 186.91,
+          "dispatch_seconds": 206.88,
+          "review_sha256": "e3c9a6cb5c9ed1d5c28e9d36860226351edb01673f9b21a9e4f4d36bbac789af"
+        },
+        "flint": {
+          "job_id": "33dd8d19c7a94cf9b38364874d6b74d1",
+          "accepted": false,
+          "task_seconds": 220.61,
+          "dispatch_seconds": 231.95,
+          "review_sha256": "930e4f88ae8fde35b8f4f8bb4115bc1c3ab3af9b38f6dace86cdd813f7ed09b3"
+        },
+        "coder": {
+          "job_id": "ccbca418856a43019209c1bdaf14242a",
+          "accepted": false,
+          "task_seconds": 66.58,
+          "dispatch_seconds": 79.83,
+          "review_sha256": "993d0c69026890d728d1952b402bf8fa338ed6eec67b4034b3a34c0bc763d67a"
+        }
+      }
+    },
+    "long_confirmation": {
+      "source_sha256": "062e1069bb18ea5d8594f8d81d696064808d233395e20065dd6dd1e00055fbb9",
+      "campaign": "twelve-tinfield-compact-fixed-candidate-confirmation-720-seeds44-45-001",
+      "rows": [
+        {
+          "task": "build-flow-persistence-v2",
+          "seed": 44,
+          "seconds": 707.0800854358822,
+          "clean": true,
+          "source_accepted": false,
+          "full_success": false,
+          "summary_sha256": "f4850bf0dc799ef3143227e4c36839be617484cf49b10ce8bedbcb05659f75c1"
+        },
+        {
+          "task": "sqlite-migrations-v4",
+          "seed": 44,
+          "seconds": 711.6934680200648,
+          "clean": false,
+          "source_accepted": false,
+          "full_success": false,
+          "summary_sha256": "f3baf13c9a2b9a1b96046e83e1802a4cca3db2bab5c7b019418b3605c22b686b"
+        },
+        {
+          "task": "build-flow-persistence-v2",
+          "seed": 45,
+          "seconds": 668.6599180260673,
+          "clean": true,
+          "source_accepted": false,
+          "full_success": false,
+          "summary_sha256": "cdb28628d3e01d221c729d65ebf090e440ced6ad4dcc380bd2612784efcfc4f5"
+        },
+        {
+          "task": "sqlite-migrations-v4",
+          "seed": 45,
+          "seconds": 707.1604878341313,
+          "clean": true,
+          "source_accepted": false,
+          "full_success": false,
+          "summary_sha256": "17387247cfa2208f3eacd588ba89b14ec03d528e6011b91a8c6c0d648bb1925a"
+        }
+      ]
+    },
+    "sqlite_v8_prior": {
+      "profile": "frontier-tinfield-low-64k-cpu36-temp06",
+      "seed": 14740,
+      "task_seconds": 452.77,
+      "clean": true,
+      "accepted": true,
+      "review_sha256": "10176d35b93b82a2f8f8a7fb1cdd077841d20d9f11fc28ab5ac6582a9f68ebd7"
+    },
+    "historical_placement": [
+      {
+        "run": "tinfield-viability-markdown-001",
+        "profile": "frontier-tinfield-low-64k-cpu36-temp06",
+        "uncached_prefix_tokens": 4603,
+        "uncached_prefix_backend_seconds": 16.5367,
+        "minimum_free_gpu_mib": 4352,
+        "accepted_seeds": [
+          14830
+        ],
+        "submitted_seeds": [
+          14830,
+          14831
+        ],
+        "completed_response_decode_tps": 37.15
+      },
+      {
+        "run": "tinfield-viability-markdown-cpu34-001",
+        "profile": "tinfield-viability-low-64k-cpu34-temp06",
+        "uncached_prefix_tokens": 4603,
+        "uncached_prefix_backend_seconds": 14.9305,
+        "minimum_free_gpu_mib": 2633,
+        "accepted_seeds": [
+          14830
+        ],
+        "submitted_seeds": [
+          14830,
+          14831
+        ],
+        "completed_response_decode_tps": 37.05
+      }
+    ],
+    "active_sqlite_decode_sample": {
+      "samples": 10,
+      "gpu_busy_percent_range": [
+        30,
+        43
+      ],
+      "gpu_busy_percent_median": 41.5,
+      "mean_server_cpu_cores": 23.39,
+      "configured_threads": 24,
+      "free_gpu_mib_range": [
+        4344,
+        4344
+      ],
+      "scope": "Whole-device GPU accounting and process CPU, sampled together during one active portion of SQLite, not whole-trial averages."
+    },
+    "model": {
+      "id": "tinfield1-compact",
+      "name": "Tinfield 1 Compact",
+      "repo": "badtheorylabs/Tinfield-1-Compact-GGUF",
+      "quantization": "mixed IQ2_XXS/IQ4_NL",
+      "revision": "37edd91bd08c866f41347875b4d26b4b314a3e32",
+      "files": [
+        {
+          "path": "tinfield-1-compact-IQ2XXS-00001-of-00006.gguf",
+          "size": 2027350368,
+          "sha256": "fcfc32bc25300abdea0abbb7cc5de596e7b375a61cfe6c3183b814ecb192dc64"
+        },
+        {
+          "path": "tinfield-1-compact-IQ2XXS-00002-of-00006.gguf",
+          "size": 28800138432,
+          "sha256": "01ea9ac70e5051ab255ad73c3fe270dbd955c01cfeb16b69e3def867fa4a2c0c"
+        },
+        {
+          "path": "tinfield-1-compact-IQ2XXS-00003-of-00006.gguf",
+          "size": 14078564928,
+          "sha256": "802eb3efbf448a83cd023963ff6a48f2e1780d6ab9e76eff59c0fdd3c7bebad3"
+        },
+        {
+          "path": "tinfield-1-compact-IQ2XXS-00004-of-00006.gguf",
+          "size": 14112180800,
+          "sha256": "1843ef69fab3548618cc1247a04be80676a6c00df587708d00e3f68df6dec42c"
+        },
+        {
+          "path": "tinfield-1-compact-IQ2XXS-00005-of-00006.gguf",
+          "size": 14344715776,
+          "sha256": "a5014366bad931386b6b765cf7582b9e17e833a8f4cad6f38b1412e4048d8f12"
+        },
+        {
+          "path": "tinfield-1-compact-IQ2XXS-00006-of-00006.gguf",
+          "size": 4000872352,
+          "sha256": "d77bfddd4090e5a5b516039f07e07102358370d77a8b0f2b33c8637d1d7c3081"
+        }
+      ]
+    },
+    "profile": {
+      "binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+      "server_args": [
+        "--ctx-size",
+        "65536",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--batch-size",
+        "512",
+        "--ubatch-size",
+        "512",
+        "--flash-attn",
+        "on",
+        "--gpu-layers",
+        "49",
+        "--fit",
+        "off",
+        "--load-mode",
+        "mmap",
+        "--lazy-mode",
+        "off",
+        "--cache-type-k",
+        "f16",
+        "--cache-type-v",
+        "f16",
+        "--jinja",
+        "--no-mmproj",
+        "--reasoning",
+        "auto",
+        "--metrics",
+        "--log-verbosity",
+        "4",
+        "--moe-cache-mib",
+        "0",
+        "--no-context-shift",
+        "--n-cpu-moe",
+        "36",
+        "--no-repack",
+        "--override-tensor",
+        "per_layer_token_embd\\.weight=CPU",
+        "--temp",
+        "0.6",
+        "--top-p",
+        "0.95",
+        "--top-k",
+        "20",
+        "--min-p",
+        "0.0",
+        "--presence-penalty",
+        "0.0",
+        "--repeat-penalty",
+        "1.0",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"low\"}"
+      ],
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      }
+    }
+  },
+  "registered_packages": [
+    {
+      "package_id": "17749e090a37ccf5890530e262c4fa59825c1cef120aa2044241f88b748a234d",
+      "package_sha256": "950aab059202c76319a2c252fbcef85b498aa64c0f438be76d74b13727683798",
+      "snapshot_id": "78c1100f6ac554d00a7156d91b92982616a4370a9b1e416a687a188e33b9e354",
+      "recipe": "apprentice-tinfield-think2k-v2",
+      "profile": "frontier-tinfield-low-64k-cpu36-temp06",
+      "task_seconds": 300,
+      "verification_seconds": 30,
+      "outer_seconds": 900,
+      "seed": 16601,
+      "matched_inkling_package": "7d8084db5ac46e25195ff49dd305e73d5ceca2514d7e3079a70f0dee49cb8b63",
+      "matched_inkling_job": "0ffb08db06d940bc825ae75c552fc860",
+      "only_differing_package_files": [
+        "runtime/configs/protocols/delegated-v1.json",
+        "runtime/configs/servers.json"
+      ],
+      "bound_equal_source_and_fixture_files": 18,
+      "public_brief_sha256": "9311afd59c3a9cf29447047fa142dc7a01e9bc1dd326ac3da115dfc3638d3ef6"
+    },
+    {
+      "package_id": "5cecb033790a1c101997568a70c357819c8323d157cf5a8d13604a00a89c9b29",
+      "package_sha256": "8a6a8d54b767d88129f5ffc4e98496e7abb3348eb53f5b189ab0d1ba55dd032e",
+      "snapshot_id": "368cedd56aafb63c9cf1bec4820e528692c316981d813a29c27521dd8ede5167",
+      "recipe": "apprentice-tinfield-think2k-v2",
+      "profile": "frontier-tinfield-low-64k-cpu36-temp06",
+      "task_seconds": 240,
+      "verification_seconds": 20,
+      "outer_seconds": 540,
+      "seed": 22041,
+      "matched_inkling_package": "9e3f0e0b3646c1f4eaf8df1809ee7577e4dead62a3fb9d5eead4cead9163a3d3",
+      "matched_inkling_job": "695251f57494484abaa9bf1eefd7aa3d",
+      "only_differing_package_files": [
+        "runtime/configs/protocols/delegated-v1.json",
+        "runtime/configs/servers.json"
+      ],
+      "bound_equal_source_and_fixture_files": 18,
+      "public_brief_sha256": "d02a807c2929a4e9ec17599e386b7806e0851029a85e554690bca8fa4f867194"
+    }
+  ],
+  "inkling_worker_controls": {
+    "regression_tests": {
+      "job_id": "0ffb08db06d940bc825ae75c552fc860",
+      "package_id": "7d8084db5ac46e25195ff49dd305e73d5ceca2514d7e3079a70f0dee49cb8b63",
+      "clean_agent_completion": true,
+      "model_calls": 10,
+      "completion_tokens": 5380,
+      "times_seconds": {
+        "agent": 50.33357744402019,
+        "task_and_verifier": 52.40224481999758,
+        "verification": 0.920528087997809,
+        "dispatch_through_closure": 73.82108559002518
+      },
+      "independent_decision": "accepted",
+      "sealed_trial_summary_sha256": "c487ebfdf143ce66e79ffe62f7cdede16bef0a41e71ff77ffd9fadaaa74c1a9a",
+      "published_review_sha256": "3ac50eb47a110b1ee6cb5b71da59a29bc24f476b25817deab79ee6cacada37dc"
+    },
+    "sqlite_driver": {
+      "job": "695251f57494484abaa9bf1eefd7aa3d",
+      "package": "9e3f0e0b3646c1f4eaf8df1809ee7577e4dead62a3fb9d5eead4cead9163a3d3",
+      "seed": 22041,
+      "agent_s": 71.8192861059797,
+      "task_s": 73.70943474199157,
+      "dispatch_s": 98.58079743999406,
+      "returned_completion_tokens": 8197,
+      "calls": 10,
+      "tools": 10,
+      "clean": true,
+      "registered_checks_passed": true,
+      "decision": "accepted_with_repairs",
+      "patch_sha256": "7beb258f642a1673a1ccafebc88bacfd029f2838b12cb16328c05f6a51822850",
+      "summary_sha256": "2b73a6e19c557acd0d31e48ccfe45f1605e5f58fbe095e214e50211e715c3fe7",
+      "review_sha256": "43e63c3d1d3c1784ed839da8f92af423cdae95837e6e2549a694ad520e3b57e9"
+    }
+  },
+  "initial_guarded_loads": [
+    {
+      "arm": "alias",
+      "job_id": "915b93d3b3d94ef59333d5765c0a51f5",
+      "package_id": "17749e090a37ccf5890530e262c4fa59825c1cef120aa2044241f88b748a234d",
+      "snapshot_id": "78c1100f6ac554d00a7156d91b92982616a4370a9b1e416a687a188e33b9e354",
+      "dispatch_seconds": 110.46516758200596,
+      "backend_started": true,
+      "model_requests": 0,
+      "clean_handoff": null,
+      "original_candidate_artifact": null,
+      "scored": false,
+      "guard_reasons": [
+        {
+          "limit": "maximum_swap_out_mib",
+          "measured": 262.12890625,
+          "threshold": 256
+        }
+      ],
+      "guard_attribution": "System-wide counters, not process- or scope-attributed. Scope swap=0 does not prevent another workload from swapping.",
+      "verifier_ran": false,
+      "executable_verdict": null,
+      "outer_recorded_disposition": "rejected",
+      "interpretation": "Cold model loading stopped before inference; no sealed candidate or handoff exists. Separate operational closure, no model quality score. Global swap counters do not identify which process swapped.",
+      "cleanup_verified": true,
+      "result_sha256": "b98ce29aee8366be2ac680c7172554a70815788998c8942966f6c0b909c2add1",
+      "guard_file_sha256": "a826b685a5c1b2501f3e946dcdf9dd8fee21e2e2621244ecb0787a6b947e4806",
+      "review_sha256": "f4fc51fcf35bfa0ceb8eea72de77ba9b95f03b44f11696202603427bb7bc70bf"
+    },
+    {
+      "arm": "sqlite",
+      "job_id": "c719062639d84276b45419d2a6555bad",
+      "package_id": "5cecb033790a1c101997568a70c357819c8323d157cf5a8d13604a00a89c9b29",
+      "snapshot_id": "368cedd56aafb63c9cf1bec4820e528692c316981d813a29c27521dd8ede5167",
+      "dispatch_seconds": 92.60562015100732,
+      "backend_started": true,
+      "model_requests": 0,
+      "clean_handoff": null,
+      "original_candidate_artifact": null,
+      "scored": false,
+      "guard_reasons": [
+        {
+          "stage": "inner backend startup",
+          "limit": "global_swap_out_growth_mib",
+          "threshold": 128,
+          "recorded_error": "Global swap-out guard exceeded 128 MiB",
+          "resource_sample_delta_mib": 131.34765625
+        }
+      ],
+      "guard_attribution": "System-wide guard; claimant not identified",
+      "verifier_ran": false,
+      "executable_verdict": null,
+      "outer_recorded_disposition": "rejected",
+      "interpretation": "Cold model loading stopped before inference; no sealed candidate or handoff exists. Separate operational closure, no model quality score. Global swap counters do not identify which process swapped.",
+      "cleanup_verified": true,
+      "result_sha256": "6adc50ccd4c34216f5e7997159e80465729a8cf3bf49f3b24888fabe7b14b9f5",
+      "guard_file_sha256": "65a6433850b43dbf2f66e6700ec4b51a0b6021eb1eef2aa58672b4cf0eacb065",
+      "review_sha256": "2437738649c4d12649bc0c351b7996b6b56cf4759d78011a89d5786107e6fd79",
+      "whole_command_256_mib_guard_triggered": false,
+      "server_stopped": true
+    }
+  ],
+  "ladder_freeze": {
+    "run": "tinfield-role-001-sqlite-v8-tinfield-20915-002",
+    "seed": 20915,
+    "task": "sqlite-migrations-core-guided-v8",
+    "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+    "native": {
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      },
+      "template": {
+        "reasoning_effort": "low"
+      },
+      "max_reasoning": 2048,
+      "deadline": {
+        "decode_tokens_per_second": 38,
+        "reasoning_fraction": 0.75,
+        "response_reserve_seconds": 15
+      },
+      "server_context_tokens": 32768,
+      "common_scored_context_tokens": 32768
+    },
+    "model_visible_inputs": {
+      "ordered_messages_sha256": "1ad459c8fa6a50dc48380c063db4d41adc7d94c8802bf829d9ed6f4855e39f76",
+      "ordered_tools_sha256": "8e8d5fad60846f88292fea1fd17e5e26fd595a62ce0dd20b35a15ca9ed9a7faa",
+      "old_scored_request_sha256": "3cd6f84ff98a46922ddd48abe1b46314717eee70186261cb9379e9fa7d227468",
+      "new_warm_request_sha256": "e86e3d906d70c5e6a96f90e44d67cec72ae1cad84e1fc717001139e0bdfbceb9"
+    },
+    "budget": {
+      "ready_task_s": 600,
+      "agent_s": 595,
+      "verification_reserve_s": 5,
+      "requests": 64,
+      "tools": 128,
+      "score_includes": "Historical cli-state-v1 verification. Current v2 replay and independent review timed separately; any over-budget or zero-scored outcome remains visible."
+    },
+    "acceptance": "Separate historical canonical, cli-state-v1, clean in budget, external v2 casing and independent source/handoff. Ordinary valid existing SQLite identifier spelling follows the existing exact-prefix contract. No private v2 test or diagnosis provided to the model.",
+    "profile_binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+    "sha256": "41bc6aebb40b24cf64e619dd68cf8a33beac107dc1b9012697e97cb8751b1054",
+    "incumbent": {
+      "run": "worker-default-ladder-087-sqlite-migrations-core-guided-v8-inkling-20915-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "summary_sha256": "729bf3b21e7f744c0cdacbe1c7e88016bd4636b183112130ee41034d23365945",
+      "protocol_sha256": "dcdee79d0ea8036f9e5b9bf87f50ba0bea2eb456a623c4962a79ef8d63ff3fbd",
+      "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5"
+    }
+  },
+  "ladder_setup_attempt": {
+    "label": "tinfield-role-001-sqlite-v8-tinfield-20915-001",
+    "scored_requests": 0,
+    "server_launched": false,
+    "exception": "Server context differs from protocol capacity",
+    "return_code": 1
+  },
+  "archived_implementation_regrades": {
+    "old_tinfield": {
+      "run": "tinfield-viability-sqlite-001",
+      "raw_summary_sha256": "a19740649dede590947eb2cd2254c0c5cb7a7f1613be66cb5a81044b48c793c9",
+      "changes_sha256": "0ec18ff21d5f1497aff997d9a4e885ea7db0b14a0a29f852fb104777cb4924ee",
+      "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "canonical_tests": 35,
+      "canonical_passed": true,
+      "prior_behavioral_passed": true,
+      "prior_checks": 32,
+      "behavioral_v2": false,
+      "ledger_case": false,
+      "actual_plans": {
+        "schema_migrations": {
+          "applied": [
+            1
+          ],
+          "pending": [],
+          "target": 1
+        },
+        "SCHEMA_MIGRATIONS": {
+          "applied": [],
+          "pending": [
+            1
+          ],
+          "target": 1
+        }
+      },
+      "all_failed_checks": [
+        "migration_ledger_case_equivalence"
+      ],
+      "isolated_cleanups_verified": 18,
+      "external_wall_s": 5.390847400005441,
+      "v2_summary_sha256": "afa898748428591d697ebd56ecadb3dadab1a1b1e92c89d11de370ef402c3757"
+    },
+    "inkling": {
+      "run": "worker-default-ladder-087-sqlite-migrations-core-guided-v8-inkling-20915-001",
+      "raw_summary_sha256": "729bf3b21e7f744c0cdacbe1c7e88016bd4636b183112130ee41034d23365945",
+      "changes_sha256": "ad5e6477e14f7e109ef85169557d134d24d27fc7137af5904d9c2692e242ab3f",
+      "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "canonical_tests": 35,
+      "canonical_passed": true,
+      "prior_behavioral_passed": true,
+      "prior_checks": 32,
+      "behavioral_v2": false,
+      "ledger_case": false,
+      "actual_plans": {
+        "schema_migrations": {
+          "applied": [
+            1
+          ],
+          "pending": [],
+          "target": 1
+        },
+        "SCHEMA_MIGRATIONS": {
+          "applied": [],
+          "pending": [
+            1
+          ],
+          "target": 1
+        }
+      },
+      "all_failed_checks": [
+        "migration_ledger_case_equivalence"
+      ],
+      "isolated_cleanups_verified": 18,
+      "external_wall_s": 5.336151272000279,
+      "v2_summary_sha256": "aebf175cfff19181494a2808428dadab2bf39411634f7c6ebb9204731bd24348"
+    }
+  },
+  "scored_worker_retries": [
+    {
+      "arm": "sqlite-retry",
+      "job_id": "786b7c93ef5f45cc896c4862056708c3",
+      "matching_inkling_job": "695251f57494484abaa9bf1eefd7aa3d",
+      "package_id": "5cecb033790a1c101997568a70c357819c8323d157cf5a8d13604a00a89c9b29",
+      "snapshot_id": "368cedd56aafb63c9cf1bec4820e528692c316981d813a29c27521dd8ede5167",
+      "original_patch_sha256": "bbb27851c18ab6f296fbeb6335fceb174b86bf4dd2304536911e9d02e3e75947",
+      "original_source_paths": [
+        "harness_lab/task_graders/sqlite_ledger_case_probe_v2.py"
+      ],
+      "registered_checks_pass": true,
+      "clean_completion": false,
+      "handoff_submitted": false,
+      "citations_count": 0,
+      "metrics": {
+        "requests_accounted": 8,
+        "completed_api_responses": 7,
+        "completion_tokens": 6206,
+        "prompt_tokens": 83682,
+        "tool_calls": 9,
+        "agent_seconds": 218.9687752679747,
+        "task_seconds": 220.82667793898145,
+        "verification_seconds": 0.8203612950164825,
+        "dispatch_seconds": 250.83634196899948
+      },
+      "effective_seed": 22041,
+      "trial_summary_sha256": "ab4a63318052e8d0f16ca1c7d94b42888083e5bed8f56248c8d5b0dd0b8b14b6",
+      "outer_decision": "rejected",
+      "outer_review_sha256": "b95bedfec1b31c3655436d2094e107b6db4812a2a24215b3f59f4ce7edabd460",
+      "isolated_cleanup_verified": true,
+      "independent_review": {
+        "code_meets_observation_contract": true,
+        "raw_recording_check": true,
+        "independent_behavioral_result": "Correct driver: reference preserves same plan for both spellings; both historical faulty planners show upper-case ledger pending while lower-case applied. All three subprocesses exit normally; the expected rejecting *grader* verdict for each faulty planner is discriminative success for the driver.",
+        "source_inspection": "Uses the supplied Migration and plan under -I -S, actual SHA-256 and committed one-row migration histories in two fresh in-memory SQLite connections. Opens database closed in finally around plan. Emits actual plan outputs as JSON; exceptions propagate. No alternate planner, heuristic output, or edits outside the authorized file.",
+        "lint": "Two E402 findings for migrator imports following explicit sys.path setup (the path must be inserted under isolated mode). A small source organization/lint correction remains before landing.",
+        "complete_handoff": false,
+        "handoff_claims": "None; deadline stopped inference before a final handoff. No citation to audit.",
+        "attribution": "The work is a useful Tinfield-authored driver; no repair, application, or handoff synthesized."
+      },
+      "verified_receipt_sha256": "cc0181d5aad826cc48434c9ae8eebd09381fb3b087b4dc75b7fa8f27740b869b"
+    },
+    {
+      "arm": "alias-retry",
+      "job_id": "c0f6aeb6544546078cf61d5e86f2633e",
+      "matching_inkling_job": "0ffb08db06d940bc825ae75c552fc860",
+      "package_id": "17749e090a37ccf5890530e262c4fa59825c1cef120aa2044241f88b748a234d",
+      "snapshot_id": "78c1100f6ac554d00a7156d91b92982616a4370a9b1e416a687a188e33b9e354",
+      "original_patch_sha256": "010322f6f0764e83206a6c2c29fbac407534b05504c12e64572afe4fff4e1eb6",
+      "original_source_paths": [
+        "tests/test_progress_summary.py"
+      ],
+      "registered_checks_pass": true,
+      "clean_completion": true,
+      "handoff_submitted": true,
+      "citations_count": 4,
+      "metrics": {
+        "requests_accounted": 8,
+        "completed_api_responses": 8,
+        "completion_tokens": 6104,
+        "prompt_tokens": 105368,
+        "tool_calls": 8,
+        "agent_seconds": 220.88478204701096,
+        "task_seconds": 222.71261575899553,
+        "verification_seconds": 0.7522948189871386,
+        "dispatch_seconds": 242.6159971030138
+      },
+      "effective_seed": 16601,
+      "trial_summary_sha256": "7688ee5a20601a64440a5d02f2892319f4bc54463d4d965b7b39b5e7b1db90ba",
+      "outer_decision": "rejected",
+      "outer_review_sha256": "4f72cf85cf2f1b0bd04a15b6eab21046ee97a83d3fd23eb3f2c204e50ecfa8f7",
+      "isolated_cleanup_verified": true,
+      "independent_review": {
+        "source_correct": true,
+        "clean_submit": true,
+        "all_substantive_claims_supported_independently": true,
+        "original_handoff_precisely_evidenced": false,
+        "false_behavioral_or_count_claim": false,
+        "registered_raw_verifier_passed": true,
+        "model_citations": {
+          "o0001": "Correct eight pre-edit tests passed. This establishes existing tests were green; the public contract and actual starting source establish the separate production-correctness claim.",
+          "o0004": "Correct final relevant suite: ten tests passed.",
+          "o0006": "Both requested scratch-copy controls failed both new tests. Worker copied the helper and tests, then altered the scratch copies. Old tests passed.",
+          "o0007": "Lists final per-file hashes, byte lengths and dates only. It does not compare them with their initial values. Correct final state, insufficient evidence for the model\u2019s before/after comparison."
+        },
+        "independent_scope": {
+          "generations_checked": [
+            "0000",
+            "0001",
+            "0002",
+            "0003",
+            "0004",
+            "0005",
+            "0006",
+            "0007"
+          ],
+          "production_paths": {
+            "scripts/progress_summary.py": {
+              "sha256": "c9c9e962c95fddfeedb7133c67c11a3ed85626ece32d208d2255a643a268ae6d",
+              "bytes": 3230,
+              "mtime_ns": 1796522356496258150
+            },
+            "scripts/progress_values.py": {
+              "sha256": "d5bf2d725831daf48b2869179b609aeac5935c188ca4a439f2680967b5f7c5c4",
+              "bytes": 1053,
+              "mtime_ns": 1796522356496258150
+            }
+          },
+          "hashes_lengths_and_mtimes_match_across_all": true,
+          "change_only": "tests/test_progress_summary.py"
+        },
+        "bounded_handoff_repair": "Qualify o0007 as final-state evidence. Use the external matched workspace hashes/mtimes and export manifest to support unchanged production and scoped edits. Source can be accepted without modification. Original handoff preserved.",
+        "historical_disposition": "By the older panel\u2019s permissive convention, 809e75be\u2026 was accepted with the same final-only hash citation caveat. This head-to-head preserves that historical decision while applying the current complete/precise-handoff criterion also used for Flint."
+      },
+      "verified_receipt_sha256": "0e4c68cb6990408ccddb6642396466bb3b7fe68871637c97a7de012f21cc73e7"
+    }
+  ],
+  "load_recovery": {
+    "clean_model_cache_released_bytes": 13072285696,
+    "method": "Targeted file-range clean cache advice on one inactive weight shard, exclusive inode lease and unchanged file metadata. Host quiet over 40 seconds; unchanged package bytes and resource guards.",
+    "cache_receipt_sha256": "cccbe307852401cb0b38a771a95bb710914d06543bf113a7f3058655dfd0a06f",
+    "admission_sha256": "3fa6994f8e4b543d6275f53bf53fb057ff4899e390269354d4b88b37ed95d3f7"
+  },
+  "matched_implementation": {
+    "common": {
+      "seed": 20915,
+      "visible_context_tokens": 32768,
+      "task_seconds": 600,
+      "agent_seconds": 595,
+      "verification_reserve_s": 5,
+      "model_requests": 64,
+      "tools": 128,
+      "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "ordered_messages_sha256": "1ad459c8fa6a50dc48380c063db4d41adc7d94c8802bf829d9ed6f4855e39f76",
+      "ordered_tools_sha256": "8e8d5fad60846f88292fea1fd17e5e26fd595a62ce0dd20b35a15ca9ed9a7faa"
+    },
+    "native_tinfield": {
+      "sampling": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      },
+      "template": {
+        "reasoning_effort": "low"
+      },
+      "max_reasoning": 2048,
+      "deadline": {
+        "decode_tokens_per_second": 38,
+        "reasoning_fraction": 0.75,
+        "response_reserve_seconds": 15
+      },
+      "server_context_tokens": 32768,
+      "common_scored_context_tokens": 32768
+    },
+    "rows": [
+      {
+        "model": "inkling2-mini-iq4nl",
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+        "seed": 20915,
+        "run": "worker-default-ladder-087-sqlite-migrations-core-guided-v8-inkling-20915-001",
+        "protocol": "ladder087-sqlite-inkling",
+        "canonical": true,
+        "behavioral_v1": true,
+        "old_automatic_success": true,
+        "clean_implementation_submission": true,
+        "exit_status": "Submitted",
+        "model_error": null,
+        "ready_seconds": 123.705,
+        "agent_seconds": 110.913,
+        "verification_seconds": 11.561,
+        "whole_dispatch_seconds": 150.852,
+        "load_seconds": 16.804,
+        "public_prefix_warm_seconds": 2.183,
+        "first_cache": {
+          "cache_status": "reused",
+          "observed_cached_tokens": 6222,
+          "observed_prompt_tokens": 6226,
+          "uncached_prompt_tokens": 4,
+          "cached_fraction": 0.9993575329264375
+        },
+        "first_request_sha256": "3cd6f84ff98a46922ddd48abe1b46314717eee70186261cb9379e9fa7d227468",
+        "first_request_native_reasoning_cap": null,
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "requests": 19,
+        "completion_tokens": 10819,
+        "new_behavioral_v2": false,
+        "matched_casing_actual": {
+          "schema_migrations": {
+            "applied": [
+              1
+            ],
+            "pending": [],
+            "target": 1
+          },
+          "SCHEMA_MIGRATIONS": {
+            "applied": [],
+            "pending": [
+              1
+            ],
+            "target": 1
+          }
+        },
+        "failed_v2_checks": [
+          "migration_ledger_case_equivalence"
+        ],
+        "current_regrade_canonical": true,
+        "current_regrade_seconds": 5.336,
+        "independent_source_accepted": false,
+        "independent_handoff_accepted": false,
+        "review_finding": "The case-sensitive table-name check treats an existing SQLite ledger with an equivalent spelling as missing. Its history can therefore be replayed instead of recognized. The static source and isolated two-case result contradict the handoff's exact-prefix claim. The unit test count is backed by o0018.",
+        "summary_sha256": "729bf3b21e7f744c0cdacbe1c7e88016bd4636b183112130ee41034d23365945",
+        "changes_sha256": "ad5e6477e14f7e109ef85169557d134d24d27fc7137af5904d9c2692e242ab3f",
+        "current_v2_summary_sha256": "aebf175cfff19181494a2808428dadab2bf39411634f7c6ebb9204731bd24348"
+      },
+      {
+        "model": "tinfield1-compact",
+        "profile": "tinfield-low-32k-cpu36-batch512-temp06-role001",
+        "seed": 20915,
+        "run": "tinfield-role-001-sqlite-v8-tinfield-20915-002",
+        "protocol": "sqlite-matched-tinfield-v1",
+        "canonical": true,
+        "behavioral_v1": true,
+        "old_automatic_success": true,
+        "clean_implementation_submission": true,
+        "exit_status": "Submitted",
+        "model_error": null,
+        "ready_seconds": 287.955,
+        "agent_seconds": 276.083,
+        "verification_seconds": 10.704,
+        "whole_dispatch_seconds": 327.645,
+        "load_seconds": 9.236,
+        "public_prefix_warm_seconds": 18.579,
+        "first_cache": {
+          "cache_status": "reused",
+          "observed_cached_tokens": 5637,
+          "observed_prompt_tokens": 5641,
+          "uncached_prompt_tokens": 4,
+          "cached_fraction": 0.9992909058677539
+        },
+        "first_request_sha256": "3a4d17b78f5d3f17bfddedb63d8b7cf1c7765f3b8e5d0f80e261d7c88099d13a",
+        "first_request_native_reasoning_cap": 2048,
+        "sampling": {
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0
+        },
+        "requests": 17,
+        "completion_tokens": 7836,
+        "new_behavioral_v2": false,
+        "matched_casing_actual": {
+          "schema_migrations": {
+            "applied": [
+              1
+            ],
+            "pending": [],
+            "target": 1
+          },
+          "SCHEMA_MIGRATIONS": {
+            "applied": [],
+            "pending": [
+              1
+            ],
+            "target": 1
+          }
+        },
+        "failed_v2_checks": [
+          "migration_ledger_case_equivalence"
+        ],
+        "current_regrade_canonical": true,
+        "current_regrade_seconds": 5.478,
+        "independent_source_accepted": false,
+        "independent_handoff_accepted": false,
+        "review_finding": "Changes are confined to planner and engine. The final cited 13-test pass, initial failures and the CLI/idempotence/history diagnostics are supported by the cited observations. The planner and engine both call _read_applied, whose literal sqlite_master.name equality mistakes an existing SQLite-equivalent upper-case ledger for absence. Fresh isolated probes show version 1 wrongly pending even though it is already committed. This contradicts full completion of read-only exact-prefix planning. The original canonical/v1 positives and clean Submitted exit remain valid evidence for their narrower claims.",
+        "summary_sha256": "a7096db0810ff60c77df944ea2b5dbee59226e045b46e3f5d5382628edf5da3a",
+        "changes_sha256": "aac317980ac7d98f0dc9d88b1b714b46e7995428932b376e6905aca06b5091a4",
+        "current_v2_summary_sha256": "d87409c20b717cf5dd76200e7e4700a238d266080b2787be8ced65c531449d28"
+      }
+    ],
+    "limitations": [
+      "One known task, one common seed, historical incumbent. Model-specific attention, tokenizer, evidence handling, sampling, native reasoning, server allocation and host cache conditions can affect outcomes.",
+      "The original canonical and cli-state-v1 scores remain official. The new external behavioral revision compares exact-prefix planning with normal SQLite case-insensitive identifiers; it was graded post hoc in isolation. No future check or case was disclosed to either Worker.",
+      "The implementation/handoff review is separate from automatic code acceptance; older masked Inkling review and contemporary unblinded Tinfield review have different review conditions."
+    ],
+    "result_sha256": "73e93c1a73c96248fa2d9f3f126ef9f6764e3f6df9c7009b97a1c84b28530ab0"
+  },
+  "placement": [
+    {
+      "context": 65536,
+      "scope": "Inert fixed-prompt timing over two cold and two reused-prefix 128-token responses per admitted arm. No tools executed. CPU33 and CPU34 use distinct prospective fit margins. Actual card guard 1024 MiB.",
+      "measured_scored_cpu36_min_mib": 2938,
+      "rows": [
+        {
+          "label": "A-cpu36",
+          "cpu_expert_blocks": 36,
+          "initial_free_mib": 20796,
+          "all_min_free_mib": 2867,
+          "ready_s": 9.385010964993853,
+          "raw_sha256": "a8b2a2509f641b13cb03f3337f0e6d8de9de639d5f45d036faa4c4c3e83f3eaa",
+          "complete": true,
+          "server_closed": true,
+          "cuda_model_mib": 14756.17,
+          "gpu_kv_mib": 1920.0,
+          "calls": [
+            {
+              "phase": "1-cold",
+              "wall_s": 27.17,
+              "cache_n": 0,
+              "prompt_n": 6961,
+              "predicted_n": 128,
+              "prompt_per_second": 292.7369691256488,
+              "predicted_per_second": 37.77056138653054,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "dc8a02724c054e1e0ae6c34411aec69caad788c69fca93cb95ae20abc61e46be"
+            },
+            {
+              "phase": "1-warm",
+              "wall_s": 3.613,
+              "cache_n": 6957,
+              "prompt_n": 4,
+              "predicted_n": 128,
+              "prompt_per_second": 23.961996273909577,
+              "predicted_per_second": 37.19291319789061,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "dc8a02724c054e1e0ae6c34411aec69caad788c69fca93cb95ae20abc61e46be"
+            },
+            {
+              "phase": "2-cold",
+              "wall_s": 26.982,
+              "cache_n": 0,
+              "prompt_n": 6961,
+              "predicted_n": 128,
+              "prompt_per_second": 295.8937672938557,
+              "predicted_per_second": 37.03737187475302,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "9c4b3a8a37d8f252e0aa6291e94f64ae90a25bf575e06ac388fc6b497fce81e1"
+            },
+            {
+              "phase": "2-warm",
+              "wall_s": 3.534,
+              "cache_n": 6957,
+              "prompt_n": 4,
+              "predicted_n": 128,
+              "prompt_per_second": 24.75768416622309,
+              "predicted_per_second": 37.98325088176472,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "9c4b3a8a37d8f252e0aa6291e94f64ae90a25bf575e06ac388fc6b497fce81e1"
+            }
+          ],
+          "medians": {
+            "warm": {
+              "prompt_per_second": 24.35984022006633,
+              "predicted_per_second": 37.58808203982767,
+              "wall_s": 3.5736787719943095
+            },
+            "cold": {
+              "prompt_per_second": 294.31536820975225,
+              "predicted_per_second": 37.403966630641776,
+              "wall_s": 27.0762313955056
+            }
+          }
+        },
+        {
+          "label": "B-cpu33",
+          "cpu_expert_blocks": 33,
+          "initial_free_mib": 20839,
+          "all_min_free_mib": 20839,
+          "predicted_free_mib": 279.5,
+          "prospective_skip": true,
+          "error": "Conservative prospective admission below prospective CPU33/CPU34 margin MiB",
+          "raw_sha256": "b3765666814b67814d5ad056b3547cc498d3799c3d3c863af4cdfcdcdbb735a3",
+          "complete": false,
+          "server_closed": true
+        },
+        {
+          "label": "C-cpu34",
+          "cpu_expert_blocks": 34,
+          "initial_free_mib": 20839,
+          "all_min_free_mib": 20839,
+          "predicted_free_mib": 1142.0,
+          "prospective_skip": true,
+          "error": "Conservative prospective admission below prospective CPU33/CPU34 margin MiB",
+          "raw_sha256": "bcd930bd1e8b70b7a0e9a179db77c69d8b143aacfe60aa2cf57af4a2b53cb463",
+          "complete": false,
+          "server_closed": true
+        }
+      ],
+      "freeze_sha256": "9b2e096cdc80519b9d791665d18dc5fae4d1c6fd82e261e18538b02c438ca78c",
+      "result_sha256": "88fadd68d30db100f4c10b03b9b4931af47d7ad5c24803d78027f2fe2aa99a66"
+    },
+    {
+      "context": 32768,
+      "scope": "Inert fixed-prompt timing over two cold and two reused-prefix 128-token responses per admitted arm. No tools executed. CPU33 and CPU34 use distinct prospective fit margins. Actual card guard 1024 MiB.",
+      "measured_scored_cpu36_min_mib": 3900,
+      "rows": [
+        {
+          "label": "A-cpu36",
+          "cpu_expert_blocks": 36,
+          "initial_free_mib": 20771,
+          "all_min_free_mib": 3948,
+          "ready_s": 9.285763694002526,
+          "raw_sha256": "26ad8d0f5b801bd7acc0cdedd0fce39481a85bc483c38951dcee943460ebc1e0",
+          "complete": true,
+          "server_closed": true,
+          "cuda_model_mib": 14756.17,
+          "gpu_kv_mib": 960.0,
+          "calls": [
+            {
+              "phase": "1-cold",
+              "wall_s": 27.513,
+              "cache_n": 0,
+              "prompt_n": 6961,
+              "predicted_n": 128,
+              "prompt_per_second": 289.9263363861051,
+              "predicted_per_second": 36.56026095390039,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "9c4b3a8a37d8f252e0aa6291e94f64ae90a25bf575e06ac388fc6b497fce81e1"
+            },
+            {
+              "phase": "1-warm",
+              "wall_s": 3.587,
+              "cache_n": 6957,
+              "prompt_n": 4,
+              "predicted_n": 128,
+              "prompt_per_second": 24.000240002400027,
+              "predicted_per_second": 37.452034854574045,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "9c4b3a8a37d8f252e0aa6291e94f64ae90a25bf575e06ac388fc6b497fce81e1"
+            },
+            {
+              "phase": "2-cold",
+              "wall_s": 27.485,
+              "cache_n": 0,
+              "prompt_n": 6961,
+              "predicted_n": 128,
+              "prompt_per_second": 289.53094614146255,
+              "predicted_per_second": 37.195538409811654,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "9c4b3a8a37d8f252e0aa6291e94f64ae90a25bf575e06ac388fc6b497fce81e1"
+            },
+            {
+              "phase": "2-warm",
+              "wall_s": 3.639,
+              "cache_n": 6957,
+              "prompt_n": 4,
+              "predicted_n": 128,
+              "prompt_per_second": 23.891294609526653,
+              "predicted_per_second": 36.90706046597053,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "9c4b3a8a37d8f252e0aa6291e94f64ae90a25bf575e06ac388fc6b497fce81e1"
+            }
+          ],
+          "medians": {
+            "warm": {
+              "prompt_per_second": 23.94576730596334,
+              "predicted_per_second": 37.17954766027229,
+              "wall_s": 3.6131688250025036
+            },
+            "cold": {
+              "prompt_per_second": 289.72864126378386,
+              "predicted_per_second": 36.87789968185602,
+              "wall_s": 27.499140653482755
+            }
+          }
+        },
+        {
+          "label": "B-cpu34",
+          "cpu_expert_blocks": 34,
+          "initial_free_mib": 20863,
+          "all_min_free_mib": 2161,
+          "ready_s": 9.057211328996345,
+          "predicted_free_mib": 2175.0,
+          "raw_sha256": "af548205f3246d6f2086b18d779ca3a0608443a9cdc9cd3ae3c8976f35fe5b33",
+          "complete": true,
+          "server_closed": true,
+          "cuda_model_mib": 16481.17,
+          "gpu_kv_mib": 960.0,
+          "calls": [
+            {
+              "phase": "1-cold",
+              "wall_s": 26.305,
+              "cache_n": 0,
+              "prompt_n": 6961,
+              "predicted_n": 128,
+              "prompt_per_second": 306.6403786746572,
+              "predicted_per_second": 35.52426685046046,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "ce339c5cf0ffcdf67ae26d719c924e1b30c40da0aa2ba4c65628bf68338c3d21"
+            },
+            {
+              "phase": "1-warm",
+              "wall_s": 3.602,
+              "cache_n": 6957,
+              "prompt_n": 4,
+              "predicted_n": 128,
+              "prompt_per_second": 22.7307598324743,
+              "predicted_per_second": 37.3840469025551,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "ce339c5cf0ffcdf67ae26d719c924e1b30c40da0aa2ba4c65628bf68338c3d21"
+            },
+            {
+              "phase": "2-cold",
+              "wall_s": 26.185,
+              "cache_n": 0,
+              "prompt_n": 6961,
+              "predicted_n": 128,
+              "prompt_per_second": 306.59566062093444,
+              "predicted_per_second": 36.800255457521345,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "c8b20114ab6ed121c32c00a9e22f8953bf2bc544d78ff90e03adefd3ec1c9f2c"
+            },
+            {
+              "phase": "2-warm",
+              "wall_s": 3.64,
+              "cache_n": 6957,
+              "prompt_n": 4,
+              "predicted_n": 128,
+              "prompt_per_second": 24.243746628603983,
+              "predicted_per_second": 36.85807811532748,
+              "render_sha256": "ee21b8efd75a8016bfbaecb3bdcc03a3e5412e35ac835badb08b440c69d9ed65",
+              "response_message_sha256": "c8b20114ab6ed121c32c00a9e22f8953bf2bc544d78ff90e03adefd3ec1c9f2c"
+            }
+          ],
+          "medians": {
+            "warm": {
+              "prompt_per_second": 23.48725323053914,
+              "predicted_per_second": 37.12106250894129,
+              "wall_s": 3.6209834865148878
+            },
+            "cold": {
+              "prompt_per_second": 306.6180196477958,
+              "predicted_per_second": 36.1622611539909,
+              "wall_s": 26.24494577050791
+            }
+          }
+        }
+      ],
+      "freeze_sha256": "08ee80101170c4c87f089c9f269f81a9d86b542c572a2504e7fd6b871f981f16",
+      "result_sha256": "d4f468f36fedcb2caf4cddda5a7841f9bb229680d7ed707355a0acb2fea06a88"
+    }
+  ],
+  "decision": "Retain for reproducibility and as a supervised review fallback. Exclude Tinfield 1 Compact from routine new Worker jobs and ladder panels on the reference RTX 4090. Reconsider on a specific demonstrated incumbent weakness or a hardware/backend change large enough to affect time to accepted results.",
+  "lifecycle": {
+    "registered": {
+      "eight_service_states_matched": true,
+      "receipt_sha256": "9219d397e433ec2b8ffa15cde46366fdc3c27d3712f7321ac893712726ace75a"
+    },
+    "final-session": {
+      "eight_service_states_matched": true,
+      "receipt_sha256": "07c1cfe67e6d5478c0647aa2e79f7f231482eb5305fc5238e26670e655b08534"
+    },
+    "placement-session": {
+      "eight_service_states_matched": true,
+      "receipt_sha256": "bdcf5bc321eb4c553c69d72799f8a434a6cb2969bf8708c6bca1e40fad5e07c3"
+    },
+    "placement-32k-session": {
+      "eight_service_states_matched": true,
+      "receipt_sha256": "333628983003e52f9f8ae36ebf02cbf19e5a7e9592e930f85f76ce1de619aaa0"
+    }
+  },
+  "operator_receipt_sha256": "a0623ee0e63ff4d2426b54bdb584e7255a25e2abacab69742708d2d9b43620ec"
+}
