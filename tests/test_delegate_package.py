@@ -116,7 +116,9 @@ class PackageRegistrationTests(unittest.TestCase):
                 Path(directory) / "snapshot",
             )
         self.spec["admission"]["public_contract_sha256"] = packages.public_contract_id(
-            snapshot["snapshot_id"], self.spec["brief"]
+            snapshot["snapshot_id"],
+            self.spec["brief"],
+            public_conditions=self.spec.get("public_conditions"),
         )
 
     def register(self):
@@ -184,6 +186,107 @@ class PackageRegistrationTests(unittest.TestCase):
         self.assertEqual(first["snapshot_id"], second["snapshot_id"])
         self.assertNotEqual(first["package_id"], second["package_id"])
         packages.verify_package(first["package_id"], self.store)
+
+    def test_public_condition_is_admitted_and_replayed_from_the_same_checker(self):
+        rule = {"path": "new.md", "max_words": 399}
+        self.spec["public_conditions"] = {"memo-length": rule}
+        with self.assertRaisesRegex(ValueError, "different public contract"):
+            self.register()
+        self.admit()
+        result = self.register()
+        package, record = packages.verify_package(result["package_id"], self.store)
+        task = package / "runtime/tasks/delegated-task"
+        public = task / "public-conditions/memo_length.py"
+        trusted = task / "private/public-conditions/memo_length.py"
+        self.assertEqual(public.read_bytes(), trusted.read_bytes())
+        self.assertEqual(
+            record["public_conditions"],
+            {
+                "memo-length": {
+                    **rule,
+                    "checker_sha256": hashlib.sha256(public.read_bytes()).hexdigest(),
+                }
+            },
+        )
+        brief = (task / "public/task.md").read_text()
+        snapshot = packages.load_snapshot(package / "source")[0]
+        self.assertEqual(
+            brief,
+            packages.task_text(
+                self.spec["brief"],
+                snapshot,
+                public_conditions=self.spec["public_conditions"],
+            ),
+        )
+        plan = packages.read(task / "private/checks.json")["checks"]
+        self.assertEqual([c["name"] for c in plan], ["memo-length", "outer check"])
+        self.assertIn(
+            " ".join(plan[0]["argv"]).replace(
+                "/evaluation/public-conditions/", "/conditions/"
+            ),
+            brief,
+        )
+        self.assertNotIn("outer check", brief)
+        self.assertNotIn("expected.txt", brief)
+        self.assertFalse((task / "public/memo_length.py").exists())
+        self.assertEqual(plan[0]["argv"][4:], ["/workspace/new.md", "399"])
+        for content, expected, passes in [
+            ("word\u2003" * 399, "399 words, maximum 399", True),
+            ("word\t" * 400, "400 words, maximum 399, cut at least 1", False),
+            ("", "0 words", True),
+            (b"\xff", "FAIL memo-length", False),
+            (None, "No such file", False),
+        ]:
+            memo = self.root / "delivery"
+            if content is None:
+                memo.unlink()
+            else:
+                memo.write_bytes(
+                    content if isinstance(content, bytes) else content.encode()
+                )
+            # Only these trusted checker bytes execute; the memo is input data.
+            for checker in (public, trusted):
+                with self.subTest(checker=checker, expected=expected):
+                    check = subprocess.run(
+                        [sys.executable, "-I", "-S", checker, memo, "399"],
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(check.returncode, 0 if passes else 1)
+                    self.assertIn(expected, check.stdout)
+        for key, value in (("max_words", 400), ("path", "bin/tool")):
+            with (
+                patch.dict(rule, {key: value}),
+                self.assertRaisesRegex(ValueError, "different public contract"),
+            ):
+                self.register()
+        trusted.write_text("# changed")
+        with self.assertRaisesRegex(ValueError, "integrity"):
+            packages.verify_package(result["package_id"], self.store)
+
+    def test_rejects_invalid_public_conditions_and_duplicate_check_names(self):
+        for value in [
+            None,
+            [],
+            {"other": {}},
+            {"memo-length": {"path": "new.md"}},
+            {"memo-length": {"path": "../secret", "max_words": 1}},
+            {"memo-length": {"path": "guide.md", "max_words": 1}},
+            {"memo-length": {"path": "new.md", "max_words": -1}},
+            {"memo-length": {"path": "new.md", "max_words": True}},
+        ]:
+            with (
+                self.subTest(value=value),
+                patch.dict(self.spec, public_conditions=value),
+            ):
+                with self.assertRaises(ValueError):
+                    self.register()
+        self.spec["public_conditions"] = {
+            "memo-length": {"path": "new.md", "max_words": 0}
+        }
+        self.spec["checks"][0]["name"] = "memo-length"
+        with self.assertRaisesRegex(ValueError, "duplicate check name"):
+            self.register()
 
     def test_task_selector_and_blind_admission_with_writable_notebook(self):
         del self.spec["recipe_id"]
