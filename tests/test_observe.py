@@ -235,7 +235,10 @@ class ObservatoryTests(unittest.TestCase):
             assert_label("outer review accepted")
             application.update(state="applied", applied=True)
             (job / "application.json").write_text(json.dumps(application))
-            assert_label("outer review accepted · applied")
+            assert_label("outer review accepted · applied to checkout")
+            (job / "delivery.json").write_text('{"job_id":"wrong"}')
+            broken = Evidence(root).run(run.name)["delegation"]["delivery"]
+            self.assertEqual(broken, {"error": "Receiving record needs reconciliation"})
             application["review_sha256"] = "stale"
             (job / "application.json").write_text(json.dumps(application))
             assert_label("outer review accepted")

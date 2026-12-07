@@ -5,6 +5,7 @@ import json
 import re
 
 from harness_lab.delegation.artifacts import read_file
+from harness_lab.delegation.delivery import validate as validate_delivery
 from harness_lab.delegation.job import (
     RUNS,
     STORE,
@@ -57,7 +58,7 @@ def review_label(run_name, store=STORE):
                 and application.get("state") == "applied"
                 and application.get("applied") is True
             ):
-                label += " · applied"
+                label += " · applied to checkout"
         return label
     except (OSError, ValueError, TypeError, AttributeError):
         return "outer review needs reconciliation"
@@ -83,7 +84,29 @@ def projection(run_name, store=STORE, runs=RUNS):
     record = status(identifier, store)
     review = optional("review.json")
     applied = optional("application.json")
+    reviewed_diff = None
+    if review and review.get("artifact") == "reviewed-artifact":
+        try:
+            manifest = read_file(root, "reviewed-artifact/artifact.json", limit=4 * 1024 * 1024)
+            patch = read_file(root, "reviewed-artifact/changes.diff", limit=128 * 1024)
+            if (
+                hashlib.sha256(manifest).hexdigest() == review.get("artifact_sha256")
+                and hashlib.sha256(patch).hexdigest() == json.loads(manifest)["diff_sha256"]
+            ):
+                reviewed_diff = patch.decode()
+        except (KeyError, OSError, TypeError, ValueError):
+            pass
+    delivery = None
+    try:
+        raw = read_file(root, "delivery.json", missing=True, limit=32 * 1024)
+        if raw is not None:
+            review_bytes = read_file(root, "review.json", limit=1024 * 1024)
+            delivery = validate_delivery(json.loads(raw), identifier, hashlib.sha256(review_bytes).hexdigest())
+    except (KeyError, OSError, TypeError, ValueError):
+        delivery = {"error": "Receiving record needs reconciliation"}
     return {
+        "delivery": delivery,
+        "reviewed_diff": reviewed_diff,
         "job_id": identifier,
         "label": record["label"],
         "state": record,

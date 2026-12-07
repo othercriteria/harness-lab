@@ -1,15 +1,21 @@
 """Reviewed application checks data and stale inputs without executing candidates."""
 
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from harness_lab.delegation import apply as application
-from harness_lab.delegation import landing
+from harness_lab.delegation import delivery, landing
 from harness_lab.delegation import stage as staging
-from harness_lab.delegation.artifacts import create_snapshot, digest, encoded, export_candidate
+from harness_lab.delegation.artifacts import (
+    create_snapshot,
+    digest,
+    encoded,
+    export_candidate,
+)
 from harness_lab.delegation.job import atomic, read
 
 
@@ -81,6 +87,45 @@ class ApplyTests(unittest.TestCase):
                 }
             },
         )
+
+    def test_receiving_observation_is_bound_to_reviewed_bytes_and_survives_refresh_failure(self):
+        def git(*args):
+            return subprocess.check_output(["git", "-C", self.work, *args], text=True).strip()
+
+        git("init", "-q")
+        git("add", ".")
+        git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "proposal")
+        revision = git("rev-parse", "HEAD")
+        facts = {"review": read(self.job / "review.json"), "application": {"review_sha256": "a" * 64}}
+        pr = "https://github.com/owner/repo/pull/1"
+        observation = {"head": revision, "state": "OPEN", "observed_at": "2026-12-07T15:00:00Z"}
+        def record(**kwargs):
+            return delivery.record_delivery(self.identifier, store=self.store, **kwargs)
+
+        with patch.object(delivery, "landing_facts", return_value=facts), patch.object(
+            delivery, "observe", return_value=observation
+        ) as remote:
+            initial = record(checkout=self.work, revision=revision, pr=pr, checks="Two probes passed")
+            self.assertEqual(initial["tree"], git("rev-parse", "HEAD^{tree}"))
+            remote.return_value = dict(observation, head="f" * 40, state="MERGED")
+            later = record()
+            self.assertEqual((later["revision"], later["head"]), (revision, "f" * 40))
+            self.assertEqual(later["state"], "MERGED")
+            remote.side_effect = TimeoutError("offline")
+            with self.assertRaises(TimeoutError):
+                record()
+            self.assertEqual(read(self.job / "delivery.json"), later)
+            with self.assertRaisesRegex(ValueError, "invalid"):
+                delivery.validate(later, self.identifier, "b" * 64)
+            with self.assertRaisesRegex(ValueError, "invalid"):
+                delivery.validate(dict(later, pr="javascript:example"), self.identifier, "a" * 64)
+
+        (self.work / "guide.md").write_text("different")
+        git("add", ".")
+        git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "other")
+        with self.assertRaisesRegex(ValueError, "differs"):
+            delivery.reviewed_tree(self.work, git("rev-parse", "HEAD"),
+                                   read(self.job / "artifact/artifact.json"), self.job / "artifact")
 
     def test_stage_before_review_then_stage_outer_repair(self):
         self.seal_result()
