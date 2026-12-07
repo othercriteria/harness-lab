@@ -14,6 +14,8 @@ For a runnable example with pinned starter files, follow [Prepare a Worker packa
 
 ## Preparing the assignment
 
+For an external maintenance job, start the [effort note](maintenance-effort.md#a-note-to-copy) at intake so file selection and brief preparation count toward its cost.
+
 **Choose a small, useful change.** Pick work whose value is clear if it lands
 and whose blast radius is small if it fails: a focused fix, a documentation
 correction, a test extension, or a small refactor. If it needs a broad
