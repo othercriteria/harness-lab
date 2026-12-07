@@ -59,7 +59,7 @@ At the historical commit the snapshot begins `8bb838cf` and the contract begins 
 
 ## Dispatch on a configured workstation
 
-The receiver can operate its own pinned Lab checkout. On a new installation, set `LOCAL_HARNESS_ROOT` and `BIG_MODELS_ROOT` before entering the shell and provision the recipe’s pinned backend and weights. [Store layout and GPU lease](operations.md#choose-the-operator-directories) Enter the shell from the **Lab** root and set up its local Python runtime once. Keep the checkout and its `.venv` available while registered packages refer to them. The recipes use the workstation’s shared model files, GPU lease, job store and user service manager. [Host prerequisites](operations.md#environment)
+The receiver can operate its own pinned Lab checkout. On a new installation, set `LOCAL_HARNESS_ROOT` and `BIG_MODELS_ROOT` and select the [operator host profile](operations.md#select-a-host-profile) before entering the shell. Provision the recipe’s pinned backend and weights. [Store layout and GPU lease](operations.md#choose-the-operator-directories) Enter the shell from the **Lab** root and set up its local Python runtime once. Keep the checkout and its `.venv` available while registered packages refer to them. The recipes use the workstation’s shared model files, GPU lease, job store and user service manager. [Host prerequisites](operations.md#environment)
 
 ```sh
 nix develop

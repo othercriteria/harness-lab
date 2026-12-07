@@ -1154,6 +1154,20 @@ class ObservatoryTests(unittest.TestCase):
         (self.run / "command.json").write_text("[]")
         self.data = Evidence(self.root)
 
+    def test_dedicated_campaign_uses_supervisor_completion(self):
+        (self.run / "host-policy.json").write_text(json.dumps({
+            "host_profile": "dedicated", "managed_services": [],
+        }))
+        memory = self.run / "memory"
+        memory.mkdir()
+        for passed, expected in [(True, "complete"), (False, "stopped with error")]:
+            with self.subTest(passed=passed):
+                (memory / "result.json").write_text(json.dumps({"passed": passed}))
+                row = self.data.run("campaign")
+                self.assertEqual(row["state"], expected)
+                self.assertEqual(row["host_profile"], "dedicated")
+                self.assertIsNone(row["restored"])
+
     def test_campaign_level_replay_counts_measurements_without_task_trials(self):
         self.trial.rmdir()
         (self.run / "command.json").write_text(json.dumps({

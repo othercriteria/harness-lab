@@ -76,6 +76,14 @@ class CampaignStartupTests(unittest.TestCase):
         layers[Path(args[1]).stem] = args[2:]
         return layers
 
+    def test_dedicated_campaign_wraps_the_same_memory_guard(self):
+        with patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="dedicated"):
+            layers = self.plan([])
+        self.assertIn("with_dedicated_gpu", layers)
+        self.assertIn("--require-inherited-gpu-lock", layers["with_memory_scope"])
+        self.assertIn("--whole-command-global-guard", layers["with_memory_scope"])
+        self.assertFalse({"with_speech_released", "with_background_released", "with_ollama_released"} & layers.keys())
+
     def test_warmup_budget_is_reserved_once_outside_scored_trials(self):
         request = self.root / "initial.json"
         request.write_text(

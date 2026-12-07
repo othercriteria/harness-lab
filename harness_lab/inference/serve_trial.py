@@ -14,6 +14,7 @@ import urllib.request
 from pathlib import Path
 
 from harness_lab.inference.registry import record_campaign, verify_weight
+from harness_lab.runtime import host_policy
 from harness_lab.runtime import ollama as lifecycle
 from harness_lab.runtime.control import RunCancelled, cancellation, defer_launch_signals
 from harness_lab.runtime.host_memory import sample as host_memory_sample
@@ -236,6 +237,7 @@ def main():
     log = None
     telemetry = (output / "telemetry.jsonl").open("w")
 
+    profile_name = host_policy.gpu_profile()
     previous = baseline
 
     def guard():
@@ -260,7 +262,9 @@ def main():
             raise RuntimeError("Available RAM fell below 32 GiB")
         if current["swap_out_growth_bytes"] > 128 * 1024**2:
             raise RuntimeError("Global swap-out guard exceeded 128 MiB")
-        if local_json("http://127.0.0.1:11434", "/api/ps").get("models"):
+        if profile_name == "dedicated":
+            host_policy.require_dedicated_idle(server.pid if server else None)
+        elif local_json("http://127.0.0.1:11434", "/api/ps").get("models"):
             raise RuntimeError(
                 "External Ollama residency detected during exclusive trial"
             )
