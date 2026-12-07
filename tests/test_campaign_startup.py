@@ -49,6 +49,7 @@ class ClientWaitTests(unittest.TestCase):
 
 class CampaignStartupTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="skaia"))
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)

@@ -13,11 +13,18 @@ def policy(name):
 
 
 def selected():
-    return policy(os.environ.get("LOCAL_HARNESS_HOST_PROFILE", "skaia"))
+    name = os.environ.get("LOCAL_HARNESS_HOST_PROFILE")
+    return None if name is None else policy(name)
 
 
 def gpu_profile():
     name = selected()
+    if name is None:
+        raise ValueError(
+            "Live GPU work requires LOCAL_HARNESS_HOST_PROFILE. "
+            "Export LOCAL_HARNESS_HOST_PROFILE=dedicated for an exclusive GPU "
+            "or LOCAL_HARNESS_HOST_PROFILE=skaia for Skaia service controls."
+        )
     if name == "cpu":
         raise ValueError(
             "CPU profile supports preparation and replay; GPU dispatch requires a GPU host"
