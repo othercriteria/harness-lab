@@ -1,0 +1,8 @@
+test_adjacent (__main__.OwedChoices.test_adjacent) ... ok
+test_blocked (__main__.OwedChoices.test_blocked) ... ok
+test_legacy (__main__.OwedChoices.test_legacy) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
