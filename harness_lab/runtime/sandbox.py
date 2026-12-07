@@ -119,6 +119,7 @@ class Runtime:
         python_test_library=None,
         library_catalog=None,
         node=False,
+        gnu_make=False,
         memo_length_checker=None,
     ):
         self.memo_length_checker = memo_length_checker
@@ -167,6 +168,8 @@ class Runtime:
         )
         if node:
             self.tools["node"] = tool_path("node")
+        if gnu_make:
+            self.tools["make"] = tool_path("make")
         roots = set()
         for path in self.tools.values():
             parts = Path(path).parts

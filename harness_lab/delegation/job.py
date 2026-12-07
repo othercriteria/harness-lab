@@ -145,6 +145,15 @@ def status(identifier, store=STORE):
     return record
 
 
+def validate_session_id(session_id):
+    if (
+        not isinstance(session_id, str)
+        or len(session_id) > 100
+        or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(?:[a-z0-9]+-)+[0-9]{3}", session_id)
+    ):
+        raise ValueError("Expected an explicit recorded work session")
+
+
 def validate_request(request, store=STORE):
     if not isinstance(request, dict) or set(request) - {"classification"} != {
         "package_id",
@@ -165,13 +174,7 @@ def validate_request(request, store=STORE):
         r"[a-zA-Z0-9_.:/-]{1,160}", request["idempotency_key"]
     ):
         raise ValueError("Invalid idempotency key")
-    session_id = request["session_id"]
-    if (
-        not isinstance(session_id, str)
-        or len(session_id) > 100
-        or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(?:[a-z0-9]+-)+[0-9]{3}", session_id)
-    ):
-        raise ValueError("Expected an explicit recorded work session")
+    validate_session_id(request["session_id"])
     if type(request["seed"]) is not int or not 0 <= request["seed"] <= 2**31 - 1:
         raise ValueError("Invalid seed")
     if (
@@ -703,10 +706,13 @@ def main():
         ],
     )
     parser.add_argument("value")
+    parser.add_argument("--source-project", type=Path, help="register selected files from this source tree")
     parser.add_argument("--reason", default="Outer caller requested cancellation")
     args = parser.parse_args()
+    if args.source_project is not None and args.operation != "register":
+        parser.error("--source-project applies to register")
     if args.operation == "register":
-        result = register(read(Path(args.value)))
+        result = register(read(Path(args.value)), source_project=args.source_project)
     elif args.operation == "submit":
         result = submit(read(Path(args.value)))
     elif args.operation == "status":

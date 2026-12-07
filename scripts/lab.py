@@ -170,6 +170,11 @@ def main():
                 *sys.argv[1:],
             ],
         )
+    sub.add_parser("session", help="Probe, open or restore a delegated GPU work session")
+    if sys.argv[1:2] == ["session"]:
+        from harness_lab.delegation.session import main as session_main
+
+        return session_main(sys.argv[2:])
     preflight = sub.add_parser("doctor", help="Inspect host access; no service changes")
     preflight.add_argument("--require-access", action="store_true")
     preflight.add_argument(
