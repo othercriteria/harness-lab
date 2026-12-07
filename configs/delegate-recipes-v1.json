@@ -132,6 +132,17 @@
       "protocol_path": "configs/recipe-inputs/1e523616e1bd730f-protocol.json",
       "protocol_sha256": "1e523616e1bd730fec968b16c335982bbe7b48b7720bd69e5937cab3aea990ed",
       "qualification": "Context-only replay of the accelerated 32K delegate recipe. The backend window and Worker token accounting both use 65,536 tokens. Per-request output, cumulative generation, checkpoint headroom, sampling and draft settings are unchanged."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-gemma4-12b-16k-v1",
+      "profile": "gemma4-12b-b12966-16k",
+      "server_config_path": "configs/recipe-inputs/452b19809e860f2e-servers.json",
+      "server_config_sha256": "452b19809e860f2eb4c7c1bf361c12a7208872eb2fbb60c0a4fcb8a8a25b551f",
+      "protocol_path": "configs/recipe-inputs/9095fa73cafe632f-protocol.json",
+      "protocol_sha256": "9095fa73cafe632fac319a993fb89a935c488b1376ccf3d0fc157122a6d5243b",
+      "qualification": "Checkout-only single-GPU portability smoke. No comparative quality or reliability claim."
     }
   ]
 }

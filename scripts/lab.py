@@ -12,6 +12,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from harness_lab.runtime import host_policy
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, MODELS_ROOT
 from harness_lab.runtime.protocol import profiles, protocols, tasks
 
@@ -105,6 +106,11 @@ def doctor(probe_write=False):
             "https://pypi.org/pypi/mini-swe-agent/2.4.6/json"
         ),
     }
+    profile = host_policy.selected()
+    if profile != "skaia":
+        del jobs["services"], jobs["ollama"]
+    if profile == "cpu":
+        del jobs["gpu"], jobs["user_services"]
     with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
         futures = {name: pool.submit(job) for name, job in jobs.items()}
         observations = {name: future.result() for name, future in futures.items()}
@@ -133,6 +139,7 @@ def doctor(probe_write=False):
     if probe_write:
         checks["bulk_write"] = write_probe["status"] == "passed"
     return {
+        "host_profile": profile,
         "created_at": datetime.datetime.now(datetime.UTC).isoformat(),
         "python": sys.version,
         "executable": sys.executable,
@@ -315,6 +322,7 @@ def main():
             with args.report.open("x") as stream:
                 json.dump(result, stream, indent=2)
                 stream.write("\n")
+        print(f"Host profile: {result['host_profile']}")
         print(f"Experiment store: {LAB_ROOT}")
         print(f"Model store and GPU lease: {MODELS_ROOT}")
         for name, passed in result["checks"].items():

@@ -155,11 +155,16 @@ class Evidence(RunCatalog):
 
     def live_owner(self, root):
         child = self.read(root / "background/child.json") or {}
-        pid = child.get("pid")
+        dedicated = self.read(root / "host-policy.json") or {}
+        pid = dedicated.get("supervisor_pid") or child.get("pid")
         if type(pid) is not int or pid <= 0:
             return False
         try:
             argv = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+            if dedicated.get("host_profile") == "dedicated":
+                return str(root / "memory").encode() in argv and any(
+                    a.endswith(b"/with_memory_scope.py") for a in argv
+                )
             return str(root / "voice").encode() in argv and any(
                 b"with_speech_released.py" in a for a in argv
             )
@@ -423,18 +428,31 @@ class Evidence(RunCatalog):
     def run(self, name, details=True):
         root = self.child(self.root, name)
         delegated = bool(re.fullmatch(r"delegate-[a-f0-9]{32}", name))
-        delegation_review = job_review_label(name, self.root.parent / "delegation") if delegated else None
+        delegation_review = (
+            job_review_label(name, self.root.parent / "delegation")
+            if delegated
+            else None
+        )
         if not (root / "command.json").is_file():
             raise ValueError("Not a campaign directory")
         bg = self.read(root / "background/summary.json") or {}
         exp = self.read(root / "experiment/summary.json") or {}
-        if bg:
+        host = self.read(root / "host-policy.json") or {}
+        memory = (
+            self.read(root / "memory/result.json")
+            if host.get("host_profile") == "dedicated"
+            else None
+        )
+        if memory:
+            state = "complete" if memory.get("passed") else "stopped with error"
+        elif bg:
             state = "complete" if bg.get("ok") else "stopped with error"
         elif not self.archived_example and self.live_owner(root):
             state = "live"
         else:
             state = (
-                "unavailable in excerpt" if self.archived_example
+                "unavailable in excerpt"
+                if self.archived_example
                 else "unfinished / owner not observed"
             )
         trials = []
@@ -614,6 +632,7 @@ class Evidence(RunCatalog):
             "protocol": protocol.get("protocol"),
             "budget": protocol.get("task_wall_seconds"),
             "restored": bg.get("restored"),
+            "host_profile": host.get("host_profile"),
         }
         if not delegated and not trials:
             replay = self.replay_measurements(root, exp, details)

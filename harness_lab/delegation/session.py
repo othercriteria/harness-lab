@@ -3,12 +3,13 @@
 import argparse
 import json
 import os
+import socket
 import subprocess
 import time
 from pathlib import Path
 
 from harness_lab.delegation import job
-from harness_lab.runtime import background, ollama, speech
+from harness_lab.runtime import background, host_policy, ollama, speech
 
 CONTROLS = {"background": background.CONTROL, "voice": str(speech.CONTROL_PATH)}
 VOICE = (speech.TARGET, *speech.UNITS)
@@ -83,29 +84,51 @@ def restore(directory):
         raise ValueError(
             "Use the original operator's restoration procedure for this session"
         )
+    if plan.get("operator_host", socket.gethostname()) != socket.gethostname():
+        raise ValueError("Close the session on the host that opened it")
     receipt = directory / "restoration-verification.json"
     if receipt.exists():
         return job.read(receipt)
     state_file = directory / "active.json"
     attempted = job.read(state_file)["stop_attempted"] if state_file.exists() else []
     job.atomic(state_file, {"status": "restoring", "stop_attempted": attempted})
+    profile = host_policy.policy(plan.get("host_profile", "skaia"))
     before = plan["before"]
-    now = observe()
-    require_idle(now)
-    for group in reversed(attempted):
-        units = VOICE if group == "voice" else background.UNITS[:3]
-        if any(now[unit][0] != "active" for unit in units):
-            control(group, "start")
-    after = wait_for(
-        lambda current: restored_states(before, current), "session-entry states"
-    )
-    result = {"restored": True, "after": after, "session_id": directory.name}
+    if profile == "dedicated":
+        if attempted or before or plan["restoration_commands"]:
+            raise ValueError("Dedicated session contains unexpected service mutations")
+        after = {}
+    elif profile == "skaia":
+        now = observe()
+        require_idle(now)
+        for group in reversed(attempted):
+            if (
+                group not in CONTROLS
+                or [CONTROLS[group], "start"] not in plan["restoration_commands"]
+            ):
+                raise ValueError(
+                    "Service control differs from recorded restoration plan"
+                )
+            units = VOICE if group == "voice" else background.UNITS[:3]
+            if any(now[unit][0] != "active" for unit in units):
+                control(group, "start")
+        after = wait_for(
+            lambda current: restored_states(before, current), "session-entry states"
+        )
+    else:
+        raise ValueError("Invalid GPU session profile")
+    result = {
+        "restored": True,
+        "host_profile": profile,
+        "after": after,
+        "session_id": directory.name,
+    }
     job.atomic(receipt, result)
     job.atomic(directory / "active.json", {"status": "restored"})
     return result
 
 
-def preflight():
+def preflight(profile):
     for path in sorted(job.SESSIONS.glob("*/restoration-plan.json")):
         directory = path.parent
         if (directory / "restoration-verification.json").exists():
@@ -124,6 +147,10 @@ def preflight():
             raise RuntimeError(
                 f"Session still owned or awaiting restoration: {directory}"
             )
+    if profile == "dedicated":
+        host_policy.dedicated_device()
+        host_policy.require_dedicated_idle()
+        return {}, []
     states = observe()
     groups = active_groups(states)
     require_idle(states)
@@ -133,20 +160,27 @@ def preflight():
 def operate(action, identifier=None):
     if os.environ.get("BIG_MODELS_GPU_LOCK_FD"):
         raise RuntimeError("Session operations require a fresh outer GPU lease")
+    profile = host_policy.gpu_profile() if action != "close" else None
     with ollama.gpu_experiment_lock():
         if action == "probe":
-            states, groups = preflight()
-            return {"entry_states": states, "would_gate": groups}
+            states, groups = preflight(profile)
+            return {
+                "host_profile": profile,
+                "entry_states": states,
+                "would_gate": groups,
+            }
         job.validate_session_id(identifier)
         directory = job.SESSIONS / identifier
         if directory.is_symlink():
             raise ValueError("Aliased session directory")
         if action == "close":
             return restore(directory)
-        before, groups = preflight()
+        before, groups = preflight(profile)
         directory.mkdir(exist_ok=False)
         plan = {
             "owner": "lab-session",
+            "operator_host": socket.gethostname(),
+            "host_profile": profile,
             "before": before,
             "restoration_commands": [[CONTROLS[g], "start"] for g in reversed(groups)],
         }
@@ -154,16 +188,17 @@ def operate(action, identifier=None):
         state = {"status": "gating", "stop_attempted": []}
         job.atomic(directory / "active.json", state)
         try:
-            if observe() != before:
+            if profile == "skaia" and observe() != before:
                 raise RuntimeError("Service state changed during preflight")
             for group in groups:
                 state["stop_attempted"].append(group)
                 job.atomic(directory / "active.json", state)
                 control(group, "stop")
-            wait_for(
-                lambda states: all(v[0] == "inactive" for v in states.values()),
-                "quiet services",
-            )
+            if profile == "skaia":
+                wait_for(
+                    lambda states: all(v[0] == "inactive" for v in states.values()),
+                    "quiet services",
+                )
             job.atomic(directory / "active.json", state | {"status": "quiet"})
         except BaseException:
             restore(directory)
@@ -171,6 +206,7 @@ def operate(action, identifier=None):
         return {
             "session_id": identifier,
             "status": "quiet",
+            "host_profile": profile,
             "plan": str(directory / "restoration-plan.json"),
         }
 

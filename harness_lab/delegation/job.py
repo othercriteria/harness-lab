@@ -8,6 +8,7 @@ import json
 import os
 import re
 import signal
+import socket
 import subprocess
 import tempfile
 import time
@@ -26,7 +27,7 @@ from harness_lab.delegation.package import (
 from harness_lab.delegation.trial_evidence import TRIAL_PATH, trial_evidence
 from harness_lab.inference.endpoint import EndpointOwnershipError
 from harness_lab.inference.endpoint import process_identity as endpoint_process_identity
-from harness_lab.runtime import background
+from harness_lab.runtime import background, host_policy
 from harness_lab.runtime import ollama as lifecycle
 from harness_lab.runtime import speech as voice
 from harness_lab.runtime.control import defer_launch_signals
@@ -192,13 +193,28 @@ def require_quiet_session(identifier):
     if read(session / "active.json")["status"] != "quiet":
         raise RuntimeError("Requires an explicitly gated active work session")
     plan = session / "restoration-plan.json"
-    read(plan)
+    saved = read(plan)
+    if saved.get("operator_host", socket.gethostname()) != socket.gethostname():
+        raise ValueError("Submit on the host that opened the session")
+    profile = host_policy.policy(saved.get("host_profile", "skaia"))
+    if profile != host_policy.gpu_profile():
+        raise ValueError("Host profile differs from the active session")
+    binding = {
+        "path": str(plan),
+        "sha256": sha(plan),
+        "host_profile": profile,
+        "operator_host": socket.gethostname(),
+    }
+    if profile == "dedicated":
+        host_policy.dedicated_device()
+        host_policy.require_dedicated_idle()
+        return binding
     if any(row["ActiveState"] != "inactive" for row in background.state().values()):
         raise RuntimeError("Background workloads are not session-gated")
     for unit in (voice.TARGET, *voice.UNITS):
         if voice.systemctl("show", unit)["properties"]["ActiveState"] != "inactive":
             raise RuntimeError("Voice workloads are not session-gated")
-    return {"path": str(plan), "sha256": sha(plan)}
+    return binding
 
 
 def require_no_unclosed_jobs(store):
@@ -236,6 +252,15 @@ def submit(request, store=STORE):
             require_no_unclosed_jobs(store)
             package, config = verify_package(request["package_id"], store)
             restoration = require_quiet_session(request["session_id"])
+            if (
+                restoration.get("host_profile") == "dedicated"
+                and not (
+                    package / "runtime/harness_lab/runtime/host_policy.py"
+                ).is_file()
+            ):
+                raise ValueError(
+                    "Register this package with a dedicated-profile capable runtime"
+                )
             identifier = uuid.uuid4().hex
             job = job_path(identifier, store)
             job.mkdir()
@@ -344,22 +369,44 @@ def observed_memory_scope_closure(run, cleanup):
         return False
 
 
-def closure(run):
+def closure(run, profile="skaia"):
     """Require positive outer receipts, including partial/failed/cancelled jobs."""
-    bg = read(run / "background/summary.json")
-    vo = read(run / "voice/result.json")
-    ol = read(run / "ollama/result.json")
     mem = read(run / "memory/cleanup.json")
-    if not (
-        bg.get("restored")
-        and vo.get("states_verified")
-        and mem.get("verified")
-        and (
-            ol.get("restoration_verified")
-            or (ol.get("service_unchanged") and not ol.get("mutation_attempted"))
-        )
-    ):
+    paths = [run / "memory/cleanup.json"]
+    if not mem.get("verified"):
         raise RuntimeError("Incomplete lifecycle closure")
+    if profile == "dedicated":
+        receipt = run / "host-policy.json"
+        policy_receipt = read(receipt)
+        if (
+            policy_receipt.get("host_profile") != profile
+            or policy_receipt.get("managed_services") != []
+        ):
+            raise RuntimeError("Unexpected campaign host profile")
+        paths.append(receipt)
+    elif profile == "skaia":
+        bg = read(run / "background/summary.json")
+        vo = read(run / "voice/result.json")
+        ol = read(run / "ollama/result.json")
+        if not (
+            bg.get("restored")
+            and vo.get("states_verified")
+            and (
+                ol.get("restoration_verified")
+                or (ol.get("service_unchanged") and not ol.get("mutation_attempted"))
+            )
+        ):
+            raise RuntimeError("Incomplete lifecycle closure")
+        paths.extend(
+            run / p
+            for p in (
+                "background/summary.json",
+                "voice/result.json",
+                "ollama/result.json",
+            )
+        )
+    else:
+        raise ValueError("Invalid GPU session profile")
     experiment = run / "experiment/summary.json"
     if (run / "experiment").exists():
         summary = read(experiment)
@@ -394,15 +441,6 @@ def closure(run):
         summary = read(trial / "summary.json", limit=16 * 1024 * 1024)
         if summary.get("unsafe_cleanup"):
             raise RuntimeError("Trial reported unsafe cleanup")
-    paths = [
-        run / p
-        for p in (
-            "background/summary.json",
-            "voice/result.json",
-            "ollama/result.json",
-            "memory/cleanup.json",
-        )
-    ]
     if experiment.exists():
         paths.append(experiment)
     return {
@@ -609,7 +647,12 @@ def worker(identifier, store=STORE):
             != read(job / "state.json")["request_sha256"]
         ):
             raise ValueError("Job request changed after admission")
-        require_quiet_session(request["session_id"])
+        binding = require_quiet_session(request["session_id"])
+        if (
+            binding["sha256"]
+            != read(job / "state.json")["session_restoration"]["sha256"]
+        ):
+            raise ValueError("Session restoration plan changed after admission")
         runtime = package / "runtime"
         run = RUNS / ("delegate-" + identifier)
         command = [
@@ -635,7 +678,7 @@ def worker(identifier, store=STORE):
             command,
             request["total_seconds"],
             gpu.fileno(),
-            lambda: closure(run),
+            lambda: closure(run, binding["host_profile"]),
             lambda: collect(job, package, run),
         )
 
@@ -646,6 +689,9 @@ def recover(identifier, store=STORE):
     record = status(identifier, store)
     if record["state"] in TERMINAL:
         return record
+    binding = record.get("session_restoration", {})
+    if binding.get("operator_host", socket.gethostname()) != socket.gethostname():
+        raise ValueError("Recover the job on the host that admitted it")
     if owner_inspection(record.get("owner")) != "absent":
         raise RuntimeError(
             "Owner still live or inspection unavailable; use host inspection, cancel and wait"
@@ -654,7 +700,10 @@ def recover(identifier, store=STORE):
         raise RuntimeError("Recovery cannot borrow another lease")
     with lifecycle.gpu_experiment_lock(recovering_delegation=True):
         if (job / "launch-intent.json").exists():
-            evidence = closure(Path(record["run"]))
+            evidence = closure(
+                Path(record["run"]),
+                binding.get("host_profile", "skaia"),
+            )
         else:
             evidence = {"verified": True, "not_launched": True}
         atomic(job / "closure.json", evidence)

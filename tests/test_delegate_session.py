@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from contextlib import nullcontext
@@ -9,6 +10,7 @@ from harness_lab.delegation import session
 
 class SessionTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="skaia"))
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(patch.object(session.job, "SESSIONS", self.root))
         self.enterContext(
@@ -85,8 +87,69 @@ class SessionTests(unittest.TestCase):
             session.job.read(directory / "active.json")["status"], "restoring"
         )
         self.control.side_effect = self.change
-        self.assertTrue(session.operate("close", self.identifier)["restored"])
+        with patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="dedicated"):
+            self.assertTrue(session.operate("close", self.identifier)["restored"])
         self.assertEqual(self.states, original)
+
+    def test_dedicated_session_binds_profile_and_closes_with_changed_config(self):
+        self.enterContext(
+            patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="dedicated")
+        )
+        self.enterContext(patch.object(session.host_policy, "dedicated_device"))
+        idle = self.enterContext(
+            patch.object(session.host_policy, "require_dedicated_idle")
+        )
+        session.observe.side_effect = AssertionError("inspected Skaia services")
+        session.operate("open", self.identifier)
+        self.assertEqual(
+            session.job.require_quiet_session(self.identifier)["host_profile"],
+            "dedicated",
+        )
+        self.assertTrue(idle.called)
+        with patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="skaia"):
+            with self.assertRaisesRegex(ValueError, "differs"):
+                session.job.require_quiet_session(self.identifier)
+            self.assertEqual(session.operate("close", self.identifier)["after"], {})
+        self.control.assert_not_called()
+
+    def test_dedicated_preflight_observes_competitors_and_requires_one_gpu(self):
+        from subprocess import CompletedProcess
+
+        policy = session.host_policy
+        self.enterContext(
+            patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="dedicated")
+        )
+        with patch.object(policy.subprocess, "check_output", return_value=""):
+            with self.assertRaisesRegex(RuntimeError, "one inspectable"):
+                session.operate("probe")
+        for compute_rows, servers in [("9\n", ""), ("", "12\n"), ("[N/A]\n", "")]:
+            with (
+                self.subTest(compute_rows=compute_rows, servers=servers),
+                patch.object(
+                    policy.subprocess,
+                    "check_output",
+                    side_effect=["GPU-123\n", compute_rows],
+                ),
+                patch.object(
+                    policy.subprocess,
+                    "run",
+                    return_value=CompletedProcess([], 0 if servers else 1, servers),
+                ),
+                self.assertRaisesRegex(RuntimeError, "another inference server"),
+            ):
+                session.operate("open", self.identifier)
+        self.control.assert_not_called()
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_cpu_or_invalid_policy_cannot_acquire_gpu(self):
+        for value in ("cpu", "typo"):
+            with (
+                self.subTest(value=value),
+                patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE=value),
+            ):
+                with self.assertRaises(ValueError):
+                    session.operate("open", self.identifier)
+        session.ollama.gpu_experiment_lock.assert_not_called()
 
     def test_busy_lock_and_invalid_id_cannot_change_services(self):
         with self.assertRaises(ValueError):

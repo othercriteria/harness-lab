@@ -190,6 +190,13 @@ class DelegateJobTests(unittest.TestCase):
         self.assertTrue(result["cleanup_verified"])
         self.assertTrue(jobs.read(self.job / "closure.json")["not_launched"])
 
+    def test_recovery_requires_the_admitting_host(self):
+        jobs.update(self.job, "running", session_restoration={"operator_host": "other"})
+        with patch.object(lifecycle, "gpu_experiment_lock") as lock:
+            with self.assertRaisesRegex(ValueError, "host that admitted"):
+                jobs.recover(self.identifier, self.root)
+        lock.assert_not_called()
+
     def test_live_owner_cannot_be_recovered(self):
         jobs.update(self.job, "running", owner=jobs.process_identity(os.getpid()))
         with patch.object(lifecycle, "gpu_experiment_lock") as lock:
@@ -293,6 +300,17 @@ class DelegateJobTests(unittest.TestCase):
         jobs.atomic(receipt.parent / "summary.json", {"unsafe_cleanup": "lost scope"})
         with self.assertRaisesRegex(RuntimeError, "unsafe cleanup"):
             jobs.closure(run)
+
+    def test_dedicated_closure_requires_memory_and_owned_cleanup(self):
+        run = self.receipts()
+        jobs.atomic(run / "host-policy.json", {"host_profile": "dedicated", "managed_services": []})
+        (run / "background/summary.json").unlink()
+        self.assertTrue(jobs.closure(run, "dedicated")["verified"])
+        with self.assertRaises(FileNotFoundError):
+            jobs.closure(run, "skaia")
+        jobs.atomic(run / "memory/cleanup.json", {"verified": False})
+        with self.assertRaisesRegex(RuntimeError, "Incomplete lifecycle"):
+            jobs.closure(run, "dedicated")
 
     def test_missing_experiment_summary_is_not_success(self):
         run = self.receipts()

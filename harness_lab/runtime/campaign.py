@@ -6,6 +6,7 @@ import os
 import shutil
 from pathlib import Path
 
+from harness_lab.runtime import host_policy
 from harness_lab.runtime.protocol import (
     RUNS_ROOT,
     admit_tasks,
@@ -92,6 +93,7 @@ def main():
     ]
     if args.prefix_warmup_request:
         command.extend(["--prefix-warmup-request", str(args.prefix_warmup_request)])
+    host = host_policy.gpu_profile()
     wrappers = [
         (
             "with_memory_scope.py",
@@ -109,14 +111,27 @@ def main():
                 "--whole-command-global-guard",
             ],
         ),
-        ("with_ollama_released.py", "ollama", ["--command-timeout", str(budget + 120)]),
-        ("with_speech_released.py", "voice", ["--command-timeout", str(budget + 300)]),
-        (
-            "with_background_released.py",
-            "background",
-            ["--command-timeout", str(budget + 600)],
-        ),
     ]
+    if host == "dedicated":
+        wrappers.append(("with_dedicated_gpu.py", "", []))
+    else:
+        wrappers += [
+            (
+                "with_ollama_released.py",
+                "ollama",
+                ["--command-timeout", str(budget + 120)],
+            ),
+            (
+                "with_speech_released.py",
+                "voice",
+                ["--command-timeout", str(budget + 300)],
+            ),
+            (
+                "with_background_released.py",
+                "background",
+                ["--command-timeout", str(budget + 600)],
+            ),
+        ]
     for script, name, flags in wrappers:
         command = [
             python,
