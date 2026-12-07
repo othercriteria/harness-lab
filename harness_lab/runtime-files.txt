@@ -95,6 +95,7 @@ runtime/sources.py
 delegation/apply.py
 delegation/job.py
 delegation/landing.py
+delegation/delivery.py
 delegation/package.py
 delegation/conditions.py
 verification/memo_length.py

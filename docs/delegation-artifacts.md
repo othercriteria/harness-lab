@@ -124,3 +124,22 @@ closure, so they remain readable even if the raw trace moves later.
   files and manifest.
 - **Applying a change**: a separate outer action. `check_application_base` is
   a preflight check only; nothing here applies, and `applied` stays `false`.
+
+## Follow a delivery into the receiving repository
+
+Open the delegated job in Observatory and read **Delivery** above the timeline. The frozen verifier checked the original Worker submission. The Lab review identifies the selected artifact and any repairs. For a repaired submission, **View repaired patch** shows the bound diff when it fits the 128 KiB preview. The full artifact is available via the staging command. “Applied to checkout” records a local write. The receiving PR is where its maintainer decides what to take.
+
+After opening a receiving GitHub PR, the outer Maintainer can attach it to an applied job. Run this from the Lab repository. Supply the full commit you verified and describe the specific checks you ran against it.
+
+```sh
+python3 -m harness_lab.delegation.delivery "$job" --pr "$pr_url" \
+  --checkout "$receiving_checkout" --revision "$checked_commit" --checks "$observed_results"
+```
+
+The command compares the reviewed changed files and their modes with Git objects in the named checkout, records the commit and its tree, and reads the PR through the operator’s GitHub CLI. The check description is the Maintainer’s attestation. A PR head that has moved is displayed alongside the original checked revision. Opening or refreshing Observatory reads local receipts only. To refresh the observation after a receiving decision, run the following command. A failed GitHub lookup preserves the last successful observation and its timestamp.
+
+```sh
+python3 -m harness_lab.delegation.delivery "$job"
+```
+
+The observation lives in the outer job directory as `delivery.json`. A local-only job needs no GitHub configuration. For a closed alternative PR, follow the discussion to see whether parts were incorporated elsewhere. [Footsteps handoff example](../results/receiving-footsteps-243.md)

@@ -468,7 +468,7 @@ for(const [step,label] of [[{tool_calls:[{function_name:'bash'}]},'bash'],[{reas
   assert.match(text(summary),new RegExp(label));
 }
 
-context.delegatedRun={name:'delegate-example',kind:'delegated',state:'complete',trials:[{name:'trial-00-delegated-task',kind:'delegated',state:'no clean submission',clean:false}],delegation:{label:'Docs <script> remains text',state:{state:'completed',cleanup_verified:true},result:{dispatch_seconds:190,result:{checks_passed:null}},outer_review:{decision:'accepted_with_repairs'},application:{applied:true}}};
+context.delegatedRun={name:'delegate-example',kind:'delegated',state:'complete',trials:[{name:'trial-00-delegated-task',kind:'delegated',state:'outer review accepted with repairs · applied to checkout',clean:false}],delegation:{label:'Docs <script> remains text',state:{state:'completed',cleanup_verified:true},result:{dispatch_seconds:190,result:{checks_passed:null}},outer_review:{decision:'accepted_with_repairs'},application:{applied:true}}};
 context.delegatedTrace={summary:{work_kind:'delegated_repository',clean_agent_completion:false,task_wall_seconds:165},events:[],artifacts:[]};
 vm.runInContext("state.trial='trial-00-delegated-task';render(delegatedRun,delegatedTrace)",context);
 assert.match(text(elements.get('metrics')),/UNVERIFIED Independent checks/);
@@ -481,6 +481,20 @@ assert.doesNotMatch(text(elements.get('metrics')),/USEFUL WORK|LIFECYCLE CHECK|D
 assert.equal(elements.get('record-type').textContent,'DELEGATED REPOSITORY WORK');
 assert.equal(elements.get('title').textContent,'Docs <script> remains text');
 assert.equal(elements.get('job-details').hidden,false);
+const record={pr:'https://github.com/owner/repo/pull/10',revision:'1'.repeat(40),
+  tree:'2'.repeat(40),head:'3'.repeat(40),checks:'Revised tree passed three checks',
+  state:'OPEN',observed_at:'2026-12-07T15:00:00Z'};
+context.delegatedRun.delegation.delivery=record;
+vm.runInContext('render(delegatedRun,delegatedTrace)',context);
+assert.match(text(elements.get('delivery-steps')),/Revised tree passed three checks/);
+assert.match(text(elements.get('delivery-steps')),/observed PR head differs/);
+assert.match(text(elements.get('delivery-steps')),/Receiving maintainer/);
+context.delegatedRun.trials[0].state='outer review needs reconciliation';
+vm.runInContext('render(delegatedRun,delegatedTrace)',context);
+assert.doesNotMatch(text(elements.get('delivery-steps')),/Receiving PR #10/);
+assert.match(text(elements.get('delivery-steps')),/reconcile receipts/);
+context.delegatedRun.trials[0].state='outer review accepted with repairs · applied to checkout';
+delete context.delegatedRun.delegation.delivery;
 for(const [fmt,label] of [['compact','Compact review diff'],['mixed','Compact and recorded hunks'],['recorded','Recorded diff'],['recorded_truncated','Recorded diff · preview truncated']]){
   context.delegatedTrace.diff_format=fmt;
   context.delegatedTrace.diff='+<script>literal patch</script>';

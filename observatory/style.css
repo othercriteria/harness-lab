@@ -10,3 +10,11 @@ aside{min-width:0}.artifact-bar{flex-wrap:wrap}@media(max-width:850px){.shell{gr
 .replay-calls{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.6rem 0}
 .replay-calls th,.replay-calls td{text-align:right;padding:.4rem .8rem;border-bottom:1px solid var(--line)}
 .replay-calls th:first-child,.replay-calls td:first-child{text-align:left}
+
+#delivery {margin:1em 0}
+#delivery-steps {display:grid;grid-template-columns:minmax(9rem,auto) 1fr;gap:.45rem 1rem}
+#delivery-steps dt {font-weight:600}
+#delivery-steps dd {margin:0;min-width:0;overflow-wrap:anywhere}
+#delivery-steps dd>* {display:block}
+#delivery-steps a {color:inherit;text-decoration:underline}
+@media(max-width:650px){#delivery-steps{display:block}#delivery-steps dd{margin:.2rem 0 .8rem}}

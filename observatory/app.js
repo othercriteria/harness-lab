@@ -265,15 +265,69 @@ function costBreakdown(value){
   $('cost-coverage').textContent=c?`Full-trial coverage: ${c.timed_requests}/${c.requests} request timings; ${c.responses}/${c.requests} responses; backend prefill/generation reports ${c.backend_prompt_reports}/${c.backend_decode_reports}. ${c.trajectory_available?'Tool counts use the latest saved trajectory.':'Saved trajectory unavailable; tool counts/edit times unknown.'}${c.trajectory_truncated?' Trajectory exceeds the display reader’s size bound.':''}`:'';
   $('cost-note').textContent=value.note||'';
 }
+function deliverySteps(run,trace,decision,verified){
+  const panel=$('delivery'), rows=$('delivery-steps');
+  panel.hidden=run.kind!=='delegated';
+  rows.replaceChildren();
+  if(panel.hidden)return;
+  const job=run.delegation;
+  function row(label,...content){
+    const value=node('dd');value.append(...content);rows.append(node('dt',label),value);
+  }
+  const result=job?.result?.result, check=result?.checks_passed??trace?.summary?.independent_checks_passed;
+  const original=result?.artifact?.manifest_sha256||(verified && job.outer_review.artifact==='artifact'?job.outer_review.artifact_sha256:null);
+  const review=verified?job.outer_review:null;
+  const id=value=>node('code',value);
+  const txt=value=>node('span',value);
+  const submission=original?id(original):txt(job?.state?.state==='running'?'Worker running':'Artifact identity unavailable');
+  if(trace?.diff){
+    const button=node('button','View submitted patch');
+    button.onclick=()=>{document.querySelector('.tab[data-tab="result"]').click();$('diff-title').scrollIntoView();};
+    row('Worker submission',submission,button);
+  }else row('Worker submission',submission);
+  row('Frozen verifier',txt(check===true?'Passed on the Worker submission':check===false?'Failed on the Worker submission':'Result unavailable'));
+  row('Lab review at handoff',txt(decision||'Awaiting job evidence'),...(review?.notes?[txt(review.notes)]:[]));
+  if(review?.artifact_sha256)row('Reviewed artifact',id(review.artifact_sha256));
+  if(review?.artifact==='reviewed-artifact' && job.reviewed_diff){
+    const details=node('details');
+    details.append(node('summary','View repaired patch'),node('pre',job.reviewed_diff));
+    row('Reviewed changes',details);
+  }
+  if(review?.verification)row('Maintainer verification',txt(review.verification));
+  const record=job?.delivery;
+  const applied=decision?.endsWith(' · applied to checkout');
+  if(!record || !applied || record.error){
+    let next='Lab Maintainer · review or record delivery';
+    if(!job || ['accepted','starting','queued','running'].includes(job.state?.state))next='Delegate · awaiting job completion';
+    if(review?.decision==='rejected')next='Lab Maintainer · rejected this submission';
+    if(decision?.includes('reconciliation') || record?.error || (record && !applied))next='Lab Maintainer · reconcile receipts';
+    row('Receiver',txt('No verified receiving observation'));
+    row('Next decision',txt(next));
+    return;
+  }
+  const repo=record.pr.slice(0,record.pr.lastIndexOf('/pull/'));
+  function link(label,url){
+    const a=node('a',label);a.setAttribute('href',url);return a;
+  }
+  row('Proposed revision',link(record.revision,repo+'/commit/'+record.revision),txt('Tree '+record.tree));
+  row('Checks on proposed revision',txt(record.checks));
+  row('Receiver',link('Receiving PR #'+record.pr.split('/').pop(),record.pr),
+      txt(record.state.toLowerCase()+' · observed '+record.observed_at),
+      txt('Observed PR head '+record.head));
+  if(record.merge_commit)row('Merge commit',link(record.merge_commit,repo+'/commit/'+record.merge_commit));
+  if(record.head!==record.revision)row('Revision changed',txt('The observed PR head differs from the checked proposal. Its checks require separate evidence.'));
+  row('Next decision',txt(record.state==='OPEN'?'Receiving maintainer · review on the PR':'PR '+record.state.toLowerCase()+' · see the receiving discussion for what landed'));
+}
 function delegatedMetrics(run,trace){
   const job=run.delegation, result=job?.result?.result, summary=trace?.summary;
   const check=result?.checks_passed??summary?.independent_checks_passed;
   const useKind=job?.classification?.kind;
+  const verdict=run.trials.find(t=>t.name===state.trial)?.state;
   return [['Use',useKind==='lifecycle_acceptance'?'LIFECYCLE CHECK':useKind==='diagnostic_replay'?'DIAGNOSTIC REPLAY':useKind==='useful_work'?'USEFUL WORK':'UNCLASSIFIED'],['Execution',job?.state?.state||run.state],
     ['Independent checks',check===true?'PASS':check===false?'FAIL':'UNVERIFIED'],
     ['Clean model completion',summary?.clean_agent_completion===true?'YES':summary?.clean_agent_completion===false?'NO':run.archived_example?'UNAVAILABLE':'PENDING'],
-    ['Outer acceptance',(job?.outer_review?.decision||(run.archived_example?'UNAVAILABLE':'PENDING')).replaceAll('_',' ')],
-    ['Applied',job?.application?.applied===true?'YES':job?.state?.applied===false||!run.archived_example?'NO':'UNAVAILABLE'],
+    ['Outer acceptance',verdict?.startsWith('outer review ')?verdict.slice('outer review '.length).split(' · ')[0]:run.archived_example?'UNAVAILABLE':'PENDING'],
+    ['Applied to checkout',verdict?.endsWith(' · applied to checkout')?'YES':job?.application?'UNCONFIRMED':run.archived_example?'UNAVAILABLE':'NO'],
     ['Dispatch to artifact',secs(job?.result?.dispatch_seconds??job?.state?.dispatch_seconds)],
     ['Worker task time',secs(summary?.task_wall_seconds)],
     ['Cleanup',job?.state?.cleanup_verified===true?'VERIFIED':'PENDING']];
@@ -287,9 +341,10 @@ function jobDetails(run,trace){
   const selected=run.trials.find(t=>t.name===state.trial);
   const decision=selected?.state;
   const label=run.delegation?.outer_review?.decision?.replaceAll('_',' ');
-  const verifiedReview=label && (decision===`outer review ${label}` || decision===`outer review ${label} · applied`);
+  const verifiedReview=label && (decision===`outer review ${label}` || decision===`outer review ${label} · applied to checkout`);
   review.hidden=!(verifiedReview && run.delegation?.outer_review?.notes);
   review.textContent=review.hidden?'':run.delegation.outer_review.notes;
+  deliverySteps(run,trace,decision,verifiedReview);
   $('job-details').hidden=!delegated;
   $('outcome-title').textContent=delegated?'Worker result and unverified handoff':run.kind==='harbor'?(['Terminus-2','pi'].includes(selected?.runner||trace?.runner)?'Harbor verifier':'Harbor verifier and Worker handoff'):'Verified outcome';
   const diffFormat={compact:'Compact review diff',mixed:'Compact and recorded hunks',recorded:'Recorded diff',recorded_truncated:'Recorded diff · preview truncated'};
