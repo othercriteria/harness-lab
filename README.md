@@ -14,7 +14,7 @@ In the follow-up experiment, the Worker submitted directly in both runs where it
 
 ## Try the Lab
 
-**Bringing an issue from another repository?** Prepare a bounded assignment on CPU, hand it to a Lab operator and check the proposed revision before taking it. [Receiving repository guide](docs/receiving-repository.md)
+**Bringing an issue from another repository?** Prepare a bounded assignment and its acceptance check on CPU, then follow it through dispatch and review. [Receiving repository guide](docs/receiving-repository.md)
 
 - **In a browser**, review the accepted patch and rejected handoff in the [worked example](examples/reviewing-worker-output/README.md).
 - **On CPU**, start at the root of a clone on Linux with Git and Python 3.13. The command below checks three recorded evidence files against their inventory. Then follow the [walkthrough instructions](examples/reviewing-worker-output/README.md) to run the 14 policy tests using the bundled files from development revision `8f98938c`. For checks on the current revision, run `poe check` in the dev shell. [Hosted CI workflow](.github/workflows/ci.yml) · [Developer checks](docs/operations.md#portable-developer-checks)
