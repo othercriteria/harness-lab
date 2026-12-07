@@ -2,6 +2,8 @@
 
 Harbor runs Worker and Terminus-2 on selected Terminal-Bench 2.1 tasks using local Qwen and Inkling models. Terminus-2 sends keystrokes to a persistent terminal. Worker uses its usual native tools and a fresh shell for each command. Both agents work in disposable containers. Harbor transfers each submitted artifact into a separate offline verifier and records the upstream reward. [Terminus-2 baseline](https://github.com/othercriteria/harness-lab/issues/78) · [Worker smoke](https://github.com/othercriteria/harness-lab/issues/79)
 
+If you are qualifying a model on your own hardware, choose one supported task relevant to your workload. Start with the setup and CPU controls below. For the scored comparison, give each candidate the same prepared task and verifier, harness, execution budget and warmup conditions. Save both the upstream reward and the trace so you can inspect what the verifier covered. The restoring GPU command in this guide is specific to the reference workstation. Another host needs an operator-owned local endpoint and appropriate GPU lifecycle controls. For a first GPU checkout with the Lab’s dedicated host profile, the [native task ladder](../../docs/ladder.md#choosing-a-recipe-for-your-workstation) has the shorter setup path.
+
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
 The [G-code transcription panel](gcode-to-text.md) compares Inkling across Worker, Terminus-2 and pi, plus Qwen on Worker, against one independently solved Terminal-Bench 2.1 fixture.
@@ -15,7 +17,7 @@ From the Lab dev shell on Linux with Docker Compose, prepare the locked Worker e
 ```sh
 uv sync --locked
 example="$PWD/examples/harbor-terminus"
-export HARBOR_SMOKE_ROOT=/bulk/dlk/local-harness/research/my-coq-smoke
+export HARBOR_SMOKE_ROOT="$LOCAL_HARNESS_ROOT/research/my-coq-smoke"
 poe harbor-setup "$HARBOR_SMOKE_ROOT" prove-plus-comm
 ```
 
