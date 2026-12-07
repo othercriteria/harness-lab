@@ -45,8 +45,10 @@ import time
 import urllib.request
 from pathlib import Path
 
+from harness_lab.runtime.paths import LAB_ROOT, MODELS_ROOT
+
 ORIGIN = "http://127.0.0.1:11434"
-BULK = Path("/bulk/dlk/local-harness")
+BULK = LAB_ROOT
 CANCELLATION_SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 RESTORATION_IDLE_WAIT_SECONDS = 60
 RESTORATION_CONNECTION_TIMEOUT_SECONDS = 5
@@ -188,7 +190,7 @@ def require_delegation_closed(jobs=BULK / "delegation/jobs"):
 
 @contextlib.contextmanager
 def gpu_experiment_lock(
-    root=Path("/bulk/dlk/big-local-models"), *, recovering_delegation=False
+    root=MODELS_ROOT, *, recovering_delegation=False
 ):
     """Acquire the canonical lock, or duplicate a validated inherited descriptor.
 
@@ -827,7 +829,7 @@ def main():
         parser.error("Provide a command after -- and positive finite timeouts")
     output = args.output.resolve()
     if not output.is_relative_to(BULK.resolve()):
-        parser.error("Evidence must remain under /bulk/dlk/big-local-models")
+        parser.error(f"Evidence must remain under {BULK}")
     output.mkdir(parents=True, exist_ok=False)
     parent = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY)
     try:

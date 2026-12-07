@@ -89,6 +89,7 @@ verification/fixtures.py
 verification/git.py
 verification/git_task.py
 runtime/host_memory.py
+runtime/paths.py
 runtime/protocol.py
 runtime/python_test_library.py
 runtime/sources.py

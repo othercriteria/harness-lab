@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 
 from harness_lab.call_budget import MAX_CALLS
+from harness_lab.runtime.paths import RUNS_ROOT as RUNS_ROOT
 
 PROJECT = Path(__file__).resolve().parents[2]
-RUNS_ROOT = Path("/bulk/dlk/local-harness/runs")
 
 
 RETIRED_OPTIONS_SOURCE_COMMIT = "7ab9ff805a86d9587393a7c20ee436ace793563b"

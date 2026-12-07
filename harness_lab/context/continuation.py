@@ -12,6 +12,7 @@ from harness_lab.context.scoped_context import ledger
 from harness_lab.context.scoped_runtime import ScopeRuntime
 from harness_lab.evidence.citations import read_archived_message
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
+from harness_lab.runtime.paths import LAB_ROOT, RUNS_ROOT
 from harness_lab.runtime.sandbox import write_json
 from harness_lab.tools.read_file import read_bytes
 from harness_lab.tools.run_checks import snapshot
@@ -125,7 +126,7 @@ def archive_boundary_history(source, output, through):
 
 def load_case(directory):
     directory = Path(directory).resolve()
-    if not directory.is_relative_to("/bulk/dlk/local-harness/research"):
+    if not directory.is_relative_to(LAB_ROOT / "research"):
         raise ValueError("Continuation case must be a staged project-bulk artifact")
     info = read(directory / "manifest.json")
     for relative, expected in info["files"].items():
@@ -137,7 +138,7 @@ def load_case(directory):
         ):
             raise ValueError("Continuation fixture binding mismatch")
     source = Path(info["source_trial"]).resolve()
-    if not source.is_relative_to("/bulk/dlk/local-harness/runs"):
+    if not source.is_relative_to(RUNS_ROOT):
         raise ValueError("Unexpected historical source")
     summary = read(source / "summary.json")
     if sha(source / "summary.json") != info["source_summary_sha256"]:

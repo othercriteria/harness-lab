@@ -1,0 +1,190 @@
+"""Exercise fresh-process operator settings and boundaries for relocated stores."""
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from harness_lab.delegation.package import profile_dependencies
+from harness_lab.inference import serve_trial
+from harness_lab.inference.registry import verify_weight
+from harness_lab.runtime import paths
+from scripts import lab
+
+
+class OperatorRootsTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+
+    def test_fresh_process_agrees_on_stores_and_inherited_lease(self):
+        experiment = self.root / "experiment"
+        models = self.root / "weights"
+        models.mkdir()
+        code = """
+import json
+import os
+from harness_lab.delegation import job
+from harness_lab.inference.registry import REGISTRY
+from harness_lab.observatory.server import DEFAULT_ROOT
+from harness_lab.runtime import memory_scope, ollama, protocol
+from scripts.lab import prepare_storage
+
+experiment = prepare_storage()
+with ollama.gpu_experiment_lock() as lease:
+    os.environ["BIG_MODELS_GPU_LOCK_FD"] = str(lease.fileno())
+    fd = memory_scope.inherited_lock()
+    assert os.path.samestat(os.fstat(fd), os.fstat(lease.fileno()))
+    os.close(fd)
+    with ollama.gpu_experiment_lock() as child:
+        assert os.path.samestat(os.fstat(child.fileno()), os.fstat(lease.fileno()))
+    with (experiment / "unrelated").open("w") as other:
+        os.environ["BIG_MODELS_GPU_LOCK_FD"] = str(other.fileno())
+        try:
+            memory_scope.inherited_lock()
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("accepted unrelated lock")
+    print(json.dumps(list(map(str, [job.STORE, job.SESSIONS, job.RUNS, protocol.RUNS_ROOT,
+                                    DEFAULT_ROOT, REGISTRY, lease.name]))))
+"""
+        env = os.environ.copy()
+        env.pop("BIG_MODELS_GPU_LOCK_FD", None)
+        env.update(LOCAL_HARNESS_ROOT=str(experiment), BIG_MODELS_ROOT=str(models))
+        result = subprocess.check_output(
+            [sys.executable, "-S", "-c", code],
+            env=env,
+            cwd=Path(__file__).resolve().parents[1],
+            text=True,
+        )
+        self.assertEqual(
+            list(map(Path, json.loads(result))),
+            [
+                experiment / "delegation",
+                experiment / "sessions",
+                experiment / "runs",
+                experiment / "runs",
+                experiment / "runs",
+                experiment / "registry/v1",
+                models / "gpu-experiment.lock",
+            ],
+        )
+        for child in ("sessions", "runs", "cache/uv"):
+            self.assertTrue((experiment / child).is_dir())
+
+    def test_original_mount_guard_and_escaping_child(self):
+        other = {"returncode": 0, "stdout": "/dev/nvme0n1"}
+        self.assertFalse(lab.storage_mount_ok(paths.DEFAULT_LAB_ROOT, other))
+        self.assertTrue(
+            lab.storage_mount_ok(
+                paths.DEFAULT_LAB_ROOT, dict(other, stdout="slowdisk/bulk")
+            )
+        )
+        self.assertFalse(lab.storage_mount_ok(self.root, {"returncode": 1}))
+        (self.root / "runs").symlink_to(self.root.parent, target_is_directory=True)
+        with patch.object(lab, "storage", return_value=(self.root, self.root, other)):
+            with self.assertRaisesRegex(RuntimeError, "escapes"):
+                lab.prepare_storage()
+
+    def test_config_defaults_and_invalid_explicit_roots(self):
+        with patch.dict(os.environ, clear=True):
+            self.assertEqual(
+                paths.configured_root("LOCAL_HARNESS_ROOT", paths.DEFAULT_LAB_ROOT),
+                paths.DEFAULT_LAB_ROOT,
+            )
+            for value in ("relative", "/", "/bulk/dlk", "/mnt/a/../b"):
+                with (
+                    self.subTest(value=value),
+                    patch.dict(os.environ, LOCAL_HARNESS_ROOT=value),
+                ):
+                    with self.assertRaises(ValueError):
+                        paths.configured_root(
+                            "LOCAL_HARNESS_ROOT", paths.DEFAULT_LAB_ROOT
+                        )
+
+    def test_profile_locations_verify_target_and_draft_in_custom_store(self):
+        def artifact(name):
+            payload = name.encode()
+            file = {
+                "path": "model.gguf",
+                "size": len(payload),
+                "sha256": hashlib.sha256(payload).hexdigest(),
+            }
+            record = {"id": name, "revision": "1" * 40, "files": [file]}
+            directory = self.root / "models" / name / record["revision"]
+            directory.mkdir(parents=True)
+            (directory / file["path"]).write_bytes(payload)
+            return record
+
+        target = artifact("target")
+        draft = artifact("draft")
+        target["storage_root"] = str(paths.DEFAULT_LAB_ROOT)
+        profile = {"artifact": target, "draft_artifact": draft, "server_args": []}
+
+        with (
+            patch.object(serve_trial, "MODELS_ROOT", self.root),
+            patch.object(
+                serve_trial,
+                "verify_weight",
+                side_effect=lambda *args, **kw: verify_weight(
+                    *args, **kw, registry=self.root / "registry"
+                ),
+            ),
+        ):
+            verified = serve_trial.verify_profile_weights(profile, mode="full")
+            self.assertEqual(set(verified), {"target", "draft"})
+            file = draft["files"][0]
+            path = serve_trial.weight_path(draft, file)
+            path.write_bytes(b"wrong")
+            with self.assertRaisesRegex(RuntimeError, "hash mismatch"):
+                serve_trial.verify_profile_weights(profile, mode="full")
+            path.unlink()
+            path.symlink_to(self.root / "unrelated")
+            for bad in (file, {"path": "../other"}, {"path": "/outside"}):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    serve_trial.weight_path(draft, bad)
+            with self.assertRaisesRegex(ValueError, "Unknown model storage"):
+                serve_trial.weight_path(
+                    dict(target, storage_root="/elsewhere"), target["files"][0]
+                )
+
+        with patch.object(serve_trial, "MODELS_ROOT", paths.DEFAULT_MODELS_ROOT):
+            self.assertTrue(
+                serve_trial.weight_path(target, target["files"][0]).is_relative_to(
+                    paths.DEFAULT_LAB_ROOT
+                )
+            )
+            self.assertTrue(
+                serve_trial.weight_path(draft, file).is_relative_to(
+                    paths.DEFAULT_MODELS_ROOT
+                )
+            )
+
+    def test_external_chat_template_is_bound_only_when_used(self):
+        relative = Path("research/gpt-oss20b-admission-001/tool-template.jinja")
+        template = str(paths.DEFAULT_LAB_ROOT / relative)
+        pins = {template: "template digest", "/nix/store/other": "other digest"}
+        freeze = {"runtime_dependencies": pins}
+        self.assertEqual(
+            profile_dependencies(freeze, {"server_args": []}),
+            {"/nix/store/other": "other digest"},
+        )
+        with patch.object(paths, "LAB_ROOT", self.root):
+            for args in (
+                ["--chat-template-file", template],
+                [f"--chat-template-file={template}"],
+            ):
+                profile = {"server_args": args}
+                self.assertEqual(profile_dependencies(freeze, profile), pins)
+                self.assertIn(
+                    str(self.root / relative),
+                    " ".join(serve_trial.resolved_server_args(profile)),
+                )
+                self.assertIn(template, " ".join(args))

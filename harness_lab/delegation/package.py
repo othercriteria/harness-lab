@@ -19,12 +19,13 @@ from harness_lab.delegation.artifacts import (
     load_snapshot,
 )
 from harness_lab.delegation.conditions import MemoLength
+from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, relocated_dependency
 from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 from harness_lab.runtime.sources import copy_package
 from harness_lab.verification.delegated import validate_plan
 
 PROJECT = Path(__file__).resolve().parents[2]
-STORE = Path("/bulk/dlk/local-harness/delegation")
+STORE = LAB_ROOT / "delegation"
 TASK = "delegated-task"
 
 
@@ -128,6 +129,16 @@ def _task_text(brief, snapshot, apprentice_notes, condition):
     return "\n".join(lines) + "\n"
 
 
+def profile_dependencies(freeze, profile):
+    # The shared freeze also captured GPT-OSS's external chat template. New
+    # packages include that pin only when the selected backend consumes it.
+    pins = freeze["runtime_dependencies"].copy()
+    template = str(DEFAULT_LAB_ROOT / "research/gpt-oss20b-admission-001/tool-template.jinja")
+    if all(template not in arg for arg in profile.get("server_args", [])):
+        pins.pop(template, None)
+    return pins
+
+
 def verify_package(identifier, store=STORE):
     root = package_path(identifier, store)
     return root, verify_contents(root, identifier)
@@ -158,6 +169,8 @@ def verify_contents(root, identifier):
         path = Path(name)
         if path.is_relative_to(frozen_venv):
             path = runtime_venv / path.relative_to(frozen_venv)
+        else:
+            path = relocated_dependency(path)
         if sha(path) != expected_digest:
             raise ValueError(f"Changed harness dependency: {path}")
     snapshot, _ = load_snapshot(root / "source")
@@ -362,7 +375,7 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
                 "editable": notes_enabled and "SUBAGENTS.md" in contract["allowed_write_paths"],
             },
             "venv": str(project / ".venv"),
-            "runtime_dependencies": freeze["runtime_dependencies"],
+            "runtime_dependencies": profile_dependencies(freeze, profiles[recipe["profile"]]),
             "files": file_manifest(pending),
         }
         if condition is not None:

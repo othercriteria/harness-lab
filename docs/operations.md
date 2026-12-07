@@ -4,9 +4,23 @@
 
 For the CPU walkthrough, start in the repository root with Linux, Git and Python 3.13. No model download, private storage or GPU is needed. [Reader walkthrough](../examples/reviewing-worker-output/README.md)
 
-For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`. The flake supplies Git, Python, Node and the pinned quality tools. Live inference also needs local model weights and a compatible inference backend. The workstation recipes expect the private model and experiment stores below `/bulk/dlk`, a Linux user service manager, Bubblewrap and GPU service controls. A port should supply its own storage, backend, weight and service bindings and verify isolation on the target host before launching model code. This release has no live DGX Spark measurement.
+For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`. The flake supplies Git, Python, Node and the pinned quality tools. Live inference also needs local model weights and a compatible inference backend. The live recipes also use a Linux user service manager, Bubblewrap and workstation-specific GPU service controls. Verify the backend, service bindings and isolation on a new host before dispatch. [Host checks](../scripts/lab.py) · [Sandbox boundary](isolation.md)
 
-`./lab doctor` inspects the workstation setup. `./lab setup` is specific to the original storage layout. Check the paths and guard conditions before using it on a new machine. [Host checks](../scripts/lab.py) · [Sandbox boundary](isolation.md)
+### Choose the operator directories
+
+Set both variables before entering the dev shell. Use dedicated absolute paths on storage provisioned for the experiment. For example, on a second workstation:
+
+```sh
+export LOCAL_HARNESS_ROOT=/srv/harness-lab
+export BIG_MODELS_ROOT=/srv/model-store
+nix develop
+python scripts/lab.py setup
+python scripts/lab.py doctor --probe-write
+```
+
+- `LOCAL_HARNESS_ROOT` holds runs, session restoration records, delegated packages and jobs, verification receipts and the uv cache. Observatory reads `runs/` here. Setup checks the backing mount and creates `runs/`, `sessions/` and `cache/uv/`.
+- `BIG_MODELS_ROOT` must exist and allow the operator to open or create `gpu-experiment.lock`. Put each pinned file at `$BIG_MODELS_ROOT/models/<artifact.id>/<revision>/<file.path>`, including the draft when the recipe declares one. The launcher verifies each file against its recorded size and digest. All launchers sharing a GPU must use the same physical lock file and experiment store so they also see outstanding jobs and restoration records.
+- The original defaults are `/bulk/dlk/local-harness` and `/bulk/dlk/big-local-models`, respectively. The original experiment directory retains its `slowdisk/bulk` mount check. With the original model-store default, profiles that historically placed weights in `/bulk/dlk/local-harness/models` still find them there. An alternate model store consolidates both layouts.
 
 ## Publishing an unscored inference replay
 
@@ -97,7 +111,7 @@ HF_HOME=/bulk/dlk/local-harness/cache/huggingface hf download \
 
 ## Delegated work (MVP)
 
-The preparation example reconstructs a complete historical assignment offline. The portable spec identifies the starter files, allowed edits, structural check, budgets and historical recipe. The included registries resolve profile and protocol inputs relative to the project and verify their original content hashes. The launch arguments still identify hardware, weights and backend paths on the measured workstation. Registration and dispatch check the frozen Python dependency digests against the checkout’s selected virtual environment. External dependency paths retain their recorded locations and digests. A host with different inputs needs a new verified freeze. On a port, document a new recipe identity for changed model or configuration bytes. [Preparing a package](../examples/preparing-worker-package/README.md) · [Delegate recipes](../configs/delegate-recipes-v1.json) · [Review and application](delegation-artifacts.md)
+The preparation example reconstructs a complete historical assignment offline. The portable spec identifies the starter files, allowed edits, structural check, budgets and historical recipe. The included registries resolve profile and protocol inputs relative to the project and verify their original content hashes. The launch arguments still identify hardware, weights and backend paths on the measured workstation. Registration and dispatch check the frozen Python dependency digests against the checkout’s selected virtual environment. New packages select the GPT-OSS external chat template only for recipes that use it. Lab-owned dependency paths follow the experiment root. Nix store paths and dependency digests remain pinned. A host with different inputs needs a new verified freeze. On a port, document a new recipe identity for changed model or configuration bytes. [Preparing a package](../examples/preparing-worker-package/README.md) · [Delegate recipes](../configs/delegate-recipes-v1.json) · [Review and application](delegation-artifacts.md)
 
 A live operator must schedule one GPU workload at a time, check active requests, record the session-entry state of `gpu-voice` and `ollama-background` and verify restoration on exit. The Worker gets only the selected workspace; the verifier gets its own isolated execution. The Maintainer separately reviews the patch and its handoff. [Preparing an assignment](delegate-preparation.md) · [Evidence and review](handoff-receipts.md)
 

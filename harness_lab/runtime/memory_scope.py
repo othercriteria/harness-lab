@@ -28,7 +28,6 @@ import time
 import uuid
 from pathlib import Path
 
-BULK = Path("/bulk/dlk/local-harness")
 SOURCE = Path(__file__).resolve().read_bytes()
 SIGNALS = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)
 CGROUP_ROOT = Path("/sys/fs/cgroup")
@@ -195,13 +194,17 @@ def validate_limits(snapshot, props, expected_bytes):
         raise RuntimeError("Scope OOM policy must retain observer-controlled cleanup")
 
 
-def inherited_lock(root=Path("/bulk/dlk/big-local-models")):
+def inherited_lock(root=None):
     """Duplicate a validated caller lock; closing never releases their flock."""
     raw = os.environ.get("BIG_MODELS_GPU_LOCK_FD")
     if raw is None:
         return None
     original = int(raw)
     actual = os.fstat(original)
+    if root is None:
+        from harness_lab.runtime.paths import MODELS_ROOT
+
+        root = MODELS_ROOT
     expected = (root / "gpu-experiment.lock").stat()
     if (actual.st_dev, actual.st_ino) != (expected.st_dev, expected.st_ino):
         raise RuntimeError("Inherited GPU lock is not the canonical project lock")
@@ -956,10 +959,13 @@ def main():
         parser.error("A command after -- is required")
     if os.geteuid() == 0:
         parser.error("Use the ordinary user manager, not root")
+    # The copied --inside scope anchor runs as a standalone script.
+    from harness_lab.runtime.paths import LAB_ROOT
+
     output = args.output.resolve()
-    if not output.is_relative_to(BULK.resolve()) or output == BULK.resolve():
+    if not output.is_relative_to(LAB_ROOT) or output == LAB_ROOT:
         parser.error(
-            "Output must be a fresh directory under /bulk/dlk/big-local-models"
+            f"Output must be a fresh directory under {LAB_ROOT}"
         )
     output.mkdir(parents=True, exist_ok=False)
     for sig in SIGNALS:
