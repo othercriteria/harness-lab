@@ -24,13 +24,13 @@ python scripts/lab.py doctor --probe-write
 
 ### Select a host profile
 
-Before entering the shell, export the profile alongside the two storage roots, for example `export LOCAL_HARNESS_HOST_PROFILE=dedicated`. The selection belongs to the operator. Worker sees its usual isolated workspace.
+A fresh checkout can prepare packages, replay traces and run the CPU doctor with the host profile unset. Before probing or launching live GPU work, export the profile alongside the two storage roots, for example `export LOCAL_HARNESS_HOST_PROFILE=dedicated`. On the reference workstation, set `LOCAL_HARNESS_HOST_PROFILE=skaia` in the operator launcher or export it in the calling shell. Worker sees its usual isolated workspace.
 
 | Profile | Intended host | What the operator can exercise |
 | --- | --- | --- |
 | `cpu` | Linux checkout without a GPU | Prepare a package, replay a trace, or run the CPU doctor. GPU session and campaign entry points refuse dispatch. |
 | `dedicated` | One NVIDIA GPU available for exclusive compute | Check device and compute clients, take the shared lease, and run the memory supervisor, Worker and independent evaluator. The Lab manages zero background services. |
-| `skaia` (default for compatibility) | The reference workstation | Gate the configured voice and background workloads for the session. The campaign verifies Ollama residency and restores it when needed. |
+| `skaia` | The reference workstation | Gate the configured voice and background workloads for the session. The campaign verifies Ollama residency and restores it when needed. |
 
 For a CPU demonstration, follow [the package preparation walkthrough](receiving-repository.md#try-the-path-on-cpu) or run `python3 -S examples/replaying-worker-trace/replay.py`. On a dedicated GPU host, provision a writable model root, run setup, then `python scripts/lab.py session probe`. An existing compute client or inference server blocks admission. Other schedulers can start work after a probe; reserve the device with its operator. The Lab also checks for conflicts during inference. A failed inspection or a missing Skaia helper never selects the dedicated profile automatically.
 

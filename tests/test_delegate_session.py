@@ -151,6 +151,27 @@ class SessionTests(unittest.TestCase):
                     session.operate("open", self.identifier)
         session.ollama.gpu_experiment_lock.assert_not_called()
 
+    def test_unconfigured_caller_can_restore_a_historical_plan(self):
+        self.change("background", "stop")
+        session.operate("open", self.identifier)
+        path = self.root / self.identifier / "restoration-plan.json"
+        plan = session.job.read(path)
+        del plan["host_profile"]
+        session.job.atomic(path, plan)
+        self.control.reset_mock()
+        session.ollama.gpu_experiment_lock.reset_mock()
+        with patch.dict(os.environ):
+            del os.environ["LOCAL_HARNESS_HOST_PROFILE"]
+            for action in ("probe", "open"):
+                with self.assertRaisesRegex(ValueError, "Export LOCAL_HARNESS_HOST_PROFILE"):
+                    session.operate(action, self.identifier)
+            self.control.assert_not_called()
+            session.ollama.gpu_experiment_lock.assert_not_called()
+            receipt = session.operate("close", self.identifier)
+        self.control.assert_called_once_with("voice", "start")
+        self.assertTrue(receipt["restored"])
+        self.assertEqual(receipt["host_profile"], "skaia")
+
     def test_busy_lock_and_invalid_id_cannot_change_services(self):
         with self.assertRaises(ValueError):
             session.operate("open", "../invalid")

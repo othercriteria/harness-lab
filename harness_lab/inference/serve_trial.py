@@ -200,6 +200,7 @@ def main():
         "--split", choices=["development", "reserved"], default="development"
     )
     args = parser.parse_args()
+    profile_name = host_policy.gpu_profile()
     if args.prefix_warmup_request and len(args.tasks) != 1:
         parser.error("Prefix warm-up requires one task per campaign")
     admit_tasks(args.tasks, args.split)
@@ -237,7 +238,6 @@ def main():
     log = None
     telemetry = (output / "telemetry.jsonl").open("w")
 
-    profile_name = host_policy.gpu_profile()
     previous = baseline
 
     def guard():

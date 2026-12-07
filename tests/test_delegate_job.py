@@ -78,6 +78,7 @@ class DelegateJobTests(unittest.TestCase):
             payload = request if kind is None else {**request, "classification": kind}
             with (
                 self.subTest(kind=kind),
+                patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="dedicated"),
                 patch.object(jobs, "STORE", store),
                 patch.object(
                     lifecycle,

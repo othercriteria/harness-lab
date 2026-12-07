@@ -46,6 +46,10 @@ def main():
         "--split", choices=["development", "reserved"], default="development"
     )
     args = parser.parse_args()
+    try:
+        host = host_policy.gpu_profile()
+    except ValueError as error:
+        parser.error(str(error))
     if args.prefix_warmup_request:
         from harness_lab.inference.prefix_warmup import initial_request
 
@@ -93,7 +97,6 @@ def main():
     ]
     if args.prefix_warmup_request:
         command.extend(["--prefix-warmup-request", str(args.prefix_warmup_request)])
-    host = host_policy.gpu_profile()
     wrappers = [
         (
             "with_memory_scope.py",
