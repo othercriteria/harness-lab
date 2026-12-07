@@ -1,0 +1,44 @@
+diff --git a/experiments/efficiency_audit.py b/experiments/efficiency_audit.py
+index 0082b65..ce93aae 100644
+--- a/experiments/efficiency_audit.py
++++ b/experiments/efficiency_audit.py
+@@ -14,7 +14,7 @@ def decisions(record):
+         stage = event["kind"]
+         if stage in ("move_vote", "eliminate_vote"):
+             actions = zip(game.alive, (vote is None for vote in event["votes"]), strict=True)
+-        elif stage == "draw":
++        elif stage in ("draw", "final_attempt"):
+             actions = []
+         else:
+             seat = game.queue[0] if stage == "nominate" else game.actor
+diff --git a/tests/test_efficiency_audit.py b/tests/test_efficiency_audit.py
+new file mode 100644
+index 0000000..9416da0
+--- /dev/null
++++ b/tests/test_efficiency_audit.py
+@@ -0,0 +1,25 @@
++import unittest
++from pathlib import Path
++
++from experiments.efficiency_audit import decisions
++from footsteps.record import new_record, read
++
++
++class DecisionCreditingTest(unittest.TestCase):
++    def test_owed_choices_on_the_final_turn(self):
++        for goal, events, owed in (
++            ([2, 0], [], []),
++            (
++                [1, 0],
++                [{"kind": "propose", "to": [1, 0]}, {"kind": "move_vote", "votes": [True]}],
++                ["propose", "move_vote"],
++            ),
++        ):
++            with self.subTest(goal=goal):
++                game = new_record({"roles": ["blue"], "hands": [[]], "goal": goal, "store": [5]})
++                game["events"] = [{"kind": "final_attempt"}, *events]
++                self.assertEqual([stage for _, _, stage, _, _ in decisions(game)], owed)
++
++    def test_historical_draw_stays_automatic(self):
++        game = read(Path(__file__).resolve().parents[1] / "examples/crossing.json")
++        self.assertNotIn("draw", [stage for _, _, stage, _, _ in decisions(game)])

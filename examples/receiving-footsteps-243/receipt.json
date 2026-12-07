@@ -1,0 +1,48 @@
+{
+  "job_id": "c173d56bb1b6492bba9b4c197fc064cf",
+  "package_id": "4e2f1649a69a601e59fc3124d942d71c09f0b1661edc4e097a80e29d6fa788bf",
+  "snapshot_id": "c79f2ce1b3fc217326d491116eca9f21f3eda30d26f01961cd33a02e51664235",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+  "seed": 24301,
+  "worker_seconds": 139.56477172399173,
+  "dispatch_seconds": 164.68239584902767,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "original_artifact_sha256": "f802e3cec79f56395675936c69c21756bccb325fdf125425f6a8496fce2ea456",
+  "target_files": [
+    {
+      "path": "Inkling-2-Mini-IQ4_NL.gguf",
+      "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+      "size": 17627940768
+    }
+  ],
+  "source_issue": "https://github.com/othercriteria/footsteps/issues/243",
+  "base_commit": "b2a3e4156ea318bdf691f6d55c8a91c613c795ec",
+  "reviewed_tree": "713ad223478b3b9f23c1d4af408421f4676edd7d",
+  "reviewed_artifact_sha256": "dbf1e2afb864d3eff56d9719f6f91e7203aaacbb543e741907c401d16da97681",
+  "dispatched_at": "2026-12-07T15:36:24.918652+00:00",
+  "worker_job_closed_at": "2026-12-07T15:39:09.601032+00:00",
+  "sender_decision": "accepted_with_repairs for proposal",
+  "receiver_decision_at_packaging": "pending",
+  "worker_claim": "The audit credited 0 rather than 1 owed choice for blocked EXIT and 2 rather than 3 for adjacent EXIT. The original tests covered the audit path with empty inference logs.",
+  "review": "Independent three-case probe failed on two cases before the fix and passed both submitted and revised trees. Revised tests on old code failed on both final-turn cases. Full revised suite: 259 passing; Ruff lint, formatting and crossing CLI replay passed. Receiver acceptance pending.",
+  "repair": "Accepted for proposal to Footsteps. Worker authored the production change and tested the blocked, adjacent and historic cases. Maintainer replaced the disk-backed regression scaffolding with direct checks of decision rows and a tracked historic fixture.",
+  "model_authors": [
+    {
+      "model": "Inkling 2 Mini (IQ4_NL)",
+      "contribution": "production fix and original regression cases"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "reworked the regression and independently verified the change"
+    }
+  ],
+  "files": {
+    "FOOTSTEPS-LICENSE.txt": "2938e8bbc3297ddd871c7f1554832d03410e890d8a9400939bae67f1f17ec05a",
+    "base-check.txt": "3e73fe6d6564d8e4383e959497022b2eb3cc409ec5b1aceb43f7fbc06502b949",
+    "check.py": "7536252b127cd9ec95b40d9c13aa48a07ae650c2e9266d1d6edf91275a99a021",
+    "reviewed-check.txt": "10a2b7ba29d9446132ed0eb50c043154bfbd544036e68a19de581940139c7255",
+    "reviewed.patch": "977b881cbe473dbf2f36d9426a7b05524d98d2d1f6ad60e9e2ffb7ccedc29cc8"
+  }
+}

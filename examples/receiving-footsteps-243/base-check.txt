@@ -1,0 +1,52 @@
+test_adjacent (__main__.OwedChoices.test_adjacent) ... FAIL
+test_blocked (__main__.OwedChoices.test_blocked) ... FAIL
+test_legacy (__main__.OwedChoices.test_legacy) ... ok
+
+======================================================================
+FAIL: test_adjacent (__main__.OwedChoices.test_adjacent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/evaluation/portable.py", line 29, in test_adjacent
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        self.final([1, 0], events, "blue"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [(1, 1, "propose", 0, False), (2, 1, "move_vote", 0, False)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [(0, 1, 'final_attempt', 0, False), (1, 1, [47 chars]lse)] != [(1, 1, 'propose', 0, False), (2, 1, 'move_vote', 0, False)]
+
+First differing element 0:
+(0, 1, 'final_attempt', 0, False)
+(1, 1, 'propose', 0, False)
+
+First list contains 1 additional elements.
+First extra element 2:
+(2, 1, 'move_vote', 0, False)
+
++ [(1, 1, 'propose', 0, False), (2, 1, 'move_vote', 0, False)]
+- [(0, 1, 'final_attempt', 0, False),
+-  (1, 1, 'propose', 0, False),
+-  (2, 1, 'move_vote', 0, False)]
+
+======================================================================
+FAIL: test_blocked (__main__.OwedChoices.test_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/evaluation/portable.py", line 22, in test_blocked
+    self.assertEqual(self.final([2, 0], [], "red"), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(0, 1, 'final_attempt', 0, False)] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+(0, 1, 'final_attempt', 0, False)
+
+- [(0, 1, 'final_attempt', 0, False)]
++ []
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=2)
