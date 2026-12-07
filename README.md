@@ -1,28 +1,28 @@
 # Local Harness Lab
 
-How much coding work can you delegate to a local model on a single workstation GPU and confidently accept afterwards? Local Harness Lab gives a model a small repository task, a time budget, and an isolated workspace. It records the edits, tool calls and checks so a maintainer can decide whether to use the result.
+Local Harness Lab lets your usual coding agent delegate a small repository change to a model running on your workstation. Your agent acts as **Maintainer**. It chooses the files the local **Worker** can see and edit, supplies a check, and reviews the result against your project’s standards. The Lab records the diff, tool calls, check output and handoff so the receiver can inspect what happened.
 
-**Start here:** [Review two Worker submissions](examples/reviewing-worker-output/README.md). Inspect a patch that landed and the command behind a handoff that was rejected. Both examples use evidence included in this repository.
-
-## A change the Worker made
-
-When a coding session runs low on context, the harness can ask the model to save a note, clear older messages, and continue. In two recorded reviews, the model had already written its deliverable. Its note said that only submission remained. Both times it reset and reread its output before submitting.
-
-We gave our local coding agent, the **Worker**, a small piece of the fix. It wrote a Python function that decides when the harness can offer final submission at a checkpoint, plus 14 tests. A **Maintainer** independently checked the patch, applied it, and wired the function into the running harness. You can inspect the [landed change](examples/reviewing-worker-output/accepted/worker.patch) and its [review and application record](results/checkpoint-finalization-worker-landing-001.json).
-
-In the follow-up experiment, the Worker submitted directly in both runs where it got that choice. One of those handoffs still failed outer review. The worked example lets you inspect the evidence that led to that decision. All six probes completed cleanly and passed structural checks. Three earned full acceptance. [Experiment results](results/checkpoint-finalization-conclusions-001.json)
+For example, a Footsteps game audit counted an automatic opening as a player choice. Worker supplied the one-line production fix. The Maintainer rewrote the regression test, checked the fix against three game states, and sent it back. Footsteps tested an additional vote-timeout case before merging. You can inspect the original and reviewed patches alongside the failing and passing outputs. [Worked handoff](examples/receiving-footsteps-243/README.md) · [Receiving PR](https://github.com/othercriteria/footsteps/pull/245)
 
 ## Try the Lab
 
-**Bringing an issue from another repository?** Prepare a bounded assignment and its acceptance check on CPU, then follow it through dispatch and review. [Receiving repository guide](docs/receiving-repository.md)
+**Give this to your coding agent**, starting in the repository where you would take a patch. Supply its issue or describe a small change you want.
 
-- **In a browser**, review the accepted patch and rejected handoff in the [worked example](examples/reviewing-worker-output/README.md).
-- **On CPU**, start at the root of a clone on Linux with Git and Python 3.13. The command below checks three recorded evidence files against their inventory. Then follow the [walkthrough instructions](examples/reviewing-worker-output/README.md) to run the 14 policy tests using the bundled files from development revision `8f98938c`. For checks on the current revision, run `poe check` in the dev shell. [Hosted CI workflow](.github/workflows/ci.yml) · [Developer checks](docs/operations.md#portable-developer-checks)
-- **For live inference**, the workstation recipes assume an `x86_64-linux` dev shell, a validated GPU backend and weights, local storage, and Linux sandbox and service controls. A DGX Spark operator can start with the CPU example, then identify replacements for the shell, backend, paths and controls. Spark inference has yet to be measured here. [Flake](flake.nix) · [CPU, dedicated GPU and Skaia setup](docs/operations.md#select-a-host-profile) · [Isolation](docs/isolation.md)
+> Use the GitHub repository `othercriteria/harness-lab` to try this change with a local Worker. Read our repository instructions and `docs/receiving-repository.md` in the Lab checkout. From a Lab checkout, rehearse package preparation on CPU. Identify the files Worker needs, what it may change, and a check we can run on both the base and its proposal. If model choice is still open, use a short ladder task or a relevant Harbor evaluation to compare candidates on our hardware. Once we have an authorized GPU host and a suitable recipe, dispatch the assignment and review the returned patch. Tell me which revision you checked, what passed or failed, and whether you would take the change.
+
+The [receiving guide](docs/receiving-repository.md) walks through that process with a real Makefile defect. A receiving repository can operate its own Lab checkout. The GPU operator and the receiving Maintainer can be the same agent.
+
+| Where you are starting | First step | What you get |
+| --- | --- | --- |
+| Curious about the review workflow | Replay the command below from a clone on Linux with Python 3.13. | A real rejection you can inspect offline, including the check that passed and the defect the Maintainer found. [Open the same trace in Observatory](examples/replaying-worker-trace/README.md#open-the-job-in-observatory) |
+| Have an issue and a working model recipe | Rehearse the bundled assignment on CPU, then prepare your own against a pinned commit. | A bounded package, a separate acceptance check, and a path through dispatch to a receiving PR. [Start on CPU](docs/receiving-repository.md#try-the-path-on-cpu) |
+| Have a workstation and need to choose a model | Configure the operator directories and host profile, then try a short task representative of your work. | Local evidence about time, correctness and handoff quality for the model and harness together. [Workstation setup](docs/operations.md#select-a-host-profile) · [Choosing a recipe](docs/ladder.md#choosing-a-recipe-for-your-workstation) |
 
 ```sh
-python3 examples/check_evidence.py examples/reviewing-worker-output/files.json
+python3 -S examples/replaying-worker-trace/replay.py
 ```
+
+CPU preparation and replay work with the host profile unset. The live checkout path has been exercised on x86-64 Linux with Nix and a single NVIDIA GPU. On a second workstation with a 12 GiB RTX 3080 Ti, the Lab dispatched Gemma and verified cleanup. Both delegated jobs exhausted context before submitting. [Cross-host rehearsal](https://github.com/othercriteria/harness-lab/issues/219#issuecomment-7498783442)
 
 ## How work reaches the repository
 
@@ -62,18 +62,18 @@ sequenceDiagram
     Note over D: Write only if<br/>inputs still match.
 ```
 
-[Follow one accepted submission and one rejected handoff.](examples/reviewing-worker-output/README.md)
-
 For new model-assisted changes, `git log --grep='^Model-Author:'` shows which model wrote which part of a landing and where to find its evidence. [Model credit guide](docs/model-credit.md)
+
+## A change the Worker made
+
+Worker wrote the function that offers final submission when a model reaches a context checkpoint, plus 14 tests. The Maintainer integrated it. Both Workers offered that choice in follow-up trials submitted directly. One handoff still failed review. [Inspect the accepted patch and the rejected handoff](examples/reviewing-worker-output/README.md) · [Experiment results](results/checkpoint-finalization-conclusions-001.json)
 
 ## Explore the lab
 
-- **Inspect a Worker in Observatory.** Open a recorded tool call, its output, the proposed patch and the reason it was rejected. The example runs locally with Python 3.13. [View the recorded job](examples/replaying-worker-trace/README.md#open-the-job-in-observatory)
-- **Compare coding agents.** Worker, Aider, OpenCode and mini-SWE-agent took the same assignments on one local model. On an issue-export feature, all 32 resulting artifacts passed the frozen code checks. Only one handled a valid input the checks missed. The guide compares timing and reviewed results across four tasks. [Comparison and results](docs/standard-worker-comparison.md)
-- **Compare on Terminal-Bench 2.1.** Worker and Harbor’s Terminus-2 used the same local Qwen model on nine selected tasks. Each passed seven upstream verifiers. On Raman fitting, Worker exhausted its token budget exploring an unlabeled spectrum. Terminus submitted a fit to the wrong peaks. [Task results and diagnostics](examples/harbor-terminus/README.md#follow-up-results) · [Four-way LaTeX comparison](examples/harbor-terminus/README.md#overfull-hbox-results) · [Certificate task and verifier comparison](examples/harbor-terminus/verifier-modes.md) · [Evaluation clocks and conditions](examples/harbor-terminus/timing.md) · [Three-harness calendar results and verifier coverage](examples/harbor-terminus/scheduling.md#what-the-scheduling-verifier-sees)
-- **Run or review a job.** Prepare the inputs for a real Observatory fix from a fresh clone, then follow the job through review. [Prepare a Worker package](examples/preparing-worker-package/README.md) · [Preparing an assignment](docs/delegate-preparation.md) · [Operator guide](docs/operations.md)
-- **Explore the ladder.** A JavaScript repair now has a 30-second ready-model budget. The two-branch Git backport retains a 720-second budget, with one of five archived artifacts passing its current verifier. [Tasks, ceilings and evidence](docs/ladder.md)
-- **Understand this release.** Browse the public development history and [issue tracker](https://github.com/othercriteria/harness-lab/issues). The three offline examples include the historical files they need. [Snapshot provenance and scope](SNAPSHOT.md)
+- **See what another project accepted.** In nixos-config, three files from a Worker submission reached the receiving commit. Its VM test started the production service in a guest and checked the resulting log entry. Restoring the old module made that assertion fail. [Build and VM evidence](https://github.com/othercriteria/harness-lab/issues/199)
+- **Compare coding harnesses.** Worker, Aider, OpenCode and mini-SWE-agent took assignments on the same local model. On an issue exporter, all 32 artifacts passed the frozen checks and one handled a valid input the checks missed. [Comparison and results](docs/standard-worker-comparison.md)
+- **Try an external evaluation.** The Harbor examples run selected Terminal-Bench 2.1 tasks with Worker, Terminus-2 or pi. Compare model and harness combinations on the same task image, then inspect the upstream verifier and the execution trace. [Task setup and results](examples/harbor-terminus/README.md) · [What the calendar verifier checks](examples/harbor-terminus/scheduling.md#what-the-scheduling-verifier-sees)
+- **Develop the Lab.** Run `poe check` in the configured dev shell. The release notes describe the public history and which evidence travels with the clone. [Developer checks](docs/operations.md#portable-developer-checks) · [Release scope](SNAPSHOT.md) · [Issue tracker](https://github.com/othercriteria/harness-lab/issues)
 
 ## License
 

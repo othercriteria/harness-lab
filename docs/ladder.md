@@ -2,6 +2,15 @@
 
 These are budgets for a ready model on the reference RTX 4090. A ceiling includes workspace preparation, agent work and independent timed verification. Cold model loading, prefix warmup, teardown and Maintainer review have separate clocks. Human task duration is unmeasured.
 
+## Choosing a recipe for your workstation
+
+Start with the kind of work you expect to delegate. The single-branch Git backport exercises repository navigation and a narrowly scoped edit. Frame Decoder exercises Python implementation and tests. The codec pair also asks whether the model can recognize an impossible contract and support that conclusion. Start with one short task. Add a second that exercises a different skill your project needs.
+
+1. **Find a candidate that fits.** Inventory your GPU, available host RAM and local weights. From the Lab checkout, `python scripts/lab.py registry list` lists the recorded model profiles. Inspect a candidate’s backend, weight pins, context window, launch flags and memory requirements before provisioning it. Listed profiles include historical workstation configurations. The host profile selects service and GPU policy independently of the model you run. [Model profiles](../configs/servers.json) · [Setup and 12 GiB smoke recipe](operations.md#select-a-host-profile)
+2. **Run a short comparison.** The `ladder` command below reproduces the Lab’s selected model, protocol and warmup for a rung. To test your own candidate, use `lab.py pilot` with an explicit model profile and a compatible protocol. The protocol supplies the context capacity, tools and budget. Keep the task version, verifier, time ceiling, seeds and warmup conditions matched where possible. Use a fresh output directory for each campaign and run one GPU campaign at a time. Record any differences you need for a model to run. [Pilot command](operations.md#select-a-host-profile) · [Selected ladder recipes](../configs/ladder-recipes-v2.json)
+3. **Review an attempt before repeating it.** Check the artifact, clean submission and handoff against the trace. Record the ready-model time, including timed verification. Add model loading, warmup, cleanup and Maintainer review when estimating the cost of a real job. If one attempt looks promising, repeat it with a few fresh seeds. The table below gives examples of fast implementations that still missed the contract. [Review a recorded handoff](../examples/replaying-worker-trace/README.md)
+4. **Check transfer.** For terminal-heavy work, a supported Harbor task gives you an upstream verifier and a choice of harness on the same prepared images. For repository maintenance, give your preferred candidate one bounded issue and run a receiving-side check on the base and proposed patch. Record the recipe, elapsed time, review effort and decision. Use this first receiving decision to judge whether the recipe is ready for similar issues. [Harbor setup](../examples/harbor-terminus/README.md#set-up-a-task-by-name) · [First receiving assignment](receiving-repository.md) · [Recording effort](maintenance-effort.md)
+
 ## Working ceilings
 
 The screen used the same accelerated Inkling 2 Mini IQ4_NL profile at 32K context and medium reasoning effort on all nine known fixtures. It used three fresh seeds per task, with matched Coder-Next controls on both codecs and Qwen controls on Frame. A second panel tested shorter clocks on three short tasks and the incumbent RANA recipe on Tabreport. A full result requires the correct artifact or supported blocker, a truthful handoff and a clean finish inside budget. The two codec variants share a dispatch choice because feasibility is unknown at the start.
@@ -26,11 +35,11 @@ Ranges include every attempt in the named cohort. For the feasible codec they in
 
 The Event ownership revision has a separate four-recipe screen. Event v13 stays diagnostic. The working ladder retains its 150 s v12 selection under its original qualification. [Event v13 comparison](event-importer-v13.md)
 
-From a project dev shell on the reference workstation, preview a launch with the selected profile, split, tool configuration, ceiling and warmup. With the usual GPU preflight complete, omit `--dry-run` to run it. Give each campaign a fresh output directory. These trials used metadata verification for previously hashed weights. The launcher defaults to full verification.
+From a configured project dev shell with an explicit GPU host profile, preview a launch with the selected profile, split, tool configuration, ceiling and warmup. With the usual GPU preflight complete, omit `--dry-run` to run it. Give each campaign a fresh output directory. These trials used metadata verification for previously hashed weights. The launcher defaults to full verification.
 
 ```sh
 python scripts/lab.py ladder frame-decoder-focused --seeds 23301 23302 \
-  --output /bulk/dlk/local-harness/runs/frame-local-001 --dry-run
+  --output "$LOCAL_HARNESS_ROOT/runs/frame-local-001" --dry-run
 ```
 
 ## What review changed

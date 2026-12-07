@@ -2,6 +2,8 @@
 
 Start in the repository that would take the patch. Read its contributor or agent instructions, pick a public commit and choose one observable behavior its maintainer cares about. The **receiving Maintainer** prepares the assignment and its acceptance check, then decides whether to take the returned patch. The **Lab operator** uses an authorized workstation to register and dispatch the package and to run isolated checks. One caller can do both jobs when it has the access. **Worker** is the model asked to make the change. **Verifier** executes the checks supplied to it. These roles describe who owns each decision and which tools they can use.
 
+If a user has pointed your coding agent here, start with the CPU rehearsal below. If you already have a suitable Worker recipe and GPU access, proceed to the receiving issue. On unfamiliar hardware, use the [model qualification path](ladder.md#choosing-a-recipe-for-your-workstation) before spending a long run on the issue. Keep the issue’s own acceptance check as the final test of the choice.
+
 ## Try the path on CPU
 
 With Git, Linux and Python 3.13, open a Harness Lab clone and run this from its root. Use a fresh scratch directory each time.
@@ -68,7 +70,7 @@ python scripts/lab.py doctor --require-access --probe-write
 python scripts/lab.py session probe
 ```
 
-`probe` checks the GPU lease, outstanding delegated work and service idleness. It prints which background groups would stop. A busy host can become available later. An access error identifies an operator permission to resolve on this machine. Registration and package preparation can proceed on CPU before opening a session.
+`probe` checks the GPU lease and outstanding delegated work. With `dedicated` it also checks for competing compute clients and inference servers and reports an empty service plan. With `skaia` it inspects the managed services and reports which groups it would stop. A busy host can become available later. An access error identifies an operator permission to resolve on this machine. Registration and package preparation can proceed on CPU before opening a session.
 
 1. On the operator host, reconstruct the preview from the pinned public source. Prepare a spec using the example's fields, the **exact** brief and new contract hash, the selected recipe and budgets, and the reviewer-owned private check files at local paths. Review the supplied checker before executing it. Put compatible checks into `checks` and their evaluator files into `check_files`. For the Make example, keep the GNU Make probe as a separate acceptance step on the staged candidate. Registration accepts `checks: []` and `check_files: {}` when all behavioral checking is external. Record that arrangement and its outstanding check with the job. An empty plan supplies no behavioral evidence. Record the actual admission decision under the project's policy. [Spec and admission practices](delegate-preparation.md)
 2. From the Lab root run `.venv/bin/python scripts/delegate_job.py register spec.json --source-project "$assignment/source/public"`. Save the returned package ID. Omitting the source option selects files from the Lab checkout.
