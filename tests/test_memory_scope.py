@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest import mock
 
 from harness_lab.runtime import memory_scope as scope
+from harness_lab.runtime.paths import LAB_ROOT
 
 
 class MemoryScopeTests(unittest.TestCase):
@@ -476,7 +477,7 @@ class WholeCommandGlobalGuardTests(unittest.TestCase):
 class LiveMemoryScopeTests(unittest.TestCase):
     def output(self, name):
         root = Path(os.environ["MEMORY_SCOPE_LIVE_ROOT"]).resolve()
-        self.assertTrue(root.is_relative_to(scope.BULK))
+        self.assertTrue(root.is_relative_to(LAB_ROOT))
         path = root / name
         path.mkdir(parents=True, exist_ok=False)
         return path

@@ -59,7 +59,7 @@ At the historical commit the snapshot begins `8bb838cf` and the contract begins 
 
 ## Dispatch on a configured workstation
 
-On the original workstation, the receiver can operate its own pinned Lab checkout. Enter the shell from the **Lab** root and set up its local Python runtime once. Keep the checkout and its `.venv` available while registered packages refer to them. The recipes use the workstation’s shared model files, GPU lease, job store and user service manager. [Host prerequisites](operations.md#environment)
+The receiver can operate its own pinned Lab checkout. On a new installation, set `LOCAL_HARNESS_ROOT` and `BIG_MODELS_ROOT` before entering the shell and provision the recipe’s pinned backend and weights. [Store layout and GPU lease](operations.md#choose-the-operator-directories) Enter the shell from the **Lab** root and set up its local Python runtime once. Keep the checkout and its `.venv` available while registered packages refer to them. The recipes use the workstation’s shared model files, GPU lease, job store and user service manager. [Host prerequisites](operations.md#environment)
 
 ```sh
 nix develop
@@ -74,7 +74,7 @@ python scripts/lab.py session probe
 2. From the Lab root run `.venv/bin/python scripts/delegate_job.py register spec.json --source-project "$assignment/source/public"`. Save the returned package ID. Omitting the source option selects files from the Lab checkout.
 3. Choose a fresh session ID, for example `session="$(date -u +%F)-receiver-001"` (increment the suffix for another session that day). Run `python scripts/lab.py session open "$session"` shortly before dispatch. This writes the restoration plan before gating idle background services. One session can cover a batch of jobs on this GPU.
 4. Write a request with the package ID, that session ID, a fresh job idempotency key, seed and end-to-end ceiling in seconds. Use `"classification": "useful_work"` for a real requested change. Submit with `.venv/bin/python scripts/delegate_job.py submit request.json`. Save the job ID. Use the same script with `status JOB_ID` and `result JOB_ID`. A repeated submit with the identical request resolves to the same job. [Request shape](../examples/preparing-worker-package/request.json) · [Job lifecycle](delegation-artifacts.md)
-5. After the last job reaches a terminal state with verified cleanup, run `python scripts/lab.py session close "$session"` and check for `"restored": true`. If you stop before submitting, close the session then. If the caller disconnects, resume with the same session and job IDs. Inspect job status and reconcile an interrupted job before retrying close. The restoration plan lives in `/bulk/dlk/local-harness/sessions/SESSION_ID/restoration-plan.json`.
+5. After the last job reaches a terminal state with verified cleanup, run `python scripts/lab.py session close "$session"` and check for `"restored": true`. If you stop before submitting, close the session then. If the caller disconnects, resume with the same session and job IDs. Inspect job status and reconcile an interrupted job before retrying close. The restoration plan lives in `$LOCAL_HARNESS_ROOT/sessions/SESSION_ID/restoration-plan.json`.
 
 ## Decide what to take
 

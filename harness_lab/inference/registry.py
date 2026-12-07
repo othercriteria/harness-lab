@@ -10,8 +10,10 @@ import tempfile
 import time
 from pathlib import Path
 
+from harness_lab.runtime.paths import LAB_ROOT
+
 PROJECT = Path(__file__).resolve().parents[2]
-REGISTRY = Path("/bulk/dlk/local-harness/registry/v1")
+REGISTRY = LAB_ROOT / "registry/v1"
 
 
 def identity(data):

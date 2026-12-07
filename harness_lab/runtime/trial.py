@@ -22,6 +22,7 @@ from harness_lab.runtime.control import (
     deadline,
 )
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
+from harness_lab.runtime.paths import RUNS_ROOT
 from harness_lab.runtime.protocol import (
     admit_tasks,
     load_protocol,
@@ -510,7 +511,7 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
 
 def run(args):
     output = args.output.resolve()
-    if not output.is_relative_to("/bulk/dlk/local-harness/runs"):
+    if not output.is_relative_to(RUNS_ROOT):
         raise ValueError("Trial output must be a fresh project bulk run directory")
     output.mkdir(parents=True, exist_ok=False)
     continuation = None

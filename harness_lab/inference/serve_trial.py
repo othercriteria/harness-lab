@@ -17,6 +17,12 @@ from harness_lab.inference.registry import record_campaign, verify_weight
 from harness_lab.runtime import ollama as lifecycle
 from harness_lab.runtime.control import RunCancelled, cancellation, defer_launch_signals
 from harness_lab.runtime.host_memory import sample as host_memory_sample
+from harness_lab.runtime.paths import (
+    DEFAULT_LAB_ROOT,
+    DEFAULT_MODELS_ROOT,
+    MODELS_ROOT,
+    relocated_dependency,
+)
 from harness_lab.runtime.protocol import (
     RUNS_ROOT,
     admit_tasks,
@@ -29,17 +35,17 @@ from harness_lab.runtime.protocol import (
 from harness_lab.runtime.sandbox import protected_cleanup, write_json
 
 PROJECT = Path(__file__).resolve().parents[2]
-MODEL_STORAGE_ROOTS = (
-    Path("/bulk/dlk/big-local-models"),
-    Path("/bulk/dlk/local-harness"),
-)
 
 
 def weight_path(artifact, file):
-    """Resolve pinned weights in sibling or project bulk; never task workspaces."""
-    root = Path(artifact.get("storage_root", str(MODEL_STORAGE_ROOTS[0])))
-    if root not in MODEL_STORAGE_ROOTS:
-        raise ValueError("Model storage must use an authorized bulk root")
+    """Use the operator's model store for both target and draft files."""
+    location = Path(artifact.get("storage_root", DEFAULT_MODELS_ROOT))
+    if location not in (DEFAULT_MODELS_ROOT, DEFAULT_LAB_ROOT, MODELS_ROOT):
+        raise ValueError("Unknown model storage location in profile")
+    root = MODELS_ROOT
+    if location == DEFAULT_LAB_ROOT and MODELS_ROOT == DEFAULT_MODELS_ROOT:
+        # The original workstation kept these specific artifacts in its second store.
+        root = DEFAULT_LAB_ROOT
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", artifact["id"]) or not re.fullmatch(
         r"[0-9a-f]{40}", artifact["revision"]
     ):
@@ -84,6 +90,18 @@ def verify_profile_weights(profile, *, mode, guard=lambda: None):
             for file in artifact["files"]
         ]
     return verified
+
+
+def resolved_server_args(profile):
+    """Translate host paths in pinned backend arguments at launch time."""
+    args = list(profile["server_args"])
+    for index, arg in enumerate(args):
+        if arg == "--chat-template-file":
+            args[index + 1] = str(relocated_dependency(Path(args[index + 1])))
+        elif arg.startswith("--chat-template-file="):
+            path = relocated_dependency(Path(arg.split("=", 1)[1]))
+            args[index] = f"--chat-template-file={path}"
+    return args
 
 
 def verified_model_args(weights):
@@ -287,7 +305,7 @@ def main():
                 str(port),
                 "--alias",
                 artifact["id"],
-                *profile["server_args"],
+                *resolved_server_args(profile),
             ]
             write_json(
                 output / "launch.json",

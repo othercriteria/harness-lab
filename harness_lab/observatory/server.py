@@ -14,10 +14,11 @@ from harness_lab.observatory.diff import review_diff
 from harness_lab.observatory.jobs import projection as job_projection
 from harness_lab.observatory.jobs import review_label as job_review_label
 from harness_lab.observatory.review import rejected_trial_label
+from harness_lab.runtime.paths import RUNS_ROOT
 
 PROJECT = Path(__file__).resolve().parents[2]
 EXAMPLE_ROOT = PROJECT / "examples/replaying-worker-trace/observatory/campaigns"
-DEFAULT_ROOT = Path("/bulk/dlk/local-harness/runs")
+DEFAULT_ROOT = RUNS_ROOT
 NAME = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,180}\Z")
 # Parser-control inference calls use case names, not the coding harness sequence.
 # Keep case-name families explicit: template/tokenizer files are not model calls.

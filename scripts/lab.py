@@ -12,6 +12,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, MODELS_ROOT
 from harness_lab.runtime.protocol import profiles, protocols, tasks
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -49,11 +50,7 @@ def get_json(url):
 
 
 def storage():
-    root = Path(
-        os.environ.get("LOCAL_HARNESS_ROOT", "/bulk/dlk/local-harness")
-    ).resolve()
-    if not root.is_relative_to("/bulk/dlk") or root == Path("/bulk/dlk"):
-        raise ValueError(f"Storage must be beneath /bulk/dlk, got {root}")
+    root = LAB_ROOT
     ancestor = root
     while not ancestor.exists():
         ancestor = ancestor.parent
@@ -61,11 +58,17 @@ def storage():
     return root, ancestor, mount
 
 
+def storage_mount_ok(root, mount):
+    if mount.get("returncode") != 0 or not mount["stdout"]:
+        return False
+    return not root.is_relative_to(DEFAULT_LAB_ROOT) or mount["stdout"] == "slowdisk/bulk"
+
+
 def prepare_storage():
     root, _, mount = storage()
-    if mount.get("returncode") != 0 or mount["stdout"] != "slowdisk/bulk":
-        raise RuntimeError("Storage is not verified on slowdisk/bulk; refusing writes")
-    for relative in ("runs", "cache/uv"):
+    if not storage_mount_ok(root, mount):
+        raise RuntimeError(f"Cannot verify the backing mount for {root}: {mount}")
+    for relative in ("runs", "sessions", "cache/uv"):
         destination = root / relative
         if not destination.resolve().is_relative_to(root):
             raise RuntimeError(f"Storage symlink escapes root: {destination}")
@@ -112,7 +115,7 @@ def doctor(probe_write=False):
                 raise RuntimeError(
                     "Run ./lab setup or the resume helper to create storage"
                 )
-            if mount.get("stdout") != "slowdisk/bulk":
+            if not storage_mount_ok(root, mount):
                 raise RuntimeError("Wrong storage mount")
             with tempfile.TemporaryFile(dir=root) as stream:
                 stream.write(b"local-harness-access-probe\n")
@@ -126,9 +129,7 @@ def doctor(probe_write=False):
         if "url" not in value
     }
     checks["package_network"] = "data" in observations["package_network"]
-    checks["storage_mount"] = (
-        mount.get("returncode") == 0 and mount.get("stdout") == "slowdisk/bulk"
-    )
+    checks["storage_mount"] = storage_mount_ok(root, mount)
     if probe_write:
         checks["bulk_write"] = write_probe["status"] == "passed"
     return {
@@ -140,6 +141,7 @@ def doctor(probe_write=False):
         },
         "storage": {
             "root": str(root),
+            "models_root": str(MODELS_ROOT),
             "ancestor": str(ancestor),
             "mount": mount,
             "write_probe": write_probe,
@@ -313,6 +315,8 @@ def main():
             with args.report.open("x") as stream:
                 json.dump(result, stream, indent=2)
                 stream.write("\n")
+        print(f"Experiment store: {LAB_ROOT}")
+        print(f"Model store and GPU lease: {MODELS_ROOT}")
         for name, passed in result["checks"].items():
             print(f"{'OK' if passed else 'FAIL'} {name}")
         if not args.probe_write:

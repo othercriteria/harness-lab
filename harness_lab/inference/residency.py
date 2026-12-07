@@ -8,6 +8,8 @@ from datetime import datetime
 from pathlib import Path
 from statistics import median
 
+from harness_lab.runtime.paths import LAB_ROOT
+
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -261,7 +263,7 @@ def study(root, cutoff):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bulk", type=Path, default=Path("/bulk/dlk/local-harness"))
+    parser.add_argument("--bulk", type=Path, default=LAB_ROOT)
     parser.add_argument("--before", default="2026-11-18T19:20:00+00:00")
     args = parser.parse_args()
     print(json.dumps(study(args.bulk, args.before), indent=2))

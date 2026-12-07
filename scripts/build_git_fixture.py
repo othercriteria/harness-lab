@@ -11,9 +11,11 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from harness_lab.runtime.paths import LAB_ROOT
+
 ROOT = Path(__file__).resolve().parents[1]
-UPSTREAM = Path("/bulk/dlk/local-harness/research/git-integration-001/upstream")
-BUILD = Path("/bulk/dlk/local-harness/research/git-integration-001/fixture-build-v3")
+UPSTREAM = LAB_ROOT / "research/git-integration-001/upstream"
+BUILD = LAB_ROOT / "research/git-integration-001/fixture-build-v3"
 STAMP = "2026-01-01T00:00:00+00:00"
 
 

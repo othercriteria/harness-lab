@@ -75,6 +75,7 @@ def run(
     from harness_lab.inference.endpoint import owned_listener, process_identity
     from harness_lab.inference.serve_trial import (
         local_json,
+        resolved_server_args,
         stop,
         verified_model_args,
         verify_profile_weights,
@@ -162,7 +163,7 @@ def run(
         str(port),
         "--alias",
         profile["artifact"]["id"],
-        *profile["server_args"],
+        *resolved_server_args(profile),
     ]
     account_cuts = policy.get("reasoning_loop") and supports_cancellation_accounting(
         worker_profile, profile

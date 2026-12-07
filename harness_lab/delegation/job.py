@@ -30,9 +30,10 @@ from harness_lab.runtime import background
 from harness_lab.runtime import ollama as lifecycle
 from harness_lab.runtime import speech as voice
 from harness_lab.runtime.control import defer_launch_signals
+from harness_lab.runtime.paths import LAB_ROOT, RUNS_ROOT
 
-RUNS = Path("/bulk/dlk/local-harness/runs")
-SESSIONS = Path("/bulk/dlk/local-harness/sessions")
+RUNS = RUNS_ROOT
+SESSIONS = LAB_ROOT / "sessions"
 TERMINAL = {"completed", "failed", "cancelled", "timed_out"}
 
 

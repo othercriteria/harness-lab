@@ -6,7 +6,9 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path("/bulk/dlk/local-harness/runs")
+from harness_lab.runtime.paths import RUNS_ROOT
+
+ROOT = RUNS_ROOT
 
 
 def summarize(root):
