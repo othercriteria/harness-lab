@@ -331,6 +331,14 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         oracle.write_text(
             oracle.read_text().replace(install, "command -v grep date find >/dev/null")
         )
+    if task == "cobol-modernization":
+        # The pinned upstream image already supplies the COBOL compiler.
+        oracle = dest / "solution/solve.sh"
+        install = "apt-get update && apt-get install -y gnucobol3"
+        script = oracle.read_text()
+        if script.count(install) != 1:
+            raise ValueError("Unexpected COBOL oracle installation step")
+        oracle.write_text(script.replace(install, "cobc --version"))
     (build / "tests/test.sh").write_text(verifier)
     images = {}
     for role in ("agent", "verifier"):

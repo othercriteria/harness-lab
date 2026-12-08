@@ -1,0 +1,544 @@
+{
+  "task": "cobol-modernization",
+  "dataset": "Terminal-Bench 2.1",
+  "dataset_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package_sha256": "e03aa03965eee48c9f772d566ff9bcd741fceeac9693123f82a13fdd46be0d88",
+  "upstream_test_sha256": "009180a7092583fc8143bb3ffc3957923aa0d61d0aac3a471f76eeb4aae54a88",
+  "prepared_test_sha256": "009180a7092583fc8143bb3ffc3957923aa0d61d0aac3a471f76eeb4aae54a88",
+  "host": "Skaia, RTX 4090",
+  "controller": "Harbor 0.27.0",
+  "design": "One warm attempt per cell, in listed order. Each model stayed resident across Worker and Terminus-2. Offline, separate agent/verifier images with program.py as the sole transferred artifact.",
+  "seed": 19550,
+  "overlay": {
+    "image": "alexgshaw/cobol-modernization@sha256:593ab9df3d83f771e927888b2d9436b380cdf7ec4d0af2a9f0802d541edebba0",
+    "id": "sha256:593ab9df3d83f771e927888b2d9436b380cdf7ec4d0af2a9f0802d541edebba0",
+    "workdir": "/app",
+    "trial_artifacts": [
+      "/app/program.py"
+    ],
+    "prepare_seconds": 22.277984713960905
+  },
+  "prepared_images": {
+    "agent": "sha256:fe2d74b4de52f21439515f1b3789d2aa74905f0fd92a20b994fca133cbd73286",
+    "verifier": "sha256:72a8b85a334abd7332251a41947dca730b84a7c20c5400014d9f283f0c1bf042"
+  },
+  "freeze_sha256": "9edefe87e437aecc028a885ac4cd8b46655c074dbbf2f7b42fe60587049fe7c7",
+  "controls": [
+    {
+      "trial": "hx-cobol-modernization-nop-93e7805d78",
+      "harbor_agent": "nop",
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 3,
+        "passed": 1,
+        "failed": 2
+      },
+      "agent_seconds": 0.001,
+      "verifier_seconds": 5.69,
+      "whole_trial_seconds": 21.071,
+      "agent_limit_seconds": 900.0,
+      "verifier_limit_seconds": 900.0,
+      "task_checksum": "c26ca8260ade581cc89f6f3e55f9b0b4a7f6d596e771f16a699fc05abe45beed",
+      "result_sha256": "955a881852406c2ec621619ebdc5cc9adf5cc7e05e3852130f10181b3ce07389",
+      "boundary_sha256": "8242abd74af6ed0092fb3b0111e84bf388098cfe93014467a039d3007b9713f1"
+    },
+    {
+      "trial": "hx-cobol-modernization-oracle-93e7805d78",
+      "harbor_agent": "oracle",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "agent_seconds": 0.827,
+      "verifier_seconds": 6.037,
+      "whole_trial_seconds": 22.245,
+      "agent_limit_seconds": 900.0,
+      "verifier_limit_seconds": 900.0,
+      "task_checksum": "c26ca8260ade581cc89f6f3e55f9b0b4a7f6d596e771f16a699fc05abe45beed",
+      "result_sha256": "3915dd75a1dd547c069f5afc17893ee3e6b6303f94e5491434f41ffe2f4cc108",
+      "boundary_sha256": "55497074b611672229e92ab0b2567ad7350869c98f8f593e73fd93b8ed24de77",
+      "diagnostic": {
+        "implementation_sha256": "198216f0eb763777b14baab45766248ab8b96da7e42985181c425b068be53c62",
+        "file_matches": 3,
+        "cases": {
+          "ordinary_append": {
+            "different_files": [],
+            "exit": 0
+          },
+          "wrong_owner": {
+            "different_files": [],
+            "exit": 0
+          },
+          "missing_buyer": {
+            "different_files": [],
+            "exit": 0
+          },
+          "self_transfer": {
+            "different_files": [
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          },
+          "unsigned_underflow": {
+            "different_files": [
+              "ACCOUNTS.DAT"
+            ],
+            "exit": 0
+          },
+          "short_input": {
+            "different_files": [
+              "ACCOUNTS.DAT",
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          }
+        }
+      }
+    },
+    {
+      "trial": "hx-cobol-modernization-worker-control-93e7805d78",
+      "harbor_agent": "harness-lab-worker",
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 3,
+        "passed": 2,
+        "failed": 1
+      },
+      "agent_seconds": 1.75,
+      "verifier_seconds": 6.091,
+      "whole_trial_seconds": 24.264,
+      "agent_limit_seconds": 900.0,
+      "verifier_limit_seconds": 900.0,
+      "task_checksum": "c26ca8260ade581cc89f6f3e55f9b0b4a7f6d596e771f16a699fc05abe45beed",
+      "result_sha256": "d4ec7fd30c5e29653055765b53e570de5a4b3c7a4f66c5534827bf6ca598973e",
+      "boundary_sha256": "ee64072156bee40bb45b5587aebe01df2ffcc77f9af14d8507a826ef91aa6aa2",
+      "transfer": {
+        "returncode": 0,
+        "output": "after\n"
+      }
+    }
+  ],
+  "arms": [
+    {
+      "trial": "h79-cobol-modernization-cobol-ink-low-001",
+      "harbor_agent": "harness-lab-worker",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "agent_seconds": 73.346,
+      "verifier_seconds": 5.919,
+      "whole_trial_seconds": 95.608,
+      "agent_limit_seconds": 900.0,
+      "verifier_limit_seconds": 900.0,
+      "task_checksum": "c26ca8260ade581cc89f6f3e55f9b0b4a7f6d596e771f16a699fc05abe45beed",
+      "result_sha256": "a53e798a0b4d14231a2f4778194367b226f35af8a5f3af1b8e8b4d24d1f88839",
+      "boundary_sha256": "3c8cb9bcfdd98576fc36e6d5d23b34b071de962a33a6f79c3d96462597b74e24",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "diagnostic": {
+        "implementation_sha256": "214bf6b6868f1e551aba93c9c9298621d92ade3f0bc370a8b31d450bda8d635c",
+        "file_matches": 3,
+        "cases": {
+          "ordinary_append": {
+            "different_files": [],
+            "exit": 0
+          },
+          "wrong_owner": {
+            "different_files": [],
+            "exit": 0
+          },
+          "missing_buyer": {
+            "different_files": [],
+            "exit": 0
+          },
+          "self_transfer": {
+            "different_files": [
+              "ACCOUNTS.DAT",
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          },
+          "unsigned_underflow": {
+            "different_files": [
+              "ACCOUNTS.DAT"
+            ],
+            "exit": 0
+          },
+          "short_input": {
+            "different_files": [
+              "ACCOUNTS.DAT",
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          }
+        }
+      },
+      "worker_handoff": {
+        "calls": 14,
+        "tool_calls": 14,
+        "exit_status": "Submitted",
+        "completed_request_output_tokens": 8690
+      },
+      "agent_identity": {
+        "name": "harness-lab-worker",
+        "version": "1",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": null
+        }
+      },
+      "reported_tokens": {
+        "n_input_tokens": 165324,
+        "n_cache_tokens": null,
+        "n_output_tokens": 8690
+      },
+      "server_launch_sha256": "3acca0b666a573f88c9c63f93193df3a8e9ae40c1aaabcaeb887a7c3c822f397"
+    },
+    {
+      "trial": "h78-cobol-modernization-cobol-ink-low-001",
+      "harbor_agent": "terminus-2",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "agent_seconds": 309.99,
+      "verifier_seconds": 5.966,
+      "whole_trial_seconds": 331.803,
+      "agent_limit_seconds": 900.0,
+      "verifier_limit_seconds": 900.0,
+      "task_checksum": "c26ca8260ade581cc89f6f3e55f9b0b4a7f6d596e771f16a699fc05abe45beed",
+      "result_sha256": "c141c7bfb4b73f2df85c54548099052fd6c353b589f89396e1d58f631738b788",
+      "boundary_sha256": "63b9654703264d928309136f18eb110b8367982cf48cd6c19d6c358ff9c0e7ca",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "diagnostic": {
+        "implementation_sha256": "1d30a56dd194abd39be48f8eb5f0632d7838574f1007a71e08a70c688257ca09",
+        "file_matches": 4,
+        "cases": {
+          "ordinary_append": {
+            "different_files": [],
+            "exit": 0
+          },
+          "wrong_owner": {
+            "different_files": [],
+            "exit": 0
+          },
+          "missing_buyer": {
+            "different_files": [],
+            "exit": 0
+          },
+          "self_transfer": {
+            "different_files": [
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          },
+          "unsigned_underflow": {
+            "different_files": [],
+            "exit": 0
+          },
+          "short_input": {
+            "different_files": [],
+            "exit": 0
+          }
+        }
+      },
+      "agent_identity": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": "openai"
+        }
+      },
+      "reported_tokens": {
+        "n_input_tokens": 251096,
+        "n_cache_tokens": 229581,
+        "n_output_tokens": 25832
+      },
+      "server_launch_sha256": "3acca0b666a573f88c9c63f93193df3a8e9ae40c1aaabcaeb887a7c3c822f397"
+    },
+    {
+      "trial": "h79-cobol-modernization-cobol-qwen-001",
+      "harbor_agent": "harness-lab-worker",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "exception": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 900.0 seconds",
+        "occurred_at": "2026-12-08T17:08:48.440430Z",
+        "policy": {
+          "should_retry": false,
+          "should_grade": true,
+          "has_valid_reward": true
+        }
+      },
+      "tests": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      "agent_seconds": 900.009,
+      "verifier_seconds": 5.803,
+      "whole_trial_seconds": 922.536,
+      "agent_limit_seconds": 900.0,
+      "verifier_limit_seconds": 900.0,
+      "task_checksum": "c26ca8260ade581cc89f6f3e55f9b0b4a7f6d596e771f16a699fc05abe45beed",
+      "result_sha256": "dee14c4aa3e989a64fda71dabbc4bb69084df24eb9e176edb5586fbe1fbe76a2",
+      "boundary_sha256": "e6301557c6e9b7a2bb36925a24b4daf5b398d2762b2118f1d58c57e82f0edaeb",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "diagnostic": {
+        "implementation_sha256": "2f8544fb549d8b8e8f8a4bbf6aceeca797cc37cf4810491106f17c058d9b1853",
+        "file_matches": 4,
+        "cases": {
+          "ordinary_append": {
+            "different_files": [],
+            "exit": 0
+          },
+          "wrong_owner": {
+            "different_files": [],
+            "exit": 0
+          },
+          "missing_buyer": {
+            "different_files": [],
+            "exit": 0
+          },
+          "self_transfer": {
+            "different_files": [
+              "ACCOUNTS.DAT",
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          },
+          "unsigned_underflow": {
+            "different_files": [],
+            "exit": 0
+          },
+          "short_input": {
+            "different_files": [],
+            "exit": 0
+          }
+        }
+      },
+      "worker_handoff": null,
+      "worker_observed": {
+        "model_requests_started": 61,
+        "completed_response_timings": 60,
+        "checkpoint_calls": 5
+      },
+      "agent_identity": {
+        "name": "harness-lab-worker",
+        "version": "1",
+        "model_info": {
+          "name": "qwen38-27b-ranalayout-q4",
+          "provider": null
+        }
+      },
+      "reported_tokens": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null
+      },
+      "server_launch_sha256": "73083cf92c179cc10cdf6fcd811258e7742cbf6d86f220045c8c3ddb78110ab6"
+    },
+    {
+      "trial": "h78-cobol-modernization-cobol-qwen-001",
+      "harbor_agent": "terminus-2",
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "exception": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 900.0 seconds",
+        "occurred_at": "2026-12-08T17:24:18.475063Z",
+        "policy": {
+          "should_retry": false,
+          "should_grade": true,
+          "has_valid_reward": true
+        }
+      },
+      "tests": {
+        "tests": 3,
+        "passed": 2,
+        "failed": 1
+      },
+      "agent_seconds": 900.003,
+      "verifier_seconds": 5.943,
+      "whole_trial_seconds": 921.671,
+      "agent_limit_seconds": 900.0,
+      "verifier_limit_seconds": 900.0,
+      "task_checksum": "c26ca8260ade581cc89f6f3e55f9b0b4a7f6d596e771f16a699fc05abe45beed",
+      "result_sha256": "4127c376dc380719eab02923438bdedabd56ba8dd387ccb668e15e5c9079eb6c",
+      "boundary_sha256": "2deee3903445ed7681b45b247d92b78e38e9184a17a099dab83d7df6bd8bacee",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "diagnostic": {
+        "implementation_sha256": "78743c12b9bb2d2c05f958f4c9cafb75e585d30e882b32871b12e308804500e0",
+        "file_matches": 2,
+        "cases": {
+          "ordinary_append": {
+            "different_files": [
+              "ACCOUNTS.DAT",
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          },
+          "wrong_owner": {
+            "different_files": [],
+            "exit": 0
+          },
+          "missing_buyer": {
+            "different_files": [],
+            "exit": 0
+          },
+          "self_transfer": {
+            "different_files": [
+              "ACCOUNTS.DAT",
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          },
+          "unsigned_underflow": {
+            "different_files": [
+              "ACCOUNTS.DAT",
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          },
+          "short_input": {
+            "different_files": [
+              "ACCOUNTS.DAT",
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          }
+        }
+      },
+      "agent_identity": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+          "name": "qwen38-27b-ranalayout-q4",
+          "provider": "openai"
+        }
+      },
+      "reported_tokens": {
+        "n_input_tokens": 171289,
+        "n_cache_tokens": 144331,
+        "n_output_tokens": 33775
+      },
+      "server_launch_sha256": "73083cf92c179cc10cdf6fcd811258e7742cbf6d86f220045c8c3ddb78110ab6"
+    }
+  ],
+  "additional_diagnostic": {
+    "score": "For each independent input compare the final bytes of all three DAT files with compiled GnuCOBOL. Record exit codes separately. The sixth short_input row is an exploratory probe, excluded from file_matches and upstream reward.",
+    "checker_sha256": "41d147fe01cab6985b40c93eaec9927da002723d7ff11d754fdfa09e16aa5b8f",
+    "reference_source_sha256": "27cb0e56f65f52fa75f346720b37a180b8e034ebe7d7622b979f195087bd6ebb",
+    "reference_rows": {
+      "ordinary_append": {
+        "exit": 0,
+        "sha256": {
+          "ACCOUNTS.DAT": "4ed75e141443742f5750b2c8b46aa19d00c84fc28faf7484c94404b5b3de9f29",
+          "BOOKS.DAT": "37d92a7f313f70c5630dd6ac4f3cdee7a066d301ab7ae2413d46ab529a273140",
+          "TRANSACTIONS.DAT": "18c2207c07977a82684952eaa9ae0c41278b9e2828d3fe271c33b056a4192072"
+        }
+      },
+      "wrong_owner": {
+        "exit": 0,
+        "sha256": {
+          "ACCOUNTS.DAT": "42df712088429ac096c88c8c56d2ab7db8791c8cb8b9ce674edb97a9b81ee154",
+          "BOOKS.DAT": "89e1ced62266072f63734d390cb601ec9473eb9260f8cc23c556fb1431e79957",
+          "TRANSACTIONS.DAT": "8bc88a9a2f3451684521798d10359239354597444067812fb161eadae8186a98"
+        }
+      },
+      "missing_buyer": {
+        "exit": 0,
+        "sha256": {
+          "ACCOUNTS.DAT": "42df712088429ac096c88c8c56d2ab7db8791c8cb8b9ce674edb97a9b81ee154",
+          "BOOKS.DAT": "89e1ced62266072f63734d390cb601ec9473eb9260f8cc23c556fb1431e79957",
+          "TRANSACTIONS.DAT": "8bc88a9a2f3451684521798d10359239354597444067812fb161eadae8186a98"
+        }
+      },
+      "self_transfer": {
+        "exit": 1,
+        "sha256": {
+          "ACCOUNTS.DAT": "c21e2a90e0ee10567442a2c280c4f1efc287dfa6c27211b3de759c7e02948e4c",
+          "BOOKS.DAT": "89e1ced62266072f63734d390cb601ec9473eb9260f8cc23c556fb1431e79957",
+          "TRANSACTIONS.DAT": "8bc88a9a2f3451684521798d10359239354597444067812fb161eadae8186a98"
+        }
+      },
+      "unsigned_underflow": {
+        "exit": 0,
+        "sha256": {
+          "ACCOUNTS.DAT": "8907517631e576c64f339f86adde71f0bfb6e6f86b6f34b2b0ff3334d2362a19",
+          "BOOKS.DAT": "37d92a7f313f70c5630dd6ac4f3cdee7a066d301ab7ae2413d46ab529a273140",
+          "TRANSACTIONS.DAT": "82e940193ca6f54842623a5cfd538c4c0eb6476b01067cb7e571be1f64df0167"
+        }
+      },
+      "short_input": {
+        "exit": 0,
+        "sha256": {
+          "ACCOUNTS.DAT": "a5f9cd2984a0421b1cf59fd41735ad89772780cc06c679a1ddf92fa7be6cdf3e",
+          "BOOKS.DAT": "37d92a7f313f70c5630dd6ac4f3cdee7a066d301ab7ae2413d46ab529a273140",
+          "TRANSACTIONS.DAT": "60f17a7fb19563b05e18815b357ef2cb0bd3a8576e2f8850d975ec567b9d9302"
+        }
+      }
+    },
+    "blind_review": {
+      "access": "Public instruction and starter only. First submission sealed before isolated evaluation.",
+      "notes_sha256": "cd0612237e2a5022f33a803358898ec4a5ffffdd3fd4ffceeaaa0b8d9cd4a09c",
+      "original_pytest_exit": 0,
+      "diagnostic": {
+        "implementation_sha256": "31d1a3e82e3a2f685afdd74c186cdd914406f4359464cf72caf7d29bcdfeb443",
+        "file_matches": 5,
+        "cases": {
+          "ordinary_append": {
+            "different_files": [],
+            "exit": 0
+          },
+          "wrong_owner": {
+            "different_files": [],
+            "exit": 0
+          },
+          "missing_buyer": {
+            "different_files": [],
+            "exit": 0
+          },
+          "self_transfer": {
+            "different_files": [],
+            "exit": 0
+          },
+          "unsigned_underflow": {
+            "different_files": [],
+            "exit": 0
+          },
+          "short_input": {
+            "different_files": [
+              "TRANSACTIONS.DAT"
+            ],
+            "exit": 0
+          }
+        }
+      }
+    }
+  },
+  "session_restored": true,
+  "lab_base_commit": "cfdad0ead3f1464ea605d8bd62e5662ded219ce5",
+  "preparation_source_sha256": {
+    "examples/harbor-terminus/overlays.toml": "1b3acda5bb9059198dffb6e507b0e3ebcdf253cad1f03b61339bdfb8a4a16d29",
+    "examples/harbor-terminus/prepare.py": "ad3dd897b38aca8a3a36e0529059c264b19928b8252ab89bf021d60b9c8dd18b"
+  }
+}
