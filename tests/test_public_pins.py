@@ -59,6 +59,11 @@ class PublicPinTests(unittest.TestCase):
             subprocess.run(
                 ["git", "checkout", "-q", "--detach", revision], cwd=clone, check=True
             )
+            materialized = subprocess.check_output(["git", "ls-files", "-t"], cwd=clone)
+            self.assertEqual(
+                {line[2:] for line in materialized.splitlines() if line.startswith(b"H ")},
+                {line.removeprefix(b"/") for line in selection.splitlines()},
+            )
             for name in (
                 "configs",
                 "tasks",
