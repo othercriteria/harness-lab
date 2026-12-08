@@ -4,6 +4,7 @@ import datetime
 import fcntl
 import hashlib
 import json
+import math
 import os
 import re
 import signal
@@ -160,6 +161,31 @@ def status(identifier, store=STORE):
         record["state"] = "recovery_required"
         record["reason"] = "Owner absent; cleanup must be reconciled before admission"
     return record
+
+
+def wait(identifier, timeout, store=STORE):
+    """Observe until execution and cleanup close, attention is needed, or time runs out."""
+    if not math.isfinite(timeout) or timeout < 0:
+        raise ValueError("Wait timeout must be a finite nonnegative number of seconds")
+    deadline = time.monotonic() + timeout
+    while True:
+        record = status(identifier, store)
+        if record["state"] in TERMINAL:
+            reason = (
+                "terminal_clean"
+                if record.get("cleanup_verified") is True
+                else "operator_attention"
+            )
+            break
+        if record["state"] == "recovery_required":
+            reason = "operator_attention"
+            break
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            reason = "wait_timeout"
+            break
+        time.sleep(min(1.0, remaining))
+    return {"wait_reason": reason, "status": record}
 
 
 def validate_session_id(session_id):
@@ -777,6 +803,8 @@ def run_operation(args):
         result = submit(read(Path(args.value)))
     elif args.operation == "status":
         result = status(args.value)
+    elif args.operation == "wait":
+        result = wait(args.value, args.timeout if args.timeout is not None else 30)
     elif args.operation == "cancel":
         result = cancel(args.value, args.reason)
     elif args.operation == "recover":

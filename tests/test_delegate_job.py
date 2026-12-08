@@ -233,6 +233,116 @@ class DelegateJobTests(unittest.TestCase):
         self.assertEqual(result["state"], "running")
         self.assertTrue((self.job / "cancel.json").exists())
 
+    def test_wait_resumes_observing_the_same_job_after_a_local_timeout(self):
+        clock = Mock()
+        elapsed = 0.0
+
+        def advance(seconds):
+            nonlocal elapsed
+            self.assertGreater(seconds, 0)
+            elapsed += seconds
+
+        clock.monotonic.side_effect = lambda: elapsed
+        clock.sleep.side_effect = advance
+        states = [
+            {
+                "job_id": self.identifier,
+                "state": state,
+                "cleanup_verified": state == "failed",
+            }
+            for state in ("starting", "preparing", "running", "cleaning", "failed")
+        ]
+        with (
+            patch.object(jobs, "time", clock),
+            patch.object(jobs, "status", side_effect=states) as status,
+        ):
+            first = jobs.wait(self.identifier, 1.25, self.root)
+            self.assertEqual(
+                first, {"wait_reason": "wait_timeout", "status": states[2]}
+            )
+            self.assertEqual(elapsed, 1.25)
+            second = jobs.wait(self.identifier, 5, self.root)
+            self.assertEqual(
+                second, {"wait_reason": "terminal_clean", "status": states[-1]}
+            )
+            self.assertEqual(elapsed, 2.25)
+        for call in status.call_args_list:
+            self.assertEqual(call.args, (self.identifier, self.root))
+
+    def test_wait_immediate_outcomes_take_precedence_over_deadline(self):
+        for state, cleanup, reason in (
+            ("completed", True, "terminal_clean"),
+            ("timed_out", True, "terminal_clean"),
+            ("cancelled", True, "terminal_clean"),
+            ("failed", False, "operator_attention"),
+            ("completed", None, "operator_attention"),
+            ("recovery_required", False, "operator_attention"),
+            ("running", False, "wait_timeout"),
+        ):
+            record = {
+                "job_id": self.identifier,
+                "state": state,
+                "cleanup_verified": cleanup,
+            }
+            with (
+                self.subTest(state=state, cleanup=cleanup),
+                patch.object(jobs, "status", return_value=record) as status,
+                patch.object(jobs.time, "sleep") as sleep,
+            ):
+                self.assertEqual(
+                    jobs.wait(self.identifier, 0, self.root),
+                    {"wait_reason": reason, "status": record},
+                )
+                status.assert_called_once()
+                sleep.assert_not_called()
+
+    def test_wait_cli_reads_the_existing_status_without_mutating_the_store(self):
+        jobs.update(
+            self.job, "completed", cleanup_verified=True, job_id=self.identifier
+        )
+
+        def files():
+            return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+
+        before = files()
+        output = io.StringIO()
+        with (
+            patch.object(sys, "argv", ["delegate_job.py", "wait", self.identifier]),
+            patch.object(jobs, "job_path", return_value=self.job),
+            contextlib.redirect_stdout(output),
+        ):
+            jobs.main()
+        self.assertEqual(
+            json.loads(output.getvalue()),
+            {
+                "wait_reason": "terminal_clean",
+                "status": jobs.status(self.identifier, self.root),
+            },
+        )
+        self.assertEqual(files(), before)
+
+    def test_wait_cli_rejects_invalid_timeout_before_observing(self):
+        for operation, value in (
+            ("wait", "-1"),
+            ("wait", "nan"),
+            ("wait", "inf"),
+            ("status", "0"),
+        ):
+            with (
+                self.subTest(operation=operation, value=value),
+                patch.object(
+                    sys,
+                    "argv",
+                    ["delegate_job.py", operation, self.identifier, "--timeout", value],
+                ),
+                patch.object(jobs, "status") as status,
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                with self.assertRaises(SystemExit) as error:
+                    jobs.main()
+                self.assertEqual(error.exception.code, 2)
+                status.assert_not_called()
+
     def test_old_boot_owner_is_not_signalled_even_if_pid_tuple_matches(self):
         identity = jobs.process_identity(os.getpid()) | {"boot_id": "previous-boot"}
         jobs.update(self.job, "running", owner=identity, owner_role="worker")

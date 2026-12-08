@@ -94,6 +94,18 @@ To rehearse the navigation case from this repository with Python 3.13 and Git:
 python3 -S -m unittest tests.test_observe.ObservatoryTests.test_archived_navigation_diff_applies_to_the_same_bytes
 ```
 
+## Wait for a delegated job
+
+Run `python scripts/delegate_job.py wait JOB_ID --timeout 60` on the operator host. The timeout is the caller's observation budget in seconds. It defaults to 30 and accepts fractions. Use 0 for a single status check. The command reads status immediately and prints one JSON object on return. Between reads it sleeps for one second or the remaining time, whichever is shorter. The monotonic deadline bounds polling. A status read already in progress finishes before return. Its `status` member is the same projection as the `status` command, including `job_id`, `state` and `cleanup_verified`.
+
+| `wait_reason` | What the operator knows |
+| --- | --- |
+| `terminal_clean` | Execution reached a terminal state and job cleanup was verified. Inspect `status.state` for completed, failed, cancelled or timed out. Use `result JOB_ID` for submission and verifier evidence. Session restoration is a separate operation. |
+| `wait_timeout` | The observation budget expired while the job was still open. Run the same command with the same ID to continue observing. |
+| `operator_attention` | Status reports recovery required, or execution is terminal and verified cleanup is missing. Inspect the status and receipts before taking any recovery or restoration action. |
+
+All three observations exit successfully. Automation should branch on `wait_reason`. Invalid input or unreadable status fails the command. Stopping the wait leaves the Worker running. Cancellation, recovery and session close each require their own command.
+
 ## Reading a terminal job result
 
 Run `python scripts/delegate_job.py result JOB_ID` on the workstation. The
