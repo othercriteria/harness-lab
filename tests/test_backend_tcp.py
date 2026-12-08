@@ -57,7 +57,7 @@ class DedicatedBackendTcpTests(unittest.TestCase):
                 port = reserve.getsockname()[1]
             probe = """
 import json, socket, sys
-port, target = map(int, sys.argv[1:])
+port, target = map(int, sys.argv[1:3])
 with socket.socket() as server, socket.socket() as client, socket.socket() as extra:
     server.bind(("127.0.0.1", port))
     server.listen()
@@ -71,28 +71,31 @@ with socket.socket() as server, socket.socket() as client, socket.socket() as ex
     print(json.dumps([server.getsockname()[1], denied, bind]))
 """
             # The unrestricted control reaches our own Unix listener. The same
-            # interpreter under the production launcher cannot open even a socket.
+            # interpreter under the production launcher cannot reach it.
             unix_probe = """
 import errno
-for open_socket in (lambda: socket.socket(socket.AF_UNIX), socket.socketpair):
+for open_socket in (lambda: socket.socket(socket.AF_UNIX),
+                    lambda: socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM), socket.socketpair):
     try:
         open_socket()
     except OSError as error:
         assert error.errno == errno.EPERM, error
     else:
         sys.exit("unexpected Unix socket access")
+with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as client:
+    assert client.connect_ex(sys.argv[3]) == errno.EACCES
 """
             with (
                 tempfile.TemporaryDirectory() as root,
-                socket.socket(socket.AF_UNIX) as local,
+                socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as local,
             ):
                 path = root + "/admin.sock"
                 local.bind(path)
                 local.listen()
-                with socket.socket(socket.AF_UNIX) as client:
+                with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as client:
                     client.connect(path)
                     local.accept()[0].close()
-                result = self.launch(port, probe + unix_probe, port, destination[1])
+                result = self.launch(port, probe + unix_probe, port, destination[1], path)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(
                 json.loads(result.stdout), [port, errno.EACCES, errno.EACCES]

@@ -28,9 +28,9 @@ class NetPort(ctypes.Structure):
 def restrict_unix_sockets(libc):
     """Install a seccomp filter before exec, after no_new_privs is set."""
     # Linux UAPI audit architecture and native socket/socketpair numbers.
-    arch, socket_nr, pair_nr = {
-        "x86_64": (0xC000003E, 41, 53),
-        "aarch64": (0xC00000B7, 198, 199),
+    arch, socket_nr, pair_nr, connect_nr = {
+        "x86_64": (0xC000003E, 41, 53, 42),
+        "aarch64": (0xC00000B7, 198, 199, 203),
     }[platform.machine()]
     if sys.byteorder != "little":
         raise RuntimeError("Unsupported seccomp argument layout")
@@ -60,10 +60,15 @@ def restrict_unix_sockets(libc):
         (ret, 0, 0, deny),
         (equal, 0, 1, 425),  # io_uring_setup
         (ret, 0, 0, deny),
+        (equal, 0, 1, connect_nr),
+        (ret, 0, 0, 0x00050000 | errno.EACCES),
         (equal, 1, 0, socket_nr),
-        (equal, 0, 3, pair_nr),
+        (equal, 0, 6, pair_nr),
         (load, 0, 0, 16),  # low word of address family
-        (equal, 0, 1, socket.AF_UNIX),
+        (equal, 0, 4, socket.AF_UNIX),
+        (load, 0, 0, 24),  # low word of socket type
+        (0x54, 0, 0, 0x0F),  # ignore SOCK_CLOEXEC and SOCK_NONBLOCK
+        (equal, 1, 0, socket.SOCK_SEQPACKET),  # CUDA binds a local UVM endpoint
         (ret, 0, 0, deny),
         (ret, 0, 0, 0x7FFF0000),  # allow
     ]
