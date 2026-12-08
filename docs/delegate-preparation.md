@@ -10,7 +10,7 @@ the Verifier runs the separate executable checks. This adds no approval layer;
 existing admission, isolation, GPU ownership, review, and application
 requirements still govern the work.
 
-For a runnable example with pinned starter files, follow [Prepare a Worker package](../examples/preparing-worker-package/README.md).
+For a new assignment, prepare its snapshot and registration spec with the [CPU-only manifest command](receiving-repository.md#prepare-the-first-assignment). For a runnable example with pinned starter files, follow [Prepare a Worker package](../examples/preparing-worker-package/README.md).
 
 ## Preparing the assignment
 

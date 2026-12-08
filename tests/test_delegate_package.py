@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 from harness_lab.delegation import package as packages
 from harness_lab.delegation.artifacts import create_snapshot
+from harness_lab.delegation.prepare import prepare
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -125,6 +126,150 @@ class PackageRegistrationTests(unittest.TestCase):
         return packages.register(
             self.spec, project=self.project, source_project=self.repo, store=self.store
         )
+
+    def receiving_manifest(self):
+        def git(*args):
+            return subprocess.check_output(["git", "-C", self.repo, *args])
+
+        git("init", "-q")
+        git("add", ".")
+        git(
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-qm",
+            "fixture",
+        )
+        self.spec["revision"] = git("rev-parse", "HEAD").decode().strip()
+        self.spec["check_files"]["expected.txt"] = self.checker.name
+        del self.spec["admission"]["public_contract_sha256"]
+        manifest = self.root / "assignment.json"
+        manifest.write_bytes(json_bytes(self.spec))
+        return manifest
+
+    def test_receiving_cli_matches_library_and_registers_from_public_snapshot(self):
+        self.spec["brief"] += "\n"
+        self.spec["public_conditions"] = {
+            "memo-length": {"path": "new.md", "max_words": 40}
+        }
+        manifest = self.receiving_manifest()
+        out = self.root / "prepared"
+        result = subprocess.check_output(
+            [
+                sys.executable,
+                "-S",
+                ROOT / "scripts/delegate_job.py",
+                "prepare",
+                manifest,
+                "--source-project",
+                self.repo,
+                "--output",
+                out,
+            ],
+            cwd=self.repo,
+        )
+        ids = json.loads(result)
+        snapshot = create_snapshot(
+            self.repo,
+            ["bin/tool", "guide.md"],
+            ["bin/tool", "new.md"],
+            self.root / "reference-snapshot",
+        )
+        expected_id = packages.public_contract_id(
+            snapshot["snapshot_id"],
+            self.spec["brief"],
+            public_conditions=self.spec["public_conditions"],
+        )
+        self.assertEqual(
+            ids,
+            {
+                "revision": self.spec["revision"],
+                "snapshot_id": snapshot["snapshot_id"],
+                "public_contract_sha256": expected_id,
+            },
+        )
+        spec = packages.read(out / "spec.json")
+        self.assertEqual(spec["admission"]["public_contract_sha256"], expected_id)
+        public = out / "source/public"
+        registered = packages.register(
+            spec, project=self.project, store=self.store, source_project=public
+        )
+        package, _ = packages.verify_package(registered["package_id"], self.store)
+        task = package / "runtime/tasks/delegated-task"
+        self.assertEqual(
+            (out / "task.md").read_bytes(), (task / "public/task.md").read_bytes()
+        )
+        self.assertEqual(
+            {
+                p.relative_to(public).as_posix()
+                for p in public.rglob("*")
+                if p.is_file()
+            },
+            {"bin/tool", "guide.md"},
+        )
+        self.assertEqual(
+            (task / "private/expected.txt").read_bytes(), self.checker.read_bytes()
+        )
+        self.spec["brief"] += "Report the result."
+        manifest.write_bytes(json_bytes(self.spec))
+        changed = prepare(manifest, self.repo, self.root / "second")
+        self.assertEqual(changed["snapshot_id"], ids["snapshot_id"])
+        self.assertNotEqual(changed["public_contract_sha256"], expected_id)
+        with self.assertRaises(FileExistsError):
+            prepare(manifest, self.repo, out)
+
+    def test_blind_receipts_remain_private_and_resolve_from_manifest(self):
+        manifest = self.receiving_manifest()
+        admission = {"approved": True, "mode": "blind_reviewed"}
+        for key in ("blind_review", "sealed_solution"):
+            name = key + ".txt"
+            admission[key] = {
+                "path": name,
+                "sha256": put(self.root / name, key.encode()),
+            }
+        self.spec["admission"] = admission
+        manifest.write_bytes(json_bytes(self.spec))
+        out = self.root / "blind"
+        prepare(manifest, self.repo, out)
+        spec = packages.read(out / "spec.json")
+        for key in ("blind_review", "sealed_solution"):
+            name = admission[key]["path"]
+            self.assertEqual(spec["admission"][key]["path"], str(self.root / name))
+            self.assertFalse((out / "source/public" / name).exists())
+        (self.root / "sealed_solution.txt").write_text("changed")
+        with self.assertRaisesRegex(ValueError, "changed blind admission evidence"):
+            prepare(manifest, self.repo, self.root / "stale")
+
+    def test_receiving_prepare_rejects_unbound_or_private_inputs(self):
+        manifest = self.receiving_manifest()
+        output = self.root / "prepared"
+
+        def reject(message):
+            manifest.write_bytes(json_bytes(self.spec))
+            with self.assertRaisesRegex(ValueError, message):
+                prepare(manifest, self.repo, output)
+            self.assertFalse(output.exists())
+
+        self.spec["admission"]["approved"] = False
+        reject("explicit admission")
+        self.spec["admission"]["approved"] = True
+        self.spec["admission"]["public_contract_sha256"] = "0" * 64
+        reject("different public contract")
+        del self.spec["admission"]["public_contract_sha256"]
+        self.spec["check_files"]["expected.txt"] = str(self.repo / "guide.md")
+        reject("separate from public inputs")
+        self.spec["check_files"] = {}
+        (self.repo / "guide.md").write_text("uncommitted")
+        reject("differs from the pinned revision")
+        (self.repo / "guide.md").write_bytes(b"documentation")
+        (self.repo / "bin/tool").chmod(0o644)
+        reject("differs from the pinned revision")
+        self.spec["revision"] = "0" * 40
+        reject("requested revision")
 
     def test_register_verify_and_reuse_exact_package(self):
         first = self.register()
