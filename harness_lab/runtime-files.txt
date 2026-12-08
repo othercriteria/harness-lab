@@ -2,6 +2,7 @@ __init__.py
 call_budget.py
 bounded_diff.py
 inference/__init__.py
+inference/backend_tcp.py
 inference/endpoint.py
 inference/http.py
 observatory/__init__.py
