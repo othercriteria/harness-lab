@@ -2,7 +2,7 @@
 
 Can a local coding agent reproduce what a legacy program actually does? This Terminal-Bench 2.1 task asks for a Python port of a small COBOL ledger. The agent can compile the original and run both implementations. Success means that the accounts, books and transactions files contain the same bytes after a purchase. Upstream labels the task easy and estimates 20 minutes for an expert. [Upstream task](https://github.com/harbor-framework/terminal-bench-2-1/tree/12b7565679ce5006230b820666353673a133db93/tasks/cobol-modernization)
 
-## Results
+## Original four runs
 
 Each cell used one warm attempt at seed 19550 on a single RTX 4090. Both profiles used a 32k context window. Worker ran first for each model, with the server kept resident for Terminus-2. Each agent had the upstream 900-second ceiling.
 
@@ -24,6 +24,35 @@ We also compared each submitted program with compiled GnuCOBOL on five independe
 The upstream reference solution matched three of the five ledgers. An independent reader given only public materials produced a sealed Python submission that passed the upstream tests and matched all five ledgers. It exited successfully on the self-transfer where COBOL exited with an error. We record process exits separately from the requested file contents. [Case results](../../results/harbor-cobol-modernization.json)
 
 The supplied purchase is 15 bytes long for a 22-byte input record and refers to an absent book. To see whether agents could handle a *successful* short purchase, we also tried a 15-byte input naming an existing book. This sixth case was added after seeing the starter and the early trials. Inkling on Terminus-2 and Qwen Worker reproduced all three files. Inkling Worker, Qwen on Terminus-2, the upstream reference and the blind reader each differed from the compiled program. This probe is reported separately from the five original comparisons.
+
+## Adding pi and medium-effort Inkling
+
+We kept the task, images, seed, 32k window, wall ceilings and checker from the first panel. The two accelerated Inkling profiles use the same weights and server settings apart from their native effort setting. The medium Worker and Terminus-2 cells shared a resident server. Each pi cell started a server and warmed its own first prompt. The final Qwen Terminus-2 cell used the revised adapter described below. These are single attempts per configuration. [Follow-up receipt](../../results/harbor-cobol-followup-257.json)
+
+| Model | Harness | Upstream reward | Agent time | Agent outcome | Extra ledgers | Short input |
+| --- | --- | ---: | ---: | --- | ---: | --- |
+| Inkling, low | pi | 1 | 156.4 s | Finished | 4 of 5 | Match |
+| Inkling, medium | Worker | 1 | 733.5 s | Finished | 4 of 5 | Match |
+| Inkling, medium | Terminus-2 | 1 | 357.6 s | Finished | 4 of 5 | Differed |
+| Inkling, medium | pi | 0 | 170.3 s | Response length limit | No artifact | No artifact |
+| Qwen3.8-27B | pi | 0 | 218.1 s | Response length limit | No artifact | No artifact |
+| Qwen3.8-27B | Terminus-2, revised recovery | 1 | 900.0 s | Timed out | 4 of 5 | Differed |
+
+Medium-effort Worker spent 98 requests and six context resets exploring and testing the port. Against low effort, it gained unsigned underflow and the short-input case at ten times the agent time. Low-effort pi reproduced the same checked behaviors in 156 seconds. On Terminus-2, both Inkling efforts matched the same four full-width ledgers and only low effort matched the short record.
+
+Both failed pi runs ended on an assistant message containing only thinking. Medium-effort Inkling requested and used 5,318 output tokens on its last call. Qwen requested and used 306. Pi 0.83.0 reserves 4,096 tokens against its context estimate, so individual requests can be much smaller than the 8,192-token adapter limit. The verifier received no Python file in either trial. [Bounded pi continuation investigation](https://github.com/othercriteria/harness-lab/issues/258)
+
+## Why Qwen on Terminus-2 kept retrying
+
+The original trial stopped issuing terminal commands at step 15, with 455 seconds left. The final trajectory has 17 steps. Its last two steps contain no commands. We matched the warm-up to the resident server log and counted 60 subsequent backend requests. Of these, 41 ended with a truncated generation, 16 completed normally, two prompts were rejected before generation and the last request had no completed generation timing. The controller logged 35 main-query length warnings. Summary and fallback calls account for the other six truncations. [Per-request backend measurements](../../results/harbor-cobol-followup-257.json)
+
+The adapter advertised a 32,768-token context and an 8,192-token output limit and configured 2,048 tokens of Qwen reasoning. A reply also has to fit in the space left by its rendered prompt. One retry started at 32,640 tokens and generated 128. The next started at 32,721 and generated 45. Harbor 0.27.0 handles a truncated JSON reply by appending the failed turn and a warning to the existing history, then calling the model again. Those retries bypass the proactive summarization check at the start of each agent turn. The successful short summaries each took a prompt of 1,063 tokens, but the follow-up action prompts each carried 32,364 tokens because Harbor reused the unwound history. [Pinned Terminus-2 implementation](https://github.com/harbor-framework/harbor/blob/v0.27.0/src/harbor/agents/terminus_2/terminus_2.py)
+
+The Lab’s Qwen adapter gives a length-limited action one fresh-context retry using the original task and terminal protocol, a recovery notice and the current terminal screen. The workspace, elapsed time and successful-call usage counters carry through. A second length error ends the agent phase with an explicit reason and leaves the artifact available for grading. Proactive summaries on ordinary turns still use Harbor’s implementation. Each recovery emits a controller receipt at `agent/length-recovery.jsonl`; a successful retry is also visible in the trajectory. The receipt distinguishes receiving a reply from successfully executing a command. The backend log remains the source for tokens generated by calls that Harbor discarded. [Qwen adapter](terminus_recovery.py)
+
+The live Qwen retry reduced a 30,832-token action prompt to 2,382 tokens after a length failure. The next reply executed a read of the COBOL source. Twelve more trajectory steps issued tools. The agent still hit the 900-second ceiling, but its saved port passed upstream and matched four of five full-width ledgers. The earlier stock run earned zero and matched two. The fresh request and executed commands demonstrate recovery directly. The score difference comes from one run per version, whose trajectories had already diverged before the reset. [Request sizes, outcomes and artifact digests](../../results/harbor-cobol-followup-257.json)
+
+The CPU controls use Harbor’s actual Chat and JSON parser with scripted model responses. They exercise a normal turn, a truncated turn followed by a parseable action, a repeated length error and cancellation during recovery. From the Lab checkout, run `"$HARBOR_SMOKE_ROOT/.venv/bin/python" examples/harbor-terminus/check_terminus_recovery.py`. [CPU controls](check_terminus_recovery.py)
 
 ## Reproduce the extra file comparisons
 
