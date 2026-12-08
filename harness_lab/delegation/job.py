@@ -357,6 +357,11 @@ def cancel(identifier, reason, store=STORE):
         return record
     if not (job / "cancel.json").exists():
         atomic(job / "cancel.json", {"requested_at": now(), "reason": reason})
+    # Recheck after publishing intent. If the child crossed its startup check
+    # during this call, it now owns cancellation and must receive the signal.
+    record = status(identifier, store)
+    if record["state"] in TERMINAL:
+        return record
     # Never signal the submitter, a reused PID, or an owner that has disappeared.
     identity = record.get("owner")
     if record.get("owner_role") == "worker" and live(identity):
