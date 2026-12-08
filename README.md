@@ -22,7 +22,7 @@ The [receiving guide](docs/receiving-repository.md) walks through that process w
 python3 -S examples/replaying-worker-trace/replay.py
 ```
 
-CPU preparation and replay work with the host profile unset. The live checkout path has been exercised on x86-64 Linux with Nix and a single NVIDIA GPU. On a second workstation with a 12 GiB RTX 3080 Ti, the Lab dispatched Gemma and verified cleanup. Both delegated jobs exhausted context before submitting. [Cross-host rehearsal](https://github.com/othercriteria/harness-lab/issues/219#issuecomment-7498783442)
+To try the replay with access limits you impose yourself, use the [restricted CPU walkthrough](examples/replaying-worker-trace/restricted.md). CPU preparation and replay work with the host profile unset. The live checkout path has been exercised on x86-64 Linux with Nix and a single NVIDIA GPU. On a second workstation with a 12 GiB RTX 3080 Ti, the Lab dispatched Gemma and verified cleanup. Both delegated jobs exhausted context before submitting. [Cross-host rehearsal](https://github.com/othercriteria/harness-lab/issues/219#issuecomment-7498783442)
 
 ## How work reaches the repository
 

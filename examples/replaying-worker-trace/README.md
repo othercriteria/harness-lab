@@ -5,6 +5,8 @@ from an already submitted handoff. Read the commands and their recorded response
 in order. Which inputs did Worker try? Which additional input affected acceptance,
 and how do you know which version the Maintainer reviewed?
 
+To try the replay with a read-only source snapshot and networking disabled by the operator, follow the [restricted CPU walkthrough](restricted.md). It includes independent controls for both restrictions.
+
 From the repository root, run the following with Python 3. The replay reads JSON
 and prints evidence. The historical commands and submitted Python stay inert.
 
