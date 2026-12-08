@@ -6,6 +6,7 @@ import io
 import json
 import os
 import signal
+import subprocess
 import sys
 import tempfile
 import time
@@ -92,9 +93,10 @@ class DelegateJobTests(unittest.TestCase):
                     return_value=(store, {"label": "job", "snapshot_id": "snapshot"}),
                 ),
                 patch.object(jobs, "require_quiet_session", return_value={}),
-                patch.object(jobs.subprocess, "Popen"),
+                patch.object(jobs.subprocess, "Popen", return_value=Mock(pid=os.getpid())),
             ):
                 admitted = jobs.submit(payload, store)
+                self.assertEqual(jobs.status(admitted["job_id"], store)["state"], "starting")
                 receipt = store / "jobs" / admitted["job_id"] / "classification.json"
                 if kind is None:
                     self.assertFalse(receipt.exists())
@@ -164,6 +166,32 @@ class DelegateJobTests(unittest.TestCase):
             jobs.require_no_unclosed_jobs(self.root)
         with self.assertRaisesRegex(RuntimeError, "recovery"):
             lifecycle.require_delegation_closed(self.root / "jobs")
+
+    def test_detached_worker_handoff_then_abandoned_launch(self):
+        jobs.update(self.job, "accepted", owner_role="submitter", owner=None, label="test")
+        with subprocess.Popen([sys.executable, "-c", "import sys; sys.stdin.read()"],
+                              stdin=subprocess.PIPE) as child:
+            assert child.stdin is not None
+            try:
+                identity = jobs.process_identity(child.pid)
+                jobs.atomic(self.job / "starting-worker.json", identity)
+                view = observe_jobs.projection("delegate-" + self.identifier, self.root)
+                self.assertEqual(view["state"]["state"], "starting")
+                self.assertEqual(view["state"]["owner"], identity)
+                with patch.object(signal, "pidfd_send_signal") as send:
+                    jobs.cancel(self.identifier, "during handoff", self.root)
+                    send.assert_not_called()
+                with self.assertRaisesRegex(RuntimeError, "still live"):
+                    jobs.recover(self.identifier, self.root)
+                with patch.object(jobs, "process_identity", side_effect=PermissionError):
+                    hidden = jobs.status(self.identifier, self.root)
+                    self.assertEqual(hidden["state"], "accepted")
+                    self.assertEqual(hidden["owner_inspection"], "unavailable")
+            finally:
+                child.stdin.close()
+        self.assertEqual(jobs.status(self.identifier, self.root)["state"], "recovery_required")
+        jobs.update(self.job, "running", owner=jobs.process_identity(os.getpid()), owner_role="worker")
+        self.assertEqual(jobs.status(self.identifier, self.root)["state"], "running")
 
     def test_missing_owner_is_uncertainty_not_success(self):
         result = jobs.status(self.identifier, self.root)
