@@ -319,6 +319,9 @@ def main():
                 output / "launch.json",
                 {
                     "argv": argv,
+                    "backend_socket_filter": (
+                        "server-only-cuda-seqpacket" if profile_name == "dedicated" else None
+                    ),
                     "backend_tcp_policy": (
                         "landlock-listener-port" if profile_name == "dedicated" else None
                     ),
