@@ -319,6 +319,7 @@ def main():
                 output / "launch.json",
                 {
                     "argv": argv,
+                    "backend_unix_socket_creation_denied": profile_name == "dedicated",
                     "backend_tcp_policy": (
                         "landlock-listener-port" if profile_name == "dedicated" else None
                     ),

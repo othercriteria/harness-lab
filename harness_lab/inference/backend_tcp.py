@@ -1,8 +1,10 @@
-"""Exec the dedicated inference backend with a Linux Landlock TCP policy."""
+"""Exec the dedicated inference backend with TCP and Unix socket restrictions."""
 
 import ctypes
+import errno
 import os
 import platform
+import socket
 import sys
 
 # Linux UAPI, include/uapi/linux/landlock.h. TCP rights require ABI 4.
@@ -23,7 +25,58 @@ class NetPort(ctypes.Structure):
     _fields_ = [("allowed_access", ctypes.c_uint64), ("port", ctypes.c_uint64)]
 
 
-def restrict_tcp(port):
+def restrict_unix_sockets(libc):
+    """Install a seccomp filter before exec, after no_new_privs is set."""
+    # Linux UAPI audit architecture and native socket/socketpair numbers.
+    arch, socket_nr, pair_nr = {
+        "x86_64": (0xC000003E, 41, 53),
+        "aarch64": (0xC00000B7, 198, 199),
+    }[platform.machine()]
+    if sys.byteorder != "little":
+        raise RuntimeError("Unsupported seccomp argument layout")
+
+    class Instruction(ctypes.Structure):
+        _fields_ = [
+            ("code", ctypes.c_ushort),
+            ("jt", ctypes.c_ubyte),
+            ("jf", ctypes.c_ubyte),
+            ("value", ctypes.c_uint32),
+        ]
+
+    class Program(ctypes.Structure):
+        _fields_ = [
+            ("length", ctypes.c_ushort),
+            ("filter", ctypes.POINTER(Instruction)),
+        ]
+
+    load, equal, at_least, ret = 0x20, 0x15, 0x35, 0x06
+    deny = 0x00050000 | errno.EPERM
+    instructions = [
+        (load, 0, 0, 4),  # seccomp_data.arch
+        (equal, 1, 0, arch),
+        (ret, 0, 0, 0x80000000),  # kill on an unexpected ABI
+        (load, 0, 0, 0),  # seccomp_data.nr
+        (at_least, 0, 1, 0x40000000),  # reject x32 syscall numbering
+        (ret, 0, 0, deny),
+        (equal, 0, 1, 425),  # io_uring_setup
+        (ret, 0, 0, deny),
+        (equal, 1, 0, socket_nr),
+        (equal, 0, 3, pair_nr),
+        (load, 0, 0, 16),  # low word of address family
+        (equal, 0, 1, socket.AF_UNIX),
+        (ret, 0, 0, deny),
+        (ret, 0, 0, 0x7FFF0000),  # allow
+    ]
+    filters = (Instruction * len(instructions))(
+        *(Instruction(*i) for i in instructions)
+    )
+    program = Program(len(filters), filters)
+    if libc.prctl(22, 2, ctypes.byref(program), 0, 0):  # PR_SET_SECCOMP, FILTER
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+
+
+def restrict_backend(port):
     if not 1 <= port <= 65535:
         raise ValueError("Expected an explicit TCP listener port")
     # Syscall numbers below are shared by these native 64-bit Linux ABIs.
@@ -51,15 +104,16 @@ def restrict_tcp(port):
         checked(libc.syscall(445, fd, _RULE_NET_PORT, ctypes.byref(listener), 0))
         checked(libc.prctl(_PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0))
         checked(libc.syscall(446, fd, 0))
+        restrict_unix_sockets(libc)
     finally:
         os.close(fd)
 
 
 if __name__ == "__main__":
     try:
-        restrict_tcp(int(sys.argv[1]))
+        restrict_backend(int(sys.argv[1]))
     except (ValueError, OSError, RuntimeError) as error:
         sys.exit(
-            f"Cannot enforce dedicated backend TCP policy (requires Landlock ABI 4+): {error}"
+            f"Cannot enforce dedicated backend socket policy (requires Landlock ABI 4+ and seccomp): {error}"
         )
     os.execv(sys.argv[2], sys.argv[2:])
