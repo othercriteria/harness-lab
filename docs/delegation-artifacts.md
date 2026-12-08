@@ -96,7 +96,7 @@ python3 -S -m unittest tests.test_observe.ObservatoryTests.test_archived_navigat
 
 ## Wait for a delegated job
 
-Run `python scripts/delegate_job.py wait JOB_ID --timeout 60` on the operator host. The timeout is the caller's observation budget in seconds. It defaults to 30 and accepts fractions. Use 0 for a single status check. The command reads status immediately, polls at most once per second apart from a final shorter interval, and prints one JSON object. Its `status` member is the same projection as the `status` command, including `job_id`, `state` and `cleanup_verified`.
+Run `python scripts/delegate_job.py wait JOB_ID --timeout 60` on the operator host. The timeout is the caller's observation budget in seconds. It defaults to 30 and accepts fractions. Use 0 for a single status check. The command reads status immediately and prints one JSON object on return. Between reads it sleeps for one second or the remaining time, whichever is shorter. The monotonic deadline bounds polling. A status read already in progress finishes before return. Its `status` member is the same projection as the `status` command, including `job_id`, `state` and `cleanup_verified`.
 
 | `wait_reason` | What the operator knows |
 | --- | --- |
