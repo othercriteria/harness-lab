@@ -1,4 +1,8 @@
 # Terminal-Bench 2.1 output transfers and immutable upstream image pins.
+[cobol-modernization]
+digest = "593ab9df3d83f771e927888b2d9436b380cdf7ec4d0af2a9f0802d541edebba0"
+artifacts = ["/app/program.py"]
+
 [raman-fitting]
 digest = "401fa95d5d491f44a473eda9d2c52930f9565cc889c796eabcb6e20fec26852e"
 artifacts = ["/app/results.json"]
