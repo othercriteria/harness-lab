@@ -32,20 +32,35 @@ def owned_listener(identity, port, proc_root=Path("/proc")):
     try:
         if process_identity(pid, proc_root) != identity:
             raise EndpointOwnershipError("Server process identity changed")
-        table = proc_root / str(pid) / "net/tcp"
-        with table.open() as stream:
-            data = stream.read(1024 * 1024 + 1)
-        if len(data) > 1024 * 1024:
-            raise EndpointOwnershipError("Listener table exceeds inspection bound")
         listeners = set()
-        for line in data.splitlines()[1:]:
-            fields = line.split()
-            if len(fields) < 10 or fields[3] != "0A":
-                continue
-            address, hex_port = fields[1].split(":")
-            if int(hex_port, 16) == port and address in {"0100007F", "00000000"}:
+        found_v4 = False
+        for table, localhost in (
+            ("tcp", "0100007F"),
+            ("tcp6", "00000000000000000000000001000000"),
+        ):
+            try:
+                with (proc_root / str(pid) / "net" / table).open() as stream:
+                    data = stream.read(1024 * 1024 + 1)
+            except FileNotFoundError:
+                if table == "tcp6":
+                    continue  # IPv6 can be disabled in the kernel.
+                raise
+            if len(data) > 1024 * 1024:
+                raise EndpointOwnershipError("Listener table exceeds inspection bound")
+            for line in data.splitlines()[1:]:
+                fields = line.split()
+                if len(fields) < 10 or fields[3] != "0A":
+                    continue
+                address, hex_port = fields[1].split(":")
+                if int(hex_port, 16) != port:
+                    continue
+                if address != localhost:
+                    raise EndpointOwnershipError(
+                        "Selected port has a non-loopback listener"
+                    )
                 listeners.add(fields[9])
-        if not listeners:
+                found_v4 |= table == "tcp"
+        if not found_v4:
             return False
         sockets = set()
         for fd in (proc_root / str(pid) / "fd").iterdir():
