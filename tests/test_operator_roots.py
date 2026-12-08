@@ -17,6 +17,28 @@ from harness_lab.runtime import paths
 from scripts import lab
 
 
+class DedicatedGpuReadinessTests(unittest.TestCase):
+    def test_only_explicit_offload_requires_residency(self):
+        from harness_lab.inference.serve_trial import requests_gpu_layers
+        for args in (["--gpu-layers", "all"], ["-ngl", "49"], ["--n-gpu-layers=1"]):
+            self.assertTrue(requests_gpu_layers(args))
+        for args in ([], ["--gpu-layers", "auto"], ["--gpu-layers", "0"],
+                     ["-ngl=49", "--gpu-layers=0"]):
+            self.assertFalse(requests_gpu_layers(args))
+
+    def test_server_process_alone_does_not_establish_gpu_use(self):
+        from unittest.mock import patch
+        from harness_lab.runtime import host_policy
+        with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "42\n", "")), patch.object(
+            subprocess, "check_output", side_effect=["", "42\n", "99\n"]
+        ):
+            with self.assertRaisesRegex(RuntimeError, "absent from NVIDIA"):
+                host_policy.require_dedicated_idle(42, require_compute=True)
+            host_policy.require_dedicated_idle(42, require_compute=True)
+            with self.assertRaisesRegex(RuntimeError, "another inference server"):
+                host_policy.require_dedicated_idle(42, require_compute=True)
+
+
 class OperatorRootsTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()

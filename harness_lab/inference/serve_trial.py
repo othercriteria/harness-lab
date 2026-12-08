@@ -105,6 +105,16 @@ def resolved_server_args(profile):
     return args
 
 
+def requests_gpu_layers(args):
+    layers = None
+    tokens = iter(args)
+    for token in tokens:
+        flag, separator, value = token.partition("=")
+        if flag in ("--gpu-layers", "--n-gpu-layers", "-ngl"):
+            layers = value if separator else next(tokens, None)
+    return layers == "all" or bool(layers and layers.isdecimal() and int(layers) > 0)
+
+
 def verified_model_args(weights):
     """Only paths from completed verification may become backend model arguments."""
     args = ["--model", weights["target"][0]["path"]]
@@ -356,6 +366,9 @@ def main():
                         confirmed = owned_listener(server_identity, port)
                         if not confirmed:
                             raise RuntimeError("Listener vanished during readiness")
+                        if profile_name == "dedicated" and requests_gpu_layers(profile["server_args"]):
+                            host_policy.require_dedicated_idle(server.pid, require_compute=True)
+                            record["ready_gpu_compute_pid"] = server.pid
                         record["endpoint_ownership"] = confirmed
                         write_json(output / "endpoint-ownership.json", confirmed)
                         break
