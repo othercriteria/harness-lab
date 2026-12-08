@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Run trusted proposal-generation commands with the receiver mounted read-only.
+set -euo pipefail
+if (( $# < 2 )); then
+    echo 'Usage: with-readonly-receiver CHECKOUT COMMAND [ARG ...]' >&2
+    exit 2
+fi
+checkout=$(realpath -e -- "$1")
+shift
+top=$(git -C "$checkout" rev-parse --show-toplevel)
+if [[ "$checkout" != "$top" || "$checkout" == / ]]; then
+    echo 'Expected the root of a receiving Git checkout' >&2
+    exit 2
+fi
+
+# A linked worktree or separate gitdir keeps writable metadata elsewhere.
+common=$(git -C "$checkout" rev-parse --path-format=absolute --git-common-dir)
+gitdir=$(git -C "$checkout" rev-parse --absolute-git-dir)
+mounts=(--ro-bind "$checkout" "$checkout")
+for path in "$common" "$gitdir"; do
+    path=$(realpath -e -- "$path")
+    if [[ "$path" == / ]]; then
+        echo 'Refusing a Git metadata mount at /' >&2
+        exit 2
+    fi
+    if [[ "$path" != "$checkout" && "$path" != "$checkout"/* ]]; then
+        mounts+=(--ro-bind "$path" "$path")
+    fi
+    [[ "$common" != "$gitdir" ]] || break
+done
+exec bwrap --dev-bind / / "${mounts[@]}" --cap-drop ALL --chdir "$(pwd -P)" -- "$@"

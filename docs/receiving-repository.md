@@ -85,3 +85,15 @@ Put the evidence needed for the decision in the PR body. Give the exact reviewed
 Add a pinned packet when the reviewer needs more than the PR and its tracked tests can carry, such as a separate probe and its original output, evidence from multiple runs, or offline replay. Link to it from the PR. For private or offline work, deliver it through a channel the recipient can access, with the base revision available locally, the exact patch, checks, outputs and a way to return a revision-specific objection. Keep sensitive material within the receiving project’s access boundary. [Worked packet](../examples/receiving-footsteps-243/README.md) · [Comparison of handoff placements](../results/receiving-footsteps-243.md)
 
 A receiving repo can keep its own entry short: “For bounded local Worker assignments, start with [the Harness Lab receiving guide](https://github.com/othercriteria/harness-lab/blob/main/docs/receiving-repository.md). Use our project’s verification and PR rules. If you need workstation access for dispatch, contact our Lab operator.” Add the actual contact and any project-specific restrictions there.
+
+## Keep the receiving checkout read-only while generating a proposal
+
+On a Linux operator host with Bubblewrap, run the proposal phase through `scripts/with-readonly-receiver CHECKOUT COMMAND [ARG ...]`. Give it the root of the receiving Git worktree. For example, if you keep your operator commands in a Bash script, invoke it from the Lab checkout with:
+
+```sh
+scripts/with-readonly-receiver "$receiver" bash "$assignment/run-proposal.sh"
+```
+
+Inside that script, prepare from the receiver, register from the prepared snapshot, dispatch, wait for terminal cleanup and stage the proposal in a directory outside the receiver. Keep the assignment, job and model stores outside the protected mounts. The working directory and GPU devices remain available. Ordinary writes through the checkout and Git metadata paths receive a read-only filesystem error, including writes to the common Git directory of a linked worktree. Descendants inherit the mount view.
+
+After inspecting the staged diff and checks, run reviewed application from a **separate invocation outside the wrapper**. The usual stale-base and reviewed-artifact checks still apply. This mount policy prevents accidental writes by trusted operator code using the protected paths. Other host processes, pre-opened writable descriptors, writable aliases, external symlink targets and privileged host services can have independent access. On a separate operator host, leaving the receiver entirely unmounted provides a simpler boundary.
