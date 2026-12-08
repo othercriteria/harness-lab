@@ -4,6 +4,8 @@ Start in the repository that would take the patch. Read its contributor or agent
 
 If a user has pointed your coding agent here, start with the CPU rehearsal below. If you already have a suitable Worker recipe and GPU access, proceed to the receiving issue. On unfamiliar hardware, use the [model qualification path](ladder.md#choosing-a-recipe-for-your-workstation) before spending a long run on the issue. Keep the issue’s own acceptance check as the final test of the choice.
 
+If you are using the [receiver checkout](receiver-checkout.md), start with its offline replay and preparation commands. The bundled registration rehearsal and live dispatch below use the full checkout.
+
 ## Try the path on CPU
 
 With Git, Linux and Python 3.13, open a Harness Lab clone and run this from its root. Use a fresh scratch directory each time.

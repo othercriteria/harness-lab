@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -37,6 +38,110 @@ def recipe_bytes(root, row, path_key, digest_key):
 
 
 class PublicPinTests(unittest.TestCase):
+    def test_sparse_receiver_can_replay_and_prepare_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scratch = Path(tmp)
+            clone = scratch / "reader"
+            subprocess.run(
+                ["git", "clone", "-q", "--shared", "--no-checkout", ROOT, clone],
+                check=True,
+            )
+            revision = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=ROOT
+            ).strip()
+            selection = blob(revision.decode(), "docs/receiver-checkout.paths")
+            subprocess.run(
+                ["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                cwd=clone,
+                input=selection,
+                check=True,
+            )
+            subprocess.run(
+                ["git", "checkout", "-q", "--detach", revision], cwd=clone, check=True
+            )
+            for name in (
+                "configs",
+                "tasks",
+                "harness_lab/runtime",
+                "harness_lab/task_graders",
+                "harness_lab/delegation/job.py",
+                "harness_lab/delegation/package.py",
+            ):
+                self.assertFalse((clone / name).exists(), name)
+            self.assertEqual(
+                list((clone / "results").iterdir()),
+                [clone / "results/worker-trial-label-effort-001.json"],
+            )
+            env = {
+                **os.environ,
+                "LOCAL_HARNESS_ROOT": "deliberately-invalid",
+                "BIG_MODELS_ROOT": "unusable",
+                "PYTHONPATH": "",
+            }
+            python = [sys.executable, "-EBS"]
+            replay = subprocess.check_output(
+                [*python, "examples/replaying-worker-trace/replay.py"],
+                cwd=clone,
+                env=env,
+            )
+            self.assertIn(b"Maintainer decision: rejected", replay)
+
+            # The receiver can itself be a sparse repository. Its pin and public
+            # bytes are identical for the full and narrow preparation commands.
+            name = "docs/receiver-checkout.md"
+            manifest = json.loads(
+                (
+                    clone / "examples/checking-unbound-wrapper/assignment.json"
+                ).read_bytes()
+            )
+            manifest.update(
+                revision=revision.decode(),
+                input_files=[name],
+                allowed_write_paths=[name],
+                brief="Review the receiver guide.",
+            )
+            manifest_path = scratch / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest))
+            products = []
+            for lab, dest in ((ROOT, scratch / "full"), (clone, scratch / "sparse")):
+                stdout = subprocess.check_output(
+                    [
+                        *python,
+                        lab / "scripts/delegate_job.py",
+                        "prepare",
+                        manifest_path,
+                        "--source-project",
+                        clone,
+                        "--output",
+                        dest,
+                    ],
+                    env=env,
+                    cwd=scratch,
+                )
+                products.append(
+                    (
+                        json.loads(stdout),
+                        *(
+                            (dest / p).read_bytes()
+                            for p in (
+                                "source/snapshot.json",
+                                "source/public/" + name,
+                                "spec.json",
+                                "task.md",
+                            )
+                        ),
+                    )
+                )
+            self.assertEqual(*products)
+            operator = subprocess.run(
+                [*python, "scripts/delegate_job.py", "status", "unused"],
+                cwd=clone,
+                env=env,
+                capture_output=True,
+            )
+            self.assertNotEqual(operator.returncode, 0)
+            self.assertIn(b"git sparse-checkout disable", operator.stderr)
+
     def test_release_channel_harbor_build_context_contains_only_public_inputs(self):
         source = ROOT / "tasks/release-channel"
         with tempfile.TemporaryDirectory() as tmp:
