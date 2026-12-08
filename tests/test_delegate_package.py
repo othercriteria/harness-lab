@@ -633,8 +633,20 @@ class PackageRegistrationTests(unittest.TestCase):
                 p.relative_to(runtime / "harness_lab").as_posix()
                 for p in (runtime / "harness_lab").rglob("*") if p.is_file()
             },
-            runtime_files,
+            {name for name in runtime_files if not name.startswith("task_graders/")},
         )
+        copied_manifest = (runtime / "harness_lab/runtime-files.txt").read_text()
+        self.assertNotIn("task_graders/", copied_manifest)
+        grader = source_package / "task_graders/tabreport.py"
+        grader.write_text("# Changed ladder implementation\n")
+        self.assertEqual(self.register()["package_id"], registration["package_id"])
+        from harness_lab.runtime.sources import copy_package
+        for name, source in (("campaign", runtime), ("ladder", self.project)):
+            dest = self.root / name
+            dest.mkdir()
+            copy_package(source, dest)
+            self.assertEqual((dest / "harness_lab/task_graders/tabreport.py").exists(),
+                             name == "ladder")
         # Both launch styles must resolve to the files in this frozen runtime.
         probe = """\
 import sys
