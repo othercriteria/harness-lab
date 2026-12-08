@@ -311,10 +311,17 @@ def main():
                 artifact["id"],
                 *resolved_server_args(profile),
             ]
+            launch_argv = argv
+            if profile_name == "dedicated":
+                launcher = Path(__file__).with_name("backend_tcp.py")
+                launch_argv = [sys.executable, "-IBS", str(launcher), str(port), *argv]
             write_json(
                 output / "launch.json",
                 {
                     "argv": argv,
+                    "backend_tcp_policy": (
+                        "landlock-listener-port" if profile_name == "dedicated" else None
+                    ),
                     "origin": origin,
                     "binary_sha256": profile["binary_sha256"],
                     "backend_revision": profile["backend_revision"],
@@ -329,7 +336,7 @@ def main():
             load_started = time.monotonic()
             with defer_launch_signals():
                 server = subprocess.Popen(
-                    argv, stdout=log, stderr=subprocess.STDOUT, env=env, close_fds=True
+                    launch_argv, stdout=log, stderr=subprocess.STDOUT, env=env, close_fds=True
                 )
             from harness_lab.inference.endpoint import owned_listener, process_identity
 

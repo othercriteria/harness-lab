@@ -1,0 +1,76 @@
+import ctypes
+import errno
+import json
+import platform
+import socket
+import subprocess
+import sys
+import unittest
+
+from harness_lab.inference import backend_tcp
+
+
+class DedicatedBackendTcpTests(unittest.TestCase):
+    def launch(self, port, source, *args):
+        return subprocess.run(
+            [
+                sys.executable,
+                "-IBS",
+                backend_tcp.__file__,
+                str(port),
+                sys.executable,
+                "-IBS",
+                "-c",
+                source,
+                *map(str, args),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+
+    def test_policy_error_prevents_exec(self):
+        result = self.launch(0, "print('launched')")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Cannot enforce dedicated backend TCP policy", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_backend_can_serve_but_cannot_connect_or_bind_another_port(self):
+        if (
+            sys.platform != "linux"
+            or platform.machine() not in {"x86_64", "aarch64"}
+            or ctypes.sizeof(ctypes.c_void_p) != 8
+        ):
+            self.skipTest("requires a supported native Linux ABI")
+        if ctypes.CDLL(None).syscall(444, None, 0, 1) < 4:
+            self.skipTest("kernel does not expose Landlock TCP rights")
+
+        with socket.socket() as target:
+            target.bind(("127.0.0.1", 0))
+            target.listen()
+            destination = target.getsockname()
+            with socket.create_connection(destination, timeout=2), target.accept()[0]:
+                pass
+            with socket.socket() as reserve:
+                reserve.bind(("127.0.0.1", 0))
+                port = reserve.getsockname()[1]
+            probe = """
+import json, socket, sys
+port, target = map(int, sys.argv[1:])
+with socket.socket() as server, socket.socket() as client, socket.socket() as extra:
+    server.bind(("127.0.0.1", port))
+    server.listen()
+    denied = client.connect_ex(("127.0.0.1", target))
+    try:
+        extra.bind(("127.0.0.1", 0))
+    except OSError as error:
+        bind = error.errno
+    else:
+        bind = 0
+    print(json.dumps([server.getsockname()[1], denied, bind]))
+"""
+            result = self.launch(port, probe, port, destination[1])
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(
+                json.loads(result.stdout), [port, errno.EACCES, errno.EACCES]
+            )
