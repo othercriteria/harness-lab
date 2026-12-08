@@ -66,6 +66,8 @@ def package_path(identifier, store=STORE):
 
 
 def public_contract_id(snapshot_id, brief, *, public_conditions=None):
+    if not isinstance(brief, str):
+        raise ValueError("Invalid public brief")
     condition = (
         MemoLength.from_conditions(public_conditions)
         if public_conditions is not None
@@ -186,8 +188,8 @@ def verify_contents(root, identifier):
     return record
 
 
-def register(specification, *, project=PROJECT, store=STORE, source_project=None):
-    """Prepare only; no GPU/service/network/model activity or candidate execution."""
+def validate_specification(specification):
+    """Check the outer contract independently of the operator runtime."""
     required = {
         "label",
         "input_files",
@@ -264,6 +266,32 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
             or name == "checks.json"
         ):
             raise ValueError("Invalid private check filename")
+    return selector, plan, condition
+
+
+def validate_public_scope(s, snapshot, condition):
+    contract = snapshot["contract"]
+    if s.get("apprentice_notes", False):
+        if "SUBAGENTS.md" not in contract["inputs"]:
+            raise ValueError("Enabled apprentice notes require SUBAGENTS.md as an explicit input")
+    elif "SUBAGENTS.md" in contract["base"]:
+        raise ValueError("Disabled apprentice notes require omitting SUBAGENTS.md from inputs and writes")
+    if condition is not None and condition.path not in contract["allowed_write_paths"]:
+        raise ValueError("memo-length path must be an allowed write path")
+    if s["admission"].get("public_contract_sha256") != _contract_id(
+        snapshot["snapshot_id"], s["brief"], condition
+    ):
+        raise ValueError("Admission describes a different public contract")
+
+
+def register(specification, *, project=PROJECT, store=STORE, source_project=None):
+    """Prepare only; no GPU/service/network/model activity or candidate execution."""
+    s = specification
+    selector, plan, condition = validate_specification(s)
+    seconds, reserve = s["task_seconds"], s["verification_seconds"]
+    admission = s["admission"]
+    mode = admission.get("mode", "blind_reviewed")
+    notes_enabled = s.get("apprentice_notes", False)
     index, key = (
         ("delegate-recipes-v1.json", "id") if selector == "recipe_id"
         else ("frontier-practical-recipes-v1.json", "task")
@@ -291,17 +319,7 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
             pending / "source",
         )
         contract = snapshot["contract"]
-        if notes_enabled:
-            if "SUBAGENTS.md" not in contract["inputs"]:
-                raise ValueError("Enabled apprentice notes require SUBAGENTS.md as an explicit input")
-        elif "SUBAGENTS.md" in contract["base"]:
-            raise ValueError("Disabled apprentice notes require omitting SUBAGENTS.md from inputs and writes")
-        if condition is not None and condition.path not in contract["allowed_write_paths"]:
-            raise ValueError("memo-length path must be an allowed write path")
-        if admission.get("public_contract_sha256") != _contract_id(
-            snapshot["snapshot_id"], s["brief"], condition
-        ):
-            raise ValueError("Admission describes a different public contract")
+        validate_public_scope(s, snapshot, condition)
         runtime = pending / "runtime"
         (runtime / "scripts").mkdir(parents=True)
         for p in sorted((project / "scripts").glob("*.py")):

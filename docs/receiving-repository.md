@@ -24,7 +24,7 @@ For example, at the linked nixos-config revision, `make check-unbound` can print
 
 The default verifier's tool set lacks GNU Make. The receiving Maintainer can use the [four-case checker](../examples/checking-unbound-wrapper/check.py) or supply its own reproducer. On the configured workstation, run `.venv/bin/python examples/checking-unbound-wrapper/run.py "$assignment/source/public" "$scratch/base-check"` after setup and preparation. Repeat with the staged candidate directory and a new output directory. The runner copies the selected Makefile, adds GNU Make to a separate evaluator, executes the bundled checker in isolation and saves the receipts. On another evaluator, use `/bin/python3 -IBS /evaluation/check.py` with read-only `/workspace/Makefile`, GNU Make, `sh`, `pwd` and writable temporary space. The checker creates a recording stand-in for `nix`. At the affected base the generation and validation cases should fail and both success controls should pass. The candidate should pass all four. A candidate Makefile can execute code even during parsing. [Pinned Makefile](https://github.com/othercriteria/nixos-config/blob/f98b9a80acff89dd2dac8bbc20ef74234e8700d2/Makefile#L311) · [Evaluator boundary](isolation.md)
 
-From the Lab root, reuse `scratch` from the CPU example. The commands below reproduce the historical pin in a fresh clone. For a live assignment, **replace the value of `revision` with the full published commit from the receiving issue** before running the block. Choose a fresh scratch directory for another run. The assignment directory holds the brief and snapshot. Create its parent directories first and leave `source` free for the snapshot writer.
+From the Lab root, reuse `scratch` from the CPU rehearsal. This example runs against the published nixos-config commit. Git and Python suffice. The command reads the selected checkout files, compares their bytes and executable status with the named commit, and writes the assignment into a new directory. It prints the full revision, snapshot ID and public contract ID.
 
 ```sh
 revision=f98b9a80acff89dd2dac8bbc20ef74234e8700d2
@@ -32,26 +32,18 @@ receiver="$scratch/receiver"
 assignment="$scratch/assignment"
 git clone --no-checkout https://github.com/othercriteria/nixos-config.git "$receiver" &&
   git -C "$receiver" switch --detach "$revision" &&
-  mkdir -p "$assignment" &&
-  python3 -S - "$receiver" "$assignment" <<'PY'
-from pathlib import Path
-import sys
-from harness_lab.delegation.artifacts import create_snapshot
-from harness_lab.delegation.package import public_contract_id, task_text
-
-repo, out = map(Path, sys.argv[1:])
-brief = ("Make check-unbound propagate generation and validation failures. Skip validation "
-         "if generation fails. Keep the success message for successful checks and preserve "
-         "HOST selection. Report which paths you exercised.")
-snapshot = create_snapshot(repo, ["Makefile"], ["Makefile"], out / "source")
-(out / "task.md").write_text(task_text(brief, snapshot))
-(out / "brief.txt").write_text(brief)
-print(snapshot["snapshot_id"], public_contract_id(snapshot["snapshot_id"], brief))
-PY
+  python3 -S scripts/delegate_job.py prepare examples/checking-unbound-wrapper/assignment.json \
+    --source-project "$receiver" --output "$assignment"
 cat "$assignment/task.md"
 ```
 
-At the historical commit the snapshot begins `8bb838cf` and the contract begins `8f48a904`. On another revision, use the IDs you just generated. An unrelated edit anywhere in a selected file changes its snapshot. Changing only the brief changes the public contract. Inspect `task.md` and confirm the edit scope.
+At that commit the snapshot begins `8bb838cf` and the public contract begins `8f48a904`. Inspect `source/public/` for the selected inputs, `task.md` for the Worker’s instructions, and `spec.json` for registration.
+
+**For your own assignment**, copy the [example manifest](../examples/checking-unbound-wrapper/assignment.json) outside the public inputs. Set the full receiving commit, exact brief, recipe and budgets. Put every existing editable file and its read-only dependencies in `input_files`. Put every permitted edit in `allowed_write_paths`, including paths for files the Worker may create. Check out the named commit and run the same command with your manifest and a fresh output directory.
+
+Supply the verifier commands in `checks` and their private files in `check_files`, for example `{"check.py": "checks/check.py"}` for an invocation of `/bin/python3 -IBS /evaluation/check.py`. File paths in the manifest are relative to the manifest directory or absolute. The spec records their absolute locations for registration on this machine. When moving to another workstation, bring the manifest and its referenced files and run preparation there. The Make example uses an empty check plan and file map because its checker needs the separate GNU Make evaluator described above.
+
+Record your own admission decision for the exact revision, brief and scope. Preparation requires `approved: true` and the evidence for your admission mode. For a blind review, supply `blind_review` and `sealed_solution` with their paths and SHA-256 digests. For authorized lower-ceremony work, record the reason for `outer_only_experimental`. Preparation computes the public contract digest, or verifies it if you have already supplied one. A changed brief produces a new public contract even when the selected file bytes stay the same. [Admission practices](delegate-preparation.md)
 
 ### What to bring to dispatch
 
@@ -72,8 +64,8 @@ python scripts/lab.py session probe
 
 `probe` checks the GPU lease and outstanding delegated work. With `dedicated` it also checks for competing compute clients and inference servers and reports an empty service plan. With `skaia` it inspects the managed services and reports which groups it would stop. A busy host can become available later. An access error identifies an operator permission to resolve on this machine. Registration and package preparation can proceed on CPU before opening a session.
 
-1. On the operator host, reconstruct the preview from the pinned public source. Prepare a spec using the example's fields, the **exact** brief and new contract hash, the selected recipe and budgets, and the reviewer-owned private check files at local paths. Review the supplied checker before executing it. Put compatible checks into `checks` and their evaluator files into `check_files`. For the Make example, keep the GNU Make probe as a separate acceptance step on the staged candidate. Registration accepts `checks: []` and `check_files: {}` when all behavioral checking is external. Record that arrangement and its outstanding check with the job. An empty plan supplies no behavioral evidence. Record the actual admission decision under the project's policy. [Spec and admission practices](delegate-preparation.md)
-2. From the Lab root run `.venv/bin/python scripts/delegate_job.py register spec.json --source-project "$assignment/source/public"`. Save the returned package ID. Omitting the source option selects files from the Lab checkout.
+1. On the operator host, prepare the assignment from the pinned checkout with the command above. Review its public scope, private checker and admission record. An empty check plan leaves behavioral verification to the receiving project.
+2. From the Lab root run `.venv/bin/python scripts/delegate_job.py register "$assignment/spec.json" --source-project "$assignment/source/public"`. Save the returned package ID. Omitting the source option selects files from the Lab checkout.
 3. Choose a fresh session ID, for example `session="$(date -u +%F)-receiver-001"` (increment the suffix for another session that day). Run `python scripts/lab.py session open "$session"` shortly before dispatch. This writes the restoration plan before gating idle background services. One session can cover a batch of jobs on this GPU.
 4. Write a request with the package ID, that session ID, a fresh job idempotency key, seed and end-to-end ceiling in seconds. Use `"classification": "useful_work"` for a real requested change. Submit with `.venv/bin/python scripts/delegate_job.py submit request.json`. Save the job ID. Use the same script with `status JOB_ID` and `result JOB_ID`. A repeated submit with the identical request resolves to the same job. [Request shape](../examples/preparing-worker-package/request.json) · [Job lifecycle](delegation-artifacts.md)
 5. After the last job reaches a terminal state with verified cleanup, run `python scripts/lab.py session close "$session"` and check for `"restored": true`. If you stop before submitting, close the session then. If the caller disconnects, resume with the same session and job IDs. Inspect job status and reconcile an interrupted job before retrying close. The restoration plan lives in `$LOCAL_HARNESS_ROOT/sessions/SESSION_ID/restoration-plan.json`.

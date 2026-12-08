@@ -1,0 +1,17 @@
+{
+  "revision": "f98b9a80acff89dd2dac8bbc20ef74234e8700d2",
+  "label": "Propagate check-unbound failures",
+  "input_files": ["Makefile"],
+  "allowed_write_paths": ["Makefile"],
+  "brief": "Make check-unbound propagate generation and validation failures. Skip validation if generation fails. Keep the success message for successful checks and preserve HOST selection. Report which paths you exercised.",
+  "recipe_id": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1",
+  "task_seconds": 180,
+  "verification_seconds": 15,
+  "checks": [],
+  "check_files": {},
+  "admission": {
+    "mode": "outer_only_experimental",
+    "approved": true,
+    "reason": "Historical CPU rehearsal of the reviewed check-unbound assignment. The receiving Maintainer runs the four-case GNU Make checker separately."
+  }
+}
