@@ -13,24 +13,30 @@ from unittest.mock import patch
 from harness_lab.delegation.package import profile_dependencies
 from harness_lab.inference import serve_trial
 from harness_lab.inference.registry import verify_weight
-from harness_lab.runtime import paths
+from harness_lab.runtime import host_policy, paths
 from scripts import lab
 
 
 class DedicatedGpuReadinessTests(unittest.TestCase):
     def test_only_explicit_offload_requires_residency(self):
-        from harness_lab.inference.serve_trial import requests_gpu_layers
         for args in (["--gpu-layers", "all"], ["-ngl", "49"], ["--n-gpu-layers=1"]):
-            self.assertTrue(requests_gpu_layers(args))
-        for args in ([], ["--gpu-layers", "auto"], ["--gpu-layers", "0"],
-                     ["-ngl=49", "--gpu-layers=0"]):
-            self.assertFalse(requests_gpu_layers(args))
+            self.assertTrue(serve_trial.requests_gpu_layers(args))
+        for args in (
+            [],
+            ["--gpu-layers", "auto"],
+            ["--gpu-layers", "0"],
+            ["-ngl=49", "--gpu-layers=0"],
+        ):
+            self.assertFalse(serve_trial.requests_gpu_layers(args))
 
     def test_server_process_alone_does_not_establish_gpu_use(self):
-        from unittest.mock import patch
-        from harness_lab.runtime import host_policy
-        with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "42\n", "")), patch.object(
-            subprocess, "check_output", side_effect=["", "42\n", "99\n"]
+        with (
+            patch.object(
+                subprocess,
+                "run",
+                return_value=subprocess.CompletedProcess([], 0, "42\n", ""),
+            ),
+            patch.object(subprocess, "check_output", side_effect=["", "42\n", "99\n"]),
         ):
             with self.assertRaisesRegex(RuntimeError, "absent from NVIDIA"):
                 host_policy.require_dedicated_idle(42, require_compute=True)
