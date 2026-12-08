@@ -221,6 +221,18 @@ class DelegateJobTests(unittest.TestCase):
         send.assert_not_called()
         self.assertTrue(result["cancel_requested"])
 
+    def test_cancel_during_owner_transition_rechecks_after_request(self):
+        identity = jobs.process_identity(os.getpid())
+        before = {"state": "starting", "owner_role": "starting_worker", "owner": identity}
+        after = {**before, "owner_role": "worker", "state": "running"}
+        with patch.object(jobs, "status", side_effect=[before, after]), patch.object(
+            signal, "pidfd_send_signal"
+        ) as send:
+            result = jobs.cancel(self.identifier, "stop after handoff", self.root)
+        send.assert_called_once()
+        self.assertEqual(result["state"], "running")
+        self.assertTrue((self.job / "cancel.json").exists())
+
     def test_old_boot_owner_is_not_signalled_even_if_pid_tuple_matches(self):
         identity = jobs.process_identity(os.getpid()) | {"boot_id": "previous-boot"}
         jobs.update(self.job, "running", owner=identity, owner_role="worker")
