@@ -235,6 +235,36 @@ class HarborObservatoryTests(unittest.TestCase):
                 catalog.trace("mixed", "missing")["trace_note"],
             )
 
+    def test_recovery_adapter_visible_before_result(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "panel/trials/recovery"
+            (path / "agent").mkdir(parents=True)
+            adapter = "terminus_recovery:BoundedTerminus2"
+            (path / "config.json").write_text(
+                json.dumps(
+                    {
+                        "task": {"path": "prepared/cobol-modernization"},
+                        "agent": {"import_path": adapter, "model_name": "openai/qwen"},
+                    }
+                )
+            )
+            catalog = HarborCatalog([path.parent.parent])
+            (row,) = catalog.run("panel")["trials"]
+            self.assertEqual(row["runner"], "Terminus-2")
+            self.assertEqual(row["configuration"]["adapter"], adapter)
+            self.assertEqual(
+                catalog.sources["panel"].trial_stop(
+                    path,
+                    row["runner"],
+                    {
+                        "type": "OutputLengthExceededError",
+                        "message": "second length limit",
+                    },
+                    {},
+                ),
+                ("limit", "second length limit"),
+            )
+
     def test_terminus_visible_before_result_and_pages_native_steps(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "panel"

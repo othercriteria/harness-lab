@@ -256,7 +256,15 @@ def run(
                     (root / "trials" / name / "result.json").read_text()
                 )
                 failure = result.get("exception_info")
-                if failure and failure["exception_type"] != "AgentTimeoutError":
+                graded_limits = {"AgentTimeoutError"}
+                if agent == "terminus-2" and worker_profile == QWEN_PROFILE:
+                    graded_limits.update(
+                        ("ContextLengthExceededError", "OutputLengthExceededError")
+                    )
+                if failure and not (
+                    failure["exception_type"] in graded_limits
+                    and result["reward_valid"]
+                ):
                     raise RuntimeError(f"Inspect {name} before the next attempt")
         finally:
             stop(server)
