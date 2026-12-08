@@ -18,11 +18,20 @@ from harness_lab.delegation.artifacts import (
     encoded,
     load_snapshot,
 )
-from harness_lab.delegation.conditions import MemoLength
+from harness_lab.delegation.contract import (
+    public_contract_id as public_contract_id,
+)
+from harness_lab.delegation.contract import (
+    render_task,
+    validate_public_scope,
+    validate_specification,
+)
+from harness_lab.delegation.contract import (
+    task_text as task_text,
+)
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, relocated_dependency
 from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 from harness_lab.runtime.sources import copy_package
-from harness_lab.verification.delegated import validate_plan
 
 PROJECT = Path(__file__).resolve().parents[2]
 STORE = LAB_ROOT / "delegation"
@@ -63,72 +72,6 @@ def package_path(identifier, store=STORE):
     if path.is_symlink():
         raise ValueError("Package aliases are forbidden")
     return path
-
-
-def public_contract_id(snapshot_id, brief, *, public_conditions=None):
-    if not isinstance(brief, str):
-        raise ValueError("Invalid public brief")
-    condition = (
-        MemoLength.from_conditions(public_conditions)
-        if public_conditions is not None
-        else None
-    )
-    return _contract_id(snapshot_id, brief, condition)
-
-
-def _contract_id(snapshot_id, brief, condition):
-    identity = {"snapshot_id": snapshot_id, "brief_sha256": digest(brief.encode())}
-    if condition is not None:
-        identity["public_conditions"] = condition.contract()
-    return digest(encoded(identity))
-
-
-def task_text(brief, snapshot, apprentice_notes=False, *, public_conditions=None):
-    """Render the public assignment for preview with the same rules as registration."""
-    condition = (
-        MemoLength.from_conditions(public_conditions)
-        if public_conditions is not None
-        else None
-    )
-    return _task_text(brief, snapshot, apprentice_notes, condition)
-
-
-def _task_text(brief, snapshot, apprentice_notes, condition):
-    contract = snapshot["contract"]
-    lines = [
-        brief.rstrip("\n"),
-        "",
-        "## Edit scope",
-        "",
-        "Only the listed paths may be added, modified, or deleted; no other file changes are accepted.",
-        "",
-    ]
-    lines += [f"- editable: {name}" for name in contract["allowed_write_paths"]]
-    read_only = sorted(set(contract["inputs"]) - set(contract["allowed_write_paths"]))
-    if read_only:
-        lines.append("")
-        lines.append("All other supplied files are read-only:")
-        lines += [f"- read-only: {name}" for name in read_only]
-    else:
-        lines.append("")
-        lines.append("All other supplied files are read-only.")
-    if apprentice_notes:
-        lines += [
-            "", "## Apprentice notebook", "",
-            "Read SUBAGENTS.md for this repository's working notes. The task brief"
-            " and enforced edit scope govern this assignment; notes are advisory"
-            " and may be incomplete or stale.",
-        ]
-        if "SUBAGENTS.md" in contract["allowed_write_paths"]:
-            lines.append(
-                "You may propose a concise notebook revision when this task gives"
-                " useful new evidence. Keep it relevant to future work and identify"
-                " the proposed revision in your handoff. Revisions require outer"
-                " review before use in later jobs. No revision is required."
-            )
-    if condition is not None:
-        lines.extend(condition.brief_lines())
-    return "\n".join(lines) + "\n"
 
 
 def profile_dependencies(freeze, profile):
@@ -186,102 +129,6 @@ def verify_contents(root, identifier):
             if ((public / name).stat().st_mode & 0o111) != expected:
                 raise ValueError(f"Changed input execute permissions: {public / name}")
     return record
-
-
-def validate_specification(specification):
-    """Check the outer contract independently of the operator runtime."""
-    required = {
-        "label",
-        "input_files",
-        "allowed_write_paths",
-        "brief",
-        "task_seconds",
-        "verification_seconds",
-        "checks",
-        "check_files",
-        "admission",
-    }
-    if (
-        not isinstance(specification, dict)
-        or not required <= set(specification)
-        or set(specification) - required - {
-            "checkpoint_progress", "apprentice_notes", "recipe_task", "recipe_id",
-            "public_conditions",
-        }
-    ):
-        raise ValueError("Invalid outer job specification")
-    s = specification
-    selectors = {"recipe_task", "recipe_id"} & set(s)
-    if len(selectors) != 1:
-        raise ValueError("Select exactly one of recipe_task or recipe_id")
-    selector = next(iter(selectors))
-    if not isinstance(s[selector], str) or not 1 <= len(s[selector]) <= 120:
-        raise ValueError("Invalid recipe selector")
-    if type(s.get("checkpoint_progress", False)) is not bool:
-        raise ValueError("checkpoint_progress must be a boolean")
-    notes_enabled = s.get("apprentice_notes", False)
-    if type(notes_enabled) is not bool:
-        raise ValueError("apprentice_notes must be a boolean")
-    if not isinstance(s["label"], str) or not 1 <= len(s["label"]) <= 120:
-        raise ValueError("Invalid job label")
-    if not isinstance(s["brief"], str) or not 1 <= len(s["brief"].encode()) <= 32768:
-        raise ValueError("Invalid public brief")
-    seconds, reserve = s["task_seconds"], s["verification_seconds"]
-    if type(seconds) is not int or not 30 <= seconds <= 600:
-        raise ValueError("Invalid delegated task ceiling")
-    if type(reserve) is not int or not 5 <= reserve <= min(120, seconds // 2):
-        raise ValueError("Invalid independent verification reserve")
-    admission = s["admission"]
-    if not isinstance(admission, dict) or admission.get("approved") is not True:
-        raise ValueError("Outer public-contract admission required")
-    # These are outer-owned attestations, not candidate-provided claims. The
-    # experimental mode records absent pre-review honestly; application still
-    # requires independent acceptance and the exact source/write-policy match.
-    mode = admission.get("mode", "blind_reviewed")
-    if mode == "outer_only_experimental":
-        if set(admission) != {
-            "approved", "mode", "public_contract_sha256", "reason"
-        } or not isinstance(admission.get("reason"), str) or not (
-            admission["reason"].strip() and len(admission["reason"]) <= 2000
-        ):
-            raise ValueError("Experimental admission requires an explicit reason and no blind evidence")
-    elif mode == "blind_reviewed":
-        for key in ("blind_review", "sealed_solution"):
-            entry = admission.get(key, {})
-            if set(entry) != {"path", "sha256"} or sha(entry["path"]) != entry["sha256"]:
-                raise ValueError("Missing or changed blind admission evidence")
-    else:
-        raise ValueError("Unsupported delegated admission mode")
-    plan = validate_plan({"version": 1, "checks": s["checks"]})
-    condition = MemoLength.from_conditions(s.get("public_conditions", {}))
-    if condition is not None:
-        plan = validate_plan(
-            {"version": 1, "checks": [condition.verifier_check(), *plan["checks"]]}
-        )
-    if not isinstance(s["check_files"], dict) or len(s["check_files"]) > 32:
-        raise ValueError("Invalid private check selection")
-    for name in s["check_files"]:
-        if (
-            not re.fullmatch(r"[a-zA-Z0-9_-]+\.(py|json|txt)", name)
-            or name == "checks.json"
-        ):
-            raise ValueError("Invalid private check filename")
-    return selector, plan, condition
-
-
-def validate_public_scope(s, snapshot, condition):
-    contract = snapshot["contract"]
-    if s.get("apprentice_notes", False):
-        if "SUBAGENTS.md" not in contract["inputs"]:
-            raise ValueError("Enabled apprentice notes require SUBAGENTS.md as an explicit input")
-    elif "SUBAGENTS.md" in contract["base"]:
-        raise ValueError("Disabled apprentice notes require omitting SUBAGENTS.md from inputs and writes")
-    if condition is not None and condition.path not in contract["allowed_write_paths"]:
-        raise ValueError("memo-length path must be an allowed write path")
-    if s["admission"].get("public_contract_sha256") != _contract_id(
-        snapshot["snapshot_id"], s["brief"], condition
-    ):
-        raise ValueError("Admission describes a different public contract")
 
 
 def register(specification, *, project=PROJECT, store=STORE, source_project=None):
@@ -353,7 +200,7 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
         task = runtime / "tasks" / TASK
         shutil.copytree(pending / "source/public", task / "public")
         (task / "public/task.md").write_text(
-            _task_text(s["brief"], snapshot, notes_enabled, condition)
+            render_task(s["brief"], snapshot, notes_enabled, condition)
         )
         (task / "private").mkdir()
         # The export policy is outer-only. Check it before running any evaluator.

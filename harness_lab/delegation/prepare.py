@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from harness_lab.delegation.artifacts import create_snapshot
-from harness_lab.delegation.package import (
+from harness_lab.delegation.contract import (
     public_contract_id,
     task_text,
     validate_public_scope,

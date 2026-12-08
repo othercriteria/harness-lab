@@ -1,4 +1,4 @@
-from harness_lab.delegation.job import main
+from harness_lab.delegation.cli import main
 
 
 if __name__ == "__main__":
