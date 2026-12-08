@@ -138,6 +138,21 @@ def status(identifier, store=STORE):
         application = read(job / "application.json")
         record["application_state"] = application.get("state")
         record["applied"] = application.get("applied") is True
+    # Only the worker writes state after admission. The submitter records the
+    # detached child separately so it cannot overwrite a faster worker update.
+    if record["state"] == "accepted" and record.get("owner_role") == "submitter":
+        try:
+            child = read(job / "starting-worker.json")
+        except FileNotFoundError:
+            pass
+        else:
+            inspection = owner_inspection(child)
+            if inspection != "absent":
+                record.update(owner=child, owner_role="starting_worker")
+                if inspection == "live":
+                    record.update(state="starting", recorded_state="accepted")
+                record["owner_inspection"] = inspection
+                return record
     inspection = owner_inspection(record.get("owner"))
     record["owner_inspection"] = inspection
     if record["state"] not in TERMINAL and inspection == "absent":
@@ -309,7 +324,7 @@ def submit(request, store=STORE):
             # Production store is fixed; only direct test helpers accept substitutes.
             with (job / "worker.log").open("xb") as log:
                 with defer_launch_signals():
-                    subprocess.Popen(
+                    child = subprocess.Popen(
                         command,
                         stdout=log,
                         stderr=subprocess.STDOUT,
@@ -318,6 +333,14 @@ def submit(request, store=STORE):
                         env=environment,
                         pass_fds=(gpu.fileno(),),
                     )
+                    try:
+                        identity = process_identity(child.pid)
+                    except (FileNotFoundError, EndpointOwnershipError):
+                        # A child can already have exited. Its durable state and
+                        # the existing recovery path decide that case.
+                        pass
+                    else:
+                        atomic(job / "starting-worker.json", identity)
             return {
                 "job_id": identifier,
                 "state": "accepted",
