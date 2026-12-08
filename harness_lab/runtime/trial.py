@@ -1,11 +1,9 @@
 """One bounded coding trial, followed by independent isolated verification."""
 
 import argparse
-import base64
 import hashlib
 import json
 import os
-import shlex
 import shutil
 import sys
 import time
@@ -14,14 +12,12 @@ from pathlib import Path
 from harness_lab.bounded_diff import DiffView
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.runtime import sandbox
-from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import (
     RunCancelled,
     UnsafeCleanup,
     cancellation,
     deadline,
 )
-from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from harness_lab.runtime.paths import RUNS_ROOT
 from harness_lab.runtime.protocol import (
     admit_tasks,
@@ -29,6 +25,7 @@ from harness_lab.runtime.protocol import (
     protocols,
     reject_retired_options,
     require_task_protocol,
+    tasks,
 )
 from harness_lab.runtime.sandbox import Runtime, write_json
 from harness_lab.runtime.sources import copy_package
@@ -46,97 +43,6 @@ print(json.dumps({'passed':result.wasSuccessful(), 'tests_run':result.testsRun,
                   'skipped':len(result.skipped), 'failures':len(result.failures),
                   'errors':len(result.errors), 'log':log.getvalue()}))
 """
-
-
-class ReferenceModel(LocalModel):
-    """CPU integration control; explicitly not an evaluated model result."""
-
-    def __init__(self, task, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # Keep this trusted integration control within the same command cap as
-        # evaluated models, including for larger multi-file references.
-        self.commands = []
-        metadata = json.loads((task / "task.json").read_text())
-        is_js = metadata.get("kind") == "javascript-release-selection"
-        pattern = "*.cjs" if is_js else "*.py"
-        for path in sorted((task / "private/reference").rglob(pattern)):
-            relative = str(path.relative_to(task / "private/reference"))
-            raw = path.read_bytes()
-            for offset in range(0, max(1, len(raw)), 4000):
-                encoded = base64.b64encode(raw[offset : offset + 4000]).decode()
-                mode = "wb" if offset == 0 else "ab"
-                code = (
-                    "from pathlib import Path; import base64; "
-                    f"p=Path({relative!r}); p.parent.mkdir(parents=True, exist_ok=True); "
-                    f"p.open({mode!r}).write(base64.b64decode({encoded!r}))"
-                )
-                self.commands.append("python -c " + shlex.quote(code))
-        self.commands.extend(
-            [
-                "node tests/public.cjs" if is_js else "python -m unittest discover -s tests",
-                "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
-            ]
-        )
-
-    def query(self, messages):
-        command = self.commands[self.calls]
-        self.calls += 1
-        identifier = f"control-{self.calls}"
-        if (
-            self.limits.get("structured_finalization", False)
-            and command == "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
-        ):
-            from harness_lab.tools.finish_attempt import NAME, actions
-
-            value = {
-                "disposition": "submitted",
-                "summary": "Trusted reference copied; public checks attempted.",
-                "evidence": [],
-                "unverified": [
-                    "Reference control does not claim external verification."
-                ],
-                "blocker": None,
-            }
-            name = NAME
-            message = {
-                "role": "assistant",
-                "content": "Trusted integration control",
-                "tool_calls": [
-                    {
-                        "id": identifier,
-                        "type": "function",
-                        "function": {"name": name, "arguments": json.dumps(value)},
-                    }
-                ],
-            }
-            message["extra"] = {
-                "cost": 0,
-                "actions": actions(
-                    message,
-                    None,
-                    self.history,
-                    finish_reason="tool_calls",
-                ),
-            }
-            return message
-        return {
-            "role": "assistant",
-            "content": "Trusted integration control",
-            "tool_calls": [
-                {
-                    "id": identifier,
-                    "type": "function",
-                    "function": {
-                        "name": "bash",
-                        "arguments": json.dumps({"command": command}),
-                    },
-                }
-            ],
-            "extra": {
-                "cost": 0,
-                "actions": [{"command": command, "tool_call_id": identifier}],
-            },
-        }
 
 
 def freeze(output, task):
@@ -510,6 +416,10 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
 
 
 def run(args):
+    from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
+    from harness_lab.runtime.mini_bootstrap import DefaultAgent
+    from harness_lab.runtime.reference_model import ReferenceModel
+
     output = args.output.resolve()
     if not output.is_relative_to(RUNS_ROOT):
         raise ValueError("Trial output must be a fresh project bulk run directory")
@@ -894,9 +804,7 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--task", choices=[p.name for p in (PROJECT / "tasks").iterdir()]
-    )
+    parser.add_argument("--task", choices=tasks())
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mode", choices=["model", "reference"], default="model")
     parser.add_argument("--origin", default="http://127.0.0.1:18080")

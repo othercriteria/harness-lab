@@ -211,8 +211,8 @@ def operate(action, identifier=None):
         }
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, prog=None):
+    parser = argparse.ArgumentParser(prog=prog, description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser(
         "probe", help="Check idle services, jobs and GPU lock without gating"

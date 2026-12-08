@@ -232,8 +232,8 @@ def record_campaign(campaign, registry=REGISTRY):
     }
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, prog=None):
+    parser = argparse.ArgumentParser(prog=prog, description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("list")
     verify = sub.add_parser("verify")

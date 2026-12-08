@@ -89,6 +89,7 @@ tools/write_file.py
 verification/behavioral.py
 verification/fixtures.py
 verification/git.py
+verification/git_export.py
 verification/git_task.py
 runtime/host_memory.py
 runtime/host_policy.py
@@ -118,5 +119,6 @@ observatory/summarize_runs.py
 runtime/campaign.py
 runtime/coding_agent.py
 runtime/trial.py
+runtime/reference_model.py
 inference/backtest_dispatch.py
 inference/residency.py

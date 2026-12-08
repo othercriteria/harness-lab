@@ -1139,16 +1139,16 @@ class Handler(BaseHTTPRequestHandler):
             super().log_message(fmt, *args)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, help="Loopback port (live default: 8765; example: automatic)")
+def main(argv=None, *, prog=None):
+    parser = argparse.ArgumentParser(prog=prog, description=__doc__)
+    parser.add_argument("--port", type=int, help="Loopback port (live Worker default: 8765; example and Harbor: automatic)")
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument("--harbor", action="append", type=Path, metavar="EXPERIMENT",
-                         help="Watch scored Worker and Terminus-2 trials in this Harbor experiment (repeatable)")
+                         help="Watch trials in this Harbor experiment (repeatable)")
     sources.add_argument(
         "--example", action="store_true", help="Open the bundled historical Worker excerpt"
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.harbor:
         from harness_lab.observatory.harbor import HarborCatalog
         try:

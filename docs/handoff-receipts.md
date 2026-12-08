@@ -2,7 +2,7 @@
 
 A maintainer guide for outer reviewers who receive a delegated attempt's
 `final-handoff.json` artifact and its compact summary. The supplied source is
-authoritative: [`scripts/finish_attempt.py`](../harness_lab/tools/finish_attempt.py)
+authoritative: [`harness_lab/tools/finish_attempt.py`](../harness_lab/tools/finish_attempt.py)
 builds the envelope, [`harness_lab/evidence/citations.py`](../harness_lab/evidence/citations.py) renders the
 bounded observation view, and
 [`harness_lab/context/resumption_digest.py`](../harness_lab/context/resumption_digest.py) builds the

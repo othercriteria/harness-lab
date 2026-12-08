@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # Run trusted proposal-generation commands with the receiver mounted read-only.
 set -euo pipefail
+usage='Usage: with-readonly-receiver CHECKOUT COMMAND [ARG ...]'
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+    echo "$usage"
+    exit 0
+fi
 if (( $# < 2 )); then
-    echo 'Usage: with-readonly-receiver CHECKOUT COMMAND [ARG ...]' >&2
+    echo "$usage" >&2
     exit 2
 fi
 checkout=$(realpath -e -- "$1")

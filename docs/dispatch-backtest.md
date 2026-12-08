@@ -48,7 +48,7 @@ Reopen the comparison when ordinary work supplies repeated same-family jobs wher
 Reproduce every policy row, the prefix diagnostic and both retry orderings from a clean clone with the standard library.
 
 ```sh
-python3 scripts/backtest_dispatch.py
+python3 -m harness_lab.inference.backtest_dispatch
 ```
 
 The compact input records campaign IDs, recipe identities, original receipt or summary digests, and the sampled backend timing digests. The JavaScript retry calculation reads the published pilot directly. The full historical workstation store is needed only to re-extract the original backend receipts. [Frozen inputs](../results/dispatch-backtest-inputs-001.json) · [Calculation](../harness_lab/inference/backtest_dispatch.py)

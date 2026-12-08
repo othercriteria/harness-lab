@@ -22,9 +22,9 @@ executor.type = "simple"
 
 [tool.poe.tasks]
 harbor-setup = { cmd = "python examples/harbor-terminus/setup_tasks.py", help = "Fetch pinned Terminal-Bench tasks and run offline Harbor controls" }
-lint.help = "Run Ruff on maintained package, checkpoint and replay code"
+lint.help = "Run Ruff on the package, scripts, selected tests and replay example"
 lint.cmd = """
-ruff check harness_lab scripts/harness_lab.py
+ruff check harness_lab scripts
 tests/test_checkpoint_policy.py tests/test_context_checkpoint.py tests/portable.py examples/replaying-worker-trace
 """
 test = { cmd = "python -S -m unittest tests.portable", help = "Run the portable Python tests" }
