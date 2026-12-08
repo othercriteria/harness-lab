@@ -11,6 +11,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from harness_lab.delegation import job as jobs
@@ -108,12 +109,31 @@ class DelegateJobTests(unittest.TestCase):
                     )
 
     def test_real_child_deadline_reaps_owned_group(self):
-        result = self.execute("import time; time.sleep(20)", timeout=0.1)
+        started = jobs.read(self.job / "state.json")["submitted_monotonic"]
+        # Hold the dispatch clock at submission. The child wait uses real time.
+        with patch.object(jobs, "time", SimpleNamespace(monotonic=lambda: started)):
+            result = self.execute("import signal; signal.pause()", timeout=0.05)
         self.assertEqual(result["state"], "timed_out")
         self.assertTrue(result["cleanup_verified"])
         self.assertFalse(
             lifecycle.live_group_members(jobs.read(self.job / "child.json")["pid"])
         )
+
+    def test_expired_deadline_before_launch(self):
+        state = jobs.read(self.job / "state.json")
+        state["submitted_monotonic"] = time.monotonic() - 10
+        jobs.atomic(self.job / "state.json", state)
+        close = Mock()
+        result = self.execute(close=close)
+        self.assertEqual(result["state"], "timed_out")
+        self.assertTrue(result["cleanup_verified"])
+        self.assertEqual(
+            jobs.read(self.job / "closure.json"),
+            {"verified": True, "not_launched": True},
+        )
+        self.assertFalse((self.job / "child.json").exists())
+        self.assertFalse((self.job / "launch-intent.json").exists())
+        close.assert_not_called()
 
     def test_real_child_can_cancel_worker_and_cleanup_is_verified(self):
         result = self.execute(
