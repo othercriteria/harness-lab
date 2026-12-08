@@ -82,7 +82,9 @@ Use `./lab --help` in a configured checkout to discover operator commands. For e
 
 Run package tools from the Lab root with `python -m`. The dispatch replay is `harness_lab.inference.backtest_dispatch`, the residency analysis is `harness_lab.inference.residency`, and reviewed application is `harness_lab.delegation.apply`. Each accepts `--help`. The scripts directory also holds the issue exporter, the developer checks, and launchers used by frozen campaigns. The outer evaluator copies its standalone Git object reader from `harness_lab.verification` into the isolated grade environment. [Git verifier](../harness_lab/verification/git.py)
 
-Worker registration, campaign capture and trial freezing copy the files listed in `harness_lab/runtime-files.txt` alongside the filename entry points. Add new runtime modules and package initializers to that list and exercise the copied tree. The sandbox mounts the individual Worker payload from the frozen package. Historical runs retain their own sources and hashes. [Runtime file list](../harness_lab/runtime-files.txt) · [Package copier](../harness_lab/runtime/sources.py)
+Worker registration takes its Python modules from the runtime file list, omitting ladder graders. It takes its filename launchers from a separate list covering the job process, campaign, both GPU host profiles, inference, optional prefix warm-up, and the trial itself. When a delegated job starts a subprocess by filename, add that script to the entry-point list and exercise it from the frozen package. A standalone ladder campaign still captures the full scripts directory. [Runtime file list](../harness_lab/runtime-files.txt) · [Delegated entry points](../harness_lab/delegated-entrypoints.txt)
+
+Each package receipt records the hashes of the files actually copied. Later verification uses that receipt, so an older package can still be checked with its original set of files. The sandbox mounts the individual Worker payload from the frozen package. [Package registration and verification](../harness_lab/delegation/package.py)
 
 ## Inkling 2 Mini on the reference workstation
 

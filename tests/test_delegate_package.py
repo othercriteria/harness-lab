@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -608,15 +609,79 @@ class PackageRegistrationTests(unittest.TestCase):
         package, _ = packages.verify_package(first["package_id"], self.store)
         self.assertEqual(list(package.parent.iterdir()), [package])
 
-    def test_frozen_runtime_exports_diff_without_checkout(self):
-        for filename in ("harness_lab.py", "observe.py"):
-            launcher = Path("scripts") / filename
-            shutil.copyfile(ROOT / launcher, self.project / launcher)
+    def install_current_runtime(self):
+        for script in (ROOT / "scripts").glob("*.py"):
+            shutil.copyfile(script, self.project / "scripts" / script.name)
         source_package = self.project / "harness_lab"
         manifest = ROOT / "harness_lab/runtime-files.txt"
-        runtime_files = {"runtime-files.txt", *manifest.read_text().splitlines()}
-        for name in runtime_files:
+        for name in ("runtime-files.txt", "delegated-entrypoints.txt", *manifest.read_text().splitlines()):
             put(source_package / name, (ROOT / "harness_lab" / name).read_bytes())
+
+    def test_delegated_entrypoints_bind_only_selected_scripts(self):
+        self.install_current_runtime()
+        first = self.register()
+        package, _ = packages.verify_package(first["package_id"], self.store)
+        runtime = package / "runtime"
+        selection = (ROOT / "harness_lab/delegated-entrypoints.txt").read_text().splitlines()
+        self.assertEqual({p.name for p in (runtime / "scripts").iterdir()}, set(selection))
+        self.assertNotIn("check_docs_spacing.py", selection)
+        for filename, expected_same in (("check_docs_spacing.py", True), ("run_trial.py", False)):
+            with self.subTest(filename=filename):
+                with (self.project / "scripts" / filename).open("a") as stream:
+                    stream.write("\n# packaging control\n")
+                current = self.register()
+                self.assertEqual(current["snapshot_id"], first["snapshot_id"])
+                self.assertEqual(current["package_id"] == first["package_id"], expected_same)
+        packages.verify_package(first["package_id"], self.store)
+        for profile, wrapper in (("skaia", "with_background_released.py"),
+                                 ("dedicated", "with_dedicated_gpu.py")):
+            with self.subTest(profile=profile):
+                root = self.root / "lab"
+                result = subprocess.run(
+                    [sys.executable, "-EBS", runtime / "scripts/launch_pilot.py",
+                     "--tasks", packages.TASK, "--protocol", "delegated-v1", "--profile", "chosen",
+                     "--output", root / "runs/control", "--dry-run"],
+                    cwd=self.root, capture_output=True, text=True, timeout=10,
+                    env=os.environ | {"LOCAL_HARNESS_HOST_PROFILE": profile,
+                                      "LOCAL_HARNESS_ROOT": str(root)},
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                launchers = [Path(arg) for arg in json.loads(result.stdout) if arg.endswith(".py")]
+                self.assertIn(runtime / "scripts/serve_trial.py", launchers)
+                self.assertIn(runtime / "scripts" / wrapper, launchers)
+                for path in launchers:
+                    self.assertEqual(path.parent, runtime / "scripts")
+                    self.assertTrue(path.is_file(), path)
+
+    def test_delegated_entrypoint_must_be_present_and_regular(self):
+        self.install_current_runtime()
+        script = self.project / "scripts/run_trial.py"
+        script.unlink()
+        with self.assertRaisesRegex(ValueError, "regular package source"):
+            self.register()
+        script.symlink_to(ROOT / "scripts/run_trial.py")
+        with self.assertRaisesRegex(ValueError, "regular package source"):
+            self.register()
+        self.assertEqual(list((self.store / "packages").iterdir()), [])
+
+    def test_invalid_entrypoint_list_refuses_registration(self):
+        self.install_current_runtime()
+        selection = self.project / "harness_lab/delegated-entrypoints.txt"
+        for data in ("", "run_trial.py\nrun_trial.py\n", "../setup.py\n"):
+            with self.subTest(data=data):
+                selection.write_text(data)
+                with self.assertRaisesRegex(ValueError, "unique top-level Python filenames"):
+                    self.register()
+        selection.unlink()
+        with patch.object(packages, "PROJECT", self.project):
+            with self.assertRaisesRegex(ValueError, "delegated-entrypoints.txt"):
+                self.register()
+        self.assertEqual(list((self.store / "packages").iterdir()), [])
+
+    def test_frozen_runtime_exports_diff_without_checkout(self):
+        self.install_current_runtime()
+        source_package = self.project / "harness_lab"
+        runtime_files = {"runtime-files.txt", *(source_package / "runtime-files.txt").read_text().splitlines()}
         put(source_package / "observatory/unlisted.py", b"")
         put(source_package / "notes.txt", b"unrelated")
         put(source_package / "__pycache__/bounded_diff.pyc", b"stale")
@@ -624,10 +689,10 @@ class PackageRegistrationTests(unittest.TestCase):
         package, _ = packages.verify_package(registration["package_id"], self.store)
         runtime = package / "runtime"
         help_result = subprocess.run(
-            [sys.executable, "-EBS", runtime / "scripts/observe.py", "--help"],
+            [sys.executable, "-EBS", runtime / "scripts/delegate_job.py", "wait", "--help"],
             cwd=self.root, capture_output=True, text=True, check=True, timeout=10,
         )
-        self.assertIn("--example", help_result.stdout)
+        self.assertIn("--timeout", help_result.stdout)
         self.assertEqual(
             {
                 p.relative_to(runtime / "harness_lab").as_posix()

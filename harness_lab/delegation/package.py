@@ -31,7 +31,7 @@ from harness_lab.delegation.contract import (
 )
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, relocated_dependency
 from harness_lab.runtime.protocol import load_protocol, require_task_protocol
-from harness_lab.runtime.sources import copy_package
+from harness_lab.runtime.sources import copy_package, regular_source
 
 PROJECT = Path(__file__).resolve().parents[2]
 STORE = LAB_ROOT / "delegation"
@@ -131,6 +131,30 @@ def verify_contents(root, identifier):
     return record
 
 
+def copy_runtime_sources(project, runtime):
+    """Freeze operator-selected modules and the launchers used by a delegated job."""
+    copy_package(project, runtime, include_task_graders=False)
+    scripts = project / "scripts"
+    if scripts.is_symlink() or not scripts.is_dir():
+        raise ValueError(f"Expected a regular scripts directory: {scripts}")
+    selection = project / "harness_lab/delegated-entrypoints.txt"
+    # The operating checkout must supply its list even if it is accidentally deleted.
+    if project.resolve() == PROJECT or selection.exists() or selection.is_symlink():
+        names = regular_source(selection).read_text(encoding="utf-8").splitlines()
+        if not names or len(set(names)) != len(names) or any(
+            not (name.endswith(".py") and name[:-3].isidentifier()) for name in names
+        ):
+            raise ValueError(f"Expected unique top-level Python filenames in {selection}")
+    else:
+        # Explicit historical Lab trees predate the selection file. Keep their
+        # original registration semantics. Existing packages verify by receipt.
+        names = sorted(path.name for path in scripts.glob("*.py"))
+    destination = runtime / "scripts"
+    destination.mkdir()
+    for name in names:
+        shutil.copyfile(regular_source(scripts / name), destination / name)
+
+
 def register(specification, *, project=PROJECT, store=STORE, source_project=None):
     """Prepare only; no GPU/service/network/model activity or candidate execution."""
     s = specification
@@ -168,12 +192,8 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
         contract = snapshot["contract"]
         validate_public_scope(s, snapshot, condition)
         runtime = pending / "runtime"
-        (runtime / "scripts").mkdir(parents=True)
-        for p in sorted((project / "scripts").glob("*.py")):
-            if p.is_symlink():
-                raise ValueError("Untrusted harness source alias")
-            shutil.copyfile(p, runtime / "scripts" / p.name)
-        copy_package(project, runtime, include_task_graders=False)
+        runtime.mkdir()
+        copy_runtime_sources(project, runtime)
         (runtime / "configs/protocols").mkdir(parents=True)
         for name in ("agent.json", "python-test-libraries.json"):
             shutil.copyfile(project / "configs" / name, runtime / "configs" / name)
