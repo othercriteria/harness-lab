@@ -215,6 +215,7 @@ class HarborSource(Evidence):
             "agent_outcome": outcome,
             "final_handoff": handoff,
             "agent_seconds": seconds(result.get("agent_execution")),
+            "agent_finished_at": (result.get("agent_execution") or {}).get("finished_at"),
             "verifier_seconds": seconds(result.get("verifier")),
             "whole_trial_seconds": seconds(result),
             "trial_error": trial_error,
@@ -275,6 +276,47 @@ class HarborSource(Evidence):
             },
         }
 
+    @staticmethod
+    def deadline_stream(root, event, summary):
+        if (
+            root.name != "worker"
+            or (summary.get("agent_error") or {}).get("type") != "AgentTimeoutError"
+            or not re.fullmatch(r"request-[0-9]+", event)
+        ):
+            return None
+        # A complete or detector-cut response has its own evidence rules.
+        for suffix in (".response.bin", ".repetition.json"):
+            path = root / (event + suffix)
+            if path.exists() or path.is_symlink():
+                return None
+        stream = root / (event + ".stream.sse")
+        if not stream.is_symlink() and stream.is_file() and stream.stat().st_size:
+            return stream
+        return None
+
+    def interrupted_reasoning(self, run, trial, event):
+        root = self.trial(run, trial)
+        summary = self.trace_summary(root, include_evidence=False)
+        stream = self.deadline_stream(root, event, summary)
+        if stream is None:
+            return super().interrupted_reasoning(run, trial, event)
+        # Recheck the final request independently of the browser. Use the same
+        # ordering as the timeline, including its tie breaker for archived files.
+        requests = (
+            p for p in self.request_files(root)
+            if p.parent == root and p.name.startswith("request-")
+        )
+        last = max(requests, key=lambda p: (p.stat().st_mtime, p.name), default=None)
+        if last is None or last.name != event + ".request.json":
+            raise ValueError("Only the final deadline-interrupted request is available")
+        from harness_lab.inference.reasoning_stream import read_deadline_reasoning
+
+        with self.child(root, stream.name).open("rb") as archive:
+            return {
+                **read_deadline_reasoning(archive),
+                "agent_finished_at": summary["agent_finished_at"],
+            }
+
     def trace(self, run, trial, start=None):
         root = self.trial(run, trial)
         if root.name == "agent":
@@ -282,6 +324,11 @@ class HarborSource(Evidence):
         trace = super().trace(run, trial, start)
         cost = trace["cost_breakdown"]
         summary = trace["summary"] or {}
+        for event in trace["events"]:
+            if event["state"] == "attempt deadline reached" and self.deadline_stream(
+                root, event["id"], summary
+            ):
+                event["interrupted_reasoning"] = "deadline"
         if cost:
             finished = summary.get("whole_trial_seconds") is not None
             trace["cost_breakdown"] = {

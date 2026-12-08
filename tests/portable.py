@@ -42,6 +42,7 @@ CASES = (
     "tests.test_inline_repetition",
     "tests.test_preloop_recovery",
     "tests.test_reasoning_stream",
+    "tests.test_deadline_stream",
     "tests.test_cancellation_accounting",
     "tests.test_prefix_warmup.PrefixWarmupTests",
     "tests.test_campaign_startup",

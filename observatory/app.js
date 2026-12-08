@@ -211,7 +211,11 @@ function interruptedReasoning(event) {
   const key = JSON.stringify(selection);
   const details = node('details');
   const output = node('pre', 'Loading recorded reasoning…');
-  details.append(node('summary', 'Reasoning emitted before interruption'), output);
+  const deadline = event.interrupted_reasoning === 'deadline';
+  const evidence = node('p');
+  details.append(node('summary', deadline ? 'Recorded reasoning before Harbor deadline' : 'Reasoning emitted before interruption'));
+  if (deadline) details.append(evidence);
+  details.append(output);
   details.addEventListener('toggle', async () => {
     if (!details.open) return;
     let pending = interruptedReasoningCache.get(key);
@@ -223,7 +227,19 @@ function interruptedReasoning(event) {
       }
     }
     try {
-      output.textContent = (await pending).text;
+      const result = await pending;
+      if (deadline) {
+        const frameTime = new Date(result.last_frame_created * 1000);
+        const last = result.last_frame_created == null || !Number.isFinite(frameTime.getTime()) ? 'unrecorded' : frameTime.toISOString();
+        evidence.textContent = [
+          `${result.frames} intact data frames`,
+          `Last frame’s backend timestamp: ${last}`,
+          `Harbor agent phase ended: ${result.agent_finished_at ?? 'unrecorded'}`,
+          result.incomplete_tail ? 'Incomplete trailing frame omitted' : 'Archive ends at a frame boundary',
+          'Exact token usage unknown',
+        ].join(' · ');
+      }
+      output.textContent = result.text || (deadline ? 'No reasoning text in the intact frames.' : '');
     } catch (error) {
       if (interruptedReasoningCache.get(key) === pending) interruptedReasoningCache.delete(key);
       output.textContent = 'Recorded reasoning unavailable. ' + error.message;

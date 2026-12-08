@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from harness_lab.observatory.harbor import HarborCatalog, HarborSource
 
@@ -410,6 +411,87 @@ class HarborObservatoryTests(unittest.TestCase):
             stream.symlink_to(trial / "config.json")
             with self.assertRaises(ValueError):
                 read("request-007")
+
+    def test_deadline_archive_is_lazy_and_only_for_the_final_worker_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "panel"
+            trial = source / "trials/trial"
+            worker = trial / "agent/worker"
+            worker.mkdir(parents=True)
+            (trial / "config.json").write_text(
+                json.dumps(
+                    {
+                        "agent": {
+                            "import_path": "harbor_worker:Worker",
+                            "model_name": "test",
+                            "kwargs": {"task_key": "t", "control": False},
+                        }
+                    }
+                )
+            )
+            body = b'data: {"choices":[{"index":0,"delta":{"reasoning_content":"archive"}}],"created":123}\n\ndata: {'
+            for event in ("request-001", "request-002"):
+                (worker / (event + ".request.json")).write_text('{"messages":[]}')
+                (worker / (event + ".stream.sse")).write_bytes(body)
+            catalog = HarborCatalog([source])
+
+            def read(event="request-002"):
+                return catalog.interrupted_reasoning("panel", "trial", event)
+
+            def events():
+                return catalog.trace("panel", "trial")["events"]
+
+            self.assertFalse(any(e.get("interrupted_reasoning") for e in events()))
+            with self.assertRaises(ValueError):
+                read()
+            end = "2026-12-05T13:54:06Z"
+            (trial / "result.json").write_text(
+                json.dumps(
+                    {
+                        "agent_execution": {"finished_at": end},
+                        "exception_info": {"exception_type": "AgentTimeoutError"},
+                    }
+                )
+            )
+            original_open = Path.open
+
+            def no_stream_io(path, *args, **kwargs):
+                self.assertNotEqual(
+                    path.suffix, ".sse", "Idle refresh opened a model stream"
+                )
+                return original_open(path, *args, **kwargs)
+
+            with patch.object(Path, "open", no_stream_io):
+                catalog.runs()
+                older, latest = events()
+            self.assertFalse(older.get("interrupted_reasoning"))
+            self.assertEqual(latest["interrupted_reasoning"], "deadline")
+            self.assertIsNone(latest["usage"])
+            self.assertFalse(latest["reasoning"])
+            with self.assertRaises(ValueError):
+                read("request-001")
+            self.assertEqual(
+                read(),
+                {
+                    "text": "archive",
+                    "frames": 1,
+                    "last_frame_created": 123,
+                    "incomplete_tail": True,
+                    "agent_finished_at": end,
+                },
+            )
+            response = worker / "request-002.response.bin"
+            response.write_text('{"choices":[{"message":{"content":"finished"}}]}')
+            self.assertFalse(events()[-1].get("interrupted_reasoning"))
+            with self.assertRaises(ValueError):
+                read()
+            response.unlink()
+            stream = worker / "request-002.stream.sse"
+            stream.unlink()
+            stream.symlink_to(trial / "config.json")
+            self.assertFalse(events()[-1].get("interrupted_reasoning"))
+            with self.assertRaises(ValueError):
+                read()
 
     def test_live_trace_then_interrupted_attempt_with_zero_reward(self):
         with tempfile.TemporaryDirectory() as tmp:

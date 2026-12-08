@@ -156,6 +156,8 @@ When both a parent campaign and its recovery directory are registered, search fo
 
 Open the loopback address it prints. **Follow newest** selects the latest scored attempt. Each trial lists its runner and model. Worker rows show model requests, tool calls, checkpoints and structured handoffs. Terminus-2 rows show the native trajectory as Harbor publishes it. Expand a turn to see its terminal actions and observed output. **Diff & verification** shows Harbor's upstream reward. Agent and verifier times come from Harbor's phase records. A failed or interrupted attempt stays visible even when it earned a numeric reward. The original Terminus trace lives at `agent/trajectory.json`. Scripted controls are available in the trial directories.
 
+When Harbor records an agent deadline and the final Worker request left a stream, expand **Recorded reasoning before Harbor deadline**. Observatory reads the archive on demand and shows reasoning from intact frames. The detail reports a trailing partial frame if present, the backend timestamp on the last intact frame when available, and Harbor’s separate agent phase end. Exact completion-token usage remains unknown. Detector interruptions continue to show reasoning through their recorded trigger.
+
 ## Reproduce the two-task follow-up
 
 The second panel uses `log-summary-date-ranges`, which submits a CSV, and `cancel-async-tasks`, which submits an importable Python module. Use a fresh experiment directory, the same upstream revision and the same controller environment as above. Select these tasks during sparse checkout and preparation.

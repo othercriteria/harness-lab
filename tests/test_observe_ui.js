@@ -607,6 +607,20 @@ async function paginationRefreshChecks(){
   const refreshed = vm.runInContext('interruptedReasoning(cutEvent)',context);
   refreshed.open = true; await refreshed.toggle();
   assert.equal(reasoningFetches,1);
+  const deadline = {id:'request-016',kind:'model',interrupted_reasoning:'deadline',state:'attempt deadline reached'};
+  context.deadlineEvent=deadline;
+  const partial=vm.runInContext('interruptedReasoning(deadlineEvent)',context);
+  context.fetch=async url=>{
+    assert.match(url,/interrupted-reasoning.*event=request-016/);
+    return {ok:true,json:async()=>({text:'<script>archive</script>',frames:2,last_frame_created:123,
+      incomplete_tail:true,agent_finished_at:'2026-12-05T13:54:06Z'})};
+  };
+  assert.match(text(partial),/Recorded reasoning before Harbor deadline/);
+  partial.open=true; await partial.toggle();
+  for (const phrase of ['2 intact data frames','1970-01-01T00:02:03.000Z','2026-12-05T13:54:06Z',
+      'Incomplete trailing frame omitted','Exact token usage unknown','<script>archive</script>']) {
+    assert.ok(text(partial).includes(phrase),phrase);
+  }
   context.fetch = priorFetch;
   const calls=[];
   let hold=null;
