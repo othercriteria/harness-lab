@@ -1,0 +1,11 @@
+delegate_job.py
+harness_lab.py
+launch_pilot.py
+prefix_warmup.py
+run_trial.py
+serve_trial.py
+with_background_released.py
+with_dedicated_gpu.py
+with_memory_scope.py
+with_ollama_released.py
+with_speech_released.py
