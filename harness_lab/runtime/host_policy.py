@@ -43,22 +43,23 @@ def dedicated_device():
     return result
 
 
-def require_dedicated_idle(owned_pid=None):
+def require_dedicated_idle(owned_pid=None, *, require_compute=False):
     """Observe compute clients on the physical GPU, including non-Lab users."""
     servers = subprocess.run(
         ["pgrep", "-x", "llama-server"], capture_output=True, text=True, timeout=10
     )
     if servers.returncode not in (0, 1):
         raise RuntimeError("Cannot inspect inference servers")
-    pids = (
-        servers.stdout.splitlines()
-        + subprocess.check_output(
-            ["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader,nounits"],
-            text=True,
-            timeout=10,
-        ).splitlines()
-    )
+    compute = subprocess.check_output(
+        ["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader,nounits"],
+        text=True, timeout=10,
+    ).splitlines()
+    pids = servers.stdout.splitlines() + compute
     if any(not pid.strip().isdigit() or int(pid) != owned_pid for pid in pids):
         raise RuntimeError(
             "Dedicated host has another inference server, GPU compute client or an unreadable PID"
+        )
+    if require_compute and not compute:
+        raise RuntimeError(
+            "Explicit GPU layers requested but the ready backend is absent from NVIDIA compute clients"
         )
