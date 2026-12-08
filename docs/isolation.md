@@ -4,6 +4,8 @@ The outer runner packages a selected source snapshot and an explicit set of writ
 
 The portable examples inspect historical evidence and exercise the policy on CPU. Live execution requires a configured host on which the outer runner can create the namespaces and scopes, monitor them and reach the local inference backend. Keep private credentials, the evaluator and the model endpoint outside the Worker workspace. Local test success alone establishes neither containment on a new machine nor acceptance of a handoff. [Sandbox implementation](../harness_lab/runtime/sandbox.py) · [Package application](../harness_lab/delegation/apply.py) · [Operator guide](operations.md)
 
+Before granting the outer runner live workstation access, you can reproduce a recorded decision under an operator-controlled read-only mount and private network namespace. The walkthrough includes a host-observed positive and negative control for each restriction. [Restricted CPU replay](../examples/replaying-worker-trace/restricted.md)
+
 ## How Worker mounts its tools
 
 The default Nix development shell builds two immutable projections of the pinned Python toolchain. A new Worker runtime checks each configured projection against the closure of the tools it actually resolved. For an exact match, one read-only mount supplies the store directories for each command. The Hypothesis projection is eligible only for tools with the test library enabled. Graders and behavioral checks use the base toolchain. A different closure, including one with Node, keeps the individual read-only mounts. A matching inventory with different file contents, symlink targets or checked metadata fails validation.
