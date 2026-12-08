@@ -184,6 +184,8 @@ async def main():
             args.seed,
             reasoning,
         )
+        if args.worker_profile == QWEN_PROFILE:
+            agent_config = {"import_path": "terminus_recovery:BoundedTerminus2"}
         llm_options = {"seed": args.seed}
         if reasoning:
             llm_options["extra_body"] = {**reasoning, "reasoning_budget_message": ""}

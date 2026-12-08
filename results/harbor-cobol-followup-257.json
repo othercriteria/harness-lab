@@ -1,0 +1,943 @@
+{
+  "task": "cobol-modernization",
+  "design": "One additional warm attempt per listed cell, seed 19550, 900 seconds for agent execution. Compared with the four earlier attempts in harbor-cobol-modernization.json. Same task checksum, image IDs and additional file checker throughout.",
+  "historical_result_sha256": "33caff0b6d514419a144a2a1a657431c6d0ec21f0b91bfc8acaa152f057ff883",
+  "execution_plan_sha256": "8fdbe2a1a2b070c97ff0a749880a37166efc7d0887fd5ee39f4272134ea72308",
+  "historical_recovery": {
+    "trial": "h78-cobol-modernization-cobol-qwen-001",
+    "matching_warmup_prompt_tokens": 1057,
+    "phase_requests": 60,
+    "backend_status_counts": {
+      "completed": 16,
+      "truncated": 41,
+      "prompt_rejected": 2,
+      "no_completed_generation_timing": 1
+    },
+    "requests": [
+      {
+        "task_id": 25272,
+        "prompt": 1079,
+        "generated": 249,
+        "status": "completed"
+      },
+      {
+        "task_id": 25359,
+        "prompt": 3417,
+        "generated": 1887,
+        "status": "completed"
+      },
+      {
+        "task_id": 26109,
+        "prompt": 5063,
+        "generated": 1138,
+        "status": "completed"
+      },
+      {
+        "task_id": 26567,
+        "prompt": 5641,
+        "generated": 487,
+        "status": "completed"
+      },
+      {
+        "task_id": 26715,
+        "prompt": 7657,
+        "generated": 2564,
+        "status": "completed"
+      },
+      {
+        "task_id": 27544,
+        "prompt": 8552,
+        "generated": 3223,
+        "status": "completed"
+      },
+      {
+        "task_id": 28581,
+        "prompt": 11027,
+        "generated": 2968,
+        "status": "completed"
+      },
+      {
+        "task_id": 29590,
+        "prompt": 12765,
+        "generated": 2784,
+        "status": "completed"
+      },
+      {
+        "task_id": 30511,
+        "prompt": 14050,
+        "generated": 2759,
+        "status": "completed"
+      },
+      {
+        "task_id": 31447,
+        "prompt": 15384,
+        "generated": 3144,
+        "status": "completed"
+      },
+      {
+        "task_id": 32412,
+        "prompt": 17885,
+        "generated": 2630,
+        "status": "completed"
+      },
+      {
+        "task_id": 33270,
+        "prompt": 18839,
+        "generated": 4108,
+        "status": "completed"
+      },
+      {
+        "task_id": 34566,
+        "prompt": 22483,
+        "generated": 3102,
+        "status": "completed"
+      },
+      {
+        "task_id": 35579,
+        "prompt": 27447,
+        "generated": 2732,
+        "status": "completed"
+      },
+      {
+        "task_id": 36489,
+        "prompt": 28633,
+        "generated": 4132,
+        "status": "truncated"
+      },
+      {
+        "task_id": 37765,
+        "prompt": 30811,
+        "generated": 1957,
+        "status": "truncated"
+      },
+      {
+        "task_id": 38390,
+        "prompt": 30892,
+        "generated": 1876,
+        "status": "truncated"
+      },
+      {
+        "task_id": 39008,
+        "prompt": 30973,
+        "generated": 1795,
+        "status": "truncated"
+      },
+      {
+        "task_id": 39581,
+        "prompt": 31054,
+        "generated": 1711,
+        "status": "truncated"
+      },
+      {
+        "task_id": 40152,
+        "prompt": 31135,
+        "generated": 1630,
+        "status": "truncated"
+      },
+      {
+        "task_id": 40685,
+        "prompt": 31216,
+        "generated": 1552,
+        "status": "truncated"
+      },
+      {
+        "task_id": 41189,
+        "prompt": 31297,
+        "generated": 1468,
+        "status": "truncated"
+      },
+      {
+        "task_id": 41655,
+        "prompt": 31378,
+        "generated": 1387,
+        "status": "truncated"
+      },
+      {
+        "task_id": 42104,
+        "prompt": 31459,
+        "generated": 1309,
+        "status": "truncated"
+      },
+      {
+        "task_id": 42523,
+        "prompt": 31540,
+        "generated": 1228,
+        "status": "truncated"
+      },
+      {
+        "task_id": 42912,
+        "prompt": 31621,
+        "generated": 1147,
+        "status": "truncated"
+      },
+      {
+        "task_id": 43268,
+        "prompt": 31702,
+        "generated": 1066,
+        "status": "truncated"
+      },
+      {
+        "task_id": 43602,
+        "prompt": 31783,
+        "generated": 985,
+        "status": "truncated"
+      },
+      {
+        "task_id": 43903,
+        "prompt": 31864,
+        "generated": 904,
+        "status": "truncated"
+      },
+      {
+        "task_id": 44192,
+        "prompt": 31945,
+        "generated": 821,
+        "status": "truncated"
+      },
+      {
+        "task_id": 44454,
+        "prompt": 32026,
+        "generated": 742,
+        "status": "truncated"
+      },
+      {
+        "task_id": 44697,
+        "prompt": 32107,
+        "generated": 659,
+        "status": "truncated"
+      },
+      {
+        "task_id": 44914,
+        "prompt": 32188,
+        "generated": 580,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45096,
+        "prompt": 32269,
+        "generated": 499,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45271,
+        "prompt": 32350,
+        "generated": 418,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45404,
+        "prompt": 32431,
+        "generated": 337,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45522,
+        "prompt": 32512,
+        "generated": 254,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45611,
+        "prompt": 32593,
+        "generated": 175,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45673,
+        "prompt": 32674,
+        "generated": 92,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45713,
+        "prompt": 32755,
+        "generated": 13,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45724,
+        "prompt": 32836,
+        "generated": null,
+        "status": "prompt_rejected"
+      },
+      {
+        "task_id": 45727,
+        "prompt": 32450,
+        "generated": 316,
+        "status": "truncated"
+      },
+      {
+        "task_id": 45826,
+        "prompt": 1063,
+        "generated": 2134,
+        "status": "completed"
+      },
+      {
+        "task_id": 46495,
+        "prompt": 32364,
+        "generated": 402,
+        "status": "truncated"
+      },
+      {
+        "task_id": 46630,
+        "prompt": 32450,
+        "generated": 316,
+        "status": "truncated"
+      },
+      {
+        "task_id": 46729,
+        "prompt": 31992,
+        "generated": 776,
+        "status": "truncated"
+      },
+      {
+        "task_id": 46984,
+        "prompt": 32073,
+        "generated": 692,
+        "status": "truncated"
+      },
+      {
+        "task_id": 47221,
+        "prompt": 32154,
+        "generated": 614,
+        "status": "truncated"
+      },
+      {
+        "task_id": 47411,
+        "prompt": 32235,
+        "generated": 530,
+        "status": "truncated"
+      },
+      {
+        "task_id": 47604,
+        "prompt": 32316,
+        "generated": 450,
+        "status": "truncated"
+      },
+      {
+        "task_id": 47759,
+        "prompt": 32397,
+        "generated": 369,
+        "status": "truncated"
+      },
+      {
+        "task_id": 47886,
+        "prompt": 32478,
+        "generated": 290,
+        "status": "truncated"
+      },
+      {
+        "task_id": 47975,
+        "prompt": 32559,
+        "generated": 209,
+        "status": "truncated"
+      },
+      {
+        "task_id": 48044,
+        "prompt": 32640,
+        "generated": 128,
+        "status": "truncated"
+      },
+      {
+        "task_id": 48094,
+        "prompt": 32721,
+        "generated": 45,
+        "status": "truncated"
+      },
+      {
+        "task_id": 48118,
+        "prompt": 32802,
+        "generated": null,
+        "status": "prompt_rejected"
+      },
+      {
+        "task_id": 48121,
+        "prompt": 32450,
+        "generated": 316,
+        "status": "truncated"
+      },
+      {
+        "task_id": 48220,
+        "prompt": 1063,
+        "generated": 2134,
+        "status": "completed"
+      },
+      {
+        "task_id": 48887,
+        "prompt": 32364,
+        "generated": 402,
+        "status": "truncated"
+      },
+      {
+        "task_id": 49022,
+        "prompt": 32450,
+        "generated": null,
+        "status": "no_completed_generation_timing"
+      }
+    ],
+    "controller_log_counts": {
+      "Output length exceeded:": 35,
+      "Proactively summarizing.": 3,
+      "Error in proactively summarizing:": 2,
+      "Context length exceeded.": 2,
+      "SUMMARIZATION: Full summary failed:": 2,
+      "SUMMARIZATION: Short summary succeeded": 2,
+      "Even fallback chat failed:": 2
+    },
+    "last_step_with_action": 15,
+    "steps_in_final_trajectory": 17,
+    "after_last_action_seconds": 455.025,
+    "server_log_sha256": "dae657241696a316a1a614445c363d9cb060a31b64d2f70222b3dbb1c0b541e1",
+    "trial_log_sha256": "64d83452e7db698aa6ab582449f6f2503d88f97f25b004a21747d455b48894b9"
+  },
+  "recovery_source_sha256": "9f807a0ad6fe680ae132c33451a9b7b26fcf43f6be7a6bb3678235c3cecc06d8",
+  "arms": [
+    {
+      "trial": "h121-cobol-modernization-cobol-pi-low-002",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "agent_info": {
+        "name": "harness-lab-pi",
+        "version": "0.83.0",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": null
+        }
+      },
+      "adapter": "harbor_pi:ExternalPi",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "agent_seconds": 156.448,
+      "verifier_seconds": 5.852,
+      "whole_trial_seconds": 178.513,
+      "checks": {
+        "passed": 3,
+        "failed": 0
+      },
+      "pi_last": {
+        "request": "request-025.json",
+        "requested_max_tokens": 4041,
+        "stop": "stop",
+        "content_types": [
+          "thinking",
+          "text"
+        ],
+        "reported_output_tokens": 491,
+        "reported_prompt_tokens_including_cached": 24724
+      },
+      "file_matches": 4,
+      "cases": {
+        "ordinary_append": {
+          "different_files": [],
+          "exit": 0
+        },
+        "wrong_owner": {
+          "different_files": [],
+          "exit": 0
+        },
+        "missing_buyer": {
+          "different_files": [],
+          "exit": 0
+        },
+        "self_transfer": {
+          "different_files": [
+            "TRANSACTIONS.DAT"
+          ],
+          "exit": 0
+        },
+        "unsigned_underflow": {
+          "different_files": [],
+          "exit": 0
+        },
+        "short_input": {
+          "different_files": [],
+          "exit": 0
+        }
+      },
+      "trajectory_steps": 26,
+      "last_native_stop": "stop",
+      "worker_outcome": null,
+      "recovery_events": [],
+      "artifact_sha256": "f65d7528525d509505bbb28818a43fb9ebd0ffe60542e80a566e81bc1e81c826",
+      "result_sha256": "d3811ea1773ceeaed489efee8a2fb887115bfd806fc9a825beced51f65c752b2",
+      "server_launch_sha256": "cbc9dddb08d378bcf9d8618cfaf5522235d5f08afd799de6576a0fb5ea71d983"
+    },
+    {
+      "trial": "h79-cobol-modernization-cobol-medium-002",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_info": {
+        "name": "harness-lab-worker",
+        "version": "1",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": null
+        }
+      },
+      "adapter": "harbor_worker:Worker",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "agent_seconds": 733.513,
+      "verifier_seconds": 6.851,
+      "whole_trial_seconds": 757.506,
+      "checks": {
+        "passed": 3,
+        "failed": 0
+      },
+      "pi_last": null,
+      "file_matches": 4,
+      "cases": {
+        "ordinary_append": {
+          "different_files": [],
+          "exit": 0
+        },
+        "wrong_owner": {
+          "different_files": [],
+          "exit": 0
+        },
+        "missing_buyer": {
+          "different_files": [],
+          "exit": 0
+        },
+        "self_transfer": {
+          "different_files": [
+            "ACCOUNTS.DAT",
+            "TRANSACTIONS.DAT"
+          ],
+          "exit": 0
+        },
+        "unsigned_underflow": {
+          "different_files": [],
+          "exit": 0
+        },
+        "short_input": {
+          "different_files": [],
+          "exit": 0
+        }
+      },
+      "trajectory_steps": 0,
+      "last_native_stop": null,
+      "worker_outcome": {
+        "calls": 98,
+        "tool_calls": 95,
+        "completed_request_output_tokens": 86715,
+        "fresh_context_resets": 6,
+        "exit_status": "Submitted"
+      },
+      "recovery_events": [],
+      "artifact_sha256": "4688300e830a6568d41d70c8e3c09ad0237fb6d85b26229d27dee76cd980ef0f",
+      "result_sha256": "9c3224f4cdbb046507195041620ca4af9791c93a4d818a4539c3aa8b1f830d01",
+      "server_launch_sha256": "77b3e642d228ea2ac4c7a8e3784a5035c273a41aee457cfc5477e88f7659670b"
+    },
+    {
+      "trial": "h78-cobol-modernization-cobol-medium-002",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": "openai"
+        }
+      },
+      "adapter": "terminus-2",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "agent_seconds": 357.584,
+      "verifier_seconds": 5.848,
+      "whole_trial_seconds": 379.228,
+      "checks": {
+        "passed": 3,
+        "failed": 0
+      },
+      "pi_last": null,
+      "file_matches": 4,
+      "cases": {
+        "ordinary_append": {
+          "different_files": [],
+          "exit": 0
+        },
+        "wrong_owner": {
+          "different_files": [],
+          "exit": 0
+        },
+        "missing_buyer": {
+          "different_files": [],
+          "exit": 0
+        },
+        "self_transfer": {
+          "different_files": [
+            "ACCOUNTS.DAT",
+            "TRANSACTIONS.DAT"
+          ],
+          "exit": 0
+        },
+        "unsigned_underflow": {
+          "different_files": [],
+          "exit": 0
+        },
+        "short_input": {
+          "different_files": [
+            "ACCOUNTS.DAT",
+            "TRANSACTIONS.DAT"
+          ],
+          "exit": 0
+        }
+      },
+      "trajectory_steps": 20,
+      "last_native_stop": null,
+      "worker_outcome": null,
+      "recovery_events": [],
+      "artifact_sha256": "1a359751c82ec815b432923b8b850513354b8f6d856c5590204a3741d73644c3",
+      "result_sha256": "49b5954207f4f8d7e94fc3964af95e0a4a716fe1c12a06de8c8fdd2927478ff6",
+      "server_launch_sha256": "77b3e642d228ea2ac4c7a8e3784a5035c273a41aee457cfc5477e88f7659670b"
+    },
+    {
+      "trial": "h121-cobol-modernization-cobol-pi-medium-002",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "agent_info": {
+        "name": "harness-lab-pi",
+        "version": "0.83.0",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": null
+        }
+      },
+      "adapter": "harbor_pi:ExternalPi",
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "exception": {
+        "exception_type": "RuntimeError",
+        "exception_message": "pi exited 1; see agent/pi-runner.log",
+        "occurred_at": "2026-12-08T17:56:38.583830Z",
+        "policy": {
+          "should_retry": true,
+          "should_grade": true,
+          "has_valid_reward": true
+        }
+      },
+      "agent_seconds": 170.281,
+      "verifier_seconds": 5.634,
+      "whole_trial_seconds": 192.207,
+      "checks": {
+        "passed": 1,
+        "failed": 2
+      },
+      "pi_last": {
+        "request": "request-020.json",
+        "requested_max_tokens": 5318,
+        "stop": "length",
+        "content_types": [
+          "thinking"
+        ],
+        "reported_output_tokens": 5318,
+        "reported_prompt_tokens_including_cached": 23374
+      },
+      "file_matches": null,
+      "cases": null,
+      "trajectory_steps": 21,
+      "last_native_stop": "length",
+      "worker_outcome": null,
+      "recovery_events": [],
+      "artifact_sha256": null,
+      "result_sha256": "ddcae02a801d5ee8d21a386de00b69d71724cf54ae2768ab62c4fa6f54631ad2",
+      "server_launch_sha256": "22b9726d7e2ff7bffb17513d9f7d2644eb2c0c7723a769bf5e2da76d71f4bbe1"
+    },
+    {
+      "trial": "h121-cobol-modernization-cobol-pi-qwen-002",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "agent_info": {
+        "name": "harness-lab-pi",
+        "version": "0.83.0",
+        "model_info": {
+          "name": "qwen38-27b-ranalayout-q4",
+          "provider": null
+        }
+      },
+      "adapter": "harbor_pi:ExternalPi",
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "exception": {
+        "exception_type": "RuntimeError",
+        "exception_message": "pi exited 1; see agent/pi-runner.log",
+        "occurred_at": "2026-12-08T18:02:16.556115Z",
+        "policy": {
+          "should_retry": true,
+          "should_grade": true,
+          "has_valid_reward": true
+        }
+      },
+      "agent_seconds": 218.138,
+      "verifier_seconds": 5.687,
+      "whole_trial_seconds": 240.26,
+      "checks": {
+        "passed": 1,
+        "failed": 2
+      },
+      "pi_last": {
+        "request": "request-017.json",
+        "requested_max_tokens": 306,
+        "stop": "length",
+        "content_types": [
+          "thinking"
+        ],
+        "reported_output_tokens": 306,
+        "reported_prompt_tokens_including_cached": 28606
+      },
+      "file_matches": null,
+      "cases": null,
+      "trajectory_steps": 18,
+      "last_native_stop": "length",
+      "worker_outcome": null,
+      "recovery_events": [],
+      "artifact_sha256": null,
+      "result_sha256": "9317e5d2f944f35486842ead0c50ab1b3eb160d712556836de4291eb91088bef",
+      "server_launch_sha256": "700dee08b8a74a428f131e13c6b13ec713540830da194a6967a2fe28bbf3c7a5"
+    },
+    {
+      "trial": "h78-cobol-modernization-cobol-qwen-recovery-002",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0+lab.recovery1",
+        "model_info": {
+          "name": "qwen38-27b-ranalayout-q4",
+          "provider": "openai"
+        }
+      },
+      "adapter": "terminus_recovery:BoundedTerminus2",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "exception": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 900.0 seconds",
+        "occurred_at": "2026-12-08T18:18:01.617684Z",
+        "policy": {
+          "should_retry": false,
+          "should_grade": true,
+          "has_valid_reward": true
+        }
+      },
+      "agent_seconds": 900.005,
+      "verifier_seconds": 5.962,
+      "whole_trial_seconds": 921.751,
+      "checks": {
+        "passed": 3,
+        "failed": 0
+      },
+      "pi_last": null,
+      "file_matches": 4,
+      "cases": {
+        "ordinary_append": {
+          "different_files": [],
+          "exit": 0
+        },
+        "wrong_owner": {
+          "different_files": [],
+          "exit": 0
+        },
+        "missing_buyer": {
+          "different_files": [],
+          "exit": 0
+        },
+        "self_transfer": {
+          "different_files": [
+            "ACCOUNTS.DAT",
+            "TRANSACTIONS.DAT"
+          ],
+          "exit": 0
+        },
+        "unsigned_underflow": {
+          "different_files": [],
+          "exit": 0
+        },
+        "short_input": {
+          "different_files": [
+            "ACCOUNTS.DAT",
+            "TRANSACTIONS.DAT"
+          ],
+          "exit": 0
+        }
+      },
+      "trajectory_steps": 27,
+      "last_native_stop": null,
+      "worker_outcome": null,
+      "recovery_events": [
+        {
+          "event": "length_limit",
+          "cause": "OutputLengthExceededError",
+          "history_messages": 24
+        },
+        {
+          "event": "fresh_request",
+          "prompt_bytes": 6515
+        },
+        {
+          "event": "response_received"
+        }
+      ],
+      "artifact_sha256": "a758c81ce17a487053ef69c9436237dd4cc4e69857e5934ad29b0357f33cdc3e",
+      "result_sha256": "54bc725134aa298ad815e4b10a66706a820ff680b6506563a13870d322f751c3",
+      "server_launch_sha256": "3e3bf31750ea7bce974618d6d451768c8674132743d09feaa5c4b50b493380f8"
+    }
+  ],
+  "sessions": [
+    {
+      "session": "2026-12-08-cobol-followup-257",
+      "panel_sha256": "8fdbe2a1a2b070c97ff0a749880a37166efc7d0887fd5ee39f4272134ea72308",
+      "command_exit": 1,
+      "service_restoration_verified": true
+    },
+    {
+      "session": "2026-12-08-cobol-followup-258",
+      "panel_sha256": "7a318c8ac3c4e2e93e492a82df641f4492d08953fa83b09c089bb1785db1d8c5",
+      "command_exit": 0,
+      "service_restoration_verified": true
+    }
+  ],
+  "session_restored": true,
+  "live_recovery": {
+    "backend_log_sha256": "5eeb707335a4c9744be82c1fdd16c25d9142fad2df3e6e25c75759741aae5f96",
+    "first_recovery_calls": [
+      {
+        "backend_task": 12172,
+        "prompt_tokens": 30832,
+        "generated_tokens": 1934,
+        "backend_truncated": true
+      },
+      {
+        "backend_task": 12814,
+        "prompt_tokens": 2382,
+        "generated_tokens": 1756,
+        "backend_truncated": false
+      }
+    ],
+    "trajectory_sha256": "2ca3aa350a48991a0463d8afe0d36b7e9cc132f7d697261d4d836df1eb904c4c",
+    "first_action_after_reset": {
+      "step": 15,
+      "keystrokes": "cat /app/src/program.cbl\n",
+      "observations": 1
+    },
+    "later_steps_with_tools": 12
+  },
+  "terminal_pacing": {
+    "method": "Exclude warmup, initial setup and teardown. For successive scored requests in the same server session, subtract previous slot release from next new-prompt timestamp. Match the preceding generation to the ATIF action by prompt and generated token counts. Durations are minima including any real command work.",
+    "runs": [
+      {
+        "trial": "h78-cobol-modernization-cobol-ink-low-001",
+        "inter_request_gap_seconds": 90.316,
+        "long_gaps": [
+          {
+            "after_step": 5,
+            "gap_seconds": 11.739,
+            "batch_requested_seconds": 11.5
+          },
+          {
+            "after_step": 17,
+            "gap_seconds": 10.293,
+            "batch_requested_seconds": 10.0
+          }
+        ]
+      },
+      {
+        "trial": "h78-cobol-modernization-cobol-medium-002",
+        "inter_request_gap_seconds": 112.618,
+        "long_gaps": [
+          {
+            "after_step": 4,
+            "gap_seconds": 16.232,
+            "batch_requested_seconds": 16.0
+          },
+          {
+            "after_step": 6,
+            "gap_seconds": 10.241,
+            "batch_requested_seconds": 10.0
+          },
+          {
+            "after_step": 7,
+            "gap_seconds": 11.241,
+            "batch_requested_seconds": 11.0
+          },
+          {
+            "after_step": 8,
+            "gap_seconds": 10.244,
+            "batch_requested_seconds": 10.0
+          },
+          {
+            "after_step": 9,
+            "gap_seconds": 10.256,
+            "batch_requested_seconds": 10.0
+          },
+          {
+            "after_step": 17,
+            "gap_seconds": 15.274,
+            "batch_requested_seconds": 15.0
+          }
+        ]
+      },
+      {
+        "trial": "h78-cobol-modernization-cobol-qwen-001",
+        "inter_request_gap_seconds": 85.662,
+        "long_gaps": [
+          {
+            "after_step": 14,
+            "gap_seconds": 15.774,
+            "batch_requested_seconds": 15.5
+          },
+          {
+            "after_step": 15,
+            "gap_seconds": 15.581,
+            "batch_requested_seconds": 15.3
+          }
+        ]
+      },
+      {
+        "trial": "h78-cobol-modernization-cobol-qwen-recovery-002",
+        "inter_request_gap_seconds": 150.048,
+        "long_gaps": [
+          {
+            "after_step": 20,
+            "gap_seconds": 12.547,
+            "batch_requested_seconds": 12.3
+          },
+          {
+            "after_step": 21,
+            "gap_seconds": 10.247,
+            "batch_requested_seconds": 10.0
+          },
+          {
+            "after_step": 24,
+            "gap_seconds": 30.561,
+            "batch_requested_seconds": 30.3
+          },
+          {
+            "after_step": 25,
+            "gap_seconds": 30.25,
+            "batch_requested_seconds": 30.0
+          },
+          {
+            "after_step": 27,
+            "gap_seconds": 15.252,
+            "batch_requested_seconds": 15.0
+          }
+        ]
+      }
+    ],
+    "compile_execution_replays": [
+      {
+        "compile_seconds": 0.1264,
+        "run_seconds": 0.0033
+      },
+      {
+        "compile_seconds": 0.1356,
+        "run_seconds": 0.003
+      },
+      {
+        "compile_seconds": 0.1188,
+        "run_seconds": 0.0034
+      }
+    ],
+    "cpu_replay": "Three runs in separate fresh copies of the starter inside the pinned offline agent image limited to one CPU. Timed cobc -x -o program program.cbl and execution of ./src/program on the starter from the app directory."
+  }
+}

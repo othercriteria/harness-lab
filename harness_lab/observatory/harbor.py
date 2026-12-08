@@ -62,6 +62,11 @@ class HarborSource(Evidence):
         if error_type in {"AgentTimeoutError", "VerifierTimeoutError"}:
             phase = "agent" if error_type == "AgentTimeoutError" else "verifier"
             return "limit", f"{phase} deadline reached"
+        if runner == "Terminus-2" and error_type in {
+            "ContextLengthExceededError",
+            "OutputLengthExceededError",
+        }:
+            return "limit", str(error.get("message") or error_type)
         if (
             runner == "pi"
             and error_type == "RuntimeError"
@@ -140,7 +145,9 @@ class HarborSource(Evidence):
             }
         if agent.get("import_path") == "harbor_pi:ExternalPi":
             return {**agent, "runner": "pi", "task": agent["kwargs"]["task_key"]}
-        if agent.get("name") == "terminus-2":
+        if agent.get("name") == "terminus-2" or (
+            agent.get("import_path") == "terminus_recovery:BoundedTerminus2"
+        ):
             task = config.get("task") or {}
             return {
                 **agent,
@@ -446,6 +453,7 @@ class HarborSource(Evidence):
                     "seed": seed,
                     "configuration": {
                         "model": agent["model_name"],
+                        "adapter": agent.get("import_path") or agent.get("name"),
                         "profile": config.get("profile", kwargs.get("worker_profile")),
                         **{
                             key: limits.get(key)

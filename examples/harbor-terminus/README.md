@@ -281,4 +281,4 @@ The expanded low-effort panel covers the twelve previously admitted tasks and a 
 
 The heavier-model qualification separates native tool handling, artifact correctness and inference cost. [GPT-OSS and DeepSeek qualification](heavier-models.md)
 
-The COBOL modernization task compares a Python ledger port with the original compiled program. Its byte-level checks illustrate how much an upstream pass establishes about behavior on other inputs. [COBOL modernization results and reproduction](cobol-modernization.md)
+The COBOL modernization task compares a Python ledger port with the original compiled program. Its byte-level checks compare Worker, Terminus-2 and pi across Inkling effort settings. A Qwen trial shows Terminus-2 resuming tool use after running out of reply space. [COBOL modernization results and reproduction](cobol-modernization.md)
