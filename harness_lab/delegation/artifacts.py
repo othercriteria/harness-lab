@@ -104,7 +104,10 @@ def selected_files(root, names, *, with_modes=False):
     result, modes = {}, {}
     total = 0
     for name in sorted(names):
-        data, mode = read_file(root, name, with_mode=True)
+        try:
+            data, mode = read_file(root, name, with_mode=True)
+        except FileNotFoundError as exc:
+            raise FileNotFoundError(exc.errno, "Selected input not found", name) from exc
         total += len(data)
         if total > MAX_BYTES:
             raise ValueError("Snapshot byte limit exceeded")
