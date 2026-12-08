@@ -34,7 +34,7 @@ def verify(runtime, workspace, task, output, remaining):
     evaluation = directory / "reader"
     evaluation.mkdir()
     write_json(evaluation / "spec.json", spec)
-    shutil.copyfile(Path(__file__).resolve().parents[2] / "scripts/git_export.py", evaluation / "export.py")
+    shutil.copyfile(Path(__file__).with_name("git_export.py"), evaluation / "export.py")
     end = time.monotonic() + remaining
     report = {
         "passed": False,

@@ -38,6 +38,7 @@ CASES = (
     "tests.test_check_records",
     "tests.test_host_memory",
     "tests.test_guarded_host.GuardValidationTests",
+    "tests.test_script_interfaces",
     "tests.test_model_registry",
     "tests.test_operator_roots",
     "tests.test_reasoning_repetition",

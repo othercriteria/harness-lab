@@ -76,7 +76,11 @@ On a systemd workstation, `LAB_TEST_HOST_GUARD=1 python -S -m unittest tests.tes
 
 Import shared modules by their package names, such as `harness_lab.bounded_diff` and `harness_lab.observatory.diff`. This works from the repository root and when launching a script by filename with `python -S` from another directory. For filename launches, Python searches the script’s directory first. A single bootstrap there loads the sibling package. [Filename bootstrap](../scripts/harness_lab.py)
 
-The agent loop and sandbox live in `harness_lab.runtime`. Context recovery, inference, delegation, and Observatory have their own subpackages. Task-specific checks live in `harness_lab.task_graders`, and the outer evaluator dispatches them from `harness_lab.verification`. Tests import the implementation directly. The commands in `scripts/` remain available by filename, including standalone tools such as the issue exporter and the Git exporter copied into the evaluator.
+Capital `-S` skips Python’s automatic `site` initialization. The receiver uses it to exercise preparation and replay with the standard library and the checked-out Lab sources. For example, try `python3 -S scripts/delegate_job.py prepare --help` before installing any dependencies. Actual Worker execution uses the locked virtual environment. The execution boundary for submitted code is the sandbox. [Python startup options](https://docs.python.org/3.13/using/cmdline.html#cmdoption-S) · [Receiver checkout](receiver-checkout.md)
+
+Use `./lab --help` in a configured checkout to discover operator commands. For example, `./lab observe --help` includes the Harbor source options, `./lab registry --help` lists the weight and timing commands, and `./lab results --help` describes campaign summaries. The receiving guide uses filename entry points so it also works from outside the Lab checkout. [Receiving guide](receiving-repository.md)
+
+Run package tools from the Lab root with `python -m`. The dispatch replay is `harness_lab.inference.backtest_dispatch`, the residency analysis is `harness_lab.inference.residency`, and reviewed application is `harness_lab.delegation.apply`. Each accepts `--help`. The scripts directory also holds the issue exporter, the developer checks, and launchers used by frozen campaigns. The outer evaluator copies its standalone Git object reader from `harness_lab.verification` into the isolated grade environment. [Git verifier](../harness_lab/verification/git.py)
 
 Worker registration, campaign capture and trial freezing copy the files listed in `harness_lab/runtime-files.txt` alongside the filename entry points. Add new runtime modules and package initializers to that list and exercise the copied tree. The sandbox mounts the individual Worker payload from the frozen package. Historical runs retain their own sources and hashes. [Runtime file list](../harness_lab/runtime-files.txt) · [Package copier](../harness_lab/runtime/sources.py)
 
@@ -209,7 +213,7 @@ When a local application becomes a receiving PR, [record the checked revision an
 
 From a clean clone, `python3 -S scripts/observe.py --example` opens a bundled Worker job with the same timeline and review displays. [Inspect the recorded job](../examples/replaying-worker-trace/README.md#open-the-job-in-observatory)
 
-For live or completed Harbor Worker and Terminus-2 trials, run `python3 -S scripts/observe.py --harbor /path/to/experiment` and open the printed address. Each experiment root must contain a Harbor `trials/` directory. [Inspect Harbor traces](../examples/harbor-terminus/README.md#follow-a-harbor-trial-in-observatory)
+For live or completed Harbor trials, run `./lab observe --harbor /path/to/experiment` and open the printed address. Each experiment root must contain a Harbor `trials/` directory. [Inspect Harbor traces](../examples/harbor-terminus/README.md#follow-a-harbor-trial-in-observatory)
 
 On the original workstation, `./lab observe` starts the read-only loopback dashboard. It reads the experiment store, displays timelines and tool calls, and distinguishes a submitted patch from its verified review and application. The portable examples include selected records that can be read without running that service. [Replay a trace](../examples/replaying-worker-trace/README.md)
 
@@ -233,7 +237,7 @@ repository root. The flake checks its five tool versions against the CI pins.
 
 | Command | What it runs |
 | --- | --- |
-| `poe lint` | Ruff 0.16.4 with rules E4, E7, E9, F, I and UP on the shared package, its copy and import helpers, the checkpoint code, its selected tests, the portable test list and the ATIF replay example. Formatting is outside this gate. |
+| `poe lint` | Ruff 0.16.4 with rules E4, E7, E9, F, I and UP on the shared package, all Python files in `scripts/`, selected checkpoint tests, the portable test list and the ATIF replay example. |
 | `poe typecheck` | ty on the checkpoint policy, its evidence auditor and the focused policy tests. The live controller also consumes the same parsed policy. |
 | `poe test` | The portable Python unittest selection in `tests/portable.py`. |
 | `poe check` | Lint, type checking and the portable Python tests. |

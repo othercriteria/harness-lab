@@ -10,11 +10,12 @@ import sys
 import tempfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from importlib import import_module
 from pathlib import Path
 
 from harness_lab.runtime import host_policy
+from harness_lab.runtime.campaign import add_pilot_arguments, add_run_arguments
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, MODELS_ROOT
-from harness_lab.runtime.protocol import profiles, protocols, tasks
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -119,7 +120,7 @@ def doctor(probe_write=False):
         try:
             if not root.is_dir():
                 raise RuntimeError(
-                    "Run ./lab setup or the resume helper to create storage"
+                    "Run ./lab setup to create storage"
                 )
             if not storage_mount_ok(root, mount):
                 raise RuntimeError("Wrong storage mount")
@@ -179,11 +180,17 @@ def main():
                 *sys.argv[1:],
             ],
         )
-    sub.add_parser("session", help="Probe, open or restore a delegated GPU work session")
-    if sys.argv[1:2] == ["session"]:
-        from harness_lab.delegation.session import main as session_main
-
-        return session_main(sys.argv[2:])
+    # Each package command owns its argument parser. Load only the selected
+    # command so inspecting results does not import the service controller.
+    for name, module, help_text in (
+        ("session", "harness_lab.delegation.session", "Probe, open or restore a GPU session"),
+        ("registry", "harness_lab.inference.registry", "Inspect profiles, weights and timings"),
+        ("observe", "harness_lab.observatory.server", "Serve the read-only loopback dashboard"),
+        ("results", "harness_lab.observatory.summarize_runs", "Read preserved campaign summaries"),
+    ):
+        command_parser = sub.add_parser(name, help=help_text)
+        if sys.argv[1:2] == [name]:
+            return import_module(module).main(sys.argv[2:], prog=command_parser.prog)
     preflight = sub.add_parser("doctor", help="Inspect host access; no service changes")
     preflight.add_argument("--require-access", action="store_true")
     preflight.add_argument(
@@ -209,40 +216,9 @@ def main():
         "ladder", help="Run one task with its current workstation recipe"
     )
     ladder.add_argument("task")
-    ladder.add_argument("--output", type=Path, required=True)
-    ladder.add_argument("--seeds", nargs="+", type=int, default=[42])
-    ladder.add_argument("--dry-run", action="store_true")
-    ladder.add_argument(
-        "--weight-verification", choices=("full", "metadata"), default="full"
-    )
+    add_run_arguments(ladder)
     pilot = sub.add_parser("pilot", help="Run a guarded, restoring GPU campaign")
-    pilot.add_argument("--profile", choices=profiles(), required=True)
-    pilot.add_argument("--output", type=Path, required=True)
-    pilot.add_argument(
-        "--tasks",
-        nargs="+",
-        choices=tasks(),
-        default=["config-overlay"],
-    )
-    pilot.add_argument("--dry-run", action="store_true")
-    pilot.add_argument("--protocol", choices=protocols(), default="mvp")
-    pilot.add_argument("--seeds", nargs="+", type=int, default=[42])
-    pilot.add_argument(
-        "--weight-verification", choices=("full", "metadata"), default="full"
-    )
-    pilot.add_argument(
-        "--split", choices=["development", "reserved"], default="development"
-    )
-    results = sub.add_parser("results", help="Read preserved campaign summaries")
-    results.add_argument("campaigns", nargs="+", type=Path)
-    results.add_argument("--report", type=Path)
-    observer = sub.add_parser("observe", help="Serve the read-only loopback dashboard")
-    observer.add_argument("--example", action="store_true", help="Open the bundled historical Worker excerpt")
-    observer.add_argument("--port", type=int, help="Loopback port (live default: 8765; example: automatic)")
-    registry = sub.add_parser(
-        "registry", help="Inspect profiles, verify weights, or record timing evidence"
-    )
-    registry.add_argument("arguments", nargs=argparse.REMAINDER)
+    add_pilot_arguments(pilot)
     args = parser.parse_args()
     if args.action == "memory":
         from harness_lab.runtime.host_memory import report
@@ -251,21 +227,6 @@ def main():
             parser.error("--seconds must be positive")
         print(json.dumps(report(args.seconds), indent=2))
         return 0
-    if args.action == "registry":
-        from harness_lab.inference.registry import main as registry_main
-
-        return registry_main(args.arguments)
-    if args.action == "observe":
-        os.execv(
-            sys.executable,
-            [
-                sys.executable,
-                str(PROJECT / "scripts/observe.py"),
-                *(["--port", str(args.port)] if args.port is not None else []),
-                *(["--example"] if args.example else []),
-            ],
-        )
-    warmup = None
     if args.action == "ladder":
         selections = json.loads(
             (PROJECT / "configs/ladder-recipes-v2.json").read_text()
@@ -275,46 +236,26 @@ def main():
                 f"Unknown ladder task {args.task!r}. Choose from {', '.join(selections)}"
             )
         selected = selections[args.task]
-        args.profile, args.protocol = selected["profile"], selected["protocol"]
-        args.tasks = [args.task]
-        args.split = json.loads(
+        split = json.loads(
             (PROJECT / "tasks" / args.task / "task.json").read_text()
         )["split"]
-        warmup = PROJECT / selected["warm_request"]
-    if args.action in ("pilot", "ladder", "results"):
-        if args.action in ("pilot", "ladder"):
-            host_policy.gpu_profile()
-            argv = [
-                str(PROJECT / ".venv/bin/python"),
-                str(PROJECT / "scripts/launch_pilot.py"),
-                "--profile",
-                args.profile,
-                "--output",
-                str(args.output),
-                "--tasks",
-                *args.tasks,
-                "--protocol",
-                args.protocol,
-                "--split",
-                args.split,
-                "--weight-verification",
-                args.weight_verification,
-                "--seeds",
-                *map(str, args.seeds),
-            ]
-            if warmup is not None:
-                argv.extend(["--prefix-warmup-request", str(warmup)])
-            if args.dry_run:
-                argv.append("--dry-run")
-        else:
-            argv = [
-                sys.executable,
-                str(PROJECT / "scripts/summarize_runs.py"),
-                *map(str, args.campaigns),
-            ]
-            if args.report:
-                argv.extend(["--report", str(args.report)])
-        os.execv(argv[0], argv)
+        pilot_args = [
+            "--profile", selected["profile"],
+            "--output", str(args.output),
+            "--tasks", args.task,
+            "--protocol", selected["protocol"],
+            "--split", split,
+            "--weight-verification", args.weight_verification,
+            "--seeds", *map(str, args.seeds),
+            "--prefix-warmup-request", str(PROJECT / selected["warm_request"]),
+        ]
+        if args.dry_run:
+            pilot_args.append("--dry-run")
+    elif args.action == "pilot":
+        pilot_args = sys.argv[2:]
+    if args.action in ("pilot", "ladder"):
+        python = str(PROJECT / ".venv/bin/python")
+        os.execv(python, [python, str(PROJECT / "scripts/launch_pilot.py"), *pilot_args])
     if args.action == "doctor":
         if args.report and args.report.exists():
             parser.error("Report exists; choose a fresh path")

@@ -1,5 +1,6 @@
 """Reproduce the archived selection and fixed-budget comparisons for issue 58."""
 
+import argparse
 import json
 from collections import Counter
 from itertools import batched, permutations
@@ -117,6 +118,7 @@ def analyze(family):
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     data = json.loads(RESULT.read_bytes())
     census = Counter()
     for cohort in data["census"].values():

@@ -804,7 +804,7 @@ def run_operation(args):
     elif args.operation == "status":
         result = status(args.value)
     elif args.operation == "wait":
-        result = wait(args.value, args.timeout if args.timeout is not None else 30)
+        result = wait(args.value, args.timeout)
     elif args.operation == "cancel":
         result = cancel(args.value, args.reason)
     elif args.operation == "recover":

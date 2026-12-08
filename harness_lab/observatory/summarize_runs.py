@@ -70,9 +70,9 @@ def summarize(root):
         }
         row["parent_process_wall_seconds"] = next(
             (
-                t["process_wall_seconds"]
+                t.get("process_wall_seconds")
                 for t in experiment.get("trials", [])
-                if t["path"] == str(path.parent)
+                if t.get("path") == str(path.parent)
             ),
             None,
         )
@@ -102,11 +102,11 @@ def summarize(root):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, prog=None):
+    parser = argparse.ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("campaigns", nargs="+", type=Path)
     parser.add_argument("--report", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     report = {
         "created_at": datetime.datetime.now(datetime.UTC).isoformat(),
         "limitations": [
@@ -127,11 +127,14 @@ def main():
         if not campaign["trials"]:
             print("  No task result; inspect lifecycle evidence.")
         for trial in campaign["trials"]:
+            task = trial["task"] or Path(trial["path"]).name
+            seconds = trial["task_wall_seconds"]
+            elapsed = "unrecorded" if seconds is None else f"{seconds:.2f}s"
             print(
-                f"  {trial['task']:16} success={str(trial['success']):5} "
+                f"  {task:16} success={str(trial['success']):5} "
                 f"correct={str(trial['canonical_correctness']):5} "
                 f"clean={str(trial['clean_agent_completion']):5} "
-                f"task={trial['task_wall_seconds']:.2f}s"
+                f"task={elapsed}"
             )
 
 

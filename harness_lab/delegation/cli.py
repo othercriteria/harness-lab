@@ -8,45 +8,32 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "operation",
-        choices=[
-            "prepare",
-            "register",
-            "submit",
-            "status",
-            "wait",
-            "result",
-            "cancel",
-            "recover",
-            "_worker",
-        ],
-    )
-    parser.add_argument("value")
-    parser.add_argument(
-        "--source-project", type=Path, help="source checkout for prepare or register"
-    )
-    parser.add_argument(
-        "--output", type=Path, help="new assignment directory for prepare"
-    )
-    parser.add_argument("--reason", default="Outer caller requested cancellation")
-    parser.add_argument(
-        "--timeout", type=float, metavar="SECONDS",
-        help="wait: observation deadline in seconds (default 30, 0 for one observation)",
-    )
+    operations = parser.add_subparsers(dest="operation", required=True)
+    prepare_cmd = operations.add_parser("prepare", help="Prepare an assignment from a manifest")
+    prepare_cmd.add_argument("value", metavar="MANIFEST")
+    prepare_cmd.add_argument("--source-project", required=True, type=Path)
+    prepare_cmd.add_argument("--output", required=True, type=Path, help="new assignment directory")
+    register = operations.add_parser("register", help="Register a Worker package")
+    register.add_argument("value", metavar="MANIFEST")
+    register.add_argument("--source-project", type=Path)
+    submit = operations.add_parser("submit", help="Dispatch a registered package")
+    submit.add_argument("value", metavar="REQUEST")
+    for name, help_text in (
+        ("status", "Show job status"),
+        ("result", "Read the result envelope"),
+        ("recover", "Reconcile an interrupted job"),
+        ("_worker", "Run the internal job process"),
+    ):
+        operations.add_parser(name, help=help_text).add_argument("value", metavar="JOB_ID")
+    wait = operations.add_parser("wait", help="Wait for job status with a deadline")
+    wait.add_argument("value", metavar="JOB_ID")
+    wait.add_argument("--timeout", type=float, metavar="SECONDS", default=30,
+                      help="observation deadline (default 30, 0 for one observation)")
+    cancel = operations.add_parser("cancel", help="Request cancellation of a job")
+    cancel.add_argument("value", metavar="JOB_ID")
+    cancel.add_argument("--reason", default="Outer caller requested cancellation")
     args = parser.parse_args()
-    if args.timeout is not None and args.operation != "wait":
-        parser.error("--timeout applies to wait")
-    if args.source_project is not None and args.operation not in {
-        "prepare",
-        "register",
-    }:
-        parser.error("--source-project applies to prepare or register")
-    if args.output is not None and args.operation != "prepare":
-        parser.error("--output applies to prepare")
     if args.operation == "prepare":
-        if args.source_project is None or args.output is None:
-            parser.error("prepare requires --source-project and --output")
         from harness_lab.delegation.prepare import prepare
 
         try:

@@ -1,12 +1,11 @@
 """Check maintained Markdown prose for accidentally joined words and numbers."""
 
+import argparse
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# These are historical source documents. The status archive is byte-preserved.
-HISTORY = {"development-history-2026-11-02.md", "status-history-2026-11-17.md"}
 LITERALS = re.compile(r"`+[^`\n]+`+|\]\([^)]+\)|https?://\S+")
 JOIN = re.compile(
     r"(?<![\w./-])(?:and|across|after|all|at|below|completed|from|median|of|"
@@ -34,11 +33,12 @@ def findings(path):
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     paths = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md")]
     errors = [
         message
         for path in sorted(paths)
-        if path.name not in HISTORY and "archive" not in path.relative_to(ROOT).parts
+        if "archive" not in path.relative_to(ROOT).parts
         for message in findings(path)
     ]
     for message in errors:

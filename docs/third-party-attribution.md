@@ -12,6 +12,8 @@ Four task bundles include the configuration parser, its documentation and the li
 
 Each task directory below contains the bundle at `public/repository.bundle` and the full upstream SHA-256 digests in the `provenance` section of `task.json`. The Lab authored the branch histories, write policy, service and tests. The bundled `PROVENANCE.md` records that distinction.
 
+The original fixture builder generated the Smoke and Dual **drafts**. Its last source is available with `git show 747260f:scripts/build_git_fixture.py`. Use the checked-in bundles and manifests to replay the admitted tasks.
+
 | Task manifests | Where to find the upstream parser |
 | --- | --- |
 | [Smoke](../tasks/git-config-backport-smoke/task.json) and [Smoke Basic](../tasks/git-config-backport-smoke-basic/task.json) | The import commit, the `release/stable` branch and the `base-stable` tag. The parser on `main` includes downstream changes. |

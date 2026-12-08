@@ -1,5 +1,6 @@
 """Replay the two historical short-task comparisons for issue #21 (CPU only)."""
 
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -204,4 +205,5 @@ def main():
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     main()

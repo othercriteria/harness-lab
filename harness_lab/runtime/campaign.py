@@ -25,26 +25,34 @@ from harness_lab.verification.fixtures import manifest
 PROJECT = Path(__file__).resolve().parents[2]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=profiles(), required=True)
+def add_run_arguments(parser):
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--seeds", nargs="+", type=int, default=[42])
+    parser.add_argument(
+        "--weight-verification", choices=("full", "metadata"), default="full"
+    )
+
+
+def add_pilot_arguments(parser):
+    add_run_arguments(parser)
+    parser.add_argument("--profile", choices=profiles(), required=True)
     parser.add_argument(
         "--tasks",
         nargs="+",
         choices=tasks(),
         default=["config-overlay"],
     )
-    parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--protocol", choices=protocols(), default="mvp")
-    parser.add_argument("--seeds", nargs="+", type=int, default=[42])
     parser.add_argument("--prefix-warmup-request", type=Path)
-    parser.add_argument(
-        "--weight-verification", choices=("full", "metadata"), default="full"
-    )
     parser.add_argument(
         "--split", choices=["development", "reserved"], default="development"
     )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_pilot_arguments(parser)
     args = parser.parse_args()
     try:
         host = host_policy.gpu_profile()
