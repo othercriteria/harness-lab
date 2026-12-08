@@ -15,6 +15,7 @@ def main():
             "register",
             "submit",
             "status",
+            "wait",
             "result",
             "cancel",
             "recover",
@@ -29,7 +30,13 @@ def main():
         "--output", type=Path, help="new assignment directory for prepare"
     )
     parser.add_argument("--reason", default="Outer caller requested cancellation")
+    parser.add_argument(
+        "--timeout", type=float, metavar="SECONDS",
+        help="wait: observation deadline in seconds (default 30, 0 for one observation)",
+    )
     args = parser.parse_args()
+    if args.timeout is not None and args.operation != "wait":
+        parser.error("--timeout applies to wait")
     if args.source_project is not None and args.operation not in {
         "prepare",
         "register",
@@ -61,5 +68,11 @@ def main():
             parser.error(
                 "This operation requires the full operator checkout. In a sparse clone, run git sparse-checkout disable."
             )
-        result = run_operation(args)
+        if args.operation == "wait":
+            try:
+                result = run_operation(args)
+            except (ValueError, OSError) as exc:
+                parser.error(str(exc))
+        else:
+            result = run_operation(args)
     print(json.dumps(result, ensure_ascii=True))
