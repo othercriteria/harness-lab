@@ -103,6 +103,19 @@ def backend(reply):
 
 
 class StreamParserTests(unittest.TestCase):
+    def test_deadline_view_enforces_limits_and_excludes_malformed_intact_events(self):
+        raw = event({"choices": [{"index": 0, "delta": {"reasoning_content": "🧪"}}]})
+        for limit in ("WIRE_LIMIT", "EVENT_LIMIT", "MESSAGE_LIMIT"):
+            with self.subTest(limit=limit), patch.object(stream, limit, 3):
+                with self.assertRaises(ValueError):
+                    stream.read_deadline_reasoning(io.BytesIO(raw))
+        for invalid in (b"{", b'{"choices":[null]}', b'{"choices":[],"choices":[]}'):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                stream.read_deadline_reasoning(io.BytesIO(raw + b"data: " + invalid + b"\n\n"))
+        partial = stream.read_deadline_reasoning(io.BytesIO(raw + b"data: " + bytes([0xf0])))
+        self.assertEqual(partial["text"], "🧪")
+        self.assertTrue(partial["incomplete_tail"])
+
     def test_finished_reasoning_can_be_observed_without_cutting_final_usage(self):
         state = stream._Completion()
         probe = Probe("hit")

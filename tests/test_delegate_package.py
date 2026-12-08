@@ -254,6 +254,12 @@ class PackageRegistrationTests(unittest.TestCase):
                 prepare(manifest, self.repo, output)
             self.assertFalse(output.exists())
 
+        self.spec["input_files"].append("bin/__init__.py")
+        manifest.write_bytes(json_bytes(self.spec))
+        with self.assertRaisesRegex(FileNotFoundError, "bin/__init__"):
+            prepare(manifest, self.repo, output)
+        self.assertFalse(output.exists())
+        self.spec["input_files"].pop()
         self.spec["admission"]["approved"] = False
         reject("explicit admission")
         self.spec["admission"]["approved"] = True

@@ -206,6 +206,12 @@ class _Completion:
         return result
 
 
+class _StreamEnded(ValueError):
+    def __init__(self, incomplete_tail):
+        super().__init__("Stream ended before [DONE]")
+        self.incomplete_tail = incomplete_tail
+
+
 def _events(response, wire, deadline):
     """Keep the bounded raw body, including incomplete lines on loss or deadline."""
     pending = bytearray()
@@ -222,7 +228,7 @@ def _events(response, wire, deadline):
         if total > WIRE_LIMIT:
             raise ValueError("Streaming wire byte limit exceeded")
         if not data:
-            raise ValueError("Stream ended before [DONE]")
+            raise _StreamEnded(bool(pending or frame_bytes))
         pending.extend(data)
         pos = 0
         while (end := pending.find(b"\n", pos)) != -1:
@@ -277,6 +283,58 @@ def read_interrupted_reasoning(stream, byte_count):
         if len(reasoning) == byte_count:
             return reasoning.decode("utf-8")
     raise ValueError("Recorded stream does not contain reasoning through the trigger")
+
+
+def read_deadline_reasoning(stream):
+    """Read intact reasoning deltas without assembling a reply or final usage."""
+    text = []
+    size = frames = 0
+    last_created = None
+    incomplete_tail = False
+    try:
+        for frame in _events(stream, None, math.inf):
+            if frame == b"[DONE]":
+                break
+            chunk = json.loads(
+                frame.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_nonfinite
+            )
+            choices = chunk.get("choices") if isinstance(chunk, dict) else None
+            if not isinstance(choices, list) or len(choices) > 1 or "error" in chunk:
+                raise ValueError("Expected a single-choice stream")
+            if choices:
+                choice = choices[0]
+                if not isinstance(choice, dict) or (
+                    type(choice.get("index", 0)) is not int or choice.get("index", 0) != 0
+                ):
+                    raise ValueError("Invalid archive choice")
+                delta = choice.get("delta")
+                if not isinstance(delta, dict):
+                    raise ValueError("Invalid archive delta")
+                part = delta.get("reasoning_content")
+                if part is not None:
+                    if not isinstance(part, str):
+                        raise ValueError("Invalid archived reasoning text")
+                    size += len(part.encode("utf-8"))
+                    if size > MESSAGE_LIMIT:
+                        raise ValueError("Decoded reasoning byte limit exceeded")
+                    if part:
+                        text.append(part)
+            elif not isinstance(chunk.get("usage"), dict):
+                raise ValueError("Expected usage for an empty choices list")
+            frames += 1
+            last_created = chunk.get("created")
+            if last_created is not None and type(last_created) is not int:
+                raise ValueError("Invalid backend frame timestamp")
+    except _StreamEnded as end:
+        incomplete_tail = end.incomplete_tail
+    except RecursionError as error:
+        raise ValueError("Excessively nested archive frame") from error
+    return {
+        "text": "".join(text),
+        "frames": frames,
+        "last_frame_created": last_created,
+        "incomplete_tail": incomplete_tail,
+    }
 
 
 def _shutdown(sock):
