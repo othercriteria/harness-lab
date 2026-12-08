@@ -54,6 +54,12 @@ The live Qwen retry reduced a 30,832-token action prompt to 2,382 tokens after a
 
 The CPU controls use Harbor’s actual Chat and JSON parser with scripted model responses. They exercise a normal turn, a truncated turn followed by a parseable action, a repeated length error and cancellation during recovery. From the Lab checkout, run `"$HARBOR_SMOKE_ROOT/.venv/bin/python" examples/harbor-terminus/check_terminus_recovery.py`. [CPU controls](check_terminus_recovery.py)
 
+## Why the GPU went idle between actions
+
+Across the four Terminus-2 attempts, every inter-request gap longer than 10 seconds matched the preceding batch’s requested terminal waits within 0.27 seconds. There were 15 such gaps. The revised Qwen run alone spent 150.0 seconds between model requests. Two batches requested 30.3 and 30.0 seconds and the backend gaps were 30.56 and 30.25 seconds. Harbor sends each command’s keystrokes to tmux and waits out the requested minimum before proceeding. Short waits add up within a batch. [Gap measurements by trial and step](../../results/harbor-cobol-followup-257.json) · [Pinned tmux implementation](https://github.com/harbor-framework/harbor/blob/v0.27.0/src/harbor/agents/terminus_2/tmux_session.py)
+
+Some of this time pays for real terminal work. In medium-effort Inkling step 4, the model requested 10 seconds to compile the public COBOL source and 5 seconds to run the starter. Three offline replays in the same image on one CPU took 0.119–0.136 seconds to compile and 0.0030–0.0034 seconds to run. This gives a concrete case for returning early when the shell confirms completion. Interactive input and genuine slow commands still need their wait semantics. [Completion-aware wait experiment](https://github.com/othercriteria/harness-lab/issues/260)
+
 ## Reproduce the extra file comparisons
 
 To prepare this task and its CPU controls in a fresh bulk root, run `poe harbor-setup "$HARBOR_SMOKE_ROOT" cobol-modernization` from the Lab dev shell. [Harbor setup and GPU lifecycle](README.md#set-up-a-task-by-name)

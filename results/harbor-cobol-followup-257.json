@@ -820,5 +820,124 @@
       "observations": 1
     },
     "later_steps_with_tools": 12
+  },
+  "terminal_pacing": {
+    "method": "Exclude warmup, initial setup and teardown. For successive scored requests in the same server session, subtract previous slot release from next new-prompt timestamp. Match the preceding generation to the ATIF action by prompt and generated token counts. Durations are minima including any real command work.",
+    "runs": [
+      {
+        "trial": "h78-cobol-modernization-cobol-ink-low-001",
+        "inter_request_gap_seconds": 90.316,
+        "long_gaps": [
+          {
+            "after_step": 5,
+            "gap_seconds": 11.739,
+            "batch_requested_seconds": 11.5
+          },
+          {
+            "after_step": 17,
+            "gap_seconds": 10.293,
+            "batch_requested_seconds": 10.0
+          }
+        ]
+      },
+      {
+        "trial": "h78-cobol-modernization-cobol-medium-002",
+        "inter_request_gap_seconds": 112.618,
+        "long_gaps": [
+          {
+            "after_step": 4,
+            "gap_seconds": 16.232,
+            "batch_requested_seconds": 16.0
+          },
+          {
+            "after_step": 6,
+            "gap_seconds": 10.241,
+            "batch_requested_seconds": 10.0
+          },
+          {
+            "after_step": 7,
+            "gap_seconds": 11.241,
+            "batch_requested_seconds": 11.0
+          },
+          {
+            "after_step": 8,
+            "gap_seconds": 10.244,
+            "batch_requested_seconds": 10.0
+          },
+          {
+            "after_step": 9,
+            "gap_seconds": 10.256,
+            "batch_requested_seconds": 10.0
+          },
+          {
+            "after_step": 17,
+            "gap_seconds": 15.274,
+            "batch_requested_seconds": 15.0
+          }
+        ]
+      },
+      {
+        "trial": "h78-cobol-modernization-cobol-qwen-001",
+        "inter_request_gap_seconds": 85.662,
+        "long_gaps": [
+          {
+            "after_step": 14,
+            "gap_seconds": 15.774,
+            "batch_requested_seconds": 15.5
+          },
+          {
+            "after_step": 15,
+            "gap_seconds": 15.581,
+            "batch_requested_seconds": 15.3
+          }
+        ]
+      },
+      {
+        "trial": "h78-cobol-modernization-cobol-qwen-recovery-002",
+        "inter_request_gap_seconds": 150.048,
+        "long_gaps": [
+          {
+            "after_step": 20,
+            "gap_seconds": 12.547,
+            "batch_requested_seconds": 12.3
+          },
+          {
+            "after_step": 21,
+            "gap_seconds": 10.247,
+            "batch_requested_seconds": 10.0
+          },
+          {
+            "after_step": 24,
+            "gap_seconds": 30.561,
+            "batch_requested_seconds": 30.3
+          },
+          {
+            "after_step": 25,
+            "gap_seconds": 30.25,
+            "batch_requested_seconds": 30.0
+          },
+          {
+            "after_step": 27,
+            "gap_seconds": 15.252,
+            "batch_requested_seconds": 15.0
+          }
+        ]
+      }
+    ],
+    "compile_execution_replays": [
+      {
+        "compile_seconds": 0.1264,
+        "run_seconds": 0.0033
+      },
+      {
+        "compile_seconds": 0.1356,
+        "run_seconds": 0.003
+      },
+      {
+        "compile_seconds": 0.1188,
+        "run_seconds": 0.0034
+      }
+    ],
+    "cpu_replay": "Three runs in separate fresh copies of the starter inside the pinned offline agent image limited to one CPU. Timed cobc -x -o program program.cbl and execution of ./src/program on the starter from the app directory."
   }
 }
