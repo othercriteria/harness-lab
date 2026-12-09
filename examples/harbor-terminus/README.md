@@ -282,3 +282,5 @@ The expanded low-effort panel covers the twelve previously admitted tasks and a 
 The heavier-model qualification separates native tool handling, artifact correctness and inference cost. [GPT-OSS and DeepSeek qualification](heavier-models.md)
 
 The COBOL modernization task compares a Python ledger port with the original compiled program. Its byte-level checks compare Worker, Terminus-2 and pi across Inkling effort settings. A Qwen trial shows Terminus-2 resuming tool use after running out of reply space. [COBOL modernization results and reproduction](cobol-modernization.md)
+
+For a single Inkling Terminus-2 trial, pass `--completion-aware` to `pair.py` after the task and runner. This opt-in adapter can shorten the final wait in a terminal batch when Bash has returned from the submitted command. The trial records the adapter identity and writes requested time, elapsed time and the decision for each delivered command to `agent/terminal-waits.jsonl`. The default comparison still uses stock Inkling Terminus-2. [Pacing experiment and Vim task](large-scale-text-editing.md)
