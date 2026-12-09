@@ -86,3 +86,7 @@ artifacts = [
 ]
 apt = ["tesseract-ocr", "libtesseract-dev", "python3-opencv"]
 pip = ["matplotlib==3.10.7", "pytesseract==0.3.13", "pillow==12.0.0", "opencv-python==4.12.0.88"]
+
+[large-scale-text-editing]
+digest = "719adca3f1388220546ce6a155eee56eff3c4fe318183100320606a210f6b59c"
+artifacts = ["/app/apply_macros.vim"]

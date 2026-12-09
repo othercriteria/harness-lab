@@ -146,7 +146,8 @@ class HarborSource(Evidence):
         if agent.get("import_path") == "harbor_pi:ExternalPi":
             return {**agent, "runner": "pi", "task": agent["kwargs"]["task_key"]}
         if agent.get("name") == "terminus-2" or (
-            agent.get("import_path") == "terminus_recovery:BoundedTerminus2"
+            agent.get("import_path")
+            in {"terminus_recovery:BoundedTerminus2", "terminus_pacing:PacedTerminus2"}
         ):
             task = config.get("task") or {}
             return {

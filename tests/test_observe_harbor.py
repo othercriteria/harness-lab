@@ -265,6 +265,24 @@ class HarborObservatoryTests(unittest.TestCase):
                 ("limit", "second length limit"),
             )
 
+    def test_pacing_adapter_visible_before_result(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "panel/trials/paced"
+            (path / "agent").mkdir(parents=True)
+            adapter = "terminus_pacing:PacedTerminus2"
+            (path / "config.json").write_text(
+                json.dumps(
+                    {
+                        "task": {"path": "prepared/large-scale-text-editing"},
+                        "agent": {"import_path": adapter, "model_name": "openai/inkling"},
+                    }
+                )
+            )
+            (row,) = HarborCatalog([path.parent.parent]).run("panel")["trials"]
+            self.assertEqual(row["runner"], "Terminus-2")
+            self.assertEqual(row["configuration"]["adapter"], adapter)
+            self.assertEqual(row["task"], "large-scale-text-editing")
+
     def test_terminus_visible_before_result_and_pages_native_steps(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "panel"

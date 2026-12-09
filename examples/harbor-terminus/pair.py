@@ -67,6 +67,7 @@ def run(
     worker_tool_limit=None,
     native_agent_seconds=None,
     exact_preparation=False,
+    completion_aware=False,
     pi_reasoning_tokens=None,
     worker_reasoning_loop=None,
     worker_preloop_recovery=None,
@@ -94,6 +95,12 @@ def run(
         worker_request_limit,
         worker_tool_limit,
     )
+    if completion_aware:
+        if single_runner != "terminus-2" or worker_profile == QWEN_PROFILE:
+            raise ValueError(
+                "--completion-aware requires a single stock Terminus profile"
+            )
+        overrides.append("--completion-aware")
     if native_agent_seconds is not None:
         if (
             agent != NATIVE_LAYOUT
@@ -286,6 +293,7 @@ if __name__ == "__main__":
         default=QWEN_PROFILE,
     )
     add_budget_arguments(parser)
+    parser.add_argument("--completion-aware", action="store_true")
     add_exact_preparation_argument(parser)
     parser.add_argument("--seed", type=int, default=19550)
     run(**vars(parser.parse_args()))
