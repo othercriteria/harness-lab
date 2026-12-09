@@ -251,6 +251,19 @@ for(const variant of ['contents','reference','failure','pending']) {
   assert.equal(context.pwned,undefined);
   assert.ok(!allTags(card).some(t=>['a','img','script','iframe'].includes(t)));
 }
+// The collapsed tool card shows measured wall time, including for timeouts.
+for(const [result,expected] of [
+  [{wall_seconds:60.081,stopped_by:'tool_wall_limit'},'60.1s'],
+  [{wall_seconds:0},'0.0s'],
+  [{executed:false,stopped_by:'agent_time_reserve'},null],
+  [null,null],
+]){
+  context.timedTool={id:'tool-014',kind:'tool',state:result?'returned':'executing',
+    command:'vim -es',timeout:60,result};
+  const summary=vm.runInContext('eventCard(timedTool,false).firstChild',context);
+  const displayed=summary.children.filter(el=>el.title==='Recorded tool wall time');
+  assert.deepEqual(displayed.map(el=>el.textContent),expected===null?[]:[expected]);
+}
 context.unknownEvent={id:'tool-099',kind:'tool',state:'returned',tool_name:'future_tool',arguments:{query:hostile}};
 const unknownCard=vm.runInContext('eventCard(unknownEvent,true)',context);
 assert.match(text(unknownCard),/TOOL/);assert.match(text(unknownCard),/future_tool/);
