@@ -11,19 +11,28 @@ QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
 INKLING_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536"
 INKLING_DSPARK_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512"
 INKLING_LOW_PROFILE = INKLING_DSPARK_PROFILE + "-effort-low"
-ACCELERATED_INKLING = (INKLING_DSPARK_PROFILE, INKLING_LOW_PROFILE)
+INKLING_64K_PROFILE = "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512"
+INKLING_64K_PROFILES = (INKLING_64K_PROFILE, INKLING_64K_PROFILE + "-effort-low")
+ACCELERATED_INKLING = (
+    INKLING_DSPARK_PROFILE,
+    INKLING_LOW_PROFILE,
+    *INKLING_64K_PROFILES,
+)
 MODEL_PROFILES = (
     FLASH_NEXT_PROFILE,
     GPT_OSS_LOW_PROFILE,
     QWEN_PROFILE,
     INKLING_PROFILE,
-    INKLING_DSPARK_PROFILE,
-    INKLING_LOW_PROFILE,
+    *ACCELERATED_INKLING,
 )
 
 
 def validate_runner(profile, runner):
-    if profile in (GPT_OSS_LOW_PROFILE, FLASH_NEXT_PROFILE) and runner not in {
+    if profile in (
+        GPT_OSS_LOW_PROFILE,
+        FLASH_NEXT_PROFILE,
+        *INKLING_64K_PROFILES,
+    ) and runner not in {
         "worker",
         "worker-control",
     }:
@@ -49,6 +58,8 @@ def worker_inference(profile, limits):
         return json.loads((LAB / "configs/servers.json").read_bytes())[profile][
             "sampling"
         ]
+    if profile in INKLING_64K_PROFILES:
+        limits["context_capacity_tokens"] = 65536
     if profile != QWEN_PROFILE:
         limits.pop("reasoning_budget_tokens")
         limits.pop("reasoning_deadline")
