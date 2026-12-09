@@ -106,9 +106,14 @@ async def main():
         default=QWEN_PROFILE,
     )
     add_budget_arguments(parser)
+    parser.add_argument("--completion-aware", action="store_true")
     add_exact_preparation_argument(parser)
     parser.add_argument("--seed", type=int, default=19550)
     args = parser.parse_args()
+    if args.completion_aware and (
+        args.agent != "terminus-2" or args.worker_profile == QWEN_PROFILE
+    ):
+        parser.error("--completion-aware requires a stock Terminus profile")
     validate_runner(args.worker_profile, args.agent)
     budget_arguments(
         args.agent,
@@ -186,6 +191,8 @@ async def main():
         )
         if args.worker_profile == QWEN_PROFILE:
             agent_config = {"import_path": "terminus_recovery:BoundedTerminus2"}
+        elif args.completion_aware:
+            agent_config = {"import_path": "terminus_pacing:PacedTerminus2"}
         llm_options = {"seed": args.seed}
         if reasoning:
             llm_options["extra_body"] = {**reasoning, "reasoning_budget_message": ""}

@@ -265,6 +265,57 @@ class HarborObservatoryTests(unittest.TestCase):
                 ("limit", "second length limit"),
             )
 
+    def test_harbor_model_labels_group_routes_and_keep_raw_configuration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            panel = Path(tmp) / "panel"
+            inkling = "inkling2-mini-iq4nl"
+            qwen = "qwen38-27b-ranalayout-q4"
+            cases = [
+                (inkling, "Inkling 2 Mini · IQ4_NL"),
+                ("openai/" + inkling, "Inkling 2 Mini · IQ4_NL"),
+                ("openai/" + qwen, "Qwen3.8-27B · Q4_K_M · RANA layout"),
+                ("openai/unknown", "openai/unknown"),
+            ]
+            for index, (route, _) in enumerate(cases):
+                trial = panel / "trials" / str(index)
+                (trial / "agent").mkdir(parents=True)
+                (trial / "config.json").write_text(
+                    json.dumps(
+                        {
+                            "agent": {"name": "terminus-2", "model_name": route},
+                            "task": {"name": "sample"},
+                        }
+                    )
+                )
+            catalog = HarborCatalog([panel])
+            run = catalog.run("panel")
+            self.assertEqual(
+                run["model"], ", ".join(sorted({label for _, label in cases}))
+            )
+            for row in run["trials"]:
+                route, label = cases[int(row["name"])]
+                self.assertEqual(row["model"], label)
+                self.assertEqual(row["configuration"]["model"], route)
+            self.assertEqual(catalog.runs()["runs"][0]["model"], run["model"])
+
+    def test_pacing_adapter_visible_before_result(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "panel/trials/paced"
+            (path / "agent").mkdir(parents=True)
+            adapter = "terminus_pacing:PacedTerminus2"
+            (path / "config.json").write_text(
+                json.dumps(
+                    {
+                        "task": {"path": "prepared/large-scale-text-editing"},
+                        "agent": {"import_path": adapter, "model_name": "openai/inkling"},
+                    }
+                )
+            )
+            (row,) = HarborCatalog([path.parent.parent]).run("panel")["trials"]
+            self.assertEqual(row["runner"], "Terminus-2")
+            self.assertEqual(row["configuration"]["adapter"], adapter)
+            self.assertEqual(row["task"], "large-scale-text-editing")
+
     def test_terminus_visible_before_result_and_pages_native_steps(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "panel"

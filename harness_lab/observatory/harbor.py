@@ -8,6 +8,15 @@ from pathlib import Path
 
 from harness_lab.observatory.server import NAME, Evidence, RunCatalog
 
+# Recorded aliases of the four local artifacts admitted to the Harbor panel.
+# A LiteLLM provider prefix selects a client transport in these trials.
+MODEL_LABELS = {
+    "gpt-oss-120b-mxfp4": "gpt-oss-120b · MXFP4",
+    "inkling2-mini-iq4nl": "Inkling 2 Mini · IQ4_NL",
+    "qwen38-27b-ranalayout-q4": "Qwen3.8-27B · Q4_K_M · RANA layout",
+    "qwen38-flash-next": "Qwen3.8-Flash-Next · IQ4_NL",
+}
+
 
 def seconds(phase):
     if phase and phase.get("started_at") and phase.get("finished_at"):
@@ -146,7 +155,8 @@ class HarborSource(Evidence):
         if agent.get("import_path") == "harbor_pi:ExternalPi":
             return {**agent, "runner": "pi", "task": agent["kwargs"]["task_key"]}
         if agent.get("name") == "terminus-2" or (
-            agent.get("import_path") == "terminus_recovery:BoundedTerminus2"
+            agent.get("import_path")
+            in {"terminus_recovery:BoundedTerminus2", "terminus_pacing:PacedTerminus2"}
         ):
             task = config.get("task") or {}
             return {
@@ -391,7 +401,11 @@ class HarborSource(Evidence):
                     "unconfirmed": "reward validity unrecorded",
                     "missing": "result without reward",
                 }[score]
-            models.add(agent["model_name"])
+            recorded_model = agent["model_name"]
+            model = MODEL_LABELS.get(
+                recorded_model.removeprefix("openai/"), recorded_model
+            )
+            models.add(model)
             row = {
                 "name": path.name,
                 "kind": "harbor",
@@ -399,7 +413,7 @@ class HarborSource(Evidence):
                 "prefix_warmup": warmup,
                 "task": agent["task"],
                 "runner": agent["runner"],
-                "model": agent["model_name"],
+                "model": model,
                 "state": state,
                 "reward": reward,
                 "reward_status": score,
@@ -452,7 +466,7 @@ class HarborSource(Evidence):
                 {
                     "seed": seed,
                     "configuration": {
-                        "model": agent["model_name"],
+                        "model": recorded_model,
                         "adapter": agent.get("import_path") or agent.get("name"),
                         "profile": config.get("profile", kwargs.get("worker_profile")),
                         **{

@@ -1,0 +1,398 @@
+{
+  "dataset": "Terminal-Bench 2.1",
+  "revision": "12b7565679ce5006230b820666353673a133db93",
+  "task": "large-scale-text-editing",
+  "package_sha256": "1f1cddc3df15e452fe2d3c6928f6b1e5b5330a7ae67cab373a0d089ea7d334a2",
+  "controller": "Harbor 0.27.0",
+  "hardware": "Skaia, RTX 4090",
+  "agent_and_verifier_limits_s": [
+    1200,
+    1200
+  ],
+  "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+  "seed": 19550,
+  "order": [
+    "stock Terminus-2",
+    "completion-aware Terminus-2",
+    "Worker"
+  ],
+  "freeze_sha256": "61e861c04abad3e60fd17d3a0ae6d86715fe3c5f5713fe1b1cc30dd451947e3a",
+  "images": {
+    "agent": "sha256:d9ce39ad48548ee560c7973b9cd994a74d628a6ac5bf8927acbc53dcf4b09255",
+    "verifier": "sha256:81c92a60bd64baab76684701c26d129c3281ab6fe2b555ed32e2fb30987238eb"
+  },
+  "adapter_sha256": "d2c8e85bac4749f6b5b8113fcd109fc7186da7b50796c46e8b5c5ed976a75757",
+  "upstream_test_sha256": "f5e69f4fedeefa23197745888a5847161529f454e6b5c32a4057363d9ae4cd43",
+  "generator_sha256": "167daab578dc75ba1385c40492037f11708b06ea4cda836cd05f12017ae54654",
+  "blind": {
+    "submission_sha256": "b2361223c7c5ff60bd4be98e8ccb7bf16b3070112fad7c7ad1279f8d970a89c1",
+    "review_sha256": "95197078ca961752b7b6a32687bb438343bd2fbc852f9b8157cef5c50b346f4b",
+    "check_log_sha256": "f4b081d5a49229bc9e6351a7cca14b5b16f66590696f0d10ac0cb309da481df6",
+    "passed": 5
+  },
+  "cpu_controls": [
+    {
+      "keys": "cd /app && cobc -x -o /tmp/demo src/program.cbl && echo compiled\n",
+      "requested_s": 4,
+      "elapsed_s": 0.41436434001661837,
+      "reason": "confirmed_prompt"
+    },
+    {
+      "keys": "mkfifo /tmp/slow; (sleep 3; echo finished > /tmp/slow) &\n",
+      "requested_s": 0.1,
+      "elapsed_s": 0.1010036290390417,
+      "reason": "stock"
+    },
+    {
+      "keys": "cat /tmp/slow\n",
+      "requested_s": 1,
+      "elapsed_s": 1.060888343024999,
+      "reason": "requested_wait"
+    },
+    {
+      "keys": "",
+      "requested_s": 2.5,
+      "elapsed_s": 2.500267822004389,
+      "reason": "stock"
+    },
+    {
+      "keys": "cat\n",
+      "requested_s": 1,
+      "elapsed_s": 1.0647893770365044,
+      "reason": "requested_wait"
+    },
+    {
+      "keys": "cat /tmp/probe\n",
+      "requested_s": 1,
+      "elapsed_s": 1.0622245589620434,
+      "reason": "requested_wait"
+    },
+    {
+      "keys": "C-d",
+      "requested_s": 0.2,
+      "elapsed_s": 0.2005895820329897,
+      "reason": "stock"
+    },
+    {
+      "keys": "cat /tmp/probe\n",
+      "requested_s": 1,
+      "elapsed_s": 1.0008942130370997,
+      "reason": "stock"
+    },
+    {
+      "keys": "pwd\n",
+      "requested_s": 3,
+      "elapsed_s": 0.19353969296207651,
+      "reason": "confirmed_prompt"
+    },
+    {
+      "keys": "pwd\n",
+      "requested_s": 1,
+      "elapsed_s": 1.0004654820077121,
+      "reason": "stock"
+    },
+    {
+      "keys": "false\n",
+      "requested_s": 0.1,
+      "elapsed_s": 0.10039241402409971,
+      "reason": "stock"
+    },
+    {
+      "keys": "echo \"status=$?\"\n",
+      "requested_s": 0.1,
+      "elapsed_s": 0.10088896995875984,
+      "reason": "stock"
+    },
+    {
+      "keys": "set +o history\n",
+      "requested_s": 0.1,
+      "elapsed_s": 0.10143094102386385,
+      "reason": "stock"
+    },
+    {
+      "keys": "head -1 /tmp/probe\n",
+      "requested_s": 1,
+      "elapsed_s": 1.0617908599670045,
+      "reason": "requested_wait"
+    }
+  ],
+  "trials": [
+    {
+      "trial": "h78-large-scale-text-editing-vim-paced-002",
+      "reward": 1.0,
+      "valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "agent_s": 112.791,
+      "verifier_s": 68.049,
+      "trial_s": 196.763,
+      "result_sha256": "d3cfd2916c54c5c508a2b732c899f026efc0ed334290db8abe0c259c677e4421",
+      "agent_identity": {
+        "name": "terminus-2",
+        "version": "2.0.0+lab.pacing1",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": "openai"
+        }
+      },
+      "config_sha256": "94da8be85995f82880f0a854b9df7d06f029acf445c7cb910a07a34a2f0675bc",
+      "backend_launch_sha256": "23d9c0e20270d9dce11e40f3a35b2de3120ec8f4e6a07d71487b62b6150063a6",
+      "model_requests_after_warmup": 7,
+      "artifact_sha256": "230ebcd056a0c52ad343b0716ad854c326be7c5fab4eea31f233492cc0c2b0b8",
+      "boundary_sha256": "cee15e14e78025977412b75f3623dfe7323c5833506c1a65b1ec15a7e0d9d2dc",
+      "terminal_commands": 8,
+      "requested_wait_s": 83.0,
+      "api_request_s": 37.346,
+      "terminal_waits": {
+        "confirmed_prompt": {
+          "count": 1,
+          "requested_s": 10.0,
+          "elapsed_s": 0.316
+        },
+        "stock": {
+          "count": 7,
+          "requested_s": 73.0,
+          "elapsed_s": 73.006
+        }
+      },
+      "waits_sha256": "e8585347cc6dc3783481a81dee6a740b6e9d3d8792551a33eab66a36d3bd4130",
+      "requests_with_completed_backend_timings": 7,
+      "backend_slot_seconds": 36.948,
+      "completed_prefill_and_decode_s": 36.946,
+      "completed_generation_tokens": 4306
+    },
+    {
+      "trial": "h78-large-scale-text-editing-vim-stock-001",
+      "reward": 1.0,
+      "valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "agent_s": 176.554,
+      "verifier_s": 97.102,
+      "trial_s": 289.382,
+      "result_sha256": "72d17ac2565d0d0fac1d1854dacb9c88c70052128cee83374b0a50b6321e605c",
+      "agent_identity": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": "openai"
+        }
+      },
+      "config_sha256": "3a9aa053f67f2cfe9a46af18fb064dfe2c3f0f1baf275b09e0eb127883dc450a",
+      "backend_launch_sha256": "c1d221a6dcb0fe3cc5c9dcd110d235eb9c0bc250e3287150635d2afd5efc256f",
+      "model_requests_after_warmup": 8,
+      "artifact_sha256": "b013f93940189a68722413f0fc13f74e24c29e6d24b639947457336c9baa257f",
+      "boundary_sha256": "986058f42c65f6064d3cabbabb6b385f303ff1873757e5afd589ca59aca6068e",
+      "terminal_commands": 9,
+      "requested_wait_s": 144.0,
+      "api_request_s": 30.221,
+      "requests_with_completed_backend_timings": 8,
+      "backend_slot_seconds": 29.801,
+      "completed_prefill_and_decode_s": 29.799,
+      "completed_generation_tokens": 3593
+    },
+    {
+      "trial": "h79-large-scale-text-editing-vim-worker-001",
+      "reward": 0.0,
+      "valid": true,
+      "exception": "AgentTimeoutError",
+      "tests": {
+        "tests": 5,
+        "passed": 0,
+        "failed": 5
+      },
+      "agent_s": 1200.009,
+      "verifier_s": 7.662,
+      "trial_s": 1224.639,
+      "result_sha256": "c7dd357baae891a843a546e2f00ee2015aaa9e6552fd1e3f854386758c1c4bf3",
+      "agent_identity": {
+        "name": "harness-lab-worker",
+        "version": "1",
+        "model_info": {
+          "name": "inkling2-mini-iq4nl",
+          "provider": null
+        }
+      },
+      "config_sha256": "9cec0e3e5fd23847d84d35d3b277a8c1447466a51819e6291e126fdb6e1a2ab2",
+      "backend_launch_sha256": "488aa50400bac96506a03bb1c8429cff882d6a72f3985eafc83b285eaad2c037",
+      "model_requests_after_warmup": 96,
+      "artifact_sha256": null,
+      "boundary_sha256": "cb26eb0640473f4782d8a966f9c1501220ac5b785e67ff5b9cf89544d6bbcd3c",
+      "requests_with_completed_backend_timings": 91,
+      "backend_slot_seconds": 687.419,
+      "completed_prefill_and_decode_s": 556.602,
+      "completed_generation_tokens": 68364,
+      "worker_exit_status": null,
+      "checkpoint_count": 3,
+      "tool_wall_limit_s": 60,
+      "tool_wall_stops": [
+        "tool-040",
+        "tool-050",
+        "tool-067",
+        "tool-086"
+      ],
+      "interrupted_requests": [
+        {
+          "request": "request-008",
+          "event": "reasoning_repetition_interrupted",
+          "wall_seconds": 44.185,
+          "budget_charge_tokens": 6546,
+          "charge_basis": "owned_metrics_upper_bound"
+        },
+        {
+          "request": "request-010",
+          "event": "reasoning_repetition_interrupted",
+          "wall_seconds": 26.692,
+          "budget_charge_tokens": 3897,
+          "charge_basis": "owned_metrics_upper_bound"
+        },
+        {
+          "request": "request-013",
+          "event": "reasoning_repetition_interrupted",
+          "wall_seconds": 27.606,
+          "budget_charge_tokens": 4041,
+          "charge_basis": "owned_metrics_upper_bound"
+        },
+        {
+          "request": "request-016",
+          "event": "reasoning_repetition_interrupted",
+          "wall_seconds": 31.061,
+          "budget_charge_tokens": 3866,
+          "charge_basis": "owned_metrics_upper_bound"
+        }
+      ]
+    },
+    {
+      "trial": "hx-large-scale-text-editing-nop-f00c986255",
+      "reward": 0.0,
+      "valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 5,
+        "passed": 0,
+        "failed": 5
+      },
+      "agent_s": 0.001,
+      "verifier_s": 7.73,
+      "trial_s": 23.176,
+      "result_sha256": "d55ff1badb9f73462c55109e4487859943d22d6d7fa5e8ce5025f3c33826def6"
+    },
+    {
+      "trial": "hx-large-scale-text-editing-oracle-f00c986255",
+      "reward": 1.0,
+      "valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "agent_s": 0.382,
+      "verifier_s": 135.543,
+      "trial_s": 151.324,
+      "result_sha256": "0764fb57f3e1d4bdbbbf7cc33a403f47718fb6dbe3c4f86b22bb9516386d2db8"
+    },
+    {
+      "trial": "hx-large-scale-text-editing-worker-control-f00c986255",
+      "reward": 0.0,
+      "valid": true,
+      "exception": null,
+      "tests": {
+        "tests": 5,
+        "passed": 1,
+        "failed": 4
+      },
+      "agent_s": 1.696,
+      "verifier_s": 8.929,
+      "trial_s": 26.839,
+      "result_sha256": "657ef12c10faf85e02dd1ff80cd03f00395036452dc3c04f232740bf28a1ba78"
+    }
+  ],
+  "interrupted_trial": {
+    "trial": "h78-large-scale-text-editing-vim-paced-001",
+    "status": "Interrupted before scoring by the system-wide swap-out guard. Relaunched as vim-paced-002 with the same seed and recipe.",
+    "swap_out_mib": 274.99609375,
+    "guard_limit_mib": 256,
+    "source_sha256": "27f57de20e3a6ca69e27285a1f534fca6d364098ac9604dab0542c54885335eb",
+    "partial_trajectory_sha256": "b262a4b7af6216c88b60b5cd54fb50f655499d8ab07050785cad9da2b5db6f69",
+    "partial_transfer_tar_sha256": "a67b1229d501965a695b98f4d7ec9e084a43e03b5991b4ed43fa04644dd46aa4"
+  },
+  "lab_adapter_commit": "d631478",
+  "retrospective_cobol_eligibility": [
+    {
+      "trial": "h78-cobol-modernization-cobol-ink-low-001",
+      "command_count": 39,
+      "requested_s": 85.0,
+      "eligible": [
+        {
+          "step": 5,
+          "requested_s": 10.0
+        },
+        {
+          "step": 9,
+          "requested_s": 1.0
+        },
+        {
+          "step": 20,
+          "requested_s": 1.0
+        }
+      ]
+    },
+    {
+      "trial": "h78-cobol-modernization-cobol-medium-002",
+      "command_count": 29,
+      "requested_s": 108.0,
+      "eligible": []
+    },
+    {
+      "trial": "h78-cobol-modernization-cobol-qwen-001",
+      "command_count": 38,
+      "requested_s": 73.9,
+      "eligible": []
+    },
+    {
+      "trial": "h78-cobol-modernization-cobol-qwen-recovery-002",
+      "command_count": 96,
+      "requested_s": 140.2,
+      "eligible": []
+    }
+  ],
+  "phase_notes": "Slot seconds sum backend launch-to-release intervals including cancelled calls, excluding the single-token prefix warmup. Completed generation tokens and prefill/decode timings exclude interrupted responses. Worker cancellation charges are accounting upper bounds. Agent and verifier times are separate Harbor phases. Each scored cell started a separate backend.",
+  "restoration": {
+    "original": true,
+    "resumed": true
+  },
+  "worker_scratch_replay": {
+    "classification": "Post hoc offline diagnostic of the unsubmitted script, outside the scored attempt.",
+    "source": "Literal contents of the quoted final.vim heredoc in tool-086. Extracted as data.",
+    "command_record_sha256": "62262e378805b769ebec7fd2b1e51b8d5a5f28bbad77854ecfe5526a64d3fefd",
+    "script_sha256": "bc8cbfa1d029697ffd23490f9f3680ee44c4efd732f01fd03584c94794e29a7b",
+    "copy_request_sha256": "70bf370e5f4b58b02151d1f48fda91eef99908b505e4d230c3d725fcb4470a7e",
+    "copy_result": {
+      "command_budget": {
+        "requested_seconds": null,
+        "effective_seconds": 0
+      },
+      "executed": false,
+      "cleanup_required": false,
+      "returncode": -1,
+      "stdout": "",
+      "stderr": "Command not started. Remaining agent time is reserved for handoff.",
+      "stopped_by": "agent_time_reserve"
+    },
+    "verifier_image": "sha256:81c92a60bd64baab76684701c26d129c3281ab6fe2b555ed32e2fb30987238eb",
+    "verifier_log_sha256": "9efc51f37208188b8bbfe0fdda326db06c5739c2139380d3cb954c6e1d399c09",
+    "passed": 5,
+    "failed": 0,
+    "diagnostic_reward": 1
+  }
+}
