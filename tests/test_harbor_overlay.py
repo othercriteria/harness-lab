@@ -269,6 +269,39 @@ class HarborBudgetTests(unittest.TestCase):
                 "reasoning_budget_tokens" in limits, recipe == profile.QWEN_PROFILE
             )
 
+    def test_accelerated_inkling_windows_match_the_server_and_keep_worker_budgets(self):
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        registry = json.loads((profile.LAB / "configs/servers.json").read_bytes())
+        protocol = json.loads(
+            (
+                profile.LAB / "configs/recipe-inputs/166f69c7c3ef2da7-protocol.json"
+            ).read_bytes()
+        )
+        baseline = dict(protocol)
+        profile.worker_inference(profile.INKLING_LOW_PROFILE, baseline)
+        combinations = set()
+        for recipe in profile.ACCELERATED_INKLING:
+            with self.subTest(recipe=recipe):
+                args = registry[recipe]["server_args"]
+                capacity = int(args[args.index("--ctx-size") + 1])
+                template = json.loads(args[args.index("--chat-template-kwargs") + 1])
+                combinations.add((capacity, template["reasoning_effort"]))
+                limits = dict(protocol)
+                self.assertEqual(
+                    profile.worker_inference(recipe, limits), {"temperature": 0.6}
+                )
+                self.assertEqual(
+                    limits, baseline | {"context_capacity_tokens": capacity}
+                )
+                profile.validate_runner(recipe, "worker")
+                if capacity == 65536:
+                    for runner in ("terminus-2", "pi", None):
+                        with self.assertRaises(ValueError):
+                            profile.validate_runner(recipe, runner)
+        self.assertEqual(
+            combinations, {(n, e) for n in (32768, 65536) for e in ("low", "medium")}
+        )
+
     def test_flash_next_uses_only_the_mapped_native_worker_recipe(self):
         profile = import_module("examples.harbor-terminus.worker_profile")
         recipe = profile.FLASH_NEXT_PROFILE

@@ -130,7 +130,7 @@ class PreloopTests(unittest.TestCase):
             )
 
         off = {"reasoning_loop": False, "preloop_recovery": False}
-        for profile in (p.INKLING_LOW_PROFILE, p.INKLING_DSPARK_PROFILE):
+        for profile in p.ACCELERATED_INKLING:
             for flags, expected in [
                 (
                     [],

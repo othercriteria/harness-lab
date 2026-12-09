@@ -1,0 +1,251 @@
+{
+  "task": "large-scale-text-editing",
+  "dataset_revision": "12b7565679ce5006230b820666353673a133db93",
+  "task_checksum": "c361dbf69fa6ac5841bec22cea03eb8cdbb6411ad4473cc233bb447ad1a13277",
+  "upstream_package_sha256": "1f1cddc3df15e452fe2d3c6928f6b1e5b5330a7ae67cab373a0d089ea7d334a2",
+  "images": {
+    "agent": "sha256:d9ce39ad48548ee560c7973b9cd994a74d628a6ac5bf8927acbc53dcf4b09255",
+    "verifier": "sha256:81c92a60bd64baab76684701c26d129c3281ab6fe2b555ed32e2fb30987238eb"
+  },
+  "seed": 19550,
+  "design": "One attempt per remaining cell, same seed and unchanged public task, tool, time and output budgets. Only infrastructure interruptions may be retried under a fresh label. Historical 32k/low reference.",
+  "freeze_sha256": "36952f03893a90e769e1f460d08aa9e51810b6aaf0ce357cf65a2ef09df3f143",
+  "source_hashes": {
+    "configs/servers.json": "b931d1c1bd9d98ebaadd7c56448bd817dab8cc836c77fe8f32424d94527d7d64",
+    "examples/harbor-terminus/worker_profile.py": "4f8f17137367a0e4a7f75013fbe73273bf7b45c02e617fa38ab14c530e3d7ce9",
+    "examples/harbor-terminus/worker_loop.py": "20d1364a10f9803cfc8f42d9848b8333692a2df4e4d772ac85b53fe9131a30b1"
+  },
+  "conditions": {
+    "agent_seconds": 1200,
+    "command_max_seconds": 60,
+    "completion_token_budget": 131072,
+    "headroom_trigger_tokens": 8192,
+    "host": "Skaia, RTX 4090",
+    "backend": "Inkling b12966, dSpark2, Q8 KV, IQ4_NL target",
+    "worker_guidance": "unchanged from the historical control",
+    "order": [
+      "vim-worker-001",
+      "vim-worker-64k-low-001",
+      "vim-worker-32k-medium-001",
+      "vim-worker-64k-medium-001"
+    ]
+  },
+  "method": "Model calls and backend slot times exclude the separate one-token warmup. Completed decode counters exclude interrupted generations. Peak input is measured after the context policy is applied. Context headroom can also change the per-request completion allowance. Each new cell started a fresh backend. Profiles, budgets, task checksum, artifact transfer and image IDs were cross-checked against the control.",
+  "results": [
+    {
+      "trial": "h79-large-scale-text-editing-vim-worker-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "context_tokens": 32768,
+      "effort": "low",
+      "historical_control": true,
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "checks": {
+        "passed": 0,
+        "failed": 5,
+        "tests": 5
+      },
+      "artifact_sha256": null,
+      "worker_exit": null,
+      "harbor_exception": "AgentTimeoutError",
+      "agent_seconds": 1200.009,
+      "verifier_seconds": 7.662,
+      "trial_seconds": 1224.639,
+      "model_requests": 96,
+      "backend_slot_seconds": 687.419,
+      "completed_generations": 91,
+      "completed_generated_tokens": 68364,
+      "completed_decode_seconds": 521.174,
+      "peak_measured_input_tokens": 28080,
+      "context_resets": 4,
+      "checkpoint_memos": 3,
+      "loop_interruptions": 4,
+      "loop_seconds": 129.544,
+      "recorded_tool_wall_seconds": 477.776,
+      "recorded_wall_limit_seconds": 222.348,
+      "tool_wall_stops": [
+        "tool-040",
+        "tool-050",
+        "tool-067",
+        "tool-086"
+      ],
+      "tool_handoff_reserve_stops": [
+        "tool-087"
+      ],
+      "offloaded_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "result_sha256": "c7dd357baae891a843a546e2f00ee2015aaa9e6552fd1e3f854386758c1c4bf3",
+      "setup_sha256": "d41efb51b79884ad09afc10ad79c5000c811140d04940a32ebf8bdf13bad7530",
+      "backend_launch_sha256": "488aa50400bac96506a03bb1c8429cff882d6a72f3985eafc83b285eaad2c037",
+      "boundary_sha256": "cb26eb0640473f4782d8a966f9c1501220ac5b785e67ff5b9cf89544d6bbcd3c"
+    },
+    {
+      "trial": "h79-large-scale-text-editing-vim-worker-64k-low-001",
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "context_tokens": 65536,
+      "effort": "low",
+      "historical_control": false,
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "checks": {
+        "passed": 0,
+        "failed": 5,
+        "tests": 5
+      },
+      "artifact_sha256": null,
+      "worker_exit": null,
+      "harbor_exception": "AgentTimeoutError",
+      "agent_seconds": 1200.011,
+      "verifier_seconds": 8.647,
+      "trial_seconds": 1225.189,
+      "model_requests": 36,
+      "backend_slot_seconds": 254.033,
+      "completed_generations": 35,
+      "completed_generated_tokens": 25393,
+      "completed_decode_seconds": 238.836,
+      "peak_measured_input_tokens": 34660,
+      "context_resets": 0,
+      "checkpoint_memos": 0,
+      "loop_interruptions": 0,
+      "loop_seconds": 0,
+      "recorded_tool_wall_seconds": 931.114,
+      "recorded_wall_limit_seconds": 462.452,
+      "tool_wall_stops": [
+        "tool-014",
+        "tool-020",
+        "tool-023",
+        "tool-024",
+        "tool-026",
+        "tool-030",
+        "tool-032",
+        "tool-035"
+      ],
+      "tool_handoff_reserve_stops": [],
+      "offloaded_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "result_sha256": "0e6f911d97bfbcd7473104187c9432028b49736b4da6c82747860e7c1d2e477f",
+      "setup_sha256": "f2668e6286bc833267ac2063e3caa2874711818ffde67cb6cd1597591023984d",
+      "backend_launch_sha256": "c5150b27126ca69c4836a40cf525b1b57769a2da0c967c184d8d1d14ac8adf28",
+      "boundary_sha256": "277e7750d83f8c4fc266d5922a12b78731e637bf9acdd063ffb3b28cf92f83a7"
+    },
+    {
+      "trial": "h79-large-scale-text-editing-vim-worker-32k-medium-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "context_tokens": 32768,
+      "effort": "medium",
+      "historical_control": false,
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "tests": 5
+      },
+      "artifact_sha256": "ee06cef3adb829e39e052dce2b1907aaa38b4aadbf6eafcfcd300a57c7989a52",
+      "worker_exit": "Submitted",
+      "harbor_exception": null,
+      "agent_seconds": 969.984,
+      "verifier_seconds": 68.348,
+      "trial_seconds": 1055.022,
+      "model_requests": 75,
+      "backend_slot_seconds": 536.101,
+      "completed_generations": 75,
+      "completed_generated_tokens": 62529,
+      "completed_decode_seconds": 513.898,
+      "peak_measured_input_tokens": 26030,
+      "context_resets": 3,
+      "checkpoint_memos": 3,
+      "loop_interruptions": 0,
+      "loop_seconds": 0,
+      "recorded_tool_wall_seconds": 408.114,
+      "recorded_wall_limit_seconds": 90.147,
+      "tool_wall_stops": [
+        "tool-014",
+        "tool-028",
+        "tool-030",
+        "tool-034"
+      ],
+      "tool_handoff_reserve_stops": [],
+      "offloaded_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "result_sha256": "93792d92d6c26fee26fec4430cca9279e4456f5829968aa2b8ad803b057f7452",
+      "setup_sha256": "3cfd00ab77b00284021e7f01ce9845c2fc7163335a6d9f1839ac7c97cb27bc94",
+      "backend_launch_sha256": "9842fac81fc6b50aece1be551b1df471ab0e7ac745f9aac5cb4fff3beae28534",
+      "boundary_sha256": "989f2f8221b732321512130bffe65782ed8e8a0c19dcdcb7ace32f66331040e1"
+    },
+    {
+      "trial": "h79-large-scale-text-editing-vim-worker-64k-medium-001",
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512",
+      "context_tokens": 65536,
+      "effort": "medium",
+      "historical_control": false,
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "tests": 5
+      },
+      "artifact_sha256": "5488ac6c3a040d74ca8e5e7349cc27deebfc5ce3b59c06c66e20abea454572aa",
+      "worker_exit": "Submitted",
+      "harbor_exception": null,
+      "agent_seconds": 1198.658,
+      "verifier_seconds": 68.931,
+      "trial_seconds": 1284.271,
+      "model_requests": 60,
+      "backend_slot_seconds": 502.066,
+      "completed_generations": 56,
+      "completed_generated_tokens": 37682,
+      "completed_decode_seconds": 322.333,
+      "peak_measured_input_tokens": 53061,
+      "context_resets": 0,
+      "checkpoint_memos": 0,
+      "loop_interruptions": 4,
+      "loop_seconds": 157.379,
+      "recorded_tool_wall_seconds": 659.527,
+      "recorded_wall_limit_seconds": 370.492,
+      "tool_wall_stops": [
+        "tool-015",
+        "tool-016",
+        "tool-019",
+        "tool-033",
+        "tool-035",
+        "tool-037",
+        "tool-051"
+      ],
+      "tool_handoff_reserve_stops": [],
+      "offloaded_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "result_sha256": "a1369ef9020a5a4d833b87255243856b0a8bbb847e13a9f27f7415a165f4d17f",
+      "setup_sha256": "baee4d220d73156aff9ccb614b1ef09906e685d2606a1e95a26c075dfb3a6eae",
+      "backend_launch_sha256": "38f1fecb0df766c79f98fc2a19a539b647832314d23fcfb73c553fa9ee237bbd",
+      "boundary_sha256": "980a4a424a88939f55fc70db9e13f239e723ee0825e35aad0601fc91e75941a0"
+    }
+  ],
+  "session_restored": true,
+  "isolated_bounded_wait_replay": {
+    "source_trial": "h79-large-scale-text-editing-vim-worker-64k-low-001",
+    "source_script": "tool-013.request.json",
+    "source_command": "tool-014.request.json",
+    "original_measured_seconds": 60.08138890896225,
+    "script_sha256": "46f36de4f7f5dd9f0f5a39946c7bcfb3ab8669d5a34d1516e84fdd550cb88030",
+    "procedure": "Use the original agent image with one CPU and 2 GiB memory, a read-only root, a scratch tmpfs and networking disabled. Copy /app/input.csv to scratch. Run vim -Nu NONE -n -Es on the scratch copy with the byte-identical tool-013 script and a 120-second subprocess timeout, then cmp against /app/expected.csv.",
+    "result": {
+      "copy_seconds": 0.07549326296430081,
+      "vim_seconds": 77.59796109801391,
+      "command_seconds": 77.67345436097821,
+      "exit": 0,
+      "output_matches": true,
+      "cap_seconds": 120
+    },
+    "scope": "Single post-trial diagnostic of elapsed time, exit and file equality. The independent verifier did not grade this script. The scored attempt delivered no file."
+  }
+}

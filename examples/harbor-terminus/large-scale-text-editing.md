@@ -22,6 +22,23 @@ Worker spent its early turns testing whether whitespace determined the field ord
 
 Applied retrospectively to the four COBOL traces that motivated the experiment, the rule would have inspected three commands totaling 12 requested seconds out of 407.1. That is an upper bound on savings for those traces. Many of the long waits involved shell scripts, compound probes or earlier commands in a batch. Keep this variant opt-in. The stock Vim run suggests that detecting the end of an already-running foreground command during a later empty poll deserves a separate test. [COBOL trace eligibility](../../results/harbor-vim-pacing-260.json) · [Original COBOL timing investigation](cobol-modernization.md#why-the-gpu-went-idle-between-actions)
 
+## Does Worker benefit from more context or reasoning effort?
+
+On this task, medium effort delivered a working script at both context sizes. At 32k it finished almost four minutes earlier than at 64k. The four runs used one seed per configuration on a task selected after the original 32k/low failure. The 32k/low row is that historical run. All three new runs used the same task and image checksums, 1,200-second agent ceiling, 60-second maximum per shell command, and Worker instructions. Each used a fresh backend and a one-token warmup. All 49 target and four draft layers were on the GPU at both context sizes. [Comparison receipt](../../results/harbor-vim-worker-recipes.json)
+
+| Context | Effort | Upstream checks | Agent time | Recorded tool time | Context resets | Interrupted loops |
+|---|---|---:|---:|---:|---:|---:|
+| 32k | Low | 0/5 | 1,200.0 s | 477.8 s | 4 | 4 |
+| 64k | Low | 0/5 | 1,200.0 s | 931.1 s | 0 | 0 |
+| 32k | Medium | 5/5 | 970.0 s | 408.1 s | 3 | 0 |
+| 64k | Medium | 5/5 | 1,198.7 s | 659.5 s | 0 | 4 |
+
+Both low-effort attempts reached the deadline with an empty deliverable path. Both medium-effort attempts submitted and passed the independent verifier on regenerated input. At 32k, one substitution did the transformation and the other macros moved the cursor. At 64k, two macros divided the transformation and the third pressed Escape. That run's full-file check took 58 seconds, just inside the tool limit. These runs make 32k/medium a candidate for a repeat on this task. Other tasks and seeds would be needed to choose a default.
+
+The tool cards in Observatory show how much of the agent budget went into shell work. At 64k/low, eight calls spent a combined 462.5 seconds reaching their wall limits. At 32k/medium, `tool-027` printed a background PID and returned exit code zero. The supervisor recorded one reaped descendant. The model saw the PID and exit code. It then used two later calls to sleep and poll for that job. Reporting descendant cleanup in the same observation could save futile polls. An asynchronous interface would also need a case where Worker can do useful independent work during the wait. [Asynchronous tool proposal](https://github.com/othercriteria/harness-lab/issues/162)
+
+A post-trial CPU replay tested the simpler intervention. The exact script created at `tool-013` in the 64k/low run hit the 60-second limit at `tool-014`. Given a 120-second cap on the same agent image and one CPU, Vim exited zero in 77.6 seconds and its million-row output matched byte for byte. This was a scratch-file replay. The original attempt still scored zero. It gives a concrete reason to try a longer *requested* synchronous wait while retaining a short default and the agent deadline. [Replay conditions and script digest](../../results/harbor-vim-worker-recipes.json)
+
 ## What counts as terminal completion
 
 Stock Terminus-2 sends a batch of keystrokes to tmux and waits at least the model's requested duration after each send. The Lab variant can shorten the **last** wait in a batch. It considers previously unseen, complete foreground command lines from a short list, including file inspection and compilation. The threshold is one second. Editors, heredocs, explicit polls, control keys and earlier batch items keep their stock timing. [Adapter](terminus_pacing.py)
@@ -45,4 +62,10 @@ profile=inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low
 python examples/harbor-terminus/pair.py "$HARBOR_SMOKE_ROOT" vim-stock large-scale-text-editing terminus-2 --profile "$profile" --seed 19550
 python examples/harbor-terminus/pair.py "$HARBOR_SMOKE_ROOT" vim-paced large-scale-text-editing terminus-2 --profile "$profile" --seed 19550 --completion-aware
 python examples/harbor-terminus/pair.py "$HARBOR_SMOKE_ROOT" vim-worker large-scale-text-editing worker --profile "$profile" --seed 19550
+```
+
+For the Worker context and effort comparison, use the exact `profile` for each row in the [comparison receipt](../../results/harbor-vim-worker-recipes.json) and a fresh session label per invocation. For example, this runs the 32k/medium configuration.
+
+```bash
+python examples/harbor-terminus/pair.py "$HARBOR_SMOKE_ROOT" vim-worker-32k-medium large-scale-text-editing worker --profile inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512 --seed 19550
 ```
