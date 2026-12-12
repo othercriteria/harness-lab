@@ -41,7 +41,7 @@ from harness_lab.runtime.sandbox import write_json
 from harness_lab.runtime.trial import configure_agent
 from harness_lab.tools.command_timeout import effective_timeout
 
-MAX_COMMAND_SECONDS = 60
+MAX_COMMAND_SECONDS = 120
 # Container cleanup allows three seconds. Leave time to return the observation.
 COMMAND_RETURN_RESERVE_SECONDS = 5
 

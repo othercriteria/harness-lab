@@ -1,0 +1,55 @@
+{
+  "task": "large-scale-text-editing",
+  "agent_image": "sha256:d9ce39ad48548ee560c7973b9cd994a74d628a6ac5bf8927acbc53dcf4b09255",
+  "kind": "isolated adapter replay",
+  "historical_probe": "harbor-vim-worker-recipes.json",
+  "worker_adapter_sha256": "0bda4eaab83dba863914c73f29b9c378dc4d464bfc5aec973ad2bd1846169b7a",
+  "controller_sha256": "b06a7fd78e5cc36dee831988d8d9cb06650f84515d7d0d8eaaa4d6da5a5df597",
+  "vim_script_sha256": "46f36de4f7f5dd9f0f5a39946c7bcfb3ab8669d5a34d1516e84fdd550cb88030",
+  "conditions": "Networkless disposable read-only agent image with one CPU, 2 GiB memory and a scratch tmpfs. Local Worker controller, no model inference.",
+  "commands": [
+    "Detached sleep with redirected file descriptors; shell prints its PID.",
+    "Copy the million-row input to scratch, run the recorded Vim script in batch mode and compare every output byte with the expected file."
+  ],
+  "results": [
+    {
+      "observation": {
+        "returncode": 0,
+        "output": "21\n",
+        "truncated": false,
+        "exception_info": "",
+        "process_cleanup": {
+          "reaped_descendants": 1,
+          "detail": "Background processes from this command have ended."
+        },
+        "remaining_agent_seconds": 169.8
+      },
+      "seconds": 0.245
+    },
+    {
+      "observation": {
+        "returncode": 0,
+        "output": "",
+        "truncated": false,
+        "exception_info": "",
+        "remaining_agent_seconds": 89.4,
+        "command_budget": {
+          "requested_seconds": 120,
+          "effective_seconds": 120
+        }
+      },
+      "seconds": 80.346
+    }
+  ],
+  "cleanup": [
+    {
+      "verified": true,
+      "reaped_descendants": 1
+    },
+    {
+      "verified": true,
+      "reaped_descendants": 0
+    }
+  ],
+  "interpretation": "Both adapter paths work. The change in model polling behavior is unmeasured."
+}
