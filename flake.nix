@@ -10,6 +10,7 @@
     flake-utils.lib.eachSystem [ "x86_64-linux" ] (system:
       let
         pkgs = import nixpkgs { inherit system; };
+        cudaPkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
         workerRuntimeStore = import ./nix/worker-runtime-store.nix { inherit pkgs; };
         workerTestStore = import ./nix/worker-runtime-store.nix {
           inherit pkgs;
@@ -23,9 +24,12 @@
       in {
         packages.worker-runtime-store = workerRuntimeStore;
         packages.worker-hypothesis-store = workerTestStore;
-        packages.inkling-llama-server = let
-          cudaPkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
-        in cudaPkgs.callPackage ./nix/inkling-llama-server.nix { };
+        packages.inkling-llama-server = cudaPkgs.callPackage ./nix/inkling-llama-server.nix { };
+        packages.qwen4-llama-server = cudaPkgs.callPackage ./nix/inkling-llama-server.nix {
+          packageName = "qwen4-llama-server";
+          release = "b13171";
+          archiveHash = "sha256-zzIWrRDHWRUs7654/ZntBsNGOg++DKkNA6zyN89mZ0I=";
+        };
         devShells.default =
           assert pkgs.lib.assertMsg
             (builtins.readFile ./requirements-dev.txt == pkgs.lib.concatLines pipPins)

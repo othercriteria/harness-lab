@@ -1,0 +1,59 @@
+# December Worker model intake
+
+This screen asks whether newly available recipes can use the actual Worker tools, produce a correct artifact and support their handoff. It uses the existing 32K codec protocol on one RTX 4090. Each selected task and recipe gets one warm attempt at seed 19560. The codec allows 40 seconds for the agent and 45 seconds overall. Frame Decoder and SQLite use their respective 60- and 600-second protocols. The feasible task requires stateless encoding and decoding of eight independent flags in one byte. A separate replay uses two isolated Python interpreters to check every vector and every byte. Downloads overlapped some trials. [Task contract](../tasks/contract-codec-b/public/task.md) · [Per-attempt measurements and review](../results/december-worker-intake.json)
+
+## Visible reasoning and tool history
+
+Qwen3.8 with `enable_thinking=false` completed eight requests without returning a reasoning field. Worker parsed edits, tests and structured finalization, accounted for 1,037 completion tokens, and returned an accepted handoff. Observatory displayed the tool calls and usage on the completed request cards. The streaming regression covers absent, null and empty reasoning fields. The live ladder calls used ordinary completion responses. Internal compute cannot be inferred from an empty transport field.
+
+With the xhigh recipe, Qwen produced correct code but reached the 40-second agent deadline before submitting. On its second request the client sent back the first response's 3,463 characters of reasoning. The server rendered them after two tool results, even with `preserve_thinking=false`. In a separate template replay with an additional user turn, the default and false settings dropped a marker in the prior reasoning, while true kept it. All three retained the tool result. The phase boundary matters when estimating how much context a template reclaims. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-27B) · [Template receipts](../results/december-worker-intake.json)
+
+## Qwen4 on 24 GiB
+
+Both codec dispositions passed outer review. On the feasible variant Qwen4 edited the stubs and ran the five supplied tests. On the infeasible variant it tried a ninth bit, reproduced the overflow, restored the starter and gave the pigeonhole proof. SQLite took 70.8 seconds. The 13 public tests passed, but the supplemental verifier passed only 32 of 33 checks. The planner's case-sensitive lookup treated an existing `SCHEMA_MIGRATIONS` table as missing and proposed applying version 1 twice. This task remains an open qualification gate. [Qwen4 investigation](https://github.com/othercriteria/harness-lab/issues/264)
+
+The runtime reported 42 of 42 layers offloaded. The dedicated token-embedding table used an additional 10,987 MiB CPU mapping. The explicit tensor override prevented automatic fitting from adjusting placements, so the configured 1,536 MiB reserve was not a guarantee. Minimum sampled free VRAM was 1,075 MiB during the feasible codec and 1,140 MiB during the blocker. The first load took 51.8 seconds and the next took 6.0 seconds under different filesystem-cache conditions.
+
+| Feasible codec, low effort | Output tokens | Decode tokens/s | Agent and canonical check | Including independent replay |
+| --- | ---: | ---: | ---: | ---: |
+| No draft | 835 | 122.5 | 10.8 s | 12.5 s |
+| Embedded MTP, at most two draft tokens | 831 | 182.8 | 8.5 s | 10.4 s |
+
+Both initial rendered prompts had the same digest. The sampled trajectories diverged on their first replies. The pinned file's embedded prediction head accepted 504 of 650 draft tokens. This test used the head in those exact GGUF bytes; its lineage relative to separately published heads was unverified. At shutdown the server reported 418 MiB of free device memory in the draft run. During the unassisted codec runs, one-second GPU-busy samples wholly inside returned requests ranged from 64% to 89%. These samples combine prefill and decode. The operator observed a stable desktop and accepted this exact `qwen4-35b-iq4xs-32k-low-mtp2` profile for monitored use on skaia. The exception covers its pinned weights, b13171 backend, 32K context and draft depth two. Other recipes retain their usual headroom policy. The existing exclusive GPU session, memory-pressure guards and service restoration apply. [Independent 4090 measurements](https://github.com/adeism/qwen4-35b-a3b-rtx4090-audit)
+
+The monitored SQLite repeat used the same seed and the approved two-token profile. Decode rose from 130.8 to 177.2 tokens/s and ready-model time fell from 70.8 to 58.8 seconds even as output grew from 7,358 to 7,802 tokens. Both submissions failed the same ledger-case check. The minimum free VRAM across 62 one-second samples in the ready-server window was 354 MiB. Median GPU busy time within sampled model requests was 72.5% with MTP versus 82% in the shorter sample of the unassisted run. In this case, higher measured throughput came with lower sampled utilization.
+
+## Stock and Swift Inkling
+
+Both submitted correct codecs. Swift used two responses and 590 completion tokens. It implemented the codec and ran the supplied exhaustive tests in one shell call, then cited them in its handoff. Stock Inkling added five regression tests and used four responses and 1,484 tokens. Their decode rates were 141 and 136 tokens/s. Most of the observed time difference came from the amount of work generated. The next useful comparison is on a task where skipping a test or exploration step changes the outcome. [Swift qualification](https://github.com/othercriteria/harness-lab/issues/265)
+
+On llama.cpp b13171, both stock-target draft configurations passed. DSpark accepted 844 of 1,102 proposed tokens and decoded at 137.3 tokens/s. DFlash2 accepted 863 of 1,196 and decoded at 136.7 tokens/s. Both used a draft length of two. These are different sampled trajectories. An equal-prefix replay would test the drafter independently of how much code and testing each trajectory generated. [DFlash2 investigation](https://github.com/othercriteria/harness-lab/issues/267)
+
+## DaisyRose
+
+DaisyRose Q4_K_XL placed 66 of 66 layers on the GPU without a drafter. It decoded at 44.8 tokens/s, generated 1,364 tokens and added three regressions. The codec and handoff passed in 37.8 seconds including the external replay. The operator saw near-saturated GPU utilization on the desktop; this cell did not record a utilization series. Its most informative next test is a workload where solution quality could justify the longer runtime. [DaisyRose qualification](https://github.com/othercriteria/harness-lab/issues/266)
+
+## Variable loop depth
+
+Stock Inkling uses three passes through its middle blocks. The separate research checkpoint shares weights across a configurable number of passes, trained mostly at three and exposed to one through five. Going from three to five increases layer applications per token from 48 to 72. The publisher found its largest gains past three passes on tasks involving serial lookup. The GGUF backend documents one through six passes. [Publisher experiments](https://thinkingmachines.ai/news/inkling-2-mini/) · [GGUF settings](https://huggingface.co/ggml-org/TML-d24-varloop-research-GGUF)
+
+The three-, five- and six-pass Worker profiles use the same IQ4_NL bytes, no draft model, low template effort and a server reasoning budget of zero. Changing the pass count requires a model reload. The observable quantities are effective loaded depth, generated reasoning fields, actions, checked results and elapsed time.
+
+| Task | Passes | Effective layer applications per token | Completed output tokens | Decode tokens/s | Time to verified result |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Feasible codec | 3 | 48 | 411 | 102.5 | 10.5 s |
+| Feasible codec | 5 | 72 | 1,086 | 70.7 | 24.5 s |
+| Frame Decoder | 3 | 48 | 1,106 | 107.6 | 15.1 s |
+| Frame Decoder | 6 | 84 | 922 | 61.4 | 20.4 s |
+
+All four submitted correct artifacts and supported their handoffs with observed tests. Every completed response omitted `reasoning_content`. The codec implementations even chose different valid bit orders. The three-pass version left the original stubs in the file, shadowed by its working definitions. Both Frame implementations appended new regression cases after the original cases and passed all 16 canonical checks. Frame used its separate 60-second protocol. An initial Frame launch selected the wrong split and stopped before inference, recorded separately. Six passes are outside the training range. The extra compute bought fewer output tokens on Frame and still took longer. At the observed Frame decode rates, the six-pass model would have to generate about 57% as many tokens to break even on decode time alone. It generated 83%. A depth advantage in correctness remains open.
+
+### Can Swift and variable depth be combined?
+
+Swift's published text configuration sets `is_varloop` to false. The research checkpoint sets it to true. The checkpoints share early training and diverge later. Swift's publisher describes penalizing tokens associated with pathological overthinking, followed by contextual on-policy distillation. [Swift configuration](https://huggingface.co/ukisai/Swift-Inkling-2-Mini/blob/main/config.json) · [Research configuration](https://huggingface.co/thinkingmachines/TML-d24-varloop-research/blob/main/config.json) · [Swift training](https://huggingface.co/ukisai/Swift-Inkling-2-Mini)
+
+The cheapest proxy is to sweep a **small nonzero visible reasoning budget** at fixed depth, then compare depths at that budget. Swift's potential advantage is choosing which work to skip, something a hard cap cannot teach. If the recipes win on different kinds of work, select between them before dispatch and count model load plus prefix warmup on switches. A research alternative would distill verified Swift trajectories into the variable-depth student and retest each depth on untouched tasks. That approach needs training and a fresh qualification campaign. These runs establish the inference controls only.
+
+## Running a recipe
+
+The recipe entries pin target files, optional draft files, backend revision, binary digest, sampling and launch flags. On x86-64 Linux, `nix build .#qwen4-llama-server` realizes the optional b13171 CUDA 12.8 binary used for Qwen4, DFlash2 and the variable-loop profiles. For a new host, check that the binary and weight locations in your chosen registry entry match your installation. The scored ladder selection is separately versioned. [Profiles](../configs/servers.json) · [Ladder procedure](ladder.md#choosing-a-recipe-for-your-workstation)

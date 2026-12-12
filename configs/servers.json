@@ -11054,5 +11054,815 @@
         }
       ]
     }
+  },
+  "qwen38-27b-direct-32k-dflash3": {
+    "source_profile": "qwen38-27b-low-32k-history-temp06",
+    "source_profile_sha256": "1eb7eb2cc246f95bce3473be7a01f1a564a67bee3b6c498d5258397dc57273ac",
+    "changes": [
+      "Context capacity 32768 to 16384; explicit stage and seed chosen by client. Inherit q8_0 K/V, low reasoning effort and fit policy; local quality and 16K placement require measurement.",
+      "Context capacity 16384 to 32768 after observed 16K context exhaustion; distinct profile.",
+      "Auto-fit target margin 3072 to 1536 MiB to improve GPU placement; not a fixed offload guarantee. Actual placement preserved in server log.",
+      "Native preserve_thinking=false: omit reasoning before latest genuine user boundary; current segment and all nonreasoning history retained. Outer trace unchanged. Separate pinned live render/parser control passed.",
+      "Explicit development sampler experiment: temperature1.0 to0.6 only; no established quality benefit.",
+      "DFlash Q4 draft,15 proposed tokens,all draft layers GPU,q8 KV,24 threads. Target sampler/context/headroom unchanged. Measure actual fit, acceptance and throughput; no synthetic acceptance.",
+      "Draft microbatch512(default)\u2192128 after118 CUDA compute-buffer startup OOM; target settings unchanged.",
+      "Target fit headroom1536\u21923072 after119 draft OOM; reserve draft allocations omitted by auto-fit, retain microbatch128 and all other settings.",
+      "DFlash nmax15\u21923 (trained max7),context32K\u219216K,fit3072\u21922048 to recover target GPU placement. Microbatch128 retained.120 observed only53/65 target layers and recurrent storage for15 despite effective draft7. Deployment recipe change, not single-factor attribution.",
+      "Native template reasoning_effort low\u2192xhigh. In this phase protocol, thinking is disabled during drafting and enabled only after committed review, so effort prose changes only review requests.",
+      "Context16K\u219224K and fit-target2048\u21921792MiB (256MiB reduction) to test more context while preserving GPU placement. All other settings unchanged; actual placement/stability measured, not assumed.",
+      "Use direct-I/O model loading to reduce page-cache pressure during full-GPU startup. Inference settings unchanged.",
+      "Prospective32K deployment follow-up: context24576->32768; base reserve1792->2048 matches established32K policy, smaller artifacts retain2304. Record actual target/draft offload; no all-GPU assumption. All arms direct-I/O loading, common draft/sampler/2K reasoning.",
+      "Bounded32K placement diagnostic: reserved headroom2048->1536MiB, exactly512MiB lower. Existing memory/swap/lifecycle guards unchanged. Actual offload and stability measured; no all-GPU assumption."
+    ],
+    "artifact": {
+      "repo": "ggml-org/Qwen3.8-27B-GGUF",
+      "revision": "a316ea527fde32c12487be7574e2db5ac2ad2a7e",
+      "quantization": "Q4_K_M",
+      "files": [
+        {
+          "path": "Qwen3.8-27B-Q4_K_M.gguf",
+          "size": 18973870528,
+          "sha256": "c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747"
+        }
+      ],
+      "total_bytes": 18973870528,
+      "id": "qwen38-27b",
+      "name": "Qwen3.8-27B",
+      "catalog_repo": "ggml-org/Qwen3.8-27B-GGUF",
+      "status": "eligible-pinned-not-runtime-validated",
+      "source_model": {
+        "repo": "Qwen/Qwen3.8-27B",
+        "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+        "provenance_note": "Pinned .src_sha PRIMARY entry matches this original source revision.",
+        "provenance_url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/a316ea527fde32c12487be7574e2db5ac2ad2a7e/.src_sha"
+      },
+      "architecture": "qwen35",
+      "license": {
+        "id": "apache-2.0",
+        "name": null
+      },
+      "metadata_source": "https://huggingface.co/api/models/ggml-org/Qwen3.8-27B-GGUF/revision/a316ea527fde32c12487be7574e2db5ac2ad2a7e?blobs=true",
+      "model_card_url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/a316ea527fde32c12487be7574e2db5ac2ad2a7e/README.md",
+      "settings_source_url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md",
+      "notes": [
+        "Dense hybrid-attention model. 19 GB claimed size agrees with exact 18.974 GB artifact. Context, workspace and state allocations are additional."
+      ],
+      "chat_template": {
+        "source": "repository API gguf metadata; use embedded template in selected GGUF and verify at runtime",
+        "present": true,
+        "sha256_of_api_template_text": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041"
+      },
+      "recommended_sampling": {
+        "thinking": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        },
+        "non_thinking": {
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "repetition_penalty": 1.0
+        }
+      },
+      "optional_vision_files": [
+        {
+          "path": "mmproj-Qwen3.8-27B-BF16.gguf",
+          "size": 931145888,
+          "sha256": "de2a49866988ea272c43dc2a43ee2662c25725a717ca5b9059ea420a97f53fe8"
+        },
+        {
+          "path": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+          "size": 629247008,
+          "sha256": "2e968a6af97ce35d8971890b257b9b7edabf20ad91450501fa53162a19ee33eb"
+        }
+      ]
+    },
+    "binary": "/nix/store/szszkf7z2psfrp91m9194hhdn30d3ilf-llama-cpp-skaia-2026-10-31-ddf48f85/bin/llama-server",
+    "binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+    "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--jinja",
+      "--metrics",
+      "--temp",
+      "0.6",
+      "--top-p",
+      "0.95",
+      "--top-k",
+      "20",
+      "--min-p",
+      "0.0",
+      "--presence-penalty",
+      "0.0",
+      "--repeat-penalty",
+      "1.0",
+      "--gpu-layers",
+      "auto",
+      "--log-verbosity",
+      "4",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false,\"preserve_thinking\":false}",
+      "--no-context-shift",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--spec-type",
+      "draft-dflash",
+      "--spec-draft-n-max",
+      "3",
+      "--spec-draft-ngl",
+      "all",
+      "--spec-draft-threads",
+      "24",
+      "--spec-draft-threads-batch",
+      "24",
+      "--spec-draft-type-k",
+      "q8_0",
+      "--spec-draft-type-v",
+      "q8_0",
+      "--spec-draft-n-ubatch",
+      "128",
+      "--load-mode",
+      "dio"
+    ],
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0
+    },
+    "draft_artifact": {
+      "id": "qwen38-27b-dflash-q4",
+      "repo": "ggml-org/Qwen3.8-27B-GGUF",
+      "revision": "a316ea527fde32c12487be7574e2db5ac2ad2a7e",
+      "quantization": "Q4_0",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "dflash-Qwen3.8-27B-Q4_0.gguf",
+          "size": 1094346080,
+          "sha256": "0a994382adf17c720c9e5d4292f57344f3b445f058d3e9d5b0f601ae7d6ca3c4"
+        }
+      ],
+      "total_bytes": 1094346080,
+      "role": "DFlash draft for pinned Qwen3.8-27B target; target verifies proposals",
+      "status": "sha256-verified-runtime-unvalidated"
+    }
+  },
+  "swift-inkling-iq4nl-32k-dspark2-medium": {
+    "artifact": {
+      "id": "swift-inkling-iq4nl",
+      "repo": "ukisai/Swift-Inkling-2-Mini-GGUF",
+      "revision": "9200a6d7c23bbc6f9c4438788855b07ec7a645eb",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "Swift-Inkling-2-Mini-IQ4_NL.gguf",
+          "size": 16110056256,
+          "sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a"
+        }
+      ]
+    },
+    "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+    "binary": "/nix/store/12przbpg2jbzbpxv6vfdsn9z5js3j6zq-inkling-llama-server-b12966/libexec/llama/llama-server",
+    "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"medium\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--load-mode",
+      "dio",
+      "--log-verbosity",
+      "4",
+      "--spec-type",
+      "draft-dspark",
+      "--spec-draft-n-max",
+      "2",
+      "--spec-draft-ngl",
+      "all"
+    ],
+    "draft_artifact": {
+      "id": "inkling2-mini-dspark-q8",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+      "storage_root": "/bulk/dlk/local-harness",
+      "quantization": "Q8_0",
+      "files": [
+        {
+          "path": "dspark-Inkling-2-Mini-Q8_0.gguf",
+          "size": 503889952,
+          "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+        }
+      ]
+    }
+  },
+  "daisyrose-27b-q4kxl-32k-medium": {
+    "artifact": {
+      "id": "daisyrose-27b-q4kxl",
+      "repo": "RadixArk/DaisyRose-27B-GGUF",
+      "revision": "2d4e6ad913f39b085e4eb5a60a32718399b8cb8e",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "DaisyRose-27B-Q4_K_XL.gguf",
+          "size": 17685947872,
+          "sha256": "80552cc72c462a6edafcd3a1a9c2a39ad3350b87df5066b7e23969a6c6f59073"
+        }
+      ]
+    },
+    "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+    "binary": "/nix/store/12przbpg2jbzbpxv6vfdsn9z5js3j6zq-inkling-llama-server-b12966/libexec/llama/llama-server",
+    "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"medium\",\"preserve_thinking\":false}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--load-mode",
+      "dio",
+      "--log-verbosity",
+      "4"
+    ]
+  },
+  "qwen4-35b-iq4xs-32k-low": {
+    "artifact": {
+      "id": "qwen4-35b-ud-iq4xs",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+          "size": 20516282464,
+          "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+        },
+        {
+          "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+        }
+      ]
+    },
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "binary": "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"low\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--log-verbosity",
+      "4",
+      "--override-tensor",
+      "per_layer_token_embd.weight=CPU"
+    ]
+  },
+  "tml-varloop-iq4nl-32k-pass3-zero-budget": {
+    "artifact": {
+      "id": "tml-varloop-iq4nl",
+      "repo": "ggml-org/TML-d24-varloop-research-GGUF",
+      "revision": "7af7f5e17b57395455bd8a37d8cfefa98824ca6e",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "TML-d24-varloop-research-IQ4_NL.gguf",
+          "size": 17627940800,
+          "sha256": "e9f70a167e54794bebce2d456b2118730b74fa7c35e23cb1abd4378f66b17bb2"
+        }
+      ]
+    },
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "binary": "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"low\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--load-mode",
+      "dio",
+      "--log-verbosity",
+      "4",
+      "--override-kv",
+      "inkling2_loop.loop.count=int:3",
+      "--reasoning-budget",
+      "0"
+    ]
+  },
+  "tml-varloop-iq4nl-32k-pass5-zero-budget": {
+    "artifact": {
+      "id": "tml-varloop-iq4nl",
+      "repo": "ggml-org/TML-d24-varloop-research-GGUF",
+      "revision": "7af7f5e17b57395455bd8a37d8cfefa98824ca6e",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "TML-d24-varloop-research-IQ4_NL.gguf",
+          "size": 17627940800,
+          "sha256": "e9f70a167e54794bebce2d456b2118730b74fa7c35e23cb1abd4378f66b17bb2"
+        }
+      ]
+    },
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "binary": "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"low\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--load-mode",
+      "dio",
+      "--log-verbosity",
+      "4",
+      "--override-kv",
+      "inkling2_loop.loop.count=int:5",
+      "--reasoning-budget",
+      "0"
+    ]
+  },
+  "inkling-iq4nl-b13171-32k-dspark-n2": {
+    "artifact": {
+      "id": "inkling2-mini-iq4nl",
+      "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+      "storage_root": "/bulk/dlk/local-harness",
+      "repo": "ggml-org/Inkling-2-Mini-GGUF",
+      "files": [
+        {
+          "path": "Inkling-2-Mini-IQ4_NL.gguf",
+          "size": 17627940768,
+          "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        }
+      ]
+    },
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "binary": "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"medium\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--load-mode",
+      "dio",
+      "--log-verbosity",
+      "4",
+      "--spec-type",
+      "draft-dspark",
+      "--spec-draft-n-max",
+      "2",
+      "--spec-draft-ngl",
+      "all"
+    ],
+    "draft_artifact": {
+      "id": "inkling2-mini-dspark-q8",
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+      "storage_root": "/bulk/dlk/local-harness",
+      "quantization": "Q8_0",
+      "files": [
+        {
+          "path": "dspark-Inkling-2-Mini-Q8_0.gguf",
+          "size": 503889952,
+          "sha256": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+        }
+      ]
+    }
+  },
+  "inkling-iq4nl-b13171-32k-dflash2-n2": {
+    "artifact": {
+      "id": "inkling2-mini-iq4nl",
+      "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+      "storage_root": "/bulk/dlk/local-harness",
+      "repo": "ggml-org/Inkling-2-Mini-GGUF",
+      "files": [
+        {
+          "path": "Inkling-2-Mini-IQ4_NL.gguf",
+          "size": 17627940768,
+          "sha256": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+        }
+      ]
+    },
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "binary": "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"medium\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--load-mode",
+      "dio",
+      "--log-verbosity",
+      "4",
+      "--spec-type",
+      "draft-dflash2",
+      "--spec-draft-n-max",
+      "2",
+      "--spec-draft-ngl",
+      "all"
+    ],
+    "draft_artifact": {
+      "id": "inkling-dflash2-q8",
+      "repo": "maternion/Inkling-2-Mini-DFlash2-GGUF",
+      "revision": "376876d5c1a89df5d7987fa0c2bcbf125e920f3d",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf",
+          "size": 537695136,
+          "sha256": "fb1401ea63549d7f669d2b7a676ef364b09b6866464478d9303e333631a7b168"
+        }
+      ]
+    }
+  },
+  "tml-varloop-iq4nl-32k-pass6-zero-budget": {
+    "artifact": {
+      "id": "tml-varloop-iq4nl",
+      "repo": "ggml-org/TML-d24-varloop-research-GGUF",
+      "revision": "7af7f5e17b57395455bd8a37d8cfefa98824ca6e",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "TML-d24-varloop-research-IQ4_NL.gguf",
+          "size": 17627940800,
+          "sha256": "e9f70a167e54794bebce2d456b2118730b74fa7c35e23cb1abd4378f66b17bb2"
+        }
+      ]
+    },
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "binary": "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"low\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--load-mode",
+      "dio",
+      "--log-verbosity",
+      "4",
+      "--override-kv",
+      "inkling2_loop.loop.count=int:6",
+      "--reasoning-budget",
+      "0"
+    ]
+  },
+  "qwen4-35b-iq4xs-32k-low-mtp2": {
+    "artifact": {
+      "id": "qwen4-35b-ud-iq4xs",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+          "size": 20516282464,
+          "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832"
+        },
+        {
+          "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+        }
+      ]
+    },
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "binary": "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"low\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--log-verbosity",
+      "4",
+      "--override-tensor",
+      "per_layer_token_embd.weight=CPU",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "2"
+    ]
   }
 }

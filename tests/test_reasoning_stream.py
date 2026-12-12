@@ -248,6 +248,31 @@ class ReasoningStreamTests(unittest.TestCase):
         self.assertEqual(result.response["timings"], {"cache_n": 4})
         self.assertEqual(result.response["object"], "chat.completion")
 
+    def test_direct_tool_calls_preserve_action_and_usage_without_visible_reasoning(self):
+        for index, fields in enumerate(({}, {"reasoning_content": None}, {"reasoning_content": ""})):
+            with self.subTest(fields=fields):
+                self.raw = self.raw.with_name(f"no-reasoning-{index}.sse")
+                action = {
+                    "id": "call1",
+                    "type": "function",
+                    "function": {"name": "read_file", "arguments": '{"path":"README"}'},
+                }
+                frames = [
+                    choice({"role": "assistant", **fields}),
+                    choice({"tool_calls": [{"index": 0, **action}]}),
+                ]
+                wire = b"".join(event(frame) for frame in frames) + end("tool_calls")
+                probe = Probe()
+                with backend(lambda sock: sock.sendall(DEFAULT_HEADERS + wire)):
+                    result = self.call(probe)
+                self.assertFalse(result.interrupted)
+                self.assertEqual(probe.seen, [])
+                msg = result.response["choices"][0]["message"]
+                self.assertFalse(msg.get("reasoning_content"))
+                self.assertEqual(msg["tool_calls"], [action])
+                self.assertEqual(result.response["usage"], COUNTS)
+                self.assertEqual(self.raw.read_bytes(), wire)
+
     def test_detect_disconnects_before_next_event_and_has_no_usage_or_action(self):
         wire = event(choice({"reasoning_content": "repeat"}))
 
