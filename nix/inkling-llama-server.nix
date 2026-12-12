@@ -1,12 +1,14 @@
-{ lib, stdenv, fetchurl, autoPatchelfHook, autoAddDriverRunpath, cudaPackages_12_8, openssl }:
+{ lib, stdenv, fetchurl, autoPatchelfHook, autoAddDriverRunpath, cudaPackages_12_8, openssl
+, release ? "b12966", packageName ? "inkling-llama-server"
+, archiveHash ? "sha256-SAu7PFe5nTX+ynIGDnZiHv1ASmLT0nUc9KJSclbx7wU=" }:
 
 # Install the server and its dynamically discovered CPU/CUDA backends together.
 stdenv.mkDerivation rec {
-  pname = "inkling-llama-server";
-  version = "b12966";
+  pname = packageName;
+  version = release;
   src = fetchurl {
     url = "https://github.com/ggml-org/llama.cpp/releases/download/${version}/llama-${version}-bin-ubuntu-cuda-12.8-x64.tar.gz";
-    hash = "sha256-SAu7PFe5nTX+ynIGDnZiHv1ASmLT0nUc9KJSclbx7wU=";
+    hash = archiveHash;
   };
   nativeBuildInputs = [ autoPatchelfHook autoAddDriverRunpath ];
   buildInputs = [ stdenv.cc.cc.lib openssl cudaPackages_12_8.cuda_cudart cudaPackages_12_8.libcublas ];
@@ -22,7 +24,7 @@ stdenv.mkDerivation rec {
   '';
   prependRunpaths = [ "$out/libexec/llama" ];
   meta = {
-    description = "Pinned CUDA 12.8 llama.cpp server for Inkling 2 Mini";
+    description = "Pinned CUDA 12.8 llama.cpp inference server";
     license = lib.licenses.mit;
     platforms = [ "x86_64-linux" ];
     mainProgram = "llama-server";

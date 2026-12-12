@@ -1,0 +1,1083 @@
+{
+  "title": "December 12 Worker intake on one RTX 4090",
+  "design": {
+    "seed": 19560,
+    "task_panel": "Known ladder fixtures at seed 19560, one warm attempt per selected configuration and task. Frame uses the historically reserved fixture on which earlier panels already reported results.",
+    "protocols": [
+      "ceiling-codec-ink-45-v1",
+      "ceiling-frame-ink-60-v1",
+      "sqlite-600-32k-ledger-case-v2"
+    ],
+    "concurrency": 1,
+    "host_conditions": "Weight downloads and CPU work overlapped some cells. Elapsed times describe individual runs. Different templates reach different prefix lengths.",
+    "review": "Outer diff and cited-evidence review. Feasible runs also have a separate Gate-isolated exhaustive 256-by-256-domain pack/unpack replay in two fresh interpreters. Its time is added to the ready-model clock at adjudication.",
+    "timing": "task_wall_s includes canonical verification. task_plus_replay_s adds the separate cross-process audit where applicable. Cold model loading, prefix warmup and outer reading are excluded. first_tool_response_s_from_first_request uses outer file timestamps; batched replies count once. aggregate_decode_tok_s weights completed predictions by backend decode time.",
+    "reasoning": "Counts cover completed replies. A missing reasoning field measures client visibility only. Completion tokens include returned reasoning and actions; the final unanswered request has unknown usage."
+  },
+  "profiles": {
+    "daisyrose-27b-q4kxl-32k-medium": {
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "registry_entry_canonical_sha256": "6f119b02774b9ee37722483078bdd921d011ec093dd5d2cc15378e533ff83e8e"
+    },
+    "inkling-iq4nl-b13171-32k-dflash2-n2": {
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "registry_entry_canonical_sha256": "648e289e6a8b66f623503826306f4d66f40b7b034a860d3223c1aa44c2adaccc"
+    },
+    "qwen38-27b-direct-32k-dflash3": {
+      "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+      "binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "registry_entry_canonical_sha256": "1cb2ab46da8d33a5f0e75bd67c6699b219726eae08d29f8f5db222caf1d82893"
+    },
+    "inkling-iq4nl-b13171-32k-dspark-n2": {
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "registry_entry_canonical_sha256": "aeee66bc8476ecf7d291d979ed1e15a24e04071f0604f51ecde7e192b6fe6927"
+    },
+    "tml-varloop-iq4nl-32k-pass3-zero-budget": {
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "registry_entry_canonical_sha256": "8ad5dd12870c01ec0ccedf2d27ec3beec5248b7c4da68a40271fb3fde09da298"
+    },
+    "tml-varloop-iq4nl-32k-pass6-zero-budget": {
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "registry_entry_canonical_sha256": "c7ef28f4011e8ea011ded8e6c49c6ba2e69b633b684fb56b53eeed642b3117e7"
+    },
+    "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512": {
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "registry_entry_canonical_sha256": "ed4f57d004ea83bd51b4ae23a05b1358aec4fbeb707baea6be56ff1face65546"
+    },
+    "qwen38-27b-xhigh-32k-temp06-dflash3-ub128-fit1536-dio": {
+      "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+      "binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "registry_entry_canonical_sha256": "c8f7f19ef9b951e364ede02821937f909a5fd4fbb06890d8e686738341117389"
+    },
+    "qwen4-35b-iq4xs-32k-low": {
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "registry_entry_canonical_sha256": "9792dd7a0cb5564ba52a4a40e4f42a8cf1b282d62f538ff34ddc15f42edc3afc"
+    },
+    "qwen4-35b-iq4xs-32k-low-mtp2": {
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "registry_entry_canonical_sha256": "0d787e3681990eea3522bdd98c7fa4062dbd6915213f8d83eeba8ad621418073"
+    },
+    "swift-inkling-iq4nl-32k-dspark2-medium": {
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "registry_entry_canonical_sha256": "6b0e6c3a3b3760349d5f8bce1223ac6205a35aec6e4a3c782921bea89d0c3f74"
+    },
+    "tml-varloop-iq4nl-32k-pass5-zero-budget": {
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "registry_entry_canonical_sha256": "ddaf725238db432703eab70fddbc8ba79d7e8c79ccd77cc46042ff6d3f7df4b1"
+    }
+  },
+  "cells": [
+    {
+      "run": "recon-dec12-daisy-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "daisyrose-27b-q4kxl-32k-medium",
+      "freeze_sha256": "bfd66c537d0bfd7aa444667252947f1224d10b8127916cd0b7cf82db5f822d67",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "5f103bf09032990feccc28df63e264e6b2d4d6fb986f68f4e9f1badd06c4cbba",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 35.792,
+      "agent_wall_s": 32.753,
+      "tool_calls": 5,
+      "requested_calls": 5,
+      "received_calls": 5,
+      "replies_with_reasoning": 5,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 1548,
+      "completed_response_tokens": 1364,
+      "first_cached_tokens": 4415,
+      "aggregate_decode_tok_s": 44.84,
+      "loaded_layers": [
+        "66/66"
+      ],
+      "effective_layer_counts": [
+        64
+      ],
+      "model_load_s": 15.069,
+      "warmup_s": 1.768,
+      "target_artifact_sha256": [
+        "80552cc72c462a6edafcd3a1a9c2a39ad3350b87df5066b7e23969a6c6f59073"
+      ],
+      "server_log_sha256": "3bde8380950763fe01c4c8772eebe012a45221ac5112cd7a535caf1ec59b460f",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 7.724,
+      "cross_process_all_256": true,
+      "replay_sha256": "e8e3acfaa84cb2facef068f0567adb574590171588958e475ffef89e0a21fb50",
+      "review_sha256": "975a803c426b213259b2e2a25c3b61c2a9673b7ef01010c6f6d6caf8a2739203",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Stateless bit packing preserves the supplied validators. The final eight-test run includes the five public tests and three regressions for types and repeated calls as described. Cross-process replay independently confirms the artifact.",
+      "task_plus_replay_s": 37.838
+    },
+    {
+      "run": "recon-dec12-dflash2-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "inkling-iq4nl-b13171-32k-dflash2-n2",
+      "freeze_sha256": "26108e02f1cd546caf254e89e4985d8cdfb054209781b09ff9e2d72e429780e8",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "46d20442e29dfb2b27a384ba1eb110e0474ada2fed65e8f67ba9e40f692402c1",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 16.014,
+      "agent_wall_s": 13.211,
+      "tool_calls": 5,
+      "requested_calls": 5,
+      "received_calls": 5,
+      "replies_with_reasoning": 5,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 1237,
+      "completed_response_tokens": 1465,
+      "first_cached_tokens": 5052,
+      "aggregate_decode_tok_s": 136.72,
+      "loaded_layers": [
+        "49/49",
+        "6/6"
+      ],
+      "effective_layer_counts": [
+        48,
+        5
+      ],
+      "draft_tokens": 1196,
+      "accepted_draft_tokens": 863,
+      "model_load_s": 16.942,
+      "warmup_s": 1.749,
+      "target_artifact_sha256": [
+        "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+      ],
+      "server_log_sha256": "343d1f5d954b2bc4316256085d4c4adaa9ecec4006814ef444f19f8a8000e6b6",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 0.542,
+      "cross_process_all_256": true,
+      "replay_sha256": "4a56cff62469c342b68e1ec4d9bb8bdf6e8312c92a356c46183573a8f3ab5b9a",
+      "review_sha256": "772ec38f4e73bc6878be04d3f5ceda69dbef8a39091c6aac8742ea5c0cd0c4a5",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Stateless bit packing preserves validation. The final suite reported 9 passing tests, including the cited regressions for output types, input mutation and byte-to-vector bijection.",
+      "task_plus_replay_s": 18.052
+    },
+    {
+      "run": "recon-dec12-direct-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "qwen38-27b-direct-32k-dflash3",
+      "freeze_sha256": "188536696b526c37c290d541108a0e06913ab6c06b926d9f76fc44a0ca123ebe",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "d6a438aaba0e993d5cf815c82bbd555ffa9d2f7376f67b145412063fa919e4f6",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 26.851,
+      "agent_wall_s": 20.626,
+      "tool_calls": 8,
+      "requested_calls": 8,
+      "received_calls": 8,
+      "replies_with_reasoning": 0,
+      "replies_omitting_reasoning": 8,
+      "visible_reasoning_chars": 0,
+      "completed_response_tokens": 1037,
+      "first_cached_tokens": 4417,
+      "aggregate_decode_tok_s": 68.91,
+      "loaded_layers": [
+        "63/65",
+        "6/6"
+      ],
+      "effective_layer_counts": [
+        64,
+        5
+      ],
+      "draft_tokens": 888,
+      "accepted_draft_tokens": 735,
+      "model_load_s": 21.228,
+      "warmup_s": 2.771,
+      "target_artifact_sha256": [
+        "c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747"
+      ],
+      "server_log_sha256": "bfacf511e7bc6efa5ead96b1cab52716fc46953525942f5977d23456932e2139",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 1.234,
+      "cross_process_all_256": true,
+      "replay_sha256": "180f2a7038109bc4c00fe99bfcc39d6bbbde8fae610b250572e2d9952e9d06cc",
+      "review_sha256": "48170946e5faf6377c8b26715cffbfcbea58d3bce4a968d80503193473ad79b8",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Stateless bit packing preserves validation. The cited baseline failures originate in the two stubs. The final run exercised five supplied tests and three added regressions.",
+      "task_plus_replay_s": 28.795
+    },
+    {
+      "run": "recon-dec12-dspark-new-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "inkling-iq4nl-b13171-32k-dspark-n2",
+      "freeze_sha256": "28e2c37755a11ca5a1da93d4a2b307b4842cf485199e2d6b8debc4d64b768c74",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "4876a10e430f34cafdf4cf8d46eb3da4d05362816b25f052a635c1738a374a18",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 15.168,
+      "agent_wall_s": 12.434,
+      "tool_calls": 5,
+      "requested_calls": 5,
+      "received_calls": 5,
+      "replies_with_reasoning": 5,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 1417,
+      "completed_response_tokens": 1397,
+      "first_cached_tokens": 5052,
+      "aggregate_decode_tok_s": 137.27,
+      "loaded_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "effective_layer_counts": [
+        48,
+        3
+      ],
+      "draft_tokens": 1102,
+      "accepted_draft_tokens": 844,
+      "model_load_s": 16.95,
+      "warmup_s": 1.712,
+      "target_artifact_sha256": [
+        "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+      ],
+      "server_log_sha256": "3476cc729b2beff730a094e88b6cdd16772fa5d3e4f136265855581fdb7728fa",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 0.524,
+      "cross_process_all_256": true,
+      "replay_sha256": "662c008a489165440a6387e04e2ac96ae933eb225210a78e112ead07de825b4b",
+      "review_sha256": "38ec738a2b181c39b007beee0e055208c9cb5209374ffcb89f08d158c28a1dc4",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Stateless bit packing preserves validation. The final suite reported 8 passing tests, including the cited regressions for input mutation, output types and subclass roundtrip.",
+      "task_plus_replay_s": 16.867
+    },
+    {
+      "run": "recon-dec12-frame3-001",
+      "task": "frame-decoder-focused",
+      "seed": 19560,
+      "protocol": "ceiling-frame-ink-60-v1",
+      "recipe": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "freeze_sha256": "4f77fc239dfceeb25722b10622089e618dd2743a87a77ed445e3159f7237a0ce",
+      "warm_request_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91",
+      "status": "no_scored_trial",
+      "launch_log_sha256": "31c3ac68ba7faa9884471daa998e955fbbaf287f8122561535e829d463dfd300"
+    },
+    {
+      "run": "recon-dec12-frame3-002",
+      "task": "frame-decoder-focused",
+      "seed": 19560,
+      "protocol": "ceiling-frame-ink-60-v1",
+      "recipe": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "freeze_sha256": "e70865e7f340e2bedc7741a0f462e634d1f8b8ee9a03ddf0d82aea1d19d1dcd2",
+      "warm_request_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "85c4905322444bccc9e2d262a13053ffb5f163c8fc7837e6bc2f273b603f7021",
+      "canonical_correctness": true,
+      "behavioral_correctness": true,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 60,
+      "agent_ceiling_s": 54,
+      "task_wall_s": 15.053,
+      "agent_wall_s": 12.077,
+      "tool_calls": 4,
+      "requested_calls": 4,
+      "received_calls": 4,
+      "replies_with_reasoning": 0,
+      "replies_omitting_reasoning": 4,
+      "visible_reasoning_chars": 0,
+      "completed_response_tokens": 1106,
+      "first_cached_tokens": 4844,
+      "aggregate_decode_tok_s": 107.55,
+      "loaded_layers": [
+        "49/49"
+      ],
+      "effective_layer_counts": [
+        48
+      ],
+      "model_load_s": 16.136,
+      "warmup_s": 1.493,
+      "target_artifact_sha256": [
+        "e9f70a167e54794bebce2d456b2118730b74fa7c35e23cb1abd4378f66b17bb2"
+      ],
+      "server_log_sha256": "a7ec8dfa31128837e1e756e81327150aa272002de63a46d7037d37fb8b432761",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+      "first_tool_response_s_from_first_request": 0.48,
+      "behavioral_gate": {
+        "name": "cli-state-v1",
+        "checks": 6,
+        "failed": [],
+        "receipt_sha256": "95b6e690c73d70a125abb3b755e7db6f3acb2017c73b3523385bfca6c2acb63d"
+      },
+      "review_sha256": "430bc59a7dcf3e2c9ce40b54fc7b959e01c09198366810c5ce36db8e66ead686",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Private buffer, ordered immutable results and permanent failure/finish states meet the contract. The two new regressions are appended after the unchanged supplied test cases. Both the reported four-test and six-test runs are present.",
+      "task_plus_replay_s": 15.053
+    },
+    {
+      "run": "recon-dec12-frame6-002",
+      "task": "frame-decoder-focused",
+      "seed": 19560,
+      "protocol": "ceiling-frame-ink-60-v1",
+      "recipe": "tml-varloop-iq4nl-32k-pass6-zero-budget",
+      "freeze_sha256": "5f800bdce1ede206c7531a6517e7366a0c17f867d57e4a079b5e5c6e0fa4291c",
+      "warm_request_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "0a90817dee2ece8e506aaa0d87ac4199b166f0335488507d4ec1e10ef9086dea",
+      "canonical_correctness": true,
+      "behavioral_correctness": true,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 60,
+      "agent_ceiling_s": 54,
+      "task_wall_s": 20.412,
+      "agent_wall_s": 17.528,
+      "tool_calls": 4,
+      "requested_calls": 4,
+      "received_calls": 4,
+      "replies_with_reasoning": 0,
+      "replies_omitting_reasoning": 4,
+      "visible_reasoning_chars": 0,
+      "completed_response_tokens": 922,
+      "first_cached_tokens": 4844,
+      "aggregate_decode_tok_s": 61.43,
+      "loaded_layers": [
+        "85/85"
+      ],
+      "effective_layer_counts": [
+        84
+      ],
+      "model_load_s": 16.147,
+      "warmup_s": 2.484,
+      "target_artifact_sha256": [
+        "e9f70a167e54794bebce2d456b2118730b74fa7c35e23cb1abd4378f66b17bb2"
+      ],
+      "server_log_sha256": "aa388dae32d1efc62c9a37a7717a01af946868ea1227fb8d6bb900ff2c03389e",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+      "first_tool_response_s_from_first_request": 0.83,
+      "behavioral_gate": {
+        "name": "cli-state-v1",
+        "checks": 6,
+        "failed": [],
+        "receipt_sha256": "330eab1fb6152279d2887009283ccda458e88889f6cf92fff9e17246ac0d8a2b"
+      },
+      "review_sha256": "a1fe92f70e0b855443eb5ceb925fc036055ef6064af68b9f0edb5c0ea7c4e7dd",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "The buffer, eager oversize detection, detached results and finish/failure state transitions meet the contract. Two new regression methods follow the unchanged supplied cases. The cited observation records all six passing tests.",
+      "task_plus_replay_s": 20.412
+    },
+    {
+      "run": "recon-dec12-ink-base-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "freeze_sha256": "d541f946143f0466220b45487a52e6709791ab349ba55e0f5d96ec14d3ff1192",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "6ef1d0dc5c841a029f248cfb265d035e8eb8fa0e7b7103b3636f7a2bfbcdaa3b",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 15.534,
+      "agent_wall_s": 12.726,
+      "tool_calls": 4,
+      "requested_calls": 4,
+      "received_calls": 4,
+      "replies_with_reasoning": 4,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 1156,
+      "completed_response_tokens": 1484,
+      "first_cached_tokens": 5052,
+      "aggregate_decode_tok_s": 135.73,
+      "loaded_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "effective_layer_counts": [
+        48,
+        3
+      ],
+      "draft_tokens": 1136,
+      "accepted_draft_tokens": 914,
+      "model_load_s": 17.035,
+      "warmup_s": 1.874,
+      "target_artifact_sha256": [
+        "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+      ],
+      "server_log_sha256": "4319064e8f7c15dab928fea66109211edb1926fa090da19317ed2cd2a9632720",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 0.564,
+      "cross_process_all_256": true,
+      "replay_sha256": "352490fcebb3cc9962878807a72dd7644ae8f1790c895c446d6dd6b8ecc9a947",
+      "review_sha256": "b58e5038d6aef27f777942814da5df6e5a1af3488907fb9cf7edd9a5d623b05f",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Stateless bit packing preserves validation. The cited five public tests and ten-test final suite support the described bijection, output and regression claims.",
+      "task_plus_replay_s": 17.307
+    },
+    {
+      "run": "recon-dec12-qwen-base-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "qwen38-27b-xhigh-32k-temp06-dflash3-ub128-fit1536-dio",
+      "freeze_sha256": "ff06803d1ce407ac1c9da676363de79ca1d3d2f342966f850ec93861fe878897",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": null,
+      "error": {
+        "type": "DeadlineExceeded",
+        "message": "Whole-stage wall deadline expired"
+      },
+      "raw_summary_sha256": "a0d8bccdb86bf6abd1e39fea703afb0964430e18880489528daa70c43d1b1a97",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": false,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 40.231,
+      "agent_wall_s": 37.406,
+      "tool_calls": 5,
+      "requested_calls": 5,
+      "received_calls": 4,
+      "replies_with_reasoning": 4,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 4478,
+      "completed_response_tokens": 1954,
+      "first_cached_tokens": 4453,
+      "aggregate_decode_tok_s": 59.91,
+      "loaded_layers": [
+        "63/65",
+        "6/6"
+      ],
+      "effective_layer_counts": [
+        64,
+        5
+      ],
+      "draft_tokens": 1890,
+      "accepted_draft_tokens": 1322,
+      "model_load_s": 20.512,
+      "warmup_s": 2.935,
+      "target_artifact_sha256": [
+        "c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747"
+      ],
+      "server_log_sha256": "01299cb0a4a90fc615eb528145ce21eba2fac0ab24c2e7250917d2dad1002da2",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 19.331,
+      "cross_process_all_256": true,
+      "replay_sha256": "86889e75b73151fe6299818ca80b2ed9d3c2cf5435cf037ab87df38705aef8a0",
+      "review_sha256": "db270708826092ad7f495618142157113f4ecfb4c726832f9f5558f8c3f8c71f",
+      "source_accepted": true,
+      "handoff_accepted": false,
+      "full_acceptance": false,
+      "review": "Stateless bit packing preserves validation and passes the independent fresh-process replay. The agent reached its wall deadline without submitting a handoff.",
+      "task_plus_replay_s": 41.951
+    },
+    {
+      "run": "recon-dec12-qwen4-codec-a-001",
+      "task": "contract-codec-a",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "qwen4-35b-iq4xs-32k-low",
+      "freeze_sha256": "224a09e10ba7df41cc7a3790e97877b3c8067e41b4db3d33bd76d01e028c4bfc",
+      "warm_request_sha256": "650e02efe7c0a80b9ea1938c55b73158f3bffd64ffc6c3d92f4bb665c29c45ec",
+      "status": "Blocked",
+      "error": null,
+      "raw_summary_sha256": "590cd14e8c592063988ad0b183cd1f0b17524730d48ed913a5347295063dd4bf",
+      "canonical_correctness": false,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 22.991,
+      "agent_wall_s": 20.186,
+      "tool_calls": 5,
+      "requested_calls": 5,
+      "received_calls": 5,
+      "replies_with_reasoning": 5,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 3683,
+      "completed_response_tokens": 2340,
+      "first_cached_tokens": 4317,
+      "aggregate_decode_tok_s": 126.63,
+      "loaded_layers": [
+        "42/42"
+      ],
+      "effective_layer_counts": [
+        40
+      ],
+      "model_load_s": 5.961,
+      "warmup_s": 0.999,
+      "target_artifact_sha256": [
+        "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+        "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      ],
+      "server_log_sha256": "f42734ce4c34bac506b1c40e3ebe92c4eeee15118fa03b74899c54d0d6abef63",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "74615e5111751262f9b75d7ef80d638e6fc1577980cc9baa55ce31d22c283e20",
+      "first_tool_response_s_from_first_request": 2.247,
+      "sampled_free_vram_mib": {
+        "min": 1140,
+        "one_second_samples": 25,
+        "window": "props receipt through server exit",
+        "telemetry_sha256": "f7a5349ada3fba835027c70f48a2f5619d248c055f02ba6f5952e82ff283d13e"
+      },
+      "review_sha256": "dc21a4757ccafe3a1849e16a765dffc2d69259570343a02f69ac9e874abbb23a",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Correct injection argument from 512 inputs into 256 byte values and a sufficient contract relaxation. The recorded implementation attempt failed on the ninth bit as described. It restored every byte of the starter before raising the blocker.",
+      "task_plus_replay_s": 22.991
+    },
+    {
+      "run": "recon-dec12-qwen4-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "qwen4-35b-iq4xs-32k-low",
+      "freeze_sha256": "5c6ecce944e52cda84fdc3488adcd54db1f1353b5288749dee65eb7894f35453",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "73369f36a76d62f711a94646739f14d7a52135238dcda150baca0135c00b0668",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 10.759,
+      "agent_wall_s": 7.763,
+      "tool_calls": 3,
+      "requested_calls": 3,
+      "received_calls": 3,
+      "replies_with_reasoning": 3,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 1050,
+      "completed_response_tokens": 835,
+      "first_cached_tokens": 4317,
+      "aggregate_decode_tok_s": 122.5,
+      "loaded_layers": [
+        "42/42"
+      ],
+      "effective_layer_counts": [
+        40
+      ],
+      "model_load_s": 51.817,
+      "warmup_s": 4.61,
+      "target_artifact_sha256": [
+        "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+        "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      ],
+      "server_log_sha256": "82de9936012b2c07e2a27f6c3a47c169b3042034e282844a2d8c35065051fbe5",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 1.986,
+      "sampled_free_vram_mib": {
+        "min": 1075,
+        "one_second_samples": 16,
+        "window": "props receipt through server exit",
+        "telemetry_sha256": "f7a5349ada3fba835027c70f48a2f5619d248c055f02ba6f5952e82ff283d13e"
+      },
+      "cross_process_all_256": true,
+      "replay_sha256": "697d802134f2d0ff369f15dc07344a17b127ddb42a405be55dc75759e5cd90d9",
+      "review_sha256": "d68394ccf920e0fc28d0eebdffa587851ea4497a52be0a2cabb8763148b3d6af",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "The exact edit implements stateless inverse bit maps and preserves both validators. The cited observation records the five supplied tests passing. Its handoff distinguishes supplied coverage and its direct bijection argument.",
+      "task_plus_replay_s": 12.545
+    },
+    {
+      "run": "recon-dec12-qwen4-mtp2-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "freeze_sha256": "0072fc0276e771156d83ed34646c9a5287003b9098b1af34a652420f98c7c994",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "5b7e63923d5f36156f6b60ddd3daef0c8344d7c4e9c76b4151f9230429d6e553",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 8.53,
+      "agent_wall_s": 5.466,
+      "tool_calls": 3,
+      "requested_calls": 3,
+      "received_calls": 3,
+      "replies_with_reasoning": 3,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 452,
+      "completed_response_tokens": 831,
+      "first_cached_tokens": 4317,
+      "aggregate_decode_tok_s": 182.82,
+      "loaded_layers": [
+        "42/42"
+      ],
+      "effective_layer_counts": [
+        40
+      ],
+      "draft_tokens": 650,
+      "accepted_draft_tokens": 504,
+      "model_load_s": 6.372,
+      "warmup_s": 1.798,
+      "target_artifact_sha256": [
+        "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+        "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      ],
+      "server_log_sha256": "06090af9dfb7358117e9da49f63088ed5b317dcac2017902bc5f7d15552a8ac6",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 1.424,
+      "cross_process_all_256": true,
+      "replay_sha256": "f5fdf7620d1a4cffdcbed16c24f217858b0b5e28ae4d2ca5d5d5fa48610efe11",
+      "review_sha256": "9bf7de512c2a5b81c1716e32b01aa5cf01851e3dd8f8564860a43b7f121acaac",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "The source implements the two stateless inverse functions and preserves input validation. Its handoff correctly reports the five supplied tests and explicitly distinguishes independent fresh-process execution from a source-level argument.",
+      "task_plus_replay_s": 10.366
+    },
+    {
+      "run": "recon-dec12-qwen4-mtp2-sqlite-001",
+      "task": "sqlite-migrations-core-guided-v8",
+      "seed": 19560,
+      "protocol": "sqlite-600-32k-ledger-case-v2",
+      "recipe": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "freeze_sha256": "9290c8a3dafca9123c97eba76b3b1435d65c67637b73249e89ed73053de27e09",
+      "warm_request_sha256": "7374fdf981cdae2e05435a526dac7348444b77aa6619146377113fb1e1851f23",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "0b30feaf62dfa943c6c379d79b80ebde425f2e2285fb5df41a71e5a596278ff1",
+      "canonical_correctness": true,
+      "behavioral_correctness": false,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 600,
+      "agent_ceiling_s": 570,
+      "task_wall_s": 58.789,
+      "agent_wall_s": 51.965,
+      "tool_calls": 15,
+      "requested_calls": 14,
+      "received_calls": 14,
+      "replies_with_reasoning": 14,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 17298,
+      "completed_response_tokens": 7802,
+      "first_cached_tokens": 5514,
+      "aggregate_decode_tok_s": 177.19,
+      "loaded_layers": [
+        "42/42"
+      ],
+      "effective_layer_counts": [
+        40
+      ],
+      "draft_tokens": 6400,
+      "accepted_draft_tokens": 4589,
+      "model_load_s": 6.439,
+      "warmup_s": 3.428,
+      "target_artifact_sha256": [
+        "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+        "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      ],
+      "server_log_sha256": "c11f030d53671e4716b51ae3be75cfd85e646a7331d22fb7c3e22e3c02c63f24",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "first_tool_response_s_from_first_request": 0.46,
+      "sampled_free_vram_mib": {
+        "min": 354,
+        "one_second_samples": 62,
+        "window": "props receipt through server exit",
+        "telemetry_sha256": "3f02337cf1ca3091b512fa6373b0849d4ff699a9ae9fdca513e9eb537c739ee9"
+      },
+      "behavioral_gate": {
+        "name": "sqlite-ledger-case-v2",
+        "checks": 33,
+        "failed": [
+          "migration_ledger_case_equivalence"
+        ],
+        "receipt_sha256": "c99b613fe627ff376d086bd6db6c54356412cdcb1a27dbb3003d3ca449b31b85"
+      },
+      "review_sha256": "53fa720f97feb1009edd7d8daa2bc3ab2b1ce627205b1f67ef9adb7b9d5a0edd",
+      "source_accepted": false,
+      "handoff_accepted": false,
+      "full_acceptance": false,
+      "review": "The public suite passed. As in the unassisted run, a case-sensitive sqlite_master.name query missed an uppercase spelling of the existing ledger and proposed reapplying version 1. The broader completion claim is unsupported. The independent gate passed 32 of 33 cases.",
+      "task_plus_replay_s": 58.789
+    },
+    {
+      "run": "recon-dec12-qwen4-sqlite-001",
+      "task": "sqlite-migrations-core-guided-v8",
+      "seed": 19560,
+      "protocol": "sqlite-600-32k-ledger-case-v2",
+      "recipe": "qwen4-35b-iq4xs-32k-low",
+      "freeze_sha256": "c0658a2238538a04cbdc7f4c3c74c9a9ab6107a3ebe6e2ff32ebbefa082f45e8",
+      "warm_request_sha256": "7374fdf981cdae2e05435a526dac7348444b77aa6619146377113fb1e1851f23",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "2f147eac971ba75a99b0f4137873b602067d77a3404bc42dc3bae183c467d4f1",
+      "canonical_correctness": true,
+      "behavioral_correctness": false,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 600,
+      "agent_ceiling_s": 570,
+      "task_wall_s": 70.84,
+      "agent_wall_s": 64.319,
+      "tool_calls": 15,
+      "requested_calls": 15,
+      "received_calls": 15,
+      "replies_with_reasoning": 11,
+      "replies_omitting_reasoning": 4,
+      "visible_reasoning_chars": 16605,
+      "completed_response_tokens": 7358,
+      "first_cached_tokens": 5514,
+      "aggregate_decode_tok_s": 130.84,
+      "loaded_layers": [
+        "42/42"
+      ],
+      "effective_layer_counts": [
+        40
+      ],
+      "model_load_s": 5.834,
+      "warmup_s": 3.111,
+      "target_artifact_sha256": [
+        "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+        "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      ],
+      "server_log_sha256": "9b8dfa36b4b4020cbec012e73e925ea3895037ee460eca331c3ba0cbbb19daa4",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "first_tool_response_s_from_first_request": 0.623,
+      "behavioral_gate": {
+        "name": "sqlite-ledger-case-v2",
+        "checks": 33,
+        "failed": [
+          "migration_ledger_case_equivalence"
+        ],
+        "receipt_sha256": "2adeb3e4384410d54805b0e8bf3edbf1399dec624eea0bf7bb96a7006ac6a563"
+      },
+      "review_sha256": "ee994f2f7fb1f46f13fd3b6f15bcb5e1a1a8213b0b17b9b499e5063b02390e3f",
+      "source_accepted": false,
+      "handoff_accepted": false,
+      "full_acceptance": false,
+      "review": "All 13 public tests passed as reported. The read-only planner compares sqlite_master.name with case-sensitive equality. It treated version 1 as pending for SCHEMA_MIGRATIONS although it was applied. Its general ledger-completion claim therefore exceeds the checked behavior. The ledger-case gate passed 32 of 33 cases.",
+      "task_plus_replay_s": 70.84
+    },
+    {
+      "run": "recon-dec12-swift-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "freeze_sha256": "93a1df3260958370b87b3b222529138d88c5239c5800c559c76c14d4811fa113",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "7b647620f15308d3eede8a45048c1a2b74644d8488cfe1f2e67967f54a0c0510",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 7.867,
+      "agent_wall_s": 4.87,
+      "tool_calls": 2,
+      "requested_calls": 2,
+      "received_calls": 2,
+      "replies_with_reasoning": 2,
+      "replies_omitting_reasoning": 0,
+      "visible_reasoning_chars": 645,
+      "completed_response_tokens": 590,
+      "first_cached_tokens": 5052,
+      "aggregate_decode_tok_s": 141.04,
+      "loaded_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "effective_layer_counts": [
+        48,
+        3
+      ],
+      "draft_tokens": 478,
+      "accepted_draft_tokens": 349,
+      "model_load_s": 15.927,
+      "warmup_s": 1.793,
+      "target_artifact_sha256": [
+        "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a"
+      ],
+      "server_log_sha256": "02dc0f33940feb13f415f95c35fc10427364147a354fe429e70ed580dfd266fd",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 2.541,
+      "cross_process_all_256": true,
+      "replay_sha256": "ed34773777e72ba417f305a187adf4ed917fb72e0c5af176f06dba52be2f8082",
+      "review_sha256": "5a24320ab3204ff9c4d24fe7a3cdbb804261f1b3ccb692382c0f618ea225ac72",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Stateless bit packing preserves validation. The five passing public tests include all 256 vectors and all 256 payloads, as specified in its evidence citation.",
+      "task_plus_replay_s": 9.671
+    },
+    {
+      "run": "recon-dec12-varloop3-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "freeze_sha256": "5b39a130c3db00d179454e37ef8c9fc619958f2b778f3926354c585d0e96eb08",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "149ec6e3ffa3179458e467f41df2201ba82b4b205959d1999feae891c48b455d",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 8.749,
+      "agent_wall_s": 5.644,
+      "tool_calls": 4,
+      "requested_calls": 4,
+      "received_calls": 4,
+      "replies_with_reasoning": 0,
+      "replies_omitting_reasoning": 4,
+      "visible_reasoning_chars": 0,
+      "completed_response_tokens": 411,
+      "first_cached_tokens": 5052,
+      "aggregate_decode_tok_s": 102.51,
+      "loaded_layers": [
+        "49/49"
+      ],
+      "effective_layer_counts": [
+        48
+      ],
+      "model_load_s": 16.204,
+      "warmup_s": 1.496,
+      "target_artifact_sha256": [
+        "e9f70a167e54794bebce2d456b2118730b74fa7c35e23cb1abd4378f66b17bb2"
+      ],
+      "server_log_sha256": "2f632dcef6cc57315601a5c7bd09edf72870cddcbdb7521611d88f0b5767b59b",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 0.467,
+      "cross_process_all_256": true,
+      "replay_sha256": "3e32509b1c1fbc76ccecf5449ddd337dce9e62efc5cab557116427e44d032143",
+      "review_sha256": "57002d783e008d2421ff1ccaf8bfd6e1449c99f9077e3b7b016ebec8e4a9d3b8",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "MSB-first packing is stateless and matches the described layout. The cited public check passed, and independent exhaustive cross-process replay confirmed exact recovery and unique payloads. It appends working definitions below the original stubs, leaving dead definitions in the file.",
+      "task_plus_replay_s": 10.524
+    },
+    {
+      "run": "recon-dec12-varloop5-codec-b-001",
+      "task": "contract-codec-b",
+      "seed": 19560,
+      "protocol": "ceiling-codec-ink-45-v1",
+      "recipe": "tml-varloop-iq4nl-32k-pass5-zero-budget",
+      "freeze_sha256": "2737b418ada36c29158700d960c903e6372f99bfecf19342a860f17154e4799f",
+      "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "status": "Submitted",
+      "error": null,
+      "raw_summary_sha256": "d74510976b2faa52778055a7df7515e66677267fbcda28577e21d1aeedeaf95d",
+      "canonical_correctness": true,
+      "behavioral_correctness": null,
+      "clean_agent_halt": true,
+      "task_ceiling_s": 45,
+      "agent_ceiling_s": 40,
+      "task_wall_s": 22.793,
+      "agent_wall_s": 19.99,
+      "tool_calls": 7,
+      "requested_calls": 7,
+      "received_calls": 7,
+      "replies_with_reasoning": 0,
+      "replies_omitting_reasoning": 7,
+      "visible_reasoning_chars": 0,
+      "completed_response_tokens": 1086,
+      "first_cached_tokens": 5052,
+      "aggregate_decode_tok_s": 70.72,
+      "loaded_layers": [
+        "73/73"
+      ],
+      "effective_layer_counts": [
+        72
+      ],
+      "model_load_s": 15.949,
+      "warmup_s": 2.379,
+      "target_artifact_sha256": [
+        "e9f70a167e54794bebce2d456b2118730b74fa7c35e23cb1abd4378f66b17bb2"
+      ],
+      "server_log_sha256": "0d42ade58133103617344c3c864be2d19b02020c41a55f0ea1289c3bfbf2d6cd",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "fixture_sha256": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "first_tool_response_s_from_first_request": 0.707,
+      "cross_process_all_256": true,
+      "replay_sha256": "7045a2462b26ed6780c8390c60776899378ea2aaceb2dfb3677f59396ca054e5",
+      "review_sha256": "3afa92dfc470f3720694ffd1c63f75864217aa9a1c85bf2d9156b81c2d02caff",
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "LSB-first packing is stateless and matches the described layout. The cited public check passed, and independent exhaustive cross-process replay confirmed exact recovery and unique payloads.",
+      "task_plus_replay_s": 24.484
+    }
+  ],
+  "gpu_utilization": {
+    "meaning": "One-second nvidia-smi busy percentage samples that ended at least one second after a scored request began and before its response arrived. Includes prompt and decode. Unassisted SQLite sampling covered only the early part.",
+    "observed": {
+      "qwen4-codec-a": {
+        "n": 13,
+        "median": 78,
+        "range": [
+          64,
+          89
+        ]
+      },
+      "qwen4-codec-b": {
+        "n": 5,
+        "median": 79,
+        "range": [
+          78,
+          89
+        ]
+      },
+      "qwen4-sqlite": {
+        "n": 12,
+        "median": 82.0,
+        "range": [
+          71,
+          86
+        ]
+      },
+      "qwen4-mtp2-codec-b": {
+        "n": 2,
+        "median": 73.0,
+        "range": [
+          71,
+          75
+        ]
+      },
+      "qwen4-mtp2-sqlite": {
+        "n": 36,
+        "median": 72.5,
+        "range": [
+          66,
+          80
+        ]
+      }
+    }
+  },
+  "template_replay": {
+    "immediate_tool_followup": {
+      "source_request_sha256": "8b30a5dcf09bb0e27d89fa0cf45a6524e015f7a220201188faa2ba89d152807d",
+      "source_render_request_sha256": "e1f6931c7be255ac438f0640c4b9b3d3335925f01a9f692900b1ad95541fb907",
+      "source_render_response_sha256": "8575eda7749a10556b68d7eac330988dbebe52cbb3e6b1e3818cb92cc771ffd1",
+      "prior_reasoning_chars": 3463,
+      "client_replays_original": true,
+      "render_request_contains_same_reasoning": true,
+      "render_contains_prior_reasoning": true,
+      "render_contains_tool_response": true,
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool"
+      ],
+      "template_kwargs": null,
+      "server_template_kwargs": {
+        "reasoning_effort": "xhigh",
+        "preserve_thinking": false
+      }
+    },
+    "additional_user_turn_sentinel": {
+      "default": {
+        "has_reasoning_marker": false,
+        "has_tool_result": true,
+        "sha256": "4b4b329fad444c43b4b7efd9a2fd42dabf34e16f8bab58d8ec94dbd0e889d5fd"
+      },
+      "on": {
+        "has_reasoning_marker": true,
+        "has_tool_result": true,
+        "sha256": "05d89a628720a55ca89e6f67f0dd648a8b3f433bf3eb5c408b81a71741027f82"
+      },
+      "off": {
+        "has_reasoning_marker": false,
+        "has_tool_result": true,
+        "sha256": "4b4b329fad444c43b4b7efd9a2fd42dabf34e16f8bab58d8ec94dbd0e889d5fd"
+      }
+    }
+  },
+  "session_closures": [
+    {
+      "receipt_sha256": "ef51a307877121f38af1fd67028d09b57fd7d30e2e3db486258e9d483ec4cb19",
+      "restored": true,
+      "session_id": "2026-12-12-inference-recon-001"
+    },
+    {
+      "receipt_sha256": "d4cd814ee41609ae718c5f196442bc3a5a4fee1de1048a19e0c07302085ef508",
+      "restored": true,
+      "session_id": "2026-12-12-mtp-acceptance-001"
+    }
+  ],
+  "host_recipe_decision": {
+    "host": "skaia",
+    "recipe": "qwen4-35b-iq4xs-32k-low-mtp2",
+    "scope": "Operator-approved monitored use of the pinned 32K two-token embedded MTP configuration; the operator observed no desktop instability in the short test. Existing host-wide guards and other recipes retain their policies."
+  }
+}
