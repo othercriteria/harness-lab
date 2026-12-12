@@ -1,0 +1,52 @@
+{
+  "task": "sqlite-migrations-core-guided-v8",
+  "base": "71b2560a21998ff22cb86a3f5d8d917ee2b7938a",
+  "protocol": "sqlite-ledger-case-v2",
+  "design": "Three fresh hosted contexts, each with a separate copy of the same public starter, task.md and tests. The assignment asked for a complete solution. It supplied no ledger hints, private checks, prior submissions or diagnostics. First submissions were copied and hashed before isolated grading. No repair rounds.",
+  "caveats": "All three are from the GPT-6.2 family. Hosted tool access and time allowances differ from the local Worker. One agent executed the supplied public tests during development before receiving the follow-up isolation instruction. The reported grade comes exclusively from the isolated evaluator for every submission.",
+  "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+  "controls": [
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "sealed_manifest_sha256": "71ce2e71e760b77df50cebfa3d4050b49619664b65efe3950183fa0a94f64fe2",
+      "canonical_pass": true,
+      "tests": 35,
+      "failed_canonical": 0,
+      "behavioral_pass": true,
+      "checks": 33,
+      "failed_checks": [],
+      "ledger_case_pass": true,
+      "ledger_lookup": "WHERE type = 'table' AND name = 'schema_migrations' COLLATE NOCASE",
+      "public_test_run_before_sealing": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "sealed_manifest_sha256": "a12fda2bc3121548c66d86454ce5e013f7eb74d9de59e2ad2376b5ef43868f9e",
+      "canonical_pass": true,
+      "tests": 35,
+      "failed_canonical": 0,
+      "behavioral_pass": true,
+      "checks": 33,
+      "failed_checks": [],
+      "ledger_case_pass": true,
+      "ledger_lookup": "WHERE type = 'table' AND name = 'schema_migrations' COLLATE NOCASE",
+      "public_test_run_before_sealing": false
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "sealed_manifest_sha256": "c7989f0a887f8c11af45e9fc8e7df5e45a07da6764a7c73437be7c84c83b11bf",
+      "canonical_pass": true,
+      "tests": 35,
+      "failed_canonical": 0,
+      "behavioral_pass": true,
+      "checks": 33,
+      "failed_checks": [],
+      "ledger_case_pass": true,
+      "ledger_lookup": "WHERE type='table' AND name='schema_migrations' COLLATE NOCASE",
+      "public_test_run_before_sealing": false
+    }
+  ]
+}
