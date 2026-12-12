@@ -1,0 +1,51 @@
+{
+  "run": "h79-large-scale-text-editing-qwen4-mtp2-vim",
+  "task": "large-scale-text-editing",
+  "task_checksum": "c361dbf69fa6ac5841bec22cea03eb8cdbb6411ad4473cc233bb447ad1a13277",
+  "package_sha256": "1f1cddc3df15e452fe2d3c6928f6b1e5b5330a7ae67cab373a0d089ea7d334a2",
+  "images": {
+    "agent": "sha256:d9ce39ad48548ee560c7973b9cd994a74d628a6ac5bf8927acbc53dcf4b09255",
+    "verifier": "sha256:81c92a60bd64baab76684701c26d129c3281ab6fe2b555ed32e2fb30987238eb"
+  },
+  "base": "9cf834075b3209167858fa491422ee2f4422fbb1",
+  "seed": 19550,
+  "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+  "freeze_sha256": "fbd192744e5188a7a6617ee7e50f9d7e965bd249ba42df66b1761ea074ff5c2b",
+  "worker_config_sha256": "8fbdaba412ad433a268b2adbc0719d82d62f0123ce6473a029c57e2354b0d534",
+  "server_launch_sha256": "fe5815e80ebf184ad66f383c7dd48bd3e9df64d5fbd268266233da17384050c5",
+  "result_sha256": "bb18ea4e486b1895d488feac74c5149ebc6bebaa2ce2e69fe6cf4923e9e9032c",
+  "agent_seconds": 564.259,
+  "verifier_seconds": 85.905,
+  "agent_ceiling_seconds": 1200.0,
+  "model_load_seconds": 5.592,
+  "min_sampled_free_mib": 313,
+  "vram_samples": 671,
+  "model_requests": 20,
+  "completed_model_responses": 20,
+  "completed_response_tokens": 27337,
+  "context_resets": 1,
+  "upstream_reward": 1.0,
+  "reward_valid": true,
+  "checks": {
+    "passed": 5,
+    "failed": 0,
+    "tests": 5
+  },
+  "artifact_sha256": "86c942bc0fdf797eca2a7cba0775584c7af9c2a0051bca05a3000b41a6e1e093",
+  "worker_exit": "Submitted",
+  "exception": null,
+  "session_restored": true,
+  "review": {
+    "artifact": "The exported seven-line script defines three distinct nonempty macros. They trim and reorder fields, uppercase the row, and normalize the suffix with substitution commands. The script invokes all three on each line and writes the file. Each macro contributes to the delivered transformation.",
+    "handoff": "The final handoff cites actual full-file comparisons on both the original and transformed input. A separate tool observation counts 58, 11 and 23 expanded keys and displays the seven permitted lines. The handoff qualifies what the regenerated verifier input might cover.",
+    "trace": "The initial script already transformed the million-row input correctly at observation o0007. Worker timed two alternatives, retried on transformed input, checkpointed, and made the final version idempotent. Idempotency was additional work beyond the requested fresh-input transformation."
+  },
+  "historical_comparison": "Same task, seed, images and agent ceiling as harbor-vim-worker-recipes.json. Harbor Worker and command timeouts changed between campaigns.",
+  "timed_tool_seconds": 413.041,
+  "first_full_match": {
+    "observation": "o0007",
+    "tool_wall_seconds": 66.944,
+    "seconds_from_agent_start_to_recorded_result": 113.939,
+    "scope": "Worker check of the first script against expected.csv. The verifier independently checks the exported final script."
+  }
+}

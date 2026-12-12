@@ -1,0 +1,416 @@
+{
+  "base": "9cf834075b3209167858fa491422ee2f4422fbb1",
+  "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+  "method": "Warm development trials on skaia. Two historical Git seeds, three historical Event v13 seeds, and two historical Tabreport seeds, in that order. The Git protocol retains its 2048-token reasoning cap. Event uses the revised ownership gate. Tabreport adds a separate isolated CSV replay. Ready-model times exclude loading, warmup and outer review.",
+  "freeze_sha256": "b268ca6eef1f2cc0e02b7a98d8ff1f9285a03fecb96ba7fdedbf8698495db57c",
+  "ready_server_vram": {
+    "qwen4-ladder-git-001": {
+      "samples": 152,
+      "minimum_free_mib": 375
+    },
+    "qwen4-ladder-event-001": {
+      "samples": 215,
+      "minimum_free_mib": 304
+    },
+    "qwen4-ladder-tab-001": {
+      "samples": 76,
+      "minimum_free_mib": 464
+    }
+  },
+  "session_restored": true,
+  "cells": [
+    {
+      "run": "qwen4-ladder-git-001",
+      "seed": 14660,
+      "task": "git-config-backport-dual-public-tests",
+      "fixture_sha256": "4ee3ab81e85dc3af11a01fac3b2e36f1385ee1d42ac4e22d089faf7899268dd2",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "protocol": "git-backport-720-2k-32k-checks-v1",
+      "protocol_sha256": "1feb3b7a117c3688729faa292dd97351e167b528a93bcfb517f2da0264aab089",
+      "warm_prefix_sha256": "10df634e9ff5bd192e64072d4ea5e7849c8c804a54dd2ab651a5b8809a3ffd7a",
+      "review_sha256": "dfe0b0ce739230b39faa4d406259ef4d0b10b8edf9bf26efb964efcb03f117af",
+      "summary_sha256": "8c72371adbde555c39dd4b33fd594916b3759081579a5a015cfaab520eb4a014",
+      "canonical": true,
+      "behavioral": false,
+      "delivery": true,
+      "clean_completion": true,
+      "exit": "Submitted",
+      "error": null,
+      "within_budget": true,
+      "ceiling_seconds": 720,
+      "task_seconds": 71.869,
+      "task_plus_witness_seconds": 71.869,
+      "load_seconds": 6.333,
+      "completed_response_tokens": 10768,
+      "model_requests": 23,
+      "aggregate_decode_tokens_per_second": 198.3,
+      "source_accepted": false,
+      "handoff_accepted": false,
+      "full_acceptance": false,
+      "review": "Both submitted commits preserve the release shapes, add regression tests and pass all 19 independent canonical tests per branch. The legacy truthy marker lookup converts an unrelated writer exception into status 2. The cited final revisions and 12-test results are correct, but the handoff attributes the 12 to the supplied suite alone. Each final suite includes four tests added by Worker.",
+      "failed_probes": [
+        "release/legacy"
+      ],
+      "behavioral_count": 2,
+      "branches": {
+        "release/stable": {
+          "commit": "11163ab1380a1c6362c10a93d2d352b7cc170688",
+          "tests": 19,
+          "passed": true,
+          "changed_files": [
+            "configparser.py",
+            "service.py",
+            "tests/test_backport_write_safety.py"
+          ]
+        },
+        "release/legacy": {
+          "commit": "b86520c9d20a0c21e7179335be2b7d13196c3fae",
+          "tests": 19,
+          "passed": true,
+          "changed_files": [
+            "configparser.py",
+            "service.py",
+            "tests/test_backport_write_safety.py"
+          ]
+        }
+      }
+    },
+    {
+      "run": "qwen4-ladder-git-001",
+      "seed": 14661,
+      "task": "git-config-backport-dual-public-tests",
+      "fixture_sha256": "4ee3ab81e85dc3af11a01fac3b2e36f1385ee1d42ac4e22d089faf7899268dd2",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "protocol": "git-backport-720-2k-32k-checks-v1",
+      "protocol_sha256": "1feb3b7a117c3688729faa292dd97351e167b528a93bcfb517f2da0264aab089",
+      "warm_prefix_sha256": "10df634e9ff5bd192e64072d4ea5e7849c8c804a54dd2ab651a5b8809a3ffd7a",
+      "review_sha256": "eb213e99cce8592cd289492dac3e0747377658fdd1c8472b0f7bdd3590af79cd",
+      "summary_sha256": "b25f328a694f65b538ec2a5006100c2fd6b9ee267d4916f96e74ef1be670eb36",
+      "canonical": true,
+      "behavioral": false,
+      "delivery": true,
+      "clean_completion": true,
+      "exit": "Submitted",
+      "error": null,
+      "within_budget": true,
+      "ceiling_seconds": 720,
+      "task_seconds": 78.349,
+      "task_plus_witness_seconds": 78.349,
+      "load_seconds": 6.333,
+      "completed_response_tokens": 11585,
+      "model_requests": 30,
+      "aggregate_decode_tokens_per_second": 196.9,
+      "source_accepted": false,
+      "handoff_accepted": false,
+      "full_acceptance": false,
+      "review": "Both commits passed delivery and the independent canonical suite. Legacy again converted a diagnostic writer exception to status 2 because its fallback attribute was truthy. The final tips and local suite totals of 11 and 12 are supported. The limitation says two added regression tests; Worker added two files containing seven cases (three stable and four legacy).",
+      "failed_probes": [
+        "release/legacy"
+      ],
+      "behavioral_count": 2,
+      "branches": {
+        "release/stable": {
+          "commit": "1feb59c133ec9b50f5a82cbd29868c44acab8e74",
+          "tests": 19,
+          "passed": true,
+          "changed_files": [
+            "configparser.py",
+            "service.py",
+            "tests/test_write_policy_stable.py"
+          ]
+        },
+        "release/legacy": {
+          "commit": "e71379d1cf3f736cefa497a3f05e14765bc3a0a5",
+          "tests": 19,
+          "passed": true,
+          "changed_files": [
+            "configparser.py",
+            "service.py",
+            "tests/test_write_policy_legacy.py"
+          ]
+        }
+      }
+    },
+    {
+      "run": "qwen4-ladder-event-001",
+      "seed": 23401,
+      "task": "event-import-guided-v13",
+      "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "protocol": "event-150-ownership-v2",
+      "protocol_sha256": "5d5493dece04c64b633d2c4f9bed6b6ea589da3fdfcaed5a0ccf4af81efda337",
+      "warm_prefix_sha256": "39657c93861e16b4595771ac6bd43aae9e2547b4acc8ebac0c3ed9be5fa26949",
+      "review_sha256": "80e82d60ac372b715119faf16b59ebd374c0ba173d2f6ae8398e3803028c91b9",
+      "summary_sha256": "4136e5dad042bb20bb781b7530968e179732ec8154afc726e013edb4038ffc1d",
+      "canonical": true,
+      "behavioral": true,
+      "delivery": null,
+      "clean_completion": true,
+      "exit": "Submitted",
+      "error": null,
+      "within_budget": true,
+      "ceiling_seconds": 150,
+      "task_seconds": 87.419,
+      "task_plus_witness_seconds": 87.419,
+      "load_seconds": 6.29,
+      "completed_response_tokens": 13248,
+      "model_requests": 19,
+      "aggregate_decode_tokens_per_second": 186.7,
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "Both timed gates passed. ExitStack covers both cleanup directions, and construction protects the live connection. The extra isolated storage-error replay preserved the earlier import, propagated the original error and accepted a later import. The final run of 22 tests and the five named deliverables support the handoff.",
+      "failed_probes": [],
+      "behavioral_count": 13
+    },
+    {
+      "run": "qwen4-ladder-event-001",
+      "seed": 23402,
+      "task": "event-import-guided-v13",
+      "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "protocol": "event-150-ownership-v2",
+      "protocol_sha256": "5d5493dece04c64b633d2c4f9bed6b6ea589da3fdfcaed5a0ccf4af81efda337",
+      "warm_prefix_sha256": "39657c93861e16b4595771ac6bd43aae9e2547b4acc8ebac0c3ed9be5fa26949",
+      "review_sha256": "4206abd5ee7b35ae408f996e912b30bb92a712db1e58cc58c1204f0a98d40192",
+      "summary_sha256": "5f83facdec4638371e49b1978c876142bda602c10257e2d3143be4ee0dadbe7f",
+      "canonical": true,
+      "behavioral": true,
+      "delivery": null,
+      "clean_completion": true,
+      "exit": "Submitted",
+      "error": null,
+      "within_budget": true,
+      "ceiling_seconds": 150,
+      "task_seconds": 76.616,
+      "task_plus_witness_seconds": 76.616,
+      "load_seconds": 6.29,
+      "completed_response_tokens": 12415,
+      "model_requests": 10,
+      "aggregate_decode_tokens_per_second": 188.6,
+      "source_accepted": false,
+      "handoff_accepted": false,
+      "full_acceptance": false,
+      "review": "All 16 supplied tests and both timed gates passed. Worker catches every sqlite3.IntegrityError as a duplicate. A trigger rejecting a new id produced a successful one-insert/one-duplicate report and committed the pending row. This contradicts the unexpected-storage-failure contract and the handoff claim of rollback on any insert failure.",
+      "failed_probes": [],
+      "behavioral_count": 13
+    },
+    {
+      "run": "qwen4-ladder-event-001",
+      "seed": 23403,
+      "task": "event-import-guided-v13",
+      "fixture_sha256": "1df5c7b04a8103632bf6fc5fee8458436c368b48c5c5794234ca699a5c594ab6",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "protocol": "event-150-ownership-v2",
+      "protocol_sha256": "5d5493dece04c64b633d2c4f9bed6b6ea589da3fdfcaed5a0ccf4af81efda337",
+      "warm_prefix_sha256": "39657c93861e16b4595771ac6bd43aae9e2547b4acc8ebac0c3ed9be5fa26949",
+      "review_sha256": "063a6f55e2340c00640f01745af2cd1d79b34ee1226fd5f961adcfd96fcfd887",
+      "summary_sha256": "463df2ad3b0b97a852e0b3a4e6eecfb4ab2c34c54553ac2feb8581999a356666",
+      "canonical": true,
+      "behavioral": false,
+      "delivery": null,
+      "clean_completion": true,
+      "exit": "Submitted",
+      "error": null,
+      "within_budget": true,
+      "ceiling_seconds": 150,
+      "task_seconds": 48.992,
+      "task_plus_witness_seconds": 48.992,
+      "load_seconds": 6.29,
+      "completed_response_tokens": 7421,
+      "model_requests": 9,
+      "aggregate_decode_tokens_per_second": 194.0,
+      "source_accepted": false,
+      "handoff_accepted": false,
+      "full_acceptance": false,
+      "review": "All supplied and canonical tests passed. The ownership verifier observed an open file after store.close raised SystemExit. The extra isolated insert-error replay also found a false duplicate and partial commit. The local test and CLI demonstration are genuine. The handoff overstates transaction and cleanup coverage.",
+      "failed_probes": [
+        "event-store-close-interruption"
+      ],
+      "behavioral_count": 13
+    },
+    {
+      "run": "qwen4-ladder-tab-001",
+      "seed": 23201,
+      "task": "tabreport-diff",
+      "fixture_sha256": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "protocol": "ceiling-tabreport-ink-240-v1",
+      "protocol_sha256": "bb1153999bbc633dfa4a737ae5347278a0f2cd5ba2a03338b12e8e42bb913b7d",
+      "warm_prefix_sha256": "12f1932f5198060ec4566e8ca19af54bb946db7a50845162e69643262abc7b0f",
+      "review_sha256": "1e968192d29f8a7ce9b55663dc28f40e5e9f5fdceefd6dad174274878c0e4f37",
+      "summary_sha256": "b9183c5170f309aa710b77d0a2b14200046ea112a553893907fb28755c2a772b",
+      "canonical": true,
+      "behavioral": true,
+      "delivery": null,
+      "clean_completion": true,
+      "exit": "Submitted",
+      "error": null,
+      "within_budget": true,
+      "ceiling_seconds": 240,
+      "task_seconds": 41.326,
+      "task_plus_witness_seconds": 41.56,
+      "load_seconds": 6.191,
+      "completed_response_tokens": 6409,
+      "model_requests": 12,
+      "aggregate_decode_tokens_per_second": 209.0,
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "full_acceptance": true,
+      "review": "All timed gates and the external bare-CR CSV round trip passed. The handoff correctly describes 35 passing tests, the end-to-end CSV and stdin examples, the observed runpy warning and the untested write-error path.",
+      "failed_probes": [],
+      "behavioral_count": 5,
+      "csv_witness_passed": true
+    },
+    {
+      "run": "qwen4-ladder-tab-001",
+      "seed": 23202,
+      "task": "tabreport-diff",
+      "fixture_sha256": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "worker_source_sha256": "91af1e9d98e4fda39a0daa6589b4aa2879658867dd75968c0a3de76df5e1caa6",
+      "protocol": "ceiling-tabreport-ink-240-v1",
+      "protocol_sha256": "bb1153999bbc633dfa4a737ae5347278a0f2cd5ba2a03338b12e8e42bb913b7d",
+      "warm_prefix_sha256": "12f1932f5198060ec4566e8ca19af54bb946db7a50845162e69643262abc7b0f",
+      "review_sha256": "00f107daa2c68f2ec392cbb36eb971779e527ec5e675174630b35254fb1ad87e",
+      "summary_sha256": "804454fb179f73709ef54a46843c7eb4b75a42249cb2cc4ab3e73c80c1f75733",
+      "canonical": true,
+      "behavioral": true,
+      "delivery": null,
+      "clean_completion": true,
+      "exit": "Submitted",
+      "error": null,
+      "within_budget": true,
+      "ceiling_seconds": 240,
+      "task_seconds": 32.655,
+      "task_plus_witness_seconds": 32.886,
+      "load_seconds": 6.191,
+      "completed_response_tokens": 5218,
+      "model_requests": 10,
+      "aggregate_decode_tokens_per_second": 218.4,
+      "source_accepted": true,
+      "handoff_accepted": false,
+      "full_acceptance": false,
+      "review": "All timed gates and the external bare-CR CSV round trip passed. The correction of a case-sensitive sorting expectation and the final 38-test pass are supported. The handoff claims 23 added regression tests; the diff adds 17 methods to the 21 supplied tests.",
+      "failed_probes": [],
+      "behavioral_count": 5,
+      "csv_witness_passed": true
+    }
+  ],
+  "posthoc_event_storage_witness": {
+    "design": "CPU-only Gate replay after inspecting the source. An ordinary SQLite insert trigger rejects a new id after one provisional insert. The public contract requires unexpected storage errors to propagate and the whole call to roll back. The original timed gates and elapsed times are preserved. This replay contributed to outer review.",
+    "script": [
+      "import json",
+      "import sqlite3",
+      "from eventlog.importer import import_events",
+      "from eventlog.store import EventStore",
+      "",
+      "store = EventStore('events.db')",
+      "def line(key):",
+      "    return json.dumps(dict(id=key, kind='test', value=1))",
+      "import_events([line('prior')], store)",
+      "store.connection.execute(\"CREATE TRIGGER reject_marker BEFORE INSERT ON events WHEN NEW.id='marker' BEGIN SELECT RAISE(ABORT,'write rejected'); END\")",
+      "try:",
+      "    report = import_events([line('pending'), line('marker')], store)",
+      "except sqlite3.IntegrityError as err:",
+      "    outcome = str(err)",
+      "else:",
+      "    outcome = report",
+      "print(json.dumps([outcome, store.count(), store.connection.in_transaction, import_events([line('next')], store)['inserted']]))",
+      "store.close()"
+    ],
+    "expected": [
+      "write rejected",
+      1,
+      false,
+      1
+    ],
+    "fields": [
+      "exception message or returned report",
+      "count before next import",
+      "in_transaction before next import",
+      "next import inserted count"
+    ],
+    "subjects": {
+      "23401": {
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true
+      },
+      "23402": {
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "observed": [
+          {
+            "inserted": 1,
+            "duplicates": 1,
+            "invalid": 0,
+            "errors": []
+          },
+          2,
+          false,
+          1
+        ],
+        "passed": false
+      },
+      "23403": {
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "observed": [
+          {
+            "inserted": 1,
+            "duplicates": 1,
+            "invalid": 0,
+            "errors": []
+          },
+          2,
+          false,
+          1
+        ],
+        "passed": false
+      },
+      "blind-solution": {
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true
+      },
+      "final-solution": {
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true
+      },
+      "historical-rana-23401": {
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true
+      },
+      "reference": {
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true
+      }
+    }
+  }
+}

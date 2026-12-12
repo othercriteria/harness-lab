@@ -69,3 +69,5 @@ For the Worker context and effort comparison, use the exact `profile` for each r
 ```bash
 python examples/harbor-terminus/pair.py "$HARBOR_SMOKE_ROOT" vim-worker-32k-medium large-scale-text-editing worker --profile inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512 --seed 19550
 ```
+
+Qwen4 later earned full reward on this task in 564.3 agent seconds with the longer per-command timeout. Its first byte-exact comparison came after 113.9 seconds. [Qwen4 trial and comparison limits](../../docs/december-model-intake.md#qwen4-on-the-million-row-vim-task)
