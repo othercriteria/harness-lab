@@ -269,7 +269,7 @@ The external pi adapter stages the pinned CLI on the controller and routes its n
 
 The calendar task exercises all three agents on a fresh set of constraints and checks integrity of the inputs after submission. [Generation budgets and calendar scheduling](scheduling.md)
 
-On the accelerated Inkling profiles, Worker interrupts exact reasoning loops by default and returns working notes through one copy with a warning. Use `--no-worker-reasoning-loop` for a blocking comparison. The Coq replay and live pilot give the observed trigger positions, costs and outcomes. [Running the detector and interpreting its results](reasoning-repetition.md#running-the-online-detector)
+On the accelerated stock Inkling profiles, Worker interrupts exact reasoning loops by default and returns working notes through one copy with a warning. Use `--no-worker-reasoning-loop` for a blocking comparison. The Coq replay and live pilot give the observed trigger positions, costs and outcomes. [Running the detector and interpreting its results](reasoning-repetition.md#running-the-online-detector)
 
 The offline multi-source data merger uses separate pinned agent and verifier images. Its supplemental audit checks all four merged rows and all three conflict records. [Prepare and audit the data merger](merger.md)
 
@@ -284,3 +284,5 @@ The heavier-model qualification separates native tool handling, artifact correct
 The COBOL modernization task compares a Python ledger port with the original compiled program. Its byte-level checks compare Worker, Terminus-2 and pi across Inkling effort settings. A Qwen trial shows Terminus-2 resuming tool use after running out of reply space. [COBOL modernization results and reproduction](cobol-modernization.md)
 
 For a single Inkling Terminus-2 trial, pass `--completion-aware` to `pair.py` after the task and runner. This opt-in adapter can shorten the final wait in a terminal batch when Bash has returned from the submitted command. The trial records the adapter identity and writes requested time, elapsed time and the decision for each delivered command to `agent/terminal-waits.jsonl`. The default comparison still uses stock Inkling Terminus-2. [Pacing experiment and Vim task](large-scale-text-editing.md)
+
+The December screen also admits the 32K Swift-Inkling DSpark2 and Qwen4 MTP2 recipes for Worker. Both use their server-configured template effort and registered sampling settings during warmup and scored calls. Their first qualification runs use the blocking client. On skaia the Qwen4 profile has a monitored VRAM exception specific to the pinned configuration. [Recipe qualification and results](../../docs/december-model-intake.md#javascript-git-and-terminal-bench-21)
