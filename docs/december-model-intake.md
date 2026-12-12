@@ -62,6 +62,24 @@ Swift's published text configuration sets `is_varloop` to false. The research ch
 
 The cheapest proxy is to sweep a **small nonzero visible reasoning budget** at fixed depth, then compare depths at that budget. Swift's potential advantage is choosing which work to skip, something a hard cap cannot teach. If the recipes win on different kinds of work, select between them before dispatch and count model load plus prefix warmup on switches. A research alternative would distill verified Swift trajectories into the variable-depth student and retest each depth on untouched tasks. That approach needs training and a fresh qualification campaign. These runs establish the inference controls only.
 
+## JavaScript, Git and Terminal-Bench 2.1
+
+The ladder used seed 23201 and Harbor used seed 19550. On Harbor we crossed the two assignments after both initial artifacts passed. Each ladder recipe ran the existing 30-second JavaScript release-selection and 60-second single-branch Git backport protocols once per task. The times below start with a warm server and include the independent ladder checks. All six submitted correct artifacts and supported their handoffs. On Git the grader checked the submitted branch, commit ancestry, preserved refs, tests and behavior. [Per-attempt evidence](../results/december-worker-breadth.json)
+
+| Worker recipe | JavaScript | Git backport |
+| --- | ---: | ---: |
+| Swift-Inkling, medium effort | 6.9 s | 14.8 s |
+| Qwen4, low effort with two draft tokens | 8.4 s | 11.5 s |
+| Variable-loop Inkling, three passes and zero reasoning budget | 8.0 s | 16.9 s |
+
+The variable-loop model emitted no visible reasoning in either run. The reigning stock Inkling recipe has three accepted runs at each ceiling. Its JavaScript run at the same seed took 7.7 seconds. Its Git runs used different seeds and took 20.2–25.5 seconds. Even the smallest observed model loads in the new panel took 6.4 seconds, so switching models for a short job can cost more than the observed difference between warm recipes. [Historical ladder results](ladder.md)
+
+On Harbor, Qwen4 completed the induction proof in `prove-plus-comm` in **5.6 agent seconds**, using 624 completion tokens across four responses. Swift used 7,450 tokens across thirteen responses and took **60.8 seconds**. Both completed the supplied induction and invoked `coqc`. A separate audit checked the theorem type, kernel and assumptions for each submitted object and for a fresh build of each source. Historical stock Inkling runs at seed 21841 also passed at low, medium and high effort in 46.5, 69.8 and 77.2 agent seconds respectively. One attempt at each setting gives limited evidence about relative speed. [Historical effort panel](../results/harbor-inkling-effort-breadth.json)
+
+On `polyglot-rust-c`, Qwen4 submitted source in **223.6 agent seconds** and earned upstream reward 1. Independent fresh Rust and C++ compilations both passed the eight bounded inputs through `N=42`. Both also passed 46 and 47, then failed the additional precision cases at 92, 93, 94 and 100. The handoff disclosed the limited integer range but claimed g++ 13.2.0 despite the version probe reporting 13.3.0. The earlier Flash-Next run took **728.7 seconds** and passed every additional precision case. It used the same task checksum, image IDs and 900-second ceiling and a different seed (21841). Qwen4 was faster in these samples; Flash-Next delivered a wider numerical range. [Flash-Next comparison](../results/harbor-flash-next-cpu39-172.json) · [December cells](../results/december-worker-breadth.json)
+
+Swift reached the 900-second polyglot ceiling without exporting a source file. Its only completed tool call inspected the compilers. Four completed responses ran out of output tokens, and the final request was still in flight when Harbor stopped the trial. Replaying stock Inkling’s exact-repetition detector on the completed reasoning identified a loop in just one response. It would have detected that loop after 58,516 of 89,001 reasoning bytes. Most of the observed cost falls outside that detector's scope. Both Harbor sessions restored their entry-state services. Qwen4’s minimum sampled free VRAM was 382 MiB on the polyglot and 385 MiB on Coq.
+
 ## Running a recipe
 
 The recipe entries pin target files, optional draft files, backend revision, binary digest, sampling and launch flags. On x86-64 Linux, `nix build .#qwen4-llama-server` realizes the optional b13171 CUDA 12.8 binary used for Qwen4, DFlash2 and the variable-loop profiles. For a new host, check that the binary and weight locations in your chosen registry entry match your installation. The scored ladder selection is separately versioned. [Profiles](../configs/servers.json) · [Ladder procedure](ladder.md#choosing-a-recipe-for-your-workstation)

@@ -18,8 +18,13 @@ ACCELERATED_INKLING = (
     INKLING_LOW_PROFILE,
     *INKLING_64K_PROFILES,
 )
-MODEL_PROFILES = (
+REGISTRY_SAMPLED_WORKER_PROFILES = (
     FLASH_NEXT_PROFILE,
+    "qwen4-35b-iq4xs-32k-low-mtp2",
+    "swift-inkling-iq4nl-32k-dspark2-medium",
+)
+MODEL_PROFILES = (
+    *REGISTRY_SAMPLED_WORKER_PROFILES,
     GPT_OSS_LOW_PROFILE,
     QWEN_PROFILE,
     INKLING_PROFILE,
@@ -30,7 +35,7 @@ MODEL_PROFILES = (
 def validate_runner(profile, runner):
     if profile in (
         GPT_OSS_LOW_PROFILE,
-        FLASH_NEXT_PROFILE,
+        *REGISTRY_SAMPLED_WORKER_PROFILES,
         *INKLING_64K_PROFILES,
     ) and runner not in {
         "worker",
@@ -63,9 +68,8 @@ def worker_inference(profile, limits):
     if profile != QWEN_PROFILE:
         limits.pop("reasoning_budget_tokens")
         limits.pop("reasoning_deadline")
-    if profile == FLASH_NEXT_PROFILE:
-        # The pinned template enables thinking, xhigh effort and history by default.
-        # Leave template kwargs absent, as in the qualified mapped requests.
+    if profile in REGISTRY_SAMPLED_WORKER_PROFILES:
+        # The registered server controls the template and effort for these profiles.
         return json.loads((LAB / "configs/servers.json").read_bytes())[profile][
             "sampling"
         ]

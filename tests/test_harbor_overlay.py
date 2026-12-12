@@ -237,6 +237,32 @@ class PiRequestTests(unittest.TestCase):
 
 
 class HarborBudgetTests(unittest.TestCase):
+    def test_december_profiles_use_registered_sampling_for_worker_only(self):
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        registry = json.loads((profile.LAB / "configs/servers.json").read_bytes())
+        for recipe in (
+            "qwen4-35b-iq4xs-32k-low-mtp2",
+            "swift-inkling-iq4nl-32k-dspark2-medium",
+        ):
+            with self.subTest(recipe=recipe):
+                self.assertEqual(
+                    profile.model_name(recipe), registry[recipe]["artifact"]["id"]
+                )
+                profile.validate_runner(recipe, "worker")
+                for runner in (None, "terminus-2", "pi"):
+                    with self.assertRaises(ValueError):
+                        profile.validate_runner(recipe, runner)
+                limits = {
+                    "reasoning_budget_tokens": 2048,
+                    "reasoning_deadline": {},
+                    "context_capacity_tokens": 32768,
+                }
+                self.assertEqual(
+                    profile.worker_inference(recipe, limits),
+                    registry[recipe]["sampling"],
+                )
+                self.assertEqual(limits, {"context_capacity_tokens": 32768})
+
     def test_gpt_oss_uses_qualified_worker_inference_for_warm_and_scored_calls(self):
         profile = import_module("examples.harbor-terminus.worker_profile")
         recipe = profile.GPT_OSS_LOW_PROFILE
