@@ -35,6 +35,11 @@ class CommandTimeoutTests(unittest.TestCase):
                     [calls[0], call("run_checks", {"timeout_seconds": invalid})], 60
                 )
 
+    def test_long_explicit_wait_respects_time_reserved_for_handoff(self):
+        self.assertEqual(effective_timeout(120, 10, 120, 900, reserve=5), 120)
+        self.assertEqual(effective_timeout(120, 10, 120, 69, reserve=5), 64)
+        self.assertEqual(effective_timeout(None, 10, 120, 900, reserve=5), 10)
+
     def test_bounds_and_legacy_schemas(self):
         schema = {
             "function": {"parameters": {"properties": {"command": {"type": "string"}}}}

@@ -1382,6 +1382,12 @@ class IsolatedEnvironment:
             "truncated": len(text) > TOOL_OUTPUT_CHARS,
             "exception_info": result.get("stopped_by") or result.get("error") or "",
         }
+        cleanup = result.get("quiescence") or {}
+        if cleanup.get("verified") is True and cleanup.get("reaped_descendants", 0) > 0:
+            output["process_cleanup"] = {
+                "reaped_descendants": cleanup["reaped_descendants"],
+                "detail": "Background processes from this command have ended.",
+            }
         if self.agent_deadline is not None:
             output["remaining_agent_seconds"] = max(
                 0.0, round(self.agent_deadline - time.monotonic(), 1)
