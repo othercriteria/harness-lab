@@ -1,6 +1,6 @@
 # Event importer ownership
 
-Event v13 stays diagnostic. The working ladder retains its 150 s v12 selection under its original qualification. The comparison used a familiar development fixture on the reference workstation. No recipe reached the predeclared threshold of two full results on three matched seeds at 150 s. Reliability on fresh tasks remains unmeasured.
+Event v13 stays diagnostic. The working ladder retains its 150 s v12 selection under its original qualification. The comparison used a familiar development fixture on the reference workstation. In the initial four-recipe comparison, no recipe reached the predeclared threshold of two full results on three matched seeds at 150 s. Reliability on fresh tasks remains unmeasured.
 
 ## What the revision tests
 
@@ -29,3 +29,5 @@ One medium-effort Inkling submission (seed 23401) passed every timed check. Its 
 The post-hoc diagnostic replayed both directions on each sealed workspace in the isolated evaluator, substituting `SystemExit` for the injected `OSError` in the supplied file-close and private store-close tests. The reference and both blind solutions passed both directions. Another Inkling submission used `ExitStack` correctly but caught only `Exception` around initialization. In a separate isolated replay, its explicit constructor commit raised `SystemExit` and left the acquired connection open. For this check, the existing conditional commit test used `SystemExit` in place of `OperationalError`. The reference and both blind implementations passed. A successful diagnostic alone does not establish that an incomplete artifact can perform an import.
 
 Low-effort Inkling passed both timed suites on all three attempts in 70.6–84.1 s. All three artifacts missed at least one of these ownership obligations. RANA produced a fully accepted artifact at 134.9 s on the first seed. Base Qwen provided a different example on seed 23402. Its implementation met the contract, but its handoff said database-open failures return exit 2 with a one-line diagnostic. The CLI lets SQLite’s exception propagate. The contract leaves that behavior open, so the artifact passed and the handoff failed. The per-trial receipt preserves both the timed data and the later diagnostics. [Versioned verifier and replay of the sealed workspaces](../examples/checking-event-verifier/README.md)
+
+Qwen4 subsequently earned one fully reviewed result on the same three seeds with the strengthened ownership verifier. Two submissions classified an unrelated SQLite write rejection as a duplicate. One of those passed both timed test suites. [Qwen4 source review and isolated diagnostic](december-model-intake.md#qwen4-on-the-longer-ladder-tasks)

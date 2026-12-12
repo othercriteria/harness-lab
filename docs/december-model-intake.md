@@ -80,6 +80,28 @@ On `polyglot-rust-c`, Qwen4 submitted source in **223.6 agent seconds** and earn
 
 Swift reached the 900-second polyglot ceiling without exporting a source file. Its only completed tool call inspected the compilers. Four completed responses ran out of output tokens, and the final request was still in flight when Harbor stopped the trial. Replaying stock Inkling’s exact-repetition detector on the completed reasoning identified a loop in just one response. It would have detected that loop after 58,516 of 89,001 reasoning bytes. Most of the observed cost falls outside that detector's scope. Both Harbor sessions restored their entry-state services. Qwen4’s minimum sampled free VRAM was 382 MiB on the polyglot and 385 MiB on Coq.
 
+## Qwen4 on the longer ladder tasks
+
+The same 32K, low-effort, two-draft-token Qwen4 recipe ran seven warm trials on three familiar tasks. All seven passed their canonical tests and submitted in time. Three artifacts survived independent behavioral checks and source review. Two also had an accurate handoff. The table includes the separate CSV replay time on Tabreport. The Git task retained its existing 2,048-token per-request thinking cap. [Per-trial results, handoff findings and storage replay](../results/qwen4-ladder-qualification.json)
+
+| Task | Accepted artifacts | Full results | Ready-model range |
+| --- | ---: | ---: | ---: |
+| Two-branch Git backport | 0/2 | 0/2 | 71.9–78.3 s |
+| Event importer v13 | 1/3 | 1/3 | 49.0–87.4 s |
+| Tabreport diff | 2/2 | 1/2 | 32.9–41.6 s |
+
+Both Git attempts delivered two valid commits with passing branch tests. Both legacy branches converted an unrelated error from the diagnostic writer into a usage-error exit. The stable branches handled it correctly. The historical incumbent also missed that behavior on these two seeds under the revised verifier. [Git verifier replay](../examples/checking-backport-verifier/README.md)
+
+On Event, the first attempt handled transaction failure and resource cleanup, with an accurate handoff at 87.4 seconds. The second passed all 28 canonical tests and all 13 behavioral probes, but caught every SQLite integrity error as a duplicate. In a separate replay a trigger rejected a new id after a provisional insert. Worker reported one duplicate and committed the provisional row. The third made the same mistake and also left an input file open when closing the store raised an interruption. The reference, both blind submissions and the previously accepted RANA submission propagated the original error and rolled back in the replay. Qwen4 earned one full result against the existing two-of-three threshold. [Event comparison and selection rule](event-importer-v13.md)
+
+Both Tabreport implementations round-tripped an embedded carriage return in CSV. The faster handoff claimed 23 added regression tests. Its diff added 17 to the 21 supplied tests. On the same seeds RANA earned two full results in 209.6–258.0 seconds. Qwen4 is a promising choice when artifact turnaround matters, with a substantial timing advantage in this pair. There is still little evidence on its handoff reliability. The lowest sampled free VRAM in the ladder batch was 304 MiB, on Event.
+
+## Qwen4 on the million-row Vim task
+
+Worker submitted a seven-line Vim script with three distinct macros totaling 92 keystrokes. It transformed the million-row input byte-for-byte, and running it again preserved the result. Harbor awarded reward 1 with all five checks passing. Agent time was **564.3 seconds** and verifier time was **85.9 seconds**. The first script already matched the full file 113.9 seconds into the attempt. Worker spent much of the remaining time timing variants and adding idempotency, which the public brief did not require. Tool calls occupied 413.0 seconds of agent time. [Qwen4 timing, artifact identity and review](../results/qwen4-harbor-vim.json)
+
+Earlier 32K and 64K low-effort Inkling attempts reached the 1,200-second limit. The medium-effort versions succeeded in 970.0 and 1,198.7 agent seconds. All five runs used the same task bytes, images, seed and ceiling. Current Worker can give a shell command up to 120 seconds, up from 60. Qwen4's first successful full-file check took 66.9 seconds on its own. A model-only timing comparison would require rerunning Inkling with the current Worker. [Historical Vim panel](../results/harbor-vim-worker-recipes.json)
+
 ## Running a recipe
 
 The recipe entries pin target files, optional draft files, backend revision, binary digest, sampling and launch flags. On x86-64 Linux, `nix build .#qwen4-llama-server` realizes the optional b13171 CUDA 12.8 binary used for Qwen4, DFlash2 and the variable-loop profiles. For a new host, check that the binary and weight locations in your chosen registry entry match your installation. The scored ladder selection is separately versioned. [Profiles](../configs/servers.json) · [Ladder procedure](ladder.md#choosing-a-recipe-for-your-workstation)
