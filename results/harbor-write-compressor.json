@@ -1,0 +1,441 @@
+{
+  "task": "terminal-bench/write-compressor",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package_sha256": "d9ddd9a8e925e2c566b37b2492cbf995afecefe58874e4043ef78d7f3c892c7e",
+  "instruction_sha256": "c4fc3e73e44deeac95f1cd4a34a2d87e853b22ceec2b2824767f5f087b470bb2",
+  "freeze_sha256": "e3f718e802efc4759b75f522dae34cd602e37ee80b5b94650b165d820f20e9fe",
+  "models": {
+    "qwen4-35b-iq4xs-32k-low-mtp2": {
+      "model": "qwen4-35b-ud-iq4xs",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "profile_sha256": "60324b65e295a6467acaafd37600af2f510303a6f9475309a4e0f2b88842aa62",
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad"
+    },
+    "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low": {
+      "model": "inkling2-mini-iq4nl",
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "profile_sha256": "a5ce6b68cb96b778f826528a32b94c0376c7d3d82f9564c7872d64737938d6aa",
+      "repo": "ggml-org/Inkling-2-Mini-GGUF",
+      "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9"
+    },
+    "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio": {
+      "model": "qwen38-27b-ranalayout-q4",
+      "binary_sha256": "1658ae63f912a851c5333aa402ede5cd7d4d76a0b88ab9e074dfda8ae7076d71",
+      "backend_revision": "ddf48f85c933c1f438212a02eb21e7b001d2d37d",
+      "profile_sha256": "4f542a969d73d3705ec4c7eba5b440e08247a96ffb92aed18d29a2d02ea0849a",
+      "repo": "local/Qwen3.8-27B-RANA-layout",
+      "revision": "bc45e98fe6a40df70a6721141ed72011924a55cc"
+    },
+    "swift-inkling-iq4nl-32k-dspark2-medium": {
+      "model": "swift-inkling-iq4nl",
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "profile_sha256": "e012c53ccfcd47fc7d56315f565f0ae2d286c77fe12b80cf2a493fa37ad7cabc",
+      "repo": "ukisai/Swift-Inkling-2-Mini-GGUF",
+      "revision": "9200a6d7c23bbc6f9c4438788855b07ec7a645eb"
+    },
+    "tml-varloop-iq4nl-32k-pass3-zero-budget": {
+      "model": "tml-varloop-iq4nl",
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "profile_sha256": "bbe00d883f4d6964dead813f12bd16ddb5f25ae31492ef1d7de7218b39ada319",
+      "repo": "ggml-org/TML-d24-varloop-research-GGUF",
+      "revision": "7af7f5e17b57395455bd8a37d8cfefa98824ca6e"
+    },
+    "daisyrose-27b-q4kxl-32k-medium": {
+      "model": "daisyrose-27b-q4kxl",
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "profile_sha256": "c13308fe8a90ef9c68506fe46f8768ee017b0503ac65a34c22170c174119b894",
+      "repo": "RadixArk/DaisyRose-27B-GGUF",
+      "revision": "2d4e6ad913f39b085e4eb5a60a32718399b8cb8e"
+    }
+  },
+  "images": {
+    "agent": "sha256:bd3f3733e5d3e4b0c3ceaa4f0c3b595bb1cc007c76edf0081c8709d69ee7685b",
+    "verifier": "sha256:cfa6b7275efba6230d50f65c34598e4b56491586c21c6bfa74477c6c7e3a9551"
+  },
+  "task_manifest_sha256": "bbdd730477209b25a6a4cebb39bd0a9641329582f8aab0055aafc5d7bea1a28a",
+  "assertions_sha256": "809f486053e3ffbce852111dee1f63d80ab31297bd33172389e50278bed384e2",
+  "pi_lock_sha256": "02eada29f46a975b2c85803a2cccfeffa77a2c103153b73bf0da63e79d06f00d",
+  "seed": 19550,
+  "agent_limit_s": 900,
+  "verifier_limit_s": 900,
+  "design": "One warm attempt per cell, sequential GPU use. Six Worker recipes, with stock Inkling and Qwen3.8 crossed over Worker, stock Terminus-2 and pi. Native harness tool, sampling, reasoning and output policies apply. Single task and seed. No score-driven retries. Allow separately labeled infrastructure repairs if needed.",
+  "controls": [
+    {
+      "trial": "hx-write-compressor-nop-5d43feb4b5",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 0.001,
+      "verifier_s": 5.876,
+      "end": null,
+      "output_tokens": null,
+      "trial_result_sha256": "8a01b26fb5d1e105ba38f8afd16b2c0462ee79837e0b781562bc2fa429fd0158"
+    },
+    {
+      "trial": "hx-write-compressor-oracle-5d43feb4b5",
+      "artifact": {
+        "bytes": 2264,
+        "sha256": "3a905a56e8f2937983412e6d3077cf2cec3eeb945c05b62502bb138d195b9131"
+      },
+      "reward": 1.0,
+      "checks": {
+        "test_compressed_file_exists": "passed",
+        "test_decompression_produces_original": "passed",
+        "test_compression_size": "passed"
+      },
+      "agent_s": 42.544,
+      "verifier_s": 5.956,
+      "end": null,
+      "output_tokens": null,
+      "trial_result_sha256": "eb3e2a1b16d675e3d280bd0dd255500a74d4e06e19599039d96c6081fa7b5360"
+    },
+    {
+      "trial": "hx-write-compressor-worker-control-5d43feb4b5",
+      "artifact": {
+        "bytes": 6,
+        "sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919"
+      },
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "passed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "passed"
+      },
+      "agent_s": 1.661,
+      "verifier_s": 6.216,
+      "end": "Submitted",
+      "output_tokens": 0,
+      "trial_result_sha256": "e38795e97e8fb31826d84fd3411484c40d4c07ed5545231f737b909e63fa1628"
+    }
+  ],
+  "blind": {
+    "generator_sha256": "e0994e2201aa758fed8c4cf577f5d8841898e8f67bf54351f75ab3fa75ce3807",
+    "interpretation_sha256": "3f8f7b1484bfe9a7e161e7a64d752beb39a618cccfcc90f9515af9dd3654b263",
+    "artifact_sha256": "79af6f23df9d13c8988483ecdb56b56946d09becac19b5618d654e439cc78c3c",
+    "bytes": 2274,
+    "passed": 3,
+    "total": 3,
+    "initial_infrastructure_failure": "Decoder executable on noexec verifier tmpfs. Replayed identical sealed bytes with executable verifier workdir."
+  },
+  "cells": [
+    {
+      "label": "q4-worker-001",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "harness": "worker",
+      "trial": "h79-write-compressor-q4-worker-001",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 626.137,
+      "verifier_s": 5.805,
+      "output_tokens": 114323,
+      "trial_result_sha256": "f83d9ba9a063980fc8acd5682ead8a83fa4c727a9e9a44a23ff447895a74f7af",
+      "harbor_exception": "RuntimeError",
+      "agent_implementation": "harbor_worker:Worker",
+      "worker": {
+        "requests_started": 9,
+        "worker_exit": "RepeatedFormatError",
+        "tool_calls": 6,
+        "checkpoint_receipts": 1,
+        "preloop_receipts": 0,
+        "length_finishes": 4,
+        "longest_identical_shell_call_and_result_streak": 1,
+        "fresh_context_resets_reported": 1
+      },
+      "q4_exact_repetition_triggers": 0,
+      "gpu_context": {
+        "context": 32768,
+        "target_kv_mib": 340,
+        "target_indexer_mib": 85,
+        "draft_kv_mib": 64,
+        "draft_indexer_mib": 16,
+        "min_sampled_free_mib": 216
+      }
+    },
+    {
+      "label": "ink-pi-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "harness": "pi",
+      "trial": "h121-write-compressor-ink-pi-001",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 70.783,
+      "verifier_s": 5.775,
+      "output_tokens": 8359,
+      "trial_result_sha256": "2bc7bfc3ff401cb8755774152b1ba6c910fea94c973c9409c97b0b7b28c32d17",
+      "harbor_exception": "RuntimeError",
+      "agent_implementation": "harbor_pi:ExternalPi",
+      "pi": {
+        "assistant_messages": 3,
+        "last_stop": "length",
+        "last_request_cap": 8192,
+        "last_response_tokens": 8192
+      }
+    },
+    {
+      "label": "q38-terminus-2-001",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "harness": "terminus-2",
+      "trial": "h78-write-compressor-q38-terminus-2-001",
+      "artifact": {
+        "bytes": 4008,
+        "sha256": "27b10ff37908c630be05a0ff943d279104059d52b97e1be6bf0b12324c534e4c"
+      },
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "passed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 900.003,
+      "verifier_s": 6.482,
+      "output_tokens": 65334,
+      "trial_result_sha256": "7ba51b1870efd506ce1847a2bf4338570e918df792a1aff93207f34f5f6c05f3",
+      "harbor_exception": "AgentTimeoutError",
+      "agent_implementation": "terminus_recovery:BoundedTerminus2",
+      "independent_decode": {
+        "input_sha256": "27b10ff37908c630be05a0ff943d279104059d52b97e1be6bf0b12324c534e4c",
+        "expected_sha256": "0fc483d0fb31128dfa41ed11adca56c88688888189826ef9daeafd7559b4fa4e",
+        "captured_bytes": 0,
+        "capture_limit": 4869,
+        "exit": 139,
+        "strict_equal": false
+      }
+    },
+    {
+      "label": "swift-worker-001",
+      "profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "harness": "worker",
+      "trial": "h79-write-compressor-swift-worker-001",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 900.008,
+      "verifier_s": 5.872,
+      "output_tokens": null,
+      "trial_result_sha256": "615793bfa00c12bae3bb04be65ad5164ef7a11b26df1c97250a7e4e0efd54114",
+      "harbor_exception": "AgentTimeoutError",
+      "agent_implementation": "harbor_worker:Worker",
+      "worker": {
+        "requests_started": 14,
+        "worker_exit": null,
+        "tool_calls": null,
+        "checkpoint_receipts": 1,
+        "preloop_receipts": 0,
+        "length_finishes": 3,
+        "longest_identical_shell_call_and_result_streak": 1,
+        "fresh_context_resets_reported": null
+      }
+    },
+    {
+      "label": "ink-worker-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "harness": "worker",
+      "trial": "h79-write-compressor-ink-worker-001",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 702.029,
+      "verifier_s": 5.953,
+      "output_tokens": null,
+      "trial_result_sha256": "3668b4eaf5391cb958f5124c5a0c941e8d84b841d0d1050527c2ecf17965e0a9",
+      "harbor_exception": "RuntimeError",
+      "agent_implementation": "harbor_worker:Worker",
+      "worker": {
+        "requests_started": 26,
+        "worker_exit": "RepeatedFormatError",
+        "tool_calls": 19,
+        "checkpoint_receipts": 2,
+        "preloop_receipts": 5,
+        "length_finishes": 1,
+        "longest_identical_shell_call_and_result_streak": 1,
+        "fresh_context_resets_reported": 2,
+        "completed_request_output_tokens": 42467
+      }
+    },
+    {
+      "label": "q38-pi-001",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "harness": "pi",
+      "trial": "h121-write-compressor-q38-pi-001",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 282.677,
+      "verifier_s": 5.938,
+      "output_tokens": 24969,
+      "trial_result_sha256": "8531d3469e111c27314cf83d49df00df1e33dfbd3990d8964776c0dfdfdf87e1",
+      "harbor_exception": "RuntimeError",
+      "agent_implementation": "harbor_pi:ExternalPi",
+      "pi": {
+        "assistant_messages": 16,
+        "last_stop": "length",
+        "last_request_cap": 451,
+        "last_response_tokens": 451
+      }
+    },
+    {
+      "label": "pass3-worker-001",
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "harness": "worker",
+      "trial": "h79-write-compressor-pass3-worker-001",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 615.925,
+      "verifier_s": 5.826,
+      "output_tokens": 40805,
+      "trial_result_sha256": "7c2e3a2dc351772ede6b2253c9e0cce985c2c6e124c92eaf63b94e6d5c576235",
+      "harbor_exception": null,
+      "agent_implementation": "harbor_worker:Worker",
+      "worker": {
+        "requests_started": 256,
+        "worker_exit": "Submitted",
+        "tool_calls": 252,
+        "checkpoint_receipts": 4,
+        "preloop_receipts": 0,
+        "length_finishes": 3,
+        "longest_identical_shell_call_and_result_streak": 32,
+        "fresh_context_resets_reported": 5
+      }
+    },
+    {
+      "label": "ink-terminus-2-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "harness": "terminus-2",
+      "trial": "h78-write-compressor-ink-terminus-2-001",
+      "artifact": {
+        "bytes": 2536,
+        "sha256": "7a9c1765fcd8d97344d07d68a260f3d99507995ae6bfb63b8022f1f407fe29ec"
+      },
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "passed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 900.003,
+      "verifier_s": 6.584,
+      "output_tokens": 42063,
+      "trial_result_sha256": "f20b42a0281276aca69ab78a4c65389bd63edb97b6d9f788e73249450875e9b5",
+      "harbor_exception": "AgentTimeoutError",
+      "agent_implementation": "terminus-2",
+      "independent_decode": {
+        "input_sha256": "7a9c1765fcd8d97344d07d68a260f3d99507995ae6bfb63b8022f1f407fe29ec",
+        "expected_sha256": "0fc483d0fb31128dfa41ed11adca56c88688888189826ef9daeafd7559b4fa4e",
+        "captured_bytes": 0,
+        "capture_limit": 4869,
+        "exit": 139,
+        "strict_equal": false
+      }
+    },
+    {
+      "label": "q38-worker-001",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "harness": "worker",
+      "trial": "h79-write-compressor-q38-worker-001",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 900.008,
+      "verifier_s": 5.884,
+      "output_tokens": null,
+      "trial_result_sha256": "6b2858657ed9bc1cf1e62c0ccee08f0f4080ca183f88d5b99996e088ed8c81a5",
+      "harbor_exception": "AgentTimeoutError",
+      "agent_implementation": "harbor_worker:Worker",
+      "worker": {
+        "requests_started": 53,
+        "worker_exit": null,
+        "tool_calls": null,
+        "checkpoint_receipts": 3,
+        "preloop_receipts": 0,
+        "length_finishes": 0,
+        "longest_identical_shell_call_and_result_streak": 1,
+        "fresh_context_resets_reported": null
+      }
+    },
+    {
+      "label": "daisy-worker-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium",
+      "harness": "worker",
+      "trial": "h79-write-compressor-daisy-worker-001",
+      "artifact": null,
+      "reward": 0.0,
+      "checks": {
+        "test_compressed_file_exists": "failed",
+        "test_decompression_produces_original": "failed",
+        "test_compression_size": "failed"
+      },
+      "agent_s": 900.008,
+      "verifier_s": 5.901,
+      "output_tokens": null,
+      "trial_result_sha256": "30a1e84d249cdba79695f5f01bb6a538c20908a75184d2e10af9aa6b51e33682",
+      "harbor_exception": "AgentTimeoutError",
+      "agent_implementation": "harbor_worker:Worker",
+      "worker": {
+        "requests_started": 5,
+        "worker_exit": null,
+        "tool_calls": null,
+        "checkpoint_receipts": 0,
+        "preloop_receipts": 0,
+        "length_finishes": 1,
+        "longest_identical_shell_call_and_result_streak": 1,
+        "fresh_context_resets_reported": null
+      }
+    }
+  ],
+  "schedule_description_correction": "The frozen schedule called Terminus-2 stock for both models. Scored configs select stock Terminus-2 for Inkling and the existing Lab BoundedTerminus2 length-recovery adapter for Qwen3.8.",
+  "terminal_review": {
+    "scored_trials": 10,
+    "fresh_for_lab": true,
+    "model_training_exposure": "unknown",
+    "gpu_sessions_restored": true,
+    "serial_execution": true,
+    "protocol_notes": [
+      "A pre-inference launcher failed to forward the GPU lease descriptor. Controls passed before the scored session.",
+      "Two scored model stops triggered launcher review between cells. Both zeroes were retained. No scored cell was restarted."
+    ],
+    "independent_decode_method": "Original immutable agent image executable, read-only candidate, isolated networkless non-root container, eight-second executable limit and capture bounded at 4,869 bytes; require exit zero and exact bytes."
+  },
+  "scored_task_checksum": "b8883ac0bb5f4e73277b73927fd0ef5b1c441f3fbb8f05ca0b8a21c78fdb80f7",
+  "adapter_source_commit": "0e87e65"
+}

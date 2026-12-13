@@ -243,6 +243,8 @@ class HarborBudgetTests(unittest.TestCase):
         for recipe in (
             "qwen4-35b-iq4xs-32k-low-mtp2",
             "swift-inkling-iq4nl-32k-dspark2-medium",
+            "daisyrose-27b-q4kxl-32k-medium",
+            "tml-varloop-iq4nl-32k-pass3-zero-budget",
         ):
             with self.subTest(recipe=recipe):
                 self.assertEqual(
