@@ -1,0 +1,67 @@
+{
+  "tml-varloop-iq4nl-32k-pass3-zero-budget": {
+    "artifact": {
+      "id": "tml-varloop-iq4nl",
+      "repo": "ggml-org/TML-d24-varloop-research-GGUF",
+      "revision": "7af7f5e17b57395455bd8a37d8cfefa98824ca6e",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "TML-d24-varloop-research-IQ4_NL.gguf",
+          "size": 17627940800,
+          "sha256": "e9f70a167e54794bebce2d456b2118730b74fa7c35e23cb1abd4378f66b17bb2"
+        }
+      ]
+    },
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "binary": "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"low\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--load-mode",
+      "dio",
+      "--log-verbosity",
+      "4",
+      "--override-kv",
+      "inkling2_loop.loop.count=int:3",
+      "--reasoning-budget",
+      "0"
+    ]
+  }
+}

@@ -143,6 +143,50 @@
       "protocol_path": "configs/recipe-inputs/9095fa73cafe632f-protocol.json",
       "protocol_sha256": "9095fa73cafe632fac319a993fb89a935c488b1376ccf3d0fc157122a6d5243b",
       "qualification": "Checkout-only single-GPU portability smoke. No comparative quality or reliability claim."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-qwen4-32k-dogfood-v1",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "server_config_path": "configs/recipe-inputs/9343e66398aec94a-servers.json",
+      "server_config_sha256": "9343e66398aec94a58d8578526a0b7f9aee79b015c05ca4b39bf27d3c3bdaed3",
+      "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
+      "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+      "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Use only the monitored 24 GiB placement qualified for this host."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-swift-32k-dogfood-v1",
+      "profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "server_config_path": "configs/recipe-inputs/c9c6ec73e63c0846-servers.json",
+      "server_config_sha256": "c9c6ec73e63c08464028cbe3ea8b0a57c30aebaa2ae7bd6a996ca56ce5b5bf53",
+      "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
+      "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+      "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Exploratory recipe."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-daisy-32k-dogfood-v1",
+      "profile": "daisyrose-27b-q4kxl-32k-medium",
+      "server_config_path": "configs/recipe-inputs/bf0ecb8297010268-servers.json",
+      "server_config_sha256": "bf0ecb8297010268ae5c74ce8ed22dac69cab0732b8d69945395b2917222c221",
+      "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
+      "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+      "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Exploratory recipe."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-loop3-32k-dogfood-v1",
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "server_config_path": "configs/recipe-inputs/055cdc7e4258f77b-servers.json",
+      "server_config_sha256": "055cdc7e4258f77b594de106e25b46cb14d62082d84a5596a04914af05e3c94e",
+      "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
+      "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+      "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Exploratory recipe."
     }
   ]
 }
