@@ -26,6 +26,7 @@ function eventNavigation(trace, archived=false){
 }
 function runOutcomeSummary(run){
   const trials=run.trials;
+  if(run.kind==='workload')return run.episode_count+' workload episodes';
   if(run.kind==='replay')return replayOutcome(run.replay);
   if(run.kind==='harbor')return run.state;
   if(run.kind==='delegated')return `Delegated work · ${trials.at(-1)?.state||'preparing'}`;
@@ -455,10 +456,73 @@ function renderReplay(run){
     voice:run.lifecycle?.voice,ollama:run.lifecycle?.ollama,terminal:experiment.terminal,restoration_sha256:experiment.restoration_sha256});
 }
 
+function renderWorkload(run){
+  $('record-type').textContent='WORKLOAD CAMPAIGN';
+  $('title').textContent=run.name;
+  $('subtitle').textContent=[run.workload.rule,Array.isArray(run.workload.seeds)?'Seed order '+run.workload.seeds.join(', '):null].filter(Boolean).join(' · ');
+  $('run-state').textContent=run.state;
+  $('run-state').className='badge '+statusClass(run.state);
+  $('source').textContent=run.source;
+  $('timing-note').textContent='Elapsed times are recorded per episode through the last observation.';
+  $('excerpt-note').hidden=true;
+  const panel=$('workload-panel');
+  panel.replaceChildren();
+  for(const episode of run.workload.episodes){
+    const section=node('section',undefined,'replay-arm');
+    const tasks=Object.keys(episode.quotas);
+    const filled=tasks.filter(task=>episode.deficits[task]===0).length;
+    section.append(node('h2',episode.name),node('p',[
+      episode.state, filled+' of '+tasks.length+' task quotas filled',
+      episode.attempts.length+' attempts'
+    ].join(' · ')));
+    if(episode.profile)section.append(node('p',episode.profile,'hint'));
+    section.append(node('p',episode.clock+' · '+secs(episode.observed_s)+' observed / '+secs(episode.budget_s)+' budget'));
+    if(episode.opened)section.append(node('p','Opened '+episode.opened,'hint'));
+    if(episode.time_to_quota_s!==null)section.append(node('p','Time to fill all quotas: '+secs(episode.time_to_quota_s)));
+    if(episode.stop_reason)section.append(node('p','Stop reason: '+episode.stop_reason.replaceAll('_',' ')));
+    const counts=node('ul');
+    for(const task of tasks){
+      counts.append(node('li',task+' · '+episode.accepted_toward_quota[task]+'/'+episode.quotas[task]+' accepted · '+episode.deficits[task]+' remaining'));
+    }
+    section.append(counts);
+    if(episode.attempts.length){
+      const table=node('table',undefined,'replay-calls');
+      const head=node('thead'),header=node('tr');
+      for(const title of ['Attempt','Seed','Disposition','Dispatched','Pilot returned','Verdict']){
+        const cell=node('th',title);cell.setAttribute('scope','col');header.append(cell);
+      }
+      head.append(header);table.append(head);
+      const body=node('tbody');
+      for(const attempt of episode.attempts){
+        const row=node('tr'),cell=node('td');
+        if(attempt.run){
+          const link=node('a',attempt.task);
+          const query=new URLSearchParams({run:attempt.run});
+          if(attempt.trial)query.set('trial',attempt.trial);
+          link.setAttribute('href','/?'+query.toString());
+          cell.append(link);
+        }else cell.textContent=attempt.task;
+        row.append(cell);
+        for(const value of [attempt.seed??'—',attempt.state,secs(attempt.dispatch_offset_s),secs(attempt.pilot_return_offset_s),secs(attempt.verdict_s)])row.append(node('td',value));
+        body.append(row);
+        if(attempt.review_reason){
+          const reason=node('tr'),note=node('td','Outer review · '+attempt.review_reason);
+          note.setAttribute('colspan','6');
+          reason.append(note);body.append(reason);
+        }
+      }
+      table.append(body);section.append(table);
+    }
+    panel.append(section);
+  }
+}
 function render(run,trace){
   const replay=run.kind==='replay';
-  $('trial-panels').hidden=replay;
+  const workload=run.kind==='workload';
+  $('trial-panels').hidden=replay||workload;
+  $('workload-panel').hidden=!workload;
   $('replay-panel').hidden=!replay;
+  if(workload){renderWorkload(run);return;}
   if(replay){renderReplay(run);return;}
   const scope=json([run.name,state.trial]);if(scope!==state.artifactScope){resetArtifact();state.artifactScope=scope;}if(scope===state.eventScope){for(const row of document.querySelectorAll('details.event'))state.eventOpen.set(row.dataset.event,row.open);for(const d of document.querySelectorAll('details.event details'))state.eventNested.set(json([d.closest('.event').dataset.event,d.querySelector('summary').textContent]),d.open);}else{state.eventOpen.clear();state.eventNested.clear();state.eventScope=scope;}const beforeOpen=new Set([...state.eventOpen].filter(([,open])=>open).map(([id])=>id));const nestedOpen=[...state.eventNested].filter(([,open])=>open).map(([key])=>JSON.parse(key));eventNavigation(trace,run.archived_example);handoffEvidence(trace?.summary?.final_handoff);costBreakdown(trace?.cost_breakdown);jobDetails(run,trace);const closeToBottom=state.signature&&window.innerHeight+window.scrollY>=document.body.scrollHeight-160;const scroll=window.scrollY;$('title').textContent=run.delegation?.label||run.name;const current=run.trials.find(t=>t.name===state.trial);
 const headerModel=run.kind==='harbor'&&current?current.model:run.model;

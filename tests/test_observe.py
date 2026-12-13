@@ -11,6 +11,37 @@ from harness_lab.observatory.server import NATIVE_CASES, Evidence
 
 
 class ObservatoryTests(unittest.TestCase):
+    def test_optional_workload_counts_only_timed_verdicts(self):
+        self.assertNotIn("workload", self.data.run("campaign"))
+        path = self.trial.parent.parent / "workload.json"
+        attempts = [
+            {"task": "a", "passed": False, "verdict_s": 3},
+            {"task": "a", "passed": True, "verdict_s": 7},
+            {"task": "b", "run": "other", "pilot_return_offset_s": 9},
+        ]
+        episode = {"name": "stock", "clock": "wall", "budget_s": 20, "observed_s": 10,
+                   "quotas": {"a": 1, "b": 1}, "attempts": attempts}
+        path.write_text(json.dumps({"episodes": [episode, dict(episode, name="swift",
+                              stop_reason="attempts_exhausted",
+                              attempts=[*attempts[:2], {"task": "b", "passed": False, "verdict_s": 9}])]}))
+        report = self.data.run("campaign")
+        self.assertEqual(report["kind"], "workload")
+        first, second = report["workload"]["episodes"]
+        self.assertEqual(first["state"], "awaiting review")
+        self.assertEqual(first["deficits"], {"a": 0, "b": 1})
+        self.assertEqual(second["state"], "attempts exhausted")
+        self.assertEqual(self.data.runs()["runs"][0]["episode_count"], 2)
+        attempts[1]["review"] = {"full_acceptance": True, "raw_summary_sha256": "different"}
+        attempts[1]["raw_summary_sha256"] = "original"
+        path.write_text(json.dumps({"episodes": [episode]}))
+        with self.assertRaisesRegex(ValueError, "Invalid workload"):
+            self.data.run("campaign")
+        del attempts[1]["review"]
+        attempts[-1]["run"] = "../other"
+        path.write_text(json.dumps({"episodes": [episode]}))
+        with self.assertRaisesRegex(ValueError, "Invalid workload"):
+            self.data.run("campaign")
+
     def test_comparison_review_is_bound_and_cannot_promote_failed_checks(self):
         summary = {"task": "example", "seed": 1, "success": True,
                    "source_handoff_review": "pending_outer_review"}

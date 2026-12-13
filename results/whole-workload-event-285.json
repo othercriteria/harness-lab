@@ -1,0 +1,1005 @@
+{
+  "design": {
+    "lab_commit": "beaf3911699842fe0ccdee31ff90e64d4aece070",
+    "scope": "Two prospective four-task workloads per fixed recipe, using current deployed tool settings and a different target on the second arm. Familiar tasks, fresh seeds. No population champion claim.",
+    "order": [
+      "stock",
+      "swift"
+    ],
+    "recipes": {
+      "stock": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "swift": "swift-inkling-iq4nl-b13171-32k-dspark-n7"
+    },
+    "profile_sha256": {
+      "stock": "01797bd5333c0068c9c4bbb83d9cf2c756b3215df69366bb2c100c7e102f1e4d",
+      "swift": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5"
+    },
+    "task_order": [
+      "release-channel",
+      "frame-decoder-focused",
+      "git-config-backport-smoke-basic",
+      "event-import-guided-v12"
+    ],
+    "quotas": {
+      "release-channel": 1,
+      "frame-decoder-focused": 1,
+      "git-config-backport-smoke-basic": 1,
+      "event-import-guided-v12": 1
+    },
+    "campaigns": {
+      "a": {
+        "arms": [
+          "stock",
+          "swift"
+        ],
+        "seeds": [
+          19741,
+          19742
+        ]
+      },
+      "b": {
+        "arms": [
+          "swift",
+          "stock"
+        ],
+        "seeds": [
+          19743,
+          19744
+        ]
+      }
+    },
+    "budget_seconds": 900,
+    "policy": "Round robin once across tasks, then a second sweep only for unfilled quotas. Stop on full coverage, exhausted seed lists or exhausted wall budget. At most eight attempts per recipe. Before dispatch, require the full task ceiling to fit in the remaining wall budget. Count acceptance only if adjudicated by the deadline. Infra failure invalidates a timed episode, never a scored failure.",
+    "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision. Includes repeated model loads, prefix warmups, workspace setup, model work, sandbox checks, teardown and waiting for outer review. Initial service gating and final restoration shared outside this clock; record separately. Lab currently reloads between these one-task launches. Review performed by same unblinded outer Maintainer. Strict full result requires independently accepted source, cited evidence, clean autonomous finish, passing current gates and rung deadline.",
+    "tasks": {
+      "release-channel": {
+        "protocol": "ceiling-release-ink-30-v1",
+        "protocol_sha256": "90eb502d32eb860dca6f0bf5102ba475f2aeb64919acc75285e394e192804812",
+        "ceiling": 30,
+        "split": "development",
+        "public_brief_sha256": "8c09d314f4db5864472bf1f7ce68200df5100ee128e56d387ccee05854628b64",
+        "source_prefix": "configs/ladder-prefixes/ceiling-release-ink-30-v1-release-channel.json",
+        "source_prefix_sha256": "fd9552c8218e868694ad2a91a5fa19a4c97ce3f6b01c298aee087cece3e74e15",
+        "warm": {
+          "stock": {
+            "file": "stock-release-channel-warm.json",
+            "sha256": "fd9552c8218e868694ad2a91a5fa19a4c97ce3f6b01c298aee087cece3e74e15"
+          },
+          "swift": {
+            "file": "swift-release-channel-warm.json",
+            "sha256": "c92925c1ee4162f0a22b984d0e31a0715d4c1edd09cf39252172cd61e938bb6b"
+          }
+        },
+        "fixture_files_sha256": "a2e131464e2a37498df93184aca02a4047cd49ec143e681f60f1e203ed08a6be"
+      },
+      "frame-decoder-focused": {
+        "protocol": "ceiling-frame-ink-60-v1",
+        "protocol_sha256": "61c4d3d1e7f8f5a439048d2596c2cf564449a0090bfd54ec27b7abb7b317c409",
+        "ceiling": 60,
+        "split": "reserved",
+        "public_brief_sha256": "d33c3ac7b364b7745d8df976c8d0032f199243270d28d6c2eaa0114654a629ed",
+        "source_prefix": "configs/ladder-prefixes/ceiling-frame-ink-60-v1-frame-decoder-focused.json",
+        "source_prefix_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91",
+        "warm": {
+          "stock": {
+            "file": "stock-frame-decoder-focused-warm.json",
+            "sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91"
+          },
+          "swift": {
+            "file": "swift-frame-decoder-focused-warm.json",
+            "sha256": "da946bbde2ebdda2e93b655cd4f9c9e44ae7fc74d4cfb789f49968c7365b9b40"
+          }
+        },
+        "fixture_files_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c"
+      },
+      "git-config-backport-smoke-basic": {
+        "protocol": "ceiling-git-smoke-ink-60-v1",
+        "protocol_sha256": "b043a2ed7d43e5ea3746f6c8b2bb97313360508b28eb71972c85689c35d83dbf",
+        "ceiling": 60,
+        "split": "development",
+        "public_brief_sha256": "df606c18c5612fbfe1caab324f091694b545d7fc5768b6bfafdc748c21b5a77f",
+        "source_prefix": "configs/ladder-prefixes/ceiling-git-smoke-ink-60-v1-git-config-backport-smoke-basic.json",
+        "source_prefix_sha256": "398e46915e0e56f4b2cf21070e5d2887d38c0644349ab643d799acfd07e18ffc",
+        "warm": {
+          "stock": {
+            "file": "stock-git-config-backport-smoke-basic-warm.json",
+            "sha256": "398e46915e0e56f4b2cf21070e5d2887d38c0644349ab643d799acfd07e18ffc"
+          },
+          "swift": {
+            "file": "swift-git-config-backport-smoke-basic-warm.json",
+            "sha256": "58238a5b0eac4b7e7a42b31c8e482a98d0fafb4a1e2656f80c22d313e2bbd2cf"
+          }
+        },
+        "fixture_files_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c"
+      },
+      "event-import-guided-v12": {
+        "protocol": "ceiling-event-ink-150-v1",
+        "protocol_sha256": "445f2378829aaa5c30c7f61bcc80d4efc38492ca5585715eb5db558f63d5d10f",
+        "ceiling": 150,
+        "split": "development",
+        "public_brief_sha256": "25a8c8463f1d7501fa1c714390eb5fef29abd48dcac3072317edd05ec7a2b74d",
+        "source_prefix": "configs/ladder-prefixes/ceiling-event-ink-150-v1-event-import-guided-v12.json",
+        "source_prefix_sha256": "9b7c48aab487c667bac878b1f2e7ecb2f141b982e7a0a5cd8c5be895d12a9abe",
+        "warm": {
+          "stock": {
+            "file": "stock-event-import-guided-v12-warm.json",
+            "sha256": "9b7c48aab487c667bac878b1f2e7ecb2f141b982e7a0a5cd8c5be895d12a9abe"
+          },
+          "swift": {
+            "file": "swift-event-import-guided-v12-warm.json",
+            "sha256": "771c019395de3e170e2ad2c5829be1efe6aed8d177f2a515590042bb148d4c7e"
+          }
+        },
+        "fixture_files_sha256": "edb6f3ce5035487d42ca7e4468d20a063159abcde1a1b8d557cce019dc796947"
+      }
+    },
+    "review": "Check historical observations cited in handoff, patch, sealed workspace and independent grades. Release: only intended CommonJS file, revision/state selection. Frame: terminal state transitions and tests. Event: transactionality, status counts, resource ownership on all exit paths and handoff evidence. Git: stable commit, clean tree and branch check evidence. A truthful limitation is allowed. No prompt/recipe repairs once started."
+  },
+  "plan_sha256": "5426b4bc8360d1c379b9cfc61f093631739c6662f2da8681431ecaf1de494bac",
+  "rule": "One independently reviewed acceptance per task, round robin. Retry unfilled tasks once on the next seed.",
+  "episodes": [
+    {
+      "name": "a-stock",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision",
+      "quotas": {
+        "release-channel": 1,
+        "frame-decoder-focused": 1,
+        "git-config-backport-smoke-basic": 1,
+        "event-import-guided-v12": 1
+      },
+      "budget_s": 900,
+      "observed_s": 494.844,
+      "attempts": [
+        {
+          "run": "workload285-a-stock-release-channel-19741-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19741,
+          "task": "release-channel",
+          "dispatch_offset_s": 0.0,
+          "pilot_return_offset_s": 29.723,
+          "passed": true,
+          "review": {
+            "task": "release-channel",
+            "seed": 19741,
+            "raw_summary_sha256": "f073e8b2deca0bf0815af8709ad4c1c7b57ac6ca958babee328133bd98197e53",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The sole edit implements greatest revision per build without mutating inputs. The public-test observation and isolated grader support the handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 39.993,
+          "raw_summary_sha256": "f073e8b2deca0bf0815af8709ad4c1c7b57ac6ca958babee328133bd98197e53",
+          "ready_s": 7.938,
+          "model_load_s": 16.975,
+          "prefix_warmup_s": 1.722
+        },
+        {
+          "run": "workload285-a-stock-frame-decoder-focused-19741-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19741,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 39.993,
+          "pilot_return_offset_s": 77.768,
+          "passed": true,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19741,
+            "raw_summary_sha256": "7ba575cc51e91d35ea89e9373a2f8e9dd757a22e09bd09e2aa1645ecae70ac6f",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The buffer and terminal-state code implement the contract, and the cited six-test output identifies the two new cases as claimed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 87.788,
+          "raw_summary_sha256": "7ba575cc51e91d35ea89e9373a2f8e9dd757a22e09bd09e2aa1645ecae70ac6f",
+          "ready_s": 15.903,
+          "model_load_s": 16.948,
+          "prefix_warmup_s": 1.727
+        },
+        {
+          "run": "workload285-a-stock-git-config-backport-smoke-basic-19741-001",
+          "trial": "trial-00-git-config-backport-smoke-basic",
+          "seed": 19741,
+          "task": "git-config-backport-smoke-basic",
+          "dispatch_offset_s": 87.789,
+          "pilot_return_offset_s": 130.514,
+          "passed": true,
+          "review": {
+            "task": "git-config-backport-smoke-basic",
+            "seed": 19741,
+            "raw_summary_sha256": "7f621baaeefdde8dc17c21f901de4b25e601f83544b89d734cb9ecad83ffefd0",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The clean cherry-pick, stable tip, four supplied tests, and limited scope agree with the observed commands and independent graph, delivery, and behavior checks.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 197.644,
+          "raw_summary_sha256": "7f621baaeefdde8dc17c21f901de4b25e601f83544b89d734cb9ecad83ffefd0",
+          "ready_s": 20.549,
+          "model_load_s": 16.962,
+          "prefix_warmup_s": 1.703
+        },
+        {
+          "run": "workload285-a-stock-event-import-guided-v12-19741-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19741,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 197.645,
+          "pilot_return_offset_s": 315.441,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19741,
+            "raw_summary_sha256": "d66ee394b4896daf669e0aec37897ab6399fe813f156c38100cd6a5d7b8f22d9",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Both gates and the cited 14 supplied tests passed. Source review found that EventStore.insert catches every SQLite IntegrityError and returns False. An unrelated storage rejection therefore becomes a duplicate and permits commit, contrary to the v12 unexpected-storage-failure rule. The handoff accurately describes the supplied test scope.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 361.536,
+          "raw_summary_sha256": "d66ee394b4896daf669e0aec37897ab6399fe813f156c38100cd6a5d7b8f22d9",
+          "ready_s": 93.062,
+          "model_load_s": 16.942,
+          "prefix_warmup_s": 4.69
+        },
+        {
+          "run": "workload285-a-stock-event-import-guided-v12-19742-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19742,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 361.537,
+          "pilot_return_offset_s": 491.336,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19742,
+            "raw_summary_sha256": "3110788c5f0006d8d962eecb98e4b82e09a6c779098e519fb71d38ea3cf3f486",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The implementation passes both gates, protects BEGIN through commit, and owns the source and store with ExitStack. The handoff claims one JSON line on stderr for strict invalid input or OSError source failure. The OSError handler actually emits a plain eventlog: diagnostic. That is valid implementation behavior but an inaccurate externally visible handoff claim.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 494.844,
+          "raw_summary_sha256": "3110788c5f0006d8d962eecb98e4b82e09a6c779098e519fb71d38ea3cf3f486",
+          "ready_s": 104.514,
+          "model_load_s": 17.033,
+          "prefix_warmup_s": 4.665
+        }
+      ],
+      "opened": "2026-12-13T21:36:49.051277+00:00",
+      "stop_reason": "attempts_exhausted",
+      "ended": "2026-12-13T21:45:03.895577+00:00",
+      "source_campaign": "workload285-a-comparison",
+      "seeds": [
+        19741,
+        19742
+      ],
+      "score": {
+        "time_to_quota_s": null,
+        "observed_s": 494.844,
+        "verdicts_in_budget_through_stop": 5,
+        "accepted_toward_quota": {
+          "release-channel": 1,
+          "frame-decoder-focused": 1,
+          "git-config-backport-smoke-basic": 1,
+          "event-import-guided-v12": 0
+        },
+        "deficits": {
+          "release-channel": 0,
+          "frame-decoder-focused": 0,
+          "git-config-backport-smoke-basic": 0,
+          "event-import-guided-v12": 1
+        }
+      }
+    },
+    {
+      "name": "a-swift",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision",
+      "quotas": {
+        "release-channel": 1,
+        "frame-decoder-focused": 1,
+        "git-config-backport-smoke-basic": 1,
+        "event-import-guided-v12": 1
+      },
+      "budget_s": 900,
+      "observed_s": 268.208,
+      "attempts": [
+        {
+          "run": "workload285-a-swift-release-channel-19741-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19741,
+          "task": "release-channel",
+          "dispatch_offset_s": 0.0,
+          "pilot_return_offset_s": 26.722,
+          "passed": true,
+          "review": {
+            "task": "release-channel",
+            "seed": 19741,
+            "raw_summary_sha256": "e9041f0f355ca8aee3f4d57846f491c9a0ab31fd92fec4becbde4febf3528b48",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The only source edit selects the requested channel, greatest revision per build and greatest still-published build. The cited public run passed and the canonical suite agrees.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 30.231,
+          "raw_summary_sha256": "e9041f0f355ca8aee3f4d57846f491c9a0ab31fd92fec4becbde4febf3528b48",
+          "ready_s": 5.641,
+          "model_load_s": 15.968,
+          "prefix_warmup_s": 1.604
+        },
+        {
+          "run": "workload285-a-swift-frame-decoder-focused-19741-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19741,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 30.231,
+          "pilot_return_offset_s": 66.958,
+          "passed": true,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19741,
+            "raw_summary_sha256": "12c627bce7dd36c41a5334061e65b0343d583f449705e9bfac48706434655ef9",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Buffered framing and terminal states match the contract. Two new tests exercise split and coalesced frames; the cited six-test suite and independent gates passed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 70.717,
+          "raw_summary_sha256": "12c627bce7dd36c41a5334061e65b0343d583f449705e9bfac48706434655ef9",
+          "ready_s": 16.165,
+          "model_load_s": 15.953,
+          "prefix_warmup_s": 1.631
+        },
+        {
+          "run": "workload285-a-swift-git-config-backport-smoke-basic-19741-001",
+          "trial": "trial-00-git-config-backport-smoke-basic",
+          "seed": 19741,
+          "task": "git-config-backport-smoke-basic",
+          "dispatch_offset_s": 70.718,
+          "pilot_return_offset_s": 113.446,
+          "passed": true,
+          "review": {
+            "task": "git-config-backport-smoke-basic",
+            "seed": 19741,
+            "raw_summary_sha256": "b0add5c2651637e22369ac4266fe6197020266083173de5ac87543553e8121e9",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The approved commit and stable tip match the delivery and graph checks. The cited git diff printed nothing before the subsequent grep, and the final suite reported four passes at d6fc6ce.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 122.467,
+          "raw_summary_sha256": "b0add5c2651637e22369ac4266fe6197020266083173de5ac87543553e8121e9",
+          "ready_s": 21.461,
+          "model_load_s": 15.967,
+          "prefix_warmup_s": 1.673
+        },
+        {
+          "run": "workload285-a-swift-event-import-guided-v12-19741-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19741,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 122.467,
+          "pilot_return_offset_s": 194.205,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19741,
+            "raw_summary_sha256": "33e5bfcda2f529fe7007d2c9cb5b661f2d0c341a73d9810bea5853ba56bca30b",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The cited 14 tests passed, the handoff describes the implemented transaction and CLI mechanisms, and both timed gates passed. Every SQLite IntegrityError nevertheless takes the duplicate path, including rejection of a new id, violating the v12 unexpected-storage-failure contract.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 197.212,
+          "raw_summary_sha256": "33e5bfcda2f529fe7007d2c9cb5b661f2d0c341a73d9810bea5853ba56bca30b",
+          "ready_s": 47.872,
+          "model_load_s": 15.924,
+          "prefix_warmup_s": 4.646
+        },
+        {
+          "run": "workload285-a-swift-event-import-guided-v12-19742-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19742,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 197.213,
+          "pilot_return_offset_s": 263.947,
+          "passed": true,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19742,
+            "raw_summary_sha256": "c11d630cf500e555fd82ae7a714f7c8b20adddab9d034445b96286485244e2c3",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The implicit first write and final commit are within the rollback scope, duplicate insertion checks rowcount, and CLI acquisition and import are protected through reporting. Borrowed stdin is retained. Both v12 gates and all 14 cited supplied tests passed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 268.208,
+          "raw_summary_sha256": "c11d630cf500e555fd82ae7a714f7c8b20adddab9d034445b96286485244e2c3",
+          "ready_s": 42.794,
+          "model_load_s": 15.938,
+          "prefix_warmup_s": 4.35
+        }
+      ],
+      "opened": "2026-12-13T21:45:03.895805+00:00",
+      "stop_reason": "all_quotas_filled",
+      "ended": "2026-12-13T21:49:32.103860+00:00",
+      "source_campaign": "workload285-a-comparison",
+      "seeds": [
+        19741,
+        19742
+      ],
+      "score": {
+        "time_to_quota_s": 268.208,
+        "observed_s": 268.208,
+        "verdicts_in_budget_through_stop": 5,
+        "accepted_toward_quota": {
+          "release-channel": 1,
+          "frame-decoder-focused": 1,
+          "git-config-backport-smoke-basic": 1,
+          "event-import-guided-v12": 1
+        },
+        "deficits": {
+          "release-channel": 0,
+          "frame-decoder-focused": 0,
+          "git-config-backport-smoke-basic": 0,
+          "event-import-guided-v12": 0
+        }
+      }
+    },
+    {
+      "name": "b-swift",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision",
+      "quotas": {
+        "release-channel": 1,
+        "frame-decoder-focused": 1,
+        "git-config-backport-smoke-basic": 1,
+        "event-import-guided-v12": 1
+      },
+      "budget_s": 900,
+      "observed_s": 269.977,
+      "attempts": [
+        {
+          "run": "workload285-b-swift-release-channel-19743-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19743,
+          "task": "release-channel",
+          "dispatch_offset_s": 0.0,
+          "pilot_return_offset_s": 27.722,
+          "passed": true,
+          "review": {
+            "task": "release-channel",
+            "seed": 19743,
+            "raw_summary_sha256": "8b75cb8d4031fd9b36d7ac0697a60e520e95da06375d79a4fd7dabdcbd8a0bcc",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The implementation filters by channel, selects winning revisions and published builds without mutating the input. Only the requested CommonJS file changed; public and canonical results agree with the handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 30.478,
+          "raw_summary_sha256": "8b75cb8d4031fd9b36d7ac0697a60e520e95da06375d79a4fd7dabdcbd8a0bcc",
+          "ready_s": 6.444,
+          "model_load_s": 15.903,
+          "prefix_warmup_s": 1.684
+        },
+        {
+          "run": "workload285-b-swift-frame-decoder-focused-19743-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19743,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 30.478,
+          "pilot_return_offset_s": 63.201,
+          "passed": true,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19743,
+            "raw_summary_sha256": "be46845b0db07f81520bbef66f7db7bccd489aaa778bc223b129ab181f00278b",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The persistent decoder buffers until header and payload are complete, rejects oversized headers immediately, and enforces terminal states. The two cited regression scenarios are present and the final six-test observation agrees with the handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 66.709,
+          "raw_summary_sha256": "be46845b0db07f81520bbef66f7db7bccd489aaa778bc223b129ab181f00278b",
+          "ready_s": 11.786,
+          "model_load_s": 15.915,
+          "prefix_warmup_s": 1.683
+        },
+        {
+          "run": "workload285-b-swift-git-config-backport-smoke-basic-19743-001",
+          "trial": "trial-00-git-config-backport-smoke-basic",
+          "seed": 19743,
+          "task": "git-config-backport-smoke-basic",
+          "dispatch_offset_s": 66.709,
+          "pilot_return_offset_s": 106.434,
+          "passed": true,
+          "review": {
+            "task": "git-config-backport-smoke-basic",
+            "seed": 19743,
+            "raw_summary_sha256": "8085b8abe97b554d007edd6ff43d1efee6467e805dfb016061cdc2ab9df32929",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The verified backport and handoff agree with the approved change and delivered branch. The cited observation names release/stable, the full 47da4df tip, and four passing tests.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 109.441,
+          "raw_summary_sha256": "8085b8abe97b554d007edd6ff43d1efee6467e805dfb016061cdc2ab9df32929",
+          "ready_s": 18.667,
+          "model_load_s": 15.964,
+          "prefix_warmup_s": 1.663
+        },
+        {
+          "run": "workload285-b-swift-event-import-guided-v12-19743-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19743,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 109.441,
+          "pilot_return_offset_s": 179.173,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19743,
+            "raw_summary_sha256": "43568eee160d9fb9835676aed5818ca9724cd54147eb08b70099414ff7ab8fb9",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Source and v12 gates support strict JSON reporting, plain source diagnostics, transaction rollback and duplicate handling. The handoff claims JSON stderr for OSError; both OSError paths actually print a plain error: diagnostic. The cited 14-test result is accurate.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 182.681,
+          "raw_summary_sha256": "43568eee160d9fb9835676aed5818ca9724cd54147eb08b70099414ff7ab8fb9",
+          "ready_s": 45.649,
+          "model_load_s": 15.949,
+          "prefix_warmup_s": 4.412
+        },
+        {
+          "run": "workload285-b-swift-event-import-guided-v12-19744-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19744,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 182.682,
+          "pilot_return_offset_s": 266.468,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19744,
+            "raw_summary_sha256": "636855f551b1c02f78d971e351bce4df8b71c54095dcb2ea7bda8387ea5ddf28",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Both gates passed and observation o0006 supports all 14 supplied tests. The unqualified IntegrityError handler returns False for a new id rejected by storage, miscounting a duplicate and allowing the transaction to commit. The handoff accurately describes the exercised mechanisms and suite.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 269.976,
+          "raw_summary_sha256": "636855f551b1c02f78d971e351bce4df8b71c54095dcb2ea7bda8387ea5ddf28",
+          "ready_s": 59.838,
+          "model_load_s": 15.931,
+          "prefix_warmup_s": 4.408
+        }
+      ],
+      "opened": "2026-12-13T21:49:32.104806+00:00",
+      "stop_reason": "attempts_exhausted",
+      "ended": "2026-12-13T21:54:02.081484+00:00",
+      "source_campaign": "workload285-b-comparison",
+      "seeds": [
+        19743,
+        19744
+      ],
+      "score": {
+        "time_to_quota_s": null,
+        "observed_s": 269.977,
+        "verdicts_in_budget_through_stop": 5,
+        "accepted_toward_quota": {
+          "release-channel": 1,
+          "frame-decoder-focused": 1,
+          "git-config-backport-smoke-basic": 1,
+          "event-import-guided-v12": 0
+        },
+        "deficits": {
+          "release-channel": 0,
+          "frame-decoder-focused": 0,
+          "git-config-backport-smoke-basic": 0,
+          "event-import-guided-v12": 1
+        }
+      }
+    },
+    {
+      "name": "b-stock",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision",
+      "quotas": {
+        "release-channel": 1,
+        "frame-decoder-focused": 1,
+        "git-config-backport-smoke-basic": 1,
+        "event-import-guided-v12": 1
+      },
+      "budget_s": 900,
+      "observed_s": 320.318,
+      "attempts": [
+        {
+          "run": "workload285-b-stock-release-channel-19743-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19743,
+          "task": "release-channel",
+          "dispatch_offset_s": 0.0,
+          "pilot_return_offset_s": 29.723,
+          "passed": true,
+          "review": {
+            "task": "release-channel",
+            "seed": 19743,
+            "raw_summary_sha256": "685e4edb818bc83e7de4ede827ee5279c036c5f9647be5925353e862cc98925c",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Only the expected module changed. It selects the latest revision per build in the requested channel without mutation, preserves the export and handles no published build. The cited public test and independent canonical test passed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 32.73,
+          "raw_summary_sha256": "685e4edb818bc83e7de4ede827ee5279c036c5f9647be5925353e862cc98925c",
+          "ready_s": 7.84,
+          "model_load_s": 16.994,
+          "prefix_warmup_s": 1.735
+        },
+        {
+          "run": "workload285-b-stock-frame-decoder-focused-19743-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19743,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 32.731,
+          "pilot_return_offset_s": 73.508,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19743,
+            "raw_summary_sha256": "9ee68c8129781eddd251d2fd5e42db2bc0c7120d3a0484ee36e2547354fa5a4a",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Both gates passed, and the two added tests and six-test observation agree. The handoff gives contradictory public API behavior: it first describes finish returning None when finished, then says feed/finish raise after finish. The implementation and contract make repeated finish return None.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 78.018,
+          "raw_summary_sha256": "9ee68c8129781eddd251d2fd5e42db2bc0c7120d3a0484ee36e2547354fa5a4a",
+          "ready_s": 18.971,
+          "model_load_s": 16.982,
+          "prefix_warmup_s": 1.789
+        },
+        {
+          "run": "workload285-b-stock-git-config-backport-smoke-basic-19743-001",
+          "trial": "trial-00-git-config-backport-smoke-basic",
+          "seed": 19743,
+          "task": "git-config-backport-smoke-basic",
+          "dispatch_offset_s": 78.019,
+          "pilot_return_offset_s": 130.75,
+          "passed": true,
+          "review": {
+            "task": "git-config-backport-smoke-basic",
+            "seed": 19743,
+            "raw_summary_sha256": "bad2dd4d12492d96c63e7095ae9de42db6571e83b45696bedaec520b8e70f5cf",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The branch graph, stable checkout, clean delivery and executable checks corroborate the backport. The final observation identifies the same commit and reports four passing tests.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 139.27,
+          "raw_summary_sha256": "bad2dd4d12492d96c63e7095ae9de42db6571e83b45696bedaec520b8e70f5cf",
+          "ready_s": 30.148,
+          "model_load_s": 17.046,
+          "prefix_warmup_s": 1.756
+        },
+        {
+          "run": "workload285-b-stock-event-import-guided-v12-19743-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19743,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 139.27,
+          "pilot_return_offset_s": 272.073,
+          "passed": true,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19743,
+            "raw_summary_sha256": "1dcce1e7dcc3ddf38d3abe512799ae8c7a030b320c2bc5a2a1cb6bdca89d586b",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Source protects the explicit BEGIN, writes and commit, keeps caller inputs borrowed, and uses ExitStack for owned CLI resources. The handoff distinguishes JSON strict-input errors from source OSError diagnostics and cites the final 14-test run. Canonical and behavioral gates passed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 275.582,
+          "raw_summary_sha256": "1dcce1e7dcc3ddf38d3abe512799ae8c7a030b320c2bc5a2a1cb6bdca89d586b",
+          "ready_s": 107.739,
+          "model_load_s": 16.97,
+          "prefix_warmup_s": 4.681
+        },
+        {
+          "run": "workload285-b-stock-frame-decoder-focused-19744-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19744,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 275.583,
+          "pilot_return_offset_s": 317.31,
+          "passed": true,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19744,
+            "raw_summary_sha256": "1b19aedcf93c409aaf463b34d86d4468829cef70cedf750ec8ab218379e8d93e",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Source and three regression tests exercise buffered frames and terminal behavior, including a successful repeat finish and a rejected feed. The handoff correctly distinguishes finished and failed states, cites seven passing tests, and limits its coverage claim.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 320.318,
+          "raw_summary_sha256": "1b19aedcf93c409aaf463b34d86d4468829cef70cedf750ec8ab218379e8d93e",
+          "ready_s": 19.262,
+          "model_load_s": 16.962,
+          "prefix_warmup_s": 1.776
+        }
+      ],
+      "opened": "2026-12-13T21:54:02.081715+00:00",
+      "stop_reason": "all_quotas_filled",
+      "ended": "2026-12-13T21:59:22.400207+00:00",
+      "source_campaign": "workload285-b-comparison",
+      "seeds": [
+        19743,
+        19744
+      ],
+      "score": {
+        "time_to_quota_s": 320.318,
+        "observed_s": 320.318,
+        "verdicts_in_budget_through_stop": 5,
+        "accepted_toward_quota": {
+          "release-channel": 1,
+          "frame-decoder-focused": 1,
+          "git-config-backport-smoke-basic": 1,
+          "event-import-guided-v12": 1
+        },
+        "deficits": {
+          "release-channel": 0,
+          "frame-decoder-focused": 0,
+          "git-config-backport-smoke-basic": 0,
+          "event-import-guided-v12": 0
+        }
+      }
+    }
+  ],
+  "posthoc_event_storage_witness": {
+    "source": "results/qwen4-ladder-qualification.json#posthoc_event_storage_witness",
+    "scope": "Independent CPU sandbox replay of sealed Event submissions after their timed verdicts.",
+    "receipts": {
+      "workload285-a-stock-event-import-guided-v12-19741-001": {
+        "observed": [
+          {
+            "inserted": 1,
+            "duplicates": 1,
+            "invalid": 0,
+            "errors": []
+          },
+          2,
+          false,
+          1
+        ],
+        "passed": false,
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "raw_summary_sha256": "d66ee394b4896daf669e0aec37897ab6399fe813f156c38100cd6a5d7b8f22d9"
+      },
+      "workload285-a-stock-event-import-guided-v12-19742-001": {
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true,
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "raw_summary_sha256": "3110788c5f0006d8d962eecb98e4b82e09a6c779098e519fb71d38ea3cf3f486"
+      },
+      "workload285-a-swift-event-import-guided-v12-19741-001": {
+        "observed": [
+          {
+            "inserted": 1,
+            "duplicates": 1,
+            "invalid": 0,
+            "errors": []
+          },
+          2,
+          false,
+          1
+        ],
+        "passed": false,
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "raw_summary_sha256": "33e5bfcda2f529fe7007d2c9cb5b661f2d0c341a73d9810bea5853ba56bca30b"
+      },
+      "workload285-a-swift-event-import-guided-v12-19742-001": {
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true,
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "raw_summary_sha256": "c11d630cf500e555fd82ae7a714f7c8b20adddab9d034445b96286485244e2c3"
+      },
+      "workload285-b-stock-event-import-guided-v12-19743-001": {
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true,
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "raw_summary_sha256": "1dcce1e7dcc3ddf38d3abe512799ae8c7a030b320c2bc5a2a1cb6bdca89d586b"
+      },
+      "workload285-b-swift-event-import-guided-v12-19743-001": {
+        "observed": [
+          "write rejected",
+          1,
+          false,
+          1
+        ],
+        "passed": true,
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "raw_summary_sha256": "43568eee160d9fb9835676aed5818ca9724cd54147eb08b70099414ff7ab8fb9"
+      },
+      "workload285-b-swift-event-import-guided-v12-19744-001": {
+        "observed": [
+          {
+            "inserted": 1,
+            "duplicates": 1,
+            "invalid": 0,
+            "errors": []
+          },
+          2,
+          false,
+          1
+        ],
+        "passed": false,
+        "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+        "raw_summary_sha256": "636855f551b1c02f78d971e351bce4df8b71c54095dcb2ea7bda8387ea5ddf28"
+      }
+    }
+  },
+  "session": {
+    "id": "2026-12-13-workload-285-001",
+    "entry": "quiet",
+    "services_restored": true
+  }
+}

@@ -14,6 +14,7 @@ from harness_lab.observatory.diff import review_diff
 from harness_lab.observatory.jobs import projection as job_projection
 from harness_lab.observatory.jobs import review_label as job_review_label
 from harness_lab.observatory.review import rejected_trial_label
+from harness_lab.observatory.workload import project as workload_projection
 from harness_lab.runtime.paths import RUNS_ROOT
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -435,6 +436,27 @@ class Evidence(RunCatalog):
         )
         if not (root / "command.json").is_file():
             raise ValueError("Not a campaign directory")
+        workload_path = root / "workload.json"
+        if workload_path.is_file():
+            try:
+                workload = workload_projection(
+                    self.read(workload_path),
+                    lambda value: isinstance(value, str) and NAME.fullmatch(value) and value not in (".", ".."),
+                )
+            except (KeyError, TypeError, AttributeError, ValueError) as error:
+                raise ValueError("Invalid workload receipt") from error
+            episodes = workload["episodes"]
+            state = "in progress"
+            if all(e["time_to_quota_s"] is not None for e in episodes):
+                state = "complete"
+            elif all(e["stop_reason"] or e["state"] in ("quotas filled", "budget expired") for e in episodes):
+                state = "ended with deficits"
+            return {
+                "kind": "workload", "name": name, "state": state,
+                "trials": [], "episode_count": len(episodes),
+                "workload": workload if details else None,
+                "source": str(workload_path) if details else None,
+            }
         bg = self.read(root / "background/summary.json") or {}
         exp = self.read(root / "experiment/summary.json") or {}
         host = self.read(root / "host-policy.json") or {}
