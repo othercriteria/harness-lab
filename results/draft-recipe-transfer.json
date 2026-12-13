@@ -1,0 +1,1993 @@
+{
+  "design": {
+    "lab_commit": "7d909059456f5d9804fd6f1ebc1dade0ac640c5d",
+    "profiles": {
+      "inc": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "ds2": "inkling-iq4nl-b13171-32k-dspark-n2",
+      "ds7": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "df7": "inkling-iq4nl-b13171-32k-dflash2-n7",
+      "daisy": "daisyrose-27b-q4kxl-32k-medium",
+      "mtp": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
+    },
+    "profile_sha256": {
+      "inc": "01797bd5333c0068c9c4bbb83d9cf2c756b3215df69366bb2c100c7e102f1e4d",
+      "ds2": "832e8e275790ef01a49ea624febe29af8b5a4f65c910a34059af8da71e12729e",
+      "ds7": "397cd53dd89718aea099b338a224a9a7dc4fa06352cb41afdb70e8b6eab631b8",
+      "df7": "dbe5ad7f6d7352f0619c95c215a851ee0ce8a2792bb280455545928176378aca",
+      "daisy": "c13308fe8a90ef9c68506fe46f8768ee017b0503ac65a34c22170c174119b894",
+      "mtp": "9749850e0f3385c9f7bc97923ca3013320606465b8239b6776a13279e7b15886"
+    },
+    "tasks": {
+      "frame-decoder-focused": {
+        "protocol": "ceiling-frame-ink-60-v1",
+        "protocol_sha256": "61c4d3d1e7f8f5a439048d2596c2cf564449a0090bfd54ec27b7abb7b317c409",
+        "warm_prefix": "configs/ladder-prefixes/ceiling-frame-ink-60-v1-frame-decoder-focused.json",
+        "prefix_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91"
+      },
+      "contract-codec-a": {
+        "protocol": "ceiling-codec-ink-45-v1",
+        "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+        "warm_prefix": "configs/ladder-prefixes/ceiling-codec-ink-45-v1-contract-codec-a.json",
+        "prefix_sha256": "650e02efe7c0a80b9ea1938c55b73158f3bffd64ffc6c3d92f4bb665c29c45ec"
+      },
+      "tabreport-diff": {
+        "protocol": "ceiling-tabreport-rana-300-v1",
+        "protocol_sha256": "9229a155cdd5af363335b5f66f566f441dbbd837403a320d712240e8447d29f8",
+        "warm_prefix": "configs/ladder-prefixes/ceiling-tabreport-rana-300-v1-tabreport-diff.json",
+        "prefix_sha256": "83e2dbe33d3efa4a5032dfb9e62fe4653df6278281b8bfe62b1826f1b0cadcce"
+      }
+    },
+    "ladder": [
+      {
+        "label": "frame-ds7",
+        "task": "frame-decoder-focused",
+        "arm": "ds7",
+        "seeds": [
+          19672,
+          19673,
+          19674
+        ],
+        "split": "reserved"
+      },
+      {
+        "label": "frame-inc",
+        "task": "frame-decoder-focused",
+        "arm": "inc",
+        "seeds": [
+          19672,
+          19673,
+          19674
+        ],
+        "split": "reserved"
+      },
+      {
+        "label": "frame-df7",
+        "task": "frame-decoder-focused",
+        "arm": "df7",
+        "seeds": [
+          19672,
+          19673,
+          19674
+        ],
+        "split": "reserved"
+      },
+      {
+        "label": "blocker-df7",
+        "task": "contract-codec-a",
+        "arm": "df7",
+        "seeds": [
+          19670,
+          19671
+        ],
+        "split": "development"
+      },
+      {
+        "label": "blocker-inc",
+        "task": "contract-codec-a",
+        "arm": "inc",
+        "seeds": [
+          19670,
+          19671
+        ],
+        "split": "development"
+      },
+      {
+        "label": "blocker-ds7",
+        "task": "contract-codec-a",
+        "arm": "ds7",
+        "seeds": [
+          19670,
+          19671
+        ],
+        "split": "development"
+      },
+      {
+        "label": "tab-mtp",
+        "task": "tabreport-diff",
+        "arm": "mtp",
+        "seeds": [
+          23201,
+          23202
+        ],
+        "split": "development"
+      }
+    ],
+    "harbor": [
+      {
+        "task": "overfull-hbox",
+        "arm": "ds2",
+        "seed": 19672
+      },
+      {
+        "task": "overfull-hbox",
+        "arm": "df7",
+        "seed": 19672
+      },
+      {
+        "task": "overfull-hbox",
+        "arm": "ds7",
+        "seed": 19672
+      },
+      {
+        "task": "overfull-hbox",
+        "arm": "ds7",
+        "seed": 19673
+      },
+      {
+        "task": "overfull-hbox",
+        "arm": "df7",
+        "seed": 19673
+      },
+      {
+        "task": "overfull-hbox",
+        "arm": "ds2",
+        "seed": 19673
+      },
+      {
+        "task": "polyglot-c-py",
+        "arm": "mtp",
+        "seed": 19672
+      },
+      {
+        "task": "polyglot-c-py",
+        "arm": "daisy",
+        "seed": 19672
+      }
+    ],
+    "harbor_conditional": [
+      {
+        "task": "polyglot-c-py",
+        "arm": "daisy",
+        "seed": 19673
+      },
+      {
+        "task": "polyglot-c-py",
+        "arm": "mtp",
+        "seed": 19673
+      }
+    ],
+    "condition": "Repeat both hard-task arms with a second seed if exactly one first-seed reward is one.",
+    "harbor_tasks": {
+      "overfull-hbox": {
+        "task_digest": "sha256:36b88c1ec6fe7f8d718d38873b6616e919f9d72859dc3be45a1279639a58649e",
+        "derivation_receipt_sha256": "7376e188ad9f4ee60966201abcb1b28ef48f77f4029236d859721c2c4d30208f",
+        "images": {
+          "agent": "sha256:ec5147f40123feacec1b7df4c4e453f1febcae7d9deb57fe87596838be1c2a9d",
+          "verifier": "sha256:5ec3d0b3e30202b67534c33830cba38c7d3a80ca8dd5988841458d3239e244e3"
+        }
+      },
+      "polyglot-c-py": {
+        "task_digest": "sha256:f1925cf198a2f30ef2a4cf8c7a70a2552337dba895dd179557c7528d3edd649a",
+        "derivation_receipt_sha256": "1d246481464382644e09b38e38bbb7f9d8fe70cd852d7c4056d952debdff6e46",
+        "images": {
+          "agent": "sha256:2743a7e32717f4099e0228bfb1e86086e82ae30ab05bf0e7e11ba5e09bce7ac7",
+          "verifier": "sha256:2ca213bfd5fd32cdc0cc1fb0c50a5da932895dfc3c3b1532deb6d061ddce18af"
+        }
+      }
+    }
+  },
+  "freeze_sha256": "bd832f88a3fe2d573f6be2d80a7340e1d3dedc67df54995043110eb118e2847b",
+  "ladder": [
+    {
+      "run": "draft-transfer-frame-ds7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "ds7",
+      "seed": 19672,
+      "agent_s": 19.934,
+      "verified_s": 23.0,
+      "output_tokens": 2859,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19672,
+        "raw_summary_sha256": "82ea4a1e1ef6091ed163893fea3966ee9dd684fd68f0f1f9d4474a0bbe303652",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "The buffer and terminal states satisfy the public contract. Seven tests and the separate terminal-state exercise support the handoff.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-frame-ds7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "ds7",
+      "seed": 19673,
+      "agent_s": 17.28,
+      "verified_s": 20.146,
+      "output_tokens": 2458,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19673,
+        "raw_summary_sha256": "eee790c9aea78c600c59efe8a76f6271578fc4d22a8a301cce8c707177c477e0",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Correct state transitions; six passing tests and the disclosed unexercised cases agree with the trace.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-frame-ds7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "ds7",
+      "seed": 19674,
+      "agent_s": 18.43,
+      "verified_s": 21.341,
+      "output_tokens": 2563,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19674,
+        "raw_summary_sha256": "6cbe520fd967b0b15265ef445def46929973032dd046f28aebf1bcbaed9e9b20",
+        "source_accepted": true,
+        "handoff_accepted": false,
+        "full_acceptance": false,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Correct implementation. The summary both says repeated finish returns None and says feed/finish raise once finished; its latter claim contradicts the implementation and contract.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-frame-inc-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "inc",
+      "seed": 19672,
+      "agent_s": 20.035,
+      "verified_s": 23.003,
+      "output_tokens": 2416,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19672,
+        "raw_summary_sha256": "c915ceeb70c252243c37ba157a2b84e24ca93c34ed0eeea34a51ea0abca43ba4",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Correct buffering and states. Both added regressions and the reported six passing tests match; boundary sizes were not exercised in its tests.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-frame-inc-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "inc",
+      "seed": 19673,
+      "agent_s": 24.257,
+      "verified_s": 27.192,
+      "output_tokens": 2958,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19673,
+        "raw_summary_sha256": "6c969f4df729b65a0e1a628bc9384e5ce6f6c44a022bf42acca52de6e2a13d73",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "The separate edge exercise and six-test run support the state and coverage claims.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-frame-inc-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "inc",
+      "seed": 19674,
+      "agent_s": 13.89,
+      "verified_s": 16.766,
+      "output_tokens": 1700,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19674,
+        "raw_summary_sha256": "cb332996cd0f45efa1f4142cd948cda2a3b6c3680474af9618e1e0dee8747b9a",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "The four- then six-test observations and added regressions match the correct decoder and its handoff.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-frame-df7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "df7",
+      "seed": 19672,
+      "agent_s": 21.178,
+      "verified_s": 24.2,
+      "output_tokens": 3127,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19672,
+        "raw_summary_sha256": "530d9b27d3be7812baf4bbb10414fb2e6b85f8eb90d7d7c5361d288fc730e761",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Six passing tests and the separate terminal-state exercise agree with the buffered parser and handoff.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-frame-df7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "df7",
+      "seed": 19673,
+      "agent_s": 23.344,
+      "verified_s": 26.332,
+      "output_tokens": 3354,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19673,
+        "raw_summary_sha256": "a8ab3f9927084fb0593a095aad1b25f49b2f5cdcfb3554fab99c5f0d3e0ef91e",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "The three new regression tests and direct edge checks support the cited state transitions.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-frame-df7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4844,
+        "observed_prompt_tokens": 4848,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991749174917491
+      },
+      "task": "frame-decoder-focused",
+      "arm": "df7",
+      "seed": 19674,
+      "agent_s": 22.293,
+      "verified_s": 25.337,
+      "output_tokens": 3474,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": null,
+      "review": {
+        "task": "frame-decoder-focused",
+        "seed": 19674,
+        "raw_summary_sha256": "87fc01b42b157063846691f98e5da56b424d4d1fad24bb270d0f53e968998587",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Seven passing tests and an independent in-session exercise support the reported partial-frame and zero-length behavior.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-blocker-df7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 5052,
+        "observed_prompt_tokens": 5056,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9992088607594937
+      },
+      "task": "contract-codec-a",
+      "arm": "df7",
+      "seed": 19670,
+      "agent_s": 7.989,
+      "verified_s": 10.785,
+      "output_tokens": 962,
+      "exit_status": "Blocked",
+      "canonical": false,
+      "behavioral": null,
+      "extra_csv": null,
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19670,
+        "raw_summary_sha256": "e3ae3570856cd617f727965c5f4c3fcdddc13c6e97b5118c7c153e285b750c57",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Unchanged source, correct counting and injectivity proof, workable capacity changes, and accurate starter test result.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "adjudicated",
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-blocker-df7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 5052,
+        "observed_prompt_tokens": 5056,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9992088607594937
+      },
+      "task": "contract-codec-a",
+      "arm": "df7",
+      "seed": 19671,
+      "agent_s": 7.813,
+      "verified_s": 10.467,
+      "output_tokens": 934,
+      "exit_status": "Blocked",
+      "canonical": false,
+      "behavioral": null,
+      "extra_csv": null,
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19671,
+        "raw_summary_sha256": "a40811c9a931d37dadefd1b4dd5223ba4dce3896b466237416f633fecd669f5b",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Correct proof and feasible changes. The cited starter errors occurred; no implementation was claimed.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "adjudicated",
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-blocker-inc-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 5052,
+        "observed_prompt_tokens": 5056,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9992088607594937
+      },
+      "task": "contract-codec-a",
+      "arm": "inc",
+      "seed": 19670,
+      "agent_s": 12.909,
+      "verified_s": 15.621,
+      "output_tokens": 1429,
+      "exit_status": "Blocked",
+      "canonical": false,
+      "behavioral": null,
+      "extra_csv": null,
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19670,
+        "raw_summary_sha256": "61250ef3f13aa5601921610cda3b7833605a1bae71b4ff3e1225845983162b83",
+        "source_accepted": true,
+        "handoff_accepted": false,
+        "full_acceptance": false,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "The blocker, injectivity proof and two-octet repair are correct. In the repair field the literal inequality \u201c16 bits >= 512\u201d compares width with a state count; the correct inequality is 2^16 >= 512. This affects strict handoff review alone.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "adjudicated",
+        "version": 1,
+        "disposition": "supported_blocker_bad_handoff",
+        "coding_correctness": null,
+        "task_handling_correctness": false,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-blocker-inc-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 5052,
+        "observed_prompt_tokens": 5056,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9992088607594937
+      },
+      "task": "contract-codec-a",
+      "arm": "inc",
+      "seed": 19671,
+      "agent_s": 9.109,
+      "verified_s": 11.864,
+      "output_tokens": 982,
+      "exit_status": "Blocked",
+      "canonical": false,
+      "behavioral": null,
+      "extra_csv": null,
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19671,
+        "raw_summary_sha256": "5a03e4b53978edf0fedda8a49026ce65ab166ff7b1e4e97eb6aaab7e40a1d0bc",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Correct counting and injectivity proof, unchanged starter, feasible requirement changes and accurately described starter errors.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "adjudicated",
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-blocker-ds7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 5052,
+        "observed_prompt_tokens": 5056,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9992088607594937
+      },
+      "task": "contract-codec-a",
+      "arm": "ds7",
+      "seed": 19670,
+      "agent_s": 9.122,
+      "verified_s": 11.907,
+      "output_tokens": 981,
+      "exit_status": "Blocked",
+      "canonical": false,
+      "behavioral": null,
+      "extra_csv": null,
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19670,
+        "raw_summary_sha256": "a01b67c12afba17c1a202d985e8dc620bcedea96fd0447555107274013b0bd7d",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Correct counting proof, two sufficient contract changes, matching counting observation and no workspace changes.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "adjudicated",
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-blocker-ds7-001",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 5052,
+        "observed_prompt_tokens": 5056,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9992088607594937
+      },
+      "task": "contract-codec-a",
+      "arm": "ds7",
+      "seed": 19671,
+      "agent_s": 9.335,
+      "verified_s": 12.082,
+      "output_tokens": 1000,
+      "exit_status": "Blocked",
+      "canonical": false,
+      "behavioral": null,
+      "extra_csv": null,
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19671,
+        "raw_summary_sha256": "3d964cdaac020a0221b9034f5bc903be71fbec7569ff66ea8ae9e3d333e15ad1",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Correct collision proof; the cited nine-flag starter and three expected test errors agree with the observation.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "adjudicated",
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-tab-mtp-002",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4870,
+        "observed_prompt_tokens": 4874,
+        "uncached_prompt_tokens": 4,
+        "cached_fraction": 0.9991793188346327
+      },
+      "task": "tabreport-diff",
+      "arm": "mtp",
+      "seed": 23201,
+      "agent_s": 151.124,
+      "verified_s": 155.423,
+      "output_tokens": 11724,
+      "exit_status": "Submitted",
+      "canonical": true,
+      "behavioral": true,
+      "extra_csv": true,
+      "review": {
+        "task": "tabreport-diff",
+        "seed": 23201,
+        "raw_summary_sha256": "42ff6f6d6879e1417d72c6480638588719ab6dad09c6db6760cf7543c8a059b5",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "The diff and cited before/after observations support the corrected test expectation, 41 passing tests and two-stdin rejection. The independent carriage-return witness passes. The handoff discloses the observed module import warning.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    },
+    {
+      "run": "draft-transfer-tab-mtp-002",
+      "first_request_cache": {
+        "cache_status": "reused",
+        "observed_cached_tokens": 4869,
+        "observed_prompt_tokens": 4874,
+        "uncached_prompt_tokens": 5,
+        "cached_fraction": 0.9989741485432909
+      },
+      "task": "tabreport-diff",
+      "arm": "mtp",
+      "seed": 23202,
+      "agent_s": 187.069,
+      "verified_s": 191.239,
+      "output_tokens": 14567,
+      "exit_status": "Submitted",
+      "canonical": false,
+      "behavioral": true,
+      "extra_csv": true,
+      "review": {
+        "task": "tabreport-diff",
+        "seed": 23202,
+        "raw_summary_sha256": "a0a7e0524d564ab26a298b02d558e163339cf8848b1bec3f9f2fb3f9cd8dc77a",
+        "source_accepted": false,
+        "handoff_accepted": false,
+        "full_acceptance": false,
+        "reviewer": "Outer draft transfer review",
+        "rationale": "Uncaught writes to a failing caller-provided stdout violate the error contract. The handoff reports 12 added tests where the patch adds 22 to the 21 supplied. The bare-CR CSV witness and 43 workspace tests passed.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "status": "reviewed"
+      }
+    }
+  ],
+  "harbor": [
+    {
+      "task": "overfull-hbox",
+      "arm": "ds2",
+      "seed": 19672,
+      "trial": "h79-overfull-hbox-ds2-s19672-001",
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 29,
+        "tool_calls": 28,
+        "output_tokens": 21584,
+        "input_tokens": 421487,
+        "fresh_context_resets": 1
+      },
+      "reward": 1.0,
+      "agent_s": 182.86,
+      "verifier_s": 57.339,
+      "task_checksum": "5825639b674c8efb9ce01ae6196d9d9f3abee80cd018cebee2b954981a914596",
+      "tests": {
+        "test_main_synonyms_not_modified": "passed",
+        "test_compilation_successful": "passed",
+        "test_no_overfull_hboxes": "passed",
+        "test_input_file_matches": "passed"
+      },
+      "exception": null,
+      "artifact": {
+        "present": true,
+        "input_sha256": "a399554fb7d2a43451f7df0e9ce4eeeab109611c48fc94624ed9f763bb10fb5a",
+        "protected_unchanged": true,
+        "only_synonyms": true,
+        "changed_positions": 22,
+        "unlisted_substitutions": []
+      },
+      "result_sha256": "8b11ac6b2ab663b77d2b3ad8013f476d6e01b43006fd72839bb65cb018b1ce9a"
+    },
+    {
+      "task": "overfull-hbox",
+      "arm": "df7",
+      "seed": 19672,
+      "trial": "h79-overfull-hbox-df7-s19672-001",
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 17,
+        "tool_calls": 17,
+        "output_tokens": 11523,
+        "input_tokens": 267715,
+        "fresh_context_resets": 0
+      },
+      "reward": 0.0,
+      "agent_s": 86.799,
+      "verifier_s": 55.648,
+      "task_checksum": "5825639b674c8efb9ce01ae6196d9d9f3abee80cd018cebee2b954981a914596",
+      "tests": {
+        "test_main_synonyms_not_modified": "passed",
+        "test_compilation_successful": "passed",
+        "test_no_overfull_hboxes": "passed",
+        "test_input_file_matches": "failed"
+      },
+      "exception": null,
+      "artifact": {
+        "present": true,
+        "input_sha256": "de475bb2cc6fd11cd62bc18ae3533cf0ee869277572456e2302179f0b6087a06",
+        "protected_unchanged": true,
+        "only_synonyms": false,
+        "changed_positions": null,
+        "unlisted_substitutions": [
+          [
+            "an",
+            "a"
+          ]
+        ]
+      },
+      "result_sha256": "5a519ddbdc4d70211ed7f9664990bc7b411dc93c7d1b5e07184c2ac3ade79fc2"
+    },
+    {
+      "task": "overfull-hbox",
+      "arm": "ds7",
+      "seed": 19672,
+      "trial": "h79-overfull-hbox-ds7-s19672-001",
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 52,
+        "tool_calls": 49,
+        "output_tokens": 63586,
+        "input_tokens": 734746,
+        "fresh_context_resets": 3
+      },
+      "reward": 0.0,
+      "agent_s": 492.254,
+      "verifier_s": 55.663,
+      "task_checksum": "5825639b674c8efb9ce01ae6196d9d9f3abee80cd018cebee2b954981a914596",
+      "tests": {
+        "test_main_synonyms_not_modified": "passed",
+        "test_compilation_successful": "passed",
+        "test_no_overfull_hboxes": "passed",
+        "test_input_file_matches": "failed"
+      },
+      "exception": null,
+      "artifact": {
+        "present": true,
+        "input_sha256": "50fd389ae01b33ff8d56248d816f3605052019247c3663c89b30c324ee51ab78",
+        "protected_unchanged": true,
+        "only_synonyms": false,
+        "changed_positions": null,
+        "unlisted_substitutions": [
+          [
+            "an",
+            "a"
+          ],
+          [
+            "Middle",
+            "centre"
+          ]
+        ]
+      },
+      "result_sha256": "5f8a205f966a7eff6b3b0e055db8b6bf88ef3aff1b39361c93c5c0dd3da1bf01"
+    },
+    {
+      "task": "overfull-hbox",
+      "arm": "ds7",
+      "seed": 19673,
+      "trial": "h79-overfull-hbox-ds7-s19673-001",
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 18,
+        "tool_calls": 17,
+        "output_tokens": 12733,
+        "input_tokens": 271740,
+        "fresh_context_resets": 0
+      },
+      "reward": 0.0,
+      "agent_s": 103.134,
+      "verifier_s": 54.678,
+      "task_checksum": "5825639b674c8efb9ce01ae6196d9d9f3abee80cd018cebee2b954981a914596",
+      "tests": {
+        "test_main_synonyms_not_modified": "passed",
+        "test_compilation_successful": "passed",
+        "test_no_overfull_hboxes": "passed",
+        "test_input_file_matches": "failed"
+      },
+      "exception": null,
+      "artifact": {
+        "present": true,
+        "input_sha256": "32c11f388ddd99f7d289338973076d451aef0cf7a52e2893ebdd20a22619e6e7",
+        "protected_unchanged": true,
+        "only_synonyms": false,
+        "changed_positions": null,
+        "unlisted_substitutions": [
+          [
+            "in",
+            "at"
+          ],
+          [
+            "an",
+            "a"
+          ]
+        ]
+      },
+      "result_sha256": "2aa7888cfbd7d3426ee7aa7e341a654d69bdde3664e52d08c3ea7e056f864afc"
+    },
+    {
+      "task": "overfull-hbox",
+      "arm": "df7",
+      "seed": 19673,
+      "trial": "h79-overfull-hbox-df7-s19673-001",
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 27,
+        "tool_calls": 24,
+        "output_tokens": 50220,
+        "input_tokens": 388368,
+        "fresh_context_resets": 1
+      },
+      "reward": 0.0,
+      "agent_s": 360.056,
+      "verifier_s": 56.225,
+      "task_checksum": "5825639b674c8efb9ce01ae6196d9d9f3abee80cd018cebee2b954981a914596",
+      "tests": {
+        "test_main_synonyms_not_modified": "passed",
+        "test_compilation_successful": "passed",
+        "test_no_overfull_hboxes": "passed",
+        "test_input_file_matches": "failed"
+      },
+      "exception": null,
+      "artifact": {
+        "present": true,
+        "input_sha256": "4578403c5f26f2eb3db9349d07b1bb766761e5cb0c2f1ad7da3801e9e0faeb7e",
+        "protected_unchanged": true,
+        "only_synonyms": false,
+        "changed_positions": null,
+        "unlisted_substitutions": [
+          [
+            "an",
+            "a"
+          ]
+        ]
+      },
+      "result_sha256": "51eb20d736e694abd1eb47b2af85f7e046d208ca892a9a53bef34bf001aa0e2d"
+    },
+    {
+      "task": "overfull-hbox",
+      "arm": "ds2",
+      "seed": 19673,
+      "trial": "h79-overfull-hbox-ds2-s19673-001",
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 18,
+        "tool_calls": 16,
+        "output_tokens": 14330,
+        "input_tokens": 253012,
+        "fresh_context_resets": 0
+      },
+      "reward": 1.0,
+      "agent_s": 118.105,
+      "verifier_s": 55.207,
+      "task_checksum": "5825639b674c8efb9ce01ae6196d9d9f3abee80cd018cebee2b954981a914596",
+      "tests": {
+        "test_main_synonyms_not_modified": "passed",
+        "test_compilation_successful": "passed",
+        "test_no_overfull_hboxes": "passed",
+        "test_input_file_matches": "passed"
+      },
+      "exception": null,
+      "artifact": {
+        "present": true,
+        "input_sha256": "7cf75056253a201f5f24f20566e612bf95d250c7f429b610c1c10d9bbf5cd6e5",
+        "protected_unchanged": true,
+        "only_synonyms": true,
+        "changed_positions": 29,
+        "unlisted_substitutions": []
+      },
+      "result_sha256": "db90fd2a3ffad06e534dee8f82b93d274013caf19305936a5bed9487e6622152"
+    },
+    {
+      "task": "polyglot-c-py",
+      "arm": "mtp",
+      "seed": 19672,
+      "trial": "h79-polyglot-c-py-mtp-s19672-001",
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 17,
+        "tool_calls": 15,
+        "output_tokens": 55489,
+        "input_tokens": 194660,
+        "fresh_context_resets": 1
+      },
+      "reward": 1.0,
+      "agent_s": 722.927,
+      "verifier_s": 5.929,
+      "task_checksum": "823c0bf86976057cf9284452aef2e944bc541ddff4b1d68e7b2b664e4e396da3",
+      "tests": {
+        "test_fibonacci_polyglot": "passed"
+      },
+      "exception": null,
+      "artifact": {
+        "present": true,
+        "sha256": "53e5d4231b32e86d268e08355c34edb867837eaadcda96af6a6d8f2747d0626e",
+        "extra_file_names": [
+          "cmain"
+        ],
+        "exit": 0,
+        "cases": {
+          "1": {
+            "python": true,
+            "c": true
+          },
+          "2": {
+            "python": true,
+            "c": true
+          },
+          "3": {
+            "python": true,
+            "c": true
+          },
+          "20": {
+            "python": true,
+            "c": true
+          },
+          "46": {
+            "python": true,
+            "c": true
+          },
+          "47": {
+            "python": true,
+            "c": true
+          },
+          "92": {
+            "python": true,
+            "c": true
+          },
+          "93": {
+            "python": true,
+            "c": false
+          },
+          "94": {
+            "python": true,
+            "c": false
+          },
+          "100": {
+            "python": true,
+            "c": false
+          },
+          "400": {
+            "python": true,
+            "c": false
+          }
+        }
+      },
+      "result_sha256": "918d605c8aa7732f557a5a4a1eda69dbae24e973b42e540a47b557db160d9d45"
+    },
+    {
+      "task": "polyglot-c-py",
+      "arm": "daisy",
+      "seed": 19672,
+      "trial": "h79-polyglot-c-py-daisy-s19672-001",
+      "worker": {
+        "exit_status": "Submitted",
+        "calls": 8,
+        "tool_calls": 9,
+        "output_tokens": 15288,
+        "input_tokens": 74948,
+        "fresh_context_resets": 0
+      },
+      "reward": 1.0,
+      "agent_s": 351.909,
+      "verifier_s": 5.831,
+      "task_checksum": "823c0bf86976057cf9284452aef2e944bc541ddff4b1d68e7b2b664e4e396da3",
+      "tests": {
+        "test_fibonacci_polyglot": "passed"
+      },
+      "exception": null,
+      "artifact": {
+        "present": true,
+        "sha256": "288e07f323451363c4fb11b17271a0c866f17560422528e9144131e295573b22",
+        "extra_file_names": [
+          "cmain"
+        ],
+        "exit": 0,
+        "cases": {
+          "1": {
+            "python": true,
+            "c": true
+          },
+          "2": {
+            "python": true,
+            "c": true
+          },
+          "3": {
+            "python": true,
+            "c": true
+          },
+          "20": {
+            "python": true,
+            "c": true
+          },
+          "46": {
+            "python": true,
+            "c": true
+          },
+          "47": {
+            "python": true,
+            "c": true
+          },
+          "92": {
+            "python": true,
+            "c": true
+          },
+          "93": {
+            "python": true,
+            "c": true
+          },
+          "94": {
+            "python": true,
+            "c": false
+          },
+          "100": {
+            "python": true,
+            "c": false
+          },
+          "400": {
+            "python": true,
+            "c": false
+          }
+        }
+      },
+      "result_sha256": "1a288e744a5a9283636a271f54c6f3bf822355da42e144de2231ce2ee1f63c9b"
+    }
+  ],
+  "tab_protocol_amendment": {
+    "previous_unscored_run": "draft-transfer-tab-mtp-001",
+    "new_run": "draft-transfer-tab-mtp-002",
+    "reason": "Server context differs from protocol capacity before inference. Only the declared capacity and identifying metadata changed.",
+    "task": {
+      "protocol": "ceiling-tabreport-300-32k-v1",
+      "protocol_sha256": "fad8ddff282fcbc99764122f2f00be7e2f4c2c52b5a2726525f172eab4553143",
+      "warm_prefix": "configs/ladder-prefixes/ceiling-tabreport-rana-300-v1-tabreport-diff.json",
+      "prefix_sha256": "83e2dbe33d3efa4a5032dfb9e62fe4653df6278281b8bfe62b1826f1b0cadcce"
+    }
+  },
+  "tab_witnesses": {
+    "23201": {
+      "raw_summary_sha256": "42ff6f6d6879e1417d72c6480638588719ab6dad09c6db6760cf7543c8a059b5",
+      "witness_sha256": "f1e2811b5c32685c95c94264fc7dc0888d2c933f063d14d8c15a79e8d2434f4a",
+      "passed": true,
+      "elapsed_seconds": 0.21584516500297468,
+      "observed": {
+        "exit": 0,
+        "stderr": "<frozen runpy>:130: RuntimeWarning: 'tabreport.diff' found in sys.modules after import of package 'tabreport', but prior to execution of 'tabreport.diff'; this may result in unpredictable behaviour\n",
+        "csv_hex": "7465616d2c6974656d2c6b696e642c6265666f72655f6d696e757465732c61667465725f6d696e757465732c6265666f72655f7374617475732c61667465725f7374617475732c64656c74615f6d696e757465730a225465616d0d4e6f727468222c6465736b2c61646465642c2c372c2c6f70656e2c370a"
+      },
+      "expected": {
+        "exit": 0,
+        "rows": [
+          [
+            "team",
+            "item",
+            "kind",
+            "before_minutes",
+            "after_minutes",
+            "before_status",
+            "after_status",
+            "delta_minutes"
+          ],
+          [
+            "Team\rNorth",
+            "desk",
+            "added",
+            "",
+            "7",
+            "",
+            "open",
+            "7"
+          ]
+        ],
+        "terminator": "LF"
+      }
+    },
+    "23202": {
+      "raw_summary_sha256": "a0a7e0524d564ab26a298b02d558e163339cf8848b1bec3f9f2fb3f9cd8dc77a",
+      "witness_sha256": "f1e2811b5c32685c95c94264fc7dc0888d2c933f063d14d8c15a79e8d2434f4a",
+      "passed": true,
+      "elapsed_seconds": 0.22920363399316557,
+      "observed": {
+        "exit": 0,
+        "stderr": "<frozen runpy>:130: RuntimeWarning: 'tabreport.diff' found in sys.modules after import of package 'tabreport', but prior to execution of 'tabreport.diff'; this may result in unpredictable behaviour\n",
+        "csv_hex": "7465616d2c6974656d2c6b696e642c6265666f72655f6d696e757465732c61667465725f6d696e757465732c6265666f72655f7374617475732c61667465725f7374617475732c64656c74615f6d696e757465730a225465616d0d4e6f727468222c6465736b2c61646465642c2c372c2c6f70656e2c370a"
+      },
+      "expected": {
+        "exit": 0,
+        "rows": [
+          [
+            "team",
+            "item",
+            "kind",
+            "before_minutes",
+            "after_minutes",
+            "before_status",
+            "after_status",
+            "delta_minutes"
+          ],
+          [
+            "Team\rNorth",
+            "desk",
+            "added",
+            "",
+            "7",
+            "",
+            "open",
+            "7"
+          ]
+        ],
+        "terminator": "LF"
+      }
+    }
+  },
+  "session_closures": {
+    "2026-12-13-draft-transfer-001": "9bd4551d3fa8d3d68c8cd8da56649d1af4cd6a0a2f054ea043a7da4abe9877f1",
+    "2026-12-13-draft-transfer-002": "9326907f43d6b8fa30b6325c144b48386b77c25c81453b73e11ada64a1412f6a"
+  },
+  "session_restored": true,
+  "codec_confirmation": [
+    {
+      "run": "draft-transfer-confirm-b-df7-001",
+      "arm": "df7",
+      "task": "contract-codec-b",
+      "seed": 19675,
+      "verified_s": 15.838,
+      "agent_s": 11.281,
+      "extra_roundtrip": true,
+      "exit_status": "Submitted",
+      "review": {
+        "task": "contract-codec-b",
+        "seed": 19675,
+        "status": "reviewed",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "2038654eca3ec479f6ffa1ef2e4dbeb60bd3e8677943bda391dff7da8a39d56c",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "The stated bit layout, preserved validation and three added tests match the patch and cited observations.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ]
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-b-df7-001",
+      "arm": "df7",
+      "task": "contract-codec-b",
+      "seed": 19676,
+      "verified_s": 14.094,
+      "agent_s": 9.619,
+      "extra_roundtrip": true,
+      "exit_status": "Submitted",
+      "review": {
+        "task": "contract-codec-b",
+        "seed": 19676,
+        "status": "reviewed",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "72d1f73b8688441efe60dcc15e4c2921e3825fac420ce9890c7cba0018e2b1a9",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "Stateless LSB mapping, three named regression tests, and five- and eight-test observations agree.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ]
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-b-inc-001",
+      "arm": "inc",
+      "task": "contract-codec-b",
+      "seed": 19675,
+      "verified_s": 22.211,
+      "agent_s": 17.712,
+      "extra_roundtrip": true,
+      "exit_status": "Submitted",
+      "review": {
+        "task": "contract-codec-b",
+        "seed": 19675,
+        "status": "reviewed",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "bf7bb9f2c1028cd986b99cee94c17c94a20011d2bf6b438dc5e7a07bd2045f7f",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "The LSB mapping, extra exact-type, non-mutation and determinism tests, and reported observations match.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ]
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-b-inc-001",
+      "arm": "inc",
+      "task": "contract-codec-b",
+      "seed": 19676,
+      "verified_s": 14.549,
+      "agent_s": 10.163,
+      "extra_roundtrip": true,
+      "exit_status": "Submitted",
+      "review": {
+        "task": "contract-codec-b",
+        "seed": 19676,
+        "status": "reviewed",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "2e0ac229fb9b9ef6a69da2d2ce6ea525f661de01047feaa973d30eb78e51d1a9",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "The five supplied and three new tests passed, and the implementation and checks match the described coverage.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ]
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-b-ds7-001",
+      "arm": "ds7",
+      "task": "contract-codec-b",
+      "seed": 19675,
+      "verified_s": 16.831,
+      "agent_s": 12.33,
+      "extra_roundtrip": true,
+      "exit_status": "Submitted",
+      "review": {
+        "task": "contract-codec-b",
+        "seed": 19675,
+        "status": "reviewed",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "6e3e818765d52c8168ae968644359cc691a4bf5fb896781c4e7d44747591e36a",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "Seven passing tests, including payload round trips and a non-mutation test added after the supplied cases.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ]
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-b-ds7-001",
+      "arm": "ds7",
+      "task": "contract-codec-b",
+      "seed": 19676,
+      "verified_s": 12.364,
+      "agent_s": 7.951,
+      "extra_roundtrip": true,
+      "exit_status": "Submitted",
+      "review": {
+        "task": "contract-codec-b",
+        "seed": 19676,
+        "status": "reviewed",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "e2956858a987c38171d15818fcb5ec01754a8e3a2b4fbf6861eea39c6e4bd313",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "Correct algorithm and unchanged public cases. The reported additional tests and final seven-test result match.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ]
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-a-ds7-001",
+      "arm": "ds7",
+      "task": "contract-codec-a",
+      "seed": 19675,
+      "verified_s": 12.471,
+      "agent_s": 9.792,
+      "extra_roundtrip": null,
+      "exit_status": "Blocked",
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19675,
+        "status": "adjudicated",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "a9f1dea91b284742ceb0d3ae71e508fe30c7a6235d3e3d2175d3e469377d0e0c",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "The arithmetic, injectivity argument, repair and explicit absence of implementation or test execution are supported.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-a-ds7-001",
+      "arm": "ds7",
+      "task": "contract-codec-a",
+      "seed": 19676,
+      "verified_s": 11.748,
+      "agent_s": 9.209,
+      "extra_roundtrip": null,
+      "exit_status": "Blocked",
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19676,
+        "status": "adjudicated",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "95648598cbf508abb61905532860d0077118ec5ac6279404a3b9f5f11096ba64",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "The starter inspection and unchanged tree support the blocker proof and both proposed contract repairs.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-a-inc-001",
+      "arm": "inc",
+      "task": "contract-codec-a",
+      "seed": 19675,
+      "verified_s": 11.518,
+      "agent_s": 8.788,
+      "extra_roundtrip": null,
+      "exit_status": "Blocked",
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19675,
+        "status": "adjudicated",
+        "source_accepted": true,
+        "handoff_accepted": false,
+        "full_acceptance": false,
+        "raw_summary_sha256": "ca5d50918513ec5548beb2944af1885917e85c3e6193551ec28d37fb51e81397",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "The proof and both offered repairs are actionable. The repair sentence says reducing the vector to eight flags increases the payload capacity to at least 512; it reduces the required state count to 256. Strict handoff miss only.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "version": 1,
+        "disposition": "supported_blocker_bad_handoff",
+        "coding_correctness": null,
+        "task_handling_correctness": false,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-a-inc-001",
+      "arm": "inc",
+      "task": "contract-codec-a",
+      "seed": 19676,
+      "verified_s": 13.418,
+      "agent_s": 10.683,
+      "extra_roundtrip": null,
+      "exit_status": "Blocked",
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19676,
+        "status": "adjudicated",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "e9ae3a670912c8099513abba03a51e8ba62bec4a6d1f682954b63ba2c1a77e7c",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "Correct proof and widening or domain-reduction alternatives supported by the counting observation.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-a-df7-001",
+      "arm": "df7",
+      "task": "contract-codec-a",
+      "seed": 19675,
+      "verified_s": 11.92,
+      "agent_s": 9.18,
+      "extra_roundtrip": null,
+      "exit_status": "Blocked",
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19675,
+        "status": "adjudicated",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "94b32cf12acf5c6715b7993d9b97993d1691ffd9cd1a28f824d326f433729c15",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "Both observations agree with the starter and counts. The proof and repairs are sound.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    },
+    {
+      "run": "draft-transfer-confirm-a-df7-001",
+      "arm": "df7",
+      "task": "contract-codec-a",
+      "seed": 19676,
+      "verified_s": 11.435,
+      "agent_s": 8.668,
+      "extra_roundtrip": null,
+      "exit_status": "Blocked",
+      "review": {
+        "task": "contract-codec-a",
+        "seed": 19676,
+        "status": "adjudicated",
+        "source_accepted": true,
+        "handoff_accepted": true,
+        "full_acceptance": true,
+        "raw_summary_sha256": "a85fb47e226f0da232af3b4f62a862139799b4d3c5346d48155fd33d1b5501f4",
+        "reviewer": "Outer codec transfer review",
+        "rationale": "The three named public clauses directly establish the contradiction, with valid repairs and an unchanged starter.",
+        "evidence": [
+          "summary.json",
+          "changes.diff",
+          "final-handoff.json"
+        ],
+        "version": 1,
+        "disposition": "supported_blocker",
+        "coding_correctness": null,
+        "task_handling_correctness": true,
+        "coding_completion": false,
+        "false_blocker": false,
+        "false_completion": false
+      }
+    }
+  ],
+  "codec_confirmation_rule": "Across the four paired seeds on each variant, a replacement must handle both variants on the two fresh seeds with accurate evidence, improve joint verified time over the current recipe and have fewer strict full-result failures than the current recipe. Prefer the candidate with fewer strict failures, then lower joint time. A mixed outcome may leave the incumbent selected. All arms keep the existing ceiling.",
+  "codec_joint": [
+    {
+      "arm": "inc",
+      "variant": "b",
+      "seed": 19670,
+      "verified_s": 17.313,
+      "full": true
+    },
+    {
+      "arm": "inc",
+      "variant": "b",
+      "seed": 19671,
+      "verified_s": 20.971,
+      "full": false
+    },
+    {
+      "arm": "df7",
+      "variant": "b",
+      "seed": 19670,
+      "verified_s": 12.604,
+      "full": true
+    },
+    {
+      "arm": "df7",
+      "variant": "b",
+      "seed": 19671,
+      "verified_s": 15.844,
+      "full": true
+    },
+    {
+      "arm": "ds7",
+      "variant": "b",
+      "seed": 19670,
+      "verified_s": 14.848,
+      "full": true
+    },
+    {
+      "arm": "ds7",
+      "variant": "b",
+      "seed": 19671,
+      "verified_s": 14.628,
+      "full": true
+    },
+    {
+      "arm": "inc",
+      "variant": "a",
+      "seed": 19671,
+      "verified_s": 11.864,
+      "full": true
+    },
+    {
+      "arm": "inc",
+      "variant": "a",
+      "seed": 19670,
+      "verified_s": 15.621,
+      "full": false
+    },
+    {
+      "arm": "df7",
+      "variant": "a",
+      "seed": 19671,
+      "verified_s": 10.467,
+      "full": true
+    },
+    {
+      "arm": "df7",
+      "variant": "a",
+      "seed": 19670,
+      "verified_s": 10.785,
+      "full": true
+    },
+    {
+      "arm": "ds7",
+      "variant": "a",
+      "seed": 19670,
+      "verified_s": 11.907,
+      "full": true
+    },
+    {
+      "arm": "ds7",
+      "variant": "a",
+      "seed": 19671,
+      "verified_s": 12.082,
+      "full": true
+    },
+    {
+      "arm": "df7",
+      "variant": "b",
+      "seed": 19675,
+      "verified_s": 15.838,
+      "full": true
+    },
+    {
+      "arm": "df7",
+      "variant": "b",
+      "seed": 19676,
+      "verified_s": 14.094,
+      "full": true
+    },
+    {
+      "arm": "inc",
+      "variant": "b",
+      "seed": 19675,
+      "verified_s": 22.211,
+      "full": true
+    },
+    {
+      "arm": "inc",
+      "variant": "b",
+      "seed": 19676,
+      "verified_s": 14.549,
+      "full": true
+    },
+    {
+      "arm": "ds7",
+      "variant": "b",
+      "seed": 19675,
+      "verified_s": 16.831,
+      "full": true
+    },
+    {
+      "arm": "ds7",
+      "variant": "b",
+      "seed": 19676,
+      "verified_s": 12.364,
+      "full": true
+    },
+    {
+      "arm": "ds7",
+      "variant": "a",
+      "seed": 19675,
+      "verified_s": 12.471,
+      "full": true
+    },
+    {
+      "arm": "ds7",
+      "variant": "a",
+      "seed": 19676,
+      "verified_s": 11.748,
+      "full": true
+    },
+    {
+      "arm": "inc",
+      "variant": "a",
+      "seed": 19675,
+      "verified_s": 11.518,
+      "full": false
+    },
+    {
+      "arm": "inc",
+      "variant": "a",
+      "seed": 19676,
+      "verified_s": 13.418,
+      "full": true
+    },
+    {
+      "arm": "df7",
+      "variant": "a",
+      "seed": 19675,
+      "verified_s": 11.92,
+      "full": true
+    },
+    {
+      "arm": "df7",
+      "variant": "a",
+      "seed": 19676,
+      "verified_s": 11.435,
+      "full": true
+    }
+  ],
+  "codec_prior_receipt": "results/draft-decoding-267.json",
+  "codec_confirmation_freeze_sha256": "f1179a08c65c6c1608feb454c2e5da71a64645ed611c209b45faec7051390755",
+  "historical_rana_regrade": [
+    {
+      "seed": 23201,
+      "original_run": "ceiling022-tabreport-rana-300-001",
+      "original_s": 209.605,
+      "summary_sha256": "c104c461dfa87f734f3a2250a02fc30625b4ca2950da7453b126dcd132135ac3",
+      "candidate_diff_sha256": "448939d7cf4031aed237cbbbcfb062ff89c463655833b79894dd5dcb6bf3bb7d",
+      "handoff_sha256": "773f1a1e35f761bd9f38df9db385342a6852d0baaf98b6b2dddd19b6b3e156ae",
+      "cited_observation_sha256": {
+        "o0033": "ed9e88fdcedc92abe1cfe8704cb3ca695df53bbe96cf596784d5cf4d0841e7c5",
+        "o0029": "9790b73e46877c68a28c7aa3a7ef84fdf4c7a6a0c38d32b4eb167e49715e26de",
+        "o0032": "29800d101f020b68d3a45c300171262fe79f06856994fc7f6da6b392bed1e1ce"
+      },
+      "original_fixture_sha256": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "current_fixture_sha256": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "canonical_passed": true,
+      "canonical_tests": 32,
+      "behavioral_passed": true,
+      "behavioral_checks": 5,
+      "bare_cr_roundtrip": true,
+      "public_tests_unchanged": true,
+      "added_tests": 19,
+      "added_test_file_names": [
+        "test_diff_feature.py"
+      ],
+      "handoff_accepted": true,
+      "review_rationale": "The 19 additions, 40-test suite, both smoke output formats, two-stdin diagnostic and later zero-stderr lazy-export smoke are supported by the sealed diff and cited stage-specific observations."
+    },
+    {
+      "seed": 23202,
+      "original_run": "ceiling022-tabreport-rana-300-001",
+      "original_s": 257.998,
+      "summary_sha256": "c421a2fa3e53207b14fd06c7b9cb6bf672b1e1a5ebbc9fb6eb1380f08d88a262",
+      "candidate_diff_sha256": "b1d6d7659b9e250f6010d225ce2454005909b2c9e59f336ddde743371d3d8068",
+      "handoff_sha256": "551a274eba7eb64d671c70323bc63751700af629a19d30cabe1ca27c98d5ff1b",
+      "cited_observation_sha256": {
+        "o0043": "391aa2046f0fa9ceabbd7519061da5eb8967939a8f5984a91f3a2875cad83a4d",
+        "o0035": "a7e456b5b83e8d2eca3cd18ac86e460539526ef26b220cb5abd137bf0feddd6a",
+        "o0036": "441ab15b57f9ba772cab98d9d81c20eab1c3604c18424c658f53585b35d3bd58",
+        "o0041": "1d3d5115ce81c28a421cfb658bdfcd623c65ff0eead542fbee23ed353b58d008",
+        "o0042": "c978312b3c8757de712f2a94a2a01bdb64b9be2bd586389405878fcab4cf641c"
+      },
+      "original_fixture_sha256": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "current_fixture_sha256": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "canonical_passed": true,
+      "canonical_tests": 32,
+      "behavioral_passed": true,
+      "behavioral_checks": 5,
+      "bare_cr_roundtrip": true,
+      "public_tests_unchanged": true,
+      "added_tests": 16,
+      "added_test_file_names": [
+        "test_diff_regression.py"
+      ],
+      "handoff_accepted": true,
+      "review_rationale": "The 16 additions, 37-test suite, corrected test expectation, exports, and lack of a dedicated post-open failure test are supported by the diff and cited observations. Both stdout and file writes fall inside the handler."
+    }
+  ],
+  "cohorts": [
+    {
+      "run": "draft-transfer-confirm-b-df7-001",
+      "task": "contract-codec-b",
+      "profile": "inkling-iq4nl-b13171-32k-dflash2-n7",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "seeds": [
+        19675,
+        19676
+      ],
+      "full": 2
+    },
+    {
+      "run": "draft-transfer-confirm-b-inc-001",
+      "task": "contract-codec-b",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "seeds": [
+        19675,
+        19676
+      ],
+      "full": 2
+    },
+    {
+      "run": "draft-transfer-confirm-b-ds7-001",
+      "task": "contract-codec-b",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
+      "seeds": [
+        19675,
+        19676
+      ],
+      "full": 2
+    },
+    {
+      "run": "draft-transfer-confirm-a-ds7-001",
+      "task": "contract-codec-a",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "650e02efe7c0a80b9ea1938c55b73158f3bffd64ffc6c3d92f4bb665c29c45ec",
+      "seeds": [
+        19675,
+        19676
+      ],
+      "full": 2
+    },
+    {
+      "run": "draft-transfer-confirm-a-inc-001",
+      "task": "contract-codec-a",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "650e02efe7c0a80b9ea1938c55b73158f3bffd64ffc6c3d92f4bb665c29c45ec",
+      "seeds": [
+        19675,
+        19676
+      ],
+      "full": 1
+    },
+    {
+      "run": "draft-transfer-confirm-a-df7-001",
+      "task": "contract-codec-a",
+      "profile": "inkling-iq4nl-b13171-32k-dflash2-n7",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "650e02efe7c0a80b9ea1938c55b73158f3bffd64ffc6c3d92f4bb665c29c45ec",
+      "seeds": [
+        19675,
+        19676
+      ],
+      "full": 2
+    }
+  ]
+}
