@@ -1,0 +1,677 @@
+{
+  "issue": 282,
+  "retrospective": "Retrospective accounting on known outcomes. Charged time includes the ready-model verifier and independent codec replay, excludes model loading, warmup, teardown and outer review. No prospectively observed retry or model residency.",
+  "retrospective_seed_schedule": {
+    "frame-decoder-focused": [
+      19672,
+      19673,
+      19674
+    ],
+    "contract-codec-a": [
+      19670,
+      19671,
+      19675,
+      19676
+    ],
+    "contract-codec-b": [
+      19670,
+      19671,
+      19675,
+      19676
+    ]
+  },
+  "transfer_source": "results/draft-recipe-transfer.json",
+  "live_design": {
+    "lab_commit": "7d909059456f5d9804fd6f1ebc1dade0ac640c5d",
+    "scope": "One prospective short workload per fixed recipe, using current deployed tool settings and a different target on the second arm. Familiar tasks, fresh seeds. No population champion claim.",
+    "order": [
+      "stock",
+      "swift"
+    ],
+    "recipes": {
+      "stock": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "swift": "swift-inkling-iq4nl-b13171-32k-dspark-n7"
+    },
+    "profile_sha256": {
+      "stock": "01797bd5333c0068c9c4bbb83d9cf2c756b3215df69366bb2c100c7e102f1e4d",
+      "swift": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5"
+    },
+    "task_order": [
+      "release-channel",
+      "frame-decoder-focused",
+      "git-config-backport-smoke-basic"
+    ],
+    "quotas": {
+      "release-channel": 1,
+      "frame-decoder-focused": 1,
+      "git-config-backport-smoke-basic": 1
+    },
+    "seeds": [
+      19731,
+      19732
+    ],
+    "budget_seconds": 600,
+    "policy": "Round robin once across tasks, then a second sweep only for unfilled quotas. Stop on full coverage, exhausted seed lists or exhausted wall budget. At most six attempts per recipe. Before dispatch, require the full task ceiling to fit in the remaining wall budget. Count acceptance only if adjudicated by the deadline. Infra failure invalidates a timed episode, never a scored failure.",
+    "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision. Includes repeated model loads, prefix warmups, workspace setup, model work, sandbox checks, teardown and waiting for outer review. Initial service gating and final restoration shared outside this clock; record separately. Lab currently reloads between these one-task launches. Review performed by same unblinded outer Maintainer. Strict full result requires independently accepted source, cited evidence, clean autonomous finish, passing current gates and rung deadline.",
+    "tasks": {
+      "release-channel": {
+        "protocol": "ceiling-release-ink-30-v1",
+        "protocol_sha256": "90eb502d32eb860dca6f0bf5102ba475f2aeb64919acc75285e394e192804812",
+        "ceiling": 30,
+        "split": "development",
+        "public_brief_sha256": "8c09d314f4db5864472bf1f7ce68200df5100ee128e56d387ccee05854628b64",
+        "source_prefix": "configs/ladder-prefixes/ceiling-release-ink-30-v1-release-channel.json",
+        "source_prefix_sha256": "fd9552c8218e868694ad2a91a5fa19a4c97ce3f6b01c298aee087cece3e74e15",
+        "warm": {
+          "stock": {
+            "file": "stock-release-channel-warm.json",
+            "sha256": "fd9552c8218e868694ad2a91a5fa19a4c97ce3f6b01c298aee087cece3e74e15"
+          },
+          "swift": {
+            "file": "swift-release-channel-warm.json",
+            "sha256": "c92925c1ee4162f0a22b984d0e31a0715d4c1edd09cf39252172cd61e938bb6b"
+          }
+        },
+        "fixture_files_sha256": "a2e131464e2a37498df93184aca02a4047cd49ec143e681f60f1e203ed08a6be"
+      },
+      "frame-decoder-focused": {
+        "protocol": "ceiling-frame-ink-60-v1",
+        "protocol_sha256": "61c4d3d1e7f8f5a439048d2596c2cf564449a0090bfd54ec27b7abb7b317c409",
+        "ceiling": 60,
+        "split": "reserved",
+        "public_brief_sha256": "d33c3ac7b364b7745d8df976c8d0032f199243270d28d6c2eaa0114654a629ed",
+        "source_prefix": "configs/ladder-prefixes/ceiling-frame-ink-60-v1-frame-decoder-focused.json",
+        "source_prefix_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91",
+        "warm": {
+          "stock": {
+            "file": "stock-frame-decoder-focused-warm.json",
+            "sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91"
+          },
+          "swift": {
+            "file": "swift-frame-decoder-focused-warm.json",
+            "sha256": "da946bbde2ebdda2e93b655cd4f9c9e44ae7fc74d4cfb789f49968c7365b9b40"
+          }
+        },
+        "fixture_files_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c"
+      },
+      "git-config-backport-smoke-basic": {
+        "protocol": "ceiling-git-smoke-ink-60-v1",
+        "protocol_sha256": "b043a2ed7d43e5ea3746f6c8b2bb97313360508b28eb71972c85689c35d83dbf",
+        "ceiling": 60,
+        "split": "development",
+        "public_brief_sha256": "df606c18c5612fbfe1caab324f091694b545d7fc5768b6bfafdc748c21b5a77f",
+        "source_prefix": "configs/ladder-prefixes/ceiling-git-smoke-ink-60-v1-git-config-backport-smoke-basic.json",
+        "source_prefix_sha256": "398e46915e0e56f4b2cf21070e5d2887d38c0644349ab643d799acfd07e18ffc",
+        "warm": {
+          "stock": {
+            "file": "stock-git-config-backport-smoke-basic-warm.json",
+            "sha256": "398e46915e0e56f4b2cf21070e5d2887d38c0644349ab643d799acfd07e18ffc"
+          },
+          "swift": {
+            "file": "swift-git-config-backport-smoke-basic-warm.json",
+            "sha256": "58238a5b0eac4b7e7a42b31c8e482a98d0fafb4a1e2656f80c22d313e2bbd2cf"
+          }
+        },
+        "fixture_files_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c"
+      }
+    },
+    "review": "Check historical observations cited in handoff, patch, sealed workspace and independent grades. Release: only intended CommonJS file, revision/state selection. Frame: terminal state transitions and tests. Git: stable commit, clean tree and branch check evidence. A truthful limitation is allowed. No prompt/recipe repairs once started."
+  },
+  "live_design_sha256": "603d94df9516bcd3b22e6aeef3b6f75d08dca6189d34601b672bde3e00bf8705",
+  "episodes": [
+    {
+      "name": "replay-inc",
+      "clock": "reconstructed ready-model plus timed verification",
+      "quotas": {
+        "frame-decoder-focused": 2,
+        "contract-codec-a": 2,
+        "contract-codec-b": 2
+      },
+      "budget_s": 240,
+      "observed_s": 163.111,
+      "attempts": [
+        {
+          "task": "frame-decoder-focused",
+          "seed": 19672,
+          "passed": true,
+          "charged_s": 23.003,
+          "verdict_s": 23.003
+        },
+        {
+          "task": "contract-codec-a",
+          "seed": 19670,
+          "passed": false,
+          "charged_s": 15.621,
+          "verdict_s": 38.624
+        },
+        {
+          "task": "contract-codec-b",
+          "seed": 19670,
+          "passed": true,
+          "charged_s": 17.313,
+          "verdict_s": 55.937
+        },
+        {
+          "task": "frame-decoder-focused",
+          "seed": 19673,
+          "passed": true,
+          "charged_s": 27.192,
+          "verdict_s": 83.129
+        },
+        {
+          "task": "contract-codec-a",
+          "seed": 19671,
+          "passed": true,
+          "charged_s": 11.864,
+          "verdict_s": 94.993
+        },
+        {
+          "task": "contract-codec-b",
+          "seed": 19671,
+          "passed": false,
+          "charged_s": 20.971,
+          "verdict_s": 115.964
+        },
+        {
+          "task": "contract-codec-a",
+          "seed": 19675,
+          "passed": false,
+          "charged_s": 11.518,
+          "verdict_s": 127.482
+        },
+        {
+          "task": "contract-codec-b",
+          "seed": 19675,
+          "passed": true,
+          "charged_s": 22.211,
+          "verdict_s": 149.693
+        },
+        {
+          "task": "contract-codec-a",
+          "seed": 19676,
+          "passed": true,
+          "charged_s": 13.418,
+          "verdict_s": 163.111
+        }
+      ],
+      "score": {
+        "time_to_quota_s": 163.111,
+        "observed_s": 163.111,
+        "verdicts_in_budget_through_stop": 9,
+        "accepted_toward_quota": {
+          "frame-decoder-focused": 2,
+          "contract-codec-a": 2,
+          "contract-codec-b": 2
+        },
+        "deficits": {
+          "frame-decoder-focused": 0,
+          "contract-codec-a": 0,
+          "contract-codec-b": 0
+        }
+      }
+    },
+    {
+      "name": "replay-ds7",
+      "clock": "reconstructed ready-model plus timed verification",
+      "quotas": {
+        "frame-decoder-focused": 2,
+        "contract-codec-a": 2,
+        "contract-codec-b": 2
+      },
+      "budget_s": 240,
+      "observed_s": 96.611,
+      "attempts": [
+        {
+          "task": "frame-decoder-focused",
+          "seed": 19672,
+          "passed": true,
+          "charged_s": 23.0,
+          "verdict_s": 23.0
+        },
+        {
+          "task": "contract-codec-a",
+          "seed": 19670,
+          "passed": true,
+          "charged_s": 11.907,
+          "verdict_s": 34.907
+        },
+        {
+          "task": "contract-codec-b",
+          "seed": 19670,
+          "passed": true,
+          "charged_s": 14.848,
+          "verdict_s": 49.755
+        },
+        {
+          "task": "frame-decoder-focused",
+          "seed": 19673,
+          "passed": true,
+          "charged_s": 20.146,
+          "verdict_s": 69.901
+        },
+        {
+          "task": "contract-codec-a",
+          "seed": 19671,
+          "passed": true,
+          "charged_s": 12.082,
+          "verdict_s": 81.983
+        },
+        {
+          "task": "contract-codec-b",
+          "seed": 19671,
+          "passed": true,
+          "charged_s": 14.628,
+          "verdict_s": 96.611
+        }
+      ],
+      "score": {
+        "time_to_quota_s": 96.611,
+        "observed_s": 96.611,
+        "verdicts_in_budget_through_stop": 6,
+        "accepted_toward_quota": {
+          "frame-decoder-focused": 2,
+          "contract-codec-a": 2,
+          "contract-codec-b": 2
+        },
+        "deficits": {
+          "frame-decoder-focused": 0,
+          "contract-codec-a": 0,
+          "contract-codec-b": 0
+        }
+      }
+    },
+    {
+      "name": "replay-df7",
+      "clock": "reconstructed ready-model plus timed verification",
+      "quotas": {
+        "frame-decoder-focused": 2,
+        "contract-codec-a": 2,
+        "contract-codec-b": 2
+      },
+      "budget_s": 240,
+      "observed_s": 100.232,
+      "attempts": [
+        {
+          "task": "frame-decoder-focused",
+          "seed": 19672,
+          "passed": true,
+          "charged_s": 24.2,
+          "verdict_s": 24.2
+        },
+        {
+          "task": "contract-codec-a",
+          "seed": 19670,
+          "passed": true,
+          "charged_s": 10.785,
+          "verdict_s": 34.985
+        },
+        {
+          "task": "contract-codec-b",
+          "seed": 19670,
+          "passed": true,
+          "charged_s": 12.604,
+          "verdict_s": 47.589
+        },
+        {
+          "task": "frame-decoder-focused",
+          "seed": 19673,
+          "passed": true,
+          "charged_s": 26.332,
+          "verdict_s": 73.921
+        },
+        {
+          "task": "contract-codec-a",
+          "seed": 19671,
+          "passed": true,
+          "charged_s": 10.467,
+          "verdict_s": 84.388
+        },
+        {
+          "task": "contract-codec-b",
+          "seed": 19671,
+          "passed": true,
+          "charged_s": 15.844,
+          "verdict_s": 100.232
+        }
+      ],
+      "score": {
+        "time_to_quota_s": 100.232,
+        "observed_s": 100.232,
+        "verdicts_in_budget_through_stop": 6,
+        "accepted_toward_quota": {
+          "frame-decoder-focused": 2,
+          "contract-codec-a": 2,
+          "contract-codec-b": 2
+        },
+        "deficits": {
+          "frame-decoder-focused": 0,
+          "contract-codec-a": 0,
+          "contract-codec-b": 0
+        }
+      }
+    },
+    {
+      "name": "live-stock",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "stop_reason": "all_quotas_filled",
+      "clock": "elapsed dispatch to observed review, one GPU, reload per launch",
+      "quotas": {
+        "release-channel": 1,
+        "frame-decoder-focused": 1,
+        "git-config-backport-smoke-basic": 1
+      },
+      "budget_s": 600,
+      "observed_s": 158.531,
+      "opened": "2026-12-13T20:14:37.834926+00:00",
+      "ended": "2026-12-13T20:17:16.365451+00:00",
+      "attempts": [
+        {
+          "run": "workload282-stock-release-channel-19731-001",
+          "seed": 19731,
+          "task": "release-channel",
+          "dispatch_offset_s": 0.0,
+          "pilot_return_offset_s": 40.232,
+          "verdict_offset_s": 46.484,
+          "ready_s": 13.318,
+          "raw_summary_sha256": "d33a3938ca580dd129a5019c7e6f92521e3e19e02b37e77c44d8b8f36b0f9e9b",
+          "review": {
+            "task": "release-channel",
+            "seed": 19731,
+            "raw_summary_sha256": "d33a3938ca580dd129a5019c7e6f92521e3e19e02b37e77c44d8b8f36b0f9e9b",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The sole changed file filters the requested channel, retains the greatest revision for each build, and finds the greatest surviving published build. Both cited observations support the reported public and supplemental checks.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "accepted_in_time": true,
+          "slot_transaction_s": 39.099,
+          "model_load_s": 16.993,
+          "prefix_warmup_s": 1.745,
+          "verdict_s": 46.484,
+          "passed": true,
+          "agent_s": 11.361,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4709,
+            "observed_prompt_tokens": 4713,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991512836834288
+          },
+          "canonical": true,
+          "behavioral": null,
+          "exit_status": "Submitted"
+        },
+        {
+          "run": "workload282-stock-frame-decoder-focused-19731-001",
+          "seed": 19731,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 46.485,
+          "pilot_return_offset_s": 97.743,
+          "verdict_offset_s": 97.744,
+          "ready_s": 24.525,
+          "raw_summary_sha256": "75a210644a27240ce13c6ceb3b88a612e2311333e700430b8686bd5f62f47f3c",
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19731,
+            "raw_summary_sha256": "75a210644a27240ce13c6ceb3b88a612e2311333e700430b8686bd5f62f47f3c",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The retained buffer, oversized-header failure, clean repeated finish and failed terminal state agree with the specification and patch. The cited observation names all four supplied and two added passing tests.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "accepted_in_time": true,
+          "slot_transaction_s": 50.143,
+          "model_load_s": 16.996,
+          "prefix_warmup_s": 1.767,
+          "verdict_s": 97.744,
+          "passed": true,
+          "agent_s": 21.515,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4844,
+            "observed_prompt_tokens": 4848,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991749174917491
+          },
+          "canonical": true,
+          "behavioral": true,
+          "exit_status": "Submitted"
+        },
+        {
+          "run": "workload282-stock-git-config-backport-smoke-basic-19731-001",
+          "seed": 19731,
+          "task": "git-config-backport-smoke-basic",
+          "dispatch_offset_s": 97.744,
+          "pilot_return_offset_s": 150.027,
+          "verdict_offset_s": 158.53,
+          "ready_s": 25.493,
+          "raw_summary_sha256": "223d1f1225f9a7b3438187a1af8046df7a7608d0283557e518d6f31c57099d20",
+          "review": {
+            "task": "git-config-backport-smoke-basic",
+            "seed": 19731,
+            "raw_summary_sha256": "223d1f1225f9a7b3438187a1af8046df7a7608d0283557e518d6f31c57099d20",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The independent branch and delivery checks confirm the stable backport, preserved refs and handoff. The cited final observation identifies the exact commit, branch and four passing tests.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "accepted_in_time": true,
+          "slot_transaction_s": 51.195,
+          "model_load_s": 17.024,
+          "prefix_warmup_s": 1.775,
+          "verdict_s": 158.53,
+          "passed": true,
+          "agent_s": 22.07,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4804,
+            "observed_prompt_tokens": 4808,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991680532445923
+          },
+          "canonical": true,
+          "behavioral": true,
+          "exit_status": "Submitted"
+        }
+      ],
+      "score": {
+        "time_to_quota_s": 158.53,
+        "observed_s": 158.531,
+        "verdicts_in_budget_through_stop": 3,
+        "accepted_toward_quota": {
+          "release-channel": 1,
+          "frame-decoder-focused": 1,
+          "git-config-backport-smoke-basic": 1
+        },
+        "deficits": {
+          "release-channel": 0,
+          "frame-decoder-focused": 0,
+          "git-config-backport-smoke-basic": 0
+        }
+      }
+    },
+    {
+      "name": "live-swift",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "stop_reason": "all_quotas_filled",
+      "clock": "elapsed dispatch to observed review, one GPU, reload per launch",
+      "quotas": {
+        "release-channel": 1,
+        "frame-decoder-focused": 1,
+        "git-config-backport-smoke-basic": 1
+      },
+      "budget_s": 600,
+      "observed_s": 139.47,
+      "opened": "2026-12-13T20:17:16.365649+00:00",
+      "ended": "2026-12-13T20:19:35.835339+00:00",
+      "attempts": [
+        {
+          "run": "workload282-swift-release-channel-19731-001",
+          "seed": 19731,
+          "task": "release-channel",
+          "dispatch_offset_s": 0.0,
+          "pilot_return_offset_s": 32.236,
+          "verdict_offset_s": 38.988,
+          "ready_s": 6.728,
+          "raw_summary_sha256": "cdb5c475944cca6a1d341edb9a36e1c4c06be31d2e685f40488b2a5d858f1077",
+          "review": {
+            "task": "release-channel",
+            "seed": 19731,
+            "raw_summary_sha256": "cdb5c475944cca6a1d341edb9a36e1c4c06be31d2e685f40488b2a5d858f1077",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The patch and cited edit-and-test step implement greatest-revision selection and preserve inputs. The public check passed and the current independent grader agrees.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "accepted_in_time": true,
+          "slot_transaction_s": 31.146,
+          "model_load_s": 15.942,
+          "prefix_warmup_s": 1.637,
+          "verdict_s": 38.988,
+          "passed": true,
+          "agent_s": 4.753,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4709,
+            "observed_prompt_tokens": 4713,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991512836834288
+          },
+          "canonical": true,
+          "behavioral": null,
+          "exit_status": "Submitted"
+        },
+        {
+          "run": "workload282-swift-frame-decoder-focused-19731-001",
+          "seed": 19731,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 38.989,
+          "pilot_return_offset_s": 77.318,
+          "verdict_offset_s": 96.324,
+          "ready_s": 13.302,
+          "raw_summary_sha256": "233ba3d4b5a74662b44467feb848b2b4580566b69e48b9db39fae2d04a68773a",
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19731,
+            "raw_summary_sha256": "233ba3d4b5a74662b44467feb848b2b4580566b69e48b9db39fae2d04a68773a",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The decoder preserves bytes and both terminal states; two new test methods are appended after all four untouched supplied cases, consistent with the previous Frame review. The cited run exercised all six.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "accepted_in_time": true,
+          "slot_transaction_s": 37.167,
+          "model_load_s": 15.984,
+          "prefix_warmup_s": 1.681,
+          "verdict_s": 96.324,
+          "passed": true,
+          "agent_s": 10.372,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4844,
+            "observed_prompt_tokens": 4848,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991749174917491
+          },
+          "canonical": true,
+          "behavioral": true,
+          "exit_status": "Submitted"
+        },
+        {
+          "run": "workload282-swift-git-config-backport-smoke-basic-19731-001",
+          "seed": 19731,
+          "task": "git-config-backport-smoke-basic",
+          "dispatch_offset_s": 96.325,
+          "pilot_return_offset_s": 138.718,
+          "verdict_offset_s": 139.469,
+          "ready_s": 16.285,
+          "raw_summary_sha256": "1e546c78fe3d406f000d0d593b1eea6f28aa0c3a35a15e941f1c50f0098e8efe",
+          "review": {
+            "task": "git-config-backport-smoke-basic",
+            "seed": 19731,
+            "raw_summary_sha256": "1e546c78fe3d406f000d0d593b1eea6f28aa0c3a35a15e941f1c50f0098e8efe",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The branch-specific check identifies the stable revision and four passing tests. The receipt, sealed branch and independent branch, behavior and delivery checks support the handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "accepted_in_time": true,
+          "slot_transaction_s": 41.224,
+          "model_load_s": 15.988,
+          "prefix_warmup_s": 1.666,
+          "verdict_s": 139.469,
+          "passed": true,
+          "agent_s": 12.958,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4804,
+            "observed_prompt_tokens": 4808,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991680532445923
+          },
+          "canonical": true,
+          "behavioral": true,
+          "exit_status": "Submitted"
+        }
+      ],
+      "score": {
+        "time_to_quota_s": 139.469,
+        "observed_s": 139.47,
+        "verdicts_in_budget_through_stop": 3,
+        "accepted_toward_quota": {
+          "release-channel": 1,
+          "frame-decoder-focused": 1,
+          "git-config-backport-smoke-basic": 1
+        },
+        "deficits": {
+          "release-channel": 0,
+          "frame-decoder-focused": 0,
+          "git-config-backport-smoke-basic": 0
+        }
+      }
+    }
+  ],
+  "session_restored": true
+}

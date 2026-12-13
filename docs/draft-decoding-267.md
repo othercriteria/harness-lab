@@ -61,3 +61,5 @@ DaisyRose with embedded MTP 2 completed the existing seed-19560 SQLite task in *
 
 
 [Replay and Worker measurements](../results/draft-decoding-267.json)
+
+[Subsequent ladder and Terminal-Bench comparisons](draft-recipe-transfer.md)

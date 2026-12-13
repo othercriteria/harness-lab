@@ -21,22 +21,24 @@
       "selection_run": "ceiling022-git-smoke-ink-60-001"
     },
     "contract-codec-a": {
-      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "profile": "inkling-iq4nl-b13171-32k-dflash2-n7",
       "protocol": "ceiling-codec-ink-45-v1",
       "ceiling_seconds": 45,
       "warm_request": "configs/ladder-prefixes/ceiling-codec-ink-45-v1-contract-codec-a.json",
       "warm_request_sha256": "650e02efe7c0a80b9ea1938c55b73158f3bffd64ffc6c3d92f4bb665c29c45ec",
       "status": "provisional",
-      "selection_run": "ceiling022-codeca-ink-45-001"
+      "selection_run": "draft-transfer-confirm-a-df7-001",
+      "selection_evidence": "results/draft-recipe-transfer.json"
     },
     "contract-codec-b": {
-      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "profile": "inkling-iq4nl-b13171-32k-dflash2-n7",
       "protocol": "ceiling-codec-ink-45-v1",
       "ceiling_seconds": 45,
       "warm_request": "configs/ladder-prefixes/ceiling-codec-ink-45-v1-contract-codec-b.json",
       "warm_request_sha256": "e7e14bdd4783ef67355811f4df08dbf433644d34d38160c597cf73c2289769f3",
       "status": "provisional",
-      "selection_run": "ceiling022-codecb-ink-45-001"
+      "selection_run": "draft-transfer-confirm-b-df7-001",
+      "selection_evidence": "results/draft-recipe-transfer.json"
     },
     "frame-decoder-focused": {
       "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",

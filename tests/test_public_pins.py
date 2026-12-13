@@ -267,9 +267,8 @@ class PublicPinTests(unittest.TestCase):
         from harness_lab.inference.prefix_warmup import initial_request
         from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 
-        ladder = json.loads((ROOT / "configs/ladder-recipes-v2.json").read_bytes())[
-            "tasks"
-        ]
+        registry = json.loads((ROOT / "configs/ladder-recipes-v2.json").read_bytes())
+        ladder = registry["tasks"]
         historical = json.loads(
             (ROOT / "configs/frontier-practical-recipes-v1.json").read_bytes()
         )
@@ -278,8 +277,6 @@ class PublicPinTests(unittest.TestCase):
             {r["task"] for r in historical["recipes"]} | {"release-channel"},
         )
         profiles = json.loads((ROOT / "configs/servers.json").read_bytes())
-        evidence = json.loads((ROOT / "results/ladder-ceilings-022.json").read_bytes())
-        cohorts = {run["run"]: run for run in evidence["cohorts"]}
         for task, row in ladder.items():
             with self.subTest(task=task):
                 protocol = load_protocol(row["protocol"], ROOT)
@@ -289,7 +286,11 @@ class PublicPinTests(unittest.TestCase):
                 require_task_protocol(metadata, protocol)
                 self.assertEqual(protocol["task_wall_seconds"], row["ceiling_seconds"])
                 if row["selection_run"]:
-                    cohort = cohorts[row["selection_run"]]
+                    evidence_path = ROOT / row.get("selection_evidence", registry["evidence"])
+                    evidence = json.loads(evidence_path.read_bytes())
+                    cohort = next(
+                        run for run in evidence["cohorts"] if run["run"] == row["selection_run"]
+                    )
                     self.assertEqual(
                         (cohort["task"], cohort["profile"]), (task, row["profile"])
                     )
