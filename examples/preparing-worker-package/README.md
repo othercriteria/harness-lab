@@ -37,7 +37,28 @@ The live records illustrate why Observatory keeps three fields separate. The ori
 
 ## Replay on a configured workstation
 
-Registration is the boundary where the workstation's bulk storage, frozen recipe files and pinned runtime become necessary. Submission also requires local weights, an available GPU and an active quiet session with a restoration plan. An operator with that session already open can use the commands below. Set `session` to its ID. The historical session is closed. [Session management and review](../../docs/operations.md)
+Registration is the boundary where the workstation's bulk storage, frozen recipe files and pinned runtime become necessary. Submission also requires local weights, an available GPU and an active quiet session with a restoration plan. The historical session is closed. [Session management and review](../../docs/operations.md)
+
+Ask the operator who opened the session for its ID and a turn on the GPU. Use the host and exported `LOCAL_HARNESS_HOST_PROFILE` that opened it. The owner can give you the `session_id` from `./lab session open`. If there is no owner-confirmed session, finish with the offline example. The owner must arrange GPU access and a restoration plan before live replay. [Opening and closing a session](../../docs/receiving-repository.md#dispatch-on-a-configured-workstation)
+
+Set `session` to the supplied ID. From the reference workstation's Lab shell, inspect the named session and the live system units:
+
+```sh
+s="${LOCAL_HARNESS_ROOT:?}/sessions/${session:?set session to the owner-supplied ID}"
+ls -ld "$s"
+cat "$s/active.json" "$s/restoration-plan.json"
+ls "$s"
+hostname
+systemctl show --property=Id,LoadState,ActiveState \
+  gpu-voice.target wyoming-faster-whisper-default.service docker-kokoro.service wyoming-kokoro.service \
+  ollama-background.target ollama-background-gate.service weather-emoji.timer weather-emoji.service
+```
+
+Continue when the session directory is a real directory, `active.json` says `quiet`, and the plan names this host and the `skaia` profile. A `restoration-verification.json` entry means the session already closed. Each of the eight units must report `LoadState=loaded` and `ActiveState=inactive`. If any evidence is missing or disagrees, stop after offline preparation and contact the owner. Dispatch checks the live state again.
+
+On a dedicated GPU host, use the `dedicated` profile. Its plan has no managed services. Dispatch checks for one inspectable NVIDIA GPU and for other inference servers or compute clients. [Host profile selection](../../docs/operations.md#select-a-host-profile)
+
+With the verified session open, run:
 
 ```sh
 .venv/bin/python examples/preparing-worker-package/prepare.py "$scratch/replay" --register-for "$session"
