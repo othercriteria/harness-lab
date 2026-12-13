@@ -1,0 +1,1157 @@
+{
+  "task": "Inkling and DaisyRose draft replay on one RTX 4090",
+  "lab_base": "9f47411dd6ae294a44565f878d198e450cca8bca",
+  "replay": {
+    "endpoint": "/completion",
+    "n_predict": 384,
+    "temperature": 0,
+    "seed": 19550,
+    "ignore_eos": true,
+    "parallel": 1,
+    "context": 32768,
+    "order": "Each prefix once with cache_prompt false, then twice with cache_prompt true on the same slot. Each recipe started a new model server.",
+    "input": "Immutable token ID arrays from the corresponding prior write-compressor Worker trace. Swift used the stock Inkling arrays. Outputs were inert.",
+    "inkling_prefixes": {
+      "001": {
+        "tokens": 4256,
+        "sha256": "e0226cd2a8af0d6212d17b8dca7b448c3806d4c24bda71e41aac65b7e1376f2c"
+      },
+      "008": {
+        "tokens": 18870,
+        "sha256": "68310187f2cf748a823da9a16ad60c976d7581bc9d03a6039408f0349a1df9de"
+      }
+    },
+    "daisy_prefixes": {
+      "001": {
+        "tokens": 3833,
+        "sha256": "56cbe7bad710871dbe6b61bb94dfa8c4649eb3bbaacf0fdffd071d13b9a9b989"
+      },
+      "004": {
+        "tokens": 6045,
+        "sha256": "3866754fa19c0b9df387bd44b85e70dfd20222975482cfc48551516e5361af1a"
+      }
+    }
+  },
+  "profiles": {
+    "deployed": {
+      "base_profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "model": "inkling2-mini-iq4nl",
+      "draft": "inkling2-mini-dspark-q8",
+      "depth": 2,
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 158.5,
+          "prompt_ms": 1515.6,
+          "client_s": 3.942,
+          "accepted": 251,
+          "proposed": 263
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 156.2,
+          "prompt_ms": 113.4,
+          "client_s": 2.575,
+          "accepted": 491,
+          "proposed": 547
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 131.2,
+          "prompt_ms": 6144.3,
+          "client_s": 9.081,
+          "accepted": 226,
+          "proposed": 314
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 135.8,
+          "prompt_ms": 107.2,
+          "client_s": 2.946,
+          "accepted": 456,
+          "proposed": 616
+        }
+      },
+      "min_free_mib_within_requests": 1410,
+      "raw_timings_sha256": "4319add4b92d6e7d041adb72946644fbe966ff4ee5a000b998a5caca3d1f013c"
+    },
+    "df2": {
+      "base_profile": "inkling-iq4nl-b13171-32k-dflash2-n2",
+      "model": "inkling2-mini-iq4nl",
+      "draft": "inkling-dflash2-q8",
+      "depth": 2,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 162.9,
+          "prompt_ms": 1417.2,
+          "client_s": 3.779,
+          "accepted": 246,
+          "proposed": 273
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 160.1,
+          "prompt_ms": 132.8,
+          "client_s": 2.535,
+          "accepted": 492,
+          "proposed": 548
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 114.7,
+          "prompt_ms": 5818.5,
+          "client_s": 9.177,
+          "accepted": 195,
+          "proposed": 376
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 121.1,
+          "prompt_ms": 135.1,
+          "client_s": 3.315,
+          "accepted": 400,
+          "proposed": 728
+        }
+      },
+      "min_free_mib_within_requests": 1518,
+      "raw_timings_sha256": "638cea48f190ccb6faa29e8d7bbbf73ee187c5d5cf1836ea0e9bb97eb51902db"
+    },
+    "df4": {
+      "base_profile": "inkling-iq4nl-b13171-32k-dflash2-n2",
+      "model": "inkling2-mini-iq4nl",
+      "draft": "inkling-dflash2-q8",
+      "depth": 4,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 184.9,
+          "prompt_ms": 1423.6,
+          "client_s": 3.504,
+          "accepted": 280,
+          "proposed": 409
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 182.9,
+          "prompt_ms": 132.1,
+          "client_s": 2.235,
+          "accepted": 560,
+          "proposed": 824
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 115.9,
+          "prompt_ms": 5897.9,
+          "client_s": 9.222,
+          "accepted": 229,
+          "proposed": 614
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 120.8,
+          "prompt_ms": 147.8,
+          "client_s": 3.338,
+          "accepted": 468,
+          "proposed": 1180
+        }
+      },
+      "min_free_mib_within_requests": 1507,
+      "raw_timings_sha256": "c7091912ddfe3e34bcc6f32762450649c1a39441cdffdc070f3b7e3887a63981"
+    },
+    "df7": {
+      "base_profile": "inkling-iq4nl-b13171-32k-dflash2-n2",
+      "model": "inkling2-mini-iq4nl",
+      "draft": "inkling-dflash2-q8",
+      "depth": 7,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 193.9,
+          "prompt_ms": 1407.1,
+          "client_s": 3.39,
+          "accepted": 304,
+          "proposed": 545
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 214.5,
+          "prompt_ms": 131.7,
+          "client_s": 1.925,
+          "accepted": 622,
+          "proposed": 1000
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 120.4,
+          "prompt_ms": 5762.4,
+          "client_s": 8.961,
+          "accepted": 251,
+          "proposed": 919
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 120.6,
+          "prompt_ms": 136.4,
+          "client_s": 3.331,
+          "accepted": 506,
+          "proposed": 1804
+        }
+      },
+      "min_free_mib_within_requests": 1519,
+      "raw_timings_sha256": "5a5f5b8ca62582f459187a3b71c3b9593106ac665a3d35ad9e37f263c04853a9"
+    },
+    "ds2": {
+      "base_profile": "inkling-iq4nl-b13171-32k-dspark-n2",
+      "model": "inkling2-mini-iq4nl",
+      "draft": "inkling2-mini-dspark-q8",
+      "depth": 2,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 155.8,
+          "prompt_ms": 1440.7,
+          "client_s": 3.909,
+          "accepted": 251,
+          "proposed": 263
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 161.9,
+          "prompt_ms": 103.0,
+          "client_s": 2.479,
+          "accepted": 504,
+          "proposed": 522
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 135.1,
+          "prompt_ms": 5801.6,
+          "client_s": 8.656,
+          "accepted": 227,
+          "proposed": 312
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 135.2,
+          "prompt_ms": 111.5,
+          "client_s": 2.962,
+          "accepted": 454,
+          "proposed": 620
+        }
+      },
+      "min_free_mib_within_requests": 1533,
+      "raw_timings_sha256": "478e8df862b8a92df441285f95e61aaf4a50a1e23a809203b55a8a999538e97e"
+    },
+    "ds4": {
+      "base_profile": "inkling-iq4nl-b13171-32k-dspark-n2",
+      "model": "inkling2-mini-iq4nl",
+      "draft": "inkling2-mini-dspark-q8",
+      "depth": 4,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 182.3,
+          "prompt_ms": 1412.6,
+          "client_s": 3.523,
+          "accepted": 290,
+          "proposed": 370
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 178.6,
+          "prompt_ms": 112.9,
+          "client_s": 2.267,
+          "accepted": 578,
+          "proposed": 744
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 140.1,
+          "prompt_ms": 6029.8,
+          "client_s": 8.781,
+          "accepted": 268,
+          "proposed": 458
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 141.2,
+          "prompt_ms": 105.9,
+          "client_s": 2.836,
+          "accepted": 534,
+          "proposed": 924
+        }
+      },
+      "min_free_mib_within_requests": 1515,
+      "raw_timings_sha256": "a03e1642bfbc8cb0e656399627431ac663970b268f6de5cc6c9df4415c709710"
+    },
+    "ds7": {
+      "base_profile": "inkling-iq4nl-b13171-32k-dspark-n2",
+      "model": "inkling2-mini-iq4nl",
+      "draft": "inkling2-mini-dspark-q8",
+      "depth": 7,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 203.5,
+          "prompt_ms": 1373.5,
+          "client_s": 3.264,
+          "accepted": 313,
+          "proposed": 486
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 213.8,
+          "prompt_ms": 100.1,
+          "client_s": 1.899,
+          "accepted": 632,
+          "proposed": 938
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 143.6,
+          "prompt_ms": 5579.5,
+          "client_s": 8.263,
+          "accepted": 283,
+          "proposed": 693
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 148.8,
+          "prompt_ms": 105.6,
+          "client_s": 2.696,
+          "accepted": 582,
+          "proposed": 1280
+        }
+      },
+      "min_free_mib_within_requests": 1454,
+      "raw_timings_sha256": "68474586ea125f64cf546b5c3d828d770eb6f5187b6204c5af73e2f23e2f3f1b"
+    },
+    "old-ds7": {
+      "base_profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "model": "inkling2-mini-iq4nl",
+      "draft": "inkling2-mini-dspark-q8",
+      "depth": 7,
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 191.5,
+          "prompt_ms": 1506.9,
+          "client_s": 3.516,
+          "accepted": 313,
+          "proposed": 490
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 218.5,
+          "prompt_ms": 110.8,
+          "client_s": 1.872,
+          "accepted": 644,
+          "proposed": 854
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 139.9,
+          "prompt_ms": 6188.5,
+          "client_s": 8.943,
+          "accepted": 285,
+          "proposed": 683
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 146.4,
+          "prompt_ms": 113.8,
+          "client_s": 2.747,
+          "accepted": 578,
+          "proposed": 1306
+        }
+      },
+      "min_free_mib_within_requests": 1476,
+      "raw_timings_sha256": "fb406204c5845a78ef2b1e597afa057a58474970932748279cd0d112741b52f0"
+    },
+    "swift-deployed": {
+      "base_profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "model": "swift-inkling-iq4nl",
+      "draft": "inkling2-mini-dspark-q8",
+      "depth": 2,
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 149.5,
+          "prompt_ms": 1477.6,
+          "client_s": 4.049,
+          "accepted": 238,
+          "proposed": 289
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 151.9,
+          "prompt_ms": 106.2,
+          "client_s": 2.639,
+          "accepted": 482,
+          "proposed": 566
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 137.5,
+          "prompt_ms": 6005.3,
+          "client_s": 8.809,
+          "accepted": 233,
+          "proposed": 300
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 135.4,
+          "prompt_ms": 115.3,
+          "client_s": 2.962,
+          "accepted": 466,
+          "proposed": 598
+        }
+      },
+      "min_free_mib_within_requests": 3000,
+      "raw_timings_sha256": "330245b5667fb2c0875eba8101223fc6c663e0dffca86b2d1eb477c8a331c5e0"
+    },
+    "swift-df7": {
+      "base_profile": "inkling-iq4nl-b13171-32k-dflash2-n2",
+      "model": "swift-inkling-iq4nl",
+      "draft": "inkling-dflash2-q8",
+      "depth": 7,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 177.2,
+          "prompt_ms": 1403.4,
+          "client_s": 3.573,
+          "accepted": 298,
+          "proposed": 592
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 214.5,
+          "prompt_ms": 130.6,
+          "client_s": 1.924,
+          "accepted": 624,
+          "proposed": 966
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 126.1,
+          "prompt_ms": 5972.2,
+          "client_s": 9.027,
+          "accepted": 264,
+          "proposed": 824
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 120.1,
+          "prompt_ms": 138.2,
+          "client_s": 3.347,
+          "accepted": 514,
+          "proposed": 1754
+        }
+      },
+      "min_free_mib_within_requests": 2883,
+      "raw_timings_sha256": "fd742d3c883f269cc1d3478904dbc8d72c00d14fa85561ba43e7e8ca27588db5"
+    },
+    "swift-ds7": {
+      "base_profile": "inkling-iq4nl-b13171-32k-dspark-n2",
+      "model": "swift-inkling-iq4nl",
+      "draft": "inkling2-mini-dspark-q8",
+      "depth": 7,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 186.5,
+          "prompt_ms": 1389.1,
+          "client_s": 3.452,
+          "accepted": 306,
+          "proposed": 530
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 225.6,
+          "prompt_ms": 103.6,
+          "client_s": 1.809,
+          "accepted": 642,
+          "proposed": 840
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 141.0,
+          "prompt_ms": 5683.3,
+          "client_s": 8.416,
+          "accepted": 284,
+          "proposed": 692
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 151.4,
+          "prompt_ms": 103.0,
+          "client_s": 2.649,
+          "accepted": 574,
+          "proposed": 1326
+        }
+      },
+      "min_free_mib_within_requests": 3023,
+      "raw_timings_sha256": "21fd714333aed662272ea6f8f0797b7d9e94b7b8adb2bd4f01f71e7ed6d2ca38"
+    },
+    "swift-old-ds7": {
+      "base_profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "model": "swift-inkling-iq4nl",
+      "draft": "inkling2-mini-dspark-q8",
+      "depth": 7,
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 4256,
+          "decode_tps": 178.7,
+          "prompt_ms": 1475.7,
+          "client_s": 3.628,
+          "accepted": 306,
+          "proposed": 539
+        },
+        "short_warm": {
+          "cache_tokens_min": 4252,
+          "prefill_tokens_max": 4,
+          "decode_tps": 226.3,
+          "prompt_ms": 106.7,
+          "client_s": 1.807,
+          "accepted": 644,
+          "proposed": 846
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 18870,
+          "decode_tps": 141.1,
+          "prompt_ms": 6106.5,
+          "client_s": 8.838,
+          "accepted": 285,
+          "proposed": 675
+        },
+        "long_warm": {
+          "cache_tokens_min": 18866,
+          "prefill_tokens_max": 4,
+          "decode_tps": 139.5,
+          "prompt_ms": 113.0,
+          "client_s": 2.876,
+          "accepted": 570,
+          "proposed": 1354
+        }
+      },
+      "min_free_mib_within_requests": 2928,
+      "raw_timings_sha256": "2125fd35ff4175b10436999370ec7dae8536235374bcea2a5e4b393f40c8112f"
+    },
+    "daisy-deployed": {
+      "base_profile": "daisyrose-27b-q4kxl-32k-medium",
+      "model": "daisyrose-27b-q4kxl",
+      "draft": null,
+      "depth": 0,
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 3833,
+          "decode_tps": 42.7,
+          "prompt_ms": 1438.4,
+          "client_s": 10.429,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "short_warm": {
+          "cache_tokens_min": 3829,
+          "prefill_tokens_max": 4,
+          "decode_tps": 44.1,
+          "prompt_ms": 154.7,
+          "client_s": 8.861,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 6045,
+          "decode_tps": 45.0,
+          "prompt_ms": 1983.6,
+          "client_s": 10.523,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "long_warm": {
+          "cache_tokens_min": 6041,
+          "prefill_tokens_max": 4,
+          "decode_tps": 43.8,
+          "prompt_ms": 149.7,
+          "client_s": 8.922,
+          "accepted": 0,
+          "proposed": 0
+        }
+      },
+      "min_free_mib_within_requests": 3105,
+      "raw_timings_sha256": "0604c6838618d66ee233ca2158369c4a8df51ec8549ecf043504d7590214c219"
+    },
+    "daisy-mtp2": {
+      "base_profile": "daisyrose-27b-q4kxl-32k-medium",
+      "model": "daisyrose-27b-q4kxl",
+      "draft": "embedded",
+      "depth": 2,
+      "binary_sha256": "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 3833,
+          "decode_tps": 98.9,
+          "prompt_ms": 1618.8,
+          "client_s": 5.504,
+          "accepted": 251,
+          "proposed": 262
+        },
+        "short_warm": {
+          "cache_tokens_min": 3829,
+          "prefill_tokens_max": 4,
+          "decode_tps": 99.5,
+          "prompt_ms": 164.8,
+          "client_s": 4.028,
+          "accepted": 502,
+          "proposed": 524
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 6045,
+          "decode_tps": 84.6,
+          "prompt_ms": 2118.9,
+          "client_s": 6.664,
+          "accepted": 230,
+          "proposed": 306
+        },
+        "long_warm": {
+          "cache_tokens_min": 6041,
+          "prefill_tokens_max": 4,
+          "decode_tps": 84.0,
+          "prompt_ms": 163.9,
+          "client_s": 4.739,
+          "accepted": 460,
+          "proposed": 612
+        }
+      },
+      "min_free_mib_within_requests": 2372,
+      "raw_timings_sha256": "96a4fd5e0a526b6cda2bdb0cf2b7dd291735c9a73fd962a25b5177b9c36d6048"
+    },
+    "daisy-new-mtp2": {
+      "base_profile": "daisyrose-27b-q4kxl-32k-medium",
+      "model": "daisyrose-27b-q4kxl",
+      "draft": "embedded",
+      "depth": 2,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 3833,
+          "decode_tps": 100.4,
+          "prompt_ms": 1561.0,
+          "client_s": 5.391,
+          "accepted": 251,
+          "proposed": 262
+        },
+        "short_warm": {
+          "cache_tokens_min": 3829,
+          "prefill_tokens_max": 4,
+          "decode_tps": 100.6,
+          "prompt_ms": 165.5,
+          "client_s": 3.987,
+          "accepted": 502,
+          "proposed": 524
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 6045,
+          "decode_tps": 83.8,
+          "prompt_ms": 2195.4,
+          "client_s": 6.785,
+          "accepted": 230,
+          "proposed": 306
+        },
+        "long_warm": {
+          "cache_tokens_min": 6041,
+          "prefill_tokens_max": 4,
+          "decode_tps": 86.1,
+          "prompt_ms": 162.6,
+          "client_s": 4.625,
+          "accepted": 460,
+          "proposed": 612
+        }
+      },
+      "min_free_mib_within_requests": 2441,
+      "raw_timings_sha256": "8c189630b6e2b696d92441a509a51f6bf91bb7adec8d4d0b6237d465e5188dc4"
+    },
+    "daisy-new-plain": {
+      "base_profile": "daisyrose-27b-q4kxl-32k-medium",
+      "model": "daisyrose-27b-q4kxl",
+      "draft": null,
+      "depth": 0,
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "summaries": {
+        "short_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 3833,
+          "decode_tps": 44.9,
+          "prompt_ms": 1438.5,
+          "client_s": 9.993,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "short_warm": {
+          "cache_tokens_min": 3829,
+          "prefill_tokens_max": 4,
+          "decode_tps": 45.0,
+          "prompt_ms": 145.5,
+          "client_s": 8.674,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "long_cold": {
+          "cache_tokens_min": 0,
+          "prefill_tokens_max": 6045,
+          "decode_tps": 43.8,
+          "prompt_ms": 2005.3,
+          "client_s": 10.777,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "long_warm": {
+          "cache_tokens_min": 6041,
+          "prefill_tokens_max": 4,
+          "decode_tps": 44.4,
+          "prompt_ms": 146.7,
+          "client_s": 8.797,
+          "accepted": 0,
+          "proposed": 0
+        }
+      },
+      "min_free_mib_within_requests": 3024,
+      "raw_timings_sha256": "74a5fd5c8bdec883e7a146e9d62d6f173b33d9f0c5e2eedd5f2be726622ec7c3"
+    }
+  },
+  "worker": [
+    {
+      "run": "draft267-dflash-control-codec-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "task": "contract-codec-b",
+      "seed": 19670,
+      "task_s": 15.524242942003184,
+      "agent_s": 11.69816044899926,
+      "verification_s": 0.19316850999894086,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 1292,
+      "summary_sha256": "d1841ae9689905c88e35ea94af9c56a82ca19a7e7c8a45d1702dd60b908f9516",
+      "decode_tps_completed_requests": 130.4,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "c863ae433e5b7518fde3df28e9279c6c35d201deea62174fe523ef0d610a9c9b",
+      "external_replay_s": 1.789,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "Implementation, three new tests and the cited five- and eight-test observations agree."
+    },
+    {
+      "run": "draft267-dflash-control-codec-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "task": "contract-codec-b",
+      "seed": 19671,
+      "task_s": 19.16803653301031,
+      "agent_s": 16.360275015991647,
+      "verification_s": 0.20290796300105285,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 1690,
+      "summary_sha256": "2f4a131927cbfa4797dbef4c03b1c24f6d759e6aa2ee9ce64b290055ff902819",
+      "decode_tps_completed_requests": 131.4,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "625e10de6aea17a26e2c37f735286027966ff946439b4edc7d4087213f7721b9",
+      "external_replay_s": 1.803,
+      "source_review": true,
+      "handoff_review": false,
+      "full_acceptance": false,
+      "review": "The initial three errors occurred at o0001. The handoff cites o0002, which reports five passing tests."
+    },
+    {
+      "run": "draft267-dflash-candidate-codec-001",
+      "profile": "inkling-iq4nl-b13171-32k-dflash2-n7",
+      "task": "contract-codec-b",
+      "seed": 19670,
+      "task_s": 10.917906944989227,
+      "agent_s": 8.087562344997423,
+      "verification_s": 0.19829866000509355,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 1030,
+      "summary_sha256": "c72c34ef8d571ac223f8a7a868c06ec8580f453507f1b3e392935aa779deb097",
+      "decode_tps_completed_requests": 165.5,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "e64656042b2d03277e368f12506d102e529a2bd3469c3f5aec0ff0113a732447",
+      "external_replay_s": 1.686,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "Added one independent test method after the intact supplied cases. Its assertions cover the stated bijection and exact types; six tests passed."
+    },
+    {
+      "run": "draft267-dflash-candidate-codec-001",
+      "profile": "inkling-iq4nl-b13171-32k-dflash2-n7",
+      "task": "contract-codec-b",
+      "seed": 19671,
+      "task_s": 14.089598136997665,
+      "agent_s": 11.310385068005417,
+      "verification_s": 0.24929351299942937,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 1556,
+      "summary_sha256": "6d999f692c4992b388a1f045d683ab2dd5cb4f32a0fcd3e1fcac884740634317",
+      "decode_tps_completed_requests": 178.1,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "32906da33785d6da5b3f518f56243ea2bb3c8566b0f93401cd80388d1db84c1e",
+      "external_replay_s": 1.754,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "The implementation, three added regressions, and cited runs of five and eight passing tests match the handoff."
+    },
+    {
+      "run": "draft267-dspark-candidate-codec-001",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "task": "contract-codec-b",
+      "seed": 19670,
+      "task_s": 13.093091264003306,
+      "agent_s": 10.188200856995536,
+      "verification_s": 0.20552942299400456,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 1187,
+      "summary_sha256": "ce4d35a9d027cf2a23eabf16a32fc572ebd519ec07d5e3bc2202428f3b27020c",
+      "decode_tps_completed_requests": 139.2,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "11286c1f9019772de6d318c759bc2a2a7b1cbf764341565a6a5ccf7f5c65ab3a",
+      "external_replay_s": 1.755,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "The unchanged validators and LSB-first mapping match the summary. The cited five- and six-test runs include the new regression."
+    },
+    {
+      "run": "draft267-dspark-candidate-codec-001",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "task": "contract-codec-b",
+      "seed": 19671,
+      "task_s": 12.913076868993812,
+      "agent_s": 10.238841780010262,
+      "verification_s": 0.2054410279961303,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 1305,
+      "summary_sha256": "7feddc88e5158d87a57668260dadcb51a7708e41b6506a733df95d3c49ef6135",
+      "decode_tps_completed_requests": 154.2,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "b3cf23bbcf2fe067da17e02a72e2e02aba8c72692f7c115ea5aecb86d7f2dca3",
+      "external_replay_s": 1.715,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "Bit mapping, preservation of validation and the tests match the cited evidence."
+    },
+    {
+      "run": "draft267-swift-control-codec-001",
+      "profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "task": "contract-codec-b",
+      "seed": 19670,
+      "task_s": 6.578580240995507,
+      "agent_s": 3.850418289002846,
+      "verification_s": 0.1908214319992112,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 473,
+      "summary_sha256": "84127d730eff4905c12967f77e6e6a575c7657aea938e02f32892e6f026141f5",
+      "decode_tps_completed_requests": 148.2,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "4d44681439fd0744619820bbf1e0b0d2d6b29cf4859c1ac5dffdaefe4b51ef48",
+      "external_replay_s": 1.756,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "The patch and cited five-test result support the brief handoff."
+    },
+    {
+      "run": "draft267-swift-control-codec-001",
+      "profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "task": "contract-codec-b",
+      "seed": 19671,
+      "task_s": 6.955381210005726,
+      "agent_s": 4.189083060991834,
+      "verification_s": 0.19904525000310969,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 525,
+      "summary_sha256": "cc2f156761eebbe42be53485be4929c31e47ede4528075e3613ad0be0e54db3c",
+      "decode_tps_completed_requests": 151.6,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "4d44681439fd0744619820bbf1e0b0d2d6b29cf4859c1ac5dffdaefe4b51ef48",
+      "external_replay_s": 1.664,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "Stateless bit packing preserves validation and the cited five-test result matches."
+    },
+    {
+      "run": "draft267-swift-candidate-codec-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "task": "contract-codec-b",
+      "seed": 19670,
+      "task_s": 6.4943514100014,
+      "agent_s": 3.7035312310035806,
+      "verification_s": 0.20522183399589267,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 476,
+      "summary_sha256": "9f408663ca3c34671b2826ce39b9be27596ea94f1c60002f18e8144912161114",
+      "decode_tps_completed_requests": 159.3,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "4d44681439fd0744619820bbf1e0b0d2d6b29cf4859c1ac5dffdaefe4b51ef48",
+      "external_replay_s": 1.682,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "The implementation and observation agree on bit order, return type and five passing tests."
+    },
+    {
+      "run": "draft267-swift-candidate-codec-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "task": "contract-codec-b",
+      "seed": 19671,
+      "task_s": 6.443536619990482,
+      "agent_s": 3.7388633920054417,
+      "verification_s": 0.19716810699901544,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 506,
+      "summary_sha256": "2b5b81057afc73287d47d1104cdadf0351731adc245f35093fa0b09da74fd433",
+      "decode_tps_completed_requests": 165.6,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "4d44681439fd0744619820bbf1e0b0d2d6b29cf4859c1ac5dffdaefe4b51ef48",
+      "external_replay_s": 1.743,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "Bit order and validation match the patch; the public vectors and the independent replay cover the stated mapping."
+    },
+    {
+      "run": "draft267-daisy-control-codec-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium",
+      "task": "contract-codec-b",
+      "seed": 19670,
+      "task_s": 38.232347070006654,
+      "agent_s": 35.49155203199189,
+      "verification_s": 0.20270071699633263,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 1464,
+      "summary_sha256": "dce32ec447a0fb68f0b413abfe27afe81d94f512ab25a121fa84e6b7234daffa",
+      "decode_tps_completed_requests": 44.8,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "fccfb26905f313c27457d180ceed071e209b5ba0e018e34e894c967aa98208df",
+      "external_replay_s": 1.832,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "The cited edit installed the described codec, and the final eight-test result supports the added type and input checks."
+    },
+    {
+      "run": "draft267-daisy-control-codec-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium",
+      "task": "contract-codec-b",
+      "seed": 19671,
+      "task_s": 40.2184370259929,
+      "agent_s": 37.35173417298938,
+      "verification_s": 0.21426387199608143,
+      "canonical": true,
+      "within_budget": true,
+      "clean": false,
+      "exit_status": "DeadlineExceeded",
+      "completion_tokens": 1407,
+      "summary_sha256": "ea41f8303bf273b55ce890b35d6ca502e89df0120e5a34dcde50f4dda8c9124a",
+      "decode_tps_completed_requests": 44.5,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "ea931558c8a4341bf3fe57097cd6b882726deb19dee5abd3bb7f80edab624104",
+      "external_replay_s": 1.753,
+      "source_review": true,
+      "handoff_review": false,
+      "full_acceptance": false,
+      "review": "The codec implementation survived verification. The 40-second agent deadline expired before a final handoff."
+    },
+    {
+      "run": "draft267-daisy-candidate-codec-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "task": "contract-codec-b",
+      "seed": 19670,
+      "task_s": 13.924232913006563,
+      "agent_s": 11.081068907995359,
+      "verification_s": 0.20331596198957413,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 866,
+      "summary_sha256": "75dfd53747cc60d5e67cb4e1a5057f15b09239e57c1238713683a75c675c7f8d",
+      "decode_tps_completed_requests": 88.4,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "4d44681439fd0744619820bbf1e0b0d2d6b29cf4859c1ac5dffdaefe4b51ef48",
+      "external_replay_s": 1.685,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "The vector round trip covers every octet for this bijection; the evidence correctly distinguishes all-payload shape checks and discloses that no cross-process test was run."
+    },
+    {
+      "run": "draft267-daisy-candidate-codec-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "task": "contract-codec-b",
+      "seed": 19671,
+      "task_s": 18.542325854010414,
+      "agent_s": 15.741164728009608,
+      "verification_s": 0.20048816199414432,
+      "canonical": true,
+      "within_budget": true,
+      "clean": true,
+      "exit_status": "Submitted",
+      "completion_tokens": 1261,
+      "summary_sha256": "835e4bc6820e6e0b4984211c255820c6dd3ecd420add150829f21bc78f09115f",
+      "decode_tps_completed_requests": 87.7,
+      "isolated_roundtrip_passed": true,
+      "source_diff_sha256": "e5f33d1fd5d9809539631db44ef73ce9187e75e8471616cca6fcf402a2c1c386",
+      "external_replay_s": 1.751,
+      "source_review": true,
+      "handoff_review": true,
+      "full_acceptance": true,
+      "review": "The edit and five passing supplied tests support the stated implementation, bijection and validation."
+    }
+  ],
+  "sqlite": [
+    {
+      "run": "frontier-dec12-daisy-sqlite-001",
+      "task": "sqlite-migrations-core-guided-v8",
+      "seed": 19560,
+      "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "task_s": 554.0370238299984,
+      "agent_s": 547.5132151090002,
+      "completion_tokens": 22476,
+      "decode_tps_completed_requests": 43.2,
+      "canonical": true,
+      "canonical_tests": 35,
+      "supplemental_checks": 33,
+      "failed_checks": [
+        "migration_ledger_case_equivalence"
+      ],
+      "within_budget": true,
+      "clean": true,
+      "summary_sha256": "8c1fcb5e20dcfd150352edfa71f83d2c4473ef873c965a188ffe922d399cd716"
+    },
+    {
+      "run": "draft267-daisy-sqlite-001",
+      "task": "sqlite-migrations-core-guided-v8",
+      "seed": 19560,
+      "fixture_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "task_s": 288.43532243699883,
+      "agent_s": 281.8584162140032,
+      "completion_tokens": 20086,
+      "decode_tps_completed_requests": 79.9,
+      "canonical": true,
+      "canonical_tests": 35,
+      "supplemental_checks": 33,
+      "failed_checks": [
+        "migration_ledger_case_equivalence"
+      ],
+      "within_budget": true,
+      "clean": true,
+      "summary_sha256": "ec760a98a98c6e4c27c17c36bfa8daf1b780d630fadbc9ce3389eaeec2d4a6ea"
+    }
+  ],
+  "session_restoration": [
+    true,
+    true
+  ]
+}
