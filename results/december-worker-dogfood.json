@@ -1,0 +1,185 @@
+{
+  "base": "72e5233d580aa98926dccf687562ba62eb5aabd8",
+  "design": "Two matched pairs on familiar Harness Lab code. Useful-work classification, seed 23500, 240 seconds per task including 12 seconds reserved for verification. Sealed original outputs were staged before independent review. There were no job-attached checks. Post-run isolated suite replays and host read-only documentation checks are separate. One observation per recipe, differing assignments between pairs.",
+  "assignments": [
+    {
+      "label": "Identify the quiet session for live replay",
+      "brief": "Improve the live replay instructions in examples/preparing-worker-package/README.md for issue #184. Show an operator how to obtain the session ID from its owner, check that named session with read-only evidence on the reference workstation, and recognize when to stop after offline preparation. Identify the quiet-state record, restoration plan, completion marker and current service-state checks. Mention the dedicated-host distinction where relevant. Keep the instructions concise, accurate and runnable. Do not change service state to test the guide.",
+      "snapshot_id": "30677e75ff236c7341e33391e183602fbdc820bf1fbe339a0682dab8f6fe8442",
+      "allowed_write_paths": [
+        "examples/preparing-worker-package/README.md"
+      ]
+    },
+    {
+      "label": "Cover review-only reasoning phase selection",
+      "brief": "Add concise standard-library unittest regression coverage for harness_lab.inference.phase.validate and select in tests/test_inference_phase.py. Cover the meaningful policy boundaries and the difference between an offered and committed review; exercise invalid or inconsistent state and verify the phase information callers receive. Run the tests from the project root. Leave production code untouched.",
+      "snapshot_id": "4ec68e9739a5620386ca902621db3b78c69279f6e5525a27674aa73626ca08d3",
+      "allowed_write_paths": [
+        "tests/test_inference_phase.py"
+      ]
+    }
+  ],
+  "session_restored": true,
+  "quiet_rehearsal": {
+    "active": "Quiet, same host and profile, no completion marker. All eight units loaded and inactive. Production eligibility gate succeeded.",
+    "restored": "Same live unit states while the other session was active. The named session had a restored record and completion marker. Production eligibility gate rejected it."
+  },
+  "mutations": {
+    "enable_while_pending": "Treat the actual pending decision as applied.",
+    "accept_inconsistent_boundary": "Accept disagreement between the applied decision and presence of a boundary.",
+    "lose_boundary": "Discard the committed message count.",
+    "wrong_trigger": "Admit a controller with an unrelated trigger.",
+    "ignore_finalization": "Allow review-only reasoning without structured finalization.",
+    "ignore_deadline": "Allow a review policy without a deadline.",
+    "allow_numeric_flag": "Allow non-boolean enable flags."
+  },
+  "landed_test_replay": {
+    "tests_on_baseline": 10,
+    "detected": [
+      "enable_while_pending",
+      "accept_inconsistent_boundary",
+      "lose_boundary",
+      "wrong_trigger",
+      "ignore_finalization",
+      "ignore_deadline",
+      "allow_numeric_flag"
+    ],
+    "survived": []
+  },
+  "rows": [
+    {
+      "label": "Identify the quiet session for live replay",
+      "recipe_id": "apprentice-qwen4-32k-dogfood-v1",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "job_id": "8fe5c449a41f4667928fa6ad7853f31c",
+      "package_id": "10bbe31fa18dd6a6715efc29a01ab1fe511ae3ad581a53c6f7940ae52bae492b",
+      "snapshot_id": "30677e75ff236c7341e33391e183602fbdc820bf1fbe339a0682dab8f6fe8442",
+      "submitted_artifact_sha256": "53dee57344cbfc407d5ff7e9c065628713ebb2044dd40782696244049a133f84",
+      "reviewed_artifact_sha256": "2a67d5dc43acef91c9684fd70bf0d8286c20cdec31d9d34812fff97f5484abad",
+      "review_sha256": "5efb41b4dda58114037be7f64a16104564d0b43af900eebc0c9e046b8c88e94f",
+      "trial_summary_sha256": "a017e1cf2eb614ca047e48a6cfb7ef10e61a18d1eb12d712fb7b47aab95099d2",
+      "task_seconds": 42.305,
+      "dispatch_seconds": 56.386,
+      "requests": 11,
+      "completed_completion_tokens": 6331,
+      "min_sampled_ready_free_mib": 462,
+      "clean_completion": true,
+      "within_task_budget": true,
+      "cleanup_verified": true,
+      "post_review": "accepted_with_repairs",
+      "review": "Selected the concise owner-to-operator replay instructions. Replaced the example ID with a required owner-supplied variable, included directory/host/unit identities and LoadState, clarified owner scheduling and added direct procedure links.",
+      "verification": "Compared the commands with require_quiet_session, background.state and the host policy. Ran the final read-only command block on an active and an already-restored session on the same host. Both displayed eight loaded, inactive units; the quiet record and completion marker distinguished the two. Production admission accepted only the active session. This covers Skaia, not a new dedicated-host rehearsal.",
+      "applied": true,
+      "application_receipt_sha256": "f0768158a02f28cf70fe3cdf6b9335da367f7aaa29db4600a9cccd749ab874f7",
+      "completed_responses": 11,
+      "responses_with_visible_reasoning": 11
+    },
+    {
+      "label": "Identify the quiet session for live replay",
+      "recipe_id": "apprentice-swift-32k-dogfood-v1",
+      "profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "job_id": "41fe4dd574254e408912e0c256d1753c",
+      "package_id": "f26e74b92c8672a93a56cd21b21b886b7f1a1ce8b64f26e92d237433ee7b1b28",
+      "snapshot_id": "30677e75ff236c7341e33391e183602fbdc820bf1fbe339a0682dab8f6fe8442",
+      "submitted_artifact_sha256": "a22fb8f4d59e9063e6a6b7ece9e7359e7a7ede327255a77d344fdac831e0c27f",
+      "reviewed_artifact_sha256": "a22fb8f4d59e9063e6a6b7ece9e7359e7a7ede327255a77d344fdac831e0c27f",
+      "review_sha256": "42e899634bf99074a2692b2071374224fca6e3cf90846010aa2b3b897b2e96f2",
+      "trial_summary_sha256": "67a5b5e859d4298180eb09962ea836174097763c9b8eca84eba2efc933c4d826",
+      "task_seconds": 75.39,
+      "dispatch_seconds": 99.574,
+      "requests": 34,
+      "completed_completion_tokens": 5699,
+      "min_sampled_ready_free_mib": 3162,
+      "clean_completion": true,
+      "within_task_budget": true,
+      "cleanup_verified": true,
+      "post_review": "rejected",
+      "review": "Credible alternative for the same ticket. It identified the same quiet record, plan, marker and service list. Its excerpt used the session and root shell variables without checking that either was set and displayed only ActiveState. Selected and repaired the shorter-running Qwen4 draft for the single landing.",
+      "verification": "Compared both sealed proposals with the dispatch code and the active/restored workstation rehearsal. No Swift patch was applied.",
+      "applied": false,
+      "completed_responses": 34,
+      "responses_with_visible_reasoning": 21
+    },
+    {
+      "label": "Cover review-only reasoning phase selection",
+      "recipe_id": "apprentice-loop3-32k-dogfood-v1",
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "job_id": "0b724defd5044a1691c944f56fd6d708",
+      "package_id": "f0fca09f0fe4a3c8aed41e25ba6ad0b33079b46129b07132400578ed8d54757e",
+      "snapshot_id": "4ec68e9739a5620386ca902621db3b78c69279f6e5525a27674aa73626ca08d3",
+      "submitted_artifact_sha256": "63094dcd8ba6ecf9130441462f983ae40ae382914bf891e0ce09ae5e13790ff1",
+      "reviewed_artifact_sha256": "b6174ea06f4847cb2528512f9112846f090e8f6512f4ad38cfd4d613e4ef1758",
+      "review_sha256": "2f1db17c1c1099c0fde119a5f0fa1d9758bcb3ee1f34c0218ac724a78943752e",
+      "trial_summary_sha256": "1ba890e550d4fb695fa56d2e6a836e04c2db8d7418b7cb45dd93393b409455fa",
+      "task_seconds": 26.488,
+      "dispatch_seconds": 50.456,
+      "requests": 6,
+      "completed_completion_tokens": 2081,
+      "min_sampled_ready_free_mib": 3113,
+      "clean_completion": true,
+      "within_task_budget": true,
+      "cleanup_verified": true,
+      "post_review": "accepted_with_repairs",
+      "review": "Selected the variable-loop suite as the starting point. Both original suites passed and caught the same six mutations. Maintainer replaced invented controller decisions and tuple boundaries with production pending/refused/bypassed states and integer boundary counts, used a real-shaped policy and strengthened the flag test. Registered the reviewed tests separately in portable CI.",
+      "verification": "Inspected original tests and the controller source. Ran original and reviewed tests in isolated disposable evaluators on the unchanged phase module and seven independently mutated copies. Original suite passed 11 tests and detected six mutations; the reviewed 10-test suite detected all seven, including premature thinking in the pending state.",
+      "applied": true,
+      "application_receipt_sha256": "0050aac1d7d10f524be973863bc1706bf37475d33c9f685d7b4f113a073c924b",
+      "original_test_replay": {
+        "tests_on_baseline": 11,
+        "detected": [
+          "accept_inconsistent_boundary",
+          "lose_boundary",
+          "wrong_trigger",
+          "ignore_finalization",
+          "ignore_deadline",
+          "allow_numeric_flag"
+        ],
+        "survived": [
+          "enable_while_pending"
+        ]
+      },
+      "completed_responses": 6,
+      "responses_with_visible_reasoning": 0
+    },
+    {
+      "label": "Cover review-only reasoning phase selection",
+      "recipe_id": "apprentice-daisy-32k-dogfood-v1",
+      "profile": "daisyrose-27b-q4kxl-32k-medium",
+      "job_id": "ea2b0b8752c54059acad541b466c2743",
+      "package_id": "fc9b3c857a700ae062e816e6a2fcb243607d0238cd514c5965b085cd17988102",
+      "snapshot_id": "4ec68e9739a5620386ca902621db3b78c69279f6e5525a27674aa73626ca08d3",
+      "submitted_artifact_sha256": "222179eb963abaf453e16118dcf35964a66fedd34ae69751d2951ab5d8b15ecf",
+      "reviewed_artifact_sha256": "222179eb963abaf453e16118dcf35964a66fedd34ae69751d2951ab5d8b15ecf",
+      "review_sha256": "96a3f41a2b09941fc953e76ced48ea1010e0e9ec03535d6171e93e9318338218",
+      "trial_summary_sha256": "eaa7f6fc7852d8493fde65989edbffd345b0d3de7b9c7a6e0cdb03979cbcacb7",
+      "task_seconds": 109.069,
+      "dispatch_seconds": 133.447,
+      "requests": 7,
+      "completed_completion_tokens": 4642,
+      "min_sampled_ready_free_mib": 3312,
+      "clean_completion": true,
+      "within_task_budget": true,
+      "cleanup_verified": true,
+      "post_review": "rejected",
+      "review": "Valid alternative that passed on the implementation and detected the same six mutations as variable-loop Inkling. It also used a synthetic offered state and a collection in place of the production message count. Selected only one test suite for the landing.",
+      "verification": "Independently replayed the unchanged suite against the intact implementation and all seven mutants in disposable evaluator sandboxes. Reading the real controller confirmed pending is the decision while review is outstanding.",
+      "applied": false,
+      "original_test_replay": {
+        "tests_on_baseline": 11,
+        "detected": [
+          "accept_inconsistent_boundary",
+          "lose_boundary",
+          "wrong_trigger",
+          "ignore_finalization",
+          "ignore_deadline",
+          "allow_numeric_flag"
+        ],
+        "survived": [
+          "enable_while_pending"
+        ]
+      },
+      "completed_responses": 7,
+      "responses_with_visible_reasoning": 7
+    }
+  ]
+}

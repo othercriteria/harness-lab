@@ -45,6 +45,7 @@ CASES = (
     "tests.test_inline_repetition",
     "tests.test_preloop_recovery",
     "tests.test_reasoning_stream",
+    "tests.test_inference_phase",
     "tests.test_deadline_stream",
     "tests.test_cancellation_accounting",
     "tests.test_endpoint_binding",

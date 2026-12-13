@@ -102,6 +102,21 @@ Worker submitted a seven-line Vim script with three distinct macros totaling 92 
 
 Earlier 32K and 64K low-effort Inkling attempts reached the 1,200-second limit. The medium-effort versions succeeded in 970.0 and 1,198.7 agent seconds. All five runs used the same task bytes, images, seed and ceiling. Current Worker can give a shell command up to 120 seconds, up from 60. Qwen4's first successful full-file check took 66.9 seconds on its own. A model-only timing comparison would require rerunning Inkling with the current Worker. [Historical Vim panel](../results/harbor-vim-worker-recipes.json)
 
+## First maintenance assignments
+
+Each pair of Workers received the same public snapshot, brief, seed and 240-second task ceiling. The Maintainer staged and reviewed all four submissions. The documentation pair addressed the live replay guide. The coding pair wrote regression tests for reasoning after a first-submission review. Task time starts with a ready model. Dispatch time includes job setup through verified cleanup. [Job identities, acceptance decisions and verification results](../results/december-worker-dogfood.json)
+
+| Assignment | Worker | Task | Dispatch | Review |
+| --- | --- | ---: | ---: | --- |
+| Quiet-session replay guide | Qwen4, low, MTP2 | 42.3 s | 56.4 s | Landed after editing |
+| Same guide | Swift-Inkling, medium | 75.4 s | 99.6 s | Viable alternative |
+| Review-phase regression tests | Variable-loop Inkling, three passes | 26.5 s | 50.5 s | Landed after editing |
+| Same tests | DaisyRose, medium | 109.1 s | 133.4 s | Viable alternative |
+
+Both documentation patches found the right records and eight service units. The Maintainer made the owner-supplied ID and root mandatory in the example, added the systemd load state and operator procedure link, and rehearsed the commands. The current and already-restored sessions displayed identical live service states while the current session owned the GPU. Their saved records distinguished them. [Live replay guide](../examples/preparing-worker-package/README.md#replay-on-a-configured-workstation)
+
+Both original test suites passed on the intact module and caught six of seven deliberate regressions in isolated replays. Neither caught thinking being enabled while the production controller was still pending. The brief described an offered review and supplied the phase helper alone. Both Workers used the literal decision `offered`. The controller sets `pending`. The reviewed suite uses the real decision values and detects all seven regressions. Passing the controller's state definitions with the helper would be a cheap change to the next assignment. The variable-loop Worker produced its suite in six responses with no visible reasoning field content. Each recipe has one maintenance sample. [Landed tests](../tests/test_inference_phase.py)
+
 ## Running a recipe
 
 The recipe entries pin target files, optional draft files, backend revision, binary digest, sampling and launch flags. On x86-64 Linux, `nix build .#qwen4-llama-server` realizes the optional b13171 CUDA 12.8 binary used for Qwen4, DFlash2 and the variable-loop profiles. For a new host, check that the binary and weight locations in your chosen registry entry match your installation. The scored ladder selection is separately versioned. [Profiles](../configs/servers.json) · [Ladder procedure](ladder.md#choosing-a-recipe-for-your-workstation)
