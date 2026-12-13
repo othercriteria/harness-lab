@@ -27,7 +27,7 @@ The monitored SQLite repeat used the same seed and the approved two-token profil
 
 Both submitted correct codecs. Swift used two responses and 590 completion tokens. It implemented the codec and ran the supplied exhaustive tests in one shell call, then cited them in its handoff. Stock Inkling added five regression tests and used four responses and 1,484 tokens. Their decode rates were 141 and 136 tokens/s. Most of the observed time difference came from the amount of work generated. [Swift qualification](https://github.com/othercriteria/harness-lab/issues/265)
 
-On llama.cpp b13171, both stock-target draft configurations passed. DSpark accepted 844 of 1,102 proposed tokens and decoded at 137.3 tokens/s. DFlash2 accepted 863 of 1,196 and decoded at 136.7 tokens/s. Both used a draft length of two. These are different sampled trajectories. An equal-prefix replay would test the drafter independently of how much code and testing each trajectory generated. [DFlash2 investigation](https://github.com/othercriteria/harness-lab/issues/267)
+On llama.cpp b13171, both stock-target draft configurations passed. DSpark accepted 844 of 1,102 proposed tokens and decoded at 137.3 tokens/s. DFlash2 accepted 863 of 1,196 and decoded at 136.7 tokens/s. Both used a draft length of two. These are different sampled trajectories. The subsequent [fixed-prefix replay and sampled Worker comparison](draft-decoding-267.md) measures the two drafters at depths two, four and seven. [DFlash2 investigation](https://github.com/othercriteria/harness-lab/issues/267)
 
 ## DaisyRose
 
