@@ -112,6 +112,8 @@ def project(packet, valid_id):
                 raise ValueError("Invalid workload run ID")
             if trial is not None and (not run or not valid_id(trial)):
                 raise ValueError("Invalid workload trial ID")
+            if passed is False and isinstance(attempt.get("review"), dict):
+                row["review_reason"] = attempt["review"].get("rationale")
             rows.append(dict(row, task=task, state=state, run=run, trial=trial))
         reason = episode.get("stop_reason")
         if reason == "all_quotas_filled" and result["time_to_quota_s"] is None:

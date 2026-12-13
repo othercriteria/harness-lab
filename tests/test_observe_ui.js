@@ -12,7 +12,7 @@ class Element {
   set innerHTML(value) { throw new Error("HTML interpretation forbidden"); }
   set href(value) { throw new Error("Model links forbidden"); }
   addEventListener(name,fn) { this[name]=fn; }
-  setAttribute() {}
+  setAttribute(key,value) { (this.attributes??={})[key]=value; }
 }
 const elements=new Map();
 const document={
@@ -829,12 +829,15 @@ assert.equal(elements.get('replay-panel').hidden,true);
 
 const workloadEpisode={name:'swift',clock:'live wall time',opened:null,quotas:{git:1,frame:1},
   budget_s:60,observed_s:22,time_to_quota_s:null,state:'awaiting review',deficits:{git:0,frame:1},
-  accepted_toward_quota:{git:1,frame:0},attempts:[{task:'frame',run:'frame-123',seed:123,state:'awaiting review'}]};
+  accepted_toward_quota:{git:1,frame:0},attempts:[{task:'frame',state:'rejected',review_reason:'Test count was overstated.'},
+    {task:'frame',run:'frame-123',trial:'trial-00-frame',seed:123,state:'awaiting review'}]};
 context.workloadInput={kind:'workload',name:'fixed queue',state:'in progress',episode_count:1,
   trials:[],workload:{episodes:[workloadEpisode]}};
 vm.runInContext('render(workloadInput,null)',context);
 assert.equal(elements.get('trial-panels').hidden,true);
 assert.match(text(elements.get('workload-panel')),/1 of 2 task quotas filled/);
 assert.match(text(elements.get('workload-panel')),/awaiting review/);
+assert.match(text(elements.get('workload-panel')),/Outer review · Test count was overstated/);
+assert.ok(JSON.stringify(elements.get('workload-panel')).includes('/?run=frame-123&trial=trial-00-frame'));
 vm.runInContext('render(input.run,input.trace)',context);
 assert.equal(elements.get('workload-panel').hidden,true);

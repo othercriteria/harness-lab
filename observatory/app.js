@@ -505,6 +505,11 @@ function renderWorkload(run){
         row.append(cell);
         for(const value of [attempt.seed??'—',attempt.state,secs(attempt.dispatch_offset_s),secs(attempt.pilot_return_offset_s),secs(attempt.verdict_s)])row.append(node('td',value));
         body.append(row);
+        if(attempt.review_reason){
+          const reason=node('tr'),note=node('td','Outer review · '+attempt.review_reason);
+          note.setAttribute('colspan','6');
+          reason.append(note);body.append(reason);
+        }
       }
       table.append(body);section.append(table);
     }
