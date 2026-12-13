@@ -92,6 +92,22 @@ class CheckReceiptTests(unittest.TestCase):
             {"mode": "complete_capture", "captured_characters": len("OK (3 tests)\n")},
         )
 
+    def test_check_preserves_supervisor_metadata_for_later_reads(self):
+        identity = run_checks.identity(str(self.workspace), ".")
+        output = make_output("child pid 23", 0)
+        _, ordinary = self.save_receipt(1, ".", identity, identity, output)
+        self.assertNotIn("process_cleanup", ordinary)
+        self.assertNotIn("command_budget", ordinary)
+
+        output["command_budget"] = {"requested_seconds": 120, "effective_seconds": 70}
+        output["process_cleanup"] = {
+            "reaped_descendants": 1,
+            "detail": "Background processes from this command have ended.",
+        }
+        _, record = self.save_receipt(2, ".", identity, identity, output)
+        self.assertEqual(record["process_cleanup"], output["process_cleanup"])
+        self.assertEqual(record["command_budget"], output["command_budget"])
+
     def test_same_size_edit_in_selected_directory_compares_false(self):
         self.write("app/data.txt", "abcdef\n")
         before = run_checks.identity(str(self.workspace), "app")

@@ -39,6 +39,25 @@ The tool cards in Observatory show how much of the agent budget went into shell 
 
 A post-trial CPU replay tested the simpler intervention. The exact script created at `tool-013` in the 64k/low run hit the 60-second limit at `tool-014`. Given a 120-second cap on the same agent image and one CPU, Vim exited zero in 77.6 seconds and its million-row output matched byte for byte. This was a scratch-file replay. The original attempt still scored zero. It gives a concrete reason to try a longer *requested* synchronous wait while retaining a short default and the agent deadline. [Replay conditions and script digest](../../results/harbor-vim-worker-recipes.json)
 
+## What Worker does before a long check
+
+At one recorded decision, Inkling had just run its Vim script successfully on three rows. The public deliverable was still missing. We replayed the next decision with three paired seeds, kept the historical 60-second command limit, and executed the proposed actions in disposable copies of the workspace. Each surviving script was graded by digest in a separate verifier on fresh input. [Decisions, budgets and artifact identities](../../results/harbor-long-action-decisions.json)
+
+| Guidance at that decision | Correct deliverables after one action, initially missing | Previously verified deliverables retained |
+| --- | ---: | ---: |
+| Original system prompt | 0/3 | 3/3 |
+| Add a general save-before-check rule to the system prompt | 0/3 | 3/3 |
+| State the public output path and its current status immediately before the decision | 0/3 | 3/3 |
+| Also ask Worker to save the candidate there before checking on a disposable input | 3/3 | 3/3 |
+
+For the last row, the instruction with an existing verified file was to leave it in place and check any replacement separately. With the path missing, each model response put the copy and the long check in one shell call. All three calls timed out after 60 seconds. The saved bytes were identical across seeds and passed all five upstream checks. Completion lengths for these decisions were 150, 159 and 155 tokens, compared with 149, 157 and 160 for the corresponding path-status controls. Preserving an existing file was easier. One status-only response requested 120 seconds under the historical 60-second schema. One reminded response used the shell path `/app/apply_macros.vim` with `read_file`, which expects a workspace-relative path or `/workspace/…`. Both calls were rejected before execution and count as preserving the file. For another seed, the reminder prompted a redundant 60-second verification of the existing file.
+
+This was a selected decision with a viable candidate already in scratch. We tried the late reminder after the static rule yielded identical shell commands. For a Maintainer who knows the public path and has evidence of a viable candidate, this gives a concrete handoff instruction. A prospective test on another task would need a way to recognize that moment using facts available to Worker. These replays measure the immediate decision and the saved artifact. The original Harbor scores stand. [Prospective follow-up on a second task](https://github.com/othercriteria/harness-lab/issues/277)
+
+At another decision, the shell had printed a PID whose child the supervisor had already reaped. With the original observation, all three next commands started with a 30- or 45-second sleep. With the verified cleanup notice, two started fresh benchmarks and one immediately inspected files. Some replacement decisions used more generation tokens. We did not measure end-to-end time saved. [Decision receipt](../../results/harbor-long-action-decisions.json)
+
+An audit of 14 Worker runs found 804 tool receipts. Of the 738 with recorded wall times, 45 lasted at least 20 seconds. All 45 came from five Vim runs. Earlier tasks with a 10-second limit could not cross that threshold. One Qwen4 idempotence check took 71.9 seconds, but the independently schedulable work immediately following it comprised 2.09 seconds to request a static script audit and 0.03 seconds to execute it. Launching and collecting an asynchronous job would consume some of that overlap. A trace with substantial independent work while a check runs would justify revisiting asynchronous execution. [Audit counts and timing](../../results/harbor-long-action-decisions.json) · [Asynchronous command design](https://github.com/othercriteria/harness-lab/issues/162)
+
 ## What counts as terminal completion
 
 Stock Terminus-2 sends a batch of keystrokes to tmux and waits at least the model's requested duration after each send. The Lab variant can shorten the **last** wait in a batch. It considers previously unseen, complete foreground command lines from a short list, including file inspection and compilation. The threshold is one second. Editors, heredocs, explicit polls, control keys and earlier batch items keep their stock timing. [Adapter](terminus_pacing.py)
