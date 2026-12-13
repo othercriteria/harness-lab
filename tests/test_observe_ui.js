@@ -826,3 +826,15 @@ assert.doesNotMatch(text(elements.get('replay-panel')),/0\/0 trials|pending corr
 vm.runInContext('render(delegatedRun,null)',context);
 assert.equal(elements.get('trial-panels').hidden,false);
 assert.equal(elements.get('replay-panel').hidden,true);
+
+const workloadEpisode={name:'swift',clock:'live wall time',opened:null,quotas:{git:1,frame:1},
+  budget_s:60,observed_s:22,time_to_quota_s:null,state:'awaiting review',deficits:{git:0,frame:1},
+  accepted_toward_quota:{git:1,frame:0},attempts:[{task:'frame',run:'frame-123',seed:123,state:'awaiting review'}]};
+context.workloadInput={kind:'workload',name:'fixed queue',state:'in progress',episode_count:1,
+  trials:[],workload:{episodes:[workloadEpisode]}};
+vm.runInContext('render(workloadInput,null)',context);
+assert.equal(elements.get('trial-panels').hidden,true);
+assert.match(text(elements.get('workload-panel')),/1 of 2 task quotas filled/);
+assert.match(text(elements.get('workload-panel')),/awaiting review/);
+vm.runInContext('render(input.run,input.trace)',context);
+assert.equal(elements.get('workload-panel').hidden,true);

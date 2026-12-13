@@ -47,6 +47,10 @@ This recipe is available for lifecycle checks. Qualify model performance separat
 
 For a delegated job select `apprentice-gemma4-12b-16k-v1` and follow the [session open, submit and close procedure](receiving-repository.md#dispatch-on-a-configured-workstation). Keep the storage roots and physical GPU lease consistent across launchers. A dedicated session records an empty service plan. Its job still requires independent evidence of supervisor, server, client and sandbox cleanup. Closing a session uses its saved profile; historical plans use the Skaia rules.
 
+## Publishing a workload campaign
+
+Publish a workload receipt alongside the outer campaign’s `command.json` to follow a queue across independent runs. Observatory shows per-task quotas, remaining deficits, review times and links to the original attempts. The worked example includes both a retrospective replay and live dispatch-to-verdict clocks. [Receipt format and examples](../examples/whole-workload/README.md#observe-a-workload-campaign)
+
 ## Publishing an unscored inference replay
 
 For a campaign that measures inference without executing returned tools, set `classification` to `diagnostic_replay` in `command.json` and include a short `command` description. Observatory recognizes that record before a result exists. An optional `experiment/profile.json` can identify the common `artifact.name` and `context_capacity_tokens`. Keep settings that vary across arms in each arm’s receipt.
