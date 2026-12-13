@@ -262,11 +262,11 @@ def save(directory, number, arguments, before, after, output):
     }
     record = {
         **summary,
-        **(
-            {"command_budget": output["command_budget"]}
-            if "command_budget" in output
-            else {}
-        ),
+        **{
+            key: output[key]
+            for key in ("command_budget", "process_cleanup")
+            if key in output
+        },
         "command": arguments["command"],
         "output": output["output"],
         "truncated": output["truncated"],
