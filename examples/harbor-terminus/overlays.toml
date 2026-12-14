@@ -100,3 +100,9 @@ apt = ["python3"]
 [sqlite-db-truncate]
 digest = "aabac93c93bd1f310e6a6fb893911d7735026ed18491c72133c9196a09092ca4"
 artifacts = ["/app/recover.json"]
+
+[merge-diff-arc-agi-task]
+digest = "bfc2a235f2ceea64ffb1ffc5529c2acebf570bff61f3668f0e5669ef570c17d4"
+artifacts = ["/app/repo"]
+control_file = "repo/harbor-control.txt"
+apt = ["git", "python3"]

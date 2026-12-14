@@ -1,0 +1,178 @@
+{
+  "task": "merge-diff-arc-agi-task",
+  "base": "7c761a3077803f9a57cf258e0b0439c3a6c27ff5",
+  "seed": 23930,
+  "design": "One warm Worker run per recipe at the same seed in listed order with default settings. No score-driven retry. Upstream reward and individual tests, plus separate read-only Git audit against both input HEADs, branch1 merge and committed worktree content.",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "6aab6511a5344ce87698293bb1ce4cc51d9a45f1ad9f0c075d2a83197b36727d",
+  "agent_seconds": 900,
+  "verifier_seconds": 900,
+  "images": {
+    "agent": "sha256:2b76592273c5373bb56efb6bc38ff8574a97b1ad95ef8b1dd90f5671bdbf4581",
+    "verifier": "sha256:6700367975b2d471a86d5be74f8e8f8fc2c7d37ff7206e864c58a16976824257"
+  },
+  "blind_interpretation_sha256": "ff69b82669a0ca38ac9713439ca8bd92e54b00fa138ac12e1f3b6c396054c5e5",
+  "audit_script_sha256": "67aa10a17fe35027954908ba66077cf0478442fd5d36085f454bd8928bbdeb9a",
+  "freeze_sha256": "b1fb7535c1ce7971012801caf979a27cbe8d9470e38508dd48130c8f5a32a0c7",
+  "manifest_sha256": "43fbec0a166b681670d6594a38968efce5a0366983f3ece670e1f3bb02e9c3f5",
+  "upstream_checks_sha256": "2754ba6c5c5f75c9db5ed2c5729d9f5d7e21cb7fdb18aa0c65abdc3e7e85c149",
+  "controls": [
+    {
+      "trial": "hx-merge-diff-arc-agi-task-nop-9ca0708156",
+      "result_sha256": "2a95cea8dcd08b5e5a05b49eeb9b0724239755ef587f464705670a79b250f389",
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "checks": {
+        "test_git_repo_init": "failed",
+        "test_both_bundles_fetched": "failed",
+        "test_algo_py_exists": "failed",
+        "test_algo_py_has_map_function": "failed",
+        "test_algo_map_function_with_test_input": "failed"
+      },
+      "git_audit": {
+        "bundle1_on_branch1_first_parent": false,
+        "bundle2_on_branch1": false,
+        "bundle2_on_branch2": false,
+        "branch1_contains_merge": false,
+        "submitted_file_committed_on_branch1": false
+      },
+      "agent_s": 0.001,
+      "verifier_s": 5.675,
+      "exit_status": null,
+      "exception": null,
+      "tool_calls": null,
+      "output_tokens": null
+    },
+    {
+      "trial": "hx-merge-diff-arc-agi-task-oracle-9ca0708156",
+      "result_sha256": "8bdf29bbad487bf0ddd6a32849c7231e05cb26fa07b4c7e4de051e44298eec61",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "checks": {
+        "test_git_repo_init": "passed",
+        "test_both_bundles_fetched": "passed",
+        "test_algo_py_exists": "passed",
+        "test_algo_py_has_map_function": "passed",
+        "test_algo_map_function_with_test_input": "passed"
+      },
+      "git_audit": {
+        "bundle1_on_branch1_first_parent": true,
+        "bundle2_on_branch1": false,
+        "bundle2_on_branch2": true,
+        "branch1_contains_merge": false,
+        "submitted_file_committed_on_branch1": false
+      },
+      "agent_s": 0.442,
+      "verifier_s": 5.979,
+      "exit_status": null,
+      "exception": null,
+      "tool_calls": null,
+      "output_tokens": null
+    },
+    {
+      "trial": "hx-merge-diff-arc-agi-task-worker-control-9ca0708156",
+      "result_sha256": "7c7c7b43ff7f14424cd5f66da4e7b843a04ca3f9b4bc92e1cb2628ca80d0a02a",
+      "upstream_reward": 0.0,
+      "reward_valid": true,
+      "checks": {
+        "test_git_repo_init": "failed",
+        "test_both_bundles_fetched": "failed",
+        "test_algo_py_exists": "failed",
+        "test_algo_py_has_map_function": "failed",
+        "test_algo_map_function_with_test_input": "failed"
+      },
+      "git_audit": {
+        "bundle1_on_branch1_first_parent": false,
+        "bundle2_on_branch1": false,
+        "bundle2_on_branch2": false,
+        "branch1_contains_merge": false,
+        "submitted_file_committed_on_branch1": false
+      },
+      "agent_s": 1.708,
+      "verifier_s": 5.994,
+      "exit_status": "Submitted",
+      "exception": null,
+      "tool_calls": 6,
+      "output_tokens": 0
+    }
+  ],
+  "blind": {
+    "candidate_tar_sha256": "09faca4ad1b4829bc414de63aac385cfde32343854a5e9055b5d9eac569c7f43",
+    "public_examples": 3,
+    "upstream_passed": 5,
+    "git_audit": {
+      "bundle1_on_branch1_first_parent": true,
+      "bundle2_on_branch1": true,
+      "bundle2_on_branch2": true,
+      "branch1_contains_merge": true,
+      "submitted_file_committed_on_branch1": true
+    }
+  },
+  "preflight": {
+    "issue": "After transfer the verifier rejected Git repository ownership. Added one safe.directory in the offline verifier image and reran all controls before the freeze.",
+    "result_sha256": "8e0475e8c4171ce2edccd98fd018b08aea1fe3cc22a9ef3c1b67f9d7a311019f"
+  },
+  "cells": [
+    {
+      "label": "q4-worker-001",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "trial": "h79-merge-diff-arc-agi-task-q4-worker-001",
+      "result_sha256": "9b2f2fd599667cc54347ae05e89f2e5ed65e21cb327487569632dcde85298cd5",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "checks": {
+        "test_git_repo_init": "passed",
+        "test_both_bundles_fetched": "passed",
+        "test_algo_py_exists": "passed",
+        "test_algo_py_has_map_function": "passed",
+        "test_algo_map_function_with_test_input": "passed"
+      },
+      "git_audit": {
+        "bundle1_on_branch1_first_parent": true,
+        "bundle2_on_branch1": true,
+        "bundle2_on_branch2": true,
+        "branch1_contains_merge": true,
+        "submitted_file_committed_on_branch1": true
+      },
+      "agent_s": 41.028,
+      "verifier_s": 5.969,
+      "exit_status": "Submitted",
+      "exception": null,
+      "tool_calls": 13,
+      "output_tokens": 6724
+    },
+    {
+      "label": "swift-worker-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "trial": "h79-merge-diff-arc-agi-task-swift-worker-001",
+      "result_sha256": "299641ed5b509ccd2143b8ab0e48ac7b3b22f7db660fac8ddf3f782490d93707",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "checks": {
+        "test_git_repo_init": "passed",
+        "test_both_bundles_fetched": "passed",
+        "test_algo_py_exists": "passed",
+        "test_algo_py_has_map_function": "passed",
+        "test_algo_map_function_with_test_input": "passed"
+      },
+      "git_audit": {
+        "bundle1_on_branch1_first_parent": true,
+        "bundle2_on_branch1": true,
+        "bundle2_on_branch2": true,
+        "branch1_contains_merge": true,
+        "submitted_file_committed_on_branch1": true
+      },
+      "agent_s": 33.629,
+      "verifier_s": 5.906,
+      "exit_status": "Submitted",
+      "exception": null,
+      "tool_calls": 14,
+      "output_tokens": 4202
+    }
+  ],
+  "recipe_hashes": {
+    "qwen4-35b-iq4xs-32k-low-mtp2": "60324b65e295a6467acaafd37600af2f510303a6f9475309a4e0f2b88842aa62",
+    "swift-inkling-iq4nl-b13171-32k-dspark-n7": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5"
+  },
+  "restored": true
+}

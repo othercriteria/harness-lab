@@ -58,11 +58,13 @@ def offline_manifest(config, task, image_tag="1"):
     return config
 
 
-def offline_verifier(script, extra=()):
+def offline_verifier(script, extra=(), *, install_git=False):
     # Remove only the admitted upstream installer. Preserve task-specific setup,
     # pytest arguments, working-directory checks and the original reward logic.
+    packages = ("curl", "git") if install_git else ("curl",)
     bootstrap = (
-        "# Install curl\napt-get update\napt-get install -y curl\n\n"
+        f"# Install {' and '.join(packages)}\napt-get update\n"
+        f"apt-get install -y {' '.join(packages)}\n\n"
         "# Install uv\ncurl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh\n"
     )
     installer = re.escape(bootstrap) + r"\n?source \$HOME/\.local/bin/env\n"
@@ -222,7 +224,9 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     started = time.monotonic()
     overlay = TASKS[task]
     verifier = offline_verifier(
-        (source / "tests/test.sh").read_text(), overlay.get("verifier_extra", ())
+        (source / "tests/test.sh").read_text(),
+        overlay.get("verifier_extra", ()),
+        install_git=task == "merge-diff-arc-agi-task",
     )
     if stage_wheels and not overlay.get("pip"):
         raise ValueError(f"No wheel dependencies declared for {task}")
@@ -264,6 +268,12 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             "ENV PIP_NO_INDEX=1 PIP_FIND_LINKS=/opt/wheels\n"
         )
     verifier_setup = ""
+    if task == "merge-diff-arc-agi-task":
+        # Harbor copies the submitted repository across container UIDs.
+        verifier_setup = (
+            "RUN apt-get update && apt-get install -y --no-install-recommends git "
+            "&& rm -rf /var/lib/apt/lists/* && git config --system --add safe.directory /app/repo\n"
+        )
     if task == "overfull-hbox":
         # The upstream fixture reinstalls the compiler offline. Preserve its exact
         # installed version and leave all three graded files to artifact transfer.
@@ -331,6 +341,13 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         oracle.write_text(
             oracle.read_text().replace(install, "command -v grep date find >/dev/null")
         )
+    if task == "merge-diff-arc-agi-task":
+        oracle = dest / "solution/solve.sh"
+        install = "apt-get update\napt-get install -y git"
+        script = oracle.read_text()
+        if script.count(install) != 1:
+            raise ValueError("Unexpected Git oracle installation step")
+        oracle.write_text(script.replace(install, "git --version"))
     if task == "cobol-modernization":
         # The pinned upstream image already supplies the COBOL compiler.
         oracle = dest / "solution/solve.sh"
