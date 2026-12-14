@@ -3,13 +3,14 @@
   "scope": "Working reference workstation budgets for these named fixtures. Retained rows have not qualified at the shorter ceiling. The historical registry remains available for frozen trials.",
   "tasks": {
     "release-channel": {
-      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
       "protocol": "ceiling-release-ink-30-v1",
       "ceiling_seconds": 30,
-      "warm_request": "configs/ladder-prefixes/ceiling-release-ink-30-v1-release-channel.json",
-      "warm_request_sha256": "fd9552c8218e868694ad2a91a5fa19a4c97ce3f6b01c298aee087cece3e74e15",
+      "warm_request": "configs/ladder-prefixes/ceiling-release-ink-30-v1-swift-release-channel.json",
+      "warm_request_sha256": "c92925c1ee4162f0a22b984d0e31a0715d4c1edd09cf39252172cd61e938bb6b",
       "status": "provisional",
-      "selection_run": "ceiling022-release-ink-30-001"
+      "selection_run": "inknight-swift-release-channel-19901-001",
+      "selection_evidence": "results/inkling-overnight-workload.json"
     },
     "git-config-backport-smoke-basic": {
       "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
@@ -41,22 +42,24 @@
       "selection_evidence": "results/draft-recipe-transfer.json"
     },
     "frame-decoder-focused": {
-      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
       "protocol": "ceiling-frame-ink-60-v1",
       "ceiling_seconds": 60,
-      "warm_request": "configs/ladder-prefixes/ceiling-frame-ink-60-v1-frame-decoder-focused.json",
-      "warm_request_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91",
+      "warm_request": "configs/ladder-prefixes/ceiling-frame-ink-60-v1-swift-frame-decoder-focused.json",
+      "warm_request_sha256": "da946bbde2ebdda2e93b655cd4f9c9e44ae7fc74d4cfb789f49968c7365b9b40",
       "status": "provisional",
-      "selection_run": "ceiling022-frame-ink-60-001"
+      "selection_run": "inknight-swift-frame-decoder-focused-19901-001",
+      "selection_evidence": "results/inkling-overnight-workload.json"
     },
     "event-import-guided-v12": {
-      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
       "protocol": "ceiling-event-ink-150-v1",
       "ceiling_seconds": 150,
-      "warm_request": "configs/ladder-prefixes/ceiling-event-ink-150-v1-event-import-guided-v12.json",
-      "warm_request_sha256": "9b7c48aab487c667bac878b1f2e7ecb2f141b982e7a0a5cd8c5be895d12a9abe",
+      "warm_request": "configs/ladder-prefixes/ceiling-event-ink-150-v1-swift-event-import-guided-v12.json",
+      "warm_request_sha256": "771c019395de3e170e2ad2c5829be1efe6aed8d177f2a515590042bb148d4c7e",
       "status": "provisional",
-      "selection_run": "ceiling022-event-ink-150-001"
+      "selection_run": "inknight-swift-event-import-guided-v12-19901-001",
+      "selection_evidence": "results/inkling-overnight-workload.json"
     },
     "tabreport-diff": {
       "profile": "rana-qwen38-27b-24k-temp06-dflash3-fit2304-dio",
@@ -68,13 +71,14 @@
       "selection_run": "ceiling022-tabreport-rana-300-001"
     },
     "sqlite-migrations-core-guided-v8": {
-      "profile": "qwen38-27b-xhigh-32k-temp06-dflash3-ub128-fit1536-dio",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
       "protocol": "sqlite-600-32k-ledger-case-v2",
       "ceiling_seconds": 600,
-      "warm_request": "configs/ladder-prefixes/sqlite-600-32k-ledger-case-v2-sqlite-migrations-core-guided-v8.json",
-      "warm_request_sha256": "7374fdf981cdae2e05435a526dac7348444b77aa6619146377113fb1e1851f23",
-      "status": "retained",
-      "selection_run": null
+      "warm_request": "configs/ladder-prefixes/sqlite-600-32k-ledger-case-v2-daisyrose-sqlite-migrations-core-guided-v8.json",
+      "warm_request_sha256": "be610dc46c113ab7eeb01a38ba17452a8ee070ac69896552f5145a086c52b64a",
+      "status": "provisional",
+      "selection_run": "qualification266-combined-daisyrose-sqlite-migrations-core-guided-v8-19811-001",
+      "selection_evidence": "results/daisyrose-base-qualification.json"
     },
     "git-config-backport-dual-public-tests": {
       "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
