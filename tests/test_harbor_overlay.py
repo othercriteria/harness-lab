@@ -67,6 +67,15 @@ source $HOME/.local/bin/env
             prepare.offline_verifier(original),
             setup + "/usr/local/bin/python3.13 -m pytest" + grading,
         )
+        git_installer = original.replace(
+            "# Install curl\n", "# Install curl and git\n"
+        ).replace("install -y curl\n", "install -y curl git\n")
+        self.assertEqual(
+            prepare.offline_verifier(git_installer, install_git=True),
+            setup + "/usr/local/bin/python3.13 -m pytest" + grading,
+        )
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(git_installer)
         with self.assertRaises(ValueError):
             prepare.offline_verifier(original.replace("8.4.1", "9.0.0"))
 
