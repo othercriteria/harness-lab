@@ -224,6 +224,23 @@ class ApplyTests(unittest.TestCase):
             self.assertEqual(facts["recipe_task"], "old-recipe")
             self.assertTrue(facts["frozen_check_passed"])
             self.assertFalse(facts["clean_completion"])
+            preview = landing.disclosure_preview(facts)
+            self.assertEqual(preview, {
+                "format": "applied-proposal-v1",
+                "snapshot_sha256": snapshot_id,
+                "submitted_artifact_sha256": facts["original_artifact_sha256"],
+                "applied_artifact_sha256": facts["application"]["artifact_sha256"],
+                "outer_decision": facts["review"]["decision"],
+                "submitted_artifact_frozen_checks_passed": True,
+            })
+            for update in ({"snapshot_id": "private free text"},
+                           {"frozen_check_passed": "Worker said yes"}):
+                with self.assertRaises(ValueError):
+                    landing.disclosure_preview(facts | update)
+            for outcome in (None, False):
+                self.assertIs(landing.disclosure_preview(
+                    facts | {"frozen_check_passed": outcome}
+                )["submitted_artifact_frozen_checks_passed"], outcome)
             journal = read(self.job / "application.json")
             atomic(self.job / "application.json", journal | {"review_sha256": "stale"})
             with self.assertRaisesRegex(ValueError, "bound to this review"):

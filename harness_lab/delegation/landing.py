@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 
 from harness_lab.delegation.apply import accepted_review, closed_job
 from harness_lab.delegation.artifacts import (
@@ -86,10 +87,47 @@ def landing_facts(identifier, store=STORE):
     }
 
 
+def disclosure_preview(facts):
+    """Construct a small post-application receipt from validated landing facts."""
+    identities = {
+        "snapshot_sha256": facts["snapshot_id"],
+        "submitted_artifact_sha256": facts["original_artifact_sha256"],
+        "applied_artifact_sha256": facts["application"]["artifact_sha256"],
+    }
+    if not all(
+        isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value)
+        for value in identities.values()
+    ):
+        raise ValueError("Invalid identity in disclosure preview")
+    decision = facts["review"]["decision"]
+    checked = facts["frozen_check_passed"]
+    if decision not in ("accepted", "accepted_with_repairs"):
+        raise ValueError("Expected an accepted outer review")
+    if checked is not None and type(checked) is not bool:
+        raise ValueError("Invalid original check outcome")
+    return {
+        "format": "applied-proposal-v1",
+        **identities,
+        "outer_decision": decision,
+        "submitted_artifact_frozen_checks_passed": checked,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job_id")
-    print(json.dumps(landing_facts(parser.parse_args().job_id), indent=2))
+    parser.add_argument(
+        "--disclosure-preview",
+        action="store_true",
+        help="print only artifact identities, outer decision and submitted check outcome",
+    )
+    args = parser.parse_args()
+    facts = landing_facts(args.job_id)
+    print(
+        json.dumps(
+            disclosure_preview(facts) if args.disclosure_preview else facts, indent=2
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -24,6 +24,8 @@ python3 -S examples/replaying-worker-trace/replay.py
 
 To try the replay with access limits you impose yourself, use the [restricted CPU walkthrough](examples/replaying-worker-trace/restricted.md). For preparation and replay alone, the [receiver checkout](docs/receiver-checkout.md) omits the GPU runner, workstation configs and most of the experiment ledger. The live checkout path has been exercised on x86-64 Linux with Nix and a single NVIDIA GPU. On a second workstation with a 12 GiB RTX 3080 Ti, the Lab dispatched Gemma and verified cleanup. Both delegated jobs exhausted context before submitting. [Cross-host rehearsal](https://github.com/othercriteria/harness-lab/issues/219#issuecomment-7498783442)
 
+Before granting an agent workstation access, inspect what each first-run command reads, writes and contacts. For private assignments, the review guide follows selected source into model requests, Observatory and a receiving packet. [Command access](docs/command-access.md) · [Who can read a Worker assignment?](docs/review-disclosure.md)
+
 ## How work reaches the repository
 
 - **Maintainer** chooses the input files and allowed edits, then reviews the patch, handoff and check results to decide whether the change should land.
