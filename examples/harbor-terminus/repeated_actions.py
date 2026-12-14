@@ -1,0 +1,178 @@
+"""Read one Worker's native trace offline and report adjacent identical shell-backed tool exchanges."""
+
+import argparse
+import hashlib
+import json
+import re
+from itertools import groupby
+from pathlib import Path
+
+REQUEST = re.compile(r"tool-(\d+)\.request\.json")
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def exchanges(root):
+    records = []
+    for path in root.glob("tool-*.request.json"):
+        if match := REQUEST.fullmatch(path.name):
+            records.append((int(match[1]), path))
+    events = []
+    for number, path in sorted(records):
+        request = read(path)
+        mode = request.get("mode")
+        name = request.get("name") or mode
+        arguments = request.get("arguments", {})
+        result_path = path.with_name(path.name.replace(".request.", ".result."))
+        interface = request.get("public_interface") or request.get("interface") or {}
+        public_name = interface.get("tool") or ("bash" if name == "execute" else name)
+        event = {"number": number, "name": public_name, "signature": None}
+        if (
+            name == "execute"
+            and public_name in ("bash", "run_checks")
+            and isinstance(arguments.get("command"), str)
+            and result_path.exists()
+        ):
+            result = read(result_path)
+            if all(key in result for key in ("stdout", "stderr", "returncode")):
+                observation = [
+                    result.get(key)
+                    for key in ("stdout", "stderr", "returncode", "stopped_by")
+                ]
+                event.update(
+                    signature=digest(
+                        [
+                            public_name,
+                            interface,
+                            arguments,
+                            request.get("timeout"),
+                            request.get("command_budget"),
+                            observation,
+                        ]
+                    ),
+                    command=(interface.get("arguments") or {}).get(
+                        "command", arguments["command"]
+                    ),
+                    mtime=result_path.stat().st_mtime,
+                )
+        events.append(event)
+    return events
+
+
+def observation_times(root):
+    """Use recorded tool-message times. File times only disambiguate repeated commands."""
+    path = root / "trajectory.json"
+    if not path.exists():
+        return {}
+    commands = {}
+    times = {}
+    for message in read(path).get("messages", []):
+        for call in message.get("tool_calls") or []:
+            function = call.get("function") or {}
+            if call.get("id") and function.get("name") in ("bash", "run_checks"):
+                args = function.get("arguments", {})
+                if isinstance(args, str):
+                    try:
+                        args = json.loads(args)
+                    except ValueError:
+                        continue
+                if isinstance(args, dict) and isinstance(args.get("command"), str):
+                    commands[call.get("id")] = (function["name"], args["command"])
+        if message.get("role") == "tool":
+            command = commands.get(message.get("tool_call_id"))
+            timestamp = (message.get("extra") or {}).get("timestamp")
+            if command is not None and isinstance(timestamp, (int, float)):
+                times.setdefault(command, []).append(timestamp)
+    return times
+
+
+def spans(events):
+    # Include the offset so a missing tool index breaks a run.
+    for (_, signature), group in groupby(
+        enumerate(events),
+        key=lambda item: (item[1]["number"] - item[0], item[1]["signature"]),
+    ):
+        indexed = list(group)
+        if signature and len(indexed) >= 2:
+            yield indexed[0][0], indexed[-1][0]
+
+
+def analyze(root, *, include_commands=False):
+    events = exchanges(root)
+    matches = list(spans(events))
+    times = observation_times(root) if matches else {}
+    bursts = []
+    for start, end in matches:
+        first, last = events[start], events[end]
+        # Associate each stored result with the closest same-command observation. Withhold
+        # duration when copying, clipping or a clock discrepancy makes the join uncertain.
+        stamps = []
+        for event in events[start : end + 1]:
+            nearby = sorted(
+                (abs(t - event["mtime"]), t)
+                for t in times.get((event["name"], event["command"]), [])
+            )
+            if (
+                not nearby
+                or nearby[0][0] > 1
+                or (len(nearby) > 1 and nearby[0][0] == nearby[1][0])
+            ):
+                break
+            stamps.append(nearby[0][1])
+        count = end - start + 1
+        timed = len(stamps) == count and all(a < b for a, b in zip(stamps, stamps[1:]))
+        following = events[end + 1] if end + 1 < len(events) else None
+        if following and following["number"] != last["number"] + 1:
+            following = None
+        burst = dict(
+            tool=first["name"],
+            first=first["number"],
+            last=last["number"],
+            calls=count,
+            signature=first["signature"],
+            repeat_seconds=round(stamps[-1] - stamps[0], 3) if timed else None,
+            after_third_seconds=round(stamps[-1] - stamps[2], 3)
+            if timed and count >= 3
+            else None,
+            next_tool=following["name"] if following else None,
+        )
+        if include_commands:
+            burst["command"] = first["command"]
+            burst["next_command"] = following.get("command") if following else None
+        bursts.append(burst)
+    adjacent = sum(
+        a["signature"] is not None
+        and b["signature"] is not None
+        and a["number"] + 1 == b["number"]
+        for a, b in zip(events, events[1:])
+    )
+    return dict(
+        tool_records=len(events),
+        shell_exchanges=sum(e["signature"] is not None for e in events),
+        adjacent_pairs=adjacent,
+        bursts=bursts,
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("trace", type=Path)
+    parser.add_argument(
+        "--include-commands",
+        action="store_true",
+        help="Include literal untrusted shell text in JSON",
+    )
+    args = parser.parse_args()
+    if not args.trace.is_dir():
+        parser.error("expected a Worker trace directory")
+    print(
+        json.dumps(
+            analyze(args.trace, include_commands=args.include_commands), indent=2
+        )
+    )

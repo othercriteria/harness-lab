@@ -8,6 +8,8 @@ Read the [timing comparison](timing.md) for task-declared limits, warm execution
 
 The [Git merge panel](arc-merge.md) checks both a grid transformation and whether it landed on the requested branch. A [three-harness follow-up](arc-sweep.md) compares the upstream reward, the actual Git history and the claims in each handoff.
 
+The [repeated tool action analysis](repeated-actions.md) follows matching shell exchanges through checkpoints, resumed work and final handoffs across Harbor, ladder and delegated attempts.
+
 The [SQLite recovery panel](sqlite-recovery.md) compares upstream credit with the records supported by the surviving database page.
 
 The [compressor panel](write-compressor.md) compares local recipes on producing a size-limited binary artifact and checking it against a fixed decoder.
