@@ -1087,6 +1087,7 @@ class Evidence(RunCatalog):
 
 class Handler(BaseHTTPRequestHandler):
     evidence = None
+    harbor_registry = None
 
     def do_GET(self):
         port = self.server.server_port
@@ -1106,24 +1107,29 @@ class Handler(BaseHTTPRequestHandler):
             return params.get(key, [""])[0]
 
         try:
+            evidence, warning = self.evidence, None
+            if self.harbor_registry and route.path.startswith("/api/"):
+                evidence, warning = self.harbor_registry.current()
             if route.path == "/api/runs":
-                data = self.evidence.runs(
+                data = evidence.runs(
                     page=int(arg("page") or "1"),
                     page_size=int(arg("page_size") or "20"),
                     query=arg("q"),
                 )
+                if warning:
+                    data["catalog_warning"] = warning
             elif route.path == "/api/run":
-                data = self.evidence.run(arg("run"))
+                data = evidence.run(arg("run"))
             elif route.path == "/api/trace":
-                data = self.evidence.trace(
+                data = evidence.trace(
                     arg("run"),
                     arg("trial"),
                     start=int(arg("start")) if arg("start") else None,
                 )
             elif route.path == "/api/interrupted-reasoning":
-                data = self.evidence.interrupted_reasoning(arg("run"), arg("trial"), arg("event"))
+                data = evidence.interrupted_reasoning(arg("run"), arg("trial"), arg("event"))
             elif route.path == "/api/artifact":
-                data = self.evidence.artifact(arg("run"), arg("trial"), arg("name"))
+                data = evidence.artifact(arg("run"), arg("trial"), arg("name"))
             elif route.path in ("/", "/app.js", "/style.css"):
                 filename = {
                     "/": "index.html",
@@ -1170,13 +1176,22 @@ def main(argv=None, *, prog=None):
     parser = argparse.ArgumentParser(prog=prog, description=__doc__)
     parser.add_argument("--port", type=int, help="Loopback port (live Worker default: 8765; example and Harbor: automatic)")
     sources = parser.add_mutually_exclusive_group()
+    sources.add_argument("--harbor-registry", type=Path, metavar="FILE",
+                         help="Watch the explicitly registered Harbor panels in FILE")
     sources.add_argument("--harbor", action="append", type=Path, metavar="EXPERIMENT",
                          help="Watch trials in this Harbor experiment (repeatable)")
     sources.add_argument(
         "--example", action="store_true", help="Open the bundled historical Worker excerpt"
     )
     args = parser.parse_args(argv)
-    if args.harbor:
+    Handler.harbor_registry = None
+    if args.harbor_registry:
+        from harness_lab.observatory.harbor_registry import RegisteredCatalog
+        try:
+            Handler.harbor_registry = RegisteredCatalog(args.harbor_registry)
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+    elif args.harbor:
         from harness_lab.observatory.harbor import HarborCatalog
         try:
             Handler.evidence = HarborCatalog(args.harbor)
@@ -1184,7 +1199,7 @@ def main(argv=None, *, prog=None):
             parser.error(str(error))
     else:
         Handler.evidence = Evidence(EXAMPLE_ROOT, archived_example=True) if args.example else Evidence()
-    port = args.port if args.port is not None else (0 if args.example or args.harbor else 8765)
+    port = args.port if args.port is not None else (0 if args.example or args.harbor or args.harbor_registry else 8765)
     if not 0 <= port <= 65535:
         parser.error("--port must be between 0 and 65535")
     try:

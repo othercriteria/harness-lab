@@ -1,0 +1,39 @@
+{
+  "review": {
+    "job_id": "7d94e43c257347f98c8f105344630b55",
+    "package_id": "c4fbb8b391197bf1935ed17038d18604b27437761752e790da66202a12f6151b",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "45d284780d3719c39144fcb14e7998a6c3f2fbccd877e8f2bb408512d5589bde",
+    "reviewer": "outer Maintainer",
+    "decision": "accepted_with_repairs",
+    "notes": "Retained the four file-based registry cases. Required an explicit validation error, removed broad exception handling and symlink skips, and removed snapshot-specific comments and unnecessary helpers.",
+    "verification": "Isolated grade-mode Python ran all four original and all four repaired tests on the implementation. A control that silently ignored an invalid panel passed the original tests and failed the repaired suite at the missing exception."
+  },
+  "recipe": "apprentice-qwen4-32k-dogfood-v1",
+  "job_id": "7d94e43c257347f98c8f105344630b55",
+  "package_id": "c4fbb8b391197bf1935ed17038d18604b27437761752e790da66202a12f6151b",
+  "model_authors": [
+    {
+      "model": "Qwen4-35B UD-IQ4_XS (MTP 2)",
+      "contribution": "registry preservation, alias, invalid-panel and damaged-file tests"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "registration CLI, live catalog integration, acceptance checks and test repairs"
+    }
+  ],
+  "identity_source": "Run profile and frozen Worker recipe",
+  "target": "qwen4-35b-ud-iq4xs",
+  "target_sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+  "worker_seconds": 33.64823807499488,
+  "dispatch_seconds": 42.841441343014594,
+  "clean_completion": true,
+  "submitted_artifact_sha256": "4d725e34ae0387de4bf4a4f60ec2f8a4b7686c758fb77e34fd4e55e218aa146c",
+  "application": "applied",
+  "isolated_suite_exit": {
+    "candidate-intact": 0,
+    "candidate-silent": 0,
+    "repaired-intact": 0,
+    "repaired-silent": 1
+  }
+}
