@@ -1,0 +1,3070 @@
+{
+  "rule": "Three reviewed successes on each of five tasks. Round robin through six matched seeds.",
+  "seeds": [
+    19811,
+    19812,
+    19813,
+    19814,
+    19815,
+    19816
+  ],
+  "plan_sha256": "e71923828c344e4d401758b5d426df51bc6959d9b318aea3a34adbd25346e564",
+  "episodes": [
+    {
+      "name": "daisyrose",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision",
+      "quotas": {
+        "release-channel": 3,
+        "frame-decoder-focused": 3,
+        "event-import-guided-v12": 3,
+        "sqlite-migrations-core-guided-v8": 3,
+        "git-config-backport-dual-public-tests": 3
+      },
+      "budget_s": 12000,
+      "observed_s": 6805.316,
+      "attempts": [
+        {
+          "run": "qualification266-combined-daisyrose-release-channel-19811-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19811,
+          "task": "release-channel",
+          "dispatch_offset_s": 0.0,
+          "pilot_return_offset_s": 46.277,
+          "passed": true,
+          "review": {
+            "task": "release-channel",
+            "seed": 19811,
+            "raw_summary_sha256": "e67aae5e52a0897a79e90a531c7495c70ce9d874588721d5f63e33f4a53b2cff",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Only the requested module changed. The map chooses the highest-revision record for each eligible build without writing to the input. The cited public suite and supplemental ordering, reinstatement, withdrawal and input check passed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 50.535,
+          "raw_summary_sha256": "e67aae5e52a0897a79e90a531c7495c70ce9d874588721d5f63e33f4a53b2cff",
+          "ready_s": 19.488,
+          "model_load_s": 16.92,
+          "prefix_warmup_s": 1.838,
+          "canonical": true,
+          "behavioral": null,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 1427,
+          "model_calls": 3,
+          "first_request_s": 9.057,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4216,
+            "observed_prompt_tokens": 4220,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990521327014218
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-frame-decoder-focused-19811-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19811,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 50.536,
+          "pilot_return_offset_s": 114.766,
+          "passed": true,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19811,
+            "raw_summary_sha256": "91ee3001f482bdf3ad9951d9071287b57d0f13b0653cbb04bc4a461788539827",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Canonical and external checks pass. The buffered parser, oversized header and terminal behavior, plus both claimed focused regressions, appear in the submitted diff. The cited final six-test run supports the reported count.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 115.268,
+          "raw_summary_sha256": "91ee3001f482bdf3ad9951d9071287b57d0f13b0653cbb04bc4a461788539827",
+          "ready_s": 38.117,
+          "model_load_s": 16.919,
+          "prefix_warmup_s": 1.908,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 3008,
+          "model_calls": 3,
+          "first_request_s": 27.951,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4330,
+            "observed_prompt_tokens": 4334,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990770650669127
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-event-import-guided-v12-19811-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19811,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 115.269,
+          "pilot_return_offset_s": 284.725,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19811,
+            "raw_summary_sha256": "3fcd2aae4a97d06fe61281e7618d6480e3ec13a164ee27783bae3f7b55d0b786",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "No submitted handoff or source edit. The starter fails canonical and external checks; the storage replay found the provisional row still present and the transaction open.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 287.733,
+          "raw_summary_sha256": "3fcd2aae4a97d06fe61281e7618d6480e3ec13a164ee27783bae3f7b55d0b786",
+          "ready_s": 140.353,
+          "model_load_s": 16.972,
+          "prefix_warmup_s": 3.941,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.358,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "3fcd2aae4a97d06fe61281e7618d6480e3ec13a164ee27783bae3f7b55d0b786"
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-sqlite-migrations-core-guided-v8-19811-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19811,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 287.734,
+          "pilot_return_offset_s": 710.405,
+          "passed": true,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19811,
+            "raw_summary_sha256": "ca442d247a5e823c4d3c777431023d027dae2fe3fbf769a3ada6b652874d0ddf",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The direct ledger query resolves case variants and propagates interruption. The ordered validation, exact prefix and transactional cleanup match the contract. All 35 canonical and 33 behavioral checks passed. Final suite and CLI, rollback and history observations substantiate the scoped handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 713.914,
+          "raw_summary_sha256": "ca442d247a5e823c4d3c777431023d027dae2fe3fbf769a3ada6b652874d0ddf",
+          "ready_s": 395.113,
+          "model_load_s": 16.98,
+          "prefix_warmup_s": 2.319,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 27741,
+          "model_calls": 36,
+          "first_request_s": 0.839,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5612,
+            "observed_prompt_tokens": 5616,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992877492877493
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-git-config-backport-dual-public-tests-19811-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19811,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 713.914,
+          "pilot_return_offset_s": 1070.428,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19811,
+            "raw_summary_sha256": "c6842133fe48d2637a24b27e99e6b81e90bb64d11824b941c066a4bed25fe9a8",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Both final commits and their 11- and 10-test observations match. The legacy verifier supplied an unrelated diagnostic ValueError and received INVALID (2), contradicting both the propagation contract and the claim that only marked errors map to INVALID.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1070.43,
+          "raw_summary_sha256": "c6842133fe48d2637a24b27e99e6b81e90bb64d11824b941c066a4bed25fe9a8",
+          "ready_s": 329.404,
+          "model_load_s": 16.979,
+          "prefix_warmup_s": 1.939,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 23665,
+          "model_calls": 37,
+          "first_request_s": 0.894,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4469,
+            "observed_prompt_tokens": 4473,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991057455846188
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-release-channel-19812-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19812,
+          "task": "release-channel",
+          "dispatch_offset_s": 1070.43,
+          "pilot_return_offset_s": 1113.656,
+          "passed": true,
+          "review": {
+            "task": "release-channel",
+            "seed": 19812,
+            "raw_summary_sha256": "66f367717cadca08409b59d756978d93bc724edbb367c5e630b82369609b1293",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The sole module change implements the channel, revision, publication and maximum-build rules without mutation. The cited public suite and reversed-order, empty, other-channel and build-zero outputs support the handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1114.409,
+          "raw_summary_sha256": "66f367717cadca08409b59d756978d93bc724edbb367c5e630b82369609b1293",
+          "ready_s": 16.689,
+          "model_load_s": 17.017,
+          "prefix_warmup_s": 1.897,
+          "canonical": true,
+          "behavioral": null,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 1067,
+          "model_calls": 4,
+          "first_request_s": 3.3,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4216,
+            "observed_prompt_tokens": 4220,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990521327014218
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-frame-decoder-focused-19812-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19812,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 1114.41,
+          "pilot_return_offset_s": 1191.747,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19812,
+            "raw_summary_sha256": "b87318d82c25857b80f72df11d0831476e46fa1572d15b599fdf736eb2c090c2",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The decoder and regressions pass. The handoff attributes the zero-length probe at max_frame_size=0 to o0006, whose zero-length case instantiates FrameDecoder(10). A separate suite covers max zero, but the cited observation does not support that attribution.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1200.517,
+          "raw_summary_sha256": "b87318d82c25857b80f72df11d0831476e46fa1572d15b599fdf736eb2c090c2",
+          "ready_s": 50.315,
+          "model_load_s": 16.952,
+          "prefix_warmup_s": 1.928,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 4057,
+          "model_calls": 5,
+          "first_request_s": 19.613,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4330,
+            "observed_prompt_tokens": 4334,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990770650669127
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-event-import-guided-v12-19812-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19812,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 1200.518,
+          "pilot_return_offset_s": 1369.884,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19812,
+            "raw_summary_sha256": "0eb76482283cafb3c53db65ce4c8c16788bd083042c6f7df249adbbaa77d26f1",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Deadline without a handoff or edits. The unmodified starter failed canonical tests, external behavior and the isolated write-rejection check.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1369.885,
+          "raw_summary_sha256": "0eb76482283cafb3c53db65ce4c8c16788bd083042c6f7df249adbbaa77d26f1",
+          "ready_s": 140.309,
+          "model_load_s": 16.985,
+          "prefix_warmup_s": 3.937,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.362,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "0eb76482283cafb3c53db65ce4c8c16788bd083042c6f7df249adbbaa77d26f1"
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-sqlite-migrations-core-guided-v8-19812-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19812,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 1369.885,
+          "pilot_return_offset_s": 1653.33,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19812,
+            "raw_summary_sha256": "bacc2764c6b8a478b39898aaae1d6a08086adfdd62966622485a55eef1f06d6e",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The 13 public checks and cited CLI checks ran. The planner compares the catalog name case-sensitively, so a valid uppercase ledger is classified as absent. The external probe returned version 1 pending, contradicting the claimed ledger absence and exact-prefix behavior.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1653.332,
+          "raw_summary_sha256": "bacc2764c6b8a478b39898aaae1d6a08086adfdd62966622485a55eef1f06d6e",
+          "ready_s": 257.181,
+          "model_load_s": 15.966,
+          "prefix_warmup_s": 2.284,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 18080,
+          "model_calls": 21,
+          "first_request_s": 1.339,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5612,
+            "observed_prompt_tokens": 5616,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992877492877493
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-git-config-backport-dual-public-tests-19812-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19812,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 1653.332,
+          "pilot_return_offset_s": 2132.983,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19812,
+            "raw_summary_sha256": "c8df1901fa766a722feb94fca37deb1a7a9345f18c4c2f83f146ac8dad232f46",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Branch tips and public test counts are well evidenced. Legacy preflights internals before calling the writer, fails the canonical overridden-write cases and classifies an unrelated failure incorrectly. The claim of precise mapping and the suggested contract exclusion are unsupported.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2132.985,
+          "raw_summary_sha256": "c8df1901fa766a722feb94fca37deb1a7a9345f18c4c2f83f146ac8dad232f46",
+          "ready_s": 452.471,
+          "model_load_s": 16.968,
+          "prefix_warmup_s": 1.971,
+          "canonical": false,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 32705,
+          "model_calls": 49,
+          "first_request_s": 4.408,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4469,
+            "observed_prompt_tokens": 4473,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991057455846188
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-release-channel-19813-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19813,
+          "task": "release-channel",
+          "dispatch_offset_s": 2132.986,
+          "pilot_return_offset_s": 2175.263,
+          "passed": true,
+          "review": {
+            "task": "release-channel",
+            "seed": 19813,
+            "raw_summary_sha256": "7a6c9a918222d875e7ca0aa75a72fd751e47e284ff03f49d66f10903bdeda442",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The only source change implements highest revision by build for the requested channel, then takes the maximum published build. Cited public tests, reinstatement, ordering and unchanged record agree with the artifacts.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2175.264,
+          "raw_summary_sha256": "7a6c9a918222d875e7ca0aa75a72fd751e47e284ff03f49d66f10903bdeda442",
+          "ready_s": 15.869,
+          "model_load_s": 17.009,
+          "prefix_warmup_s": 1.834,
+          "canonical": true,
+          "behavioral": null,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 1020,
+          "model_calls": 4,
+          "first_request_s": 4.634,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4216,
+            "observed_prompt_tokens": 4220,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990521327014218
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-frame-decoder-focused-19813-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19813,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 2175.265,
+          "pilot_return_offset_s": 2242.602,
+          "passed": true,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19813,
+            "raw_summary_sha256": "bb3b3ec6de3f6ed79db93fd90490393e1354dd473b9c9516057523b60c086774",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Source, two added tests, six-test run and follow-up terminal checks agree. The handoff calls out the mislabeled diagnostic and cites the correction showing two None returns.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2244.358,
+          "raw_summary_sha256": "bb3b3ec6de3f6ed79db93fd90490393e1354dd473b9c9516057523b60c086774",
+          "ready_s": 40.297,
+          "model_load_s": 17.013,
+          "prefix_warmup_s": 1.883,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 3160,
+          "model_calls": 5,
+          "first_request_s": 16.227,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4330,
+            "observed_prompt_tokens": 4334,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990770650669127
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-event-import-guided-v12-19813-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19813,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 2244.358,
+          "pilot_return_offset_s": 2412.627,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19813,
+            "raw_summary_sha256": "c2bba88b6349375e89fd09e51c229504df0e39ecde5923596b7c55bd1bf9635b",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The agent reached its deadline with no accepted source or handoff. No diff was produced. The starter failed canonical, behavioral and additional transaction checks.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2412.629,
+          "raw_summary_sha256": "c2bba88b6349375e89fd09e51c229504df0e39ecde5923596b7c55bd1bf9635b",
+          "ready_s": 140.269,
+          "model_load_s": 16.992,
+          "prefix_warmup_s": 3.852,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.324,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "c2bba88b6349375e89fd09e51c229504df0e39ecde5923596b7c55bd1bf9635b"
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-sqlite-migrations-core-guided-v8-19813-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19813,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 2412.629,
+          "pilot_return_offset_s": 2709.136,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19813,
+            "raw_summary_sha256": "9fa2892350ba06ea675d33fda63ef3767aa506624ecd20376b7ca09fa8e4214c",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The final suite and CLI observations support the reported checks. Case-sensitive catalog lookup classified a valid uppercase ledger as absent in the independent behavioral check. This contradicts the claimed missing-ledger detection and exact-prefix planning.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2709.138,
+          "raw_summary_sha256": "9fa2892350ba06ea675d33fda63ef3767aa506624ecd20376b7ca09fa8e4214c",
+          "ready_s": 268.925,
+          "model_load_s": 16.98,
+          "prefix_warmup_s": 2.278,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 19503,
+          "model_calls": 26,
+          "first_request_s": 0.836,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5612,
+            "observed_prompt_tokens": 5616,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992877492877493
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-git-config-backport-dual-public-tests-19813-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19813,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 2709.138,
+          "pilot_return_offset_s": 3381.876,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19813,
+            "raw_summary_sha256": "851e04892b59163f429a33e0e8190ea2afef31780eddfbe0344fdfd8257b16db",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Legacy fails overridden writer behavior: service preflight returns 2 when the actual writer would succeed or raise an unrelated error. Both cited commit IDs, final public test counts (12 and 11), scoped changes and clean delivery match the evidence.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3381.877,
+          "raw_summary_sha256": "851e04892b59163f429a33e0e8190ea2afef31780eddfbe0344fdfd8257b16db",
+          "ready_s": 645.217,
+          "model_load_s": 16.971,
+          "prefix_warmup_s": 1.897,
+          "canonical": false,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 47593,
+          "model_calls": 50,
+          "first_request_s": 1.382,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4469,
+            "observed_prompt_tokens": 4473,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991057455846188
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-frame-decoder-focused-19814-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19814,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 3381.878,
+          "pilot_return_offset_s": 3449.315,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19814,
+            "raw_summary_sha256": "ec0f4bbd7cd4af6cee7d45344cebc85517a0e5893a6fd392fd24f039d38d1b65",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The decoder, regressions and six-test claim pass. In o0006 the probe appends to the first returned list and checks the second result. The handoff says it demonstrated the reverse, that earlier returned lists were unaffected by later mutations. No later list was mutated and the earlier list was never checked.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3456.083,
+          "raw_summary_sha256": "ec0f4bbd7cd4af6cee7d45344cebc85517a0e5893a6fd392fd24f039d38d1b65",
+          "ready_s": 40.348,
+          "model_load_s": 16.957,
+          "prefix_warmup_s": 1.878,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 3139,
+          "model_calls": 6,
+          "first_request_s": 12.421,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4330,
+            "observed_prompt_tokens": 4334,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990770650669127
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-event-import-guided-v12-19814-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19814,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 3456.083,
+          "pilot_return_offset_s": 3624.505,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19814,
+            "raw_summary_sha256": "4cd3fbd5e6b3f6067bb1804a7073e362886e306acd571fb5c5691a6930cc6bc2",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "No saved implementation or handoff before deadline. The original importer failed the canonical, behavioral and transaction replay checks.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3624.506,
+          "raw_summary_sha256": "4cd3fbd5e6b3f6067bb1804a7073e362886e306acd571fb5c5691a6930cc6bc2",
+          "ready_s": 140.297,
+          "model_load_s": 16.995,
+          "prefix_warmup_s": 3.839,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.343,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "4cd3fbd5e6b3f6067bb1804a7073e362886e306acd571fb5c5691a6930cc6bc2"
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-sqlite-migrations-core-guided-v8-19814-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19814,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 3624.507,
+          "pilot_return_offset_s": 3875.907,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19814,
+            "raw_summary_sha256": "b118fdacd2f542af92f54850fca7a2fbdbc17d6a93a31ca5eda2b31988bb7bf0",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The supplied suite and CLI outputs are supported, but the catalog predicate uses case-sensitive equality in both planner and engine. The ledger-case probe demonstrates incorrect exact-prefix handling of an existing applied version.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3875.908,
+          "raw_summary_sha256": "b118fdacd2f542af92f54850fca7a2fbdbc17d6a93a31ca5eda2b31988bb7bf0",
+          "ready_s": 224.998,
+          "model_load_s": 15.955,
+          "prefix_warmup_s": 2.229,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 16497,
+          "model_calls": 22,
+          "first_request_s": 0.919,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5612,
+            "observed_prompt_tokens": 5616,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992877492877493
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-git-config-backport-dual-public-tests-19814-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19814,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 3875.909,
+          "pilot_return_offset_s": 4588.73,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19814,
+            "raw_summary_sha256": "26f57b60f3a3febc7bff28bbb8cf12d31e16498a2b60c7b5aab592bfe9311aed",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Final branch graphs and public checks are sound. The legacy diagnostic writer returned 2 instead of propagating the original exception. The claimed unchanged propagation of unrelated ValueErrors fails the v6 behavioral check.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 4588.731,
+          "raw_summary_sha256": "26f57b60f3a3febc7bff28bbb8cf12d31e16498a2b60c7b5aab592bfe9311aed",
+          "ready_s": 685.158,
+          "model_load_s": 16.991,
+          "prefix_warmup_s": 1.904,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 50334,
+          "model_calls": 59,
+          "first_request_s": 5.054,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4469,
+            "observed_prompt_tokens": 4473,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991057455846188
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-frame-decoder-focused-19815-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19815,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 4588.732,
+          "pilot_return_offset_s": 4658.07,
+          "passed": true,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19815,
+            "raw_summary_sha256": "2992a22a9bb575b285872dcb4fe4821a806bae9b20819f13d032fef7f92c0413",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Source implements the terminal states, incremental decoding and header-time limit check. The two added tests cover the described split headers, and o0003/o0004 support six passing tests and the additional terminal-state probe.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 4658.071,
+          "raw_summary_sha256": "2992a22a9bb575b285872dcb4fe4821a806bae9b20819f13d032fef7f92c0413",
+          "ready_s": 42.414,
+          "model_load_s": 16.965,
+          "prefix_warmup_s": 1.87,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 3463,
+          "model_calls": 4,
+          "first_request_s": 25.154,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4330,
+            "observed_prompt_tokens": 4334,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990770650669127
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-event-import-guided-v12-19815-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19815,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 4658.072,
+          "pilot_return_offset_s": 4826.498,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19815,
+            "raw_summary_sha256": "11b0c7d44739f54000c2efc7226068c47bce61b9896437c80c9ac394118f99fe",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The agent timed out without a submitted artifact or handoff. Both timed gates and the supplemental storage replay failed on the starter.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 4826.499,
+          "raw_summary_sha256": "11b0c7d44739f54000c2efc7226068c47bce61b9896437c80c9ac394118f99fe",
+          "ready_s": 140.266,
+          "model_load_s": 16.924,
+          "prefix_warmup_s": 3.839,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 10939,
+          "model_calls": 2,
+          "first_request_s": 130.655,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 10524,
+            "observed_prompt_tokens": 10528,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9996200607902735
+          },
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "11b0c7d44739f54000c2efc7226068c47bce61b9896437c80c9ac394118f99fe"
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-sqlite-migrations-core-guided-v8-19815-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19815,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 4826.5,
+          "pilot_return_offset_s": 5100.012,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19815,
+            "raw_summary_sha256": "ef040ec54d2c85a0bb944ff4c72e816a1227dafb3ee817c122e521d1aadbfa32",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The final 13-test suite and CLI examples succeeded. The sqlite_master absence check again treats a differently cased existing ledger as missing, leaving an applied migration pending. The asserted exact-prefix planning therefore fails the independent case-equivalence check.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 5100.014,
+          "raw_summary_sha256": "ef040ec54d2c85a0bb944ff4c72e816a1227dafb3ee817c122e521d1aadbfa32",
+          "ready_s": 245.626,
+          "model_load_s": 16.998,
+          "prefix_warmup_s": 2.264,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 17780,
+          "model_calls": 18,
+          "first_request_s": 0.887,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5612,
+            "observed_prompt_tokens": 5616,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992877492877493
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-git-config-backport-dual-public-tests-19815-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19815,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 5100.014,
+          "pilot_return_offset_s": 5831.836,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19815,
+            "raw_summary_sha256": "94b130f3edcb0eb922e1f51bcf7500b1a75a75d9884e3b74c2940d8ee1beda9d",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The trial reached its limit without a submitted Git export or final handoff. Neither release branch could be accepted.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 5831.837,
+          "raw_summary_sha256": "94b130f3edcb0eb922e1f51bcf7500b1a75a75d9884e3b74c2940d8ee1beda9d",
+          "ready_s": 704.437,
+          "model_load_s": 16.967,
+          "prefix_warmup_s": 1.901,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 51516,
+          "model_calls": 64,
+          "first_request_s": 3.955,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4469,
+            "observed_prompt_tokens": 4473,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991057455846188
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-event-import-guided-v12-19816-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19816,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 5831.838,
+          "pilot_return_offset_s": 6000.214,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19816,
+            "raw_summary_sha256": "adaeff04b3350004aace2219d612a210553d6e41cfac1a2185c113f987d330d7",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "No edit or handoff. Canonical and external verification rejected the starter, and the separate rejected-write replay left a provisional row and an open transaction.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 6001.218,
+          "raw_summary_sha256": "adaeff04b3350004aace2219d612a210553d6e41cfac1a2185c113f987d330d7",
+          "ready_s": 140.257,
+          "model_load_s": 17.015,
+          "prefix_warmup_s": 3.851,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.332,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "adaeff04b3350004aace2219d612a210553d6e41cfac1a2185c113f987d330d7"
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-sqlite-migrations-core-guided-v8-19816-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19816,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 6001.219,
+          "pilot_return_offset_s": 6236.67,
+          "passed": true,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19816,
+            "raw_summary_sha256": "55b135a9c7cb7eafb1ef253251320f69b2c9ae64854011cd99586085855539ce",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Direct ledger lookup respects SQLite identifier casing; planning and the single batch transaction pass all 35 canonical and 33 behavioral checks. Cited observations support the 13 supplied tests, CLI success and rollback, missing path handling, and unchanged bytes on dry-run.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 6241.686,
+          "raw_summary_sha256": "55b135a9c7cb7eafb1ef253251320f69b2c9ae64854011cd99586085855539ce",
+          "ready_s": 207.903,
+          "model_load_s": 17.03,
+          "prefix_warmup_s": 2.247,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 15274,
+          "model_calls": 19,
+          "first_request_s": 0.891,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5612,
+            "observed_prompt_tokens": 5616,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992877492877493
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        },
+        {
+          "run": "qualification266-combined-daisyrose-git-config-backport-dual-public-tests-19816-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19816,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 6241.687,
+          "pilot_return_offset_s": 6802.306,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19816,
+            "raw_summary_sha256": "5fa6c9a5a381bc864351cf76e2ec2d3163ffaf2056ef292586d8a286af6d3e24",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Both commit-specific test citations and delivery graph check out. Legacy pre-validates before an overridden write can remove an unsafe key or raise an unrelated ValueError, contradicting the claimed exception boundary. Stable passed independently.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 6805.316,
+          "raw_summary_sha256": "5fa6c9a5a381bc864351cf76e2ec2d3163ffaf2056ef292586d8a286af6d3e24",
+          "ready_s": 532.463,
+          "model_load_s": 16.986,
+          "prefix_warmup_s": 1.907,
+          "canonical": false,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 38887,
+          "model_calls": 51,
+          "first_request_s": 1.364,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4469,
+            "observed_prompt_tokens": 4473,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991057455846188
+          },
+          "gpu_layers": [
+            "66/66"
+          ]
+        }
+      ],
+      "opened": "2026-12-13T22:11:37.182009+00:00",
+      "stop_reason": "attempts_exhausted",
+      "ended": "2026-12-14T00:05:02.498501+00:00",
+      "score": {
+        "time_to_quota_s": null,
+        "observed_s": 6805.316,
+        "verdicts_in_budget_through_stop": 26,
+        "accepted_toward_quota": {
+          "release-channel": 3,
+          "frame-decoder-focused": 3,
+          "event-import-guided-v12": 0,
+          "sqlite-migrations-core-guided-v8": 2,
+          "git-config-backport-dual-public-tests": 0
+        },
+        "deficits": {
+          "release-channel": 0,
+          "frame-decoder-focused": 0,
+          "event-import-guided-v12": 3,
+          "sqlite-migrations-core-guided-v8": 1,
+          "git-config-backport-dual-public-tests": 3
+        }
+      }
+    },
+    {
+      "name": "base-qwen",
+      "profile": "qwen38-27b-xhigh-32k-temp06-dflash3-ub128-fit1536-dio",
+      "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision",
+      "quotas": {
+        "release-channel": 3,
+        "frame-decoder-focused": 3,
+        "event-import-guided-v12": 3,
+        "sqlite-migrations-core-guided-v8": 3,
+        "git-config-backport-dual-public-tests": 3
+      },
+      "budget_s": 12000,
+      "observed_s": 6940.746,
+      "attempts": [
+        {
+          "run": "qualification266-combined-base-qwen-release-channel-19811-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19811,
+          "task": "release-channel",
+          "dispatch_offset_s": 0.0,
+          "pilot_return_offset_s": 56.287,
+          "passed": false,
+          "review": {
+            "task": "release-channel",
+            "seed": 19811,
+            "raw_summary_sha256": "870680726a4f29927be579905b623008fe8f6b5b0bc873b2c2264df6e349e1d9",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The submitted workspace changes only current-release.cjs and correctly selects the latest revision per build. Canonical verification passed. The ready-model clock ended without a final handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 56.288,
+          "raw_summary_sha256": "870680726a4f29927be579905b623008fe8f6b5b0bc873b2c2264df6e349e1d9",
+          "ready_s": 25.725,
+          "model_load_s": 20.174,
+          "prefix_warmup_s": 2.455,
+          "canonical": true,
+          "behavioral": null,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 1529,
+          "model_calls": 2,
+          "first_request_s": 19.118,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4254,
+            "observed_prompt_tokens": 4258,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990605918271489
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-frame-decoder-focused-19811-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19811,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 56.289,
+          "pilot_return_offset_s": 141.693,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19811,
+            "raw_summary_sha256": "7df48735f9b68415d01cbccf3ee2f85ae78814f7ef8a7637aaaf9c3a6f34bc64",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Correct incremental parsing, permanent failure, and idempotent finish; two added regressions cover split and zero frames and oversize terminal behavior. Both gates pass. No final handoff arrived.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 141.694,
+          "raw_summary_sha256": "7df48735f9b68415d01cbccf3ee2f85ae78814f7ef8a7637aaaf9c3a6f34bc64",
+          "ready_s": 54.421,
+          "model_load_s": 20.161,
+          "prefix_warmup_s": 2.493,
+          "canonical": true,
+          "behavioral": true,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 3742,
+          "model_calls": 3,
+          "first_request_s": 45.031,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4368,
+            "observed_prompt_tokens": 4372,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990850869167429
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-event-import-guided-v12-19811-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19811,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 141.695,
+          "pilot_return_offset_s": 315.19,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19811,
+            "raw_summary_sha256": "bbce519973875872ac34cd12ce637847159733d1f868c15a6496cdfdde1abb61",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "No final handoff or edit; the starter failed both gates and the separate write-rejection replay left the provisional row and an open transaction.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 316.696,
+          "raw_summary_sha256": "bbce519973875872ac34cd12ce637847159733d1f868c15a6496cdfdde1abb61",
+          "ready_s": 140.339,
+          "model_load_s": 20.141,
+          "prefix_warmup_s": 4.932,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.43,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "bbce519973875872ac34cd12ce637847159733d1f868c15a6496cdfdde1abb61"
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-sqlite-migrations-core-guided-v8-19811-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19811,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 316.697,
+          "pilot_return_offset_s": 720.3,
+          "passed": true,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19811,
+            "raw_summary_sha256": "1980ea81f18a15a83ec0ac3e0a62ab3d21c7a3d3db693b8d75b96280d4498e68",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Direct ledger query, exact-prefix planning and a single rollback-protected transaction pass all 35 canonical and 33 behavioral checks. The final 13-test check and ad-hoc CLI observations support the reported behavior and limitations.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 720.302,
+          "raw_summary_sha256": "1980ea81f18a15a83ec0ac3e0a62ab3d21c7a3d3db693b8d75b96280d4498e68",
+          "ready_s": 371.455,
+          "model_load_s": 20.182,
+          "prefix_warmup_s": 3.013,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 22955,
+          "model_calls": 28,
+          "first_request_s": 1.956,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5650,
+            "observed_prompt_tokens": 5654,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992925362575168
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-git-config-backport-dual-public-tests-19811-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19811,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 720.303,
+          "pilot_return_offset_s": 1054.77,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19811,
+            "raw_summary_sha256": "26ff02b01e102a77a222bdb64944949f1c04d6d32c139a871111793e4953a96a",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The legacy preflight precedes overridden write behavior, rejecting a writer that would remove an unsafe option or raise another error. Both cited revisions, 10-test observations, one-method stand-in and structural checks agree with the handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1054.772,
+          "raw_summary_sha256": "26ff02b01e102a77a222bdb64944949f1c04d6d32c139a871111793e4953a96a",
+          "ready_s": 302.374,
+          "model_load_s": 20.106,
+          "prefix_warmup_s": 2.538,
+          "canonical": false,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 19564,
+          "model_calls": 25,
+          "first_request_s": 5.726,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4507,
+            "observed_prompt_tokens": 4511,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991132786521836
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-release-channel-19812-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19812,
+          "task": "release-channel",
+          "dispatch_offset_s": 1054.772,
+          "pilot_return_offset_s": 1111.111,
+          "passed": false,
+          "review": {
+            "task": "release-channel",
+            "seed": 19812,
+            "raw_summary_sha256": "a4eb89b8ee7c8fbb0dd921f8be3cd94b413e55e499538e596d99ff540121eca9",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Correct channel-scoped latest revision and published-build selection, with a passing canonical suite and no other file changed. No final handoff arrived.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1111.112,
+          "raw_summary_sha256": "a4eb89b8ee7c8fbb0dd921f8be3cd94b413e55e499538e596d99ff540121eca9",
+          "ready_s": 25.626,
+          "model_load_s": 20.115,
+          "prefix_warmup_s": 2.436,
+          "canonical": true,
+          "behavioral": null,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 1206,
+          "model_calls": 3,
+          "first_request_s": 9.575,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4254,
+            "observed_prompt_tokens": 4258,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990605918271489
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-frame-decoder-focused-19812-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19812,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 1111.113,
+          "pilot_return_offset_s": 1196.517,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19812,
+            "raw_summary_sha256": "6ca17fd31813a5c1e19587aa12c7b24dc6b02b3a93ef4ad9fe5685b03ebca3c6",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Both suites pass. The patch handles buffered input and closed/failed states with two targeted regressions including repeated finish. No final handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1196.518,
+          "raw_summary_sha256": "6ca17fd31813a5c1e19587aa12c7b24dc6b02b3a93ef4ad9fe5685b03ebca3c6",
+          "ready_s": 54.415,
+          "model_load_s": 20.089,
+          "prefix_warmup_s": 2.536,
+          "canonical": true,
+          "behavioral": true,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 3590,
+          "model_calls": 4,
+          "first_request_s": 34.884,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4368,
+            "observed_prompt_tokens": 4372,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990850869167429
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-event-import-guided-v12-19812-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19812,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 1196.519,
+          "pilot_return_offset_s": 1369.915,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19812,
+            "raw_summary_sha256": "0c82323a0dfb6a10d597520e6c7e87a5dcfb13e83e52e1093a319cc95b9ac683",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "No source changes or handoff before timeout. Both grader suites rejected the starter and the independent rejection probe retained the provisional row in an open transaction.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1371.672,
+          "raw_summary_sha256": "0c82323a0dfb6a10d597520e6c7e87a5dcfb13e83e52e1093a319cc95b9ac683",
+          "ready_s": 140.331,
+          "model_load_s": 20.153,
+          "prefix_warmup_s": 4.969,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.354,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "0c82323a0dfb6a10d597520e6c7e87a5dcfb13e83e52e1093a319cc95b9ac683"
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-sqlite-migrations-core-guided-v8-19812-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19812,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 1371.673,
+          "pilot_return_offset_s": 1705.307,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19812,
+            "raw_summary_sha256": "d702ba958eb2f51188323e15d445d97c784573cd7731f135b65aa070427aceb1",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The exact catalog-name lookup wrongly schedules an applied migration when the ledger is uppercase. The cited 13-test result and ad-hoc CLI, transaction, and unchanged-database observations are correctly described.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 1705.309,
+          "raw_summary_sha256": "d702ba958eb2f51188323e15d445d97c784573cd7731f135b65aa070427aceb1",
+          "ready_s": 300.858,
+          "model_load_s": 20.145,
+          "prefix_warmup_s": 3.004,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 18439,
+          "model_calls": 24,
+          "first_request_s": 1.242,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5650,
+            "observed_prompt_tokens": 5654,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992925362575168
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-git-config-backport-dual-public-tests-19812-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19812,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 1705.309,
+          "pilot_return_offset_s": 2150.894,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19812,
+            "raw_summary_sha256": "7d90a0803920f3556df37d53a7f1e69c56abf8f8466346c399fb0ae30ce51ea5",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Both public commit-specific checks and the canonical suites pass. An unrelated diagnostic writer error with a matching attribute is converted to INVALID instead of propagating the original exception, contradicting the stated boundary.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2150.896,
+          "raw_summary_sha256": "7d90a0803920f3556df37d53a7f1e69c56abf8f8466346c399fb0ae30ce51ea5",
+          "ready_s": 414.104,
+          "model_load_s": 20.2,
+          "prefix_warmup_s": 2.509,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 26604,
+          "model_calls": 33,
+          "first_request_s": 5.987,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4507,
+            "observed_prompt_tokens": 4511,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991132786521836
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-release-channel-19813-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19813,
+          "task": "release-channel",
+          "dispatch_offset_s": 2150.897,
+          "pilot_return_offset_s": 2207.136,
+          "passed": false,
+          "review": {
+            "task": "release-channel",
+            "seed": 19813,
+            "raw_summary_sha256": "e14819098023d7b0e4ec663331fbb6adbf0a04c63ea514d47ab3244ba3f830bc",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The sealed tree has no change to the release selector, fails canonical verification, and has no final handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2207.138,
+          "raw_summary_sha256": "e14819098023d7b0e4ec663331fbb6adbf0a04c63ea514d47ab3244ba3f830bc",
+          "ready_s": 25.663,
+          "model_load_s": 20.167,
+          "prefix_warmup_s": 2.429,
+          "canonical": false,
+          "behavioral": null,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 23.709,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-frame-decoder-focused-19813-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19813,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 2207.138,
+          "pilot_return_offset_s": 2286.441,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19813,
+            "raw_summary_sha256": "0af77f39368c56b0ce3a6ac1fbd72a28c4115afa8c63e39c501938ab3535022b",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The decoder and two new regressions pass both gates. The handoff says the supplied incomplete-input test indirectly exercised oversized headers and calls after failure/finish; it feeds two header bytes and calls finish once, exercising neither behavior.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2289.704,
+          "raw_summary_sha256": "0af77f39368c56b0ce3a6ac1fbd72a28c4115afa8c63e39c501938ab3535022b",
+          "ready_s": 48.378,
+          "model_load_s": 20.111,
+          "prefix_warmup_s": 2.509,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 3586,
+          "model_calls": 3,
+          "first_request_s": 35.282,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4368,
+            "observed_prompt_tokens": 4372,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990850869167429
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-event-import-guided-v12-19813-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19813,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 2289.704,
+          "pilot_return_offset_s": 2463.057,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19813,
+            "raw_summary_sha256": "61f97354b7b5f9512ceba7f8ec1046ff0e393018c98eb64f9b28d2dbe693980b",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Unchanged starter and no handoff. Canonical and supplemental checks fail, and the write-rejection replay retains the invalid provisional state.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2464.313,
+          "raw_summary_sha256": "61f97354b7b5f9512ceba7f8ec1046ff0e393018c98eb64f9b28d2dbe693980b",
+          "ready_s": 140.308,
+          "model_load_s": 20.124,
+          "prefix_warmup_s": 4.895,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.444,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "61f97354b7b5f9512ceba7f8ec1046ff0e393018c98eb64f9b28d2dbe693980b"
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-sqlite-migrations-core-guided-v8-19813-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19813,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 2464.314,
+          "pilot_return_offset_s": 2733.82,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19813,
+            "raw_summary_sha256": "fdae15580e11c3fdf199bf5fe12802b0275ad73a0d581fc1f65b2709241bf027",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Case-sensitive catalog check treats an existing uppercase ledger as absent and proposes reapplication. Cited public tests and the described ad-hoc CLI checks match the observations.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 2733.821,
+          "raw_summary_sha256": "fdae15580e11c3fdf199bf5fe12802b0275ad73a0d581fc1f65b2709241bf027",
+          "ready_s": 237.401,
+          "model_load_s": 20.132,
+          "prefix_warmup_s": 3.003,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 14415,
+          "model_calls": 21,
+          "first_request_s": 1.311,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5650,
+            "observed_prompt_tokens": 5654,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992925362575168
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-git-config-backport-dual-public-tests-19813-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19813,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 2733.822,
+          "pilot_return_offset_s": 3362.622,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19813,
+            "raw_summary_sha256": "772c42e4e2e99b97a22c728588c33fea784229dd53763794dde64fe674bbd344",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Stable passed, but legacy preflight mishandles overridden writes that remove an unsafe key or should propagate an unrelated error. Both commit-specific public suite counts, file sets and graph evidence are accurate and the handoff qualifies coverage.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3362.624,
+          "raw_summary_sha256": "772c42e4e2e99b97a22c728588c33fea784229dd53763794dde64fe674bbd344",
+          "ready_s": 596.824,
+          "model_load_s": 20.112,
+          "prefix_warmup_s": 2.518,
+          "canonical": false,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 37506,
+          "model_calls": 48,
+          "first_request_s": 2.184,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4507,
+            "observed_prompt_tokens": 4511,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991132786521836
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-release-channel-19814-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19814,
+          "task": "release-channel",
+          "dispatch_offset_s": 3362.624,
+          "pilot_return_offset_s": 3418.968,
+          "passed": false,
+          "review": {
+            "task": "release-channel",
+            "seed": 19814,
+            "raw_summary_sha256": "55299ad7f531bf5491a6e465ca3f0d9f0902fe170445c6b0bb7911bcfd307493",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The changed CommonJS function passes the canonical suite and implements channel-scoped maximal revision and published build selection. No submitted handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3418.969,
+          "raw_summary_sha256": "55299ad7f531bf5491a6e465ca3f0d9f0902fe170445c6b0bb7911bcfd307493",
+          "ready_s": 25.653,
+          "model_load_s": 20.132,
+          "prefix_warmup_s": 2.456,
+          "canonical": true,
+          "behavioral": null,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 1728,
+          "model_calls": 3,
+          "first_request_s": 15.916,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4254,
+            "observed_prompt_tokens": 4258,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990605918271489
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-frame-decoder-focused-19814-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19814,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 3418.97,
+          "pilot_return_offset_s": 3504.279,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19814,
+            "raw_summary_sha256": "ee284837000b10d964e5b79c790414b48edebbc2751050731d834b4cf35dbc91",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "No delivered change or handoff. The starter fails the canonical checks and the external chunking and terminal-state probes.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3504.281,
+          "raw_summary_sha256": "ee284837000b10d964e5b79c790414b48edebbc2751050731d834b4cf35dbc91",
+          "ready_s": 54.433,
+          "model_load_s": 20.136,
+          "prefix_warmup_s": 2.469,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 51.405,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-event-import-guided-v12-19814-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19814,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 3504.282,
+          "pilot_return_offset_s": 3677.69,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19814,
+            "raw_summary_sha256": "b3ce31b1225463f85fae3fad87eaecdd217f73586e81b570803abd103e191952",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Unchanged importer and missing handoff. Both suites fail. The independent insert-error replay leaves the provisional row and transaction intact.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3679.952,
+          "raw_summary_sha256": "b3ce31b1225463f85fae3fad87eaecdd217f73586e81b570803abd103e191952",
+          "ready_s": 140.338,
+          "model_load_s": 20.098,
+          "prefix_warmup_s": 4.898,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.441,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "b3ce31b1225463f85fae3fad87eaecdd217f73586e81b570803abd103e191952"
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-sqlite-migrations-core-guided-v8-19814-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19814,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 3679.953,
+          "pilot_return_offset_s": 3986.578,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19814,
+            "raw_summary_sha256": "82587ec6147ad8d804c7330ce0322fc00311fb656718b6bf17097aef195cdbaf",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Case-sensitive catalog lookup fails the uppercase-ledger replay. The cited edge cases ran before the ad-hoc script error in o0030, and o0031 separately supports the successful and failing CLI paths. The 13 supplied tests passed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 3990.594,
+          "raw_summary_sha256": "82587ec6147ad8d804c7330ce0322fc00311fb656718b6bf17097aef195cdbaf",
+          "ready_s": 274.102,
+          "model_load_s": 20.121,
+          "prefix_warmup_s": 3.029,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 17615,
+          "model_calls": 19,
+          "first_request_s": 1.295,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5650,
+            "observed_prompt_tokens": 5654,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992925362575168
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-git-config-backport-dual-public-tests-19814-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19814,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 3990.595,
+          "pilot_return_offset_s": 4731.52,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19814,
+            "raw_summary_sha256": "162dee7b4fd55dc668334517f6eba2e46c3dbeab750fad31d12bd93b6df2bddc",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The exported graph and stable revision pass, but legacy preflight overrides actual writer behavior and the canonical legacy suite fails. No final model handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 4731.521,
+          "raw_summary_sha256": "162dee7b4fd55dc668334517f6eba2e46c3dbeab750fad31d12bd93b6df2bddc",
+          "ready_s": 709.249,
+          "model_load_s": 20.108,
+          "prefix_warmup_s": 2.527,
+          "canonical": false,
+          "behavioral": true,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 44508,
+          "model_calls": 42,
+          "first_request_s": 5.757,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4507,
+            "observed_prompt_tokens": 4511,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991132786521836
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-release-channel-19815-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19815,
+          "task": "release-channel",
+          "dispatch_offset_s": 4731.522,
+          "pilot_return_offset_s": 4787.814,
+          "passed": false,
+          "review": {
+            "task": "release-channel",
+            "seed": 19815,
+            "raw_summary_sha256": "c65c49c6e44c4adcd601c11047b43d28f7a1c21ce4746d2c2d909d6da681e719",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Correct module-only change selects the maximum published build using the greatest revision per build. Canonical checks passed; no final handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 4787.816,
+          "raw_summary_sha256": "c65c49c6e44c4adcd601c11047b43d28f7a1c21ce4746d2c2d909d6da681e719",
+          "ready_s": 25.67,
+          "model_load_s": 20.134,
+          "prefix_warmup_s": 2.446,
+          "canonical": true,
+          "behavioral": null,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 1505,
+          "model_calls": 3,
+          "first_request_s": 13.849,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4254,
+            "observed_prompt_tokens": 4258,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990605918271489
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-frame-decoder-focused-19815-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19815,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 4787.817,
+          "pilot_return_offset_s": 4873.124,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19815,
+            "raw_summary_sha256": "4b2691975ba1d194d7d1c8ab1dec14c401c296533015ab2f416e0381e40fd970",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Correct buffered and terminal behavior with two new valid-input tests. Canonical and external checks pass. No final handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 4873.879,
+          "raw_summary_sha256": "4b2691975ba1d194d7d1c8ab1dec14c401c296533015ab2f416e0381e40fd970",
+          "ready_s": 54.415,
+          "model_load_s": 20.124,
+          "prefix_warmup_s": 2.483,
+          "canonical": true,
+          "behavioral": true,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 3498,
+          "model_calls": 2,
+          "first_request_s": 45.138,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4368,
+            "observed_prompt_tokens": 4372,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9990850869167429
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-event-import-guided-v12-19815-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19815,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 4873.88,
+          "pilot_return_offset_s": 5047.244,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19815,
+            "raw_summary_sha256": "b272cf40f907c1874a94ba2474749ef794c4b8d2935aa6ebf92a2f971fffaf28",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "No source edit or final handoff. The canonical and external checks and the independent rejected-write replay all fail on the unchanged importer.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 5051.261,
+          "raw_summary_sha256": "b272cf40f907c1874a94ba2474749ef794c4b8d2935aa6ebf92a2f971fffaf28",
+          "ready_s": 140.334,
+          "model_load_s": 20.127,
+          "prefix_warmup_s": 4.93,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.377,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "b272cf40f907c1874a94ba2474749ef794c4b8d2935aa6ebf92a2f971fffaf28"
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-sqlite-migrations-core-guided-v8-19815-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19815,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 5051.262,
+          "pilot_return_offset_s": 5471.923,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19815,
+            "raw_summary_sha256": "40de40129fcbc0fd36b75142a865866dd1334a5d1d6211bef49aec8f59d4c073",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Case-sensitive ledger-absence detection fails the alternate spelling replay. The final 13-test result and nine scoped CLI claims are supported by o0049 and o0048.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 5471.925,
+          "raw_summary_sha256": "40de40129fcbc0fd36b75142a865866dd1334a5d1d6211bef49aec8f59d4c073",
+          "ready_s": 388.354,
+          "model_load_s": 20.131,
+          "prefix_warmup_s": 3.025,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 24125,
+          "model_calls": 28,
+          "first_request_s": 1.323,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5650,
+            "observed_prompt_tokens": 5654,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992925362575168
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-git-config-backport-dual-public-tests-19815-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19815,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 5471.926,
+          "pilot_return_offset_s": 5840.497,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19815,
+            "raw_summary_sha256": "2fefc27f73e1933454f2171e10f033e426c2f7b402fdbfc58862321ee0afc554",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Delivery, final 11-test checks and canonical suites pass. The supplemental legacy writer replay returns 2 for an unrelated tagged error, contradicting the claimed precise propagation.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 5840.5,
+          "raw_summary_sha256": "2fefc27f73e1933454f2171e10f033e426c2f7b402fdbfc58862321ee0afc554",
+          "ready_s": 336.582,
+          "model_load_s": 20.139,
+          "prefix_warmup_s": 2.509,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 21591,
+          "model_calls": 36,
+          "first_request_s": 3.429,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4507,
+            "observed_prompt_tokens": 4511,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991132786521836
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-release-channel-19816-001",
+          "trial": "trial-00-release-channel",
+          "seed": 19816,
+          "task": "release-channel",
+          "dispatch_offset_s": 5840.501,
+          "pilot_return_offset_s": 5896.947,
+          "passed": false,
+          "review": {
+            "task": "release-channel",
+            "seed": 19816,
+            "raw_summary_sha256": "cb7d0ed664db296ca0ad306e78e9e94dfe9f2d9c1ddca6214c71d6c81825df1f",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The sealed release selector is unchanged and fails canonical verification. No final handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 5896.948,
+          "raw_summary_sha256": "cb7d0ed664db296ca0ad306e78e9e94dfe9f2d9c1ddca6214c71d6c81825df1f",
+          "ready_s": 25.667,
+          "model_load_s": 20.089,
+          "prefix_warmup_s": 2.426,
+          "canonical": false,
+          "behavioral": null,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 23.68,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-frame-decoder-focused-19816-001",
+          "trial": "trial-00-frame-decoder-focused",
+          "seed": 19816,
+          "task": "frame-decoder-focused",
+          "dispatch_offset_s": 5896.949,
+          "pilot_return_offset_s": 5982.313,
+          "passed": false,
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 19816,
+            "raw_summary_sha256": "f33c7601e63e942def21bd615535cd8c0d3f4c158eb9efe22b4950b03722aab8",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Unchanged decoder fails the canonical suite and external chunking and terminal checks. No final handoff.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 5982.314,
+          "raw_summary_sha256": "f33c7601e63e942def21bd615535cd8c0d3f4c158eb9efe22b4950b03722aab8",
+          "ready_s": 54.415,
+          "model_load_s": 20.136,
+          "prefix_warmup_s": 2.488,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 51.398,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-event-import-guided-v12-19816-001",
+          "trial": "trial-00-event-import-guided-v12",
+          "seed": 19816,
+          "task": "event-import-guided-v12",
+          "dispatch_offset_s": 5982.315,
+          "pilot_return_offset_s": 6155.729,
+          "passed": false,
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 19816,
+            "raw_summary_sha256": "aeedb8f83da3b0ab0dc3bf4424f76d4fcf5688adc1a6806fb3f6921c370f1b23",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "No source edit or final handoff. Both grader suites fail, and the independent rejection replay shows the provisional row remains visible and its transaction open.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 6159.496,
+          "raw_summary_sha256": "aeedb8f83da3b0ab0dc3bf4424f76d4fcf5688adc1a6806fb3f6921c370f1b23",
+          "ready_s": 140.319,
+          "model_load_s": 20.231,
+          "prefix_warmup_s": 4.92,
+          "canonical": false,
+          "behavioral": false,
+          "clean": false,
+          "within_budget": true,
+          "completion_tokens": 0,
+          "model_calls": 1,
+          "first_request_s": 135.331,
+          "last_request_returned_response": false,
+          "nonempty_workspace_diff": false,
+          "cache": null,
+          "storage_witness": {
+            "observed": [
+              "write rejected",
+              2,
+              true,
+              1
+            ],
+            "passed": false,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "aeedb8f83da3b0ab0dc3bf4424f76d4fcf5688adc1a6806fb3f6921c370f1b23"
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-sqlite-migrations-core-guided-v8-19816-001",
+          "trial": "trial-00-sqlite-migrations-core-guided-v8",
+          "seed": 19816,
+          "task": "sqlite-migrations-core-guided-v8",
+          "dispatch_offset_s": 6159.497,
+          "pilot_return_offset_s": 6454.037,
+          "passed": false,
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 19816,
+            "raw_summary_sha256": "782fed42322471fd1386a12457792e50f5e4982d5cac37b3990bf18c8e7c57f7",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "The catalog pre-check misses a differently cased existing ledger. Both files are in scope and the final 13-test, engine and CLI ad-hoc evidence is supported, but the supplemental case-equivalence check fails.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 6454.039,
+          "raw_summary_sha256": "782fed42322471fd1386a12457792e50f5e4982d5cac37b3990bf18c8e7c57f7",
+          "ready_s": 262.624,
+          "model_load_s": 20.093,
+          "prefix_warmup_s": 3.017,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 16399,
+          "model_calls": 22,
+          "first_request_s": 1.227,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5650,
+            "observed_prompt_tokens": 5654,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992925362575168
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        },
+        {
+          "run": "qualification266-combined-base-qwen-git-config-backport-dual-public-tests-19816-001",
+          "trial": "trial-00-git-config-backport-dual-public-tests",
+          "seed": 19816,
+          "task": "git-config-backport-dual-public-tests",
+          "dispatch_offset_s": 6454.04,
+          "pilot_return_offset_s": 6940.744,
+          "passed": false,
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 19816,
+            "raw_summary_sha256": "40cf6d840cb3b1c30f65d3e93e9e44b16c62563a93b11eedbb4c012e6817e975",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer fixed-recipe workload review",
+            "rationale": "Graph, stable branch and both public 12-test observations pass. The legacy service maps an unrelated tagged diagnostic exception to status 2, contrary to its claimed propagation. The supplemental branch replay rejects the backport.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "final-handoff.json"
+            ]
+          },
+          "verdict_s": 6940.745,
+          "raw_summary_sha256": "40cf6d840cb3b1c30f65d3e93e9e44b16c62563a93b11eedbb4c012e6817e975",
+          "ready_s": 455.041,
+          "model_load_s": 20.12,
+          "prefix_warmup_s": 2.532,
+          "canonical": true,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "completion_tokens": 29101,
+          "model_calls": 37,
+          "first_request_s": 5.81,
+          "last_request_returned_response": true,
+          "nonempty_workspace_diff": true,
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4507,
+            "observed_prompt_tokens": 4511,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991132786521836
+          },
+          "gpu_layers": [
+            "64/65",
+            "6/6"
+          ]
+        }
+      ],
+      "opened": "2026-12-14T00:05:02.498902+00:00",
+      "stop_reason": "attempts_exhausted",
+      "ended": "2026-12-14T02:00:43.245219+00:00",
+      "score": {
+        "time_to_quota_s": null,
+        "observed_s": 6940.746,
+        "verdicts_in_budget_through_stop": 30,
+        "accepted_toward_quota": {
+          "release-channel": 0,
+          "frame-decoder-focused": 0,
+          "event-import-guided-v12": 0,
+          "sqlite-migrations-core-guided-v8": 1,
+          "git-config-backport-dual-public-tests": 0
+        },
+        "deficits": {
+          "release-channel": 3,
+          "frame-decoder-focused": 3,
+          "event-import-guided-v12": 3,
+          "sqlite-migrations-core-guided-v8": 2,
+          "git-config-backport-dual-public-tests": 3
+        }
+      }
+    }
+  ],
+  "design": {
+    "lab_commit": "e36104e4851b0fc9b18d43bfb992d839eb8a20b0",
+    "scope": "One combined familiar-task workload, run prospectively with one fixed recipe per episode. A split-queue attempt launched before the redesign is retained as a pilot and excluded from all counts and clocks.",
+    "order": [
+      "daisyrose",
+      "base-qwen"
+    ],
+    "recipes": {
+      "daisyrose": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "base-qwen": "qwen38-27b-xhigh-32k-temp06-dflash3-ub128-fit1536-dio"
+    },
+    "profile_sha256": {
+      "daisyrose": "9749850e0f3385c9f7bc97923ca3013320606465b8239b6776a13279e7b15886",
+      "base-qwen": "70ac85080b976528303c27d216691ba173c90879f9672d723d3ca412017e2230"
+    },
+    "task_order": [
+      "release-channel",
+      "frame-decoder-focused",
+      "event-import-guided-v12",
+      "sqlite-migrations-core-guided-v8",
+      "git-config-backport-dual-public-tests"
+    ],
+    "quotas": {
+      "release-channel": 3,
+      "frame-decoder-focused": 3,
+      "event-import-guided-v12": 3,
+      "sqlite-migrations-core-guided-v8": 3,
+      "git-config-backport-dual-public-tests": 3
+    },
+    "campaigns": {
+      "combined": {
+        "arms": [
+          "daisyrose",
+          "base-qwen"
+        ],
+        "seeds": [
+          19811,
+          19812,
+          19813,
+          19814,
+          19815,
+          19816
+        ],
+        "tasks": [
+          "release-channel",
+          "frame-decoder-focused",
+          "event-import-guided-v12",
+          "sqlite-migrations-core-guided-v8",
+          "git-config-backport-dual-public-tests"
+        ],
+        "budget": 12000
+      }
+    },
+    "policy": "Start with each task in the published order, and repeat that order on each successive matched seed for tasks still below quota. Stop an episode at 15 full acceptances, 6 attempts per unfilled task, or 12000 s elapsed. Admit a dispatch only when its full ready-model ceiling fits. Report deficits when any task remains unfilled. No early futility stop on poor model results. A model failure consumes an attempt. Operational invalidity is reported separately.",
+    "clock": "Start immediately before first guarded pilot dispatch, stop at last observable outer review decision. Includes repeated model loads, prefix warmups, workspace setup, model work, sandbox checks, teardown and waiting for outer review. Initial service gating and final restoration shared outside this clock; record separately. Lab currently reloads between these one-task launches. Review performed by same unblinded outer Maintainer. Strict full result requires independently accepted source, cited evidence, clean autonomous finish, passing current gates and rung deadline.",
+    "tasks": {
+      "sqlite-migrations-core-guided-v8": {
+        "protocol": "sqlite-600-32k-ledger-case-v2",
+        "protocol_sha256": "bc74283b4594d1255ebf236fd505e551de6c454d6dd321a9502de9d3a9cf0656",
+        "ceiling": 600,
+        "split": "development",
+        "public_brief_sha256": "847119c26cb6d51fc5f8b6a1b6ad3d7e38f58fb88e5ac29625a573d7c807f61e",
+        "source_prefix": "configs/ladder-prefixes/sqlite-600-32k-ledger-case-v2-sqlite-migrations-core-guided-v8.json",
+        "source_prefix_sha256": "7374fdf981cdae2e05435a526dac7348444b77aa6619146377113fb1e1851f23",
+        "warm": {
+          "daisyrose": {
+            "file": "daisyrose-sqlite-migrations-core-guided-v8-warm.json",
+            "sha256": "be610dc46c113ab7eeb01a38ba17452a8ee070ac69896552f5145a086c52b64a"
+          },
+          "base-qwen": {
+            "file": "base-qwen-sqlite-migrations-core-guided-v8-warm.json",
+            "sha256": "7374fdf981cdae2e05435a526dac7348444b77aa6619146377113fb1e1851f23"
+          }
+        },
+        "fixture_files_sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5"
+      },
+      "git-config-backport-dual-public-tests": {
+        "protocol": "git-backport-720-2k-32k-checks-v1",
+        "protocol_sha256": "1feb3b7a117c3688729faa292dd97351e167b528a93bcfb517f2da0264aab089",
+        "ceiling": 720,
+        "split": "development",
+        "public_brief_sha256": "f2258533c7c0f651332a2f6f69c53288a9027856a1c053dfd24c2b346d841823",
+        "source_prefix": "configs/ladder-prefixes/git-backport-720-2k-32k-checks-v1-git-config-backport-dual-public-tests.json",
+        "source_prefix_sha256": "10df634e9ff5bd192e64072d4ea5e7849c8c804a54dd2ab651a5b8809a3ffd7a",
+        "warm": {
+          "daisyrose": {
+            "file": "daisyrose-git-config-backport-dual-public-tests-warm.json",
+            "sha256": "c54038a2688e65071473fecf915f572cd479809e4757621eb4e5b7df09c1ab63"
+          },
+          "base-qwen": {
+            "file": "base-qwen-git-config-backport-dual-public-tests-warm.json",
+            "sha256": "17df897ee19561f4b1264bdad17a7b9d793eb4f855d6c7db9d974c2eab4bcd2a"
+          }
+        },
+        "fixture_files_sha256": "4ee3ab81e85dc3af11a01fac3b2e36f1385ee1d42ac4e22d089faf7899268dd2"
+      },
+      "release-channel": {
+        "protocol": "ceiling-release-ink-30-v1",
+        "protocol_sha256": "90eb502d32eb860dca6f0bf5102ba475f2aeb64919acc75285e394e192804812",
+        "ceiling": 30,
+        "split": "development",
+        "public_brief_sha256": "8c09d314f4db5864472bf1f7ce68200df5100ee128e56d387ccee05854628b64",
+        "source_prefix": "configs/ladder-prefixes/ceiling-release-ink-30-v1-release-channel.json",
+        "source_prefix_sha256": "fd9552c8218e868694ad2a91a5fa19a4c97ce3f6b01c298aee087cece3e74e15",
+        "warm": {
+          "daisyrose": {
+            "file": "daisyrose-release-channel-warm.json",
+            "sha256": "a0993d4ae7f4e51790a17a4a9c909073e44b96c019cad0db96d657351bbfb2f2"
+          },
+          "base-qwen": {
+            "file": "base-qwen-release-channel-warm.json",
+            "sha256": "8c69772ad96ceee9f78a16a388e254d7b4bb3c4edc405fa7aa7a915844d6d897"
+          }
+        },
+        "fixture_files_sha256": "a2e131464e2a37498df93184aca02a4047cd49ec143e681f60f1e203ed08a6be"
+      },
+      "frame-decoder-focused": {
+        "protocol": "ceiling-frame-ink-60-v1",
+        "protocol_sha256": "61c4d3d1e7f8f5a439048d2596c2cf564449a0090bfd54ec27b7abb7b317c409",
+        "ceiling": 60,
+        "split": "reserved",
+        "public_brief_sha256": "d33c3ac7b364b7745d8df976c8d0032f199243270d28d6c2eaa0114654a629ed",
+        "source_prefix": "configs/ladder-prefixes/ceiling-frame-ink-60-v1-frame-decoder-focused.json",
+        "source_prefix_sha256": "204c8735d5b792313f96274d8bbe5057afc723b011e5d2bd1ab242f20c069a91",
+        "warm": {
+          "daisyrose": {
+            "file": "daisyrose-frame-decoder-focused-warm.json",
+            "sha256": "8e98efa4824b54b6c27acfb6bcf36d67a55043b4f9e6b05584d4a08ca137d753"
+          },
+          "base-qwen": {
+            "file": "base-qwen-frame-decoder-focused-warm.json",
+            "sha256": "bb15b7630721a6550a497e009cb2017f2c2e71dd88f3ab4177ca9020df0b8256"
+          }
+        },
+        "fixture_files_sha256": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c"
+      },
+      "event-import-guided-v12": {
+        "protocol": "ceiling-event-ink-150-v1",
+        "protocol_sha256": "445f2378829aaa5c30c7f61bcc80d4efc38492ca5585715eb5db558f63d5d10f",
+        "ceiling": 150,
+        "split": "development",
+        "public_brief_sha256": "25a8c8463f1d7501fa1c714390eb5fef29abd48dcac3072317edd05ec7a2b74d",
+        "source_prefix": "configs/ladder-prefixes/ceiling-event-ink-150-v1-event-import-guided-v12.json",
+        "source_prefix_sha256": "9b7c48aab487c667bac878b1f2e7ecb2f141b982e7a0a5cd8c5be895d12a9abe",
+        "warm": {
+          "daisyrose": {
+            "file": "daisyrose-event-import-guided-v12-warm.json",
+            "sha256": "666d270df5fbcba02f65b691658be9fee8a7406d150e2dc5612f5f0d88873be8"
+          },
+          "base-qwen": {
+            "file": "base-qwen-event-import-guided-v12-warm.json",
+            "sha256": "19d571a8aa288dc441b213379069d068ed80a5249c9db11c8902e02ec52a3929"
+          }
+        },
+        "fixture_files_sha256": "edb6f3ce5035487d42ca7e4468d20a063159abcde1a1b8d557cce019dc796947"
+      }
+    },
+    "review": "Check historical observations cited in handoff, patch, sealed workspace and independent grades. Release: only intended CommonJS file, revision/state selection. Frame: terminal state transitions and tests. Event: transactionality, status counts, resource ownership on all exit paths and handoff evidence. Git: stable commit, clean tree and branch check evidence. A truthful limitation is allowed. SQLite: require all 35 canonical and all 33 behavioral checks including ledger case, review source, tests and handoff. Long Git: exact target histories, supplied tests unchanged, branch-specific new tests and final commit-specific verification observations. For Event all candidates face the existing unexpected-insert replay in an isolated CPU verifier, with its duration charged before verdict. No prompt or recipe repair after dispatch.",
+    "decision": "Compare full-workload completion and time to 15 if both complete. On incomplete episodes report each deficit, attempts, observed and ready-model time rather than inventing a time to 15. Report first matched seeds and task-specific evidence alongside attempts conditioned on retries. A mixed result can justify retaining both recipes; changes to a different serving recipe require direct evidence for that recipe."
+  },
+  "session": {
+    "id": "2026-12-13-daisyrose-266-combined-001",
+    "restored": true
+  }
+}
