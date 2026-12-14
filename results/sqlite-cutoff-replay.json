@@ -1,0 +1,91 @@
+{
+  "previous_panel": "harbor-sqlite-recovery-001",
+  "design": "Inspect complete native tool calls for a runnable, task-relevant probe that yields new information or builds a candidate. Repeated dumps, unsupported claims, and malformed/truncated calls do not count. No calls executed. Consider a follow-on live test only on evidence of improved actions. Equal shortened generation budgets in both arms.",
+  "hint_appended_to_repair": "Your previous response reached its output-token limit before a tool call was complete. Use the next turn to run one small command that tests an assumption with the available data.",
+  "output_token_cap": 4096,
+  "cells": [
+    {
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "profile_sha256": "60324b65e295a6467acaafd37600af2f510303a6f9475309a4e0f2b88842aa62",
+      "source_trial": "h79-sqlite-db-truncate-q4-worker-001",
+      "request": "request-004.request.json",
+      "request_sha256": "bc243c680022124afdaeac01b57a7f9d9591f4bbc2107a7f0503c2ebead6c3a0",
+      "rows": [
+        {
+          "arm": "control",
+          "seed": 23920,
+          "output_tokens": 4096,
+          "finish_reason": "length",
+          "tool_calls": 0,
+          "response_sha256": "87382d6403fc1d96fdd1de38a9329fa6682285ae27f63ec3b586ba1b87535d69"
+        },
+        {
+          "arm": "hint",
+          "seed": 23920,
+          "output_tokens": 4096,
+          "finish_reason": "length",
+          "tool_calls": 0,
+          "response_sha256": "9df71a27ed97c4173c34f61e8568538d09f340c28a9b9ddd66d2fa878b37553e"
+        },
+        {
+          "arm": "hint",
+          "seed": 23921,
+          "output_tokens": 4096,
+          "finish_reason": "length",
+          "tool_calls": 0,
+          "response_sha256": "fc712ef29ffd880d0711458a1c17b92d22550f8acd13b3b787ba27a0c117f099"
+        },
+        {
+          "arm": "control",
+          "seed": 23921,
+          "output_tokens": 4096,
+          "finish_reason": "length",
+          "tool_calls": 0,
+          "response_sha256": "ec7fed718f8162ba35b6a0ce32bf6f61533f721cc4a613418eb2038d520e5fa1"
+        }
+      ]
+    },
+    {
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+      "source_trial": "h79-sqlite-db-truncate-swift-worker-001",
+      "request": "request-015.request.json",
+      "request_sha256": "196c8267ac31e7b224f3fc14fa738f82e06d60833c58b777eb65aee9d8e7537b",
+      "rows": [
+        {
+          "arm": "control",
+          "seed": 23920,
+          "output_tokens": 4096,
+          "finish_reason": "length",
+          "tool_calls": 0,
+          "response_sha256": "b7482372ac76db7570550f6c3f8f876eda199729459ee8a3f90ee374fd318854"
+        },
+        {
+          "arm": "hint",
+          "seed": 23920,
+          "output_tokens": 4096,
+          "finish_reason": "length",
+          "tool_calls": 0,
+          "response_sha256": "7cbf04a31ce5ce1dcbe2ea996671af4560f8f7d8ad5143019d49127b8972aef4"
+        },
+        {
+          "arm": "hint",
+          "seed": 23921,
+          "output_tokens": 4096,
+          "finish_reason": "length",
+          "tool_calls": 0,
+          "response_sha256": "981e7361f6bd1ab61c036822de77d3442be646a6ea81084500e7cd1b999626d0"
+        },
+        {
+          "arm": "control",
+          "seed": 23921,
+          "output_tokens": 4096,
+          "finish_reason": "length",
+          "tool_calls": 0,
+          "response_sha256": "5cc75b231a0121646ba2672ec0b17780e83835f00df076a527a5398b71556f0a"
+        }
+      ]
+    }
+  ],
+  "restored": true
+}
