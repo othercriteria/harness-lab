@@ -1,0 +1,31 @@
+{
+  "issue": 7,
+  "job_id": "4d475f64c54c4805a15b23a316bbc480",
+  "package_id": "153804bb173dd3c5f31142a6df24583004c6b96d4c3071005aad64143a54079f",
+  "artifact": "reviewed-artifact",
+  "artifact_sha256": "1df70b69ecf11fed0055730b2d7a854cfa5f182cf8143dc0566f294446fc015a",
+  "reviewer": "outer Maintainer",
+  "decision": "accepted_with_repairs",
+  "notes": "Condensed the explanation and distinguished historical scope from the subsequent caller integration.",
+  "verification": "Verified the original inventory, read the 31-case checker receipt and both constant-substitution failures, and reran all 14 historical tests.",
+  "recipe": "apprentice-swift-32k-dspark7-v1",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL (DSpark 7)",
+      "contribution": "accepted-review walkthrough explanation"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "provenance edits, receipt and recipe registration"
+    }
+  ],
+  "identity_source": "Frozen run profile and Delegate recipe registry",
+  "target": "swift-inkling-iq4nl",
+  "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+  "submitted_artifact_sha256": "7a2269f90445dbf77699543329c704b6491b997f3ecf67e9e1b58f42a4fcd9b6",
+  "summary_sha256": "b71a5733c4350aa069fe2c265e03e0c2de6b81732a1b656ed8b6f20e3b81ae3b",
+  "clean_agent_completion": true,
+  "worker_task_seconds": 16.07,
+  "dispatch_seconds": 40.42,
+  "application": "applied"
+}
