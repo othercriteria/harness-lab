@@ -616,7 +616,9 @@ async function refresh(force=false){
       const signature=json([run,trace]);if(signature!==state.signature){render(run,trace);state.signature=signature;}
     }
     $('connection').textContent=state.paused?'Updates paused':'● Connected · read-only';
-    $('updated').textContent=`Updated ${new Date().toLocaleTimeString()}`;$('error').hidden=true;
+    $('updated').textContent=`Updated ${new Date().toLocaleTimeString()}`;
+    $('error').hidden=!page.catalog_warning;
+    if(page.catalog_warning)$('error').textContent=page.catalog_warning;
   }catch(e){
     if(revision!==state.revision)return;
     $('connection').textContent='Disconnected';$('error').hidden=false;

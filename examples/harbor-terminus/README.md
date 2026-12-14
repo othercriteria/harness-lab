@@ -148,7 +148,7 @@ On polyglot, Worker recovered its context once, repaired a C printing error and 
 
 A trial’s badge shows which recorded limit ended it, such as the request ceiling, context capacity or verifier deadline. Campaign totals count these exits separately from format-retry stops and trial errors. The verifier reward and raw exception remain available even when the agent stopped early.
 
-From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. The setup command creates this directory before preparing the images, so the viewer can follow the first control as it starts. You can repeat the option to include earlier experiments.
+From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. The setup command creates this directory before preparing the images, so the viewer can list the panel before the first scored attempt starts. You can repeat the option to include earlier experiments.
 
 ```sh
 python3 -S scripts/observe.py --harbor "$HARBOR_SMOKE_ROOT"
@@ -159,6 +159,21 @@ When both a parent campaign and its recovery directory are registered, search fo
 Open the loopback address it prints. **Follow newest** selects the latest scored attempt. Each trial lists its runner and model. Worker rows show model requests, tool calls, checkpoints and structured handoffs. Terminus-2 rows show the native trajectory as Harbor publishes it. Expand a turn to see its terminal actions and observed output. **Diff & verification** shows Harbor's upstream reward. Agent and verifier times come from Harbor's phase records. A failed or interrupted attempt stays visible even when it earned a numeric reward. The original Terminus trace lives at `agent/trajectory.json`. Scripted controls are available in the trial directories.
 
 When Harbor records an agent deadline and the final Worker request left a stream, expand **Recorded reasoning before Harbor deadline**. Observatory reads the archive on demand and shows reasoning from intact frames. The detail reports a trailing partial frame if present, the backend timestamp on the last intact frame when available, and Harbor’s separate agent phase end. Exact completion-token usage remains unknown. Detector interruptions continue to show reasoning through their recorded trigger.
+
+### Watch additional panels at the same address
+
+Use a registry when the set of Harbor experiments will grow. Choose a file in an operator-owned directory outside the task and Worker workspaces. The following commands assume an existing prepared panel with a real `trials/` directory. Registering a panel makes its supported trial evidence readable by clients of this viewer. [Observatory audience](../../docs/review-disclosure.md#follow-one-assignment)
+
+```sh
+registry="$LOCAL_HARNESS_ROOT/observatory/harbor-panels.json"
+mkdir -p -m 700 "$(dirname "$registry")"
+poe harbor-register "$registry" "$HARBOR_SMOKE_ROOT"
+python3 -BS scripts/observe.py --harbor-registry "$registry" --port 8766
+```
+
+For each subsequent experiment, run `poe harbor-register "$registry" /path/to/prepared-panel` from the Lab dev shell. The standalone equivalent is `python3 -BS -m harness_lab.observatory.harbor_registry "$registry" /path/to/prepared-panel`. The next browser refresh picks up the panel. An empty prepared panel shows “No observed attempts” until a scored trial appears. Worker, Terminus-2 and pi trials can appear before a reward is recorded. Controls are filtered out of the scored catalog.
+
+When migrating an existing viewer, register each of its current `--harbor` roots in the same file first. Start a second viewer on `--port 0` to check the list, then switch the usual listener to the registry. Keep the old invocation available until the usual address serves its previous panels. Repeated registration of the same root leaves the file alone. A failed addition preserves the previous registry. If a manual edit is unreadable, a running viewer reports the error and serves its last valid catalog until the file is repaired. A cold start requires a readable registry. The fixed, repeatable `--harbor` option remains available for one-off views.
 
 ## Reproduce the two-task follow-up
 
