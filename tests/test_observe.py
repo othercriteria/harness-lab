@@ -1185,6 +1185,61 @@ class ObservatoryTests(unittest.TestCase):
         (self.run / "command.json").write_text("[]")
         self.data = Evidence(self.root)
 
+    def test_setup_guard_keeps_inner_and_outer_measurements_separate(self):
+        self.trial.rmdir()
+        experiment = self.run / "experiment"
+        memory = self.run / "memory"
+        memory.mkdir()
+        error = "Global swap-out guard exceeded 128 MiB"
+        (experiment / "summary.json").write_text(json.dumps({"error": {"message": error}}))
+        (experiment / "server.log").write_text("load_tensors: loading model tensors")
+        (experiment / "resources-before.json").write_text('{"swap_out_bytes":1048576,"time":10}')
+        (experiment / "telemetry.jsonl").write_text(json.dumps({
+            "swap_out_bytes": 131 * 2**20, "available": 170 * 2**30, "time": 13,
+        }) + "\n{")
+        guard = {"enabled": True, "trigger": None, "baseline": {"monotonic": 3}}
+        (memory / "whole-command-global-guard.json").write_text(json.dumps(guard))
+        samples = [{"sample": {"available_bytes": 169 * 2**30, "monotonic": 7},
+                    "swap_out_growth_mib": growth, "memory_full_stall_fraction": .0091}
+                   for growth in (50, 134.77, 160)]
+        (memory / "whole-command-global-samples.jsonl").write_text(
+            "\n".join(map(json.dumps, samples)))
+        (memory / "cleanup.json").write_text('{"verified":true}')
+        self.assertNotIn("memory_guard", self.data.run("campaign", details=False))
+        report = self.data.run("campaign")["memory_guard"]
+        self.assertEqual(report["phase"], "Model loading before first trial")
+        self.assertEqual(report["inner"], dict(reason=error, elapsed_s=3,
+                         swap_growth_mib=130, available_gib=170, stall_percent=None))
+        outer = report["outer"]
+        self.assertFalse(outer["triggered"])
+        self.assertIn("First retained", outer["sample_label"])
+        self.assertEqual((outer["swap_growth_mib"], outer["available_gib"], outer["elapsed_s"]),
+                         (134.77, 169, 4))
+        self.assertAlmostEqual(outer["stall_percent"], .91)
+        self.assertTrue(report["cleanup_verified"])
+
+    def test_setup_guard_handles_outer_stop_and_partial_receipts(self):
+        self.trial.rmdir()
+        self.assertIsNone(self.data.run("campaign")["memory_guard"])
+        memory = self.run / "memory"
+        memory.mkdir()
+        guard = {"trigger": {"reasons": [{"limit": "maximum_memory_full_stall_fraction",
+                                         "threshold": .2, "measured": .25}]}}
+        (memory / "result.json").write_text(json.dumps({"whole_command_global_guard": guard}))
+        report = self.data.run("campaign")["memory_guard"]
+        self.assertIsNone(report["inner"])
+        self.assertTrue(report["outer"]["triggered"])
+        self.assertIsNone(report["outer"]["swap_growth_mib"])
+        self.assertEqual(report["outer"]["reasons"], [
+            "Full memory stalls threshold 20.00 %", "Full memory stalls measured 25.00 %"])
+        self.assertIsNone(report["cleanup_verified"])
+        (memory / "result.json").unlink()
+        (self.run / "experiment/summary.json").write_text(json.dumps({
+            "error": {"message": "Available RAM fell below 32 GiB"}}))
+        report = self.data.run("campaign")["memory_guard"]
+        self.assertIsNone(report["inner"]["available_gib"])
+        self.assertIsNone(report["outer"])
+
     def test_dedicated_campaign_uses_supervisor_completion(self):
         (self.run / "host-policy.json").write_text(json.dumps({
             "host_profile": "dedicated", "managed_services": [],

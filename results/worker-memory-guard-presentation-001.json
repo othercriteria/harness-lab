@@ -1,0 +1,31 @@
+{
+  "issue": 10,
+  "job_id": "74757bffe5b24f15b1bb4ec032e76bd6",
+  "package_id": "0778a715a81be815964e31a400bf073280a79414bf63d8b36986782f5dae62cf",
+  "artifact": "reviewed-artifact",
+  "artifact_sha256": "20592a1e4eadd66bb987c83b584fe0615352227a12e8aa17582bed2828b1e6ee",
+  "reviewer": "outer Maintainer",
+  "decision": "accepted_with_repairs",
+  "notes": "Adapted the presenter to the shared DOM helper and integrated per-monitor elapsed time, evidence reading and rendering tests.",
+  "verification": "Replayed the archived Tinfield stop through the detail API. All 59 Observatory tests passed. The isolated candidate renderer passed and the prior renderer failed the new assertion.",
+  "recipe": "apprentice-qwen4-32k-dogfood-v1",
+  "model_authors": [
+    {
+      "model": "Qwen4-35B UD-IQ4_XS (MTP 2)",
+      "contribution": "browser presenter for memory guard evidence"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "evidence projection, presenter integration and regression tests"
+    }
+  ],
+  "identity_source": "Frozen run profile and Delegate recipe registry",
+  "target": "qwen4-35b-ud-iq4xs",
+  "target_sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+  "submitted_artifact_sha256": "b67236acb11b845dd1196289e531116f16c6702ea12fb6c12d832fd08495c62c",
+  "summary_sha256": "613445ec3b482f7cdaab656407ad910866d296f250fbb60816bdfc4f7095ae1c",
+  "clean_agent_completion": true,
+  "worker_task_seconds": 39.82,
+  "dispatch_seconds": 54.4,
+  "application": "applied"
+}

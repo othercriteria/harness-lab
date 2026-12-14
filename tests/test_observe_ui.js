@@ -827,6 +827,24 @@ vm.runInContext('render(delegatedRun,null)',context);
 assert.equal(elements.get('trial-panels').hidden,false);
 assert.equal(elements.get('replay-panel').hidden,true);
 
+// The setup tab keeps a nearby watchdog sample separate from the owner's stop.
+context.guardRun={...run,trials:[],memory_guard:{phase:'Model loading before first trial',
+  inner:{reason:'Global swap-out guard exceeded 128 MiB',swap_growth_mib:130},
+  outer:{triggered:false,sample_label:'Outer sample <literal>',reasons:[],
+    swap_growth_mib:134.7695,available_gib:169.69,stall_percent:0},cleanup_verified:true}};
+vm.runInContext('render(guardRun,null)',context);
+const guardPanel=document.getElementById('memory-guard');
+assert.match(text(guardPanel),/Server owner stopped/);
+assert.match(text(guardPanel),/Whole-command watchdog · no trigger recorded/);
+assert.match(text(guardPanel),/Outer sample <literal>/);
+assert.match(text(guardPanel),/134.77 MiB/);
+assert.match(text(guardPanel),/0 %/);
+assert.match(text(guardPanel),/Not measured/);
+assert.match(text(guardPanel),/Scope cleanup · verified/);
+vm.runInContext('render(input.run,input.trace)',context);
+assert.equal(guardPanel.hidden,true);
+assert.equal(guardPanel.children.length,0);
+
 const workloadEpisode={name:'swift',clock:'live wall time',opened:null,quotas:{git:1,frame:1},
   budget_s:60,observed_s:22,time_to_quota_s:null,state:'awaiting review',deficits:{git:0,frame:1},
   accepted_toward_quota:{git:1,frame:0},attempts:[{task:'frame',state:'rejected',review_reason:'Test count was overstated.'},
