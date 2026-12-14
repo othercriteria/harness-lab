@@ -516,7 +516,48 @@ function renderWorkload(run){
     panel.append(section);
   }
 }
+function renderMemoryGuard(container, evidence) {
+  container.replaceChildren();
+  container.hidden = !evidence;
+  if (!evidence) return;
+  container.append(node('h2', 'Memory guard'), node('p', evidence.phase));
+
+  function addQuantities(sample) {
+    const list = node('dl', undefined, 'memory-guard-quantities');
+    for (const [key, label, unit] of [
+      ['elapsed_s', 'Time since this monitor’s baseline', 's'],
+      ['swap_growth_mib', 'System-wide swap-out growth', 'MiB'],
+      ['available_gib', 'Available RAM', 'GiB'],
+      ['stall_percent', 'Full memory stalls over the sample interval', '%'],
+    ]) {
+      const value = sample[key];
+      const text = Number.isFinite(value) ? Number(value.toFixed(2)) + ' ' + unit : 'Not measured';
+      list.append(node('dt', label), node('dd', text));
+    }
+    container.append(list);
+  }
+
+  if (evidence.inner) {
+    container.append(node('h3', 'Server owner stopped'), node('p', evidence.inner.reason));
+    addQuantities(evidence.inner);
+  }
+  const outer = evidence.outer;
+  if (outer) {
+    const state = outer.triggered === true ? 'triggered' :
+      outer.triggered === false ? 'no trigger recorded' : 'trigger unknown';
+    container.append(node('h3', 'Whole-command watchdog · ' + state));
+    for (const reason of outer.reasons) container.append(node('p', reason));
+    container.append(node('p', outer.sample_label));
+    addQuantities(outer);
+  }
+  const cleanup = evidence.cleanup_verified;
+  container.append(node('p', 'Scope cleanup · ' +
+    (cleanup === true ? 'verified' : cleanup === false ? 'verification failed' : 'unknown')));
+  container.append(node('p', 'Each monitor measures from its own baseline. Swap writes cover the entire host.', 'hint'));
+}
+
 function render(run,trace){
+  renderMemoryGuard($('memory-guard'),run.memory_guard);
   const replay=run.kind==='replay';
   const workload=run.kind==='workload';
   $('trial-panels').hidden=replay||workload;

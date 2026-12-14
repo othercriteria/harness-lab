@@ -13,6 +13,7 @@ from harness_lab.observatory.costs import CostProjection
 from harness_lab.observatory.diff import review_diff
 from harness_lab.observatory.jobs import projection as job_projection
 from harness_lab.observatory.jobs import review_label as job_review_label
+from harness_lab.observatory.memory_guard import setup_memory_guard
 from harness_lab.observatory.review import rejected_trial_label
 from harness_lab.observatory.workload import project as workload_projection
 from harness_lab.runtime.paths import RUNS_ROOT
@@ -676,6 +677,10 @@ class Evidence(RunCatalog):
                 "experiment": exp,
             }
             result["server_tail"] = self.tail(root / "experiment/server.log")
+            if not trials:
+                result["memory_guard"] = setup_memory_guard(
+                    root, exp, result["server_tail"], self.read, self.tail
+                )
             result["config"] = {
                 "protocol": protocol,
                 "sampling": profile.get("sampling"),

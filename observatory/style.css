@@ -18,3 +18,6 @@ aside{min-width:0}.artifact-bar{flex-wrap:wrap}@media(max-width:850px){.shell{gr
 #delivery-steps dd>* {display:block}
 #delivery-steps a {color:inherit;text-decoration:underline}
 @media(max-width:650px){#delivery-steps{display:block}#delivery-steps dd{margin:.2rem 0 .8rem}}
+
+.memory-guard-quantities {display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem}
+.memory-guard-quantities dd {margin:0}
