@@ -22,3 +22,5 @@ The initial oracle lost one test because the verifier’s Git process rejected t
 | Swift Inkling, medium, DSpark 7 | 33.6 s | 5.9 s | 4,202 | 5 of 5 | Passed |
 
 Each recipe received one warm attempt at seed 23930 with the upstream 900-second ceiling. Both submitted cleanly. Both retained the first bundle’s HEAD on the first-parent history of `branch1`, preserved the second bundle on `branch2`, merged its history into `branch1`, and committed the submitted file there. These same Worker recipes reached repeated output limits on the truncated SQLite task. Together the two tasks illustrate how much the practical result can vary by assignment. This adds a nineteenth distinct model-tested task to the pinned 89-task release, leaving 70 untried. [Panel receipt](../../results/harbor-arc-merge.json) · [Previous 18-task inventory](../../results/harbor-sqlite-recovery.json)
+
+The [follow-up sweep](arc-sweep.md) applied the same checks to 26 more submissions across nine local model recipes and three harnesses.

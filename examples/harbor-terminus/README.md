@@ -6,7 +6,7 @@ If you are qualifying a model on your own hardware, choose one supported task re
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
-The [Git merge panel](arc-merge.md) checks both a grid transformation and whether it landed on the requested branch.
+The [Git merge panel](arc-merge.md) checks both a grid transformation and whether it landed on the requested branch. A [three-harness follow-up](arc-sweep.md) compares the upstream reward, the actual Git history and the claims in each handoff.
 
 The [SQLite recovery panel](sqlite-recovery.md) compares upstream credit with the records supported by the surviving database page.
 
