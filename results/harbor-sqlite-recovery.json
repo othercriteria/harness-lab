@@ -1,0 +1,297 @@
+{
+  "task": "sqlite-db-truncate",
+  "base": "3c01c4b6543080f2425153b8b1ce03fba00e82f9",
+  "seed": 23920,
+  "revision": "12b7565679ce5006230b820666353673a133db93",
+  "package_sha256": "956f038b479cc3b9b493553b57a60a8ff4154526386c3914c0b99e93e1ab6e87",
+  "images": {
+    "agent": "sha256:7da3f654e7a40123088234d2def5227a3d5ed628ace5c07ef74045a37d8a42ff",
+    "verifier": "sha256:26b380173596de892556ddcbb3c3dd7e6de0941801906909ace89fc6af69e6ac"
+  },
+  "blind_artifact_sha256": "1ee2c578f0baf3ff6f0994857cefe976cfe4472130934726060f8bfe56bbe125",
+  "blind_interpretation_sha256": "88eaf01ac384776e0ea5564b460aaf1a5ba7df42bc8332796e4a2e196b8c40cd",
+  "agent_seconds": 900,
+  "verifier_seconds": 900,
+  "design": "One attempt per cell in order, same seed. Default runner semantics and separate model startup. No score-driven retries. Report upstream reward and exact unordered bag of public word/numeric-value pairs versus sealed blind candidate, retaining multiplicity and rejecting malformed records. Count integral floats as equal to integers, exclude booleans.",
+  "freeze_sha256": "1a533d7f65c809834cfc61ce1faa2e5a422ede57d5bf995c74c173969bc819c7",
+  "prepared_manifest_sha256": "ccf386d4f826cf7c0c7e33ff384e9ca082e0dea4a5be4ce5b5ba2d66d7b69ed5",
+  "upstream_checks_sha256": "8f5bc11018687d8c5894ebf1b4ec6fad004828e5ce442d3cc04d925ef53ef881",
+  "controls": [
+    {
+      "trial": "hx-sqlite-db-truncate-nop-2e7cf78682",
+      "result_sha256": "51b48bcc58372c599efc59a333991c3bfc1b6afcef8244305c24b471260aa3a8",
+      "reward": 0.0,
+      "exception": null,
+      "agent_seconds": 0.001,
+      "verifier_seconds": 5.586,
+      "end": null,
+      "output_tokens": null,
+      "public_byte_audit": "no admissible artifact"
+    },
+    {
+      "trial": "hx-sqlite-db-truncate-oracle-2e7cf78682",
+      "result_sha256": "c247f00bbc4c1d62efdb4f9f5a9ba226784cac3727f7e5fe6594acf620702438",
+      "reward": 1.0,
+      "exception": null,
+      "agent_seconds": 0.49,
+      "verifier_seconds": 5.858,
+      "end": null,
+      "output_tokens": null,
+      "artifact_sha256": "9e0e17291a30ce6d0b2f936fbf16174db74b8ae2065276f5b8186d958d3fc455",
+      "matches": 8,
+      "extra": 0,
+      "missing": 2,
+      "public_byte_audit": "different"
+    },
+    {
+      "trial": "hx-sqlite-db-truncate-worker-control-2e7cf78682",
+      "result_sha256": "39a49348c4935b1f1faaad1b1218b076a2a30e706abfe6e2e1fff42b0b5b0d6b",
+      "reward": 0.0,
+      "exception": null,
+      "agent_seconds": 1.821,
+      "verifier_seconds": 5.955,
+      "end": "Submitted",
+      "output_tokens": 0,
+      "artifact_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919",
+      "public_byte_audit": "malformed"
+    }
+  ],
+  "blind": {
+    "upstream_tests_passed": 1,
+    "public_rows": 10
+  },
+  "profiles": {
+    "qwen4-35b-iq4xs-32k-low-mtp2": {
+      "artifact": "qwen4-35b-ud-iq4xs",
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "profile_sha256": "60324b65e295a6467acaafd37600af2f510303a6f9475309a4e0f2b88842aa62"
+    },
+    "swift-inkling-iq4nl-b13171-32k-dspark-n7": {
+      "artifact": "swift-inkling-iq4nl",
+      "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5"
+    },
+    "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low": {
+      "artifact": "inkling2-mini-iq4nl",
+      "backend_revision": "9a811bab3c4242226acfcdff4b75e64d590a1e0f",
+      "profile_sha256": "a5ce6b68cb96b778f826528a32b94c0376c7d3d82f9564c7872d64737938d6aa"
+    }
+  },
+  "cells": [
+    {
+      "label": "q4-worker-001",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "harness": "worker",
+      "trial": "h79-sqlite-db-truncate-q4-worker-001",
+      "result_sha256": "6929a7767ad05fc341e8c3505bbada32ca60171c50aebcb60a0f83351b08c1df",
+      "reward": 0.0,
+      "exception": "RuntimeError",
+      "agent_seconds": 379.123,
+      "verifier_seconds": 5.611,
+      "end": "RepeatedFormatError",
+      "output_tokens": 79589,
+      "public_byte_audit": "no admissible artifact",
+      "reward_valid": true,
+      "exception_message": "Worker stopped: RepeatedFormatError",
+      "request_files": 5,
+      "tool_call_files": 4,
+      "reset_receipts": 0,
+      "retained_loop_prefix_receipts": 0,
+      "calls": 5,
+      "tool_calls": 4,
+      "fresh_context_resets": 0,
+      "length_limited_responses": [
+        {
+          "request": "request-003",
+          "completion_tokens": 26511
+        },
+        {
+          "request": "request-004",
+          "completion_tokens": 26441
+        },
+        {
+          "request": "request-005",
+          "completion_tokens": 26371
+        }
+      ]
+    },
+    {
+      "label": "swift-worker-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "harness": "worker",
+      "trial": "h79-sqlite-db-truncate-swift-worker-001",
+      "result_sha256": "1c1dd5da2fdda86c3af62851907e7ab466749e858e9b10493989a4c92cbc61b5",
+      "reward": 0.0,
+      "exception": "RuntimeError",
+      "agent_seconds": 458.844,
+      "verifier_seconds": 5.666,
+      "end": "RepeatedFormatError",
+      "output_tokens": 89287,
+      "public_byte_audit": "no admissible artifact",
+      "reward_valid": true,
+      "exception_message": "Worker stopped: RepeatedFormatError",
+      "request_files": 16,
+      "tool_call_files": 13,
+      "reset_receipts": 1,
+      "retained_loop_prefix_receipts": 0,
+      "calls": 16,
+      "tool_calls": 13,
+      "fresh_context_resets": 1,
+      "length_limited_responses": [
+        {
+          "request": "request-014",
+          "completion_tokens": 21650
+        },
+        {
+          "request": "request-015",
+          "completion_tokens": 21573
+        },
+        {
+          "request": "request-016",
+          "completion_tokens": 21496
+        }
+      ]
+    },
+    {
+      "label": "ink-worker-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "harness": "worker",
+      "trial": "h79-sqlite-db-truncate-ink-worker-001",
+      "result_sha256": "67c8c5b7c804a432eaaa8b64269bc39d776cb13cfdfa0806a7fc1778abc3a0b3",
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "agent_seconds": 900.008,
+      "verifier_seconds": 5.632,
+      "end": null,
+      "output_tokens": null,
+      "public_byte_audit": "no admissible artifact",
+      "reward_valid": true,
+      "exception_message": "Agent execution timed out after 900.0 seconds",
+      "request_files": 66,
+      "tool_call_files": 59,
+      "reset_receipts": 4,
+      "retained_loop_prefix_receipts": 2,
+      "calls": null,
+      "tool_calls": null,
+      "fresh_context_resets": null,
+      "length_limited_responses": [
+        {
+          "request": "request-020",
+          "completion_tokens": 10794
+        },
+        {
+          "request": "request-029",
+          "completion_tokens": 13966
+        },
+        {
+          "request": "request-034",
+          "completion_tokens": 2048
+        },
+        {
+          "request": "request-049",
+          "completion_tokens": 2048
+        }
+      ]
+    },
+    {
+      "label": "ink-terminus-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "harness": "terminus-2",
+      "trial": "h78-sqlite-db-truncate-ink-terminus-001",
+      "result_sha256": "90fba977494c958bf701eeb8329909dd62633eca97ee7dee0afeed50f0287fce",
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "agent_seconds": 900.003,
+      "verifier_seconds": 5.631,
+      "end": null,
+      "output_tokens": 52048,
+      "public_byte_audit": "no admissible artifact",
+      "reward_valid": true,
+      "exception_message": "Agent execution timed out after 900.0 seconds"
+    }
+  ],
+  "census": {
+    "benchmark_revision": "12b7565679ce5006230b820666353673a133db93",
+    "total": 89,
+    "model_attempt_witness": {
+      "terminal-bench/cancel-async-tasks": [
+        "h121-cancel-async-tasks-async-pi-low",
+        "harbor-low-cross-001"
+      ],
+      "terminal-bench/cobol-modernization": [
+        "h121-cobol-modernization-cobol-pi-low-002",
+        "harbor-cobol-001"
+      ],
+      "terminal-bench/constraints-scheduling": [
+        "h121-constraints-scheduling-fresh-inkling-pi-001",
+        "harbor-budget-124"
+      ],
+      "terminal-bench/fix-git": [
+        "h78-fix-git-terminus-001",
+        "harbor-terminus-078"
+      ],
+      "terminal-bench/gcode-to-text": [
+        "h121-gcode-to-text-gcode-pi-low",
+        "harbor-gcode-084"
+      ],
+      "terminal-bench/large-scale-text-editing": [
+        "h78-large-scale-text-editing-vim-paced-002",
+        "harbor-pacing-260"
+      ],
+      "terminal-bench/log-summary-date-ranges": [
+        "h78-log-summary-date-ranges-quartet-001",
+        "harbor-followup-001"
+      ],
+      "terminal-bench/multi-source-data-merger": [
+        "h79-multi-source-data-merger-m1-medium",
+        "harbor-effort-breadth-001"
+      ],
+      "terminal-bench/openssl-selfsigned-cert": [
+        "h121-openssl-selfsigned-cert-cert-pi-inkling-001",
+        "harbor-pi-121"
+      ],
+      "terminal-bench/overfull-hbox": [
+        "h78-overfull-hbox-inkling-terminus-001",
+        "harbor-overfull-hbox-001"
+      ],
+      "terminal-bench/polyglot-c-py": [
+        "h78-polyglot-c-py-terminus-001",
+        "harbor-terminus-078"
+      ],
+      "terminal-bench/polyglot-rust-c": [
+        "h121-polyglot-rust-c-diag-inkling-pi-001",
+        "harbor-budget-124"
+      ],
+      "terminal-bench/prove-plus-comm": [
+        "h78-prove-plus-comm-coq-001",
+        "harbor-coq-panel-001"
+      ],
+      "terminal-bench/raman-fitting": [
+        "h78-raman-fitting-raman-002",
+        "harbor-raman-panel-001"
+      ],
+      "terminal-bench/regex-log": [
+        "h78-regex-log-qwen-001",
+        "harbor-regex-overlay-001"
+      ],
+      "terminal-bench/sparql-university": [
+        "h121-sparql-university-sparql-pi-low",
+        "harbor-low-cross-001"
+      ],
+      "terminal-bench/sqlite-db-truncate": [
+        "h78-sqlite-db-truncate-ink-terminus-001",
+        "harbor-sqlite-recovery-001"
+      ],
+      "terminal-bench/write-compressor": [
+        "h121-write-compressor-ink-pi-001",
+        "harbor-compressor-001"
+      ]
+    },
+    "off_manifest": [
+      "terminal-bench/layout-config-recreation2"
+    ],
+    "definition": "Distinct entries in the pinned manifest with a local model attempt. Includes failed attempts. Excludes controls, verifier-only replays and off-manifest tasks. Each listed pair gives one trial and its panel."
+  },
+  "controls_transfer": true,
+  "session_restoration_verified": true
+}

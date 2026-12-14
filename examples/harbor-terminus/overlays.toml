@@ -96,3 +96,7 @@ digest = "3618e1f8a997b437c09cd3dbaac736705809c05f6f12f584b65722175970ebe1"
 artifacts = ["/app/data.comp"]
 control_file = "data.comp"
 apt = ["python3"]
+
+[sqlite-db-truncate]
+digest = "aabac93c93bd1f310e6a6fb893911d7735026ed18491c72133c9196a09092ca4"
+artifacts = ["/app/recover.json"]
