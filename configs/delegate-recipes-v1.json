@@ -187,6 +187,17 @@
       "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
       "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
       "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Exploratory recipe."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-swift-32k-dspark7-v1",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "server_config_path": "configs/recipe-inputs/764ee23aa73f597a-servers.json",
+      "server_config_sha256": "764ee23aa73f597a451a09d20cfbbbf8486fd4b3c0c8c4468a11c93fef14aa3f",
+      "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
+      "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
+      "qualification": "Swift-Inkling with the DSpark depth-seven serving profile from the eight-seed ladder comparison. Bounded Worker maintenance use."
     }
   ]
 }
