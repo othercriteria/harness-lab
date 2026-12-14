@@ -8,6 +8,8 @@ Before granting the outer runner live workstation access, you can reproduce a re
 
 For a live job, follow the operator from registration through reviewed application on a dedicated host. The inventory includes the inference backend, administrative sockets, the denied TCP probe and independent cleanup observations. [Dedicated GPU authority](dedicated-worker-authority.md)
 
+For first-run commands, consult the [command-access inventory](command-access.md). For completed jobs, follow the [measured disclosure path](review-disclosure.md) through the evidence store, loopback Observatory and receiving agent.
+
 ## How Worker mounts its tools
 
 The default Nix development shell builds two immutable projections of the pinned Python toolchain. A new Worker runtime checks each configured projection against the closure of the tools it actually resolved. For an exact match, one read-only mount supplies the store directories for each command. The Hypothesis projection is eligible only for tools with the test library enabled. Graders and behavioral checks use the base toolchain. A different closure, including one with Node, keeps the individual read-only mounts. A matching inventory with different file contents, symlink targets or checked metadata fails validation.

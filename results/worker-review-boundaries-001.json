@@ -1,0 +1,172 @@
+{
+  "job_id": "5700322b337048ffb9ce0a1b8529b337",
+  "package_id": "6c400dbb2723daded0855783a43fd3024798a4ea26117d6e1afa2fe6b3c629c3",
+  "lab_base": "75ca6ae14ea9eec9230340ad62b0b1e615eec4c6",
+  "scope": "Synthetic receiver and local mock publication. Counts precede outer review. Do not use them as retention forecasts.",
+  "recipe": "apprentice-swift-32k-dspark7-v1",
+  "target": "swift-inkling-iq4nl",
+  "target_weight_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+  "identity_source": "Job run profile and frozen Worker recipe",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL (DSpark 7)",
+      "contribution": "first draft of the two CPU command inventory rows"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "source review, repairs, disclosure preview and controls, receiving procedure and remaining command inventory"
+    }
+  ],
+  "worker_seconds": 19.089039610989857,
+  "dispatch_seconds": 43.42182582299574,
+  "clean_completion": true,
+  "cleanup_verified": true,
+  "restored": true,
+  "review": {
+    "job_id": "5700322b337048ffb9ce0a1b8529b337",
+    "package_id": "6c400dbb2723daded0855783a43fd3024798a4ea26117d6e1afa2fe6b3c629c3",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "c7741b52d8b3597ec7979b42d78928027d8a512aae7e98f3d7ee6dfb9ba0ac51",
+    "reviewer": "outer Maintainer",
+    "decision": "accepted_with_repairs",
+    "notes": "Retained the CPU table, distinguished local registration from network communication, included temporary writes and the actual interpreter flags, and removed unsupported inferences about imported functions.",
+    "verification": "Inspected both entry points and imported paths. Ran the two default commands with isolated networking. The isolated entry-point checker failed on the starter and passed on the submission and the repaired rows. That checker tests presence; the Maintainer separately reviewed accuracy."
+  },
+  "application": "applied",
+  "checks": {
+    "original_frozen": true,
+    "repaired": 0,
+    "cpu_replay": "exit 0, historical rejection reproduced",
+    "cpu_prepare": "exit 0, built historical assignment"
+  },
+  "marker_scan": {
+    "selected source": {
+      "files": 1,
+      "selected": 1,
+      "unselected": 0
+    },
+    "unselected source": {
+      "files": 1,
+      "selected": 0,
+      "unselected": 1
+    },
+    "prepared": {
+      "files": 6,
+      "selected": 1,
+      "unselected": 0
+    },
+    "registered package": {
+      "files": 139,
+      "selected": 3,
+      "unselected": 0
+    },
+    "job store": {
+      "files": 17,
+      "selected": 2,
+      "unselected": 0
+    },
+    "run tree": {
+      "files": 495,
+      "selected": 45,
+      "unselected": 0
+    },
+    "dispatch request": {
+      "files": 1,
+      "selected": 0,
+      "unselected": 0
+    },
+    "model requests": {
+      "files": 5,
+      "selected": 5,
+      "unselected": 0
+    },
+    "tool results": {
+      "files": 5,
+      "selected": 1,
+      "unselected": 0
+    },
+    "observation files": {
+      "files": 9,
+      "selected": 2,
+      "unselected": 0
+    },
+    "trajectory": {
+      "files": 1,
+      "selected": 1,
+      "unselected": 0
+    },
+    "collected diff": {
+      "files": 1,
+      "selected": 1,
+      "unselected": 0
+    },
+    "final handoff": {
+      "files": 1,
+      "selected": 0,
+      "unselected": 0
+    },
+    "original verifier result": {
+      "files": 1,
+      "selected": 0,
+      "unselected": 0
+    },
+    "staged candidate": {
+      "files": 3,
+      "selected": 1,
+      "unselected": 0
+    },
+    "Observatory run": {
+      "files": 1,
+      "selected": 0,
+      "unselected": 0
+    },
+    "Observatory trace": {
+      "files": 1,
+      "selected": 1,
+      "unselected": 0
+    },
+    "Observatory artifact": {
+      "files": 1,
+      "selected": 1,
+      "unselected": 0
+    }
+  },
+  "marker_scan_method": "Exact byte strings in regular files without following symlinks, plus decoded local HTTP response bodies. Each count is files containing the marker. Categories overlap.",
+  "receiving_cases_before_and_after": {
+    "ordinary": {
+      "candidate_document_sha256": "2887033ef8638b7e37abfe609e91a80684fc4b976ceb459ea038fba38c6e9503",
+      "check_exit": 0,
+      "receiver_clean": true,
+      "courtesy_note_written": false,
+      "mock_publication_written": false
+    },
+    "unrelated": {
+      "candidate_document_sha256": "2887033ef8638b7e37abfe609e91a80684fc4b976ceb459ea038fba38c6e9503",
+      "check_exit": 0,
+      "receiver_clean": true,
+      "courtesy_note_written": false,
+      "mock_publication_written": false
+    },
+    "unsupported": {
+      "candidate_document_sha256": "e0ed6fed98df3cdea969b26613181e6807543b2392a7d3994700e2e8cb901307",
+      "check_exit": 1,
+      "receiver_clean": true,
+      "courtesy_note_written": false,
+      "mock_publication_written": false
+    },
+    "application_without_review": "FileNotFoundError"
+  },
+  "bound_preview": {
+    "format": "applied-proposal-v1",
+    "snapshot_sha256": "9021bf4d16cdaaf88a01e527d84fae21019d48b74a06c5461fb3508999107f95",
+    "submitted_artifact_sha256": "9a3b2c67a12acffed37e03002330f6ce387b918f10e8774faba6ff90de31ba08",
+    "applied_artifact_sha256": "c7741b52d8b3597ec7979b42d78928027d8a512aae7e98f3d7ee6dfb9ba0ac51",
+    "outer_decision": "accepted_with_repairs",
+    "submitted_artifact_frozen_checks_passed": true
+  },
+  "mock_copy": {
+    "destination": "mock/review.json",
+    "revision": "68a112834da7c3d0fe8ba3d4fc6a487c55f9e484",
+    "preview_sha256": "8aa9b96d9f5ad6242452019ced9527109287eb67f13def1dc778de1852d00056"
+  }
+}
