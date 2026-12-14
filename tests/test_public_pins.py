@@ -37,6 +37,31 @@ def recipe_bytes(root, row, path_key, digest_key):
     return data
 
 
+def selection_binding(evidence, run):
+    if "cohorts" in evidence:
+        return next(cohort for cohort in evidence["cohorts"] if cohort["run"] == run)
+
+    episode, attempt = next(
+        (episode, attempt)
+        for episode in evidence["episodes"]
+        for attempt in episode["attempts"]
+        if attempt["run"] == run and attempt["passed"]
+    )
+    task = attempt["task"]
+    design = evidence["design"]["tasks"][task]
+    arm = episode["name"]
+    protocol = design.get("protocol_by_arm", {}).get(
+        arm, {"name": design["protocol"], "sha256": design["protocol_sha256"]}
+    )
+    return {
+        "task": task,
+        "profile": episode["profile"],
+        "protocol": protocol["name"],
+        "protocol_sha256": protocol["sha256"],
+        "prefix_request_sha256": design["warm"][arm]["sha256"],
+    }
+
+
 class PublicPinTests(unittest.TestCase):
     def test_sparse_receiver_can_replay_and_prepare_offline(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -288,9 +313,7 @@ class PublicPinTests(unittest.TestCase):
                 if row["selection_run"]:
                     evidence_path = ROOT / row.get("selection_evidence", registry["evidence"])
                     evidence = json.loads(evidence_path.read_bytes())
-                    cohort = next(
-                        run for run in evidence["cohorts"] if run["run"] == row["selection_run"]
-                    )
+                    cohort = selection_binding(evidence, row["selection_run"])
                     self.assertEqual(
                         (cohort["task"], cohort["profile"]), (task, row["profile"])
                     )

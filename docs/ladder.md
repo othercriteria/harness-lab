@@ -21,23 +21,23 @@ RANA is the community Qwen3.8-27B variant published as abliterated. The Qwen ent
 
 | Task | Previous → working | Working model | Evidence for the decision |
 | --- | ---: | --- | --- |
-| [Release channel](../tasks/release-channel/public/task.md) | 60 → **30 s** | Inkling | 3/3 full, 7.7–12.6 s |
+| [Release channel](../tasks/release-channel/public/task.md) | 60 → **30 s** | Swift-Inkling | 8/8 full, median 6.7 s |
 | [Git backport, one branch](../tasks/git-config-backport-smoke-basic/public/task.md) | 90 → **60 s** | Inkling | 3/3 full, 20.2–25.5 s |
 | [Codec A, infeasible](../tasks/contract-codec-a/public/task.md) | 120 → **45 s** | Inkling | 3/3 full, 12.2–14.3 s |
 | [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 120 → **45 s** | Inkling | 3/3 full, 15.4–15.9 s |
-| [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 180 → **60 s** | Inkling | 3/3 full, 18.1–24.1 s |
-| [Event importer](../tasks/event-import-guided-v12/public/task.md) | 300 → **150 s** | Inkling | 2/3 full, 71.7–109.2 s |
+| [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 180 → **60 s** | Swift-Inkling | 8/8 full, median 15.4 s |
+| [Event importer](../tasks/event-import-guided-v12/public/task.md) | 300 → **150 s** | Swift-Inkling | 5/8 full, median 55.3 s |
 | [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 450 → **300 s** | RANA | 2/2 full, 209.6–258.0 s |
-| [SQLite migrations](../tasks/sqlite-migrations-core-guided-v8/public/task.md) | 600 → **600 s** | Qwen3.8-27B | Shorter Inkling screen at 300 s: 0/3 full, 88.2–101.4 s. Retain previous budget. |
+| [SQLite migrations](../tasks/sqlite-migrations-core-guided-v8/public/task.md) | 600 → **600 s** | DaisyRose-27B | 2/6 full against 1/6 for original base Qwen on the same seeds. |
 | [Git backport, two branches](../tasks/git-config-backport-dual-public-tests/public/task.md) | 720 → **720 s** | Qwen3.8-27B | Shorter Inkling screen at 420 s: 0/3 full, 135.0–179.3 s. Retain previous budget. |
 
 The 16 guarded campaigns occupied the workstation’s inference slot for a total of 46 min 31 s, including 6 min 7 s to load models and 1 min 1 s for prefix warmup. Ready-model time summed to 38 min across all 44 attempts. Every first scored request reused cached tokens.
 
 Ranges include every attempt in the named cohort. For the feasible codec they include the additional fresh-process exhaustive replay. The initial decision rule required at least two full results on three seeds. The additional 30-second screen required three of three on each task and success on both sides of the codec pair. The separate 300-second Tabreport incumbent screen required both handoffs and both artifacts. These are provisional budgets on familiar tasks. Repeated task seeds measure variation in the recipe and leave transfer to different tasks open. [Per-trial clocks, claims, reviews and historical controls](../results/ladder-ceilings-022.json) · [Working task selections](../configs/ladder-recipes-v2.json)
 
-A later matched-seed comparison kept Frame Decoder on DSpark depth 2 and selected DFlash 2 at depth seven for both codecs. The table records the original ceiling screen. [Draft recipe transfer](draft-recipe-transfer.md) · [Fixed-recipe workload scoreboard](../examples/whole-workload/README.md)
+The eight-seed workload moved Release, Frame and Event to Swift-Inkling. The six-seed DaisyRose comparison changed the SQLite selection. Both codec variants use stock Inkling with DFlash 2 at depth seven, selected in a separate matched-seed panel. [Overnight Inkling workload](inkling-overnight-workload.md) · [SQLite selection](daisyrose-qualification.md) · [Draft recipe transfer](draft-recipe-transfer.md)
 
-The Event ownership revision has a separate four-recipe screen. Event v13 stays diagnostic. The working ladder retains its 150 s v12 selection under its original qualification. [Event v13 comparison](event-importer-v13.md)
+The Event ownership revision has a separate four-recipe screen. Event v13 stays diagnostic. The working ladder retains the 150 s v12 task with the later Swift selection. [Event v13 comparison](event-importer-v13.md)
 
 From a configured project dev shell with an explicit GPU host profile, preview a launch with the selected profile, split, tool configuration, ceiling and warmup. With the usual GPU preflight complete, omit `--dry-run` to run it. Give each campaign a fresh output directory. These trials used metadata verification for previously hashed weights. The launcher defaults to full verification.
 
