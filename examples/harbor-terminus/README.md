@@ -6,6 +6,8 @@ If you are qualifying a model on your own hardware, choose one supported task re
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
+The [SQLite recovery panel](sqlite-recovery.md) compares upstream credit with the records supported by the surviving database page.
+
 The [compressor panel](write-compressor.md) compares local recipes on producing a size-limited binary artifact and checking it against a fixed decoder.
 
 The [G-code transcription panel](gcode-to-text.md) compares Inkling across Worker, Terminus-2 and pi, plus Qwen on Worker, against one independently solved Terminal-Bench 2.1 fixture.
