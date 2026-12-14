@@ -31,6 +31,8 @@ On llama.cpp b13171, both stock-target draft configurations passed. DSpark accep
 
 ## DaisyRose
 
+The follow-up gives DaisyRose and the deployed base Qwen recipe the same five-task queue, with three independently reviewed successes required on each task. It includes repeated seeds on SQLite and the two-release Git backport. [Combined Worker qualification](daisyrose-qualification.md)
+
 DaisyRose Q4_K_XL placed 66 of 66 layers on the GPU without a drafter. It decoded at 44.8 tokens/s, generated 1,364 tokens and added three regressions. The codec and handoff passed in 37.8 seconds including the external replay. The operator saw near-saturated GPU utilization on the desktop; this cell did not record a utilization series. [DaisyRose qualification](https://github.com/othercriteria/harness-lab/issues/266)
 
 ## Harder ladder trials

@@ -52,6 +52,8 @@ Recompute the four episode scores from a clone with `python3 -S examples/whole-w
 
 ## Comparing future policies
 
+A larger campaign used this scorer to compare two fixed recipes across five tasks. It shows how quotas and per-task deficits distinguish recipes even when both exhaust their seeds. [DaisyRose and base Qwen on one Worker queue](../../docs/daisyrose-qualification.md)
+
 Use the same suite clock for fresh-seed retries, selection informed by pooled results, and a Maintainer that conditions its next decision on the entire history. Charge time until failures are detected, including verification and review. Track per-task deficits so a cheap stream of easy successes cannot compensate for a missing task. Fresh seeds on familiar fixtures test repeatability. First-time routing claims need unseen tasks. [Fixed-recipe workload](https://github.com/othercriteria/harness-lab/issues/282) · [Pooled selection](https://github.com/othercriteria/harness-lab/issues/283) · [History-aware routing](https://github.com/othercriteria/harness-lab/issues/284)
 
 Each attempt links to a run identifier and SHA-256 of its trial summary. Dispatch, guarded-pilot return and observed-verdict offsets share one monotonic clock per recipe. Review can start as soon as the sealed result exists and can overlap teardown. The dispatcher proceeds when both the pilot has returned and the review receipt is available. Subtracting pilot return from verdict measures the additional wait after teardown. Total review effort was unobserved. [Frozen design and chronological verdicts](../../results/whole-workload-pilot.json)
