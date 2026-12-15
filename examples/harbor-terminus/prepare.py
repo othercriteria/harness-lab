@@ -295,6 +295,29 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
+    if task == "query-optimize":
+        # This upstream test reads only image fixtures. Certify it before removing the
+        # image database so that runtime checks always see the transferred database.
+        fixed_check = "test_compare_golden_vs_my_sql_query_correctness"
+        node = f"/tests/test_outputs.py::{fixed_check}"
+        receipt = "/opt/query-optimize-fixtures.sha256"
+        dockerfile += (
+            f"RUN --network=none /usr/local/bin/python3.13 -m pytest -q -p no:cacheprovider {node} "
+            f"&& sha256sum /app/oewn.sqlite /app/my-sql-query.sql /tests/golden.sql /tests/test_outputs.py > {receipt} "
+            "&& rm /app/oewn.sqlite\n"
+        )
+        pytest = "/usr/local/bin/python3.13 -m pytest"
+        if verifier.count(pytest) != 1:
+            raise ValueError("Expected one query-optimize pytest invocation")
+        verifier = verifier.replace(
+            pytest,
+            "reference_args=()\n"
+            f"if sha256sum --check --status {receipt}; then\n"
+            f"  echo 'Build-verified reference check: {fixed_check} (matching fixture hashes)'\n"
+            f"  reference_args=(-k 'not {fixed_check}')\n"
+            "fi\n"
+            f'{pytest} "${{reference_args[@]}}"',
+        )
     if task in ("multi-source-data-merger", "sparql-university"):
         if task == "multi-source-data-merger":
             lock_name = "merger-verifier-linux-amd64.txt"
