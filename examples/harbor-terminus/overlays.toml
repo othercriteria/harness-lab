@@ -106,3 +106,11 @@ digest = "bfc2a235f2ceea64ffb1ffc5529c2acebf570bff61f3668f0e5669ef570c17d4"
 artifacts = ["/app/repo"]
 control_file = "repo/harbor-control.txt"
 apt = ["git", "python3"]
+
+[query-optimize]
+digest = "28de7da87004eab5b29bd5eaf1823579bc5b73ccea4b80349a5623185770da14"
+artifacts = [
+  "/app/sol.sql",
+  "/app/oewn.sqlite",
+  { source = "/logs/artifacts", exclude = ["*"] },
+]

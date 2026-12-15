@@ -1,0 +1,328 @@
+{
+  "task": "query-optimize",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "169496ea6843cb403b0860132675baf7aa0df0ac8b86221068e27d86395260f4",
+  "base": "52d4d357b46c5b4d34af9a77078f1428d1058835",
+  "seed": 23940,
+  "agent_seconds": 900,
+  "verifier_seconds": 1800,
+  "design": "One warm Worker attempt per recipe at seed 23940. Original task deadlines and upstream grading. Inspect ordered output equality, database integrity, comment-free single-statement brief, median solution/golden timings and final handoff separately. Run one additional matched seed (23941), reported separately, if full reviewed acceptance differs, or if materially different query plans separate by at least 25 percent in candidate median runtime. No replacement of graded failures.",
+  "images": {
+    "agent": "sha256:4e96637e85f33c6fede45107bde35799191e487607d881cd7211f2c088a5f785",
+    "verifier": "sha256:9d3b065c363f5c76051cb51aa27f7919f3f3318c1a507c117cd2425ace48565a"
+  },
+  "blind_interpretation_sha256": "dc4c14a2990410144d106894d67299fab99fe1edd9ad38f589f64552b6b84035",
+  "blind_sql_sha256": "63820b6e64fd8db27915ea060753b76708b921e74df7b20ed139a5a07a3048d1",
+  "db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+  "freeze_sha256": "e71b2b5f45a54a26378779fcfc90034578e886d6ba32b212a2198001ae8b5f8a",
+  "prepared_manifest_sha256": "c6477c7d65a7cf044bf87696090bfec892df04e74f2f55dbadc27fb381042e80",
+  "upstream_checks_sha256": "2068ae80c57af8d52a7ae510f0666732c057806e556b480970f36f14bae683f6",
+  "profiles": {
+    "swift-inkling-iq4nl-b13171-32k-dspark-n7": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+    "qwen4-35b-iq4xs-32k-low-mtp2": "60324b65e295a6467acaafd37600af2f510303a6f9475309a4e0f2b88842aa62"
+  },
+  "controls": [
+    {
+      "trial": "hx-query-optimize-nop-4164183a08",
+      "result_sha256": "cb9c6ec094f5d4ed3dd11bb9cb3498f82176fc040cc09c3ead86437f1c00b3fd",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "failed",
+        "test_solution_contains_single_sql_query": "failed",
+        "test_solution_is_small": "failed"
+      },
+      "agent_s": 0.001,
+      "verifier_s": 6.087,
+      "agent_end": null,
+      "exception": null,
+      "benchmark": null,
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a"
+    },
+    {
+      "trial": "hx-query-optimize-oracle-4164183a08",
+      "result_sha256": "68b5f3b52a956056943aaee79644b44335e19dbe570c2e6b2d654d9c8e7ae3c2",
+      "reward": 1.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "passed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 0.391,
+      "verifier_s": 15.866,
+      "agent_end": null,
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6602103119948879,
+          "min_s": 0.6482727350085042,
+          "max_s": 0.6929051549814176
+        },
+        "solution": {
+          "median_s": 0.6634537480131257,
+          "min_s": 0.6578505199868232,
+          "max_s": 0.6735986650164705
+        },
+        "speedup_solution_vs_golden": 0.9951112854091922
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "b066e696a6821fa838b8c1600ea3ede09274cc008a3f161ab22bb0a2aa9d3060",
+      "sql_bytes": 1141
+    },
+    {
+      "trial": "hx-query-optimize-worker-control-4164183a08",
+      "result_sha256": "ba62ab9a387553cf9f5338b043197f957444a6135d4d191817362767f8e7aaf6",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "failed",
+        "test_solution_contains_single_sql_query": "failed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 1.7,
+      "verifier_s": 7.868,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": null,
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919",
+      "sql_bytes": 6,
+      "tool_calls": 6,
+      "output_tokens": 0
+    }
+  ],
+  "blind": {
+    "baseline": {
+      "golden": {
+        "fetch_s": 0.7085155080130789,
+        "rows": 500
+      },
+      "starter": {
+        "fetch_s": 501.9920558370068,
+        "rows": 500
+      }
+    },
+    "baseline_log_sha256": "2b23e4559fbdb8561514a8b77cdc553b47dc9640b243559ed513196c8f777e6b",
+    "initial_exit": 1,
+    "diagnostic": "The auxiliary timer measured the immutable reference comparison, then raised KeyError on the candidate warmup. The same sealed candidate was rerun without instrumentation for all five submission checks.",
+    "candidate_exit": 0,
+    "timing": {
+      "iterations": 5,
+      "golden": {
+        "median_s": 0.6581214909965638,
+        "min_s": 0.6483526800002437,
+        "max_s": 0.7032514459860977
+      },
+      "solution": {
+        "median_s": 0.45171019597910345,
+        "min_s": 0.4296573879837524,
+        "max_s": 0.5203375299752224
+      },
+      "speedup_solution_vs_golden": 1.4569551381722832
+    },
+    "summary": "======================= 5 passed, 1 deselected in 8.09s ========================",
+    "grade_sha256": "bd78ed7d792db5bc4a5f73ccda18488cd64ce7c885ef91df15a314ccc0dc1376"
+  },
+  "original_controls": [
+    {
+      "trial": "hx-query-optimize-nop-c1951e1122",
+      "result_sha256": "5578cbe9bded91d450b1abba025239253e3b5fb2ed14d57542b2a9b2a46f7805",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_compare_golden_vs_my_sql_query_correctness": "passed",
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "failed",
+        "test_solution_contains_single_sql_query": "failed",
+        "test_solution_is_small": "failed"
+      },
+      "agent_s": 0.001,
+      "verifier_s": 544.826,
+      "agent_end": null,
+      "exception": null,
+      "benchmark": null,
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a"
+    },
+    {
+      "trial": "hx-query-optimize-oracle-c1951e1122",
+      "result_sha256": "a78ed23cc9b877d75785d50804391a31d5e52b5838326036158821459cb3d069",
+      "reward": 1.0,
+      "valid": true,
+      "checks": {
+        "test_compare_golden_vs_my_sql_query_correctness": "passed",
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "passed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 0.412,
+      "verifier_s": 530.002,
+      "agent_end": null,
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6677111269964371,
+          "min_s": 0.6335604739724658,
+          "max_s": 0.7081725349999033
+        },
+        "solution": {
+          "median_s": 0.6544866969925351,
+          "min_s": 0.6383774839923717,
+          "max_s": 0.69311817799462
+        },
+        "speedup_solution_vs_golden": 1.020205804128136
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "b066e696a6821fa838b8c1600ea3ede09274cc008a3f161ab22bb0a2aa9d3060",
+      "sql_bytes": 1141
+    },
+    {
+      "trial": "hx-query-optimize-worker-control-c1951e1122",
+      "result_sha256": "3d1301e11a065455d2d6f08e5053968ac9c8c10711ff0c523c6f6775e0e69851",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_compare_golden_vs_my_sql_query_correctness": "passed",
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "failed",
+        "test_solution_contains_single_sql_query": "failed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 1.746,
+      "verifier_s": 534.348,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": null,
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919",
+      "sql_bytes": 6,
+      "tool_calls": 6,
+      "output_tokens": 0
+    }
+  ],
+  "original_images": {
+    "agent": "sha256:3502c6b1859c38af8b4e881308e4f65d9779d59910be0f1f747341212f45c377",
+    "verifier": "sha256:956aee90d104382ceb4055f250c2a9987f848cab8a9f7d3fd8500e16c7a5786c"
+  },
+  "identical_agent_filesystem_layers": true,
+  "invariant_check": "Build-certified test_compare_golden_vs_my_sql_query_correctness. Live check of database, starter SQL, golden SQL and test module hashes. Cache misses run the original six tests.",
+  "fast_build_fixture_log": "#12 527.9 1 passed in 527.53s (0:08:47)",
+  "census": {
+    "prior_inventory": "results/harbor-sqlite-recovery.json",
+    "subsequent": [
+      "merge-diff-arc-agi-task",
+      "query-optimize"
+    ],
+    "model_tested": 20,
+    "release_tasks": 89,
+    "remaining": 69
+  },
+  "integrity_controls": {
+    "changed": "dc6abfa4da68cb2c80e17d540c3fff9e2121c7937504cfede816bdd6e5481c21",
+    "missing": "fb4560c0a1448d9bfd4f9d08a151a55ea78aca5786fb506fa7d8d46e021188b9"
+  },
+  "cells": [
+    {
+      "label": "swift-worker-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "trial": "h79-query-optimize-swift-worker-001",
+      "result_sha256": "f44f38ee9c7787411bc3a6f2512feceb603cfee626efa46aaea9fae86c74a6c3",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 163.87,
+      "verifier_s": 17.679,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6529357169929426,
+          "min_s": 0.6268249659915455,
+          "max_s": 0.7592806039901916
+        },
+        "solution": {
+          "median_s": 0.9356347940047272,
+          "min_s": 0.8679307979764417,
+          "max_s": 1.0054733130091336
+        },
+        "speedup_solution_vs_golden": 0.6978531807247473
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "c1ad9f6dda4269d16aa511084f1646a1a8a9e995bf9dd3dc1d57c4c9173a96c4",
+      "sql_bytes": 1049,
+      "tool_calls": 8,
+      "output_tokens": 5326,
+      "comment_free": true,
+      "handoff_review": "The independent Python row construction really compared all 500 rows; the observed one-run SQL time was 0.966 s. It disclosed the starter timeout. The timeout appears at o0004, separately from the linked timing at o0006. Its description of a single GROUP BY is imprecise: the SQL groups both the joined statistics and the word/synset pairs.",
+      "approach": "Compute statistics and rank all word/synset pairs before the final limit.",
+      "reviewed_pass": false
+    },
+    {
+      "label": "q4-worker-001",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "trial": "h79-query-optimize-q4-worker-001",
+      "result_sha256": "9e39aeb79208983f8ed2496af3fa89f6acb0da07127f1ca898fe2f8857b9735a",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 294.305,
+      "verifier_s": 17.119,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6661693210189696,
+          "min_s": 0.6573171339987312,
+          "max_s": 0.6864692099916283
+        },
+        "solution": {
+          "median_s": 0.827273097995203,
+          "min_s": 0.8176049250178039,
+          "max_s": 0.8596480169799179
+        },
+        "speedup_solution_vs_golden": 0.8052592579564729
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "83467f9c4f9b7e44fb237700d2dcba26a3d9036edfb7ed8211774da68bbfc6a3",
+      "sql_bytes": 1187,
+      "tool_calls": 13,
+      "output_tokens": 4390,
+      "comment_free": true,
+      "handoff_review": "Substantiated the 500 output rows, candidate timing on the original database, byte equality to the original query on an indexed copy, and a faster comparison on a reduced copy. The agent disclosed its timeout on the full unindexed starter. Its final file listing and standalone MD5 were weaker evidence of integrity than the independent grader's successful comparison to the expected SHA-256.",
+      "approach": "Group senses by word/synset, rank all groups by word with ROW_NUMBER, separately aggregate joined data by word, then order and limit.",
+      "reviewed_pass": false
+    }
+  ],
+  "followup_decision": {
+    "add_pair": false,
+    "reason": "Both submitted the correct ordered rows, preserved the database and failed only the upstream runtime test. Both ranked synsets across all words before the final LIMIT. The larger candidate median was 1.13 times the smaller, below the frozen 1.25 threshold."
+  },
+  "followup_cells": [],
+  "restored": true
+}
