@@ -51,7 +51,7 @@ NATIVE_ARTIFACT = re.compile(
     r"|context-\d+(?:\.usage)?\.json|control-result\.json|supplied-history\.json)\Z"
 )
 ARTIFACT = re.compile(
-    r"(?:context-\d+(?:\.usage)?\.json|behavioral-verification\.json|spec-blocker-claim\.json|final-handoff\.json|review-handoff\.json|finalization-review\.json|outer-adjudication\.json|summary\.json|trajectory\.json|changes\.diff|reviewed-changes\.diff|acceptance-review\.json|agent-config\.json|sampling\.json|inputs\.json|request-\d+\.(?:request\.json|response\.bin|timing\.json)|tool-\d+\.(?:request\.json|result\.json|cleanup\.json|stdout\.bin|stderr\.bin)|verification\.(?:result\.json|cleanup\.json))\Z"
+    r"(?:context-\d+(?:\.usage)?\.json|read-usage\.json|behavioral-verification\.json|spec-blocker-claim\.json|final-handoff\.json|review-handoff\.json|finalization-review\.json|outer-adjudication\.json|summary\.json|trajectory\.json|changes\.diff|reviewed-changes\.diff|acceptance-review\.json|agent-config\.json|sampling\.json|inputs\.json|request-\d+\.(?:request\.json|response\.bin|timing\.json)|tool-\d+\.(?:request\.json|result\.json|cleanup\.json|stdout\.bin|stderr\.bin)|verification\.(?:result\.json|cleanup\.json))\Z"
 )
 RECOVERY_ARTIFACT = re.compile(
     r"(?:case-a|case-b)/(?:"

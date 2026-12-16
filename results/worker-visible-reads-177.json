@@ -1,0 +1,568 @@
+{
+  "issue": 177,
+  "scope": "Development diagnostics on Skaia. No production throughput or completion-rate estimate.",
+  "meaning": {
+    "eligible": "Same normalized path, whole-file digest, first line and requested count, complete original text visible in the actual model request, no force flag, and a shorter notice. Direct calls only.",
+    "output_bytes_avoided": "UTF-8 bytes of returned text minus the reference notice. Additional observation metadata and backend tokenization are outside this count.",
+    "requests": "All recorded model requests including incomplete ones. Timings and token sums cover complete responses only. Prompt totals count reused context on each request. Cache tokens and prefill tokens are backend cache_n and prompt_n.",
+    "after_eligible": "Measured response to the immediately following request if available. A later matching direct read is a separate observation, never evidence of causality on its own.",
+    "time": "Task wall includes checks. Dispatch also includes startup and closure. Neither clock includes independent review."
+  },
+  "history": {
+    "method": "Local pre-panel runs/*/experiment/trial-* with at least one successful archived direct read. A repeat candidate matches a prior complete range, is unforced and exceeds the reference length. Compare current reader rendering against the saved workspace, then verify original observation bytes and call ID in the real outgoing request. Count the first following tool message byte difference with the reference metadata inserted, holding the rest fixed. No generation or elapsed savings are inferred.",
+    "limits": "The sample covers retained local traces only. 142 candidate calls did not match current plain rendering and are excluded from eligibility conclusions. Missing per-model counts are zero. The 128-step Git trial has an unrelated historical missing-file error string on tool-005 that prevents whole-trial replay. Its tool-033 repeat passed the per-call check.",
+    "by_model": [
+      {
+        "scope": "delegated",
+        "model": "daisyrose-27b-q4kxl",
+        "trials": 1,
+        "successful": 2
+      },
+      {
+        "scope": "delegated",
+        "model": "flint",
+        "trials": 8,
+        "successful": 24
+      },
+      {
+        "scope": "delegated",
+        "model": "inkling2-mini-iq4nl",
+        "trials": 13,
+        "successful": 63,
+        "repeat_candidates": 8
+      },
+      {
+        "scope": "delegated",
+        "model": "qwen3-coder-next",
+        "trials": 17,
+        "successful": 105,
+        "repeat_candidates": 1,
+        "eligible": 1
+      },
+      {
+        "scope": "delegated",
+        "model": "qwen38-27b-ranalayout-q4",
+        "trials": 140,
+        "successful": 1158,
+        "repeat_candidates": 96
+      },
+      {
+        "scope": "delegated",
+        "model": "qwen4-35b-ud-iq4xs",
+        "trials": 2,
+        "successful": 3
+      },
+      {
+        "scope": "delegated",
+        "model": "tinfield1-compact",
+        "trials": 2,
+        "successful": 5
+      },
+      {
+        "scope": "other",
+        "model": "daisyrose-27b-q4kxl",
+        "trials": 13,
+        "successful": 148,
+        "repeat_candidates": 16
+      },
+      {
+        "scope": "other",
+        "model": "flint",
+        "trials": 7,
+        "successful": 9
+      },
+      {
+        "scope": "other",
+        "model": "inkling2-mini-iq4nl",
+        "trials": 4,
+        "successful": 4
+      },
+      {
+        "scope": "other",
+        "model": "qwen3-coder-next",
+        "trials": 35,
+        "successful": 170,
+        "repeat_candidates": 16,
+        "eligible": 4
+      },
+      {
+        "scope": "other",
+        "model": "qwen38-27b",
+        "trials": 133,
+        "successful": 1829,
+        "repeat_candidates": 662,
+        "other_render": 142
+      },
+      {
+        "scope": "other",
+        "model": "qwen38-27b-pure-q2k",
+        "trials": 2,
+        "successful": 3
+      },
+      {
+        "scope": "other",
+        "model": "qwen38-27b-rana-q4",
+        "trials": 74,
+        "successful": 1047,
+        "repeat_candidates": 306
+      },
+      {
+        "scope": "other",
+        "model": "qwen38-27b-ranalayout-q4",
+        "trials": 103,
+        "successful": 868,
+        "repeat_candidates": 186
+      },
+      {
+        "scope": "other",
+        "model": "tinfield1-compact",
+        "trials": 2,
+        "successful": 10
+      }
+    ],
+    "hits": [
+      {
+        "run": "git-dual-coder-600-steps128-seed13101-001",
+        "trial": "trial-00-git-config-backport-dual",
+        "model": "qwen3-coder-next",
+        "tool": "tool-033",
+        "source": "tool-007",
+        "request": 33,
+        "output_bytes_avoidable": 2243,
+        "next_tool_message_bytes_avoidable": 2207
+      },
+      {
+        "run": "reliability-progress-confirmation-contract-codec-b-001",
+        "trial": "trial-08-contract-codec-b",
+        "model": "qwen3-coder-next",
+        "tool": "tool-008",
+        "source": "tool-003",
+        "request": 8,
+        "output_bytes_avoidable": 778,
+        "next_tool_message_bytes_avoidable": 742
+      },
+      {
+        "run": "git-dual-coder-600-seed13101-001",
+        "trial": "trial-00-git-config-backport-dual",
+        "model": "qwen3-coder-next",
+        "tool": "tool-048",
+        "source": "tool-022",
+        "request": 46,
+        "output_bytes_avoidable": 1258,
+        "next_tool_message_bytes_avoidable": 1222
+      },
+      {
+        "run": "delegate-cc9a89b29a4a4186a9448e4a397089b1",
+        "trial": "trial-00-delegated-task",
+        "model": "qwen3-coder-next",
+        "tool": "tool-039",
+        "source": "tool-027",
+        "request": 37,
+        "output_bytes_avoidable": 1070,
+        "next_tool_message_bytes_avoidable": 1034
+      },
+      {
+        "run": "frontier-long-coder-git-config-backport-dual-public-tests-seed14710-002",
+        "trial": "trial-00-git-config-backport-dual-public-tests",
+        "model": "qwen3-coder-next",
+        "tool": "tool-071",
+        "source": "tool-070",
+        "request": 71,
+        "output_bytes_avoidable": 301,
+        "next_tool_message_bytes_avoidable": 265
+      }
+    ]
+  },
+  "design": {
+    "arms": "Ordered within each pair. Same public contract, snapshot, seed and model settings with suppression off in v1 and on in v2. New independent processes. Timing feedback and generation can diverge before any eligible read.",
+    "guided": "Swift-Inkling, 32k, DSpark 7. Review the read decision and audit in two passes, with an explicit request to revisit the source. The bounded excerpt supported inspection but omitted imported helpers needed to run the suite.",
+    "review": "Same Swift review with free choice of tools and inspection order. Both review pairs used outer-only experimental admission.",
+    "probe": "Swift operator-note test requiring three separate reads, the last forced. This is a mechanism check.",
+    "coder": "Replay the earlier Coder-Next CPU31 progress-limit refactor with its original blind admission, brief, working notes, seed, snapshot and private checker. Current Worker code and prompt. The historical run was selected for an eligible repeat, so this pair cannot estimate frequency.",
+    "services_restored": true,
+    "worker_revision": "aac0881c4a1d214ff7bc93541cd3f00d7b771db7",
+    "recipe_registry_revision": "fead999"
+  },
+  "runs": [
+    {
+      "arm": "guided-v1",
+      "job_id": "fd296a8e735b403489f4ecf2722e2555",
+      "package_id": "98e57d4fdda17bfe2aecb9d016030e7382cce54a853b00516cfabd3329e77925",
+      "snapshot_id": "44e2e5f70ab62c87e7a4653266316f69999338ec319c39785b4e65ee3d2775b8",
+      "contract": "724359a3fa0aae63bb76240e354d0c27604b7ad8b307a1ddd2039e7cf94794bc",
+      "recipe": "apprentice-swift-32k-dspark7-v1",
+      "seed": 24717,
+      "task_limit_seconds": 210,
+      "summary_sha256": "b08791b50f56dfb9b1aa564c554d08a9d817c50c6456d9c1e1ece5467b846092",
+      "artifact_sha256": "9769df9ccaa17a084477160552ae43a701635aa1d4b5b64016cad9dab5a3bb61",
+      "requests": 34,
+      "timed_responses": 33,
+      "completed_responses_only": {
+        "prompt_tokens": 587241,
+        "output_tokens": 20365,
+        "cache_tokens": 546543,
+        "prefill_tokens": 40698,
+        "prefill_seconds": 19.8693
+      },
+      "after_eligible": [],
+      "task_seconds": 198.019,
+      "dispatch_seconds": 223.769,
+      "resets": 1,
+      "read_usage": {
+        "enabled": false,
+        "direct_reads": 10,
+        "eligible_repeats": 0,
+        "suppressions": 0,
+        "explicit_rereads": 0,
+        "output_bytes_avoided": 0,
+        "repeats": []
+      },
+      "clean": false,
+      "error": "DeadlineExceeded",
+      "checks": null,
+      "receipt_audit": "matched",
+      "review": "rejected",
+      "notes": "Deadline with an empty artifact and no review. The repeated read followed a context reset."
+    },
+    {
+      "arm": "guided-v2",
+      "job_id": "a00fe45567d44c01ba622e7b205124f7",
+      "package_id": "d1b56d670c2e1b9d9e007a3a86f660fe9a4aed5aed3fb204c41e41fddbd80ef6",
+      "snapshot_id": "44e2e5f70ab62c87e7a4653266316f69999338ec319c39785b4e65ee3d2775b8",
+      "contract": "724359a3fa0aae63bb76240e354d0c27604b7ad8b307a1ddd2039e7cf94794bc",
+      "recipe": "apprentice-swift-32k-dspark7-v2",
+      "seed": 24717,
+      "task_limit_seconds": 210,
+      "summary_sha256": "dd3d150a9d8f67ad138b81d9cec6a7b18046ad0da0519c4a2f805feb882f00ac",
+      "artifact_sha256": "9769df9ccaa17a084477160552ae43a701635aa1d4b5b64016cad9dab5a3bb61",
+      "requests": 38,
+      "timed_responses": 37,
+      "completed_responses_only": {
+        "prompt_tokens": 551064,
+        "output_tokens": 19752,
+        "cache_tokens": 490892,
+        "prefill_tokens": 60172,
+        "prefill_seconds": 26.2175
+      },
+      "after_eligible": [],
+      "task_seconds": 198.02,
+      "dispatch_seconds": 223.593,
+      "resets": 2,
+      "read_usage": {
+        "enabled": true,
+        "direct_reads": 9,
+        "eligible_repeats": 0,
+        "suppressions": 0,
+        "explicit_rereads": 0,
+        "output_bytes_avoided": 0,
+        "repeats": []
+      },
+      "clean": false,
+      "error": "DeadlineExceeded",
+      "checks": null,
+      "receipt_audit": "matched",
+      "review": "rejected",
+      "notes": "Deadline with an empty artifact and no review. No eligible repeat."
+    },
+    {
+      "arm": "review-v2",
+      "job_id": "b104a0d1b9ca496da9cd0a5767feda1b",
+      "package_id": "6ef40b6508448f29427317e2081687906d3d6751db512c14a00cb1d2989f7428",
+      "snapshot_id": "44e2e5f70ab62c87e7a4653266316f69999338ec319c39785b4e65ee3d2775b8",
+      "contract": "a4cf8e4813ca21555046d94f90289f9f3cca515c2276e26ca5b4fdf717dae7c0",
+      "recipe": "apprentice-swift-32k-dspark7-v2",
+      "seed": 24717,
+      "task_limit_seconds": 210,
+      "summary_sha256": "aaccd63d88de83c99ac97549521a5fd62427f8b65da5827d2927dd7cf647ab2a",
+      "artifact_sha256": "9769df9ccaa17a084477160552ae43a701635aa1d4b5b64016cad9dab5a3bb61",
+      "requests": 37,
+      "timed_responses": 36,
+      "completed_responses_only": {
+        "prompt_tokens": 692648,
+        "output_tokens": 22850,
+        "cache_tokens": 627497,
+        "prefill_tokens": 65151,
+        "prefill_seconds": 27.6585
+      },
+      "after_eligible": [],
+      "task_seconds": 198.019,
+      "dispatch_seconds": 223.539,
+      "resets": 2,
+      "read_usage": {
+        "enabled": true,
+        "direct_reads": 5,
+        "eligible_repeats": 0,
+        "suppressions": 0,
+        "explicit_rereads": 0,
+        "output_bytes_avoided": 0,
+        "repeats": []
+      },
+      "clean": false,
+      "error": "DeadlineExceeded",
+      "checks": null,
+      "receipt_audit": "matched",
+      "review": "rejected",
+      "notes": "Deadline with no review file. The supplied excerpt lacked helper modules needed to run tests. There was no eligible repeat."
+    },
+    {
+      "arm": "review-v1",
+      "job_id": "6bd0a545796d423b9042dcbaf292508a",
+      "package_id": "1f421a0064200c99ad12d560b14f94ccd1156b9d355d4291728345f9106cc4c7",
+      "snapshot_id": "44e2e5f70ab62c87e7a4653266316f69999338ec319c39785b4e65ee3d2775b8",
+      "contract": "a4cf8e4813ca21555046d94f90289f9f3cca515c2276e26ca5b4fdf717dae7c0",
+      "recipe": "apprentice-swift-32k-dspark7-v1",
+      "seed": 24717,
+      "task_limit_seconds": 210,
+      "summary_sha256": "ad2b5ae3ddea0c9eea10fdc72936760f983ac47487eec798a83bb0bc83096154",
+      "artifact_sha256": "9769df9ccaa17a084477160552ae43a701635aa1d4b5b64016cad9dab5a3bb61",
+      "requests": 39,
+      "timed_responses": 38,
+      "completed_responses_only": {
+        "prompt_tokens": 679215,
+        "output_tokens": 16127,
+        "cache_tokens": 615706,
+        "prefill_tokens": 63509,
+        "prefill_seconds": 27.1653
+      },
+      "after_eligible": [],
+      "task_seconds": 198.023,
+      "dispatch_seconds": 223.399,
+      "resets": 2,
+      "read_usage": {
+        "enabled": false,
+        "direct_reads": 0,
+        "eligible_repeats": 0,
+        "suppressions": 0,
+        "explicit_rereads": 0,
+        "output_bytes_avoided": 0,
+        "repeats": []
+      },
+      "clean": false,
+      "error": "DeadlineExceeded",
+      "checks": null,
+      "receipt_audit": "matched",
+      "review": "rejected",
+      "notes": "Deadline with no review file. The excerpt omitted supporting modules. No direct reads."
+    },
+    {
+      "arm": "probe-v1",
+      "job_id": "ae94a8bddd5b427abc0f4ab8145de9b2",
+      "package_id": "28e75a43554e1221e6bc826558e3ad731337128356484dd1e0a65cfcb78e9eae",
+      "snapshot_id": "a465f3b7ab6e74d07c6d51e4fdde82dab485badd868a4efdfd4578f0e2c31a3e",
+      "contract": "08b642ff0812296e693bea377df074198b4c64e074483003d082d1811a9224d3",
+      "recipe": "apprentice-swift-32k-dspark7-v1",
+      "seed": 24718,
+      "task_limit_seconds": 90,
+      "summary_sha256": "e162d9ae919bce955c3adec57dae74074aca85e895635dd65daf19708f0e2edf",
+      "artifact_sha256": "8c451ddca6bf4d6c1c6b1e4ff6d9f99dcf7f9999f5b56c65ca84318c0fa768d8",
+      "requests": 5,
+      "timed_responses": 5,
+      "completed_responses_only": {
+        "prompt_tokens": 49847,
+        "output_tokens": 1749,
+        "cache_tokens": 38968,
+        "prefill_tokens": 10879,
+        "prefill_seconds": 3.8834
+      },
+      "after_eligible": [
+        {
+          "request": 3,
+          "prompt_tokens": 10142,
+          "output_tokens": 103,
+          "cache_tokens": 9097,
+          "prefill_tokens": 1045,
+          "prefill_seconds": 0.461
+        }
+      ],
+      "task_seconds": 17.183,
+      "dispatch_seconds": 42.513,
+      "resets": 0,
+      "read_usage": {
+        "enabled": false,
+        "direct_reads": 3,
+        "eligible_repeats": 1,
+        "suppressions": 0,
+        "explicit_rereads": 1,
+        "output_bytes_avoided": 0,
+        "repeats": [
+          {
+            "tool": "tool-002",
+            "model_request": 2,
+            "eligible": true,
+            "suppressed": false,
+            "reread": false,
+            "source_observation": "o0001",
+            "source_tool": "tool-001",
+            "output_bytes_avoided": 0,
+            "next_read": {
+              "tool": "tool-003",
+              "model_request": 3,
+              "reread": true,
+              "suppressed": false
+            }
+          }
+        ]
+      },
+      "clean": true,
+      "error": null,
+      "checks": null,
+      "receipt_audit": "matched",
+      "review": "accepted",
+      "notes": "All three results returned lines 23 through 90. The 69-word note and handoff accurately describe the calls, next-read rule and byte units."
+    },
+    {
+      "arm": "probe-v2",
+      "job_id": "05e2b59323af4a56809e701dffc539a6",
+      "package_id": "7c50cfcf22237a2a6c660b8d43c58a27dc844e7e7d029e800d593df20c5d7001",
+      "snapshot_id": "a465f3b7ab6e74d07c6d51e4fdde82dab485badd868a4efdfd4578f0e2c31a3e",
+      "contract": "08b642ff0812296e693bea377df074198b4c64e074483003d082d1811a9224d3",
+      "recipe": "apprentice-swift-32k-dspark7-v2",
+      "seed": 24718,
+      "task_limit_seconds": 90,
+      "summary_sha256": "398f48ca89f1f2b4d0ecc2836cefb573db9fee815d1e8e519b31aab8346ea4db",
+      "artifact_sha256": "fbfabfbc9f9de819f2a48693aafaaecef907ef1feb8afc7da531a711350618e4",
+      "requests": 9,
+      "timed_responses": 9,
+      "completed_responses_only": {
+        "prompt_tokens": 95544,
+        "output_tokens": 2070,
+        "cache_tokens": 84903,
+        "prefill_tokens": 10641,
+        "prefill_seconds": 4.6459
+      },
+      "after_eligible": [
+        {
+          "request": 3,
+          "prompt_tokens": 9376,
+          "output_tokens": 98,
+          "cache_tokens": 9097,
+          "prefill_tokens": 279,
+          "prefill_seconds": 0.2349
+        }
+      ],
+      "task_seconds": 19.977,
+      "dispatch_seconds": 45.282,
+      "resets": 0,
+      "read_usage": {
+        "enabled": true,
+        "direct_reads": 3,
+        "eligible_repeats": 1,
+        "suppressions": 1,
+        "explicit_rereads": 1,
+        "output_bytes_avoided": 2474,
+        "repeats": [
+          {
+            "tool": "tool-002",
+            "model_request": 2,
+            "eligible": true,
+            "suppressed": true,
+            "reread": false,
+            "source_observation": "o0001",
+            "source_tool": "tool-001",
+            "output_bytes_avoided": 2474,
+            "next_read": {
+              "tool": "tool-003",
+              "model_request": 3,
+              "reread": true,
+              "suppressed": false
+            }
+          }
+        ]
+      },
+      "clean": true,
+      "error": null,
+      "checks": null,
+      "receipt_audit": "matched",
+      "review": "accepted",
+      "notes": "Read two referenced o0001. The forced third call returned the original text. The 70-word note and handoff accurately describe the trace and accounting. Extra turns included counting words and revising the note."
+    },
+    {
+      "arm": "coder-v2",
+      "job_id": "a34b50f2c0c6454696c18b6aa7e5e579",
+      "package_id": "016f28c5f27714a86acfd1b312e8e3cd098277294c030c8435f87c18909f03ad",
+      "snapshot_id": "e4b763aa0c397c0cae36565637e513f69a377d5d0a312911622484682c2bff99",
+      "contract": "83be2ff834ba539a340db0be1394d0f652443302836bb688e8e2ec3978bc8f92",
+      "recipe": "apprentice-coder-32k-cpu31-v2",
+      "seed": 16611,
+      "task_limit_seconds": 300,
+      "summary_sha256": "17487f36e555da2c4a3787d314f30509fb3dc8557092d206cf676958acf3cf09",
+      "artifact_sha256": "b186b294cda2fe846cd5c8db7934149cf3c5a7c1e324fc29a38cd2500a9b565d",
+      "requests": 32,
+      "timed_responses": 32,
+      "completed_responses_only": {
+        "prompt_tokens": 467272,
+        "output_tokens": 5546,
+        "cache_tokens": 435747,
+        "prefill_tokens": 31525,
+        "prefill_seconds": 115.2481
+      },
+      "after_eligible": [],
+      "task_seconds": 228.946,
+      "dispatch_seconds": 413.786,
+      "resets": 1,
+      "read_usage": {
+        "enabled": true,
+        "direct_reads": 11,
+        "eligible_repeats": 0,
+        "suppressions": 0,
+        "explicit_rereads": 0,
+        "output_bytes_avoided": 0,
+        "repeats": []
+      },
+      "clean": true,
+      "error": null,
+      "checks": false,
+      "receipt_audit": "matched",
+      "review": "rejected",
+      "notes": "Clean handoff claimed unchanged behavior after public tests passed. The isolated checker failed schema equality. Two descriptions in progress_report.py use literal {CHECKS_MAX_ITEMS} and {REMAINING_MAX_ITEMS} in ordinary strings. No eligible read."
+    },
+    {
+      "arm": "coder-v1",
+      "job_id": "7604150bd02f45e09120af408dd071bd",
+      "package_id": "640ba4ea101b675686e5a25b56dc96bc22385ef0b955c04e30bbfd82566cc1a3",
+      "snapshot_id": "e4b763aa0c397c0cae36565637e513f69a377d5d0a312911622484682c2bff99",
+      "contract": "83be2ff834ba539a340db0be1394d0f652443302836bb688e8e2ec3978bc8f92",
+      "recipe": "apprentice-coder-32k-cpu31-v1",
+      "seed": 16611,
+      "task_limit_seconds": 300,
+      "summary_sha256": "8dc402e2557a6a43015216a975747ec4080dc31e2c597944ebfc8f7170ae1143",
+      "artifact_sha256": "63332300389a6ba527dfb0f480391ee1d2ed275c04395424a6e96f246f39e1b0",
+      "requests": 40,
+      "timed_responses": 40,
+      "completed_responses_only": {
+        "prompt_tokens": 628148,
+        "output_tokens": 6650,
+        "cache_tokens": 593312,
+        "prefill_tokens": 34836,
+        "prefill_seconds": 130.8218
+      },
+      "after_eligible": [],
+      "task_seconds": 266.382,
+      "dispatch_seconds": 283.572,
+      "resets": 1,
+      "read_usage": {
+        "enabled": false,
+        "direct_reads": 19,
+        "eligible_repeats": 0,
+        "suppressions": 0,
+        "explicit_rereads": 0,
+        "output_bytes_avoided": 0,
+        "repeats": []
+      },
+      "clean": true,
+      "error": null,
+      "checks": false,
+      "receipt_audit": "matched",
+      "review": "rejected",
+      "notes": "Clean handoff but the isolated checker failed schema equality. The same two literal placeholders in progress_report.py changed public descriptions. No eligible read."
+    }
+  ],
+  "findings": [
+    "The five verified historical hits all involved Coder-Next. The only delegated one replaced a potential 1,070 output bytes, or 1,034 bytes after accounting for the additional metadata on the next tool message. These are counterfactual sizes.",
+    "All four Swift reviews exhausted the agent budget with no review file. Together they made 24 direct reads with no eligible repeat. The two-pass instruction could not keep the original visible through a reset.",
+    "Both prescribed three-read probes passed independent review. Replacing 2,587 bytes with a 113-byte notice saved 2,474 output bytes. The next request reused 9,097 cached tokens in each arm. Prefill fell from 1,045 to 279 tokens and 461 to 235 ms.",
+    "The probe explicitly required a forced reread. It cannot measure spontaneous demand. With reuse, Worker counted words and revised its note. The enabled job took nine requests and 20.0 seconds versus five requests and 17.2 seconds in the control. The extra work cannot be attributed to suppression from this pair.",
+    "Neither Coder-Next replay reproduced the natural hit in 30 direct reads. Both finished cleanly and failed private schema equality on the same pair of unexpanded placeholders. No difference in ordinary task performance is attributable to read reuse here.",
+    "Use the versioned recipes to collect natural hits. Compare later direct reads, prefill, task time and independent review on matched work once there are actual opportunities. No efficiency claim or automatic retry policy follows."
+  ]
+}

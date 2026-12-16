@@ -77,6 +77,7 @@ def landing_facts(identifier, store=STORE):
         "seed": request["seed"],
         "task_ceiling_seconds": registration["task_seconds"],
         "worker_seconds": result["worker_task_seconds"],
+        **({"read_usage": result["read_usage"]} if "read_usage" in result else {}),
         "dispatch_seconds": state["dispatch_seconds"],
         "clean_completion": result["clean_agent_completion"],
         "frozen_check_passed": result["checks_passed"],

@@ -36,6 +36,7 @@ class ObservationHistory:
         self.records = {}
         self.expose_ids = expose_ids
         self.visible_messages = {}
+        self.read_sources = {}
         self.current_context_ids = set()
         self.masked = set()
         self.save_manifest()
@@ -117,14 +118,17 @@ class ObservationHistory:
         }
 
     def prior_file_read(self, metadata):
-        keys = ("path", "file_sha256", "start_line", "max_lines")
+        from harness_lab.tools.read_file import range_key
+
+        if metadata.get("range_clipped") is not False:
+            return None
         for identifier in reversed(self.records):
             previous = self.records[identifier].get("file_read", {})
             if (
                 identifier in self.current_context_ids
                 and previous.get("contents_returned") is True
                 and previous.get("range_clipped") is False
-                and all(previous.get(k) == metadata.get(k) for k in keys)
+                and range_key(previous) == range_key(metadata)
             ):
                 return identifier
         return None

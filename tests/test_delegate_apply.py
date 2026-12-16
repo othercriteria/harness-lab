@@ -203,6 +203,7 @@ class ApplyTests(unittest.TestCase):
                 "result": result
                 | {
                     "worker_task_seconds": 72,
+                    "read_usage": {"enabled": True, "direct_reads": 2},
                     "clean_agent_completion": False,
                     "checks_passed": True,
                 }
@@ -224,6 +225,7 @@ class ApplyTests(unittest.TestCase):
             self.assertEqual(facts["recipe_task"], "old-recipe")
             self.assertTrue(facts["frozen_check_passed"])
             self.assertFalse(facts["clean_completion"])
+            self.assertEqual(facts["read_usage"]["direct_reads"], 2)
             preview = landing.disclosure_preview(facts)
             self.assertEqual(preview, {
                 "format": "applied-proposal-v1",

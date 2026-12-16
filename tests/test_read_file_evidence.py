@@ -8,7 +8,7 @@ from pathlib import Path
 
 import harness_lab.tools.read_file as read_file
 from harness_lab.context.observations import ObservationHistory
-from harness_lab.evidence.reads import verify_reads
+from harness_lab.evidence.reads import ReadUsage, read_decision, verify_reads
 
 
 class ReadAuditTests(unittest.TestCase):
@@ -169,3 +169,57 @@ class ReadAuditTests(unittest.TestCase):
                 self.log_read(1, raw, missing, call_type=kind)
                 with self.assertRaisesRegex(ValueError, error):
                     verify_reads(self.root, self.limits)
+
+    def test_disabled_replay_counts_only_visible_unforced_opportunities(self):
+        self.repeated_read("words " * 50)
+        self.limits["deduplicate_file_reads"] = False
+        name = "tool-002.result.json"
+        result = json.loads((self.root / name).read_bytes())
+        result["visible"] = read_file.read(self.workspace, {"path": "notes"})
+        self.save(name, result)
+        usage = verify_reads(self.root, self.limits)["read_usage"]
+        self.assertFalse(usage["enabled"])
+        self.assertEqual(usage["eligible_repeats"], 1)
+        self.assertEqual(usage["suppressions"], 0)
+        self.assertEqual(usage["output_bytes_avoided"], 0)
+        self.assertIsNone(usage["repeats"][0]["next_read"])
+        self.save("read-usage.json", {**usage, "suppressions": 1})
+        with self.assertRaisesRegex(ValueError, "usage differs"):
+            verify_reads(self.root, self.limits)
+        (self.root / "read-usage.json").unlink()
+        self.save("request-002.request.json", {"messages": []})
+        self.assertEqual(
+            verify_reads(self.root, self.limits)["read_usage"]["eligible_repeats"], 0
+        )
+        self.save(name, {**result, "read_decision": {"eligible": True}})
+        with self.assertRaisesRegex(ValueError, "decision differs"):
+            verify_reads(self.root, self.limits)
+
+    def test_follow_up_requires_same_identity_in_a_later_request(self):
+        tracker = ReadUsage(True)
+        self.assertEqual(tracker.summary()["direct_reads"], 0)
+        (self.workspace / "notes").write_text("hello " * 60)
+        full = read_file.read(self.workspace, {"path": "notes"})
+        meta = full["file_read"]
+
+        def decision(reread):
+            return read_decision(full, "o0001", "tool-001", reread, True)
+
+        tracker.record("tool-002", 2, meta, decision(False))
+        tracker.record("tool-003", 2, meta, decision(True))
+        tracker.record("tool-004", 3, {**meta, "max_lines": 12}, decision(True))
+        tracker.record(
+            "tool-005", 4, {**meta, "file_sha256": "changed"}, decision(True)
+        )
+        self.assertIsNone(tracker.summary()["repeats"][0]["next_read"])
+        tracker.record("tool-006", 5, meta, decision(False))
+        tracker.record("tool-007", 6, meta, decision(True))
+        self.assertEqual(
+            [r["next_read"]["tool"] for r in tracker.summary()["repeats"]],
+            ["tool-006", "tool-007"],
+        )
+        self.assertFalse(
+            read_decision({"output": "ok"}, "o0001", "tool-001", False, True)[
+                "eligible"
+            ]
+        )

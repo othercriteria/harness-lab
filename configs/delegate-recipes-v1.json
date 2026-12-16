@@ -198,6 +198,116 @@
       "protocol_path": "configs/recipe-inputs/7ac072b67177295a-protocol.json",
       "protocol_sha256": "7ac072b67177295a61f76db392acc800998dd5144608b34d66720d6c47e72d5f",
       "qualification": "Swift-Inkling with the DSpark depth-seven serving profile from the eight-seed ladder comparison. Bounded Worker maintenance use."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-qwen-32k-128req-v2",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "server_config_path": "configs/recipe-inputs/2e562a10a26b9377-servers.json",
+      "server_config_sha256": "2e562a10a26b93775969ed2140b6b353206fc3270d12f0466dff7a4a18339d61",
+      "protocol_path": "configs/recipe-inputs/16d45a30eabddfb0-protocol.json",
+      "protocol_sha256": "16d45a30eabddfb0d2b09291dea40546c1b35ccea85774704d078388e8a5c35d",
+      "qualification": "For new 600 s Worker trials under issue #90. Model performance at the higher request limit is unmeasured. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-inkling-iq4nl-32k-128req-v2",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "server_config_path": "configs/recipe-inputs/8be95b865b47d313-servers.json",
+      "server_config_sha256": "8be95b865b47d31347da7742f8415cb7686c0875a1ffe986bbda10336bda9ac7",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "For new 600 s Worker trials under issue #90. Model performance at the higher request limit is unmeasured. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v2",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "server_config_path": "configs/recipe-inputs/60f2e939cdc3302e-servers.json",
+      "server_config_sha256": "60f2e939cdc3302e1c294323e2014fddeff64bef60a0d069cbb8dfce4e8d4a4b",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "RTX 4090 native timing replay with a two-token Q8_0 DSpark draft and target microbatch 512. Uses the existing Inkling 128-request protocol. See results/inkling-throughput-124.json. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-qwen4-32k-dogfood-v2",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "server_config_path": "configs/recipe-inputs/9343e66398aec94a-servers.json",
+      "server_config_sha256": "9343e66398aec94a58d8578526a0b7f9aee79b015c05ca4b39bf27d3c3bdaed3",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Use only the monitored 24 GiB placement qualified for this host. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-swift-32k-dogfood-v2",
+      "profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "server_config_path": "configs/recipe-inputs/c9c6ec73e63c0846-servers.json",
+      "server_config_sha256": "c9c6ec73e63c08464028cbe3ea8b0a57c30aebaa2ae7bd6a996ca56ce5b5bf53",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Exploratory recipe. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-daisy-32k-dogfood-v2",
+      "profile": "daisyrose-27b-q4kxl-32k-medium",
+      "server_config_path": "configs/recipe-inputs/bf0ecb8297010268-servers.json",
+      "server_config_sha256": "bf0ecb8297010268ae5c74ce8ed22dac69cab0732b8d69945395b2917222c221",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Exploratory recipe. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-loop3-32k-dogfood-v2",
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "server_config_path": "configs/recipe-inputs/055cdc7e4258f77b-servers.json",
+      "server_config_sha256": "055cdc7e4258f77b594de106e25b46cb14d62082d84a5596a04914af05e3c94e",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "First bounded dogfood screen on skaia. Shared 32K, 128-request Worker protocol. Exploratory recipe. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-swift-32k-dspark7-v2",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "server_config_path": "configs/recipe-inputs/764ee23aa73f597a-servers.json",
+      "server_config_sha256": "764ee23aa73f597a451a09d20cfbbbf8486fd4b3c0c8c4468a11c93fef14aa3f",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "Swift-Inkling with the DSpark depth-seven serving profile from the eight-seed ladder comparison. Bounded Worker maintenance use. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-coder-32k-cpu31-v2",
+      "profile": "routing-coder-32k-cpu31-fit1536-temp06",
+      "server_config_path": "configs/recipe-inputs/aa4ecf4640015a9e-servers.json",
+      "server_config_sha256": "aa4ecf4640015a9e77f4d8fb92ba04794a0f8cb996431fc3ee06bca74ecdd922",
+      "protocol_path": "configs/recipe-inputs/4dd341bb7755c447-protocol.json",
+      "protocol_sha256": "4dd341bb7755c447cdddf43f81e0da51efa9a680e6164c94a9a8405e3f134c0e",
+      "qualification": "Exact visible read reuse enabled. Other settings match apprentice-coder-32k-cpu31-v1."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-inkling-iq4nl-64k-dspark2-ub512-128req-v2",
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512",
+      "server_config_path": "configs/recipe-inputs/8ae65654774c66e9-servers.json",
+      "server_config_sha256": "8ae65654774c66e93d765d07a2f78337bc1b54f5e9e73eaaaf0e0527f222535b",
+      "protocol_path": "configs/recipe-inputs/37ea546533715e81-protocol.json",
+      "protocol_sha256": "37ea546533715e815b482381fcf34801ff5003631d9896fb17ba2359e499add4",
+      "qualification": "Exact visible read reuse enabled. Other settings match apprentice-inkling-iq4nl-64k-dspark2-ub512-128req-v1."
     }
   ]
 }

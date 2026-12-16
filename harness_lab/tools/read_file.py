@@ -51,6 +51,17 @@ TOOL = {
 }
 
 
+def reference(identifier):
+    return (
+        f"Unchanged requested range is already in your current context at {identifier}."
+        " Use reread=true to receive the text again."
+    )
+
+
+def range_key(metadata):
+    return tuple(metadata[k] for k in ("path", "file_sha256", "start_line", "max_lines"))
+
+
 def validate(value):
     if (
         not isinstance(value, dict)

@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 from types import SimpleNamespace
 
+from harness_lab.evidence.reads import ReadUsage, read_decision
 from harness_lab.inference.http import NoRedirect
 from harness_lab.inference.preloop import (
     REPLY_FLOOR,
@@ -514,9 +515,7 @@ class LocalModel:
         body = json.dumps(payload).encode()
         if len(body) > self.limits.get("max_request_bytes", 131072):
             raise DeadlineExceeded("Serialized request byte cap exceeded")
-        if self.history is not None and self.limits.get(
-            "deduplicate_file_reads", False
-        ):
+        if self.history is not None and self.limits.get("read_file", False):
             self.history.note_current_context(payload["messages"])
         if self.calls == 0 and self.prefix_warmup is not None:
             from harness_lab.inference.prefix_warmup import verify_scored_prefix
@@ -884,6 +883,9 @@ class LocalModel:
                     else action["command"],
                     plain_text=plain_text,
                 )
+                if "read_receipt" in action:
+                    identifier = observation["extra"]["observation_id"]
+                    self.history.read_sources[identifier] = action["read_receipt"]
         elif plain_text:
             from harness_lab.context.observations import literal_observation
 
@@ -979,7 +981,11 @@ class IsolatedEnvironment:
         if self.checks is not None:
             self.checks.mkdir()
         self.deduplicate_file_reads = deduplicate_file_reads
+
         self.read_tools = set()
+        self.read_usage = ReadUsage(deduplicate_file_reads)
+        if read_file:
+            self.read_usage.publish(output)
         self.timeout = timeout
         self.tool_call_limit = tool_call_limit
         self.max_command_bytes = max_command_bytes
@@ -1134,24 +1140,26 @@ class IsolatedEnvironment:
                 started = time.monotonic()
                 output = self.read_workspace(arguments)
                 metadata = output.get("file_read")
-                if (
-                    self.deduplicate_file_reads
-                    and not arguments["reread"]
-                    and metadata
-                    and self.history
-                ):
-                    identifier = self.history.prior_file_read(metadata)
-                    notice = (
-                        f"Unchanged requested range is already in your current context at {identifier}."
-                        " Use reread=true to receive the text again."
-                    )
-                    if identifier is not None and len(output["output"]) > len(notice):
-                        output["output"] = notice
-                        output["file_read"] = {
-                            **metadata,
-                            "contents_returned": False,
-                            "context_observation_id": identifier,
-                        }
+                from harness_lab.tools.read_file import reference
+
+                identifier = (
+                    self.history.prior_file_read(metadata)
+                    if metadata and self.history else None
+                )
+                decision = read_decision(
+                    output,
+                    identifier,
+                    self.history.read_sources.get(identifier) if identifier else None,
+                    arguments["reread"],
+                    self.deduplicate_file_reads,
+                )
+                if decision["suppressed"]:
+                    output["output"] = reference(identifier)
+                    output["file_read"] = {
+                        **metadata,
+                        "contents_returned": False,
+                        "context_observation_id": identifier,
+                    }
                 if self.agent_deadline is not None:
                     output["remaining_agent_seconds"] = max(
                         0.0, round(self.agent_deadline - time.monotonic(), 1)
@@ -1176,11 +1184,17 @@ class IsolatedEnvironment:
                         "ok": output["returncode"] == 0,
                         "executed": False,
                         "read_only": True,
+                        "read_decision": decision,
                         "cleanup_required": False,
                         "wall_seconds": time.monotonic() - started,
                         "visible": output,
                     },
                 )
+                action["read_receipt"] = prefix.name
+                self.read_usage.record(
+                    prefix.name, action.get("model_request"), metadata, decision
+                )
+                self.read_usage.publish(self.output)
                 self.read_tools.add(self.calls)
                 return output
             if action.get("tool") == NAME:

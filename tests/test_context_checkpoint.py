@@ -586,6 +586,40 @@ class CheckpointTests(unittest.TestCase):
             report,
         )
 
+    def test_exact_repeat_then_forced_reread_in_real_worker(self):
+        from harness_lab.evidence.reads import verify_reads
+
+        workspace = self.root / "workspaces/0000"
+        workspace.mkdir(parents=True)
+        text = "café\r\n" * 90
+        (workspace / "module.py").write_bytes(text.encode())
+        self.env = IsolatedEnvironment(
+            self.env.runtime, workspace, self.root, 10, structured_finalization=True,
+            read_file=True, deduplicate_file_reads=True,
+        )
+        self.env.history = self.model.history
+        self.limits.update(read_file=True, deduplicate_file_reads=True)
+        self.model.fresh_context = None
+        self.run_sequence(response_plan=[
+            call("read_file", {"path": "module.py", "reread": n == 3}, f"call-{n}")
+            for n in range(1, 4)
+        ] + [self.terminal_call()])
+        visible = self.read("tool-002.result.json")["visible"]
+        self.assertFalse(visible["file_read"]["contents_returned"])
+        self.assertIn("reread=true", visible["output"])
+        self.assertEqual(self.read("tool-003.result.json")["visible"]["output"], text)
+        usage = verify_reads(self.root, self.limits)["read_usage"]
+        self.assertEqual(usage, self.read("read-usage.json"))
+        self.assertEqual(usage["direct_reads"], 3)
+        self.assertEqual(usage["eligible_repeats"], 1)
+        self.assertEqual(usage["suppressions"], 1)
+        self.assertEqual(usage["explicit_rereads"], 1)
+        self.assertEqual(usage["output_bytes_avoided"], len(text.encode()) - len(visible["output"].encode()))
+        repeat, = usage["repeats"]
+        self.assertEqual(repeat["source_tool"], "tool-001")
+        self.assertTrue(repeat["next_read"]["reread"])
+        self.assertNotIn("read_decision", self.requests[2]["messages"][-1]["content"])
+
     def test_read_file_checkpoint_boundary_and_real_context_reset_force_contents(self):
         self.env.workspace = self.root / "workspace"
         self.env.workspace.mkdir()
@@ -614,6 +648,7 @@ class CheckpointTests(unittest.TestCase):
         )
         self.assertEqual(len(self.perform_options), 0)
         self.assertEqual(self.env.read_tools, {1, 3})
+        self.assertEqual(self.read("read-usage.json")["eligible_repeats"], 0)
         self.assertTrue(
             self.read("tool-003.result.json")["visible"]["file_read"][
                 "contents_returned"

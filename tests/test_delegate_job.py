@@ -556,6 +556,13 @@ class DelegateJobTests(unittest.TestCase):
         jobs.atomic(trial / "request-001.request.json", {"messages": []})
         return package, run, workspace
 
+    def test_read_summary_travels_with_the_worker_result(self):
+        package, run, _ = self.collection_fixture()
+        path = run / "experiment/trial-00-delegated-task/summary.json"
+        usage = {"enabled": True, "direct_reads": 0, "eligible_repeats": 0}
+        jobs.atomic(path, {**jobs.read(path), "read_usage": usage})
+        self.assertEqual(jobs.collect(self.job, package, run)["read_usage"], usage)
+
     def test_check_evidence_must_match_exported_artifact(self):
         package, run, workspace = self.collection_fixture()
         result = jobs.collect(self.job, package, run)
