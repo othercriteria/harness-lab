@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 prepare = import_module("examples.harbor-terminus.prepare")
+resources = import_module("examples.harbor-terminus.container_resources")
 
 
 class HarborOverlayTests(unittest.TestCase):
@@ -233,7 +234,8 @@ source $HOME/.local/bin/env
             updated = target / "prepared" / task
             self.assertFalse((old / prepare.VERIFIER_COMPOSE).exists())
             self.assertEqual(
-                (updated / prepare.VERIFIER_COMPOSE).read_text(), prepare.VERIFIER_INIT
+                (updated / prepare.VERIFIER_COMPOSE).read_text(),
+                prepare.BOUNDED_VERIFIER,
             )
             for name in ("task.toml", "tests/test.sh"):
                 self.assertEqual(
@@ -255,42 +257,39 @@ source $HOME/.local/bin/env
                 prepare.upgrade_verifier(root / "another", task, target)
             self.assertFalse((root / "another/prepared").exists())
 
-    def test_model_dispatch_only_rejects_exact_admitted_legacy_bytes(self):
+            compose = old / prepare.VERIFIER_COMPOSE
+            compose.write_text(prepare.VERIFIER_INIT)
+            prepare.upgrade_verifier(root / "from-init", task, source)
+            receipt = json.loads(
+                (root / "from-init/build" / task / "derivation.json").read_bytes()
+            )
+            self.assertEqual(receipt["revision"], "verifier-resources-v1")
+            self.assertEqual(
+                receipt["original_prepared_files_sha256"][
+                    str(prepare.VERIFIER_COMPOSE)
+                ],
+                hashlib.sha256(prepare.VERIFIER_INIT.encode()).hexdigest(),
+            )
+            self.assertEqual(compose.read_text(), prepare.VERIFIER_INIT)
+            for custom in ("services: {main: {init: false}}", ""):
+                compose.write_text(custom)
+                with self.assertRaisesRegex(ValueError, "already defines"):
+                    prepare.upgrade_verifier(root / "custom", task, source)
+            compose.unlink()
+            with (old / "task.toml").open("a") as stream:
+                stream.write("cpus = 8\n")
+            with self.assertRaisesRegex(ValueError, "already defines"):
+                prepare.upgrade_verifier(root / "custom", task, source)
+
+    def test_dispatch_requires_bounded_overlay_unless_reproducing(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             task = "log-summary-date-ranges"
-            source = root / "prepared" / task
-            bindings = root / "build" / task
-            (source / "tests").mkdir(parents=True)
-            bindings.mkdir(parents=True)
-            script = source / "tests/test.sh"
-            script.write_text("exit 0\n")
-            images = {"agent": "agent-id", "verifier": "verifier-id"}
-            (bindings / "images.json").write_text(json.dumps(images))
-            overlay = bindings / "overlay.json"
-            overlay.write_text('{"trial_artifacts":["/app/summary.csv"]}')
-            receipt = (
-                json.dumps(prepare.verifier_derivation(source, bindings), indent=2)
-                + "\n"
-            )
-            catalog = root / "backports.json"
-            catalog.write_text(
-                json.dumps(
-                    {
-                        "preparations": [
-                            {
-                                "task": task,
-                                "image_ids": images,
-                                "derived_task_digest": "sha256:test",
-                                "derivation_receipt_sha256": hashlib.sha256(
-                                    receipt.encode()
-                                ).hexdigest(),
-                            }
-                        ]
-                    }
-                )
-            )
-            with patch.object(prepare, "VERIFIER_BACKPORTS", catalog):
+            compose = root / "prepared" / task / prepare.VERIFIER_COMPOSE
+            compose.parent.mkdir(parents=True)
+            for text in (None, prepare.VERIFIER_INIT, "services: {}"):
+                if text is not None:
+                    compose.write_text(text)
                 with self.assertRaisesRegex(
                     ValueError, "--upgrade-verifier-from"
                 ) as error:
@@ -298,17 +297,56 @@ source $HOME/.local/bin/env
                 self.assertIn("--exact-preparation", str(error.exception))
                 prepare.check_verifier_reuse(root, task, exact_preparation=True)
                 prepare.check_verifier_reuse(root, prepare.NATIVE_LAYOUT)
-                compose = source / prepare.VERIFIER_COMPOSE
-                compose.write_text("services: {main: {init: false}}")
-                prepare.check_verifier_reuse(root, task)
-                compose.write_text(prepare.VERIFIER_INIT)
-                prepare.check_verifier_reuse(root, task)
-                compose.unlink()
-                script.write_text("exit 1\n")
-                prepare.check_verifier_reuse(root, task)
-                script.write_text("exit 0\n")
-                overlay.write_text('{"trial_artifacts":["/app/other.csv"]}')
-                prepare.check_verifier_reuse(root, task)
+            compose.write_text(prepare.BOUNDED_VERIFIER)
+            prepare.check_verifier_reuse(root, task)
+
+    def test_verifier_checks_kernel_limits_and_distinguishes_pressure_from_denial(self):
+        limits = {
+            "cpu.max": "200000 100000",
+            "memory.max": str(4 << 30),
+            "memory.swap.max": "0",
+            "pids.max": "256",
+        }
+        sample = {"cgroup": "main", "limits": {"main": limits}}
+        resources.check_limits(sample, 2, 4, 256)
+        for key in limits:
+            with patch.dict(limits, {key: "max 100000" if key == "cpu.max" else "max"}):
+                with self.assertRaisesRegex(RuntimeError, "cgroup limits"):
+                    resources.check_limits(sample, 2, 4, 256)
+        stats = {"memory.events": {"max": 12, "high": 2}, "pids.events": {"max": 0}}
+        self.assertEqual(resources.denials(stats), [])
+        stats["memory.events"]["oom_kill"] = 1
+        stats["pids.events"]["max"] = 3
+        self.assertEqual(resources.denials(stats), ["oom_kill", "pids.max"])
+
+    def test_service_evidence_omits_environment_and_reports_ancestors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            leaf = root / "docker" / "container"
+            leaf.mkdir(parents=True)
+            (root / "docker" / "memory.max").write_text("1000")
+            (leaf / "memory.max").write_text("max")
+            (leaf / "memory.events").write_text("oom 0\n")
+            (leaf / "pids.events").write_text("max 1\n")
+            info = {
+                "State": {"Pid": 100},
+                "Config": {
+                    "Env": ["SENSITIVE=private-value"],
+                    "Labels": {"com.docker.compose.service": "main"},
+                },
+                "HostConfig": {"PidsLimit": 16},
+                "Image": "image",
+                "Id": "id",
+            }
+            with (
+                patch.object(resources, "CGROUP", root),
+                patch.object(resources, "group", return_value=leaf),
+            ):
+                entry = resources.service_record(info, root / "controller")
+            self.assertNotIn("private-value", json.dumps(entry))
+            self.assertFalse(entry["under_controller_cgroup"])
+            self.assertEqual(entry["limits"]["docker"]["memory.max"], "1000")
+            self.assertEqual(entry["start"]["pids.events"]["max"], 1)
 
 
 class ReasoningReplayTests(unittest.TestCase):

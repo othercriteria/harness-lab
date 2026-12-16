@@ -5,9 +5,18 @@ import json
 import subprocess
 from pathlib import Path
 
+from container_resources import Resources, VerifierResourceExhausted, check_limits
 from harbor.agents.base import BaseAgent
+from harbor.environments.docker.docker import DockerEnvironment
 from harbor.verifier.verifier import Verifier
-from prepare import CONTROL_FILE, WORKDIR
+from prepare import (
+    BOUNDED_VERIFIER,
+    CONTROL_FILE,
+    VERIFIER_CPUS,
+    VERIFIER_GIB,
+    VERIFIER_PIDS,
+    WORKDIR,
+)
 from worker_profile import QWEN_PROFILE, budget_arguments, loop_flags, starter_flags
 
 EXAMPLE = Path(__file__).resolve().parent
@@ -203,7 +212,46 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
             )
 
 
-class ControlVerifier(Verifier):
+class LabDocker(DockerEnvironment):
+    """Inspect the pinned single-step projects before any artifact upload."""
+
+    async def start(self, force_build):
+        await super().start(force_build)
+        role = {"environment": "agent", "tests": "verifier"}[self.environment_dir.name]
+        self.resources = Resources(self.trial_paths.trial_dir, self.session_id, role)
+        compose = self.environment_dir / "docker-compose.yaml"
+        if (
+            role == "verifier"
+            and compose.is_file()
+            and compose.read_bytes() == BOUNDED_VERIFIER.encode()
+        ):
+            check_limits(
+                self.resources.main, VERIFIER_CPUS, VERIFIER_GIB, VERIFIER_PIDS
+            )
+
+    async def stop(self, delete):
+        try:
+            if hasattr(self, "resources") and "failures" not in self.resources.data:
+                self.resources.finish()
+        finally:
+            await super().stop(delete)
+
+
+class LabVerifier(Verifier):
+    """Keep raw verifier logs but withhold a score after a hard resource denial."""
+
+    async def verify(self):
+        try:
+            return await super().verify()
+        finally:
+            failures = self.environment.resources.finish()
+            if any("cgroup disappeared" in v for v in failures.values()):
+                raise RuntimeError(f"Lost verifier resource evidence: {failures}")
+            if failures:
+                raise VerifierResourceExhausted(str(failures))
+
+
+class ControlVerifier(LabVerifier):
     """Observe the scripted control after the standard artifact transfer, before grading."""
 
     async def verify(self):
