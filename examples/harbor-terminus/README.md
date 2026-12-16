@@ -304,7 +304,7 @@ The external pi adapter stages the pinned CLI on the controller and routes its n
 
 The calendar task exercises all three agents on a fresh set of constraints and checks integrity of the inputs after submission. [Generation budgets and calendar scheduling](scheduling.md)
 
-On the four accelerated stock Inkling profiles from build `b12966`, Worker interrupts exact reasoning loops by default and returns working notes through one copy with a warning. The newer registry-sampled `b13171` profiles use blocking requests by default. [Qualifying the newer backend](https://github.com/othercriteria/harness-lab/issues/303) Use `--no-worker-reasoning-loop` for a blocking comparison. The Coq replay and live pilot give the observed trigger positions, costs and outcomes. [Running the detector and interpreting its results](reasoning-repetition.md#running-the-online-detector)
+Harbor Worker streams and interrupts exact reasoning loops by default on five stock Inkling profiles. These are the four accelerated `b12966` profiles and `inkling-iq4nl-b13171-32k-dspark-n7`. Worker retries with a warning and keeps the reasoning through one copy when it fits. Swift, DSpark 2 and DFlash 2 on `b13171` still default to blocking. Use `--no-worker-reasoning-loop` for a blocking comparison. [Detection and recovery](reasoning-repetition.md#running-the-online-detector) · [Stock DSpark 7 qualification](reasoning-repetition.md#stock-dspark-7-on-b13171)
 
 The offline multi-source data merger uses separate pinned agent and verifier images. Its supplemental audit checks all four merged rows and all three conflict records. [Prepare and audit the data merger](merger.md)
 

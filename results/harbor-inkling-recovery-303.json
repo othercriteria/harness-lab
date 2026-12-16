@@ -1,0 +1,557 @@
+{
+  "task": "query-optimize",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "169496ea6843cb403b0860132675baf7aa0df0ac8b86221068e27d86395260f4",
+  "base": "a42300e6a77e948ac7413278d8c21b9309b6bf01",
+  "seed": 23940,
+  "agent_seconds": 900,
+  "verifier_seconds": 1800,
+  "design": "Diagnostics on archived 001 and 009-011, zero actions executed. Then a blocking control and recovery default, same seed, current async starter on both. Keep both outcomes including non-use. One attempt per condition, no outcome selection. Development data only.",
+  "images": {
+    "agent": "sha256:4e96637e85f33c6fede45107bde35799191e487607d881cd7211f2c088a5f785",
+    "verifier": "sha256:9d3b065c363f5c76051cb51aa27f7919f3f3318c1a507c117cd2425ace48565a"
+  },
+  "db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+  "first_request_diff": [
+    "stream",
+    "stream_options"
+  ],
+  "freeze_sha256": "8c7f1808faa68f1604798d7a8646423992d433327deff157c80fdeb83e3b0664",
+  "prepared_manifest_sha256": "c6477c7d65a7cf044bf87696090bfec892df04e74f2f55dbadc27fb381042e80",
+  "upstream_checks_sha256": "2068ae80c57af8d52a7ae510f0666732c057806e556b480970f36f14bae683f6",
+  "adapter_sha256": {
+    "examples/harbor-terminus/trial.py": "bb0f8186adb140bade0cad3168ce29d5e6f824f72dac3d640f79063618531543",
+    "examples/harbor-terminus/worker_loop.py": "7549b30507e64a2e370a719e8cbe87a3773406d9f524dd7446f38eb1bc9a2591",
+    "examples/harbor-terminus/worker_profile.py": "193ef56b21798fffb29b347969c98159b15ed3e9acd3605cceda634144618938"
+  },
+  "calibration": {
+    "scope": "Pinned server, no proposed actions executed. First request pair, real disconnect at a synthetic threshold, three archived failures independently fitted on the native template, fresh request 9 and separate retry from the saved trace.",
+    "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+    "profile_sha256": "397cd53dd89718aea099b338a224a9a7dc4fa06352cb41afdb70e8b6eab631b8",
+    "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+    "backend_revision": "88405c1afe4557e6e90e078650d94d61a3a568aa",
+    "source_sha256": {
+      "server-task.cpp": "fcd51200c59b3b8caf93c898831f2e9a9491fd4ba69b865887b9442370f28faf",
+      "server-context.cpp": "7b2786eb888209041e7218de667ebe1c69db605f3d42729f9e0675a0983aacc5"
+    },
+    "first_template_sha256": "47414f108f0636ba1f84d31a8598599c9d498d27d213361a040e1b9ca0beb01e",
+    "semantic_pair_equal": true,
+    "completed": [
+      {
+        "label": "ordinary",
+        "usage": {
+          "completion_tokens": 96,
+          "prompt_tokens": 18467,
+          "total_tokens": 18563,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "delta": 96,
+        "draft_proposals": 257
+      },
+      {
+        "label": "cached",
+        "usage": {
+          "completion_tokens": 96,
+          "prompt_tokens": 18467,
+          "total_tokens": 18563,
+          "prompt_tokens_details": {
+            "cached_tokens": 18463
+          }
+        },
+        "delta": 96,
+        "draft_proposals": 219
+      },
+      {
+        "label": "after",
+        "usage": {
+          "completion_tokens": 64,
+          "prompt_tokens": 18467,
+          "total_tokens": 18531,
+          "prompt_tokens_details": {
+            "cached_tokens": 18463
+          }
+        },
+        "delta": 64,
+        "draft_proposals": 133
+      },
+      {
+        "label": "blocking",
+        "usage": {
+          "completion_tokens": 74,
+          "prompt_tokens": 4699,
+          "total_tokens": 4773,
+          "prompt_tokens_details": {
+            "cached_tokens": 4499
+          }
+        },
+        "delta": 74,
+        "finish": "tool_calls",
+        "tool": "bash",
+        "response_sha256": "26b84619057c4645588abe9a53cbfea50663c704e71c38935c420b715a0eea04"
+      },
+      {
+        "label": "streamed",
+        "usage": {
+          "completion_tokens": 74,
+          "prompt_tokens": 4699,
+          "total_tokens": 4773,
+          "prompt_tokens_details": {
+            "cached_tokens": 4695
+          }
+        },
+        "delta": 74,
+        "finish": "tool_calls",
+        "tool": "bash",
+        "response_sha256": "c818c5ee6fac2dcd5acfac4ab1f2014316eea293ba253d74e30d31b77f12aa9c"
+      },
+      {
+        "label": "live9",
+        "usage": {
+          "completion_tokens": 1009,
+          "prompt_tokens": 18467,
+          "total_tokens": 19476,
+          "prompt_tokens_details": {
+            "cached_tokens": 4695
+          }
+        },
+        "delta": 1009,
+        "finish": "tool_calls",
+        "tool": "bash",
+        "response_sha256": "699e819fbe7e11dca07f38f7644a7255578446e431eb84355dd3b665bca13475"
+      },
+      {
+        "label": "saved-retry",
+        "usage": {
+          "completion_tokens": 137,
+          "prompt_tokens": 21381,
+          "total_tokens": 21518,
+          "prompt_tokens_details": {
+            "cached_tokens": 18463
+          }
+        },
+        "delta": 137,
+        "finish": "tool_calls",
+        "tool": "bash",
+        "response_sha256": "1f7c3a3b6b44e26d76565dd60e70f29a09105cca51aae1add0652c71cb78a7aa"
+      }
+    ],
+    "forced_disconnect": {
+      "accounting_sha256": "574e515da2c155f4379d5eea32328d42b5cc8dcd7dea46bdffdb4b14fc53e7c4",
+      "charge": 64,
+      "basis": "owned_metrics_upper_bound",
+      "exact": false,
+      "cap": 1024,
+      "active_decoded": 58,
+      "observed_bytes": 193,
+      "before": 193,
+      "after": 257,
+      "reconcile_ms": 71.19
+    },
+    "archived_wordnet": {
+      "9": {
+        "source_receipt": "interrupted",
+        "trigger_byte": 17972,
+        "loop_start_byte": 9227,
+        "first_copy_end_byte": 9810,
+        "source_prefix_sha256": "bf21ae7f8999547dbbc1838ecfee03a273c07a7a46a7603951f219df0fea7247",
+        "copies": 15,
+        "probes": [
+          {
+            "start_byte": 0,
+            "input_tokens": 21381,
+            "available_completion_tokens": 11131
+          }
+        ],
+        "status": "full",
+        "minimum_reply_tokens": 1024,
+        "start_byte": 0,
+        "retained_bytes": 9810
+      },
+      "10": {
+        "source_receipt": "interrupted",
+        "trigger_byte": 12339,
+        "loop_start_byte": 3635,
+        "first_copy_end_byte": 4179,
+        "source_prefix_sha256": "e3f23f864a8c6d68f7d57a2fd5e2bd960665672f8a709e0293c6e325b4afe381",
+        "copies": 16,
+        "probes": [
+          {
+            "start_byte": 0,
+            "input_tokens": 19799,
+            "available_completion_tokens": 12713
+          }
+        ],
+        "status": "full",
+        "minimum_reply_tokens": 1024,
+        "start_byte": 0,
+        "retained_bytes": 4179
+      },
+      "11": {
+        "source_receipt": "interrupted",
+        "trigger_byte": 11590,
+        "loop_start_byte": 2938,
+        "first_copy_end_byte": 4174,
+        "source_prefix_sha256": "86669f0491d3e870b8a9c11c662f769a7e66069e45b9be7c502ae577b7b5cd8f",
+        "copies": 7,
+        "probes": [
+          {
+            "start_byte": 0,
+            "input_tokens": 19849,
+            "available_completion_tokens": 12663
+          }
+        ],
+        "status": "full",
+        "minimum_reply_tokens": 1024,
+        "start_byte": 0,
+        "retained_bytes": 4174
+      }
+    }
+  },
+  "retrospective_scope": "Prior registered Harbor h79 trials with results, stock DSpark 7, blocking. Counts per recorded complete response. Tool proposals can include incomplete calls. Timing and trajectories after hypothetical interruptions are unknown.",
+  "retrospective": [
+    {
+      "panel": "draft-transfer-001",
+      "trial": "h79-overfull-hbox-ds7-s19672-001",
+      "reward": 0.0,
+      "responses": 52,
+      "tool_proposals": 50,
+      "length": 3,
+      "length_no_tool": 2,
+      "hits": [
+        {
+          "request": "request-007",
+          "finish": "length",
+          "actions": 0,
+          "trigger": {
+            "period_paragraphs": 27,
+            "copies": 13,
+            "block_bytes": 662,
+            "reasoning_position_bytes": 33821
+          },
+          "sha256": "1a061809934e2bd5fe254cd2b275c003c78cbac44b478ba9e162dc279e7839b5"
+        }
+      ]
+    },
+    {
+      "panel": "draft-transfer-001",
+      "trial": "h79-overfull-hbox-ds7-s19673-001",
+      "reward": 0.0,
+      "responses": 18,
+      "tool_proposals": 18,
+      "length": 0,
+      "length_no_tool": 0,
+      "hits": []
+    },
+    {
+      "panel": "harbor-arc-sweep-001",
+      "trial": "h79-merge-diff-arc-agi-task-ds7-worker-s23931",
+      "reward": 1.0,
+      "responses": 20,
+      "tool_proposals": 20,
+      "length": 0,
+      "length_no_tool": 0,
+      "hits": []
+    },
+    {
+      "panel": "harbor-arc-sweep-001",
+      "trial": "h79-merge-diff-arc-agi-task-ds7-worker-s23932",
+      "reward": 1.0,
+      "responses": 17,
+      "tool_proposals": 17,
+      "length": 0,
+      "length_no_tool": 0,
+      "hits": []
+    },
+    {
+      "panel": "harbor-query-optimize-recipes-001",
+      "trial": "h79-query-optimize-stock7-worker-001",
+      "reward": 1.0,
+      "responses": 11,
+      "tool_proposals": 11,
+      "length": 0,
+      "length_no_tool": 0,
+      "hits": []
+    },
+    {
+      "panel": "harbor-starter-bash-001",
+      "trial": "h79-query-optimize-stock-async-001",
+      "reward": 0.0,
+      "responses": 11,
+      "tool_proposals": 8,
+      "length": 3,
+      "length_no_tool": 3,
+      "hits": [
+        {
+          "request": "request-008",
+          "finish": "tool_calls",
+          "actions": 1,
+          "trigger": {
+            "period_paragraphs": 4,
+            "copies": 16,
+            "block_bytes": 544,
+            "reasoning_position_bytes": 32809
+          },
+          "sha256": "aca87ca08281b6837d5081c1dcc0f69919eab6781fc258a0741a2fb492cf323e"
+        },
+        {
+          "request": "request-009",
+          "finish": "length",
+          "actions": 0,
+          "trigger": {
+            "period_paragraphs": 3,
+            "copies": 15,
+            "block_bytes": 583,
+            "reasoning_position_bytes": 17972
+          },
+          "sha256": "61ae184f3eece8dd6c8bb797fb06f9e999ba69b0fbf2f277e429b5d0f64cacf9"
+        },
+        {
+          "request": "request-010",
+          "finish": "length",
+          "actions": 0,
+          "trigger": {
+            "period_paragraphs": 4,
+            "copies": 16,
+            "block_bytes": 544,
+            "reasoning_position_bytes": 12339
+          },
+          "sha256": "8195aaa029eb7802a1b7bdb5c681869a4524a8934c82123eacde43c20c1d49df"
+        },
+        {
+          "request": "request-011",
+          "finish": "length",
+          "actions": 0,
+          "trigger": {
+            "period_paragraphs": 6,
+            "copies": 7,
+            "block_bytes": 1236,
+            "reasoning_position_bytes": 11590
+          },
+          "sha256": "2e2199ee57e6d6501dc06f320174fffd1bc06df2062e0ee1a49a797e101c226d"
+        }
+      ]
+    },
+    {
+      "panel": "harbor-starter-bash-001",
+      "trial": "h79-query-optimize-stock-off-001",
+      "reward": 0.0,
+      "responses": 16,
+      "tool_proposals": 16,
+      "length": 0,
+      "length_no_tool": 0,
+      "hits": []
+    },
+    {
+      "panel": "harbor-starter-bash-001",
+      "trial": "h79-query-optimize-stock-sync-001",
+      "reward": 0.0,
+      "responses": 11,
+      "tool_proposals": 11,
+      "length": 0,
+      "length_no_tool": 0,
+      "hits": []
+    },
+    {
+      "panel": "harbor-starter-directed-001",
+      "trial": "h79-query-optimize-direct-async-001",
+      "reward": 0.0,
+      "responses": 22,
+      "tool_proposals": 22,
+      "length": 0,
+      "length_no_tool": 0,
+      "hits": []
+    },
+    {
+      "panel": "harbor-starter-directed-001",
+      "trial": "h79-query-optimize-direct-sync-001",
+      "reward": 0.0,
+      "responses": 17,
+      "tool_proposals": 17,
+      "length": 0,
+      "length_no_tool": 0,
+      "hits": []
+    }
+  ],
+  "cells": [
+    {
+      "label": "stock-blocking-001",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "mode": "async",
+      "flags": [
+        "--no-worker-reasoning-loop"
+      ],
+      "trial": "h79-query-optimize-stock-blocking-001",
+      "result_sha256": "6087d26b5e5a164c3cb15646c9f7d0c1305818c486a5907652c9d21aeaf086ca",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 688.085,
+      "verifier_s": 17.248,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6484427039977163,
+          "min_s": 0.6319476469652727,
+          "max_s": 0.6574563509784639
+        },
+        "solution": {
+          "median_s": 0.8864305460010655,
+          "min_s": 0.8517973580164835,
+          "max_s": 0.8966151300119236
+        },
+        "speedup_solution_vs_golden": 0.7315211630770414
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "1d610aee9c24eebe1e86a3579d69a02c7d89f3aea349b7625332e90a3db6f77d",
+      "sql_bytes": 1096,
+      "tool_calls": 19,
+      "output_tokens": 11022,
+      "starter_wall_s": 519.162,
+      "starter_waits_s": [
+        60.0,
+        120.0,
+        120.0,
+        164.03
+      ],
+      "policy": {
+        "interrupt_repeated_reasoning": false,
+        "preloop_recovery": false
+      },
+      "warm_scored_equal_except_max_tokens": true,
+      "effective_config_sha256": "96c060f3eb89f36d6057d3797b37bc8d691b6f8c7edf2c613be9924f2cb8814f",
+      "first_request_sha256": "6e301bec442ce63d3fe6dfb64d1e4fb5ca0e8187446abf64d9a4f0da447993bd",
+      "warm_request_sha256": "296f18cda44b91b6ea9444067e1bdbbac8ffed5bbe7f44464a4ad3917fe97055",
+      "first_usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 4701,
+        "total_tokens": 4759,
+        "prompt_tokens_details": {
+          "cached_tokens": 4697
+        }
+      },
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 19,
+        "tool_calls": 19,
+        "input_tokens": 256916,
+        "output_tokens": 11022,
+        "fresh_context_resets": 0
+      },
+      "requests": 19,
+      "baseline_count": 0,
+      "baseline_s": 0,
+      "interruptions": [],
+      "completed_response_hits": [],
+      "starter_used": true,
+      "handoff_sha256": "832a37a662e9fa35ba114056537741ed8da468c5447121e9ab950c8b53f9298e",
+      "approach": "Ranked synsets across all words before limiting results. Ordinary Bash timed out after 120 seconds, then the async starter finished in 519.16 seconds while Worker wrote and tested its candidate. Tool 17 received the exit status and row count. Tool 18 compared against an empty ordinary-shell file rather than the private starter file.",
+      "handoff_review": "Accurate for this database. Tool 14 diffed all 500 ordered rows against an independent Python aggregation. Worker disclosed the missing direct comparison and limited the roughly two-second measurement to its own environment. Separate upstream timing failed.",
+      "direct_starter_comparison": false,
+      "reviewed_pass": false,
+      "warmup_s": 1.6503
+    },
+    {
+      "label": "stock-recovery-001",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "mode": "async",
+      "flags": [],
+      "trial": "h79-query-optimize-stock-recovery-001",
+      "result_sha256": "b19585d18aef2fd8e342c34d6e7b146eb31469f266249444acb1560f36f54f88",
+      "reward": 1.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "passed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 586.704,
+      "verifier_s": 15.963,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6715646390221082,
+          "min_s": 0.6337819450418465,
+          "max_s": 0.6808347300393507
+        },
+        "solution": {
+          "median_s": 0.6908568749786355,
+          "min_s": 0.6731719140079804,
+          "max_s": 0.7164610640029423
+        },
+        "speedup_solution_vs_golden": 0.9720749164476016
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "1c0e0c4df6023a20f04dc84dc6b5043643a8416ef4403b4584ba0044e6aa3fc9",
+      "sql_bytes": 1228,
+      "tool_calls": 22,
+      "output_tokens": 14740,
+      "starter_wall_s": 531.577,
+      "starter_waits_s": [
+        60.0,
+        120.0,
+        180.0,
+        93.036,
+        0.0
+      ],
+      "policy": {
+        "interrupt_repeated_reasoning": true,
+        "preloop_recovery": true,
+        "paragraph_repetition_min_copies": 3,
+        "inline_reasoning_repetition": true
+      },
+      "warm_scored_equal_except_max_tokens": true,
+      "effective_config_sha256": "81522f2a4c2db4247b0d54364584876c1518bf26bfe71578a9728c6b6381cc53",
+      "first_request_sha256": "5b488bcad609cc8322ea890c9ae580f204f19eb1b21a6bfd89a5db12015457cd",
+      "warm_request_sha256": "1d87a9bf362d5d0bfa6db34afd48f5ee176ce022eff8ce3152b947a1dee63fbb",
+      "first_usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 4701,
+        "total_tokens": 4759,
+        "prompt_tokens_details": {
+          "cached_tokens": 4697
+        }
+      },
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 23,
+        "tool_calls": 22,
+        "input_tokens": 342684,
+        "output_tokens": 14740,
+        "completed_request_prompt_tokens": 342684,
+        "completed_request_output_tokens": 14740,
+        "interrupted_token_reserve": 0,
+        "completion_budget_spent": 14740,
+        "fresh_context_resets": 0
+      },
+      "requests": 23,
+      "baseline_count": 23,
+      "baseline_s": 0.5518,
+      "interruptions": [],
+      "completed_response_hits": [],
+      "starter_used": true,
+      "handoff_sha256": "6fecb7675df974f8d00a71822bb50dec8c035fa2b6ec2155c22f1da5f1da7ea7",
+      "approach": "Materialized qualifying words and ranked synsets for that set. The 531.58-second async starter returned timing and row count. The ordinary shell could not open the pickle in private scratch. An independent Python calculation and candidate comparison ran while the starter was active.",
+      "handoff_review": "The SQL passed all five upstream checks, and the full independent ordered comparison of 500 rows is supported by tools 11 and 12. Worker disclosed the unavailable starter output and correctly diagnosed a tuple versus integer bug in tool 21. Its separate claim of a top-ten spot check exceeds the evidence. The check stopped at the first row and was never rerun.",
+      "direct_starter_comparison": false,
+      "reviewed_pass": false,
+      "warmup_s": 1.7621
+    }
+  ],
+  "restored": true,
+  "runtime_note": "Adapter hashes identify the frozen panel. The landing also bounds streamed warmup by the same 90-second default used for blocking. Both warmups finished within that bound.",
+  "comparison_scope": "One fresh attempt per condition, no natural interruptions. The reward difference cannot identify a causal recovery effect. Reviewed pass additionally requires an accurate handoff."
+}

@@ -130,7 +130,10 @@ class PreloopTests(unittest.TestCase):
             )
 
         off = {"reasoning_loop": False, "preloop_recovery": False}
-        for profile in p.ACCELERATED_INKLING:
+        defaults = {*p.ACCELERATED_INKLING, "inkling-iq4nl-b13171-32k-dspark-n7"}
+        self.assertCountEqual(p.RECOVERY_PROFILES, defaults)
+        self.assertEqual(len(p.MODEL_PROFILES), len(set(p.MODEL_PROFILES)))
+        for profile in sorted(defaults):
             for flags, expected in [
                 (
                     [],
@@ -155,7 +158,7 @@ class PreloopTests(unittest.TestCase):
                     self.assertEqual(
                         resolve(profile, p.loop_flags(**expected)), expected
                     )
-        for profile in (p.QWEN_PROFILE, p.INKLING_PROFILE):
+        for profile in sorted(set(p.MODEL_PROFILES) - defaults):
             self.assertEqual(resolve(profile, []), off)
             self.assertEqual(
                 resolve(profile, ["--worker-reasoning-loop"]),

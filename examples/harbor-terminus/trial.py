@@ -30,6 +30,7 @@ from worker_profile import (
     QWEN_PROFILE,
     add_budget_arguments,
     budget_arguments,
+    loop_flags,
     loop_policy,
     model_name,
     starter_flags,
@@ -402,6 +403,7 @@ async def main():
                         else []
                     ),
                     *starter,
+                    *loop_flags(**policy),
                     *budget_arguments(
                         "worker",
                         None,
@@ -410,7 +412,7 @@ async def main():
                         args.worker_tool_limit,
                     ),
                 ],
-                input=(root / "prepared" / task / "instruction.md").read_bytes(),
+                input=trial.task.instruction.encode(),
                 check=True,
             )
     if worker_agent or prepared_images or args.task_timeout:

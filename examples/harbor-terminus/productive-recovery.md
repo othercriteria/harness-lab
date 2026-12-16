@@ -41,9 +41,9 @@ We separately replayed 98 newer streams, setting aside two with duplicate eligib
 
 ### Run the three-copy treatment
 
-New Harbor Worker trials on the accelerated Inkling low- and medium-effort profiles enable streaming detection and recovery by default. Worker looks for at least three copies and at least 8,192 repeated bytes across paragraphs. It also checks for exact repetition within a line. On a cut, Worker records the received stream and retries with a warning and the reasoning through one copy, subject to context fit. The first cut is an opportunity to redirect the model. The existing time, token and consecutive-error limits still apply.
+Harbor Worker enables streaming detection and recovery by default on the [qualified stock Inkling profiles](reasoning-repetition.md#running-the-online-detector). Worker looks for at least three copies and at least 8,192 repeated bytes across paragraphs. It also checks for exact repetition within a line. On a cut, Worker records the received stream and retries with a warning and the reasoning through one copy, subject to context fit. The first cut is an opportunity to redirect the model. The existing time, token and consecutive-error limits still apply.
 
-| Comparison on accelerated Inkling | Worker options |
+| Comparison on qualified stock Inkling | Worker options |
 | --- | --- |
 | Current default | None |
 | Blocking transport, with detection off | `--no-worker-reasoning-loop` |
