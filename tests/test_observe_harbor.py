@@ -4,10 +4,96 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from harness_lab.observatory.harbor import HarborCatalog, HarborSource
+from harness_lab.observatory.harbor import HarborCatalog, HarborSource, pytest_cases
+
+
+MIXED_REPORT = """================ test session starts ================
+collected 3 items
+============== short test summary info ==============
+PASSED test_group.py::test_group[0]
+PASSED test_group.py::test_group[2]
+FAILED test_group.py::test_group[1] - AssertionError
+============ 1 failed, 2 passed in 0.03s =============
+"""
 
 
 class HarborObservatoryTests(unittest.TestCase):
+    def test_parameterized_cases_stay_separate_from_grouped_entries_and_reward(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = HarborSource(Path(tmp))
+            trial = source.root / "trial"
+            verifier = trial / "verifier"
+            verifier.mkdir(parents=True)
+            (trial / "result.json").write_text(
+                '{"verifier_result":{"rewards":{"reward":0}},"reward_valid":false}'
+            )
+            ctrf = {"tests": 1, "passed": 0, "failed": 1}
+            (verifier / "ctrf.json").write_text(
+                json.dumps({"results": {"summary": ctrf}})
+            )
+            (verifier / "test-stdout.txt").write_text(MIXED_REPORT)
+            for root in (trial / "agent", trial / "agent/worker"):
+                summary = source.trace_summary(root)
+                self.assertEqual(summary["ctrf_summary"], ctrf)
+                self.assertNotIn("upstream_checks", summary)
+                self.assertEqual(
+                    summary["pytest_cases"],
+                    {"passed": 2, "failed": 1, "total": 3, "deselected": 0},
+                )
+                self.assertEqual(summary["upstream_reward"], 0)
+                self.assertFalse(summary["reward_valid"])
+                with patch.object(source, "text", wraps=source.text) as reader:
+                    source.trace_summary(root, include_evidence=False)
+                    self.assertFalse(
+                        any(c.args[0].parent == verifier for c in reader.call_args_list)
+                    )
+
+    def test_independent_missing_partial_or_oversize_verifier_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = HarborSource(root)
+            verifier = root / "verifier"
+            verifier.mkdir()
+            (root / "result.json").write_text('{"reward_valid":true}')
+            log = verifier / "test-stdout.txt"
+            report = verifier / "ctrf.json"
+            report.write_text('{"results":{"summary":{"tests":9}}}')
+            summary = source.trace_summary(root / "agent")
+            self.assertEqual(summary["ctrf_summary"], {"tests": 9})
+            self.assertIsNone(summary["pytest_cases"])
+            log.write_text(MIXED_REPORT + " " * 262144)
+            self.assertIsNone(source.trace_summary(root / "agent")["pytest_cases"])
+            log.write_text(MIXED_REPORT)
+            for bad in ("{", "[]", '{"results":null}', '{"results":{"summary":42}}'):
+                report.write_text(bad)
+                summary = source.trace_summary(root / "agent")
+                self.assertIsNone(summary["ctrf_summary"])
+                self.assertEqual(summary["pytest_cases"]["total"], 3)
+
+    def test_pytest_uses_selected_cases_and_ignores_warning_counts(self):
+        transcript = MIXED_REPORT.replace(
+            "collected 3 items",
+            "collecting ... collected 4 items / 1 deselected / 3 selected",
+        ).replace(
+            "2 passed in 0.03s",
+            "2 passed, 1 deselected, 2 warnings in 78.30s (0:01:18)",
+        )
+        self.assertEqual(
+            pytest_cases(transcript),
+            {"passed": 2, "failed": 1, "total": 3, "deselected": 1},
+        )
+        for bad in (
+            transcript.replace("4 items", "3 items"),
+            transcript.replace("3 selected", "2 selected"),
+            transcript.replace("1 failed", "1 passed"),
+            transcript.replace("FAILED", "PASSED"),
+            transcript.replace("1 deselected,", "2 deselected,"),
+            transcript.replace("1 failed", "1 error"),
+            transcript.split("FAILED")[0],
+            transcript + transcript,
+        ):
+            self.assertIsNone(pytest_cases(bad))
+
     def test_search_nested_campaign_and_open_trace_by_id_or_legacy_name(self):
         with tempfile.TemporaryDirectory() as tmp:
             parent = Path(tmp) / "harbor-flash-next"

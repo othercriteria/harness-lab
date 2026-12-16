@@ -114,7 +114,7 @@ py="$PWD/.venv/bin/python"
   "$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" "$label"
 ```
 
-Each warm-up sends the Terminus JSON prompt and the public instruction with an empty terminal pane and generates one discarded token. The scored trial starts with the actual pane. The server stays resident between tasks. The 600-second cap applies to agent execution. Read `trials/<name>/result.json` for each phase, `agent/trajectory.json` for the ATIF trace, and `verifier/ctrf.json` for the individual checks. The environment boundary and warm-up receipts sit beside the trial result. A shell timer around the entire command also counts image startup, server loading, artifact transfer, verifier execution and cleanup.
+Each warm-up sends the Terminus JSON prompt and the public instruction with an empty terminal pane and generates one discarded token. The scored trial starts with the actual pane. The server stays resident between tasks. The 600-second cap applies to agent execution. Read `trials/<name>/result.json` for each phase, `agent/trajectory.json` for the ATIF trace, and `verifier/ctrf.json` for the [reporter entries](#verifier-case-counts). The environment boundary and warm-up receipts sit beside the trial result. A shell timer around the entire command also counts image startup, server loading, artifact transfer, verifier execution and cleanup.
 
 ## Run Worker on the same images
 
@@ -195,6 +195,14 @@ When both a parent campaign and its recovery directory are registered, search fo
 Open the loopback address it prints. **Follow newest** selects the latest scored attempt. Each trial lists its runner and model. Worker rows show model requests, tool calls, checkpoints and structured handoffs. Terminus-2 rows show the native trajectory as Harbor publishes it. Expand a turn to see its terminal actions and observed output. **Diff & verification** shows Harbor's upstream reward. Agent and verifier times come from Harbor's phase records. A failed or interrupted attempt stays visible even when it earned a numeric reward. The original Terminus trace lives at `agent/trajectory.json`. Scripted controls are available in the trial directories.
 
 When Harbor records an agent deadline and the final Worker request left a stream, expand **Recorded reasoning before Harbor deadline**. Observatory reads the archive on demand and shows reasoning from intact frames. The detail reports a trailing partial frame if present, the backend timestamp on the last intact frame when available, and Harbor’s separate agent phase end. Exact completion-token usage remains unknown. Detector interruptions continue to show reasoning through their recorded trigger.
+
+### Verifier case counts
+
+For a selected trial, **Pytest cases passed** counts the individual cases in the verifier’s `-rA` summary. The denominator excludes deselected cases. For example, the [fast WordNet verifier](query-optimize.md) runs five cases and deselects one already checked at image build time. The **upstream reward** and its validity still come from Harbor.
+
+Observatory compares the pass and fail rows in `verifier/test-stdout.txt` with pytest’s selection and final totals. It leaves the case count unavailable for partial, inconsistent or unsupported output, including skipped cases, or when the transcript exceeds 256 KiB. If only a CTRF report is usable, the card shows **CTRF entries**. The trace summary exposes `pytest_cases` and `ctrf_summary` separately. The former `upstream_checks` field held only the CTRF summary. Older receipts retain their original fields.
+
+The pinned reporter can group parameter values under one function name. In [portfolio optimization](portfolio-optimization.md), six passing cases produced four entries. Even a failed entry can hide passing cases. [Reproduction and archive audit](portfolio-optimization.md#why-six-cases-became-four-entries)
 
 ### Watch additional panels at the same address
 

@@ -1,0 +1,98 @@
+{
+  "fixture_sha256": "8473072429ff3416401867b8332e527671f6a9adaf305a464bd16b12f48aeef3",
+  "verifier_image": "sha256:5257bbdcba2eb07776fc5d6156cf88f7bde405f14d3623d7536894c35e0ccf23",
+  "pytest": "8.4.1",
+  "pytest_json_ctrf": "0.3.5",
+  "controls": [
+    {
+      "outcomes": "PPP",
+      "exit": 0,
+      "pytest_cases": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "deselected": 0
+      },
+      "ctrf_entries": 1,
+      "entry_status": "passed",
+      "reported_retries": 2,
+      "retained_failure_index": null,
+      "ctrf_sha256": "654f53a96866cd338bec72b97bb90e3139a4920f1683ef8de859005a799cb888",
+      "transcript_sha256": "209b84e8bcd275a581a714d4992789bf5540c39c993572c3eb8d252aeafe647a"
+    },
+    {
+      "outcomes": "FPP",
+      "exit": 1,
+      "pytest_cases": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "deselected": 0
+      },
+      "ctrf_entries": 1,
+      "entry_status": "failed",
+      "reported_retries": 2,
+      "retained_failure_index": 0,
+      "ctrf_sha256": "4b94e78200b7e7965c107f50bcc2aab10f3cffad5291fbfc0e4d7e42a1b408ff",
+      "transcript_sha256": "745ef620cf437b67c6c0f3a67d7560835e99296019ca9045b1d7342e2b9658b8"
+    },
+    {
+      "outcomes": "PFP",
+      "exit": 1,
+      "pytest_cases": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "deselected": 0
+      },
+      "ctrf_entries": 1,
+      "entry_status": "failed",
+      "reported_retries": 2,
+      "retained_failure_index": 1,
+      "ctrf_sha256": "ef3354819280295e658f562177240bf4920347b592520101a293a02cf67279ed",
+      "transcript_sha256": "aaba1e0ae3c1c4eb7bf571cf43ff493f2b77ff324e6d5c8147584f319f01a5fe"
+    },
+    {
+      "outcomes": "PPF",
+      "exit": 1,
+      "pytest_cases": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "deselected": 0
+      },
+      "ctrf_entries": 1,
+      "entry_status": "failed",
+      "reported_retries": 2,
+      "retained_failure_index": 2,
+      "ctrf_sha256": "88c050e91a7d90a4d09cda95fb03af9e6fbc123e106246516a42d52144839ea1",
+      "transcript_sha256": "196ce9c8fc6875024decab9dad328f11b40431adef624bcb66485242ae29f6a7"
+    },
+    {
+      "outcomes": "FFF",
+      "exit": 1,
+      "pytest_cases": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3,
+        "deselected": 0
+      },
+      "ctrf_entries": 1,
+      "entry_status": "failed",
+      "reported_retries": 2,
+      "retained_failure_index": 2,
+      "ctrf_sha256": "580296c2414aa5ad9f4b182903cef0020bccdc251f9a6b62d46e0d98e3a1df05",
+      "transcript_sha256": "130c7143eba29c6781865b9366f3d2c144e9dedeab49209e8b0f4f35eccf32bb"
+    }
+  ],
+  "registered_archive": {
+    "scope": "Trial directories with a CTRF report in the local Harbor registry on 2026-12-16, including controls. Digest covers sorted pairs of CTRF and stdout SHA-256 hashes separated by a space, joined by LF.",
+    "report_pairs_sha256": "2c4b448c176bd933426b23986b514b82907a0c09418199382e13736c5e68ba9e",
+    "reports": 325,
+    "pytest_reports": 316,
+    "pytest_counts_match_ctrf": 309,
+    "rewardkit_matches_named_criteria": 9,
+    "query_optimize_one_deselected": 21,
+    "portfolio_six_cases_four_entries": 7
+  }
+}

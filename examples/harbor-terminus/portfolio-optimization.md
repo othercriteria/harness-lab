@@ -17,7 +17,7 @@ All four Workers submitted cleanly and passed all six upstream cases. We ran eac
 
 The public benchmark passes Python lists to the wrapper. It checks both results against the baseline with absolute error below 1e-10, then times **risk** at 5,000 and 8,000 assets. The speedup is the best of three Python timings divided by the best of three wrapper timings, including conversion. The target is at least 1.2×. The benchmark prints a verdict even when a failed check leaves the process exit code at zero.
 
-The separate verifier checks for a compiled module, checks its own protected baseline, compares both outputs on 100 assets and checks correctness and risk speed at 5,000, 6,000 and 8,000. It runs the submitted binary. The six pytest cases produce only four entries in the pinned CTRF reporter because it combines the three sizes. We used the individual pytest results and kept the upstream reward. [Reporting issue #320](https://github.com/othercriteria/harness-lab/issues/320)
+The separate verifier checks for a compiled module, checks its own protected baseline, compares both outputs on 100 assets and checks correctness and risk speed at 5,000, 6,000 and 8,000. It runs the submitted binary. The six pytest cases produce only four entries in the pinned CTRF reporter because it combines the three sizes. We used the individual pytest results and kept the upstream reward. [How the reporter groups cases](#why-six-cases-became-four-entries)
 
 The [bounded verifier](timing.md#verifier-resources) handled all four submissions without a memory or process denial. The main service peaked at 1.47–1.95 GiB and 9–10 tasks under its 4 GiB and 256 PID limits. No agent or verifier containers remained after teardown.
 
@@ -44,6 +44,25 @@ We compiled the submitted C against the original build script in fresh offline a
 **Swift lost references to caller-owned arrays.** The final extension decrements borrowed input references during conversion and leaves some temporary arrays unreleased. The isolated test exited with status 139 on the first reversed view with more than one element. For a follow-up we recovered Swift’s first pair of source files from the recorded write, compiled them and repeated the same checks. Its wrapper passed all sixteen. The earlier C code already had the ownership error, but its wrapper made contiguous arrays first. The rewrite exposed the problem to wrapper callers.
 
 A separate diagnostic held extra references to three reversed inputs while calling both functions. Swift returned correct numbers but consumed two references to the weights, one to the matrix and one to the returns. Its earlier wrapper and the other three final submissions left the counts unchanged. That is enough reason to decline the final extension for general use despite its benchmark pass.
+
+## Why six cases became four entries
+
+The portfolio report groups three sizes under one test name and sets `retries` to 2. We reproduced this in the same offline verifier image with pytest 8.4.1 and pytest-json-ctrf 0.3.5. Save this as `test_group.py` and run `OUTCOMES=PFP python -IB -m pytest -p no:cacheprovider --ctrf /tmp/ctrf.json test_group.py -rA` inside a disposable verifier.
+
+```python
+import os
+
+import pytest
+
+
+@pytest.mark.parametrize("index", [0, 1, 2])
+def test_group(index):
+    assert os.environ["OUTCOMES"][index] == "P"
+```
+
+Each letter selects a pass or failure at that position. All five runs reported one entry with two retries, although pytest ran each parameter just once. With `PPP` the entry passed. With `FPP`, `PFP` or `PPF`, pytest reported two passes and a failure, while CTRF reported one failure. With `FFF`, only the final failure trace survived. The entry name omitted the parameter ID in every run. The tag listed all three parameter values. The original pytest exit status still distinguished the all-pass run.
+
+We checked 325 saved reports in the local Harbor registry, including controls. Among 316 pytest reports, 309 agreed on total, passes and failures. The seven exceptions were all from this task, whose results above already use the individual cases. All nine RewardKit reports matched the named grading criteria in `reward-details.json`. [Probe results and archive counts](../../results/harbor-ctrf-320.json) · [Observatory labels](README.md#verifier-case-counts) · [Issue #320](https://github.com/othercriteria/harness-lab/issues/320)
 
 ## Reproduction
 

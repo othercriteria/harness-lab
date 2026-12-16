@@ -34,4 +34,4 @@ env -i PATH="$PATH" HOME="$root/controller-home" HARBOR_TELEMETRY=0 LITELLM_LOCA
   "$root/.venv/bin/python" -B examples/harbor-terminus/compare_cert_verifiers.py "$root" "$root/cpu-comparison"
 ```
 
-Each CPU trial saves its Harbor `result.json`, individual checks in `verifier/ctrf.json` and observations in `verifier/state.txt`. The comparison records the common image ID and both input image IDs. The scored GPU panel uses the [single-task pair command](README.md#set-up-a-task-by-name) with each of the two model profiles.
+Each CPU trial saves its Harbor `result.json`, [CTRF entries](README.md#verifier-case-counts) in `verifier/ctrf.json` and observations in `verifier/state.txt`. The comparison records the common image ID and both input image IDs. The scored GPU panel uses the [single-task pair command](README.md#set-up-a-task-by-name) with each of the two model profiles.
