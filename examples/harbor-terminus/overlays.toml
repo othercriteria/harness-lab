@@ -129,3 +129,8 @@ control_file = "task_file/output_data/plan_b1.jsonl"
 [schemelike-metacircular-eval]
 digest = "b485be38bf80d56c1a4cd9da95bbf7ec129dc03f6786b86c0525518a96f6d1db"
 artifacts = ["/app/eval.scm"]
+
+[distribution-search]
+digest = "1448f7aa1c6080488251d00350e8e90477858989b1bec0accc866d7b3220738a"
+artifacts = ["/app/dist.npy"]
+verifier_extra = ["numpy==2.3.0"]

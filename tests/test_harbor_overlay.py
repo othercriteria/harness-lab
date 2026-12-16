@@ -110,47 +110,68 @@ source $HOME/.local/bin/env
                 script.replace("pyarrow==22", "pyarrow==23"), extra
             )
 
-    def test_scheduler_transfers_both_inputs_without_verifier_fallback(self):
-        task = "llm-inference-batching-scheduler"
+    def prepare_overlay(self, task):
         base = f"alexgshaw/{task}@sha256:{prepare.TASKS[task]['digest']}"
         info = [{"Id": "test", "Config": {"WorkingDir": "/app"}, "RepoDigests": [base]}]
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            source = root / "source"
-            (source / "tests").mkdir(parents=True)
-            (source / "tests/test.sh").write_text("upstream launcher")
-            (source / "task.toml").write_text(
-                "artifacts = []\n[verifier]\n[environment]\n"
-                f'docker_image = "alexgshaw/{task}:test"\nallow_internet = true\n'
-            )
-            with (
-                patch.object(prepare, "offline_verifier", return_value="pytest"),
-                patch.object(prepare.subprocess, "run") as run,
-                patch.object(
-                    prepare.subprocess,
-                    "check_output",
-                    side_effect=[json.dumps(info), "agent-id", "verifier-id"],
-                ),
-            ):
-                run.return_value.returncode = 0
-                prepare.prepare_task(root, task, source)
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        source = root / "source"
+        (source / "tests").mkdir(parents=True)
+        (source / "tests/test.sh").write_text("upstream launcher")
+        (source / "task.toml").write_text(
+            "artifacts = []\n[verifier]\n[environment]\n"
+            f'docker_image = "alexgshaw/{task}:test"\nallow_internet = true\n'
+        )
+        with (
+            patch.object(prepare, "offline_verifier", return_value="pytest"),
+            patch.object(prepare.subprocess, "run") as run,
+            patch.object(
+                prepare.subprocess,
+                "check_output",
+                side_effect=[json.dumps(info), "agent-id", "verifier-id"],
+            ),
+        ):
+            run.return_value.returncode = 0
+            prepare.prepare_task(root, task, source)
 
-            build = root / "build" / task
-            artifacts = json.loads((build / "overlay.json").read_text())[
-                "trial_artifacts"
-            ]
-            agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
-            inputs = [
-                f"/app/task_file/input_data/requests_bucket_{i}.jsonl" for i in (1, 2)
-            ]
-            plans = [f"/app/task_file/output_data/plan_b{i}.jsonl" for i in (1, 2)]
-            self.assertCountEqual(
-                [p for p in artifacts if isinstance(p, str)], inputs + plans
-            )
-            self.assertEqual(prepare.CONTROL_FILE[task], plans[0].removeprefix("/app/"))
-            removal = "RUN rm " + " ".join(inputs)
-            self.assertIn(removal, verifier.splitlines())
-            self.assertNotIn(removal, agent)
+        return root / "build" / task
+
+    def test_distribution_keeps_verifier_numpy_separate(self):
+        task = "distribution-search"
+        build = self.prepare_overlay(task)
+        overlay = prepare.TASKS[task]
+        self.assertEqual(overlay["artifacts"], ["/app/dist.npy"])
+        self.assertEqual(overlay["verifier_extra"], ["numpy==2.3.0"])
+        lock = (build / "requirements.lock").read_text()
+        self.assertIn("numpy==2.3.0 --hash=sha256:", lock)
+        stages = (build / "Dockerfile").read_text()
+        agent, rest = stages.split(" AS wheels\n")
+        self.assertIn(f"FROM alexgshaw/{task}@", agent)
+        self.assertNotIn("pip install", agent)
+        self.assertNotIn("COPY tests", agent)
+        self.assertIn(f"FROM {prepare.PYTHON_IMAGE} AS verifier", rest)
+        self.assertIn("--require-hashes", rest)
+        self.assertIn("WORKDIR /app\nCOPY tests /tests", rest)
+
+    def test_scheduler_transfers_both_inputs_without_verifier_fallback(self):
+        task = "llm-inference-batching-scheduler"
+        build = self.prepare_overlay(task)
+        artifacts = json.loads((build / "overlay.json").read_text())[
+            "trial_artifacts"
+        ]
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        inputs = [
+            f"/app/task_file/input_data/requests_bucket_{i}.jsonl" for i in (1, 2)
+        ]
+        plans = [f"/app/task_file/output_data/plan_b{i}.jsonl" for i in (1, 2)]
+        self.assertCountEqual(
+            [p for p in artifacts if isinstance(p, str)], inputs + plans
+        )
+        self.assertEqual(prepare.CONTROL_FILE[task], plans[0].removeprefix("/app/"))
+        removal = "RUN rm " + " ".join(inputs)
+        self.assertIn(removal, verifier.splitlines())
+        self.assertNotIn(removal, agent)
 
     def test_upgrade_retains_transfer_policy_images_and_original_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
