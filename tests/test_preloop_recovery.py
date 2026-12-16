@@ -130,7 +130,11 @@ class PreloopTests(unittest.TestCase):
             )
 
         off = {"reasoning_loop": False, "preloop_recovery": False}
-        defaults = {*p.ACCELERATED_INKLING, "inkling-iq4nl-b13171-32k-dspark-n7"}
+        defaults = {
+            *p.ACCELERATED_INKLING,
+            "inkling-iq4nl-b13171-32k-dspark-n7",
+            "inkling-iq4nl-b13171-64k-dspark-n7",
+        }
         self.assertCountEqual(p.RECOVERY_PROFILES, defaults)
         self.assertEqual(len(p.MODEL_PROFILES), len(set(p.MODEL_PROFILES)))
         for profile in sorted(defaults):
