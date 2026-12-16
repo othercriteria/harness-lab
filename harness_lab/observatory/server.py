@@ -1014,6 +1014,8 @@ class Evidence(RunCatalog):
                     check_record=self.read(directory / (prefix + ".check.json")),
                     cleanup=cleanup,
                 )
+                if req.get("command_budget"):
+                    record["command_budget"] = req["command_budget"]
                 if typed and req.get("name") == "checkpoint_context":
                     number = int(prefix.removeprefix("tool-"))
                     for saved_path in sorted(

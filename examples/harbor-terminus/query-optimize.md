@@ -32,6 +32,38 @@ The earlier Qwen3.8 attempt used a different plan at the same seed. It ranked sy
 
 Varloop’s first attempt was interrupted. In its uninterrupted rerun, it spent 485 seconds in six separate sleep-and-poll calls after the previous calls’ background SQLite processes had ended. Worker told it about the cleanup. The outer trace recorded each call’s elapsed time, but Worker’s tool observations showed the remaining agent time and, for commands requesting a timeout, the command budget. The exact-adjacent-call detector found no burst because the trace alternated actions. This is a concrete case for testing whether Worker can start one read-only baseline query, inspect the schema and write a candidate while it runs, then collect the result. The 485 seconds describe observed polling cost. Measuring useful overlap requires a prospective trial. [Asynchronous commands](https://github.com/othercriteria/harness-lab/issues/162) · [Repeated-action diagnostic](repeated-actions.md)
 
+## Does a longer shell help?
+
+The [starter shell experiment](README.md#one-long-command-on-the-wordnet-starter) compared three Worker environments. The control kept the 120-second maximum. The other arms added one optional command on a separate copy of the original inputs, with a 660-second maximum. The synchronous call waited for completion. The asynchronous call returned a handle. Both shared the task container’s one CPU and 2 GiB memory cap with ordinary tools. All six attempts received elapsed command time and command budget separately, including on successful commands. We matched those fields to the recorded shell receipts in 484 observations.
+
+Each cell used one warm attempt at seed 23940, 900 seconds, 256 model requests, 256 tool calls and 131,072 generated tokens. Each recipe kept its own sampling settings. The configurations changed the available tools and prompt, and the same seed can produce very different work before a model uses the new tool. [Panel and review receipts](../../results/harbor-starter-bash.json)
+
+| Worker | Extra shell offered | Agent time | Used extra shell | Evidence Worker obtained | Upstream result |
+| --- | --- | ---: | --- | --- | --- |
+| Stock Inkling, DSpark 7 | None | 360 s | — | 500 ordered IDs and a sample of 29 rows | Failed speed |
+| Stock Inkling, DSpark 7 | Synchronous | 683 s | Yes | Original row count and independent Python comparison of all rows | Failed speed |
+| Stock Inkling, DSpark 7 | Asynchronous | 509 s | No | No submission or handoff | Zero |
+| Three-pass Varloop | None | 550 s | — | First five rows | Failed speed |
+| Three-pass Varloop | Synchronous | 562 s | No | First 20 rows and header | Failed speed |
+| Three-pass Varloop | Asynchronous | 771 s | No | Seven fields across 500 rows against another rewrite | Failed speed |
+
+All five submitted queries matched the full ordered output. They ranked synsets across all words before applying the limit. The stock control claimed its sample independently checked all eight columns. The check compared six derived fields, and a separate check compared ordered IDs. Neither checked the word string independently.
+
+Only one of four Workers offered a long command used it. Stock Inkling first waited 120 seconds on the original query in ordinary Bash. It later ran that query to completion in 518 seconds with the synchronous tool, redirecting the rows to its separate scratch directory. Only the row count reached stdout. Worker recognized the difference, recomputed all 500 rows in Python and reported its limitation. We subsequently clarified what to print and restricted traversal of the scratch directory by the ordinary shell. In the original setup both shells belonged to the same attempt, and the ordinary shell could have reached the scratch directory through its internal path.
+
+Neither async attempt launched a job, so there was no observation of useful overlap in this panel. Varloop repeated schema inspections across all three arms. One truncated proposal in the async arm contained 2,380 copies of `.schema`. The stock async run ended after three responses hit their length limits without a tool call. Harbor recorded a valid zero before the outer runner stopped on that error. Replaying the existing detector found repetition in all three responses, which together consumed 190 seconds. The newer stock profile used a blocking client. [Detector follow-up](https://github.com/othercriteria/harness-lab/issues/303)
+
+### Follow-up with explicit workflow instructions
+
+Since neither model tried the async tool, we ran a separate pair with stock Inkling at the same seed and limits. We kept the task text unchanged. The system prompt asked Worker to start with a specific `starter_bash` command, print the rows directly, and compare against `/starter.stdout` if available. Both arms received the clarified tool description and the tighter scratch permissions. Neither followed the first-call direction.
+
+* **Async, 384 seconds.** After an ordinary 120-second timeout, Worker started the long job on call 5, again redirecting the rows to private scratch. While it ran, call 6 checked for indexes and counted 212,461 distinct word and synset pairs in 0.202 seconds. Worker cancelled the job on call 7 after 29 seconds. Cancellation took 0.114 seconds and the supervisor reaped one descendant. Call 11 tried to launch a second job and was refused. Worker tried ordinary Bash again and hit another 120-second timeout. It wrote the submission after cancellation.
+* **Sync, 210 seconds.** Worker skipped the special tool entirely, tried the original in ordinary Bash and switched to an independent calculation after the 120-second timeout.
+
+Both compared all rows with independent Python implementations. Both passed the upstream output check and failed the runtime check. The difference in elapsed time includes different commands and an extra timeout. It does not estimate the cost of async execution.
+
+The prototype demonstrated concurrent inspection, cancellation and cleanup. No Worker collected a complete asynchronous result. Keep this option confined to the experiment. For another test, give the controller responsibility for capturing a named output on stable inputs, then compare overlapping and waiting with the same mandatory verification procedure. A comparison against the original is optional in the public task, and a model can verify a candidate independently much sooner. Revisit asynchronous `run_checks` when a slow check has an identifiable input snapshot and meaningful independent work.
+
 ## What the clocks measure
 
 The agent and verifier have separate 900-second and 1,800-second ceilings. The upstream speed test warms both queries, executes each five times in alternating order and consumes all rows. A speed ratio above one means the submission finished faster than the optimized reference. That reference is distinct from the slow starter the Worker was asked to improve.

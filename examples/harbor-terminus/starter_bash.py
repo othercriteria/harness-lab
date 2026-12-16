@@ -29,9 +29,9 @@ def tools(mode):
         "name": "starter_bash",
         "description": (
             f"Once per attempt, run a long Bash command for up to {LIFETIME} seconds within remaining agent time. "
-            "For example, print the original query's output. Runs in a separate read-only copy of the "
-            "initial /app, with private /tmp, no /proc or /dev and no access to edits. After exit read stdout "
-            "at /starter.stdout from ordinary bash (128 KiB combined output limit). "
+            "Run on a read-only copy of the initial /app, without live edits, /proc or /dev. "
+            "Print the rows you need to stdout. Ordinary bash can read them from /starter.stdout after exit "
+            "(128 KiB combined output limit). Files redirected to this shell's /tmp stay private. "
             + behavior
         ),
         "parameters": {

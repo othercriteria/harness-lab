@@ -26,7 +26,9 @@ chmod 444 "$root/app/"*
 ln -s /app "$root/workspace"
 mkdir "$root/tmp/worker-home"
 chown 10002:10002 "$root/tmp" "$root/tmp/worker-home"
-chmod 711 "$root"
+chgrp 10002 "$root"
+chmod 710 "$root"
+chmod 700 "$root/tmp"
 test ! -e /starter.stdout
 """
 

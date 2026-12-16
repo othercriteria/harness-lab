@@ -643,6 +643,7 @@ class HarborObservatoryTests(unittest.TestCase):
                 json.dumps(
                     {
                         "mode": "execute",
+                        "command_budget": {"requested_seconds": 120, "effective_seconds": 90},
                         "interface": {"tool": "run_checks", "arguments": {"cwd": "."}},
                         "arguments": {"command": "true"},
                     }
@@ -694,6 +695,9 @@ class HarborObservatoryTests(unittest.TestCase):
                 next(e for e in events if e["kind"] == "tool")["tool_name"],
                 "run_checks",
             )
+            pending = next(e for e in events if e["kind"] == "tool")
+            self.assertEqual(pending["command_budget"]["effective_seconds"], 90)
+            self.assertIsNone(pending["result"])
             self.assertEqual(
                 next(e for e in events if e["id"] == "request-001")["state"],
                 "awaiting response",
