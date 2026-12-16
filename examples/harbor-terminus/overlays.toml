@@ -138,3 +138,16 @@ numerical_threads = 1
 digest = "1448f7aa1c6080488251d00350e8e90477858989b1bec0accc866d7b3220738a"
 artifacts = ["/app/dist.npy"]
 verifier_extra = ["numpy==2.3.0"]
+
+[portfolio-optimization]
+digest = "93461db3cec697c31585941a3b9387c1398495aa1ff0aee2ac752c7230b50ef8"
+numerical_threads = 1
+verifier_extra = ["numpy==2.3.2", "setuptools==78.1.1"]
+# Grade the built module. Keep both sources and the build recipe for independent replay.
+artifacts = [
+  "/app/portfolio_optimized.c",
+  "/app/portfolio_optimized.py",
+  "/app/setup.py",
+  "/app/portfolio_optimized_c.cpython-313-x86_64-linux-gnu.so",
+  { source = "/logs/artifacts", exclude = ["*"] },
+]

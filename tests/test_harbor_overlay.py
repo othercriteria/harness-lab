@@ -61,6 +61,7 @@ EXTRA = "untouched"
 """
         for task in (
             "distribution-search",
+            "portfolio-optimization",
             "multi-source-data-merger",
             "gcode-to-text",
             "fix-git",
@@ -179,6 +180,31 @@ source $HOME/.local/bin/env
             prepare.prepare_task(root, task, source)
 
         return root / "build" / task
+
+    def test_portfolio_grades_submitted_binary_and_retains_sources(self):
+        build = self.prepare_overlay("portfolio-optimization")
+        artifacts = json.loads((build / "overlay.json").read_text())["trial_artifacts"]
+        self.assertEqual(
+            artifacts[:4],
+            [
+                "/app/portfolio_optimized.c",
+                "/app/portfolio_optimized.py",
+                "/app/setup.py",
+                "/app/portfolio_optimized_c.cpython-313-x86_64-linux-gnu.so",
+            ],
+        )
+        lock = (build / "requirements.lock").read_text()
+        for package in ("numpy==2.3.2", "setuptools==78.1.1"):
+            self.assertIn(package + " --hash=sha256:", lock)
+        stages = (build / "Dockerfile").read_text()
+        self.assertIn(f"FROM {prepare.PYTHON_IMAGE} AS verifier", stages)
+        self.assertNotIn("build_ext", stages)
+        self.assertEqual(
+            (
+                build.parents[1] / "prepared" / build.name / prepare.VERIFIER_COMPOSE
+            ).read_text(),
+            prepare.BOUNDED_VERIFIER,
+        )
 
     def test_distribution_keeps_verifier_numpy_separate(self):
         task = "distribution-search"

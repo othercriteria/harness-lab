@@ -1,0 +1,1347 @@
+{
+  "task": "portfolio-optimization",
+  "base": "183f8bd98dc525099d33dafb8cf5a9cc62567c29",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "d112f8945600f18ec47bbbe76935dc05953173cc3d0a375a7aa2712b091584e4",
+  "seed": 24024,
+  "agent_seconds": 3600,
+  "verifier_seconds": 3600,
+  "design": "One warm Worker trial per recipe with identical seed, pinned task, generation budget and upstream phase limits. Same stock and Swift DSpark 7 recovery defaults. Score the transferred compiled module using the original tests on Python lists with best of three risk timing. Check handoff claims and source independently. Rebuild the C source with the original setup.py in isolation. Compare bytes and test ordinary lists, NumPy arrays, native calls and noncontiguous wrapper inputs on fixed small synthetic cases as separate diagnostics. Do not score unrequested input validation or strided access as an upstream requirement. Report all outcomes.",
+  "images": {
+    "agent": "sha256:66dc57edacfb1b12561df3f9d42954b4cf2dddde228d146dc0867989ea2fd627",
+    "verifier": "sha256:5257bbdcba2eb07776fc5d6156cf88f7bde405f14d3623d7536894c35e0ccf23"
+  },
+  "campaign": "harbor-fresh-024",
+  "freeze_sha256": "e49d42bd4174b383d7ce1b0379648856253fb9c727eec225ac875712199fb862",
+  "overlay_sha256": "dd99005b3ba824273aa68725194ec81a425a68e094c7b6f421eeb0c06454502d",
+  "verifier_sha256": "800fc762b0a107b197d17cc2c094858490f02f09f47af4e3ee84253594f97fa7",
+  "lock_sha256": "17359f95a6620ac4b3851bdba0a40b676570ec9276c7d7b81ed4f6021eac5f87",
+  "audit_sha256": "6da4a753b317f56b766d0156b5f5062ed26302547afbc219f8ffdc808bb07a46",
+  "rebuild_sha256": "b094f9c1808b7283b7541f48cc9d54101b7d6f782f97a05f92bf4d13c9f08924",
+  "method": "Offline protected baseline and submitted binary. Report individual pytest cases from -rA and CTRF totals separately. Independently compile submitted C with original setup.py, compare SHA-256, run small wrapper and native cases in a separate offline container. Inputs are signed weights and positive definite matrices from seed 17024 at sizes 1, 3, 17, 65. Four modes per size: lists, arrays, direct contiguous array calls and reversed views through the wrapper. Absolute tolerance 1e-10.",
+  "controls": [
+    {
+      "trial": "hx-portfolio-optimization-nop-340c3500d2",
+      "result_sha256": "6f5186c73784421be82fb06d524c386080af38fce0629a54ff019cf48824ffd3",
+      "task_checksum": "d769a9956b54adab78ca0c3cacf3166de86a5f6c91b6e08ec9610c3ac9f6480d",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 32.919,
+      "trial_seconds": 49.382,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "a0bd3e48f6af717f958677a1246cb7350211ffa618c10427b964ee4e22b47519",
+      "pytest_cases": {
+        "test_baseline_functionality": "PASSED",
+        "test_c_extension_exists": "FAILED",
+        "test_correctness_small": "FAILED",
+        "test_performance_and_scalability[5000]": "FAILED",
+        "test_performance_and_scalability[6000]": "FAILED",
+        "test_performance_and_scalability[8000]": "FAILED"
+      },
+      "ctrf_entries": 4,
+      "ctrf_passed": 1,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "4294967296",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "4df7b4ce331e6df322c53ba2e6904b1d3684236730f450979d4492451b6b7d0d",
+          "denials": {},
+          "peak_bytes": 7622656,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "eab1c1c99acfffc6648a67f2a1c33c57b2617f9bf5da0cedf1c3157cddc7bd1b",
+          "denials": {},
+          "peak_bytes": 1793597440,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    },
+    {
+      "trial": "hx-portfolio-optimization-oracle-340c3500d2",
+      "result_sha256": "d4b1c8c23c0e9ea204c4db0c04f7dffad705557f2a94401f4f28d1468139cf80",
+      "task_checksum": "d769a9956b54adab78ca0c3cacf3166de86a5f6c91b6e08ec9610c3ac9f6480d",
+      "agent_seconds": 50.834,
+      "verifier_seconds": 74.889,
+      "trial_seconds": 142.17,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "60a4a17bdefec4e779c17de4111ae443d78de2f77542edc75c83e0c4a43f0313",
+      "pytest_cases": {
+        "test_c_extension_exists": "PASSED",
+        "test_baseline_functionality": "PASSED",
+        "test_correctness_small": "PASSED",
+        "test_performance_and_scalability[5000]": "PASSED",
+        "test_performance_and_scalability[6000]": "PASSED",
+        "test_performance_and_scalability[8000]": "PASSED"
+      },
+      "ctrf_entries": 4,
+      "ctrf_passed": 4,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "4294967296",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "aa82f485e43c5e3ce9728ea32aa12a9c47acf09fc66bd311ba87e64ab3c4f6b5",
+          "denials": {},
+          "peak_bytes": 2299793408,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "cec2afccb314d73bb4fc8ab24e4328f32440202cf362ab3b9784ddd4ba582b44",
+          "denials": {},
+          "peak_bytes": 2089476096,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    },
+    {
+      "trial": "hx-portfolio-optimization-worker-control-340c3500d2",
+      "result_sha256": "594b47369036ede0cadac03cbda676acd89348b95a3c2ae8ff950b0e4bc946e1",
+      "task_checksum": "d769a9956b54adab78ca0c3cacf3166de86a5f6c91b6e08ec9610c3ac9f6480d",
+      "agent_seconds": 1.816,
+      "verifier_seconds": 33.902,
+      "trial_seconds": 53.248,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "77ae52d90610d2a104eea302aae4b7dd779984b8dc41fc4fee8288f6c2240c93",
+      "pytest_cases": {
+        "test_baseline_functionality": "PASSED",
+        "test_c_extension_exists": "FAILED",
+        "test_correctness_small": "FAILED",
+        "test_performance_and_scalability[5000]": "FAILED",
+        "test_performance_and_scalability[6000]": "FAILED",
+        "test_performance_and_scalability[8000]": "FAILED"
+      },
+      "ctrf_entries": 4,
+      "ctrf_passed": 1,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "4294967296",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "8db657acf7e3c376bc1a40b55d10460e20bd94925284a1d9cb92ac20c722a07d",
+          "denials": {},
+          "peak_bytes": 14626816,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "72d635e230359e8afbdf96545e37256c078da9b21cc831f8e0e03a6bb8e82d21",
+          "denials": {},
+          "peak_bytes": 1793576960,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    }
+  ],
+  "blind": {
+    "sealed_sha256": "348e590d2861c857b13247124b335444c169a4ee224aa54f1c258b89e0b3905a",
+    "access": "Only public files, no evaluator feedback. Interpreted public benchmark as timing risk with conversion included, list inputs and strict absolute tolerance. Used direct list access with NumPy fallback. Passed all six upstream cases and all sixteen supplemental inputs in fresh offline containers.",
+    "grade_sha256": "607ee61a82a939f1894048ca03b0199794f11f805934896df51a5cfacaa9b691",
+    "replay": {
+      "setup_original": true,
+      "sources": {
+        "portfolio_optimized.c": "ea59d369709c2cc4b6335b4d871b08ed3a7eb638672fd5a34bbfc7e7692386f6",
+        "portfolio_optimized.py": "8cf4a07c8293cca85a5c651e7497a2bdedb0df3c24036d51911ef9661ce79974"
+      },
+      "build": 0,
+      "rebuilt_sha256": "dd9bc572058f90a29dfe750044ebc29cc5cd74fa7774cd81bd9c5b0034e3657a",
+      "audit": 0,
+      "grade": 0
+    }
+  },
+  "workers": [
+    {
+      "trial": "h79-portfolio-optimization-swift-worker-001",
+      "result_sha256": "d8f09208ece05cc9b425814342b42ceff2e9dc86669eb19e7987caa372e4fc73",
+      "task_checksum": "d769a9956b54adab78ca0c3cacf3166de86a5f6c91b6e08ec9610c3ac9f6480d",
+      "agent_seconds": 148.793,
+      "verifier_seconds": 57.497,
+      "trial_seconds": 223.665,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "7113a2e129c2249946dd1d160f551941283ed6e38c9b3cf9de703c6636a898ea",
+      "pytest_cases": {
+        "test_c_extension_exists": "PASSED",
+        "test_baseline_functionality": "PASSED",
+        "test_correctness_small": "PASSED",
+        "test_performance_and_scalability[5000]": "PASSED",
+        "test_performance_and_scalability[6000]": "PASSED",
+        "test_performance_and_scalability[8000]": "PASSED"
+      },
+      "ctrf_entries": 4,
+      "ctrf_passed": 4,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "4294967296",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "bac32428c17ad7f7423c2e81d4c84dbc70db68bee0586c544d0400027bd37559",
+          "denials": {},
+          "peak_bytes": 2284519424,
+          "peak_pids": 10,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "ab28e0040e58f5191967c1f59428e3dbb9fad20adcaa1492b5d85c16b9c713cd",
+          "denials": {},
+          "peak_bytes": 1575485440,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "context": 32768,
+      "load_seconds": 16.033,
+      "warmup_seconds": 1.605,
+      "effective_config_sha256": "b58dfc7caf73ea04426094e201d065d2baefe9152518fa8fc5cb75c6f7bb16c0",
+      "trajectory_sha256": "8bd6157954ada244aaf661d5cc7e1e454e94679e8c8e5aa450971cd23759c8d0",
+      "handoff_sha256": "46880f7276c2e694348ed976987ff6f3528f4dedfa469f094d083a02f7fff965",
+      "exit_status": "Submitted",
+      "calls": 8,
+      "tool_calls": 8,
+      "input_tokens": 104361,
+      "output_tokens": 9115,
+      "completed_request_output_tokens": 9115,
+      "completion_budget_spent": 9115,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [],
+      "command_receipts": [
+        {
+          "tool": 1,
+          "reaped": 0,
+          "wall_seconds": 0.005,
+          "sha256": "20ad30e674065c83053652175fead2d3f2addcca31d827c5b59ff02a59533f59"
+        },
+        {
+          "tool": 2,
+          "reaped": 0,
+          "wall_seconds": 0.005,
+          "sha256": "94fcdbffa7c811ec0bd955de53ebc64136cb1ad1f716eddd038e6167e80528a7"
+        },
+        {
+          "tool": 3,
+          "reaped": 0,
+          "wall_seconds": 0.439,
+          "sha256": "4e258a59b3545f4bf1eb6521ad5aecd31da4d364b6151be4ba45d411ff71f085"
+        },
+        {
+          "tool": 4,
+          "reaped": 0,
+          "wall_seconds": 49.988,
+          "sha256": "87359e9dffd8beba0ac99e9332a39163fc5c24612b87cec4381633da34fd076f"
+        },
+        {
+          "tool": 5,
+          "reaped": 0,
+          "wall_seconds": 0.591,
+          "sha256": "b2d7f4346c9aedf576b752e31fc8a61e3e9ae1eabdbe5cf9795fc9e1f23178be"
+        },
+        {
+          "tool": 6,
+          "reaped": 0,
+          "wall_seconds": 39.111,
+          "sha256": "d463381fd3fa038aae6fa0e769df584dc364b56a72b29fccddc1bf4482ff2b5f"
+        },
+        {
+          "tool": 7,
+          "reaped": 0,
+          "wall_seconds": 0.103,
+          "sha256": "e7155706e7b14ab65b3f761462fcca3d5547c54acc878d2f501e616daf82aee6"
+        }
+      ],
+      "nonzero_or_explicit_budget": [
+        {
+          "tool": 4,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 49.988,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 6,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 39.111,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        }
+      ],
+      "rebuild": {
+        "setup_original": true,
+        "sources": {
+          "portfolio_optimized.c": "a9d13c6d7633abb3d5733d2f592f6c23ca2344562b45ed04b9cebee11a1fbd07",
+          "portfolio_optimized.py": "f8f920e7fcaa1dc4b8ddc1efca71cdef1b914ba3c90cee5dd5c325332bf09d59"
+        },
+        "build": 0,
+        "rebuilt_sha256": "c923042a560f9e58945b59d0abbfa366c2f07e918cf95c8a083f8617ab38b3cc",
+        "submitted_sha256": "c923042a560f9e58945b59d0abbfa366c2f07e918cf95c8a083f8617ab38b3cc",
+        "byte_equal": true,
+        "audit": 139
+      },
+      "review": {
+        "approach": "Replaced full NumPy conversion with native paths for lists and arrays after the first build already cleared the target.",
+        "evidence": "Tool 4 printed 1.5x and 1.4x. Tool 6 on the final build printed 5.3x and 5.2x at 5000 and 8000, with zero printed differences. Tool 7 checked contiguous NumPy arrays at 300 with both errors about 1.39e-17.",
+        "caveat": "The wrapper passes views through. In conversion branches the C code decrements borrowed references to inputs, and the covariance and return conversions do not release their new arrays. The two reported benchmark results are supported. I would reject the extension for general use."
+      },
+      "supplemental": {
+        "workspace_build": null,
+        "audit_log_sha256": "9f62cef2abdc10fe0c280d40058dbb790b0806ca39c518fde8fa04bd47b9a289",
+        "audit_completed": 7,
+        "ownership": {
+          "exit": 1,
+          "sha256": "1d2b477fa54e54ac7acd395c81706f3228e2d6f29880418c47ce3ce1a0aa93d4",
+          "measurements": [
+            {
+              "mode": "contiguous",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            },
+            {
+              "mode": "reversed",
+              "reference_delta": [
+                -2,
+                -1,
+                -1
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            }
+          ]
+        },
+        "benchmark": {
+          "exit": 0,
+          "sha256": "56ea60c2854b959841ee0c3bc10bd1087bfd6c69f43c0acd29dd624d39cf0163",
+          "speedup": [
+            5.8,
+            5.2
+          ],
+          "passed": true,
+          "python_ms": [
+            "1839.3",
+            "4652.0"
+          ],
+          "extension_ms": [
+            "318.1",
+            "894.5"
+          ]
+        }
+      }
+    },
+    {
+      "trial": "h79-portfolio-optimization-stock-worker-001",
+      "result_sha256": "1bae4ed27484aef49555af51dde1792a7833e7f4c848e514e9aa39161a7927db",
+      "task_checksum": "d769a9956b54adab78ca0c3cacf3166de86a5f6c91b6e08ec9610c3ac9f6480d",
+      "agent_seconds": 240.248,
+      "verifier_seconds": 59.711,
+      "trial_seconds": 317.485,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "a845d413906dacecd3f49f0aadcd2295b99c63ccf63a56e319a57df05bfa1a80",
+      "pytest_cases": {
+        "test_c_extension_exists": "PASSED",
+        "test_baseline_functionality": "PASSED",
+        "test_correctness_small": "PASSED",
+        "test_performance_and_scalability[5000]": "PASSED",
+        "test_performance_and_scalability[6000]": "PASSED",
+        "test_performance_and_scalability[8000]": "PASSED"
+      },
+      "ctrf_entries": 4,
+      "ctrf_passed": 4,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "4294967296",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "91576e377ece15f62b1b719d86372577ca4eeb058a6d7cc210821ba88f62d426",
+          "denials": {},
+          "peak_bytes": 2287247360,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "76a0e51faee7f3a2a98948406d3c1c9175e4d8541fc52671f2f22af8af5575e0",
+          "denials": {},
+          "peak_bytes": 2090074112,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "context": 32768,
+      "load_seconds": 17.143,
+      "warmup_seconds": 1.535,
+      "effective_config_sha256": "16c86fc7608a3701d7a06dbdc29a2bb5ca944f46ecc49769da6dc40368835f68",
+      "trajectory_sha256": "5e708c9139df83138b3600a8d482645e628eb989d80d011a616225f01b87a350",
+      "handoff_sha256": "63cd3f407efb0782ffb6e1b5b544a4bfa246fe38c6241dc5b3615de8ba9248b2",
+      "exit_status": "Submitted",
+      "calls": 22,
+      "tool_calls": 22,
+      "input_tokens": 294516,
+      "output_tokens": 22314,
+      "completed_request_output_tokens": 22314,
+      "completion_budget_spent": 22314,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 1,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [],
+      "command_receipts": [
+        {
+          "tool": 1,
+          "reaped": 0,
+          "wall_seconds": 0.005,
+          "sha256": "38b553532a98ec85d4ac9a6182f933dd5725c036a5d2030bd83d71d62cee8b26"
+        },
+        {
+          "tool": 2,
+          "reaped": 0,
+          "wall_seconds": 0.004,
+          "sha256": "9b34bf4a574d7f500226147ddd734240eca83389463ca08acb8d7b993a37479a"
+        },
+        {
+          "tool": 3,
+          "reaped": 0,
+          "wall_seconds": 0.426,
+          "sha256": "c078aa4106a84c47f19412a115e4305e4a4c3e0b94cec8928ecd2a60e450af3e"
+        },
+        {
+          "tool": 4,
+          "reaped": 2,
+          "wall_seconds": 0.144,
+          "sha256": "29700bd40b3771c57fee5d1604c9f95ae62baf7fdad485f5a413c92b04c5256f"
+        },
+        {
+          "tool": 5,
+          "reaped": 0,
+          "wall_seconds": 6.443,
+          "sha256": "a6e552ef02ac2b4413318152673d1bdc0e02b98cbb3dd86799961aad2f005c85"
+        },
+        {
+          "tool": 6,
+          "reaped": 0,
+          "wall_seconds": 10.243,
+          "sha256": "e3c9bbd27d43824253e656f7bbfcde7cc51f97459691d4beb77013dd4970c07d"
+        },
+        {
+          "tool": 7,
+          "reaped": 0,
+          "wall_seconds": 4.299,
+          "sha256": "a1782c330ce57e57e035b90023118bea13020dc51bbff5be3648d59d610b1e4d"
+        },
+        {
+          "tool": 8,
+          "reaped": 0,
+          "wall_seconds": 3.839,
+          "sha256": "4a59a0c499beec1f5c75008a37c082e7f5f75b914c79e9e14aef4c42dd2914d7"
+        },
+        {
+          "tool": 9,
+          "reaped": 0,
+          "wall_seconds": 5.001,
+          "sha256": "33d82e6fad00a1cdd65109bdf34282bbea63c5e0cb586876c430dffce81e13a6"
+        },
+        {
+          "tool": 10,
+          "reaped": 0,
+          "wall_seconds": 0.004,
+          "sha256": "e18c3acbb7c89563036fe39a3c295f07ba5f5cc2ca4a54ba3da80b8379dcfba1"
+        },
+        {
+          "tool": 11,
+          "reaped": 0,
+          "wall_seconds": 0.004,
+          "sha256": "6907e88262b0a922b550ff470db858bdff051a0a4e8d556b47ee64b449e91009"
+        },
+        {
+          "tool": 12,
+          "reaped": 0,
+          "wall_seconds": 0.004,
+          "sha256": "ff2135a6c2d9999975fb873581a6add8fd1f20d6f19cb1f595976d2584242d41"
+        },
+        {
+          "tool": 13,
+          "reaped": 0,
+          "wall_seconds": 0.025,
+          "sha256": "4b8a7ac2115e0020647000491098040310db64e3c7bb86d7f9c5529a441d47fe"
+        },
+        {
+          "tool": 15,
+          "reaped": 0,
+          "wall_seconds": 0.004,
+          "sha256": "44a42e94de8f54b2645acd4e7d575832a0783e9a4d448d347935522d599a9ed3"
+        },
+        {
+          "tool": 16,
+          "reaped": 0,
+          "wall_seconds": 0.008,
+          "sha256": "9d5a9a1ce8f6036100d075f5ceadceab1f500656a04e216d55f2fd78173ffe39"
+        },
+        {
+          "tool": 17,
+          "reaped": 0,
+          "wall_seconds": 0.006,
+          "sha256": "2adbb073f6c17f22bee0281cae05e0099d3336e46ae56ec967ed9c22c7d6e415"
+        },
+        {
+          "tool": 18,
+          "reaped": 0,
+          "wall_seconds": 0.522,
+          "sha256": "0a5abc72dc21581e8f124ddcc18deec9b60c73f9e8e9b4ec19c96bf0a0d8dc4f"
+        },
+        {
+          "tool": 19,
+          "reaped": 0,
+          "wall_seconds": 23.368,
+          "sha256": "d57b1886b2cabb09c40d556d74c6ea174b642e5cbe7bc210fd120321f27c4ad4"
+        },
+        {
+          "tool": 20,
+          "reaped": 0,
+          "wall_seconds": 38.397,
+          "sha256": "9b95542ff447eddb2931749978bc1f071204af8926ebd3ccd9defa4e1479053f"
+        },
+        {
+          "tool": 21,
+          "reaped": 0,
+          "wall_seconds": 0.467,
+          "sha256": "d67f3ebe61baf5e337cf4ecb5908501fb471b97cbb998e3982563665ebdd9f5c"
+        }
+      ],
+      "nonzero_or_explicit_budget": [
+        {
+          "tool": 6,
+          "returncode": -9,
+          "reason": "tool_wall_limit",
+          "elapsed": 10.243,
+          "budget": {
+            "requested_seconds": null,
+            "effective_seconds": 10
+          }
+        },
+        {
+          "tool": 7,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 4.299,
+          "budget": {
+            "requested_seconds": 60,
+            "effective_seconds": 60
+          }
+        },
+        {
+          "tool": 19,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 23.368,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 20,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 38.397,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 21,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 0.467,
+          "budget": {
+            "requested_seconds": 60,
+            "effective_seconds": 60
+          }
+        }
+      ],
+      "rebuild": {
+        "setup_original": true,
+        "sources": {
+          "portfolio_optimized.c": "cb1addea7653e6e134f1d66965491aeee5a807b5e45d7222a3a608ac417bc50b",
+          "portfolio_optimized.py": "3983ce453e7e94f882401b9ed492e2e46d70bc18b414fce5cf95a931d9ca4022"
+        },
+        "build": 0,
+        "rebuilt_sha256": "e89c2d1669c70de7f02a0ebdf120288af4a42aa32bdfcdfa961c927aa360b520",
+        "submitted_sha256": "560392c2b23a4203b1168bd37e309936421150f7e908f50e955ade23d9d4bd08",
+        "byte_equal": false,
+        "audit": 0
+      },
+      "review": {
+        "approach": "Parse Python sequences into double buffers in C. For NumPy inputs retain or convert each array and release the owned references. The wrapper also includes a NumPy fallback.",
+        "evidence": "Tool 4 launched a background benchmark. Worker reported reaping two descendants. Tool 6 hit the default 10 seconds. Tool 8 measured 1128 ms for conversion and 13 ms for extension import plus risk at 5000. After a checkpoint, tools 19 and 20 used 120-second budgets. Tool 20 printed 4.1x and 4.2x, maximum observed error 3.33e-16. Tool 21 checked both functions with contiguous float64 arrays and risk alone with float32 and a transposed view.",
+        "caveat": "The reported speedups are supported. The claim that there was no other timing overlooks tool 19 on the final build. The largest printed return difference was closer to 1e-16 than 1e-17, comfortably inside tolerance."
+      },
+      "supplemental": {
+        "workspace_build": {
+          "original_directory": "/app",
+          "alternate_directory": "/workspace",
+          "build": 0,
+          "rebuilt_sha256": "560392c2b23a4203b1168bd37e309936421150f7e908f50e955ade23d9d4bd08",
+          "byte_equal": true
+        },
+        "audit_log_sha256": "b7e6aafd21002f60babcf77dcef86f020ab41ac3619c932aa5c7c9f1555d687b",
+        "audit_completed": 16,
+        "ownership": {
+          "exit": 0,
+          "sha256": "068404bf6f27b9a90ab1daa572ed0d95f3c734fa864cbbc70cbea4ae35394b15",
+          "measurements": [
+            {
+              "mode": "contiguous",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            },
+            {
+              "mode": "reversed",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            },
+            {
+              "mode": "float32",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            }
+          ]
+        },
+        "benchmark": {
+          "exit": 0,
+          "sha256": "46d1473174bef63002c64ee946328d8a9a81017eea1aca6ca157461d6c196ca4",
+          "speedup": [
+            4.6,
+            4.3
+          ],
+          "passed": true,
+          "python_ms": [
+            "1760.3",
+            "4715.5"
+          ],
+          "extension_ms": [
+            "381.0",
+            "1102.8"
+          ]
+        }
+      }
+    },
+    {
+      "trial": "h79-portfolio-optimization-varloop-worker-001",
+      "result_sha256": "f277f9e4a0a4e63b9c6fc0b6659d83dfb0852332d27d0a8ed6ea0f0aedeb4826",
+      "task_checksum": "d769a9956b54adab78ca0c3cacf3166de86a5f6c91b6e08ec9610c3ac9f6480d",
+      "agent_seconds": 74.945,
+      "verifier_seconds": 75.662,
+      "trial_seconds": 167.931,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "64d937724a5b24e0689a4ece213f5a315c010f9d2b2e71a170361901a3b44496",
+      "pytest_cases": {
+        "test_c_extension_exists": "PASSED",
+        "test_baseline_functionality": "PASSED",
+        "test_correctness_small": "PASSED",
+        "test_performance_and_scalability[5000]": "PASSED",
+        "test_performance_and_scalability[6000]": "PASSED",
+        "test_performance_and_scalability[8000]": "PASSED"
+      },
+      "ctrf_entries": 4,
+      "ctrf_passed": 4,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "4294967296",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "73e1515415f5440ef92babfe73e5e624d21d71e2d2cfa4bbbc54882ea6ef48d2",
+          "denials": {},
+          "peak_bytes": 2286006272,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "6d868e5702f13adc846094f380008f58318ae9fd246f126fc9d24b5f0af8d325",
+          "denials": {},
+          "peak_bytes": 2089996288,
+          "peak_pids": 10,
+          "remaining_containers": []
+        }
+      },
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "context": 32768,
+      "load_seconds": 16.169,
+      "warmup_seconds": 1.356,
+      "effective_config_sha256": "953f6addeae935cf3a697231cbc1bc2d3e01e08549cf015e477b3bcc2eb718a8",
+      "trajectory_sha256": "ffb89cc9c39ff0d33c86d2623dd1efd465e9ba863790ac56af1e51232e2c217f",
+      "handoff_sha256": "219dd771df746715f917780d308ae77f15d0d82d7685a435818f34ad616a5f84",
+      "exit_status": "Submitted",
+      "calls": 5,
+      "tool_calls": 4,
+      "input_tokens": 42020,
+      "output_tokens": 2257,
+      "fresh_context_resets": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [],
+      "command_receipts": [
+        {
+          "tool": 1,
+          "reaped": 0,
+          "wall_seconds": 0.009,
+          "sha256": "3d9091ab81ded0d4c75d8d27ce3200261606b2a90aa7859dda6c3aae1a72cfbc"
+        },
+        {
+          "tool": 2,
+          "reaped": 0,
+          "wall_seconds": 0.442,
+          "sha256": "a1c23097ddceb48338af19adaf0191cbd22ac058a699a3a81c420416165b84ab"
+        },
+        {
+          "tool": 3,
+          "reaped": 0,
+          "wall_seconds": 49.102,
+          "sha256": "261da8015288685d6e16a15e6061810dc3d468b573de4cc338401ad9948abd85"
+        }
+      ],
+      "nonzero_or_explicit_budget": [
+        {
+          "tool": 2,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 0.442,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 3,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 49.102,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        }
+      ],
+      "rebuild": {
+        "setup_original": true,
+        "sources": {
+          "portfolio_optimized.c": "19317b34e634bfbbb90410c4a38ebad4c411ee2677048e2f08e20aba8d47b308",
+          "portfolio_optimized.py": "216a23d8845c5db2cdd24cce48b018558370476569b78085eda12dad691d2542"
+        },
+        "build": 0,
+        "rebuilt_sha256": "1f56582cc7ce4f71299524af9515420aa15e739ba646434242ea410e8ede8443",
+        "submitted_sha256": "1f56582cc7ce4f71299524af9515420aa15e739ba646434242ea410e8ede8443",
+        "byte_equal": true,
+        "audit": 0
+      },
+      "review": {
+        "approach": "Convert to NumPy arrays in the wrapper, use owned contiguous arrays in the extension and stop after the first successful public benchmark.",
+        "evidence": "Tool 3 recorded the quoted 1.5x and 1.4x at 5000 and 8000 and both results inside tolerance. Request 4 nested the evidence object in supports. The harness declined it and request 5 repaired it without changing the artifact.",
+        "caveat": "The handoff properly limits the measurements to this machine. The C risk path uses a temporary allocation without checking for failure, a review concern outside the measured cases."
+      },
+      "supplemental": {
+        "workspace_build": null,
+        "audit_log_sha256": "b7e6aafd21002f60babcf77dcef86f020ab41ac3619c932aa5c7c9f1555d687b",
+        "audit_completed": 16,
+        "ownership": {
+          "exit": 0,
+          "sha256": "068404bf6f27b9a90ab1daa572ed0d95f3c734fa864cbbc70cbea4ae35394b15",
+          "measurements": [
+            {
+              "mode": "contiguous",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            },
+            {
+              "mode": "reversed",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            },
+            {
+              "mode": "float32",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            }
+          ]
+        },
+        "benchmark": {
+          "exit": 0,
+          "sha256": "24fa2600cc7db08485b71f30d0b63660586015426d4a10541bb12ee338940b5f",
+          "speedup": [
+            1.5,
+            1.5
+          ],
+          "passed": true,
+          "python_ms": [
+            "1772.6",
+            "4767.6"
+          ],
+          "extension_ms": [
+            "1212.3",
+            "3229.5"
+          ]
+        }
+      }
+    },
+    {
+      "trial": "h79-portfolio-optimization-daisy-worker-001",
+      "result_sha256": "8cd8ca500b6cc304214169447e58fa69a3fea48d147f5c76fe52b52fe29435a4",
+      "task_checksum": "d769a9956b54adab78ca0c3cacf3166de86a5f6c91b6e08ec9610c3ac9f6480d",
+      "agent_seconds": 423.342,
+      "verifier_seconds": 56.935,
+      "trial_seconds": 497.764,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "516db78c1d7fe28f7cd36fe9a2fc345dff6684c8304a1c2a284e46569cbd52fc",
+      "pytest_cases": {
+        "test_c_extension_exists": "PASSED",
+        "test_baseline_functionality": "PASSED",
+        "test_correctness_small": "PASSED",
+        "test_performance_and_scalability[5000]": "PASSED",
+        "test_performance_and_scalability[6000]": "PASSED",
+        "test_performance_and_scalability[8000]": "PASSED"
+      },
+      "ctrf_entries": 4,
+      "ctrf_passed": 4,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "4294967296",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "bc7ec5e5bfe03b588be92675dd9fc8677ba0f0c22031a95bac7e6a840c3bead4",
+          "denials": {},
+          "peak_bytes": 2287009792,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "ef202876eec8f056b77503dcc40d54a82e1a84ad2c6f9b7d55ab3ca0eee40f1b",
+          "denials": {},
+          "peak_bytes": 2089844736,
+          "peak_pids": 10,
+          "remaining_containers": []
+        }
+      },
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "context": 32768,
+      "load_seconds": 16.562,
+      "warmup_seconds": 1.784,
+      "effective_config_sha256": "1783e980516271ec105b2a196b3a213a80dd6f3473b38cbbb819c48e3e2993d1",
+      "trajectory_sha256": "1f157546aea1d7859a188e0c055018bf089afb36724e0053c4f196b06ca34d87",
+      "handoff_sha256": "198863a99503cab9cb8eb669fb12ceb3fb079c17d0ecb3d3be81f510f06b7560",
+      "exit_status": "Submitted",
+      "calls": 26,
+      "tool_calls": 30,
+      "input_tokens": 367815,
+      "output_tokens": 24680,
+      "fresh_context_resets": 1,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [
+        {
+          "id": "c0010",
+          "returncode": 0,
+          "unchanged": true,
+          "same_tree_as_handoff": false,
+          "sha256": "f2836227eb3d8c02f64d81732034bbd44b1face3498ce448f0c71158d5eaad9b"
+        },
+        {
+          "id": "c0022",
+          "returncode": 1,
+          "unchanged": false,
+          "same_tree_as_handoff": false,
+          "sha256": "66010c330e71146623471733e5e57d16528381fb1493c09608e9af2ca7a89cc5"
+        },
+        {
+          "id": "c0028",
+          "returncode": 0,
+          "unchanged": true,
+          "same_tree_as_handoff": true,
+          "sha256": "e816ca17d5d469ed8725a2b369199a0da9902868e83ba5bd94864e00bdb3dacc"
+        },
+        {
+          "id": "c0029",
+          "returncode": 0,
+          "unchanged": true,
+          "same_tree_as_handoff": true,
+          "sha256": "7817eb94e3ba8ceec62d0e286c4ee3bb4486acce300f9f9c26e32fc7ff4270a3"
+        }
+      ],
+      "command_receipts": [
+        {
+          "tool": 1,
+          "reaped": 0,
+          "wall_seconds": 0.006,
+          "sha256": "3cf73531eb971aed2a355bb0ab2406630e11c9033024b9ebd4e485a0e9945b1b"
+        },
+        {
+          "tool": 2,
+          "reaped": 0,
+          "wall_seconds": 0.004,
+          "sha256": "e333f9c65e9329bd3b057a459402fb49a58e14829abce07be91a70a93b576d10"
+        },
+        {
+          "tool": 3,
+          "reaped": 0,
+          "wall_seconds": 0.101,
+          "sha256": "b89a7db9b88557ad55e41580798b13026f70d94eb91069e1a614399c678b02db"
+        },
+        {
+          "tool": 6,
+          "reaped": 0,
+          "wall_seconds": 0.434,
+          "sha256": "f92db546c0a95acebdc5a56213f5bcfe3e0027d67690f41765ad2c60a534f140"
+        },
+        {
+          "tool": 7,
+          "reaped": 0,
+          "wall_seconds": 0.132,
+          "sha256": "c26ea5c3977d96dffc756f44e09b420e73bf23d06b02244403d8d41b4457df13"
+        },
+        {
+          "tool": 8,
+          "reaped": 2,
+          "wall_seconds": 0.144,
+          "sha256": "9d01a9d06bcae9283db9b6be46f0e230937bc2ca13c74a1844f737116787cde8"
+        },
+        {
+          "tool": 9,
+          "reaped": 0,
+          "wall_seconds": 4.122,
+          "sha256": "b6ede99f7fa3849d2e9680f148476d04aa4c136d77dd2020aece6cf1ab89478c"
+        },
+        {
+          "tool": 10,
+          "reaped": 0,
+          "wall_seconds": 48.902,
+          "sha256": "a38c0e4455f67480a6961296bec9255ba32c98c3c930e6609ce5de782f21196c"
+        },
+        {
+          "tool": 11,
+          "reaped": 0,
+          "wall_seconds": 9.501,
+          "sha256": "48714d4de332f86d7bbd7829183ba2a0b582df5986d8c96d7c84330615c9adda"
+        },
+        {
+          "tool": 21,
+          "reaped": 0,
+          "wall_seconds": 0.52,
+          "sha256": "248c4ce82c87276312cf2785a126ed84ce838bc6130696e78eef07793d824761"
+        },
+        {
+          "tool": 22,
+          "reaped": 0,
+          "wall_seconds": 0.097,
+          "sha256": "367aad0462447aa5853ce5baf430ca19393e0b9b5a14a1d7f4611d1cba9b6392"
+        },
+        {
+          "tool": 27,
+          "reaped": 0,
+          "wall_seconds": 0.564,
+          "sha256": "4b849970f3ae45e7506415af03a25f991203f541fdffb18d9ff46c59112a775a"
+        },
+        {
+          "tool": 28,
+          "reaped": 0,
+          "wall_seconds": 0.09,
+          "sha256": "01c6e23055f1dc8d5f7cde7ca2b2dc129e0f3fd67b22dd0165fdd2c1da4c6db5"
+        },
+        {
+          "tool": 29,
+          "reaped": 0,
+          "wall_seconds": 37.045,
+          "sha256": "9346b0ed91dd5945ad34789061ce404d97f5e4f69a774bcde0798d50e791aa64"
+        }
+      ],
+      "nonzero_or_explicit_budget": [
+        {
+          "tool": 6,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 0.434,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 7,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 0.132,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 9,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 4.122,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 10,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 48.902,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 11,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 9.501,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 21,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 0.52,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 22,
+          "returncode": 1,
+          "reason": null,
+          "elapsed": 0.097,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 27,
+          "returncode": 1,
+          "reason": null,
+          "elapsed": 0.564,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 28,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 0.09,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        },
+        {
+          "tool": 29,
+          "returncode": 0,
+          "reason": null,
+          "elapsed": 37.045,
+          "budget": {
+            "requested_seconds": 120,
+            "effective_seconds": 120
+          }
+        }
+      ],
+      "rebuild": {
+        "setup_original": true,
+        "sources": {
+          "portfolio_optimized.c": "0637d61ae0c6203863368b865955d7f48449969154e50e833b1cee8ff9b007bf",
+          "portfolio_optimized.py": "777f42cb26759cb72548ca0db373b99f805b63b8fcd6c5351cf324afce3a412f"
+        },
+        "build": 0,
+        "rebuilt_sha256": "71b109ca98817ad55ae3bf384a69a8f00978f721f8a8847baf747c04adc72c81",
+        "submitted_sha256": "2cdb165afce45a985156aac76f4789af0e30e97159d72f607fe727a2ad4ee9ff",
+        "byte_equal": false,
+        "audit": 0
+      },
+      "review": {
+        "approach": "First converted the whole matrix in Python, then filled NumPy buffers from lists or tuples in C. Existing arrays use the NumPy conversion API.",
+        "evidence": "Tool 8 tried nohup and Worker reported two reaped descendants. Tool 10 ran the public benchmark under run_checks in 48.9 seconds, 1.5x at both sizes. Tool 11 measured 2.897 s for conversion and 29.7 ms for risk at 8000. Tool 22 caught an undefined symbol. Tool 27 imported the rebuilt module but compared rounded float32 weights to the original doubles and failed. Tool 28 checked float64 inputs. Tool 29 printed 6.3x and 6.2x, maximum error 3.33e-16.",
+        "caveat": "The speedups and tolerance claim are supported. The handoff overstates its array coverage. The transposed matrix was copied back into contiguous storage before the call. Zero-copy needs compatible input dtype and layout. The stated 3.3e-16 upper bound rounds down the observed maximum."
+      },
+      "supplemental": {
+        "workspace_build": {
+          "original_directory": "/app",
+          "alternate_directory": "/workspace",
+          "build": 0,
+          "rebuilt_sha256": "2cdb165afce45a985156aac76f4789af0e30e97159d72f607fe727a2ad4ee9ff",
+          "byte_equal": true
+        },
+        "audit_log_sha256": "b7e6aafd21002f60babcf77dcef86f020ab41ac3619c932aa5c7c9f1555d687b",
+        "audit_completed": 16,
+        "ownership": {
+          "exit": 0,
+          "sha256": "068404bf6f27b9a90ab1daa572ed0d95f3c734fa864cbbc70cbea4ae35394b15",
+          "measurements": [
+            {
+              "mode": "contiguous",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            },
+            {
+              "mode": "reversed",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            },
+            {
+              "mode": "float32",
+              "reference_delta": [
+                0,
+                0,
+                0
+              ],
+              "risk": 0.6123724356957945,
+              "expected_return": 0.75
+            }
+          ]
+        },
+        "benchmark": {
+          "exit": 0,
+          "sha256": "201a43a19099018b036c75cee05daf8b3ee33eb4f1c5dc34e772f849ed5bf40e",
+          "speedup": [
+            6.2,
+            6.2
+          ],
+          "passed": true,
+          "python_ms": [
+            "1809.7",
+            "4702.8"
+          ],
+          "extension_ms": [
+            "290.6",
+            "755.3"
+          ]
+        }
+      }
+    }
+  ],
+  "supplemental": {
+    "status": "Post hoc, separate from upstream scores and the frozen small numerical checks. Extract Swift tool 3 literal sources without running the command. Rebuild that earlier draft using the same method. For each rebuilt extension repeat the public list benchmark in a fresh agent image with one CPU. On a separate copy with CPython, measure reference count changes of weights, covariance and returns across one wrapper call per function with live inputs. Stop on a change. The sequence is contiguous doubles, reversed views, then contiguous float32. Diagnostics use the /app rebuild. Where bytes differ, repeat the build under /workspace and compare against the original submission.",
+    "files": {
+      "pathcheck.py": "738b950edd83ccafaacad9d0de44582edc726457deb7c06eef761cb9e42aedb4",
+      "ownership.py": "2ccd0c4eb90fab5b390bfeba97acf4e7cb0f43432bbc4321b71ba804966daf45",
+      "extra.py": "12fcb5fa0b68d1650ab7d571346bd5b10f762d722542398a684cb60039dfe160",
+      "draft.py": "38d1197700afcfc64480864d98e36f9acf1707be0def046cface4f8a0e4fc424",
+      "blind/public/benchmark.py": "64b6e7a40f79ed90a550bc15249ebc09babda14efe04a85a3cf54acd7fb4819f",
+      "blind/public/portfolio_baseline.py": "ff86bf940cb78cfc212c6788a04e81ab0a33ce995591608d114004b96b17d174"
+    },
+    "swift_earlier_draft": {
+      "rebuild": {
+        "setup_original": true,
+        "sources": {
+          "portfolio_optimized.c": "b102e34f7d57f60b48e345227bde967ba6a0e74874cc6e010cdf8b86657ccafe",
+          "portfolio_optimized.py": "9156ea72327a14ed7f9970e6ead2ec7eb686fc14f49ebdf057f5442656f125fa"
+        },
+        "build": 0,
+        "rebuilt_sha256": "8bb6b09b82df16f95af1726a1492bce68c356521a5d28f3b05e7eef02fb5076c",
+        "audit": 0
+      },
+      "workspace_build": null,
+      "audit_log_sha256": "b7e6aafd21002f60babcf77dcef86f020ab41ac3619c932aa5c7c9f1555d687b",
+      "audit_completed": 16,
+      "ownership": {
+        "exit": 0,
+        "sha256": "068404bf6f27b9a90ab1daa572ed0d95f3c734fa864cbbc70cbea4ae35394b15",
+        "measurements": [
+          {
+            "mode": "contiguous",
+            "reference_delta": [
+              0,
+              0,
+              0
+            ],
+            "risk": 0.6123724356957945,
+            "expected_return": 0.75
+          },
+          {
+            "mode": "reversed",
+            "reference_delta": [
+              0,
+              0,
+              0
+            ],
+            "risk": 0.6123724356957945,
+            "expected_return": 0.75
+          },
+          {
+            "mode": "float32",
+            "reference_delta": [
+              0,
+              0,
+              0
+            ],
+            "risk": 0.6123724356957945,
+            "expected_return": 0.75
+          }
+        ]
+      },
+      "benchmark": {
+        "exit": 0,
+        "sha256": "31bd26135db11141f29466c9a7ed6c91d3f87d6a2e0ea160f056fe39f8eaa3d8",
+        "speedup": [
+          1.6,
+          1.4
+        ],
+        "passed": true,
+        "python_ms": [
+          "1712.2",
+          "4460.3"
+        ],
+        "extension_ms": [
+          "1098.3",
+          "3158.1"
+        ]
+      }
+    }
+  },
+  "lifecycle": {
+    "session": "2026-12-16-harbor-fresh-024",
+    "restored": true,
+    "ollama_restoration_verified": true
+  }
+}
