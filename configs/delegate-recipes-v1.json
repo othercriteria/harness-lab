@@ -286,6 +286,28 @@
       "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
       "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
       "qualification": "Swift-Inkling with the DSpark depth-seven serving profile from the eight-seed ladder comparison. Bounded Worker maintenance use. Exact visible read reuse enabled."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-coder-32k-cpu31-v2",
+      "profile": "routing-coder-32k-cpu31-fit1536-temp06",
+      "server_config_path": "configs/recipe-inputs/aa4ecf4640015a9e-servers.json",
+      "server_config_sha256": "aa4ecf4640015a9e77f4d8fb92ba04794a0f8cb996431fc3ee06bca74ecdd922",
+      "protocol_path": "configs/recipe-inputs/4dd341bb7755c447-protocol.json",
+      "protocol_sha256": "4dd341bb7755c447cdddf43f81e0da51efa9a680e6164c94a9a8405e3f134c0e",
+      "qualification": "Exact visible read reuse enabled. Other settings match apprentice-coder-32k-cpu31-v1."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-inkling-iq4nl-64k-dspark2-ub512-128req-v2",
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512",
+      "server_config_path": "configs/recipe-inputs/8ae65654774c66e9-servers.json",
+      "server_config_sha256": "8ae65654774c66e93d765d07a2f78337bc1b54f5e9e73eaaaf0e0527f222535b",
+      "protocol_path": "configs/recipe-inputs/37ea546533715e81-protocol.json",
+      "protocol_sha256": "37ea546533715e815b482381fcf34801ff5003631d9896fb17ba2359e499add4",
+      "qualification": "Exact visible read reuse enabled. Other settings match apprentice-inkling-iq4nl-64k-dspark2-ub512-128req-v1."
     }
   ]
 }

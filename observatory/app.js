@@ -248,7 +248,58 @@ function interruptedReasoning(event) {
   });
   return details;
 }
+function originalRead(decision){
+  const tool=decision.source_tool;
+  if(!/^tool-\d{3,4}$/.test(tool))return null;
+  const selection={run:state.run,trial:state.trial,name:tool+'.result.json'};
+  const details=node('details'), preview=node('pre','Loading returned text…');
+  details.append(node('summary',`Earlier read · ${decision.source_observation} · ${tool}`),preview);
+  let loaded=false;
+  details.addEventListener('toggle',async()=>{
+    if(!details.open||loaded)return;
+    loaded=true;
+    try{
+      const artifact=await api('artifact',selection);
+      const visible=JSON.parse(artifact.text).visible;
+      if(artifact.truncated||visible?.file_read?.contents_returned!==true||typeof visible.output!=='string'){
+        throw new Error('Earlier text unavailable');
+      }
+      preview.textContent=visible.output;
+    }catch(error){preview.textContent=error.message;loaded=false;}
+  });
+  return details;
+}
+
+function readRepeats(usage){
+  const panel=$('read-repeats');
+  // Keep already opened source text across live updates to unrelated costs.
+  const scope=json([state.run,state.trial]);
+  const sources=panel.readScope===scope?panel.readSources:new Map();
+  panel.readScope=scope;
+  panel.readSources=new Map();
+  panel.replaceChildren();
+  panel.hidden=!Array.isArray(usage?.repeats)||!usage.repeats.length;
+  if(panel.hidden)return;
+  panel.append(node('p','Next read tracks the first later request for the same range and file digest. A later read alone cannot establish wasted work.','hint'));
+  for(const row of usage.repeats){
+    const next=row?.next_read;
+    const result=row?.suppressed?`${row.output_bytes_avoided} output bytes avoided`:'text returned · suppression off';
+    const follow=next?`${next.tool} · ${next.reread?'explicit reread':next.suppressed?'suppressed again':'read again'}`:'no later matching read recorded';
+    panel.append(node('p',`${row?.tool} · ${result} → ${follow}`));
+    const key=json([row?.tool,row?.source_tool,row?.source_observation]);
+    const original=sources.get(key)||(row&&originalRead(row));
+    if(original){
+      panel.readSources.set(key,original);
+      panel.append(original);
+    }
+  }
+}
+
 function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);const d=node('details',undefined,`event ${e.kind}`);d.dataset.event=e.id;d.open=open;const title=node('summary');const kind=e.kind==='context'?(e.phase==='reset'?'RESET':e.phase==='scope'?'SCOPE':e.phase==='continuation'?'CONTINUATION':'CHECKPOINT'):e.kind==='model'?'MODEL':e.tool_name==='checkpoint_context'?'CHECKPOINT':e.tool_name==='return_scope'?'RETURN':e.review_control?'REVIEW':e.adapter_control?'FINALIZE':e.tool_name==='edit_file'?'EDIT':e.tool_name==='write_file'?'WRITE':e.tool_name==='read_file'?'READ':e.tool_name==='run_checks'?'CHECK':e.tool_name==='starter_bash'?'STARTER':e.tool_name==='starter_job'?'JOB':!e.tool_name||['bash','execute'].includes(e.tool_name)?'BASH':'TOOL';let desc;if(e.kind==='context'){desc=e.reason||e.state;}else if(e.kind==='model'){desc=`${e.finish||e.state} · ${e.usage?.completion_tokens??(e.request_end?'unknown':'…')} output tokens · ${secs(e.seconds)}`;}else{desc=e.adapter_control?`${e.tool_name} · ${e.tool_name==='checkpoint_context'?(e.checkpoint_control?'unverified memory saved':e.state):e.tool_name==='return_scope'?'return recorded; not submitted':e.review_control?'review requested; not submitted':e.terminal_control||'pending'} · no command execution`:['edit_file','write_file','read_file'].includes(e.tool_name)?`${e.tool_name} · ${e.arguments?.path||'pending'}${e.tool_name==='read_file'?` · from line ${e.arguments?.start_line??1}, up to ${e.arguments?.max_lines??200} lines`:''}`:(e.command||'').split('\n')[0].slice(0,120)||e.state;}
+  const read=e.tool_name==='read_file'&&e.result?.read_decision;
+  if(read?.suppressed)desc=`Reused ${read.source_observation} · ${read.output_bytes_avoided} bytes avoided · ${desc}`;
+  else if(read?.reread)desc='Explicit reread · '+desc;
+  else if(read?.eligible)desc='Eligible · suppression off · '+desc;
   const job=e.starter_job||e.result?.starter_job;
   if(e.tool_name==='starter_job'){
     desc=e.arguments?.cancel?'Cancel':e.arguments?.wait_seconds?'Wait up to '+secs(e.arguments.wait_seconds):'Poll';
@@ -281,6 +332,10 @@ function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);cons
   const result=e.result,visible=result?.visible;
   block(body,'Tool','read_file');
   block(body,'Read request',e.arguments);
+  if(read?.suppressed){
+    const original=originalRead(read);
+    if(original)body.append(original);
+  }
   block(body,'Read status',result?{ok:result.ok,seconds:result.wall_seconds,returncode:visible?.returncode,truncated:visible?.truncated,exception_info:visible?.exception_info,executed:result.executed,read_only:result.read_only,cleanup_required:result.cleanup_required,notice:result.executed===false&&result.read_only===true?'Read-only workspace snapshot inspection; no shell process or new sandbox cleanup required.':'Inspect raw receipt for execution status.'}:{state:e.state});
   block(body,'File identity and range',visible?.file_read);
   block(body,visible?.file_read?.contents_returned===false?'Existing context reference':'Returned text',visible?.output);
@@ -302,13 +357,20 @@ function costBreakdown(value){
     ['Automatic evaluator',secs(value.verification_seconds)],
     ['Applied context resets',value.context_resets??'—'],
     ['Checkpoint tool calls',value.checkpoint_calls??'—'],
-    ['read_file calls',value.read_calls??'—']
+    ['read_file calls',value.read_usage?.direct_reads??value.read_calls??'—']
   ];
+  const usage=value.read_usage;
+  if(typeof usage?.enabled==='boolean'){
+    fields.push(['Duplicate suppression',usage.enabled?'On':'Off'],
+      ['Eligible repeats',usage.eligible_repeats],['Suppressed reads',usage.suppressions],
+      ['Explicit rereads',usage.explicit_rereads],['Output bytes avoided',usage.output_bytes_avoided]);
+  }
+  readRepeats(usage);
   $('cost-metrics').replaceChildren(...fields.map(([label,value])=>{
     const item=node('div',undefined,'metric');item.append(node('strong',value),node('span',label));return item;
   }));
   const c=value.coverage;
-  $('cost-coverage').textContent=c?`Full-trial coverage: ${c.timed_requests}/${c.requests} request timings; ${c.responses}/${c.requests} responses; backend prefill/generation reports ${c.backend_prompt_reports}/${c.backend_decode_reports}. ${c.trajectory_available?'Tool counts use the latest saved trajectory.':'Saved trajectory unavailable; tool counts/edit times unknown.'}${c.trajectory_truncated?' Trajectory exceeds the display reader’s size bound.':''}`:'';
+  $('cost-coverage').textContent=c?`Full-trial coverage: ${c.timed_requests}/${c.requests} request timings; ${c.responses}/${c.requests} responses; backend prefill/generation reports ${c.backend_prompt_reports}/${c.backend_decode_reports}. ${c.trajectory_available?'Checkpoint counts and legacy read counts use the latest saved trajectory.':'Saved trajectory unavailable. Only separately recorded counts are shown.'}${c.trajectory_truncated?' Trajectory exceeds the display reader’s size bound.':''}`:'';
   $('cost-note').textContent=value.note||'';
 }
 function deliverySteps(run,trace,decision,verified){

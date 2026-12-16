@@ -30,6 +30,31 @@ def json_bytes(value):
     return json.dumps(value).encode()
 
 
+class ReadRecipeTests(unittest.TestCase):
+    def test_read_reuse_variants_only_change_read_policy(self):
+        registry = json.loads((ROOT / "configs/delegate-recipes-v1.json").read_bytes())
+        recipes = {entry["id"]: entry for entry in registry["recipes"]}
+        self.assertEqual(len(recipes), len(registry["recipes"]))
+        for name in (
+            "swift-32k-dspark7", "qwen4-32k-dogfood", "daisy-32k-dogfood",
+            "coder-32k-cpu31", "inkling-iq4nl-64k-dspark2-ub512-128req",
+        ):
+            with self.subTest(name=name):
+                variants = []
+                for version in ("v1", "v2"):
+                    entry = recipes[f"apprentice-{name}-{version}"].copy()
+                    path = ROOT / entry.pop("protocol_path")
+                    self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), entry.pop("protocol_sha256"))
+                    entry.pop("id")
+                    entry.pop("qualification")
+                    policy = json.loads(path.read_bytes())
+                    self.assertIs(policy.pop("deduplicate_file_reads"), version == "v2")
+                    policy.pop("protocol")
+                    policy.pop("status")
+                    variants.append((entry, policy))
+                self.assertEqual(*variants)
+
+
 class PackageRegistrationTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

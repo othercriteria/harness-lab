@@ -52,6 +52,24 @@ class CostTests(unittest.TestCase):
                 response["timings"] = {"prompt_ms": 1000, "predicted_ms": 2000}
             self.save(prefix + ".response.bin", response)
 
+    def test_live_read_projection_invalidates_cache_and_preserves_unknown(self):
+        self.request(1)
+
+        def usage():
+            return self.data.trace("campaign", self.trial.name)["cost_breakdown"][
+                "read_usage"
+            ]
+
+        self.assertIsNone(usage())
+        self.save("read-usage.json", {"enabled": False, "direct_reads": 0})
+        self.assertEqual(usage()["direct_reads"], 0)
+        final = {"enabled": False, "direct_reads": 2, "eligible_repeats": 1}
+        self.save("read-usage.json", final)
+        self.assertEqual(usage(), final)
+        self.save("summary.json", {"read_usage": final})
+        (self.trial / "read-usage.json").unlink()
+        self.assertEqual(usage(), final)
+
     def test_whole_trial_costs_do_not_depend_on_event_page(self):
         for index in range(1, 83):
             self.request(index, 3, "bash")

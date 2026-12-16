@@ -35,6 +35,7 @@ class CostProjection:
             "context-checkpoint-repair-request-*.json",
             "fresh-context-reset-*.json",
             "summary.json",
+            "read-usage.json",
             "trajectory.json",
         )
         files = sorted(
@@ -86,6 +87,7 @@ class CostProjection:
         if not requests:
             return None
         summary = read(root / "summary.json")
+        usage = summary.get("read_usage") or read(root / "read-usage.json")
         checkpoint_indices = set()
         for path in files:
             if path.name.startswith(
@@ -222,6 +224,7 @@ class CostProjection:
             "verification_seconds": number(summary.get("verification_wall_seconds")),
             "context_resets": sum(n.startswith("fresh-context-reset-") for n in names),
             "read_calls": read_calls if trajectory else None,
+            "read_usage": usage if isinstance(usage, dict) and usage else None,
             "checkpoint_calls": checkpoint_calls if trajectory else None,
             "coverage": {
                 "requests": len(requests),

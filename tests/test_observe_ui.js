@@ -604,6 +604,34 @@ console.log('Partial comparison reviews count only explicit accepted rows (issue
 
 async function paginationRefreshChecks(){
   const priorFetch = context.fetch;
+  const repeat={tool:'tool-102',source_tool:'tool-001',source_observation:'o0001',suppressed:true,
+    output_bytes_avoided:810,next_read:{tool:'tool-103',reread:true}};
+  context.readStats={enabled:true,direct_reads:3,eligible_repeats:1,suppressions:1,
+    explicit_rereads:1,output_bytes_avoided:810,repeats:[repeat]};
+  vm.runInContext('costBreakdown({...costSample,read_usage:readStats})',context);
+  assert.match(text(elements.get('cost-metrics')),/3 read_file calls.*On Duplicate suppression.*1 Eligible repeats.*810 Output bytes avoided/);
+  assert.match(text(elements.get('read-repeats')),/tool-102 .*810 output bytes avoided.*tool-103 .*explicit reread/);
+  const reference=vm.runInContext("eventCard({kind:'tool',tool_name:'read_file',result:{read_decision:readStats.repeats[0]}},true)",context);
+  assert.match(text(reference),/Reused o0001 .*810 bytes avoided/);
+  const earlier=elements.get('read-repeats').children.at(-1);
+  assert.match(text(earlier),/Earlier read .*o0001 .*tool-001/);
+  context.fetch=async url=>{
+    assert.match(url,/artifact.*name=tool-001.result.json/);
+    return {ok:true,json:async()=>({text:JSON.stringify({visible:{output:hostile,file_read:{contents_returned:true}}})})};
+  };
+  earlier.open=true;
+  await earlier.toggle();
+  assert.ok(text(earlier).includes(hostile));
+  vm.runInContext('costBreakdown({...costSample,read_usage:readStats})',context);
+  assert.equal(elements.get('read-repeats').children.at(-1),earlier);
+  assert.equal(context.pwned,undefined);
+  assert.equal(vm.runInContext("originalRead({source_tool:'../tool-001'})",context),null);
+  context.readStats={...context.readStats,enabled:false,suppressions:0,output_bytes_avoided:0,repeats:[{...repeat,suppressed:false,next_read:null}]};
+  vm.runInContext('costBreakdown({...costSample,read_usage:readStats})',context);
+  assert.match(text(elements.get('read-repeats')),/text returned .*suppression off.*no later matching read recorded/);
+  vm.runInContext('costBreakdown(costSample)',context);
+  assert.equal(elements.get('read-repeats').hidden,true);
+  assert.doesNotMatch(text(elements.get('cost-metrics')),/Duplicate suppression/);
   let reasoningFetches = 0;
   context.fetch = async url => {
     assert.match(url, /interrupted-reasoning.*event=request-017/);
