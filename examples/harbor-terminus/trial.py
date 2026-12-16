@@ -15,6 +15,7 @@ from importlib.resources import files
 from pathlib import Path
 from urllib.parse import urlparse
 
+from container_resources import project_ids
 from harbor.models.trial.config import TrialConfig
 from harbor.trial.hooks import TrialEvent
 from harbor.trial.trial import Trial
@@ -316,6 +317,7 @@ async def main():
     if native and agent in ("worker", "terminus-2"):
         agent_config["override_timeout_sec"] = native_budget
     environment = {"type": "docker", "kwargs": {"auto_mounting": False}}
+    environment["import_path"] = "harbor_worker:LabDocker"
     if native:
         environment["import_path"] = "native_layout:" + (
             "TerminalLayout" if agent == "terminus-2" else "OfflineLayout"
@@ -339,11 +341,13 @@ async def main():
             **(
                 {
                     "verifier": {
-                        "import_path": "harbor_worker:ControlVerifier",
+                        "import_path": "harbor_worker:ControlVerifier"
+                        if agent == "worker-control"
+                        else "harbor_worker:LabVerifier",
                         "kwargs": {"skip_tests_upload": True},
                     }
                 }
-                if agent == "worker-control"
+                if not native
                 else {}
             ),
             "trial_name": name,
@@ -496,6 +500,11 @@ async def main():
         if check.return_code:
             raise RuntimeError("Agent setup or isolation check failed")
 
+    async def finish_agent(event):
+        trial.agent_environment.resources.finish()
+
+    if not native:
+        trial.add_hook(TrialEvent.AGENT_END, finish_agent)
     trial.add_hook(TrialEvent.AGENT_START, prepare_agent)
     started = time.monotonic()
     result = await trial.run()
@@ -506,6 +515,17 @@ async def main():
         result.exception_info and result.exception_info.exception_type,
         flush=True,
     )
+    if not native:
+        for role in ("agent", "verifier"):
+            path = directory / f"{role}-resources.json"
+            if path.exists():
+                receipt = json.loads(path.read_bytes())
+                receipt["remaining_containers"] = project_ids(receipt["project"])
+                path.write_text(json.dumps(receipt, indent=2) + "\n")
+                if receipt["remaining_containers"]:
+                    raise RuntimeError(f"Harbor left {role} containers behind")
+            elif result.verifier_result is not None:
+                raise RuntimeError(f"Missing {role} resource receipt")
     if result.verifier_result is None:
         raise SystemExit(2)
     if agent == "worker-control":

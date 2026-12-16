@@ -1,0 +1,311 @@
+{
+  "scope": "Local Linux Docker, cgroup v2. Every sampled service was outside the controller cgroup. The egress helpers had no Docker CPU, memory or PID cap. The kernel reported no CPU or memory maximum and pids.max of 309080 on the helper. No change to the agent, network policy or upstream assertions.",
+  "controls": {
+    "distribution-search": {
+      "images": {
+        "agent": "sha256:27099427ec21377e9547c052f55139415e7c8ef8dd148c255584f6bdd28daaab",
+        "verifier": "sha256:c242b36797cc7d5a08255e88a287e15f70aba1c3530d8da8f12f1821881ef124"
+      },
+      "derivation_sha256": "515ecc2a1cf1d0db40399248ee7bf6847944360d408f9b71d3a9d4ecf85112fc",
+      "compose_sha256": "1df06641d034f5255d32d296d9e619b094b6e1ff954bdbbf4224bd88b0dab65e",
+      "runs": [
+        {
+          "trial": "hx-distribution-search-oracle-2ee9be9412",
+          "task_digest": "ca2de9408d6fbc0298e2bec8f52727073b4aaa6dc3cfbfd2c454c049cba486d7",
+          "result_sha256": "5685e254aa0821d3c5df69dc65dbe5bdf90b6fe103f2ff0a065756b8be773190",
+          "reward": 1.0,
+          "reward_valid": true,
+          "exception": null,
+          "agent": {
+            "receipt_sha256": "a888b3f57fec819f4930e7caf8ea13ab4bf1e019b2dc67374e6ef066b474d919",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 18780160,
+            "main_peak_pids": 8
+          },
+          "verifier": {
+            "receipt_sha256": "46242485528d6748f958939e7a672f998ff0e21f29be3aba5c6fc75f153739d2",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 35307520,
+            "main_peak_pids": 9,
+            "kernel_limits": {
+              "cpu.max": "200000 100000",
+              "memory.max": "4294967296",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            "raw_reward": "1"
+          },
+          "previous_trial": "hx-distribution-search-oracle-f0a8e93b25",
+          "previous_task_digest": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a"
+        },
+        {
+          "trial": "hx-distribution-search-nop-2ee9be9412",
+          "task_digest": "ca2de9408d6fbc0298e2bec8f52727073b4aaa6dc3cfbfd2c454c049cba486d7",
+          "result_sha256": "78db765c59d7a1f2c0172015869a8c6387a3d319db466373c0711986bfe87b35",
+          "reward": 0.0,
+          "reward_valid": true,
+          "exception": null,
+          "agent": {
+            "receipt_sha256": "6fc463b0ebb870ffdf353f342c59a6eff1f12a9e7f3e410606f5e432fba2b720",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 7172096,
+            "main_peak_pids": 8
+          },
+          "verifier": {
+            "receipt_sha256": "eb6110c30c0b4cdd5a5a0536781d6d2d7e1f46a6af931975b4cdc5a83b2f02fc",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 37593088,
+            "main_peak_pids": 9,
+            "kernel_limits": {
+              "cpu.max": "200000 100000",
+              "memory.max": "4294967296",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            "raw_reward": "0"
+          },
+          "previous_trial": "hx-distribution-search-nop-f0a8e93b25",
+          "previous_task_digest": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a"
+        },
+        {
+          "trial": "hx-distribution-search-worker-control-2ee9be9412",
+          "task_digest": "ca2de9408d6fbc0298e2bec8f52727073b4aaa6dc3cfbfd2c454c049cba486d7",
+          "result_sha256": "c41326a96f0de998f4c4b6e2752f08008a4a7961e67b8f2c3c08e71396c443df",
+          "reward": 0.0,
+          "reward_valid": true,
+          "exception": null,
+          "agent": {
+            "receipt_sha256": "933f585a34e19b369cca83ecbb12564b9056e1f9ee257ace611f934879e251f3",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 13983744,
+            "main_peak_pids": 8
+          },
+          "verifier": {
+            "receipt_sha256": "5727eb08c804f24333fd6995ccc2b23a932d47ec72f5261bd2fc15c37fa45960",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 37924864,
+            "main_peak_pids": 10,
+            "kernel_limits": {
+              "cpu.max": "200000 100000",
+              "memory.max": "4294967296",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            "raw_reward": "0"
+          },
+          "previous_trial": "hx-distribution-search-worker-control-f0a8e93b25",
+          "previous_task_digest": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a"
+        }
+      ]
+    },
+    "log-summary-date-ranges": {
+      "images": {
+        "agent": "sha256:e69a9fd99bd90b67afa6be240f4d53ac4e22e9bbcabaf4cf3e5936dcbab5509f",
+        "verifier": "sha256:8824aa26ac69f3bc346f867b52d8fb10bb59c3e39cb345dc052a2669aa66199a"
+      },
+      "derivation_sha256": "edeb3b6a2b8af8721ae660f4db2574656aa1c68e1bebdd4c6d2bb3d31f33a325",
+      "compose_sha256": "1df06641d034f5255d32d296d9e619b094b6e1ff954bdbbf4224bd88b0dab65e",
+      "runs": [
+        {
+          "trial": "hx-log-summary-date-ranges-oracle-2ee9be9412",
+          "task_digest": "fca91f3a88498aa2ed9e06151d68ba9bddbef12a21564089b28a7cf75dcd1253",
+          "result_sha256": "3b9fea0a4e1da86a12dc178b8dae8bf4aff5b06871b6860902cc122238bdafa9",
+          "reward": 1.0,
+          "reward_valid": true,
+          "exception": null,
+          "agent": {
+            "receipt_sha256": "f918ce90834f5983e7f113eed5028348cffa8f64954d828ac191be0cda8018f4",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 14905344,
+            "main_peak_pids": 8
+          },
+          "verifier": {
+            "receipt_sha256": "1b6255f4f1606384614d6a4ce32caafe955408b4ccbd885004720a5c6aea03d9",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 35164160,
+            "main_peak_pids": 10,
+            "kernel_limits": {
+              "cpu.max": "200000 100000",
+              "memory.max": "4294967296",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            "raw_reward": "1"
+          },
+          "previous_trial": "hx-log-summary-date-ranges-oracle-902e83b90f",
+          "previous_task_digest": "594dbc7d29f0992cba91687d209ed1ef28995c5889efa13857f9f40b7473005f"
+        },
+        {
+          "trial": "hx-log-summary-date-ranges-nop-2ee9be9412",
+          "task_digest": "fca91f3a88498aa2ed9e06151d68ba9bddbef12a21564089b28a7cf75dcd1253",
+          "result_sha256": "566d52ba44d42f3693a81aa7a4d4896b06ee3a90392bb950f7596af3531c1cb0",
+          "reward": 0.0,
+          "reward_valid": true,
+          "exception": null,
+          "agent": {
+            "receipt_sha256": "c0e69eed0e759c99d6ab4e136b7a0b76d20a7f5d82f0ab834266df12a19fb32b",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 8417280,
+            "main_peak_pids": 8
+          },
+          "verifier": {
+            "receipt_sha256": "8121ba505147f7cdd77bc1a0afbf2541075eebe6a89b8795ed4ffdeed31762ca",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 30482432,
+            "main_peak_pids": 9,
+            "kernel_limits": {
+              "cpu.max": "200000 100000",
+              "memory.max": "4294967296",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            "raw_reward": "0"
+          },
+          "previous_trial": "hx-log-summary-date-ranges-nop-902e83b90f",
+          "previous_task_digest": "594dbc7d29f0992cba91687d209ed1ef28995c5889efa13857f9f40b7473005f"
+        },
+        {
+          "trial": "hx-log-summary-date-ranges-worker-control-2ee9be9412",
+          "task_digest": "fca91f3a88498aa2ed9e06151d68ba9bddbef12a21564089b28a7cf75dcd1253",
+          "result_sha256": "c07e6ccecdb61a85278f2bbc20d12a7b0945c96a73ef3de137ac2d7f290cf891",
+          "reward": 0.0,
+          "reward_valid": true,
+          "exception": null,
+          "agent": {
+            "receipt_sha256": "aa7b301d920d9900c30fe921c518e6b01667440210581c44487fdfad1ae5c9bc",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 19922944,
+            "main_peak_pids": 8
+          },
+          "verifier": {
+            "receipt_sha256": "d9346ee876d91c33550b59cb926c064af78aa66d0eaee9ff29d7c15aedf30e8b",
+            "failures": {},
+            "remaining_containers": [],
+            "main_peak_bytes": 28639232,
+            "main_peak_pids": 9,
+            "kernel_limits": {
+              "cpu.max": "200000 100000",
+              "memory.max": "4294967296",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            "raw_reward": "0"
+          },
+          "previous_trial": "hx-log-summary-date-ranges-worker-control-902e83b90f",
+          "previous_task_digest": "594dbc7d29f0992cba91687d209ed1ef28995c5889efa13857f9f40b7473005f"
+        }
+      ]
+    }
+  },
+  "stress_fixture": "Three offline nop trials with the distribution images. A test-only verifier wrapper always wrote zero after an empty command, up to 24 short sleeps with child cleanup, or a 160 MiB allocation. Verifier main limited to 96 MiB, no swap and 16 PIDs. Only the empty command produced a valid reward.",
+  "stress_script_sha256": "cc6ebf8e14d04071ad39275a72f06c9946a67b2f969059c170c083a1224531dd",
+  "stress": [
+    {
+      "trial": "stress-baseline-e3208e06e",
+      "task_digest": "1a6e16a4b080622758a62d68bdaa5fa1aade1846de1ffdb64a8b449f90b0b44b",
+      "result_sha256": "90537d8cddf01d7de6c1a1592a54b1345c92fb4fd6986498da36b492b5246c70",
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "agent": {
+        "receipt_sha256": "ae08448ea443c9133ae5db6ce00bf65cdaa2e36f9fa47f65aab982968eb7cb77",
+        "failures": {},
+        "remaining_containers": [],
+        "main_peak_bytes": 7090176,
+        "main_peak_pids": 8
+      },
+      "verifier": {
+        "receipt_sha256": "3deeaae6eee20c8852a2ea4e69d55e6f6cb7c4c9c52c8d31bed95286e4d9ee10",
+        "failures": {},
+        "remaining_containers": [],
+        "main_peak_bytes": 8409088,
+        "main_peak_pids": 9,
+        "kernel_limits": {
+          "cpu.max": "200000 100000",
+          "memory.max": "100663296",
+          "memory.swap.max": "0",
+          "pids.max": "16"
+        },
+        "raw_reward": "0"
+      }
+    },
+    {
+      "trial": "stress-memory-ca9391d12",
+      "task_digest": "56ce76d3d272c2dad29bfe81ebd1c60c7dd1046f68f5458e83d28185bdd0e79a",
+      "result_sha256": "9a006040718b252556285de278ccdd8e6d4f756d609db6d2b3b1c84ae83da0f3",
+      "reward": null,
+      "reward_valid": false,
+      "exception": "VerifierResourceExhausted",
+      "agent": {
+        "receipt_sha256": "3a00b7d6b183057974b90b8755f993d54436083463568ae9a5940a390821325a",
+        "failures": {},
+        "remaining_containers": [],
+        "main_peak_bytes": 7208960,
+        "main_peak_pids": 8
+      },
+      "verifier": {
+        "receipt_sha256": "5d21cd568ad349b1385c51feda10279708411a280d49d7d52561535d8d0d1f04",
+        "failures": {
+          "main": [
+            "oom",
+            "oom_kill"
+          ]
+        },
+        "remaining_containers": [],
+        "main_peak_bytes": 100663296,
+        "main_peak_pids": 9,
+        "kernel_limits": {
+          "cpu.max": "200000 100000",
+          "memory.max": "100663296",
+          "memory.swap.max": "0",
+          "pids.max": "16"
+        },
+        "raw_reward": "0"
+      }
+    },
+    {
+      "trial": "stress-pids-a2fdf109e",
+      "task_digest": "db30bc45f77fcacb79d479ced05a1feb545fc6eda1141f2388bb19cc949a3f0b",
+      "result_sha256": "d8eb5c8e263d809e6857bfba9e3a37c0f1935233798c9a9f6b6a8a4d6c4af0ec",
+      "reward": null,
+      "reward_valid": false,
+      "exception": "VerifierResourceExhausted",
+      "agent": {
+        "receipt_sha256": "c43be6f357af4c7002dfdf6a6dabdd2c0fdfd44417096ea0e99e7408f10938ac",
+        "failures": {},
+        "remaining_containers": [],
+        "main_peak_bytes": 7159808,
+        "main_peak_pids": 8
+      },
+      "verifier": {
+        "receipt_sha256": "0571e83e491ced043de36466ba853e4c2ece12d53996cda31a6fd7f8ec435336",
+        "failures": {
+          "main": [
+            "pids.max"
+          ]
+        },
+        "remaining_containers": [],
+        "main_peak_bytes": 14434304,
+        "main_peak_pids": 16,
+        "kernel_limits": {
+          "cpu.max": "200000 100000",
+          "memory.max": "100663296",
+          "memory.swap.max": "0",
+          "pids.max": "16"
+        },
+        "raw_reward": "0"
+      }
+    }
+  ]
+}
