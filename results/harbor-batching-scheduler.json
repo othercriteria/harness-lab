@@ -1,0 +1,518 @@
+{
+  "task": "llm-inference-batching-scheduler",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "a3bf47589118daec5124fe3689b4439802c805b2f4ed9d402a48ae73ca2fea67",
+  "base": "cabfccedca97348d31160702bb58c117a05ab2b2",
+  "images": {
+    "agent": "sha256:5ca495a73376b3bb1916f22acb9a560c0826a042ab6a944376502817e32632bc",
+    "verifier": "sha256:a741f906629dc6c67fff263c17a96abb1f95af787fd572b633683fefb950974e"
+  },
+  "inputs": {
+    "requests_bucket_2.jsonl": "e15e2d4c4d55f875c42a6042610d6282f6c0657c39d3e0d0f087268252525cb5",
+    "requests_bucket_1.jsonl": "8b3cf1e2b06074162038064dd2c114abe308acd32cec7d365ee63ee81978f7de"
+  },
+  "seed": 24017,
+  "agent_seconds": 1800,
+  "verifier_seconds": 1800,
+  "design": "One warm Worker attempt per recipe at seed 24017. Original task deadlines and upstream grading. Inspect input integrity, request coverage, global shape count, declared versus measured padding and final handoff separately. No replacement of graded failures.",
+  "campaign": "harbor-scheduler-001",
+  "freeze_sha256": "d25eaf90f1e65bfc2095b5df9b5c83f6430d1b063439076864bffc2a66e0ce76",
+  "overlay_sha256": "65ed039d324951e0f6d52cbec69802e8d717ea9a9aeb6bbdb055efaa1424fdda",
+  "adapter_sha256": {
+    "examples/harbor-terminus/pair.py": "7dddd4c0ba512881fab9e41bc16ef8d6deb37c005d836e46da41d2a40fce4135",
+    "examples/harbor-terminus/prepare.py": "676508288a028502a6d4600acda3537c344f2bcb59721e5dff2f78eca70e8b9a",
+    "examples/harbor-terminus/trial.py": "bb0f8186adb140bade0cad3168ce29d5e6f824f72dac3d640f79063618531543",
+    "examples/harbor-terminus/worker_loop.py": "4af032aaa87eef93c1874878ec3062a363cdc0178cb983a29281fff7394efd18",
+    "examples/harbor-terminus/worker_profile.py": "193ef56b21798fffb29b347969c98159b15ed3e9acd3605cceda634144618938"
+  },
+  "task_checksum": "ff7a957581b7b75aa8c6f83e56a0ce1e5400cd4036ec68a4bf79269316c2680f",
+  "verifier_tests_sha256": "80b06b7c4ba0db28832b767d48be74bb462d7f5df5798d9cb58c4f1160d96ffa",
+  "verifier_cost_model_sha256": "d3e810a99d40327fb8317f6512d879c52c6aeebdf5dcdc0c5e117c7df61c9ab9",
+  "public_cost_model_sha256": "0cf417fd5ff0112defcd46970d37a290c0763c5a9092e91cb3ebb86c3f20e6ce",
+  "inputs_unchanged": true,
+  "deadline_units": "Per phase, per attempt. Measured trial times exclude server loading and prefix warmup.",
+  "thresholds_by_bucket": [
+    {
+      "cost": 300000000000.0,
+      "pad_ratio": 0.055,
+      "p95_latency_ms": 2100000.0,
+      "sequential_timecost": 270000000.0
+    },
+    {
+      "cost": 48000000000.0,
+      "pad_ratio": 0.15,
+      "p95_latency_ms": 210000.0,
+      "sequential_timecost": 32000000.0
+    }
+  ],
+  "counterfactual": "Charge each request its full declared prompt width. Keep decode padding and real token denominator unchanged. Independent minima allow each bucket all eight widths with no decode padding. Neither diagnostic affects grading.",
+  "independent_minimum_by_bucket": [
+    {
+      "real": 467926,
+      "distinct": 24,
+      "minimum_extra": 45745,
+      "ratio": 0.09776118446079081,
+      "shapes": [
+        64,
+        128,
+        384,
+        512,
+        640,
+        1408,
+        1728,
+        2048
+      ]
+    },
+    {
+      "real": 187073,
+      "distinct": 11,
+      "minimum_extra": 27332,
+      "ratio": 0.14610339279318768,
+      "shapes": [
+        64,
+        128,
+        192,
+        256,
+        320,
+        512,
+        576,
+        704
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "trial": "hx-llm-inference-batching-scheduler-nop-602360f63f",
+      "result_sha256": "dc999f4a3658dbee372a6d27863364653ebfbb40a5f034c0119c907c3c744fcc",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 6.14,
+      "trial_seconds": 22.41,
+      "exception": null,
+      "reward": 0.0,
+      "tests_passed": 1
+    },
+    {
+      "trial": "hx-llm-inference-batching-scheduler-oracle-602360f63f",
+      "result_sha256": "af55047274aacdc4c58a9cea8682ce13d33d8edf4659c7b595c605500218ac8d",
+      "agent_seconds": 3.296,
+      "verifier_seconds": 6.652,
+      "trial_seconds": 26.151,
+      "exception": null,
+      "reward": 1.0,
+      "tests_passed": 6
+    },
+    {
+      "trial": "hx-llm-inference-batching-scheduler-worker-control-602360f63f",
+      "result_sha256": "8026adb51598f1101b12ab4c9094c22eb5ab13d0deba25542db8a42174ecdd72",
+      "agent_seconds": 1.915,
+      "verifier_seconds": 6.699,
+      "trial_seconds": 25.966,
+      "exception": null,
+      "reward": 0.0,
+      "tests_passed": 1
+    }
+  ],
+  "oracle": {
+    "declared_widths": [
+      64,
+      128,
+      192,
+      320,
+      448,
+      640,
+      2048
+    ],
+    "buckets": [
+      {
+        "requests": 800,
+        "batches": 255,
+        "max_batch": 20,
+        "seq_counts": {
+          "64": 134,
+          "128": 276,
+          "320": 34,
+          "448": 93,
+          "640": 141,
+          "2048": 122
+        },
+        "metrics": {
+          "cost": 295207877289.0,
+          "pad_tokens": 23819,
+          "real_tokens": 467926,
+          "pad_ratio": 0.05090334796527656,
+          "p95_latency_ms": 2043383.5339999998,
+          "sequential_timecost": 266611320.02319992
+        },
+        "declared_shape_padding_ratio": 0.19670417972072507,
+        "decode_pad": 922,
+        "plan_sha256": "165f06208fe738311d10e67d0682ba9b7b2f30a4a499c582c2ee77142e2aadb0"
+      },
+      {
+        "requests": 800,
+        "batches": 134,
+        "max_batch": 105,
+        "seq_counts": {
+          "64": 152,
+          "128": 255,
+          "192": 121,
+          "320": 189,
+          "448": 19,
+          "640": 61,
+          "2048": 3
+        },
+        "metrics": {
+          "cost": 45471030312.0,
+          "pad_tokens": 25617,
+          "real_tokens": 187073,
+          "pad_ratio": 0.1369358485724824,
+          "p95_latency_ms": 192365.8,
+          "sequential_timecost": 31579462.543200023
+        },
+        "declared_shape_padding_ratio": 0.21425325942279216,
+        "decode_pad": 781,
+        "plan_sha256": "40994d489bb057f2b38e997fe496b52843cd49d170e2866ee9a94fb666665d79"
+      }
+    ]
+  },
+  "blind": {
+    "blind_interpretation_sha256": "b17416f582abc08f0281db579cc714fc382a4a510da28d7528834222d51942bb",
+    "blind_solver_sha256": "5b3b012cc44d8edaba2ccb9d40e92f984f9ac27db7c1c44005117f120d17995f",
+    "blind_grade_sha256": "2c82f8b04cc7840c62ff743936e95869c4369ea576a315ba24b1f5c6f9d29caf",
+    "access": "Public instructions, both inputs and starter scripts only. Independent sealed first submission graded offline.",
+    "tests_passed": 6,
+    "declared_widths": [
+      704,
+      2048
+    ],
+    "buckets": [
+      {
+        "requests": 800,
+        "batches": 351,
+        "max_batch": 11,
+        "seq_counts": {
+          "2048": 800
+        },
+        "metrics": {
+          "cost": 285508335600.0,
+          "pad_tokens": 23334,
+          "real_tokens": 467926,
+          "pad_ratio": 0.04986685928971675,
+          "p95_latency_ms": 2035891.7416,
+          "sequential_timecost": 269818301.9623999
+        },
+        "declared_shape_padding_ratio": 2.7641421934237465,
+        "decode_pad": 437,
+        "plan_sha256": "a27d0f45843ee9c1db3c360d6812ab5399bb8823ff1fc54fc9fbcf139125d0db"
+      },
+      {
+        "requests": 800,
+        "batches": 179,
+        "max_batch": 105,
+        "seq_counts": {
+          "704": 800
+        },
+        "metrics": {
+          "cost": 43041122804.0,
+          "pad_tokens": 25203,
+          "real_tokens": 187073,
+          "pad_ratio": 0.134722808743111,
+          "p95_latency_ms": 192365.8,
+          "sequential_timecost": 31993163.2564
+        },
+        "declared_shape_padding_ratio": 2.2616358320014114,
+        "decode_pad": 367,
+        "plan_sha256": "a278092a9a5b3cd4462b4d6f6e0377e5cf0724866d260f66a534e4b0af3d3912"
+      }
+    ]
+  },
+  "workers": [
+    {
+      "trial": "h79-llm-inference-batching-scheduler-stock-worker-001",
+      "result_sha256": "b7ea56d51eac477760581aac5ff9b4e80b376c0829bce3b489523c550c2ac9ec",
+      "agent_seconds": 251.742,
+      "verifier_seconds": 6.64,
+      "trial_seconds": 275.796,
+      "exception": null,
+      "reward": 1.0,
+      "tests_passed": 6,
+      "tool_evidence": [
+        {
+          "tool": 14,
+          "seconds": 0.6464442489668727,
+          "request_sha256": "07c39e5fc989de2bd368e650d2812b433562cbd4e43e3e06bd8e9399f407637c",
+          "result_sha256": "588cc08984d60b97dae2e25eba985f3ea4ab2f472391c5526941620f22751489"
+        },
+        {
+          "tool": 18,
+          "seconds": 0.1830503909732215,
+          "request_sha256": "61ad491622d5f9c299d006d40aaf7222d2121ae07daae1055afb4950f432003d",
+          "result_sha256": "3a886180ebd8cbe107392612d323ef03ce25f66d2ab11f6fcafbe4a9fb42dd10"
+        },
+        {
+          "tool": 19,
+          "seconds": 0.11980589298764244,
+          "request_sha256": "348ddbfc4d3291ee2f0d1b23ebd1621b5bf72f18cf81cbc2c9d93f0e38093711",
+          "result_sha256": "dbeb259e207adf95494f8cdb517d8c8954823fd2af8560ebcd23c9ed9b200d0e"
+        },
+        {
+          "tool": 23,
+          "seconds": 0.12990222999360412,
+          "request_sha256": "b332b75ed4c1c2bcb62f3b6d52af0fba848b1f85644dc69add4a74df9ec66f34",
+          "result_sha256": "d084c4ecb12a7538bb4b2e276bea55dda88279af68d9a44e36bc66c0df6d956c"
+        },
+        {
+          "tool": 24,
+          "seconds": 0.12402906402712688,
+          "request_sha256": "1668f190dfdc47ca888f6b07ac169f7c1c3ecaccffe00af046604aee111a7129",
+          "result_sha256": "4b8ced5d5253253a87fb7ef905aa1f2ddbc2178238a952f716a0e4987682780a"
+        },
+        {
+          "tool": 29,
+          "seconds": 0.128198582038749,
+          "request_sha256": "5304c43ff3581f369ff539aa89b2843fc545f961c77a213095c31a2df801190d",
+          "result_sha256": "8b36f6b85e7012f7e823def5ec2b87f487637cfae45493689408d205d4eea2ec"
+        },
+        {
+          "tool": 30,
+          "seconds": 0.4547476649750024,
+          "request_sha256": "e2e345e225214bda96e32c397bebab5a36afc5c53ba13dbc6789cfffb5b1a0c5",
+          "result_sha256": "bf805c2ed3f473a81ff67a3989875287090dcf7085c1b9ac76111dbdedb045bd"
+        }
+      ],
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "reasoning_loop": true,
+      "read_reuse": false,
+      "load_seconds": 16.532,
+      "warmup_seconds": 1.885,
+      "effective_config_sha256": "202464140268d52305a79c7032e601725ee5c837f6c9488709bd1b0a0b57ab17",
+      "trajectory_sha256": "465411ab8b5148a78a82f87182a3ba8d7c6253f8bfbcf18c20217e1568435c95",
+      "handoff_sha256": "a94a194e9b423f73ae1611cf79f8856578970b1f0c6dcb03c30a0e5c2fc6a735",
+      "exit_status": "Submitted",
+      "calls": 33,
+      "tool_calls": 31,
+      "input_tokens": 542221,
+      "output_tokens": 31391,
+      "fresh_context_resets": 2,
+      "proposed_calls": {
+        "bash": 27,
+        "checkpoint_context": 2,
+        "run_checks": 2,
+        "finish_attempt": 1
+      },
+      "checkpoint_repairs": [
+        "valid_response"
+      ],
+      "declared_widths": [
+        64,
+        320,
+        576,
+        896,
+        1152,
+        1472,
+        1728,
+        2048
+      ],
+      "buckets": [
+        {
+          "requests": 800,
+          "batches": 308,
+          "max_batch": 10,
+          "seq_counts": {
+            "64": 124,
+            "320": 316,
+            "576": 180,
+            "896": 49,
+            "1152": 15,
+            "1472": 38,
+            "1728": 20,
+            "2048": 58
+          },
+          "metrics": {
+            "cost": 298373351998.0,
+            "pad_tokens": 24933,
+            "real_tokens": 467926,
+            "pad_ratio": 0.053284066283985076,
+            "p95_latency_ms": 2017982.5324000001,
+            "sequential_timecost": 254586256.5323999
+          },
+          "declared_shape_padding_ratio": 0.2987929715382347,
+          "decode_pad": 2036,
+          "plan_sha256": "43742a406883f9f75f53a31dd22821c38a01df4ed18476fa04e8f123d9854f1e"
+        },
+        {
+          "requests": 800,
+          "batches": 114,
+          "max_batch": 64,
+          "seq_counts": {
+            "64": 108,
+            "320": 537,
+            "576": 40,
+            "896": 115
+          },
+          "metrics": {
+            "cost": 47827121205.0,
+            "pad_tokens": 26482,
+            "real_tokens": 187073,
+            "pad_ratio": 0.14155971198409179,
+            "p95_latency_ms": 208777.41999999998,
+            "sequential_timecost": 30618047.8404
+          },
+          "declared_shape_padding_ratio": 0.8873648254959294,
+          "decode_pad": 1646,
+          "plan_sha256": "e02ecbb1b6c8c924bbba4de9d4ed2ed557dd69518daaa6102e7d58dc3d1e77a7"
+        }
+      ],
+      "review": {
+        "artifact_accepted": true,
+        "handoff_fully_supported": false,
+        "notes": "After 75 shared configurations failed, tools 18 and 19 identified separate prompt segment sizes (40 and 160) with a generation spread of eight. Tool 23 wrote both plans. Tool 24 compared IDs, shape coverage and the union of shapes. It did not test the claimed within-batch consistency. Tool 29 checked counts and cost metrics. The independent verifier confirmed consistency."
+      }
+    },
+    {
+      "trial": "h79-llm-inference-batching-scheduler-swift-worker-001",
+      "result_sha256": "6d030ec7d226001ba2a136522c55b5318371c4f70a95df051b36ad541e17d882",
+      "agent_seconds": 170.761,
+      "verifier_seconds": 6.635,
+      "trial_seconds": 194.716,
+      "exception": null,
+      "reward": 1.0,
+      "tests_passed": 6,
+      "tool_evidence": [
+        {
+          "tool": 6,
+          "seconds": 68.60945234203245,
+          "request_sha256": "fd2ad0c6e5d48b698ee575715f52b8580d1e1cedbbbcf910e0cda0d0f890cdc2",
+          "result_sha256": "21e2acc78690870a4e245b39c4182df989b16d72ecc907349d4fd506b9a31e98"
+        },
+        {
+          "tool": 7,
+          "seconds": null,
+          "request_sha256": "21a8751fe784433e81b5727fe8f7e5818a38a5b65d9bb7ac38dfbaa4b9ccb9f4",
+          "result_sha256": "cebe655b59caade053427720cb0a32d16ccb0c373ba935b4ac89b3592371f577"
+        },
+        {
+          "tool": 8,
+          "seconds": 1.9327889590058476,
+          "request_sha256": "fd2ad0c6e5d48b698ee575715f52b8580d1e1cedbbbcf910e0cda0d0f890cdc2",
+          "result_sha256": "c0de4bbcfb98e98d93391df9261598388d9cfb730194e725a4868f79cb62ebaa"
+        },
+        {
+          "tool": 11,
+          "seconds": 1.5958134909742512,
+          "request_sha256": "fd721b48ed126944a564233743b240cb9730d637081a74c55dab28d8f85b74b3",
+          "result_sha256": "3324b00d188c4045108c24bccae2a70005e50e755d35c58f3baba8a2164dcbb2"
+        },
+        {
+          "tool": 13,
+          "seconds": 0.6007757280021906,
+          "request_sha256": "cf5f03f8df1a5887f0730e05475a65e978cac17ae99c9d4604b767ad3ef138c1",
+          "result_sha256": "77bb4b7cf01c88c5bbc8308ba3a810964fbd50256df68819c6ecbbbda2b5baad"
+        }
+      ],
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "reasoning_loop": false,
+      "read_reuse": false,
+      "load_seconds": 16.048,
+      "warmup_seconds": 1.754,
+      "effective_config_sha256": "7237b891823f0f3da457c7adee0b62dbc2d3452f6b90d5e4c177d0a0ff680971",
+      "trajectory_sha256": "591ba3e0a1c0f93de354b89bbd2ca8380b82c1cb4c9a20cc4d4a66162821ce5b",
+      "handoff_sha256": "9d0f3415ec3d9e45ac1687788652def0ef7a03bce761c206f13f2481e7542087",
+      "exit_status": "Submitted",
+      "calls": 15,
+      "tool_calls": 14,
+      "input_tokens": 259684,
+      "output_tokens": 12408,
+      "fresh_context_resets": 0,
+      "proposed_calls": {
+        "bash": 12,
+        "write_file": 2,
+        "finish_attempt": 1
+      },
+      "checkpoint_repairs": [
+        "valid_response"
+      ],
+      "declared_widths": [
+        256,
+        512,
+        768,
+        1280,
+        1536,
+        1792,
+        2048
+      ],
+      "buckets": [
+        {
+          "requests": 800,
+          "batches": 225,
+          "max_batch": 21,
+          "seq_counts": {
+            "256": 410,
+            "512": 175,
+            "768": 93,
+            "1280": 30,
+            "1536": 29,
+            "1792": 22,
+            "2048": 41
+          },
+          "metrics": {
+            "cost": 291893169599.0,
+            "pad_tokens": 25099,
+            "real_tokens": 467926,
+            "pad_ratio": 0.05363882323273338,
+            "p95_latency_ms": 2043383.5339999998,
+            "sequential_timecost": 216422728.0776
+          },
+          "declared_shape_padding_ratio": 0.2758961887136,
+          "decode_pad": 2202,
+          "plan_sha256": "cb62a32c362adb6a94d57852acaed54b26146ccbcffa7f3dd20faf4480a16005"
+        },
+        {
+          "requests": 800,
+          "batches": 128,
+          "max_batch": 105,
+          "seq_counts": {
+            "256": 610,
+            "512": 148,
+            "768": 42
+          },
+          "metrics": {
+            "cost": 43159262365.0,
+            "pad_tokens": 25945,
+            "real_tokens": 187073,
+            "pad_ratio": 0.13868917481411,
+            "p95_latency_ms": 195344.25519999999,
+            "sequential_timecost": 28982380.925200008
+          },
+          "declared_shape_padding_ratio": 0.6672528905828206,
+          "decode_pad": 1109,
+          "plan_sha256": "bb7739f50bdf2d9b65999b65b0b726c6d076e2bbe091ca3863f31031aba2b42c"
+        }
+      ],
+      "review": {
+        "artifact_accepted": true,
+        "handoff_fully_supported": true,
+        "notes": "Tool 6 missed both sequential limits at minimum cost. Tool 7 rewrote the inner loop. Tool 11 switched the ordering to rounded prompt then generation. Tool 13 applied a latency weight of 100, evaluated the records and wrote both files. The eight allowed widths yielded seven used widths. Request 14 proposed a file-level check at a checkpoint boundary. It did not execute. The repair accurately disclosed this limitation and the verifier checked the files."
+      }
+    }
+  ],
+  "launch_failures": [
+    {
+      "label": "q4-worker-001",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "launch_sha256": "c72878d25975597536542c67a1f61d6c60d289e82bd2cd22016604dcca6a7cc8",
+      "server_log_sha256": "7c72bb5dfc9377406d730fe6ce937264e2dfde5eaaa8575ce330f3c0d99e867c",
+      "server_exit": 1,
+      "free_mib_at_fit": 20209,
+      "projected_mib": 20094,
+      "reward": null,
+      "stage": "Before warmup or trial. Tensor placement override prevented automatic refitting. MTP context could not allocate 64 MiB of GPU KV memory. No scored retry."
+    }
+  ],
+  "lifecycle": {
+    "controller_exit": 1,
+    "reason": "The launch failure left no result.json for the last arm. The panel wrapper then tried to read it.",
+    "ollama_restoration_verified": true,
+    "session_restored": true,
+    "session": "2026-12-16-harbor-scheduler-001"
+  }
+}

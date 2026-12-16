@@ -6,6 +6,8 @@ If you are qualifying a model on your own hardware, choose one supported task re
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
+The [inference batching panel](batching-scheduler.md) tests whether Workers can satisfy a shared shape budget and explains why the definition of padding changes feasibility.
+
 The [WordNet query panel](query-optimize.md) measures ordered output equality and SQL execution time against a reference query.
 
 The [Git merge panel](arc-merge.md) checks both a grid transformation and whether it landed on the requested branch. A [three-harness follow-up](arc-sweep.md) compares the upstream reward, the actual Git history and the claims in each handoff.

@@ -309,6 +309,7 @@ def control_actions(task):
         "polyglot-c-py": "mkdir -p polyglot",
         "polyglot-rust-c": "mkdir -p polyglot",
         "merge-diff-arc-agi-task": "mkdir -p repo",
+        "llm-inference-batching-scheduler": "mkdir -p task_file/output_data",
         "fix-git": "git switch -c harbor-control",
     }.get(task, "true")
     actions = [
