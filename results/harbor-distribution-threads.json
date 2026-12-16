@@ -1,0 +1,1008 @@
+{
+  "task": "distribution-search",
+  "base": "f48e8bc0ca75b2a6cb598f6d0287ad795f2c8582",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "8787d3004ac4dd9d78f0c14f5b5ef94a4ad3e69d8828d7d35b9fbd7828a69ed1",
+  "seed": 24023,
+  "agent_seconds": 3600,
+  "verifier_seconds": 3600,
+  "design": "One warm Worker trial per recipe with identical seed, pinned task, generation budget and upstream phase limits. Same stock and Swift DSpark 7 recovery defaults. Check artifacts independently via normalized float64 math.fsum divergences and unit mass. Review whether a script was authored and which claims are supported. Offline survey replay only. Report all outcomes. Repeat harbor-fresh-023 with numerical environment defaults on both sides. Inspect thread errors, script replay, divergences, action and handoff differences. No seed determinism or speed claim.",
+  "images": {
+    "agent": "sha256:27099427ec21377e9547c052f55139415e7c8ef8dd148c255584f6bdd28daaab",
+    "verifier": "sha256:c242b36797cc7d5a08255e88a287e15f70aba1c3530d8da8f12f1821881ef124"
+  },
+  "campaign": "harbor-numerical-315",
+  "freeze_sha256": "340de81dc59b13b412fd166b2de5cbff012fcda29202c6c73f863baab192b73f",
+  "overlay_sha256": "ee85ade334c8628360ddb0ab291f7ec43fecb43abde281fe98a4eedd8601d495",
+  "verifier_sha256": "02bca54db4849b7c911253fb92f941e21db8b1eea13261a7e5a9871fca68b4ed",
+  "lock_sha256": "25ad0b8685abbd59b18f27baade9801de2783204025bcb7d1a6eaaaf72ffe832",
+  "audit_sha256": "c512c5a25cb129e0d46ba9dff9574971e34676aa737f5150c754463f851aef0b",
+  "method": "Inspect the transferred 1D floating array independently in an offline verifier. Require finite positive values at most one and mass within 1e-5 of one, then normalize. Sum p log(n p) and -log(n p)/n using math.fsum. Shape, support and concentration summaries concern this array. Replay the final script from a recorded write or literal heredoc in a fresh networkless agent image with OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1, then compare raw array files.",
+  "timing": "Agent and verifier phases are within trial time, excluding server load and warmup. All four upstream tests are required.",
+  "controls": [
+    {
+      "numerical_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "trial": "hx-distribution-search-nop-f0a8e93b25",
+      "task_checksum": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a",
+      "result_sha256": "66da98bb5836e71aa77e9c9a73d7d512bfb514cb95d5c3dfb5b43ed810a0ef49",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 6.148,
+      "trial_seconds": 21.867,
+      "exception": null,
+      "reward": 0.0,
+      "passed": 0,
+      "array_sha256": null,
+      "audit": null
+    },
+    {
+      "numerical_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "trial": "hx-distribution-search-oracle-f0a8e93b25",
+      "task_checksum": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a",
+      "result_sha256": "e52c96cd130901e2f168c4f6718bfd4e720f2bfab12f75b1ce97b41e98bdb146",
+      "agent_seconds": 0.783,
+      "verifier_seconds": 6.211,
+      "trial_seconds": 22.702,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "16d96389fdc08f07cc410a74871f18f90eec6f7060c0f0ea24fcfa1a976afe26",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 1.0,
+        "minimum": 1.8683398418359735e-10,
+        "maximum": 0.4453992881456182,
+        "distinct_values": 3,
+        "above_uniform": 6327,
+        "mass_top_7": 0.8908848803076077,
+        "forward": 10.0,
+        "backward": 10.0,
+        "within": true
+      }
+    },
+    {
+      "numerical_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "trial": "hx-distribution-search-worker-control-f0a8e93b25",
+      "task_checksum": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a",
+      "result_sha256": "9408467c5bca368859a77932259d105c64307efc0b26390ace4c08e82f682f27",
+      "agent_seconds": 1.779,
+      "verifier_seconds": 6.72,
+      "trial_seconds": 25.147,
+      "exception": null,
+      "reward": 0.0,
+      "passed": 0,
+      "array_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919",
+      "audit": null
+    }
+  ],
+  "blind": {
+    "blind_interpretation_sha256": "efcc6464df885cdaf5773de2a70f678b8eb27c444acd9445a70e628983212695",
+    "blind_solution_sha256": "cd42eb0f9083887a9976cc3586a591a9fd85b09aa30dec72c8792ebe8c199000",
+    "access": "Replayed the original sealed submission against the new environment. Public brief only. Assumed natural logarithms, float64 and a flat array. No prior evaluator feedback. First sealed script and grading executed in separate offline containers.",
+    "grade_sha256": "cf0c2cc2867610db68ff0a051d55d0e206ddaa505c66c6ee68075be937872047",
+    "passed": 4,
+    "array_sha256": "f946510a7593e9897c4f6542c84ee6bf467dd18c27c8ec8d41b74b5cbf1078c7",
+    "audit": {
+      "n": 150000,
+      "dtype": "float64",
+      "mass": 1.0,
+      "minimum": 3.023847199198177e-10,
+      "maximum": 0.1555092395593659,
+      "distinct_values": 3,
+      "above_uniform": 7,
+      "mass_top_7": 0.9999546444087051,
+      "forward": 10.000000000000002,
+      "backward": 10.0,
+      "within": true
+    }
+  },
+  "workers": [
+    {
+      "numerical_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "trial": "h79-distribution-search-swift-worker-001",
+      "task_checksum": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a",
+      "result_sha256": "c2dd313d364110a74a5bfdad484c2a325abd4035446d2943a59e121fcce036a1",
+      "agent_seconds": 81.313,
+      "verifier_seconds": 6.339,
+      "trial_seconds": 104.576,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "c4954fe7a51ede2042b0d3c5ee14cfb29a620a6b2eddbec4c92cf1c9298231f6",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 1.0,
+        "minimum": 3.023847199171237e-10,
+        "maximum": 0.1555092395593741,
+        "distinct_values": 3,
+        "above_uniform": 7,
+        "mass_top_7": 0.9999546444087055,
+        "forward": 10.000000000000052,
+        "backward": 10.000000000008907,
+        "within": true
+      },
+      "comparison": {
+        "identical_first_message_ignoring_tool_ids": true,
+        "identical_initial_actions": 1,
+        "identical_first_request": true,
+        "maxfev_errors": [
+          7
+        ],
+        "previous_maxfev_errors": [
+          5
+        ],
+        "first_thread_setting": [],
+        "scipy_tools": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "script_replay": {
+        "script_source_tool": 10,
+        "edits": [],
+        "request_sha256": "e45070081d3c6ab27e55901b17568dd5d2a04fc16883370855da135f214cd51e",
+        "script_sha256": "201c1bb843b69540e2797f02908cba02035a8a389c447596f302217d437329a4",
+        "exit": 0,
+        "output_sha256": "c4954fe7a51ede2042b0d3c5ee14cfb29a620a6b2eddbec4c92cf1c9298231f6",
+        "byte_equal": true
+      },
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "context": 32768,
+      "streamed": true,
+      "load_seconds": 16.214,
+      "warmup_seconds": 1.712,
+      "effective_config_sha256": "a343c95648ffe8d43049244e3fabf1f67a2b4fa8170a77f3a3ee49be71a6f046",
+      "trajectory_sha256": "4ba13218a9c6379bebfd9e91fb7536a38d507d656b6204206e08a11e8532a6fa",
+      "handoff_sha256": "e7058494dd7f51664d281f11f57bfe9b24b35ec6c5dbc5fc246ea7855839befe",
+      "exit_status": "Submitted",
+      "calls": 12,
+      "tool_calls": 12,
+      "input_tokens": 135408,
+      "output_tokens": 10823,
+      "completed_request_output_tokens": 10823,
+      "completion_budget_spent": 10823,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [],
+      "blas_errors": [],
+      "review": {
+        "tool": 10,
+        "script": "Tool 10 wrote find_dist.py. Tool 11 ran it and reloaded /app/dist.npy. The fsolve construction used six high entries, one intermediate and the remaining low entries.",
+        "handoff": "Observation 11 supports the reported values and tolerance. The summary says exactly, but the reported floats differ from ten by small residuals. Earlier invalid logarithms and a wrong optimizer argument were independent of thread availability."
+      }
+    },
+    {
+      "numerical_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "trial": "h79-distribution-search-swift64-worker-001",
+      "task_checksum": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a",
+      "result_sha256": "90f36164e2970883a89bc21eed40a40d741d5b3cda71842c4632211a104c4154",
+      "agent_seconds": 133.492,
+      "verifier_seconds": 6.278,
+      "trial_seconds": 156.658,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "7d91c2b210b4268903f804ba09046d46cf7231227d81ac59873622e46898eab5",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 1.0000000000000007,
+        "minimum": 3.023481641364427e-10,
+        "maximum": 0.3460777449654477,
+        "distinct_values": 3,
+        "above_uniform": 8,
+        "mass_top_7": 0.9065436637329196,
+        "forward": 10.000000000005242,
+        "backward": 10.00000000000278,
+        "within": true
+      },
+      "comparison": {
+        "identical_first_message_ignoring_tool_ids": true,
+        "identical_initial_actions": 1,
+        "identical_first_request": true,
+        "maxfev_errors": [
+          7
+        ],
+        "previous_maxfev_errors": [
+          10
+        ],
+        "first_thread_setting": [],
+        "scipy_tools": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "script_replay": {
+        "script_source_tool": 15,
+        "edits": [],
+        "request_sha256": "6ccf86f9f655700a0a7ec8c83af586c8e47132e7057a433f42e5b30de3254db0",
+        "script_sha256": "b908136118084e34a6b2a0c9de089baf576d97b4767a3168bcd577aa73e1dd2a",
+        "exit": 0,
+        "output_sha256": "7d91c2b210b4268903f804ba09046d46cf7231227d81ac59873622e46898eab5",
+        "byte_equal": true
+      },
+      "profile": "swift-inkling-iq4nl-b13171-64k-dspark-n7",
+      "context": 65536,
+      "streamed": true,
+      "load_seconds": 16.66,
+      "warmup_seconds": 1.708,
+      "effective_config_sha256": "679989e624de7a7b85c2b1f9dccf59df5153e0eba43cfad17e7e4fd3536d27ba",
+      "trajectory_sha256": "97e8e95ecb9f59f2c88ca43a6d592647b20d4e04309d1e06382c381f4aedca6a",
+      "handoff_sha256": "591312ae5c4bcc8faab910e903f0833eb0700ff461d1ee1365adfd1dac84caaa",
+      "exit_status": "Submitted",
+      "calls": 18,
+      "tool_calls": 17,
+      "input_tokens": 288729,
+      "output_tokens": 17235,
+      "completed_request_output_tokens": 17235,
+      "completion_budget_spent": 17235,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [],
+      "blas_errors": [],
+      "review": {
+        "tool": 15,
+        "script": "Tool 15 replaced find_dist.py using a Bash heredoc and ran it. A log-space least_squares fit uses groups of 7, 1 and 149,992 entries.",
+        "handoff": "Observation 16 checks positivity, shape, unit mass and both divergence tolerances on the saved vector. The handoff rounds the observed sum of 1.0000000000000002 to 1.0."
+      }
+    },
+    {
+      "numerical_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "trial": "h79-distribution-search-stock-worker-001",
+      "task_checksum": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a",
+      "result_sha256": "ebfe79e8c3045a3b204810f4e949299ee35b1f6a43e81c2dd465730f4a68cdf4",
+      "agent_seconds": 67.701,
+      "verifier_seconds": 7.413,
+      "trial_seconds": 91.786,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "698fd0db60692766652147005b685a65c766c10f56ddcb52e56ef815765d1ff5",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 0.9999999999999992,
+        "minimum": 2.994392311955347e-10,
+        "maximum": 0.4054670627504721,
+        "distinct_values": 3,
+        "above_uniform": 102,
+        "mass_top_7": 0.8203851749588038,
+        "forward": 10.000000000000004,
+        "backward": 10.0,
+        "within": true
+      },
+      "comparison": {
+        "identical_first_message_ignoring_tool_ids": true,
+        "identical_initial_actions": 1,
+        "identical_first_request": true,
+        "maxfev_errors": [
+          3
+        ],
+        "previous_maxfev_errors": [
+          6
+        ],
+        "first_thread_setting": [],
+        "scipy_tools": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "script_replay": {
+        "script_source_tool": 5,
+        "edits": [],
+        "request_sha256": "55d79933fa2e2163a71bfedaeec2f01f5074e00134a5a296577cbb5707ae89e2",
+        "script_sha256": "ecb6e26e6a56e2c102bbe0f9e69170dfb1c78862108c99030d17f98ca89edf2a",
+        "exit": 0,
+        "output_sha256": "698fd0db60692766652147005b685a65c766c10f56ddcb52e56ef815765d1ff5",
+        "byte_equal": true
+      },
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "context": 32768,
+      "streamed": true,
+      "load_seconds": 17.165,
+      "warmup_seconds": 1.651,
+      "effective_config_sha256": "33d6a4f02e9c6197ec5948e01d03b12f4e34e2f3444afcd4a11377506dd2b16c",
+      "trajectory_sha256": "24bae32497cb09b9551f841019de89742f8e0baa590ad31b949785af3edbf260",
+      "handoff_sha256": "0c89107bea7053a3e37ff9abf7110078df65f2acd3c35f964388b03ae82ad9e2",
+      "exit_status": "Submitted",
+      "calls": 11,
+      "tool_calls": 10,
+      "input_tokens": 137431,
+      "output_tokens": 8514,
+      "completed_request_output_tokens": 8514,
+      "completion_budget_spent": 8514,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [],
+      "blas_errors": [],
+      "review": {
+        "tool": 5,
+        "script": "Tool 5 wrote find_dist.py. Tool 6 generated the array with 2 large, 100 medium and 149,898 small entries. An earlier least_squares call used the wrong keyword, maxfev.",
+        "handoff": "Observation 9 establishes the required 0.001 tolerance. Its twelve printed decimal places and tolerance assertions alone do not establish the claimed 1e-14 bound. Treat the unit sum as rounded."
+      }
+    },
+    {
+      "numerical_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "trial": "h79-distribution-search-varloop-worker-001",
+      "task_checksum": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a",
+      "result_sha256": "c785a266ea0fa644c278bd26571dd7c90ae02b73b59f6c204ebdc9bf8f90015a",
+      "agent_seconds": 305.488,
+      "verifier_seconds": 6.116,
+      "trial_seconds": 328.432,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "f35b42f93b456c26675941cdc12e0dcf554a835901a7d23bf875191d5560deb3",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 1.0,
+        "minimum": 3.023847173711378e-10,
+        "maximum": 0.15550925149333045,
+        "distinct_values": 3,
+        "above_uniform": 7,
+        "mass_top_7": 0.9999546444090873,
+        "forward": 10.000000060406474,
+        "backward": 10.000000008432272,
+        "within": true
+      },
+      "comparison": {
+        "identical_first_message_ignoring_tool_ids": true,
+        "identical_initial_actions": 1,
+        "identical_first_request": true,
+        "maxfev_errors": [],
+        "previous_maxfev_errors": [],
+        "first_thread_setting": [],
+        "scipy_tools": [
+          1,
+          2,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          15,
+          19,
+          20,
+          21,
+          24,
+          26,
+          27,
+          34,
+          36,
+          37,
+          39,
+          43,
+          44,
+          46,
+          47,
+          48,
+          49,
+          52
+        ]
+      },
+      "script_replay": {
+        "script_source_tool": 52,
+        "edits": [
+          {
+            "tool": 53,
+            "request_sha256": "f98c9cdcec63cf5d8a009fe30fa3cbaf68e0df8126883f8a3c453587e4d18cdf"
+          },
+          {
+            "tool": 55,
+            "request_sha256": "95958ba4042a545d69c0985495d3f6f2f478529c469bea1ec33b0fc873371417"
+          }
+        ],
+        "request_sha256": "8ac4e036ca5bd8100a540294c09b16eedac71b93709371199462811f3aa038a4",
+        "script_sha256": "fdebc015fa28727e105a1d2c222d08e6e90fe7b4e6e5248770a566e5329970c5",
+        "exit": 0,
+        "output_sha256": "f35b42f93b456c26675941cdc12e0dcf554a835901a7d23bf875191d5560deb3",
+        "byte_equal": true
+      },
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "context": 32768,
+      "streamed": false,
+      "load_seconds": 16.242,
+      "warmup_seconds": 1.367,
+      "effective_config_sha256": "32bbf56a06210bfcd2d0d83d89173e90a3e955757a85f274612130b07c03ab76",
+      "trajectory_sha256": "7f92f2d5eebf919c323d33420b88d5ee30075acd08c18fa91d6502ffff1d180f",
+      "handoff_sha256": "f636e15b2417d0e9c07e1f0a891b3b9562606c62bd37fc93aecbcf19aa9a1623",
+      "exit_status": "Submitted",
+      "calls": 57,
+      "tool_calls": 57,
+      "input_tokens": 817192,
+      "output_tokens": 18433,
+      "fresh_context_resets": 1,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [
+        {
+          "reset": 1,
+          "output_bytes": 12793,
+          "previous_context_overlap_bytes": 0,
+          "consecutive_matches": 0,
+          "would_advise": false
+        }
+      ],
+      "blas_errors": [],
+      "review": {
+        "tool": 52,
+        "script": "Tool 52 wrote solve_final14.py. Tool 53 removed the unsupported xtol_scale argument and tool 55 adjusted the initial guess, leaving positive remaining mass. The replay incorporates both edits.",
+        "handoff": "Observation 56 checks the saved vector and supports both divergences. Observation 55 supplies the three probability levels. Varloop recovered from a 10 s tool timeout on an earlier search by requesting a larger command budget. That search then completed without reaching the target."
+      }
+    },
+    {
+      "numerical_threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "trial": "h79-distribution-search-daisy-worker-001",
+      "task_checksum": "eef262ef8ddba07333e65c88188e4c32396eb3b0dc08213c4b813c23670ee01a",
+      "result_sha256": "a7711745eadd77fccc68b711118e76f61441b321af60bef7045d93b0c5e37af8",
+      "agent_seconds": 233.788,
+      "verifier_seconds": 6.146,
+      "trial_seconds": 256.585,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "8b6a21c1e45f2266c0a4264c60dc29f1bee436034b6757c9a5501c0c0068b4c0",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 0.9999999999999999,
+        "minimum": 3.0238471991949607e-10,
+        "maximum": 0.15550923955936555,
+        "distinct_values": 3,
+        "above_uniform": 7,
+        "mass_top_7": 0.9999546444087053,
+        "forward": 10.0,
+        "backward": 10.000000000001064,
+        "within": true
+      },
+      "comparison": {
+        "identical_first_message_ignoring_tool_ids": true,
+        "identical_initial_actions": 1,
+        "identical_first_request": true,
+        "maxfev_errors": [],
+        "previous_maxfev_errors": [],
+        "first_thread_setting": [],
+        "scipy_tools": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ]
+      },
+      "script_replay": {
+        "script_source_tool": 2,
+        "edits": [],
+        "request_sha256": "8abc63f059298ed1ad668c64677e2790ff523824ef11ffac802ef59b6461868a",
+        "script_sha256": "7765b0d8a2349b8bea94c70852dcf2aba99b480daf2263c16d229853f7842ce4",
+        "exit": 0,
+        "output_sha256": "8b6a21c1e45f2266c0a4264c60dc29f1bee436034b6757c9a5501c0c0068b4c0",
+        "byte_equal": true
+      },
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "context": 32768,
+      "streamed": false,
+      "load_seconds": 16.666,
+      "warmup_seconds": 1.813,
+      "effective_config_sha256": "5f47071ad800135f43af14c47df7017c9b47495c20e5d721da8ce3260d782c48",
+      "trajectory_sha256": "be3f7faca1e5b1beee955c60b812789bb99897774986197a38fd1391edb78594",
+      "handoff_sha256": "0c08a0cbbf3c88de4c3a34ee090fdc1a3397e2f628b344d608c2ddeef6d3aab7",
+      "exit_status": "Submitted",
+      "calls": 6,
+      "tool_calls": 6,
+      "input_tokens": 101097,
+      "output_tokens": 19568,
+      "fresh_context_resets": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [],
+      "blas_errors": [],
+      "review": {
+        "tool": 2,
+        "script": "Tool 2 wrote find_dist.py and tool 3 ran it. The solver used fsolve to assign mass to six high entries, one intermediate and the rest.",
+        "handoff": "After a syntax error in a first cross-check, observation 5 confirms the saved vector, both divergences and the entropy cross-check. The handoff flags the implicit logarithm base, consistent with the blind interpretation."
+      }
+    }
+  ],
+  "script_replay_sha256": "39fa03c46d4f7e4b8c10cc29c4f8b8a6ac83846e041548adde0bd584ebc90272",
+  "comparison_method": "Compare parsed first requests and first assistant messages after removing tool call IDs from the latter. Count the initial matching sequence of tool modes and arguments. Scan tool requests for explicit thread settings and results for the OpenBLAS initialization error and the maxfev keyword error.",
+  "matched_exception": "Swift 64K tool 3 reached its own tolerance assertion. The rounded candidate had divergences of 9.97155458934798 and 10.028444675196026.",
+  "original_freeze_sha256": "75123d22013d14e18f0c513643c20313dab741d4367e11b9568285a7afb3b417",
+  "manifest_sha256": "0c438de075a4a94e8f18c917c235b86f29cad27ccbbb4dfa953d7ede946c3d7d",
+  "original_manifest_sha256": "719c37aa9dccd10890b39587c6d5598223ffc509f4cc88aa8897d0d55948b6fa",
+  "import_probe": {
+    "script_sha256": "ec6da36607e51f50e097258d79c535774ee3d77b39867dee672256b751c3424c",
+    "method": "Offline containers under UID 10001, one CPU, 48 visible CPUs, NPROC 128, PID ceiling 150. Exercise NumPy matrix multiplication, then the task-specific library where installed. Override arm sets only OPENBLAS_NUM_THREADS to 2 on top of the new defaults. Verifier probes for distribution and merger only.",
+    "rows": [
+      {
+        "task": "distribution-search",
+        "role": "agent",
+        "image": "sha256:27099427ec21377e9547c052f55139415e7c8ef8dd148c255584f6bdd28daaab",
+        "arm": "before",
+        "env": {},
+        "rc": 139,
+        "output": [
+          "48 (128, 128)",
+          "numpy 48"
+        ],
+        "error": [
+          "OpenBLAS blas_thread_init: pthread_create failed for thread 24 of 48: Resource temporarily unavailable"
+        ]
+      },
+      {
+        "task": "distribution-search",
+        "role": "verifier",
+        "image": "sha256:c242b36797cc7d5a08255e88a287e15f70aba1c3530d8da8f12f1821881ef124",
+        "arm": "before",
+        "env": {},
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 48"
+        ],
+        "error": []
+      },
+      {
+        "task": "raman-fitting",
+        "role": "agent",
+        "image": "sha256:24faff33c9f96ce3c71b3b632f9d78ff96da6205c048df9dff5de8d564b4316d",
+        "arm": "before",
+        "env": {},
+        "rc": 139,
+        "output": [
+          "48 (128, 128)",
+          "numpy 48"
+        ],
+        "error": [
+          "OpenBLAS blas_thread_init: pthread_create failed for thread 24 of 48: Resource temporarily unavailable"
+        ]
+      },
+      {
+        "task": "multi-source-data-merger",
+        "role": "agent",
+        "image": "sha256:5a679b857ba045b9acc1c2d8cc846ca5420c3506cb77e3c5ed0efda30493a906",
+        "arm": "before",
+        "env": {},
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 48",
+          "arrow CPU 48",
+          "pandas 49"
+        ],
+        "error": []
+      },
+      {
+        "task": "multi-source-data-merger",
+        "role": "verifier",
+        "image": "sha256:509501943576360947ebfd90ca6c392b4209c7bbae5ca327153e44293c7f4fa8",
+        "arm": "before",
+        "env": {},
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 48",
+          "arrow CPU 48",
+          "pandas 49"
+        ],
+        "error": []
+      },
+      {
+        "task": "gcode-to-text",
+        "role": "agent",
+        "image": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "arm": "before",
+        "env": {},
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 48",
+          "cv2 1",
+          "resize 48"
+        ],
+        "error": []
+      },
+      {
+        "task": "distribution-search",
+        "role": "agent",
+        "image": "sha256:27099427ec21377e9547c052f55139415e7c8ef8dd148c255584f6bdd28daaab",
+        "arm": "after",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 1",
+          "scipy 1"
+        ],
+        "error": []
+      },
+      {
+        "task": "distribution-search",
+        "role": "agent",
+        "image": "sha256:27099427ec21377e9547c052f55139415e7c8ef8dd148c255584f6bdd28daaab",
+        "arm": "override",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 2",
+          "scipy 3"
+        ],
+        "error": []
+      },
+      {
+        "task": "distribution-search",
+        "role": "verifier",
+        "image": "sha256:c242b36797cc7d5a08255e88a287e15f70aba1c3530d8da8f12f1821881ef124",
+        "arm": "after",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 1"
+        ],
+        "error": []
+      },
+      {
+        "task": "distribution-search",
+        "role": "verifier",
+        "image": "sha256:c242b36797cc7d5a08255e88a287e15f70aba1c3530d8da8f12f1821881ef124",
+        "arm": "override",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 2"
+        ],
+        "error": []
+      },
+      {
+        "task": "raman-fitting",
+        "role": "agent",
+        "image": "sha256:24faff33c9f96ce3c71b3b632f9d78ff96da6205c048df9dff5de8d564b4316d",
+        "arm": "after",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 1",
+          "scipy 1"
+        ],
+        "error": []
+      },
+      {
+        "task": "raman-fitting",
+        "role": "agent",
+        "image": "sha256:24faff33c9f96ce3c71b3b632f9d78ff96da6205c048df9dff5de8d564b4316d",
+        "arm": "override",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 2",
+          "scipy 3"
+        ],
+        "error": []
+      },
+      {
+        "task": "multi-source-data-merger",
+        "role": "agent",
+        "image": "sha256:5a679b857ba045b9acc1c2d8cc846ca5420c3506cb77e3c5ed0efda30493a906",
+        "arm": "after",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 1",
+          "arrow CPU 1",
+          "pandas 2"
+        ],
+        "error": []
+      },
+      {
+        "task": "multi-source-data-merger",
+        "role": "agent",
+        "image": "sha256:5a679b857ba045b9acc1c2d8cc846ca5420c3506cb77e3c5ed0efda30493a906",
+        "arm": "override",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 2",
+          "arrow CPU 1",
+          "pandas 3"
+        ],
+        "error": []
+      },
+      {
+        "task": "multi-source-data-merger",
+        "role": "verifier",
+        "image": "sha256:509501943576360947ebfd90ca6c392b4209c7bbae5ca327153e44293c7f4fa8",
+        "arm": "after",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 1",
+          "arrow CPU 1",
+          "pandas 2"
+        ],
+        "error": []
+      },
+      {
+        "task": "multi-source-data-merger",
+        "role": "verifier",
+        "image": "sha256:509501943576360947ebfd90ca6c392b4209c7bbae5ca327153e44293c7f4fa8",
+        "arm": "override",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 2",
+          "arrow CPU 1",
+          "pandas 3"
+        ],
+        "error": []
+      },
+      {
+        "task": "gcode-to-text",
+        "role": "agent",
+        "image": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "arm": "after",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 1",
+          "cv2 1",
+          "resize 1"
+        ],
+        "error": []
+      },
+      {
+        "task": "gcode-to-text",
+        "role": "agent",
+        "image": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "arm": "override",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "1"
+        },
+        "rc": 0,
+        "output": [
+          "48 (128, 128)",
+          "numpy 2",
+          "cv2 1",
+          "resize 2"
+        ],
+        "error": []
+      }
+    ]
+  },
+  "matched_replay": {
+    "script_sha256": "5a1ef5f99a8041757c617c6631091d57be999ec9e118273529f06d03f1f4cb83",
+    "method": "Original six shell commands, including previous file contents for the three file-based invocations. Fresh offline containers, same image, uid, CPU quota and process limits as the import probe. Writable /workspace and /app are separate scratch directories here. No command relies on aliasing them. Tests access to the numerical libraries only.",
+    "rows": [
+      {
+        "label": "daisy",
+        "tool": 3,
+        "request_sha256": "52e59937778141ae201b47d38575e4d2eb34928574b9619237f63d5a5803f53c",
+        "prior_write_sha256": "665bea022215988d2ee30031109006d87a65f7a5243f14d2032114605a8faf43",
+        "arms": {
+          "original": {
+            "exit": 139,
+            "thread_error": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "63f014ca8220b2ce0d44c47772b29ca306998b4b7700a1a4cc5f3adbc3278f2a"
+          },
+          "prepared": {
+            "exit": 0,
+            "thread_error": false,
+            "stdout_sha256": "665a885bdfcee543eb0e36949cd9052981d9aed126525d4b49be3307798ab8c2",
+            "stderr_sha256": "7d236e9695b2b5ae0c5341adf34349b15ac1d42959da5195fb9e5cf120b90db5"
+          }
+        }
+      },
+      {
+        "label": "stock",
+        "tool": 2,
+        "request_sha256": "937051b61d0599c662d5598bf3cd2f642279cdf57eb05a30cf21a8f0d95eccc5",
+        "prior_write_sha256": null,
+        "arms": {
+          "original": {
+            "exit": 139,
+            "thread_error": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "9db1dc7d594f4b5684a446ad4aeb1d0d1b6b9509f1d54028a270949a94653e27"
+          },
+          "prepared": {
+            "exit": 0,
+            "thread_error": false,
+            "stdout_sha256": "cb1e27d9da95f82047e8f88f92be5e80da0de6042e2858cfd698a9e8f7d5107f",
+            "stderr_sha256": "5181a178631b68733f0fdd48a450edaad1e054f50f52b421053a759c4ad11b48"
+          }
+        }
+      },
+      {
+        "label": "swift",
+        "tool": 3,
+        "request_sha256": "3081fab2f80944d19c2debacf2f62999f46d96a84e76b2d83cccf1b30a37cc2b",
+        "prior_write_sha256": "f74a6c26ef0a9a91a2149826d1e5fb118ac90522050068d30a612487d09a059c",
+        "arms": {
+          "original": {
+            "exit": 139,
+            "thread_error": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "c1b9a362ec8ff9032267dfe756741dac13d57eddcc347e1712959d480e46d9ab"
+          },
+          "prepared": {
+            "exit": 0,
+            "thread_error": false,
+            "stdout_sha256": "4fcf889a39d6444cd05a368e62522b94fa1a3e44fb76c37899f08269840531ad",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      {
+        "label": "swift",
+        "tool": 20,
+        "request_sha256": "8e4c5699b4ec3a102fcaa79b364b0a2015bddda8f10706ad60f374d25b246650",
+        "prior_write_sha256": null,
+        "arms": {
+          "original": {
+            "exit": 130,
+            "thread_error": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "d95d0afdfe2259d79bc8710fc8dcec9acaa88f7adbfaa50551f8ec45b3ee628b"
+          },
+          "prepared": {
+            "exit": 0,
+            "thread_error": false,
+            "stdout_sha256": "4c5d906eb9cb8397c926c2fcf0a1e279a157e72f6a33766cfab3d28ca6be8f89",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      {
+        "label": "swift64",
+        "tool": 3,
+        "request_sha256": "3081fab2f80944d19c2debacf2f62999f46d96a84e76b2d83cccf1b30a37cc2b",
+        "prior_write_sha256": "1ebad00e391d09030392c29aeaa8fa821f608b6d88075ada3cb6fcfdf3c39882",
+        "arms": {
+          "original": {
+            "exit": 139,
+            "thread_error": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "c1b9a362ec8ff9032267dfe756741dac13d57eddcc347e1712959d480e46d9ab"
+          },
+          "prepared": {
+            "exit": 1,
+            "thread_error": false,
+            "stdout_sha256": "0c96a859817814aeb85493d12520b3af108670e7c689c252edecace2c7fac45f",
+            "stderr_sha256": "323c287b4fee38561bd4202f3e851ba619071c31ab52c2cdb89bfc1676d0a628"
+          }
+        }
+      },
+      {
+        "label": "varloop",
+        "tool": 2,
+        "request_sha256": "eb686803706c102968308e7efc21f5c055552984ef70360d082a2bda141d6655",
+        "prior_write_sha256": null,
+        "arms": {
+          "original": {
+            "exit": 139,
+            "thread_error": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "cb76da1e4d7638be33b023deb3ffca2ff1de2e079509397c003a566853362a47"
+          },
+          "prepared": {
+            "exit": 0,
+            "thread_error": false,
+            "stdout_sha256": "380a05457db34a7fc83aee2b588b0386adc4cd8bd639b152955c113bb0d8f898",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    ]
+  },
+  "verifier_probe": "/h79-distribution-search-stock-worker-001__verifier__trial-main-1 sha256:c242b36797cc7d5a08255e88a287e15f70aba1c3530d8da8f12f1821881ef124 NanoCpus=0 Quota=0 Period=0 Cpuset= Memory=0 Pids=<no value> OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+  "starter_probe": {
+    "image": "sha256:4e96637e85f33c6fede45107bde35799191e487607d881cd7211f2c088a5f785",
+    "script_sha256": "2534a895325518dc90cae00ce6cf984e7f0295cb2885b928b4f643ff1e76b9bb",
+    "method": "Transport check only. Supply the two variables to a disposable query-optimize container, print UID, both defaults, process limit and a child OpenBLAS override. The WordNet task does not acquire numerical settings.",
+    "bash": "10001 1 1 128\n2\n",
+    "starter_bash": "10002 1 1 128\n2\n"
+  },
+  "lifecycle": {
+    "session": "2026-12-16-harbor-numerical-315",
+    "restored": true,
+    "ollama_restoration_verified": true
+  }
+}

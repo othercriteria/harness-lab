@@ -4,6 +4,7 @@ digest = "593ab9df3d83f771e927888b2d9436b380cdf7ec4d0af2a9f0802d541edebba0"
 artifacts = ["/app/program.py"]
 
 [raman-fitting]
+numerical_threads = 1
 digest = "401fa95d5d491f44a473eda9d2c52930f9565cc889c796eabcb6e20fec26852e"
 artifacts = ["/app/results.json"]
 pip = ["numpy==2.3.1", "scipy==1.16.0"]
@@ -59,6 +60,7 @@ digest = "567ce5a189f8d11ac461790876e934cc7af38391baf89a78f95f4dafc1fec3b0"
 artifacts = ["/app/meeting_scheduled.ics", "/app/alice_calendar.ics", "/app/bob_calendar.ics", "/app/carol_calendar.ics"]
 
 [multi-source-data-merger]
+numerical_threads = 1
 digest = "8b32782078ff7383a1b4e5d3cecca8ce287e30f50bb4c0e5db009a18064e666e"
 # Harbor otherwise adds its convention publish directory to the two task outputs.
 artifacts = [
@@ -79,6 +81,7 @@ apt = ["python3"]
 verifier_extra = ["rdflib==7.1.4"]
 
 [gcode-to-text]
+numerical_threads = 1
 digest = "0979ef40c6a3e8c4e7ab5b6c2524c74625a84799e15cd45dd98dcf83b11efd4d"
 artifacts = [
   "/app/out.txt",
@@ -131,6 +134,7 @@ digest = "b485be38bf80d56c1a4cd9da95bbf7ec129dc03f6786b86c0525518a96f6d1db"
 artifacts = ["/app/eval.scm"]
 
 [distribution-search]
+numerical_threads = 1
 digest = "1448f7aa1c6080488251d00350e8e90477858989b1bec0accc866d7b3220738a"
 artifacts = ["/app/dist.npy"]
 verifier_extra = ["numpy==2.3.0"]
