@@ -129,7 +129,7 @@ For new Qwen and Inkling 32k delegate assignments, select a 128-request recipe a
 
 ### Optional DSpark decoding
 
-For Harbor, select `--profile inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512`. For a delegate job, select `apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1`. The target verifies up to two proposed tokens from a Q8_0 DSpark draft and processes prompts with a physical microbatch of 512. The delegate recipe reuses Inkling’s 128-request protocol.
+For Harbor, select `--profile inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512`. For a delegate job, select `apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v2`. The target verifies up to two proposed tokens from a Q8_0 DSpark draft and processes prompts with a physical microbatch of 512. The delegate recipe reuses Inkling’s 128-request protocol.
 
 On the RTX 4090, eight requests with fixed 512-token completions took 40.5 and 41.6 s across two launches. The two baseline launches took 60.3 and 60.0 s. DSpark raised decoding from 99–100 to 137–140 tokens/s with the wider microbatch. Widening the microbatch alone raised cold prefill from about 1,905 to 3,367 tokens/s. Immediate repeats evaluated only four prompt tokens. All 49 target layers and four draft layers fit on the GPU, with 1,123 MiB free at the lowest sample for the combined recipe. [Per-block timings, draft acceptance and pinned artifacts](../results/inkling-throughput-124.json)
 

@@ -23,8 +23,8 @@ contract redesign to describe, split it.
 
 **Select a recipe when preparing the assignment.** For new Qwen or Inkling
 32k Worker packages, start with 128 model requests. Select
-`apprentice-qwen-32k-128req-v1`, `apprentice-inkling-iq4nl-32k-128req-v1`
-or the accelerated `apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v1`.
+`apprentice-qwen-32k-128req-v2`, `apprentice-inkling-iq4nl-32k-128req-v2`
+or the accelerated `apprentice-inkling-iq4nl-32k-dspark2-ub512-128req-v2`.
 Each also allows 128 tool calls and 65,536 generated tokens. A response can
 request multiple tools. Set `task_seconds` and `verification_seconds` for the
 assignment, including short jobs. The ten-minute comparison used 600 and 30
@@ -37,6 +37,40 @@ For broad migrations, check the trace for saved edits before increasing the cap.
 If a broad assignment repeatedly resets before its first edit, a larger context window is worth a replay. On that same migration with 128 requests available, both 64k attempts passed independent review in 312 and 218 seconds under 420- and 600-second ceilings, respectively. At 32k, extending the ceiling to 600 seconds gave Worker eight resets and 109 requests, with zero saved edits. These four attempts used one seed. [Time and context comparison](../results/worker-migration-time-context-panel-001.json)
 
 On the full Footsteps transport-recovery issue, a context-only replay reduced resets from eight to two. Both Inkling jobs used the same starter, brief, independent checks, seed, medium effort and 570-second agent allowance. The accelerated 32K job exhausted context headroom in 265 seconds. Its eight checkpoint requests took 64 seconds. The accelerated 64K job used 569 seconds and generated 42,348 tokens. One reset retained a model-authored summary, and one had insufficient headroom for a summary. Neither job changed an allowed file. A 32K Qwen3.8-27B comparison on the same source and checks added an unused retry-limit constant. The public CLI still attempted an 81st poll during a persistent outage in all three cases. For a matched replay, select `apprentice-inkling-iq4nl-64k-dspark2-ub512-128req-v1`. Compare the first durable edit and the external checks alongside the reset count. [Footsteps and SQLite delegate receipts](../results/inkling-dogfood-transfer-stocktake.json)
+
+**Check whether Worker could reuse a read.** For new work, the `-v2`
+variants above and `apprentice-swift-32k-dspark7-v2` enable exact duplicate
+suppression. Their matching `-v1` controls still return the text. Registration
+pins the protocol, so an existing package keeps its original policy.
+
+Worker reads the current file on every call. A shorter reference can replace
+the text only when the original, complete tool message is still in the outgoing
+prompt and the normalized path, whole-file digest, first line and requested
+line count all match. A changed file, a clipped result or a reset that removed
+the original means Worker gets the text. Set `reread=true` to bring it close
+again even when the first copy remains visible. Shell reads are outside this rule.
+
+In Observatory, expand **Timing & work breakdown**. Direct reads include
+failed lookups. Eligible repeats exclude forced reads and short passages.
+Suppression off with eligible repeats means an opportunity was observed.
+Zero eligible repeats means the policy had no opportunity to change the response.
+Open **Earlier read** to see the source text even if it has left the timeline
+page. A follow-up is the first matching direct read in a later model request.
+A sibling call in the same response could not have reacted to the notice.
+
+The `read_usage` object travels with the trial summary, delegated result and
+landing facts. The live copy is `read-usage.json`. Older runs can lack both.
+`output_bytes_avoided` counts the UTF-8 text replaced minus the notice. The
+reference also adds metadata, and tokenization and prefix caching determine
+the actual prefill cost. A later read alone says nothing about why Worker
+asked for it.
+
+A prescribed repeat cut the next prefill from 1,045 to 279 tokens, yet the
+enabled job took 20.0 seconds versus 17.2 seconds for the control. Neither
+Coder-Next replay of a maintenance assignment reproduced its earlier eligible
+repeat. Treat this as a way to conserve context when the opportunity arises.
+The ordinary workload benefit remains unmeasured.
+[Paired reviews, replay and limits](../results/worker-visible-reads-177.json)
 
 A read-heavy trace can overstate the opportunity for duplicate suppression. Inkling received the `read_file` definition and its usage instruction on every Footsteps request. All 31 direct reads returned contents. At 32K it requested seven exact ranges again after a reset, when the original contents were gone. At 64K it never repeated an exact direct range. Replaying the existing rule against these requests found zero eligible suppressions. A shell command such as `grep` followed by `sed` can search and read in one turn. Worker also used standalone `sed` ranges, whose output is outside the direct-read suppression rule. [Trace counts and replay method](../results/inkling-dogfood-transfer-stocktake.json) · [Duplicate-read rollout and observability](https://github.com/othercriteria/harness-lab/issues/177)
 
