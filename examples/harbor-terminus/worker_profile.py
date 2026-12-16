@@ -18,20 +18,25 @@ ACCELERATED_INKLING = (
     INKLING_LOW_PROFILE,
     *INKLING_64K_PROFILES,
 )
-INKLING_DSPARK7_PROFILE = "inkling-iq4nl-b13171-32k-dspark-n7"
+INKLING_DSPARK7_PROFILES = (
+    "inkling-iq4nl-b13171-32k-dspark-n7",
+    "inkling-iq4nl-b13171-64k-dspark-n7",
+)
 # Recovery eligibility is independent of how sampling is selected.
-RECOVERY_PROFILES = (*ACCELERATED_INKLING, INKLING_DSPARK7_PROFILE)
+RECOVERY_PROFILES = (*ACCELERATED_INKLING, *INKLING_DSPARK7_PROFILES)
 REGISTRY_SAMPLED_WORKER_PROFILES = (
     FLASH_NEXT_PROFILE,
     "qwen4-35b-iq4xs-32k-low-mtp2",
     "swift-inkling-iq4nl-32k-dspark2-medium",
     "daisyrose-27b-q4kxl-32k-medium",
     "inkling-iq4nl-b13171-32k-dspark-n2",
-    INKLING_DSPARK7_PROFILE,
+    *INKLING_DSPARK7_PROFILES,
     "inkling-iq4nl-b13171-32k-dflash2-n7",
     "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "swift-inkling-iq4nl-b13171-64k-dspark-n7",
     "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
     "tml-varloop-iq4nl-32k-pass3-zero-budget",
+    "tml-varloop-iq4nl-64k-pass3-zero-budget",
 )
 MODEL_PROFILES = (
     *REGISTRY_SAMPLED_WORKER_PROFILES,
@@ -79,16 +84,17 @@ def worker_inference(profile, limits):
         limits.pop("reasoning_budget_tokens")
         limits.pop("reasoning_deadline")
     if profile in REGISTRY_SAMPLED_WORKER_PROFILES:
-        # The registered server controls the template and effort for these profiles.
-        return json.loads((LAB / "configs/servers.json").read_bytes())[profile][
-            "sampling"
-        ]
+        # Warmup and scored requests share the registered single-slot server.
+        server = json.loads((LAB / "configs/servers.json").read_bytes())[profile]
+        args = server["server_args"]
+        limits["context_capacity_tokens"] = int(args[args.index("--ctx-size") + 1])
+        return server["sampling"]
     return {"temperature": 0.6}
 
 
 def supports_cancellation_accounting(profile_name, profile):
     """The aggregate counter and idle snapshot were verified on this build."""
-    if profile_name == INKLING_DSPARK7_PROFILE:
+    if profile_name in INKLING_DSPARK7_PROFILES:
         revision = "88405c1afe4557e6e90e078650d94d61a3a568aa"
         digest = "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b"
         binary = "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server"

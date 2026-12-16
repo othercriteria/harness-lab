@@ -321,6 +321,35 @@ class HarborBudgetTests(unittest.TestCase):
                 )
                 self.assertEqual(limits, {"context_capacity_tokens": 32768})
 
+    def test_larger_context_keeps_the_smaller_worker_recipe(self):
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        registry = json.loads((profile.LAB / "configs/servers.json").read_bytes())
+        for recipe in (
+            "inkling-iq4nl-b13171-64k-dspark-n7",
+            "swift-inkling-iq4nl-b13171-64k-dspark-n7",
+            "tml-varloop-iq4nl-64k-pass3-zero-budget",
+        ):
+            with self.subTest(recipe=recipe):
+                base = recipe.replace("64k", "32k")
+                self.assertEqual(profile.model_name(recipe), profile.model_name(base))
+                profile.validate_runner(recipe, "worker")
+                with self.assertRaises(ValueError):
+                    profile.validate_runner(recipe, "terminus-2")
+                self.assertEqual(
+                    profile.loop_policy("worker", base),
+                    profile.loop_policy("worker", recipe),
+                )
+                limits = {"reasoning_budget_tokens": 2048, "reasoning_deadline": {}}
+                sampling = profile.worker_inference(recipe, limits)
+                self.assertEqual(limits, {"context_capacity_tokens": 65536})
+                self.assertEqual(sampling, registry[base]["sampling"])
+                expected = registry[base]
+                args = expected["server_args"]
+                self.assertEqual(args.count("--ctx-size"), 1)
+                self.assertEqual(args[args.index("--parallel") + 1], "1")
+                args[args.index("--ctx-size") + 1] = "65536"
+                self.assertEqual(registry[recipe], expected)
+
     def test_gpt_oss_uses_qualified_worker_inference_for_warm_and_scored_calls(self):
         profile = import_module("examples.harbor-terminus.worker_profile")
         recipe = profile.GPT_OSS_LOW_PROFILE
@@ -430,13 +459,13 @@ class HarborBudgetTests(unittest.TestCase):
                 )
                 if name not in profile.RECOVERY_PROFILES:
                     self.assertFalse(
-                        qualified(name, registry[profile.INKLING_DSPARK7_PROFILE])
+                        qualified(name, registry[profile.INKLING_DSPARK7_PROFILES[0]])
                     )
                     continue
                 other = (
                     profile.INKLING_LOW_PROFILE
-                    if name == profile.INKLING_DSPARK7_PROFILE
-                    else profile.INKLING_DSPARK7_PROFILE
+                    if name in profile.INKLING_DSPARK7_PROFILES
+                    else profile.INKLING_DSPARK7_PROFILES[0]
                 )
                 self.assertFalse(qualified(name, registry[other]))
                 for key in ("binary", "binary_sha256", "backend_revision"):

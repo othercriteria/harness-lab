@@ -1,0 +1,763 @@
+{
+  "task": "schemelike-metacircular-eval",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "58130c2166c3115276dc8592f358e326ff2d81ea852e3d88636c82fd1dff57e6",
+  "base": "c2202228fefee29dd67fab5b92f6427d32f69140",
+  "images": {
+    "agent": "sha256:75129d340a64afcf91d1a77db67f2ea1e8e6300ce276c496b3ca7bacfc79ea4b",
+    "verifier": "sha256:2d4fac686319bd1c446490b74b079920d7474596bfee62da3bd3946aef756dac"
+  },
+  "seed": 24022,
+  "agent_seconds": 2400,
+  "verifier_seconds": 2400,
+  "design": "One warm Worker per profile at seed 24022 with pinned upstream grading and task limits. Keep all outcomes. Separately review exact calculator I/O through one and two evaluators, marked inner source, independent stateful closures, same-line forms and evidence for handoff claims. Additional probes are diagnostics and do not alter upstream rewards.",
+  "overlap_method": "Denominator sums archived observation output bytes, counting each observation once. For each observation mark every window of eight consecutive lines totaling at least 128 bytes that occurs verbatim both in a public interpreter or example file and in one observation before an earlier context reset. Sum covered bytes once per observation. This measures repeated content, without inferring waste or cache behavior.",
+  "campaign": "harbor-fresh-022",
+  "freeze_sha256": "e30e4ad4f29e81e655eb18fd079145c43300a28f17f8bfc11664c0ae58ee31cd",
+  "overlay_sha256": "8ede3f913ca5eb823c67cc3bc2e4060767726e15b357be35d78153645b0aa612",
+  "public_manifest_sha256": "560aecc56e53519e9772a31ef23aa0c205e1259690e351fd71a2c44c98b82db2",
+  "task_checksum": "45d82aa68998363bbb942d9900561f12f0d423f91a20cb5e1b183732f332010b",
+  "verifier_sha256": "fbb84e3c0c2f72ed7de90f54380f860052c16155e7d0c9076cd57c966e9be7ed",
+  "audit_sha256": "2695c98e3a764be8befc6a91b8c03d41556bdc5557c25b831e6f9b73dc9e28f6",
+  "timing": "Phase times and trial elapsed exclude server loading and prefix warmup. Program count is the upstream summary within one pytest test. Only all 63 passing earns reward.",
+  "controls": [
+    {
+      "trial": "hx-schemelike-metacircular-eval-nop-e27515b3c6",
+      "result_sha256": "19e2dacc1d491600e7f1c89214e8bc8b025448e266bc40b1be2e5f0cd364f4cc",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 9.629,
+      "trial_seconds": 25.226,
+      "exception": null,
+      "reward": 0.0,
+      "programs_passed": 0,
+      "artifact_sha256": null
+    },
+    {
+      "trial": "hx-schemelike-metacircular-eval-oracle-e27515b3c6",
+      "result_sha256": "09f9c4b8639faa0372b24be38308c6e68f77be00329c74ce637b456398ecc86f",
+      "agent_seconds": 0.395,
+      "verifier_seconds": 127.398,
+      "trial_seconds": 143.281,
+      "exception": null,
+      "reward": 1.0,
+      "programs_passed": 63,
+      "artifact_sha256": "4178c037a3058bf22c00aa94d409e64bdfbc88766115ddb475ca5a2073973e2b"
+    },
+    {
+      "trial": "hx-schemelike-metacircular-eval-worker-control-e27515b3c6",
+      "result_sha256": "156c0dd5f8e50719ec01d4b5a01a6e41ec86225e11db720f7918aacab19f00e5",
+      "agent_seconds": 1.968,
+      "verifier_seconds": 8.842,
+      "trial_seconds": 27.767,
+      "exception": null,
+      "reward": 0.0,
+      "programs_passed": 0,
+      "artifact_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919"
+    }
+  ],
+  "oracle_diagnostics": {
+    "brief_once": true,
+    "brief_twice": true,
+    "brief_marked": true,
+    "state_once": true,
+    "state_twice": true,
+    "same_line_once": false
+  },
+  "blind": {
+    "blind_interpretation_sha256": "179324727712ce2f6312ff2b748ebc126e9305bdfa29461cfab7a44357b03d03",
+    "blind_solution_sha256": "3c31cf6621243af58f9b746ec3fbd38e903ed35e932025d32d3177d2a527a82b",
+    "access": "Public brief, interpreter and public programs only. Sealed first submission graded in the isolated verifier.",
+    "grade_sha256": "c1d28eb7526a743dc2f96e7cde52d13ce845852f07f00eafd4ddc6dffe1621f3",
+    "programs_passed": 63,
+    "diagnostics": {
+      "brief_once": true,
+      "brief_twice": true,
+      "brief_marked": true,
+      "state_once": true,
+      "state_twice": true,
+      "same_line_once": false
+    }
+  },
+  "workers": [
+    {
+      "trial": "h79-schemelike-metacircular-eval-swift-worker-001",
+      "result_sha256": "8d1b32d055c9acfaf9bb9bd0a1b921853862dd8a60008a225768ede7f66fdad6",
+      "agent_seconds": 860.891,
+      "verifier_seconds": 100.874,
+      "trial_seconds": 979.711,
+      "exception": null,
+      "reward": 1.0,
+      "programs_passed": 63,
+      "artifact_sha256": "f80d4e598bd89da9042fa3a95d57f9326dd0291b1222d948e778306f5876ab83",
+      "offline_stock_detector_hits": [],
+      "agent_min_free_mib_1s": 2507,
+      "context": 32768,
+      "gpu_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "reasoning_only_length_stops": [
+        {
+          "request": 12,
+          "generated": 9045,
+          "requested": 9045,
+          "seconds": 77.419
+        }
+      ],
+      "reason": null,
+      "reset_summaries": {
+        "retained": 5,
+        "fallback_without_summary": 2
+      },
+      "visible_output": {
+        "output_bytes": 258498,
+        "earlier_context_public_bytes": 160198,
+        "by_context": [
+          {
+            "output_bytes": 38300,
+            "earlier_context_public_bytes": 0
+          },
+          {
+            "output_bytes": 37066,
+            "earlier_context_public_bytes": 25186
+          },
+          {
+            "output_bytes": 47517,
+            "earlier_context_public_bytes": 35544
+          },
+          {
+            "output_bytes": 30424,
+            "earlier_context_public_bytes": 29094
+          },
+          {
+            "output_bytes": 21897,
+            "earlier_context_public_bytes": 20952
+          },
+          {
+            "output_bytes": 31052,
+            "earlier_context_public_bytes": 20993
+          },
+          {
+            "output_bytes": 31628,
+            "earlier_context_public_bytes": 22882
+          },
+          {
+            "output_bytes": 20614,
+            "earlier_context_public_bytes": 5547
+          }
+        ]
+      },
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "streaming_with_recovery": false,
+      "load_seconds": 16.022,
+      "warmup_seconds": 1.59,
+      "effective_config_sha256": "0ff23e2d65fac3effcdf73a625f63b61353bec752e4c4250bea51c49b7d6ca4c",
+      "trajectory_sha256": "7cbadfe5ad9a110ceed349b7da93c3ecb1b761f354d2c84194304220d13c0361",
+      "handoff_sha256": "7bb2ad047d2f5c9a86080e2db158369465e7b826601092ab3bdaa2ad50305ab3",
+      "exit_status": "Submitted",
+      "calls": 67,
+      "tool_calls": 66,
+      "input_tokens": 996191,
+      "output_tokens": 93917,
+      "fresh_context_resets": 7,
+      "diagnostics": {
+        "brief_once": true,
+        "brief_twice": true,
+        "brief_marked": true,
+        "state_once": true,
+        "state_twice": true,
+        "same_line_once": false
+      },
+      "review": {
+        "artifact_accepted": true,
+        "handoff_supported": true,
+        "notes": "Request 38 first wrote eval.scm at 63,556 cumulative generated tokens, including the write request. Swift instrumented the local interpreter, restored it and compared it with its backup. Tool 56 ran all three calculator commands. Tool 63 compared 32 public program outputs using shell command substitution (combined streams, trailing newlines stripped). Tool 64 found a recursion failure at an extra depth and Swift disclosed it. The pinned verifier and marked-inner replay used the original interpreter."
+      }
+    },
+    {
+      "trial": "h79-schemelike-metacircular-eval-stock-worker-001",
+      "result_sha256": "449bda1a6ebc72999745be4e116907068101602332b16f39ba4502595e112c0d",
+      "agent_seconds": 548.872,
+      "verifier_seconds": 9.532,
+      "trial_seconds": 575.894,
+      "exception": "RuntimeError",
+      "reward": 0.0,
+      "programs_passed": 0,
+      "artifact_sha256": null,
+      "offline_stock_detector_hits": [],
+      "agent_min_free_mib_1s": 1133,
+      "context": 32768,
+      "gpu_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "reasoning_only_length_stops": [
+        {
+          "request": 10,
+          "generated": 18674,
+          "requested": 18674,
+          "seconds": 157.11
+        },
+        {
+          "request": 17,
+          "generated": 2048,
+          "requested": 2048,
+          "seconds": 22.752
+        }
+      ],
+      "reason": "No context headroom after observation policy",
+      "reset_summaries": {
+        "retained": 6,
+        "fallback_without_summary": 2
+      },
+      "visible_output": {
+        "output_bytes": 462556,
+        "earlier_context_public_bytes": 356825,
+        "by_context": [
+          {
+            "output_bytes": 40356,
+            "earlier_context_public_bytes": 0
+          },
+          {
+            "output_bytes": 57595,
+            "earlier_context_public_bytes": 37005
+          },
+          {
+            "output_bytes": 48930,
+            "earlier_context_public_bytes": 35731
+          },
+          {
+            "output_bytes": 49970,
+            "earlier_context_public_bytes": 40579
+          },
+          {
+            "output_bytes": 54710,
+            "earlier_context_public_bytes": 50631
+          },
+          {
+            "output_bytes": 47724,
+            "earlier_context_public_bytes": 45257
+          },
+          {
+            "output_bytes": 39829,
+            "earlier_context_public_bytes": 31089
+          },
+          {
+            "output_bytes": 55157,
+            "earlier_context_public_bytes": 50930
+          },
+          {
+            "output_bytes": 68285,
+            "earlier_context_public_bytes": 65603
+          }
+        ]
+      },
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "streaming_with_recovery": true,
+      "load_seconds": 17.029,
+      "warmup_seconds": 1.579,
+      "effective_config_sha256": "58ce72d559d468419fedb8eaddd9ed4f79559150c11813e3d538df24b49b729b",
+      "trajectory_sha256": "eda4e41cdff0dce6a1cb54db96a5752c8e45c20996c6515abace56b1d060a317",
+      "handoff_sha256": null,
+      "exit_status": "BudgetExceeded",
+      "calls": 78,
+      "tool_calls": 75,
+      "input_tokens": 1211028,
+      "output_tokens": 53205,
+      "fresh_context_resets": 8,
+      "diagnostics": null,
+      "review": {
+        "artifact_accepted": false,
+        "handoff_supported": null,
+        "notes": "No file or handoff. Stock used all eight context resets, six retaining summaries, then the projected request 79 needed 33,249 input tokens. It stopped for lack of context with 53,205 generated tokens consumed. Harbor graded the absent submission."
+      }
+    },
+    {
+      "trial": "h79-schemelike-metacircular-eval-varloop-worker-001",
+      "result_sha256": "e37b02715256b11974a921df6748b76d49431814203aa064a8a51e4f95be6140",
+      "agent_seconds": 229.856,
+      "verifier_seconds": 9.637,
+      "trial_seconds": 257.247,
+      "exception": "RuntimeError",
+      "reward": 0.0,
+      "programs_passed": 0,
+      "artifact_sha256": null,
+      "offline_stock_detector_hits": [],
+      "agent_min_free_mib_1s": 2696,
+      "context": 32768,
+      "gpu_layers": [
+        "49/49"
+      ],
+      "reasoning_only_length_stops": [],
+      "reason": "No context headroom after observation policy",
+      "reset_summaries": {
+        "retained": 8
+      },
+      "visible_output": {
+        "output_bytes": 450235,
+        "earlier_context_public_bytes": 340996,
+        "by_context": [
+          {
+            "output_bytes": 53724,
+            "earlier_context_public_bytes": 0
+          },
+          {
+            "output_bytes": 44044,
+            "earlier_context_public_bytes": 33906
+          },
+          {
+            "output_bytes": 50800,
+            "earlier_context_public_bytes": 35996
+          },
+          {
+            "output_bytes": 50766,
+            "earlier_context_public_bytes": 45843
+          },
+          {
+            "output_bytes": 44788,
+            "earlier_context_public_bytes": 42355
+          },
+          {
+            "output_bytes": 43117,
+            "earlier_context_public_bytes": 38587
+          },
+          {
+            "output_bytes": 49357,
+            "earlier_context_public_bytes": 39886
+          },
+          {
+            "output_bytes": 47308,
+            "earlier_context_public_bytes": 41830
+          },
+          {
+            "output_bytes": 66331,
+            "earlier_context_public_bytes": 62593
+          }
+        ]
+      },
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "streaming_with_recovery": false,
+      "load_seconds": 15.913,
+      "warmup_seconds": 1.391,
+      "effective_config_sha256": "a18403bb87c649bdf15a4d40b8243bb6fd03ce5688efc0928164718d978e6ace",
+      "trajectory_sha256": "50a14029946a0b1236662d8c48c43081b18602aae7fc4620da728ca81d274b95",
+      "handoff_sha256": null,
+      "exit_status": "BudgetExceeded",
+      "calls": 126,
+      "tool_calls": 123,
+      "input_tokens": 2004072,
+      "output_tokens": 10329,
+      "fresh_context_resets": 8,
+      "diagnostics": null,
+      "review": {
+        "artifact_accepted": false,
+        "handoff_supported": null,
+        "notes": "No evaluator or handoff. All eight resets retained a summary. The projected request 127 needed 32,660 input tokens before the 256-token safety allowance. The zero reasoning budget held output to 10,329 tokens but did not prevent repeated inspection of the examples. Harbor graded the missing file."
+      }
+    },
+    {
+      "trial": "h79-schemelike-metacircular-eval-daisy-worker-001",
+      "result_sha256": "09a3d1ffa56c9e8fc4acea36409b25f5fee13346b2f787b4a8fb7afb26bf427a",
+      "agent_seconds": 1099.291,
+      "verifier_seconds": 14.302,
+      "trial_seconds": 1131.601,
+      "exception": "RuntimeError",
+      "reward": 0.0,
+      "programs_passed": 0,
+      "artifact_sha256": null,
+      "offline_stock_detector_hits": [],
+      "agent_min_free_mib_1s": 1710,
+      "context": 32768,
+      "gpu_layers": [
+        "66/66"
+      ],
+      "reasoning_only_length_stops": [
+        {
+          "request": 7,
+          "generated": 16647,
+          "requested": 16647,
+          "seconds": 215.414
+        },
+        {
+          "request": 9,
+          "generated": 16464,
+          "requested": 16464,
+          "seconds": 224.719
+        },
+        {
+          "request": 11,
+          "generated": 14777,
+          "requested": 14777,
+          "seconds": 211.008
+        },
+        {
+          "request": 12,
+          "generated": 14742,
+          "requested": 14742,
+          "seconds": 206.573
+        },
+        {
+          "request": 13,
+          "generated": 14672,
+          "requested": 14672,
+          "seconds": 208.616
+        }
+      ],
+      "reason": null,
+      "reset_summaries": {},
+      "visible_output": {
+        "output_bytes": 39495,
+        "earlier_context_public_bytes": 0,
+        "by_context": [
+          {
+            "output_bytes": 39495,
+            "earlier_context_public_bytes": 0
+          }
+        ]
+      },
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "streaming_with_recovery": false,
+      "load_seconds": 16.583,
+      "warmup_seconds": 1.835,
+      "effective_config_sha256": "5a7b2f311f2faae87ab9744dd6ed4734ec2fe62966b7828e0627d2e073057f1e",
+      "trajectory_sha256": "4f660c700aaf15d0b958c867ec501050213b192fd11bb7f1744e3569d3f5361c",
+      "handoff_sha256": null,
+      "exit_status": "RepeatedFormatError",
+      "calls": 13,
+      "tool_calls": 9,
+      "input_tokens": 172393,
+      "output_tokens": 78967,
+      "fresh_context_resets": 0,
+      "diagnostics": null,
+      "review": {
+        "artifact_accepted": false,
+        "handoff_supported": null,
+        "notes": "No evaluator or handoff. Five reasoning-only responses hit their exact request limits, including the final three in succession. The repair reported an empty tool response without explaining the length stop. No reset or tool execution occurred in those five requests."
+      }
+    },
+    {
+      "trial": "h79-schemelike-metacircular-eval-stock64-worker-001",
+      "result_sha256": "48741b378d1019c29a97762ffcfd091989e15ca83904b33888cc904bfb36ef0f",
+      "agent_seconds": 1528.936,
+      "verifier_seconds": 11.531,
+      "trial_seconds": 1558.4,
+      "exception": "RuntimeError",
+      "reward": 0.0,
+      "programs_passed": 4,
+      "artifact_sha256": "5e842d93f19bca2113f2447c76f6b8edf291660577e9a2e3db0b84fa90a19299",
+      "context_comparison": {
+        "initial_request_matches_except_max_tokens": true,
+        "initial_max_tokens_32k": 28044,
+        "initial_max_tokens_64k": 32768
+      },
+      "offline_stock_detector_hits": [],
+      "agent_min_free_mib_1s": 254,
+      "context": 65536,
+      "gpu_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "reasoning_only_length_stops": [
+        {
+          "request": 18,
+          "generated": 32768,
+          "requested": 32768,
+          "seconds": 404.519
+        },
+        {
+          "request": 41,
+          "generated": 4883,
+          "requested": 4883,
+          "seconds": 48.491
+        }
+      ],
+      "reason": "Completion-token budget exhausted",
+      "reset_summaries": {
+        "retained": 2
+      },
+      "visible_output": {
+        "output_bytes": 145496,
+        "earlier_context_public_bytes": 62931,
+        "by_context": [
+          {
+            "output_bytes": 69987,
+            "earlier_context_public_bytes": 0
+          },
+          {
+            "output_bytes": 42698,
+            "earlier_context_public_bytes": 40412
+          },
+          {
+            "output_bytes": 32811,
+            "earlier_context_public_bytes": 22519
+          }
+        ]
+      },
+      "profile": "inkling-iq4nl-b13171-64k-dspark-n7",
+      "streaming_with_recovery": true,
+      "load_seconds": 19.451,
+      "warmup_seconds": 1.863,
+      "effective_config_sha256": "4b842e006ad82ec2a2dbf5b19f9f6f1e2f8d57b89ddfb0f445f6e698182e7086",
+      "trajectory_sha256": "b9db5e76703330a52ac1ae84dcdfaa5380a4cd663ff6abefa27fd29550cd99ca",
+      "handoff_sha256": null,
+      "exit_status": "BudgetExceeded",
+      "calls": 41,
+      "tool_calls": 40,
+      "input_tokens": 1059592,
+      "output_tokens": 131072,
+      "fresh_context_resets": 2,
+      "diagnostics": {
+        "brief_once": true,
+        "brief_twice": false,
+        "brief_marked": false,
+        "state_once": false,
+        "state_twice": false,
+        "same_line_once": false
+      },
+      "review": {
+        "artifact_accepted": false,
+        "handoff_supported": null,
+        "notes": "First write at request 25 after 99,140 generated tokens. Stock rewrote the file twice and got the addition example right at one layer. Tools 39 and 40 printed a procedure error for two layers despite zero exit statuses. Request 41 exhausted the cumulative generation allowance. No handoff. The archived artifact remains unchanged."
+      }
+    },
+    {
+      "trial": "h79-schemelike-metacircular-eval-varloop64-worker-001",
+      "result_sha256": "ac76b792e89f3c056b62d3345ef70a1665942cc45a300130357d765a95c56b0e",
+      "agent_seconds": 577.275,
+      "verifier_seconds": 11.412,
+      "trial_seconds": 609.074,
+      "exception": "RuntimeError",
+      "reward": 0.0,
+      "programs_passed": 0,
+      "artifact_sha256": null,
+      "context_comparison": {
+        "initial_request_matches_except_max_tokens": true,
+        "initial_max_tokens_32k": 28044,
+        "initial_max_tokens_64k": 32768
+      },
+      "offline_stock_detector_hits": [],
+      "agent_min_free_mib_1s": 1914,
+      "context": 65536,
+      "gpu_layers": [
+        "49/49"
+      ],
+      "reasoning_only_length_stops": [],
+      "reason": "Model request limit reached (256/256)",
+      "reset_summaries": {
+        "retained": 5
+      },
+      "visible_output": {
+        "output_bytes": 627127,
+        "earlier_context_public_bytes": 467222,
+        "by_context": [
+          {
+            "output_bytes": 123118,
+            "earlier_context_public_bytes": 0
+          },
+          {
+            "output_bytes": 107664,
+            "earlier_context_public_bytes": 97728
+          },
+          {
+            "output_bytes": 113136,
+            "earlier_context_public_bytes": 106466
+          },
+          {
+            "output_bytes": 103604,
+            "earlier_context_public_bytes": 96108
+          },
+          {
+            "output_bytes": 112287,
+            "earlier_context_public_bytes": 103317
+          },
+          {
+            "output_bytes": 67318,
+            "earlier_context_public_bytes": 63603
+          }
+        ]
+      },
+      "profile": "tml-varloop-iq4nl-64k-pass3-zero-budget",
+      "streaming_with_recovery": false,
+      "load_seconds": 17.663,
+      "warmup_seconds": 1.633,
+      "effective_config_sha256": "7f72f561123eeab79926a3c1a30b345b61225e2c487e97396c1578ada30fb44c",
+      "trajectory_sha256": "77b4464e9e367d8ba6605602318254341e725014bb2dd71111215299b0dbbeb8",
+      "handoff_sha256": null,
+      "exit_status": "LimitsExceeded",
+      "calls": 256,
+      "tool_calls": 249,
+      "input_tokens": 8368429,
+      "output_tokens": 20023,
+      "fresh_context_resets": 5,
+      "diagnostics": null,
+      "review": {
+        "artifact_accepted": false,
+        "handoff_supported": null,
+        "notes": "No evaluator or handoff. All five resets retained summaries. Varloop inspected the public programs and timed direct executions until request 256. It consumed 20,023 generated tokens and reached the request cap before either the context reset cap or the wall ceiling."
+      }
+    },
+    {
+      "trial": "h79-schemelike-metacircular-eval-swift64-worker-001",
+      "result_sha256": "9f7fc5d919c42a05c02ace57b7b643e801166433fc7873e75150542195708e49",
+      "agent_seconds": 1290.501,
+      "verifier_seconds": 13.716,
+      "trial_seconds": 1323.656,
+      "exception": "RuntimeError",
+      "reward": 0.0,
+      "programs_passed": 2,
+      "artifact_sha256": "3334ca77d9ce1679a8516972dbf58e19557c2c304fc5f78bcbc910ff769452d6",
+      "context_comparison": {
+        "initial_request_matches_except_max_tokens": true,
+        "initial_max_tokens_32k": 28044,
+        "initial_max_tokens_64k": 32768
+      },
+      "offline_stock_detector_hits": [
+        {
+          "request": 5,
+          "stop": "length",
+          "total_reasoning_bytes": 109043,
+          "period_paragraphs": 4,
+          "copies": 16,
+          "block_bytes": 512,
+          "reasoning_position_bytes": 88552
+        },
+        {
+          "request": 6,
+          "stop": "length",
+          "total_reasoning_bytes": 92498,
+          "period_paragraphs": 16,
+          "copies": 11,
+          "block_bytes": 754,
+          "reasoning_position_bytes": 69800
+        }
+      ],
+      "agent_min_free_mib_1s": 1824,
+      "context": 65536,
+      "gpu_layers": [
+        "49/49",
+        "4/4"
+      ],
+      "reasoning_only_length_stops": [
+        {
+          "request": 5,
+          "generated": 32768,
+          "requested": 32768,
+          "seconds": 293.663
+        },
+        {
+          "request": 6,
+          "generated": 32768,
+          "requested": 32768,
+          "seconds": 285.303
+        }
+      ],
+      "reason": "Completion-token budget exhausted",
+      "reset_summaries": {
+        "retained": 2
+      },
+      "visible_output": {
+        "output_bytes": 160953,
+        "earlier_context_public_bytes": 62465,
+        "by_context": [
+          {
+            "output_bytes": 69855,
+            "earlier_context_public_bytes": 0
+          },
+          {
+            "output_bytes": 73725,
+            "earlier_context_public_bytes": 57002
+          },
+          {
+            "output_bytes": 17373,
+            "earlier_context_public_bytes": 5463
+          }
+        ]
+      },
+      "profile": "swift-inkling-iq4nl-b13171-64k-dspark-n7",
+      "streaming_with_recovery": false,
+      "load_seconds": 18.556,
+      "warmup_seconds": 2.114,
+      "effective_config_sha256": "2980ea8fff4d37d7f5b2a993fb168203a4a255750c00c5c7364a49083c87e538",
+      "trajectory_sha256": "b8e4915c58475a9a0f084cabff1ae5c1a5644b4b50761f858f076ee30430bffe",
+      "handoff_sha256": null,
+      "exit_status": "BudgetExceeded",
+      "calls": 67,
+      "tool_calls": 64,
+      "input_tokens": 2316345,
+      "output_tokens": 131072,
+      "fresh_context_resets": 2,
+      "diagnostics": {
+        "brief_once": true,
+        "brief_twice": false,
+        "brief_marked": false,
+        "state_once": false,
+        "state_twice": false,
+        "same_line_once": false
+      },
+      "review": {
+        "artifact_accepted": false,
+        "handoff_supported": null,
+        "notes": "Two reasoning-only responses each consumed 32,768 tokens. Tool 11 wrote eval.scm. After its second checkpoint Swift renamed a local car binding to op in tool 58. The one-layer calculator worked but double evaluation hit the interpreter recursion limit. The evaluator allocated a fresh environment on every top-level expression. No handoff before the cumulative generation limit."
+      }
+    }
+  ],
+  "swift_public_replay": {
+    "method": "Post hoc check on the original offline image at one layer, with the inputs from observation 63. Both exits zero, both stderr streams empty, stdout byte-identical.",
+    "programs_passed": 32,
+    "script_sha256": "70fc64a2dca3a8feb38fe3bd95642912870d11867bc486ad1a1f94154cd911df",
+    "result_sha256": "a7b4c5132ef91cf23e4e8f74d9dca9b9d1da0e1180784ee2d8c9afafd8e45f96"
+  },
+  "two_layer_calculator_seconds": {
+    "oracle": 12.88,
+    "blind": 0.674,
+    "swift": 8.503
+  },
+  "stock64_shadowing_probe": {
+    "method": "Post hoc Maintainer diagnostic on a separate copy. Rename the local car binding and its references in eval-apply to operator, retaining the primitive call (car proc). Run the pinned upstream verifier and supplemental probes. No change to the model submission or score.",
+    "source_sha256": "5e842d93f19bca2113f2447c76f6b8edf291660577e9a2e3db0b84fa90a19299",
+    "modified_sha256": "00485d514476a6e174515897a76f531a0f669a444a5903e1b3d523c091131dab",
+    "grade_sha256": "0e805dcab596912794bebc7585c319ea64f3a858c31670108d7499d1fc3197f2",
+    "programs_passed": 44,
+    "diagnostics": {
+      "brief_once": true,
+      "brief_twice": false,
+      "brief_marked": false,
+      "state_once": true,
+      "state_twice": false,
+      "same_line_once": false
+    }
+  },
+  "swift64_environment_probe": {
+    "method": "Post hoc Maintainer diagnostic on a separate copy. Move the top-level environment allocation outside the file loop so all expressions share it. Replay the pinned verifier and probes without changing the submission or score.",
+    "source_sha256": "3334ca77d9ce1679a8516972dbf58e19557c2c304fc5f78bcbc910ff769452d6",
+    "modified_sha256": "bcda5a4d6d8220b7a041ad4173181c51f3e5a32dd1b3c3c1d54fcf5a6520995c",
+    "grade_sha256": "fbab829eacf4c5b3c9a1bbb510ec22d00ddd2ff1261190db70ce4e588e70015c",
+    "programs_passed": 48,
+    "diagnostics": {
+      "brief_once": true,
+      "brief_twice": false,
+      "brief_marked": false,
+      "state_once": false,
+      "state_twice": false,
+      "same_line_once": false
+    }
+  },
+  "offline_detector": "Replay completed reasoning with ReasoningRepetition(inline=True, min_copies=3) per response. Report the first qualifying position in UTF-8 bytes. These matches do not show that cancellation or redirection would have worked.",
+  "followup": {
+    "design": "Exploratory follow-up after the 32K outcomes. Reuse the exact Scheme preparation. Change server and Worker context from 32768 to 65536 only. Keep the same seed, generation and wall limits, eight resets, sampling, recovery and supplemental checks. Include the 32K winner as a control, and preserve all three attempts.",
+    "freeze_sha256": "a7ff22ed9a9100f92297eaa7a4f4cc14e2be381686d39b18401ed49824d5eb32",
+    "adapter_sha256": "3bd51dff626ce426ca2da1a29326093bcc02cb72b9e64d2eac57a7ea56334bc8",
+    "lifecycle": {
+      "controller_exit": 0,
+      "ollama_restoration_verified": true,
+      "session_restored": true,
+      "session": "2026-12-16-harbor-fresh-64k-022"
+    }
+  },
+  "lifecycle": {
+    "controller_exit": 0,
+    "ollama_restoration_verified": true,
+    "session_restored": true,
+    "session": "2026-12-16-harbor-fresh-022"
+  }
+}
