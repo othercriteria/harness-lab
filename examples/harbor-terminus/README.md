@@ -6,6 +6,8 @@ If you are qualifying a model on your own hardware, choose one supported task re
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
+The [distribution search panel](distribution-search.md) compares five solutions with the same KL targets and checks whether each final script regenerates its submitted array.
+
 The [Scheme interpreter panel](scheme.md) asks Worker to write an interpreter capable of running itself and checks what happens with a modified inner program.
 
 The [Worker recovery experiment](worker-recovery.md) compares what happens after a reply limit, a reasoning loop or repeated source inspection.

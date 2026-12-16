@@ -291,10 +291,13 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     if task == "constraints-scheduling":
         # A missing or changed calendar must be graded as the agent left it.
         verifier_setup = "RUN rm /app/alice_calendar.ics /app/bob_calendar.ics /app/carol_calendar.ics\n"
-    dockerfile = (
+    agent_stage = (
         f"FROM {base} AS agent\n"
         f"RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends {apt} && rm -rf /var/lib/apt/lists/*\n"
         f"{agent_dependencies}"
+    )
+    dockerfile = (
+        f"{agent_stage}"
         f"FROM {PYTHON_IMAGE} AS deps\n"
         "RUN python -m pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5\n"
         f"FROM {base} AS verifier\nCOPY --from=deps /usr/local /usr/local\n"
@@ -324,12 +327,16 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             "fi\n"
             f'{pytest} "${{reference_args[@]}}"',
         )
-    if task in ("multi-source-data-merger", "sparql-university"):
+    if task in ("multi-source-data-merger", "sparql-university", "distribution-search"):
         if task == "multi-source-data-merger":
             lock_name = "merger-verifier-linux-amd64.txt"
             agent_stage = (
                 f"FROM {base} AS agent\nRUN command -v tmux && command -v asciinema\n"
             )
+        elif task == "distribution-search":
+            # Keep the upstream NumPy/SciPy pair in the agent. The verifier
+            # specifies another NumPy version and needs only the submitted array.
+            lock_name = "distribution-verifier-linux-amd64.txt"
         else:
             lock_name = "sparql-verifier-linux-amd64.txt"
             # Share the same pure-Python query engine across all offline agents.

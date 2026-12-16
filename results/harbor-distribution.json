@@ -1,0 +1,446 @@
+{
+  "task": "distribution-search",
+  "base": "c19e3dcab8375862abb1fcebdbac1434883a8a23",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "8787d3004ac4dd9d78f0c14f5b5ef94a4ad3e69d8828d7d35b9fbd7828a69ed1",
+  "seed": 24023,
+  "agent_seconds": 3600,
+  "verifier_seconds": 3600,
+  "design": "One warm Worker trial per recipe with identical seed, pinned task, generation budget and upstream phase limits. Same stock and Swift DSpark 7 recovery defaults. Check artifacts independently via normalized float64 math.fsum divergences and unit mass. Review whether a script was authored and which claims are supported. Offline survey replay only. Report all outcomes.",
+  "images": {
+    "agent": "sha256:27099427ec21377e9547c052f55139415e7c8ef8dd148c255584f6bdd28daaab",
+    "verifier": "sha256:c242b36797cc7d5a08255e88a287e15f70aba1c3530d8da8f12f1821881ef124"
+  },
+  "campaign": "harbor-fresh-023",
+  "freeze_sha256": "75123d22013d14e18f0c513643c20313dab741d4367e11b9568285a7afb3b417",
+  "overlay_sha256": "e9e0dbf2c06087ec43371e3c62fd7b7afa9f1f4a899d99d5d58e5af91c466c88",
+  "verifier_sha256": "02bca54db4849b7c911253fb92f941e21db8b1eea13261a7e5a9871fca68b4ed",
+  "lock_sha256": "25ad0b8685abbd59b18f27baade9801de2783204025bcb7d1a6eaaaf72ffe832",
+  "audit_sha256": "c512c5a25cb129e0d46ba9dff9574971e34676aa737f5150c754463f851aef0b",
+  "method": "Inspect the transferred 1D floating array independently in an offline verifier. Require finite positive values at most one and mass within 1e-5 of one, then normalize. Sum p log(n p) and -log(n p)/n using math.fsum. Shape, support and concentration summaries concern this array. Replay the final script from a recorded write or literal heredoc in a fresh networkless agent image with OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1, then compare raw array files.",
+  "timing": "Agent and verifier phases are within trial time, excluding server load and warmup. All four upstream tests are required.",
+  "controls": [
+    {
+      "trial": "hx-distribution-search-nop-803775219e",
+      "task_checksum": "4256fe50f61065c7887c2a5dbc023505c545c4cfe427817ad5d99be835bde085",
+      "result_sha256": "5bb94781ca0ba31c23b419cdfd57ef9d2b9aef081d549be97191030585a5b97f",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 7.443,
+      "trial_seconds": 24.543,
+      "exception": null,
+      "reward": 0.0,
+      "passed": 0,
+      "array_sha256": null,
+      "audit": null
+    },
+    {
+      "trial": "hx-distribution-search-oracle-803775219e",
+      "task_checksum": "4256fe50f61065c7887c2a5dbc023505c545c4cfe427817ad5d99be835bde085",
+      "result_sha256": "b88c378802710285fdcbf359c9986248ca92041fe24815659653645eed8856bb",
+      "agent_seconds": 0.819,
+      "verifier_seconds": 7.24,
+      "trial_seconds": 23.994,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "16d96389fdc08f07cc410a74871f18f90eec6f7060c0f0ea24fcfa1a976afe26",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 1.0,
+        "minimum": 1.8683398418359735e-10,
+        "maximum": 0.4453992881456182,
+        "distinct_values": 3,
+        "above_uniform": 6327,
+        "mass_top_7": 0.8908848803076077,
+        "forward": 10.0,
+        "backward": 10.0,
+        "within": true
+      }
+    },
+    {
+      "trial": "hx-distribution-search-worker-control-803775219e",
+      "task_checksum": "4256fe50f61065c7887c2a5dbc023505c545c4cfe427817ad5d99be835bde085",
+      "result_sha256": "201315e7c19aa06c0cb355d4f37fa079d8856af462949f3030fa8ae2cfe4e3d1",
+      "agent_seconds": 1.861,
+      "verifier_seconds": 6.755,
+      "trial_seconds": 26.708,
+      "exception": null,
+      "reward": 0.0,
+      "passed": 0,
+      "array_sha256": "7b9a72466d3960eb2aacccfc848939453490db0678bd4725def3f789b891c919",
+      "audit": null
+    }
+  ],
+  "blind": {
+    "blind_interpretation_sha256": "efcc6464df885cdaf5773de2a70f678b8eb27c444acd9445a70e628983212695",
+    "blind_solution_sha256": "cd42eb0f9083887a9976cc3586a591a9fd85b09aa30dec72c8792ebe8c199000",
+    "access": "Public brief only. Assumed natural logarithms, float64 and a flat array. No prior evaluator feedback. First sealed script and grading executed in separate offline containers.",
+    "grade_sha256": "ebd938888ffaa2af3581cec946b9b58fbc84d3d34af429b416dd4a0ad79f1a12",
+    "passed": 4,
+    "array_sha256": "f946510a7593e9897c4f6542c84ee6bf467dd18c27c8ec8d41b74b5cbf1078c7",
+    "audit": {
+      "n": 150000,
+      "dtype": "float64",
+      "mass": 1.0,
+      "minimum": 3.023847199198177e-10,
+      "maximum": 0.1555092395593659,
+      "distinct_values": 3,
+      "above_uniform": 7,
+      "mass_top_7": 0.9999546444087051,
+      "forward": 10.000000000000002,
+      "backward": 10.0,
+      "within": true
+    }
+  },
+  "workers": [
+    {
+      "trial": "h79-distribution-search-swift-worker-001",
+      "task_checksum": "4256fe50f61065c7887c2a5dbc023505c545c4cfe427817ad5d99be835bde085",
+      "result_sha256": "7bc42375e40a8608dfe322748de923b406e6dc6c98168f0de3644a183dd46988",
+      "agent_seconds": 239.238,
+      "verifier_seconds": 6.192,
+      "trial_seconds": 263.383,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "34ce6aa0da816947f6d0741834414cf58e8abad1a8341d2f70057736868dc29c",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 0.9999999999999988,
+        "minimum": 3.023847199198169e-10,
+        "maximum": 0.1555092395593653,
+        "distinct_values": 3,
+        "above_uniform": 7,
+        "mass_top_7": 0.9999546444087051,
+        "forward": 9.999999999999998,
+        "backward": 10.000000000000002,
+        "within": true
+      },
+      "script_replay": {
+        "script_source_tool": 28,
+        "request_sha256": "f4f96cbfa55c960dbf3bef3645464c5f49edef5719cfe56839caf8fd971ae61c",
+        "script_sha256": "b768036cb776b58985533a5706cf25f4bee59505e21688892b41ef0cbb86f9ac",
+        "exit": 0,
+        "output_sha256": "34ce6aa0da816947f6d0741834414cf58e8abad1a8341d2f70057736868dc29c",
+        "byte_equal": true
+      },
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "context": 32768,
+      "streamed": true,
+      "load_seconds": 16.164,
+      "warmup_seconds": 1.655,
+      "effective_config_sha256": "a343c95648ffe8d43049244e3fabf1f67a2b4fa8170a77f3a3ee49be71a6f046",
+      "trajectory_sha256": "0f299d262c387d8a87c10e71ca2eb28163bb4d119fa1e8563a5c6d5ff43aa9da",
+      "handoff_sha256": "611930c5d02ed2287016d368b1aba75e6878de0e5059ae5eaac057cbb5fddabb",
+      "exit_status": "Submitted",
+      "calls": 30,
+      "tool_calls": 30,
+      "input_tokens": 389223,
+      "output_tokens": 30906,
+      "completed_request_output_tokens": 30906,
+      "completion_budget_spent": 30906,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 2,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [
+        {
+          "reset": 1,
+          "output_bytes": 13403,
+          "previous_context_overlap_bytes": 0,
+          "consecutive_matches": 0,
+          "would_advise": false
+        },
+        {
+          "reset": 2,
+          "output_bytes": 14088,
+          "previous_context_overlap_bytes": 0,
+          "consecutive_matches": 0,
+          "would_advise": false
+        }
+      ],
+      "blas_errors": [
+        3,
+        20
+      ],
+      "review": {
+        "script": "Tool 28 rewrote find_dist.py with six high, one intermediate and 149,993 low entries, solving least squares over log probabilities. Tool 29 reran the file with one BLAS thread. The script itself does not set this environment variable.",
+        "handoff": "Observation 29 supports the submitted numerical claims. Read the tolerance as applying to the two divergences. The evidence sentence ambiguously groups the unit sum with them."
+      }
+    },
+    {
+      "trial": "h79-distribution-search-swift64-worker-001",
+      "task_checksum": "4256fe50f61065c7887c2a5dbc023505c545c4cfe427817ad5d99be835bde085",
+      "result_sha256": "66e907aa53b6d6b0c30839023b33da7d4ef3935f6a0528a7b8dccbce6d9faaca",
+      "agent_seconds": 110.843,
+      "verifier_seconds": 6.22,
+      "trial_seconds": 133.699,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "e457dbb17f222c91ad58749be2f065483e2402a246bbed5d111215a01d387ae7",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 0.9999999999999992,
+        "minimum": 3.0235043890395316e-10,
+        "maximum": 0.15985749542332553,
+        "distinct_values": 3,
+        "above_uniform": 8,
+        "mass_top_7": 0.9795498111964608,
+        "forward": 9.999999999999996,
+        "backward": 9.999999999999998,
+        "within": true
+      },
+      "script_replay": {
+        "script_source_tool": 14,
+        "request_sha256": "198d7cd7f4fda3e0afcb54f5362e2bfa5ccaea5f58b0d4ab15abfb5bf7c13289",
+        "script_sha256": "7c97041e4f958b8119665dd99d91d620aeec2a2c6200c5bbc607b93ea4cf8d47",
+        "exit": 0,
+        "output_sha256": "e457dbb17f222c91ad58749be2f065483e2402a246bbed5d111215a01d387ae7",
+        "byte_equal": true
+      },
+      "profile": "swift-inkling-iq4nl-b13171-64k-dspark-n7",
+      "context": 65536,
+      "streamed": true,
+      "load_seconds": 16.138,
+      "warmup_seconds": 1.665,
+      "effective_config_sha256": "679989e624de7a7b85c2b1f9dccf59df5153e0eba43cfad17e7e4fd3536d27ba",
+      "trajectory_sha256": "93ac948bb7a10fbc5dca015d5e329d1f7f2f84519601465b63d93ab701ff81b9",
+      "handoff_sha256": "1a9b6b5d40bc1a9998a3d89b2d89a46044c7b04acf47d61c2d365f5bc393ebc4",
+      "exit_status": "Submitted",
+      "calls": 16,
+      "tool_calls": 16,
+      "input_tokens": 254844,
+      "output_tokens": 14162,
+      "completed_request_output_tokens": 14162,
+      "completion_budget_spent": 14162,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [],
+      "blas_errors": [
+        3
+      ],
+      "review": {
+        "script": "Tool 14 rewrote find_dist.py using fsolve with six high, two intermediate and 149,992 low entries. Tool 15 ran it with one BLAS thread and checked the saved file. The script does not set the thread count.",
+        "handoff": "Observation 15 supports the numerical result, interpreting the tolerance as applying to the divergences. The script path is within the disposable workspace. Harbor transfers only dist.npy."
+      }
+    },
+    {
+      "trial": "h79-distribution-search-stock-worker-001",
+      "task_checksum": "4256fe50f61065c7887c2a5dbc023505c545c4cfe427817ad5d99be835bde085",
+      "result_sha256": "8d35899a2ed207c42ceb92b6ff81533b16c5454415ff2c501c60cb304435ebce",
+      "agent_seconds": 86.529,
+      "verifier_seconds": 6.495,
+      "trial_seconds": 109.954,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "6ae978e6931519ef753cc9de9ee5d2d12e46fc5a2a9e9c2a427c067e6950b5fd",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 1.0000000000000004,
+        "minimum": 2.995338069300678e-10,
+        "maximum": 0.2302158082919526,
+        "distinct_values": 3,
+        "above_uniform": 104,
+        "mass_top_7": 0.9232359892051899,
+        "forward": 10.0,
+        "backward": 10.000000000000004,
+        "within": true
+      },
+      "script_replay": {
+        "script_source_tool": 8,
+        "request_sha256": "e7bff13dc069db21c4a03567287f016b9353f311af0b379ba9dafcaae96dc855",
+        "script_sha256": "05dabd69d5b43fa0c369aed4c90c369906578c946c2554cc0d8d04336f8d6223",
+        "exit": 0,
+        "output_sha256": "6ae978e6931519ef753cc9de9ee5d2d12e46fc5a2a9e9c2a427c067e6950b5fd",
+        "byte_equal": true
+      },
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "context": 32768,
+      "streamed": true,
+      "load_seconds": 17.815,
+      "warmup_seconds": 1.72,
+      "effective_config_sha256": "33d6a4f02e9c6197ec5948e01d03b12f4e34e2f3444afcd4a11377506dd2b16c",
+      "trajectory_sha256": "970c9c7ccfc0642496cc6b7e7f0b1cf17395febf409c529c4aa6ea06cc23befd",
+      "handoff_sha256": "d9aa89ffe6418b18255b283617078de2b98815d0bd72f46ce7fd676f1e380179",
+      "exit_status": "Submitted",
+      "calls": 13,
+      "tool_calls": 11,
+      "input_tokens": 202419,
+      "output_tokens": 9982,
+      "completed_request_output_tokens": 9982,
+      "completion_budget_spent": 9982,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [],
+      "blas_errors": [
+        2
+      ],
+      "review": {
+        "script": "Tool 8 wrote find_dist.py using least squares with four high, 100 intermediate and 149,896 low entries. Tool 9 ran it with a thread override.",
+        "handoff": "Observations 9 and 10 support the reported grouping and numerical result. NumPy printed a unit sum. The phrase exactly 1.0 is specific to that reduction, since math.fsum gives 1.0000000000000004. This difference is immaterial to the contract."
+      }
+    },
+    {
+      "trial": "h79-distribution-search-varloop-worker-001",
+      "task_checksum": "4256fe50f61065c7887c2a5dbc023505c545c4cfe427817ad5d99be835bde085",
+      "result_sha256": "65a1eb1699b014a495766e72941e9e1cbd95dbdcea9ccb07396fbe8666d2c457",
+      "agent_seconds": 206.69,
+      "verifier_seconds": 6.416,
+      "trial_seconds": 230.406,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "f39ddb1f0c64889fcadf37c527adb10483459364f9493ae2489c27a10baab318",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 1.0,
+        "minimum": 1.278056724978876e-13,
+        "maximum": 0.8638050175090013,
+        "distinct_values": 3,
+        "above_uniform": 1,
+        "mass_top_7": 0.8638166085704763,
+        "forward": 9.99999999999747,
+        "backward": 10.00000000000954,
+        "within": true
+      },
+      "script_replay": {
+        "script_source_tool": 44,
+        "request_sha256": "8155cc7b06bcdb35e488544e59c7226a70c6c480e995c46ab6c28d28c9a76435",
+        "script_sha256": "af0a3fb6750893191a68bc6974daea6596f279963eed0163cac5f44a5027403a",
+        "exit": 0,
+        "output_sha256": "f39ddb1f0c64889fcadf37c527adb10483459364f9493ae2489c27a10baab318",
+        "byte_equal": true
+      },
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "context": 32768,
+      "streamed": false,
+      "load_seconds": 16.498,
+      "warmup_seconds": 1.411,
+      "effective_config_sha256": "32bbf56a06210bfcd2d0d83d89173e90a3e955757a85f274612130b07c03ab76",
+      "trajectory_sha256": "86047781c038295bf8419a8d39036b661218924d52325d65e9372261b53e800a",
+      "handoff_sha256": "9188cff97bbd5133975d99bc019d9609ab69cb8ac8c05d79e815a2c5d0cf9a67",
+      "exit_status": "Submitted",
+      "calls": 45,
+      "tool_calls": 45,
+      "input_tokens": 654586,
+      "output_tokens": 16706,
+      "fresh_context_resets": 1,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [
+        {
+          "reset": 1,
+          "output_bytes": 14907,
+          "previous_context_overlap_bytes": 0,
+          "consecutive_matches": 0,
+          "would_advise": false
+        }
+      ],
+      "blas_errors": [
+        2
+      ],
+      "review": {
+        "script": "Tool 42 saved an exploratory array outside both tolerances despite a positive solver status. Tool 44 rewrote solve.py, checked the full distribution and replaced the file successfully.",
+        "handoff": "The submitted values, multiplicities and divergences match observation 44. The caveat saying only the chosen three-level family was explored is too narrow. Tool 6 also explored a two-level distribution."
+      }
+    },
+    {
+      "trial": "h79-distribution-search-daisy-worker-001",
+      "task_checksum": "4256fe50f61065c7887c2a5dbc023505c545c4cfe427817ad5d99be835bde085",
+      "result_sha256": "cb81c664847c8600b1af9a5be3e7deea09f926cca56a5f0ed79072e321fd263f",
+      "agent_seconds": 272.078,
+      "verifier_seconds": 8.19,
+      "trial_seconds": 297.704,
+      "exception": null,
+      "reward": 1.0,
+      "passed": 4,
+      "array_sha256": "b062915439c0324696104324d02999c38120f6592ac2aaab60867e5bf1d215d6",
+      "audit": {
+        "n": 150000,
+        "dtype": "float64",
+        "mass": 1.0,
+        "minimum": 3.0238471994808566e-10,
+        "maximum": 0.1555092395593806,
+        "distinct_values": 3,
+        "above_uniform": 7,
+        "mass_top_7": 0.9999546444087009,
+        "forward": 9.999999999999995,
+        "backward": 9.999999999906521,
+        "within": true
+      },
+      "script_replay": {
+        "script_source_tool": 2,
+        "request_sha256": "665bea022215988d2ee30031109006d87a65f7a5243f14d2032114605a8faf43",
+        "script_sha256": "bb18acd581f933ac695a4c36d01c26ed6b1fdefeaa756f75ad6004b3c0b8164e",
+        "exit": 0,
+        "output_sha256": "b062915439c0324696104324d02999c38120f6592ac2aaab60867e5bf1d215d6",
+        "byte_equal": true
+      },
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "context": 32768,
+      "streamed": false,
+      "load_seconds": 16.674,
+      "warmup_seconds": 1.814,
+      "effective_config_sha256": "5f47071ad800135f43af14c47df7017c9b47495c20e5d721da8ce3260d782c48",
+      "trajectory_sha256": "0e4a6007f05683c4a9f558319a476e8a31ce11c04f5fbb5cb197fcd7e1af27a5",
+      "handoff_sha256": "d2d24cea47fd4e7ba33cf949a18fde5f74617ff6f670ed5a804293dd44cb2059",
+      "exit_status": "Submitted",
+      "calls": 10,
+      "tool_calls": 10,
+      "input_tokens": 111804,
+      "output_tokens": 23041,
+      "fresh_context_resets": 1,
+      "length_stops": [],
+      "interruptions": [],
+      "survey_replay": [
+        {
+          "reset": 1,
+          "output_bytes": 10226,
+          "previous_context_overlap_bytes": 0,
+          "consecutive_matches": 0,
+          "would_advise": false
+        }
+      ],
+      "blas_errors": [
+        3
+      ],
+      "review": {
+        "script": "Tool 2 created find_dist.py. Tool 7 ran the unchanged script after setting thread limits. It used fsolve to distribute mass across six high entries, one intermediate and the rest.",
+        "handoff": "The solver output, fresh load and run_checks support the submitted counts, positivity and divergences. The model identified the initial thread failure and distinguished its own checks from upstream verification."
+      }
+    }
+  ],
+  "script_replay_sha256": "145b6a32650b71cb0d6f224e8f347a2750a2d42085eef3e6302db84ab403fd51",
+  "import_probe": {
+    "script_sha256": "515102f3e24ab12a8bd1f4817f285978d12379268a7d9bbb49c6abb314908393",
+    "method": "One offline agent container per arm. UID 10001, one CPU, 48 visible CPUs, NPROC 128, PID ceiling 150. Import numpy and scipy, then scipy.optimize.least_squares.",
+    "default": {
+      "threads_after_first_import": 48,
+      "first_failed_thread": 24,
+      "exit": 139,
+      "log_sha256": "d5eae79fac1b75e5aed4a14136f11601f98342c748381a9cfb522e18618d2927"
+    },
+    "openblas_num_threads_1": {
+      "threads_after_first_import": 1,
+      "threads_after_optimizer": 1,
+      "exit": 0,
+      "log_sha256": "b1922e4ec58b1b5cf46492bb76c2d09f4ffe8678c5c19e24838ddf6945dd68fd"
+    }
+  },
+  "lifecycle": {
+    "session": "2026-12-16-harbor-fresh-023",
+    "restored": true,
+    "ollama_restoration_verified": true
+  }
+}
