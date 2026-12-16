@@ -254,7 +254,9 @@ function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);cons
     desc=e.arguments?.cancel?'Cancel':e.arguments?.wait_seconds?'Wait up to '+secs(e.arguments.wait_seconds):'Poll';
     if(job?.state==='running'&&!e.result?.output)desc+=' · no output yet';
   }
-  if(job)desc=job.handle+' '+job.state+' at '+secs(job.age_seconds)+' · '+desc;
+  if(e.tool_name==='starter_bash'&&e.result?.returncode===-1&&e.result?.exception_info){
+    desc='Launch refused · '+e.result.exception_info;
+  }else if(job)desc=job.handle+' '+job.state+' at '+secs(job.age_seconds)+' · '+desc;
   title.append(node('span',e.id,'sequence'),node('span',kind,'event-kind'),node('span',desc,'event-title'));
   // Keep elapsed time visible even when the command or file path is ellipsized.
   if(e.kind==='tool' && Number.isFinite(e.result?.wall_seconds)){
@@ -263,9 +265,13 @@ function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);cons
     elapsed.title='Recorded tool wall time';
     title.append(elapsed);
   }
+  const budget=e.result?.command_budget??e.command_budget;
+  if(!e.result&&e.state==='executing'&&Number.isFinite(budget?.effective_seconds)){
+    title.append(node('span',secs(budget.effective_seconds)+' limit'));
+  }
   title.append(badge(e.state));d.append(title);const body=node('div',undefined,'event-body');
   if(job)block(body,'Starter job at this turn',job);
-  if(e.result?.command_budget)block(body,'Command budget',e.result.command_budget);
+  if(budget)block(body,'Command budget',budget);
   if(e.result?.quiescence?.reaped_descendants)block(body,'Background processes stopped',e.result.quiescence.reaped_descendants);
   if(e.tool_name==='starter_job'||e.tool_name==='starter_bash'){
     block(body,'Call',e.arguments);

@@ -874,3 +874,17 @@ assert.match(notified,/starter-1 finished at 62.0s · pwd/);
 assert.match(notified,/15 ms/);
 assert.match(notified,/Background processes stopped/);
 assert.match(notified,/effective_seconds/);
+
+context.pendingBash={kind:'tool',id:'tool-004',tool_name:'bash',state:'executing',command:'pwd',
+  command_budget:{requested_seconds:120,effective_seconds:90},result:null};
+const pendingShell=vm.runInContext('eventCard(pendingBash,true)',context);
+assert.match(text(pendingShell.firstChild),/90.0s limit/);
+assert.match(text(pendingShell),/requested_seconds/);
+assert.ok(!pendingShell.firstChild.children.some(child=>child.title==='Recorded tool wall time'));
+
+context.rejectedStart={kind:'tool',id:'tool-011',tool_name:'starter_bash',state:'returned',command:'echo try',
+  result:{wall_seconds:0,returncode:-1,exception_info:'The single starter command has already been used.',
+    starter_job:{handle:'starter-1',state:'cancelled',age_seconds:29.2}}};
+const refused=text(vm.runInContext('eventCard(rejectedStart,true).firstChild',context));
+assert.match(refused,/Launch refused/);
+assert.doesNotMatch(refused,/cancelled/);
