@@ -282,6 +282,12 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             "apt-get download texlive-latex-base=$(dpkg-query -W -f='${Version}' texlive-latex-base) && "
             "rm -f /app/input.tex /app/main.tex /app/synonyms.txt\n"
         )
+    if task == "llm-inference-batching-scheduler":
+        # The upstream integrity check must see the files left by the agent.
+        verifier_setup = (
+            "RUN rm /app/task_file/input_data/requests_bucket_1.jsonl "
+            "/app/task_file/input_data/requests_bucket_2.jsonl\n"
+        )
     if task == "constraints-scheduling":
         # A missing or changed calendar must be graded as the agent left it.
         verifier_setup = "RUN rm /app/alice_calendar.ics /app/bob_calendar.ics /app/carol_calendar.ics\n"
