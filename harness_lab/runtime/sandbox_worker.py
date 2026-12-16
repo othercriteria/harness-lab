@@ -387,6 +387,19 @@ def file_path(value):
     return path
 
 
+def capture_output(selector, streams, ready):
+    for key, _ in ready:
+        chunk = os.read(key.fd, 4096)
+        if not chunk:
+            selector.unregister(key.fileobj)
+            continue
+        remaining = OUTPUT_BYTES - sum(map(len, streams.values()))
+        streams[key.data].extend(chunk[:remaining])
+        if len(chunk) > remaining:
+            return "tool_output_limit"
+    return None
+
+
 def run_command(argv, timeout, *, cleanup=None):
     started = time.monotonic()
     process = subprocess.Popen(
@@ -403,28 +416,29 @@ def run_command(argv, timeout, *, cleanup=None):
     try:
         for name in streams:
             selector.register(getattr(process, name), selectors.EVENT_READ, name)
-        while selector.get_map():
+        # A foreground process can redirect both pipes, and a background
+        # descendant can inherit either pipe past the foreground exit.
+        while process.poll() is None:
             remaining = timeout - (time.monotonic() - started)
             if remaining <= 0:
                 reason = "tool_wall_limit"
                 break
-            for key, _ in selector.select(min(remaining, 0.1)):
-                chunk = os.read(key.fd, 4096)
-                if not chunk:
-                    selector.unregister(key.fileobj)
-                    continue
-                remaining_output = OUTPUT_BYTES - sum(
-                    len(value) for value in streams.values()
-                )
-                streams[key.data].extend(chunk[:remaining_output])
-                if len(chunk) > remaining_output:
-                    reason = "tool_output_limit"
-                    break
+            if not selector.get_map():
+                try:
+                    process.wait(timeout=remaining)
+                except subprocess.TimeoutExpired:
+                    reason = "tool_wall_limit"
+                break
+            ready = selector.select(min(remaining, 0.1))
+            reason = capture_output(selector, streams, ready)
             if reason:
                 break
     finally:
         try:
             quiescence = (cleanup or quiesce_descendants)(process)
+            # The foreground process may have exited with output still buffered.
+            while not reason and (ready := selector.select(0)):
+                reason = capture_output(selector, streams, ready)
         finally:
             selector.close()
             for name in streams:

@@ -26,6 +26,7 @@ CASES = (
     "tests.test_harbor_overlay",
     "tests.test_harbor_pi_deadline",
     "tests.test_harbor_command_timeout",
+    "tests.test_command_lifetime",
     "tests.test_observe_costs",
     "tests.test_summarize_runs",
     "tests.test_progress_reports",
