@@ -445,6 +445,18 @@ assert.equal(elements.get('outcome-title').textContent,'Harbor verifier and Work
 assert.match(text(elements.get('trials').children[0]),/qwen/);
 assert.match(text(elements.get('trials').children[1]),/inkling/);
 assert.match(elements.get('subtitle').textContent,/^qwen · /);
+Object.assign(context.harborTrace.summary,{
+  pytest_cases:{passed:2,failed:1,total:3,deselected:1},
+  ctrf_summary:{tests:1,passed:0,failed:1}
+});
+vm.runInContext('render(harborRun,harborTrace)',context);
+assert.match(text(elements.get('metrics')),/2 \/ 3 Pytest cases passed 1 deselected · 1 CTRF entry · Entry and case counts differ/);
+assert.match(text(elements.get('metrics')),/0 Upstream reward/);
+delete context.harborTrace.summary.pytest_cases;
+vm.runInContext('render(harborRun,harborTrace)',context);
+assert.match(text(elements.get('metrics')),/1 CTRF entry No confirmed pytest case count/);
+assert.doesNotMatch(text(elements.get('metrics')),/Pytest cases passed/);
+delete context.harborTrace.summary.ctrf_summary;
 vm.runInContext("state.trial='trial-b';render(harborRun,harborTrace)",context);
 assert.match(elements.get('subtitle').textContent,/^inkling · /);
 assert.equal(elements.get('run-state').textContent,'awaiting verifier');

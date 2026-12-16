@@ -35,6 +35,58 @@ def reward_status(summary):
     return "missing" if summary.get("result_recorded") else "pending"
 
 
+def pytest_cases(transcript):
+    """Count only complete, reconciled pass/fail reports from our pytest -rA runs."""
+    lines = transcript.rstrip().splitlines()
+    headings = [
+        i
+        for i, line in enumerate(lines)
+        if line.strip("= ") == "short test summary info"
+    ]
+    if len(headings) != 1 or headings[0] + 2 >= len(lines):
+        return None
+    collection = re.findall(
+        r"^(?:collecting \.\.\. )?collected (\d{1,9}) items?"
+        r"(?: / (\d{1,9}) deselected / (\d{1,9}) selected)?$",
+        "\n".join(lines[: headings[0]]),
+        re.MULTILINE,
+    )
+    if len(collection) != 1:
+        return None
+    collected, deselected, selected = collection[0]
+    footer = re.fullmatch(
+        r"=+ (.+) in \d+(?:\.\d+)?s(?: \(\d+:\d\d:\d\d\))? =+", lines[-1]
+    )
+    if not footer:
+        return None
+    counts = {}
+    for field in footer[1].split(", "):
+        match = re.fullmatch(r"(\d{1,9}) (passed|failed|deselected|warnings?)", field)
+        if not match or match[2] in counts:
+            return None
+        counts[match[2]] = int(match[1])
+    # Counting the per-case rows also rules out abbreviated and partial summaries.
+    rows = Counter()
+    for line in lines[headings[0] + 1 : -1]:
+        status, _, case = line.partition(" ")
+        if status not in ("PASSED", "FAILED") or not case:
+            return None
+        rows[status] += 1
+    passed, failed = counts.get("passed", 0), counts.get("failed", 0)
+    total = passed + failed
+    omitted = int(deselected or 0)
+    if (
+        not total
+        or rows["PASSED"] != passed
+        or rows["FAILED"] != failed
+        or total != int(selected or collected)
+        or counts.get("deselected", 0) != omitted
+        or total + omitted != int(collected)
+    ):
+        return None
+    return {"total": total, "passed": passed, "failed": failed, "deselected": omitted}
+
+
 def campaign_state(trials):
     if not trials:
         return "No observed attempts"
@@ -211,12 +263,22 @@ class HarborSource(Evidence):
         result = self.read(trial / "result.json") or {}
         outcome = self.read(root / "outcome.json") or {}
         handoff = self.read(root / "final-handoff.json") if include_evidence else None
-        checks = (
-            (self.read(trial / "verifier/ctrf.json") or {}) if include_evidence else {}
-        )
         error = result.get("exception_info") or {}
         if not (result or outcome or handoff):
             return {}
+        ctrf = cases = None
+        if include_evidence:
+            verifier = self.child(trial, "verifier")
+            path = verifier / "ctrf.json"
+            report = self.read(path) if path.is_file() else None
+            results = report.get("results") if isinstance(report, dict) else None
+            if isinstance(results, dict) and isinstance(results.get("summary"), dict):
+                ctrf = results["summary"]
+            path = verifier / "test-stdout.txt"
+            if path.is_file():
+                transcript, clipped = self.text(path)
+                if transcript and not clipped:
+                    cases = pytest_cases(transcript)
         trial_error = (
             {"type": error["exception_type"], "message": error.get("exception_message")}
             if error.get("exception_type")
@@ -228,7 +290,8 @@ class HarborSource(Evidence):
             .get("rewards", {})
             .get("reward"),
             "reward_valid": result.get("reward_valid"),
-            "upstream_checks": checks.get("results", {}).get("summary"),
+            "ctrf_summary": ctrf,
+            "pytest_cases": cases,
             "agent_outcome": outcome,
             "final_handoff": handoff,
             "agent_seconds": seconds(result.get("agent_execution")),
