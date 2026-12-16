@@ -16,6 +16,7 @@ from uuid import uuid4
 REVISION = "12b7565679ce5006230b820666353673a133db93"
 PYTHON_IMAGE = "python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72"
 TASKS = tomllib.loads(Path(__file__).with_name("overlays.toml").read_text())
+THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")
 ORIGINAL = ("polyglot-c-py", "fix-git")
 FOLLOWUP = ("log-summary-date-ranges", "cancel-async-tasks")
 WORKDIR = {name: overlay.get("workdir", "/app") for name, overlay in TASKS.items()}
@@ -53,6 +54,25 @@ def offline_manifest(config, task, image_tag="1"):
         "docker_image": f"harness078/{task}-verifier:{image_tag}",
         "allow_internet": False,
     }
+    # A quota limits CPU time, but the affinity mask can expose the whole host.
+    # Apply defaults at container startup so every harness sees the same limits.
+    if threads := TASKS[task].get("numerical_threads"):
+        if threads != parsed["environment"].get("cpus"):
+            raise ValueError(f"Review numerical thread defaults for {task}")
+        for section, environment in (
+            ("environment.env", parsed["environment"]),
+            ("verifier.environment.env", parsed["verifier"]["environment"]),
+        ):
+            header = f"[{section}]"
+            if "env" not in environment:
+                config += f"\n{header}\n"
+                environment["env"] = {}
+            additions = ""
+            for key in THREAD_VARIABLES:
+                if key not in environment["env"]:
+                    environment["env"][key] = str(threads)
+                    additions += f'\n{key} = "{threads}"'
+            config = config.replace(header, header + additions, 1)
     if tomllib.loads(config) != parsed:
         raise ValueError(f"Unexpected manifest changes for {task}")
     return config

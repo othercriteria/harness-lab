@@ -22,6 +22,7 @@ from prepare import (
     NATIVE_LAYOUT,
     ORIGINAL,
     TASKS,
+    THREAD_VARIABLES,
     add_exact_preparation_argument,
     check_verifier_reuse,
 )
@@ -460,6 +461,12 @@ async def main():
                 )
             },
             "image": info["Image"],
+            "numerical_threads": {
+                key: value
+                for entry in info["Config"]["Env"]
+                for key, _, value in [entry.partition("=")]
+                if key in THREAD_VARIABLES and value.isdecimal()
+            },
         }
         if boundary["network_mode"].startswith("container:"):
             sidecar = json.loads(

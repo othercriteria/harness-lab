@@ -20,6 +20,7 @@ timeout_sec = 900
 [verifier]
 timeout_sec = 321
 [environment]
+cpus = 1
 docker_image = "alexgshaw/raman-fitting:20251031"
 allow_internet = true
 """
@@ -35,12 +36,53 @@ allow_internet = true
         ):
             self.assertFalse(env["allow_internet"])
             self.assertEqual(
+                env["env"], {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+            )
+            self.assertEqual(
                 env["docker_image"], f"harness078/raman-fitting-{role}:wheelhouse-1"
             )
         with self.assertRaises(ValueError):
             prepare.offline_manifest(
                 manifest + "\n[verifier.environment]\n", "raman-fitting"
             )
+
+    def test_thread_defaults_are_scoped_and_preserve_explicit_variables(self):
+        manifest = """artifacts = []
+[verifier]
+[environment]
+cpus = 1
+docker_image = "alexgshaw/{task}:original"
+allow_internet = true
+[environment.env]
+OPENBLAS_NUM_THREADS = "2"
+EXTRA = "untouched"
+[solution.env]
+"""
+        for task in (
+            "distribution-search",
+            "multi-source-data-merger",
+            "gcode-to-text",
+            "fix-git",
+        ):
+            with self.subTest(task=task):
+                source = manifest.format(task=task)
+                result = tomllib.loads(prepare.offline_manifest(source, task))
+                expected = tomllib.loads(source)["environment"]["env"]
+                verifier = result["verifier"]["environment"]
+                if task == "fix-git":
+                    self.assertNotIn("env", verifier)
+                else:
+                    expected["OMP_NUM_THREADS"] = "1"
+                    self.assertEqual(
+                        verifier["env"],
+                        {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
+                    )
+                    with self.assertRaisesRegex(ValueError, "thread defaults"):
+                        prepare.offline_manifest(
+                            source.replace("cpus = 1", "cpus = 4"), task
+                        )
+                self.assertEqual(result["environment"]["env"], expected)
+                self.assertEqual(result["solution"]["env"], {})
 
     def test_keep_task_setup_assertions_and_reward(self):
         bootstrap = """# Install curl
@@ -120,7 +162,7 @@ source $HOME/.local/bin/env
         (source / "tests").mkdir(parents=True)
         (source / "tests/test.sh").write_text("upstream launcher")
         (source / "task.toml").write_text(
-            "artifacts = []\n[verifier]\n[environment]\n"
+            "artifacts = []\n[verifier]\n[environment]\ncpus = 1\n"
             f'docker_image = "alexgshaw/{task}:test"\nallow_internet = true\n'
         )
         with (
@@ -157,9 +199,7 @@ source $HOME/.local/bin/env
     def test_scheduler_transfers_both_inputs_without_verifier_fallback(self):
         task = "llm-inference-batching-scheduler"
         build = self.prepare_overlay(task)
-        artifacts = json.loads((build / "overlay.json").read_text())[
-            "trial_artifacts"
-        ]
+        artifacts = json.loads((build / "overlay.json").read_text())["trial_artifacts"]
         agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
         inputs = [
             f"/app/task_file/input_data/requests_bucket_{i}.jsonl" for i in (1, 2)
