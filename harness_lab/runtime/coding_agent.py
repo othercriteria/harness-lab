@@ -276,6 +276,7 @@ class LocalModel:
             from harness_lab.tools.finish_attempt import TOOL as FINISH_TOOL
 
             payload["tools"].append(FINISH_TOOL)
+            payload["tools"].extend(getattr(self.tool_environment, "extra_tools", ()))
             if self.limits.get("read_file", False):
                 from harness_lab.tools.read_file import TOOL as READ_TOOL
 
@@ -670,6 +671,7 @@ class LocalModel:
                     run_checks_enabled=self.limits.get("run_checks", False),
                     max_command_timeout=self.limits.get("max_command_timeout_seconds"),
                     max_calls=max_calls,
+                    extra_actions=getattr(self.tool_environment, "extra_actions", None),
                 )
             except FormatError as error:
                 # The delegated bash parser may reject truncated JSON before
@@ -1392,10 +1394,9 @@ class IsolatedEnvironment:
             output["remaining_agent_seconds"] = max(
                 0.0, round(self.agent_deadline - time.monotonic(), 1)
             )
-        if "command_budget" in result and (
-            result.get("stopped_by")
-            or result["command_budget"]["requested_seconds"] is not None
-        ):
+        if "command_budget" in result:
+            if "wall_seconds" in result:
+                output["wall_seconds"] = round(result["wall_seconds"], 3)
             output["command_budget"] = result["command_budget"]
         if checking and result.get("executed", True):
             output["output"], output["output_window"] = bounded_output(

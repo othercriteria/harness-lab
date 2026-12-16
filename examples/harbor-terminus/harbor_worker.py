@@ -8,10 +8,27 @@ from pathlib import Path
 from harbor.agents.base import BaseAgent
 from harbor.verifier.verifier import Verifier
 from prepare import CONTROL_FILE, WORKDIR
-from worker_profile import QWEN_PROFILE, budget_arguments, loop_flags
+from worker_profile import QWEN_PROFILE, budget_arguments, loop_flags, starter_flags
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
+
+
+# Only for the pinned Ubuntu WordNet image, before any untrusted action.
+# Neither the normal uid nor the job uid can replace the copied inputs.
+STARTER_SETUP = """
+root=/opt/starter-root
+mkdir -m 700 "$root"
+cp -a /usr /bin /lib /lib64 "$root/"
+mkdir "$root/app" "$root/tmp"
+cp /app/my-sql-query.sql /app/oewn.sqlite "$root/app/"
+chmod 444 "$root/app/"*
+ln -s /app "$root/workspace"
+mkdir "$root/tmp/worker-home"
+chown 10002:10002 "$root/tmp" "$root/tmp/worker-home"
+chmod 711 "$root"
+test ! -e /starter.stdout
+"""
 
 
 class Worker(BaseAgent):
@@ -27,6 +44,7 @@ class Worker(BaseAgent):
         worker_total_tokens=None,
         worker_request_limit=None,
         worker_tool_limit=None,
+        starter_bash="off",
         reasoning_loop=None,
         preloop_recovery=None,
         paragraph_copies=None,
@@ -42,6 +60,7 @@ class Worker(BaseAgent):
         self.worker_total_tokens = worker_total_tokens
         self.worker_request_limit = worker_request_limit
         self.worker_tool_limit = worker_tool_limit
+        self.starter = starter_flags(starter_bash, task_key, "worker")
         self.preloop_recovery = preloop_recovery
         self.paragraph_copies = paragraph_copies
         self.reasoning_loop = reasoning_loop
@@ -74,6 +93,8 @@ fi
 if test -f /root/.gitconfig; then cp /root/.gitconfig /tmp/worker-home/.gitconfig; fi
 chown -R 10001:10001 "{cwd}" /tmp/worker-home
 """
+        if self.starter:
+            command += STARTER_SETUP
         check = await environment.exec(command=command)
         if check.return_code:
             raise RuntimeError("Worker task setup failed: " + str(check.stderr))
@@ -145,6 +166,7 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
                 self.worker_profile,
                 str(self.seed),
                 *([str(self.worker_total_tokens)] if self.worker_total_tokens else []),
+                *self.starter,
                 *budget_arguments(
                     "worker",
                     None,

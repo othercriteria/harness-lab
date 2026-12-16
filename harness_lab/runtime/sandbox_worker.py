@@ -400,7 +400,7 @@ def capture_output(selector, streams, ready):
     return None
 
 
-def run_command(argv, timeout, *, cleanup=None):
+def run_command(argv, timeout, *, cleanup=None, monitor=None):
     started = time.monotonic()
     process = subprocess.Popen(
         argv,
@@ -423,7 +423,11 @@ def run_command(argv, timeout, *, cleanup=None):
             if remaining <= 0:
                 reason = "tool_wall_limit"
                 break
-            if not selector.get_map():
+            if monitor is not None:
+                reason = monitor(streams)
+                if reason:
+                    break
+            elif not selector.get_map():
                 try:
                     process.wait(timeout=remaining)
                 except subprocess.TimeoutExpired:

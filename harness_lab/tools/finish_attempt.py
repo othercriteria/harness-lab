@@ -242,6 +242,7 @@ def actions(
     run_checks_enabled=False,
     max_command_timeout=None,
     max_calls=4,
+    extra_actions=None,
 ):
     """Admission of complete action batch before DefaultAgent executes any action."""
     try:
@@ -255,6 +256,8 @@ def actions(
             )
         seen = set()
         allowed_tools = {"bash", NAME}
+        if extra_actions:
+            allowed_tools.update(extra_actions)
         if edit_file_enabled:
             allowed_tools.add("edit_file")
         if write_file_enabled:
@@ -299,6 +302,11 @@ def actions(
                     "tool_call_id": call["id"],
                 }
             ]
+        if extra_actions and any(c["function"]["name"] in extra_actions for c in calls):
+            if len(calls) != 1 or finish_reason != "tool_calls":
+                raise ValueError("Use this tool alone in a complete tool call")
+            call = calls[0]
+            return [extra_actions[call["function"]["name"]](call)]
         timeouts = {}
         if max_command_timeout is not None:
             from harness_lab.tools.command_timeout import command_timeouts

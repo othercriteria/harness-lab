@@ -32,6 +32,7 @@ from worker_profile import (
     budget_arguments,
     loop_policy,
     model_name,
+    starter_flags,
     validate_runner,
 )
 
@@ -114,6 +115,7 @@ async def main():
         args.agent != "terminus-2" or args.worker_profile == QWEN_PROFILE
     ):
         parser.error("--completion-aware requires a stock Terminus profile")
+    starter = starter_flags(args.starter_bash, args.task, args.agent)
     validate_runner(args.worker_profile, args.agent)
     budget_arguments(
         args.agent,
@@ -278,6 +280,7 @@ async def main():
             "exclude_logs": ["*"],
             "kwargs": {
                 "task_key": task,
+                **({"starter_bash": args.starter_bash} if starter else {}),
                 **policy,
                 "worker_profile": args.worker_profile,
                 "seed": args.seed,
@@ -398,6 +401,7 @@ async def main():
                         if args.worker_total_tokens
                         else []
                     ),
+                    *starter,
                     *budget_arguments(
                         "worker",
                         None,

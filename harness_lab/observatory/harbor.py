@@ -341,7 +341,18 @@ class HarborSource(Evidence):
         trace = super().trace(run, trial, start)
         cost = trace["cost_breakdown"]
         summary = trace["summary"] or {}
+        terminal = self.read(root / "starter-terminal.json") or {}
+        if terminal.get("job") and trace["summary"] is not None:
+            trace["summary"]["starter_terminal"] = terminal["job"]
         for event in trace["events"]:
+            if event["kind"] == "tool":
+                # The event records only what the Worker could see at that turn.
+                # Cancellation during teardown belongs to the trial summary.
+                job = (event.get("result") or {}).get("starter_job") or self.read(
+                    root / (event["id"] + ".starter.json")
+                )
+                if job:
+                    event["starter_job"] = job
             if event["state"] == "attempt deadline reached" and self.deadline_stream(
                 root, event["id"], summary
             ):
@@ -469,6 +480,7 @@ class HarborSource(Evidence):
                         "model": recorded_model,
                         "adapter": agent.get("import_path") or agent.get("name"),
                         "profile": config.get("profile", kwargs.get("worker_profile")),
+                        **({"starter_bash": kwargs["starter_bash"]} if "starter_bash" in kwargs else {}),
                         **{
                             key: limits.get(key)
                             for key in (
