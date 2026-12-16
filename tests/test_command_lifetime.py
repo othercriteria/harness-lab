@@ -39,6 +39,29 @@ class CommandLifetimeTests(unittest.TestCase):
         self.assertEqual(result["stopped_by"], "tool_wall_limit")
         self.assertEqual(result["returncode"], -signal.SIGKILL)
 
+    def test_owner_can_cancel_after_both_output_pipes_close(self):
+        polls = []
+
+        def monitor(streams):
+            polls.append(bool(streams["stdout"]))
+            if len(polls) >= 4:
+                return "cancelled"
+
+        result = run_command(
+            [
+                sys.executable,
+                "-ISc",
+                "import os,time; os.write(1,b'first'); os.close(1); os.close(2); time.sleep(5)",
+            ],
+            2,
+            cleanup=cleanup_session,
+            monitor=monitor,
+        )
+        self.assertEqual(result["stopped_by"], "cancelled")
+        self.assertEqual(result["stdout"], "first")
+        self.assertTrue(polls[-1])
+        self.assertTrue(result["quiescence"]["verified"])
+
     def test_inherited_pipes_do_not_turn_shell_exit_into_timeout(self):
         result = self.run_fixture(
             "import os, time\n"

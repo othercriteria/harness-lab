@@ -167,7 +167,21 @@ def default_call_limit(agent_seconds):
     return 256 if agent_seconds >= 900 else DEFAULT_WORKER_REQUEST_LIMIT
 
 
+def starter_flags(mode, task, agent):
+    if mode == "off":
+        return []
+    if task != "query-optimize" or agent != "worker" or mode not in ("sync", "async"):
+        raise ValueError("Starter Bash is restricted to the WordNet Worker experiment")
+    return ["--starter-bash", mode]
+
+
 def add_call_limits(parser):
+    parser.add_argument(
+        "--starter-bash",
+        choices=("off", "sync", "async"),
+        default="off",
+        help="One long command on the original query-optimize inputs (Worker only)",
+    )
     parser.add_argument(
         "--worker-request-limit",
         type=int,

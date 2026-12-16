@@ -26,6 +26,7 @@ from worker_profile import (
     budget_arguments,
     loop_flags,
     loop_policy,
+    starter_flags,
     supports_cancellation_accounting,
     validate_runner,
 )
@@ -65,6 +66,7 @@ def run(
     worker_total_tokens=None,
     worker_request_limit=None,
     worker_tool_limit=None,
+    starter_bash="off",
     native_agent_seconds=None,
     exact_preparation=False,
     completion_aware=False,
@@ -95,6 +97,7 @@ def run(
         worker_request_limit,
         worker_tool_limit,
     )
+    overrides.extend(starter_flags(starter_bash, agent, single_runner))
     if completion_aware:
         if single_runner != "terminus-2" or worker_profile == QWEN_PROFILE:
             raise ValueError(

@@ -859,3 +859,18 @@ assert.match(text(elements.get('workload-panel')),/Outer review · Test count wa
 assert.ok(JSON.stringify(elements.get('workload-panel')).includes('/?run=frame-123&trial=trial-00-frame'));
 vm.runInContext('render(input.run,input.trace)',context);
 assert.equal(elements.get('workload-panel').hidden,true);
+
+context.starterEvent={kind:'tool',id:'tool-002',tool_name:'starter_job',state:'returned',
+  arguments:{handle:'starter-1',wait_seconds:15},
+  result:{wall_seconds:15.04,returncode:null,output:'',starter_job:{handle:'starter-1',age_seconds:43,state:'running'}}};
+const waiting=text(vm.runInContext('eventCard(starterEvent,true)',context));
+assert.match(waiting,/starter-1 running at 43.0s · Wait up to 15.0s · no output yet/);
+assert.match(waiting,/15.0s returned/);
+context.noticeEvent={kind:'tool',id:'tool-003',tool_name:'bash',state:'returned',command:'pwd',
+  result:{wall_seconds:.015,returncode:0,stdout:'/app',command_budget:{effective_seconds:10},quiescence:{reaped_descendants:2}},
+  starter_job:{handle:'starter-1',age_seconds:62,state:'finished',returncode:7}};
+const notified=text(vm.runInContext('eventCard(noticeEvent,true)',context));
+assert.match(notified,/starter-1 finished at 62.0s · pwd/);
+assert.match(notified,/15 ms/);
+assert.match(notified,/Background processes stopped/);
+assert.match(notified,/effective_seconds/);

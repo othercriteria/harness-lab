@@ -17,6 +17,7 @@ LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB))
 
 from prepare import CONTROL_FILE, WORKDIR
+from starter_bash import Starter, tools
 from worker_profile import (
     ACCELERATED_INKLING,
     DEFAULT_WORKER_TOTAL_TOKENS,
@@ -27,6 +28,7 @@ from worker_profile import (
     default_call_limit,
     loop_policy,
     model_name,
+    starter_flags,
     worker_inference,
 )
 
@@ -62,27 +64,64 @@ class ContainerEnvironment(IsolatedEnvironment):
             run_checks=True,
         )
         self.cid = cid
+        self.starter_mode = limits.get("starter_bash", "off")
+        self.starter = Starter(self)
+        self.extra_tools = tools(self.starter_mode)
+        self.extra_actions = {
+            t["function"]["name"]: self.starter.action for t in self.extra_tools
+        }
         self.published_history = None
         self.published_checks = set()
         self.initial_snapshot = self.remote("snapshot", {"cwd": "."}) if cid else {}
 
+    def execute(self, action):
+        if action.get("tool") in self.extra_actions:
+            self.calls += 1
+            if self.calls > self.tool_call_limit:
+                raise DeadlineExceeded("Tool-call budget exhausted")
+            available = max(
+                0,
+                int(
+                    self.agent_deadline
+                    - time.monotonic()
+                    - COMMAND_RETURN_RESERVE_SECONDS
+                ),
+            )
+            result = self.starter.operate(
+                action,
+                self.starter_mode == "async",
+                self.output / f"tool-{self.calls:03d}",
+                available,
+            )
+            return {
+                **result,
+                "remaining_agent_seconds": max(
+                    0, round(self.agent_deadline - time.monotonic(), 1)
+                ),
+            }
+        result = super().execute(action)
+        return {**result, **self.starter.notice(self.output / f"tool-{self.calls:03d}")}
+
+    def docker_command(self):
+        return [
+            "docker",
+            "exec",
+            "-i",
+            "-e",
+            "HOME=/tmp/worker-home",
+            "-e",
+            "GIT_TERMINAL_PROMPT=0",
+            self.cid,
+            "python3",
+            "-I",
+            "-S",
+            "/opt/harness-worker/container_tool.py",
+        ]
+
     def remote(self, mode, args, *, timeout=None):
         timeout = self.timeout if timeout is None else timeout
         completed = subprocess.run(
-            [
-                "docker",
-                "exec",
-                "-i",
-                "-e",
-                "HOME=/tmp/worker-home",
-                "-e",
-                "GIT_TERMINAL_PROMPT=0",
-                self.cid,
-                "python3",
-                "-I",
-                "-S",
-                "/opt/harness-worker/container_tool.py",
-            ],
+            self.docker_command(),
             input=json.dumps({"mode": mode, "args": args, "timeout": timeout}).encode(),
             capture_output=True,
             timeout=timeout + 10,
@@ -94,12 +133,16 @@ class ContainerEnvironment(IsolatedEnvironment):
         return self.remote("identity", {"cwd": cwd})
 
     def public_state(self, history):
-        return from_snapshots(
+        facts = from_snapshots(
             self.initial_snapshot,
             self.remote("snapshot", {"cwd": "."}),
             history,
             self.check_identity,
         )
+
+        if self.starter.proc:
+            facts["starter_job"] = self.starter.status()
+        return facts
 
     def read_workspace(self, arguments):
         return self.remote("read_file", arguments)
@@ -369,6 +412,10 @@ def main():
         worker_tool_limit=default_call_limit(budget),
     )
     options = parser.parse_args(override)
+    if starter_flags(
+        options.starter_bash, task, "worker" if mode in ("warm", "model") else mode
+    ):
+        limits["starter_bash"] = options.starter_bash
     if options.worker_request_limit < 1:
         parser.error("--worker-request-limit must be positive")
     limits["step_limit"] = options.worker_request_limit
@@ -401,6 +448,11 @@ def main():
         "delegated-v1",
         harbor_workspace=WORKDIR[task],
     )
+    if options.starter_bash != "off":
+        config["system_template"] += (
+            " Ordinary bash and run_checks always stop their descendants. For one long command on "
+            "the original inputs use starter_bash alone. It shares your time and CPU budget."
+        )
     task_text = sys.stdin.read()
     write_json(
         output / "effective-config.json",
@@ -439,6 +491,8 @@ def main():
         if mode != "model":
             raise
         outcome = {"exit_status": "BudgetExceeded", "reason": str(error)}
+    finally:
+        env.starter.close()
     if (
         outcome.get("exit_status") == "LimitsExceeded"
         and agent.n_calls >= limits["step_limit"]

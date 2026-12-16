@@ -307,7 +307,10 @@ class HarborObservatoryTests(unittest.TestCase):
                 json.dumps(
                     {
                         "task": {"path": "prepared/large-scale-text-editing"},
-                        "agent": {"import_path": adapter, "model_name": "openai/inkling"},
+                        "agent": {
+                            "import_path": adapter,
+                            "model_name": "openai/inkling",
+                        },
                     }
                 )
             )
@@ -573,6 +576,55 @@ class HarborObservatoryTests(unittest.TestCase):
             self.assertFalse(events()[-1].get("interrupted_reasoning"))
             with self.assertRaises(ValueError):
                 read()
+
+    def test_starter_status_at_each_turn_is_distinct_from_teardown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "smoke"
+            trial = source / "trials/run-a"
+            worker = trial / "agent/worker"
+            worker.mkdir(parents=True)
+            agent = {
+                "import_path": "harbor_worker:Worker",
+                "kwargs": {"control": False, "task_key": "query-optimize", "starter_bash": "async"},
+                "model_name": "inkling",
+            }
+            (trial / "config.json").write_text(json.dumps({"agent": agent}))
+
+            def put(filename, value):
+                (worker / filename).write_text(json.dumps(value))
+
+            start = {"handle": "starter-1", "state": "running", "age_seconds": 0.01}
+            end = {"handle": "starter-1", "state": "finished", "age_seconds": 3}
+            put(
+                "tool-001.request.json",
+                {
+                    "mode": "starter",
+                    "name": "starter_bash",
+                    "arguments": {"command": "echo first"},
+                },
+            )
+            put(
+                "tool-001.result.json",
+                {"starter_job": start, "wall_seconds": 0.01, "output": ""},
+            )
+            put(
+                "tool-002.request.json",
+                {"mode": "execute", "arguments": {"command": "pwd"}},
+            )
+            put("tool-002.result.json", {"returncode": 0, "wall_seconds": 0.1})
+            put("outcome.json", {"exit_status": "Submitted"})
+            put("starter-terminal.json", {"job": end, "stdout": "unseen"})
+            data = HarborCatalog([source])
+            trace = data.trace("smoke", "run-a")
+            events = {e["id"]: e for e in trace["events"]}
+            self.assertEqual(events["tool-001"]["starter_job"], start)
+            self.assertNotIn("starter_job", events["tool-002"])
+            self.assertEqual(trace["summary"]["starter_terminal"], end)
+            self.assertNotIn("unseen", json.dumps(trace))
+            put("tool-002.starter.json", end)
+            self.assertEqual(
+                data.trace("smoke", "run-a")["events"][-1]["starter_job"], end
+            )
 
     def test_live_trace_then_interrupted_attempt_with_zero_reward(self):
         with tempfile.TemporaryDirectory() as tmp:

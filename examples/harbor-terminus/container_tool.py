@@ -4,6 +4,7 @@ import ctypes
 import json
 import os
 import resource
+import select
 import signal
 import sys
 import time
@@ -37,15 +38,53 @@ def quiesce(process):
     raise RuntimeError("Worker processes did not quiesce")
 
 
+def starter_command(command, timeout, runner):
+    """Run in the same cgroup, with a separate uid, file tree and no procfs."""
+    preview_sent = False
+
+    def monitor(streams):
+        nonlocal preview_sent
+        if select.select([sys.stdin], [], [], 0)[0]:
+            # The controller cancels by closing its pipe. No model input here.
+            return "cancelled"
+        if not preview_sent and any(streams.values()):
+            preview = {k: v[:512].decode(errors="replace") for k, v in streams.items()}
+            print(json.dumps({"preview": preview}), flush=True)
+            preview_sent = True
+
+    argv = [
+        "setpriv",
+        "--no-new-privs",
+        "chroot",
+        "--userspec=10002:10002",
+        "--groups=10002",
+        "/opt/starter-root",
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        'cd /app && exec /bin/bash --noprofile --norc -c "$1"',
+        "starter",
+        command,
+    ]
+    result = runner(argv, timeout, cleanup=quiesce, monitor=monitor)
+    # Only the trusted supervisor can publish the bounded text to the live tree.
+    with open("/.starter.pending", "x", encoding="utf-8") as stream:
+        stream.write(result["stdout"])
+    os.rename("/.starter.pending", "/starter.stdout")
+    return result
+
+
 def main():
-    import harness_lab.tools.read_file as read_file
-    import harness_lab.tools.run_checks as run_checks
     import sandbox_worker
 
-    request = json.load(sys.stdin)
+    import harness_lab.tools.read_file as read_file
+    import harness_lab.tools.run_checks as run_checks
+
+    request = json.loads(sys.stdin.buffer.readline())
     mode = request["mode"]
     args = request["args"]
-    if mode == "execute":
+    if mode in ("execute", "starter"):
         # Only the outer supervisor retains its UID. The model shell and descendants
         # have no privilege transitions, a process limit, and a per-file size limit.
         if (
@@ -60,6 +99,10 @@ def main():
             raise RuntimeError("Cannot supervise task descendants")
         resource.setrlimit(resource.RLIMIT_NPROC, (128, 128))
         resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))
+        if mode == "starter":
+            return starter_command(
+                args["command"], request["timeout"], sandbox_worker.run_command
+            )
         argv = [
             "setpriv",
             "--reuid",
