@@ -51,7 +51,7 @@ All five submitted queries matched the full ordered output. They ranked synsets 
 
 Only one of four Workers offered a long command used it. Stock Inkling first waited 120 seconds on the original query in ordinary Bash. It later ran that query to completion in 518 seconds with the synchronous tool, redirecting the rows to its separate scratch directory. Only the row count reached stdout. Worker recognized the difference, recomputed all 500 rows in Python and reported its limitation. We subsequently clarified what to print and restricted traversal of the scratch directory by the ordinary shell. In the original setup both shells belonged to the same attempt, and the ordinary shell could have reached the scratch directory through its internal path.
 
-Neither async attempt launched a job, so there was no observation of useful overlap in this panel. Varloop repeated schema inspections across all three arms. One truncated proposal in the async arm contained 2,380 copies of `.schema`. The stock async run ended after three responses hit their length limits without a tool call. Harbor recorded a valid zero before the outer runner stopped on that error. Replaying the existing detector found repetition in all three responses, which together consumed 190 seconds. The newer stock profile used a blocking client. [Detector follow-up](https://github.com/othercriteria/harness-lab/issues/303)
+Neither async attempt launched a job, so there was no observation of useful overlap in this panel. Varloop repeated schema inspections across all three arms. One truncated proposal in the async arm contained 2,380 copies of `.schema`. The stock async run ended after three responses hit their length limits without a tool call. Harbor recorded a valid zero before the outer runner stopped on that error. Replaying the existing detector found repetition in all three responses, which together consumed 190 seconds. The newer stock profile used a blocking client. [Detector follow-up](#stock-inkling-with-loop-recovery)
 
 ### Follow-up with explicit workflow instructions
 
@@ -85,3 +85,18 @@ Allow time for the initial build to execute the starter query. Later local prepa
 Before seeing evaluator feedback, an independent reviewer received the brief, starter SQL and the public schema and indexes for the three tables. The reviewer delayed calculating each word’s top synset until after choosing the 500 words to return. The sealed SQL matched all 500 ordered rows. Its median was 0.452 seconds against 0.658 seconds for the reference. The supplied starter took 502 seconds in a separate single fetch. The schema declared no uniqueness constraint on the join IDs, so the reviewer preserved the distinction between counts over the joined rows and counts over all senses for a word.
 
 An operator timing wrapper recorded the starter and reference fetches, then raised an error when the candidate warmup reused the same helper. All five submission checks were rerun uninstrumented against the identical sealed SQL and passed. The model trials use the ordinary upstream timing test.
+
+## Stock Inkling with loop recovery
+
+We repeated the asynchronous condition at seed 23940 with the clarified tool instructions and no first-call direction. Both Workers used stock Inkling DSpark 7 on `b13171`. Their first requests differed only in streaming options, reused 4,697 of 4,701 prompt tokens and produced the same first Bash proposal. Their later actions diverged. Neither attempt triggered the repetition rules, including on replay of the blocking responses.
+
+| Worker transport | Agent | Verifier | SQL median | Reference median | Upstream reward |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Blocking | 688.1 s | 17.2 s | 0.886 s | 0.648 s | 0 |
+| Streaming with recovery | 586.7 s | 16.0 s | 0.691 s | 0.672 s | 1 |
+
+Both submissions returned the correct ordered rows. The blocking Worker ranked synsets across all words and missed the speed threshold. The streaming Worker materialized the qualifying words and restricted ranking to that set. It passed the speed test by a narrow margin. The blocking Worker also spent 120 seconds on the original query in ordinary Bash before launching the starter. These two runs give no estimate of the time saved by interrupting a loop.
+
+Both Workers finished the long job and tested their own SQL against an independent Python calculation while it ran. Both saved the original rows to private scratch despite the updated tool description. One used shell redirection and one wrote a pickle. Neither could retrieve those rows for a direct comparison. [Follow-up on named results](https://github.com/othercriteria/harness-lab/issues/305)
+
+The streaming Worker accurately reported the full 500-row Python comparison. It also claimed a separate spot check of the top ten rows. That check stopped on row one because it compared a one-element tuple to an integer. Worker disclosed the error and diagnosed it correctly, but never reran the check. We retained the upstream pass and marked the handoff short of full acceptance. [Panel and reviews](../../results/harbor-inkling-recovery-303.json) · [Backend qualification](reasoning-repetition.md#stock-dspark-7-on-b13171)

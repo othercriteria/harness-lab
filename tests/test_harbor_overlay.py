@@ -378,23 +378,34 @@ class HarborBudgetTests(unittest.TestCase):
 
     def test_cancellation_requires_qualified_single_slot_binary(self):
         profile = import_module("examples.harbor-terminus.worker_profile")
-        config = json.loads((profile.LAB / "configs/servers.json").read_bytes())[
-            profile.INKLING_LOW_PROFILE
-        ]
+        registry = json.loads((profile.LAB / "configs/servers.json").read_bytes())
         qualified = profile.supports_cancellation_accounting
-        self.assertTrue(qualified(profile.INKLING_LOW_PROFILE, config))
-        self.assertFalse(qualified(profile.QWEN_PROFILE, config))
-        self.assertFalse(
-            qualified(
-                profile.INKLING_LOW_PROFILE, config | {"binary_sha256": "unknown"}
-            )
-        )
-        self.assertFalse(
-            qualified(
-                profile.INKLING_LOW_PROFILE,
-                config | {"server_args": ["--metrics", "--parallel", "2"]},
-            )
-        )
+        for name in profile.MODEL_PROFILES:
+            with self.subTest(name=name):
+                config = registry[name]
+                self.assertEqual(
+                    qualified(name, config), name in profile.RECOVERY_PROFILES
+                )
+                if name not in profile.RECOVERY_PROFILES:
+                    self.assertFalse(
+                        qualified(name, registry[profile.INKLING_DSPARK7_PROFILE])
+                    )
+                    continue
+                other = (
+                    profile.INKLING_LOW_PROFILE
+                    if name == profile.INKLING_DSPARK7_PROFILE
+                    else profile.INKLING_DSPARK7_PROFILE
+                )
+                self.assertFalse(qualified(name, registry[other]))
+                for key in ("binary", "binary_sha256", "backend_revision"):
+                    self.assertFalse(qualified(name, config | {key: "unknown"}))
+                for args in (
+                    ["--parallel", "1"],
+                    ["--metrics", "--parallel", "2"],
+                    ["--metrics", "--parallel", "1", "-np", "2"],
+                    ["--metrics", "--parallel", "1", "--parallel=2"],
+                ):
+                    self.assertFalse(qualified(name, config | {"server_args": args}))
 
     def test_runner_specific_overrides(self):
         profile = import_module("examples.harbor-terminus.worker_profile")

@@ -19,10 +19,10 @@ sys.path.insert(0, str(LAB))
 from prepare import CONTROL_FILE, WORKDIR
 from starter_bash import Starter, tools
 from worker_profile import (
-    ACCELERATED_INKLING,
     DEFAULT_WORKER_TOTAL_TOKENS,
     FLASH_NEXT_PROFILE,
     QWEN_PROFILE,
+    RECOVERY_PROFILES,
     add_call_limits,
     add_loop_arguments,
     default_call_limit,
@@ -265,13 +265,24 @@ class WarmModel(LocalModel):
             ):
                 raise ValueError("Unexpected Flash-Next native thinking template")
         started = time.monotonic()
-        req = urllib.request.Request(
-            self.origin + "/v1/chat/completions",
-            data=json.dumps(request).encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        with self.opener.open(req, timeout=timeout) as response:
-            result = json.load(response)
+        body = json.dumps(request).encode()
+        if request["stream"]:
+            # This model exits after warmup. Bound streaming by the same cold
+            # start allowance as blocking, even on a long scored task.
+            self.agent_deadline = min(self.agent_deadline, started + timeout)
+            result = json.loads(
+                self.read_guarded_completion(
+                    body, 1, self.output / "warmup", started, {}
+                )
+            )
+        else:
+            req = urllib.request.Request(
+                self.origin + "/v1/chat/completions",
+                data=body,
+                headers={"Content-Type": "application/json"},
+            )
+            with self.opener.open(req, timeout=timeout) as response:
+                result = json.load(response)
         write_json(
             self.output / "warmup.json",
             {
@@ -423,7 +434,7 @@ def main():
         parser.error(f"--worker-tool-limit must be between 1 and {MAX_CALLS}")
     limits["tool_call_limit"] = options.worker_tool_limit
     policy = loop_policy(
-        "worker" if mode == "model" else mode,
+        "worker" if mode in ("warm", "model") else mode,
         profile,
         options.worker_reasoning_loop,
         options.worker_preloop_recovery,
@@ -436,7 +447,7 @@ def main():
     limits["total_completion_token_limit"] = options.token_limit
     if limits["interrupt_repeated_reasoning"]:
         limits["paragraph_repetition_min_copies"] = policy["paragraph_copies"]
-        if profile in ACCELERATED_INKLING:
+        if profile in RECOVERY_PROFILES:
             limits["inline_reasoning_repetition"] = True
     sampling = worker_inference(profile, limits)
     if mode == "warm" and profile == FLASH_NEXT_PROFILE:

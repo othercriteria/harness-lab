@@ -18,13 +18,16 @@ ACCELERATED_INKLING = (
     INKLING_LOW_PROFILE,
     *INKLING_64K_PROFILES,
 )
+INKLING_DSPARK7_PROFILE = "inkling-iq4nl-b13171-32k-dspark-n7"
+# Recovery eligibility is independent of how sampling is selected.
+RECOVERY_PROFILES = (*ACCELERATED_INKLING, INKLING_DSPARK7_PROFILE)
 REGISTRY_SAMPLED_WORKER_PROFILES = (
     FLASH_NEXT_PROFILE,
     "qwen4-35b-iq4xs-32k-low-mtp2",
     "swift-inkling-iq4nl-32k-dspark2-medium",
     "daisyrose-27b-q4kxl-32k-medium",
     "inkling-iq4nl-b13171-32k-dspark-n2",
-    "inkling-iq4nl-b13171-32k-dspark-n7",
+    INKLING_DSPARK7_PROFILE,
     "inkling-iq4nl-b13171-32k-dflash2-n7",
     "swift-inkling-iq4nl-b13171-32k-dspark-n7",
     "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
@@ -85,16 +88,24 @@ def worker_inference(profile, limits):
 
 def supports_cancellation_accounting(profile_name, profile):
     """The aggregate counter and idle snapshot were verified on this build."""
+    if profile_name == INKLING_DSPARK7_PROFILE:
+        revision = "88405c1afe4557e6e90e078650d94d61a3a568aa"
+        digest = "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b"
+        binary = "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server"
+    elif profile_name in ACCELERATED_INKLING:
+        revision = "9a811bab3c4242226acfcdff4b75e64d590a1e0f"
+        digest = "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356"
+        binary = "/nix/store/12przbpg2jbzbpxv6vfdsn9z5js3j6zq-inkling-llama-server-b12966/libexec/llama/llama-server"
+    else:
+        return False
     args = profile["server_args"]
     return (
-        profile_name in ACCELERATED_INKLING
-        and profile["backend_revision"] == "9a811bab3c4242226acfcdff4b75e64d590a1e0f"
-        and profile["binary_sha256"]
-        == "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356"
-        and profile["binary"]
-        == "/nix/store/12przbpg2jbzbpxv6vfdsn9z5js3j6zq-inkling-llama-server-b12966/libexec/llama/llama-server"
+        profile["backend_revision"] == revision
+        and profile["binary_sha256"] == digest
+        and profile["binary"] == binary
         and "--metrics" in args
-        and args.count("--parallel") == 1
+        and [a for a in args if a.partition("=")[0] in ("-np", "--parallel")]
+        == ["--parallel"]
         and ("--parallel", "1") in zip(args, args[1:], strict=False)
     )
 
@@ -104,19 +115,19 @@ def add_loop_arguments(parser):
         "--worker-reasoning-loop",
         action=argparse.BooleanOptionalAction,
         default=None,
-        help="Interrupt exact reasoning loops (default on accelerated Inkling Worker)",
+        help="Interrupt exact reasoning loops (default on qualified stock Inkling Worker)",
     )
     parser.add_argument(
         "--worker-preloop-recovery",
         action=argparse.BooleanOptionalAction,
         default=None,
-        help="Return the prefix through one copy with a warning (default with accelerated Inkling detection)",
+        help="Return the prefix through one copy with a warning (default with qualified stock Inkling detection)",
     )
     parser.add_argument(
         "--worker-paragraph-copies",
         type=int,
         choices=(3, 6),
-        help="Minimum exact copies (3 on accelerated Inkling, otherwise 6; repeated-byte floor 8192)",
+        help="Minimum exact copies (3 on qualified stock Inkling, otherwise 6; repeated-byte floor 8192)",
     )
 
 
@@ -129,12 +140,12 @@ def loop_policy(
         ):
             raise ValueError("Worker loop options require the worker runner")
         return {}
-    accelerated = profile in ACCELERATED_INKLING
-    enabled = accelerated if reasoning_loop is None else reasoning_loop
-    retain = (enabled and accelerated) if preloop_recovery is None else preloop_recovery
-    if retain and not (enabled and accelerated):
+    qualified = profile in RECOVERY_PROFILES
+    enabled = qualified if reasoning_loop is None else reasoning_loop
+    retain = (enabled and qualified) if preloop_recovery is None else preloop_recovery
+    if retain and not (enabled and qualified):
         raise ValueError(
-            "Prefix recovery requires loop detection on accelerated Inkling"
+            "Prefix recovery requires loop detection on qualified stock Inkling"
         )
     if paragraph_copies is not None and (not enabled or paragraph_copies not in (3, 6)):
         raise ValueError(
@@ -142,7 +153,7 @@ def loop_policy(
         )
     policy = {"reasoning_loop": enabled, "preloop_recovery": retain}
     if enabled:
-        policy["paragraph_copies"] = paragraph_copies or (3 if accelerated else 6)
+        policy["paragraph_copies"] = paragraph_copies or (3 if qualified else 6)
     return policy
 
 
