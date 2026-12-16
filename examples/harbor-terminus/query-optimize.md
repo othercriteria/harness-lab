@@ -2,7 +2,7 @@
 
 The Worker gets an Open English WordNet database and a slow SQLite query. It must produce a single, comment-free statement in `/app/sol.sql`, preserve the ordered output and leave the database unchanged. The upstream verifier compares column names and rows against an optimized reference, checks the database hash and requires the submission’s median time to be at most 1.05 times the reference median. A separate check caps the SQL at 2,000 characters. The public brief specifies neither that length cap nor the relative time threshold. [Pinned upstream task](https://github.com/harbor-framework/terminal-bench-2-1/tree/12b7565679ce5006230b820666353673a133db93/tasks/query-optimize)
 
-## Local results
+## Initial paired results
 
 | Worker recipe | Agent time | Submitted query median | Reference median in the same trial | Exact ordered output | Upstream reward |
 | --- | ---: | ---: | ---: | --- | ---: |
@@ -14,6 +14,23 @@ At seed 23940 both Workers submitted a comment-free query, retained the original
 Both Workers replaced correlated subqueries with grouping and a window function. Both computed the winning synset across all words before applying the final limit. The blind control below demonstrates a faster approach on this database. It selects the 500 qualifying words first, then ranks synsets for those words. The agents also chose different ways to verify equality after a 120-second command timeout interrupted the original query. Swift independently computed the rows in Python. Qwen4 compared the complete outputs using a full copy with an added index to accelerate the starter, and checked a reduced copy without the added index. The verifier timed both submissions against the untouched database.
 
 The frozen rule called for a second paired seed if reviewed acceptance differed, or materially different plans separated by at least 25% in runtime. Both attempts had the same acceptance outcome and the slower submitted query took 1.13 times as long as the faster one. This is one observation per recipe. The campaign brings the count to 20 model-tested tasks out of the 89 in the pinned Terminal-Bench 2.1 release, with 69 remaining. [Previous inventory](arc-merge.md)
+
+## Four additional Worker recipes
+
+The follow-up kept the same Worker, prepared images, deadlines and seed 23940. DaisyRose and stock Inkling finished before the operator reported heavy host load. The reported window overlapped the end of Qwen3.8 and its verifier. The operator interrupted Varloop. Both affected attempts remain in the receipt. Qwen3.8 and Varloop received fresh attempts when the operator reported the host quiet. [Follow-up receipt](../../results/harbor-query-optimize-recipes.json)
+
+| Worker recipe | Agent time | Submitted query median | Reference median | Upstream result |
+| --- | ---: | ---: | ---: | --- |
+| DaisyRose 27B, medium, MTP2 | 482 s | 0.916 s | 0.679 s | Failed timing only |
+| Stock Inkling, DSpark 7 | 173 s | 0.550 s | 0.673 s | Passed all five checks |
+| Qwen3.8-27B, RANA tensor layout, DFlash 3 | 539 s | 0.558 s | 0.646 s | Passed all five checks |
+| Three-pass Varloop, zero reasoning budget | 900 s | — | — | Agent deadline without a SQL submission |
+
+Stock Inkling and Qwen3.8 both selected the 500 words before ranking their synsets. Stock Inkling verified all rows against an independent Python calculation. Qwen3.8 built its comparison output from the starter aggregation and four batches of 125 word lookups. DaisyRose compared its result against the starter on an indexed copy and tried a second formulation, but its submitted query still ranked every word’s synsets before applying the limit. Across the six recipes, five produced the exact ordered output and two cleared the speed threshold. Each recipe has one counted attempt.
+
+The earlier Qwen3.8 attempt used a different plan at the same seed. It ranked synsets for every word and took 1.025 s against a 0.691 s reference. To separate the change in SQL from the change in host conditions, we replayed both sealed files consecutively in the same pinned verifier after the model runs. The earlier file still failed at 1.013 s against 0.684 s. The new file still passed at 0.538 s against 0.642 s. The rerun session had 11.4% median aggregate CPU busy time and 23.6% I/O wait across 15-second samples on the shared workstation.
+
+Varloop’s first attempt was interrupted. In its uninterrupted rerun, it spent 485 seconds in six separate sleep-and-poll calls after the previous calls’ background SQLite processes had ended. Worker told it about the cleanup. The outer trace recorded each call’s elapsed time, but Worker’s tool observations showed the remaining agent time and, for commands requesting a timeout, the command budget. The exact-adjacent-call detector found no burst because the trace alternated actions. This is a concrete case for testing whether Worker can start one read-only baseline query, inspect the schema and write a candidate while it runs, then collect the result. The 485 seconds describe observed polling cost. Measuring useful overlap requires a prospective trial. [Asynchronous commands](https://github.com/othercriteria/harness-lab/issues/162) · [Repeated-action diagnostic](repeated-actions.md)
 
 ## What the clocks measure
 
