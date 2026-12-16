@@ -600,12 +600,30 @@ class LocalModel:
         message = dict(choice["message"])
         max_calls = self.limits.get("max_tool_calls_per_response", 4)
         response_calls = message.get("tool_calls")
-        if (
+        note = None
+        if choice.get("finish_reason") == "length":
+            from harness_lab.tools.repair import length_feedback
+
+            note = length_feedback(
+                message,
+                used=usage["completion_tokens"],
+                cap=payload["max_tokens"],
+                remaining=remaining_completion_tokens(self),
+                checkpoint=checkpoint_request,
+                can_finish=(
+                    self.fresh_context.checkpoint_finalization_allowed
+                    if checkpoint_request
+                    else self.limits.get("structured_finalization", False)
+                ),
+                scoped=scoped_child,
+            )
+        elif (
             self.interrupt_repeated_reasoning
             and response_calls
             and choice.get("finish_reason") != "tool_calls"
         ):
             note = "The response ended before tool completion. No calls were executed. Retry the intended call."
+        if note is not None:
             if checkpoint_request:
                 self.fresh_context.checkpoint_response(accepted=False, error=note)
             raise FormatError(

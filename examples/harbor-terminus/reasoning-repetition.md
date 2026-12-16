@@ -52,7 +52,7 @@ python3 -S examples/harbor-terminus/replay_reasoning.py --max-paragraphs 32 --mi
 
 ## Running the online detector
 
-Harbor Worker streams and recovers by default on stock Inkling with DSpark 2 on `b12966` (32k and 64k, low and medium effort) and [stock DSpark 7 on `b13171`](#stock-dspark-7-on-b13171). All other profiles default to blocking, including Swift, Varloop, and the `b13171` DSpark 2 and DFlash 2 variants. This example uses the low-effort profile with the usual GPU session wrappers. [Current policy and comparison flags](productive-recovery.md#run-the-three-copy-treatment)
+Harbor Worker streams and recovers by default on stock Inkling with DSpark 2 on `b12966` (32k and 64k, low and medium effort) and [stock DSpark 7 on `b13171`](#stock-dspark-7-on-b13171). [Swift DSpark 7](worker-recovery.md) also uses recovery by default at 32K and 64K on `b13171`. All other profiles default to blocking, including Varloop and the `b13171` DSpark 2 and DFlash 2 variants. This example uses the low-effort profile with the usual GPU session wrappers. [Current policy and comparison flags](productive-recovery.md#run-the-three-copy-treatment)
 
 ```sh
 python examples/harbor-terminus/pair.py "$campaign" cpy-detect polyglot-c-py worker \

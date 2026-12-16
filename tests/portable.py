@@ -16,6 +16,7 @@ CASES = (
     "tests.test_checkpoint_policy",
     "tests.test_elapsed_context",
     "tests.test_resumption_digest",
+    "tests.test_survey",
     "tests.test_progress_reminder",
     "tests.test_submission_review_evidence",
     "tests.test_check_fixtures",

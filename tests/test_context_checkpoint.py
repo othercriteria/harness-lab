@@ -874,6 +874,17 @@ class CheckpointTests(unittest.TestCase):
         ):
             verify_checkpoint_evidence(self.root, self.limits)
 
+    def test_reasoning_only_checkpoint_length_keeps_checkpoint_constraints(self):
+        self.run_sequence(checkpoint={"role": "assistant", "content": "",
+                                      "reasoning_content": "private draft"},
+                          finish_reason="length")
+        error = self.read("context-checkpoint-response-001.json")["error"]
+        self.assertIn("Only reasoning", error)
+        self.assertIn("checkpoint_context", error)
+        self.assertNotIn("finish_attempt", error)
+        self.assertNotIn("private draft", error)
+        self.assertEqual(verify_checkpoint_evidence(self.root, self.limits)["status"], "rejected")
+
     def test_truncated_checkpoint_repair_is_bounded(self):
         self.run_sequence(finish_reason="length")
         self.assertEqual(self.env.calls, 2)

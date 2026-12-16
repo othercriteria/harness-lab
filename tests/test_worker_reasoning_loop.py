@@ -1,5 +1,6 @@
 """Worker request, retry and budget controls with the pinned mini-SWE-agent."""
 
+import io
 import json
 import tempfile
 import time
@@ -67,6 +68,65 @@ class WorkerReasoningLoopTests(unittest.TestCase):
             None,
             False,
         )
+
+    def reasoning_stop(self, finish="length"):
+        response = self.completed(finish)
+        response.response["choices"][0]["message"] = {
+            "role": "assistant",
+            "content": "",
+            "reasoning_content": "private draft",
+        }
+        response.response["usage"]["completion_tokens"] = 32
+        return response
+
+    @patch("harness_lab.inference.reasoning_stream.stream_chat")
+    def test_reasoning_only_length_bills_once_and_suggests_a_step(self, stream):
+        self.model.limits["structured_finalization"] = True
+        stream.side_effect = self.dispatched(
+            self.reasoning_stop(), self.completed("tool_calls")
+        )
+        with self.assertRaises(FormatError) as failure:
+            self.model.query(self.messages)
+        note = failure.exception.messages[0]
+        self.assertIn("32 of 32", note["content"])
+        self.assertIn("finish_attempt", note["content"])
+        self.assertNotIn("private draft", note["content"])
+        self.assertIn(
+            "private draft", (self.output / "request-001.response.bin").read_text()
+        )
+        self.model.query([*self.messages, note])
+        payload = json.loads(stream.call_args.args[1])
+        self.assertEqual(payload["max_tokens"], 18)
+        self.assertNotIn("private draft", str(payload))
+        self.assertEqual(remaining_completion_tokens(self.model), 14)
+
+    def test_blocking_length_exhaustion_and_truncated_action(self):
+        self.model.interrupt_repeated_reasoning = False
+        self.model.limits["total_completion_token_limit"] = 36
+        partial = self.completed("length").response
+        partial["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"] = "{"
+        responses = [partial, self.reasoning_stop().response]
+        with patch.object(
+            self.model.opener,
+            "open",
+            side_effect=[io.BytesIO(json.dumps(r).encode()) for r in responses],
+        ) as send:
+            for expected in ("before tool completion", "No generation budget remains"):
+                with self.assertRaises(FormatError) as failure:
+                    self.model.query(self.messages)
+                self.assertIn(expected, failure.exception.messages[0]["content"])
+            with self.assertRaises(DeadlineExceeded):
+                self.model.query(self.messages)
+            self.assertEqual(send.call_count, 2)
+            self.assertEqual(self.model.completion_tokens, 36)
+
+    @patch("harness_lab.inference.reasoning_stream.stream_chat")
+    def test_ordinary_missing_calls_do_not_get_length_diagnosis(self, stream):
+        self.model.limits["structured_finalization"] = True
+        stream.side_effect = self.dispatched(self.reasoning_stop("stop"))
+        with self.assertRaises(FormatError) as failure:
+            self.model.query(self.messages)
+        self.assertNotIn("stopped for length", failure.exception.messages[0]["content"])
 
     @patch("harness_lab.inference.reasoning_stream.stream_chat")
     def test_cut_bills_reservation_and_leaves_repair_budget(self, stream):

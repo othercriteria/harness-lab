@@ -464,7 +464,7 @@ class HarborBudgetTests(unittest.TestCase):
                     continue
                 other = (
                     profile.INKLING_LOW_PROFILE
-                    if name in profile.INKLING_DSPARK7_PROFILES
+                    if name not in profile.ACCELERATED_INKLING
                     else profile.INKLING_DSPARK7_PROFILES[0]
                 )
                 self.assertFalse(qualified(name, registry[other]))
