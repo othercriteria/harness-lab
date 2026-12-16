@@ -740,6 +740,8 @@ def run(args):
         report["final_workspace"] = str(env.workspace)
         report["usage"] = model.serialize()["info"]["local_model"]
         report["tool_calls"] = env.calls
+        if env.read_file:
+            report["read_usage"] = env.read_usage.summary()
         if continuation:
             spent = report["continuation"]["spent_counters"]
             report["continuation_usage"] = {

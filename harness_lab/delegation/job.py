@@ -579,6 +579,7 @@ def collect(job, package, run):
             "clean_agent_completion": summary.get("clean_agent_completion"),
             "within_task_budget": summary.get("within_budget"),
             "worker_task_seconds": summary.get("task_wall_seconds"),
+            **({"read_usage": summary["read_usage"]} if "read_usage" in summary else {}),
             "qualification": "Model completion and check outcomes require independent outer review",
         }
         staged.rename(destination)
