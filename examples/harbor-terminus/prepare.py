@@ -345,12 +345,21 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             "fi\n"
             f'{pytest} "${{reference_args[@]}}"',
         )
-    if task in ("multi-source-data-merger", "sparql-university", "distribution-search"):
+    if task in (
+        "multi-source-data-merger",
+        "sparql-university",
+        "distribution-search",
+        "portfolio-optimization",
+    ):
         if task == "multi-source-data-merger":
             lock_name = "merger-verifier-linux-amd64.txt"
             agent_stage = (
                 f"FROM {base} AS agent\nRUN command -v tmux && command -v asciinema\n"
             )
+        elif task == "portfolio-optimization":
+            # The submitted binary uses the pinned CPython 3.13 Linux amd64 ABI.
+            # No starter files or build outputs may mask a missing submission.
+            lock_name = "portfolio-verifier-linux-amd64.txt"
         elif task == "distribution-search":
             # Keep the upstream NumPy/SciPy pair in the agent. The verifier
             # specifies another NumPy version and needs only the submitted array.
