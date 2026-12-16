@@ -27,8 +27,11 @@ SWIFT_DSPARK7_PROFILES = (
     "swift-inkling-iq4nl-b13171-64k-dspark-n7",
 )
 # Recovery eligibility is independent of how sampling is selected.
-RECOVERY_DEFAULTS = (*ACCELERATED_INKLING, *INKLING_DSPARK7_PROFILES)
-RECOVERY_PROFILES = (*RECOVERY_DEFAULTS, *SWIFT_DSPARK7_PROFILES)
+RECOVERY_PROFILES = (
+    *ACCELERATED_INKLING,
+    *INKLING_DSPARK7_PROFILES,
+    *SWIFT_DSPARK7_PROFILES,
+)
 REGISTRY_SAMPLED_WORKER_PROFILES = (
     FLASH_NEXT_PROFILE,
     "qwen4-35b-iq4xs-32k-low-mtp2",
@@ -125,7 +128,7 @@ def add_loop_arguments(parser):
         "--worker-reasoning-loop",
         action=argparse.BooleanOptionalAction,
         default=None,
-        help="Interrupt exact reasoning loops (default on qualified stock Inkling Worker)",
+        help="Interrupt exact reasoning loops (default on qualified Inkling Worker)",
     )
     parser.add_argument(
         "--worker-preloop-recovery",
@@ -151,7 +154,7 @@ def loop_policy(
             raise ValueError("Worker loop options require the worker runner")
         return {}
     qualified = profile in RECOVERY_PROFILES
-    enabled = profile in RECOVERY_DEFAULTS if reasoning_loop is None else reasoning_loop
+    enabled = qualified if reasoning_loop is None else reasoning_loop
     retain = (enabled and qualified) if preloop_recovery is None else preloop_recovery
     if retain and not (enabled and qualified):
         raise ValueError(

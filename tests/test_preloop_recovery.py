@@ -134,11 +134,10 @@ class PreloopTests(unittest.TestCase):
             *p.ACCELERATED_INKLING,
             "inkling-iq4nl-b13171-32k-dspark-n7",
             "inkling-iq4nl-b13171-64k-dspark-n7",
+            "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+            "swift-inkling-iq4nl-b13171-64k-dspark-n7",
         }
-        self.assertCountEqual(p.RECOVERY_DEFAULTS, defaults)
-        self.assertCountEqual(
-            p.RECOVERY_PROFILES, defaults | set(p.SWIFT_DSPARK7_PROFILES)
-        )
+        self.assertCountEqual(p.RECOVERY_PROFILES, defaults)
         self.assertEqual(len(p.MODEL_PROFILES), len(set(p.MODEL_PROFILES)))
         for profile in sorted(defaults):
             for flags, expected in [
@@ -165,11 +164,6 @@ class PreloopTests(unittest.TestCase):
                     self.assertEqual(
                         resolve(profile, p.loop_flags(**expected)), expected
                     )
-        for profile in p.SWIFT_DSPARK7_PROFILES:
-            self.assertEqual(resolve(profile, []), off)
-            enabled = resolve(profile, ["--worker-reasoning-loop"])
-            self.assertEqual(enabled, resolve(p.INKLING_LOW_PROFILE, []))
-            self.assertEqual(resolve(profile, p.loop_flags(**enabled)), enabled)
         for profile in sorted(set(p.MODEL_PROFILES) - set(p.RECOVERY_PROFILES)):
             self.assertEqual(resolve(profile, []), off)
             self.assertEqual(

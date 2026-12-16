@@ -8,6 +8,8 @@ Read the [timing comparison](timing.md) for task-declared limits, warm execution
 
 The [Scheme interpreter panel](scheme.md) asks Worker to write an interpreter capable of running itself and checks what happens with a modified inner program.
 
+The [Worker recovery experiment](worker-recovery.md) compares what happens after a reply limit, a reasoning loop or repeated source inspection.
+
 The [inference batching panel](batching-scheduler.md) tests whether Workers can satisfy a shared shape budget and explains why the definition of padding changes feasibility.
 
 The [WordNet query panel](query-optimize.md) measures ordered output equality and SQL execution time against a reference query.
@@ -308,7 +310,7 @@ The external pi adapter stages the pinned CLI on the controller and routes its n
 
 The calendar task exercises all three agents on a fresh set of constraints and checks integrity of the inputs after submission. [Generation budgets and calendar scheduling](scheduling.md)
 
-Harbor Worker streams and interrupts exact reasoning loops by default on six stock Inkling profiles. These are the four accelerated `b12966` profiles and the 32K and 64K DSpark 7 profiles on `b13171`. Worker retries with a warning and keeps the reasoning through one copy when it fits. Swift, DSpark 2 and DFlash 2 on `b13171` still default to blocking. Use `--no-worker-reasoning-loop` for a blocking comparison. [Detection and recovery](reasoning-repetition.md#running-the-online-detector) · [Stock DSpark 7 qualification](reasoning-repetition.md#stock-dspark-7-on-b13171)
+Harbor Worker streams and interrupts exact reasoning loops by default on the four accelerated stock Inkling profiles on `b12966` and the 32K and 64K DSpark 7 profiles for stock and Swift Inkling on `b13171`. Worker retries with a warning and keeps the reasoning through one copy when it fits. DSpark 2 and DFlash 2 on `b13171` still default to blocking. [Swift qualification](worker-recovery.md#when-reasoning-repeats-inside-a-reply) · Use `--no-worker-reasoning-loop` for a blocking comparison. [Detection and recovery](reasoning-repetition.md#running-the-online-detector) · [Stock DSpark 7 qualification](reasoning-repetition.md#stock-dspark-7-on-b13171)
 
 The offline multi-source data merger uses separate pinned agent and verifier images. Its supplemental audit checks all four merged rows and all three conflict records. [Prepare and audit the data merger](merger.md)
 
