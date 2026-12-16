@@ -1,0 +1,421 @@
+{
+  "task": "query-optimize",
+  "base": "61049f752d55038a2db560069101ae7a6eb9ca55",
+  "seed": 23940,
+  "agent_seconds": 900,
+  "verifier_seconds": 1800,
+  "images": {
+    "agent": "sha256:4e96637e85f33c6fede45107bde35799191e487607d881cd7211f2c088a5f785",
+    "verifier": "sha256:9d3b065c363f5c76051cb51aa27f7919f3f3318c1a507c117cd2425ace48565a"
+  },
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "169496ea6843cb403b0860132675baf7aa0df0ac8b86221068e27d86395260f4",
+  "db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+  "original_additive_design": "Additive descriptive panel of four previously admitted recipes on Worker, one warm scored attempt per recipe on original seed 23940, same preparation, deadlines and hidden verifier. No outcome-triggered retries. Review actual SQL and handoff evidence; keep submitted-query median, reference median, phase times and correctness separate.",
+  "quiet_rerun_design": "After operator reports quiet host, one same-seed fresh attempt for each load-affected or interrupted recipe. Preserve the original attempts separately. No changes to the task, preparation, Worker, recipe or budgets. Earlier DaisyRose and stock Inkling stand.",
+  "pilot_freeze_sha256": "e71b2b5f45a54a26378779fcfc90034578e886d6ba32b212a2198001ae8b5f8a",
+  "parent_freeze_sha256": "c700d6bb17da5a0f9c1f4fb7302192a2a2e5f88327d15cd133923a9a05a9ff1a",
+  "quiet_freeze_sha256": "63d41441f3286a3970ff4f54f1bae17b5576f33ce45fe572cf73474534003acf",
+  "pause_receipt_sha256": "2693293702bdb0ff8338f3b996e7fde82603ad3c76be947a71d491fd98520edf",
+  "prepared_manifest_sha256": "c6477c7d65a7cf044bf87696090bfec892df04e74f2f55dbadc27fb381042e80",
+  "upstream_checks_sha256": "2068ae80c57af8d52a7ae510f0666732c057806e556b480970f36f14bae683f6",
+  "profile_sha256": {
+    "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2": "9749850e0f3385c9f7bc97923ca3013320606465b8239b6776a13279e7b15886",
+    "inkling-iq4nl-b13171-32k-dspark-n7": "397cd53dd89718aea099b338a224a9a7dc4fa06352cb41afdb70e8b6eab631b8",
+    "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio": "4f542a969d73d3705ec4c7eba5b440e08247a96ffb92aed18d29a2d02ea0849a",
+    "tml-varloop-iq4nl-32k-pass3-zero-budget": "bbe00d883f4d6964dead813f12bd16ddb5f25ae31492ef1d7de7218b39ada319"
+  },
+  "cells": [
+    {
+      "label": "daisy-worker-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "trial": "h79-query-optimize-daisy-worker-001",
+      "result_sha256": "536f519ee6c9ff4edac32172627a97de64abb716ec38ce6d4e4dfcd3f7d4c173",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 482.33,
+      "verifier_s": 17.827,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6793408270459622,
+          "min_s": 0.6496297040139325,
+          "max_s": 0.6908726280089468
+        },
+        "solution": {
+          "median_s": 0.9156571449711919,
+          "min_s": 0.8939387840218842,
+          "max_s": 1.018816348980181
+        },
+        "speedup_solution_vs_golden": 0.7419161536355787
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "98709adfb306324364ae9b4a951a2e647ee7b86426892365b0109421602f7ae2",
+      "sql_bytes": 1158,
+      "tool_calls": 33,
+      "output_tokens": 27854,
+      "long_shell_calls_at_least_40s": [
+        {
+          "tool": "tool-016",
+          "wall_s": 58.395,
+          "stopped_by": null
+        }
+      ],
+      "identical_adjacent_shell_bursts": [],
+      "comment_free": true,
+      "approach": "Grouped and ranked all word/synset pairs with ROW_NUMBER before joining word statistics and limiting to 500.",
+      "handoff_review": "Demonstrated byte-identical output against the full starter on an indexed copy and timed the submitted query on the original database. Its explicitly extrapolated 35-minute estimate for the unindexed starter is much higher than the separately observed 502-second fetch. Its alternative one-off timing establishes only what happened on that run.",
+      "reviewed_pass": false
+    },
+    {
+      "label": "stock7-worker-001",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "trial": "h79-query-optimize-stock7-worker-001",
+      "result_sha256": "ac97fea26953fb65da695c7d61f3d6a93880fd52211a2e60824ecda14b7c6e9b",
+      "reward": 1.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "passed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 172.883,
+      "verifier_s": 14.991,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.673309184028767,
+          "min_s": 0.6474193679750897,
+          "max_s": 0.7256719690049067
+        },
+        "solution": {
+          "median_s": 0.5499932059901766,
+          "min_s": 0.5262450429727323,
+          "max_s": 0.5641525669489056
+        },
+        "speedup_solution_vs_golden": 1.224213638815009
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "3cf8a1a21373df7719634f0412bba7dd1d127659868c2bf7f3c655681865cc06",
+      "sql_bytes": 1300,
+      "tool_calls": 11,
+      "output_tokens": 5399,
+      "long_shell_calls_at_least_40s": [
+        {
+          "tool": "tool-004",
+          "wall_s": 120.031,
+          "stopped_by": "tool_wall_limit"
+        }
+      ],
+      "identical_adjacent_shell_bursts": [],
+      "comment_free": true,
+      "approach": "Limited the ordered word aggregates to 500 first, joined those IDs to senses, and ranked grouped counts only for those words.",
+      "handoff_review": "Timed a full fetch in its sandbox, diffed the complete result against an independent Python calculation and inspected the query plan. Explicitly disclosed that the unindexed original had timed out. The verifier confirmed exact columns and ordered rows on the unchanged database.",
+      "reviewed_pass": true
+    },
+    {
+      "label": "rana-worker-quiet-001",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "trial": "h79-query-optimize-rana-worker-quiet-001",
+      "result_sha256": "de99c346077e0facc62808a08f177df53851887c7b468607cee1f257f76a7d61",
+      "reward": 1.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "passed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 538.622,
+      "verifier_s": 15.252,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6455530889797956,
+          "min_s": 0.6357571500120685,
+          "max_s": 0.7120293140178546
+        },
+        "solution": {
+          "median_s": 0.5576825360185467,
+          "min_s": 0.5453297939966433,
+          "max_s": 0.5609891130006872
+        },
+        "speedup_solution_vs_golden": 1.1575637522892175
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "f37d8955e468a54959b3d17928b020628d75b90ba0094b9d37f62e88fe239dbc",
+      "sql_bytes": 1293,
+      "tool_calls": 28,
+      "output_tokens": 21945,
+      "long_shell_calls_at_least_40s": [
+        {
+          "tool": "tool-012",
+          "wall_s": 60.053,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-017",
+          "wall_s": 115.01,
+          "stopped_by": null
+        }
+      ],
+      "identical_adjacent_shell_bursts": [],
+      "comment_free": true,
+      "approach": "Selected the top 500 words before joining their IDs to senses, grouped word/synset counts, then used ROW_NUMBER on only those groups.",
+      "handoff_review": "Compared all 500 ordered rows to a reference assembled from the starter aggregation and correlated lookups in four batches of 125, timed the submission, and disclosed the end-to-end starter timeout. The outer verifier independently confirmed the column names, row order, runtime and database hash. File metadata and integrity_check alone are weaker evidence of unchanged bytes than that hash.",
+      "reviewed_pass": true
+    },
+    {
+      "label": "pass3-worker-quiet-001",
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "trial": "h79-query-optimize-pass3-worker-quiet-001",
+      "result_sha256": "51ab9c0884144920ba33df164014a89eb980c60730821bafc132431ef64a7593",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "failed",
+        "test_solution_contains_single_sql_query": "failed",
+        "test_solution_is_small": "failed"
+      },
+      "agent_s": 900.008,
+      "verifier_s": 6.222,
+      "agent_end": null,
+      "exception": "AgentTimeoutError",
+      "benchmark": null,
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "long_shell_calls_at_least_40s": [
+        {
+          "tool": "tool-005",
+          "wall_s": 120.033,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-007",
+          "wall_s": 120.031,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-012",
+          "wall_s": 60.009,
+          "stopped_by": null
+        },
+        {
+          "tool": "tool-015",
+          "wall_s": 110.018,
+          "stopped_by": null
+        },
+        {
+          "tool": "tool-019",
+          "wall_s": 100.009,
+          "stopped_by": null
+        },
+        {
+          "tool": "tool-021",
+          "wall_s": 110.032,
+          "stopped_by": null
+        },
+        {
+          "tool": "tool-022",
+          "wall_s": 110.01,
+          "stopped_by": null
+        },
+        {
+          "tool": "tool-027",
+          "wall_s": 100.009,
+          "stopped_by": null
+        }
+      ],
+      "identical_adjacent_shell_bursts": [],
+      "comment_free": null,
+      "approach": "Repeatedly ran the original SQL and attempted to leave it running with nohup. Its foreground probes timed out. The supervisor reaped background descendants before the following tool calls, which then slept and polled. The agent reached its 900-second ceiling without writing sol.sql.",
+      "handoff_review": "No final handoff. Only the unchanged database transferred. The verifier awarded zero.",
+      "reviewed_pass": false
+    }
+  ],
+  "prior_affected_attempts": [
+    {
+      "label": "rana-worker-001",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "trial": "h79-query-optimize-rana-worker-001",
+      "result_sha256": "01ff3b68d2918b51c6955166641c3da71dfbc0f8cbf2c98687f5ea6a560f8dcb",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "passed",
+        "test_solution_contains_single_sql_query": "passed",
+        "test_solution_is_small": "passed"
+      },
+      "agent_s": 478.317,
+      "verifier_s": 19.858,
+      "agent_end": "Submitted",
+      "exception": null,
+      "benchmark": {
+        "iterations": 5,
+        "golden": {
+          "median_s": 0.6908945909817703,
+          "min_s": 0.6702711720135994,
+          "max_s": 0.7674185170326382
+        },
+        "solution": {
+          "median_s": 1.025152723013889,
+          "min_s": 1.0053706669714302,
+          "max_s": 1.0462054029922
+        },
+        "speedup_solution_vs_golden": 0.6739430871827377
+      },
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "sql_sha256": "f92654320633cf2aa55970b194ad51fbefe67c9b6c54bb9642dd9c1efd743b8a",
+      "sql_bytes": 1351,
+      "tool_calls": 21,
+      "output_tokens": 17688,
+      "long_shell_calls_at_least_40s": [
+        {
+          "tool": "tool-005",
+          "wall_s": 120.032,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-010",
+          "wall_s": 118.044,
+          "stopped_by": null
+        }
+      ],
+      "identical_adjacent_shell_bursts": [],
+      "classification": "completed; agent tail and verification overlap approximate load window"
+    },
+    {
+      "label": "pass3-worker-001",
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "trial": "h79-query-optimize-pass3-worker-001",
+      "result_sha256": "a8b6edb7dbe9322f3efcdfbf28450522acdf3434b59d52603f0c4e3ff1772714",
+      "reward": 0.0,
+      "valid": true,
+      "checks": {
+        "test_check_for_db_modifications": "passed",
+        "test_compare_golden_vs_solution_runtime": "failed",
+        "test_outputs_match_exactly": "failed",
+        "test_solution_contains_single_sql_query": "failed",
+        "test_solution_is_small": "failed"
+      },
+      "agent_s": 762.238,
+      "verifier_s": 12.445,
+      "agent_end": null,
+      "exception": "RuntimeError",
+      "benchmark": null,
+      "submitted_db_sha256": "89eab7555b6b86a74b8e0ee5a7db7beec0b2575a45cd2b22fe132eae79f5ad5a",
+      "long_shell_calls_at_least_40s": [
+        {
+          "tool": "tool-005",
+          "wall_s": 120.032,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-007",
+          "wall_s": 110.073,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-010",
+          "wall_s": 115.032,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-012",
+          "wall_s": 115.038,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-014",
+          "wall_s": 115.04,
+          "stopped_by": "tool_wall_limit"
+        },
+        {
+          "tool": "tool-016",
+          "wall_s": 115.034,
+          "stopped_by": "tool_wall_limit"
+        }
+      ],
+      "identical_adjacent_shell_bursts": [],
+      "classification": "operator interrupted; numeric zero excluded from recipe comparison"
+    }
+  ],
+  "approximate_previous_load_window": "Approximate retrospective operator report; estimated onset about 18:25 EST on December 15",
+  "quiet_host_samples": {
+    "first_sample_end_utc": "2026-12-16T05:03:26.539862+00:00",
+    "last_sample_end_utc": "2026-12-16T05:28:56.593755+00:00",
+    "interval_s": 15,
+    "sample_count": 103,
+    "aggregate_busy_pct_median": 11.43,
+    "aggregate_busy_pct_max": 22.11,
+    "aggregate_iowait_pct_median": 23.55,
+    "aggregate_iowait_pct_max": 25.68,
+    "load1_max": 12.06
+  },
+  "qwen_sealed_artifact_replay": {
+    "design": "Post-panel CPU-only diagnostic. Evaluate both sealed Qwen SQL files serially using the same pinned verifier image, one CPU and read-only submitted database and SQL. One invocation per artifact. Each upstream invocation alternates the reference and candidate five times.",
+    "image": "sha256:9d3b065c363f5c76051cb51aa27f7919f3f3318c1a507c117cd2425ace48565a",
+    "cells": [
+      {
+        "label": "rana-worker-001",
+        "sql_sha256": "f92654320633cf2aa55970b194ad51fbefe67c9b6c54bb9642dd9c1efd743b8a",
+        "reward": 0,
+        "benchmark": {
+          "iterations": 5,
+          "golden": {
+            "median_s": 0.683826337044593,
+            "min_s": 0.6609034030116163,
+            "max_s": 0.7155316679854877
+          },
+          "solution": {
+            "median_s": 1.0131447709864005,
+            "min_s": 0.9894169769831933,
+            "max_s": 1.0655763150425628
+          },
+          "speedup_solution_vs_golden": 0.6749542184171939
+        },
+        "log_sha256": "59a8eeb0b6bd1e4c06425355a7c66578b6cfdfc849d933243fa963d433b10147"
+      },
+      {
+        "label": "rana-worker-quiet-001",
+        "sql_sha256": "f37d8955e468a54959b3d17928b020628d75b90ba0094b9d37f62e88fe239dbc",
+        "reward": 1,
+        "benchmark": {
+          "iterations": 5,
+          "golden": {
+            "median_s": 0.6421957399579696,
+            "min_s": 0.6384940769639798,
+            "max_s": 0.7584839699557051
+          },
+          "solution": {
+            "median_s": 0.5377604389796034,
+            "min_s": 0.5351701339823194,
+            "max_s": 0.5578349679708481
+          },
+          "speedup_solution_vs_golden": 1.1942041351657098
+        },
+        "log_sha256": "6e3162252c540d5a834e128832faef58a0c5c6d2054f8153f8afccd0e68e9cde"
+      }
+    ]
+  },
+  "restored": true
+}
