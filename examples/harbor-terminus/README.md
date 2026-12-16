@@ -6,6 +6,8 @@ If you are qualifying a model on your own hardware, choose one supported task re
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
+The [portfolio optimization panel](portfolio-optimization.md) compares C extensions against the Python baseline and shows how a passing binary can still crash on a small array.
+
 The [distribution search panel](distribution-search.md) compares five solutions with the same KL targets and checks whether each final script regenerates its submitted array.
 
 The [Scheme interpreter panel](scheme.md) asks Worker to write an interpreter capable of running itself and checks what happens with a modified inner program.
@@ -63,7 +65,7 @@ For GPT‑OSS‑120B on the reference workstation, pass `TASK worker --profile g
 
 A one-CPU Docker quota can leave all host CPUs visible to numerical libraries. On the reference workstation, NumPy and SciPy tried to start separate pools sized for 48 CPUs. The optimizer import failed under Worker's process limit even though importing the top-level packages worked.
 
-For new preparations of `distribution-search`, `raman-fitting`, `multi-source-data-merger` and `gcode-to-text`, the registry sets `numerical_threads = 1`. This adds `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` at container startup for Worker, Terminus-2, pi, the oracle and the separate verifier. The first setting covers the pthreads OpenBLAS builds here. The second also controls PyArrow's default CPU pool. These are library defaults. A command can override them, and the adapter preserves explicit task environment variables. CPU quotas and process limits still apply.
+For new preparations of `portfolio-optimization`, `distribution-search`, `raman-fitting`, `multi-source-data-merger` and `gcode-to-text`, the registry sets `numerical_threads = 1`. This adds `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` at container startup for Worker, Terminus-2, pi, the oracle and the separate verifier. The first setting covers the pthreads OpenBLAS builds here. The second also controls PyArrow's default CPU pool. These are library defaults. A command can override them, and the adapter preserves explicit task environment variables. CPU quotas and process limits still apply.
 
 Check the prepared `task.toml` for both environments and `agent-boundary.json` for the agent container's numeric settings. Reusing an old preparation, including with `--controls-only`, retains its old environment. Use a fresh root to pick up the new defaults and record the changed task checksum. For a new numerical task, check an actual solver or matrix operation under the task limits before selecting a pool size. [Distribution search rerun](distribution-search.md#numerical-thread-rerun)
 
