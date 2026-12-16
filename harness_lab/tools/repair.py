@@ -53,3 +53,42 @@ def failure(error, response=None, *, label, instruction):
             },
         }
     )
+
+
+def length_feedback(message, *, used, cap, remaining, checkpoint, can_finish, scoped):
+    """Explain a length stop without disclosing reasoning or replaying a partial call."""
+    if message.get("tool_calls"):
+        cause = "The response stopped before tool completion."
+    elif (
+        isinstance(message.get("reasoning_content"), str)
+        and message["reasoning_content"].strip()
+        and message.get("content") in (None, "")
+        and message.get("tool_calls") in (None, [])
+    ):
+        cause = "Only reasoning was returned."
+    else:
+        return None  # Leave ordinary empty replies and prose to format validation.
+    note = (
+        f"Generation stopped for length ({used} of {cap} reply tokens used). "
+        f"{cause} No calls were executed."
+    )
+    if remaining <= 0:
+        return note + " No generation budget remains."
+    if checkpoint:
+        options = (
+            "checkpoint_context or finish_attempt"
+            if can_finish
+            else "checkpoint_context"
+        )
+        return (
+            note + f" If offered a repair, call {options} alone with concise evidence."
+        )
+    if scoped:
+        return (
+            note
+            + " Take one small step within the current scope or return_scope if requested."
+        )
+    note += " Keep reasoning brief and take one small concrete step with a tool."
+    if can_finish:
+        note += " If ready, call finish_attempt alone."
+    return note

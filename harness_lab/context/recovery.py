@@ -16,6 +16,7 @@ from harness_lab.context.checkpoint_policy import (
     MIN_CHECKPOINT_HEADROOM_TOKENS,
     reset_time_floor,
 )
+from harness_lab.context.survey import Survey, advice
 from harness_lab.runtime.control import DeadlineExceeded, UnsafeCleanup
 from harness_lab.runtime.protocol import remaining_completion_tokens
 
@@ -355,6 +356,7 @@ class FreshContext:
         self.headroom_tokens = policy.get("headroom_tokens")
         self.max_resets = policy.get("max_resets", 1)
         self.sequence = 1
+        self.survey = Survey()
         self.reset_count = 0
         self.last_reset_cycle = None
         self.checkpoint_tools = set()
@@ -944,6 +946,15 @@ class FreshContext:
                     env.workspace,
                     model.history,
                 )
+        survey = None
+        if (
+            facts is not None
+            and self.trigger == "context_headroom"
+            and self.continuation_mode == "continue"
+            and self.max_resets >= 3
+            and not getattr(model, "scope_runtime", None)
+        ):
+            survey = self.survey.boundary(model.history, facts)
         committed_timing = self.timing(time.monotonic())
         remaining_seconds = committed_timing["remaining_agent_seconds"]
         if remaining_seconds <= 0 or remaining_seconds < floor:
@@ -982,6 +993,8 @@ class FreshContext:
             notice["content"] += (
                 "\nHarness-recorded file/check facts:\n" + encode_facts(facts)
             )
+        if survey and survey["advised"]:
+            notice["content"] += "\n" + advice(survey)
         if self.continuation_mode == "review":
             notice["content"] += REVIEW_INSTRUCTION
         if self.checkpoint is not None:
@@ -1015,6 +1028,8 @@ class FreshContext:
         }
         if facts is not None:
             event["resumption_digest"] = facts
+        if survey is not None:
+            event["survey"] = survey
         if self.pressure is not None:
             event["trigger"] = (
                 "measured context headroom at a completed tool-cycle boundary"

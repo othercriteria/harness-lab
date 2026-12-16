@@ -22,8 +22,13 @@ INKLING_DSPARK7_PROFILES = (
     "inkling-iq4nl-b13171-32k-dspark-n7",
     "inkling-iq4nl-b13171-64k-dspark-n7",
 )
+SWIFT_DSPARK7_PROFILES = (
+    "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "swift-inkling-iq4nl-b13171-64k-dspark-n7",
+)
 # Recovery eligibility is independent of how sampling is selected.
-RECOVERY_PROFILES = (*ACCELERATED_INKLING, *INKLING_DSPARK7_PROFILES)
+RECOVERY_DEFAULTS = (*ACCELERATED_INKLING, *INKLING_DSPARK7_PROFILES)
+RECOVERY_PROFILES = (*RECOVERY_DEFAULTS, *SWIFT_DSPARK7_PROFILES)
 REGISTRY_SAMPLED_WORKER_PROFILES = (
     FLASH_NEXT_PROFILE,
     "qwen4-35b-iq4xs-32k-low-mtp2",
@@ -32,8 +37,7 @@ REGISTRY_SAMPLED_WORKER_PROFILES = (
     "inkling-iq4nl-b13171-32k-dspark-n2",
     *INKLING_DSPARK7_PROFILES,
     "inkling-iq4nl-b13171-32k-dflash2-n7",
-    "swift-inkling-iq4nl-b13171-32k-dspark-n7",
-    "swift-inkling-iq4nl-b13171-64k-dspark-n7",
+    *SWIFT_DSPARK7_PROFILES,
     "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
     "tml-varloop-iq4nl-32k-pass3-zero-budget",
     "tml-varloop-iq4nl-64k-pass3-zero-budget",
@@ -94,7 +98,7 @@ def worker_inference(profile, limits):
 
 def supports_cancellation_accounting(profile_name, profile):
     """The aggregate counter and idle snapshot were verified on this build."""
-    if profile_name in INKLING_DSPARK7_PROFILES:
+    if profile_name in (*INKLING_DSPARK7_PROFILES, *SWIFT_DSPARK7_PROFILES):
         revision = "88405c1afe4557e6e90e078650d94d61a3a568aa"
         digest = "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b"
         binary = "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server"
@@ -127,13 +131,13 @@ def add_loop_arguments(parser):
         "--worker-preloop-recovery",
         action=argparse.BooleanOptionalAction,
         default=None,
-        help="Return the prefix through one copy with a warning (default with qualified stock Inkling detection)",
+        help="Return the prefix through one copy with a warning (default with qualified Inkling detection)",
     )
     parser.add_argument(
         "--worker-paragraph-copies",
         type=int,
         choices=(3, 6),
-        help="Minimum exact copies (3 on qualified stock Inkling, otherwise 6; repeated-byte floor 8192)",
+        help="Minimum exact copies (3 on qualified Inkling, otherwise 6; repeated-byte floor 8192)",
     )
 
 
@@ -147,11 +151,11 @@ def loop_policy(
             raise ValueError("Worker loop options require the worker runner")
         return {}
     qualified = profile in RECOVERY_PROFILES
-    enabled = qualified if reasoning_loop is None else reasoning_loop
+    enabled = profile in RECOVERY_DEFAULTS if reasoning_loop is None else reasoning_loop
     retain = (enabled and qualified) if preloop_recovery is None else preloop_recovery
     if retain and not (enabled and qualified):
         raise ValueError(
-            "Prefix recovery requires loop detection on qualified stock Inkling"
+            "Prefix recovery requires loop detection on a qualified Inkling profile"
         )
     if paragraph_copies is not None and (not enabled or paragraph_copies not in (3, 6)):
         raise ValueError(

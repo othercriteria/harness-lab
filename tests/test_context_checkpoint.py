@@ -260,6 +260,7 @@ class CheckpointTests(unittest.TestCase):
         finish_at=None,
         response_plan=None,
         prompt_tokens=100,
+        stdout="diagnostic",
     ):
         def response(request, **kwargs):
             self.requests.append(json.loads(request.data))
@@ -316,7 +317,7 @@ class CheckpointTests(unittest.TestCase):
         def perform(runtime, workspace, name, arguments, timeout, prefix, **options):
             self.perform_options.append(options)
             prefix.with_suffix(".cleanup.json").write_text('{"verified":true}')
-            return {"ok": True, "returncode": 0, "stdout": "diagnostic"}, workspace
+            return {"ok": True, "returncode": 0, "stdout": stdout}, workspace
 
         agent = DefaultAgent(
             self.model,
@@ -802,6 +803,33 @@ class CheckpointTests(unittest.TestCase):
         )
         self.assertEqual(self.env.agent_deadline, deadline)
 
+    def test_repeated_surveys_add_one_factual_notice_without_a_new_turn(self):
+        self.limits["shared_evidence"] = True
+        self.use_headroom(max_resets=3)
+        workspace = self.root / "workspace"
+        workspace.mkdir()
+        self.env.workspace = self.env.initial_workspace = workspace
+        plan = []
+        for i in range(3):
+            plan.extend([
+                call("bash", {"command": "cat module.py"}, f"read-{i}"),
+                call("checkpoint_context", {"summary": SUMMARY, "evidence": []}, f"cp-{i}"),
+            ])
+        self.run_sequence(
+            prompt_tokens=26000,
+            response_plan=[*plan, self.terminal_call()],
+            stdout="untrusted long line of source text\n" * 300,
+        )
+        self.assertEqual((self.model.calls, self.model.completion_tokens), (7, 35))
+        self.assertEqual(len(self.perform_options), 3)
+        for i in range(1, 4):
+            event = self.read(f"fresh-context-reset-{i:03d}.json")
+            self.assertEqual(event["survey"]["advised"], i == 3)
+            notice = self.requests[2 * i]["messages"][-1]["content"]
+            self.assertEqual("at least half" in notice, i == 3)
+            self.assertNotIn("untrusted long line", notice)
+            self.assertIn(SUMMARY, notice)
+
     def test_each_context_reset_gets_one_repair_with_separate_receipts(self):
         policy = {
             "trigger": "context_headroom",
@@ -873,6 +901,17 @@ class CheckpointTests(unittest.TestCase):
             ValueError, "Continued after unknown request usage"
         ):
             verify_checkpoint_evidence(self.root, self.limits)
+
+    def test_reasoning_only_checkpoint_length_keeps_checkpoint_constraints(self):
+        self.run_sequence(checkpoint={"role": "assistant", "content": "",
+                                      "reasoning_content": "private draft"},
+                          finish_reason="length")
+        error = self.read("context-checkpoint-response-001.json")["error"]
+        self.assertIn("Only reasoning", error)
+        self.assertIn("checkpoint_context", error)
+        self.assertNotIn("finish_attempt", error)
+        self.assertNotIn("private draft", error)
+        self.assertEqual(verify_checkpoint_evidence(self.root, self.limits)["status"], "rejected")
 
     def test_truncated_checkpoint_repair_is_bounded(self):
         self.run_sequence(finish_reason="length")
