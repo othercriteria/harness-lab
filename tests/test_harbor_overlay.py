@@ -68,6 +68,7 @@ PIP_NO_INDEX = "0"
 [solution.env]
 """
         for task in (
+            "chess-best-move",
             "distribution-search",
             "largest-eigenval",
             "portfolio-optimization",
@@ -168,7 +169,9 @@ source $HOME/.local/bin/env
                 script.replace("pyarrow==22", "pyarrow==23"), extra
             )
 
-    def prepare_overlay(self, task, *, instruction=None, stage_wheels=False):
+    def prepare_overlay(
+        self, task, *, instruction=None, oracle=None, stage_wheels=False
+    ):
         base = f"alexgshaw/{task}@sha256:{prepare.TASKS[task]['digest']}"
         info = [{"Id": "test", "Config": {"WorkingDir": "/app"}, "RepoDigests": [base]}]
         directory = tempfile.TemporaryDirectory()
@@ -179,6 +182,9 @@ source $HOME/.local/bin/env
         (source / "tests/test.sh").write_text("upstream launcher")
         if instruction is not None:
             (source / "instruction.md").write_text(instruction)
+        if oracle is not None:
+            (source / "solution").mkdir()
+            (source / "solution/solve.sh").write_text(oracle)
         (source / "task.toml").write_text(
             "artifacts = []\n[verifier]\n[environment]\ncpus = 1\n"
             f'docker_image = "alexgshaw/{task}:test"\nallow_internet = true\n'
@@ -196,6 +202,26 @@ source $HOME/.local/bin/env
             prepare.prepare_task(root, task, source, stage_wheels=stage_wheels)
 
         return root / "build" / task
+
+    def test_chess_preinstalls_oracle_tools_and_transfers_only_the_answer(self):
+        bootstrap = (
+            "apt install -y stockfish\n"
+            "pip3 install numpy==2.3.2 python-chess==1.2.0 --break-system-packages\n"
+        )
+        body = "python3 solve.py\n"
+        task = "chess-best-move"
+        build = self.prepare_overlay(task, oracle=bootstrap + body)
+        prepared = build.parents[1] / "prepared" / task
+        self.assertEqual((prepared / "solution/solve.sh").read_text(), body)
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS deps\n")
+        self.assertIn("asciinema stockfish", agent)
+        self.assertIn(bootstrap.splitlines()[1], agent)
+        self.assertNotIn("python-chess", verifier)
+        self.assertNotIn("stockfish", verifier)
+        self.assertEqual(prepare.TASKS[task]["artifacts"], ["/app/move.txt"])
+        for changed in (bootstrap * 2, bootstrap.replace("1.2.0", "1.3.0")):
+            with self.assertRaisesRegex(ValueError, "chess oracle"):
+                self.prepare_overlay(task, oracle=changed + body)
 
     def test_system_pytest_preserves_invocation_and_rejects_dependency_drift(self):
         install = (

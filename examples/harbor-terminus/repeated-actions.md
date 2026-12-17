@@ -2,6 +2,8 @@
 
 Across 615 stored attempts, 482 had adjacent shell-backed tool calls we could compare. Five of those 482 had a run of at least three identical calls with matching results. All five used three-pass Inkling with zero reasoning budget. This occurred on both Harbor and the native ladder. We would use the offline diagnostic when qualifying another recipe or investigating a suspicious trace. The sample gives little reason to introduce a reminder into routine Worker sessions. [Issue #279](https://github.com/othercriteria/harness-lab/issues/279) · [Counts by recipe and burst boundaries](../../results/repeated-tool-actions.json)
 
+A later [chessboard attempt](chess-best-move.md#varloop-lost-eight-pieces-recovered-them-and-still-had-no-black-king) adds a case outside that sample. Varloop's final nine commands all queried the same incomplete position. The first and last results were 44 seconds apart. The Worker had already used all eight context resets.
+
 ## Which runs had the opportunity to repeat?
 
 | Source | Attempts | With an adjacent pair | Bursts of 2 or more | Bursts of 3 or more |

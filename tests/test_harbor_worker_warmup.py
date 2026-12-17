@@ -99,6 +99,11 @@ class HarborWarmupTests(unittest.TestCase):
                     (Path(root) / "model/effective-config.json").read_bytes()
                 )
                 self.assertEqual(config["sampling_policy"], "registry-v1")
+                limits = config["limits"]
+                self.assertEqual(limits["agent_wall_seconds"], 900)
+                self.assertEqual(limits["verification_reserve_seconds"], 0)
+                for field in ("status", "success", "budget_note", "timing"):
+                    self.assertNotIn(field, limits)
                 self.assertEqual(
                     {k: scored[k] for k in config["sampling"]}, config["sampling"]
                 )
