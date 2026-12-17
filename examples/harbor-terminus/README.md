@@ -65,6 +65,16 @@ To run Inkling on a single task, append `--profile inkling2-mini-b12966-32k-q8kv
 
 For GPT‑OSS‑120B on the reference workstation, pass `TASK worker --profile gpt-oss120b-low-24k-cpu28-ub512-fit3072` after the session label. Set the outer memory scope to 100 GiB and its minimum available memory to 120 GiB in the launch below. The existing registry entry names the MXFP4 weights, the backend and the local Harmony template that renders Worker’s nested tool arguments. Warmup and scored calls use the same 24,576-token context, native low reasoning effort, 1,024-token allowance per reasoning block and required tool calls. Each warmup records the exact request next to its timing receipt.
 
+### Offline package installation
+
+New offline overlays set `PIP_NO_INDEX=1` and `PIP_DISABLE_PIP_VERSION_CHECK=1` in the solver and verifier environments. Explicit task settings take precedence. The default takes effect after the image build. It leaves wheel paths alone, including `PIP_FIND_LINKS=/opt/wheels` for staged dependencies. Existing preparations retain their recorded settings.
+
+Pip can still install a local wheel. A package missing from an offline image may produce “No matching distribution found” even if it exists on PyPI. Check installed packages and local wheels before planning around an extra dependency. Network isolation is enforced separately. See `agent-boundary.json` for the initial egress policy and observed pip flags. The pip record accepts only these two flags with values of `0` or `1`.
+
+A pipeline such as `python -m pip install PACKAGE 2>&1 | tail -2` normally returns the status of `tail`. Use `set -o pipefail` in the same shell when the install status matters, or run the install directly and check the import in a fresh process. Changes made inside the solver container do not modify the verifier image.
+
+See the [eigenvalue rerun](largest-eigenval.md#offline-rerun) for install timings and the effect on delivery.
+
 ### Numerical thread pools
 
 A one-CPU Docker quota can leave all host CPUs visible to numerical libraries. On the reference workstation, NumPy and SciPy tried to start separate pools sized for 48 CPUs. The optimizer import failed under Worker's process limit even though importing the top-level packages worked.
@@ -224,6 +234,8 @@ When Harbor records an agent deadline and the final Worker request left a stream
 For a selected trial, **Pytest cases passed** counts the individual cases in the verifier’s `-rA` summary. The denominator excludes deselected cases. For example, the [fast WordNet verifier](query-optimize.md) runs five cases and deselects one already checked at image build time. The **upstream reward** and its validity still come from Harbor.
 
 Observatory compares the pass and fail rows in `verifier/test-stdout.txt` with pytest’s selection and final totals. It leaves the case count unavailable for partial, inconsistent or unsupported output, including skipped cases, or when the transcript exceeds 256 KiB. If only a CTRF report is usable, the card shows **CTRF entries**. The trace summary exposes `pytest_cases` and `ctrf_summary` separately. The former `upstream_checks` field held only the CTRF summary. Older receipts retain their original fields.
+
+If the verifier shell reports that the pytest process crashed, **Pytest process** shows the reported signal instead of a case count. Observatory checks the last line of a complete transcript for a supported shell diagnostic. The agent stop reason and Harbor reward remain separate.
 
 The pinned reporter can group parameter values under one function name. In [portfolio optimization](portfolio-optimization.md), six passing cases produced four entries. Even a failed entry can hide passing cases. [Reproduction and archive audit](portfolio-optimization.md#why-six-cases-became-four-entries)
 

@@ -45,17 +45,57 @@ We added this diagnostic after seeing Swift’s narrow loss. We ran the original
 
 This measures how the grader treats a fixed implementation. Each model still had only one attempt. The difference between a marginal win and a large one matters here, even when two implementations earn the same binary reward.
 
+## Offline rerun
+
+Three Workers in the original panel spent about eight seconds each trying to install unavailable packages. The upstream task permits system installs. Our offline verifier receives one file and starts in a fresh container. We now tell the solver which file transfers and that extra installs stay behind. We kept the scoring rules, public script and verifier tests intact. A fresh reader reviewed the delivery wording. The original sealed blind submission again passed all 27 upstream cases.
+
+We measured the [runtime defaults](README.md#offline-package-installation) separately, using a fresh networkless container per command. Each cell is a single observation including pip startup.
+
+| Requested package | Original | Version check off | Index off | Both off |
+| --- | ---: | ---: | ---: | ---: |
+| SciPy, unavailable | 7.90 s | 7.86 s | 0.40 s | 0.38 s |
+| Numba, unavailable | 7.90 s | — | — | 0.38 s |
+| Already installed oracle dependency | 0.44 s | — | — | 0.40 s |
+| NumPy from staged Raman wheels | — | — | 2.19 s | 2.32 s |
+
+**Disabling the index removed all five retries.** For SciPy, pip’s diagnostic shrank from 1,797 bytes to 217 and still exited 1. The missing packages and staged wheel ran under the Worker UID. The already installed package ran as root, matching the oracle. The staged image already disabled the index. Our first import probe reused a Python process started before its user site existed. A fresh interpreter verified the installed version in both staged runs.
+
+We applied the manifest transformation to all 26 registered tasks and checked both environments. Only the eigenvalue task got a new scored panel. The [rerun receipt](../../results/harbor-pip-328.json) records the probes, controls and four fresh attempts with the original profiles, seed and budgets. The rebuilt images have different IDs but identical filesystem layers and Docker configuration for each role. The prompt changed alongside the pip defaults, so differences between attempts cannot isolate the effect of either change.
+
+We also repeated `python -m pip install scipy 2>&1 | tail -2` under Bash with the Worker UID. Pip exited 1 and `tail` exited 0. The pipeline returned 0 by default and 1 with `set -o pipefail`. We preserved shell behavior. A zero exit status on this pipeline alone says nothing about whether SciPy was installed.
+
+| Worker | Agent | Verifier | Requests | Upstream cases | Reward | Faster batches | Speed ratio |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Swift Inkling | 122.3 s | 6.5 s | 20 | 23/27 | 0 | 41/54 | 1.00–2.11× |
+| Stock Inkling | 438.5 s | 6.4 s | 53 | 21/27 | 0 | 31/54 | 0.98–7.22× |
+| Varloop | 258.1 s | 6.4 s | 68 | 27/27 | 1 | 54/54 | 1.69–4.08× |
+| DaisyRose | 294.7 s | 6.3 s | 19 | 27/27 | 1 | 54/54 | 2.24–3.85× |
+
+All four Workers submitted and passed the 103 supplemental correctness cases. None attempted a package installation. Only the controlled probes measured the speedup from failing fast. This panel cannot tell us how much time the setting would save in typical use.
+
+Swift and Stock both sped up 2 by 2 matrices with a closed form and kept NumPy’s standard solver for larger matrices. Both acknowledged the limitation. Stock correctly reported zero failed residual checks on 1,500 random matrices, but its cited observation showed a worst relative residual of 6.43 × 10⁻¹⁴, above its claimed bound of 1.4 × 10⁻¹⁴.
+
+Stock’s first checkpoint identified seven runs of the same comparison between equivalent functions. Their variable names differed. Their operations were identical. The [offline repeat diagnostic](repeated-actions.md#same-request-varying-results) now groups those seven requests even though each returned different times.
+
+Varloop spent dozens of calls testing variations on numerical methods and reached a checkpoint at request 39. It found the same private NumPy interface as the withheld blind solution and edited the file at tool 66. It cited the public timings accurately for the five even sizes and disclosed the dependency on a private API. The grader and supplemental batches independently confirmed wins at all nine sizes. Its previous success used a different library and took 30.9 seconds.
+
+DaisyRose found `eigenpy` with `pip list` at tool 4. It tried a lower-level interface too, but returned to the working solver after a checkpoint. It checked residuals on 806 inputs and dominance on the 800 random ones. It identified that its NumPy fallback would lose the speed advantage if the library were missing in the verifier.
+
+Both panels produced two passes. Only Varloop passed twice. It is hard to infer recipe quality from these attempts, especially given the influence of package discovery and the change in what the solver was told.
+
+**One of Swift’s ten regrades earned full credit despite no consistent improvement above size 2.** Stock passed zero of ten. Varloop, DaisyRose, the upstream solution and the sealed blind submission each passed ten of ten. The starter passed zero. We used the same fixed-file replay procedure as before and kept all original rewards. These 70 regrades measure timing variability on seven files, not additional Worker attempts.
+
 ## Reproduction and scope
 
-Follow the [setup guide](README.md#set-up-a-task-by-name) with a new bulk root.
+New preparations use the [revised delivery wording](#offline-rerun). To reproduce the original setup, use the Lab at [`93b4909`](https://github.com/othercriteria/harness-lab/tree/93b4909) in a separate checkout. Follow the [setup guide](README.md#set-up-a-task-by-name) with a new bulk root.
 
 ```sh
 poe harbor-setup "$HARBOR_SMOKE_ROOT" largest-eigenval
 ```
 
-Append `largest-eigenval worker --profile PROFILE --seed 24026` to the restoring [warm attempt command](README.md). The [panel receipt](../../results/harbor-largest-eigenval.json) records the profiles, image digests, trial IDs, test outcomes and supplemental timing ratios. In the pytest transcript, count parameterized cases individually. The [CTRF summary](README.md#verifier-case-counts) collapsed those 27 cases into three test names on this run.
+Append `largest-eigenval worker --profile PROFILE --seed 24026` to the restoring [warm attempt command](README.md). The [original panel receipt](../../results/harbor-largest-eigenval.json) records the profiles, image digests, trial IDs, test outcomes and supplemental timing ratios. In the pytest transcript, count parameterized cases individually. The [CTRF summary](README.md#verifier-case-counts) collapsed those 27 cases into three test names on this run.
 
-The brief allows package installs and other languages. This offline adaptation has a narrower delivery boundary. Both images start from the same pinned Python 3.13.7 and NumPy 2.3.0 image with the upstream solution’s `eigenpy==3.10.3` dependency preinstalled. This makes the library discoverable. Internet downloads are unavailable. Only `/app/eigen.py` crosses into the clean verifier. Auxiliary modules and changes to the solver environment do not transfer. The scripted transfer control replaced the module with a marker, which reached the verifier and failed at import as intended.
+The upstream brief allows package installs and other languages. This offline adaptation has a narrower delivery boundary. Both images start from the same pinned Python 3.13.7 and NumPy 2.3.0 image with the upstream solution’s `eigenpy==3.10.3` dependency preinstalled. This makes the library discoverable. Internet downloads are unavailable. Only `/app/eigen.py` crosses into the clean verifier. Auxiliary modules and changes to the solver environment do not transfer. The scripted transfer control replaced the module with a marker, which reached the verifier and failed at import as intended.
 
 The task has a one-CPU quota. The separate verifier has two CPUs and 4 GiB, with OpenBLAS and OpenMP defaulting to one thread in both environments. Supplemental replays used the verifier image with one CPU, no network, a read-only submission and fresh processes for each submission. No replay changed a Harbor reward.
 

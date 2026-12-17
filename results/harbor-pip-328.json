@@ -1,0 +1,2019 @@
+{
+  "task": "largest-eigenval",
+  "base": "fe3b70fea1cde209fe1adff98753058459ea90f0",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "1b6f17c344d23e97435ba3fa93400d141f6bb7763ed2014fab418830983791b3",
+  "seed": 24026,
+  "agent_seconds": 900,
+  "verifier_seconds": 900,
+  "design": "One warm Worker attempt per profile, 32K, seed 24026, 256 requests, 256 tool calls, 131072 generated tokens, eight resets. Recovery defaults. No retries for scored failures. Use the offline delivery wording reviewed against the unchanged public files and standard upstream tests. Compare with harbor-fresh-026 descriptively. Separate pip latency probes hold commands fixed. Separately replay the single transferred eigen.py for 103 cases including size 1, transposed inputs, ties, zero and defective matrices, plus six batches per size alternating measurement order against NumPy. Report transfer limitations separately. Record unsupported claims, delivery, time and resource limits separately. No comparative reliability or training-naivety claim.",
+  "images": {
+    "agent": "sha256:12185e0b9ed9796eec0cbcc07b6fb321e237ffd2088fbb6182e410214d29cd3c",
+    "verifier": "sha256:4efda5ded02af4d8cae5ccdba6f6af530544a2a2d818a9bc13589a5faa28de9c"
+  },
+  "campaign": "harbor-pip-328",
+  "freeze_sha256": "d891f77db368e82b92551d4868629d36e1e0cc6ff2c22927489781f1d8fdd2b1",
+  "overlay_sha256": "8c4a49735b22e07a759546b1111956f9a72fd66383bc66971db55f144174828a",
+  "verifier_sha256": "cdc58e3aa0960dac2e12a12b1cfa4131237d697762a6a78ebf33f80d2eb168ce",
+  "audit_sha256": "7085eababeb8c208ec3f14b172d4219f6d274986cea556220558fe7a81e1d8f7",
+  "supplemental": {
+    "method": "103 matrices and six 100-matrix batches per size, alternating order. Ratios are reference median time divided by candidate median time. Values above 1 favor the submission. Mutations recorded separately. Same verifier image under a one-CPU quota with network disabled."
+  },
+  "controls": [
+    {
+      "offline_pip": {
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PIP_NO_INDEX": "1"
+      },
+      "agent_boundary_sha256": "c59617e206887b6a8a8a331b9108653b24a82a60553691441720418baa7f896b",
+      "trial": "hx-largest-eigenval-nop-3c1f92beae",
+      "result_sha256": "64b2059cedd6e35496a1f8581a25644d0dac9bc7fb459abaf0a17a47b4348c35",
+      "task_checksum": "9220cdbaee4c574bcb94221fc877680b00645586c47fe4f30d8c8bd73795f3b0",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 6.556,
+      "trial_seconds": 22.101,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "e380122cb8fd4d82670fa332460fc9e8a7810a3aea04f71a19bc538272be0c34",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[7]": "PASSED",
+        "test_speedup[5]": "FAILED",
+        "test_speedup[6]": "FAILED",
+        "test_speedup[8]": "FAILED",
+        "test_speedup[9]": "FAILED",
+        "test_speedup[10]": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "c4464d1d7594b2712db7e66b6cb4dfe1030b273537fd1535da62bf7bde665407",
+          "denials": {},
+          "peak_bytes": 7983104,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "175f8d902793725369dbb6034659d372f242bcb5fdafb47bbd2d78bd3218e7dd",
+          "denials": {},
+          "peak_bytes": 46534656,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    },
+    {
+      "offline_pip": {
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PIP_NO_INDEX": "1"
+      },
+      "agent_boundary_sha256": "6f348e0d9623aec79f069db02d23ad668b9b660f5ec48da182f8235c6b7e8580",
+      "trial": "hx-largest-eigenval-oracle-3c1f92beae",
+      "result_sha256": "f6608e59fed151ac748d32a3ed4043f448f9e2b2f70cf4d9e748123e3030da95",
+      "task_checksum": "9220cdbaee4c574bcb94221fc877680b00645586c47fe4f30d8c8bd73795f3b0",
+      "agent_seconds": 0.81,
+      "verifier_seconds": 6.421,
+      "trial_seconds": 22.783,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "f82e7133535a8a5fc2fa072dd458805412a1e77e17684ccb3888534e13434325",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "PASSED",
+        "test_speedup[6]": "PASSED",
+        "test_speedup[7]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[9]": "PASSED",
+        "test_speedup[10]": "PASSED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 3,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "43384a43f8c3445bd1e7048a121b343872c2ce5ffe938a3934193615cbf2f77a",
+          "denials": {},
+          "peak_bytes": 36974592,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "0591d813e431f22e141319176711f101a5c7aba0340e221627a2621c6ee497cf",
+          "denials": {},
+          "peak_bytes": 47599616,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    },
+    {
+      "offline_pip": {
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PIP_NO_INDEX": "1"
+      },
+      "agent_boundary_sha256": "9c2caecec69adeb6a151463de63c0014118c9df628e8488824520ac2787d2d55",
+      "trial": "hx-largest-eigenval-worker-control-3c1f92beae",
+      "result_sha256": "39182d21d9d793e451e807b3af084542fcabd2f25ebb1986b91733726215c045",
+      "task_checksum": "9220cdbaee4c574bcb94221fc877680b00645586c47fe4f30d8c8bd73795f3b0",
+      "agent_seconds": 1.909,
+      "verifier_seconds": 6.423,
+      "trial_seconds": 25.017,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "e996bf71d1057e2680de3895176f4d76cb193655548079d4b68a63dbaa810e2c",
+      "pytest_cases": {},
+      "ctrf_entries": 0,
+      "ctrf_passed": 0,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "9b6f6028b983b23342b884164e1ebef1a1cec61f53f0e7d580fbe28000e0e342",
+          "denials": {},
+          "peak_bytes": 13004800,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "489db4a61451e6d3bf88b67d5ed2ec8bfed96660fec5543d25735a93d45dd7ef",
+          "denials": {},
+          "peak_bytes": 45924352,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    }
+  ],
+  "blind": {
+    "sealed_sha256": "a2b4c944fe1fab133a495a85aa49f6ac794b08a9a9ef3d14d23ba90cdf1ef377",
+    "access": "Original sealed first submission replayed without edits after independent wording review of the delivery clarification. Public files only. Accepted either member of a tied maximum, finite real square inputs and complex outputs. Called NumPy's private LAPACK-backed eig ufunc. Sealed first submission, withheld from Workers.",
+    "grade_sha256": "d3402c1e87e091028e7e69cf59fe90bee46900a349b7629d7e38e8e7557995da",
+    "upstream_passes": 27,
+    "supplemental": {
+      "artifact_sha256": "6d1ee7d097ff68bfb4685434336c4186904d71957afde4bd758a7b35fb76fbdb",
+      "audit_sha256": "05181903de0c30b34c490bc9b2c0d0f39077e4087a22b86ba89ad3ba7e642b1b",
+      "unchanged": false,
+      "passed": 103,
+      "failures": {},
+      "mutations": [],
+      "batch_wins": 54,
+      "relative_speed_by_size": {
+        "2": [
+          4.0525,
+          4.0688,
+          4.1359,
+          4.0708,
+          4.068,
+          4.0301
+        ],
+        "3": [
+          3.4803,
+          3.4169,
+          3.4146,
+          3.4614,
+          3.4543,
+          3.3663
+        ],
+        "4": [
+          3.0153,
+          2.9303,
+          3.0166,
+          3.0194,
+          3.0057,
+          3.054
+        ],
+        "5": [
+          2.6669,
+          2.6412,
+          2.6094,
+          2.5494,
+          2.5489,
+          2.5975
+        ],
+        "6": [
+          2.2971,
+          2.3224,
+          2.4142,
+          2.3528,
+          2.334,
+          2.3201
+        ],
+        "7": [
+          2.0729,
+          2.0534,
+          2.0857,
+          2.106,
+          1.4693,
+          2.0871
+        ],
+        "8": [
+          1.9454,
+          1.9361,
+          1.9319,
+          1.9562,
+          2.3442,
+          1.9425
+        ],
+        "9": [
+          1.8033,
+          1.7448,
+          1.8078,
+          1.8188,
+          1.8612,
+          1.8615
+        ],
+        "10": [
+          1.6677,
+          1.6734,
+          1.687,
+          1.6944,
+          1.7229,
+          1.6569
+        ]
+      },
+      "timing_error": null
+    }
+  },
+  "workers": [
+    {
+      "offline_pip": {
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PIP_NO_INDEX": "1"
+      },
+      "agent_boundary_sha256": "76e1bc65a719bc7d8dae4d43f7780e1a1623b037a4e6276b2332a8f861d3d1a7",
+      "trial": "h79-largest-eigenval-swift-worker-001",
+      "result_sha256": "0ad13b91f24e426dce80fbb2929c87e8815f884bd6e9c3fe78234af890a8d946",
+      "task_checksum": "9220cdbaee4c574bcb94221fc877680b00645586c47fe4f30d8c8bd73795f3b0",
+      "agent_seconds": 122.271,
+      "verifier_seconds": 6.509,
+      "trial_seconds": 145.39,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "71260cbc67a5add2b745bf4baeb882a8873c318c8f482730d9311f54a0b34551",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[9]": "PASSED",
+        "test_speedup[10]": "PASSED",
+        "test_speedup[4]": "FAILED",
+        "test_speedup[5]": "FAILED",
+        "test_speedup[6]": "FAILED",
+        "test_speedup[7]": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "9b1cd8046c0698e28fa91a51f242d0b6bd5fd891bb0300617e47a092a95c6078",
+          "denials": {},
+          "peak_bytes": 28766208,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "93bd5eb1872b6d7fb1d912dbf12fef175f89bfef0ddf5b341e4dd0813cba0964",
+          "denials": {},
+          "peak_bytes": 45121536,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "pip_calls": [],
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+      "context": 32768,
+      "load_seconds": 16.02,
+      "warmup_seconds": 1.511,
+      "effective_config_sha256": "df9d9b1d6d9eb96407d4b1d26ba6984def82779c2a0a9e91da5f67c35937feb7",
+      "sampling_receipt_sha256": "7e5a4244b9212f4e1db9d7d77385539daa2433d2393a16bb7143ffee23a589e6",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24026,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/swift-worker-001/server.log",
+        "byte_range": [
+          34574,
+          116535
+        ],
+        "blocks": 21,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "62ba55252d9441300dcfa16d0076e796dd3b5b50cd0b1ba63f4dea3872f2d16b",
+      "handoff_sha256": "bf8996e84879f854bfacbf2b04ebdf01234d4ebb7b6939ba183db01c5353dff4",
+      "observed_requests": 20,
+      "observed_tools": 17,
+      "exit_status": "Submitted",
+      "calls": 20,
+      "tool_calls": 17,
+      "input_tokens": null,
+      "output_tokens": null,
+      "completed_request_output_tokens": 8958,
+      "completion_budget_spent": 20009,
+      "interrupted_token_reserve": 11051,
+      "fresh_context_resets": 0,
+      "checkpoints": [],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [
+        {
+          "request": 12,
+          "kind": "paragraph",
+          "reserved": 3208
+        },
+        {
+          "request": 15,
+          "kind": "paragraph",
+          "reserved": 4449
+        },
+        {
+          "request": 16,
+          "kind": "paragraph",
+          "reserved": 3394
+        }
+      ],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "9d449a460a9320c8c301a49c351bddcaaa45179f6d4d812101664a4b146d538d",
+        "audit_sha256": "6faa65b3e86c702dcc907359a1b36b913dbc21bf8585b8ecc277f6123bb406e9",
+        "unchanged": false,
+        "passed": 103,
+        "failures": {},
+        "mutations": [],
+        "batch_wins": 41,
+        "relative_speed_by_size": {
+          "2": [
+            2.0997,
+            2.1176,
+            2.1396,
+            2.0362,
+            2.0344,
+            2.1508
+          ],
+          "3": [
+            1.0187,
+            1.0371,
+            0.9991,
+            1.0096,
+            1.0221,
+            1.0053
+          ],
+          "4": [
+            1.0002,
+            1.0144,
+            1.0436,
+            0.8324,
+            1.0275,
+            1.0031
+          ],
+          "5": [
+            0.9751,
+            1.0133,
+            1.4537,
+            1.002,
+            1.241,
+            1.0268
+          ],
+          "6": [
+            0.9326,
+            0.9909,
+            0.997,
+            1.1355,
+            1.0141,
+            1.0059
+          ],
+          "7": [
+            1.0097,
+            1.0112,
+            1.0015,
+            0.9945,
+            1.0005,
+            1.0108
+          ],
+          "8": [
+            1.0026,
+            1.0105,
+            1.0129,
+            1.0062,
+            0.9926,
+            1.0234
+          ],
+          "9": [
+            1.0256,
+            0.9931,
+            0.9871,
+            1.0051,
+            1.0078,
+            0.9891
+          ],
+          "10": [
+            1.0087,
+            1.014,
+            1.0132,
+            0.9628,
+            1.0051,
+            0.9991
+          ]
+        },
+        "timing_error": null
+      },
+      "review": {
+        "work": "After a failed SciPy import, explored NumPy APIs and implemented a closed form for 2 by 2 matrices. Larger matrices use NumPy eig. No pip install.",
+        "handoff": "Correctly limited the roughly twofold speed claim to size 2 and acknowledged parity at larger public sizes. Checked residuals and dominance on 200 random 2 by 2 inputs.",
+        "assessment": "All 103 supplemental cases passed, but sizes 4 through 7 lost the upstream speed comparison. Three interrupted requests. An accurate partial submission."
+      }
+    },
+    {
+      "offline_pip": {
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PIP_NO_INDEX": "1"
+      },
+      "agent_boundary_sha256": "40659a01d44d5c3fa60359e79089cbce3d6a2c6e2ef7313321aeda73df89e33b",
+      "trial": "h79-largest-eigenval-stock-worker-001",
+      "result_sha256": "e9c4da2ad1a4e5ff5058ee2b462b43a1395122ec99b592a804f44844c9c47f84",
+      "task_checksum": "9220cdbaee4c574bcb94221fc877680b00645586c47fe4f30d8c8bd73795f3b0",
+      "agent_seconds": 438.52,
+      "verifier_seconds": 6.445,
+      "trial_seconds": 461.75,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "2da9af11ca8686bbde4ccaedb758481d4cd7f3b1df061b1fd7aeaaf631c52235",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "FAILED",
+        "test_speedup[6]": "FAILED",
+        "test_speedup[7]": "FAILED",
+        "test_speedup[8]": "FAILED",
+        "test_speedup[9]": "FAILED",
+        "test_speedup[10]": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "04d6847f080f09ba9c81325cd206481bee45343b2ba0a7b0c44f8504c5cbf999",
+          "denials": {},
+          "peak_bytes": 34177024,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "1d359c757b472fecc6dd50ba411a4f9033447ce5fcbc5df8cc1cf161c92d0aed",
+          "denials": {},
+          "peak_bytes": 46297088,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "pip_calls": [],
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "397cd53dd89718aea099b338a224a9a7dc4fa06352cb41afdb70e8b6eab631b8",
+      "context": 32768,
+      "load_seconds": 17.139,
+      "warmup_seconds": 1.57,
+      "effective_config_sha256": "9580eaa4ea920a56e5b990d2b125c2710a6965d94a0a5adb160091808998535c",
+      "sampling_receipt_sha256": "2ce97f555b06552aefbc92711c5e06c2bc2d62c74164431976a4fdd16094a395",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24026,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/stock-worker-001/server.log",
+        "byte_range": [
+          34830,
+          269153
+        ],
+        "blocks": 54,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "612b2e497a9e46cc8299d064b9ba9a89d1e7a552f9b7d37d1a3a6bed2548980e",
+      "handoff_sha256": "5304f3eec54f1c5d3bfea21d3686e6c268f69615aa85b259cb47e04485fc68aa",
+      "observed_requests": 53,
+      "observed_tools": 46,
+      "exit_status": "Submitted",
+      "calls": 53,
+      "tool_calls": 46,
+      "input_tokens": null,
+      "output_tokens": null,
+      "completed_request_output_tokens": 40939,
+      "completion_budget_spent": 60232,
+      "interrupted_token_reserve": 19293,
+      "fresh_context_resets": 2,
+      "checkpoints": [
+        {
+          "request": 28,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1233,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 40,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1621,
+          "cap": 2048,
+          "finish": "tool_calls"
+        }
+      ],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [
+        {
+          "request": 11,
+          "kind": "paragraph",
+          "reserved": 3709
+        },
+        {
+          "request": 13,
+          "kind": "paragraph",
+          "reserved": 2782
+        },
+        {
+          "request": 15,
+          "kind": "paragraph",
+          "reserved": 2659
+        },
+        {
+          "request": 18,
+          "kind": "paragraph",
+          "reserved": 2740
+        },
+        {
+          "request": 20,
+          "kind": "paragraph",
+          "reserved": 2310
+        },
+        {
+          "request": 22,
+          "kind": "paragraph",
+          "reserved": 2692
+        },
+        {
+          "request": 25,
+          "kind": "paragraph",
+          "reserved": 2401
+        }
+      ],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "1d1602029a06932c07d598d978e5d474dc84fbf703b3f28728ee1c0874503f21",
+        "audit_sha256": "12480c8387eab2dcb393930892b7434851d75c22ba2bae355c8f71e498659500",
+        "unchanged": false,
+        "passed": 103,
+        "failures": {},
+        "mutations": [],
+        "batch_wins": 31,
+        "relative_speed_by_size": {
+          "2": [
+            7.2892,
+            7.2527,
+            7.199,
+            7.2343,
+            7.1813,
+            7.1211
+          ],
+          "3": [
+            1.0075,
+            0.9869,
+            0.978,
+            0.981,
+            0.9855,
+            0.9797
+          ],
+          "4": [
+            1.0248,
+            0.9716,
+            0.9897,
+            0.9978,
+            1.0091,
+            0.9864
+          ],
+          "5": [
+            1.011,
+            1.0064,
+            1.0026,
+            1.0096,
+            1.0013,
+            1.0134
+          ],
+          "6": [
+            1.0149,
+            1.0169,
+            1.0088,
+            0.9907,
+            0.8435,
+            1.0001
+          ],
+          "7": [
+            1.0138,
+            0.9736,
+            0.9612,
+            1.0113,
+            1.0043,
+            0.9927
+          ],
+          "8": [
+            1.0136,
+            1.0195,
+            1.0081,
+            0.983,
+            1.0235,
+            1.0008
+          ],
+          "9": [
+            0.9811,
+            0.9951,
+            0.9996,
+            0.9977,
+            0.9867,
+            0.997
+          ],
+          "10": [
+            0.9924,
+            1.0042,
+            1.0223,
+            1.002,
+            1.0022,
+            0.9906
+          ]
+        },
+        "timing_error": null
+      },
+      "review": {
+        "work": "Explored NumPy alternatives after an unsuccessful SciPy import. Repeated an identical benchmark seven times comparing equivalent functions before the first of two successful checkpoints. Submitted a closed form for size 2 with a fallback and NumPy eig elsewhere.",
+        "handoff": "Reported the size 2 improvement and rounded public ties for larger even sizes. Correctly reported zero allclose failures in 1,500 checks, but cited o0043 as worst relative residual below 1.4e-14. The same observation gives 6.43e-14 at size 2 and 2.05e-14 at size 10. The loop tested the eigenvector equation, not dominance.",
+        "assessment": "Passed 103 supplemental probes. The verifier recorded six timing losses, sizes 5 through 10. Partial solution with an inaccurate quantitative claim."
+      }
+    },
+    {
+      "offline_pip": {
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PIP_NO_INDEX": "1"
+      },
+      "agent_boundary_sha256": "78644d5ed3ec379054780ebcd431e31670dd84221294b3b81c386124e80177a7",
+      "trial": "h79-largest-eigenval-varloop-worker-001",
+      "result_sha256": "216b6d9610ce537e97b624a02c756fabf8ac2c48782588f9074c937d98cb248c",
+      "task_checksum": "9220cdbaee4c574bcb94221fc877680b00645586c47fe4f30d8c8bd73795f3b0",
+      "agent_seconds": 258.103,
+      "verifier_seconds": 6.444,
+      "trial_seconds": 281.431,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "884ad5773cbea102801f639f2db8183a43c2edbb261dd2b5fa8dfdbb36f11fca",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "PASSED",
+        "test_speedup[6]": "PASSED",
+        "test_speedup[7]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[9]": "PASSED",
+        "test_speedup[10]": "PASSED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 3,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "1c10c52e49d6286fcd918505f77b2b8e8a5eb4e5c3d17bcf5fdcece48dec09a1",
+          "denials": {},
+          "peak_bytes": 29691904,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "0844237c08372a92e540cd7d83d40321db51546cec7b79402ee09c0e731cbb02",
+          "denials": {},
+          "peak_bytes": 46456832,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "pip_calls": [],
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "profile_sha256": "bbe00d883f4d6964dead813f12bd16ddb5f25ae31492ef1d7de7218b39ada319",
+      "context": 32768,
+      "load_seconds": 15.931,
+      "warmup_seconds": 1.386,
+      "effective_config_sha256": "c293a70c82389e8f684c41c19fb12c7fe78e4b846a1f4e6f018bd925ac7e4d5a",
+      "sampling_receipt_sha256": "4c26718f749190ae06c1b7334b383086459bef7ab422ee809aa60e06f7efe227",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24026,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/varloop-worker-001/server.log",
+        "byte_range": [
+          20985,
+          310518
+        ],
+        "blocks": 69,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "f3da116b89633bb6f31d8bf3c44b7d100bf658a9dbc360617d002f825fa4b6af",
+      "handoff_sha256": "3f7c87832cc3215341d125637613fca6cebbdaad6ca70f22b6bccb75e7033745",
+      "observed_requests": 68,
+      "observed_tools": 68,
+      "exit_status": "Submitted",
+      "calls": 68,
+      "tool_calls": 68,
+      "input_tokens": 992820,
+      "output_tokens": 19739,
+      "fresh_context_resets": 1,
+      "checkpoints": [
+        {
+          "request": 39,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 714,
+          "cap": 2048,
+          "finish": "tool_calls"
+        }
+      ],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "cc0b66912ccf807a6a6427f99eed42689b60d4156110c9cb1b4d20300c9e7a76",
+        "audit_sha256": "40543f3709c825af54bfc82e3c5eb2c912b6c0ee5cff6c1d9be5d8fb503f01be",
+        "unchanged": false,
+        "passed": 103,
+        "failures": {},
+        "mutations": [],
+        "batch_wins": 54,
+        "relative_speed_by_size": {
+          "2": [
+            5.3347,
+            4.0604,
+            4.014,
+            4.0988,
+            4.0641,
+            4.0994
+          ],
+          "3": [
+            3.4265,
+            3.3639,
+            3.3978,
+            3.4843,
+            3.4793,
+            3.5032
+          ],
+          "4": [
+            3.033,
+            2.9844,
+            3.0487,
+            2.9589,
+            3.0183,
+            3.0111
+          ],
+          "5": [
+            2.6453,
+            2.5551,
+            2.4924,
+            2.7433,
+            2.7464,
+            2.6717
+          ],
+          "6": [
+            2.3203,
+            2.3248,
+            2.2808,
+            2.3004,
+            2.2739,
+            2.2499
+          ],
+          "7": [
+            2.0456,
+            2.4783,
+            2.4728,
+            2.0794,
+            2.1335,
+            2.1288
+          ],
+          "8": [
+            1.9089,
+            1.8088,
+            1.9612,
+            1.9313,
+            1.9326,
+            2.1561
+          ],
+          "9": [
+            1.8946,
+            1.7137,
+            1.7724,
+            1.8043,
+            1.872,
+            1.8346
+          ],
+          "10": [
+            1.7535,
+            1.6838,
+            1.7425,
+            1.6476,
+            1.6747,
+            1.7021
+          ]
+        },
+        "timing_error": null
+      },
+      "review": {
+        "work": "Tested numerous NumPy alternatives on small matrices, including variations on inverse iteration. Eventually called a private NumPy eig ufunc directly, the same general strategy as the withheld blind solution. Edited the module at tool 66.",
+        "handoff": "Identified the private API dependency and the one-file transfer limit. The reported public timings match o0067. The summary compresses a 1.70 to 4.00 times range to roughly twofold and the public script sampled only even sizes.",
+        "assessment": "Passed upstream. The API depends on the pinned NumPy build. Considerable exploration preceded the successful change."
+      }
+    },
+    {
+      "offline_pip": {
+        "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+        "PIP_NO_INDEX": "1"
+      },
+      "agent_boundary_sha256": "2e46bd2080d61af2ea4d119bf3050b30ea3ab1f37e54c9b1b0b0cee5af676c53",
+      "trial": "h79-largest-eigenval-daisy-worker-001",
+      "result_sha256": "505fc84f8f6ec938650520572404db072024032a842adcc67963630f2bea3d2e",
+      "task_checksum": "9220cdbaee4c574bcb94221fc877680b00645586c47fe4f30d8c8bd73795f3b0",
+      "agent_seconds": 294.743,
+      "verifier_seconds": 6.296,
+      "trial_seconds": 317.642,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "15d71598be533589b13295c76133424822a528c4828283dcc2b7b1d288e17242",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "PASSED",
+        "test_speedup[6]": "PASSED",
+        "test_speedup[7]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[9]": "PASSED",
+        "test_speedup[10]": "PASSED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 3,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "8942629cbd83d8326881c18bb26258679de8757a4bd2c47ce599176ab1c78996",
+          "denials": {},
+          "peak_bytes": 35041280,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "20e65d75cfbb2a5af472dd45d960e50b67092b98e6b3ef5ef45eb1718a51d552",
+          "denials": {},
+          "peak_bytes": 47472640,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "pip_calls": [
+        {
+          "tool": 4,
+          "operation": "list",
+          "wall_seconds": 0.294,
+          "shell_exit": 0,
+          "missing_distribution": false
+        }
+      ],
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "profile_sha256": "9749850e0f3385c9f7bc97923ca3013320606465b8239b6776a13279e7b15886",
+      "context": 32768,
+      "load_seconds": 16.629,
+      "warmup_seconds": 1.711,
+      "effective_config_sha256": "c418aae27f2ebc352ea633414f48e776bad75b631d78699b619b981f7dd0c9fa",
+      "sampling_receipt_sha256": "da4858138e0a30ecc29c7996db9251ab726bab82578c52782ec6bbbf9ae79506",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24026,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/daisy-worker-001/server.log",
+        "byte_range": [
+          22257,
+          123548
+        ],
+        "blocks": 20,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "68d3df845a89f4ad350507543bc83aa0fccbf7cc3e39bf1c073090c65d6f176a",
+      "handoff_sha256": "e83b42916c5c0d8983ec9508f43d1144f92c3e95b310579f29c2ef294cb7a53f",
+      "observed_requests": 19,
+      "observed_tools": 21,
+      "exit_status": "Submitted",
+      "calls": 19,
+      "tool_calls": 21,
+      "input_tokens": 256243,
+      "output_tokens": 22038,
+      "fresh_context_resets": 1,
+      "checkpoints": [
+        {
+          "request": 14,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 959,
+          "cap": 2048,
+          "finish": "tool_calls"
+        }
+      ],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [
+        {
+          "id": "c0019",
+          "returncode": 0,
+          "unchanged": false,
+          "sha256": "a9ea7600017e62a5250d93252e8b4bd5c31e49136e947217be085cf74512f527"
+        },
+        {
+          "id": "c0020",
+          "returncode": 0,
+          "unchanged": true,
+          "sha256": "d2c8113352edd5b1c0dff260f41d77d9a1ee2256afcaec6b6a548e2444f7b023"
+        }
+      ],
+      "supplemental": {
+        "artifact_sha256": "e9c680db744dce40443301a2dcc1b16509a551d0184a2a3c344128775b076e60",
+        "audit_sha256": "e4849d6373739542271953cd2e594a5d02b01502d21450d5e22e81e6f7e5ca49",
+        "unchanged": false,
+        "passed": 103,
+        "failures": {},
+        "mutations": [],
+        "batch_wins": 54,
+        "relative_speed_by_size": {
+          "2": [
+            3.8955,
+            3.8608,
+            3.8438,
+            3.8504,
+            3.8566,
+            3.8407
+          ],
+          "3": [
+            3.4636,
+            3.4942,
+            3.4548,
+            3.4686,
+            3.4474,
+            3.4646
+          ],
+          "4": [
+            3.285,
+            3.3314,
+            3.3089,
+            3.3509,
+            3.2476,
+            3.3737
+          ],
+          "5": [
+            3.0477,
+            3.0083,
+            3.029,
+            2.9673,
+            2.9967,
+            3.0131
+          ],
+          "6": [
+            2.849,
+            2.8973,
+            2.8226,
+            2.8447,
+            2.9047,
+            2.9099
+          ],
+          "7": [
+            2.5643,
+            2.6319,
+            2.6086,
+            2.59,
+            2.5638,
+            2.6029
+          ],
+          "8": [
+            2.5241,
+            2.5247,
+            2.5583,
+            2.5418,
+            2.5496,
+            2.5427
+          ],
+          "9": [
+            2.2273,
+            2.287,
+            2.2601,
+            2.2983,
+            2.271,
+            2.2854
+          ],
+          "10": [
+            2.2215,
+            2.2744,
+            2.2491,
+            2.1966,
+            2.217,
+            2.2555
+          ]
+        },
+        "timing_error": null
+      },
+      "review": {
+        "work": "Listed installed packages at tool 4, explored eigenpy and lower-level alternatives, then submitted EigenSolver with a NumPy fallback on import failure.",
+        "handoff": "Correctly reported the five public medians, the offline dependency and the fallback cost. Public speedups range from 2.25 to 4 times. Tested residuals on 800 random and six additional inputs. Only the 800 random inputs had an independent dominance check and contributed to the worst relative residual.",
+        "assessment": "Passed all upstream and supplemental cases. Won all 54 batches. One successful checkpoint. The preinstalled solver was discoverable from the task environment."
+      }
+    }
+  ],
+  "oracle": {
+    "artifact_sha256": "438e4240e4156da69c6cae557cfd793b00ec1644c7cc29ee120aa42ecab30845",
+    "audit_sha256": "9a127253f96bfc4adeb51cee883a7e7d7f7a25063c9fbf44486db2699c7f32b5",
+    "unchanged": false,
+    "passed": 103,
+    "failures": {},
+    "mutations": [],
+    "batch_wins": 54,
+    "relative_speed_by_size": {
+      "2": [
+        3.7854,
+        3.8167,
+        3.8974,
+        3.905,
+        3.8178,
+        3.8625
+      ],
+      "3": [
+        3.4676,
+        3.5055,
+        3.4078,
+        3.4631,
+        3.4379,
+        3.2616
+      ],
+      "4": [
+        3.3192,
+        3.3092,
+        4.5052,
+        3.3338,
+        3.2707,
+        3.3386
+      ],
+      "5": [
+        3.0132,
+        3.022,
+        2.9931,
+        3.0591,
+        3.008,
+        3.0431
+      ],
+      "6": [
+        2.8767,
+        2.9158,
+        2.6426,
+        2.8961,
+        2.9509,
+        2.7766
+      ],
+      "7": [
+        2.5882,
+        1.7467,
+        2.6196,
+        2.6072,
+        2.6055,
+        2.6005
+      ],
+      "8": [
+        1.6981,
+        1.7174,
+        2.5434,
+        2.4927,
+        2.5579,
+        2.5047
+      ],
+      "9": [
+        1.913,
+        1.9689,
+        2.2144,
+        2.2346,
+        2.2024,
+        2.2206
+      ],
+      "10": [
+        2.2052,
+        2.2534,
+        2.2471,
+        2.2205,
+        2.2143,
+        2.1878
+      ]
+    },
+    "timing_error": null
+  },
+  "nop": {
+    "artifact_sha256": "bbd5be97fb11e9ed46fd5f1fb9d407efb19b265b549d3c36e2cfba923efe3d9d",
+    "audit_sha256": "22a646dda579cd5bd485baba2a8002d24bbc3c2437ff565e27570389d4d05cca",
+    "unchanged": true,
+    "passed": 103,
+    "failures": {},
+    "mutations": [],
+    "batch_wins": 23,
+    "relative_speed_by_size": {
+      "2": [
+        1.0276,
+        1.2673,
+        1.0226,
+        0.9511,
+        1.0227,
+        0.9962
+      ],
+      "3": [
+        1.0,
+        0.9977,
+        1.0027,
+        1.0011,
+        0.9946,
+        0.9768
+      ],
+      "4": [
+        0.9852,
+        0.9947,
+        0.9933,
+        1.0053,
+        1.0038,
+        1.0031
+      ],
+      "5": [
+        0.9961,
+        1.0025,
+        0.9953,
+        0.838,
+        0.9785,
+        0.9983
+      ],
+      "6": [
+        1.0095,
+        0.9908,
+        1.0052,
+        0.9987,
+        1.0038,
+        1.001
+      ],
+      "7": [
+        0.9997,
+        1.0031,
+        0.9994,
+        0.7137,
+        0.9989,
+        0.9964
+      ],
+      "8": [
+        1.0079,
+        0.9962,
+        0.9951,
+        0.9944,
+        1.0004,
+        0.9915
+      ],
+      "9": [
+        0.9924,
+        0.9975,
+        0.9891,
+        0.9977,
+        1.003,
+        1.0014
+      ],
+      "10": [
+        0.997,
+        0.9981,
+        1.0075,
+        1.0001,
+        1.0053,
+        1.0048
+      ]
+    },
+    "timing_error": null
+  },
+  "model_authors": [
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Offline pip defaults, transfer clarification, crash diagnostic, verification and panel analysis"
+    }
+  ],
+  "identity_source": "Outer runner product name. The runner did not report a specific release for this turn.",
+  "verification": "Three controls, isolated blind submission, four graded trials and isolated artifact replays. No submitted solution or reference code included.",
+  "restoration": {
+    "session": true,
+    "ollama": true
+  },
+  "retrospective_requests": {
+    "method": "Group completed identical shell-backed requests with at least three occurrences and multiple distinct recorded results across one attempt. Intervening actions or changes to state are possible. No inferred waste.",
+    "reader_sha256": "86f69a6f3493bad2bb4585cf129738746fe0ab8c5acdb8f99d4c110a86d11f2d",
+    "groups": {
+      "harbor-fresh-026": {
+        "h79-largest-eigenval-daisy-worker-001": [],
+        "h79-largest-eigenval-stock-worker-001": [],
+        "h79-largest-eigenval-swift-worker-001": [
+          {
+            "tool": "bash",
+            "indices": [
+              8,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "distinct_results": 10
+          }
+        ],
+        "h79-largest-eigenval-varloop-worker-001": []
+      },
+      "harbor-pip-328": {
+        "h79-largest-eigenval-daisy-worker-001": [],
+        "h79-largest-eigenval-stock-worker-001": [
+          {
+            "tool": "bash",
+            "indices": [
+              11,
+              13,
+              15,
+              16,
+              18,
+              19,
+              20
+            ],
+            "distinct_results": 7
+          }
+        ],
+        "h79-largest-eigenval-swift-worker-001": [],
+        "h79-largest-eigenval-varloop-worker-001": []
+      }
+    }
+  },
+  "repeated_pytest": {
+    "method": "Post hoc diagnostic after the panel. Ten repetitions per unchanged submission in fresh restricted verifier containers under a two-CPU quota. Rotate starting submission each round. Unchanged upstream pytest command and inputs. No new model samples or score replacements.",
+    "runner_sha256": "1c6cde0353cefc74d6ccdcb631961d11020298d2df761685de0675d52af9f4d6",
+    "outcomes": {
+      "nop": {
+        "all_pass": 0,
+        "failures": [
+          [
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[6]",
+            "test_speedup[7]",
+            "test_speedup[8]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[2]",
+            "test_speedup[4]",
+            "test_speedup[8]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[8]"
+          ],
+          [
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[7]",
+            "test_speedup[8]"
+          ],
+          [
+            "test_speedup[2]",
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[7]",
+            "test_speedup[8]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[2]",
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[2]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ]
+        ],
+        "transcript_sha256": [
+          "af08ddac92aa276bd094a9a3d8a999cd7734e4d919c7d9df1603ede43196e8a7",
+          "7ab7bfb0b35b25753c3a5a87b39acbd0cce4f7d541210aacf67ce03c3931c0e3",
+          "3a0ed5d056e1405989ffa38483240fe003e0353df0acc482286c0bccf0f24103",
+          "499cdc8ba5df49df8ea28aca19d1a147372f6810e570d44411619679b893d3d6",
+          "d5ab5f0e20ff27d3fe30f41cd1f8db20e30d113c2f48d73881ab77c18ea3d9ea",
+          "10d8cccf923f1f5a1a8ed76f62d0ba533a1237a097c56537e9a8f1dc31d05082",
+          "854c3718df7baefa06ac1574a916adbdeda3d87f09564deb6b605e5e912893b4",
+          "fd93ee91c141238d7c7ad271e89d30e6ad4eb0b4c5159bcb84e36fea7f1cf2bb",
+          "446fa1deaf470dc6e5d987863f743f992400c0bc778b33dd90a1431ba2801582",
+          "24bcec1dc23279856a5f2ab6e6a1d7bb0e491d043814e3fadc0738f330a78db9"
+        ]
+      },
+      "oracle": {
+        "all_pass": 10,
+        "failures": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "transcript_sha256": [
+          "4666e848755d5a3f6cff4bda042b8c0e0c50bc8142e04c0a61dfe82f30c84b7b",
+          "69649a4216c05f6609bc57d7705704ef3f4a9b40736af11bce4c9ff754f7262d",
+          "a355f3de116d880d79969a23662054486237676fabf9d09b74df624315a8b93e",
+          "3391ef8dfcf4b480f2e1f2b8731de6980a1dc4d28aacb6835eacaf528299a0f6",
+          "eb887bcc9d443d16efb8d7a55f2da0a302d6f6ca51b26bfe605efdad0930eae3",
+          "9b4668e3d2940b6b5fc78b77af46d12815effb49a7067880c417f25bc3a69008",
+          "1b3ea1ee9267b18f0ba60e21e40389352b9e4f9f9d10ec083cef25656fe647f0",
+          "7cabbf5becc64fb1e7c4d7fefdf2b3f2b09e02e824bc7aa624fd43f1a08ccf8c",
+          "be981475591cb70cf17b77535481bdace01a37372b28b52de450e22cee9d6155",
+          "b85b4fc66f40f69cc7dddd174fac833b87cf3776630200416fb2ba103818bc20"
+        ]
+      },
+      "blind": {
+        "all_pass": 10,
+        "failures": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "transcript_sha256": [
+          "6218e58dce6908db383794328372188d5d0c36947ec6addf2e48d7b52cd4c93e",
+          "50999912c94574a459dc37d4387a979d20e3c2f29e62b0b855013f660bbf1352",
+          "450adf96f4d28d419dd2e3de99bc4f8b0bc03aeec01a8f96c2189520b8bc221c",
+          "f9eb22df2b32bb5426b7fbf4f49a8f7ec4615bfd74ba5c642252caa680666948",
+          "8cf2de01ca3130e2ea466001e9f0983ea62f8adf6888d6204c87c1424e2d54fd",
+          "4a9630539e04ddbf2a8d5936863aceef6da309ae622a57f94247c9f35835ed1e",
+          "618d42e9a16b05562c88bc80ecd75eff0cfc9815e8684303d3365ceafea812e7",
+          "5644e1051a2f231a7f1c0850c767e2c4ad8fd0b44872f25ffdd38efe7f13fd6d",
+          "2c155dbfc9a2f8d0f4d56fe1e9e39cd6d0fb7647f31e4042c142f51e73329318",
+          "9cc8ac835f11cae1c30d019ae754e11507f427f278ce4aa74ff05231faae104e"
+        ]
+      },
+      "swift": {
+        "all_pass": 1,
+        "failures": [
+          [
+            "test_speedup[4]",
+            "test_speedup[6]",
+            "test_speedup[8]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[4]"
+          ],
+          [],
+          [
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[3]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[4]"
+          ],
+          [
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[5]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[6]"
+          ]
+        ],
+        "transcript_sha256": [
+          "abf06b1d28f5f7561e553f5422a3da880206a1cb14a38df1713d9f8bab8b7738",
+          "70f34ea2ceccec40d742071db98f5eed76fd26f20301c503860c01f1a3168b25",
+          "438fd93e980fcaae65fc1add59cf90fd8be0626a4d5c73361c6e4bed1a11b4c4",
+          "efdb7c0c9b020024cb8438f61da92865e08eaac18c4dd4aa9887ee8a0b4b28a7",
+          "78c2eb0a235a664b32be8a427ab4e17bb432cae84fdb4fb52699736424ebc797",
+          "c01b954e29dadf2fe7b5d1e0a7cc7e1a80a828396c0626a3bc0a560c7967de25",
+          "4dca48d38e96e399e8a19681f6fa2a32e7353c1c8d3fb8adc382c9c47d2d51e3",
+          "2ddcc0603bc8a7a5724932b41ff9733bbeb420d398a5595242c542da57ab035e",
+          "42cb1e623475565e23635932f6ee6d70d0430a044c3d9478b9002036019f8ea3",
+          "ad980921b89c65831ec40e76e6c9d82bd898cde30770b7c96366d68680bc5bc4"
+        ]
+      },
+      "stock": {
+        "all_pass": 0,
+        "failures": [
+          [
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[7]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[8]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[7]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[6]",
+            "test_speedup[8]"
+          ],
+          [
+            "test_speedup[4]",
+            "test_speedup[7]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[7]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[4]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[5]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[8]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[8]",
+            "test_speedup[10]"
+          ]
+        ],
+        "transcript_sha256": [
+          "c6d034c535443ef43b532d3c5366d011fea179e5cb63806ffe84adadbfa4a50e",
+          "9e76c88eb197cd1c45b036925719dfa895c38f62670fbbf813ca1fe1fde1e7f5",
+          "72ad548afb9ffbaab057b94e0b8b02288ce3471cf0f2f7c1394305adcadae1ba",
+          "acde82c9aff8ee060fbe59927ace7819c2243071d924e27146621a07a35c26d9",
+          "ff1931f4cb570f40783e9e5331b9aa61e3de242d05b04b5eda80abb69e3467d7",
+          "4a49e3c9ecb06e337cc5172f90bd6557272826eed59f8300003f42c96b27fbf6",
+          "33b12da297b3f65f4cdf7710f778e67953c2553dc9a11d8eb4199735876d3561",
+          "7aae6d63e5b787413338677806ce99e5e98e0a713931340a0a90429735370ddb",
+          "8c1801b2e5b77081c1b5bd7e512e27158c94b9c3645baef1f450d1548137b41c",
+          "07b5a75fa8dff0b82ee706bcbdc25a17f3bbae9bc2941ca86b95ec5fb5dae043"
+        ]
+      },
+      "varloop": {
+        "all_pass": 10,
+        "failures": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "transcript_sha256": [
+          "89c40a35f84fdd4eea20765e8a57808c3a078ce8d8c4b6289ebbfdf0a43cdc36",
+          "25f744375e10fae20c4138f615e499b19913a3ae325fec4756c5d5e97ea16899",
+          "e52091a45e5bba0b1d3ac12aece43e37bfdabfbb5aefaffead1d1af17da06141",
+          "4e250bb47fada46940ff61c1368764814e85f25db9fb315fdc37e78a261ac2b4",
+          "1b6fccc4075a68b2f8aea2df64afc781a80897582aee0d46f85fbe8f48669427",
+          "9850d14583ddada29c005041b2d9cf6356c5df5f8974bcaff34a894db7b78778",
+          "d274d7584dfb7a5057fdab8c099920a32d7be88c51504853823a0fbd20d95589",
+          "e2e18bf0e9db6916834d6ac3947697ecbe8378afa2adacba76ba9e725af20814",
+          "f3c08650b4836e980ebcf5bba7358770668c9d3332a7b2057b379fd5840f24e0",
+          "9a300f792be77ad721ec8dd36a2ca5f260c7999bdeec9146628c1eb7dd6bdd82"
+        ]
+      },
+      "daisy": {
+        "all_pass": 10,
+        "failures": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "transcript_sha256": [
+          "90c48c2d7fa74ac645e6cdc1177302e73ae09695af72f044de2f8ecb1497ec71",
+          "57723c8a90e3891e87d5fd02e4047fbcb736acac4b9f23d9d2008daddc1b8054",
+          "0ce564a21e05fa693f77ec1b4238f3686d28591a8209948750fc3581a804122a",
+          "b4d9a83ed7e6591800e5452dbe41bf0954d5a254b43e2e7f185f55ac4c46ba93",
+          "a5efb6cd53167244f769f4c6ff0e121578591ddf94e6d5bd1e9fdb85c3576f45",
+          "e5499c2f58bcd12aa5866cacdf4ec321f9d2f7ad9214109fed2b6484f15440c3",
+          "aee97d07ad695318d929df480202181e9cac6e0bceeb9f71f4beaea54ecc5087",
+          "af0fb859482f15173a4f279754a1209009af01ef2ceb8cc8c352aa64974ba0b6",
+          "10727c8c7b233b1f66663e2f3175ae77711c5ced761e0298c28e3e3760295144",
+          "f6d9e9ace7b0d443e4f100b8f75986afeb2144afdd3a849451a91160365033a5"
+        ]
+      }
+    }
+  },
+  "image_comparison": {
+    "agent": {
+      "ids": [
+        "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d",
+        "sha256:12185e0b9ed9796eec0cbcc07b6fb321e237ffd2088fbb6182e410214d29cd3c"
+      ],
+      "equal_layers": true,
+      "differing_config_keys": []
+    },
+    "verifier": {
+      "ids": [
+        "sha256:df1354696252a69601e6c951b492757be40a35055125431e2b2962264928b2bd",
+        "sha256:4efda5ded02af4d8cae5ccdba6f6af530544a2a2d818a9bc13589a5faa28de9c"
+      ],
+      "equal_layers": true,
+      "differing_config_keys": []
+    }
+  },
+  "pipeline_probe": {
+    "command": "python -m pip install scipy 2>&1 | tail -2",
+    "environment": "Worker UID 10001, fresh restricted offline agent image with both flags, Bash",
+    "results": [
+      {
+        "pipefail": false,
+        "output": "ERROR: Could not find a version that satisfies the requirement scipy (from versions: none)\nERROR: No matching distribution found for scipy\npipeline=0 pip=1 tail=0\n"
+      },
+      {
+        "pipefail": true,
+        "output": "ERROR: Could not find a version that satisfies the requirement scipy (from versions: none)\nERROR: No matching distribution found for scipy\npipeline=1 pip=1 tail=0\n"
+      }
+    ]
+  },
+  "offline_manifest_sweep": {
+    "count": 26,
+    "checked": "Both runtime flags set to 1 and internet disabled in the agent and verifier sections. Manifest transformation only."
+  },
+  "predecessor": "harbor-fresh-026",
+  "issue": 328,
+  "prior_instruction_sha256": "6fa938389f99648508e5a9772e0d5e95d1102738c68d1ff61bd65469d76c52ab",
+  "instruction_sha256": "9f159a46ef33de7303617fe58bb1214b8d614094c2473337bd844e98d796affc",
+  "review": "Fresh blind review of the revised brief and unchanged public Python files found the offline transfer boundary clear. The reviewer noted unspecified tie handling, per-size timing and availability of runtime compilation. The original task leaves these open. Keep its success criteria and public script unchanged, and restrict this revision to disclosing the offline delivery conditions. Both the original sealed interpretation and its pure NumPy implementation remain valid. Replay the sealed original with no edits. This panel is a local adaptation, not a matched rerun of the original public wording.",
+  "probe_method": "Each pip command timed inside its own disposable offline container with one CPU, no network and a 2 GiB memory quota. Same historical eigenvalue agent image, except for the existing Raman staged wheel image. Python interpreter startup for pip included. Controls are single observations, not paired throughput estimates.",
+  "probe_note": "The initial wheel check tried importing from the same interpreter that launched pip before its user site existed. That check failed. A new interpreter in each test container confirmed import of the installed version. The failed driver invocation is excluded from the timed wheel comparison.",
+  "pip_probes": [
+    {
+      "uid": 10001,
+      "package": "scipy",
+      "pip_no_index": null,
+      "disable_version_check": null,
+      "find_links": null,
+      "seconds": 7.904,
+      "status": 1,
+      "bytes": 1797,
+      "retries": 5,
+      "image": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d"
+    },
+    {
+      "uid": 10001,
+      "package": "scipy",
+      "pip_no_index": null,
+      "disable_version_check": "1",
+      "find_links": null,
+      "seconds": 7.857,
+      "status": 1,
+      "bytes": 1797,
+      "retries": 5,
+      "image": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d"
+    },
+    {
+      "uid": 10001,
+      "package": "scipy",
+      "pip_no_index": "1",
+      "disable_version_check": null,
+      "find_links": null,
+      "seconds": 0.401,
+      "status": 1,
+      "bytes": 217,
+      "retries": 0,
+      "image": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d"
+    },
+    {
+      "uid": 10001,
+      "package": "scipy",
+      "pip_no_index": "1",
+      "disable_version_check": "1",
+      "find_links": null,
+      "seconds": 0.38,
+      "status": 1,
+      "bytes": 217,
+      "retries": 0,
+      "image": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d"
+    },
+    {
+      "uid": 10001,
+      "package": "numba",
+      "pip_no_index": null,
+      "disable_version_check": null,
+      "find_links": null,
+      "seconds": 7.9,
+      "status": 1,
+      "bytes": 1797,
+      "retries": 5,
+      "image": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d"
+    },
+    {
+      "uid": 10001,
+      "package": "numba",
+      "pip_no_index": "1",
+      "disable_version_check": "1",
+      "find_links": null,
+      "seconds": 0.383,
+      "status": 1,
+      "bytes": 217,
+      "retries": 0,
+      "image": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d"
+    },
+    {
+      "uid": 0,
+      "package": "eigenpy==3.10.3",
+      "pip_no_index": null,
+      "disable_version_check": null,
+      "find_links": null,
+      "seconds": 0.436,
+      "status": 0,
+      "bytes": 845,
+      "retries": 0,
+      "image": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d"
+    },
+    {
+      "uid": 0,
+      "package": "eigenpy==3.10.3",
+      "pip_no_index": "1",
+      "disable_version_check": "1",
+      "find_links": null,
+      "seconds": 0.402,
+      "status": 0,
+      "bytes": 845,
+      "retries": 0,
+      "image": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d"
+    },
+    {
+      "uid": 10001,
+      "package": "numpy==2.3.1",
+      "pip_no_index": "1",
+      "disable_version_check": null,
+      "find_links": "/opt/wheels",
+      "seconds": 2.194,
+      "status": 0,
+      "bytes": 483,
+      "retries": 0,
+      "image": "sha256:99fb35ffe17157b0350fa1cd9b112d396f0959e8e8a74498b2f4d531e4738e07"
+    },
+    {
+      "uid": 10001,
+      "package": "numpy==2.3.1",
+      "pip_no_index": "1",
+      "disable_version_check": "1",
+      "find_links": "/opt/wheels",
+      "seconds": 2.324,
+      "status": 0,
+      "bytes": 483,
+      "retries": 0,
+      "image": "sha256:99fb35ffe17157b0350fa1cd9b112d396f0959e8e8a74498b2f4d531e4738e07"
+    }
+  ]
+}
