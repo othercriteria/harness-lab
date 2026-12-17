@@ -28,6 +28,8 @@ FIELDS = ("role", "content", "reasoning_content", "tool_calls", "tool_call_id")
 HISTORICAL_EXECUTION_TOOLS = frozenset(
     {
         "bash",
+        "starter_bash",
+        "starter_job",
         "edit_file",
         "write_file",
         "read_file",

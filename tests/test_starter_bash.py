@@ -3,11 +3,13 @@
 import json
 import sys
 import tempfile
+import time
 import unittest
 from importlib import import_module
 from pathlib import Path
 from types import SimpleNamespace
 
+from harness_lab.context.recovery import FreshContext, visible_message
 from harness_lab.runtime.control import UnsafeCleanup
 
 starter = import_module("examples.harbor-terminus.starter_bash")
@@ -50,6 +52,102 @@ class StarterTests(unittest.TestCase):
             self.output / f"tool-{n:03}",
             available,
         )
+
+    def reset_after(self, *actions, asynchronous=True):
+        self.addCleanup(self.job.close)
+        env = self.env
+        env.calls = 0
+        env.agent_deadline = time.monotonic() + 300
+        env.tool_call_limit = 20
+        model = SimpleNamespace(
+            calls=len(actions),
+            completion_tokens=10,
+            limits={"step_limit": 20, "total_completion_token_limit": 1000},
+        )
+        policy = {
+            "after_elapsed_agent_fraction": 0.5,
+            "min_remaining_agent_seconds": 180,
+        }
+        reset = FreshContext(self.output, policy, env)
+        reset.start(env.agent_deadline, 705)
+        messages = [
+            {"role": "system", "content": "system"},
+            {"role": "user", "content": "task"},
+        ]
+        for n, (name, args) in enumerate(actions, 1):
+            env.calls = n
+            result = self.call(n, name, asynchronous=asynchronous, **args)
+            call = {
+                "type": "function",
+                "id": str(n),
+                "function": {"name": name, "arguments": json.dumps(args)},
+            }
+            reply = {"role": "assistant", "content": "", "tool_calls": [call]}
+            observation = {
+                "role": "tool",
+                "tool_call_id": str(n),
+                "content": json.dumps(result),
+            }
+            messages.extend([reply, observation])
+            reset.completed_cycle(reply, [observation])
+        proc = self.job.proc
+        self.assertTrue(reset.before_query(messages, model))
+        self.assertIs(self.job.proc, proc)
+        self.assertEqual(env.calls, len(actions))
+        self.assertEqual(len(reset.project(messages)), 3)
+        archived = sorted(env.history_archive.glob("m[0-9]*.json"))
+        self.assertEqual([json.loads(p.read_bytes()) for p in archived], messages[:-1])
+
+    def test_reset_while_running_then_poll_and_cancel(self):
+        self.reset_after(
+            ("starter_bash", {"command": "wait"}),
+            ("starter_job", {"handle": "starter-1"}),
+        )
+        terminal = self.output / "starter-terminal.json"
+        self.assertFalse(terminal.exists())
+        self.assertEqual(
+            self.call(3, "starter_job", handle="starter-1")["starter_job"]["state"],
+            "running",
+        )
+        self.call(4, "starter_job", handle="starter-1", cancel=True)
+        job = json.loads(terminal.read_bytes())["job"]
+        self.assertEqual(job["state"], "cancelled")
+        self.assertTrue(job["quiescence"]["verified"])
+
+    def test_reset_after_cancellation_keeps_terminal_receipt(self):
+        self.reset_after(
+            ("starter_bash", {"command": "wait"}),
+            ("starter_job", {"handle": "starter-1", "cancel": True}),
+        )
+        terminal = self.output / "starter-terminal.json"
+        original = terminal.read_bytes()
+        self.assertEqual(
+            self.call(3, "starter_job", handle="starter-1")["starter_job"],
+            json.loads(original)["job"],
+        )
+        self.assertEqual(terminal.read_bytes(), original)
+
+    def test_reset_after_completion_does_not_restart_job(self):
+        self.reset_after(("starter_bash", {"command": "quick"}), asynchronous=False)
+        self.assertEqual(self.job.terminal["state"], "finished")
+        self.assertEqual(
+            self.call(2, "starter_bash", command="again")["returncode"], -1
+        )
+
+    def test_history_rejects_unknown_starter_names(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported historical tool"):
+            visible_message(
+                {
+                    "role": "assistant",
+                    "tool_calls": [
+                        {
+                            "id": "a",
+                            "type": "function",
+                            "function": {"name": "starter_other", "arguments": "{}"},
+                        }
+                    ],
+                }
+            )
 
     def test_enrollment_and_control_arguments_are_restricted(self):
         for mode, expected in [
