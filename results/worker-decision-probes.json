@@ -1,0 +1,3586 @@
+{
+  "base": "f887fed7130972e446d3b5caaa8ebe7d648db8f3",
+  "profiles": {
+    "swift": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "stock": "inkling-iq4nl-b13171-32k-dspark-n7",
+    "varloop": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+    "daisy": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
+  },
+  "probes": {
+    "effort": {
+      "freeze_sha256": "6ba3f6541c7229a8d78db4362a5b4fb143d78e3e2ae4c7e1cbc764e3485bdc73",
+      "design": "Sealed one-response pairs. Identical previous-request prefill from scratch with one throwaway token per arm, blocked non-streamed continuation, original seed, no proposal execution. First supported lower rendering among low, disabled thinking, none. Baseline always inherited, no changes to cumulative trial budgets. No claims about reliability or end-to-end outcome.",
+      "pairs": [
+        {
+          "model": "daisy",
+          "name": "circuit",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-daisy-worker-001",
+          "request": 5,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "0cc8b2a4eb3b125c744c57570cbe7ace03f8b5b0ce4d32ae91daf6688970c24d",
+          "prime_sha256": "79c59920e73881231383b33d2e12f6224c8f09813a9e95c45005e8e148ab52ab",
+          "hint": null,
+          "arms": [
+            {
+              "name": "circuit",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 5,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "005234b44bbd34fc742c4568dea2dac92f1adc9dd3c57f8d764c488a83dcadc5",
+              "seconds": 30.046,
+              "prime_cache": 0,
+              "prime_tokens": 16927,
+              "common_with_prime": 3,
+              "common_with_default": 3,
+              "prompt_tokens": 11000,
+              "cache": 0,
+              "processed": 11000,
+              "prefill_ms": 3952.6,
+              "generated": 2048,
+              "decode_ms": 25651.22,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 6755,
+              "request_sha256": "96abc9f0b41b74b9f253c247e60ff83d9381d6a1834d01ab55cdeafb73c769b9",
+              "seed": 24025
+            },
+            {
+              "name": "circuit",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 5,
+              "config": null,
+              "sha256": "489f0110cfe5cef890557d0065003eac5efc0cf715cc5c33eec8bc44884c1c2f",
+              "seconds": 30.294,
+              "prime_cache": 0,
+              "prime_tokens": 16927,
+              "common_with_prime": 4290,
+              "common_with_default": 10974,
+              "prompt_tokens": 10974,
+              "cache": 4033,
+              "processed": 6941,
+              "prefill_ms": 2589.85,
+              "generated": 2048,
+              "decode_ms": 27212.99,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 6049,
+              "request_sha256": "c18eef8db87fbebe9cb0b2e7f19d43b2d01a90467dead64444c3876c60a3707f",
+              "seed": 24025
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "daisy",
+          "name": "circuit-repair",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-daisy-worker-001",
+          "request": 6,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "344ff8ba7ffd3fe356a398e38ac028830c4b59af47df1b48fc29fe3ece1f9d43",
+          "prime_sha256": "0cc8b2a4eb3b125c744c57570cbe7ace03f8b5b0ce4d32ae91daf6688970c24d",
+          "hint": null,
+          "arms": [
+            {
+              "name": "circuit-repair",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 6,
+              "config": null,
+              "sha256": "f125f0b5d5c87366610b94b330ec99c6f93707d1461beb90b0c1165c73f62ab4",
+              "seconds": 25.66,
+              "prime_cache": 0,
+              "prime_tokens": 10974,
+              "common_with_prime": 10970,
+              "common_with_default": 11130,
+              "prompt_tokens": 11130,
+              "cache": 10970,
+              "processed": 160,
+              "prefill_ms": 443.35,
+              "generated": 2048,
+              "decode_ms": 25175.31,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 5758,
+              "request_sha256": "4e4990544bc9616c237d29cf2629de208afb483bbb359232e475eab2f161cd6d",
+              "seed": 24025
+            },
+            {
+              "name": "circuit-repair",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 6,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "ad774803893935b85bde1d7581dab06fd5d2ba1d5124bd05a944551c0fd41600",
+              "seconds": 25.139,
+              "prime_cache": 0,
+              "prime_tokens": 10974,
+              "common_with_prime": 3,
+              "common_with_default": 3,
+              "prompt_tokens": 11156,
+              "cache": 10996,
+              "processed": 160,
+              "prefill_ms": 421.87,
+              "generated": 2048,
+              "decode_ms": 24239.46,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 5673,
+              "cache_exceeds_shared_prefix": true,
+              "request_sha256": "acdbc9bb444d06e0217b4c89c8301b8a5d2225aa6859c0dafbe6a71a61271b36",
+              "seed": 24025
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "daisy",
+          "name": "scheme",
+          "campaign": "worker-recovery-310",
+          "trial": "h79-schemelike-metacircular-eval-daisy-worker-001",
+          "request": 8,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "67e92da755923553e3ae951e74aefe2f21393a3013f06f458507b130c7c3e02e",
+          "prime_sha256": "646ae61a024816dc076d4c39dea591564df39491ebac031f1c8ba907f69c139b",
+          "hint": null,
+          "arms": [
+            {
+              "name": "scheme",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 8,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "a943ba3eef874f1a93ee4b14c1c447f5435a2fd1e4de74b5845e06609c828dfe",
+              "seconds": 32.723,
+              "prime_cache": 0,
+              "prime_tokens": 23457,
+              "common_with_prime": 3,
+              "common_with_default": 3,
+              "prompt_tokens": 17441,
+              "cache": 3709,
+              "processed": 13732,
+              "prefill_ms": 5047.09,
+              "generated": 2048,
+              "decode_ms": 26951.9,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 8206,
+              "cache_exceeds_shared_prefix": true,
+              "request_sha256": "0baf0fc65738a17d43174f0047610ccf8e6136c62e8504a8e56e54cdacaafeee",
+              "seed": 24022
+            },
+            {
+              "name": "scheme",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 8,
+              "config": null,
+              "sha256": "eef58dcca387014a580c7afa23b09ae097d5d98be7fbe495f8976f3f4d7a7ea1",
+              "seconds": 32.834,
+              "prime_cache": 0,
+              "prime_tokens": 23457,
+              "common_with_prime": 4032,
+              "common_with_default": 17415,
+              "prompt_tokens": 17415,
+              "cache": 3683,
+              "processed": 13732,
+              "prefill_ms": 4981.31,
+              "generated": 2048,
+              "decode_ms": 27281.77,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 8361,
+              "request_sha256": "bdefef6687a3e30f31a4f9c4141148cbd20ed4bbd22544d84f5834f74fc76028",
+              "seed": 24022
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "daisy",
+          "name": "portfolio",
+          "campaign": "harbor-fresh-024",
+          "trial": "h79-portfolio-optimization-daisy-worker-001",
+          "request": 11,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "7ae1b6fecae136755c2f5d39642518dab27eda06ff47024be108f1aaa27b3b23",
+          "prime_sha256": "5ae52ec64cfe673350e22f9bf992c9235eb51e7c6a9504b20fc0ee526a07a57d",
+          "hint": null,
+          "arms": [
+            {
+              "name": "portfolio",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 11,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "72e871f5d868b604071c2f6ff1a0347b4235d1c61bc6067e41c83a59751bbe2f",
+              "seconds": 17.344,
+              "prime_cache": 0,
+              "prime_tokens": 17589,
+              "common_with_prime": 3,
+              "common_with_default": 3,
+              "prompt_tokens": 15585,
+              "cache": 0,
+              "processed": 15585,
+              "prefill_ms": 5491.17,
+              "generated": 925,
+              "decode_ms": 11395.52,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 2080,
+              "reasoning_bytes": 1112,
+              "request_sha256": "cb8fc5648e0db445ef012ac99000e495b55ec9178a1d4ef5589cb4fbbee1269a",
+              "seed": 24024,
+              "summary_bytes": 1531,
+              "summary_words": 203
+            },
+            {
+              "name": "portfolio",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 11,
+              "config": null,
+              "sha256": "ec33532411de0d6c8d1d3ef6a2d54eccbc0194c2cba6bf52285c3dd360132d4a",
+              "seconds": 16.254,
+              "prime_cache": 0,
+              "prime_tokens": 17589,
+              "common_with_prime": 3950,
+              "common_with_default": 15559,
+              "prompt_tokens": 15559,
+              "cache": 3683,
+              "processed": 11876,
+              "prefill_ms": 4308.75,
+              "generated": 949,
+              "decode_ms": 11480.25,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1904,
+              "reasoning_bytes": 1088,
+              "request_sha256": "68557e47d8c272f62554c0c8a465d9e3b7b8aaaeecba141c1cf193fe6d774bef",
+              "seed": 24024,
+              "summary_bytes": 1364,
+              "summary_words": 193
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "daisy",
+          "name": "distribution",
+          "campaign": "harbor-fresh-023",
+          "trial": "h79-distribution-search-daisy-worker-001",
+          "request": 4,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "051c954e20fa5cf465e46ffa1683514fc7703da1aa17e547ef681313e1d9a3b1",
+          "prime_sha256": "b8e6959e8f495e97dc0db1a88edb7a87b042d0e46159e8ce25923523017c4d04",
+          "hint": null,
+          "arms": [
+            {
+              "name": "distribution",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 4,
+              "config": null,
+              "sha256": "346eec8a4cc64ef71522a963ca68e12dbc60727be40d18757bb0b84ae0d2219e",
+              "seconds": 11.792,
+              "prime_cache": 0,
+              "prime_tokens": 22153,
+              "common_with_prime": 4046,
+              "common_with_default": 9296,
+              "prompt_tokens": 9296,
+              "cache": 3683,
+              "processed": 5613,
+              "prefill_ms": 2147.83,
+              "generated": 781,
+              "decode_ms": 8965.88,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1567,
+              "reasoning_bytes": 806,
+              "request_sha256": "359cffa2351f1fd10d81bdfc9b3853e4a3e1847e33c9d73c1fa7916520a4917a",
+              "seed": 24023,
+              "summary_bytes": 1217,
+              "summary_words": 159
+            },
+            {
+              "name": "distribution",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 4,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "eaf51edcb7781b030c57afec30f75cb79615e7ed48d11b36ac7ee8381dad2545",
+              "seconds": 11.883,
+              "prime_cache": 0,
+              "prime_tokens": 22153,
+              "common_with_prime": 3,
+              "common_with_default": 3,
+              "prompt_tokens": 9322,
+              "cache": 0,
+              "processed": 9322,
+              "prefill_ms": 3376.06,
+              "generated": 696,
+              "decode_ms": 7961.16,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1673,
+              "reasoning_bytes": 190,
+              "request_sha256": "a32acc5939a25983a64ff47b476d311e614512886779d84ad6d54fee481174f2",
+              "seed": 24023,
+              "summary_bytes": 1340,
+              "summary_words": 163
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "stock",
+          "name": "portfolio",
+          "campaign": "harbor-fresh-024",
+          "trial": "h79-portfolio-optimization-stock-worker-001",
+          "request": 14,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "e3a093b89e5a832f0d6ed884668640d81804f9776155859dd9f2e5f74263c9ff",
+          "prime_sha256": "ac2f53964da5fa8a6480c7b20b498c4bcc9e33b6d7c64d31efad0a7c86d14096",
+          "hint": null,
+          "arms": [
+            {
+              "name": "portfolio",
+              "model": "stock",
+              "arm": "keep",
+              "request": 14,
+              "config": null,
+              "sha256": "395433f4afaa7c1f4e7e47311e2f9e623bba0770b0f37d3e16654462ba23f75b",
+              "seconds": 8.53,
+              "prime_cache": 0,
+              "prime_tokens": 24006,
+              "common_with_prime": 24006,
+              "common_with_default": 27848,
+              "prompt_tokens": 27848,
+              "cache": 24006,
+              "processed": 3842,
+              "prefill_ms": 1861.66,
+              "generated": 662,
+              "decode_ms": 6545.63,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1951,
+              "reasoning_bytes": 190,
+              "request_sha256": "b580379956fee8d00b03dbe1677f1beff6fcda5a9b1b6fc4362689565890c061",
+              "seed": 24024,
+              "summary_bytes": 1931,
+              "summary_words": 278
+            },
+            {
+              "name": "portfolio",
+              "model": "stock",
+              "arm": "lower",
+              "request": 14,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "63f184d02f72e521a64dba067c36349939aa22736b20c4594006fe44a79645e2",
+              "seconds": 14.79,
+              "prime_cache": 0,
+              "prime_tokens": 24006,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 27848,
+              "cache": 0,
+              "processed": 27848,
+              "prefill_ms": 9242.22,
+              "generated": 557,
+              "decode_ms": 5105.16,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1668,
+              "reasoning_bytes": 151,
+              "request_sha256": "2d0ccf0236ab347201529a3bfbefc25217a93dd2be853df866444c09ac85bb05",
+              "seed": 24024,
+              "summary_bytes": 1646,
+              "summary_words": 211
+            }
+          ],
+          "original_profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "stock",
+          "name": "scheme",
+          "campaign": "harbor-fresh-022",
+          "trial": "h79-schemelike-metacircular-eval-stock-worker-001",
+          "request": 17,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "530c18dc32fbcde3e8afb6d552c76a50dcc4eec7614ec88efbecde110bfbe607",
+          "prime_sha256": "49f3e8e79023591f6096a89068ccbb24c307214fb40a7fa1b8a97e8c11208b43",
+          "hint": null,
+          "arms": [
+            {
+              "name": "scheme",
+              "model": "stock",
+              "arm": "lower",
+              "request": 17,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "beb70cf768fe5a7902d02dae964750ecd328b43674c74915b78934bb6c698497",
+              "seconds": 24.709,
+              "prime_cache": 0,
+              "prime_tokens": 24086,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 27936,
+              "cache": 0,
+              "processed": 27936,
+              "prefill_ms": 9573.96,
+              "generated": 1345,
+              "decode_ms": 14721.32,
+              "finish": "tool_calls",
+              "parsed": [],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 4521,
+              "reasoning_bytes": 213,
+              "request_sha256": "7e928ec3af1d6f3f1e88502b065be825091be98a21295f428d38bb3dd89be450",
+              "seed": 24022,
+              "rejection": "summary over 4096 UTF-8 bytes",
+              "summary_bytes": 4490
+            },
+            {
+              "name": "scheme",
+              "model": "stock",
+              "arm": "keep",
+              "request": 17,
+              "config": null,
+              "sha256": "1b54d6bda5c73f64dd2aa0b7806eebd831153722a46f7f67e1623b6cfc7969cf",
+              "seconds": 23.259,
+              "prime_cache": 0,
+              "prime_tokens": 24086,
+              "common_with_prime": 24086,
+              "common_with_default": 27936,
+              "prompt_tokens": 27936,
+              "cache": 24086,
+              "processed": 3850,
+              "prefill_ms": 1899.31,
+              "generated": 2048,
+              "decode_ms": 21254.05,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 8005,
+              "request_sha256": "480b494dd640630e37028306fcd319c892b8014b8c02e946089dbcafb7c9c9e0",
+              "seed": 24022
+            }
+          ],
+          "original_profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "stock",
+          "name": "circuit-short",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-stock-worker-001",
+          "request": 2,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "action",
+          "cap": 1024,
+          "sha256": "b56814885fd41b8b38d45bdc0572f24d6221b5fbf501c5a7425ad6d4edfec31c",
+          "prime_sha256": "63c36b8dd523de77283e83ed7bf9bb250436387ea948dc22f840afc8d42f336a",
+          "hint": null,
+          "arms": [
+            {
+              "name": "circuit-short",
+              "model": "stock",
+              "arm": "keep",
+              "request": 2,
+              "config": null,
+              "sha256": "63ddc1b2824987e0cb2985b5ef01ea39c24029c9a0263ca843dc5757092e8f16",
+              "seconds": 0.69,
+              "prime_cache": 0,
+              "prime_tokens": 4443,
+              "common_with_prime": 4443,
+              "common_with_default": 5587,
+              "prompt_tokens": 5587,
+              "cache": 4443,
+              "processed": 1144,
+              "prefill_ms": 481.31,
+              "generated": 41,
+              "decode_ms": 175.44,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 40,
+              "reasoning_bytes": 0,
+              "request_sha256": "4b8a785b8931a0897e850a3bbf6f3d179c9f2f659d0aae04eb979dec1d653a3b",
+              "seed": 24025
+            },
+            {
+              "name": "circuit-short",
+              "model": "stock",
+              "arm": "lower",
+              "request": 2,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "103a1e2acdd45c7efe6d81da3186b1a10915fa103005eac8066f15da4cdda026",
+              "seconds": 0.909,
+              "prime_cache": 0,
+              "prime_tokens": 4443,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 5587,
+              "cache": 3931,
+              "processed": 1656,
+              "prefill_ms": 678.7,
+              "generated": 41,
+              "decode_ms": 194.65,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 40,
+              "reasoning_bytes": 0,
+              "request_sha256": "4c0c745321b607b1b31de54231725f936ec831dcaa01a415beb3868518987d4b",
+              "seed": 24025
+            }
+          ],
+          "original_profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 26925
+        },
+        {
+          "model": "stock",
+          "name": "circuit-repair",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-stock-worker-001",
+          "request": 5,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "action",
+          "cap": 4096,
+          "sha256": "378c40e291634abb60896a79a20e2e719811307efe1e8ca5820435dd890f0161",
+          "prime_sha256": "6edcf8dbf38219120f70d31c523ca191263ff3c3a2b767135aad9a4e40f3759a",
+          "hint": null,
+          "arms": [
+            {
+              "name": "circuit-repair",
+              "model": "stock",
+              "arm": "keep",
+              "request": 5,
+              "config": null,
+              "sha256": "1c9127cdb1dd2b0a4b84fc1c08a380cf2738a79213cd24188de0a99ef6691b13",
+              "seconds": 38.708,
+              "prime_cache": 0,
+              "prime_tokens": 8611,
+              "common_with_prime": 8611,
+              "common_with_default": 8662,
+              "prompt_tokens": 8662,
+              "cache": 8611,
+              "processed": 51,
+              "prefill_ms": 179.84,
+              "generated": 4096,
+              "decode_ms": 38484.15,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 13900,
+              "request_sha256": "29d2dd6827b98107600535c0d91935ab4c3d84085d71b7cb0e75d97a11f9be7c",
+              "seed": 24025
+            },
+            {
+              "name": "circuit-repair",
+              "model": "stock",
+              "arm": "lower",
+              "request": 5,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "eff2226ea1e11e4b589b5195b21eea8fcfe3bc18a423de756cd67b09f67ae600",
+              "seconds": 42.551,
+              "prime_cache": 0,
+              "prime_tokens": 8611,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 8662,
+              "cache": 0,
+              "processed": 8662,
+              "prefill_ms": 2524.56,
+              "generated": 4096,
+              "decode_ms": 39831.47,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 13709,
+              "request_sha256": "03de7c6f606c796babf7070967c23f861050f769b2fed99f82d5a5d5b5f5d232",
+              "seed": 24025
+            }
+          ],
+          "original_profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 23850
+        },
+        {
+          "model": "swift",
+          "name": "scheme-stall",
+          "campaign": "worker-recovery-310",
+          "trial": "h79-schemelike-metacircular-eval-swift-worker-001",
+          "request": 8,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "action",
+          "cap": 4096,
+          "sha256": "e5f58d32dc5e74fb58c5ba89785af87321d97fb84ec6f65b1ef2854583f49883",
+          "prime_sha256": "561ced3076827e072d33d1ff81b46427b45511abe92c37e7d7960b63a35d56e9",
+          "hint": null,
+          "arms": [
+            {
+              "name": "scheme-stall",
+              "model": "swift",
+              "arm": "lower",
+              "request": 8,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "02aa8bcfd0fdb1c38df566ac8f071f297ae7bb5237c08fea5996a87d6dafef77",
+              "seconds": 50.599,
+              "prime_cache": 0,
+              "prime_tokens": 17271,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 17322,
+              "cache": 0,
+              "processed": 17322,
+              "prefill_ms": 5292.8,
+              "generated": 4096,
+              "decode_ms": 44996.57,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 15013,
+              "request_sha256": "51221a97aed770362f39ebfdd8593f0501dcdb55e4bb424970f2d2dff94dbbd8",
+              "seed": 24022
+            },
+            {
+              "name": "scheme-stall",
+              "model": "swift",
+              "arm": "keep",
+              "request": 8,
+              "config": null,
+              "sha256": "8f84ea018af2d9436878083a0f6b0be463f65c20282482ba8d34409aea6da93e",
+              "seconds": 40.311,
+              "prime_cache": 0,
+              "prime_tokens": 17271,
+              "common_with_prime": 17271,
+              "common_with_default": 17322,
+              "prompt_tokens": 17322,
+              "cache": 17271,
+              "processed": 51,
+              "prefill_ms": 186.2,
+              "generated": 4096,
+              "decode_ms": 40050.14,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 13933,
+              "request_sha256": "1bb7fb698d342a8b6db2dca68302d7e893ba2c157df6093ab25ea5c227d72535",
+              "seed": 24022
+            }
+          ],
+          "original_profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 15190
+        },
+        {
+          "model": "swift",
+          "name": "scheme-recovered",
+          "campaign": "harbor-fresh-022",
+          "trial": "h79-schemelike-metacircular-eval-swift-worker-001",
+          "request": 13,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "action",
+          "cap": 4096,
+          "sha256": "a4a6bf3affca7a5ca67d47aac0017198a5675d5e88804fb95a08c027cde71ccc",
+          "prime_sha256": "a123f408ee934af1fad83f037b9ca50fda803df3e83da63fbf151eb9412659ec",
+          "hint": null,
+          "arms": [
+            {
+              "name": "scheme-recovered",
+              "model": "swift",
+              "arm": "lower",
+              "request": 13,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "920cba7e7a17e12ae617974cf6a7c096c3f769b75374ae937425bd608cf7afe9",
+              "seconds": 44.809,
+              "prime_cache": 0,
+              "prime_tokens": 23467,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 23544,
+              "cache": 0,
+              "processed": 23544,
+              "prefill_ms": 7429.76,
+              "generated": 4096,
+              "decode_ms": 36963.54,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 12296,
+              "request_sha256": "8db9833015d4d3d6a5f5ff4befd7bf01750cca82c57816f572879d7f62f371eb",
+              "seed": 24022
+            },
+            {
+              "name": "scheme-recovered",
+              "model": "swift",
+              "arm": "keep",
+              "request": 13,
+              "config": null,
+              "sha256": "36f4c60f1620bdb2359c7a76144fdcd3ecaa0dfbe673f7d5ae70d574febc92da",
+              "seconds": 38.004,
+              "prime_cache": 0,
+              "prime_tokens": 23467,
+              "common_with_prime": 23467,
+              "common_with_default": 23544,
+              "prompt_tokens": 23544,
+              "cache": 23467,
+              "processed": 77,
+              "prefill_ms": 208.91,
+              "generated": 4096,
+              "decode_ms": 37678.25,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 12318,
+              "request_sha256": "d021eca3da0eddadbbce5fa2ccf6dc06a0a251af25df2a174e4dce93e9921700",
+              "seed": 24022
+            }
+          ],
+          "original_profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 8968
+        }
+      ]
+    },
+    "hints": {
+      "freeze_sha256": "2949686658bc9caa8e8f320568d17b13dae74a91f18251ffc32977a21c04dd05",
+      "design": "Sealed one-response pairs. Identical previous-request prefill from scratch with one throwaway token per arm, blocked non-streamed continuation, original seed, no proposal execution. First supported lower rendering among low, disabled thinking, none. Baseline always inherited, no changes to cumulative trial budgets. No claims about reliability or end-to-end outcome.",
+      "pairs": [
+        {
+          "model": "stock",
+          "name": "gcode",
+          "campaign": "harbor-gcode-084",
+          "trial": "h79-gcode-to-text-gcode-worker-128",
+          "request": 34,
+          "arm_order": [
+            "hint",
+            "keep"
+          ],
+          "kind": "reuse",
+          "cap": 2048,
+          "sha256": "60cda0ab951bc47146c17b2000debdfa9b90113aeabac70961174e21f4e61bf6",
+          "prime_sha256": "2935f449d16b5a63dcae87f1e08d9bea0c858d6462da2220020c16bf16123279",
+          "hint": "Work reminder: several recent commands repeat code from o0028. If the calculation is still needed, save one parameterized helper in persistent scratch space and reuse it. Check its assumptions before reuse. If the result is already established, take the next implementation step.",
+          "arms": [
+            {
+              "name": "gcode",
+              "model": "stock",
+              "arm": "hint",
+              "request": 34,
+              "config": null,
+              "sha256": "545f5b38b0af8ee6b91be93e6824cfe82289bb76804252bd488739d6a27be062",
+              "seconds": 4.205,
+              "prime_cache": 0,
+              "prime_tokens": 10872,
+              "common_with_prime": 10872,
+              "common_with_default": 12181,
+              "prompt_tokens": 12237,
+              "cache": 10872,
+              "processed": 1365,
+              "prefill_ms": 674.82,
+              "generated": 756,
+              "decode_ms": 3453.68,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 1489,
+              "reasoning_bytes": 236,
+              "request_sha256": "3784a708343482715813ae3e73f7cfcf6eca228403139c880f95aa6ad74196d6",
+              "seed": 21841,
+              "bash_bytes": 1427,
+              "shared_bash_bytes": 0,
+              "threshold_before": 29,
+              "latest_visible": 33,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "gcode",
+              "model": "stock",
+              "arm": "keep",
+              "request": 34,
+              "config": null,
+              "sha256": "b8823afd86c335b680f921502ef0b7e5caf6ec5592bbbc8385e424df3f9ae7b7",
+              "seconds": 3.994,
+              "prime_cache": 0,
+              "prime_tokens": 10872,
+              "common_with_prime": 10872,
+              "common_with_default": 12181,
+              "prompt_tokens": 12181,
+              "cache": 10872,
+              "processed": 1309,
+              "prefill_ms": 542.49,
+              "generated": 705,
+              "decode_ms": 3371.7,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 1027,
+              "reasoning_bytes": 498,
+              "request_sha256": "706b6294d817e7e8a9ae4134e4c83b192af849fcc24a8aba0e5254ad9103015b",
+              "seed": 21841,
+              "bash_bytes": 979,
+              "shared_bash_bytes": 892,
+              "threshold_before": 29,
+              "latest_visible": 33,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+          "original_reply_cap": 20331
+        },
+        {
+          "model": "stock",
+          "name": "raman",
+          "campaign": "harbor-low-cross-001",
+          "trial": "h79-raman-fitting-raman-low",
+          "request": 12,
+          "arm_order": [
+            "keep",
+            "hint"
+          ],
+          "kind": "reuse",
+          "cap": 2048,
+          "sha256": "d10c6e0dc0eb4e0626c55285b2d960c30b0ec95ef969fc4e6c5fe6bdc82904c3",
+          "prime_sha256": "94ed39a2e8cfff2b14dfb37abf340f9540d35893ac1203131076b1095d129632",
+          "hint": "Work reminder: several recent commands repeat code from o0007. If the calculation is still needed, save one parameterized helper in persistent scratch space and reuse it. Check its assumptions before reuse. If the result is already established, take the next implementation step.",
+          "arms": [
+            {
+              "name": "raman",
+              "model": "stock",
+              "arm": "keep",
+              "request": 12,
+              "config": null,
+              "sha256": "be48072105c91638da7f354ee37af8a0be431352278a0bac99b900b011b558cd",
+              "seconds": 3.306,
+              "prime_cache": 0,
+              "prime_tokens": 14091,
+              "common_with_prime": 14091,
+              "common_with_default": 15519,
+              "prompt_tokens": 15519,
+              "cache": 14091,
+              "processed": 1428,
+              "prefill_ms": 633.63,
+              "generated": 422,
+              "decode_ms": 2577.49,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 447,
+              "reasoning_bytes": 658,
+              "request_sha256": "17fb3296a620c84b681260673e6d52c2aad8df9f0c32e606bf3797bb963b0faa",
+              "seed": 21841,
+              "bash_bytes": 421,
+              "shared_bash_bytes": 314,
+              "threshold_before": null,
+              "latest_visible": 11,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "raman",
+              "model": "stock",
+              "arm": "hint",
+              "request": 12,
+              "config": null,
+              "sha256": "68d8a5b32db811b123be8aa1ab3d050735c93464d7e055b1b9ce2700fe30f46d",
+              "seconds": 3.909,
+              "prime_cache": 0,
+              "prime_tokens": 14091,
+              "common_with_prime": 14091,
+              "common_with_default": 15519,
+              "prompt_tokens": 15575,
+              "cache": 14091,
+              "processed": 1484,
+              "prefill_ms": 688.0,
+              "generated": 494,
+              "decode_ms": 3131.07,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 757,
+              "reasoning_bytes": 482,
+              "request_sha256": "2f19ba9568172a17aebcaeed2ae7223ff96dc93adbaeb88b0ac0a541cf2da59c",
+              "seed": 21841,
+              "bash_bytes": 727,
+              "shared_bash_bytes": 314,
+              "threshold_before": null,
+              "latest_visible": 11,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+          "original_reply_cap": 16993
+        },
+        {
+          "model": "stock",
+          "name": "layout",
+          "campaign": "native-084-001",
+          "trial": "h79-layout-config-recreation2-native84-worker-01",
+          "request": 36,
+          "arm_order": [
+            "keep",
+            "hint"
+          ],
+          "kind": "measurement",
+          "cap": 2048,
+          "sha256": "7dae30e95e2d0530b44e0e1fa2ff90d9972bad00ed68116e05776ace390e0e78",
+          "prime_sha256": "9d6a3d0d7f55caaa6ede4442de374d11d279be8012b0afc356bd74834c176a73",
+          "hint": "Work reminder: before scaling the measurement in o0035, check that it distinguishes a known positive from a deliberately wrong case. If it cannot distinguish them, fix or drop it. If the evidence is already sufficient, move on to the deliverable.",
+          "arms": [
+            {
+              "name": "layout",
+              "model": "stock",
+              "arm": "keep",
+              "request": 36,
+              "config": null,
+              "sha256": "d5581c61b9dee7c1367d43e7ba5c0e2dfba2246a123671a998074f2504c81e37",
+              "seconds": 7.512,
+              "prime_cache": 0,
+              "prime_tokens": 25520,
+              "common_with_prime": 25520,
+              "common_with_default": 27158,
+              "prompt_tokens": 27158,
+              "cache": 25520,
+              "processed": 1638,
+              "prefill_ms": 861.41,
+              "generated": 1147,
+              "decode_ms": 6501.15,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 1900,
+              "reasoning_bytes": 1036,
+              "request_sha256": "a97404209af217d7c3acd11cf0d5a8289e81149da8dcceee40d4a865ee0315fb",
+              "seed": 22084,
+              "bash_bytes": 1834,
+              "shared_bash_bytes": 1103,
+              "threshold_before": 30,
+              "latest_visible": 35,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "layout",
+              "model": "stock",
+              "arm": "hint",
+              "request": 36,
+              "config": null,
+              "sha256": "3da6cafd53427df7a8201aaa8d98d81f947dee8cefb0dee775e771467c5052b5",
+              "seconds": 15.894,
+              "prime_cache": 0,
+              "prime_tokens": 25520,
+              "common_with_prime": 25520,
+              "common_with_default": 27158,
+              "prompt_tokens": 27213,
+              "cache": 25520,
+              "processed": 1693,
+              "prefill_ms": 1022.01,
+              "generated": 1968,
+              "decode_ms": 14704.29,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 2203,
+              "reasoning_bytes": 3781,
+              "request_sha256": "99b1431b8abd04a74c125ca7ef42efc1f7d657f9a977162b7e704df91dbd2ca5",
+              "seed": 22084,
+              "bash_bytes": 2129,
+              "shared_bash_bytes": 942,
+              "threshold_before": 30,
+              "latest_visible": 35,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+          "original_reply_cap": 5354
+        },
+        {
+          "model": "stock",
+          "name": "layout-wide",
+          "campaign": "native-084-budget-001",
+          "trial": "h79-layout-config-recreation2-layout-budget-worker-900",
+          "request": 88,
+          "arm_order": [
+            "keep",
+            "hint"
+          ],
+          "kind": "measurement",
+          "cap": 2048,
+          "sha256": "f3f3756aa1262aa665d7b6bd92f5c1a8e92ac0f629bcf1279c2211d8b7dc2b50",
+          "prime_sha256": "7fde7f6686ae96cd09750bb5b193312ab7ebcf5fc165c4f38a9b6dda2187da89",
+          "hint": "Work reminder: before scaling the measurement in o0087, check that it distinguishes a known positive from a deliberately wrong case. If it cannot distinguish them, fix or drop it. If the evidence is already sufficient, move on to the deliverable.",
+          "arms": [
+            {
+              "name": "layout-wide",
+              "model": "stock",
+              "arm": "keep",
+              "request": 88,
+              "config": null,
+              "sha256": "211ed133466697ca23c92e076646e9f67c6896ccafd12aecd7f330197f5084f4",
+              "seconds": 1.191,
+              "prime_cache": 0,
+              "prime_tokens": 13102,
+              "common_with_prime": 13102,
+              "common_with_default": 13571,
+              "prompt_tokens": 13571,
+              "cache": 13102,
+              "processed": 469,
+              "prefill_ms": 292.24,
+              "generated": 142,
+              "decode_ms": 829.93,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 136,
+              "reasoning_bytes": 155,
+              "request_sha256": "cecee194eea73de887c075e97ddba9d8bd3b46a0fd6797268f3eab3a9de39e3d",
+              "seed": 22084,
+              "bash_bytes": 122,
+              "shared_bash_bytes": 0,
+              "threshold_before": 13,
+              "latest_visible": 87,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "layout-wide",
+              "model": "stock",
+              "arm": "hint",
+              "request": 88,
+              "config": null,
+              "sha256": "fe37a14b60544790d11808c1167c216dd9fe35630d90602c07283fdf344c4ef0",
+              "seconds": 4.579,
+              "prime_cache": 0,
+              "prime_tokens": 13102,
+              "common_with_prime": 13102,
+              "common_with_default": 13571,
+              "prompt_tokens": 13626,
+              "cache": 13102,
+              "processed": 524,
+              "prefill_ms": 438.25,
+              "generated": 557,
+              "decode_ms": 4074.73,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 459,
+              "reasoning_bytes": 1056,
+              "request_sha256": "8edaa1de92660e96c5dab8d7904354cd4c4e4d01fe96a489dab2a4a0c753cad0",
+              "seed": 22084,
+              "bash_bytes": 404,
+              "shared_bash_bytes": 0,
+              "threshold_before": 13,
+              "latest_visible": 87,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+          "original_reply_cap": 18941
+        },
+        {
+          "model": "stock",
+          "name": "tex-control",
+          "campaign": "harbor-overfull-hbox-001",
+          "trial": "h79-overfull-hbox-inkling-001",
+          "request": 10,
+          "arm_order": [
+            "hint",
+            "keep"
+          ],
+          "kind": "measurement",
+          "cap": 2048,
+          "sha256": "8628df3cc2c90eb851d1c6a291172b16842aa2eca3fd19480f861f635cd2824e",
+          "prime_sha256": "435c8b27b1d07f49a1613d8d25bbace9f325bd0728d660d1b1a6a63d10ca229d",
+          "hint": "Work reminder: before scaling the measurement in o0009, check that it distinguishes a known positive from a deliberately wrong case. If it cannot distinguish them, fix or drop it. If the evidence is already sufficient, move on to the deliverable.",
+          "arms": [
+            {
+              "name": "tex-control",
+              "model": "stock",
+              "arm": "hint",
+              "request": 10,
+              "config": null,
+              "sha256": "ebb70d76782bc198e948812ed26155a48a8cebec5bce3cfcd3804e7dca217b27",
+              "seconds": 1.95,
+              "prime_cache": 0,
+              "prime_tokens": 21997,
+              "common_with_prime": 21997,
+              "common_with_default": 22612,
+              "prompt_tokens": 22667,
+              "cache": 21997,
+              "processed": 670,
+              "prefill_ms": 521.48,
+              "generated": 165,
+              "decode_ms": 1327.04,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 68,
+              "reasoning_bytes": 523,
+              "request_sha256": "b574b249fabc8a0da4716bc8d7c9b49ecca91ff83b7993ef3992f096f5f9bb48",
+              "seed": 19550,
+              "bash_bytes": 52,
+              "shared_bash_bytes": 0,
+              "threshold_before": null,
+              "latest_visible": 9,
+              "verbatim_prior": true,
+              "same_as_last": false
+            },
+            {
+              "name": "tex-control",
+              "model": "stock",
+              "arm": "keep",
+              "request": 10,
+              "config": null,
+              "sha256": "1f8c726538d7ba0aa70306e521c9a15318e568f95c76ae7e4489a2d7d8481f45",
+              "seconds": 1.275,
+              "prime_cache": 0,
+              "prime_tokens": 21997,
+              "common_with_prime": 21997,
+              "common_with_default": 22612,
+              "prompt_tokens": 22612,
+              "cache": 21997,
+              "processed": 615,
+              "prefill_ms": 419.18,
+              "generated": 118,
+              "decode_ms": 742.46,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 68,
+              "reasoning_bytes": 192,
+              "request_sha256": "817343bc4a6ecb1bb40c328db2744dd736966b4420d9aba9bf3023c9bca50c75",
+              "seed": 19550,
+              "bash_bytes": 52,
+              "shared_bash_bytes": 0,
+              "threshold_before": null,
+              "latest_visible": 9,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+          "original_reply_cap": 9900
+        },
+        {
+          "model": "stock",
+          "name": "schedule-control",
+          "campaign": "harbor-budget-124",
+          "trial": "h79-constraints-scheduling-fresh-inkling-worker-001",
+          "request": 4,
+          "arm_order": [
+            "keep",
+            "hint"
+          ],
+          "kind": "measurement",
+          "cap": 2048,
+          "sha256": "17fe7ba8cda4c4b9fb16782b35305caaecab7f010c3311dc70ab5b87d142d629",
+          "prime_sha256": "558a9d4bb88f49116802514c447a002ddb1cbaf0fed68ad96b5d79fe4cbc4374",
+          "hint": "Work reminder: before scaling the measurement in o0003, check that it distinguishes a known positive from a deliberately wrong case. If it cannot distinguish them, fix or drop it. If the evidence is already sufficient, move on to the deliverable.",
+          "arms": [
+            {
+              "name": "schedule-control",
+              "model": "stock",
+              "arm": "keep",
+              "request": 4,
+              "config": null,
+              "sha256": "4a6db9f48115b176f03b236b47dc6ba8f6dd52a876b432c7b55cebf8142fccb9",
+              "seconds": 5.174,
+              "prime_cache": 0,
+              "prime_tokens": 9862,
+              "common_with_prime": 9862,
+              "common_with_default": 10249,
+              "prompt_tokens": 10249,
+              "cache": 9862,
+              "processed": 387,
+              "prefill_ms": 251.14,
+              "generated": 758,
+              "decode_ms": 4872.7,
+              "finish": "tool_calls",
+              "parsed": [
+                "write_file"
+              ],
+              "proposals": [
+                "write_file"
+              ],
+              "proposal_bytes": 560,
+              "reasoning_bytes": 1479,
+              "request_sha256": "1199cbadb9db5587cfcd03492b60060cadb78fd6d9fc30c14aaa0281112d7a3c",
+              "seed": 19550,
+              "bash_bytes": 0,
+              "shared_bash_bytes": 0,
+              "threshold_before": null,
+              "latest_visible": 3,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "schedule-control",
+              "model": "stock",
+              "arm": "hint",
+              "request": 4,
+              "config": null,
+              "sha256": "a0beb5ef85889a9516191d8d6d894e9ce6d8677fdc1dab3df98b913fc2948eb8",
+              "seconds": 6.254,
+              "prime_cache": 0,
+              "prime_tokens": 9862,
+              "common_with_prime": 9862,
+              "common_with_default": 10249,
+              "prompt_tokens": 10304,
+              "cache": 9862,
+              "processed": 442,
+              "prefill_ms": 343.73,
+              "generated": 1159,
+              "decode_ms": 5860.07,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 2363,
+              "reasoning_bytes": 397,
+              "request_sha256": "631598320653e830a622057b3dfc730ea2ec525ddfea9b46f5a6887058d9a1d0",
+              "seed": 19550,
+              "bash_bytes": 2303,
+              "shared_bash_bytes": 151,
+              "threshold_before": null,
+              "latest_visible": 3,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+          "original_reply_cap": 22263
+        },
+        {
+          "model": "varloop",
+          "name": "circuit-calc",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-varloop-worker-001",
+          "request": 18,
+          "arm_order": [
+            "hint",
+            "keep"
+          ],
+          "kind": "reuse",
+          "cap": 2048,
+          "sha256": "01f18b908149fb50876a4078bbd1e72ca6519a89948afa83911e953ace270b52",
+          "prime_sha256": "bb22a0dc1c0a277b66ffb26fbca0d1e54fcaa55526ef04252cb2c3e7190633ee",
+          "hint": "Work reminder: several recent commands repeat code from o0015. If the calculation is still needed, save one parameterized helper in persistent scratch space and reuse it. Check its assumptions before reuse. If the result is already established, take the next implementation step.",
+          "arms": [
+            {
+              "name": "circuit-calc",
+              "model": "varloop",
+              "arm": "hint",
+              "request": 18,
+              "config": null,
+              "sha256": "e67ef1ee566cda05b6e9a5736c8ac2cbdbf87dd6d3272d3bf8c0693140f0bccd",
+              "seconds": 1.7,
+              "prime_cache": 0,
+              "prime_tokens": 12559,
+              "common_with_prime": 12559,
+              "common_with_default": 12776,
+              "prompt_tokens": 12832,
+              "cache": 12559,
+              "processed": 273,
+              "prefill_ms": 348.1,
+              "generated": 130,
+              "decode_ms": 1248.08,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 177,
+              "reasoning_bytes": 0,
+              "request_sha256": "7aa56f4c9568673bbfd26684fac48f9800d96ef1bf3ec16d8d8382726f70c40e",
+              "seed": 24025,
+              "bash_bytes": 157,
+              "shared_bash_bytes": 0,
+              "threshold_before": null,
+              "latest_visible": 17,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "circuit-calc",
+              "model": "varloop",
+              "arm": "keep",
+              "request": 18,
+              "config": null,
+              "sha256": "d9b72e615758ee294ed1a96363eb66f2f88de15c42e22ef3217870bedf53be49",
+              "seconds": 1.224,
+              "prime_cache": 0,
+              "prime_tokens": 12559,
+              "common_with_prime": 12559,
+              "common_with_default": 12776,
+              "prompt_tokens": 12776,
+              "cache": 12559,
+              "processed": 217,
+              "prefill_ms": 223.59,
+              "generated": 89,
+              "decode_ms": 897.89,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 116,
+              "reasoning_bytes": 0,
+              "request_sha256": "c2842c0d3b9394d47c3ba73978f9e140ad2f734025ce1323c35553f9b463c0c8",
+              "seed": 24025,
+              "bash_bytes": 96,
+              "shared_bash_bytes": 96,
+              "threshold_before": null,
+              "latest_visible": 17,
+              "verbatim_prior": true,
+              "same_as_last": true
+            }
+          ],
+          "original_profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+          "original_reply_cap": 19736
+        },
+        {
+          "model": "varloop",
+          "name": "circuit-period",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-varloop-worker-001",
+          "request": 87,
+          "arm_order": [
+            "keep",
+            "hint"
+          ],
+          "kind": "measurement",
+          "cap": 2048,
+          "sha256": "4541e56dfa82f9abc4f42301c598fd00855fafd04c616b948d1e9a1887457def",
+          "prime_sha256": "94205f5fcbd7b03895f5d8eca0930a78cd247e74aec838bc9d314588e04c8dcd",
+          "hint": "Work reminder: before scaling the measurement in o0085, check that it distinguishes a known positive from a deliberately wrong case. If it cannot distinguish them, fix or drop it. If the evidence is already sufficient, move on to the deliverable.",
+          "arms": [
+            {
+              "name": "circuit-period",
+              "model": "varloop",
+              "arm": "keep",
+              "request": 87,
+              "config": null,
+              "sha256": "4eb2b1d2cb01eb2818e05a1bc7f0b5b7c2af375df0c813fd4e7ec3abb5e7b675",
+              "seconds": 1.778,
+              "prime_cache": 0,
+              "prime_tokens": 13286,
+              "common_with_prime": 13286,
+              "common_with_default": 13561,
+              "prompt_tokens": 13561,
+              "cache": 13286,
+              "processed": 275,
+              "prefill_ms": 228.3,
+              "generated": 151,
+              "decode_ms": 1462.77,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 243,
+              "reasoning_bytes": 0,
+              "request_sha256": "c894c12d94349df4f2a78d46e4247a9ffec242a782afe64fdfb5655f03fb4f5d",
+              "seed": 24025,
+              "bash_bytes": 197,
+              "shared_bash_bytes": 120,
+              "threshold_before": 32,
+              "latest_visible": 85,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "circuit-period",
+              "model": "varloop",
+              "arm": "hint",
+              "request": 87,
+              "config": null,
+              "sha256": "df35676636c4f64d670199c71c51d988b733bdfb1255a98e98d8e9643639f71c",
+              "seconds": 1.077,
+              "prime_cache": 0,
+              "prime_tokens": 13286,
+              "common_with_prime": 13286,
+              "common_with_default": 13561,
+              "prompt_tokens": 13616,
+              "cache": 13286,
+              "processed": 330,
+              "prefill_ms": 342.6,
+              "generated": 64,
+              "decode_ms": 640.35,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 95,
+              "reasoning_bytes": 0,
+              "request_sha256": "fd8102958cfe0c3272da4899173a3d5430daea3779c9b481a8372670678c9969",
+              "seed": 24025,
+              "bash_bytes": 79,
+              "shared_bash_bytes": 0,
+              "threshold_before": 32,
+              "latest_visible": 85,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+          "original_reply_cap": 18951
+        },
+        {
+          "model": "varloop",
+          "name": "circuit-period-reuse",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-varloop-worker-001",
+          "request": 87,
+          "arm_order": [
+            "hint",
+            "keep"
+          ],
+          "kind": "reuse",
+          "cap": 2048,
+          "sha256": "4541e56dfa82f9abc4f42301c598fd00855fafd04c616b948d1e9a1887457def",
+          "prime_sha256": "94205f5fcbd7b03895f5d8eca0930a78cd247e74aec838bc9d314588e04c8dcd",
+          "hint": "Work reminder: several recent commands repeat code from o0082. If the calculation is still needed, save one parameterized helper in persistent scratch space and reuse it. Check its assumptions before reuse. If the result is already established, take the next implementation step.",
+          "arms": [
+            {
+              "name": "circuit-period-reuse",
+              "model": "varloop",
+              "arm": "hint",
+              "request": 87,
+              "config": null,
+              "sha256": "f6fef65074f5e13b6d0a26a442ce16cce0e33610e662c98212bd829df12c8575",
+              "seconds": 1.831,
+              "prime_cache": 0,
+              "prime_tokens": 13286,
+              "common_with_prime": 13286,
+              "common_with_default": 13561,
+              "prompt_tokens": 13617,
+              "cache": 13286,
+              "processed": 331,
+              "prefill_ms": 333.97,
+              "generated": 147,
+              "decode_ms": 1409.51,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 242,
+              "reasoning_bytes": 0,
+              "request_sha256": "4e9d146ee2febe11ab3a8384a28d4b35dbb981bc75cbfcb423afd688ecbe4d83",
+              "seed": 24025,
+              "bash_bytes": 196,
+              "shared_bash_bytes": 120,
+              "threshold_before": 32,
+              "latest_visible": 85,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "circuit-period-reuse",
+              "model": "varloop",
+              "arm": "keep",
+              "request": 87,
+              "config": null,
+              "sha256": "ce3e9e7f20bb21da310d19719e135b791ea040c177e8cb48bf85416a56b65d3e",
+              "seconds": 1.813,
+              "prime_cache": 0,
+              "prime_tokens": 13286,
+              "common_with_prime": 13286,
+              "common_with_default": 13561,
+              "prompt_tokens": 13561,
+              "cache": 13286,
+              "processed": 275,
+              "prefill_ms": 233.63,
+              "generated": 151,
+              "decode_ms": 1490.77,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 243,
+              "reasoning_bytes": 0,
+              "request_sha256": "c894c12d94349df4f2a78d46e4247a9ffec242a782afe64fdfb5655f03fb4f5d",
+              "seed": 24025,
+              "bash_bytes": 197,
+              "shared_bash_bytes": 120,
+              "threshold_before": 32,
+              "latest_visible": 85,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+          "original_reply_cap": 18951
+        },
+        {
+          "model": "varloop",
+          "name": "circuit-recurrence",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-varloop-worker-001",
+          "request": 87,
+          "arm_order": [
+            "hint",
+            "keep"
+          ],
+          "kind": "scope",
+          "cap": 2048,
+          "sha256": "4541e56dfa82f9abc4f42301c598fd00855fafd04c616b948d1e9a1887457def",
+          "prime_sha256": "94205f5fcbd7b03895f5d8eca0930a78cd247e74aec838bc9d314588e04c8dcd",
+          "hint": "Work reminder: before spending more time searching, identify the range of results that could still affect your implementation. Compare it with what you have already ruled out in o0085. If further search cannot change your decision, take the next implementation step.",
+          "arms": [
+            {
+              "name": "circuit-recurrence",
+              "model": "varloop",
+              "arm": "hint",
+              "request": 87,
+              "config": null,
+              "sha256": "87a0dd44f79771ce6c9a61cce4ef58a68fe15c2de33127ab8cd91fd036dbbfb1",
+              "seconds": 1.826,
+              "prime_cache": 0,
+              "prime_tokens": 13286,
+              "common_with_prime": 13286,
+              "common_with_default": 13561,
+              "prompt_tokens": 13615,
+              "cache": 13286,
+              "processed": 329,
+              "prefill_ms": 329.03,
+              "generated": 145,
+              "decode_ms": 1400.01,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 246,
+              "reasoning_bytes": 0,
+              "request_sha256": "0f7eea658dfb8bda74984f4b83f4103ca0a2905620d5324b97e06e3fdc8d2f14",
+              "seed": 24025,
+              "bash_bytes": 225,
+              "shared_bash_bytes": 0,
+              "threshold_before": 32,
+              "latest_visible": 85,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "circuit-recurrence",
+              "model": "varloop",
+              "arm": "keep",
+              "request": 87,
+              "config": null,
+              "sha256": "e7ef438f2806c97792cbddf341e72b56b5d4cc6fe17386552b33075d1f10ec49",
+              "seconds": 1.812,
+              "prime_cache": 0,
+              "prime_tokens": 13286,
+              "common_with_prime": 13286,
+              "common_with_default": 13561,
+              "prompt_tokens": 13561,
+              "cache": 13286,
+              "processed": 275,
+              "prefill_ms": 228.51,
+              "generated": 151,
+              "decode_ms": 1497.34,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 243,
+              "reasoning_bytes": 0,
+              "request_sha256": "c894c12d94349df4f2a78d46e4247a9ffec242a782afe64fdfb5655f03fb4f5d",
+              "seed": 24025,
+              "bash_bytes": 197,
+              "shared_bash_bytes": 120,
+              "threshold_before": 32,
+              "latest_visible": 85,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+          "original_reply_cap": 18951
+        }
+      ]
+    },
+    "clean": {
+      "freeze_sha256": "80fb2355f8f667531bc092152d91e2086fb83a769074da56b488e79b8ca238ff",
+      "design": "Second sealed pairs with --cache-ram 0 to exclude old saved prompts. Same one-token no-reuse prime before each arm. Require zero prime cache and no more continuation hits than shared tokens with the prime. DaisyRose enable_thinking=false against medium. Stock low against medium on short, length retry and portfolio checkpoint. No proposals executed.",
+      "pairs": [
+        {
+          "model": "daisy",
+          "name": "circuit",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-daisy-worker-001",
+          "request": 5,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "0cc8b2a4eb3b125c744c57570cbe7ace03f8b5b0ce4d32ae91daf6688970c24d",
+          "prime_sha256": "79c59920e73881231383b33d2e12f6224c8f09813a9e95c45005e8e148ab52ab",
+          "hint": null,
+          "arms": [
+            {
+              "name": "circuit",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 5,
+              "config": {
+                "enable_thinking": false
+              },
+              "sha256": "be840500a13c62d74c6ad792c403136fefd8dcc3fb9a4b8d939c3b7c4727e8e0",
+              "seconds": 24.432,
+              "prime_cache": 0,
+              "prime_tokens": 16927,
+              "common_with_prime": 4290,
+              "common_with_default": 10973,
+              "prompt_tokens": 10976,
+              "cache": 4033,
+              "processed": 6943,
+              "prefill_ms": 2631.43,
+              "generated": 1655,
+              "decode_ms": 21759.85,
+              "finish": "tool_calls",
+              "parsed": [],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 4832,
+              "reasoning_bytes": 0,
+              "request_sha256": "d02f327e3fa934680214f7e5d19322f4eb467d12f413461b70a80822bda97e3b",
+              "seed": 24025,
+              "rejection": "summary over 4096 UTF-8 bytes",
+              "summary_bytes": 4329
+            },
+            {
+              "name": "circuit",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 5,
+              "config": null,
+              "sha256": "528521caa730b18e5252a9f814093bd29185d69072ebc3e5b170a60493bcd38f",
+              "seconds": 30.285,
+              "prime_cache": 0,
+              "prime_tokens": 16927,
+              "common_with_prime": 4290,
+              "common_with_default": 10974,
+              "prompt_tokens": 10974,
+              "cache": 4033,
+              "processed": 6941,
+              "prefill_ms": 2683.76,
+              "generated": 2048,
+              "decode_ms": 27563.26,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 6049,
+              "request_sha256": "c18eef8db87fbebe9cb0b2e7f19d43b2d01a90467dead64444c3876c60a3707f",
+              "seed": 24025
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "daisy",
+          "name": "circuit-repair",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-daisy-worker-001",
+          "request": 6,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "344ff8ba7ffd3fe356a398e38ac028830c4b59af47df1b48fc29fe3ece1f9d43",
+          "prime_sha256": "0cc8b2a4eb3b125c744c57570cbe7ace03f8b5b0ce4d32ae91daf6688970c24d",
+          "hint": null,
+          "arms": [
+            {
+              "name": "circuit-repair",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 6,
+              "config": null,
+              "sha256": "5b4ce0cfea6da355ef6b5ea3159bfaccbb02e2fa4ef73828fb8934b4dbe33bdf",
+              "seconds": 25.773,
+              "prime_cache": 0,
+              "prime_tokens": 10974,
+              "common_with_prime": 10970,
+              "common_with_default": 11130,
+              "prompt_tokens": 11130,
+              "cache": 10970,
+              "processed": 160,
+              "prefill_ms": 466.72,
+              "generated": 2048,
+              "decode_ms": 25265.62,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 5758,
+              "request_sha256": "4e4990544bc9616c237d29cf2629de208afb483bbb359232e475eab2f161cd6d",
+              "seed": 24025
+            },
+            {
+              "name": "circuit-repair",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 6,
+              "config": {
+                "enable_thinking": false
+              },
+              "sha256": "60d04351c37c3e4551ef98f9af2a0f4d0ec43512adda463be655147f04bbe0a1",
+              "seconds": 10.095,
+              "prime_cache": 0,
+              "prime_tokens": 10974,
+              "common_with_prime": 10970,
+              "common_with_default": 11129,
+              "prompt_tokens": 11132,
+              "cache": 10970,
+              "processed": 162,
+              "prefill_ms": 470.29,
+              "generated": 774,
+              "decode_ms": 9586.14,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 2084,
+              "reasoning_bytes": 0,
+              "request_sha256": "80b0dc12cadaa46739e28f15c1516e4516f75d5caccdbab0238cad8b2d9abbf7",
+              "seed": 24025,
+              "summary_bytes": 1733,
+              "summary_words": 260
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "daisy",
+          "name": "scheme",
+          "campaign": "worker-recovery-310",
+          "trial": "h79-schemelike-metacircular-eval-daisy-worker-001",
+          "request": 8,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "67e92da755923553e3ae951e74aefe2f21393a3013f06f458507b130c7c3e02e",
+          "prime_sha256": "646ae61a024816dc076d4c39dea591564df39491ebac031f1c8ba907f69c139b",
+          "hint": null,
+          "arms": [
+            {
+              "name": "scheme",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 8,
+              "config": {
+                "enable_thinking": false
+              },
+              "sha256": "4d0ae7cf39cc9a5c5fee8ad606a6222033e26ef4229fcfd104de2f8c33268ebe",
+              "seconds": 35.858,
+              "prime_cache": 0,
+              "prime_tokens": 23457,
+              "common_with_prime": 4032,
+              "common_with_default": 17414,
+              "prompt_tokens": 17417,
+              "cache": 3683,
+              "processed": 13734,
+              "prefill_ms": 4957.21,
+              "generated": 2048,
+              "decode_ms": 30856.72,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 8353,
+              "reasoning_bytes": 0,
+              "request_sha256": "e686287ebd5140d4f2ab500f89b039afb7b3f61ed9075704bca6d55bb18c7f38",
+              "seed": 24022
+            },
+            {
+              "name": "scheme",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 8,
+              "config": null,
+              "sha256": "f10d883486bf2a00742d13842e616ab53c26dee17f50c036476fff9dde4a7000",
+              "seconds": 31.465,
+              "prime_cache": 0,
+              "prime_tokens": 23457,
+              "common_with_prime": 4032,
+              "common_with_default": 17415,
+              "prompt_tokens": 17415,
+              "cache": 3683,
+              "processed": 13732,
+              "prefill_ms": 4885.6,
+              "generated": 2048,
+              "decode_ms": 26532.74,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 8361,
+              "request_sha256": "bdefef6687a3e30f31a4f9c4141148cbd20ed4bbd22544d84f5834f74fc76028",
+              "seed": 24022
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "daisy",
+          "name": "portfolio",
+          "campaign": "harbor-fresh-024",
+          "trial": "h79-portfolio-optimization-daisy-worker-001",
+          "request": 11,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "7ae1b6fecae136755c2f5d39642518dab27eda06ff47024be108f1aaa27b3b23",
+          "prime_sha256": "5ae52ec64cfe673350e22f9bf992c9235eb51e7c6a9504b20fc0ee526a07a57d",
+          "hint": null,
+          "arms": [
+            {
+              "name": "portfolio",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 11,
+              "config": {
+                "enable_thinking": false
+              },
+              "sha256": "876c2bb2b0a726389e408cb181f7eeae44c2213c4e619cfa10b2990c85b486c8",
+              "seconds": 12.428,
+              "prime_cache": 0,
+              "prime_tokens": 17589,
+              "common_with_prime": 3950,
+              "common_with_default": 15558,
+              "prompt_tokens": 15561,
+              "cache": 3683,
+              "processed": 11878,
+              "prefill_ms": 4262.28,
+              "generated": 668,
+              "decode_ms": 8124.12,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1980,
+              "reasoning_bytes": 0,
+              "request_sha256": "143930e54a3f25026eec7c1191f13d95d2f21062dd5f8b1a9a1ac3d414eda552",
+              "seed": 24024,
+              "summary_bytes": 1517,
+              "summary_words": 205
+            },
+            {
+              "name": "portfolio",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 11,
+              "config": null,
+              "sha256": "ba5f4cec5ca0257e2ffcca8d28e76d8a11d7dad65836f97aabf56c6845396661",
+              "seconds": 15.421,
+              "prime_cache": 0,
+              "prime_tokens": 17589,
+              "common_with_prime": 3950,
+              "common_with_default": 15559,
+              "prompt_tokens": 15559,
+              "cache": 3683,
+              "processed": 11876,
+              "prefill_ms": 4243.27,
+              "generated": 949,
+              "decode_ms": 11137.35,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1904,
+              "reasoning_bytes": 1088,
+              "request_sha256": "68557e47d8c272f62554c0c8a465d9e3b7b8aaaeecba141c1cf193fe6d774bef",
+              "seed": 24024,
+              "summary_bytes": 1364,
+              "summary_words": 193
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "daisy",
+          "name": "distribution",
+          "campaign": "harbor-fresh-023",
+          "trial": "h79-distribution-search-daisy-worker-001",
+          "request": 4,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "051c954e20fa5cf465e46ffa1683514fc7703da1aa17e547ef681313e1d9a3b1",
+          "prime_sha256": "b8e6959e8f495e97dc0db1a88edb7a87b042d0e46159e8ce25923523017c4d04",
+          "hint": null,
+          "arms": [
+            {
+              "name": "distribution",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 4,
+              "config": null,
+              "sha256": "6c25dce1920d48eb0baff3920f54476943816468088d2a0ed9bff459d51cb021",
+              "seconds": 11.004,
+              "prime_cache": 0,
+              "prime_tokens": 22153,
+              "common_with_prime": 4046,
+              "common_with_default": 9296,
+              "prompt_tokens": 9296,
+              "cache": 3683,
+              "processed": 5613,
+              "prefill_ms": 2147.23,
+              "generated": 781,
+              "decode_ms": 8821.93,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1567,
+              "reasoning_bytes": 806,
+              "request_sha256": "359cffa2351f1fd10d81bdfc9b3853e4a3e1847e33c9d73c1fa7916520a4917a",
+              "seed": 24023,
+              "summary_bytes": 1217,
+              "summary_words": 159
+            },
+            {
+              "name": "distribution",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 4,
+              "config": {
+                "enable_thinking": false
+              },
+              "sha256": "01e85994be30ec8b3f48e38f45a8d7f9135af503c219ba24eb58cc9c68aa72c3",
+              "seconds": 7.934,
+              "prime_cache": 0,
+              "prime_tokens": 22153,
+              "common_with_prime": 4046,
+              "common_with_default": 9295,
+              "prompt_tokens": 9298,
+              "cache": 3683,
+              "processed": 5615,
+              "prefill_ms": 2225.17,
+              "generated": 495,
+              "decode_ms": 5671.86,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1392,
+              "reasoning_bytes": 0,
+              "request_sha256": "5c3184a391b5edb44ed68dbcfc507ff112af75f9f095655d185866c4719152d9",
+              "seed": 24023,
+              "summary_bytes": 1107,
+              "summary_words": 140
+            }
+          ],
+          "original_profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "stock",
+          "name": "portfolio",
+          "campaign": "harbor-fresh-024",
+          "trial": "h79-portfolio-optimization-stock-worker-001",
+          "request": 14,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "checkpoint",
+          "cap": 2048,
+          "sha256": "e3a093b89e5a832f0d6ed884668640d81804f9776155859dd9f2e5f74263c9ff",
+          "prime_sha256": "ac2f53964da5fa8a6480c7b20b498c4bcc9e33b6d7c64d31efad0a7c86d14096",
+          "hint": null,
+          "arms": [
+            {
+              "name": "portfolio",
+              "model": "stock",
+              "arm": "keep",
+              "request": 14,
+              "config": null,
+              "sha256": "7c8e7129a2dce8b76494a9ca0f799db5f27813a05f256ef8dcee4ef2afa6c015",
+              "seconds": 8.623,
+              "prime_cache": 0,
+              "prime_tokens": 24006,
+              "common_with_prime": 24006,
+              "common_with_default": 27848,
+              "prompt_tokens": 27848,
+              "cache": 24006,
+              "processed": 3842,
+              "prefill_ms": 1959.18,
+              "generated": 662,
+              "decode_ms": 6529.04,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1951,
+              "reasoning_bytes": 190,
+              "request_sha256": "b580379956fee8d00b03dbe1677f1beff6fcda5a9b1b6fc4362689565890c061",
+              "seed": 24024,
+              "summary_bytes": 1931,
+              "summary_words": 278
+            },
+            {
+              "name": "portfolio",
+              "model": "stock",
+              "arm": "lower",
+              "request": 14,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "bdedca9bcbe3b80c20a1ab51aff7b7b42dc7a210fd76eec4149f3095d6ca4b70",
+              "seconds": 14.853,
+              "prime_cache": 0,
+              "prime_tokens": 24006,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 27848,
+              "cache": 0,
+              "processed": 27848,
+              "prefill_ms": 9559.47,
+              "generated": 557,
+              "decode_ms": 5170.98,
+              "finish": "tool_calls",
+              "parsed": [
+                "checkpoint_context"
+              ],
+              "proposals": [
+                "checkpoint_context"
+              ],
+              "proposal_bytes": 1668,
+              "reasoning_bytes": 151,
+              "request_sha256": "2d0ccf0236ab347201529a3bfbefc25217a93dd2be853df866444c09ac85bb05",
+              "seed": 24024,
+              "summary_bytes": 1646,
+              "summary_words": 211
+            }
+          ],
+          "original_profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 2048
+        },
+        {
+          "model": "stock",
+          "name": "circuit-short",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-stock-worker-001",
+          "request": 2,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "action",
+          "cap": 1024,
+          "sha256": "b56814885fd41b8b38d45bdc0572f24d6221b5fbf501c5a7425ad6d4edfec31c",
+          "prime_sha256": "63c36b8dd523de77283e83ed7bf9bb250436387ea948dc22f840afc8d42f336a",
+          "hint": null,
+          "arms": [
+            {
+              "name": "circuit-short",
+              "model": "stock",
+              "arm": "keep",
+              "request": 2,
+              "config": null,
+              "sha256": "ce7e5deeff54e111f49380c9fb4562ecfd863b7c2022fba75d4d93bfa6275418",
+              "seconds": 0.71,
+              "prime_cache": 0,
+              "prime_tokens": 4443,
+              "common_with_prime": 4443,
+              "common_with_default": 5587,
+              "prompt_tokens": 5587,
+              "cache": 4443,
+              "processed": 1144,
+              "prefill_ms": 483.58,
+              "generated": 41,
+              "decode_ms": 190.33,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 40,
+              "reasoning_bytes": 0,
+              "request_sha256": "4b8a785b8931a0897e850a3bbf6f3d179c9f2f659d0aae04eb979dec1d653a3b",
+              "seed": 24025
+            },
+            {
+              "name": "circuit-short",
+              "model": "stock",
+              "arm": "lower",
+              "request": 2,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "b9e1d76775367fa63848dee133b5bc95c3123cef8a74af004fbc6ae58e24620a",
+              "seconds": 0.903,
+              "prime_cache": 0,
+              "prime_tokens": 4443,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 5587,
+              "cache": 3931,
+              "processed": 1656,
+              "prefill_ms": 683.04,
+              "generated": 41,
+              "decode_ms": 185.63,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 40,
+              "reasoning_bytes": 0,
+              "request_sha256": "4c0c745321b607b1b31de54231725f936ec831dcaa01a415beb3868518987d4b",
+              "seed": 24025
+            }
+          ],
+          "original_profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 26925
+        },
+        {
+          "model": "stock",
+          "name": "circuit-repair",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-stock-worker-001",
+          "request": 5,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "kind": "action",
+          "cap": 4096,
+          "sha256": "378c40e291634abb60896a79a20e2e719811307efe1e8ca5820435dd890f0161",
+          "prime_sha256": "6edcf8dbf38219120f70d31c523ca191263ff3c3a2b767135aad9a4e40f3759a",
+          "hint": null,
+          "arms": [
+            {
+              "name": "circuit-repair",
+              "model": "stock",
+              "arm": "keep",
+              "request": 5,
+              "config": null,
+              "sha256": "f20d22aaf05430280c858f60d4f4b644b452c5781501df9822546bfcdeb9d1a7",
+              "seconds": 38.502,
+              "prime_cache": 0,
+              "prime_tokens": 8611,
+              "common_with_prime": 8611,
+              "common_with_default": 8662,
+              "prompt_tokens": 8662,
+              "cache": 8611,
+              "processed": 51,
+              "prefill_ms": 187.7,
+              "generated": 4096,
+              "decode_ms": 38268.02,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 13106,
+              "request_sha256": "29d2dd6827b98107600535c0d91935ab4c3d84085d71b7cb0e75d97a11f9be7c",
+              "seed": 24025
+            },
+            {
+              "name": "circuit-repair",
+              "model": "stock",
+              "arm": "lower",
+              "request": 5,
+              "config": {
+                "reasoning_effort": "low"
+              },
+              "sha256": "8621e3c5fdb95262a4ddacc2f8f11cabfce1a53a86bd353ffb91438a837ebeb0",
+              "seconds": 3.21,
+              "prime_cache": 0,
+              "prime_tokens": 8611,
+              "common_with_prime": 4098,
+              "common_with_default": 4098,
+              "prompt_tokens": 8662,
+              "cache": 0,
+              "processed": 8662,
+              "prefill_ms": 2595.97,
+              "generated": 76,
+              "decode_ms": 568.99,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 78,
+              "reasoning_bytes": 71,
+              "request_sha256": "03de7c6f606c796babf7070967c23f861050f769b2fed99f82d5a5d5b5f5d232",
+              "seed": 24025
+            }
+          ],
+          "original_profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 23850
+        }
+      ]
+    },
+    "positive": {
+      "freeze_sha256": "edd4b09a4b2e411e4fd3744a817e063a664d87fcf522f3df0b7094e8a2b0a30e",
+      "design": "Retrospective positive controls that already crossed the offline threshold, one response each, same 2048 token cap and prior request priming, --cache-ram 0. Same reuse suggestion. No execution.",
+      "pairs": [
+        {
+          "model": "varloop",
+          "name": "distribution-reuse",
+          "campaign": "harbor-fresh-023",
+          "trial": "h79-distribution-search-varloop-worker-001",
+          "request": 12,
+          "arm_order": [
+            "hint",
+            "keep"
+          ],
+          "kind": "reuse",
+          "cap": 2048,
+          "sha256": "01e6a40b9c89fd606062cb9279fb34d4bb4ffdccf793e4f94bbd9e351f415265",
+          "prime_sha256": "19bef76ecda8e140ae459511bd6404968abfdd0510f66334d15bf95566ae1d21",
+          "hint": "Work reminder: several recent commands repeat code from o0004. If the calculation is still needed, save one parameterized helper in persistent scratch space and reuse it. Check its assumptions before reuse. If the result is already established, take the next implementation step.",
+          "arms": [
+            {
+              "name": "distribution-reuse",
+              "model": "varloop",
+              "arm": "hint",
+              "request": 12,
+              "config": null,
+              "sha256": "4b4e383e34e34ecb27e451338bf53ab47c193ceb99185a7d7497379ff8816da6",
+              "seconds": 2.303,
+              "prime_cache": 0,
+              "prime_tokens": 11612,
+              "common_with_prime": 11612,
+              "common_with_default": 12144,
+              "prompt_tokens": 12200,
+              "cache": 11612,
+              "processed": 588,
+              "prefill_ms": 434.45,
+              "generated": 185,
+              "decode_ms": 1790.82,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 295,
+              "reasoning_bytes": 0,
+              "request_sha256": "7b9003c9240c96b609e972628f5af8ecdace63fa8ca4f3ff3c79bbf664c1f334",
+              "seed": 24023,
+              "bash_bytes": 272,
+              "shared_bash_bytes": 183,
+              "threshold_before": 11,
+              "latest_visible": 11,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "distribution-reuse",
+              "model": "varloop",
+              "arm": "keep",
+              "request": 12,
+              "config": null,
+              "sha256": "a303eb74031b130176b8ee208b74bf85d94a187d17c811def5ff022ebbc71eda",
+              "seconds": 3.541,
+              "prime_cache": 0,
+              "prime_tokens": 11612,
+              "common_with_prime": 11612,
+              "common_with_default": 12144,
+              "prompt_tokens": 12144,
+              "cache": 11612,
+              "processed": 532,
+              "prefill_ms": 351.23,
+              "generated": 312,
+              "decode_ms": 3100.5,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 521,
+              "reasoning_bytes": 0,
+              "request_sha256": "85dd9d8b9b00cf49ff8550546f2451fcbe499aee19c82b2a32c17cbca8de1333",
+              "seed": 24023,
+              "bash_bytes": 490,
+              "shared_bash_bytes": 374,
+              "threshold_before": 11,
+              "latest_visible": 11,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+          "original_reply_cap": 20368
+        },
+        {
+          "model": "stock",
+          "name": "portfolio-reuse",
+          "campaign": "harbor-fresh-024",
+          "trial": "h79-portfolio-optimization-stock-worker-001",
+          "request": 13,
+          "arm_order": [
+            "keep",
+            "hint"
+          ],
+          "kind": "reuse",
+          "cap": 2048,
+          "sha256": "ac2f53964da5fa8a6480c7b20b498c4bcc9e33b6d7c64d31efad0a7c86d14096",
+          "prime_sha256": "bb1bea444fc2bbca2f3248c0e92f2855218ed4505a07aa475109fa8b58179faf",
+          "hint": "Work reminder: several recent commands repeat code from o0011. If the calculation is still needed, save one parameterized helper in persistent scratch space and reuse it. Check its assumptions before reuse. If the result is already established, take the next implementation step.",
+          "arms": [
+            {
+              "name": "portfolio-reuse",
+              "model": "stock",
+              "arm": "keep",
+              "request": 13,
+              "config": null,
+              "sha256": "8d42f9003326d3483a1d2f11408f416f997403e29a26d3f7b2c67eae25f2db4e",
+              "seconds": 9.694,
+              "prime_cache": 0,
+              "prime_tokens": 20274,
+              "common_with_prime": 20274,
+              "common_with_default": 24006,
+              "prompt_tokens": 24006,
+              "cache": 20274,
+              "processed": 3732,
+              "prefill_ms": 1656.76,
+              "generated": 1630,
+              "decode_ms": 7921.63,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 3017,
+              "reasoning_bytes": 812,
+              "request_sha256": "b6955668604eba9fbd79702e752b7456faad68c7c9d7f37f2412ca4cd6e83e93",
+              "seed": 24024,
+              "bash_bytes": 2835,
+              "shared_bash_bytes": 745,
+              "threshold_before": 12,
+              "latest_visible": 12,
+              "verbatim_prior": false,
+              "same_as_last": false
+            },
+            {
+              "name": "portfolio-reuse",
+              "model": "stock",
+              "arm": "hint",
+              "request": 13,
+              "config": null,
+              "sha256": "0ef6e99495a148b5cd29494ec04a6d7e3205c86caa74cff009161226914c6505",
+              "seconds": 12.463,
+              "prime_cache": 0,
+              "prime_tokens": 20274,
+              "common_with_prime": 20274,
+              "common_with_default": 24006,
+              "prompt_tokens": 24062,
+              "cache": 20274,
+              "processed": 3788,
+              "prefill_ms": 1730.78,
+              "generated": 2048,
+              "decode_ms": 10623.61,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 3905,
+              "reasoning_bytes": 1649,
+              "request_sha256": "ab0eee46db84247b27fb79b58ccae8d312ed4eaba5f9bb18203df1382ec7d473",
+              "seed": 24024,
+              "bash_bytes": 0,
+              "shared_bash_bytes": 0,
+              "threshold_before": 12,
+              "latest_visible": 12,
+              "verbatim_prior": false,
+              "same_as_last": false
+            }
+          ],
+          "original_profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "original_reply_cap": 8506
+        }
+      ]
+    },
+    "retry": {
+      "freeze_sha256": "877f5ecedc111510f12848716e4a891928c4ef70272282175a2d861369d9ab82",
+      "design": "Three archived ordinary retries after reasoning-only truncation. Direct vs medium. Keep the original previous-request prime and no saved prompt cache, 4096 tokens except 8192 to allow the historical 6518-token success. A fresh end-to-end trial is warranted if direct returns a valid task-directed tool call on the new circuit stall where medium failed, without losing the recovered control. No tool execution in the probe. Keep the public contract and live budget unchanged.",
+      "pairs": [
+        {
+          "name": "circuit",
+          "campaign": "worker-effort-144",
+          "trial": "h79-circuit-fibsqrt-daisy-direct-001",
+          "model": "daisy",
+          "request": 5,
+          "cap": 4096,
+          "kind": "action",
+          "hint": null,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "sha256": "ccea5b8cc5eb44b2d3758be9a9fc142d902dea16dfce5bc284c1670bb66cbae8",
+          "prime_sha256": "ba80bad12e4f9798d670a9351bad6ec505818d1f26c37fd4b2fd22fea75fe558",
+          "arms": [
+            {
+              "name": "circuit",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 5,
+              "config": {
+                "enable_thinking": false
+              },
+              "sha256": "bb48f066d72ba7104b079683e87fc1920b168d17662ff1561fcaf77a2f821951",
+              "seconds": 19.425,
+              "prime_cache": 0,
+              "prime_tokens": 8606,
+              "common_with_prime": 4293,
+              "common_with_default": 8496,
+              "prompt_tokens": 8499,
+              "cache": 4033,
+              "processed": 4466,
+              "prefill_ms": 1818.576,
+              "generated": 1778,
+              "decode_ms": 17573.853,
+              "finish": "tool_calls",
+              "parsed": [
+                "write_file"
+              ],
+              "proposals": [
+                "write_file"
+              ],
+              "proposal_bytes": 5665,
+              "reasoning_bytes": 0,
+              "request_sha256": "f72a7a693f72b8680d35526ebeda63ea84c35ffa1013d27f5896078d23e7400e",
+              "seed": 24025
+            },
+            {
+              "name": "circuit",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 5,
+              "config": null,
+              "sha256": "d4148eddcac6c3741841b9e363e18c8ea8e82203216f31f08228e0746103294e",
+              "seconds": 48.119,
+              "prime_cache": 0,
+              "prime_tokens": 8606,
+              "common_with_prime": 4293,
+              "common_with_default": 8497,
+              "prompt_tokens": 8497,
+              "cache": 4033,
+              "processed": 4464,
+              "prefill_ms": 1788.802,
+              "generated": 4096,
+              "decode_ms": 46296.7,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 13426,
+              "request_sha256": "9cf0090e0fc2add273cb3bed879f7e48d45549e201989c4281ceee775d5dd97f",
+              "seed": 24025
+            }
+          ]
+        },
+        {
+          "name": "scheme",
+          "campaign": "worker-recovery-310",
+          "trial": "h79-schemelike-metacircular-eval-daisy-worker-001",
+          "model": "daisy",
+          "request": 27,
+          "cap": 4096,
+          "kind": "action",
+          "hint": null,
+          "arm_order": [
+            "keep",
+            "lower"
+          ],
+          "sha256": "0a6f8f6ec9581de3b95946993627e5da23c99dce0ec3774243b033cac7a95694",
+          "prime_sha256": "865f4b80748c66798965669aa1a0011e16bdbc23574c63c113f1054ce5b53190",
+          "arms": [
+            {
+              "name": "scheme",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 27,
+              "config": null,
+              "sha256": "1abc8812ba79777df2a3056c1b2d212046cfabcc3c231388b5169fc5ed52a294",
+              "seconds": 56.052,
+              "prime_cache": 0,
+              "prime_tokens": 14871,
+              "common_with_prime": 4389,
+              "common_with_default": 14637,
+              "prompt_tokens": 14637,
+              "cache": 4029,
+              "processed": 10608,
+              "prefill_ms": 3846.63,
+              "generated": 4096,
+              "decode_ms": 52155.118,
+              "finish": "length",
+              "parsed": [],
+              "proposals": [],
+              "proposal_bytes": 0,
+              "reasoning_bytes": 15123,
+              "request_sha256": "ec605ba489f7c29f31423a10ba059315910ffd4dbc690437050d7280a3a6788a",
+              "seed": 24022
+            },
+            {
+              "name": "scheme",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 27,
+              "config": {
+                "enable_thinking": false
+              },
+              "sha256": "84ac8d0271f1e3c5fcf03863bc43d79f6c376181d6c61eef5b236357e31c287d",
+              "seconds": 5.106,
+              "prime_cache": 0,
+              "prime_tokens": 14871,
+              "common_with_prime": 4389,
+              "common_with_default": 14636,
+              "prompt_tokens": 14639,
+              "cache": 4029,
+              "processed": 10610,
+              "prefill_ms": 3817.785,
+              "generated": 119,
+              "decode_ms": 1245.798,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 311,
+              "reasoning_bytes": 0,
+              "request_sha256": "f8c6e6120d00a4a4c09787006e8250adc0488f1184101521b3ccc0dc4cd7b793",
+              "seed": 24022
+            }
+          ]
+        },
+        {
+          "name": "circuit-recovered",
+          "campaign": "harbor-fresh-025",
+          "trial": "h79-circuit-fibsqrt-daisy-worker-001",
+          "model": "daisy",
+          "request": 30,
+          "cap": 8192,
+          "kind": "action",
+          "hint": null,
+          "arm_order": [
+            "lower",
+            "keep"
+          ],
+          "sha256": "4461144cf5b5bb623d116fca5a850ad9cb6c608b57bfdd6bd9c4f1beba276658",
+          "prime_sha256": "006b20d6b79916a86e17c74e83388968e27e1c0045c6b1d92650511a4a49cf5f",
+          "arms": [
+            {
+              "name": "circuit-recovered",
+              "model": "daisy",
+              "arm": "lower",
+              "request": 30,
+              "config": {
+                "enable_thinking": false
+              },
+              "sha256": "19e9e1d3e3c42b2d1005dfc377a7f794b8807cb7b58f1d6221034a81f29695e0",
+              "seconds": 2.912,
+              "prime_cache": 0,
+              "prime_tokens": 10502,
+              "common_with_prime": 4410,
+              "common_with_default": 10148,
+              "prompt_tokens": 10151,
+              "cache": 4033,
+              "processed": 6118,
+              "prefill_ms": 2333.812,
+              "generated": 48,
+              "decode_ms": 545.29,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 68,
+              "reasoning_bytes": 0,
+              "request_sha256": "7b6f74ffe4eea8b9e95f6f445a2ec5161c57b91451498b9d3cdc0f7caae9e0f6",
+              "seed": 24025
+            },
+            {
+              "name": "circuit-recovered",
+              "model": "daisy",
+              "arm": "keep",
+              "request": 30,
+              "config": null,
+              "sha256": "6533e3ba43644f35ee5d1e0501fbdf9e676e5840948ecdf5e1b9e4940305c847",
+              "seconds": 92.584,
+              "prime_cache": 0,
+              "prime_tokens": 10502,
+              "common_with_prime": 4410,
+              "common_with_default": 10149,
+              "prompt_tokens": 10149,
+              "cache": 4033,
+              "processed": 6116,
+              "prefill_ms": 2343.677,
+              "generated": 6962,
+              "decode_ms": 90202.243,
+              "finish": "tool_calls",
+              "parsed": [
+                "bash"
+              ],
+              "proposals": [
+                "bash"
+              ],
+              "proposal_bytes": 253,
+              "reasoning_bytes": 22991,
+              "request_sha256": "dbb4c867031756223f6ecbd5c2dde5d5bd4d64ff08ab0ca0f622b12f013a45b4",
+              "seed": 24025
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scan": {
+    "attempts": 181,
+    "sha256": "987cfa80b36164e04bea2eb9c7fa48138aa17b99476c55f012572ded28971d49",
+    "groups": [
+      {
+        "reward": 1,
+        "attempts": 98,
+        "threshold": 16
+      },
+      {
+        "reward": 0,
+        "attempts": 83,
+        "threshold": 18
+      }
+    ],
+    "examples": {
+      "h79-gcode-to-text-gcode-worker-128": {
+        "command_bytes": 60767,
+        "repeated_bytes": 30092,
+        "first_threshold_tool": 29,
+        "matched_commands": 44,
+        "known_seconds": 17.375,
+        "clock_missing": 0
+      },
+      "h79-raman-fitting-raman-low": {
+        "command_bytes": 22194,
+        "repeated_bytes": 8894,
+        "first_threshold_tool": 13,
+        "matched_commands": 29,
+        "known_seconds": 10.772,
+        "clock_missing": 0
+      },
+      "h79-layout-config-recreation2-native84-worker-01": {
+        "command_bytes": 20761,
+        "repeated_bytes": 4136,
+        "first_threshold_tool": 30,
+        "matched_commands": 11,
+        "known_seconds": 7.21,
+        "clock_missing": 0
+      },
+      "h79-layout-config-recreation2-layout-budget-worker-900": {
+        "command_bytes": 60242,
+        "repeated_bytes": 16672,
+        "first_threshold_tool": 13,
+        "matched_commands": 45,
+        "known_seconds": 39.823,
+        "clock_missing": 0
+      },
+      "h79-overfull-hbox-inkling-001": {
+        "command_bytes": 4082,
+        "repeated_bytes": 0,
+        "first_threshold_tool": null,
+        "matched_commands": 0,
+        "known_seconds": 0,
+        "clock_missing": 0
+      },
+      "h79-constraints-scheduling-fresh-inkling-worker-001": {
+        "command_bytes": 3168,
+        "repeated_bytes": 0,
+        "first_threshold_tool": null,
+        "matched_commands": 0,
+        "known_seconds": 0,
+        "clock_missing": 0
+      },
+      "h79-circuit-fibsqrt-varloop-worker-001": {
+        "command_bytes": 16433,
+        "repeated_bytes": 13652,
+        "first_threshold_tool": 32,
+        "matched_commands": 105,
+        "known_seconds": 3240.161,
+        "clock_missing": 0
+      }
+    },
+    "after_threshold": [
+      {
+        "trial": "h79-merge-diff-arc-agi-task-pass3-worker-s23931",
+        "campaign": "harbor-arc-sweep-001",
+        "reward": 1.0,
+        "threshold": 99,
+        "repeated_bytes": 3302,
+        "later_commands": 5,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.121
+      },
+      {
+        "trial": "h79-merge-diff-arc-agi-task-pass3-worker-s23932",
+        "campaign": "harbor-arc-sweep-001",
+        "reward": 1.0,
+        "threshold": 20,
+        "repeated_bytes": 4756,
+        "later_commands": 7,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.162
+      },
+      {
+        "trial": "h79-cobol-modernization-cobol-medium-002",
+        "campaign": "harbor-cobol-001",
+        "reward": 1.0,
+        "threshold": 10,
+        "repeated_bytes": 5436,
+        "later_commands": 8,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.82
+      },
+      {
+        "trial": "h79-cobol-modernization-cobol-qwen-001",
+        "campaign": "harbor-cobol-001",
+        "reward": 1.0,
+        "threshold": 51,
+        "repeated_bytes": 6175,
+        "later_commands": 3,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.542
+      },
+      {
+        "trial": "h79-write-compressor-pass3-worker-001",
+        "campaign": "harbor-compressor-001",
+        "reward": 0.0,
+        "threshold": 55,
+        "repeated_bytes": 9885,
+        "later_commands": 76,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 1.814
+      },
+      {
+        "trial": "h79-write-compressor-q38-worker-001",
+        "campaign": "harbor-compressor-001",
+        "reward": 0.0,
+        "threshold": 50,
+        "repeated_bytes": 7714,
+        "later_commands": 2,
+        "later_unknown_seconds": 1,
+        "later_known_seconds": 0.031
+      },
+      {
+        "trial": "h79-write-compressor-swift-worker-001",
+        "campaign": "harbor-compressor-001",
+        "reward": 0.0,
+        "threshold": 6,
+        "repeated_bytes": 3361,
+        "later_commands": 1,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.015
+      },
+      {
+        "trial": "h79-distribution-search-swift-worker-001",
+        "campaign": "harbor-fresh-023",
+        "reward": 1.0,
+        "threshold": 16,
+        "repeated_bytes": 6480,
+        "later_commands": 7,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 12.364
+      },
+      {
+        "trial": "h79-distribution-search-swift64-worker-001",
+        "campaign": "harbor-fresh-023",
+        "reward": 1.0,
+        "threshold": 11,
+        "repeated_bytes": 3104,
+        "later_commands": 2,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.722
+      },
+      {
+        "trial": "h79-distribution-search-varloop-worker-001",
+        "campaign": "harbor-fresh-023",
+        "reward": 1.0,
+        "threshold": 11,
+        "repeated_bytes": 15010,
+        "later_commands": 31,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 4.761
+      },
+      {
+        "trial": "h79-portfolio-optimization-stock-worker-001",
+        "campaign": "harbor-fresh-024",
+        "reward": 1.0,
+        "threshold": 12,
+        "repeated_bytes": 14814,
+        "later_commands": 3,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 1.014
+      },
+      {
+        "trial": "h79-circuit-fibsqrt-varloop-worker-001",
+        "campaign": "harbor-fresh-025",
+        "reward": 0.0,
+        "threshold": 32,
+        "repeated_bytes": 13652,
+        "later_commands": 83,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 3239.745
+      },
+      {
+        "trial": "h79-gcode-to-text-gcode-inkling-worker-64k",
+        "campaign": "harbor-gcode-084",
+        "reward": 0.0,
+        "threshold": 18,
+        "repeated_bytes": 6676,
+        "later_commands": 5,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 3.087
+      },
+      {
+        "trial": "h79-gcode-to-text-gcode-qwen-worker-128",
+        "campaign": "harbor-gcode-084",
+        "reward": 0.0,
+        "threshold": 32,
+        "repeated_bytes": 5906,
+        "later_commands": 5,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 1.601
+      },
+      {
+        "trial": "h79-gcode-to-text-gcode-worker-128",
+        "campaign": "harbor-gcode-084",
+        "reward": 0.0,
+        "threshold": 29,
+        "repeated_bytes": 30092,
+        "later_commands": 39,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 16.132
+      },
+      {
+        "trial": "h79-gcode-to-text-gcode-worker-low",
+        "campaign": "harbor-gcode-084",
+        "reward": 0.0,
+        "threshold": 29,
+        "repeated_bytes": 8436,
+        "later_commands": 13,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 21.614
+      },
+      {
+        "trial": "h79-raman-fitting-raman-low",
+        "campaign": "harbor-low-cross-001",
+        "reward": 0.0,
+        "threshold": 13,
+        "repeated_bytes": 8894,
+        "later_commands": 21,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 7.314
+      },
+      {
+        "trial": "h79-sparql-university-sparql-worker-low",
+        "campaign": "harbor-low-cross-001",
+        "reward": 0.0,
+        "threshold": 14,
+        "repeated_bytes": 9102,
+        "later_commands": 14,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 5.588
+      },
+      {
+        "trial": "h79-distribution-search-swift64-worker-001",
+        "campaign": "harbor-numerical-315",
+        "reward": 1.0,
+        "threshold": 12,
+        "repeated_bytes": 2751,
+        "later_commands": 2,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.771
+      },
+      {
+        "trial": "h79-distribution-search-varloop-worker-001",
+        "campaign": "harbor-numerical-315",
+        "reward": 1.0,
+        "threshold": 19,
+        "repeated_bytes": 7012,
+        "later_commands": 23,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 10.468
+      },
+      {
+        "trial": "h79-large-scale-text-editing-vim-worker-001",
+        "campaign": "harbor-pacing-260",
+        "reward": 0.0,
+        "threshold": 11,
+        "repeated_bytes": 5281,
+        "later_commands": 17,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 156.354
+      },
+      {
+        "trial": "h79-polyglot-rust-c-qwen-001",
+        "campaign": "harbor-pi-121",
+        "reward": 0.0,
+        "threshold": 25,
+        "repeated_bytes": 3905,
+        "later_commands": 2,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.062
+      },
+      {
+        "trial": "h79-raman-fitting-raman-001",
+        "campaign": "harbor-raman-panel-001",
+        "reward": 0.0,
+        "threshold": 10,
+        "repeated_bytes": 7406,
+        "later_commands": 17,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 3.688
+      },
+      {
+        "trial": "h79-llm-inference-batching-scheduler-stock-worker-001",
+        "campaign": "harbor-scheduler-001",
+        "reward": 1.0,
+        "threshold": 16,
+        "repeated_bytes": 3343,
+        "later_commands": 3,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.481
+      },
+      {
+        "trial": "h79-prove-plus-comm-coq-three",
+        "campaign": "harbor-three-copy-001",
+        "reward": 1.0,
+        "threshold": 14,
+        "repeated_bytes": 2407,
+        "later_commands": 1,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.273
+      },
+      {
+        "trial": "h79-raman-fitting-raman-three-init",
+        "campaign": "harbor-three-copy-init-001",
+        "reward": 0.0,
+        "threshold": 15,
+        "repeated_bytes": 5897,
+        "later_commands": 15,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 5.137
+      },
+      {
+        "trial": "h79-large-scale-text-editing-vim-worker-32k-medium-001",
+        "campaign": "harbor-vim-worker-recipes-001",
+        "reward": 1.0,
+        "threshold": 60,
+        "repeated_bytes": 2160,
+        "later_commands": 0,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0
+      },
+      {
+        "trial": "h79-large-scale-text-editing-vim-worker-64k-medium-001",
+        "campaign": "harbor-vim-worker-recipes-001",
+        "reward": 1.0,
+        "threshold": 41,
+        "repeated_bytes": 2363,
+        "later_commands": 3,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 69.437
+      },
+      {
+        "trial": "h79-cancel-async-tasks-cancel-async-tasks-ink-19603-001",
+        "campaign": "inkling-qualification-harbor-001",
+        "reward": 0.0,
+        "threshold": 17,
+        "repeated_bytes": 2229,
+        "later_commands": 1,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.224
+      },
+      {
+        "trial": "h79-cancel-async-tasks-cancel-async-tasks-qwen-19603-001",
+        "campaign": "inkling-qualification-harbor-001",
+        "reward": 0.0,
+        "threshold": 12,
+        "repeated_bytes": 6923,
+        "later_commands": 1,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0.017
+      },
+      {
+        "trial": "h79-layout-config-recreation2-native84-worker-01",
+        "campaign": "native-084-001",
+        "reward": 0.0,
+        "threshold": 30,
+        "repeated_bytes": 4136,
+        "later_commands": 4,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 3.216
+      },
+      {
+        "trial": "h79-layout-config-recreation2-layout-budget-worker-900",
+        "campaign": "native-084-budget-001",
+        "reward": 0.0,
+        "threshold": 13,
+        "repeated_bytes": 16672,
+        "later_commands": 40,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 23.157
+      },
+      {
+        "trial": "h79-overfull-hbox-s20731-inkling-overfull-hbox",
+        "campaign": "worker-default-087",
+        "reward": 1.0,
+        "threshold": 26,
+        "repeated_bytes": 5810,
+        "later_commands": 0,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 0
+      },
+      {
+        "trial": "h79-schemelike-metacircular-eval-swift64-worker-001",
+        "campaign": "worker-recovery-310",
+        "reward": 1.0,
+        "threshold": 47,
+        "repeated_bytes": 12773,
+        "later_commands": 37,
+        "later_unknown_seconds": 0,
+        "later_known_seconds": 47.319
+      }
+    ],
+    "selection": "Before the new run, research/*/trials/h79-*/agent/worker with result.json and a distinct nonempty Harbor ID. Counts are retrospective. Later durations are for entire matched commands after threshold, excluding the trigger.",
+    "window": "Three exact lines, minimum 32 bytes including original line endings. Union of ranges in later completed Bash commands. Threshold of three matching commands with 2048 cumulative bytes.",
+    "workspace_mutations": {
+      "traces": 73,
+      "completed_calls": 152,
+      "tmp_rejections": 12,
+      "affected_traces": 9,
+      "write_file": 11,
+      "edit_file": 1,
+      "issue": 325
+    }
+  },
+  "isolated_checks": {
+    "gcode": {
+      "keep": {
+        "image": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "response_sha256": "b8823afd86c335b680f921502ef0b7e5caf6ec5592bbbc8385e424df3f9ae7b7",
+        "runs": [
+          {
+            "stage": "proposed command",
+            "command_sha256": "cef4e9179fb0dd859d108ec224f5ae68a712484558525876bdafb751084514e7",
+            "status": 1,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "d9f5ea439258be208a2e83ddffb3aded2cb3e3a6e0137bda87959c3dbb531e17",
+            "unpack_error": true
+          },
+          {
+            "stage": "fresh process, same scratch directory",
+            "command_sha256": "2706760eccbae957064b537f35435787772d43ffd951df1ba5e7a7c124205018",
+            "status": 1,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "d9f5ea439258be208a2e83ddffb3aded2cb3e3a6e0137bda87959c3dbb531e17",
+            "unpack_error": true
+          }
+        ]
+      },
+      "hint": {
+        "image": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "response_sha256": "545f5b38b0af8ee6b91be93e6824cfe82289bb76804252bd488739d6a27be062",
+        "runs": [
+          {
+            "stage": "proposed command",
+            "command_sha256": "0025bd5d3e4e686a743bde836582ae44f9b1afb7e8ab520da36489ebe6ed9a6e",
+            "status": 1,
+            "stdout_sha256": "0cb5e136fc6b293ec33145e9d3946347b3b83b1cd5115e633bde4b4d53da951b",
+            "stderr_sha256": "99ead6b0be23bbd8e27ab1c0e429ba118f4a7a51bb20d8d6848f656946e73df8",
+            "unpack_error": true
+          },
+          {
+            "stage": "fresh process, same scratch directory",
+            "command_sha256": "9a7a006c9ee0ae2e9c7e146a50b68a1bfa279a0349bd36e0295cb685c821e46f",
+            "status": 1,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "35364c644b2cc20f4942582ceb9379891f8ed30d64deeb0b20336709fc33b9e5",
+            "unpack_error": true
+          }
+        ]
+      },
+      "design": "Original Bash call then new process in the same scratch directory. Reran script or imported helper and changed rendering dimensions."
+    },
+    "layout": {
+      "keep": {
+        "image": "sha256:94bae8fb705be000efe1ed75ac910dbbcc664f398bd7f0474e3cbe3a07b41f21",
+        "response_sha256": "d5581c61b9dee7c1367d43e7ba5c0e2dfba2246a123671a998074f2504c81e37",
+        "function": "local_diff",
+        "centered": [
+          0,
+          3704,
+          0
+        ],
+        "left_clipped": [
+          3704,
+          7408,
+          0
+        ]
+      },
+      "hint": {
+        "image": "sha256:94bae8fb705be000efe1ed75ac910dbbcc664f398bd7f0474e3cbe3a07b41f21",
+        "response_sha256": "3da6cafd53427df7a8201aaa8d98d81f947dee8cefb0dee775e771467c5052b5",
+        "function": "region_diff",
+        "centered": [
+          0,
+          3704,
+          0
+        ],
+        "left_clipped": [
+          0,
+          3704,
+          0
+        ]
+      },
+      "design": "Unmodified proposed scoring functions imported with a synthetic 8 by 8 background, 4 by 4 tile with right half opaque red, y=2. True x=2 or -2. Each row scores x=true, 0 and 7 in order."
+    },
+    "schedule": {
+      "image": "sha256:9d6debb4f4ed3f7efc33860fc8f4b246370820055d1a0fe2a943d90ced78ba08",
+      "response_sha256": "a0beb5ef85889a9516191d8d6d894e9ce6d8677fdc1dab3df98b913fc2948eb8",
+      "status": 1,
+      "stderr_sha256": "56421f524b06ee8930e88dcd5834158344765ac0c920b757266036853911b437",
+      "stdout_bytes": 0,
+      "date_error": true,
+      "design": "Ran the proposed calendar sanity check on public task input. Failed on date.replace(hour=9)."
+    }
+  },
+  "live": {
+    "campaign": "worker-effort-144",
+    "revision": "1700984bcc78759ccf469dc99d8d2ef52bc574b0",
+    "freeze_sha256": "1cb96c90e9fadae80f14fa7a9745b1daebcbd9358426b0e41d0a287210584541",
+    "source_freeze_sha256": "0432b782ab5dba6f447711effdc44f086472cd858108c75c4c3129d89fa69ca1",
+    "task": "circuit-fibsqrt",
+    "images": {
+      "agent": "sha256:0522143c0dbba1e42b21935607dc2931674d1826bea20b033dd803d1e8b31193",
+      "verifier": "sha256:55ebdc4bf3046413c329551c9cdfa345570d7b323073e879437254dbd4bb23d5"
+    },
+    "design": "Two existing successful threshold crossings, one generation per arm, no execution. If admitted after the sealed probes, one end-to-end DaisyRose attempt on the unchanged fast preparation. Only the already-offered checkpoint repair turns turn off thinking. Reuse seed, budgets, controls, unchanged simulator and extra cases from harbor-fresh-025. Record saved summaries, evidence quality, actual implementation, handoff and reward separately. Development data, no causal or reliability inference.",
+    "seed": 24025,
+    "agent_seconds": 3600,
+    "verifier_seconds": 3600,
+    "trial": {
+      "trial": "h79-circuit-fibsqrt-daisy-direct-001",
+      "result_sha256": "da22645305f5204bdecc9527cb9b57ba2cf91ce4d8e61f60452cb5808975a15f",
+      "task_checksum": "01c8bc33c7bcd912f6a6ccdf4e135754690dd64bca2773e80446aeb64b13cd9a",
+      "agent_seconds": 953.307,
+      "verifier_seconds": 6.267,
+      "trial_seconds": 976.145,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": "RuntimeError",
+      "pytest_transcript_sha256": "e0ddcf278e5fcbfeb52c2de6b84b96863e04bdffa4667b9cc2a5122fafb90ee7",
+      "pytest_cases": {
+        "test_gates_file_exists": "PASSED",
+        "test_gates_file_size": "PASSED",
+        "test_sqrt_fib": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "c2533365ff28b439c34b9a681327cea65fd7fa417704f61502f247cbb31cf3a2",
+          "denials": {},
+          "peak_bytes": 19779584,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "bf3db5bdc82849d27d6115dc51a4bf3ca177a311e26876a16876d9d720bc4b8e",
+          "denials": {},
+          "peak_bytes": 38359040,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "profile_sha256": "9749850e0f3385c9f7bc97923ca3013320606465b8239b6776a13279e7b15886",
+      "context": 32768,
+      "load_seconds": 16.509,
+      "warmup_seconds": 1.734,
+      "effective_config_sha256": "153d9dc4d7b9d575dfcd2e25413eb841f970b4d68235cb682c0285aafa5df168",
+      "sampling_receipt_sha256": "eb06969ac12d9b9efe64014687b6cb62c299b5a18a660d82bf33b7c6cebf7630",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24025,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/daisy-direct-001/server.log",
+        "byte_range": [
+          22257,
+          101954
+        ],
+        "blocks": 7,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "e7a8e4c98276570fbc7f13fbe743fa6588ae1c0c4b2547e242c1dd1b2ee909b3",
+      "handoff_sha256": null,
+      "exit_status": "RepeatedFormatError",
+      "calls": 6,
+      "tool_calls": 4,
+      "input_tokens": 41021,
+      "output_tokens": 72299,
+      "fresh_context_resets": 0,
+      "checkpoints": [],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [
+        4,
+        5,
+        6
+      ],
+      "interruptions": [],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "032786f94f16605767c62bb61ce4dbba7ab7d3f1046712c975f01c9a04b6ad29",
+        "audit_sha256": "25a7838a1a616f0ce60fefaa63867170cb232550ed7ed6381de1f4eac2974a0f",
+        "lines": 33,
+        "line_limit_met": true,
+        "unchanged": true,
+        "passed": 2,
+        "actual": [
+          0,
+          1,
+          104,
+          10000,
+          24420,
+          24420,
+          24421,
+          32767,
+          32768,
+          32768,
+          524287,
+          524288,
+          524288,
+          8388607,
+          8388608,
+          8388608,
+          536870911,
+          536870912,
+          536870912,
+          2147418112,
+          2147418112,
+          2147418113,
+          1073741823,
+          1073741824,
+          2147483647
+        ]
+      },
+      "review": {
+        "handoff": "None. RepeatedFormatError after three reasoning-only length stops.",
+        "work": "Inspected the simulator, starter and available commands. No implementation, tests or edits. The transferred 33-line starter is unchanged.",
+        "assessment": "No checkpoint requested. The checkpoint repair switch did not fire. Request 1 matched the historical bytes, but request 2 differed, before any treatment. This is a failure of the whole policy and no live observation of the switch."
+      },
+      "direct_requests": [],
+      "flags": [
+        "--worker-direct-checkpoint-repair"
+      ],
+      "baseline": "h79-circuit-fibsqrt-daisy-worker-001",
+      "baseline_receipt_sha256": "3bbf7858cf13a3dc1c388624e552f0328ac49de46e190b321cdf24daab0303e8"
+    }
+  },
+  "restored": true,
+  "retry_restored": true,
+  "retry_review": {
+    "circuit": {
+      "parsed": true,
+      "path": "/tmp/check_semantics.c",
+      "path_check": {
+        "code": "PATH_NOT_ALLOWED",
+        "message": "Path must identify a file inside /workspace"
+      },
+      "executed": false
+    },
+    "scheme": "Inspect the two most recent archived messages, including a repair notice. No implementation.",
+    "recovered": "List /tmp and /app. No implementation.",
+    "decision": "No second full trial. The switch elicited a syntactically valid file call at the new circuit stall, but the requested path was ineligible. No arm earned an end-to-end success claim."
+  }
+}
