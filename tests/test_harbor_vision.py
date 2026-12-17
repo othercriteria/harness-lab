@@ -249,10 +249,22 @@ class VisionTests(unittest.TestCase):
         for name, base in profiles.VISION_PROFILES.items():
             profile = profiles.registered_profile(name)
             projector = profile.pop("projector_artifact")
-            self.assertEqual(profiles.registered_profile(base), profile)
+            expected = profiles.registered_profile(base)
+            if name == profiles.QWEN4_VISION:
+                expected["server_args"].extend(["--n-cpu-moe", "6"])
+            self.assertEqual(expected, profile)
+            self.assertEqual(
+                name in profiles.RECOVERY_PROFILES, base in profiles.RECOVERY_PROFILES
+            )
             self.assertEqual(projector["revision"], profile["artifact"]["revision"])
             for runner in ("worker", "pi"):
-                profiles.validate_runner(name, runner, task="chess-best-move")
+                for task in (
+                    "chess-best-move",
+                    "gcode-to-text",
+                    "code-from-image",
+                    "extract-moves-from-video",
+                ):
+                    profiles.validate_runner(name, runner, task=task)
                 with self.assertRaisesRegex(ValueError, "qualified task image"):
                     profiles.validate_runner(name, runner, task="query-optimize")
             with self.assertRaises(ValueError):

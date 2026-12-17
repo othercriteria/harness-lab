@@ -567,7 +567,7 @@ class PiRequestTests(unittest.TestCase):
 
 
 class HarborBudgetTests(unittest.TestCase):
-    def test_december_profiles_use_registered_sampling_for_worker_only(self):
+    def test_december_profiles_use_registered_sampling_on_admitted_runners(self):
         profile = import_module("examples.harbor-terminus.worker_profile")
         registry = json.loads((profile.LAB / "configs/servers.json").read_bytes())
         for recipe in (
@@ -590,6 +590,8 @@ class HarborBudgetTests(unittest.TestCase):
                     if runner == "pi" and recipe in (
                         profile.INKLING_DSPARK7_PROFILES[0],
                         profile.SWIFT_DSPARK7_PROFILES[0],
+                        profile.DAISYROSE_MTP,
+                        profile.QWEN4_MTP,
                     ):
                         profile.validate_runner(recipe, runner)
                         continue

@@ -24,5 +24,31 @@
         "sha256": "9af5a3020bf3744040c7d9e90eb1e87c7d17f238c26b6624251349b888163c46"
       }
     ]
+  },
+  "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2": {
+    "id": "daisyrose-27b-q4kxl",
+    "repo": "RadixArk/DaisyRose-27B-GGUF",
+    "revision": "2d4e6ad913f39b085e4eb5a60a32718399b8cb8e",
+    "storage_root": "/bulk/dlk/local-harness",
+    "files": [
+      {
+        "path": "mmproj-DaisyRose-27B-BF16.gguf",
+        "size": 931145856,
+        "sha256": "eee068e5186499b834ac5d0876a268a2fd560eeb7598d1b9e2a8e00ad1838617"
+      }
+    ]
+  },
+  "qwen4-35b-iq4xs-32k-low-mtp2": {
+    "id": "qwen4-35b-ud-iq4xs",
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "storage_root": "/bulk/dlk/local-harness",
+    "files": [
+      {
+        "path": "mmproj-BF16.gguf",
+        "size": 902822144,
+        "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+      }
+    ]
   }
 }

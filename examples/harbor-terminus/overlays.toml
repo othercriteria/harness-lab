@@ -166,3 +166,15 @@ numerical_threads = 1
 digest = "bb447f94d9e2a8ed879f85c85a514b213b7418f9fe11fd7b2428a0b0e436e647"
 artifacts = ["/app/move.txt"]
 apt = ["stockfish"]
+
+[code-from-image]
+digest = "2be9cdb746ed18c1b2b1404032efae0b2235a1b8fc479ef17730c95409d89f76"
+artifacts = ["/app/output.txt"]
+apt = ["tesseract-ocr"]
+pip = ["pillow==11.3.0"]
+
+[extract-moves-from-video]
+numerical_threads = 1
+digest = "74ef87375ce2b6332ca9fe0180eb541b64cf4ef4188edd5b1be22c272e5a5b4b"
+artifacts = ["/app/solution.txt"]
+apt = ["python3", "python3-pil", "python3-numpy", "python3-opencv", "ffmpeg", "tesseract-ocr"]

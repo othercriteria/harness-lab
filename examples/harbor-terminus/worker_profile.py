@@ -26,15 +26,28 @@ SWIFT_DSPARK7_PROFILES = (
     "swift-inkling-iq4nl-b13171-32k-dspark-n7",
     "swift-inkling-iq4nl-b13171-64k-dspark-n7",
 )
-VISION_TASKS = {"chess-best-move", "gcode-to-text"}
-VISION_PROFILES = {
+VISION_TASKS = {
+    "chess-best-move",
+    "gcode-to-text",
+    "code-from-image",
+    "extract-moves-from-video",
+}
+DAISYROSE_MTP = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
+QWEN4_MTP = "qwen4-35b-iq4xs-32k-low-mtp2"
+QWEN4_VISION = QWEN4_MTP + "-cpu6-vision"
+INKLING_VISION = {
     base + "-vision": base
     for base in (INKLING_DSPARK7_PROFILES[0], SWIFT_DSPARK7_PROFILES[0])
+}
+VISION_PROFILES = {
+    **INKLING_VISION,
+    DAISYROSE_MTP + "-vision": DAISYROSE_MTP,
+    QWEN4_VISION: QWEN4_MTP,
 }
 PI_REGISTRY_PROFILES = {*VISION_PROFILES, *VISION_PROFILES.values()}
 # Recovery eligibility is independent of how sampling is selected.
 RECOVERY_PROFILES = (
-    *VISION_PROFILES,
+    *INKLING_VISION,
     *ACCELERATED_INKLING,
     *INKLING_DSPARK7_PROFILES,
     *SWIFT_DSPARK7_PROFILES,
@@ -43,14 +56,14 @@ REGISTRY_SAMPLED_WORKER_PROFILES = (
     *VISION_PROFILES,
     GPT_OSS_LOW_PROFILE,
     FLASH_NEXT_PROFILE,
-    "qwen4-35b-iq4xs-32k-low-mtp2",
+    QWEN4_MTP,
     "swift-inkling-iq4nl-32k-dspark2-medium",
     "daisyrose-27b-q4kxl-32k-medium",
     "inkling-iq4nl-b13171-32k-dspark-n2",
     *INKLING_DSPARK7_PROFILES,
     "inkling-iq4nl-b13171-32k-dflash2-n7",
     *SWIFT_DSPARK7_PROFILES,
-    "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+    DAISYROSE_MTP,
     "tml-varloop-iq4nl-32k-pass3-zero-budget",
     "tml-varloop-iq4nl-64k-pass3-zero-budget",
 )
@@ -98,6 +111,10 @@ def registered_profile(profile):
         ):
             raise ValueError("Vision projector and target must share a pinned release")
         server["projector_artifact"] = projector
+        if profile == QWEN4_VISION:
+            # Automatic fitting cannot adjust the existing tensor placement.
+            # Make room for the BF16 projector and image evaluation on 24 GiB.
+            server["server_args"].extend(["--n-cpu-moe", "6"])
     # LocalModel merges this mapping over seed, messages and output limits.
     extra = server["sampling"].keys() - SAMPLING_KEYS
     if extra:
