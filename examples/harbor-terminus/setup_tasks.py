@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 from uuid import uuid4
 
-from prepare import REVISION, TASKS, prepare_task, upgrade_verifier
+from prepare import REVISION, TASKS, prepare_task, upgrade_preparation
 
 EXAMPLE = Path(__file__).resolve().parent
 MANIFEST_SHA256 = "d90b4389992d07ed6f4ab8de963a70241eaa4b60072eeaec4c3b261b6c4a6dd8"
@@ -162,7 +162,7 @@ def main():
         "--upgrade-verifier-from",
         type=Path,
         metavar="EXISTING_ROOT",
-        help="Reuse a trusted separate-verifier preparation and its installed images, add graceful verifier shutdown and run CPU controls",
+        help="Reuse a trusted separate-verifier preparation and its installed images, update agent and verifier Compose policies and run CPU controls",
     )
     args = parser.parse_args()
     tasks = list(dict.fromkeys(args.tasks))
@@ -236,7 +236,7 @@ def main():
         )
     if args.upgrade_verifier_from:
         for task in tasks:
-            upgrade_verifier(root, task, args.upgrade_verifier_from)
+            upgrade_preparation(root, task, args.upgrade_verifier_from)
         controls(root, tasks, env)
         return
     paths = asyncio.run(fetch(root, tasks))

@@ -12,6 +12,7 @@ from harbor.verifier.verifier import Verifier
 from prepare import (
     BOUNDED_VERIFIER,
     CONTROL_FILE,
+    SERVICE_INIT,
     VERIFIER_CPUS,
     VERIFIER_GIB,
     VERIFIER_PIDS,
@@ -226,11 +227,12 @@ class LabDocker(DockerEnvironment):
         role = {"environment": "agent", "tests": "verifier"}[self.environment_dir.name]
         self.resources = Resources(self.trial_paths.trial_dir, self.session_id, role)
         compose = self.environment_dir / "docker-compose.yaml"
-        if (
-            role == "verifier"
-            and compose.is_file()
-            and compose.read_bytes() == BOUNDED_VERIFIER.encode()
-        ):
+        policy = SERVICE_INIT if role == "agent" else BOUNDED_VERIFIER
+        if not compose.is_file() or compose.read_bytes() != policy.encode():
+            return
+        if self.resources.main["docker"]["Init"] is not True:
+            raise RuntimeError(f"Missing Docker init for {role} keepalive")
+        if role == "verifier":
             check_limits(
                 self.resources.main, VERIFIER_CPUS, VERIFIER_GIB, VERIFIER_PIDS
             )

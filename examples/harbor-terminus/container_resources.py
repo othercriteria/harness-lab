@@ -69,6 +69,7 @@ def service_record(info, controller):
         "docker": {
             key: host.get(key)
             for key in (
+                "Init",
                 "NanoCpus",
                 "CpuPeriod",
                 "CpuQuota",

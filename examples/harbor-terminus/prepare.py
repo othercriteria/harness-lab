@@ -133,7 +133,8 @@ def prepare(root, tasks=ORIGINAL):
         prepare_task(root, task, checkout / "tasks" / task)
 
 
-VERIFIER_INIT = "services:\n  main:\n    init: true\n"
+SERVICE_INIT = "services:\n  main:\n    init: true\n"
+AGENT_COMPOSE = Path("environment/docker-compose.yaml")
 VERIFIER_COMPOSE = Path("tests/docker-compose.yaml")
 # The agent budget belongs to the upstream task. Only the Lab's newly
 # introduced, separate verifier gets this policy. Keep init for fast teardown.
@@ -141,7 +142,7 @@ VERIFIER_CPUS = 2
 VERIFIER_GIB = 4
 VERIFIER_PIDS = 256
 BOUNDED_VERIFIER = (
-    VERIFIER_INIT
+    SERVICE_INIT
     + f"""    cpus: {VERIFIER_CPUS}
     mem_limit: {VERIFIER_GIB}g
     memswap_limit: {VERIFIER_GIB}g
@@ -150,7 +151,31 @@ BOUNDED_VERIFIER = (
 )
 
 
-def verifier_derivation(source, bindings):
+COMPOSE_POLICY = {AGENT_COMPOSE: SERVICE_INIT, VERIFIER_COMPOSE: BOUNDED_VERIFIER}
+
+
+def compose_updates(source, verifier):
+    """Only upgrade known Lab overlays. Never overwrite task-defined services."""
+    if any(
+        key in verifier for key in ("cpus", "memory_mb", "memory", "gpus", "storage_mb")
+    ):
+        raise ValueError("Verifier already defines custom resources")
+    updates = {}
+    for path, policy in COMPOSE_POLICY.items():
+        target = source / path
+        if target.is_symlink() or (target.exists() and not target.is_file()):
+            raise ValueError(f"Unexpected Compose file: {target}")
+        if target.exists():
+            content = target.read_bytes()
+            if content == policy.encode():
+                continue
+            if path != VERIFIER_COMPOSE or content != SERVICE_INIT.encode():
+                raise ValueError(f"Task already defines custom services in {path}")
+        updates[str(path)] = policy
+    return updates
+
+
+def preparation_derivation(source, bindings, updates):
     """Reconstruct the published receipt from original files and transfer bindings."""
 
     def digest(path):
@@ -158,14 +183,16 @@ def verifier_derivation(source, bindings):
             return hashlib.file_digest(stream, "sha256").hexdigest()
 
     return {
-        "revision": "verifier-resources-v1",
+        "revision": "container-init-v2",
         "original_prepared_files_sha256": {
             p.relative_to(source).as_posix(): digest(p)
             for p in sorted(source.rglob("*"))
             if p.is_file()
         },
-        "added_file": str(VERIFIER_COMPOSE),
-        "added_sha256": hashlib.sha256(BOUNDED_VERIFIER.encode()).hexdigest(),
+        "updated_files_sha256": {
+            path: hashlib.sha256(policy.encode()).hexdigest()
+            for path, policy in updates.items()
+        },
         "binding_sha256": {
             name: digest(bindings / name)
             for name in ("images.json", "overlay.json")
@@ -178,19 +205,18 @@ def add_exact_preparation_argument(parser):
     parser.add_argument(
         "--exact-preparation",
         action="store_true",
-        help="Reproduce a historical task on its exact verifier preparation",
+        help="Reproduce a historical task on its exact container preparation",
     )
 
 
-def check_verifier_reuse(root, task, exact_preparation=False):
+def check_preparation_reuse(root, task, exact_preparation=False):
     """Keep historical reproductions explicit and upgrade before loading weights."""
     if exact_preparation or task not in TASKS:
         return
-    compose = root / "prepared" / task / VERIFIER_COMPOSE
-    if compose.is_file() and compose.read_bytes() == BOUNDED_VERIFIER.encode():
+    if not compose_updates(root / "prepared" / task, {}):
         return
     raise ValueError(
-        f"{task} lacks the Lab verifier resource policy. Prepare a fresh root or "
+        f"{task} lacks the current Lab container policy. Prepare a fresh root or "
         f"upgrade a standard Lab preparation with\n"
         f'poe harbor-setup "$NEW_ROOT" {shlex.quote(task)} '
         f"--upgrade-verifier-from {shlex.quote(str(root))}\n"
@@ -198,14 +224,7 @@ def check_verifier_reuse(root, task, exact_preparation=False):
     )
 
 
-def check_custom_verifier(verifier, compose):
-    if (compose.exists() and compose.read_bytes() != VERIFIER_INIT.encode()) or any(
-        key in verifier for key in ("cpus", "memory_mb", "memory", "gpus", "storage_mb")
-    ):
-        raise ValueError("Verifier already defines a custom or bounded environment")
-
-
-def upgrade_verifier(root, task, source_root):
+def upgrade_preparation(root, task, source_root):
     """Derive a runnable preparation from trusted Lab inputs and retained images."""
     source = (source_root / "prepared" / task).resolve(strict=True)
     source_build = source_root / "build" / task
@@ -227,7 +246,9 @@ def upgrade_verifier(root, task, source_root):
         or agent["docker_image"] == verifier["docker_image"]
     ):
         raise ValueError(f"Expected separate offline environments in {source}")
-    check_custom_verifier(verifier, source / VERIFIER_COMPOSE)
+    updates = compose_updates(source, verifier)
+    if not updates:
+        raise ValueError("Preparation already defines the current Lab container policy")
 
     root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=root) as tmp:
@@ -238,8 +259,10 @@ def upgrade_verifier(root, task, source_root):
         shutil.copy2(source_build / "images.json", bindings / "images.json")
         if (source_build / "overlay.json").exists():
             shutil.copy2(source_build / "overlay.json", bindings / "overlay.json")
-        receipt = verifier_derivation(staged, bindings)
-        (staged / VERIFIER_COMPOSE).write_text(BOUNDED_VERIFIER)
+        receipt = preparation_derivation(staged, bindings, updates)
+        for path, policy in updates.items():
+            (staged / path).parent.mkdir(exist_ok=True)
+            (staged / path).write_text(policy)
         (bindings / "derivation.json").write_text(json.dumps(receipt, indent=2) + "\n")
         build.parent.mkdir(exist_ok=True)
         dest.parent.mkdir(exist_ok=True)
@@ -284,11 +307,10 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     shutil.copytree(source, dest)
     build = root / "build" / task
     shutil.copytree(source / "tests", build / "tests")
-    # Harbor reads the separate verifier's Compose definition from tests/.
-    # Forward TERM to its keepalive after artifact and reward collection.
-    verifier_compose = dest / VERIFIER_COMPOSE
-    check_custom_verifier({}, verifier_compose)
-    verifier_compose.write_text(BOUNDED_VERIFIER)
+    # Both keepalives need an init process to forward TERM and reap orphans.
+    for path, policy in compose_updates(dest, {}).items():
+        (dest / path).parent.mkdir(exist_ok=True)
+        (dest / path).write_text(policy)
     apt = " ".join(["tmux", "asciinema", *overlay.get("apt", [])])
     wheels = " ".join(overlay.get("pip", []))
     agent_dependencies = (

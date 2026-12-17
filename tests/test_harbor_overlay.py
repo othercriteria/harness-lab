@@ -213,6 +213,9 @@ source $HOME/.local/bin/env
         build = self.prepare_overlay(task, oracle=bootstrap + body)
         prepared = build.parents[1] / "prepared" / task
         self.assertEqual((prepared / "solution/solve.sh").read_text(), body)
+        self.assertEqual(
+            (prepared / prepare.AGENT_COMPOSE).read_text(), prepare.SERVICE_INIT
+        )
         agent, verifier = (build / "Dockerfile").read_text().split(" AS deps\n")
         self.assertIn("asciinema stockfish", agent)
         self.assertIn(bootstrap.splitlines()[1], agent)
@@ -375,13 +378,17 @@ source $HOME/.local/bin/env
             build.mkdir(parents=True)
             (build / "images.json").write_text('{"agent":"a","verifier":"b"}')
             (build / "overlay.json").write_text('{"trial_artifacts":["/app/out"]}')
-            prepare.upgrade_verifier(target, task, source)
+            prepare.upgrade_preparation(target, task, source)
             updated = target / "prepared" / task
             self.assertFalse((old / prepare.VERIFIER_COMPOSE).exists())
             self.assertEqual(
                 (updated / prepare.VERIFIER_COMPOSE).read_text(),
                 prepare.BOUNDED_VERIFIER,
             )
+            self.assertEqual(
+                (updated / prepare.AGENT_COMPOSE).read_text(), prepare.SERVICE_INIT
+            )
+            self.assertFalse((old / prepare.AGENT_COMPOSE).exists())
             for name in ("task.toml", "tests/test.sh"):
                 self.assertEqual(
                     (updated / name).read_bytes(), (old / name).read_bytes()
@@ -397,34 +404,54 @@ source $HOME/.local/bin/env
                 {"task.toml", "tests/test.sh"},
             )
             with self.assertRaisesRegex(ValueError, "fresh destination"):
-                prepare.upgrade_verifier(target, task, source)
+                prepare.upgrade_preparation(target, task, source)
             with self.assertRaisesRegex(ValueError, "already defines"):
-                prepare.upgrade_verifier(root / "another", task, target)
+                prepare.upgrade_preparation(root / "another", task, target)
             self.assertFalse((root / "another/prepared").exists())
 
             compose = old / prepare.VERIFIER_COMPOSE
-            compose.write_text(prepare.VERIFIER_INIT)
-            prepare.upgrade_verifier(root / "from-init", task, source)
+            compose.write_text(prepare.SERVICE_INIT)
+            prepare.upgrade_preparation(root / "from-init", task, source)
             receipt = json.loads(
                 (root / "from-init/build" / task / "derivation.json").read_bytes()
             )
-            self.assertEqual(receipt["revision"], "verifier-resources-v1")
+            self.assertEqual(receipt["revision"], "container-init-v2")
             self.assertEqual(
                 receipt["original_prepared_files_sha256"][
                     str(prepare.VERIFIER_COMPOSE)
                 ],
-                hashlib.sha256(prepare.VERIFIER_INIT.encode()).hexdigest(),
+                hashlib.sha256(prepare.SERVICE_INIT.encode()).hexdigest(),
             )
-            self.assertEqual(compose.read_text(), prepare.VERIFIER_INIT)
+            self.assertEqual(compose.read_text(), prepare.SERVICE_INIT)
+            compose.write_text(prepare.BOUNDED_VERIFIER)
+            only_agent = root / "from-bounded"
+            prepare.upgrade_preparation(only_agent, task, source)
+            receipt = json.loads(
+                (only_agent / "build" / task / "derivation.json").read_bytes()
+            )
+            self.assertEqual(
+                receipt["updated_files_sha256"],
+                {
+                    str(prepare.AGENT_COMPOSE): hashlib.sha256(
+                        prepare.SERVICE_INIT.encode()
+                    ).hexdigest()
+                },
+            )
+            agent = old / prepare.AGENT_COMPOSE
+            agent.parent.mkdir()
+            agent.write_text("services: {main: {init: false}}")
+            with self.assertRaisesRegex(ValueError, "custom services"):
+                prepare.upgrade_preparation(root / "custom", task, source)
+            agent.unlink()
             for custom in ("services: {main: {init: false}}", ""):
                 compose.write_text(custom)
                 with self.assertRaisesRegex(ValueError, "already defines"):
-                    prepare.upgrade_verifier(root / "custom", task, source)
+                    prepare.upgrade_preparation(root / "custom", task, source)
             compose.unlink()
             with (old / "task.toml").open("a") as stream:
                 stream.write("cpus = 8\n")
             with self.assertRaisesRegex(ValueError, "already defines"):
-                prepare.upgrade_verifier(root / "custom", task, source)
+                prepare.upgrade_preparation(root / "custom", task, source)
 
     def test_dispatch_requires_bounded_overlay_unless_reproducing(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -432,18 +459,26 @@ source $HOME/.local/bin/env
             task = "log-summary-date-ranges"
             compose = root / "prepared" / task / prepare.VERIFIER_COMPOSE
             compose.parent.mkdir(parents=True)
-            for text in (None, prepare.VERIFIER_INIT, "services: {}"):
+            for text in (None, prepare.SERVICE_INIT, prepare.BOUNDED_VERIFIER):
                 if text is not None:
                     compose.write_text(text)
                 with self.assertRaisesRegex(
                     ValueError, "--upgrade-verifier-from"
                 ) as error:
-                    prepare.check_verifier_reuse(root, task)
+                    prepare.check_preparation_reuse(root, task)
                 self.assertIn("--exact-preparation", str(error.exception))
-                prepare.check_verifier_reuse(root, task, exact_preparation=True)
-                prepare.check_verifier_reuse(root, prepare.NATIVE_LAYOUT)
-            compose.write_text(prepare.BOUNDED_VERIFIER)
-            prepare.check_verifier_reuse(root, task)
+                prepare.check_preparation_reuse(root, task, exact_preparation=True)
+                prepare.check_preparation_reuse(root, prepare.NATIVE_LAYOUT)
+            agent = root / "prepared" / task / prepare.AGENT_COMPOSE
+            agent.parent.mkdir()
+            agent.write_text(prepare.SERVICE_INIT)
+            prepare.check_preparation_reuse(root, task)
+            for path in (agent, compose):
+                original = path.read_text()
+                path.write_text("services: {}")
+                with self.assertRaisesRegex(ValueError, "custom services"):
+                    prepare.check_preparation_reuse(root, task)
+                path.write_text(original)
 
     def test_verifier_checks_kernel_limits_and_distinguishes_pressure_from_denial(self):
         limits = {
