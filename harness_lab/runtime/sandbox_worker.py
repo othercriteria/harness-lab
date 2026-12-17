@@ -77,11 +77,13 @@ def _mutation_path(root, name):
     # Path() drops a trailing slash or dot, and abspath() also cancels "..".
     # Check directory intent and walk each named parent before resolving "..".
     path = root / name
-    if (
-        name.rsplit("/", 1)[-1] in ("", ".", "..")
-        or not path.is_relative_to(root)
-        or path == root
-    ):
+    if not path.is_relative_to(root):
+        raise EditError(
+            "PATH_NOT_ALLOWED",
+            "Outside the workspace. Retry with a workspace-relative path, "
+            "or use Bash for scratch data. Temporary files may not persist between calls.",
+        )
+    if name.rsplit("/", 1)[-1] in ("", ".", "..") or path == root:
         raise EditError(
             "PATH_NOT_ALLOWED", "Path must identify a file inside /workspace"
         )
