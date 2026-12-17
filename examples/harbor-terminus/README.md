@@ -6,7 +6,7 @@ If you are qualifying a model on your own hardware, choose one supported task re
 
 Read the [timing comparison](timing.md) for task-declared limits, warm execution, whole-trial elapsed time and the CPU timeout controls.
 
-The [Fibonacci circuit panel](circuit-fibsqrt.md) traces a passing reference circuit’s first missed Fibonacci update to the simulator clock.
+The [Fibonacci circuit panel](circuit-fibsqrt.md) traces a passing reference circuit’s first missed Fibonacci update to the simulator clock. The [follow-up experiments](worker-decision-probes.md) test whether changing reasoning effort or suggesting code reuse gets a stalled Worker moving again.
 
 The [portfolio optimization panel](portfolio-optimization.md) compares C extensions against the Python baseline and shows how a passing binary can still crash on a small array.
 

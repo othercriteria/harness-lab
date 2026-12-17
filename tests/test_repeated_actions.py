@@ -110,3 +110,34 @@ class RepetitionControls(unittest.TestCase):
         )
         os.utime(self.root / "tool-004.result.json", (2000, 2000))
         self.assertIsNone(analyze(self.root)["bursts"][0]["repeat_seconds"])
+
+    def test_shared_lines_count_bytes_once_and_only_across_commands(self):
+        common = "αβγ = 1048576\n" * 5
+        self.exchange(1, common)
+        self.exchange(2, "ls")
+        self.exchange(3, "other\n" + common + "changed", stdout="different")
+        self.exchange(4, common, interface={"tool": "run_checks"})
+        self.exchange(5, common)
+        (self.root / "tool-005.result.json").unlink()
+        result = analyze(self.root)["multiline_reuse"]
+        self.assertEqual(result["repeated_bytes"], len(common.encode()))
+        [hit] = result["matches"]
+        self.assertEqual((hit["tool"], hit["earlier_tool"]), (3, 1))
+        self.assertIsNone(hit["wall_seconds"])
+        self.assertIsNone(result["first_threshold_tool"])
+        self.assertNotIn("αβγ", str(result))
+
+    def test_threshold_and_time_use_only_completed_prior_exchanges(self):
+        common = "print('repeated')\n" * 90
+        for i in range(1, 6):
+            self.exchange(i, common + f"print({i})")
+            path = self.root / f"tool-{i:03}.result.json"
+            result = json.loads(path.read_bytes())
+            result["wall_seconds"] = 3.5 if i == 4 else -1
+            path.write_text(json.dumps(result))
+        reuse = analyze(self.root)["multiline_reuse"]
+        self.assertEqual(reuse["first_threshold_tool"], 4)
+        self.assertEqual(
+            [m["wall_seconds"] for m in reuse["matches"]], [None, None, 3.5, None]
+        )
+        self.assertEqual(reuse["repeated_bytes"], 4 * len(common.encode()))
