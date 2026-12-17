@@ -2,15 +2,37 @@
 
 The opt-in `view_image` tool gives a Harbor Worker a visual observation of a workspace file. The same local model chooses what to look at, receives pixels and acts on what it sees. An image can come from the task or from a plot the Worker makes. No second model or external image service participates.
 
+[Compare four models on pseudocode and watch two harnesses tackle video transcription](visual-tasks.md)
+
 ## Run it
 
-Prepare `chess-best-move` or `gcode-to-text` using the [Harbor guide](README.md#set-up-a-task-by-name). These are the two offline agent images where we exercised the decoder. In the [guarded launch](README.md#run-one-warm-attempt-per-task), select a fresh label and use these trailing arguments to `pair.py` after the root and label.
+Prepare a task using the [Harbor guide](README.md#set-up-a-task-by-name). The [offline overlays](overlays.toml) provide Pillow for the decoder in four task images.
+
+| Task | What the agent can inspect |
+| --- | --- |
+| `code-from-image` | A supplied PNG of pseudocode. The original file bytes still matter to the calculation. |
+| `extract-moves-from-video` | PNG frames or crops the agent generates using FFmpeg or OpenCV. The backend receives no MP4 or audio. |
+| `chess-best-move` | A supplied board image and any crops the agent makes. |
+| `gcode-to-text` | Plots the agent renders from machine instructions. |
+
+The code and video overlays include Tesseract in every arm, including text controls. The video image also includes NumPy. Tools and verifiers run offline.
+
+In the [guarded launch](README.md#run-one-warm-attempt-per-task), select a fresh label and use these trailing arguments to `pair.py` after the root and label.
 
 ```sh
 chess-best-move worker --profile inkling-iq4nl-b13171-32k-dspark-n7-vision --seed 24027
 ```
 
-For a text control, drop `-vision` and change the label. The vision profile adds a projector, tool definition and short prompt instruction. Both profiles use the same model, draft, sampling, 32K context and medium effort. For Swift, prefix either profile with `swift-`.
+Choose a profile from this table. The 32K vision profiles add a projector and PNG support to the runner. The text controls use the same sampling settings and need a fresh label.
+
+| Model | Vision profile | Text profile |
+| --- | --- | --- |
+| Inkling 2 Mini | `inkling-iq4nl-b13171-32k-dspark-n7-vision` | `inkling-iq4nl-b13171-32k-dspark-n7` |
+| Swift Inkling | `swift-inkling-iq4nl-b13171-32k-dspark-n7-vision` | `swift-inkling-iq4nl-b13171-32k-dspark-n7` |
+| DaisyRose | `daisyrose-27b-q4kxl-32k-medium-b13171-mtp2-vision` | `daisyrose-27b-q4kxl-32k-medium-b13171-mtp2` |
+| Qwen4 | `qwen4-35b-iq4xs-32k-low-mtp2-cpu6-vision` | `qwen4-35b-iq4xs-32k-low-mtp2` |
+
+Qwen4 also changes placement. The text recipe left too little VRAM to load the 861 MiB projector on our 24 GiB card. Its explicit tensor placement prevented automatic fitting. The vision recipe puts the first six layers’ expert weights on CPU. Account for this when comparing speeds. Worker’s reasoning loop recovery stays specific to the qualified Inkling recipes.
 
 Use the [projector manifest](projectors.json) to find the exact repository, revision, filename, size and SHA-256. Place the projector next to its matching target in the operator's model store. The Harbor launcher verifies it separately before passing `--mmproj` to the pinned backend. As for the target and draft, the first metadata check without a matching full-scan receipt hashes the file. The vision names are Harbor-specific variants of the base [server profiles](../../configs/servers.json).
 
@@ -18,7 +40,7 @@ Select an explicit `worker` or [`pi`](pi.md#let-pi-see-a-workspace-png) runner. 
 
 ## What reaches the model
 
-* Worker calls `view_image` alone with a relative path or `/workspace/path`. Each accepted call spends one ordinary tool call, even on a missing or invalid file. There is no separate image count limit. The agent clock, call limits, context window and per-image bounds still apply.
+* Worker calls `view_image` alone with a relative path, `/workspace/path` or the corresponding path under the task working directory (for example `/app/path`). Each accepted call spends one ordinary tool call, even on a missing or invalid file. There is no separate image count limit. The agent clock, call limits, context window and per-image bounds still apply.
 * The [container helper](container_tool.py) reads at most 16 MiB through the same directory descriptors as `read_file`. It rejects traversal, symlinks and non-regular files. Pillow runs as the unprivileged task user in a child process with a 512 MiB address-space cap, a four-second CPU limit, a five-second alarm and bounded output. The task container's resource and network restrictions still apply.
 * A single PNG frame may contain at most eight million pixels. The decoder composites onto white and scales down proportionally to fit 768 × 768. The host [adapter](vision.py) checks fixed-length RGB and creates a fresh PNG without copying the input container or its metadata. It sends the local backend a PNG data URL in the tool result. A path, URL or marker printed in shell output cannot request an attachment.
 * At most one image travels with a request. A successful new view replaces the previous pixels. A failed view leaves the last successful one alone. Masking that observation or resetting the context removes its pixels. The model can request a fresh view if needed. A displayed image is a historical snapshot even if the file has changed.
@@ -43,7 +65,7 @@ Stock Inkling 2 Mini solved the [same chess position](chess-best-move.md) both w
 
 The vision Worker corrected a malformed rank and a malformed engine command. It took two views. Fifteen requests carried an image, with exact agreement between the preflight and the backend prompt counts. The server logged two image batches of 256 and 400 tokens, taking 97 and 120 ms to decode. Server startup took 17.0 s for text and 17.2 s for vision, followed by about 1.6 s of warmup each, outside the agent clock.
 
-The stock and Swift projectors both passed a separate synthetic check. Reversing the red and blue halves of a PNG reversed the answer with the image supplied through either a user message or a tool result. Without a projector both backends rejected image counting and completion. Only stock Inkling took the scored trials.
+The stock and Swift projectors both passed a separate synthetic check. Reversing the red and blue halves of a PNG reversed the answer with the image supplied through either a user message or a tool result. Without a projector both backends rejected image counting and completion. Only stock Inkling took the original scored chess and G-code trials.
 
 ## When did the view budget matter?
 
@@ -66,7 +88,7 @@ In [G-code transcription](gcode-to-text.md), the agent must decide what to rende
 
 On the repaired Worker run, 30 views succeeded and two decodes failed. Two later requests hit the image count limit. After a reset the Worker tried to read a crop, learned that its allowance was gone and switched to numerical and ASCII analysis. The preflight token counts matched all 70 returned replies with images. We also replayed the original 57 tool receipts through the repaired reset check.
 
-We removed the separate count limit after these trials. The ordinary budgets already bound the work, and a successful view only needs one active attachment. A regression test exercises 66 consecutive reads. A scripted run of the isolated pi CLI checks simultaneous reads, a missing file and replacement of the active image. Neither the uncapped policy nor the pi batching fix has a scored result here.
+We removed the separate count limit after these trials. The ordinary budgets already bound the work, and a successful view only needs one active attachment. A regression test exercises 66 consecutive reads. A scripted run of the isolated pi CLI checks simultaneous reads, a missing file and replacement of the active image. The [subsequent visual tasks](visual-tasks.md) use the uncapped policy and updated pi bridge.
 
 ## How to interpret the comparison
 

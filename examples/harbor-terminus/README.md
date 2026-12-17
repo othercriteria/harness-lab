@@ -73,7 +73,7 @@ Worker gets 128 requests and 128 tool calls below 900 s of agent time, or 256 of
 
 On [qualified Inkling profiles](worker_profile.py), Worker streams replies and interrupts repeated reasoning. It retries with a warning and keeps the prefix through one copy when it fits. Use `--no-worker-reasoning-loop` for a blocking control. [Detection and recovery](reasoning-repetition.md#running-the-online-detector)
 
-For `chess-best-move` and `gcode-to-text`, [enable native PNG observations](vision.md) with a qualified Inkling profile for Worker or [pi](pi.md#let-pi-see-a-workspace-png). Both default to text.
+Worker and [pi](pi.md#let-pi-see-a-workspace-png) can [inspect PNGs](vision.md) on `code-from-image`, `extract-moves-from-video`, `chess-best-move` and `gcode-to-text`. Select a vision profile explicitly. Both runners default to text.
 
 ### Synchronous shell timeouts
 
@@ -212,7 +212,9 @@ See the [eigenvalue rerun](largest-eigenval.md#offline-rerun) for install timing
 
 A one-CPU Docker quota can leave all host CPUs visible to numerical libraries. On the reference workstation, NumPy and SciPy tried to start separate pools sized for 48 CPUs. The optimizer import failed under Worker's process limit even though importing the top-level packages worked.
 
-For new preparations of `chess-best-move`, `largest-eigenval`, `portfolio-optimization`, `distribution-search`, `raman-fitting`, `multi-source-data-merger` and `gcode-to-text`, the registry sets `numerical_threads = 1`. This adds `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` at container startup for Worker, Terminus-2, pi, the oracle and the separate verifier. The first setting covers the pthreads OpenBLAS builds here. The second also controls PyArrow's default CPU pool. These are library defaults. A command can override them, and the adapter preserves explicit task environment variables. CPU quotas and process limits still apply.
+For new preparations of `extract-moves-from-video`, `chess-best-move`, `largest-eigenval`, `portfolio-optimization`, `distribution-search`, `raman-fitting`, `multi-source-data-merger` and `gcode-to-text`, the registry sets `numerical_threads = 1`. This adds `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` at container startup for Worker, Terminus-2, pi, the oracle and the separate verifier. The first setting covers the pthreads OpenBLAS builds here. The second also controls PyArrow's default CPU pool. These are library defaults. A command can override them, and the adapter preserves explicit task environment variables. CPU quotas and process limits still apply.
+
+New one-CPU overlays that install Tesseract also set `OMP_THREAD_LIMIT=1` unless the task already specifies a value. This affects `code-from-image`, `extract-moves-from-video` and `gcode-to-text`. Tesseract can start several threads even with `OMP_NUM_THREADS=1`. See the [video timing check](visual-tasks.md#video-transcription).
 
 Check the prepared `task.toml` for both environments and `agent-boundary.json` for the agent container's numeric settings. Reusing an old preparation, including with `--controls-only`, retains its old environment. Use a fresh root to pick up the new defaults and record the changed task checksum. For a new numerical task, check an actual solver or matrix operation under the task limits before selecting a pool size. [Distribution search rerun](distribution-search.md#numerical-thread-rerun)
 
