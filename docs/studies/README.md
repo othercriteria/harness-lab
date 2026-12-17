@@ -1,0 +1,22 @@
+# Studies and evidence
+
+These reports describe decisions at the time of each experiment. For a new run, use the [working ladder](../ladder.md), [operator guide](../operations.md) and [Harbor setup](../../examples/harbor-terminus/README.md). The linked receipts preserve measured attempts, including failures. The [release notes](../../SNAPSHOT.md) explain which inputs and traces travel with the clone.
+
+## Which setup should I try?
+
+| Question | What the study compares |
+| --- | --- |
+| [How do harnesses differ?](standard-worker-comparison.md) | Worker, Aider, OpenCode and mini-SWE-agent on one local model, with a smaller pi follow-up. |
+| [Which Inkling recipe fills a queue?](inkling-overnight-workload.md) | Stock, Swift and variable-loop on the same 40 task and seed combinations. Compare total accepted work with credit toward per-task quotas. [Replay the score](../../examples/whole-workload/README.md). |
+| [Does DaisyRose improve on base Qwen?](daisyrose-qualification.md) | A five-task queue that stops attempting each task at quota. The sample sizes differ by arm. |
+| [What qualifies a new model?](december-model-intake.md) | Tool compatibility, fit, reasoning visibility and first assignments, including Qwen4. |
+| [Does faster decoding transfer?](draft-recipe-transfer.md) | Compare the [inference measurements](draft-decoding-267.md) with finished work on the ladder and terminal tasks. |
+
+## Where can a score mislead me?
+
+- [Event ownership](event-importer-v13.md) and [its verifier](../../examples/checking-event-verifier/README.md) show how cleanup failures can escape a passing suite.
+- [Release selection](../../examples/checking-release-verifier/README.md) and [Git backport](../../examples/checking-backport-verifier/README.md) replay stronger checks against earlier submissions.
+- [Handoff decisions](worker-handoff-decisions.md) compare what a reviewer would do near the deadline with what Worker did. [Replay reviewer objections](../../examples/replaying-review-objections/README.md) or [inspect a landed change](../../examples/reviewing-worker-output/README.md).
+- [Terminal-Bench studies](../../examples/harbor-terminus/README.md#experiments-by-question) separate the upstream verifier, transfer conditions and independent checks. [Worker controls](../../examples/worker-default-comparison/README.md) explore changes to the harness.
+
+For earlier Flint and Tinfield screens, dispatch and serial retry studies, and superseded procedures, use [the earlier docs tree](https://github.com/othercriteria/harness-lab/tree/619daa2ac66ac3af14d5cef0e4a4530400c92f0b/docs) or `git log --all -- docs/`. Historical recipes and timings describe their original conditions.

@@ -17,7 +17,7 @@ Both used medium effort at seed 24017. Each received one warm attempt. Stock use
 
 On request 14, Swift proposed a file-level check at a checkpoint boundary. Worker allowed only a checkpoint or a final handoff, so the command never ran. Swift used the repair opportunity to submit and explicitly disclosed that it had not rechecked file counts and uniqueness. Both submitted plans matched the reported metrics. This is a useful distinction for review. A rejected check followed by an accurate limitation can leave a stronger handoff than a successful command cited for more than it established.
 
-**Qwen4 35B** had no scored attempt. The pinned low-effort MTP2 backend saw 20,209 MiB free at fitting. Its tensor placement override prevented automatic refitting. A 64 MiB allocation for the draft context failed before warmup. The controller exited with an error and restored the session. This is a deployment limitation of the [monitored recipe](../../docs/december-model-intake.md), separate from task performance. The two completed trials remained intact.
+**Qwen4 35B** had no scored attempt. The pinned low-effort MTP2 backend saw 20,209 MiB free at fitting. Its tensor placement override prevented automatic refitting. A 64 MiB allocation for the draft context failed before warmup. The controller exited with an error and restored the session. This is a deployment limitation of the [monitored recipe](../../docs/studies/december-model-intake.md), separate from task performance. The two completed trials remained intact.
 
 ## Which padding counts?
 

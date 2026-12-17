@@ -1,6 +1,10 @@
 # Delegate a first change from another repository
 
-Start in the repository that would take the patch. Read its contributor or agent instructions, pick a public commit and choose one observable behavior its maintainer cares about. The **receiving Maintainer** prepares the assignment and its acceptance check, then decides whether to take the returned patch. The **Lab operator** uses an authorized workstation to register and dispatch the package and to run isolated checks. One caller can do both jobs when it has the access. **Worker** is the model asked to make the change. **Verifier** executes the checks supplied to it. These roles describe who owns each decision and which tools they can use.
+Start in the repository that would take the patch. Read its contributor or agent instructions and choose one observable behavior to change. The recipe below uses a public revision so a second reader can repeat it. For private work, review [where selected source can appear](review-disclosure.md) before preparing or sharing anything.
+
+[CPU rehearsal](#try-the-path-on-cpu) · [Prepare a package](#prepare-the-first-assignment) · [Dispatch](#dispatch-on-a-configured-workstation) · [Review](#decide-what-to-take) · [Protect the checkout](#keep-the-receiving-checkout-read-only-while-generating-a-proposal)
+
+The **receiving Maintainer** prepares the assignment and its acceptance check, then decides whether to take the returned patch. The **Lab operator** uses an authorized workstation to register and dispatch the package and to run isolated checks. One caller can do both jobs when it has the access. **Worker** is the model asked to make the change. **Verifier** executes the checks supplied to it. These roles describe who owns each decision and which tools they can use.
 
 If a user has pointed your coding agent here, start with the CPU rehearsal below. If you already have a suitable Worker recipe and GPU access, proceed to the receiving issue. On unfamiliar hardware, use the [model qualification path](ladder.md#choosing-a-recipe-for-your-workstation) before spending a long run on the issue. Keep the issue’s own acceptance check as the final test of the choice.
 
@@ -24,8 +28,6 @@ Use a disposable, clean clone of the **receiving** repository at the chosen publ
 
 For example, at the linked nixos-config revision, `make check-unbound` can print success after a failure. A suitably small assignment covers exit status, call order and the success message. An independent check can run the target with GNU Make and a stand-in for `nix`. Exercise generation failure (skip validation), validation failure, and success (validate the generated path), including a nondefault `HOST`. Record exit status, calls and output. Run the same check on the base and the candidate.
 
-The default verifier's tool set lacks GNU Make. The receiving Maintainer can use the [four-case checker](../examples/checking-unbound-wrapper/check.py) or supply its own reproducer. On the configured workstation, run `.venv/bin/python examples/checking-unbound-wrapper/run.py "$assignment/source/public" "$scratch/base-check"` after setup and preparation. Repeat with the staged candidate directory and a new output directory. The runner copies the selected Makefile, adds GNU Make to a separate evaluator, executes the bundled checker in isolation and saves the receipts. On another evaluator, use `/bin/python3 -IBS /evaluation/check.py` with read-only `/workspace/Makefile`, GNU Make, `sh`, `pwd` and writable temporary space. The checker creates a recording stand-in for `nix`. At the affected base the generation and validation cases should fail and both success controls should pass. The candidate should pass all four. A candidate Makefile can execute code even during parsing. [Pinned Makefile](https://github.com/othercriteria/nixos-config/blob/f98b9a80acff89dd2dac8bbc20ef74234e8700d2/Makefile#L311) · [Evaluator boundary](isolation.md)
-
 From the Lab root, reuse `scratch` from the CPU rehearsal. This example runs against the published nixos-config commit. Git and Python suffice. The command reads the selected checkout files, compares their bytes and executable status with the named commit, and writes the assignment into a new directory. It prints the full revision, snapshot ID and public contract ID.
 
 ```sh
@@ -41,11 +43,45 @@ cat "$assignment/task.md"
 
 At that commit the snapshot begins `8bb838cf` and the public contract begins `8f48a904`. Inspect `source/public/` for the selected inputs, `task.md` for the Worker’s instructions, and `spec.json` for registration.
 
-**For your own assignment**, copy the [example manifest](../examples/checking-unbound-wrapper/assignment.json) outside the public inputs. Set the full receiving commit, exact brief, recipe and budgets. Put every existing editable file and its read-only dependencies in `input_files`. Put every permitted edit in `allowed_write_paths`, including paths for files the Worker may create. Check out the named commit and run the same command with your manifest and a fresh output directory.
+### Adapt the manifest
 
-Supply the verifier commands in `checks` and their private files in `check_files`, for example `{"check.py": "checks/check.py"}` for an invocation of `/bin/python3 -IBS /evaluation/check.py`. File paths in the manifest are relative to the manifest directory or absolute. The spec records their absolute locations for registration on this machine. When moving to another workstation, bring the manifest and its referenced files and run preparation there. The Make example uses an empty check plan and file map because its checker needs the separate GNU Make evaluator described above.
+Copy the [example manifest](../examples/checking-unbound-wrapper/assignment.json) outside the public inputs. Set the full receiving commit, exact brief, recipe and budgets. Put every existing editable file and its read-only dependencies in `input_files`. Put every permitted edit in `allowed_write_paths`, including paths for files the Worker may create. Check out the named commit and run the same command with your manifest and a fresh output directory.
+
+Supply the verifier commands in `checks` and their private files in `check_files`, for example `{"check.py": "checks/check.py"}` for an invocation of `/bin/python3 -IBS /evaluation/check.py`. File paths in the manifest are relative to the manifest directory or absolute. The spec records their absolute locations for registration on this machine. When moving to another workstation, bring the manifest and its referenced files and run preparation there. For the Make example, use the separate evaluator below.
 
 Record your own admission decision for the exact revision, brief and scope. Preparation requires `approved: true` and the evidence for your admission mode. For a blind review, supply `blind_review` and `sealed_solution` with their paths and SHA-256 digests. For authorized lower-ceremony work, record the reason for `outer_only_experimental`. Preparation computes the public contract digest, or verifies it if you have already supplied one. A changed brief produces a new public contract even when the selected file bytes stay the same. [Admission practices](delegate-preparation.md)
+
+### Check the Makefile example
+
+The default verifier lacks GNU Make. This example leaves `checks` and `check_files` empty. The receiving Maintainer owns the separate [four-case checker](../examples/checking-unbound-wrapper/check.py). A successful registration or empty check plan provides no evidence that the Makefile works.
+
+Once the [Lab runtime is set up](operations.md#choose-the-operator-directories), run the base check before dispatch. Expect the checker to exit 1 because it caught both false successes.
+
+```sh
+.venv/bin/python examples/checking-unbound-wrapper/run.py "$assignment/source/public" "$scratch/base-check"
+```
+
+After [staging the original submission](operations.md#stage-a-worker-submission-for-review) into `./candidate`, run the candidate check with a fresh output directory.
+
+```sh
+.venv/bin/python examples/checking-unbound-wrapper/run.py ./candidate "$scratch/candidate-check"
+```
+
+| Path | Affected base | Required candidate |
+| --- | --- | --- |
+| Generation fails | Reports success and runs validation | Nonzero exit, skip validation |
+| Validation fails | Reports success | Nonzero exit, no success message |
+| Both succeed, default or alternate host | Passes both controls | Keep host selection, validate the generated path and report success |
+
+A Makefile can execute code during parsing. The runner copies the selected Makefile and executes the checker in a [separate evaluator](isolation.md). An equivalent evaluator needs `/bin/python3 -IBS /evaluation/check.py`, read-only `/workspace/Makefile`, GNU Make, `sh`, `pwd` and writable temporary space. The checker supplies a recording stand-in for `nix`. [Pinned Makefile](https://github.com/othercriteria/nixos-config/blob/f98b9a80acff89dd2dac8bbc20ef74234e8700d2/Makefile#L311) · [Cold-start rehearsal](../results/receiving-onboarding-201.md)
+
+To rehearse both sides without dispatching a model, use the [landed revision](https://github.com/othercriteria/nixos-config/commit/6c6dc1ae85880410e0eaefb416977dac241a3fc8) as a positive control. The checkout stays on the example base. All four cases should pass and the checker should exit 0. The base and landing come from different points in the receiving history, so use the actual staged candidate when evaluating a new job.
+
+```sh
+mkdir "$scratch/landed" &&
+  git -C "$receiver" show 6c6dc1ae85880410e0eaefb416977dac241a3fc8:Makefile > "$scratch/landed/Makefile" &&
+  .venv/bin/python examples/checking-unbound-wrapper/run.py "$scratch/landed" "$scratch/landed-check"
+```
 
 ### What to bring to dispatch
 
@@ -55,11 +91,20 @@ Record your own admission decision for the exact revision, brief and scope. Prep
 
 ## Dispatch on a configured workstation
 
-The receiver can operate its own pinned Lab checkout. On a new installation, set `LOCAL_HARNESS_ROOT` and `BIG_MODELS_ROOT` and select the [operator host profile](operations.md#select-a-host-profile) before entering the shell. Provision the recipe’s pinned backend and weights. [Store layout and GPU lease](operations.md#choose-the-operator-directories) Enter the shell from the **Lab** root and set up its local Python runtime once. Keep the checkout and its `.venv` available while registered packages refer to them. The recipes use the workstation’s shared model files, GPU lease, job store and user service manager. [Host prerequisites](operations.md#environment)
+The receiver can operate its own pinned Lab checkout. To deny writes to the receiving tree during proposal generation, [set up the read-only wrapper](#keep-the-receiving-checkout-read-only-while-generating-a-proposal) before preparing the live package.
+
+On a new installation, set `LOCAL_HARNESS_ROOT` and `BIG_MODELS_ROOT` and select the [operator host profile](operations.md#select-a-host-profile) before entering the shell. Provision the recipe’s pinned backend and weights. [Store layout and GPU lease](operations.md#choose-the-operator-directories)
+
+Enter the dev shell from the **Lab** root. Export any existing `scratch`, `assignment` and `receiver` paths before starting a new shell or set them again there. Run setup once per checkout. Keep the checkout and its `.venv` available while registered packages refer to them. The recipes use the workstation’s shared model files, GPU lease, job store and user service manager. [Host prerequisites](operations.md#environment)
 
 ```sh
 nix develop
 python scripts/lab.py setup
+```
+
+Before each session, inspect host access and the GPU lease.
+
+```sh
 python scripts/lab.py doctor --require-access --probe-write
 python scripts/lab.py session probe
 ```
@@ -69,7 +114,7 @@ python scripts/lab.py session probe
 1. On the operator host, prepare the assignment from the pinned checkout with the command above. Review its public scope, private checker and admission record. An empty check plan leaves behavioral verification to the receiving project.
 2. From the Lab root run `.venv/bin/python scripts/delegate_job.py register "$assignment/spec.json" --source-project "$assignment/source/public"`. Save the returned package ID. Omitting the source option selects files from the Lab checkout.
 3. Choose a fresh session ID, for example `session="$(date -u +%F)-receiver-001"` (increment the suffix for another session that day). Run `python scripts/lab.py session open "$session"` shortly before dispatch. This writes the restoration plan before gating idle background services. One session can cover a batch of jobs on this GPU.
-4. Write a request with the package ID, that session ID, a fresh job idempotency key, seed and end-to-end ceiling in seconds. Use `"classification": "useful_work"` for a real requested change. Submit with `.venv/bin/python scripts/delegate_job.py submit request.json`. Save the job ID. Use the same script with `wait JOB_ID --timeout 60` for a bounded observation, `status JOB_ID` for a snapshot and `result JOB_ID` for evidence. Read the wait reason and job cleanup before closing the session. A repeated submit with the identical request resolves to the same job. [Request shape](../examples/preparing-worker-package/request.json) · [Job lifecycle](delegation-artifacts.md)
+4. Write a request with the package ID, that session ID, a fresh job idempotency key, seed and end-to-end ceiling in seconds. Use `"classification": "useful_work"` for a real requested change. Submit with `.venv/bin/python scripts/delegate_job.py submit request.json`. Save the job ID. Use the same script with `wait JOB_ID --timeout 60` for a bounded observation, `status JOB_ID` for a snapshot and `result JOB_ID` for evidence. Read the wait reason and job cleanup before closing the session. A repeated submit with the identical request resolves to the same job. The request’s `total_seconds` must cover lifecycle costs as well as the task clock. [Request shape](../examples/preparing-worker-package/request.json) · [Job lifecycle](delegation-artifacts.md)
 5. After the last job reaches a terminal state with verified cleanup, run `python scripts/lab.py session close "$session"` and check for `"restored": true`. If you stop before submitting, close the session then. If the caller disconnects, resume with the same session and job IDs. Inspect job status and reconcile an interrupted job before retrying close. The restoration plan lives in `$LOCAL_HARNESS_ROOT/sessions/SESSION_ID/restoration-plan.json`.
 
 ## Decide what to take

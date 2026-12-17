@@ -1,8 +1,6 @@
-# Progress reports and checkpoint integration
+# Interpret a checkpoint progress report
 
-## What a report is, and what it is not
-
-A progress report is a bounded, model-authored set of unverified assertions plus historical citations. It names implemented work, claims about checks, and public requirements still unfinished or unverified. It is never a certification of correctness or a probability of finishing: semantic relevance, truth, and next-action concreteness remain outer review, not mechanical rejection rules. The module is data and validation only — no tool loop, file I/O, scheduling, or termination decisions.
+Worker can record what changed, what it checked and what remains when it resets context. These are model claims. A report supplies no calibrated probability of finishing. To inspect an existing trial, [read the saved reports](#inspecting-saved-trials). For a submission, [review the final handoff](handoff-receipts.md).
 
 ## The seven fields
 

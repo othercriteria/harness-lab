@@ -35,7 +35,11 @@ In the original TCP-only rehearsal, the restriction followed the backend's desce
 | Receiving Maintainer | Git showed a clean receiving checkout after staging. The Maintainer inspected the one-line diff and compared the staged file with expected bytes prepared before dispatch. Reviewed application changed exactly `usage.txt` from `--breif` to `--brief`. The resulting file matched the same expected bytes. |
 | Startup observation | An immediate status query reported `recovery_required` while the detached owner was starting. The exclusive lease prevented premature close. The original job completed and was reviewed without a second dispatch. [Handoff tracking](https://github.com/othercriteria/harness-lab/issues/220) |
 
-**What a reviewer can leave for later.** The registered package manifest contained 170 files, including 31 script entry points and 20 files under `runtime/harness_lab/task_graders/` totaling 89,675 bytes. The delegated verification path selects its private check plan and disallows a ladder behavioral gate. None of those 20 sources supplied this job's verdict. They still participate in its package identity and are copied into campaign inputs. Those counts come from the real manifest. The dispatch conclusion comes from the protocol and verifier code, without a process-wide import trace. This is a concrete candidate for splitting the delegated runtime from the ladder grader bundle. [Runtime split](https://github.com/othercriteria/harness-lab/issues/35) · [Grader bundles](https://github.com/othercriteria/harness-lab/issues/112)
+## What changed since the rehearsal
+
+The original package included 20 ladder grader files. [Delegated registration](../harness_lab/delegation/package.py) now excludes those modules and selects [the required launchers](../harness_lab/delegated-entrypoints.txt). Review the actual package manifest when investigating a particular job. Operator-only modules remain a [separate question](https://github.com/othercriteria/harness-lab/issues/253).
+
+To withhold receiving write access during proposal generation, [run under the read-only mount wrapper](receiving-repository.md#keep-the-receiving-checkout-read-only-while-generating-a-proposal) and apply separately after review. The original rehearsal relied on operator discipline for this boundary.
 
 ### Subsequent restriction on Unix sockets
 
