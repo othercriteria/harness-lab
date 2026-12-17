@@ -1,4 +1,4 @@
-"""Find adjacent identical exchanges and shared Bash blocks in a Worker trace."""
+"""Find identical exchanges, changing results and shared Bash blocks in a Worker trace."""
 
 import argparse
 import hashlib
@@ -46,17 +46,16 @@ def exchanges(root):
                     result.get(key)
                     for key in ("stdout", "stderr", "returncode", "stopped_by")
                 ]
+                action = [
+                    public_name,
+                    interface,
+                    arguments,
+                    request.get("timeout"),
+                    request.get("command_budget"),
+                ]
                 event.update(
-                    signature=digest(
-                        [
-                            public_name,
-                            interface,
-                            arguments,
-                            request.get("timeout"),
-                            request.get("command_budget"),
-                            observation,
-                        ]
-                    ),
+                    request_digest=digest(action),
+                    signature=digest([*action, observation]),
                     command=(interface.get("arguments") or {}).get(
                         "command", arguments["command"]
                     ),
@@ -103,6 +102,27 @@ def spans(events):
         indexed = list(group)
         if signature and len(indexed) >= 2:
             yield indexed[0][0], indexed[-1][0]
+
+
+def varying_results(events, *, include_commands):
+    """Group completed requests across the attempt, including intervening edits."""
+    groups = {}
+    for event in events:
+        if event["signature"]:
+            groups.setdefault(event["request_digest"], []).append(event)
+    for group in groups.values():
+        if len(group) < 3:
+            continue
+        distinct = len({event["signature"] for event in group})
+        if distinct > 1:
+            result = {
+                "tool": group[0]["name"],
+                "indices": [event["number"] for event in group],
+                "distinct_results": distinct,
+            }
+            if include_commands:
+                result["command"] = group[0]["command"]
+            yield result
 
 
 def multiline_reuse(events):
@@ -219,6 +239,9 @@ def analyze(root, *, include_commands=False):
         shell_exchanges=sum(e["signature"] is not None for e in events),
         adjacent_pairs=adjacent,
         bursts=bursts,
+        varying_results=list(
+            varying_results(events, include_commands=include_commands)
+        ),
         multiline_reuse=multiline_reuse(events),
     )
 

@@ -51,3 +51,9 @@ The same command also returns `multiline_reuse`. It counts UTF-8 bytes covered b
 `first_threshold_tool` marks the first point where at least three later commands have matches and the cumulative overlap reaches 2,048 bytes. The per-command time is the entire recorded shell duration when available. It includes any new work. It excludes model generation. Neither byte count nor duration estimates what a reminder would save.
 
 This retrospective threshold fired in 34 of 181 completed Harbor Worker traces. Of the 34, 16 earned upstream reward. A Worker can rewrite a large program to fix a small bug, or keep a useful test and change only the input. Conversely, a one-line loop can consume an hour without registering here. Use this to locate exchanges for review. [What happened when we actually suggested reuse](worker-decision-probes.md)
+
+## Same request, varying results
+
+A timing command can produce a new number on every call. The adjacent exact-match test then finds no burst. The separate `varying_results` list groups identical shell-backed requests with at least three completed calls and at least two distinct recorded results anywhere in one attempt. It preserves tool indices, so a reviewer can look for intervening edits or other reasons to run the command again. The same request can also appear in an exact burst when some of its results match.
+
+In the [eigenvalue panels](largest-eigenval.md#offline-rerun), Swift ran one timing command ten times in the original attempt. Stock Inkling ran another seven times in the rerun. In the latter case the two functions being compared performed the same operations under different variable names. This is a diagnostic for review. It does not stop execution or imply that repeated measurements are unnecessary.
