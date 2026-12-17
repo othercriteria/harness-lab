@@ -17,7 +17,8 @@ REVISION = "12b7565679ce5006230b820666353673a133db93"
 PYTHON_IMAGE = "python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72"
 TASKS = tomllib.loads(Path(__file__).with_name("overlays.toml").read_text())
 OFFLINE_PIP = {"PIP_NO_INDEX": "1", "PIP_DISABLE_PIP_VERSION_CHECK": "1"}
-THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")
+NUMERICAL_THREADS = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")
+THREAD_VARIABLES = (*NUMERICAL_THREADS, "OMP_THREAD_LIMIT")
 ORIGINAL = ("polyglot-c-py", "fix-git")
 FOLLOWUP = ("log-summary-date-ranges", "cancel-async-tasks")
 WORKDIR = {name: overlay.get("workdir", "/app") for name, overlay in TASKS.items()}
@@ -61,7 +62,12 @@ def offline_manifest(config, task, image_tag="1"):
     if threads := TASKS[task].get("numerical_threads"):
         if threads != parsed["environment"].get("cpus"):
             raise ValueError(f"Review numerical thread defaults for {task}")
-        defaults.update(dict.fromkeys(THREAD_VARIABLES, str(threads)))
+        defaults.update(dict.fromkeys(NUMERICAL_THREADS, str(threads)))
+    # Tesseract can create an OpenMP team despite OMP_NUM_THREADS=1.
+    if "tesseract-ocr" in TASKS[task].get("apt", []):
+        if parsed["environment"].get("cpus") != 1:
+            raise ValueError(f"Review OCR thread defaults for {task}")
+        defaults["OMP_THREAD_LIMIT"] = "1"
     for section, environment in (
         ("environment.env", parsed["environment"]),
         ("verifier.environment.env", parsed["verifier"]["environment"]),

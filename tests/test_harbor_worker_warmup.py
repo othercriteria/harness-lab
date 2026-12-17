@@ -18,6 +18,36 @@ class Dispatched(Exception):
 
 
 class HarborWarmupTests(unittest.TestCase):
+    def test_mixed_image_batch_repair_names_the_tool_and_executes_nothing(self):
+        from harness_lab.runtime.mini_bootstrap import FormatError
+        from harness_lab.tools.finish_attempt import actions
+        from unittest.mock import Mock
+
+        image = {
+            "id": "v",
+            "type": "function",
+            "function": {"name": "view_image", "arguments": "{}"},
+        }
+        bash = {
+            "id": "b",
+            "type": "function",
+            "function": {"name": "bash", "arguments": "{}"},
+        }
+        dispatch = Mock()
+        for calls in ([bash, image], [image, bash], [image, image | {"id": "w"}]):
+            with self.assertRaises(FormatError) as raised:
+                actions(
+                    {"tool_calls": calls},
+                    {},
+                    None,
+                    finish_reason="tool_calls",
+                    extra_actions={"view_image": dispatch},
+                )
+            feedback = raised.exception.messages[0]["content"]
+            self.assertIn("No calls from that response were executed", feedback)
+            self.assertIn("exactly one view_image call", feedback)
+        dispatch.assert_not_called()
+
     def test_image_read_can_cross_a_real_context_boundary(self):
         example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
         with patch.object(sys, "path", [str(example), *sys.path]):

@@ -102,6 +102,21 @@ class VisionTests(unittest.TestCase):
             self.assertNotIn("remaining_image_views", result)
         self.assertEqual(len(list((self.output / "images").iterdir())), 1)
 
+    def test_harbor_brief_can_name_the_actual_workdir(self):
+        def view(path, root="/app"):
+            return vision.action(
+                {"id": "x", "function": {"arguments": json.dumps({"path": path})}},
+                workdir=root,
+            )["arguments"]
+
+        for path in ("code.png", "/app/code.png", "/workspace/code.png"):
+            self.assertEqual(view(path), {"path": "code.png"})
+        for path in ("/app", "/app/", "/app/../x", "/app//x", "/apple/x", "/tmp/x"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                view(path)
+        with self.assertRaises(ValueError):
+            view("/app/x", root="/app/subdir")
+
     def test_untrusted_pixels_and_encoding(self):
         meta, png = vision.encode(image_result())
         self.assertEqual(hashlib.sha256(png).hexdigest(), meta["png_sha256"])
@@ -249,10 +264,22 @@ class VisionTests(unittest.TestCase):
         for name, base in profiles.VISION_PROFILES.items():
             profile = profiles.registered_profile(name)
             projector = profile.pop("projector_artifact")
-            self.assertEqual(profiles.registered_profile(base), profile)
+            expected = profiles.registered_profile(base)
+            if name == profiles.QWEN4_VISION:
+                expected["server_args"].extend(["--n-cpu-moe", "6"])
+            self.assertEqual(expected, profile)
+            self.assertEqual(
+                name in profiles.RECOVERY_PROFILES, base in profiles.RECOVERY_PROFILES
+            )
             self.assertEqual(projector["revision"], profile["artifact"]["revision"])
             for runner in ("worker", "pi"):
-                profiles.validate_runner(name, runner, task="chess-best-move")
+                for task in (
+                    "chess-best-move",
+                    "gcode-to-text",
+                    "code-from-image",
+                    "extract-moves-from-video",
+                ):
+                    profiles.validate_runner(name, runner, task=task)
                 with self.assertRaisesRegex(ValueError, "qualified task image"):
                     profiles.validate_runner(name, runner, task="query-optimize")
             with self.assertRaises(ValueError):

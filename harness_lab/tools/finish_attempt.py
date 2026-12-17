@@ -302,11 +302,19 @@ def actions(
                     "tool_call_id": call["id"],
                 }
             ]
-        if extra_actions and any(c["function"]["name"] in extra_actions for c in calls):
-            if len(calls) != 1 or finish_reason != "tool_calls":
-                raise ValueError("Use this tool alone in a complete tool call")
-            call = calls[0]
-            return [extra_actions[call["function"]["name"]](call)]
+        if extra_actions:
+            for call in calls:
+                name = call["function"]["name"]
+                if name not in extra_actions:
+                    continue
+                if len(calls) != 1:
+                    raise ValueError(
+                        f"{name} cannot be batched. Send exactly one {name} call "
+                        "in its own response. Send any other calls in separate responses"
+                    )
+                if finish_reason != "tool_calls":
+                    raise ValueError(f"Resend {name} alone as a complete tool call")
+                return [extra_actions[name](call)]
         timeouts = {}
         if max_command_timeout is not None:
             from harness_lab.tools.command_timeout import command_timeouts

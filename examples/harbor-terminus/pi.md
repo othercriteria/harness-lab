@@ -27,14 +27,16 @@ The task declares a 900-second agent phase. Model loading, a one-token warm-up u
 
 ## Let pi see a workspace PNG
 
-Stage pi as above, preparing `chess-best-move` or `gcode-to-text` instead. Install the [matching projector](vision.md#run-it) and use the same guarded launcher.
+Stage pi as above, choosing a [supported task, model and matching projector](vision.md#run-it). Use the same guarded launcher.
 
 ```sh
 "$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" pi-vision-001 chess-best-move pi \
   --profile inkling-iq4nl-b13171-32k-dspark-n7-vision --seed 24027
 ```
 
-Drop `-vision` for a text control with a fresh label. Both 32K dSpark n7 profiles use the full registered sampler. Swift uses the corresponding `swift-` prefix. The four tools stay the same. On a vision profile, `read` on a workspace path ending in `.png` uses [the same bounded decoder as Worker](vision.md#what-reaches-the-model). A shell command that prints a path cannot trigger it. Save generated plots under the task working directory. Read one PNG per turn. If a second read would replace the first before the model sees it, the bridge asks pi to retry on the next turn without spending a view.
+Use the corresponding text profile in the [profile table](vision.md#run-it) with a fresh label for a control. All profiles in the table use the full registered sampler. The four tools stay the same. On a vision profile, `read` on a workspace path ending in `.png` uses [the same bounded decoder as Worker](vision.md#what-reaches-the-model). A shell command that prints a path cannot trigger it. Save generated plots under the task working directory. Read one PNG per turn. If a second read would replace the first before the model sees it, the bridge asks pi to retry on the next turn without spending a view.
+
+The remote text reader rejects NUL bytes in the first 131,073 bytes, including on the read path for edits. This prevents a JPEG from consuming most of a context as garbled text in the [video example](visual-tasks.md#video-transcription). It is a binary heuristic. Shell output still arrives as text.
 
 Pi's context extension attaches the latest successful snapshot while its matching read result remains in context. Its OpenAI-compatible transport puts the image in a subsequent user message. Worker sends it in the tool result and pre-counts the whole prompt. Pi keeps its own context management, response limit and compaction. These are comparisons of complete harnesses.
 
