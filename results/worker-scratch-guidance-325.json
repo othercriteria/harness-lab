@@ -1,0 +1,31 @@
+{
+  "issue": 325,
+  "job_id": "8b68828e0cbc48099e6d92db9bbae0a9",
+  "package_id": "acfacc1decb58b365b6676774d4eded77ec001e28b0ca6a0e5d808f9b9482e2e",
+  "artifact": "reviewed-artifact",
+  "artifact_sha256": "cce9c3fd20cb37aee5c0231c37fe29f6caf34b9eb20510a095416894ac00fb6f",
+  "reviewer": "outer Maintainer",
+  "decision": "accepted_with_repairs",
+  "notes": "Reused the existing path containment check, avoided a runner-specific workspace name, isolated the test path and exercised both retry operations.",
+  "verification": "Original and revised submissions each passed all 12 mutation tests in separate networkless Bubblewrap evaluations. Checked both rejection paths, absent files and relative retries. In the 181-trial archive the next operation already exited zero after 11 of 12 /tmp rejections (eight Bash and four structured writes attempted). No measured recovery lift.",
+  "recipe": "apprentice-swift-32k-dspark7-v2",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL (DSpark 7)",
+      "contribution": "rejection guidance and regression test for absolute scratch paths"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "containment check reuse, runner-neutral wording, retry tests and review"
+    }
+  ],
+  "identity_source": "Frozen Worker profile, Delegate recipe registry and hosted runner identity",
+  "target": "swift-inkling-iq4nl",
+  "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+  "submitted_artifact_sha256": "082f0f37a836ad816e06f0dd3aa8ad96ce1204890eb6d596eebfe116a8db914b",
+  "summary_sha256": "e06b8872dac812b11092446cf3ea7a3356867765094262f4ba01f2e01797d0ec",
+  "clean_agent_completion": true,
+  "worker_task_seconds": 29.54,
+  "dispatch_seconds": 54.76,
+  "application": "applied"
+}

@@ -102,6 +102,27 @@ class FileMutationTests(unittest.TestCase):
             self.write("new", "new-directory/")
         self.assertFalse((self.root / "new-directory").exists())
 
+    def test_absolute_path_outside_workspace_rejected_with_retry_guidance(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        outside = Path(scratch.name) / "notes"
+        for tool, args in ((self.write, ("new",)), (self.edit, ("old", "new"))):
+            with (
+                self.subTest(tool=tool.__name__),
+                self.assertRaises(worker.EditError) as caught,
+            ):
+                tool(*args, path=str(outside))
+            self.assertEqual(caught.exception.details["code"], "PATH_NOT_ALLOWED")
+            self.assertIn(
+                "workspace-relative path", caught.exception.details["message"]
+            )
+            self.assertIn("Bash", caught.exception.details["message"])
+        self.assertFalse(outside.exists())
+        self.assertFalse(self.file.exists())
+        self.assertTrue(self.write("old")["ok"])
+        self.assertTrue(self.edit("old", "new")["ok"])
+        self.assertEqual(self.file.read_bytes(), b"new")
+
     def test_existing_parent_can_be_traversed_in_either_spelling(self):
         (self.root / "sub").mkdir()
         self.write("old", "sub/../notes")
