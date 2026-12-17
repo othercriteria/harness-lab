@@ -264,7 +264,12 @@ def save(directory, number, arguments, before, after, output):
         **summary,
         **{
             key: output[key]
-            for key in ("command_budget", "process_cleanup")
+            for key in (
+                "command_budget",
+                "process_cleanup",
+                "wall_seconds",
+                "reaped_cpu_seconds",
+            )
             if key in output
         },
         "command": arguments["command"],

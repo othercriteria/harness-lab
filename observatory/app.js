@@ -316,6 +316,12 @@ function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);cons
     const elapsed=node('span',wall>0&&wall<0.1?Math.round(wall*1000)+' ms':secs(wall));
     elapsed.title='Recorded tool wall time';
     title.append(elapsed);
+    if(Number.isFinite(e.result.reaped_cpu_seconds)){
+      const cpu=node('span',e.result.reaped_cpu_seconds.toFixed(3)+' CPU s');
+      cpu.title='User and system CPU for reaped command processes through cleanup. May undercount auto-reaped children or exceed elapsed time with parallel work.';
+      if(wall>=5)title.append(cpu);
+      else elapsed.title+=' · '+cpu.textContent+' · '+cpu.title;
+    }
   }
   const budget=e.result?.command_budget??e.command_budget;
   if(!e.result&&e.state==='executing'&&Number.isFinite(budget?.effective_seconds)){

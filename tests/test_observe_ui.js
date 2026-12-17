@@ -936,6 +936,9 @@ assert.match(notified,/starter-1 finished at 62.0s · pwd/);
 assert.match(notified,/15 ms/);
 assert.match(notified,/Background processes stopped/);
 assert.match(notified,/effective_seconds/);
+context.cpuEvent={...context.noticeEvent,result:{wall_seconds:60.02,reaped_cpu_seconds:.012,returncode:124}};
+assert.match(text(vm.runInContext('eventCard(cpuEvent,true).firstChild',context)),/60.0s 0.012 CPU s/);
+assert.doesNotMatch(waiting,/CPU s/);
 
 context.pendingBash={kind:'tool',id:'tool-004',tool_name:'bash',state:'executing',command:'pwd',
   command_budget:{requested_seconds:120,effective_seconds:90},result:null};

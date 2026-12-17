@@ -25,6 +25,25 @@ class CommandLifetimeTests(unittest.TestCase):
             [sys.executable, "-ISc", code], timeout, cleanup=cleanup_session
         )
 
+    def test_waited_descendant_cpu_survives_early_exit(self):
+        result = self.run_fixture(
+            "import os, time\n"
+            "if os.fork() == 0:\n"
+            "    while time.process_time() < .06: pass\n"
+            "    os._exit(0)\n"
+            "os.wait()\n"
+            "time.sleep(.03)\n"
+            "os._exit(124)"
+        )
+        self.assertGreaterEqual(result["reaped_cpu_seconds"], 0.055)
+        self.assertEqual(result["returncode"], 124)
+        self.assertIsNone(result["stopped_by"])
+
+    def test_forced_stop_counts_cpu_at_cleanup(self):
+        result = self.run_fixture("while True: pass", timeout=0.3)
+        self.assertEqual(result["stopped_by"], "tool_wall_limit")
+        self.assertGreater(result["reaped_cpu_seconds"], 0)
+
     def test_foreground_survives_closing_both_pipes(self):
         result = self.run_fixture(
             "import os, time; os.close(1); os.close(2); time.sleep(.05); os._exit(7)"

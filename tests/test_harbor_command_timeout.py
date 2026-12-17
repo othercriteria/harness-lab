@@ -4,11 +4,23 @@ import unittest
 from harness_lab.tools.command_timeout import (
     command_timeouts,
     effective_timeout,
+    long_command_cpu,
     with_timeout,
 )
 
 
 class CommandTimeoutTests(unittest.TestCase):
+    def test_only_report_measured_cpu_over_long_waits(self):
+        self.assertEqual(long_command_cpu({"wall_seconds": 60}), {})
+        self.assertEqual(
+            long_command_cpu({"wall_seconds": 4.99, "reaped_cpu_seconds": 1}), {}
+        )
+        for cpu in (0, 0.00123, 12.5):
+            self.assertEqual(
+                long_command_cpu({"wall_seconds": 5, "reaped_cpu_seconds": cpu}),
+                {"reaped_cpu_seconds": round(cpu, 3)},
+            )
+
     def test_batch_preserves_model_input_and_only_extracts_command_budgets(self):
         def call(name, args):
             return {

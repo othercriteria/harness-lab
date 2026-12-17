@@ -27,7 +27,7 @@ from harness_lab.runtime.mini_bootstrap import (
 )
 from harness_lab.runtime.protocol import remaining_completion_tokens
 from harness_lab.runtime.sandbox import ScratchState, perform_tool, write_json
-from harness_lab.tools.command_timeout import with_timeout
+from harness_lab.tools.command_timeout import long_command_cpu, with_timeout
 
 TOOL_OUTPUT_CHARS = 12000
 
@@ -1456,9 +1456,12 @@ class IsolatedEnvironment:
             output["remaining_agent_seconds"] = max(
                 0.0, round(self.agent_deadline - time.monotonic(), 1)
             )
-        if "command_budget" in result:
+        cpu = long_command_cpu(result)
+        if cpu or "command_budget" in result:
             if "wall_seconds" in result:
                 output["wall_seconds"] = round(result["wall_seconds"], 3)
+            output.update(cpu)
+        if "command_budget" in result:
             output["command_budget"] = result["command_budget"]
         if checking and result.get("executed", True):
             output["output"], output["output_window"] = bounded_output(
