@@ -151,3 +151,7 @@ artifacts = [
   "/app/portfolio_optimized_c.cpython-313-x86_64-linux-gnu.so",
   { source = "/logs/artifacts", exclude = ["*"] },
 ]
+
+[circuit-fibsqrt]
+digest = "29783439f529eaed2145592f15af7a2281161528860392a382c825489030ae3a"
+artifacts = ["/app/gates.txt"]

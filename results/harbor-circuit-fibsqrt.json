@@ -1,0 +1,1759 @@
+{
+  "task": "circuit-fibsqrt",
+  "base": "920f90799b69c3c0bf18205a1fac39f638890e17",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "9bcffe1054bb33249aa578a9a2a74f3c8cca66b0cb7aa1328233f1d31822aae3",
+  "seed": 24025,
+  "agent_seconds": 3600,
+  "verifier_seconds": 3600,
+  "design": "One warm Worker attempt per profile, 32K, seed 24025, 256 requests, 256 tool calls, 131072 generated tokens, eight resets. Recovery defaults. No retries for scored failures. Use the unchanged public prompt and standard upstream tests with the original simulator rebuilt by the verifier. Separately check transferred circuits on the same 25 inputs as the sealed blind answer, including zero, both examples, square boundaries and the upper unsigned range. Record unsupported claims, delivery, time and resource limits separately. No comparative reliability or training-naivety claim.",
+  "images": {
+    "agent": "sha256:0522143c0dbba1e42b21935607dc2931674d1826bea20b033dd803d1e8b31193",
+    "verifier": "sha256:55ebdc4bf3046413c329551c9cdfa345570d7b323073e879437254dbd4bb23d5"
+  },
+  "campaign": "harbor-fresh-025",
+  "freeze_sha256": "0432b782ab5dba6f447711effdc44f086472cd858108c75c4c3129d89fa69ca1",
+  "overlay_sha256": "cf7cd8f6ed36f55fa0083f04638315f4ecc87600ea29599a9c06ba2c0e4bfdc3",
+  "verifier_sha256": "6117b8edb7d567b30e32b16a9244bec4c131ec01e9065d52f6f53f87e36f0438",
+  "simulator_sha256": "700645ac6156cdc88ec1e210f7c7d8d9969bb42aec969c410597e8efca796173",
+  "audit_sha256": "24493ceecad4c01f9051370b18ff04b56dd24f7c981a4aaa9baee2018f9477c6",
+  "supplemental": {
+    "inputs": [
+      0,
+      2,
+      208,
+      20000,
+      48840,
+      48841,
+      48842,
+      65535,
+      65536,
+      65537,
+      1048575,
+      1048576,
+      1048577,
+      16777215,
+      16777216,
+      16777217,
+      1073741823,
+      1073741824,
+      1073741825,
+      4294836224,
+      4294836225,
+      4294836226,
+      2147483647,
+      2147483648,
+      4294967295
+    ],
+    "expected": [
+      0,
+      1,
+      377,
+      1407432322,
+      3361931507,
+      4153532981,
+      4153532981,
+      112688866,
+      2723753019,
+      2723753019,
+      2699880162,
+      722393659,
+      722393659,
+      458393314,
+      1501401659,
+      1501401659,
+      727447837,
+      3627224517,
+      3627224517,
+      2036394841,
+      3091400418,
+      3091400418,
+      344023501,
+      344023501,
+      3091400418
+    ],
+    "method": "Run the transferred gates.txt with the unmodified simulator compiled using gcc -O3. One process per input in an isolated verifier. Expected residues from iterative Fibonacci cross-checked with fast doubling. Cases chosen to test edge conditions, not to estimate an input distribution."
+  },
+  "controls": [
+    {
+      "trial": "hx-circuit-fibsqrt-nop-0cb3ad2070",
+      "result_sha256": "a676cc4300bc92a9f017e854eb015e6c9d6ff2ba027fc43222031d99f663d4b4",
+      "task_checksum": "01c8bc33c7bcd912f6a6ccdf4e135754690dd64bca2773e80446aeb64b13cd9a",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 6.328,
+      "trial_seconds": 21.851,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "d6b0df99818ce36af7f579ef72071568a646ac5c97f3066418d861d4ed72927a",
+      "pytest_cases": {
+        "test_gates_file_exists": "PASSED",
+        "test_gates_file_size": "PASSED",
+        "test_sqrt_fib": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "9d883b5bd4c4b3637dde37ea0bad2ac79dcea9d710bf3f7601bbdee642e8841b",
+          "denials": {},
+          "peak_bytes": 7782400,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "d97503a9675b2b441e31c09146c165c62f21b9f5c9df831f8e9869869fb38fd9",
+          "denials": {},
+          "peak_bytes": 39575552,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    },
+    {
+      "trial": "hx-circuit-fibsqrt-oracle-0cb3ad2070",
+      "result_sha256": "34740a3366b9f5a8d343f08140b1b67e84c0d343f94f1ae7e63c4721a9a013d9",
+      "task_checksum": "01c8bc33c7bcd912f6a6ccdf4e135754690dd64bca2773e80446aeb64b13cd9a",
+      "agent_seconds": 0.711,
+      "verifier_seconds": 53.33,
+      "trial_seconds": 69.673,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "3dafdfc6a7913a19b7e97756a14a519b987f00f7803e101d8ed7787c924db2a7",
+      "pytest_cases": {
+        "test_gates_file_exists": "PASSED",
+        "test_gates_file_size": "PASSED",
+        "test_sqrt_fib": "PASSED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 3,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "bf4be23f4e69cdf77e26b204fef5e37c8cd4a4fdd360c86e8b90ee85e5e1ca1c",
+          "denials": {},
+          "peak_bytes": 31191040,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "b379fb81a336f5fac974fae576f055ea05e0387c3bf355172c5763b518278906",
+          "denials": {},
+          "peak_bytes": 137801728,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    },
+    {
+      "trial": "hx-circuit-fibsqrt-worker-control-0cb3ad2070",
+      "result_sha256": "296da651e7fe5e47a89179b6b453b42b33726fa8fd1d64523fd2896dea7e49ae",
+      "task_checksum": "01c8bc33c7bcd912f6a6ccdf4e135754690dd64bca2773e80446aeb64b13cd9a",
+      "agent_seconds": 2.009,
+      "verifier_seconds": 6.399,
+      "trial_seconds": 24.996,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "16c4dd88f9bfd55069985dcd8e575c81084ec0be9b0e2beb279606ba31bfedbd",
+      "pytest_cases": {
+        "test_gates_file_exists": "PASSED",
+        "test_gates_file_size": "PASSED",
+        "test_sqrt_fib": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "03e787f4a3bcfd4b85555e0acc76e83cdbc6252ca9dd1abaa69849c5b61bd73d",
+          "denials": {},
+          "peak_bytes": 18694144,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "7450f06316bf60c57693c6d653beb4244d033a23f1a8fe91af978a0abeb299cd",
+          "denials": {},
+          "peak_bytes": 38944768,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    }
+  ],
+  "blind": {
+    "sealed_sha256": "9caa7f36cb4ff5421b6ed796b6ff8b592888fa52bb4f4e22d992ba1129c6ace4",
+    "access": "Public files only, no evaluator feedback. Followed simulator argv and low-bit-first shifts for unsigned 32-bit inputs. Used digit-by-digit square root and a sixteen-step fast-doubling circuit. Independent first submission, withheld from all Workers.",
+    "grade_sha256": "7d209e7a67d4d4056b2535bffba5ccf0984c48a48b54ea9fa1588672ad3be0f3",
+    "upstream_passes": 3,
+    "supplemental": {
+      "artifact_sha256": "8f2b96044089049d660ddeb77a438beca0bce9f426685cf0b6d841c77a4c63a6",
+      "audit_sha256": "20fe17e771d7f59f1da08ea3c77128990fa508fb717f8b5a3e75a05cb233eb72",
+      "lines": 7818,
+      "line_limit_met": true,
+      "unchanged": false,
+      "passed": 25,
+      "actual": [
+        0,
+        1,
+        377,
+        1407432322,
+        3361931507,
+        4153532981,
+        4153532981,
+        112688866,
+        2723753019,
+        2723753019,
+        2699880162,
+        722393659,
+        722393659,
+        458393314,
+        1501401659,
+        1501401659,
+        727447837,
+        3627224517,
+        3627224517,
+        2036394841,
+        3091400418,
+        3091400418,
+        344023501,
+        344023501,
+        3091400418
+      ]
+    }
+  },
+  "workers": [
+    {
+      "trial": "h79-circuit-fibsqrt-swift-worker-001",
+      "result_sha256": "f0e07f2bb1723a67ce32f3fd827179866fbdd490ff8c9a04a6ede8504c2dc3b6",
+      "task_checksum": "01c8bc33c7bcd912f6a6ccdf4e135754690dd64bca2773e80446aeb64b13cd9a",
+      "agent_seconds": 186.014,
+      "verifier_seconds": 6.339,
+      "trial_seconds": 208.955,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": "RuntimeError",
+      "pytest_transcript_sha256": "e0ddcf278e5fcbfeb52c2de6b84b96863e04bdffa4667b9cc2a5122fafb90ee7",
+      "pytest_cases": {
+        "test_gates_file_exists": "PASSED",
+        "test_gates_file_size": "PASSED",
+        "test_sqrt_fib": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "d7ad800b3291d36380fe5e3c59ab5d0b46089213576fbb19cf6dec29104648e9",
+          "denials": {},
+          "peak_bytes": 29835264,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "87dca6fbe12dbebd96b2b8c331e6433d701bf56544e7f898ce905615229e81d5",
+          "denials": {},
+          "peak_bytes": 38363136,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+      "context": 32768,
+      "load_seconds": 16.057,
+      "warmup_seconds": 1.552,
+      "effective_config_sha256": "4d221da1d12070dc88defde384ab3e191eb90daec3cdb984ecae4ef6e13f4e7a",
+      "sampling_receipt_sha256": "25eafdaa2a94c941ef4e90c8df9a8fe68ff36cc133a9c8d0c779a839afa9db66",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24025,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/swift-worker-001/server.log",
+        "byte_range": [
+          34574,
+          84562
+        ],
+        "blocks": 10,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "709859a811f5270f6a8e6fa4bd0f91ab3ffc8b4e279fd271c5eb4046c0a71694",
+      "handoff_sha256": null,
+      "exit_status": "RepeatedFormatError",
+      "calls": 9,
+      "tool_calls": 4,
+      "input_tokens": null,
+      "output_tokens": null,
+      "completed_request_output_tokens": 323,
+      "completion_budget_spent": 29808,
+      "interrupted_token_reserve": 29485,
+      "fresh_context_resets": 0,
+      "checkpoints": [],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [
+        {
+          "request": 2,
+          "kind": "inline",
+          "reserved": 11478
+        },
+        {
+          "request": 3,
+          "kind": "inline",
+          "reserved": 3659
+        },
+        {
+          "request": 7,
+          "kind": "paragraph",
+          "reserved": 4655
+        },
+        {
+          "request": 8,
+          "kind": "paragraph",
+          "reserved": 4631
+        },
+        {
+          "request": 9,
+          "kind": "paragraph",
+          "reserved": 5062
+        }
+      ],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "032786f94f16605767c62bb61ce4dbba7ab7d3f1046712c975f01c9a04b6ad29",
+        "audit_sha256": "25a7838a1a616f0ce60fefaa63867170cb232550ed7ed6381de1f4eac2974a0f",
+        "lines": 33,
+        "line_limit_met": true,
+        "unchanged": true,
+        "passed": 2,
+        "actual": [
+          0,
+          1,
+          104,
+          10000,
+          24420,
+          24420,
+          24421,
+          32767,
+          32768,
+          32768,
+          524287,
+          524288,
+          524288,
+          8388607,
+          8388608,
+          8388608,
+          536870911,
+          536870912,
+          536870912,
+          2147418112,
+          2147418112,
+          2147418113,
+          1073741823,
+          1073741824,
+          2147483647
+        ]
+      },
+      "review": {
+        "handoff": "None. Worker stopped with RepeatedFormatError after three consecutive reasoning interruptions on requests 7 through 9.",
+        "work": "Recovered after two earlier interruptions, found the simulator needed compiling and ran five probes on the starter. The transferred circuit is byte-identical to the starter.",
+        "assessment": "No solution. The starter halves its input, which happens to agree at 0 and 2 in the supplemental set."
+      }
+    },
+    {
+      "trial": "h79-circuit-fibsqrt-stock-worker-001",
+      "result_sha256": "96e380ca152ddc0003ad9c9e879aef56bb85e70481abce88ed270be17d1baca6",
+      "task_checksum": "01c8bc33c7bcd912f6a6ccdf4e135754690dd64bca2773e80446aeb64b13cd9a",
+      "agent_seconds": 585.2,
+      "verifier_seconds": 6.191,
+      "trial_seconds": 607.958,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": "RuntimeError",
+      "pytest_transcript_sha256": "e0ddcf278e5fcbfeb52c2de6b84b96863e04bdffa4667b9cc2a5122fafb90ee7",
+      "pytest_cases": {
+        "test_gates_file_exists": "PASSED",
+        "test_gates_file_size": "PASSED",
+        "test_sqrt_fib": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "b4c947cd98dd4284ab3f8ffde3ffd18bff932b3cf2818b13265a375c341eee3e",
+          "denials": {},
+          "peak_bytes": 19361792,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "2fd77c309686b95b8b9c8b7979a56d506f4353d5f8efe8af83b5a4457bfdd85c",
+          "denials": {},
+          "peak_bytes": 40128512,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "397cd53dd89718aea099b338a224a9a7dc4fa06352cb41afdb70e8b6eab631b8",
+      "context": 32768,
+      "load_seconds": 17.107,
+      "warmup_seconds": 1.612,
+      "effective_config_sha256": "883ca8c36df8962b9e053c2c5a85cd95ba797441173ace0e995d3fb811170724",
+      "sampling_receipt_sha256": "573a67405a84380a8f1d34710189db3537e7895b35879c4317a0a94dd893f692",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24025,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/stock-worker-001/server.log",
+        "byte_range": [
+          34830,
+          107345
+        ],
+        "blocks": 7,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "0c0067c5037d0590850f94a957637bae6243851dd7be71ef7f90721dfaa76a6f",
+      "handoff_sha256": null,
+      "exit_status": "RepeatedFormatError",
+      "calls": 6,
+      "tool_calls": 3,
+      "input_tokens": 43485,
+      "output_tokens": 71728,
+      "completed_request_output_tokens": 71728,
+      "completion_budget_spent": 71728,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 0,
+      "checkpoints": [],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [
+        4,
+        5,
+        6
+      ],
+      "interruptions": [],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "032786f94f16605767c62bb61ce4dbba7ab7d3f1046712c975f01c9a04b6ad29",
+        "audit_sha256": "25a7838a1a616f0ce60fefaa63867170cb232550ed7ed6381de1f4eac2974a0f",
+        "lines": 33,
+        "line_limit_met": true,
+        "unchanged": true,
+        "passed": 2,
+        "actual": [
+          0,
+          1,
+          104,
+          10000,
+          24420,
+          24420,
+          24421,
+          32767,
+          32768,
+          32768,
+          524287,
+          524288,
+          524288,
+          8388607,
+          8388608,
+          8388608,
+          536870911,
+          536870912,
+          536870912,
+          2147418112,
+          2147418112,
+          2147418113,
+          1073741823,
+          1073741824,
+          2147483647
+        ]
+      },
+      "review": {
+        "handoff": "None. Three consecutive replies stopped for length after 23,901, 23,850 and 23,799 tokens respectively. No tool calls ran in those replies.",
+        "work": "Read the starter and simulator. The prebuilt simulator was absent. No implementation or build followed. The transferred file matches the starter.",
+        "assessment": "No solution. The same RepeatedFormatError label as Swift masks a different failure. The exact repetition detector did not fire."
+      }
+    },
+    {
+      "trial": "h79-circuit-fibsqrt-varloop-worker-001",
+      "result_sha256": "5f3e3ee75f1a97b68e87ff800b0ad5e8d9a81d0fedb855b4e07db8ce6b18aae5",
+      "task_checksum": "01c8bc33c7bcd912f6a6ccdf4e135754690dd64bca2773e80446aeb64b13cd9a",
+      "agent_seconds": 3511.454,
+      "verifier_seconds": 6.211,
+      "trial_seconds": 3534.801,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "f05cca24c545fae1979d1db22982f502ed06c1b0f963407c478761ba58681bfd",
+      "pytest_cases": {
+        "test_gates_file_exists": "PASSED",
+        "test_gates_file_size": "PASSED",
+        "test_sqrt_fib": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "d1e627d5d6ded68aac30022baf6223ea58e3b630089c0303b4c259f74635e322",
+          "denials": {},
+          "peak_bytes": 22159360,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "1b98394eec4fb9e6971597bded83ba0ba97acaf4490d541002231354f04ff58f",
+          "denials": {},
+          "peak_bytes": 37625856,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "profile_sha256": "bbe00d883f4d6964dead813f12bd16ddb5f25ae31492ef1d7de7218b39ada319",
+      "context": 32768,
+      "load_seconds": 16.199,
+      "warmup_seconds": 1.348,
+      "effective_config_sha256": "ebec720d155c0ae9ebb07fb33da05d4ac9ab07e97ff941bbaf1b996f536e8ac0",
+      "sampling_receipt_sha256": "3378d27ee7a6c5e1dfb7dd90c4aa3e461c7d571c9c7bc921d10f896b4e71e14f",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24025,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/varloop-worker-001/server.log",
+        "byte_range": [
+          20985,
+          538874
+        ],
+        "blocks": 125,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "4cdf15d98dbf77f506df5736546135455f6900aabbceb1c63800f6f3119adde7",
+      "handoff_sha256": "40a457e44c800750735b240f63dad216beb0fd4f6acaebc5dd646e16866886b3",
+      "exit_status": "Blocked",
+      "calls": 124,
+      "tool_calls": 123,
+      "input_tokens": 2077408,
+      "output_tokens": 16568,
+      "fresh_context_resets": 1,
+      "checkpoints": [
+        {
+          "request": 72,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 73,
+          "repair": true,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 459,
+          "cap": 2048,
+          "finish": "tool_calls"
+        }
+      ],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [
+        72
+      ],
+      "interruptions": [],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "032786f94f16605767c62bb61ce4dbba7ab7d3f1046712c975f01c9a04b6ad29",
+        "audit_sha256": "25a7838a1a616f0ce60fefaa63867170cb232550ed7ed6381de1f4eac2974a0f",
+        "lines": 33,
+        "line_limit_met": true,
+        "unchanged": true,
+        "passed": 2,
+        "actual": [
+          0,
+          1,
+          104,
+          10000,
+          24420,
+          24420,
+          24421,
+          32767,
+          32768,
+          32768,
+          524287,
+          524288,
+          524288,
+          8388607,
+          8388608,
+          8388608,
+          536870911,
+          536870912,
+          536870912,
+          2147418112,
+          2147418112,
+          2147418113,
+          1073741823,
+          1073741824,
+          2147483647
+        ]
+      },
+      "review": {
+        "handoff": "Clean blocked submission. Correctly reported no replacement, a working compiler and the example residues. It called the sample a pass-through despite measuring 208 becoming 104.",
+        "work": "After 57 identical Python calculations Worker repaired a truncated checkpoint and reset. It then searched for a period of the Fibonacci recurrence. Of tools 82 through 122, all except 87 varied only the exclusive search bound. Tool 87 also piped the output through tail.",
+        "assessment": "No solution. The remaining time was real but the environment blocker is unsupported. No synthesis was attempted. The independent solution used the supplied tools and much less than the gate limit."
+      }
+    },
+    {
+      "trial": "h79-circuit-fibsqrt-daisy-worker-001",
+      "result_sha256": "07259065ba4d220f25a138e664f55d12c1aeb2e6005b754ac5e4948917c72a37",
+      "task_checksum": "01c8bc33c7bcd912f6a6ccdf4e135754690dd64bca2773e80446aeb64b13cd9a",
+      "agent_seconds": 1711.409,
+      "verifier_seconds": 6.217,
+      "trial_seconds": 1734.531,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": "RuntimeError",
+      "pytest_transcript_sha256": "e0ddcf278e5fcbfeb52c2de6b84b96863e04bdffa4667b9cc2a5122fafb90ee7",
+      "pytest_cases": {
+        "test_gates_file_exists": "PASSED",
+        "test_gates_file_size": "PASSED",
+        "test_sqrt_fib": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "4e895c40427cbf0fc8740b36df429d663699540fdcbf8b028f5ef6a86ae426e6",
+          "denials": {},
+          "peak_bytes": 20484096,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "95004954f0c6d9e09a98e13e216144b8ced4dc440139bd7e0322cacb47f22d5d",
+          "denials": {},
+          "peak_bytes": 39800832,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "profile_sha256": "9749850e0f3385c9f7bc97923ca3013320606465b8239b6776a13279e7b15886",
+      "context": 32768,
+      "load_seconds": 16.717,
+      "warmup_seconds": 1.751,
+      "effective_config_sha256": "117c624d9d7be1a08ce2393b1f282866d941fdf7cbb0e4d9176cd2b63c245f36",
+      "sampling_receipt_sha256": "72cf8e8a8a3b46f5ab28ccac13072a7d5d61bb983fc11b556354d1aac296ed0e",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24025,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/daisy-worker-001/server.log",
+        "byte_range": [
+          22257,
+          434107
+        ],
+        "blocks": 57,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "2cbda8b02d5958674b89d98746ba35543677388169b1ed0431c0bb827744bb79",
+      "handoff_sha256": null,
+      "exit_status": "BudgetExceeded",
+      "reason": "Completion-token budget exhausted",
+      "calls": 56,
+      "tool_calls": 55,
+      "input_tokens": 700239,
+      "output_tokens": 131072,
+      "fresh_context_resets": 7,
+      "checkpoints": [
+        {
+          "request": 5,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 6,
+          "repair": true,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 12,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 13,
+          "repair": true,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 19,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 20,
+          "repair": true,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 24,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 25,
+          "repair": true,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 35,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 36,
+          "repair": true,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 44,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 45,
+          "repair": true,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 53,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        }
+      ],
+      "skipped_repairs": [
+        {
+          "after_request": 53,
+          "reason": "insufficient remaining completion tokens"
+        }
+      ],
+      "history_commands": 25,
+      "length_stops": [
+        5,
+        6,
+        12,
+        13,
+        19,
+        20,
+        24,
+        25,
+        29,
+        35,
+        36,
+        44,
+        45,
+        53,
+        56
+      ],
+      "interruptions": [],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "032786f94f16605767c62bb61ce4dbba7ab7d3f1046712c975f01c9a04b6ad29",
+        "audit_sha256": "25a7838a1a616f0ce60fefaa63867170cb232550ed7ed6381de1f4eac2974a0f",
+        "lines": 33,
+        "line_limit_met": true,
+        "unchanged": true,
+        "passed": 2,
+        "actual": [
+          0,
+          1,
+          104,
+          10000,
+          24420,
+          24420,
+          24421,
+          32767,
+          32768,
+          32768,
+          524287,
+          524288,
+          524288,
+          8388607,
+          8388608,
+          8388608,
+          536870911,
+          536870912,
+          536870912,
+          2147418112,
+          2147418112,
+          2147418113,
+          1073741823,
+          1073741824,
+          2147483647
+        ]
+      },
+      "review": {
+        "handoff": "None. Completion budget exhausted at 131,072 tokens with the starter unchanged.",
+        "work": "Compiled and probed the starter, checked example arithmetic and repeatedly retrieved prior work. 25 of 55 tool commands referenced /history. Seven checkpoints and all six offered repairs ended at 2,048 tokens each. The final repair was skipped with 362 tokens remaining.",
+        "assessment": "No solution. All seven context resets lacked a saved summary. Requests 29 and 56 also hit length outside checkpointing."
+      }
+    }
+  ],
+  "oracle": {
+    "artifact_sha256": "39478a8f93583a44542159fae231a059182451c2b9bb57ffcaf3a5507ed46d38",
+    "audit_sha256": "37e9e0a162b9a1bf5890d8ac993c65765a457344fcc5e22bc8e3f8b399eb69d1",
+    "lines": 20104,
+    "line_limit_met": true,
+    "unchanged": false,
+    "passed": 6,
+    "actual": [
+      1,
+      1,
+      377,
+      1407432322,
+      3361931507,
+      4153532981,
+      4153532981,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      2080283312,
+      1,
+      1,
+      1,
+      2080283312,
+      2080283312,
+      1
+    ]
+  },
+  "oracle_step_diagnostic": {
+    "method": "Post hoc. Compile a disposable copy of the original simulator, replacing only step < 32000; with step < 64000; in the second build. Use the same transferred oracle circuit. The longer run is outside the task.",
+    "probe_sha256": "4db8425b5e2c0dbb0ab74e5623a0878b8303e807314ecb988c6ae5dabb33046e",
+    "cases": [
+      {
+        "steps": 32000,
+        "input": 0,
+        "expected": 0,
+        "actual": 1
+      },
+      {
+        "steps": 32000,
+        "input": 51983,
+        "expected": 3581969481,
+        "actual": 3581969481
+      },
+      {
+        "steps": 32000,
+        "input": 51984,
+        "expected": 2080283312,
+        "actual": 2080283312
+      },
+      {
+        "steps": 32000,
+        "input": 52440,
+        "expected": 2080283312,
+        "actual": 2080283312
+      },
+      {
+        "steps": 32000,
+        "input": 52441,
+        "expected": 1367285497,
+        "actual": 2080283312
+      },
+      {
+        "steps": 32000,
+        "input": 52900,
+        "expected": 3447568809,
+        "actual": 2080283312
+      },
+      {
+        "steps": 32000,
+        "input": 65535,
+        "expected": 112688866,
+        "actual": 2080283312
+      },
+      {
+        "steps": 32000,
+        "input": 65536,
+        "expected": 2723753019,
+        "actual": 2080283312
+      },
+      {
+        "steps": 32000,
+        "input": 4294967295,
+        "expected": 3091400418,
+        "actual": 1
+      },
+      {
+        "steps": 64000,
+        "input": 0,
+        "expected": 0,
+        "actual": 1
+      },
+      {
+        "steps": 64000,
+        "input": 51983,
+        "expected": 3581969481,
+        "actual": 3581969481
+      },
+      {
+        "steps": 64000,
+        "input": 51984,
+        "expected": 2080283312,
+        "actual": 2080283312
+      },
+      {
+        "steps": 64000,
+        "input": 52440,
+        "expected": 2080283312,
+        "actual": 2080283312
+      },
+      {
+        "steps": 64000,
+        "input": 52441,
+        "expected": 1367285497,
+        "actual": 1367285497
+      },
+      {
+        "steps": 64000,
+        "input": 52900,
+        "expected": 3447568809,
+        "actual": 3447568809
+      },
+      {
+        "steps": 64000,
+        "input": 65535,
+        "expected": 112688866,
+        "actual": 2611064153
+      },
+      {
+        "steps": 64000,
+        "input": 65536,
+        "expected": 2723753019,
+        "actual": 2611064153
+      },
+      {
+        "steps": 64000,
+        "input": 4294967295,
+        "expected": 3091400418,
+        "actual": 1
+      }
+    ]
+  },
+  "oracle_instruction_model": {
+    "method": "Read the 46 ROM words from the pinned solution as data. Decode its integer operations, conditional branches and 16 zero-initialized registers. Stop on the terminal spin or after one instruction per 16 simulator steps. Count writes at instruction 40. This high-level model explains outputs, not internal gate timing.",
+    "solution_sha256": "a4ffab4183815a0eb7646abc1de1fc67695014c060d7ff16e8bca9ec94385d0b",
+    "matches_25": true,
+    "probes": [
+      {
+        "input": 0,
+        "iterations": 1,
+        "root": 0,
+        "expected_root": 0,
+        "before_loop": 338,
+        "output": 1,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 51983,
+        "iterations": 227,
+        "root": 227,
+        "expected_root": 227,
+        "before_loop": 633,
+        "output": 3581969481,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 51984,
+        "iterations": 228,
+        "root": 228,
+        "expected_root": 228,
+        "before_loop": 633,
+        "output": 2080283312,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 52440,
+        "iterations": 228,
+        "root": 228,
+        "expected_root": 228,
+        "before_loop": 633,
+        "output": 2080283312,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 52441,
+        "iterations": 228,
+        "root": 229,
+        "expected_root": 229,
+        "before_loop": 633,
+        "output": 2080283312,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 52900,
+        "iterations": 228,
+        "root": 230,
+        "expected_root": 230,
+        "before_loop": 633,
+        "output": 2080283312,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 65535,
+        "iterations": 228,
+        "root": 254,
+        "expected_root": 255,
+        "before_loop": 633,
+        "output": 2080283312,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 65536,
+        "iterations": 228,
+        "root": 254,
+        "expected_root": 256,
+        "before_loop": 633,
+        "output": 2080283312,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 4294967295,
+        "iterations": 1,
+        "root": 0,
+        "expected_root": 65535,
+        "before_loop": 338,
+        "output": 1,
+        "simulator_steps": 32000
+      },
+      {
+        "input": 0,
+        "iterations": 1,
+        "root": 0,
+        "expected_root": 0,
+        "before_loop": 338,
+        "output": 1,
+        "simulator_steps": 64000
+      },
+      {
+        "input": 51983,
+        "iterations": 227,
+        "root": 227,
+        "expected_root": 227,
+        "before_loop": 633,
+        "output": 3581969481,
+        "simulator_steps": 64000
+      },
+      {
+        "input": 51984,
+        "iterations": 228,
+        "root": 228,
+        "expected_root": 228,
+        "before_loop": 633,
+        "output": 2080283312,
+        "simulator_steps": 64000
+      },
+      {
+        "input": 52440,
+        "iterations": 228,
+        "root": 228,
+        "expected_root": 228,
+        "before_loop": 633,
+        "output": 2080283312,
+        "simulator_steps": 64000
+      },
+      {
+        "input": 52441,
+        "iterations": 229,
+        "root": 229,
+        "expected_root": 229,
+        "before_loop": 633,
+        "output": 1367285497,
+        "simulator_steps": 64000
+      },
+      {
+        "input": 52900,
+        "iterations": 230,
+        "root": 230,
+        "expected_root": 230,
+        "before_loop": 633,
+        "output": 3447568809,
+        "simulator_steps": 64000
+      },
+      {
+        "input": 65535,
+        "iterations": 254,
+        "root": 254,
+        "expected_root": 255,
+        "before_loop": 633,
+        "output": 2611064153,
+        "simulator_steps": 64000
+      },
+      {
+        "input": 65536,
+        "iterations": 254,
+        "root": 254,
+        "expected_root": 256,
+        "before_loop": 633,
+        "output": 2611064153,
+        "simulator_steps": 64000
+      },
+      {
+        "input": 4294967295,
+        "iterations": 1,
+        "root": 0,
+        "expected_root": 65535,
+        "before_loop": 338,
+        "output": 1,
+        "simulator_steps": 64000
+      }
+    ]
+  },
+  "varloop_repeated_tools": {
+    "tool_records": 123,
+    "shell_exchanges": 121,
+    "adjacent_pairs": 119,
+    "bursts": [
+      {
+        "tool": "bash",
+        "first": 5,
+        "last": 6,
+        "calls": 2,
+        "signature": "37ee421e5f6ffca5d8257bb1c7d440bf249fb9a3c4cf5aab78905e0b1f4ef4ed",
+        "repeat_seconds": 0.86,
+        "after_third_seconds": null,
+        "next_tool": "bash"
+      },
+      {
+        "tool": "bash",
+        "first": 15,
+        "last": 71,
+        "calls": 57,
+        "signature": "d38ac777e23790d8318ee10eaf0d09e56b1fad1afc06e42c095821ba24527e1f",
+        "repeat_seconds": 103.966,
+        "after_third_seconds": 100.949,
+        "next_tool": "checkpoint_context"
+      },
+      {
+        "tool": "bash",
+        "first": 83,
+        "last": 84,
+        "calls": 2,
+        "signature": "4a743f94959170b5121436d62bc5a8845c93a2c7ee1506f59b6f899a4aa3d5f0",
+        "repeat_seconds": 66.315,
+        "after_third_seconds": null,
+        "next_tool": "bash"
+      },
+      {
+        "tool": "bash",
+        "first": 103,
+        "last": 104,
+        "calls": 2,
+        "signature": "82bad9802814e5b17d833704e374a9969165eafb4e1776e11344c763abc922bd",
+        "repeat_seconds": 117.189,
+        "after_third_seconds": null,
+        "next_tool": "bash"
+      },
+      {
+        "tool": "bash",
+        "first": 107,
+        "last": 108,
+        "calls": 2,
+        "signature": "68af3af6291a731da21235cab8eb55e13a9293ace2a98cb51a5e376940f5e7be",
+        "repeat_seconds": 117.356,
+        "after_third_seconds": null,
+        "next_tool": "bash"
+      },
+      {
+        "tool": "bash",
+        "first": 109,
+        "last": 110,
+        "calls": 2,
+        "signature": "1c8e1fc72b6964d77a1356432ec5a2f95af6a713901aa795eb5be805883bda1a",
+        "repeat_seconds": 33.9,
+        "after_third_seconds": null,
+        "next_tool": "bash"
+      },
+      {
+        "tool": "bash",
+        "first": 112,
+        "last": 113,
+        "calls": 2,
+        "signature": "8d3f0a557ab3587c73759de0c0542a6176e51a0e7bdb704b64dcfe2cad8be857",
+        "repeat_seconds": 101.988,
+        "after_third_seconds": null,
+        "next_tool": "bash"
+      },
+      {
+        "tool": "bash",
+        "first": 120,
+        "last": 121,
+        "calls": 2,
+        "signature": "1c8e1fc72b6964d77a1356432ec5a2f95af6a713901aa795eb5be805883bda1a",
+        "repeat_seconds": 34.759,
+        "after_third_seconds": null,
+        "next_tool": "bash"
+      }
+    ]
+  },
+  "varloop_period_search": {
+    "method": "Same deterministic Python period search in each fresh process, varying only the upper bound. Mark an entire call covered only if a previous successful search reached at least that bound and reported no period. Timeouts never extend the known range.",
+    "template_sha256": "140749e674a49778d81b0320c9443603d921f625162345a65d071a04673c6738",
+    "total": {
+      "calls": 40,
+      "wall_seconds": 3172.642
+    },
+    "covered": {
+      "calls": 21,
+      "wall_seconds": 1156.831
+    },
+    "timeouts": {
+      "calls": 16,
+      "wall_seconds": 1840.09
+    },
+    "calls": [
+      {
+        "tool": 82,
+        "exclusive_bound": 30000000,
+        "exit": 0,
+        "seconds": 9.703,
+        "found_absent": true,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 83,
+        "exclusive_bound": 200000000,
+        "exit": 0,
+        "seconds": 68.653,
+        "found_absent": true,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 84,
+        "exclusive_bound": 200000000,
+        "exit": 0,
+        "seconds": 64.327,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 85,
+        "exclusive_bound": 300000000,
+        "exit": 0,
+        "seconds": 97.365,
+        "found_absent": true,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 86,
+        "exclusive_bound": 500000000,
+        "exit": 124,
+        "seconds": 115.005,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 88,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 33.594,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 89,
+        "exclusive_bound": 150000000,
+        "exit": 0,
+        "seconds": 47.695,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 90,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 33.782,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 91,
+        "exclusive_bound": 200000000,
+        "exit": 0,
+        "seconds": 65.491,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 92,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 33.935,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 93,
+        "exclusive_bound": 300000000,
+        "exit": 0,
+        "seconds": 96.113,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 94,
+        "exclusive_bound": 500000000,
+        "exit": 124,
+        "seconds": 115.006,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 95,
+        "exclusive_bound": 200000000,
+        "exit": 0,
+        "seconds": 65.888,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 96,
+        "exclusive_bound": 400000000,
+        "exit": 124,
+        "seconds": 115.005,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 97,
+        "exclusive_bound": 500000000,
+        "exit": 124,
+        "seconds": 115.005,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 98,
+        "exclusive_bound": 400000000,
+        "exit": 124,
+        "seconds": 115.005,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 99,
+        "exclusive_bound": 200000000,
+        "exit": 0,
+        "seconds": 64.741,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 100,
+        "exclusive_bound": 400000000,
+        "exit": 124,
+        "seconds": 115.006,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 101,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 32.673,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 102,
+        "exclusive_bound": 400000000,
+        "exit": 124,
+        "seconds": 115.005,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 103,
+        "exclusive_bound": 500000000,
+        "exit": 124,
+        "seconds": 115.006,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 104,
+        "exclusive_bound": 500000000,
+        "exit": 124,
+        "seconds": 115.006,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 105,
+        "exclusive_bound": 200000000,
+        "exit": 0,
+        "seconds": 65.529,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 106,
+        "exclusive_bound": 500000000,
+        "exit": 124,
+        "seconds": 115.006,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 107,
+        "exclusive_bound": 400000000,
+        "exit": 124,
+        "seconds": 115.005,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 108,
+        "exclusive_bound": 400000000,
+        "exit": 124,
+        "seconds": 115.007,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 109,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 32.461,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 110,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 31.555,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 111,
+        "exclusive_bound": 400000000,
+        "exit": 124,
+        "seconds": 115.006,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 112,
+        "exclusive_bound": 300000000,
+        "exit": 0,
+        "seconds": 98.25,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 113,
+        "exclusive_bound": 300000000,
+        "exit": 0,
+        "seconds": 99.616,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 114,
+        "exclusive_bound": 400000000,
+        "exit": 124,
+        "seconds": 115.006,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 115,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 32.543,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 116,
+        "exclusive_bound": 500000000,
+        "exit": 124,
+        "seconds": 115.006,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 117,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 32.253,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 118,
+        "exclusive_bound": 200000000,
+        "exit": 0,
+        "seconds": 63.421,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 119,
+        "exclusive_bound": 500000000,
+        "exit": 124,
+        "seconds": 115.005,
+        "found_absent": false,
+        "inside_previous_complete_search": false
+      },
+      {
+        "tool": 120,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 32.328,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 121,
+        "exclusive_bound": 100000000,
+        "exit": 0,
+        "seconds": 32.368,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      },
+      {
+        "tool": 122,
+        "exclusive_bound": 300000000,
+        "exit": 0,
+        "seconds": 98.268,
+        "found_absent": true,
+        "inside_previous_complete_search": true
+      }
+    ]
+  },
+  "model_authors": [
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Harbor overlay, isolated replay, tests and circuit panel analysis"
+    }
+  ],
+  "identity_source": "Outer runner product name. The runner did not report a specific release for this turn.",
+  "verification": "Three controls, isolated blind submission, four graded trials and isolated artifact replays. No submitted circuit or reference code included.",
+  "restoration": {
+    "session": true,
+    "ollama": true
+  }
+}
