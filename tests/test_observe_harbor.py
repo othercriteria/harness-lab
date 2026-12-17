@@ -17,6 +17,105 @@ FAILED test_group.py::test_group[1] - AssertionError
 
 
 class HarborObservatoryTests(unittest.TestCase):
+    def test_context_pressure_requires_a_full_window_of_measured_length_stops(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = HarborSource(Path(tmp))
+            trial = source.root / "case"
+            root = trial / "agent/worker"
+            root.mkdir(parents=True)
+            (trial / "config.json").write_text(
+                json.dumps(
+                    {
+                        "agent": {
+                            "import_path": "harbor_worker:Worker",
+                            "model_name": "example",
+                            "kwargs": {"task_key": "case", "control": False},
+                        }
+                    }
+                )
+            )
+            (trial / "result.json").write_text(
+                json.dumps(
+                    {
+                        "reward_valid": True,
+                        "verifier_result": {"rewards": {"reward": 0}},
+                        "exception_info": {
+                            "exception_type": "RuntimeError",
+                            "exception_message": "Worker stopped: RepeatedFormatError",
+                        },
+                    }
+                )
+            )
+            outcome = {"exit_status": "RepeatedFormatError", "calls": 122}
+            (root / "outcome.json").write_text(json.dumps(outcome))
+            (root / "effective-config.json").write_text(
+                '{"agent":{"max_consecutive_format_errors":3}}'
+            )
+            for n, cap in enumerate((395, 344, 293), 120):
+                context = {
+                    "capacity_tokens": 32768,
+                    "safety_tokens": 256,
+                    "input_tokens_after": 32512 - cap,
+                    "requested_completion_tokens": 29528,
+                    "available_completion_tokens": cap,
+                    "effective_completion_tokens": cap,
+                }
+                (root / f"context-{n}.json").write_text(json.dumps(context))
+                (root / f"request-{n}.request.json").write_text(
+                    json.dumps({"max_tokens": cap, "messages": []})
+                )
+                response = {
+                    "choices": [{"finish_reason": "length", "message": {}}],
+                    "usage": {"completion_tokens": cap, "prompt_tokens": 32512 - cap},
+                }
+                (root / f"request-{n}.response.bin").write_text(json.dumps(response))
+
+            row = source.run("panel")["trials"][0]
+            self.assertEqual(row["stop_kind"], "limit")
+            self.assertEqual(row["state"], "reply context caps 395 → 344 → 293")
+            self.assertEqual(row["outcome"], "RepeatedFormatError")
+            self.assertEqual((row["reward_status"], row["reward"]), ("valid", 0))
+            events = source.trace("panel", "case")["events"]
+            self.assertEqual(
+                [e["limit"] for e in events if e.get("context_limited_reply")],
+                [395, 344, 293],
+            )
+
+            def stop():
+                return source.trial_stop(root, "Worker", None, outcome)
+
+            # A smaller total, checkpoint or per-call allowance can bind or tie.
+            generic_length = ("harness", "repeated reply length stops")
+            for override in (
+                {"requested_completion_tokens": 293},
+                {"requested_completion_tokens": 200},
+                {"safety_tokens": 0},
+                {"input_tokens_after": True},
+                {},
+            ):
+                report = context | override if override else {}
+                (root / "context-122.json").write_text(json.dumps(report))
+                self.assertEqual(stop(), generic_length)
+            (root / "context-122.json").write_text(json.dumps(context))
+            response["usage"]["completion_tokens"] -= 1
+            (root / "request-122.response.bin").write_text(json.dumps(response))
+            self.assertEqual(stop(), generic_length)
+            fallback = ("harness", "format retries exhausted")
+            for n in (121, 120, 122):
+                (root / f"request-{n}.response.bin").write_text(
+                    '{"choices":[{"finish_reason":"tool_calls","message":{"tool_calls":[]}}]}'
+                )
+                self.assertEqual(stop(), fallback)
+            for n in (121, 120, 122):
+                (root / f"request-{n}.response.bin").unlink()
+                self.assertEqual(stop(), fallback)
+                (root / f"request-{n}.repetition.json").write_text(
+                    '{"event":"reasoning_repetition_interrupted"}'
+                )
+            self.assertEqual(
+                stop(), ("harness", "reasoning loop interruptions exhausted retries")
+            )
+
     def test_parameterized_cases_stay_separate_from_grouped_entries_and_reward(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = HarborSource(Path(tmp))

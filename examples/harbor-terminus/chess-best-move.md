@@ -36,7 +36,7 @@ The extra pawn survived into the final handoff. We replayed the reported positio
 
 Three calls to a homemade Stockfish driver consumed 260 seconds. The reader waited for a line equal to `bestmove`, while the engine appended the actual move. Swift reduced search depth twice. During the third call, Python and Stockfish were both waiting on pipe reads at 43 and 46 seconds. A revised reader matched the prefix, and a depth-10 probe returned in 0.15 seconds. Swift then checked several engine lines and enumerated the legal moves.
 
-Two follow-ups came from that trace. [Command CPU time](https://github.com/othercriteria/harness-lab/issues/338) could help distinguish a blocked process from expensive computation. [Container shutdown](https://github.com/othercriteria/harness-lab/issues/339) accounted for 10 seconds of the 11.7-second gap between the agent and verifier phases.
+In [next-action probes](timing.md#did-a-long-command-spend-its-time-computing), Swift usually retried the same reader even with evidence of little CPU use. A separate [container shutdown change](timing.md#agent-shutdown-on-the-reference-workstation) removed about 10 seconds of overhead between agent and verifier in matched chess controls.
 
 ### Stock Inkling ran out of room before it ran out of time
 
@@ -58,4 +58,20 @@ All three Workers got the locations and colors right at some point. Each subsequ
 
 These are three attempts on one public puzzle. They show ways an image-to-text workflow can fail. They do not establish a model ranking or whether the models had seen the puzzle before.
 
-The original Worker records mix the actual 900-second limits with descriptive notes inherited from a 720-second Git task. We checked the prompt and timing records. New Harbor configurations omit the inherited commentary. [Issue #340](https://github.com/othercriteria/harness-lab/issues/340) tracks the distinction between reply length and format failures.
+The original Worker records mix the actual 900-second limits with descriptive notes inherited from a 720-second Git task. We checked the prompt and timing records. New Harbor configurations omit the inherited commentary.
+
+## How unusual were the final three replies?
+
+We checked 221 archived Harbor Worker outcomes, including controls. Of 19 recorded `RepeatedFormatError` stops, 13 had three replies in a row that hit the measured context cap. Four ended after three reasoning loop interruptions. One had three length stops with different limiting budgets and one mixed tool calls with a length stop. [Retry audit](../../results/harbor-retry-audit-340.json)
+
+The size of the cap matters. **Chess was the only one of the 13 with under 1,000 tokens for the final reply.** Every reply in the other 12 windows had at least 11,593 tokens. Even removing both repair notices would only have restored the original 395-token allowance here. Adding a reset across the board would also give models that had just spent tens of thousands of tokens another chance to do the same. Observatory now shows the actual reply caps when it can verify them. We left retry policy unchanged.
+
+## Stock Inkling at 64K
+
+**Both moves, correct board, one reset.** Stock Inkling earned 1 and submitted a supported handoff in 24 requests and 24 tool calls. Agent time was 275.1 seconds, verifier time 6.1 seconds and whole trial time 287.9 seconds. The model used 35,809 output tokens. The minimum sampled free GPU memory was 319 MiB. [Frozen run, timing and independent review](../../results/harbor-chess-stock64-340.json)
+
+The prompt grew to 40,279 tokens after the silhouette dump. The first board construction left starting pieces in place. Worker noticed, rebuilt on an empty board and reproduced the generator’s piece placement. It enumerated two immediate mates and verified that neither left Black a legal reply. At 57,911 prompt tokens it checkpointed the position, both answers and the fact that the file still needed writing. After the reset it rechecked the position, wrote one move per line and disclosed the limited image recheck.
+
+One check deserves care. Tool 020 labeled `is_check()` as testing Black, but White was to move. In the pinned library, `is_valid()` also checks whether the opposite king is in check, and tool 017 directly tested White’s attacks on the black king. The conclusion was supported. The PNG does not determine the move counters or castling rights. The earlier independent replay found the same two mates with and without the generator’s castling rights.
+
+This run used the same seed, prompt and task images with the new agent init and CPU measurements. No command lasted long enough to show Worker the new CPU field. The first requests differed only in reply allowance, but the second commands already differed. The extra room kept the image analysis and mate search together in this attempt. A single success does not tell us how often that will happen.

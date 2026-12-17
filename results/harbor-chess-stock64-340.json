@@ -1,0 +1,169 @@
+{
+  "task": "chess-best-move",
+  "base": "977242cdc216b7f44c75ca3640f8ef5f7094e131",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "9ab8e4b3674282e751edafbd9b5bd551fef995fd6601585a2cdb04fd70c520da",
+  "seed": 24027,
+  "agent_seconds": 900,
+  "verifier_seconds": 900,
+  "design": "Single stock Inkling 64K Worker diagnostic after #339 and #338. Same seed as 32K, eight resets, 256 requests and tools, 131072 generation tokens, no image tool. No retry on graded failure. Check artifact, position and claims separately. Changed supervision and possible receipt, timing and seed divergence preclude attribution to context alone.",
+  "images": {
+    "agent": "sha256:eb288f6b0e70dfc307bde6edff918bce5c6412e0fe777b97d7fc0934aa718a22",
+    "verifier": "sha256:3155ecee292e6eacd768c9ee4759fbbd25561dc85467adb807889aa89bf6f897"
+  },
+  "controls": {
+    "hx-chess-best-move-worker-control-init339": "d5982155040ad08574b9b15593dab751c72aec4161a6674a9fa470f1da671c45",
+    "hx-chess-best-move-nop-init339": "a7fd1cf3688b7a73b4f28cd8f58b5103a67a464cbe81142aeb011be598e1fc64",
+    "hx-chess-best-move-oracle-init339": "7af5637b94d1f2287eccb32a669a406e8276e3451accd89b438002f9dcec05ad"
+  },
+  "campaign": "harbor-chess-340",
+  "freeze_sha256": "9d2d12e229f1e751862474bdb0d9b4fa1f512e066b21bc9d7d20d84f587cd73d",
+  "preparation_derivation_sha256": "e2fa31bd5b06c07ea6e898ceb0912135ba3f1ff2408a44e71f3b01cb77d5179f",
+  "agent_overlay_sha256": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca",
+  "worker_loop_sha256": "337b0020dd1f2f1aaf2970f7b87da0d501425e9f646f03b78da9a395d2161f0f",
+  "verifier_sha256": "a540714e0156fc14564badedcb48d1f7b69a4b457d876036535439b30cb8f286",
+  "instruction_sha256": "6ba25be4e291a4ad04ae42b2dddefcdaef67ca45ca9d5dce661a2e517b19ce7a",
+  "previous_board_audit_sha256": "0d20944d9e44e9e58576c3f417406bec18af6cc0e46d92b9aac6d8cd395e0942",
+  "worker": {
+    "trial": "h79-chess-best-move-stock64-worker-001",
+    "result_sha256": "429aa729c4de4690c40076bd6e26de1a0b08aed32633819cafda24e9aee6a759",
+    "task_checksum": "79c8c5fea0933e4fc6c282fe864a1bb95bfd71f8dd4ff1e8c9bcde08002c834e",
+    "agent_seconds": 275.148,
+    "verifier_seconds": 6.07,
+    "trial_seconds": 287.934,
+    "reward": 1.0,
+    "reward_valid": true,
+    "exception": null,
+    "pytest_transcript_sha256": "e2012dfc123e9958fafdfcd95eb44a3bbab1b81902fff0f8c9f8ab88adf4ae50",
+    "pytest_cases": {
+      "test_move_correct": "PASSED"
+    },
+    "ctrf_entries": 1,
+    "ctrf_passed": 1,
+    "resources": {
+      "agent": {
+        "main_limits": {
+          "cpu.max": "100000 100000",
+          "memory.max": "2147483648",
+          "memory.swap.max": "2147483648",
+          "pids.max": "309080"
+        },
+        "receipt_sha256": "4a16821b75bf8e10bba53514fb1f9c9e6431777bb449f476ed9332d12101dfe3",
+        "denials": {},
+        "peak_bytes": 33579008,
+        "peak_pids": 9,
+        "remaining_containers": []
+      },
+      "verifier": {
+        "main_limits": {
+          "cpu.max": "200000 100000",
+          "memory.max": "4294967296",
+          "memory.swap.max": "0",
+          "pids.max": "256"
+        },
+        "receipt_sha256": "c0a251bd2d869d99e58e1d23eac926ba6342cc48db41ce4422af142012890da9",
+        "denials": {},
+        "peak_bytes": 29741056,
+        "peak_pids": 9,
+        "remaining_containers": []
+      }
+    },
+    "profile": "inkling-iq4nl-b13171-64k-dspark-n7",
+    "profile_sha256": "e40f727dcc1b03758c599f2aa41ca08f7aea43d4fedee2486f2d9e7c2f99b00d",
+    "context": 65536,
+    "load_seconds": 17.142,
+    "warmup_seconds": 1.616,
+    "effective_config_sha256": "52951a1cc4e90248792b20365f5891e354506a324cb67d986c7472a614c3b7dd",
+    "sampling_receipt_sha256": "b500a02d50738ed5dee5d4215db3d68f827501d31a090ce7da15876c16fc3ba4",
+    "sampling_policy": "registry-v1",
+    "requested": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "seed": 24027,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "backend": {
+      "source": "sessions/stock64-worker-001/server.log",
+      "byte_range": [
+        34830,
+        143087
+      ],
+      "blocks": 25,
+      "common_values": {
+        "repeat_penalty": 1.0,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": 0.0,
+        "temperature": 0.6
+      },
+      "counts_match": true
+    },
+    "trajectory_sha256": "bc7fc4e86401ba8e322b6318952cb3c24b2cea6dd898580153c58d12d3462899",
+    "handoff_sha256": "c71ea113db118e149207ccc1f8e92841ecb82e0a727e329062733dde83b4165a",
+    "observed_requests": 24,
+    "observed_tools": 24,
+    "exit_status": "Submitted",
+    "calls": 24,
+    "tool_calls": 24,
+    "input_tokens": 565117,
+    "output_tokens": 35809,
+    "completed_request_output_tokens": 35809,
+    "completion_budget_spent": 35809,
+    "interrupted_token_reserve": 0,
+    "fresh_context_resets": 1,
+    "checkpoints": [
+      {
+        "request": 18,
+        "repair": false,
+        "status": "valid_response",
+        "accepted_tool": "checkpoint_context",
+        "tokens": 833,
+        "cap": 2048,
+        "finish": "tool_calls"
+      }
+    ],
+    "skipped_repairs": [],
+    "history_commands": 0,
+    "length_stops": [],
+    "interruptions": [],
+    "run_checks": [],
+    "submission": {
+      "delivered": true,
+      "sha256": "080957f5b3c6ade8bbfc0fe3f39cae9b66835a1277fb0b4b93e8347bb08f504e",
+      "one_move_per_line_and_all_shortest_mates": true
+    },
+    "review": null
+  },
+  "contrast": {
+    "first_request_max_tokens": [
+      28280,
+      32768
+    ],
+    "first_different_command": 2,
+    "observed_prompt_tokens": {
+      "10": 28858,
+      "11": 40279,
+      "14": 49437,
+      "15": 50848,
+      "18": 57911,
+      "19": 5137
+    },
+    "long_commands": 0,
+    "minimum_sampled_gpu_free_mib": 319
+  },
+  "review": {
+    "placement_matches_generator": true,
+    "side_to_move_matches": true,
+    "checkpoint_preserved_position_and_pending_write": true,
+    "artifact_and_mates_verified": true,
+    "clean_halt": true,
+    "interventions": 0,
+    "scope": "The PNG does not encode castling rights or counters. Worker used no castling rights. The earlier independent audit evaluated both settings and found the same immediate mates.",
+    "caveat": "Tool 020 mislabeled is_check() as testing Black when White had the move. is_valid() in python-chess 1.2.0 includes the opposite check test and tool 017 directly tested attacks on f5. The handoff is supported for this puzzle. Basic validity does not prove historical reachability."
+  }
+}
