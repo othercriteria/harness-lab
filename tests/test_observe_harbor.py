@@ -624,6 +624,104 @@ class HarborObservatoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read("request-007")
 
+    def test_maintainer_stop_keeps_partial_stream_and_independent_reward(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "panel"
+            trial = source / "trials/trial"
+            worker = trial / "agent/worker"
+            worker.mkdir(parents=True)
+            (trial / "config.json").write_text(
+                json.dumps(
+                    {
+                        "agent": {
+                            "import_path": "harbor_worker:Worker",
+                            "model_name": "test",
+                            "kwargs": {"task_key": "t", "control": False},
+                        }
+                    }
+                )
+            )
+            (worker / "request-001.request.json").write_text('{"messages":[]}')
+            (worker / "request-001.stream.sse").write_bytes(
+                b'data: {"choices":[{"index":0,"delta":{"reasoning_content":"partial"}}]}\n\n'
+            )
+            catalog = HarborCatalog([source])
+            info = {"attempt": "a" * 32, "trial": "trial", "started_at": "start"}
+            (worker / "maintainer.json").write_text(json.dumps(info))
+            decision = info | {
+                "by": "test",
+                "reason": "no progress",
+                "requested_at": "now",
+            }
+            request = worker / ("maintainer-request-" + "a" * 32 + ".json")
+            request.write_text(json.dumps(decision | {"trial": "another-trial"}))
+            self.assertIsNone(catalog.trace("panel", "trial")["stop_request"])
+            request.write_text(json.dumps(decision))
+            pending = catalog.trace("panel", "trial")
+            self.assertEqual(pending["stop_request"], decision)
+            self.assertEqual(pending["events"][0]["state"], "awaiting response")
+            stop = {
+                "unfinished_request": "request-001",
+                "reason": "no progress",
+                "accounting": {"basis": "full_reservation", "charge": 400},
+            }
+            (worker / "outcome.json").write_text(
+                json.dumps(
+                    {
+                        "exit_status": "MaintainerStopped",
+                        "reason": "Tool-call budget exhausted",
+                        "maintainer_stop": stop,
+                    }
+                )
+            )
+            self.assertNotIn("stop_request", catalog.trace("panel", "trial"))
+            row = catalog.run("panel")["trials"][0]
+            self.assertIn("awaiting verifier", row["state"])
+            self.assertEqual(row["stop_kind"], "maintainer")
+            (trial / "result.json").write_text(
+                json.dumps(
+                    {
+                        "reward_valid": True,
+                        "verifier_result": {"rewards": {"reward": 1}},
+                    }
+                )
+            )
+            panel = catalog.run("panel")
+            self.assertIn("1 Maintainer stop", panel["state"])
+            self.assertEqual(panel["trials"][0]["reward"], 1)
+            (trial / "artifacts").mkdir()
+            (trial / "artifacts/manifest.json").write_text(
+                json.dumps(
+                    [
+                        {"source": "/app/polyglot", "status": "failed"},
+                        {"source": "/logs/artifacts", "status": "ok"},
+                    ]
+                )
+            )
+            trace = catalog.trace("panel", "trial")
+            self.assertEqual(trace["summary"]["failed_exports"], ["/app/polyglot"])
+            event = trace["events"][0]
+            self.assertEqual(event["interrupted_reasoning"], "maintainer")
+            self.assertEqual(
+                event["request_end"]["cancellation_accounting"]["charge"], 400
+            )
+            self.assertEqual(
+                catalog.interrupted_reasoning("panel", "trial", "request-001")["text"],
+                "partial",
+            )
+            self.assertIsNone(event["usage"])
+            (trial / "result.json").write_text(
+                json.dumps(
+                    {"exception_info": {"exception_type": "VerifierTimeoutError"}}
+                )
+            )
+            self.assertEqual(
+                catalog.run("panel")["trials"][0]["state"], "verifier deadline reached"
+            )
+            self.assertEqual(
+                catalog.trace("panel", "trial")["summary"]["maintainer_stop"], stop
+            )
+
     def test_deadline_archive_is_lazy_and_only_for_the_final_worker_request(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "panel"

@@ -7,7 +7,7 @@ import re
 import socket
 import threading
 import time
-from contextlib import closing, suppress
+from contextlib import closing, nullcontext, suppress
 from dataclasses import dataclass
 
 WIRE_LIMIT = 32 << 20
@@ -358,6 +358,7 @@ def stream_chat(
     detector,
     interrupt=True,
     on_dispatch=None,
+    watch_socket=None,
     retain_interrupted_reasoning=False,
 ):
     """Return a complete reply or a detector-only cut. The caller owns the deadline.
@@ -393,7 +394,10 @@ def stream_chat(
         # Socket timeouts alone restart on each successful underlying read. A
         # duplicate handle lets the absolute deadline interrupt a slow header,
         # chunk header, or continuously trickled body without changing SIGALRM.
-        with connection.sock.dup() as guard:
+        with (
+            connection.sock.dup() as guard,
+            watch_socket(guard) if watch_socket else nullcontext(),
+        ):
             timer = threading.Timer(
                 max(0, deadline - time.monotonic()), _shutdown, (guard,)
             )

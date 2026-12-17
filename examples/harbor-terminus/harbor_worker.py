@@ -206,6 +206,12 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
         context.metadata = outcome
         context.n_input_tokens = outcome["input_tokens"]
         context.n_output_tokens = outcome["output_tokens"]
+        # End just the model stage normally so Harbor exports and grades the
+        # partial workspace. The outcome remains censored even on reward 1.
+        if outcome["exit_status"] == "MaintainerStopped" and not self.control:
+            if outcome["maintainer_stop"]["trial"] != self.logs_dir.parent.name:
+                raise RuntimeError("Mismatched Maintainer stop")
+            return
         if outcome["exit_status"] not in ("Submitted", "Blocked"):
             raise RuntimeError(
                 f"Worker stopped: {outcome.get('reason') or outcome['exit_status']}"

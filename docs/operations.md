@@ -221,6 +221,8 @@ When a local application becomes a receiving PR, [record the checked revision an
 
 From a clean clone, `python3 -S scripts/observe.py --example` opens a bundled Worker job with the same timeline and review displays. [Inspect the recorded job](../examples/replaying-worker-trace/README.md#open-the-job-in-observatory)
 
+To end only the active Harbor Worker and still grade the workspace, [inspect and stop the selected attempt](../examples/harbor-terminus/README.md#stop-one-worker-and-let-harbor-grade-it) with `poe harbor-stop`. Use a fresh trial for any retry.
+
 For live or completed Harbor trials, run `./lab observe --harbor /path/to/experiment` and open the printed address. Each experiment root must contain a Harbor `trials/` directory. [Inspect Harbor traces](../examples/harbor-terminus/README.md#follow-a-harbor-trial-in-observatory) To grow a long-running viewer, start it with an operator-owned registry and use `poe harbor-register REGISTRY PANEL` for each addition. [Register panels at the usual address](../examples/harbor-terminus/README.md#watch-additional-panels-at-the-same-address)
 
 On the original workstation, `./lab observe` starts the read-only loopback dashboard. It reads the experiment store, displays timelines and tool calls, and distinguishes a submitted patch from its verified review and application. The portable examples include selected records that can be read without running that service. [Replay a trace](../examples/replaying-worker-trace/README.md)

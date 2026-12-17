@@ -17,7 +17,7 @@ from harness_lab.inference.preloop import (
     MissingHistoricalThinking,
     PreloopRecovery,
 )
-from harness_lab.runtime.control import DeadlineExceeded
+from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop
 from harness_lab.runtime.mini_bootstrap import (
     BASH_TOOL,
     FormatError,
@@ -98,6 +98,7 @@ class LocalModel:
         )
         self.interrupted_token_reserve = 0
         self.cancellation_owner = None
+        self.watch_socket = None
         self.preloop = None
         self.completion_tokens = 0
         self.prompt_tokens = 0
@@ -119,7 +120,7 @@ class LocalModel:
             "input_tokens": None if reserve else self.prompt_tokens,
             "output_tokens": None if reserve else self.completion_tokens,
         }
-        if self.interrupt_repeated_reasoning:
+        if self.interrupt_repeated_reasoning or reserve:
             reported.update(
                 completed_request_prompt_tokens=self.prompt_tokens,
                 completed_request_output_tokens=self.completion_tokens,
@@ -752,6 +753,35 @@ class LocalModel:
                 action["model_request"] = self.calls
         return message
 
+    def settle_interruption(self, before, request_cap, reasoning_bytes, expires, timing):
+        # The dispatch reservation stands until we can prove a tighter bound.
+        accounting = {
+            "charge": request_cap,
+            "basis": "full_reservation",
+            "usage_exact": False,
+            "reason": "No qualified owned backend",
+        }
+        if before is not None:
+            from harness_lab.inference.cancellation import reconcile_cancellation
+
+            settlement_started = time.monotonic()
+            accounting = reconcile_cancellation(
+                self.origin,
+                self.cancellation_owner,
+                before,
+                cap=request_cap,
+                reasoning_bytes=reasoning_bytes,
+                deadline=min(expires, time.monotonic() + 1),
+            )
+            timing["cancellation_settlement_seconds"] = (
+                time.monotonic() - settlement_started
+            )
+        charge = accounting["charge"]
+        if type(charge) is not int or not 0 < charge <= request_cap:
+            raise ValueError("Invalid interrupted completion debit")
+        self.interrupted_token_reserve -= request_cap - charge
+        return accounting
+
     def read_guarded_completion(self, body, request_cap, prefix, started, timing):
         from harness_lab.inference.reasoning_stream import stream_chat
         from harness_lab.inference.repetition import ReasoningRepetition
@@ -775,46 +805,46 @@ class LocalModel:
             )
             timing["cancellation_baseline_seconds"] = time.monotonic() - probe_started
             timing["cancellation_baseline_available"] = before["ok"]
-        result = stream_chat(
-            self.origin,
-            body,
-            prefix.with_suffix(".stream.sse"),
-            deadline=expires,
-            detector=ReasoningRepetition(
-                inline=self.limits.get("inline_reasoning_repetition", False),
-                min_copies=self.limits.get("paragraph_repetition_min_copies", 6),
-            ),
-            on_dispatch=reserve_dispatch,
-            retain_interrupted_reasoning=self.limits.get("preloop_recovery", False),
-        )
+        prior = self.interrupted_token_reserve
+        try:
+            result = stream_chat(
+                self.origin,
+                body,
+                prefix.with_suffix(".stream.sse"),
+                deadline=expires,
+                detector=ReasoningRepetition(
+                    inline=self.limits.get("inline_reasoning_repetition", False),
+                    min_copies=self.limits.get("paragraph_repetition_min_copies", 6),
+                ),
+                on_dispatch=reserve_dispatch,
+                watch_socket=self.watch_socket,
+                retain_interrupted_reasoning=self.limits.get("preloop_recovery", False),
+            )
+        except MaintainerStop as stop:
+            if self.interrupted_token_reserve != prior:
+                from harness_lab.inference.reasoning_stream import (
+                    read_deadline_reasoning,
+                )
+
+                try:
+                    with prefix.with_suffix(".stream.sse").open("rb") as wire:
+                        observed = len(read_deadline_reasoning(wire)["text"].encode())
+                except (OSError, ValueError):
+                    observed = 0
+                stop.receipt["accounting"] = self.settle_interruption(
+                    before, request_cap, observed, expires, timing
+                )
+            raise
         if not result.interrupted:
             return json.dumps(result.response, ensure_ascii=False).encode()
-        # The dispatch reservation stands until we can prove a tighter bound.
-        accounting = {
-            "charge": request_cap,
-            "basis": "full_reservation",
-            "usage_exact": False,
-            "reason": "No qualified owned backend",
-        }
-        if before is not None:
-            from harness_lab.inference.cancellation import reconcile_cancellation
-
-            settlement_started = time.monotonic()
-            accounting = reconcile_cancellation(
-                self.origin,
-                self.cancellation_owner,
-                before,
-                cap=request_cap,
-                reasoning_bytes=result.detection["reasoning_position_bytes"],
-                deadline=min(expires, time.monotonic() + 1),
-            )
-            timing["cancellation_settlement_seconds"] = (
-                time.monotonic() - settlement_started
-            )
+        accounting = self.settle_interruption(
+            before,
+            request_cap,
+            result.detection.get("reasoning_position_bytes", 0),
+            expires,
+            timing,
+        )
         charge = accounting["charge"]
-        if type(charge) is not int or not 0 < charge <= request_cap:
-            raise ValueError("Invalid interrupted completion debit")
-        self.interrupted_token_reserve -= request_cap - charge
         record = {
             "event": "reasoning_repetition_interrupted",
             "detection": result.detection,

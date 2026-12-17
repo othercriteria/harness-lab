@@ -4,18 +4,21 @@
 # ruff: noqa: E402
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import subprocess
 import sys
 import time
 import urllib.request
+from contextlib import ExitStack, nullcontext
 from pathlib import Path
 
 EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB))
 
+from maintainer import active_attempt
 from prepare import CONTROL_FILE, WORKDIR
 from starter_bash import Starter, tools
 from worker_profile import (
@@ -37,8 +40,9 @@ from harness_lab.call_budget import MAX_CALLS
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.context.recovery import FreshContext
 from harness_lab.context.resumption_digest import from_snapshots
+from harness_lab.inference.http import NoRedirect
 from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
-from harness_lab.runtime.control import DeadlineExceeded, deadline
+from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop, deadline
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from harness_lab.runtime.sandbox import write_json
 from harness_lab.runtime.trial import configure_agent
@@ -50,6 +54,8 @@ COMMAND_RETURN_RESERVE_SECONDS = 5
 
 
 class ContainerEnvironment(IsolatedEnvironment):
+    control = None
+
     def __init__(self, cid, output, limits):
         super().__init__(
             None,
@@ -77,6 +83,8 @@ class ContainerEnvironment(IsolatedEnvironment):
         self.initial_snapshot = self.remote("snapshot", {"cwd": "."}) if cid else {}
 
     def execute(self, action):
+        if self.control:
+            self.control.check()
         if action.get("tool") in self.extra_actions:
             self.calls += 1
             if self.calls > self.tool_call_limit:
@@ -248,6 +256,72 @@ class ContainerEnvironment(IsolatedEnvironment):
                 }
             }
         }
+
+
+class CompletionHandler(urllib.request.HTTPHandler):
+    """Keep the blocking transport and watch only its scored completion socket."""
+
+    def __init__(self, stack, control):
+        super().__init__()
+        self.stack = stack
+        self.control = control
+
+    def http_open(self, req):
+        if req.selector != "/v1/chat/completions":
+            return super().http_open(req)
+        handler = self
+
+        class Watched(http.client.HTTPConnection):
+            def connect(self):
+                super().connect()
+                handler.stack.enter_context(handler.control.watch(self.sock))
+
+        return self.do_open(Watched, req)
+
+
+class HarborModel(LocalModel):
+    def query(self, messages):
+        self.control.check()
+        with ExitStack() as stack:
+            if not self.interrupt_repeated_reasoning:
+                self.opener = urllib.request.build_opener(
+                    urllib.request.ProxyHandler({}),
+                    NoRedirect(),
+                    CompletionHandler(stack, self.control),
+                )
+            return super().query(messages)
+
+
+def stopped_outcome(model, stop):
+    receipt = stop.receipt
+    prefix = model.output / f"request-{model.calls:03d}"
+    request = prefix.with_suffix(".request.json")
+    # A bounded urllib read can return short bytes on socket shutdown. The
+    # transport archives them before parsing. Never count that as a reply.
+    response = prefix.with_suffix(".response.bin")
+    if not model.interrupt_repeated_reasoning and response.is_file():
+        try:
+            json.loads(response.read_bytes())
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            response.rename(prefix.with_suffix(".partial.bin"))
+    if request.is_file() and not any(
+        prefix.with_suffix(s).exists() for s in (".response.bin", ".repetition.json")
+    ):
+        cap = json.loads(request.read_bytes())["max_tokens"]
+        receipt.update(unfinished_request=prefix.name, request_completion_cap=cap)
+        if "accounting" not in receipt:
+            model.interrupted_token_reserve += cap
+            receipt["accounting"] = {
+                "basis": "full_reservation",
+                "charge": cap,
+                "usage_exact": False,
+                "reason": "No final response or qualified stream measurement",
+            }
+    return {
+        "exit_status": "MaintainerStopped",
+        "reason": receipt["reason"],
+        "maintainer_stop": receipt,
+    }
 
 
 class Warmed(Exception):
@@ -480,7 +554,7 @@ def main():
         },
     )
     env = ContainerEnvironment(cid, output, limits)
-    cls = {"warm": WarmModel, "control": ControlModel, "model": LocalModel}[mode]
+    cls = {"warm": WarmModel, "control": ControlModel, "model": HarborModel}[mode]
     model = cls(origin, model_name(profile), sampling, limits, output)
     if model.interrupt_repeated_reasoning:
         owner = os.environ.get("HARNESS_LAB_CANCELLATION_OWNER")
@@ -502,8 +576,16 @@ def main():
     env.agent_deadline = model.agent_deadline = time.monotonic() + budget
     model.fresh_context.start(env.agent_deadline, budget)
     try:
-        with deadline(limits.get("prefix_warmup_timeout_seconds", budget)):
+        with (
+            deadline(limits.get("prefix_warmup_timeout_seconds", budget)),
+            active_attempt(output) if mode == "model" else nullcontext() as control,
+        ):
+            if control:
+                model.control = env.control = control
+                model.watch_socket = control.watch
             outcome = agent.run(task_text)
+    except MaintainerStop as stop:
+        outcome = stopped_outcome(model, stop)
     except Warmed:
         if mode == "warm":
             return
@@ -526,6 +608,11 @@ def main():
         {
             "exit_status": outcome.get("exit_status"),
             **({"reason": outcome["reason"]} if "reason" in outcome else {}),
+            **(
+                {"maintainer_stop": outcome["maintainer_stop"]}
+                if "maintainer_stop" in outcome
+                else {}
+            ),
             "calls": model.calls,
             "tool_calls": env.calls,
             "read_usage": env.read_usage.summary(),

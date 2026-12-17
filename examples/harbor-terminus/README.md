@@ -229,6 +229,47 @@ Open the loopback address it prints. **Follow newest** selects the latest scored
 
 When Harbor records an agent deadline and the final Worker request left a stream, expand **Recorded reasoning before Harbor deadline**. Observatory reads the archive on demand and shows reasoning from intact frames. The detail reports a trailing partial frame if present, the backend timestamp on the last intact frame when available, and Harbor’s separate agent phase end. Exact completion-token usage remains unknown. Detector interruptions continue to show reasoning through their recorded trigger.
 
+### Stop one Worker and let Harbor grade it
+
+A Maintainer can stop a scored Worker when the trace has answered the question being investigated. Use the **trial directory** ending at `trials/NAME`. Drop the trailing `/agent/worker` from the source path in Observatory. The command takes a local path. A Maintainer can be a person or an authorized outer agent. The Worker container has no access to the control files.
+
+```sh
+trial="$HARBOR_SMOKE_ROOT/trials/h79-TASK-LABEL"
+poe harbor-stop "$trial"
+```
+
+Check the trial name, `started_at` and `state` against the trace. Copy the returned `attempt` value for the decision you just made. For example, after reviewing two repeated probes you could run the following, substituting your own identity and evidence.
+
+```sh
+poe harbor-stop "$trial" --attempt "$attempt" --by maintainer \
+  --reason "Tools 17 and 23 reproduced the same compiler error. Grade the current file before deciding whether to retry."
+poe harbor-stop "$trial"
+```
+
+* **active** means the Worker owns this attempt. A fresh ID is issued for each run. A mismatched ID is rejected. Never look up a fresh ID automatically to retry an old decision.
+* **requested** means the first request was published. Repeating the command preserves that request. The Worker checks before each model turn and tool action. During generation a monitor polls every 100 ms and can disconnect the individual completion socket. An active shell tool has its ordinary time allowance and cleanup. A simultaneous submission, deadline or failure can win the race.
+* **stopped** means `agent/worker/outcome.json` records `MaintainerStopped` and the observed request. **closed** means the Worker no longer holds its lease. Recheck the outcome after teardown. Observatory shows an unacknowledged request separately, including when the Worker submitted before observing it.
+
+Use this on a trusted local filesystem with advisory locks and hard links. The host records the requester’s UID and declared identity. The identity is a label, not authentication. Keep secrets out of the reason. No web endpoint accepts stops. Warmup, scripted controls, Terminus-2 and pi do not expose a Worker lease.
+
+Harbor attempts normal export, verification and cleanup. Only declared artifacts are eligible to transfer. Inspect `artifacts/manifest.json` and `result.json` before reusing work. A reward of 1 can coexist with a censored attempt and no final handoff. Keep the original charge, decision, partial artifact and verifier result with the prior trial when choosing a [sequential follow-up](https://github.com/othercriteria/harness-lab/issues/217). The CLI neither declares futility nor schedules a retry.
+
+For an unfinished response, exact usage stays unknown. The outcome separates completed usage from the interrupted reservation. A qualified streaming backend can narrow that reservation with a measured upper bound. Other cases retain the request allowance. In Harbor Observatory expand the interrupted request to see its accounting and any recorded reasoning. Blocking requests have no stream to recover. An incomplete JSON body may survive as `request-NNN.partial.bin` in the trial directory’s `agent/worker/` folder.
+
+In the [stop drills](../../results/harbor-maintainer-stop-156.json), both live Workers stopped before creating the requested output directory. Harbor reported failed exports and valid negative rewards. A separate scripted Worker wrote a marker before stopping. It survived export. The uninterrupted model trial hit its own format retry limit. These checks exercise the control path without establishing when to stop.
+
+### Record a host guard interruption
+
+A system-wide guard may interrupt any runner or the verifier. Its scope can cover several trials. After checking which ungraded trial was active, verifying scope closure and inspecting both the task container and any sidecar, record the attribution explicitly.
+
+```sh
+poe harbor-stop "$trial" --record-guard "$receipts/memory/result.json" \
+  --by maintainer --reason "Swap guard during trial setup, confirmed in panel log" \
+  --cleanup "Checked the two original container IDs. Both are absent."
+```
+
+This adds `host-guard.json` with hashes of the trial configuration and scope result. It requires a triggered global guard, verified scope cleanup and an absent Harbor result. Container cleanup is a separate Maintainer observation. The command does not remove containers or infer which process caused host pressure. A missing reward remains missing.
+
 ### Verifier case counts
 
 For a selected trial, **Pytest cases passed** counts the individual cases in the verifier’s `-rA` summary. The denominator excludes deselected cases. For example, the [fast WordNet verifier](query-optimize.md) runs five cases and deselects one already checked at image build time. The **upstream reward** and its validity still come from Harbor.

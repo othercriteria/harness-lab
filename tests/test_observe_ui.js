@@ -445,6 +445,22 @@ assert.equal(elements.get('outcome-title').textContent,'Harbor verifier and Work
 assert.match(text(elements.get('trials').children[0]),/qwen/);
 assert.match(text(elements.get('trials').children[1]),/inkling/);
 assert.match(elements.get('subtitle').textContent,/^qwen · /);
+context.harborTrace.stop_request={by:'tester',reason:'repeated probe',requested_at:'10:00'};
+vm.runInContext('render(harborRun,harborTrace)',context);
+assert.match(text(elements.get('metrics')),/tester Stop requested repeated probe.*No acknowledgement recorded/);
+delete context.harborTrace.stop_request;
+context.harborTrace.summary.failed_exports=['/app/polyglot'];
+context.harborTrace.summary.maintainer_stop={by:'reviewer',reason:'repeated probe',requested_at:'10:00',observed_at:'10:01'};
+vm.runInContext('render(harborRun,harborTrace)',context);
+assert.match(text(elements.get('metrics')),/reviewer Maintainer stop repeated probe.*10:00.*10:01/);
+assert.match(text(elements.get('metrics')),/0 Upstream reward/);
+assert.match(text(elements.get('metrics')),/Failed Artifact export \/app\/polyglot/);
+delete context.harborTrace.summary.failed_exports;
+delete context.harborTrace.summary.maintainer_stop;
+context.harborTrace.summary.host_guard={by:'operator',reason:'swap guard',container_cleanup_note:'checked containers'};
+vm.runInContext('render(harborRun,harborTrace)',context);
+assert.match(text(elements.get('metrics')),/Interrupted Host guard operator.*swap guard.*checked containers/);
+delete context.harborTrace.summary.host_guard;
 Object.assign(context.harborTrace.summary,{
   pytest_cases:{passed:2,failed:1,total:3,deselected:1},
   ctrf_summary:{tests:1,passed:0,failed:1}
@@ -665,6 +681,7 @@ async function paginationRefreshChecks(){
   const refreshed = vm.runInContext('interruptedReasoning(cutEvent)',context);
   refreshed.open = true; await refreshed.toggle();
   assert.equal(reasoningFetches,1);
+  assert.match(text(vm.runInContext("interruptedReasoning({id:'request-015',interrupted_reasoning:'maintainer'})",context)), /Recorded reasoning before Maintainer stop/);
   const deadline = {id:'request-016',kind:'model',interrupted_reasoning:'deadline',state:'attempt deadline reached'};
   context.deadlineEvent=deadline;
   const partial=vm.runInContext('interruptedReasoning(deadlineEvent)',context);
