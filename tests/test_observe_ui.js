@@ -939,6 +939,11 @@ assert.match(notified,/effective_seconds/);
 context.cpuEvent={...context.noticeEvent,result:{wall_seconds:60.02,reaped_cpu_seconds:.012,returncode:124}};
 assert.match(text(vm.runInContext('eventCard(cpuEvent,true).firstChild',context)),/60.0s 0.012 CPU s/);
 assert.doesNotMatch(waiting,/CPU s/);
+context.lengthEvent={kind:'model',id:'request-122',state:'returned',finish:'length',
+  limit:293,usage:{completion_tokens:293},context_limited_reply:true};
+assert.match(text(vm.runInContext('eventCard(lengthEvent,true).firstChild',context)),/Context cap 293 · length/);
+delete context.lengthEvent.context_limited_reply;
+assert.doesNotMatch(text(vm.runInContext('eventCard(lengthEvent,true).firstChild',context)),/Context cap/);
 
 context.pendingBash={kind:'tool',id:'tool-004',tool_name:'bash',state:'executing',command:'pwd',
   command_budget:{requested_seconds:120,effective_seconds:90},result:null};

@@ -93,6 +93,8 @@ Inspect `agent/worker/tool-*.result.json` for individual calls, `tool-*.starter.
 
 A trial’s badge shows which recorded limit ended it, such as the request ceiling, context capacity or verifier deadline. Campaign totals count these exits separately from format-retry stops and trial errors. The verifier reward and raw exception remain available even when the agent stopped early.
 
+Worker can report `RepeatedFormatError` after consecutive length stops. Observatory checks the configured retry window. A **Context cap** event means the backend reported a length stop at the measured context allowance, strictly below the reply budget already constrained by the per-request, total and any checkpoint limits. When every retry matches, the trial counts as a limit stop. Ties and missing cap evidence leave the cause open. When every reply instead has a recorded reasoning loop interruption, the badge reports those interruptions. Mixed or incomplete evidence retains the generic format-retry label.
+
 From the Lab checkout, point Observatory at the experiment directory containing Harbor’s `trials/`. The setup command creates this directory before preparing the images, so the viewer can list the panel before the first scored attempt starts. You can repeat the option to include earlier experiments.
 
 ```sh
