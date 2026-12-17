@@ -181,6 +181,29 @@ source $HOME/.local/bin/env
 
         return root / "build" / task
 
+    def test_circuit_verifier_uses_only_the_transferred_gates(self):
+        build = self.prepare_overlay("circuit-fibsqrt")
+        artifacts = json.loads((build / "overlay.json").read_text())["trial_artifacts"]
+        self.assertEqual(artifacts, ["/app/gates.txt"])
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertNotIn("rm /app/gates.txt", agent)
+        self.assertIn("RUN rm /app/gates.txt", verifier)
+        self.assertIn("COPY tests /tests", verifier)
+
+    def test_circuit_supplement_includes_examples_and_unsigned_endpoints(self):
+        audit = import_module("examples.harbor-terminus.audit_circuit")
+        self.assertEqual(len(audit.INPUTS), len(set(audit.INPUTS)))
+        for n, value in (
+            (0, 0),
+            (208, 377),
+            (20000, 1407432322),
+            (2**32 - 1, 3091400418),
+        ):
+            self.assertIn(n, audit.INPUTS)
+            self.assertEqual(audit.expected(n), value)
+        self.assertEqual(audit.expected(256**2 - 1), 112688866)
+        self.assertEqual(audit.expected(256**2), 2723753019)
+
     def test_portfolio_grades_submitted_binary_and_retains_sources(self):
         build = self.prepare_overlay("portfolio-optimization")
         artifacts = json.loads((build / "overlay.json").read_text())["trial_artifacts"]

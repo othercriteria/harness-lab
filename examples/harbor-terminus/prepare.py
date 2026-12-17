@@ -300,6 +300,10 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             "apt-get download texlive-latex-base=$(dpkg-query -W -f='${Version}' texlive-latex-base) && "
             "rm -f /app/input.tex /app/main.tex /app/synonyms.txt\n"
         )
+    if task == "circuit-fibsqrt":
+        # Keep the example circuit in the agent only. The verifier compiles
+        # its own simulator and must observe a missing submission as missing.
+        verifier_setup = "RUN rm /app/gates.txt\n"
     if task == "llm-inference-batching-scheduler":
         # The upstream integrity check must see the files left by the agent.
         verifier_setup = (
