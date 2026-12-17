@@ -39,9 +39,19 @@ async function checked(command) {
 }
 export default function remoteTools(pi) {
   const cwd = process.cwd();
-  const readFile = async (path) => Buffer.from(await checked("python3 -I -S -c " +
-    quote("import base64, sys; print(base64.b64encode(open(sys.argv[1], 'rb').read(131073)).decode())") +
-    " " + quote(path)), "base64");
+  const vision = process.env.LAB_PI_VISION === "1";
+  const readFile = async (path) => {
+    const bytes = Buffer.from(await checked("python3 -I -S -c " +
+      quote("import base64, sys; print(base64.b64encode(open(sys.argv[1], 'rb').read(131073)).decode())") +
+      " " + quote(path)), "base64");
+    // Raw binary decoded as text can consume a full context in one read.
+    if (bytes.includes(0)) {
+      throw new Error(vision
+        ? "Binary file. For an image, convert it to a workspace PNG with bash and read the PNG."
+        : "Binary file. Use bash to inspect it or extract text.");
+    }
+    return bytes;
+  };
   const writeFile = (path, text) => checked("python3 -I -S -c " +
     quote("import base64, sys; open(sys.argv[1], 'wb').write(base64.b64decode(sys.argv[2]))") +
     " " + quote(path) + " " + quote(Buffer.from(text).toString("base64")));
@@ -49,7 +59,6 @@ export default function remoteTools(pi) {
     readFile, access: (path) => checked("test -r " + quote(path)), detectImageMimeType: async () => null,
   }});
   // The native description advertises attachments even with MIME detection off.
-  const vision = process.env.LAB_PI_VISION === "1";
   const capability = vision
     ? "Read text or view a workspace .png file, including one you create. Read only one PNG per turn. PNG limits are 16 MiB and 8 megapixels. The latest successful view is attached at up to 768 x 768 while in context."
     : "Read a text file. This remote adapter cannot attach images.";

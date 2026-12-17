@@ -74,6 +74,7 @@ PIP_NO_INDEX = "0"
             "portfolio-optimization",
             "multi-source-data-merger",
             "gcode-to-text",
+            "extract-moves-from-video",
             "fix-git",
         ):
             with self.subTest(task=task):
@@ -86,10 +87,14 @@ PIP_NO_INDEX = "0"
                     self.assertEqual(verifier["env"], prepare.OFFLINE_PIP)
                 else:
                     expected["OMP_NUM_THREADS"] = "1"
+                    ocr = task in ("gcode-to-text", "extract-moves-from-video")
+                    if ocr:
+                        expected["OMP_THREAD_LIMIT"] = "1"
                     self.assertEqual(
                         verifier["env"],
                         {
                             **prepare.OFFLINE_PIP,
+                            **({"OMP_THREAD_LIMIT": "1"} if ocr else {}),
                             "OPENBLAS_NUM_THREADS": "1",
                             "OMP_NUM_THREADS": "1",
                         },
@@ -100,6 +105,30 @@ PIP_NO_INDEX = "0"
                         )
                 self.assertEqual(result["environment"]["env"], expected)
                 self.assertEqual(result["solution"]["env"], {})
+
+    def test_ocr_limit_is_independent_of_numerical_defaults(self):
+        manifest = """artifacts = []
+[verifier]
+[environment]
+cpus = 1
+docker_image = "alexgshaw/code-from-image:original"
+allow_internet = true
+[environment.env]
+OMP_THREAD_LIMIT = "2"
+"""
+        result = tomllib.loads(prepare.offline_manifest(manifest, "code-from-image"))
+        self.assertEqual(
+            result["environment"]["env"],
+            prepare.OFFLINE_PIP | {"OMP_THREAD_LIMIT": "2"},
+        )
+        self.assertEqual(
+            result["verifier"]["environment"]["env"],
+            prepare.OFFLINE_PIP | {"OMP_THREAD_LIMIT": "1"},
+        )
+        with self.assertRaisesRegex(ValueError, "OCR thread defaults"):
+            prepare.offline_manifest(
+                manifest.replace("cpus = 1", "cpus = 2"), "code-from-image"
+            )
 
     def test_keep_task_setup_assertions_and_reward(self):
         bootstrap = """# Install curl
