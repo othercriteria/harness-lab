@@ -1,8 +1,9 @@
-"""Read one Worker's native trace offline and report adjacent identical shell-backed tool exchanges."""
+"""Find adjacent identical exchanges and shared Bash blocks in a Worker trace."""
 
 import argparse
 import hashlib
 import json
+import math
 import re
 from itertools import groupby
 from pathlib import Path
@@ -60,6 +61,7 @@ def exchanges(root):
                         "command", arguments["command"]
                     ),
                     mtime=result_path.stat().st_mtime,
+                    wall_seconds=result.get("wall_seconds"),
                 )
         events.append(event)
     return events
@@ -101,6 +103,66 @@ def spans(events):
         indexed = list(group)
         if signature and len(indexed) >= 2:
             yield indexed[0][0], indexed[-1][0]
+
+
+def multiline_reuse(events):
+    """Count disjoint bytes covered by three-line windows from earlier Bash calls."""
+    seen = {}
+    matches = []
+    total = repeated = 0
+    threshold = None
+    for event in events:
+        if event["name"] != "bash" or not event["signature"]:
+            continue
+        number = event["number"]
+        data = event["command"].encode()
+        total += len(data)
+        lines = data.splitlines(keepends=True)
+        current = set()
+        start = end = covered = shared = 0
+        first_source = None
+        for i, line in enumerate(lines):
+            end += len(line)
+            if i < 2:
+                continue
+            if end - start >= 32:
+                key = hashlib.sha256(data[start:end]).digest()
+                current.add(key)
+                if key in seen:
+                    if first_source is None:
+                        first_source = seen[key]
+                    shared += end - max(start, covered)
+                    covered = end
+            start += len(lines[i - 2])
+        # Never count a block twice within the first command containing it.
+        for key in current:
+            seen.setdefault(key, number)
+        if shared:
+            repeated += shared
+            seconds = event.get("wall_seconds")
+            if (
+                type(seconds) not in (int, float)
+                or not math.isfinite(seconds)
+                or seconds < 0
+            ):
+                seconds = None
+            matches.append(
+                dict(
+                    tool=number,
+                    earlier_tool=first_source,
+                    repeated_bytes=shared,
+                    command_bytes=len(data),
+                    wall_seconds=seconds,
+                )
+            )
+            if threshold is None and len(matches) >= 3 and repeated >= 2048:
+                threshold = number
+    return dict(
+        command_bytes=total,
+        repeated_bytes=repeated,
+        first_threshold_tool=threshold,
+        matches=matches,
+    )
 
 
 def analyze(root, *, include_commands=False):
@@ -157,6 +219,7 @@ def analyze(root, *, include_commands=False):
         shell_exchanges=sum(e["signature"] is not None for e in events),
         adjacent_pairs=adjacent,
         bursts=bursts,
+        multiline_reuse=multiline_reuse(events),
     )
 
 

@@ -47,6 +47,7 @@ CASES = (
     "tests.test_script_interfaces",
     "tests.test_model_registry",
     "tests.test_operator_roots",
+    "tests.test_repeated_actions",
     "tests.test_reasoning_repetition",
     "tests.test_inline_repetition",
     "tests.test_preloop_recovery",
