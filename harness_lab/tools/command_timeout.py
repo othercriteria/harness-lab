@@ -5,6 +5,18 @@ import json
 
 from harness_lab.tools.arguments import load_arguments
 
+LONG_COMMAND_SECONDS = 5
+
+
+def long_command_cpu(result):
+    """Only spend observation tokens on substantial waits with measured CPU."""
+    if (
+        result.get("wall_seconds", 0) >= LONG_COMMAND_SECONDS
+        and "reaped_cpu_seconds" in result
+    ):
+        return {"reaped_cpu_seconds": round(result["reaped_cpu_seconds"], 3)}
+    return {}
+
 
 def with_timeout(tool, maximum):
     if maximum is None:

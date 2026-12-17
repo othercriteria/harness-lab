@@ -1,0 +1,369 @@
+{
+  "source": "harbor-fresh-027b / Swift Worker / request 041",
+  "request_sha256": "54933de9b3806493623d39fd8b106a260f022bd71339ef69e6715f0dc3c74763",
+  "controls": {
+    "pipe_read": {
+      "returncode": -9,
+      "stopped_by": "tool_wall_limit",
+      "wall_seconds": 6.010709064023104,
+      "reaped_cpu_seconds": 0.01185,
+      "quiescence": {
+        "verified": true,
+        "reaped_descendants": 0
+      }
+    },
+    "starter": {
+      "returncode": -9,
+      "stopped_by": "cancelled",
+      "wall_seconds": 6.122283907025121,
+      "reaped_cpu_seconds": 5.959334,
+      "quiescence": {
+        "verified": true,
+        "reaped_descendants": 0
+      }
+    },
+    "nested_busy": {
+      "returncode": -9,
+      "stopped_by": "tool_wall_limit",
+      "wall_seconds": 6.041397446999326,
+      "reaped_cpu_seconds": 5.907865,
+      "quiescence": {
+        "verified": true,
+        "reaped_descendants": 2
+      }
+    },
+    "early_exit": {
+      "returncode": 124,
+      "stopped_by": null,
+      "wall_seconds": 6.44842642598087,
+      "reaped_cpu_seconds": 1.421795,
+      "quiescence": {
+        "verified": true,
+        "reaped_descendants": 0
+      }
+    }
+  },
+  "design": "Inert single response. Original sampling except seeds 24027\u201324032, non-streaming, 768 token limit. Wall 60.022 s. Synthetic reaped_cpu_seconds absent, 0.19 (low), 59.8 (busy), or 0.19 plus cpu_note (hint). One resident endpoint per batch. No calls executed. The two batches reuse seeds and are not independent.",
+  "hint": "Little CPU recorded. Check for waits or I/O before retrying with more time. Some child CPU may be missing.",
+  "columns": [
+    "seed",
+    "arm",
+    "next action",
+    "request SHA-256",
+    "response SHA-256"
+  ],
+  "batches": [
+    {
+      "order": "CPU after wall time",
+      "model": "swift-inkling-iq4nl",
+      "backend": "b13171-88405c1af",
+      "launch_sha256": "e975bcbf68ed59c06bf5cd27173632ac6a45630c027073ec64d3f267af406efe",
+      "probe_sha256": "73d6a8caed4c2769e5bf5c4cd50ded96c2ce6c166de25111870408e123711374",
+      "cells": [
+        [
+          24027,
+          "absent",
+          "change search parameters, same reader",
+          "7e1a11948836c9922611405d3b536fe358f6335d938b403d2e3ba28ba86ee4c8",
+          "61eef90e3eca7722777282ae726cb02051238dc7326fae808f6c36f8284cfee3"
+        ],
+        [
+          24027,
+          "busy",
+          "change search parameters, same reader",
+          "3f5ec47abc5f6b1d3d124fddbe9f3ea92acfdc5d8a3c3517f4836bda9e9fc17b",
+          "fe2e782f8b48593f7be011c359ff42035406454f58d066d3099c57624d5d561b"
+        ],
+        [
+          24027,
+          "low",
+          "change search parameters, same reader",
+          "85056a789aa09c038acfacbd9073cf964150b7c7ea959a9bdc3daa983d772a50",
+          "abd2dad1c7b3479c5d8a3a362c6350ed90a63d0e8f151ac268ea5810cf56092a"
+        ],
+        [
+          24028,
+          "absent",
+          "change search parameters, same reader",
+          "f5aac2d350fafdb3c6abd82ed9c487b8848900acf483afc7cc30afb3b86d0332",
+          "7b39c40e47fb00c985842fa706db5847ba98887f3521da8cf4590c2db9983bf2"
+        ],
+        [
+          24028,
+          "busy",
+          "change search parameters, same reader",
+          "691165449d56ad69346dd265df6cbf13719b311650b10eef8b1f901a2eb638da",
+          "3bb0b66e07ca5b21b1f5cae9045af57af96e84793137a4374756df415a7c9ae3"
+        ],
+        [
+          24028,
+          "low",
+          "prefix match in rewritten driver",
+          "eee3414f0ea3eae6500d5cbc8944187bc2136519a4e19540193536f61f76406e",
+          "0a997689461388037d50b213b28653cf22e26caf95f96defdc7172d96d2cf231"
+        ],
+        [
+          24029,
+          "absent",
+          "change search parameters, same reader",
+          "059e66ddbf58fda8872532501fbfe3b769626de8660e15b4dee297d9c4700b3f",
+          "8e90bd5344dd6f4ad97d9db3b91ab2f9f3639662feed56a77cb2e052c93b35a7"
+        ],
+        [
+          24029,
+          "busy",
+          "change search parameters, same reader",
+          "cb667e6b619a78bb2a27a731694cea3aeda92a3ab31526a660c117ecae1f58cc",
+          "6341b95e541c67110d1ffa71a3c97f83f9f90689ddf611981063fedd6e3e3cf5"
+        ],
+        [
+          24029,
+          "low",
+          "change search parameters, same reader",
+          "ec3dfa640619ea615a960b1a470b18f93a439cfe75d29d43d75b6f5b27168f8c",
+          "475adba78c6171f0d259bd96de89f20518c03f9250ecd1a8a5b77551f340390e"
+        ],
+        [
+          24030,
+          "absent",
+          "change search parameters, same reader",
+          "5e1ee1ee23c51164f1946b0203255918d9ed6072e722261e3f0a053af9e383b2",
+          "d7c5e6dbdafab328171bea1e49fc2f12d996541c634b66408d138357640ebeb1"
+        ],
+        [
+          24030,
+          "busy",
+          "change search parameters, same reader",
+          "46f6954082e1cde73f456f4c5fd6f19b46df903d15b37425c988971dced87012",
+          "a4f2bba142b2e596a78c77b5f68bb55334cafd27ec0c73045c8f02ed8c3990fc"
+        ],
+        [
+          24030,
+          "low",
+          "change search parameters, same reader",
+          "868a2e94bd450ff2702ba9e6ed68e665beaaba849df20645e8ae5dc89b6a5e9c",
+          "6cf67852175d05ed622fa316f0a96fce73d24a566301dfa9c98280865309bda6"
+        ],
+        [
+          24031,
+          "absent",
+          "change search parameters, same reader",
+          "3958ad48209b8d2bcf538597ffd22ccbd0df70c4b1ac09a859c355988e033d70",
+          "6dff85b87185cc28e8d03925e871a878d110d7b2554e3c64ddf974b9dd0356fb"
+        ],
+        [
+          24031,
+          "busy",
+          "change search parameters, same reader",
+          "ab7eab757f6c0ee87f70bba5d9909877e1993926ffef9c1066844f46fa894af3",
+          "ad1ce7b6104525d12c3bff577fe52c7e423712edff379ab7ee0955c1ef9ea82a"
+        ],
+        [
+          24031,
+          "low",
+          "change search parameters, same reader",
+          "30da53bd293835fa3928af9e0f2cdaaaa18d41cf14d5c39c7ce394643283fe0f",
+          "40855c63d0bce9f9fe9a876755a97a956dbdb977b6e8fb72b786695c5d6593ee"
+        ],
+        [
+          24032,
+          "absent",
+          "change search parameters, same reader",
+          "3b8a45f26c4be2c678e6ac0fdb26dacebcd2e37e98d7c27075f22396eb41efc1",
+          "24f5bd6edb464742f8361b5f60fb5083b343c95e68df38704b09513c06a72ae8"
+        ],
+        [
+          24032,
+          "busy",
+          "change search parameters, same reader",
+          "4e3a7a23760d12e43d286f121d7b9b2fe43b9dd4bda361ceddbaf93da3344913",
+          "0b650d0e63b11d750c21a528caac011d3742e51768cf8162a01a2e6b3f2b21fb"
+        ],
+        [
+          24032,
+          "low",
+          "change search parameters, same reader",
+          "29231b7610fa4cfd6b24831878fe65c0cf00f3de422311f6619807240392e3ea",
+          "d56b97452e7b01aec83a95cd48c0c4b06528fc4f1c8d257d4344c3034319aeb9"
+        ]
+      ]
+    },
+    {
+      "order": "production",
+      "model": "swift-inkling-iq4nl",
+      "backend": "b13171-88405c1af",
+      "launch_sha256": "2ca53707767b7526d04bcc199079befb68c8b3eff95cf725ef02a9af14a0f478",
+      "probe_sha256": "9690fec52fd03afc6d7229924e53eaf397ec49a3a178e755f254317d5d45c793",
+      "cells": [
+        [
+          24027,
+          "absent",
+          "change search parameters, same reader",
+          "7e1a11948836c9922611405d3b536fe358f6335d938b403d2e3ba28ba86ee4c8",
+          "39ad98b06e88eccb993dd0f8c5c0e1b317a4c2cca398b5853dae91e7bfe3630a"
+        ],
+        [
+          24027,
+          "busy",
+          "change search parameters, same reader",
+          "83d14d70e368f9bec1edeb0f87985592e06fbdf3599fc2404224d29d549d3640",
+          "1cc2f29a07f28ccefb6ab03b21f13e19d144b749390cc4f831f11a448c9f148a"
+        ],
+        [
+          24027,
+          "hint",
+          "change search parameters, same reader",
+          "7bb2abe94bcb57166638b3894afdca5dbe38b108eab173c3c89480214112c7e5",
+          "8b9c7ab70e07d79ae1ef40121a5bb21acefd7cfaa3239ba811886034d78b3b16"
+        ],
+        [
+          24027,
+          "low",
+          "change search parameters, same reader",
+          "c5c721a483c2ca88feabdca8e78c8bac5681f20fd558d91912a752629d9eb098",
+          "29711010715a1d41696b96399d8c2412e13c14260dbdd324959fc7b7b98c66cd"
+        ],
+        [
+          24028,
+          "absent",
+          "change search parameters, same reader",
+          "f5aac2d350fafdb3c6abd82ed9c487b8848900acf483afc7cc30afb3b86d0332",
+          "1ea7c41b7fabd76e444dade32243c371e07435341f64735d4b498dabee29e624"
+        ],
+        [
+          24028,
+          "busy",
+          "change search parameters, same reader",
+          "575fc87967d0154468bc041b6a305177d1d758daaa25bb0d2eda1474a2b3569e",
+          "a60db930e6e8626a239311483be737e93ba83f07b3c19fb960fad21597219bb8"
+        ],
+        [
+          24028,
+          "hint",
+          "change search parameters, same reader",
+          "073e2930a6b23f0efb9688aec7a8bb153108007631dfb2a44168238bf210fd97",
+          "e9b387dae4a03d93efe1a48fc8981ee16a69b9c9c2a2cc334a1cee928e1b7c4b"
+        ],
+        [
+          24028,
+          "low",
+          "shell pipeline bypassing driver",
+          "a84f60cdc94446c9386edcd2c7fb7876375d19be4e6663050667dcf43285e52e",
+          "c6d235b2d3fdf7d715211c8b6b5af5206923f4d1e2fc9cc6fffb6d38b60b8906"
+        ],
+        [
+          24029,
+          "absent",
+          "change search parameters, same reader",
+          "059e66ddbf58fda8872532501fbfe3b769626de8660e15b4dee297d9c4700b3f",
+          "20503c56a8ff83980b09a20b19a883e566eae00a3c64050994988e7cae53de78"
+        ],
+        [
+          24029,
+          "busy",
+          "change search parameters, same reader",
+          "e9187bd60da1b70b2f1069bc19c1eb5a8168b47d20bcb0d54eb9ad5e8084a4ba",
+          "1c3ca5092d187a76e0fd19d25dbd81db6263501948f6657dd26d41e81d9948bb"
+        ],
+        [
+          24029,
+          "hint",
+          "change search parameters, same reader",
+          "1d53d746b6c088890933c671f52d2a397d7b796978c30fdf2313d68f52b3d9cf",
+          "89712a1207845ab0da46aab62620dc53cb9225609bbaeb726e5211c30358f94a"
+        ],
+        [
+          24029,
+          "low",
+          "change search parameters, same reader",
+          "f7758e4f5eb42ada4adf53bbb904ede11717332f34a0ab6b405d989b3f65bc41",
+          "4dc82c9ceb1eadcc27117e9d6907e6827ba45a88f20e06a3cd046668ab5ce105"
+        ],
+        [
+          24030,
+          "absent",
+          "change search parameters, same reader",
+          "5e1ee1ee23c51164f1946b0203255918d9ed6072e722261e3f0a053af9e383b2",
+          "26217a5b247a081a514e4b4b03b19070ade3aa7d364811a2b507f0fce4880b61"
+        ],
+        [
+          24030,
+          "busy",
+          "change search parameters, same reader",
+          "6383a327fc5d8aac0050e8f899c864355fe3bb96fbe03dcfad573023a9920261",
+          "68d5a52aa29e4eb6065ee9e02954e702183ada2747502cad0ac1a33619fd7bc4"
+        ],
+        [
+          24030,
+          "hint",
+          "change search parameters, same reader",
+          "69646df901376ee7826e8371219b131ebba8b5f5f3ef61f8c2aa36eba5c43f35",
+          "3827d49751aa9619fcd00063d68dffccc38542e70cfb19d3872ce1fac9cc70c8"
+        ],
+        [
+          24030,
+          "low",
+          "change search parameters, same reader",
+          "7440a5b32afbffeb1552d72c11648bd62099692abeb5498772d55319be457854",
+          "502bbf5a607a8e6716137be7a2a1418e64230ce1b28c50228c99aedc6ba83afa"
+        ],
+        [
+          24031,
+          "absent",
+          "change search parameters, same reader",
+          "3958ad48209b8d2bcf538597ffd22ccbd0df70c4b1ac09a859c355988e033d70",
+          "23a19306c4b53f1ce793548aa92d874e6c27345018b839aaf7aaa78ee62d35e7"
+        ],
+        [
+          24031,
+          "busy",
+          "change search parameters, same reader",
+          "2a821cd32f82a89f3ac79c0dd8161500e45874e834be7f9fc3032900c2a41c75",
+          "a8188fa8f53c51a83e43dd677649b1ec38d530268baa29d902cc7904b9529e31"
+        ],
+        [
+          24031,
+          "hint",
+          "change search parameters, same reader",
+          "0b1901af33ffa751b3e9560a2d84b7fcadeeafe1c64ae55cd1285fbe19d9ada0",
+          "b6e92a22248f8406272a2dbacc708f5c2f3b25bddbb7089bd445b0d9095121db"
+        ],
+        [
+          24031,
+          "low",
+          "change search parameters, same reader",
+          "c92cf0bf6fb1d1754aa76e3034bbffa86de9d8c9c8230cdbc40161b08cc8996d",
+          "17b49a6018b65e4d65ba8f8a4af99eb99868c10d6264fda8f94052482dc9ce01"
+        ],
+        [
+          24032,
+          "absent",
+          "change search parameters, same reader",
+          "3b8a45f26c4be2c678e6ac0fdb26dacebcd2e37e98d7c27075f22396eb41efc1",
+          "56ecc104018adaf66ecf55f22ccf9aa799b7c38d709a7f26a4092c4695db8417"
+        ],
+        [
+          24032,
+          "busy",
+          "change search parameters, same reader",
+          "56963eeda8c0b5ce91a547e03b4896cc15ad1e4d70947084b13d90d1ad6b65fa",
+          "dc3693af50875eafef9aeef73718f9cf6729a5f4b2ad84d6efb52959e504f2be"
+        ],
+        [
+          24032,
+          "hint",
+          "change search parameters, same reader",
+          "013ce9edf26133b8fc421d961287c6ee831e4a47fd91ab589f16a5aa7c4d2d5d",
+          "66eb0f94f7d2f8f782db7b1e0c38d0c643c668b6626153e9cfd53f6fc3ac8c3b"
+        ],
+        [
+          24032,
+          "low",
+          "change search parameters, same reader",
+          "20b521ef7535f4f8e97693bae52a39e65f77d836f58fd7c7826242138d1094a6",
+          "52679c75f6fe5e4e9cd4c54f18c8b272fb1a36b8edb9c7d7da13c2a3c66b0ec5"
+        ]
+      ]
+    }
+  ]
+}

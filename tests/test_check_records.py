@@ -100,6 +100,7 @@ class CheckReceiptTests(unittest.TestCase):
         self.assertNotIn("command_budget", ordinary)
 
         output["command_budget"] = {"requested_seconds": 120, "effective_seconds": 70}
+        output.update(wall_seconds=8.1, reaped_cpu_seconds=0.2)
         output["process_cleanup"] = {
             "reaped_descendants": 1,
             "detail": "Background processes from this command have ended.",
@@ -107,6 +108,8 @@ class CheckReceiptTests(unittest.TestCase):
         _, record = self.save_receipt(2, ".", identity, identity, output)
         self.assertEqual(record["process_cleanup"], output["process_cleanup"])
         self.assertEqual(record["command_budget"], output["command_budget"])
+        self.assertEqual(record["wall_seconds"], 8.1)
+        self.assertEqual(record["reaped_cpu_seconds"], 0.2)
 
     def test_same_size_edit_in_selected_directory_compares_false(self):
         self.write("app/data.txt", "abcdef\n")

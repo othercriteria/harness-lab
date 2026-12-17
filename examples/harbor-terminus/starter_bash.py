@@ -9,6 +9,7 @@ import time
 from harness_lab.runtime.control import UnsafeCleanup, defer_launch_signals
 from harness_lab.runtime.sandbox import write_json
 from harness_lab.tools.arguments import load_arguments
+from harness_lab.tools.command_timeout import long_command_cpu
 
 LIFETIME = 660
 HANDLE = "starter-1"
@@ -156,6 +157,7 @@ class Starter:
             "budget_seconds": self.budget,
             "age_seconds": round(time.monotonic() - self.started, 3),
             "command_wall_seconds": round(result["wall_seconds"], 3),
+            **long_command_cpu(result),
             "returncode": result["returncode"],
             "stopped_by": result["stopped_by"],
             "stdout_path": "/starter.stdout",

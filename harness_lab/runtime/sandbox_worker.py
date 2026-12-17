@@ -402,7 +402,16 @@ def capture_output(selector, streams, ready):
     return None
 
 
+def reaped_cpu_seconds():
+    # Each invocation has its own supervisor, including a concurrent starter.
+    # Linux propagates waited-for child usage up the tree. Auto-reaped children
+    # (e.g. SIGCHLD ignored) can escape this accounting.
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return usage.ru_utime + usage.ru_stime
+
+
 def run_command(argv, timeout, *, cleanup=None, monitor=None):
+    before_cpu = reaped_cpu_seconds()
     started = time.monotonic()
     process = subprocess.Popen(
         argv,
@@ -456,6 +465,7 @@ def run_command(argv, timeout, *, cleanup=None, monitor=None):
     result.update(
         returncode=process.returncode,
         wall_seconds=time.monotonic() - started,
+        reaped_cpu_seconds=round(reaped_cpu_seconds() - before_cpu, 6),
         stopped_by=reason,
         quiescence=quiescence,
     )
