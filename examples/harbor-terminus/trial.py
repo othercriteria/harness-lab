@@ -133,7 +133,7 @@ async def main():
 
 async def run_trial(root, args, parser):
     starter = starter_flags(args.starter_bash, args.task, args.agent)
-    validate_runner(args.worker_profile, args.agent)
+    validate_runner(args.worker_profile, args.agent, task=args.task)
     budget_arguments(
         args.agent,
         args.worker_total_tokens,
@@ -380,7 +380,7 @@ async def run_trial(root, args, parser):
         if trial.agent.budget_seconds != budget:
             raise ValueError("Worker and Harbor agent ceilings differ")
         if agent == "pi":
-            from pi_runner import qwen_sampling, run_pi
+            from pi_runner import pi_options, run_pi
             from prepare import WORKDIR
 
             run_pi(
@@ -390,11 +390,7 @@ async def run_trial(root, args, parser):
                 WORKDIR[task],
                 origin,
                 model_name(args.worker_profile),
-                qwen_sampling(
-                    args.seed,
-                    args.worker_profile == QWEN_PROFILE,
-                    args.pi_reasoning_tokens,
-                ),
+                **pi_options(args.worker_profile, args.seed, args.pi_reasoning_tokens),
                 seconds=90,
             )
         if agent == "worker":

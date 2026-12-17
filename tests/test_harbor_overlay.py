@@ -587,6 +587,12 @@ class HarborBudgetTests(unittest.TestCase):
                 )
                 profile.validate_runner(recipe, "worker")
                 for runner in (None, "terminus-2", "pi"):
+                    if runner == "pi" and recipe in (
+                        profile.INKLING_DSPARK7_PROFILES[0],
+                        profile.SWIFT_DSPARK7_PROFILES[0],
+                    ):
+                        profile.validate_runner(recipe, runner)
+                        continue
                     with self.assertRaises(ValueError):
                         profile.validate_runner(recipe, runner)
                 limits = {
@@ -732,7 +738,7 @@ class HarborBudgetTests(unittest.TestCase):
         qualified = profile.supports_cancellation_accounting
         for name in profile.MODEL_PROFILES:
             with self.subTest(name=name):
-                config = registry[name]
+                config = profile.registered_profile(name)
                 self.assertEqual(
                     qualified(name, config), name in profile.RECOVERY_PROFILES
                 )

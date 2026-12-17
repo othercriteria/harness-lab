@@ -1,6 +1,7 @@
 """Run the pinned pi CLI outside the task with four remotely executed native tools."""
 
 import contextlib
+import hashlib
 import http.client
 import json
 import os
@@ -37,8 +38,12 @@ def staged_runtime(root):
     return node
 
 
-def docker_tool(cid, command, timeout):
-    request = {"mode": "execute", "args": {"command": command}, "timeout": timeout}
+def docker_tool(cid, command, timeout, *, image=False):
+    request = {
+        "mode": "view_image" if image else "execute",
+        "args": command if image else {"command": command},
+        "timeout": timeout,
+    }
     result = subprocess.run(
         [
             "docker",
@@ -60,7 +65,7 @@ def docker_tool(cid, command, timeout):
         timeout=timeout + 10,
     )
     packet = json.loads(result.stdout)
-    if not packet["quiescence"]["verified"]:
+    if not image and not packet["quiescence"]["verified"]:
         raise RuntimeError("Task descendants did not quiesce")
     return packet
 
@@ -83,6 +88,95 @@ def model_request(data, *, model, sampling, first, warm, max_tokens):
     return payload
 
 
+class PiImages:
+    """Use the Worker decoder. Give pi one active image, bound to a real tool receipt."""
+
+    def __init__(self, output, cwd, tool):
+        self.output = output
+        self.cwd = cwd
+        self.tool = tool
+        self.image_attempts = 0
+        self.latest = None
+        self.last_image_turn = None
+
+    def remote(self, mode, args, *, timeout):
+        if mode != "view_image":
+            raise ValueError("Expected image read")
+        return self.tool(args, timeout, image=True)
+
+    def read(self, path, call_id, remaining, *, turn):
+        import base64
+        import vision
+
+        if not isinstance(path, str) or not isinstance(call_id, str):
+            raise ValueError("Expected pi path and tool call id")
+        if self.last_image_turn == turn:
+            return {"error": "Only one PNG per turn. Read this image on the next turn."}
+        if path.startswith(self.cwd + "/"):
+            path = path[len(self.cwd) + 1 :]
+        path = path.removeprefix("./")
+        try:
+            action = vision.action(
+                {"id": call_id, "function": {"arguments": json.dumps({"path": path})}}
+            )
+        except ValueError as error:
+            return {"error": str(error).replace("/workspace", self.cwd)}
+        self.agent_deadline = time.monotonic() + remaining
+        self.image_attempts += 1
+        prefix = self.output / f"image-{self.image_attempts:03d}"
+        result = vision.inspect(self, action, prefix, remaining - 5)
+        if result["returncode"]:
+            return {"error": result["output"]}
+        digest = result["image"]["png_sha256"]
+        png = (self.output / "images" / (digest + ".png")).read_bytes()
+        if hashlib.sha256(png).hexdigest() != digest:
+            raise ValueError("pi image snapshot changed")
+        self.last_image_turn = turn
+        data = base64.b64encode(png).decode("ascii")
+        self.latest = (
+            "data:image/png;base64," + data,
+            {"receipt": prefix.name, "png_sha256": digest},
+        )
+        return {"data": data, "visible": result}
+
+
+def archive_request(path, data, images):
+    """Accept only an exact issued snapshot, never a client-supplied URL."""
+    body = json.dumps(data)
+    refs = []
+    for message in data.get("messages", []):
+        content = message.get("content")
+        if not isinstance(content, list):
+            continue
+        for i, part in enumerate(content):
+            if part.keys() == {"type", "text"} and part["type"] == "text":
+                continue
+            if (
+                not images
+                or not images.latest
+                or refs
+                or message.get("role") != "user"
+                or part != {"type": "image_url", "image_url": {"url": images.latest[0]}}
+            ):
+                raise ValueError("Unexpected pi media")
+            refs.append(images.latest[1])
+            content[i] = {"type": "image_ref", **refs[0]}
+    archived = json.dumps(data) if refs else body
+    if len(archived.encode()) > 2 * 1024 * 1024:
+        raise ValueError("Oversize pi text request")
+    path.write_text(archived)
+    if refs:
+        path.with_suffix(".media.json").write_text(
+            json.dumps(
+                {
+                    "attachments": refs,
+                    "wire_sha256": hashlib.sha256(body.encode()).hexdigest(),
+                }
+            )
+        )
+    return body
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -91,7 +185,8 @@ class Handler(BaseHTTPRequestHandler):
         bridge = self.server
         try:
             size = int(self.headers["Content-Length"])
-            if not 0 < size <= 2 * 1024 * 1024:
+            images = getattr(bridge, "images", None)
+            if not 0 < size <= (5 if images else 2) * 1024 * 1024:
                 raise ValueError("Oversize request")
             if bridge.error:
                 raise RuntimeError("Previous bridge failure")
@@ -104,9 +199,17 @@ class Handler(BaseHTTPRequestHandler):
                 if not bridge.tool_lock.acquire(timeout=bridge.remaining()):
                     raise TimeoutError("Pi deadline elapsed waiting for a tool")
                 try:
-                    reply = bridge.tool(
-                        data["command"], min(timeout, bridge.remaining())
-                    )
+                    if images and "image_path" in data:
+                        reply = images.read(
+                            data["image_path"],
+                            data["call_id"],
+                            bridge.remaining(),
+                            turn=bridge.calls,
+                        )
+                    else:
+                        reply = bridge.tool(
+                            data["command"], min(timeout, bridge.remaining())
+                        )
                 finally:
                     bridge.tool_lock.release()
                 self.send_response(200)
@@ -128,8 +231,7 @@ class Handler(BaseHTTPRequestHandler):
             if bridge.calls > (1 if bridge.warm else bridge.max_requests):
                 raise ValueError("Request limit reached")
             path = bridge.output / f"request-{bridge.calls:03d}.json"
-            body = json.dumps(data)
-            path.write_text(body)
+            body = archive_request(path, data, images)
             with contextlib.closing(
                 http.client.HTTPConnection(
                     "127.0.0.1", bridge.port, timeout=bridge.remaining()
@@ -215,6 +317,7 @@ def run_pi(
     tool_seconds=60,
     max_tokens=8192,
     max_requests=128,
+    vision_enabled=False,
 ):
     """A missing tool transport selects a one-token preflight before the scored clock."""
     node = staged_runtime(root)
@@ -247,7 +350,7 @@ def run_pi(
                     {
                         "id": model,
                         "reasoning": True,
-                        "input": ["text"],
+                        "input": ["text", "image"] if vision_enabled else ["text"],
                         "contextWindow": 32768,
                         "maxTokens": max_tokens,
                     }
@@ -271,6 +374,7 @@ def run_pi(
             bridge.max_tokens, bridge.max_requests = max_tokens, max_requests
             bridge.calls, bridge.error = 0, None
             bridge.tool_lock = threading.Lock()
+            bridge.images = PiImages(output, cwd, tool) if vision_enabled else None
             args = [
                 "bwrap",
                 "--unshare-all",
@@ -284,6 +388,7 @@ def run_pi(
                 "/proc",
                 "--tmpfs",
                 "/tmp",
+                *(["--setenv", "LAB_PI_VISION", "1"] if vision_enabled else []),
                 "--dir",
                 "/home/pi",
                 "--dir",
@@ -413,12 +518,28 @@ def qwen_sampling(seed, qwen, reasoning_tokens=None):
     }
 
 
+def pi_options(profile, seed, reasoning_tokens=None):
+    from worker_profile import (
+        PI_REGISTRY_PROFILES,
+        QWEN_PROFILE,
+        VISION_PROFILES,
+        registered_profile,
+    )
+
+    sampling = qwen_sampling(seed, profile == QWEN_PROFILE, reasoning_tokens)
+    if profile in PI_REGISTRY_PROFILES:
+        sampling.update(registered_profile(profile)["sampling"])
+    return {"sampling": sampling, "vision_enabled": profile in VISION_PROFILES}
+
+
 if __name__ == "__main__":
     import sys
     from functools import partial
 
     from prepare import WORKDIR
-    from worker_profile import QWEN_PROFILE, model_name
+    from worker_profile import model_name
+
+    sys.path.insert(0, str(HERE.parents[1]))
 
     root, output, task, origin, profile, seed, seconds, cid, *reasoning = sys.argv[1:]
     run_pi(
@@ -428,9 +549,7 @@ if __name__ == "__main__":
         WORKDIR[task],
         origin,
         model_name(profile),
-        qwen_sampling(
-            int(seed), profile == QWEN_PROFILE, int(reasoning[0]) if reasoning else None
-        ),
+        **pi_options(profile, int(seed), int(reasoning[0]) if reasoning else None),
         seconds=float(seconds),
         tool=partial(docker_tool, cid),
     )

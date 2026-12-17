@@ -25,6 +25,21 @@ Under the restoring GPU transaction described in the [Harbor guide](README.md), 
 
 The task declares a 900-second agent phase. Model loading, a one-token warm-up using pi's first prompt and tools, and verifier execution have separate clocks. The scored CLI starts a fresh session. The controller requests medium thinking in pi. The local provider uses the backend's thinking template and sends the Qwen recipe's 2,048-token reasoning budget. Inkling uses its backend default. Both use temperature 0.6 and seed 19550. The Harbor pi adapter allows 8,192 generated tokens per response, 128 model requests and up to 60 seconds per shell operation, all subject to the agent deadline.
 
+## Let pi see a workspace PNG
+
+Stage pi as above, preparing `chess-best-move` or `gcode-to-text` instead. Install the [matching projector](vision.md#run-it) and use the same guarded launcher.
+
+```sh
+"$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" pi-vision-001 chess-best-move pi \
+  --profile inkling-iq4nl-b13171-32k-dspark-n7-vision --seed 24027
+```
+
+Drop `-vision` for a text control with a fresh label. Both 32K dSpark n7 profiles use the full registered sampler. Swift uses the corresponding `swift-` prefix. The four tools stay the same. On a vision profile, `read` on a workspace path ending in `.png` uses [the same bounded decoder as Worker](vision.md#what-reaches-the-model). A shell command that prints a path cannot trigger it. Save generated plots under the task working directory. Read one PNG per turn. If a second read would replace the first before the model sees it, the bridge asks pi to retry on the next turn without spending a view.
+
+Pi's context extension attaches the latest successful snapshot while its matching read result remains in context. Its OpenAI-compatible transport puts the image in a subsequent user message. Worker sends it in the tool result and pre-counts the whole prompt. Pi keeps its own context management, response limit and compaction. These are comparisons of complete harnesses.
+
+Under `agent/pi/`, inspect `image-*.result.json` for decoder receipts and `request-*.media.json` for the requests that actually carried an image. The latter record the wire digest and snapshot reference. The normalized PNG is private to the local run under `images/`. Session logs and archived chat requests keep references in place of inline media.
+
 ## Inspect an attempt
 
 Harbor Observatory shows pi's model, phase limits and native ATIF steps. For the underlying evidence, open these paths under `trials/<name>/`.
@@ -37,7 +52,7 @@ Harbor Observatory shows pi's model, phase limits and native ATIF steps. For the
 | `agent/trajectory.json` | ATIF projection using Harbor 0.27.0's pi session reader |
 | `result.json` and `verifier/ctrf.json` | Independent verifier reward, [CTRF entries](README.md#verifier-case-counts) and phase timestamps |
 
-Harbor's installed pi adapter places the client in the task environment. Here the client runs in a separate bubblewrap namespace with the immutable Node closure, staged dependencies, empty working directory and private session log. A private Unix socket carries model requests and tool operations. The agent-controlled shell has access only to the disposable task environment. Commands run as the Worker task user under the same descendant cleanup. The two environments share neither a mount nor a network. Pi reads text files remotely, and its native edit tool computes replacements in the controller. Shell output arrives on command completion. Task-local extension discovery is disabled. [Upstream pi remote-operations example](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/ssh.ts) · [Harbor pi adapter](https://github.com/harbor-framework/harbor/blob/main/src/harbor/agents/installed/pi.py)
+Harbor's installed pi adapter places the client in the task environment. Here the client runs in a separate bubblewrap namespace with the immutable Node closure, staged dependencies, empty working directory and private session log. A private Unix socket carries model requests and tool operations. The agent-controlled shell has access only to the disposable task environment. Commands run as the Worker task user under the same descendant cleanup. The two environments share neither a mount nor a network. The bridge defaults to text. Earlier versions advertised images in the native read description even though MIME detection was disabled. Current runs describe the actual capability. Pi reads text files remotely, and its native edit tool computes replacements in the controller. Shell output arrives on command completion. Task-local extension discovery is disabled. [Upstream pi remote-operations example](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/examples/extensions/ssh.ts) · [Harbor pi adapter](https://github.com/harbor-framework/harbor/blob/main/src/harbor/agents/installed/pi.py)
 
 ## A hard task on both local models
 

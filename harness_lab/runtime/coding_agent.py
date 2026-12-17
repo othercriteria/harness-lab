@@ -151,14 +151,19 @@ class LocalModel:
             error.close()
         write_json(prefix.parent / (prefix.name + ".http-error.json"), record)
 
-    def context_post(self, endpoint, data, prefix):
-        name = f"{prefix}.{endpoint}"
-        write_json(self.output / (name + ".request.json"), data)
+    def request_body(self, data):
+        """Serialize the archived request. Media adapters can expand bounded references."""
         body = json.dumps(data).encode()
         if len(body) > self.limits.get("max_request_bytes", 131072):
             raise ContextRequestTooLarge(
                 "Context measurement request byte cap exceeded"
             )
+        return body
+
+    def context_post(self, endpoint, data, prefix):
+        name = f"{prefix}.{endpoint.replace('/', '-')}"
+        write_json(self.output / (name + ".request.json"), data)
+        body = self.request_body(data)
         request = urllib.request.Request(
             self.origin + "/" + endpoint,
             data=body,
@@ -505,17 +510,17 @@ class LocalModel:
                     # Selection is final. Subsequent projections reuse the admitted message.
                     self.preloop.raw = b""
             context_report["preparation_seconds"] = time.monotonic() - started
-            context_report["wire_sha256"] = hashlib.sha256(
-                json.dumps(payload).encode()
-            ).hexdigest()
+        try:
+            body = self.request_body(payload)
+        except ContextRequestTooLarge as error:
+            raise DeadlineExceeded("Serialized request byte cap exceeded") from error
+        if context_report is not None:
+            context_report["wire_sha256"] = hashlib.sha256(body).hexdigest()
             write_json(context_path, context_report)
             if reset_applied:
                 self.fresh_context.measured(before_reset, context_report)
             if payload["max_tokens"] <= 0:
                 raise DeadlineExceeded("No context headroom after observation policy")
-        body = json.dumps(payload).encode()
-        if len(body) > self.limits.get("max_request_bytes", 131072):
-            raise DeadlineExceeded("Serialized request byte cap exceeded")
         if self.history is not None and self.limits.get("read_file", False):
             self.history.note_current_context(payload["messages"])
         if self.calls == 0 and self.prefix_warmup is not None:
@@ -749,11 +754,13 @@ class LocalModel:
             "timestamp": time.time(),
         }
         for action in actions:
-            if action.get("tool") == "read_file":
+            if action.get("tool") in {"read_file", "view_image"}:
                 action["model_request"] = self.calls
         return message
 
-    def settle_interruption(self, before, request_cap, reasoning_bytes, expires, timing):
+    def settle_interruption(
+        self, before, request_cap, reasoning_bytes, expires, timing
+    ):
         # The dispatch reservation stands until we can prove a tighter bound.
         accounting = {
             "charge": request_cap,
@@ -1030,7 +1037,7 @@ class IsolatedEnvironment:
             self.checks.mkdir()
         self.deduplicate_file_reads = deduplicate_file_reads
 
-        self.read_tools = set()
+        self.read_tools = {}
         self.read_usage = ReadUsage(deduplicate_file_reads)
         if read_file:
             self.read_usage.publish(output)
@@ -1192,7 +1199,8 @@ class IsolatedEnvironment:
 
                 identifier = (
                     self.history.prior_file_read(metadata)
-                    if metadata and self.history else None
+                    if metadata and self.history
+                    else None
                 )
                 decision = read_decision(
                     output,
@@ -1243,7 +1251,7 @@ class IsolatedEnvironment:
                     prefix.name, action.get("model_request"), metadata, decision
                 )
                 self.read_usage.publish(self.output)
-                self.read_tools.add(self.calls)
+                self.read_tools[self.calls] = "read_file"
                 return output
             if action.get("tool") == NAME:
                 try:

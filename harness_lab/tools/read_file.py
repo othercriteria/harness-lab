@@ -205,7 +205,7 @@ def read(workspace, arguments):
     }
 
 
-def verify_receipt(prefix):
+def verify_receipt(prefix, *, expected_name=NAME):
     """Audit trusted non-executing reads without accepting arbitrary cleanup skips."""
     records = []
     for suffix in ("request", "result"):
@@ -215,8 +215,9 @@ def verify_receipt(prefix):
         records.append(json.loads(path.read_text()))
     request, result = records
     if not (
-        request.get("mode") == "adapter-read"
-        and request.get("name") == NAME
+        expected_name in (NAME, "view_image")
+        and request.get("mode") == "adapter-read"
+        and request.get("name") == expected_name
         and request.get("executed") is False
         and result.get("executed") is False
         and result.get("read_only") is True
@@ -224,4 +225,9 @@ def verify_receipt(prefix):
         and "terminal_control" not in result
     ):
         raise ValueError("Invalid read_file control boundary")
-    validate(request["arguments"])
+    arguments = request["arguments"]
+    if expected_name == "view_image" and (
+        not isinstance(arguments, dict) or arguments.keys() != {"path"}
+    ):
+        raise ValueError("Invalid view_image receipt")
+    validate(arguments)

@@ -18,30 +18,103 @@ class Dispatched(Exception):
 
 
 class HarborWarmupTests(unittest.TestCase):
+    def test_image_read_can_cross_a_real_context_boundary(self):
+        example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
+        with patch.object(sys, "path", [str(example), *sys.path]):
+            worker = import_module("examples.harbor-terminus.worker_loop")
+        from types import SimpleNamespace
+        from harness_lab.runtime.control import UnsafeCleanup
+
+        with tempfile.TemporaryDirectory() as root:
+            output = Path(root)
+            env = worker.ContainerEnvironment(
+                "",
+                output,
+                dict(
+                    tool_timeout_seconds=10,
+                    tool_call_limit=20,
+                    max_command_bytes=8192,
+                    view_image=True,
+                ),
+            )
+            env.agent_deadline = time.monotonic() + 300
+            args = {"path": "missing.png"}
+            with patch.object(env, "remote", return_value={"error": "Missing PNG"}):
+                result = env.execute(
+                    dict(tool="view_image", arguments=args, tool_call_id="1")
+                )
+            self.assertEqual(env.read_tools, {1: "view_image"})
+            messages = [
+                {"role": "system", "content": "system"},
+                {"role": "user", "content": "task"},
+                {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [
+                        {
+                            "id": "1",
+                            "type": "function",
+                            "function": {
+                                "name": "view_image",
+                                "arguments": json.dumps(args),
+                            },
+                        }
+                    ],
+                },
+                {"role": "tool", "tool_call_id": "1", "content": json.dumps(result)},
+            ]
+            model = SimpleNamespace(
+                calls=1,
+                completion_tokens=1,
+                prompt_tokens=10,
+                limits={"step_limit": 10, "total_completion_token_limit": 1000},
+            )
+
+            def reset():
+                policy = {
+                    "after_elapsed_agent_fraction": 0.5,
+                    "min_remaining_agent_seconds": 180,
+                }
+                fresh = worker.FreshContext(output, policy, env)
+                fresh.start(env.agent_deadline, 705)
+                fresh.completed_cycle(messages[2], messages[3:])
+                return fresh.before_query(messages, model)
+
+            env.read_tools[1] = "read_file"
+            with self.assertRaises(UnsafeCleanup):
+                reset()
+            env.read_tools[1] = "view_image"
+            self.assertTrue(reset())
+            self.assertEqual(env.calls, 1)
+
     def test_warmup_uses_the_scored_request_and_transport(self):
         example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
         with patch.object(sys, "path", [str(example), *sys.path]):
             worker = import_module("examples.harbor-terminus.worker_loop")
-        for override in (
-            [],
-            ["--no-worker-reasoning-loop"],
-            ["--no-worker-preloop-recovery", "--worker-paragraph-copies", "6"],
+        for vision, override in (
+            (False, []),
+            (False, ["--no-worker-reasoning-loop"]),
+            (False, ["--no-worker-preloop-recovery", "--worker-paragraph-copies", "6"]),
+            (True, []),
         ):
-            with self.subTest(override=override), tempfile.TemporaryDirectory() as root:
+            with (
+                self.subTest(vision=vision, override=override),
+                tempfile.TemporaryDirectory() as root,
+            ):
 
                 def invoke(mode):
                     args = [
                         "worker_loop.py",
                         mode,
-                        "query-optimize",
+                        "chess-best-move" if vision else "query-optimize",
                         "http://127.0.0.1:12345",
                         "",
                         str(Path(root) / mode),
                         "900",
-                        "inkling-iq4nl-b13171-32k-dspark-n7",
+                        "inkling-iq4nl-b13171-32k-dspark-n7"
+                        + ("-vision" if vision else ""),
                         "23940",
-                        "--starter-bash",
-                        "async",
+                        *([] if vision else ["--starter-bash", "async"]),
                         *override,
                     ]
                     with (
@@ -70,6 +143,11 @@ class HarborWarmupTests(unittest.TestCase):
                         invoke("model")
                 scored = json.loads(
                     (Path(root) / "model/request-001.request.json").read_bytes()
+                )
+                names = [tool["function"]["name"] for tool in scored["tools"]]
+                self.assertEqual(names.count("view_image"), int(vision))
+                self.assertEqual(
+                    "view_image" in scored["messages"][0]["content"], vision
                 )
                 expected = scored | {"max_tokens": 1}
                 self.assertEqual(

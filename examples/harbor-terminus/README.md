@@ -73,6 +73,8 @@ Worker gets 128 requests and 128 tool calls below 900 s of agent time, or 256 of
 
 On [qualified Inkling profiles](worker_profile.py), Worker streams replies and interrupts repeated reasoning. It retries with a warning and keeps the prefix through one copy when it fits. Use `--no-worker-reasoning-loop` for a blocking control. [Detection and recovery](reasoning-repetition.md#running-the-online-detector)
 
+For `chess-best-move` and `gcode-to-text`, [enable native PNG observations](vision.md) with a qualified Inkling profile for Worker or [pi](pi.md#let-pi-see-a-workspace-png). Both default to text.
+
 ### Synchronous shell timeouts
 
 Harbor Worker gives `bash` and `run_checks` 10 seconds by default. Pass an integer `timeout_seconds` from 1 to 120 for a particular command, for example `{"command":"make test","cwd":".","timeout_seconds":45}` with `run_checks`. The controller clamps the wait to the time available at dispatch, reserving five seconds for cleanup and returning control. A command can finish early. An inner shell utility such as GNU `timeout` can also stop it earlier. When the supervisor reaps descendants, Worker receives their count in the same observation. A shell-printed PID cannot be used to continue that job on a later call. Worker sees the recorded `wall_seconds` for every executed shell command alongside its `command_budget`. The clock includes shell startup and descendant cleanup inside the container. The agent deadline also charges the Docker round trip.
@@ -221,6 +223,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | Question | Examples and measurements |
 | --- | --- |
 | What survives artifact transfer? | [Native layout](native-layout.md), [certificates](verifier-modes.md), [Git merge](arc-merge.md), [branch and handoff audit](arc-sweep.md) |
+| Can a local model use images? | [Reading a chessboard and rendering G-code with Worker and pi](vision.md#what-changed-on-chess) |
 | What did the verifier miss? | [Chessboard reconstruction](chess-best-move.md), [calendar formats](scheduling.md), [SPARQL](sparql.md), [SQLite recovery](sqlite-recovery.md), [data merger](merger.md), [COBOL port](cobol-modernization.md) |
 | What changes a numerical verdict? | [Eigenvalue speed](largest-eigenval.md), [portfolio safety](portfolio-optimization.md), [distribution reproducibility](distribution-search.md), [batch padding](batching-scheduler.md) |
 | What happens on difficult implementations? | [Self-hosting Scheme](scheme.md), [compression](write-compressor.md), [Fibonacci circuit](circuit-fibsqrt.md), [G-code](gcode-to-text.md), [WordNet query](query-optimize.md) |

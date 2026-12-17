@@ -1,6 +1,6 @@
 # Reading a chessboard through a shell
 
-[Terminal-Bench 2.1’s chess task](https://github.com/harbor-framework/terminal-bench-2-1/tree/12b7565679ce5006230b820666353673a133db93/tasks/chess-best-move) asks for White’s best move from a PNG. If several moves win, it asks for one per line. Worker receives the instruction as text. It can write programs to inspect the file, but the model never receives an image attachment.
+[Terminal-Bench 2.1’s chess task](https://github.com/harbor-framework/terminal-bench-2-1/tree/12b7565679ce5006230b820666353673a133db93/tasks/chess-best-move) asks for White’s best move from a PNG. If several moves win, it asks for one per line. In the text-only experiments below, Worker could write programs to inspect the file. We later [tested direct image access](vision.md) on the same task.
 
 ## What counts as a win?
 

@@ -18,6 +18,7 @@ EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB))
 
+import vision
 from maintainer import active_attempt
 from prepare import CONTROL_FILE, WORKDIR
 from starter_bash import Starter, tools
@@ -26,6 +27,8 @@ from worker_profile import (
     FLASH_NEXT_PROFILE,
     QWEN_PROFILE,
     RECOVERY_PROFILES,
+    VISION_PROFILES,
+    VISION_TASKS,
     add_call_limits,
     add_loop_arguments,
     default_call_limit,
@@ -78,6 +81,9 @@ class ContainerEnvironment(IsolatedEnvironment):
         self.extra_actions = {
             t["function"]["name"]: self.starter.action for t in self.extra_tools
         }
+        if limits.get("view_image"):
+            self.extra_tools.append(vision.TOOL)
+            self.extra_actions[vision.NAME] = vision.action
         self.published_history = None
         self.published_checks = set()
         self.initial_snapshot = self.remote("snapshot", {"cwd": "."}) if cid else {}
@@ -97,6 +103,12 @@ class ContainerEnvironment(IsolatedEnvironment):
                     - COMMAND_RETURN_RESERVE_SECONDS
                 ),
             )
+            if action["tool"] == vision.NAME:
+                result = vision.inspect(
+                    self, action, self.output / f"tool-{self.calls:03d}", available
+                )
+                self.read_tools[self.calls] = vision.NAME
+                return result
             result = self.starter.operate(
                 action,
                 self.starter_mode == "async",
@@ -290,6 +302,10 @@ class HarborModel(LocalModel):
                     CompletionHandler(stack, self.control),
                 )
             return super().query(messages)
+
+
+class VisionModel(vision.ImageRequests, HarborModel):
+    pass
 
 
 def stopped_outcome(model, stop):
@@ -530,6 +546,10 @@ def main():
         limits["paragraph_repetition_min_copies"] = policy["paragraph_copies"]
         if profile in RECOVERY_PROFILES:
             limits["inline_reasoning_repetition"] = True
+    if profile in VISION_PROFILES:
+        if task not in VISION_TASKS:
+            parser.error("Vision requires a qualified task image")
+        limits["view_image"] = True
     sampling = worker_inference(profile, limits)
     if mode == "warm" and profile == FLASH_NEXT_PROFILE:
         # The largest prior mapped cold start took 240 s for only 1,245 tokens.
@@ -545,6 +565,11 @@ def main():
             " Ordinary bash and run_checks always stop their descendants. For one long command on "
             "the original inputs use starter_bash alone. It shares your time and CPU budget."
         )
+    if limits.get("view_image"):
+        config["system_template"] += (
+            " Use view_image alone to see a workspace PNG, including one you create. "
+            "Only the latest successful view remains attached until masking or context reset."
+        )
     task_text = sys.stdin.read()
     write_json(
         output / "effective-config.json",
@@ -559,13 +584,16 @@ def main():
     )
     env = ContainerEnvironment(cid, output, limits)
     cls = {"warm": WarmModel, "control": ControlModel, "model": HarborModel}[mode]
+    if mode == "model" and limits.get("view_image"):
+        cls = VisionModel
     model = cls(origin, model_name(profile), sampling, limits, output)
     if model.interrupt_repeated_reasoning:
         owner = os.environ.get("HARNESS_LAB_CANCELLATION_OWNER")
         if owner:
             model.cancellation_owner = json.loads(owner)
     model.tool_environment = env
-    model.history = env.history = ObservationHistory(
+    history = vision.ImageHistory if limits.get("view_image") else ObservationHistory
+    model.history = env.history = history(
         output,
         limits["context_policy"],
         expose_ids=True,
