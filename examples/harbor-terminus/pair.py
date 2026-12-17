@@ -17,7 +17,7 @@ from prepare import (
     ORIGINAL,
     TASKS,
     add_exact_preparation_argument,
-    check_verifier_reuse,
+    check_preparation_reuse,
 )
 from worker_profile import (
     MODEL_PROFILES,
@@ -149,7 +149,7 @@ def run(
             (second, "worker"),
         ]
     for task in dict.fromkeys(task for task, _ in schedule):
-        check_verifier_reuse(root, task, exact_preparation)
+        check_preparation_reuse(root, task, exact_preparation)
     if exact_preparation:
         overrides.append("--exact-preparation")
     if "BIG_MODELS_GPU_LOCK_FD" not in os.environ:

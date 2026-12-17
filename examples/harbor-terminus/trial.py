@@ -26,7 +26,7 @@ from prepare import (
     TASKS,
     THREAD_VARIABLES,
     add_exact_preparation_argument,
-    check_verifier_reuse,
+    check_preparation_reuse,
 )
 from sampling_receipt import record_sampling
 from worker_profile import (
@@ -154,7 +154,7 @@ async def run_trial(root, args, parser):
         parser.error("Custom profile and seed require a model runner")
     task, agent, name = args.task, args.agent, args.name
     if agent in ("worker", "terminus-2", "pi"):
-        check_verifier_reuse(root, task, args.exact_preparation)
+        check_preparation_reuse(root, task, args.exact_preparation)
     native = task == NATIVE_LAYOUT
     if native:
         from native_layout import check_source

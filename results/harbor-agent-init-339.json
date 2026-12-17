@@ -1,0 +1,291 @@
+{
+  "task": "chess-best-move",
+  "source_campaign": "harbor-fresh-027b",
+  "images": {
+    "agent": "sha256:eb288f6b0e70dfc307bde6edff918bce5c6412e0fe777b97d7fc0934aa718a22",
+    "verifier": "sha256:3155ecee292e6eacd768c9ee4759fbbd25561dc85467adb807889aa89bf6f897"
+  },
+  "derivation": {
+    "revision": "container-init-v2",
+    "original_prepared_files_sha256": {
+      "README.md": "bdf339ea1848c81e884f0f811803ecdeaa3dc741e997bda53841f2816fbafd18",
+      "environment/Dockerfile": "d5697e7a11399e45f105bf43f40e5c95746d6a8601965ea6935a52b59bbbfa2b",
+      "environment/make.py": "46b95008df62fac7ca7fd7260baf36519de5718b91a4bde485c8d9b7d37f17c1",
+      "instruction.md": "6ba25be4e291a4ad04ae42b2dddefcdaef67ca45ca9d5dce661a2e517b19ce7a",
+      "solution/solve.sh": "ae51b0451405226161cbf2ba3e986e4a19b18fc1c32dbc20ae94ba760ca2d91c",
+      "task.toml": "b81d75f2f2da4899a457b1eb8d102c50cdb67227f46b6d1b6d3773f666e939e8",
+      "tests/docker-compose.yaml": "1df06641d034f5255d32d296d9e619b094b6e1ff954bdbbf4224bd88b0dab65e",
+      "tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334",
+      "tests/test_outputs.py": "a540714e0156fc14564badedcb48d1f7b69a4b457d876036535439b30cb8f286"
+    },
+    "updated_files_sha256": {
+      "environment/docker-compose.yaml": "468d003877ccdcb36f0d3f09dcac92a5c2e1aff241540187f6bfc81e3493b6ca"
+    },
+    "binding_sha256": {
+      "images.json": "7affb62144a3eb5ccafc485ef6b9a4ec4b84c926ca1f7b86eae48a3c95d96af0",
+      "overlay.json": "d98774be8140ed55880655edcf7b185f8b52d425fd34113c993d09fc06a1f41a"
+    }
+  },
+  "order": "All baseline controls then all init controls. Docker main-service events in nanoseconds. Same offline images. No model calls.",
+  "starter": {
+    "image": "sha256:4e96637e85f33c6fede45107bde35799191e487607d881cd7211f2c088a5f785",
+    "script_sha256": "417d5884bef909dff3449e28086a459f56d5d36c12d09a9f77f88c5323488329",
+    "log_sha256": "fe9714f66c1c6c606bb0670b2a4c995b3e122977b22156b26d61c45262f9d834",
+    "checks": "Separate WordNet Docker init smoke. Async overlap, snapshot immutability, orphan cleanup, explicit cancellation, exit 7, cancellation on close."
+  },
+  "baseline": [
+    {
+      "trial": "hx-chess-best-move-oracle-baseline339",
+      "checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "reward": 1.0,
+      "result_sha256": "ef57c38d98ba528136eb9812c2e141463bf68a87dbf247b253dfd815bb30d2a3",
+      "agent_seconds": 1.596,
+      "verifier_seconds": 6.122,
+      "between_seconds": 11.361,
+      "whole_seconds": 23.364,
+      "term_to_die_seconds": 10.0857,
+      "kill_used": true,
+      "events": [
+        "1797537659063229331 start ",
+        "1797537662172766343 kill 15",
+        "1797537672184816368 kill 9",
+        "1797537672258502539 die ",
+        "1797537672300972767 destroy "
+      ],
+      "resources": {
+        "agent": {
+          "receipt_sha256": "4b7dd65a8cad0d644553b03ef1578f65c8f53fc601319e58e696303340839d73",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          }
+        },
+        "verifier": {
+          "receipt_sha256": "da7e8f2ec4bf3389ea7e2e0707ffc0bf8a1f68e8ddb0731474153832e81d6f3f",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          }
+        }
+      }
+    },
+    {
+      "trial": "hx-chess-best-move-nop-baseline339",
+      "checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "reward": 0.0,
+      "result_sha256": "4d2b4e8256ccb5f95e92101b26cdb7bed1ca7b68e6da93be77fa30d1c31ad92c",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 5.94,
+      "between_seconds": 11.443,
+      "whole_seconds": 21.636,
+      "term_to_die_seconds": 10.1469,
+      "kill_used": true,
+      "events": [
+        "1797537683690495245 start ",
+        "1797537685313342646 kill 15",
+        "1797537695325413213 kill 9",
+        "1797537695460246695 die ",
+        "1797537695502768460 destroy "
+      ],
+      "resources": {
+        "agent": {
+          "receipt_sha256": "e05d5aa6606284e378ed6fdda13da229b4b458f0c8f45bb83ceaa597040931a5",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          }
+        },
+        "verifier": {
+          "receipt_sha256": "50e30f34295f4915dafc9bb9ec635e23e764929b12c3696498b2be8ba1ce4164",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          }
+        }
+      }
+    },
+    {
+      "trial": "hx-chess-best-move-worker-control-baseline339",
+      "checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "reward": 0.0,
+      "result_sha256": "61abe3fe0ca730427d31414f54392826091f966b5e85adb3c61d90afc2ce90a1",
+      "agent_seconds": 1.672,
+      "verifier_seconds": 6.23,
+      "between_seconds": 11.409,
+      "whole_seconds": 24.516,
+      "term_to_die_seconds": 10.0897,
+      "kill_used": true,
+      "events": [
+        "1797537709069415873 start ",
+        "1797537713259270055 kill 15",
+        "1797537723272292942 kill 9",
+        "1797537723348950435 die ",
+        "1797537723396289762 destroy "
+      ],
+      "resources": {
+        "agent": {
+          "receipt_sha256": "ab896ba5fc240d2b71fffa44ac7190868df0939ecae5f5f47661b4e10643153f",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          }
+        },
+        "verifier": {
+          "receipt_sha256": "8ff2b2ec12f8d53e1b4e41e2b7fb3b86f6f627ad8795f2465fdef5ea3b914316",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          }
+        }
+      },
+      "subreaper": {
+        "verified": true,
+        "reaped_descendants": 1
+      }
+    }
+  ],
+  "init": [
+    {
+      "trial": "hx-chess-best-move-oracle-init339",
+      "checksum": "79c8c5fea0933e4fc6c282fe864a1bb95bfd71f8dd4ff1e8c9bcde08002c834e",
+      "reward": 1.0,
+      "result_sha256": "7af5637b94d1f2287eccb32a669a406e8276e3451accd89b438002f9dcec05ad",
+      "agent_seconds": 1.548,
+      "verifier_seconds": 6.18,
+      "between_seconds": 1.252,
+      "whole_seconds": 13.225,
+      "term_to_die_seconds": 0.0755,
+      "kill_used": false,
+      "events": [
+        "1797537735455262464 start ",
+        "1797537738508513085 kill 15",
+        "1797537738584055096 die ",
+        "1797537738629211431 destroy "
+      ],
+      "resources": {
+        "agent": {
+          "receipt_sha256": "dc6f6a6dc55e6fb5dd26ecad8d6bb66a03a902739f930da7782fc67b275286f6",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          }
+        },
+        "verifier": {
+          "receipt_sha256": "bdead107137328d79e0be929f07c5288e8d6e2b12a55d4b7cca0b557b54ef8af",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          }
+        }
+      }
+    },
+    {
+      "trial": "hx-chess-best-move-nop-init339",
+      "checksum": "79c8c5fea0933e4fc6c282fe864a1bb95bfd71f8dd4ff1e8c9bcde08002c834e",
+      "reward": 0.0,
+      "result_sha256": "a7fd1cf3688b7a73b4f28cd8f58b5103a67a464cbe81142aeb011be598e1fc64",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 5.829,
+      "between_seconds": 1.323,
+      "whole_seconds": 11.414,
+      "term_to_die_seconds": 0.0654,
+      "kill_used": false,
+      "events": [
+        "1797537749977720671 start ",
+        "1797537751571326659 kill 15",
+        "1797537751636751505 die ",
+        "1797537751678020649 destroy "
+      ],
+      "resources": {
+        "agent": {
+          "receipt_sha256": "2a114eda69a87157de0c19b9440b44d52248fd788a5b1147aa9aee9fb3c5b6a7",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          }
+        },
+        "verifier": {
+          "receipt_sha256": "392e93341ea22ca5c50f7aec486c80c67417c79fb4b1e969cd7b4b855f64cd92",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          }
+        }
+      }
+    },
+    {
+      "trial": "hx-chess-best-move-worker-control-init339",
+      "checksum": "79c8c5fea0933e4fc6c282fe864a1bb95bfd71f8dd4ff1e8c9bcde08002c834e",
+      "reward": 0.0,
+      "result_sha256": "d5982155040ad08574b9b15593dab751c72aec4161a6674a9fa470f1da671c45",
+      "agent_seconds": 1.706,
+      "verifier_seconds": 7.295,
+      "between_seconds": 1.596,
+      "whole_seconds": 15.931,
+      "term_to_die_seconds": 0.085,
+      "kill_used": false,
+      "events": [
+        "1797537765139049604 start ",
+        "1797537769525991479 kill 15",
+        "1797537769611011718 die ",
+        "1797537769660519406 destroy "
+      ],
+      "resources": {
+        "agent": {
+          "receipt_sha256": "d96cb9cbc4a6be932beed1efbd728ec7b2f126ff0fa3f1e77330beb52a7cf49d",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          }
+        },
+        "verifier": {
+          "receipt_sha256": "3371ac1448b3973390b8a5af4a9604f46362fe78c7437461e32193de01c65fbc",
+          "remaining_containers": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          }
+        }
+      },
+      "subreaper": {
+        "verified": true,
+        "reaped_descendants": 1
+      }
+    }
+  ]
+}

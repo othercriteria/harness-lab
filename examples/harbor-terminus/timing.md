@@ -67,6 +67,18 @@ The two fastest tasks in the earlier paired smokes were `fix-git` and `log-summa
 
 Use the [restoring GPU command](README.md#run-one-warm-attempt-per-task) with `pair.py "$HARBOR_SMOKE_ROOT" "$label" timing --exact-preparation` as its final invocation. Allow 4,300 seconds for the memory wrapper and successively longer outer timeouts (4,600, 4,900 and 5,200 seconds for Ollama, speech and background). Worker goes first on Git and Terminus goes first on logs. On newly built images, the individual `trial.py TASK AGENT NAME ORIGIN --task-timeout --prepared-images` entry point binds to the local preparation manifest for each task. Keep those repetitions under their own experiment identity.
 
+## Agent shutdown on the reference workstation
+
+On the chess task, Docker sent TERM to the agent keepalive after artifact collection, waited ten seconds and sent KILL. This time fell between the agent and verifier clocks. With Docker init as PID 1, TERM reached the keepalive and the container exited in 65–85 ms. We kept the same images, command, resource limits and stop grace period.
+
+| Control | Between phases before → after | Whole trial before → after | Reward both times |
+| --- | --- | --- | --- |
+| Oracle | 11.36 → 1.25 s | 23.36 → 13.23 s | 1 |
+| Empty | 11.44 → 1.32 s | 21.64 → 11.41 s | 0 |
+| Scripted transfer | 11.41 → 1.60 s | 24.52 → 15.93 s | 0 |
+
+The scripted Worker still reaped its own background child and transferred the marker. A separate WordNet rehearsal exercised an overlapping starter job, cancellation, a nonzero exit and cleanup on close. These are CPU controls. The change saves trial overhead without extending the agent allowance. [Events and phase times](../../results/harbor-agent-init-339.json)
+
 ## Verifier shutdown on the reference workstation
 
 On one Git recovery trial, the upstream tests took 0.02 seconds and Harbor recorded 16.19 seconds for verification. Docker events placed a 10.01-second wait between sending TERM and sending KILL to the main verifier container, after result collection. The egress sidecar exited promptly. On the async cancellation task, pytest itself took about 12.8 seconds, so fixing container shutdown addresses only part of that task's verifier time.
@@ -93,7 +105,7 @@ Choose a new root and point the setup command at the trusted Lab preparation who
 poe harbor-setup "$NEW_ROOT" fix-git --upgrade-verifier-from "$OLD_ROOT"
 ```
 
-The derivative adds `tests/docker-compose.yaml` or replaces the exact Lab init-only file. It records the original file digests, the added file digest and the image and artifact binding digests in `build/fix-git/derivation.json`. Use its new Harbor task digest when reporting results. The original trials retain their measured clocks. A preparation with its own verifier Compose file needs individual inspection. For a fresh model comparison, point every harness at the same preparation.
+The existing `--upgrade-verifier-from` command now updates both services. It adds `environment/docker-compose.yaml` for agent init and adds or upgrades `tests/docker-compose.yaml` for the bounded verifier when needed. The derivative records original file digests, changed Compose digests and image and artifact binding digests in `build/fix-git/derivation.json`. Use its new Harbor task digest when reporting results. The original trials retain their measured clocks. Custom agent or verifier Compose files require individual inspection. The native-layout pilot uses its own preparation path. For a fresh model comparison, point every harness at the same preparation.
 
 We backported twelve existing Terminal-Bench preparations on the reference workstation. All 36 CPU controls kept their expected rewards and each scripted marker reached the verifier. Thirty controls had matching archived task digests and image IDs. Their median verifier-phase reduction was 9.87 seconds, with observed reductions from 7.70 to 10.41 seconds. The archived and upgraded controls ran at different times. The upgraded TeX verifier still took 56.8–57.9 seconds because its tests reinstall the compiler package and rebuild the document. The receipt lists original and derived Harbor lock digests for each task. [Preparation inventory and control timings](../../results/harbor-verifier-init-backports.json)
 
