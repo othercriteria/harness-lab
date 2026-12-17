@@ -16,6 +16,7 @@ from uuid import uuid4
 REVISION = "12b7565679ce5006230b820666353673a133db93"
 PYTHON_IMAGE = "python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72"
 TASKS = tomllib.loads(Path(__file__).with_name("overlays.toml").read_text())
+OFFLINE_PIP = {"PIP_NO_INDEX": "1", "PIP_DISABLE_PIP_VERSION_CHECK": "1"}
 THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")
 ORIGINAL = ("polyglot-c-py", "fix-git")
 FOLLOWUP = ("log-summary-date-ranges", "cancel-async-tasks")
@@ -54,25 +55,27 @@ def offline_manifest(config, task, image_tag="1"):
         "docker_image": f"harness078/{task}-verifier:{image_tag}",
         "allow_internet": False,
     }
-    # A quota limits CPU time, but the affinity mask can expose the whole host.
-    # Apply defaults at container startup so every harness sees the same limits.
+    # Runtime defaults only. Image builds can still fetch pinned dependencies,
+    # staged wheels remain available and the network sandbox is independent.
+    defaults = OFFLINE_PIP.copy()
     if threads := TASKS[task].get("numerical_threads"):
         if threads != parsed["environment"].get("cpus"):
             raise ValueError(f"Review numerical thread defaults for {task}")
-        for section, environment in (
-            ("environment.env", parsed["environment"]),
-            ("verifier.environment.env", parsed["verifier"]["environment"]),
-        ):
-            header = f"[{section}]"
-            if "env" not in environment:
-                config += f"\n{header}\n"
-                environment["env"] = {}
-            additions = ""
-            for key in THREAD_VARIABLES:
-                if key not in environment["env"]:
-                    environment["env"][key] = str(threads)
-                    additions += f'\n{key} = "{threads}"'
-            config = config.replace(header, header + additions, 1)
+        defaults.update(dict.fromkeys(THREAD_VARIABLES, str(threads)))
+    for section, environment in (
+        ("environment.env", parsed["environment"]),
+        ("verifier.environment.env", parsed["verifier"]["environment"]),
+    ):
+        header = f"[{section}]"
+        if "env" not in environment:
+            config += f"\n{header}\n"
+            environment["env"] = {}
+        additions = ""
+        for key, value in defaults.items():
+            if key not in environment["env"]:
+                environment["env"][key] = value
+                additions += f'\n{key} = "{value}"'
+        config = config.replace(header, header + additions, 1)
     if tomllib.loads(config) != parsed:
         raise ValueError(f"Unexpected manifest changes for {task}")
     return config
@@ -338,6 +341,27 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         "RUN ldconfig\nCOPY tests /tests\n"
     )
     if task == "largest-eigenval":
+        # System installs cannot follow the module into the clean verifier.
+        instruction = dest / "instruction.md"
+        original = instruction.read_text()
+        permission = (
+            "You may install system-wide python packages or even use other languages, "
+            "but the entrypoint must be a Python function in /app/eigen.py."
+        )
+        if original.count(permission) != 1 or overlay["artifacts"] != ["/app/eigen.py"]:
+            raise ValueError(
+                "Review eigenvalue delivery instructions against the overlay"
+            )
+        instruction.write_text(
+            original.replace(
+                permission,
+                "This offline run transfers only /app/eigen.py to a fresh verifier. "
+                "Keep the entrypoint a Python function in that file. Both environments "
+                "have the same preinstalled numerical packages. Network downloads are "
+                "unavailable. Extra files and packages installed during your attempt stay "
+                "in the task container.",
+            )
+        )
         # Install the oracle library offline for everyone. Match the upstream
         # interpreter and NumPy build on both sides of the timing comparison.
         lock = Path(__file__).with_name("eigen-verifier-linux-amd64.txt")

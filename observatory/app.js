@@ -641,6 +641,9 @@ function renderMemoryGuard(container, evidence) {
 }
 
 function harborCheckMetrics(summary){
+  if(summary?.pytest_crash){
+    return [['Pytest process',summary.pytest_crash,'Reported by the verifier shell. No complete pytest case count.']];
+  }
   const cases=summary?.pytest_cases;
   const entries=summary?.ctrf_summary?.tests;
   const recorded=Number.isSafeInteger(entries)&&entries>=0;

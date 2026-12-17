@@ -21,6 +21,7 @@ from harbor.trial.hooks import TrialEvent
 from harbor.trial.trial import Trial
 from prepare import (
     NATIVE_LAYOUT,
+    OFFLINE_PIP,
     ORIGINAL,
     TASKS,
     THREAD_VARIABLES,
@@ -474,6 +475,12 @@ async def run_trial(root, args, parser):
                 )
             },
             "image": info["Image"],
+            "offline_pip": {
+                key: value
+                for entry in info["Config"]["Env"]
+                for key, _, value in [entry.partition("=")]
+                if key in OFFLINE_PIP and value in ("0", "1")
+            },
             "numerical_threads": {
                 key: value
                 for entry in info["Config"]["Env"]

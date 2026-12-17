@@ -73,6 +73,30 @@ class RepetitionControls(unittest.TestCase):
             self.exchange(6, "python -m unittest")
             self.assertEqual(analyze(self.root)["bursts"], [])
 
+    def test_same_request_with_varying_results_across_the_attempt(self):
+        command = "time private-work"
+        self.exchange(1, command, "private-result")
+        self.exchange(2, "edit", mode="edit_file")
+        self.exchange(3, command, "private-result")
+        self.exchange(4, command, "private-result", code=1)
+        self.exchange(5, command, "different", timeout=20)
+        self.exchange(6, command, "different", interface={"tool": "run_checks"})
+        self.exchange(7, command)
+        (self.root / "tool-007.result.json").unlink()
+        report = analyze(self.root)
+        self.assertEqual(report["bursts"], [])
+        self.assertEqual(
+            report["varying_results"],
+            [{"tool": "bash", "indices": [1, 3, 4], "distinct_results": 2}],
+        )
+        self.assertNotIn("private", str(report))
+        (group,) = analyze(self.root, include_commands=True)["varying_results"]
+        self.assertEqual(group["command"], command)
+        self.exchange(4, command, "private-result")
+        self.assertEqual(analyze(self.root)["varying_results"], [])
+        self.exchange(4, command, "different", timeout=20)
+        self.assertEqual(analyze(self.root)["varying_results"], [])
+
     def test_public_check_interface_and_recorded_clock(self):
         messages = []
         for number in range(1, 6):
