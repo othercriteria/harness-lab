@@ -26,6 +26,7 @@ from worker_profile import (
     budget_arguments,
     loop_flags,
     loop_policy,
+    registered_profile,
     starter_flags,
     supports_cancellation_accounting,
     validate_runner,
@@ -155,7 +156,7 @@ def run(
         raise RuntimeError("Launch through the restoring GPU transaction")
     output = root / "sessions" / label
     output.mkdir(parents=True, exist_ok=False)
-    profile = json.loads((LAB / "configs/servers.json").read_text())[worker_profile]
+    profile = registered_profile(worker_profile)
     binary = Path(profile["binary"])
     if hashlib.sha256(binary.read_bytes()).hexdigest() != profile["binary_sha256"]:
         raise ValueError("Backend binary differs from the selected profile")
@@ -183,7 +184,12 @@ def run(
         argv.extend(["--sleep-idle-seconds", "-1"])
     save(
         output / "launch.json",
-        {"profile": worker_profile, "argv": argv, "weights": weights},
+        {
+            "profile": worker_profile,
+            "registered_sampling": profile["sampling"],
+            "argv": argv,
+            "weights": weights,
+        },
     )
     backend_env = os.environ | {
         "LD_LIBRARY_PATH": "/run/opengl-driver/lib:"
@@ -193,6 +199,7 @@ def run(
         "HOME": str(root / "controller-home"),
         "PATH": os.environ["PATH"],
         "HARBOR_SMOKE_ROOT": str(root),
+        "HARNESS_LAB_HARBOR_SESSION": label,
         "OPENAI_API_KEY": "local-placeholder",
         "LITELLM_LOCAL_MODEL_COST_MAP": "True",
         "HARBOR_TELEMETRY": "0",

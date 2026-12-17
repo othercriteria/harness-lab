@@ -1,0 +1,31 @@
+{
+  "issue": 135,
+  "job_id": "a06738ccd8f54ce6a2dce8adf9c37638",
+  "package_id": "5a92f14408d0f9bd2041bf8d92c016de20932482bc38c071326f07d4dea29088",
+  "artifact": "reviewed-artifact",
+  "artifact_sha256": "1aaf891fd5cf7fb21a9a097030f332dce7445776dc46d32f3513886ec30d3280",
+  "reviewer": "outer Maintainer",
+  "decision": "accepted_with_repairs",
+  "notes": "Replaced the synthetic sampling and protocol fixture with the production registry and added tests for unqualified profiles and unsafe overrides.",
+  "verification": "In a separate networkless Bubblewrap evaluator the original submission passed on the frozen base. Both reviewed tests passed on the revised adapter. Forcing full sampling on the six temperature-only profiles failed six subtests. Dropping registered fields on the 13 non-GPT registry profiles failed 13 subtests.",
+  "recipe": "apprentice-swift-32k-dspark7-v2",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL (DSpark 7)",
+      "contribution": "all-profile Worker sampling regression test"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "sampling receipts, policy guards, integration tests, documentation and review"
+    }
+  ],
+  "identity_source": "Frozen Worker profile, Delegate recipe registry and hosted runner identity",
+  "target": "swift-inkling-iq4nl",
+  "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+  "submitted_artifact_sha256": "15d71863e7c512e50c3bbcbd84491e2bfbcfc8971cf7b3dadec19d8c42828490",
+  "summary_sha256": "aa6592b6cae770006fe75f81bf61645b802e783aedb24fc776d327384e0ff7ab",
+  "clean_agent_completion": true,
+  "worker_task_seconds": 63.05,
+  "dispatch_seconds": 81.98,
+  "application": "applied"
+}

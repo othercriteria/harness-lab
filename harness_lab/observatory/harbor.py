@@ -543,6 +543,7 @@ class HarborSource(Evidence):
                         "model": recorded_model,
                         "adapter": agent.get("import_path") or agent.get("name"),
                         "profile": config.get("profile", kwargs.get("worker_profile")),
+                        "sampling": self.read(path / "sampling.json"),
                         **({"starter_bash": kwargs["starter_bash"]} if "starter_bash" in kwargs else {}),
                         **{
                             key: limits.get(key)

@@ -27,6 +27,7 @@ from prepare import (
     add_exact_preparation_argument,
     check_verifier_reuse,
 )
+from sampling_receipt import record_sampling
 from worker_profile import (
     MODEL_PROFILES,
     QWEN_PROFILE,
@@ -73,6 +74,7 @@ def warm(origin, instruction, model, seed, reasoning):
         "model": model,
         "seed": seed,
         "reasoning": reasoning,
+        "sampling": {"temperature": payload["temperature"]},
         "wall_seconds": time.monotonic() - started,
         "usage": result["usage"],
         "timings": result.get("timings"),
@@ -118,6 +120,17 @@ async def main():
         args.agent != "terminus-2" or args.worker_profile == QWEN_PROFILE
     ):
         parser.error("--completion-aware requires a stock Terminus profile")
+    name = args.name
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
+        parser.error("Use a lowercase alphanumeric trial name with optional hyphens")
+    directory = root / "trials" / name
+    if directory.exists():
+        raise FileExistsError(directory)
+    with record_sampling(root, name, args.agent, args.worker_profile):
+        await run_trial(root, args, parser)
+
+
+async def run_trial(root, args, parser):
     starter = starter_flags(args.starter_bash, args.task, args.agent)
     validate_runner(args.worker_profile, args.agent)
     budget_arguments(
@@ -151,11 +164,7 @@ async def main():
             )
         check_source(root / "prepared" / task)
     prepared_images = args.prepared_images or task not in ORIGINAL
-    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
-        parser.error("Use a lowercase alphanumeric trial name with optional hyphens")
     directory = root / "trials" / name
-    if directory.exists():
-        raise FileExistsError(directory)
     manifest = tomllib.loads((root / "prepared" / task / "task.toml").read_text())
     native_budget = NATIVE_LAYOUT_SMOKE_SECONDS
     if args.native_agent_seconds is not None:
