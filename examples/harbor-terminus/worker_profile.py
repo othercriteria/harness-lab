@@ -33,6 +33,7 @@ RECOVERY_PROFILES = (
     *SWIFT_DSPARK7_PROFILES,
 )
 REGISTRY_SAMPLED_WORKER_PROFILES = (
+    GPT_OSS_LOW_PROFILE,
     FLASH_NEXT_PROFILE,
     "qwen4-35b-iq4xs-32k-low-mtp2",
     "swift-inkling-iq4nl-32k-dspark2-medium",
@@ -45,18 +46,48 @@ REGISTRY_SAMPLED_WORKER_PROFILES = (
     "tml-varloop-iq4nl-32k-pass3-zero-budget",
     "tml-varloop-iq4nl-64k-pass3-zero-budget",
 )
-MODEL_PROFILES = (
-    *REGISTRY_SAMPLED_WORKER_PROFILES,
-    GPT_OSS_LOW_PROFILE,
+TEMPERATURE_ONLY_WORKER_PROFILES = (
     QWEN_PROFILE,
     INKLING_PROFILE,
     *ACCELERATED_INKLING,
 )
 
 
+MODEL_PROFILES = (*REGISTRY_SAMPLED_WORKER_PROFILES, *TEMPERATURE_ONLY_WORKER_PROFILES)
+
+
+def worker_sampling_policy(profile):
+    if profile in TEMPERATURE_ONLY_WORKER_PROFILES:
+        return "temperature-only-v1"
+    if profile in REGISTRY_SAMPLED_WORKER_PROFILES:
+        return "registry-v1"
+    raise ValueError(f"Unsupported Harbor model profile: {profile}")
+
+
+SAMPLING_KEYS = frozenset(
+    {
+        "temperature",
+        "top_k",
+        "top_p",
+        "min_p",
+        "presence_penalty",
+        "repeat_penalty",
+        "frequency_penalty",
+    }
+)
+
+
+def registered_profile(profile):
+    server = json.loads((LAB / "configs/servers.json").read_bytes())[profile]
+    # LocalModel merges this mapping over seed, messages and output limits.
+    extra = server["sampling"].keys() - SAMPLING_KEYS
+    if extra:
+        raise ValueError(f"Unsupported sampling keys: {sorted(extra)}")
+    return server
+
+
 def validate_runner(profile, runner):
     if profile in (
-        GPT_OSS_LOW_PROFILE,
         *REGISTRY_SAMPLED_WORKER_PROFILES,
         *INKLING_64K_PROFILES,
     ) and runner not in {
@@ -68,6 +99,8 @@ def validate_runner(profile, runner):
 
 def worker_inference(profile, limits):
     """Apply the model-dependent parts of the recipe to warm and scored calls."""
+    policy = worker_sampling_policy(profile)
+    server = registered_profile(profile)
     if profile == GPT_OSS_LOW_PROFILE:
         protocol = json.loads(
             (
@@ -82,21 +115,14 @@ def worker_inference(profile, limits):
             "max_tool_calls_per_response",
         ):
             limits[key] = protocol[key]
-        return json.loads((LAB / "configs/servers.json").read_bytes())[profile][
-            "sampling"
-        ]
-    if profile in INKLING_64K_PROFILES:
-        limits["context_capacity_tokens"] = 65536
-    if profile != QWEN_PROFILE:
-        limits.pop("reasoning_budget_tokens")
-        limits.pop("reasoning_deadline")
-    if profile in REGISTRY_SAMPLED_WORKER_PROFILES:
-        # Warmup and scored requests share the registered single-slot server.
-        server = json.loads((LAB / "configs/servers.json").read_bytes())[profile]
-        args = server["server_args"]
-        limits["context_capacity_tokens"] = int(args[args.index("--ctx-size") + 1])
-        return server["sampling"]
-    return {"temperature": 0.6}
+    else:
+        if profile != QWEN_PROFILE:
+            limits.pop("reasoning_budget_tokens")
+            limits.pop("reasoning_deadline")
+        if profile in INKLING_64K_PROFILES or policy == "registry-v1":
+            args = server["server_args"]
+            limits["context_capacity_tokens"] = int(args[args.index("--ctx-size") + 1])
+    return server["sampling"] if policy == "registry-v1" else {"temperature": 0.6}
 
 
 def supports_cancellation_accounting(profile_name, profile):
@@ -264,6 +290,4 @@ def budget_arguments(
 def model_name(profile):
     if profile not in MODEL_PROFILES:
         raise ValueError(f"Unsupported Harbor model profile: {profile}")
-    return json.loads((LAB / "configs/servers.json").read_bytes())[profile]["artifact"][
-        "id"
-    ]
+    return registered_profile(profile)["artifact"]["id"]

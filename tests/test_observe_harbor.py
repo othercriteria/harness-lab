@@ -6,7 +6,6 @@ from unittest.mock import patch
 
 from harness_lab.observatory.harbor import HarborCatalog, HarborSource, pytest_cases
 
-
 MIXED_REPORT = """================ test session starts ================
 collected 3 items
 ============== short test summary info ==============
@@ -187,6 +186,14 @@ class HarborObservatoryTests(unittest.TestCase):
             )
             self.assertEqual(first()["state"], "upstream reward 1")
             self.assertEqual(first()["prefix_warmup"]["seconds"], 8)
+            self.assertIsNone(first()["configuration"]["sampling"])
+            sampling = {
+                "policy": "temperature-only-v1",
+                "registered": {"top_k": 20},
+                "warmup": {"requested": {"temperature": 0.6}, "inherited": {"top_k": 50}},
+            }
+            (trial / "sampling.json").write_text(json.dumps(sampling))
+            self.assertEqual(first()["configuration"]["sampling"], sampling)
 
     def test_controlled_worker_stops_and_separate_infrastructure_failure(self):
         with tempfile.TemporaryDirectory() as tmp:

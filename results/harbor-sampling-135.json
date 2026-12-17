@@ -1,0 +1,199 @@
+{
+  "issue": 135,
+  "purpose": "Check both Harbor Worker sampling policies on prove-plus-comm. The profiles differ in model, effort and backend. This is a receipt check only.",
+  "campaign": "harbor-sampling-135-001",
+  "seed": 20732,
+  "task": "prove-plus-comm",
+  "adapter_sha256": {
+    "examples/harbor-terminus/pair.py": "87889da98cdb8fb218e4cbad099bfe1afa46bfa4829aaafc71acaaddec05e7fe",
+    "examples/harbor-terminus/sampling_receipt.py": "0862acd9cd3b3b77cc9cf9bdc026c81f8d260868aec210da2e309b22b846ac84",
+    "examples/harbor-terminus/trial.py": "c7454dde10a8eced144463edf6275bcbe8a500eb16e1dce1adf612d751462165",
+    "examples/harbor-terminus/worker_loop.py": "4760cd1a39f916b6d2e37dc1ce97203ccfb654b7b6d11ee5e3bb6cca0ebfb33c",
+    "examples/harbor-terminus/worker_profile.py": "efcb4b3603f04291ccc3cf1a1eb06a50e0587be428ecd5fb073177ada4d14f5d",
+    "configs/servers.json": "d81d8d689e1ccfae8d849f184caa54fad22f44fa257fe81cc637833636fb317a"
+  },
+  "task_checksum": "74ad04c7c6afa2eb0083db46b10a5fbb7df57a77bd63efb42370607b4817662a",
+  "image_ids": {
+    "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+    "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+  },
+  "trials": [
+    {
+      "name": "h79-prove-plus-comm-legacy-low",
+      "sampling": {
+        "schema": "harbor-sampling-v1",
+        "runner": "worker",
+        "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+        "registered": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "backend": {
+          "source": "sessions/legacy-low/server.log",
+          "byte_range": [
+            34830,
+            70372
+          ],
+          "blocks": 10,
+          "common_values": {
+            "repeat_penalty": 1.0,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "top_k": 50,
+            "top_p": 1.0,
+            "min_p": 0.0,
+            "temperature": 0.6
+          },
+          "counts_match": true
+        },
+        "policy": "temperature-only-v1",
+        "warmup": {
+          "requested": {
+            "seed": 20732,
+            "temperature": 0.6
+          },
+          "inherited": {
+            "repeat_penalty": 1.0,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "top_k": 50,
+            "top_p": 1.0,
+            "min_p": 0.0
+          },
+          "effective_unknown": []
+        },
+        "scored": [
+          {
+            "first": "request-001.request.json",
+            "last": "request-009.request.json",
+            "count": 9,
+            "requested": {
+              "seed": 20732,
+              "temperature": 0.6
+            },
+            "inherited": {
+              "repeat_penalty": 1.0,
+              "frequency_penalty": 0.0,
+              "presence_penalty": 0.0,
+              "top_k": 50,
+              "top_p": 1.0,
+              "min_p": 0.0
+            },
+            "effective_unknown": []
+          }
+        ]
+      },
+      "sampler_log_slice_sha256": "4ab1a7eef8e1ef31a096324b397cd669e5e2698102a0e523150fcf7e9add85cf",
+      "sampling_sha256": "4818b6da83efcef7e71e35afbc276c2c4a82da2cce7a343162783082c2efd3ff",
+      "warmup_request_sha256": "aa99586879ea2a0681aed5762cd8450a293769e728ae8703ac3f6e8914d67e9d",
+      "first_scored_request_sha256": "6ab072e02436735c49780c2c8ba626ae8272069b0494b7e7eda47a5c1071d2a5",
+      "result_sha256": "4fb74cc5ba5c1ff15f1b235df7c06ef3ce7730ca144469bb47dcd9567724bf4f",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "worker_exit": "Submitted",
+      "proof_check": "Submitted object and rebuilt source passed type, kernel and assumptions checks in the isolated task image.",
+      "proof_check_log_sha256": "5692bad2d1f0d349c35e59e924fd47c39865634e92b1bef18edadd4fd65c2faf"
+    },
+    {
+      "name": "h79-prove-plus-comm-swift-seven",
+      "sampling": {
+        "schema": "harbor-sampling-v1",
+        "runner": "worker",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "registered": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "backend": {
+          "source": "sessions/swift-seven/server.log",
+          "byte_range": [
+            34574,
+            83716
+          ],
+          "blocks": 13,
+          "common_values": {
+            "repeat_penalty": 1.0,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0,
+            "top_k": 20,
+            "top_p": 0.95,
+            "min_p": 0.0,
+            "temperature": 0.6
+          },
+          "counts_match": true
+        },
+        "policy": "registry-v1",
+        "warmup": {
+          "requested": {
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "seed": 20732,
+            "temperature": 0.6,
+            "top_k": 20,
+            "top_p": 0.95
+          },
+          "inherited": {
+            "frequency_penalty": 0.0
+          },
+          "effective_unknown": []
+        },
+        "scored": [
+          {
+            "first": "request-001.request.json",
+            "last": "request-012.request.json",
+            "count": 12,
+            "requested": {
+              "min_p": 0.0,
+              "presence_penalty": 0.0,
+              "repeat_penalty": 1.0,
+              "seed": 20732,
+              "temperature": 0.6,
+              "top_k": 20,
+              "top_p": 0.95
+            },
+            "inherited": {
+              "frequency_penalty": 0.0
+            },
+            "effective_unknown": []
+          }
+        ]
+      },
+      "sampler_log_slice_sha256": "43b03497b9fe4938d8e84320baf5f396253615fb28ad07a3044447719f3b5709",
+      "sampling_sha256": "81e447e1bc994e5dfd7fdf135de431b2fd31b43d0611fcd934367953d371d147",
+      "warmup_request_sha256": "8fd2b39e90cf2f68972c27f586591e573741f4f3c57d3e9f05bcc27d6a4443ed",
+      "first_scored_request_sha256": "1c7bec1bb1fd6379fe7093594de9684e0f51db7cbcbdd7587986c33a03a99116",
+      "result_sha256": "58205065cbc06edc6cde401d2ac2154bacad91ede5d525491e5f4fad8f629e8a",
+      "upstream_reward": 1.0,
+      "reward_valid": true,
+      "worker_exit": "Submitted",
+      "proof_check": "Submitted object and rebuilt source passed type, kernel and assumptions checks in the isolated task image.",
+      "proof_check_log_sha256": "5692bad2d1f0d349c35e59e924fd47c39865634e92b1bef18edadd4fd65c2faf"
+    }
+  ],
+  "archived_audit": {
+    "scope": "Read-only replay of captured request and slot evidence. No historical scores or files changed.",
+    "panels": [
+      "harbor-compressor-001",
+      "harbor-arc-sweep-001",
+      "harbor-fresh-022",
+      "harbor-fresh-023",
+      "harbor-fresh-024",
+      "worker-default-087 (only the Inkling Coq trial at seed 20732)"
+    ],
+    "complete_worker_trials": 40,
+    "complete_pi_trials": 6,
+    "matched_sampler_blocks": 1708,
+    "within_trial_sampling_changes": 0,
+    "terminus_trials_without_scored_wire_capture": 6,
+    "historical_coq": "All 16 scored requests included seed 20732 and temperature 0.6 alone among tracked request fields. The warmup body was unavailable. All 17 sampler blocks reported top-k 50, top-p 1.0 and repeat penalty 1.0."
+  }
+}

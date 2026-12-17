@@ -97,6 +97,25 @@ done
 
 Preparation pins the upstream task commit, the base images by digest, the verifier Python image, and the Harbor Python dependency versions used on the reference host. It records the locally built image IDs under `build/<task>/images.json`. The derivative images install terminal utilities from the distribution package repositories, so rebuilding later may produce different image IDs. The upstream pytest assertions are copied byte for byte. The offline launcher installs their runner at image build time and preserves the pytest options and binary reward convention. Harbor transfers `/app/polyglot` or the whole `/app/personal-site` repository, including Git metadata.
 
+## Which sampler ran?
+
+After a model trial, open **Setup & restoration → Frozen configuration** in Harbor Observatory or read `trials/NAME/sampling.json`. Compare `warmup.requested` and each group under `scored` across runs. The receipt groups consecutive identical requests by their sampler fields and seed. The underlying request files also record output limits, tools and reasoning controls. The registry alone cannot tell you what an adapter sent.
+
+Harbor keeps two Worker policies for continuity with earlier runs. Both use the trial seed separately.
+
+| Worker policy | Profiles | Sampling sent on warmup and scored calls |
+| --- | --- | --- |
+| `temperature-only-v1` | Qwen3.8-27B and the five b12966 Inkling profiles | Temperature 0.6. The backend supplies the other values. |
+| `registry-v1` | All other [admitted Worker profiles](worker_profile.py), including GPT-OSS | The entire registered sampler, as on the native Lab ladder. |
+
+The `registered` field preserves the profile's sampler. For Worker and pi, `requested` comes from the captured chat bodies, which document attempted dispatch even if a request fails. With `pair.py`, `backend.common_values` shows values reported consistently by llama.cpp within this client's server log byte range, at log precision. Only when the warmup and contiguous scored captures account for every sampler block does `inherited` identify observed values omitted from the request. `effective_unknown` lists unresolved fields. A standalone endpoint has no owned server log.
+
+Terminus-2 records its direct warmup, but its scored LiteLLM options are configuration only and scored requests remain unknown. Controls make no model calls.
+
+For example, the [historical Coq attempt](reasoning-repetition.md) at seed 20732 sent temperature 0.6 on all 16 scored requests. All 17 sampler blocks reported top-k 50, top-p 1.0 and repeat penalty 1.0. The registered top-k 20 and top-p 0.95 would change the replay. That archive lacks the warmup request body. Older runs without receipts retain their original evidence.
+
+[Two fresh Coq receipts and the archive audit](../../results/harbor-sampling-135.json) show both policies at the same seed. The profiles differ in several other ways, so these trials check the records only.
+
 ## Run one warm attempt per task
 
 On the reference workstation, the following command holds one GPU lease for the pair. It needs the existing Lab weights, inference binary, user-service controls, and memory guard. Use a fresh label and lifecycle directory for a new pair. Other machines can run `trial.py TASK terminus-2 NAME http://127.0.0.1:PORT` with the equivalent owned local endpoint and a clean controller environment including `OPENAI_API_KEY=local-placeholder`.

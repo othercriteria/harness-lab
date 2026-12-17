@@ -30,6 +30,7 @@ from worker_profile import (
     model_name,
     starter_flags,
     worker_inference,
+    worker_sampling_policy,
 )
 
 from harness_lab.call_budget import MAX_CALLS
@@ -469,7 +470,14 @@ def main():
     task_text = sys.stdin.read()
     write_json(
         output / "effective-config.json",
-        {"profile": profile, "limits": limits, "agent": config, "task": task_text},
+        {
+            "profile": profile,
+            "sampling_policy": worker_sampling_policy(profile),
+            "sampling": sampling,
+            "limits": limits,
+            "agent": config,
+            "task": task_text,
+        },
     )
     env = ContainerEnvironment(cid, output, limits)
     cls = {"warm": WarmModel, "control": ControlModel, "model": LocalModel}[mode]
