@@ -15,7 +15,9 @@ class WorkerInferenceSamplingTest(unittest.TestCase):
         servers = json.loads((profile.LAB / "configs/servers.json").read_bytes())
         for recipe in profile.MODEL_PROFILES:
             with self.subTest(profile=recipe):
-                registered = servers[recipe]["sampling"]
+                registered = servers[profile.VISION_PROFILES.get(recipe, recipe)][
+                    "sampling"
+                ]
                 expect_temperature_only = (
                     recipe == profile.QWEN_PROFILE or "b12966" in recipe
                 )

@@ -64,7 +64,7 @@ def weight_path(artifact, file):
 
 
 def verify_profile_weights(profile, *, mode, guard=lambda: None):
-    """Verify each model independently, including an optional single-file draft."""
+    """Verify the target and any single-file draft or vision projector."""
     draft_flags = {
         "--spec-draft-model",
         "--model-draft",
@@ -76,12 +76,19 @@ def verify_profile_weights(profile, *, mode, guard=lambda: None):
     }
     if any(arg.split("=", 1)[0] in draft_flags for arg in profile["server_args"]):
         raise ValueError("Declare draft_artifact instead of a raw draft model path")
+    if any(
+        arg.split("=", 1)[0] in {"--mmproj", "-mm", "--mmproj-url", "-mmu"}
+        for arg in profile["server_args"]
+    ):
+        raise ValueError("Declare projector_artifact instead of a raw projector path")
     artifacts = {"target": profile["artifact"]}
-    if "draft_artifact" in profile:
-        draft = profile["draft_artifact"]
-        if not isinstance(draft, dict) or len(draft.get("files", [])) != 1:
-            raise ValueError("draft_artifact requires exactly one pinned weight file")
-        artifacts["draft"] = draft
+    for role in ("draft", "projector"):
+        key = role + "_artifact"
+        if key in profile:
+            artifact = profile[key]
+            if not isinstance(artifact, dict) or len(artifact.get("files", [])) != 1:
+                raise ValueError(f"{key} requires exactly one pinned weight file")
+            artifacts[role] = artifact
     verified = {}
     for role, artifact in artifacts.items():
         if not artifact["files"]:
@@ -120,6 +127,8 @@ def verified_model_args(weights):
     args = ["--model", weights["target"][0]["path"]]
     if "draft" in weights:
         args.extend(["--spec-draft-model", weights["draft"][0]["path"]])
+    if "projector" in weights:
+        args.extend(["--mmproj", weights["projector"][0]["path"]])
     return args
 
 

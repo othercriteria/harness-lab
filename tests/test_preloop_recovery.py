@@ -132,6 +132,8 @@ class PreloopTests(unittest.TestCase):
         off = {"reasoning_loop": False, "preloop_recovery": False}
         defaults = {
             *p.ACCELERATED_INKLING,
+            "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+            "swift-inkling-iq4nl-b13171-32k-dspark-n7-vision",
             "inkling-iq4nl-b13171-32k-dspark-n7",
             "inkling-iq4nl-b13171-64k-dspark-n7",
             "swift-inkling-iq4nl-b13171-32k-dspark-n7",

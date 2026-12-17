@@ -938,6 +938,9 @@ class Evidence(RunCatalog):
                     reasoning=(msg.get("reasoning_content") or "")[:24000],
                     tool_calls=msg.get("tool_calls") or [],
                 )
+                images = [m["image_ref"] for m in req.get("messages", []) if isinstance(m, dict) and m.get("image_ref")]
+                if images:
+                    record["image_refs"] = images
                 if prefix == "request-001" or CONTROL_ARTIFACT.fullmatch(path.name):
                     record["initial_prompt"] = req.get("messages", [])[:2]
             else:
@@ -958,7 +961,7 @@ class Evidence(RunCatalog):
                     "return_scope",
                 )
                 read_only = (
-                    req.get("mode") == "adapter-read" and req.get("name") == "read_file"
+                    req.get("mode") == "adapter-read" and req.get("name") in ("read_file", "view_image")
                 )
                 if read_only and result and isinstance(result.get("visible"), dict):
                     result["visible"] = dict(result["visible"])

@@ -234,6 +234,18 @@ assert.ok(editRendered.includes(hostile));assert.equal(context.pwned,undefined);
 assert.ok(!allTags(elements.get('events')).some(t=>['a','img','script','iframe'].includes(t)));
 console.log('Exact edit arguments and real cleanup render as inert text.');
 
+// Image observations expose inert metadata only, including the model request link.
+context.imageEvent={id:'tool-001',kind:'tool',tool_name:'view_image',state:'read returned',
+  arguments:{path:hostile},result:{ok:true,wall_seconds:0.2,visible:{image:{size:[768,300],png_sha256:'digest'}}}};
+const imageCard=vm.runInContext('eventCard(imageEvent,true)',context);
+assert.match(text(imageCard),/IMAGE.*view_image/);
+assert.ok(text(imageCard).includes(hostile));
+assert.match(text(imageCard),/png_sha256/);
+assert.doesNotMatch(text(imageCard),/BASH|from line|Cleanup/);
+assert.ok(!allTags(imageCard).some(t=>['a','img','script','iframe'].includes(t)));
+context.imageModel={id:'request-002',kind:'model',state:'returned',image_refs:[{observation_id:'o0001',png_sha256:'digest'}]};
+assert.match(text(vm.runInContext('eventCard(imageModel,true)',context)),/Attached image snapshots.*o0001/s);
+
 // Snapshot reads are not shell executions; preserve actual visible contents,
 // duplicate references, failures and pending requests without inventing cleanup.
 for(const variant of ['contents','reference','failure','pending']) {

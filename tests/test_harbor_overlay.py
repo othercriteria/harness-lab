@@ -732,7 +732,7 @@ class HarborBudgetTests(unittest.TestCase):
         qualified = profile.supports_cancellation_accounting
         for name in profile.MODEL_PROFILES:
             with self.subTest(name=name):
-                config = registry[name]
+                config = profile.registered_profile(name)
                 self.assertEqual(
                     qualified(name, config), name in profile.RECOVERY_PROFILES
                 )

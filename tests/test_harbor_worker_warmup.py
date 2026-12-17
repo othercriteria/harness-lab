@@ -22,26 +22,30 @@ class HarborWarmupTests(unittest.TestCase):
         example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
         with patch.object(sys, "path", [str(example), *sys.path]):
             worker = import_module("examples.harbor-terminus.worker_loop")
-        for override in (
-            [],
-            ["--no-worker-reasoning-loop"],
-            ["--no-worker-preloop-recovery", "--worker-paragraph-copies", "6"],
+        for vision, override in (
+            (False, []),
+            (False, ["--no-worker-reasoning-loop"]),
+            (False, ["--no-worker-preloop-recovery", "--worker-paragraph-copies", "6"]),
+            (True, []),
         ):
-            with self.subTest(override=override), tempfile.TemporaryDirectory() as root:
+            with (
+                self.subTest(vision=vision, override=override),
+                tempfile.TemporaryDirectory() as root,
+            ):
 
                 def invoke(mode):
                     args = [
                         "worker_loop.py",
                         mode,
-                        "query-optimize",
+                        "chess-best-move" if vision else "query-optimize",
                         "http://127.0.0.1:12345",
                         "",
                         str(Path(root) / mode),
                         "900",
-                        "inkling-iq4nl-b13171-32k-dspark-n7",
+                        "inkling-iq4nl-b13171-32k-dspark-n7"
+                        + ("-vision" if vision else ""),
                         "23940",
-                        "--starter-bash",
-                        "async",
+                        *([] if vision else ["--starter-bash", "async"]),
                         *override,
                     ]
                     with (
@@ -70,6 +74,11 @@ class HarborWarmupTests(unittest.TestCase):
                         invoke("model")
                 scored = json.loads(
                     (Path(root) / "model/request-001.request.json").read_bytes()
+                )
+                names = [tool["function"]["name"] for tool in scored["tools"]]
+                self.assertEqual(names.count("view_image"), int(vision))
+                self.assertEqual(
+                    "view_image" in scored["messages"][0]["content"], vision
                 )
                 expected = scored | {"max_tokens": 1}
                 self.assertEqual(

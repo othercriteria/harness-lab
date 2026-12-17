@@ -75,6 +75,69 @@ def starter_command(command, timeout, runner):
     return result
 
 
+def decode_png(data):
+    import base64
+    import hashlib
+    import io
+    import site
+
+    # -IS excludes the workspace, user site, site hooks and .pth execution.
+    sys.path.extend(site.getsitepackages())
+    from PIL import Image
+
+    with Image.open(io.BytesIO(data), formats=["PNG"]) as image:
+        if image.width * image.height > 8_000_000 or getattr(
+            image, "is_animated", False
+        ):
+            raise ValueError("Expected one PNG frame of at most 8 megapixels")
+        original = image.size
+        rgba = image.convert("RGBA")
+        view = Image.new("RGB", original, "white")
+        view.paste(rgba, mask=rgba.getchannel("A"))
+        view.thumbnail((768, 768), Image.Resampling.LANCZOS)
+        return dict(
+            source_sha256=hashlib.sha256(data).hexdigest(),
+            source_size=original,
+            source_bytes=len(data),
+            size=view.size,
+            rgb=base64.b64encode(view.tobytes()).decode("ascii"),
+        )
+
+
+def bounded_decode(data):
+    # The decoder runs after dropping privileges. Contain native failures and
+    # bound its output before forwarding anything through docker exec.
+    import tempfile
+
+    if ctypes.CDLL(None).prctl(38, 1, 0, 0, 0) != 0:  # PR_SET_NO_NEW_PRIVS
+        raise RuntimeError("Cannot restrict image decoder")
+    cap = 2560 * 1024  # 768 x 768 RGB in base64, plus JSON
+    with tempfile.TemporaryFile(dir="/tmp") as spool:
+        pid = os.fork()
+        if pid == 0:
+            try:
+                os.dup2(spool.fileno(), 1)
+                os.dup2(os.open(os.devnull, os.O_WRONLY), 2)
+                resource.setrlimit(resource.RLIMIT_CPU, (4, 4))
+                resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
+                resource.setrlimit(resource.RLIMIT_NPROC, (0, 0))
+                resource.setrlimit(resource.RLIMIT_FSIZE, (cap, cap))
+                signal.alarm(5)
+                result = json.dumps(decode_png(data)).encode()
+                spool.write(result)
+                spool.flush()
+                os._exit(0)
+            finally:
+                os._exit(1)
+        _, status = os.waitpid(pid, 0)
+        if status == 0:
+            spool.seek(0)
+            return json.loads(spool.read(cap))
+    return {
+        "error": "Unable to decode within limits. Use a single-frame PNG of at most 8 megapixels."
+    }
+
+
 def main():
     import sandbox_worker
 
@@ -123,6 +186,13 @@ def main():
     os.setgid(UID)
     os.setuid(UID)
     root = Path.cwd()
+    if mode == "view_image":
+        path = read_file.validate(args)["path"]
+        try:
+            data = read_file.read_bytes(root, path)
+        except (OSError, ValueError):
+            return {"error": "Expected a readable workspace file of at most 16 MiB."}
+        return bounded_decode(data)
     if mode == "snapshot":
         return run_checks.snapshot(root, args["cwd"])
     if mode == "identity":

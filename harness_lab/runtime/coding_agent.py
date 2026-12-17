@@ -151,14 +151,19 @@ class LocalModel:
             error.close()
         write_json(prefix.parent / (prefix.name + ".http-error.json"), record)
 
-    def context_post(self, endpoint, data, prefix):
-        name = f"{prefix}.{endpoint}"
-        write_json(self.output / (name + ".request.json"), data)
+    def request_body(self, data):
+        """Serialize the archived request. Media adapters can expand bounded references."""
         body = json.dumps(data).encode()
         if len(body) > self.limits.get("max_request_bytes", 131072):
             raise ContextRequestTooLarge(
                 "Context measurement request byte cap exceeded"
             )
+        return body
+
+    def context_post(self, endpoint, data, prefix):
+        name = f"{prefix}.{endpoint.replace('/', '-')}"
+        write_json(self.output / (name + ".request.json"), data)
+        body = self.request_body(data)
         request = urllib.request.Request(
             self.origin + "/" + endpoint,
             data=body,
@@ -506,16 +511,17 @@ class LocalModel:
                     self.preloop.raw = b""
             context_report["preparation_seconds"] = time.monotonic() - started
             context_report["wire_sha256"] = hashlib.sha256(
-                json.dumps(payload).encode()
+                self.request_body(payload)
             ).hexdigest()
             write_json(context_path, context_report)
             if reset_applied:
                 self.fresh_context.measured(before_reset, context_report)
             if payload["max_tokens"] <= 0:
                 raise DeadlineExceeded("No context headroom after observation policy")
-        body = json.dumps(payload).encode()
-        if len(body) > self.limits.get("max_request_bytes", 131072):
-            raise DeadlineExceeded("Serialized request byte cap exceeded")
+        try:
+            body = self.request_body(payload)
+        except ContextRequestTooLarge as error:
+            raise DeadlineExceeded("Serialized request byte cap exceeded") from error
         if self.history is not None and self.limits.get("read_file", False):
             self.history.note_current_context(payload["messages"])
         if self.calls == 0 and self.prefix_warmup is not None:

@@ -1,0 +1,28 @@
+{
+  "inkling-iq4nl-b13171-32k-dspark-n7": {
+    "id": "inkling2-mini-iq4nl",
+    "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+    "storage_root": "/bulk/dlk/local-harness",
+    "repo": "ggml-org/Inkling-2-Mini-GGUF",
+    "files": [
+      {
+        "path": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+        "size": 345910944,
+        "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+    ]
+  },
+  "swift-inkling-iq4nl-b13171-32k-dspark-n7": {
+    "id": "swift-inkling-iq4nl",
+    "repo": "ukisai/Swift-Inkling-2-Mini-GGUF",
+    "revision": "9200a6d7c23bbc6f9c4438788855b07ec7a645eb",
+    "storage_root": "/bulk/dlk/local-harness",
+    "files": [
+      {
+        "path": "mmproj-Swift-Inkling-2-Mini-BF16.gguf",
+        "size": 641806112,
+        "sha256": "9af5a3020bf3744040c7d9e90eb1e87c7d17f238c26b6624251349b888163c46"
+      }
+    ]
+  }
+}

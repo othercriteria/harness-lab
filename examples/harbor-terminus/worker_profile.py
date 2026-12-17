@@ -26,13 +26,19 @@ SWIFT_DSPARK7_PROFILES = (
     "swift-inkling-iq4nl-b13171-32k-dspark-n7",
     "swift-inkling-iq4nl-b13171-64k-dspark-n7",
 )
+VISION_PROFILES = {
+    base + "-vision": base
+    for base in (INKLING_DSPARK7_PROFILES[0], SWIFT_DSPARK7_PROFILES[0])
+}
 # Recovery eligibility is independent of how sampling is selected.
 RECOVERY_PROFILES = (
+    *VISION_PROFILES,
     *ACCELERATED_INKLING,
     *INKLING_DSPARK7_PROFILES,
     *SWIFT_DSPARK7_PROFILES,
 )
 REGISTRY_SAMPLED_WORKER_PROFILES = (
+    *VISION_PROFILES,
     GPT_OSS_LOW_PROFILE,
     FLASH_NEXT_PROFILE,
     "qwen4-35b-iq4xs-32k-low-mtp2",
@@ -78,7 +84,18 @@ SAMPLING_KEYS = frozenset(
 
 
 def registered_profile(profile):
-    server = json.loads((LAB / "configs/servers.json").read_bytes())[profile]
+    base = VISION_PROFILES.get(profile, profile)
+    server = json.loads((LAB / "configs/servers.json").read_bytes())[base]
+    if profile in VISION_PROFILES:
+        projectors = json.loads(
+            Path(__file__).with_name("projectors.json").read_bytes()
+        )
+        projector = projectors[base]
+        if any(
+            projector[k] != server["artifact"][k] for k in ("repo", "revision", "id")
+        ):
+            raise ValueError("Vision projector and target must share a pinned release")
+        server["projector_artifact"] = projector
     # LocalModel merges this mapping over seed, messages and output limits.
     extra = server["sampling"].keys() - SAMPLING_KEYS
     if extra:
@@ -127,6 +144,7 @@ def worker_inference(profile, limits):
 
 def supports_cancellation_accounting(profile_name, profile):
     """The aggregate counter and idle snapshot were verified on this build."""
+    profile_name = VISION_PROFILES.get(profile_name, profile_name)
     if profile_name in (*INKLING_DSPARK7_PROFILES, *SWIFT_DSPARK7_PROFILES):
         revision = "88405c1afe4557e6e90e078650d94d61a3a568aa"
         digest = "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b"
