@@ -3,6 +3,7 @@
 import base64
 import hashlib
 import json
+import sys
 import tempfile
 import time
 import unittest
@@ -10,7 +11,7 @@ import zlib
 from importlib import import_module
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from harness_lab.inference.serve_trial import (
     verified_model_args,
@@ -20,6 +21,7 @@ from harness_lab.observatory.harbor import HarborCatalog
 
 vision = import_module("examples.harbor-terminus.vision")
 profiles = import_module("examples.harbor-terminus.worker_profile")
+pi = import_module("examples.harbor-terminus.pi_runner")
 
 
 def image_result():
@@ -177,14 +179,77 @@ class VisionTests(unittest.TestCase):
         self.assertNotIn("data:image", json.dumps(trace))
         self.assertNotIn("images/", json.dumps(trace["artifacts"]))
 
+    def test_pi_reads_bounded_snapshots_and_archives_only_references(self):
+        tool = Mock(side_effect=[image_result(), {"error": "Missing file"}])
+        images = pi.PiImages(self.output, "/app", tool)
+        with patch.dict(sys.modules, vision=vision):
+            for path in ("/tmp/other.png", "../other.png", "/app/../other.png"):
+                self.assertIn("error", images.read(path, "bad", 60))
+            tool.assert_not_called()
+            reply = images.read("/app/sample.png", "a", 60)
+            tool.assert_called_once_with({"path": "sample.png"}, 5, image=True)
+            self.assertIn("error", images.read("missing.png", "b", 60))
+        part = {
+            "type": "image_url",
+            "image_url": {"url": "data:image/png;base64," + reply["data"]},
+        }
+        path = self.output / "request-002.json"
+        request = {"messages": [{"role": "user", "content": [part]}]}
+        expected = json.dumps(request)
+        self.assertEqual(pi.archive_request(path, request, images), expected)
+        self.assertNotIn(reply["data"], path.read_text())
+        receipt = json.loads(path.with_suffix(".media.json").read_bytes())
+        self.assertEqual(
+            receipt["wire_sha256"], hashlib.sha256(expected.encode()).hexdigest()
+        )
+        self.assertEqual(
+            receipt["attachments"],
+            [
+                {
+                    "receipt": "image-001",
+                    "png_sha256": reply["visible"]["image"]["png_sha256"],
+                }
+            ],
+        )
+        for state, role, parts in [
+            (None, "user", [part]),
+            (images, "tool", [part]),
+            (images, "user", [part, part]),
+            (images, "user", [part | {"image_url": {"url": "file:///tmp/sample.png"}}]),
+        ]:
+            fresh = self.output / "bad.json"
+            with self.assertRaisesRegex(ValueError, "Unexpected pi media"):
+                pi.archive_request(
+                    fresh, {"messages": [{"role": role, "content": parts}]}, state
+                )
+            self.assertFalse(fresh.exists())
+
+    def test_pi_control_and_vision_share_sampling(self):
+        with patch.dict(sys.modules, worker_profile=profiles):
+            for name, base in profiles.VISION_PROFILES.items():
+                control = pi.pi_options(base, 123)
+                self.assertFalse(control["vision_enabled"])
+                self.assertEqual(
+                    pi.pi_options(name, 123), control | {"vision_enabled": True}
+                )
+                self.assertEqual(
+                    control["sampling"],
+                    profiles.registered_profile(base)["sampling"]
+                    | {"cache_prompt": True, "seed": 123},
+                )
+
     def test_projector_is_separate_verified_artifact(self):
         for name, base in profiles.VISION_PROFILES.items():
             profile = profiles.registered_profile(name)
             projector = profile.pop("projector_artifact")
             self.assertEqual(profiles.registered_profile(base), profile)
             self.assertEqual(projector["revision"], profile["artifact"]["revision"])
+            for runner in ("worker", "pi"):
+                profiles.validate_runner(name, runner, task="chess-best-move")
+                with self.assertRaisesRegex(ValueError, "qualified task image"):
+                    profiles.validate_runner(name, runner, task="query-optimize")
             with self.assertRaises(ValueError):
-                profiles.validate_runner(name, "pi")
+                profiles.validate_runner(name, "terminus-2")
             with self.assertRaises(ValueError):
                 verify_profile_weights(
                     profile | {"projector_artifact": {"files": []}}, mode="metadata"

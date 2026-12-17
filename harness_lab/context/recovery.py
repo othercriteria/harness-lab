@@ -31,6 +31,7 @@ HISTORICAL_EXECUTION_TOOLS = frozenset(
         "edit_file",
         "write_file",
         "read_file",
+        "view_image",
         "run_checks",
         "finish_attempt",
         "submit_attempt",
@@ -730,11 +731,14 @@ class FreshContext:
                 except (OSError, ValueError, KeyError) as error:
                     raise UnsafeCleanup("Invalid scope-return boundary") from error
                 continue
-            if number in getattr(env, "read_tools", set()):
+            if number in getattr(env, "read_tools", {}):
                 from harness_lab.tools.read_file import verify_receipt
 
                 try:
-                    verify_receipt(self.output / f"tool-{number:03d}")
+                    verify_receipt(
+                        self.output / f"tool-{number:03d}",
+                        expected_name=env.read_tools[number],
+                    )
                 except (OSError, ValueError, KeyError) as error:
                     raise UnsafeCleanup("Invalid read-only tool boundary") from error
                 continue

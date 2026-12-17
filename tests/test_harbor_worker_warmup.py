@@ -18,6 +18,75 @@ class Dispatched(Exception):
 
 
 class HarborWarmupTests(unittest.TestCase):
+    def test_image_read_can_cross_a_real_context_boundary(self):
+        example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
+        with patch.object(sys, "path", [str(example), *sys.path]):
+            worker = import_module("examples.harbor-terminus.worker_loop")
+        from types import SimpleNamespace
+        from harness_lab.runtime.control import UnsafeCleanup
+
+        with tempfile.TemporaryDirectory() as root:
+            output = Path(root)
+            env = worker.ContainerEnvironment(
+                "",
+                output,
+                dict(
+                    tool_timeout_seconds=10,
+                    tool_call_limit=20,
+                    max_command_bytes=8192,
+                    view_image=True,
+                ),
+            )
+            env.agent_deadline = time.monotonic() + 300
+            args = {"path": "missing.png"}
+            with patch.object(env, "remote", return_value={"error": "Missing PNG"}):
+                result = env.execute(
+                    dict(tool="view_image", arguments=args, tool_call_id="1")
+                )
+            self.assertEqual(env.read_tools, {1: "view_image"})
+            messages = [
+                {"role": "system", "content": "system"},
+                {"role": "user", "content": "task"},
+                {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [
+                        {
+                            "id": "1",
+                            "type": "function",
+                            "function": {
+                                "name": "view_image",
+                                "arguments": json.dumps(args),
+                            },
+                        }
+                    ],
+                },
+                {"role": "tool", "tool_call_id": "1", "content": json.dumps(result)},
+            ]
+            model = SimpleNamespace(
+                calls=1,
+                completion_tokens=1,
+                prompt_tokens=10,
+                limits={"step_limit": 10, "total_completion_token_limit": 1000},
+            )
+
+            def reset():
+                policy = {
+                    "after_elapsed_agent_fraction": 0.5,
+                    "min_remaining_agent_seconds": 180,
+                }
+                fresh = worker.FreshContext(output, policy, env)
+                fresh.start(env.agent_deadline, 705)
+                fresh.completed_cycle(messages[2], messages[3:])
+                return fresh.before_query(messages, model)
+
+            env.read_tools[1] = "read_file"
+            with self.assertRaises(UnsafeCleanup):
+                reset()
+            env.read_tools[1] = "view_image"
+            self.assertTrue(reset())
+            self.assertEqual(env.image_attempts, 1)
+
     def test_warmup_uses_the_scored_request_and_transport(self):
         example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
         with patch.object(sys, "path", [str(example), *sys.path]):

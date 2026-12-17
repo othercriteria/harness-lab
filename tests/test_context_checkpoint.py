@@ -647,7 +647,7 @@ class CheckpointTests(unittest.TestCase):
             read_diagnostic=True,
         )
         self.assertEqual(len(self.perform_options), 0)
-        self.assertEqual(self.env.read_tools, {1, 3})
+        self.assertEqual(self.env.read_tools, {1: "read_file", 3: "read_file"})
         self.assertEqual(self.read("read-usage.json")["eligible_repeats"], 0)
         self.assertTrue(
             self.read("tool-003.result.json")["visible"]["file_read"][

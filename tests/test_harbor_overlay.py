@@ -587,6 +587,12 @@ class HarborBudgetTests(unittest.TestCase):
                 )
                 profile.validate_runner(recipe, "worker")
                 for runner in (None, "terminus-2", "pi"):
+                    if runner == "pi" and recipe in (
+                        profile.INKLING_DSPARK7_PROFILES[0],
+                        profile.SWIFT_DSPARK7_PROFILES[0],
+                    ):
+                        profile.validate_runner(recipe, runner)
+                        continue
                     with self.assertRaises(ValueError):
                         profile.validate_runner(recipe, runner)
                 limits = {

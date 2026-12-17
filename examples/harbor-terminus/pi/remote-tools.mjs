@@ -6,7 +6,11 @@ import {
 } from "@earendil-works/pi-coding-agent";
 
 function execute(command, timeout) {
-  const body = JSON.stringify({command, timeout});
+  return send({command, timeout});
+}
+
+function send(payload) {
+  const body = JSON.stringify(payload);
   return new Promise((resolve, reject) => {
     const request = http.request({
       socketPath: "/bridge.sock", path: "/tool", method: "POST",
@@ -16,7 +20,7 @@ function execute(command, timeout) {
         const chunks = [];
         for await (const chunk of response) chunks.push(chunk);
         const data = JSON.parse(Buffer.concat(chunks));
-        if (response.statusCode !== 200 || data.stopped_by)
+        if (response.statusCode !== 200 || data.stopped_by || data.error)
           throw new Error(data.error ?? data.stopped_by);
         resolve(data);
       } catch (error) { reject(error); }
@@ -41,9 +45,35 @@ export default function remoteTools(pi) {
   const writeFile = (path, text) => checked("python3 -I -S -c " +
     quote("import base64, sys; open(sys.argv[1], 'wb').write(base64.b64decode(sys.argv[2]))") +
     " " + quote(path) + " " + quote(Buffer.from(text).toString("base64")));
-  pi.registerTool(createReadToolDefinition(cwd, {operations: {
+  const read = createReadToolDefinition(cwd, {operations: {
     readFile, access: (path) => checked("test -r " + quote(path)), detectImageMimeType: async () => null,
-  }}));
+  }});
+  // The native description advertises attachments even with MIME detection off.
+  const vision = process.env.LAB_PI_VISION === "1";
+  const capability = vision
+    ? "Read text or view a workspace .png file, including one you create. PNG limits are 16 MiB, 8 megapixels and 32 attempts. The latest successful view is attached at up to 768 x 768 while in context."
+    : "Read a text file. This remote adapter cannot attach images.";
+  let latest;
+  pi.registerTool({
+    ...read,
+    description: capability + " Text output is limited to 2000 lines or 50 KiB. Use offset and limit for line ranges. For large files use bash to extract a bounded section.",
+    async execute(id, args, ...rest) {
+      if (!vision || !/\.png$/i.test(args.path)) return read.execute(id, args, ...rest);
+      const result = await send({image_path: args.path, call_id: id});
+      const text = JSON.stringify(result.visible);
+      latest = {id, text, data: result.data};
+      return {content: [{type: "text", text}], details: result.visible.image};
+    },
+  });
+  // Keep sessions and ATIF text-only. Inject pixels via pi's native image block
+  // only for the surviving tool result, never by interpreting a printed marker.
+  if (vision) pi.on("context", ({messages}) => {
+    if (!latest) return;
+    const match = messages.findLast(m => m.role === "toolResult" && m.toolName === "read"
+      && m.toolCallId === latest.id && m.content[0]?.text === latest.text);
+    if (match) match.content.push({type: "image", mimeType: "image/png", data: latest.data});
+    return {messages};
+  });
   pi.registerTool(createWriteToolDefinition(cwd, {operations: {
     writeFile, mkdir: (dir) => checked("mkdir -p -- " + quote(dir)),
   }}));

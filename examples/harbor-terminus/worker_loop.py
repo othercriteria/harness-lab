@@ -28,6 +28,7 @@ from worker_profile import (
     QWEN_PROFILE,
     RECOVERY_PROFILES,
     VISION_PROFILES,
+    VISION_TASKS,
     add_call_limits,
     add_loop_arguments,
     default_call_limit,
@@ -104,9 +105,11 @@ class ContainerEnvironment(IsolatedEnvironment):
                 ),
             )
             if action["tool"] == vision.NAME:
-                return vision.inspect(
+                result = vision.inspect(
                     self, action, self.output / f"tool-{self.calls:03d}", available
                 )
+                self.read_tools[self.calls] = vision.NAME
+                return result
             result = self.starter.operate(
                 action,
                 self.starter_mode == "async",
@@ -545,7 +548,7 @@ def main():
         if profile in RECOVERY_PROFILES:
             limits["inline_reasoning_repetition"] = True
     if profile in VISION_PROFILES:
-        if task not in {"chess-best-move", "gcode-to-text"}:
+        if task not in VISION_TASKS:
             parser.error("Vision requires a qualified task image")
         limits["view_image"] = True
     sampling = worker_inference(profile, limits)

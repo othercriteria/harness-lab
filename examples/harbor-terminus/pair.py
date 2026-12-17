@@ -87,7 +87,7 @@ def run(
     from harness_lab.runtime.control import cancellation, defer_launch_signals
     from harness_lab.runtime.ollama import gpu_experiment_lock
 
-    validate_runner(worker_profile, single_runner)
+    validate_runner(worker_profile, single_runner, task=agent)
     root = root.resolve()
     single_task = agent in TASKS or agent == NATIVE_LAYOUT
     paired = single_task and single_runner is None

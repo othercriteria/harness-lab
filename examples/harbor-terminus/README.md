@@ -73,7 +73,7 @@ Worker gets 128 requests and 128 tool calls below 900 s of agent time, or 256 of
 
 On [qualified Inkling profiles](worker_profile.py), Worker streams replies and interrupts repeated reasoning. It retries with a warning and keeps the prefix through one copy when it fits. Use `--no-worker-reasoning-loop` for a blocking control. [Detection and recovery](reasoning-repetition.md#running-the-online-detector)
 
-For `chess-best-move` and `gcode-to-text`, [enable native PNG observations](vision.md) with a qualified Inkling Worker profile. The default text path leaves the image tool out.
+For `chess-best-move` and `gcode-to-text`, [enable native PNG observations](vision.md) with a qualified Inkling profile for Worker or [pi](pi.md#let-pi-see-a-workspace-png). Both default to text.
 
 ### Synchronous shell timeouts
 
