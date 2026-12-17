@@ -47,6 +47,41 @@ class HarborObservatoryTests(unittest.TestCase):
                         any(c.args[0].parent == verifier for c in reader.call_args_list)
                     )
 
+    def test_verifier_crash_is_separate_from_agent_timeout_and_zero_reward(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            trial = Path(tmp)
+            source = HarborSource(trial)
+            (trial / "result.json").write_text(
+                json.dumps(
+                    {
+                        "exception_info": {"exception_type": "AgentTimeoutError"},
+                        "verifier_result": {"rewards": {"reward": 0}},
+                        "reward_valid": True,
+                    }
+                )
+            )
+            log = trial / "verifier/test-stdout.txt"
+            log.parent.mkdir()
+            diagnostic = (
+                "/tests/test.sh: line 10:    58 Segmentation fault      (core dumped) "
+                "python -m pytest --ctrf /logs/verifier/ctrf.json /tests/test_outputs.py -rA\n"
+            )
+            log.write_text("collected 27 items\n" + diagnostic)
+            summary = source.trace_summary(trial / "agent/worker")
+            self.assertEqual(summary["pytest_crash"], "Segmentation fault")
+            self.assertIsNone(summary["pytest_cases"])
+            self.assertEqual(summary["upstream_reward"], 0)
+            self.assertTrue(summary["reward_valid"])
+            self.assertEqual(summary["agent_error"]["type"], "AgentTimeoutError")
+            for text in (
+                "Fatal Python error: Segmentation fault",
+                diagnostic.replace("python -m pytest", "python helper.py"),
+                diagnostic + MIXED_REPORT,
+                "x" * 262144 + "\n" + diagnostic,
+            ):
+                log.write_text(text)
+                self.assertIsNone(source.trace_summary(trial / "agent")["pytest_crash"])
+
     def test_independent_missing_partial_or_oversize_verifier_reports(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

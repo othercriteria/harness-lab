@@ -35,6 +35,17 @@ def reward_status(summary):
     return "missing" if summary.get("result_recorded") else "pending"
 
 
+def pytest_crash(transcript):
+    """Report a shell diagnostic about pytest itself, never infer one from reward."""
+    last = transcript.rstrip().rsplit("\n", 1)[-1]
+    match = re.fullmatch(
+        r"/tests/test\.sh: line [0-9]+:\s+[0-9]+ (Segmentation fault|Aborted|Bus error)"
+        r"(?: +\(core dumped\))? +(?:/usr/local/bin/)?python(?:3(?:\.13)?)? -m pytest(?: .*)?",
+        last,
+    )
+    return match[1] if match else None
+
+
 def pytest_cases(transcript):
     """Count only complete, reconciled pass/fail reports from our pytest -rA runs."""
     lines = transcript.rstrip().splitlines()
@@ -266,7 +277,7 @@ class HarborSource(Evidence):
         error = result.get("exception_info") or {}
         if not (result or outcome or handoff):
             return {}
-        ctrf = cases = None
+        ctrf = cases = crash = None
         if include_evidence:
             verifier = self.child(trial, "verifier")
             path = verifier / "ctrf.json"
@@ -279,6 +290,7 @@ class HarborSource(Evidence):
                 transcript, clipped = self.text(path)
                 if transcript and not clipped:
                     cases = pytest_cases(transcript)
+                    crash = pytest_crash(transcript)
         trial_error = (
             {"type": error["exception_type"], "message": error.get("exception_message")}
             if error.get("exception_type")
@@ -292,6 +304,7 @@ class HarborSource(Evidence):
             "reward_valid": result.get("reward_valid"),
             "ctrf_summary": ctrf,
             "pytest_cases": cases,
+            "pytest_crash": crash,
             "agent_outcome": outcome,
             "final_handoff": handoff,
             "agent_seconds": seconds(result.get("agent_execution")),
