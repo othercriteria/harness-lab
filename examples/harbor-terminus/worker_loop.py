@@ -12,6 +12,7 @@ import sys
 import time
 import urllib.request
 from contextlib import ExitStack, nullcontext
+from functools import partial
 from pathlib import Path
 
 EXAMPLE = Path(__file__).resolve().parent
@@ -59,7 +60,7 @@ COMMAND_RETURN_RESERVE_SECONDS = 5
 class ContainerEnvironment(IsolatedEnvironment):
     control = None
 
-    def __init__(self, cid, output, limits):
+    def __init__(self, cid, output, limits, *, workdir="/workspace"):
         super().__init__(
             None,
             None,
@@ -83,7 +84,7 @@ class ContainerEnvironment(IsolatedEnvironment):
         }
         if limits.get("view_image"):
             self.extra_tools.append(vision.TOOL)
-            self.extra_actions[vision.NAME] = vision.action
+            self.extra_actions[vision.NAME] = partial(vision.action, workdir=workdir)
         self.published_history = None
         self.published_checks = set()
         self.initial_snapshot = self.remote("snapshot", {"cwd": "."}) if cid else {}
@@ -582,7 +583,7 @@ def main():
             "task": task_text,
         },
     )
-    env = ContainerEnvironment(cid, output, limits)
+    env = ContainerEnvironment(cid, output, limits, workdir=WORKDIR[task])
     cls = {"warm": WarmModel, "control": ControlModel, "model": HarborModel}[mode]
     if mode == "model" and limits.get("view_image"):
         cls = VisionModel

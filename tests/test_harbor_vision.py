@@ -102,6 +102,21 @@ class VisionTests(unittest.TestCase):
             self.assertNotIn("remaining_image_views", result)
         self.assertEqual(len(list((self.output / "images").iterdir())), 1)
 
+    def test_harbor_brief_can_name_the_actual_workdir(self):
+        def view(path, root="/app"):
+            return vision.action(
+                {"id": "x", "function": {"arguments": json.dumps({"path": path})}},
+                workdir=root,
+            )["arguments"]
+
+        for path in ("code.png", "/app/code.png", "/workspace/code.png"):
+            self.assertEqual(view(path), {"path": "code.png"})
+        for path in ("/app", "/app/", "/app/../x", "/app//x", "/apple/x", "/tmp/x"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                view(path)
+        with self.assertRaises(ValueError):
+            view("/app/x", root="/app/subdir")
+
     def test_untrusted_pixels_and_encoding(self):
         meta, png = vision.encode(image_result())
         self.assertEqual(hashlib.sha256(png).hexdigest(), meta["png_sha256"])

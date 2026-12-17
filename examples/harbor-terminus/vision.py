@@ -37,13 +37,18 @@ TOOL = {
 }
 
 
-def action(call):
+def action(call, *, workdir="/workspace"):
     raw = call["function"]["arguments"]
     if len(raw.encode()) > 8192:
         raise ValueError("view_image arguments exceed 8192 bytes")
     value = load_arguments(raw)
     if not isinstance(value, dict) or value.keys() != {"path"}:
         raise ValueError("view_image requires only path")
+    # A Harbor brief may name the physical working directory. Translate
+    # only that exact prefix and leave traversal checks to the common reader.
+    path = value["path"]
+    if isinstance(path, str) and path.startswith(workdir + "/"):
+        value["path"] = "/workspace" + path[len(workdir) :]
     arguments = {"path": read_file.validate(value)["path"]}
     return dict(
         tool=NAME,
