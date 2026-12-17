@@ -17,7 +17,7 @@ repository root. The flake checks its five tool versions against the CI pins.
 | `poe check` | Lint, type checking and the portable Python tests. |
 | `poe coverage` | The same Python test selection under coverage.py, with statement and branch measurements for `harness_lab/` and `scripts/` and a per-module report. |
 
-When editing a guide, run `python3 -S scripts/check_docs_spacing.py` and rehearse the affected CPU examples. Check the recorded result as well as the process exit. For example, the [trace replay](../examples/replaying-worker-trace/README.md) succeeds by reproducing a rejection. Use `node tests/test_observe_ui.js` for the Observatory rendering checks.
+Use `node tests/test_observe_ui.js` for the separate Observatory rendering checks.
 
 CI records covered and total statements and branches in each run summary.
 Compare runs with the same test selection and source scope. The report measures
@@ -35,6 +35,19 @@ unstaged tracked changes, so it checks the indexed versions. Untracked files
 remain visible. Both checks are read-only. Use `pre-commit run --all-files` for
 a manual check and `pre-commit uninstall` to remove the hook. Tests, coverage,
 historical examples, prose checks and Node rendering run separately in CI.
+
+### Check a documentation change offline
+
+From the checkout root with Python 3.13, run these checks without installing dependencies.
+
+```sh
+python3 -S scripts/check_docs_spacing.py
+python3 -BS -m unittest tests.test_docs_links tests.test_docs_ladder
+```
+
+The portable suite follows inline Markdown links from the root README, SNAPSHOT, guides and examples. It checks local paths, links to this repository’s `main` branch and fragments on Markdown headings written with `#`. Use simple inline destinations and percent-encode spaces. The check skips fenced code, task briefs, external URLs and links pinned to historical revisions. It covers the conventions here, leaving reference links, HTML anchors and complex Markdown for manual review.
+
+The [working ladder](ladder.md#working-ceilings) must list each [selected task](../configs/ladder-recipes-v2.json) once. Keep the public brief link and ceiling in seconds in the first two columns. Check the model, evidence and interpretation against the selection receipts yourself. Rehearse affected CPU examples and check the recorded result as well as the process exit. The [trace replay](../examples/replaying-worker-trace/README.md) succeeds by reproducing a rejection.
 
 ### Workstation checks
 

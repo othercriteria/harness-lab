@@ -1,0 +1,33 @@
+{
+  "issue": 334,
+  "job_id": "fc83e47ab040491482077c6e56615afe",
+  "package_id": "855305811c044a5d2ff541782d160152bd9cac43f895406cb5a7aef80d46ab44",
+  "artifact": "reviewed-artifact",
+  "artifact_sha256": "add17b6a3c25990b3dbcbf9859175e64a5eec17fe435fa10c167c40eb92ab5ed",
+  "reviewer": "outer Maintainer",
+  "decision": "accepted_with_repairs",
+  "notes": "Scoped the parser to the published table, tightened the row checks, and replaced tests tied to a particular live task and ceiling with synthetic cases.",
+  "verification": "Both versions passed six private table mutations and the live comparison under isolation. Worker reported three passing tests, independently reproduced. The original objected to an unrelated table and failed its regression when the guide and registry both changed to 33 s. The repaired version ignored the unrelated table and passed all four tests before and after that synchronized change in separate networkless Bubblewrap runs.",
+  "recipe": "apprentice-swift-32k-dspark7-v2",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL (DSpark 7)",
+      "contribution": "ladder comparison and initial regression tests"
+    },
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "table scope and regression repairs, guide link checks, portable integration and documentation"
+    }
+  ],
+  "identity_source": "Frozen Worker profile, Delegate recipe registry and hosted runner identity",
+  "target": "swift-inkling-iq4nl",
+  "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+  "submitted_artifact_sha256": "76cc6848001eb3b9716e2450ad6e4709404b3dfa700002deff8cb7ca8af7d65c",
+  "summary_sha256": "c7a96acb92b5ad54f69b8be148caf9e39dd6fd574160afaa5fcdc9181ba4e64e",
+  "clean_agent_completion": true,
+  "worker_task_seconds": 26.87,
+  "dispatch_seconds": 51.3,
+  "application": "applied",
+  "base_revision": "7836fa816a50a2a3fc3c395242344194efd8a93f",
+  "frozen_checks_passed": true
+}

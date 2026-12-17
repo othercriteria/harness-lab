@@ -16,9 +16,10 @@ JOIN = re.compile(
 )
 
 
-def findings(path):
+def prose_lines(path):
+    """Yield numbered lines outside Markdown fenced code blocks."""
     fence = ""
-    for number, line in enumerate(path.read_text().splitlines(), 1):
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         stripped = line.strip()
         if fence:
             if stripped.rstrip(fence[0]) == "" and len(stripped) >= len(fence):
@@ -28,6 +29,11 @@ def findings(path):
         if opening:
             fence = opening[1]
             continue
+        yield number, line
+
+
+def findings(path):
+    for number, line in prose_lines(path):
         if JOIN.search(LITERALS.sub(" ", line)):
             yield f"{path.relative_to(ROOT)}:{number}: check spacing: {line.strip()}"
 
