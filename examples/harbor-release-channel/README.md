@@ -1,6 +1,6 @@
 # Run the Lab’s release-channel task in Harbor
 
-This package takes an authored task from the Lab’s ladder to a stock Harbor runner. The assignment is to repair a JavaScript function that selects the latest published build for a release channel. The public brief, starter, public tests, reference, case data and Node probe are pinned to the version 2 fixture. Staging checks their SHA-256 digests and builds a self-contained task directory. [Public brief](../../tasks/release-channel/public/task.md) · [Original pilot and verifier history](../../docs/release-channel.md)
+This package takes an authored task from the Lab’s ladder to a stock Harbor runner. The assignment is to repair a JavaScript function that selects the latest published build for a release channel. The public brief, starter, public tests, reference, case data and Node probe are pinned to the version 2 fixture. Staging checks their SHA-256 digests and builds a self-contained task directory. [Public brief](../../tasks/release-channel/public/task.md) · [Original pilot and verifier history](../checking-release-verifier/README.md)
 
 ## Run the CPU controls
 

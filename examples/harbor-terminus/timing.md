@@ -34,7 +34,7 @@ Worker receives the same allowance in its local prompt configuration, request ti
 
 ## Reproduce the clock boundaries on CPU
 
-Use the pinned Harbor environment and the prepared `log-summary-date-ranges` images from the [follow-up smoke](README.md#reproduce-the-two-task-follow-up). Run from the Lab root with Docker available. Choose a fresh output path.
+Use the pinned Harbor environment and the prepared `log-summary-date-ranges` images from the [follow-up smoke](https://github.com/othercriteria/harness-lab/blob/619daa2ac66ac3af14d5cef0e4a4530400c92f0b/examples/harbor-terminus/README.md#reproduce-the-two-task-follow-up). Run from the Lab root with Docker available. Choose a fresh output path.
 
 ```sh
 env -i PATH="$PATH" HOME="$HARBOR_SMOKE_ROOT/controller-home" HARBOR_TELEMETRY=0 LITELLM_LOCAL_MODEL_COST_MAP=True \

@@ -1,5 +1,7 @@
 # Do faster draft decoders help Worker finish tasks?
 
+> Study record. Decisions and commands below describe this experiment. See the [working ladder](../ladder.md) for current selections.
+
 Depth seven gave stock Inkling a large short-prefix decode gain in the [replay experiment](draft-decoding-267.md). The ladder answers a different question. Can Worker deliver an accepted artifact or blocker and support its handoff, inside the same ready-model budget? Terminal-Bench 2.1 supplies a separate test with upstream rewards. All tasks here had been tried before. The results inform recipe choices on the reference RTX 4090.
 
 ## Frame and the codec pair
@@ -28,7 +30,7 @@ The first DaisyRose launch stopped before inference because its 32K profile disa
 
 ## Terminal-Bench 2.1
 
-Worker ran the three stock Inkling profiles on the same b13171 backend, at medium effort, in reverse order on the second TeX seed. Each attempt had its own loaded and warmed backend. The model had 750 s for the TeX task. The verifier used the admitted fast preparation and its pinned images. It still reinstalls TeX and recompiles the document. The upstream check therefore takes about a minute even with the faster container startup. Agent and verifier clocks are reported separately. [Original TeX panel](../examples/harbor-terminus/README.md#overfull-hbox-results)
+Worker ran the three stock Inkling profiles on the same b13171 backend, at medium effort, in reverse order on the second TeX seed. Each attempt had its own loaded and warmed backend. The model had 750 s for the TeX task. The verifier used the admitted fast preparation and its pinned images. It still reinstalls TeX and recompiles the document. The upstream check therefore takes about a minute even with the faster container startup. Agent and verifier clocks are reported separately. [Original TeX panel](https://github.com/othercriteria/harness-lab/blob/619daa2ac66ac3af14d5cef0e4a4530400c92f0b/examples/harbor-terminus/README.md#overfull-hbox-results)
 
 | Stock Inkling on TeX | Seed 19672, agent / verifier | Seed 19673, agent / verifier | Upstream passes |
 | --- | ---: | ---: | ---: |
@@ -42,4 +44,4 @@ On the Python/C Fibonacci task, both DaisyRose profiles earned upstream reward 1
 
 The upstream verifier checks Fibonacci indices 0, 10 and 42. In an independent offline replay, both Python implementations returned the correct value on all eleven extra indices through 400. The MTP candidate’s C implementation first missed at 93 among the tested indices, the plain one at 94. Both used bounded native integers. This is evidence for passing the benchmark and for a limitation common to the two submitted artifacts.
 
-[Design, per-attempt measures, review and replay receipts](../results/draft-recipe-transfer.json) · [Whole-workload comparison](../examples/whole-workload/README.md)
+[Design, per-attempt measures, review and replay receipts](../../results/draft-recipe-transfer.json) · [Whole-workload comparison](../../examples/whole-workload/README.md)

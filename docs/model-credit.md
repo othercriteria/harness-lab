@@ -28,7 +28,7 @@ Model-Author: hosted Maintainer (release unknown) | consolidated tests, unchange
 Delegate-Repairs: consolidated tests, removed wording assertions, included an unchanged file
 ```
 
-**Hosted author.** The current Codex turn reports `gpt-6.2-astra`. The user selected the issue and asked to start using the convention. The hosted model wrote this guide and the operator instructions. The same two lines work in the topic and squash commits. [Landing receipt](../results/model-credit-pilot-001.json)
+**Hosted author.** The Codex session that introduced this convention reported `gpt-6.2-astra`. It wrote the original guide and operator instructions. The same two lines work in the topic and squash commits. [Landing receipt](../results/model-credit-pilot-001.json)
 
 ```text
 Model-Author: OpenAI gpt-6.2-astra | model credit guide, operator instructions and pilot receipt

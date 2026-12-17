@@ -1,5 +1,7 @@
 # When should Worker hand off?
 
+> Study record. Decisions and commands below describe this experiment. See the [working ladder](../ladder.md) for current selections.
+
 The last useful action differed even between two attempts on the same assignment. One documentation reviewer wrote the correct verdict with 4.7 seconds left and then validated the JSON. It timed out without a handoff. The other had 29.7 seconds left with a valid JSON report on disk. Both blind readers identified the same unsupported finding in that report. Worker validated its shape and submitted it unchanged. The Maintainer rejected the verdict.
 
 This archive study supports giving Worker a realistic estimate of what a handoff costs. It gives little support for the harness deciding when the work is ready.
@@ -49,7 +51,7 @@ Use paired seeds on fresh internal packages with two situations represented: wor
 
 I would attach this probe to the next batch of internal Worker assignments. At the study cutoff, the exact recipe had 69 terminal trial summaries. The original inventory counted 68 jobs with collected results and missed one unclean attempt whose artifact collection failed. The four stage deadlines and 64 clean final requests are unchanged. Even eliminating every one would recover at most four missing handoffs in that archive, and two of those four artifacts still missed requirements or failed verification. The immediate payoff is learning whether a cheap cue helps without displacing a useful final edit.
 
-The [case index](../results/worker-handoff-decisions-001.json) records the exact job, package, seed, request and packet hashes, sealed choices, observed next tools and independent outcome. Its file comparison matches the bytes of terminal changed paths against the archived workspace before a request. That establishes when those bytes were present. Checks can add valuable evidence afterward, and incorrect bytes may persist all the way to review. Full packets stay in the local trace archive.
+The [case index](../../results/worker-handoff-decisions-001.json) records the exact job, package, seed, request and packet hashes, sealed choices, observed next tools and independent outcome. Its file comparison matches the bytes of terminal changed paths against the archived workspace before a request. That establishes when those bytes were present. Checks can add valuable evidence afterward, and incorrect bytes may persist all the way to review. Full packets stay in the local trace archive.
 
 ## What happened when Worker saw the timing
 
@@ -79,7 +81,7 @@ No recorded response contained a finish call. An unanswered terminal request rev
 
 The brief contributed a second difficulty. Both independent readers interpreted indented openers as outside the assignment. Several Workers treated the words *in scope are flush-left* as a reason to change them. After the first four jobs missed the cue window, we prepared a separate four-job delivery check with a wider window and an explicit scope clarification. Its predeclared trigger was a task state with zero exposures in the original panel. Both states received the original cue, so no follow-up jobs were dispatched.
 
-The cue remains experimental. Every control timed out, and the run showed no clean handoff gain from adding the timing message. A more informative repeat would use an internal job where the incumbent sometimes finishes cleanly and sometimes leaves a useful artifact without a handoff. The implementation was confined to frozen campaign packages. No default changed. The [case-level pilot results](../results/handoff-latency-cue-001.json) include the contract, package identities, per-request clock readings, delivered cues, and independent decisions.
+The cue remains experimental. Every control timed out, and the run showed no clean handoff gain from adding the timing message. A more informative repeat would use an internal job where the incumbent sometimes finishes cleanly and sometimes leaves a useful artifact without a handoff. The implementation was confined to frozen campaign packages. No default changed. The [case-level pilot results](../../results/handoff-latency-cue-001.json) include the contract, package identities, per-request clock readings, delivered cues, and independent decisions.
 
 ## What happened after the first green suite?
 
@@ -96,4 +98,4 @@ Some of that time bought evidence a maintainer could use. On exporter seed 19556
 
 The two Tabreport attempts show why the timing of a check matters. We also replayed the **earlier failing** workspace suite for each. Both earlier trees already passed the independent code gates. On seed 19550, Worker's subprocess test caught a real warning on stderr. Changing the package exports removed the warning and made all 44 workspace tests pass. On seed 19551, a new test requested the default JSON output while expecting CSV. Correcting the test made all 34 pass. Both corrections preceded the first green suite.
 
-For a future prompt experiment, ask Worker to name one outstanding contract question and the observation that would settle it before starting another check. A failed check with a clear consequence can justify a repair. An unchanged artifact can still gain useful handoff evidence. The clock above includes finalization and excludes tool execution. These replays establish artifact quality at the two snapshots. An early handoff's accuracy and time savings would require a live comparison. [Paired receipts, timings and snapshot identities](../results/worker-first-green-replay-001.json)
+For a future prompt experiment, ask Worker to name one outstanding contract question and the observation that would settle it before starting another check. A failed check with a clear consequence can justify a repair. An unchanged artifact can still gain useful handoff evidence. The clock above includes finalization and excludes tool execution. These replays establish artifact quality at the two snapshots. An early handoff's accuracy and time savings would require a live comparison. [Paired receipts, timings and snapshot identities](../../results/worker-first-green-replay-001.json)

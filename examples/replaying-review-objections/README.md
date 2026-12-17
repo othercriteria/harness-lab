@@ -13,7 +13,7 @@ python3 -S examples/replaying-review-objections/replay.py
 | 4,500 leading zeroes followed by 7 should produce one lookup for issue 7 and a packet containing issue 7. | Worker seed 19550 raised the 4,300-digit conversion error before any lookup or output. | The integrated exporter exited 0, made one lookup and wrote issue 7. | Confirmed. The original timed machine checks passed. |
 | A quoted CSV label containing `Team\rNorth` should survive as one field in one added row, with LF record endings. | Aider seed 19551 exited 0. Strict CSV parsing recovered the header and the expected row. | The reference quoted every cell. Its parsed rows and final LF agreed with the candidate. | Refuted. The original timed machine checks failed on other obligations. |
 
-The CSV candidate also emitted a module-import warning. The witness records the warning and judges the specific prediction about the output file. Output bytes differ between the two implementations because they quote fields differently. [Bound observations and exact output bytes](packet/capture.json) · [Original comparison and grades](../../docs/standard-worker-comparison.md#two-additional-seeds-on-each-of-two-ladder-tasks)
+The CSV candidate also emitted a module-import warning. The witness records the warning and judges the specific prediction about the output file. Output bytes differ between the two implementations because they quote fields differently. [Bound observations and exact output bytes](packet/capture.json) · [Original comparison and grades](../../docs/studies/standard-worker-comparison.md#two-additional-seeds-on-each-of-two-ladder-tasks)
 
 ## Repeat the executions
 

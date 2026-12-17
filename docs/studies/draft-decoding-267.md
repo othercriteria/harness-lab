@@ -1,5 +1,7 @@
 # Draft decoding on the RTX 4090
 
+> Study record. Decisions and commands below describe this experiment. See the [working ladder](../ladder.md) for current selections.
+
 The question in [#267](https://github.com/othercriteria/harness-lab/issues/267) was whether the DFlash 2 drafter buys ready-model time on the same Inkling weights. Both drafters had already passed a Worker task at depth two. The published H200 experiment used a block of eight with seven proposed tokens, which motivated testing greater draft depth on Ada. [Authors’ setup and results](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2)
 
 The replay used the original token IDs of two requests from the stock Inkling Worker’s `write-compressor` trace, 4,256 and 18,870 tokens. Each run generated exactly 384 tokens with greedy sampling and EOS ignored, first from a cold prompt and then twice from the same cached prefix. No generated actions were executed. A longer prefix here also means different task content. With only these two prompts, the contributions of length and content are unresolved. Backend and draft depth can also change the generated continuation through numerical differences.
@@ -60,6 +62,6 @@ Times include the canonical verifier. All 14 artifacts also passed the separate 
 DaisyRose with embedded MTP 2 completed the existing seed-19560 SQLite task in **288.4 seconds**, compared with **554.0 seconds** in the historical no-draft run. Mean decode throughput over completed model requests rose from 43.2 to 79.9 tokens/s and generated output fell from 22,476 to 20,086 tokens. The fixture, protocol, seed and warm request matched. The trials used different backend builds and sampled trajectories. Both passed 35 canonical tests and failed the same one of 33 supplemental checks: a differently cased existing ledger was treated as absent. The result changes the time cost of testing DaisyRose on harder tasks. It supplies no additional accepted SQLite artifact.
 
 
-[Replay and Worker measurements](../results/draft-decoding-267.json)
+[Replay and Worker measurements](../../results/draft-decoding-267.json)
 
 [Subsequent ladder and Terminal-Bench comparisons](draft-recipe-transfer.md)

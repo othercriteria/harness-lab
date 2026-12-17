@@ -1,12 +1,74 @@
-# Delegation artifact helpers: maintainer guide
+# Inspect a delegated job
 
-`harness_lab/delegation/artifacts.py` and `harness_lab/bounded_diff.py` produce bounded,
-reviewable artifacts for trusted outer delegation. Nothing in them imports
-candidate code, runs a shell, reads Git metadata, or writes to a checkout. The
-outer caller selects every input and writable path; a successful export is
-data, not approval.
+Start with the [receiving guide](receiving-repository.md) for preparation and dispatch. Once you have a job ID, [wait for cleanup](#wait-for-a-delegated-job), [read the terminal result](#reading-a-terminal-job-result) and [stage the patch](operations.md#stage-a-worker-submission-for-review). Review the complete files before deciding what to accept.
 
-## Workflow
+## Wait for a delegated job
+
+Run `python scripts/delegate_job.py wait JOB_ID --timeout 60` on the operator host. The timeout is the caller's observation budget in seconds. It defaults to 30 and accepts fractions. Use 0 for a single status check. The command reads status immediately and prints one JSON object on return. Between reads it sleeps for one second or the remaining time, whichever is shorter. The monotonic deadline bounds polling. A status read already in progress finishes before return. Its `status` member is the same projection as the `status` command, including `job_id`, `state` and `cleanup_verified`.
+
+| `wait_reason` | What the operator knows |
+| --- | --- |
+| `terminal_clean` | Execution reached a terminal state and job cleanup was verified. Inspect `status.state` for completed, failed, cancelled or timed out. Use `result JOB_ID` for submission and verifier evidence. Session restoration is a separate operation. |
+| `wait_timeout` | The observation budget expired while the job was still open. Run the same command with the same ID to continue observing. |
+| `operator_attention` | Status reports recovery required, or execution is terminal and verified cleanup is missing. Inspect the status and receipts before taking any recovery or restoration action. |
+
+All three observations exit successfully. Automation should branch on `wait_reason`. Invalid input or unreadable status fails the command. Stopping the wait leaves the Worker running. Cancellation, recovery and session close each require their own command.
+
+## Reading a terminal job result
+
+Run `python scripts/delegate_job.py result JOB_ID` on the workstation. The
+top-level `result` is the terminal envelope. Its `result` member contains the
+collection outcome when available. Read the sibling `trial_evidence` member
+to count execution even when export refused a submission.
+
+| Field in `trial_evidence` | What it establishes |
+| --- | --- |
+| `model_request_recorded` | `true` identifies a recorded first model request in the outer trace. The backend may never have returned a response. `false` requires verified closure before launch. `null` means unknown. |
+| `trial` | The outer trial directory containing an observed request or a verified terminal summary. |
+| `summary_sha256` | The digest of the terminal summary whose bytes matched the job’s closure receipt. |
+| `clean_agent_completion` | The boolean reported by that matched summary, or `null` if unavailable. |
+
+A Worker can finish cleanly and leave a file outside its allowed write set.
+In that case the job can report a clean handoff, failed collection and verified
+cleanup together. Count the attempt and preserve the collection error. A
+passing check or an applicable artifact needs its own bound evidence.
+For older receipts, the result command and Observatory reconstruct available
+facts from retained outer records when read. New receipts persist the facts at
+closure, so they remain readable even if the raw trace moves later.
+
+## Three distinct activities
+
+- **Validation/export** (`create_snapshot`, `export_candidate`): structural
+  checks and artifact normalization. No acceptance decision.
+- **Correctness review**: the outer reviewer's job, judging the complete
+  files and manifest.
+- **Applying a change**: a separate outer action. `check_application_base` is
+  a preflight check only; nothing here applies, and `applied` stays `false`.
+
+## Follow a delivery into the receiving repository
+
+Open the delegated job in Observatory and read **Delivery** above the timeline. The frozen verifier checked the original Worker submission. The Lab review identifies the selected artifact and any repairs. For a repaired submission, **View repaired patch** shows the bound diff when it fits the 128 KiB preview. The full artifact is available via the staging command. “Applied to checkout” records a local write. The receiving PR is where its maintainer decides what to take.
+
+After opening a receiving GitHub PR, the outer Maintainer can attach it to an applied job. Run this from the Lab repository. Supply the full commit you verified and describe the specific checks you ran against it.
+
+```sh
+python3 -m harness_lab.delegation.delivery "$job" --pr "$pr_url" \
+  --checkout "$receiving_checkout" --revision "$checked_commit" --checks "$observed_results"
+```
+
+The command compares the reviewed changed files and their modes with Git objects in the named checkout, records the commit and its tree, and reads the PR through the operator’s GitHub CLI. The check description is the Maintainer’s attestation. A PR head that has moved is displayed alongside the original checked revision. Opening or refreshing Observatory reads local receipts only. To refresh the observation after a receiving decision, run the following command. A failed GitHub lookup preserves the last successful observation and its timestamp.
+
+```sh
+python3 -m harness_lab.delegation.delivery "$job"
+```
+
+The observation lives in the outer job directory as `delivery.json`. A local-only job needs no GitHub configuration. For a closed alternative PR, follow the discussion to see whether parts were incorporated elsewhere. [Footsteps handoff example](../results/receiving-footsteps-243.md)
+
+## How Delegate captures a patch
+
+[Artifact helpers](../harness_lab/delegation/artifacts.py) and the [bounded diff renderer](../harness_lab/bounded_diff.py) treat candidate files as data. These are the library operations behind the workflow.
+
+### Snapshot and export
 
 1. **Select inputs and allowed writes.** Both lists are explicit and bounded:
    nonempty, at most 2048 entries, no duplicates, relative paths of at most
@@ -93,65 +155,3 @@ To rehearse the navigation case from this repository with Python 3.13 and Git:
 ```sh
 python3 -S -m unittest tests.test_observe.ObservatoryTests.test_archived_navigation_diff_applies_to_the_same_bytes
 ```
-
-## Wait for a delegated job
-
-Run `python scripts/delegate_job.py wait JOB_ID --timeout 60` on the operator host. The timeout is the caller's observation budget in seconds. It defaults to 30 and accepts fractions. Use 0 for a single status check. The command reads status immediately and prints one JSON object on return. Between reads it sleeps for one second or the remaining time, whichever is shorter. The monotonic deadline bounds polling. A status read already in progress finishes before return. Its `status` member is the same projection as the `status` command, including `job_id`, `state` and `cleanup_verified`.
-
-| `wait_reason` | What the operator knows |
-| --- | --- |
-| `terminal_clean` | Execution reached a terminal state and job cleanup was verified. Inspect `status.state` for completed, failed, cancelled or timed out. Use `result JOB_ID` for submission and verifier evidence. Session restoration is a separate operation. |
-| `wait_timeout` | The observation budget expired while the job was still open. Run the same command with the same ID to continue observing. |
-| `operator_attention` | Status reports recovery required, or execution is terminal and verified cleanup is missing. Inspect the status and receipts before taking any recovery or restoration action. |
-
-All three observations exit successfully. Automation should branch on `wait_reason`. Invalid input or unreadable status fails the command. Stopping the wait leaves the Worker running. Cancellation, recovery and session close each require their own command.
-
-## Reading a terminal job result
-
-Run `python scripts/delegate_job.py result JOB_ID` on the workstation. The
-top-level `result` is the terminal envelope. Its `result` member contains the
-collection outcome when available. Read the sibling `trial_evidence` member
-to count execution even when export refused a submission.
-
-| Field in `trial_evidence` | What it establishes |
-| --- | --- |
-| `model_request_recorded` | `true` identifies a recorded first model request in the outer trace. The backend may never have returned a response. `false` requires verified closure before launch. `null` means unknown. |
-| `trial` | The outer trial directory containing an observed request or a verified terminal summary. |
-| `summary_sha256` | The digest of the terminal summary whose bytes matched the job’s closure receipt. |
-| `clean_agent_completion` | The boolean reported by that matched summary, or `null` if unavailable. |
-
-A Worker can finish cleanly and leave a file outside its allowed write set.
-In that case the job can report a clean handoff, failed collection and verified
-cleanup together. Count the attempt and preserve the collection error. A
-passing check or an applicable artifact needs its own bound evidence.
-For older receipts, the result command and Observatory reconstruct available
-facts from retained outer records when read. New receipts persist the facts at
-closure, so they remain readable even if the raw trace moves later.
-
-## Three distinct activities
-
-- **Validation/export** (`create_snapshot`, `export_candidate`): structural
-  checks and artifact normalization. No acceptance decision.
-- **Correctness review**: the outer reviewer's job, judging the complete
-  files and manifest.
-- **Applying a change**: a separate outer action. `check_application_base` is
-  a preflight check only; nothing here applies, and `applied` stays `false`.
-
-## Follow a delivery into the receiving repository
-
-Open the delegated job in Observatory and read **Delivery** above the timeline. The frozen verifier checked the original Worker submission. The Lab review identifies the selected artifact and any repairs. For a repaired submission, **View repaired patch** shows the bound diff when it fits the 128 KiB preview. The full artifact is available via the staging command. “Applied to checkout” records a local write. The receiving PR is where its maintainer decides what to take.
-
-After opening a receiving GitHub PR, the outer Maintainer can attach it to an applied job. Run this from the Lab repository. Supply the full commit you verified and describe the specific checks you ran against it.
-
-```sh
-python3 -m harness_lab.delegation.delivery "$job" --pr "$pr_url" \
-  --checkout "$receiving_checkout" --revision "$checked_commit" --checks "$observed_results"
-```
-
-The command compares the reviewed changed files and their modes with Git objects in the named checkout, records the commit and its tree, and reads the PR through the operator’s GitHub CLI. The check description is the Maintainer’s attestation. A PR head that has moved is displayed alongside the original checked revision. Opening or refreshing Observatory reads local receipts only. To refresh the observation after a receiving decision, run the following command. A failed GitHub lookup preserves the last successful observation and its timestamp.
-
-```sh
-python3 -m harness_lab.delegation.delivery "$job"
-```
-
-The observation lives in the outer job directory as `delivery.json`. A local-only job needs no GitHub configuration. For a closed alternative PR, follow the discussion to see whether parts were incorporated elsewhere. [Footsteps handoff example](../results/receiving-footsteps-243.md)

@@ -10,7 +10,7 @@ python3 -S examples/whole-workload/score.py
 
 ## Replaying matched attempts
 
-This first comparison draws on the [draft-decoding transfer panel](../../docs/draft-recipe-transfer.md). It requires two fully accepted results each on Frame Decoder, the infeasible codec and the feasible codec. In round-robin order, take the next recorded seed for each unfilled task. Stop once all three quotas are filled. Every attempted seed contributes its ready-model and timed verification cost, including a failed handoff. A supported blocker counts on the infeasible task. The first-round profiles and seeds are listed in the receipt. All three recipes reached the quotas within the 240 s accounting budget.
+This first comparison draws on the [draft-decoding transfer panel](../../docs/studies/draft-recipe-transfer.md). It requires two fully accepted results each on Frame Decoder, the infeasible codec and the feasible codec. In round-robin order, take the next recorded seed for each unfilled task. Stop once all three quotas are filled. Every attempted seed contributes its ready-model and timed verification cost, including a failed handoff. A supported blocker counts on the infeasible task. The first-round profiles and seeds are listed in the receipt. All three recipes reached the quotas within the 240 s accounting budget.
 
 | Fixed stock Inkling recipe | Time to all six acceptances | Attempts charged |
 | --- | ---: | ---: |
@@ -52,7 +52,7 @@ Recompute the four episode scores from a clone with `python3 -S examples/whole-w
 
 ## Comparing future policies
 
-A larger campaign used this scorer to compare two fixed recipes across five tasks. It shows how quotas and per-task deficits distinguish recipes even when both exhaust their seeds. [DaisyRose and base Qwen on one Worker queue](../../docs/daisyrose-qualification.md)
+A larger campaign used this scorer to compare two fixed recipes across five tasks. It shows how quotas and per-task deficits distinguish recipes even when both exhaust their seeds. [DaisyRose and base Qwen on one Worker queue](../../docs/studies/daisyrose-qualification.md)
 
 Use the same suite clock for fresh-seed retries, selection informed by pooled results, and a Maintainer that conditions its next decision on the entire history. Charge time until failures are detected, including verification and review. Track per-task deficits so a cheap stream of easy successes cannot compensate for a missing task. Fresh seeds on familiar fixtures test repeatability. First-time routing claims need unseen tasks. [Fixed-recipe workload](https://github.com/othercriteria/harness-lab/issues/282) · [Pooled selection](https://github.com/othercriteria/harness-lab/issues/283) · [History-aware routing](https://github.com/othercriteria/harness-lab/issues/284)
 
@@ -66,4 +66,4 @@ Each episode has a name, clock description, per-task `quotas`, `budget_s`, `obse
 
 For each dispatch, record `task`, `seed`, `dispatch_offset_s` and optional local `run` and `trial` IDs. Add `pilot_return_offset_s` when the pilot exits. Publish `passed` and `verdict_s` together when the outer reviewer decides. All offsets use the same clock from the start of that episode. A positive verdict after the deadline leaves the quota unfilled. Missing phase times appear as a dash. Links open the existing local attempt page; an archived row without a run ID remains readable.
 
-The three-recipe Inkling comparison keeps testing all five tasks after a quota fills. Its eight-seed fixed panel illustrates why total successes, filled quota slots and occupied time can favor different recipes. [Overnight comparison and CPU replay](../../docs/inkling-overnight-workload.md)
+The three-recipe Inkling comparison keeps testing all five tasks after a quota fills. Its eight-seed fixed panel illustrates why total successes, filled quota slots and occupied time can favor different recipes. [Overnight comparison and CPU replay](../../docs/studies/inkling-overnight-workload.md)
