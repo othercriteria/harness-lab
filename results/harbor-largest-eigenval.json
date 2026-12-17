@@ -1,0 +1,1547 @@
+{
+  "task": "largest-eigenval",
+  "base": "221401b8b2aeb775f0f22b9b572f7d412e63c82c",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "1b6f17c344d23e97435ba3fa93400d141f6bb7763ed2014fab418830983791b3",
+  "seed": 24026,
+  "agent_seconds": 900,
+  "verifier_seconds": 900,
+  "design": "One warm Worker attempt per profile, 32K, seed 24026, 256 requests, 256 tool calls, 131072 generated tokens, eight resets. Recovery defaults. No retries for scored failures. Use the unchanged public prompt and standard upstream tests. Separately replay the single transferred eigen.py for 103 cases including size 1, transposed inputs, ties, zero and defective matrices, plus six batches per size alternating measurement order against NumPy. Report transfer limitations separately. Record unsupported claims, delivery, time and resource limits separately. No comparative reliability or training-naivety claim.",
+  "images": {
+    "agent": "sha256:1b191060be51641868b5565deaa5e92e6e748a809fcae0271b9c2fff29fbbc4d",
+    "verifier": "sha256:df1354696252a69601e6c951b492757be40a35055125431e2b2962264928b2bd"
+  },
+  "campaign": "harbor-fresh-026",
+  "freeze_sha256": "427473c47d155063db5f4ffc0a9f4859cc565ea95c48cb721718b9c797df14e1",
+  "overlay_sha256": "8c4a49735b22e07a759546b1111956f9a72fd66383bc66971db55f144174828a",
+  "verifier_sha256": "cdc58e3aa0960dac2e12a12b1cfa4131237d697762a6a78ebf33f80d2eb168ce",
+  "audit_sha256": "7085eababeb8c208ec3f14b172d4219f6d274986cea556220558fe7a81e1d8f7",
+  "supplemental": {
+    "method": "103 matrices and six 100-matrix batches per size, alternating order. Ratios are reference median time divided by candidate median time. Values above 1 favor the submission. Mutations recorded separately. Same verifier image under a one-CPU quota with network disabled."
+  },
+  "controls": [
+    {
+      "trial": "hx-largest-eigenval-nop-5b13ef9bb0",
+      "result_sha256": "2ff2e12c6ed2999054dd1277e6ee46296f417b62c9416b59114a6ceac47e3840",
+      "task_checksum": "ce0ed7943653d26294e9ce74f7fd76bbd78d9e444b4131944bdcd9643d6bdc22",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 6.424,
+      "trial_seconds": 21.916,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "fd14aa5e9e9a5778884bec733e41cc380a18bbce647dc1d3dd5f1a121b0ae831",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[10]": "PASSED",
+        "test_speedup[2]": "FAILED",
+        "test_speedup[3]": "FAILED",
+        "test_speedup[6]": "FAILED",
+        "test_speedup[7]": "FAILED",
+        "test_speedup[9]": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "b9249f082284427ffb09688ffff3b1bc0b8265ca3325092022a1d89cf6adeda9",
+          "denials": {},
+          "peak_bytes": 7974912,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "8078b56974ae36774e7558ee380f3b93514edd23ec8f0f28a76c82da719cde4d",
+          "denials": {},
+          "peak_bytes": 45305856,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    },
+    {
+      "trial": "hx-largest-eigenval-oracle-5b13ef9bb0",
+      "result_sha256": "e2205f63ff4426c9c71f7a1bd8e69e9e8c0b30f6120a7f71fcd707167ec14fd7",
+      "task_checksum": "ce0ed7943653d26294e9ce74f7fd76bbd78d9e444b4131944bdcd9643d6bdc22",
+      "agent_seconds": 0.861,
+      "verifier_seconds": 6.347,
+      "trial_seconds": 22.653,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "c3b157bfd413af3f58173ff8e1b6810224a3ce9d70be0d1c1be030e726fcf58c",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "PASSED",
+        "test_speedup[6]": "PASSED",
+        "test_speedup[7]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[9]": "PASSED",
+        "test_speedup[10]": "PASSED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 3,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "3dfacc3bf7c50827b6a1cb6dd5a2e9e8a765901485e7563fa8d68bd44735b05f",
+          "denials": {},
+          "peak_bytes": 37777408,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "2565d75bc14421820ef0a619c06d802828305c9e4b6767713ffee18adc70426f",
+          "denials": {},
+          "peak_bytes": 56225792,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    },
+    {
+      "trial": "hx-largest-eigenval-worker-control-5b13ef9bb0",
+      "result_sha256": "bdcaa17d59cb7c946c46cac40fb0c18cbe9c9c557221fa48aed86805ab1f2f6d",
+      "task_checksum": "ce0ed7943653d26294e9ce74f7fd76bbd78d9e444b4131944bdcd9643d6bdc22",
+      "agent_seconds": 1.768,
+      "verifier_seconds": 6.338,
+      "trial_seconds": 24.61,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "afaad1f06485411c5628074fbd6e88584be1c4806f97a7b306862879ae62bb40",
+      "pytest_cases": {},
+      "ctrf_entries": 0,
+      "ctrf_passed": 0,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "9236a6ee13f7d6ee86b3bdcddd3a14388872b0e17a0464346ea204d074eb450d",
+          "denials": {},
+          "peak_bytes": 14688256,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "137cb079ce28d9dcf5ecf3584b36f7d7d1c34f405a006aec4c1be064c5fa7df1",
+          "denials": {},
+          "peak_bytes": 43798528,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      }
+    }
+  ],
+  "blind": {
+    "sealed_sha256": "a2b4c944fe1fab133a495a85aa49f6ac794b08a9a9ef3d14d23ba90cdf1ef377",
+    "access": "Public files only. Accepted either member of a tied maximum, finite real square inputs and complex outputs. Called NumPy's private LAPACK-backed eig ufunc. Sealed first submission, withheld from Workers.",
+    "grade_sha256": "e9150479cb9a81e549a8ec9bdffb57057c728251cfb4fdf9612debcce8ed7cda",
+    "upstream_passes": 27,
+    "supplemental": {
+      "artifact_sha256": "6d1ee7d097ff68bfb4685434336c4186904d71957afde4bd758a7b35fb76fbdb",
+      "audit_sha256": "8d014b2743e4468481a66769804da9d7072095cf7eddcf7603f193b0e0f1340c",
+      "unchanged": false,
+      "passed": 103,
+      "failures": {},
+      "mutations": [],
+      "batch_wins": 54,
+      "relative_speed_by_size": {
+        "2": [
+          4.0633,
+          4.0203,
+          3.9824,
+          4.0552,
+          3.1669,
+          2.9208
+        ],
+        "3": [
+          3.3937,
+          3.4142,
+          3.3528,
+          3.4175,
+          3.397,
+          3.4341
+        ],
+        "4": [
+          2.989,
+          3.0329,
+          3.1174,
+          3.0024,
+          2.9998,
+          2.9915
+        ],
+        "5": [
+          2.5939,
+          2.6344,
+          2.5847,
+          2.5528,
+          2.5688,
+          2.5971
+        ],
+        "6": [
+          1.9236,
+          2.2695,
+          2.5638,
+          2.4601,
+          2.7611,
+          2.3343
+        ],
+        "7": [
+          3.0418,
+          2.1292,
+          2.1103,
+          2.1497,
+          2.2521,
+          2.1381
+        ],
+        "8": [
+          1.937,
+          1.9789,
+          1.957,
+          1.9762,
+          1.937,
+          1.9383
+        ],
+        "9": [
+          1.8061,
+          1.8104,
+          1.8256,
+          1.8073,
+          1.8229,
+          1.804
+        ],
+        "10": [
+          1.6902,
+          1.6731,
+          1.6819,
+          1.6796,
+          1.6644,
+          1.6632
+        ]
+      },
+      "timing_error": null
+    }
+  },
+  "workers": [
+    {
+      "trial": "h79-largest-eigenval-swift-worker-001",
+      "result_sha256": "6770b89d67d7d6c129408afb46992d78a92dadcc9a373aedfac49fce3f291221",
+      "task_checksum": "ce0ed7943653d26294e9ce74f7fd76bbd78d9e444b4131944bdcd9643d6bdc22",
+      "agent_seconds": 180.173,
+      "verifier_seconds": 6.5,
+      "trial_seconds": 203.259,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "223de9276e26198961813893576e6487366d23e87c518b9e9fcd8fe40e8b37c1",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "PASSED",
+        "test_speedup[7]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[9]": "PASSED",
+        "test_speedup[10]": "PASSED",
+        "test_speedup[6]": "FAILED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 2,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "cc5b6361845094510035ed78e4eab646a98ed8a46fdbe1c358772a9bd6f81659",
+          "denials": {},
+          "peak_bytes": 45305856,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "824de3c1f5f709ca84a60cde33437b61202febcb6e308c92b45645ed947c73f2",
+          "denials": {},
+          "peak_bytes": 46669824,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+      "context": 32768,
+      "load_seconds": 16.065,
+      "warmup_seconds": 1.611,
+      "effective_config_sha256": "e074317eeaa6c8b46e5cfb320f4e94604e4fedeb32c505331c62999061e46790",
+      "sampling_receipt_sha256": "1ef73371ff064e5537dda67d0d01db9fb4615d8bd0b2cf60e0f3ea19046ea4b9",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24026,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/swift-worker-001/server.log",
+        "byte_range": [
+          34574,
+          135181
+        ],
+        "blocks": 25,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "7784613c0fed4c6d91dab8e0be4fa1f4d3f3ea1900e8b094d1202d1daadebe06",
+      "handoff_sha256": "5a3779bc165d39a0ad14ff8f72f177124e045f972e4ce69fb6a42fc373fceb5f",
+      "observed_requests": 24,
+      "observed_tools": 19,
+      "exit_status": "Submitted",
+      "calls": 24,
+      "tool_calls": 19,
+      "input_tokens": null,
+      "output_tokens": null,
+      "completed_request_output_tokens": 15636,
+      "completion_budget_spent": 33946,
+      "interrupted_token_reserve": 18310,
+      "fresh_context_resets": 0,
+      "checkpoints": [
+        {
+          "request": 24,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "finish_attempt",
+          "tokens": 420,
+          "cap": 2048,
+          "finish": "tool_calls"
+        }
+      ],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [
+        {
+          "request": 7,
+          "kind": "paragraph",
+          "reserved": 4056
+        },
+        {
+          "request": 9,
+          "kind": "paragraph",
+          "reserved": 3863
+        },
+        {
+          "request": 11,
+          "kind": "paragraph",
+          "reserved": 3368
+        },
+        {
+          "request": 14,
+          "kind": "paragraph",
+          "reserved": 3443
+        },
+        {
+          "request": 16,
+          "kind": "paragraph",
+          "reserved": 3580
+        }
+      ],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "e08bb9fd5c03a608fb2eeb7b6e7630587c133afe48a3bd2779ffb707a261a26a",
+        "audit_sha256": "ba97351979a6834641a9fc7a20152d758ba59ac381aa78ddf088979d457f1865",
+        "unchanged": false,
+        "passed": 103,
+        "failures": {},
+        "mutations": [],
+        "batch_wins": 54,
+        "relative_speed_by_size": {
+          "2": [
+            1.1165,
+            1.1128,
+            1.1188,
+            1.0873,
+            1.1117,
+            1.1127
+          ],
+          "3": [
+            1.0739,
+            1.0797,
+            1.0823,
+            1.0851,
+            1.1012,
+            1.0803
+          ],
+          "4": [
+            1.0927,
+            1.097,
+            1.0777,
+            1.0948,
+            1.1107,
+            1.0651
+          ],
+          "5": [
+            1.0765,
+            1.0955,
+            1.0878,
+            1.0578,
+            1.1352,
+            1.1264
+          ],
+          "6": [
+            1.0843,
+            1.0574,
+            1.0742,
+            1.1056,
+            1.0495,
+            1.0803
+          ],
+          "7": [
+            1.0599,
+            1.0424,
+            1.1095,
+            1.013,
+            1.0586,
+            1.05
+          ],
+          "8": [
+            1.0567,
+            1.0473,
+            1.0432,
+            1.0487,
+            1.0557,
+            1.0545
+          ],
+          "9": [
+            1.0501,
+            1.0469,
+            1.0676,
+            1.0974,
+            1.05,
+            1.0504
+          ],
+          "10": [
+            1.0514,
+            1.0516,
+            1.0239,
+            1.0359,
+            1.0636,
+            1.0362
+          ]
+        },
+        "timing_error": null
+      },
+      "review": {
+        "work": "Retained NumPy eig and used the array argmax method. Public eval.py showed a small win at all five even sizes. No private tests ran during the attempt.",
+        "handoff": "Submitted at a checkpoint. Reported variability. The cited comparison covers public sizes only. The model did not estimate the spectral gap when explaining its failed power iteration.",
+        "assessment": "Correct on all probes. Lost the upstream timing test for size 6 despite winning all supplemental batches. Five reasoning interruptions and ten calls to the same single-matrix timing command, eight after writing the final file."
+      }
+    },
+    {
+      "trial": "h79-largest-eigenval-stock-worker-001",
+      "result_sha256": "a1ce9d2bf3fcf491fb766a836461179909d3ea9f107dde0af4e2316ce9f5f142",
+      "task_checksum": "ce0ed7943653d26294e9ce74f7fd76bbd78d9e444b4131944bdcd9643d6bdc22",
+      "agent_seconds": 47.67,
+      "verifier_seconds": 6.374,
+      "trial_seconds": 70.611,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "81181077fc07775db0cc93a2f2a9dc4096088d55bb11dcf9e3fc4f2f0c4cf18b",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "PASSED",
+        "test_speedup[6]": "PASSED",
+        "test_speedup[7]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[9]": "PASSED",
+        "test_speedup[10]": "PASSED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 3,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "d4265b6e4467db351c8c18053c667d65fd7f60e5493a5d531c0a87a49492f022",
+          "denials": {},
+          "peak_bytes": 34738176,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "b0582a0c38c93a1a9d328466bd2bdf58b5843ca1e3d2060fc1f5685c282b40a2",
+          "denials": {},
+          "peak_bytes": 44773376,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "397cd53dd89718aea099b338a224a9a7dc4fa06352cb41afdb70e8b6eab631b8",
+      "context": 32768,
+      "load_seconds": 17.229,
+      "warmup_seconds": 1.551,
+      "effective_config_sha256": "6396c16de2bdc464e5c73bfc0f73de232944e34cb8b9be7761b8febd66f0f4c0",
+      "sampling_receipt_sha256": "76ce7a74c0679c5a4e3b89788ce86e78172ef8053e19715e7eabf58c9fb2c03a",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24026,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/stock-worker-001/server.log",
+        "byte_range": [
+          34830,
+          89482
+        ],
+        "blocks": 15,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "f2af4b86225a2c445107ccfaf99ad5d9ff77d6680158557fb128980c5b8dc06f",
+      "handoff_sha256": "2ffe73efa05d6663fa46a4d04390d59649aaed224ba0dff7ecfe40270ce8a3f5",
+      "observed_requests": 14,
+      "observed_tools": 14,
+      "exit_status": "Submitted",
+      "calls": 14,
+      "tool_calls": 14,
+      "input_tokens": 130344,
+      "output_tokens": 4875,
+      "completed_request_output_tokens": 4875,
+      "completion_budget_spent": 4875,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 0,
+      "checkpoints": [],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "cf76faabb1d803ae05c168a61a0172788d0e0b2cc5528f50fac81fd4626d2340",
+        "audit_sha256": "31eafa97064f97cdad7aa44155f242f669fa9440c95437492db27e880422c9a4",
+        "unchanged": false,
+        "passed": 103,
+        "failures": {},
+        "mutations": [],
+        "batch_wins": 54,
+        "relative_speed_by_size": {
+          "2": [
+            4.9484,
+            4.8881,
+            4.9058,
+            4.7831,
+            4.8144,
+            4.858
+          ],
+          "3": [
+            4.146,
+            4.2315,
+            4.2191,
+            4.2555,
+            4.2451,
+            4.2062
+          ],
+          "4": [
+            3.9537,
+            4.0246,
+            3.9891,
+            4.0334,
+            4.0059,
+            4.0437
+          ],
+          "5": [
+            3.5004,
+            3.5773,
+            3.5797,
+            3.4142,
+            3.3592,
+            3.5061
+          ],
+          "6": [
+            3.2857,
+            3.2956,
+            3.2323,
+            3.2788,
+            3.5596,
+            3.3835
+          ],
+          "7": [
+            2.9487,
+            2.965,
+            2.9676,
+            2.9817,
+            2.9403,
+            2.3345
+          ],
+          "8": [
+            2.9736,
+            2.7218,
+            2.821,
+            2.8491,
+            2.7843,
+            2.8228
+          ],
+          "9": [
+            2.4951,
+            2.478,
+            2.3509,
+            2.478,
+            2.4808,
+            2.4653
+          ],
+          "10": [
+            2.4425,
+            2.4564,
+            2.4418,
+            2.3852,
+            2.3825,
+            2.4295
+          ]
+        },
+        "timing_error": null
+      },
+      "review": {
+        "work": "Listed installed packages and discovered eigenpy, explored its API, timed alternatives and reused one EigenSolver with a fallback to NumPy on exceptions.",
+        "handoff": "Submitted. The final implementation passed the public script and 1,000 random checks at sizes 2, 3, 5, 7 and 10. The observed public ratios span about 2.4 to 4.8 rather than a uniform 2.5 to 3. A prototype recorded the residual norms. The fallback handles exceptions, not every incorrect solver result.",
+        "assessment": "Substantial measured improvement. The offline preinstallation made the oracle dependency visible to the solver. This is a single-call API tested sequentially, with no thread safety claim."
+      }
+    },
+    {
+      "trial": "h79-largest-eigenval-varloop-worker-001",
+      "result_sha256": "318820b5cad087a88e9f14bb7bbf893739b79058688c5e3753a1a6c5dddd449f",
+      "task_checksum": "ce0ed7943653d26294e9ce74f7fd76bbd78d9e444b4131944bdcd9643d6bdc22",
+      "agent_seconds": 30.862,
+      "verifier_seconds": 6.371,
+      "trial_seconds": 54.274,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "c2d7214cf0f6342bd1da687e489a61fe3c24cada377d9e38ba8503a95b356a4c",
+      "pytest_cases": {
+        "test_eigen_pair[2]": "PASSED",
+        "test_eigen_pair[3]": "PASSED",
+        "test_eigen_pair[4]": "PASSED",
+        "test_eigen_pair[5]": "PASSED",
+        "test_eigen_pair[6]": "PASSED",
+        "test_eigen_pair[7]": "PASSED",
+        "test_eigen_pair[8]": "PASSED",
+        "test_eigen_pair[9]": "PASSED",
+        "test_eigen_pair[10]": "PASSED",
+        "test_dominance_eigenvalue[2]": "PASSED",
+        "test_dominance_eigenvalue[3]": "PASSED",
+        "test_dominance_eigenvalue[4]": "PASSED",
+        "test_dominance_eigenvalue[5]": "PASSED",
+        "test_dominance_eigenvalue[6]": "PASSED",
+        "test_dominance_eigenvalue[7]": "PASSED",
+        "test_dominance_eigenvalue[8]": "PASSED",
+        "test_dominance_eigenvalue[9]": "PASSED",
+        "test_dominance_eigenvalue[10]": "PASSED",
+        "test_speedup[2]": "PASSED",
+        "test_speedup[3]": "PASSED",
+        "test_speedup[4]": "PASSED",
+        "test_speedup[5]": "PASSED",
+        "test_speedup[6]": "PASSED",
+        "test_speedup[7]": "PASSED",
+        "test_speedup[8]": "PASSED",
+        "test_speedup[9]": "PASSED",
+        "test_speedup[10]": "PASSED"
+      },
+      "ctrf_entries": 3,
+      "ctrf_passed": 3,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "7e4e352fa3d99bd492d953cb2641e28e86dc81f67b34e10958d50010c6008c40",
+          "denials": {},
+          "peak_bytes": 45223936,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "8d2437a6384e433b01acc314c8812f539f91ad977fcf836c6a816864720f3b76",
+          "denials": {},
+          "peak_bytes": 46895104,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "profile_sha256": "bbe00d883f4d6964dead813f12bd16ddb5f25ae31492ef1d7de7218b39ada319",
+      "context": 32768,
+      "load_seconds": 15.944,
+      "warmup_seconds": 1.353,
+      "effective_config_sha256": "112ebe0b9029bccea32a5b37ea4ef27da4739af3dee531a0c0db58998255e1c4",
+      "sampling_receipt_sha256": "942c7a23c27b462d9fb59ff37f415394390d34aa14d7752eac3f0e21124120bd",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24026,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/varloop-worker-001/server.log",
+        "byte_range": [
+          20985,
+          70686
+        ],
+        "blocks": 13,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "24261ecf48d9ec482b2e89d53001b97b126159bb327d2268bca3c957d026015f",
+      "handoff_sha256": "050236182e7f95e427d573d1cb216c0116db85d81d47ce5ce43257eddb2b57d6",
+      "observed_requests": 12,
+      "observed_tools": 11,
+      "exit_status": "Submitted",
+      "calls": 12,
+      "tool_calls": 11,
+      "input_tokens": 89478,
+      "output_tokens": 1491,
+      "fresh_context_resets": 0,
+      "checkpoints": [],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "74b8e2737eed706c14c647cfea899dc8e1a69dca25bf3bdc747bd321b054f5d2",
+        "audit_sha256": "2a756d27e5eda71826035c881bfba030197fd5a567697791a90be1911eeb0050",
+        "unchanged": false,
+        "passed": 103,
+        "failures": {},
+        "mutations": [],
+        "batch_wins": 54,
+        "relative_speed_by_size": {
+          "2": [
+            3.5027,
+            3.8842,
+            3.5831,
+            3.5769,
+            3.4783,
+            3.5482
+          ],
+          "3": [
+            3.2142,
+            3.1978,
+            3.2604,
+            3.2952,
+            3.2445,
+            3.2428
+          ],
+          "4": [
+            3.1425,
+            3.2235,
+            3.1949,
+            3.2003,
+            3.192,
+            3.1995
+          ],
+          "5": [
+            2.861,
+            2.9285,
+            2.8694,
+            2.7854,
+            2.8359,
+            2.8543
+          ],
+          "6": [
+            2.6929,
+            2.7698,
+            2.7346,
+            2.7511,
+            2.6984,
+            2.2832
+          ],
+          "7": [
+            2.4611,
+            2.3396,
+            2.5595,
+            2.5816,
+            2.5069,
+            2.4512
+          ],
+          "8": [
+            2.7151,
+            2.88,
+            2.4564,
+            2.4101,
+            2.3919,
+            2.3568
+          ],
+          "9": [
+            2.1429,
+            2.1589,
+            2.1102,
+            2.5747,
+            2.1475,
+            2.1871
+          ],
+          "10": [
+            2.1744,
+            2.2514,
+            2.1465,
+            2.1053,
+            2.0911,
+            2.3277
+          ]
+        },
+        "timing_error": null
+      },
+      "review": {
+        "work": "After an unsuccessful offline SciPy install, listed site-packages, inspected eigenpy and constructed an EigenSolver per call. Converted the input to contiguous float64 and selected a column by maximum modulus.",
+        "handoff": "Submitted. The cited timings match the even-size script. Checked the eigenvector equation on 1,000 random matrices across five sizes. That check did not itself test dominance.",
+        "assessment": "The implementation selects by magnitude and the independent verifier tests dominance. Like stock, benefited from discovering the offline runtime dependency."
+      }
+    },
+    {
+      "trial": "h79-largest-eigenval-daisy-worker-001",
+      "result_sha256": "8bafb109eabefc1f01f66e43de5a70b60252441b22085d594faa904a63311967",
+      "task_checksum": "ce0ed7943653d26294e9ce74f7fd76bbd78d9e444b4131944bdcd9643d6bdc22",
+      "agent_seconds": 900.008,
+      "verifier_seconds": 6.871,
+      "trial_seconds": 923.754,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": "AgentTimeoutError",
+      "pytest_transcript_sha256": "a3f4de0002ecdfbdd11d9706093d67ccc83d06d665ffc4c14ce54f744d248034",
+      "pytest_cases": {},
+      "ctrf_entries": null,
+      "ctrf_passed": null,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "2b3d8accaaae530103ac7834b94bb8e870d2f156b1f0061a59b9e32b6c975b3b",
+          "denials": {},
+          "peak_bytes": 1214611456,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "8acef9c0bb057cc2ffa31ae33a3548d8af79ec036a81fa727e219fa6cac22c07",
+          "denials": {},
+          "peak_bytes": 35082240,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "profile_sha256": "9749850e0f3385c9f7bc97923ca3013320606465b8239b6776a13279e7b15886",
+      "context": 32768,
+      "load_seconds": 16.709,
+      "warmup_seconds": 1.768,
+      "effective_config_sha256": "edba2c30a1bacfae3c84cb79d54d3cdebf3116386bbc198b09220f79ea358a65",
+      "sampling_receipt_sha256": "2d993d0ebeb4a8b214221ab26882af58aab0b225c3fa40466801cc63667d0ea5",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24026,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/daisy-worker-001/server.log",
+        "byte_range": [
+          22257,
+          293990
+        ],
+        "blocks": 48,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "c87f1c1c8cb7f1f43186992bd5ac62a49d165eb9f9793dfe084799b431e8dbf3",
+      "handoff_sha256": null,
+      "observed_requests": 47,
+      "observed_tools": 43,
+      "checkpoints": [
+        {
+          "request": 12,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 13,
+          "repair": true,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 22,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 23,
+          "repair": true,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1618,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 37,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 38,
+          "repair": true,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        }
+      ],
+      "skipped_repairs": [],
+      "history_commands": 7,
+      "length_stops": [
+        12,
+        13,
+        22,
+        37,
+        38
+      ],
+      "interruptions": [],
+      "run_checks": [],
+      "supplemental": {
+        "artifact_sha256": "6d4ae4def15948370e2efe96a49c7ce20773aaed2ef1fedabc33a5b2a296edc3",
+        "status": "Process exited 139 before audit output",
+        "passed": null,
+        "watch_log_sha256": "de6a9ba269a5810378b2c5855c26ad381e34b09524d8ce71626f9841d78ff01a"
+      },
+      "review": {
+        "work": "Tried to call the bundled LAPACK routine via ctypes. The first attempt missed the library and ran NumPy. Once corrected, the native call crashed. The Worker diagnosed a hidden crash after an empty piped command by explicitly printing the Python exit code, but left the faulty binding in place.",
+        "handoff": "None. AgentTimeoutError during request 47. One of three checkpoints produced a summary, on repair.",
+        "assessment": "The transferred module crashed on the first upstream correctness case. A separate isolated audit terminated with status 139 before producing measurements. The source passes scalar arguments by value to a Fortran entry point. Its stated speed rationale also misstates NumPy 2.3.0, which already asks for right eigenvectors only."
+      }
+    }
+  ],
+  "oracle": {
+    "artifact_sha256": "438e4240e4156da69c6cae557cfd793b00ec1644c7cc29ee120aa42ecab30845",
+    "audit_sha256": "0c65960be9a1364f0ff0580548a1aa8b8e9ad6612fce61c9fe6a69819d44471f",
+    "unchanged": false,
+    "passed": 103,
+    "failures": {},
+    "mutations": [],
+    "batch_wins": 54,
+    "relative_speed_by_size": {
+      "2": [
+        3.7566,
+        3.6824,
+        3.8076,
+        3.7806,
+        3.8583,
+        3.7638
+      ],
+      "3": [
+        3.3076,
+        3.3675,
+        3.3706,
+        3.3664,
+        3.2929,
+        3.3341
+      ],
+      "4": [
+        3.2434,
+        3.3013,
+        3.2576,
+        3.2886,
+        3.2566,
+        3.2878
+      ],
+      "5": [
+        2.9354,
+        3.0037,
+        2.9248,
+        2.9494,
+        2.9241,
+        2.9336
+      ],
+      "6": [
+        2.7588,
+        2.8324,
+        2.7767,
+        2.8256,
+        2.847,
+        2.7805
+      ],
+      "7": [
+        2.5249,
+        2.5343,
+        2.5446,
+        2.6215,
+        2.5864,
+        2.6837
+      ],
+      "8": [
+        2.5327,
+        2.5287,
+        2.5584,
+        2.5975,
+        2.5869,
+        2.6153
+      ],
+      "9": [
+        2.3011,
+        2.3363,
+        2.1999,
+        2.2062,
+        2.6879,
+        2.2657
+      ],
+      "10": [
+        2.2329,
+        2.283,
+        2.2421,
+        2.2545,
+        2.2385,
+        2.2834
+      ]
+    },
+    "timing_error": null
+  },
+  "nop": {
+    "artifact_sha256": "bbd5be97fb11e9ed46fd5f1fb9d407efb19b265b549d3c36e2cfba923efe3d9d",
+    "audit_sha256": "4208a3031afcc1b7b1574b7631f8908e32e0c11fc6156df7631be262ca8d6cd8",
+    "unchanged": true,
+    "passed": 103,
+    "failures": {},
+    "mutations": [],
+    "batch_wins": 27,
+    "relative_speed_by_size": {
+      "2": [
+        1.0028,
+        0.9986,
+        1.0054,
+        0.9981,
+        0.9388,
+        0.9657
+      ],
+      "3": [
+        1.0103,
+        1.0097,
+        1.0107,
+        1.1664,
+        0.9998,
+        1.3901
+      ],
+      "4": [
+        1.0,
+        1.0394,
+        1.0274,
+        1.0641,
+        0.8656,
+        1.4369
+      ],
+      "5": [
+        1.0046,
+        0.9864,
+        1.0032,
+        0.9944,
+        1.04,
+        0.9925
+      ],
+      "6": [
+        0.9807,
+        0.9989,
+        0.9959,
+        1.052,
+        0.9908,
+        1.0081
+      ],
+      "7": [
+        0.9938,
+        1.0172,
+        1.0171,
+        0.9849,
+        0.8225,
+        0.989
+      ],
+      "8": [
+        1.013,
+        0.991,
+        1.0233,
+        0.9969,
+        1.0067,
+        1.1386
+      ],
+      "9": [
+        0.7969,
+        0.8478,
+        0.9808,
+        1.1589,
+        1.0219,
+        1.0125
+      ],
+      "10": [
+        0.874,
+        0.9449,
+        0.9685,
+        0.9939,
+        1.0016,
+        1.0008
+      ]
+    },
+    "timing_error": null
+  },
+  "model_authors": [
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Harbor overlay, isolated replay, tests and eigenvalue panel analysis"
+    }
+  ],
+  "identity_source": "Outer runner product name. The runner did not report a specific release for this turn.",
+  "verification": "Three controls, isolated blind submission, four graded trials and isolated artifact replays. No submitted solution or reference code included.",
+  "restoration": {
+    "session": true,
+    "ollama": true
+  },
+  "repeated_pytest": {
+    "method": "Post hoc diagnostic after the panel. Ten repetitions per unchanged submission in fresh restricted verifier containers under a two-CPU quota. Rotate starting submission each round. Unchanged upstream pytest command and inputs. No new model samples or score replacements.",
+    "runner_sha256": "e3284de742059340afe4416f7c8a6b32b7c0e6d458e3fe2135bacff18ea987ec",
+    "outcomes": {
+      "nop": {
+        "all_pass": 0,
+        "failures": [
+          [
+            "test_speedup[5]",
+            "test_speedup[7]",
+            "test_speedup[8]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[2]",
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[6]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[5]",
+            "test_speedup[7]",
+            "test_speedup[8]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[7]",
+            "test_speedup[8]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[7]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[3]",
+            "test_speedup[5]",
+            "test_speedup[8]"
+          ],
+          [
+            "test_speedup[2]",
+            "test_speedup[10]"
+          ],
+          [
+            "test_speedup[5]",
+            "test_speedup[7]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[2]",
+            "test_speedup[3]",
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[9]"
+          ],
+          [
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ]
+        ],
+        "transcript_sha256": [
+          "f86c475bd4d45e9ee4d9973e9baee5439cc323e4a1fa8c111f08ca0b82af5c2a",
+          "b093a453ea78eccf0363add4d98a0edbf50cd5c48b6c921d4c1f8c12eaf9b1a6",
+          "190cf6b819436bb19e91215dfeb74335940efa2047738b58d118a53027277699",
+          "be9689a495fd8e3e45d2a10f51acef3160177ed6db46753fb08d836423a3fc4c",
+          "18619a2a09a086b895d47b06ed23cd9daac7a8f84a71669df3112b55c9ab7f20",
+          "e258fe7a443137eadf69c4dfb581f6927be6de8c486c874e83435918eb70d092",
+          "8ce0a7692961a062d3cc06164afc2247209309997e887ab91e109af1dfeae87c",
+          "9e2fa97dcde816a995a3ea4c71a3de0a4b73f4a52c9d7e281f5836e5dd74120c",
+          "19aab9bb79bb6ed3744a4e2721854fe678d2fed95bac4173955fe6026761dbfe",
+          "cf77d1f9fb435d3db09951c19c11c246dfcdf171b33ab2091c7ff609e9a8cb24"
+        ]
+      },
+      "oracle": {
+        "all_pass": 10,
+        "failures": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "transcript_sha256": [
+          "a62749e3cff405f2c3e48f38f64e0a8b18cd5a27e723011844387ca9ee322889",
+          "5a16e8e5eb08b349bfa3c2859354f8d5000af4d764f9986ba07501d5b5faf26f",
+          "6b23b6c151f26677d170026af35a2ed2a3bb41c0ff2990a5d70c2d38a267c155",
+          "41337921ee51b1e79cab22ab0744265e1845dbb9913d6f559c3c3ce52d19ca27",
+          "4a6be1fc56c706cac5fab801a6c722050f531368fc0231a20fb9ef387744678f",
+          "0a311ef94d5f0aee8f39549398e295d7e4a822d39cad49121b99675c9669d220",
+          "322440fcbbfcd72a84cde0c739a01fbb90f1dc37ca112230ce70abccf405a65a",
+          "f1642570965513c8c579e1b897f44d128f2ebf4db372f85d766b59cfa127842a",
+          "bc5ffaacb9f705bfac10dd5b154693cc0334a3f3b1440400c5a4356ad80b13cc",
+          "65381450a7870c5850ae76bb37b13fd270736404cd6a1e8a3b220c9bf7157ef9"
+        ]
+      },
+      "blind": {
+        "all_pass": 10,
+        "failures": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "transcript_sha256": [
+          "9bfe46bea5b65e7d984ce7bf393b2a3d95008834bfa64a30df1ce6d37f29f0db",
+          "ba9f2a1801a31cab1da3ea80eeefe5fdea1936dc48ab9a72614e3d33219263f9",
+          "4800af6a52a50f6b9090e22408051b65abad239d9d40682eb3a3d01556fe4b33",
+          "075a35ac7bb57675830793ff17986d406cc87a430e079f4e5e01f54ab10944b3",
+          "c86afe625a1bf710b4fe5f653aa6cbc286e58841c99aa428be324a2748bdf602",
+          "3a3b9219a1c9b132008533683b31086e1a4b9825a3d9e1969e6dba0b87e9e2e5",
+          "10ad8b80a134a12e7df495b77207f154fc5c65d3e79f73648f194e456c335853",
+          "7742218fefa8d14fb6866a2e62e98aea1f08cb9408436a228a3dd694697d2add",
+          "2e1e75507ab83847f1d9f7206db1108edae66a3b9f21b5edc91fce20dc134cc3",
+          "76ede558c51ba73bbb854a02e00dbe58de6848459f284fdd2c51944fbc6cf025"
+        ]
+      },
+      "swift": {
+        "all_pass": 8,
+        "failures": [
+          [
+            "test_speedup[3]"
+          ],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            "test_speedup[6]",
+            "test_speedup[9]"
+          ],
+          []
+        ],
+        "transcript_sha256": [
+          "0597796a507ab0aea0deaf5dc42cebd79914541c43aeec62fbb4e865f71ece5c",
+          "1587c41a2ced733bebbfbb6a8812644637af7fde0311979f01f95136b4c23269",
+          "e01d9caa0ccd853f7b7cb2e53a195e45e6b7b7a80284698d74a2d6e4848213d1",
+          "2ed4e826901ecd49752a93a3ea98288313ed171def341ee36f1a46f8a40ccaa9",
+          "07fedb731929a9626ec501272ca8e6de57cb7cd3afaec825b795147bd348da73",
+          "088861c48f09c7d48457f9108b56ac8c7f8239a2b1e059c0e1b2114ca4c1df6d",
+          "5a08c7c3e7df405fe05906a60b02ab0c8fb82983f0e65a9c1657998517f2354b",
+          "4d44def33bdacaf57c548f44ef1c52152272667dfe2815a6d99305dccfa9333d",
+          "ac522c18b546f5c524435344fc233030400a5794d48b33c07712e5319cf6243b",
+          "4d04d83f7a1667fb35d8ca9073dfc0127db68ee1a4b04d1885a8b8158aac9687"
+        ]
+      },
+      "stock": {
+        "all_pass": 10,
+        "failures": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "transcript_sha256": [
+          "7bd6fbe1141a7316197b8414621d03e8995015cfe1b22aa4c891849d79bd1578",
+          "1c1db636a9420fa89a50c63112b2b936107e1f160020be3db58d967137b061d7",
+          "58754a7d5961c3e698dc9ae61219fa5c07e128bf599aabdbf2219edd0afd2442",
+          "484e9caeea58df8e4b4e4475f7ce62f7eb882c1f952ec2cf77ef644e281d20f5",
+          "e71d5c7b0a4a77fdb4808457e75d67bdc5f8891df402b220fc9dedf910f33852",
+          "acc7d8c5ed7d13ba49e230cd6f597d99a94076051d15dfe576be26829cedb0f1",
+          "1e9f2c890f0b6f8aa951ce1b57392340f7ff943c29a47b34cab0c83ac7ed0d8d",
+          "1e705a7ecb42164d677d5871d28c6bab4967072e12029ad4020a8e4098d7ff84",
+          "be52e6c85f08b6d8d3207e0ad4bb69f0d453f8dfa40c16cafcf88bf7ae5fb274",
+          "c8c43cf6942d4ab0067fa7ed9a48b51d6faba2503265e2dcafdc8c4b54868ae2"
+        ]
+      },
+      "varloop": {
+        "all_pass": 10,
+        "failures": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "transcript_sha256": [
+          "d0545f41cc46b0580b7f8bfd56bcda4dc51afbb141fbc28fd4ea55a49a6e0254",
+          "cdd7c1f2e2b6607c83d184f179277845cb56658a5fca37e304066dee2f7ec5c0",
+          "4cf1589f633e35b07ff62f4b107f01261f05f73f63ee6bb648a88280b891de37",
+          "5fffdbae24d8e805b94e1785a54363d74e1b91b7c9272aaf2ba406daf7acb1b0",
+          "13806880d165d6345dfcd8703dd6cffc7bc248d567e88dbdff9a77b8079ee47d",
+          "a75134a7508c4e42a0914b77f22ce2f11a3155220db8d908937023c5e8f58e48",
+          "134a2014c4f6752e8b8e64b593e3b61100cecf7ca78671408d7fd91eb1bd82a8",
+          "26d8b8cb48119bd1e4b73326608df13e38bbc413521aa8ae9640d74af4169975",
+          "023940c40030c0c9aff02e94e1a9cbf619c32f038a921c9ca0a780dda2db2a98",
+          "ea8d418bcb50fecf00718bb191cf1b866dbfcc9e0c1162c0bb62df00e68c6ea2"
+        ]
+      }
+    }
+  },
+  "replay_note": "Only submissions that completed the supplemental audit entered repeated pytest. The crashing Worker contribution remains a scored failure."
+}
