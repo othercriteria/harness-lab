@@ -127,8 +127,19 @@ class PreloopTests(unittest.TestCase):
                 opts.worker_reasoning_loop,
                 opts.worker_preloop_recovery,
                 opts.worker_paragraph_copies,
+                direct_checkpoint_repair=opts.worker_direct_checkpoint_repair,
             )
 
+        daisy = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
+        flag = ["--worker-direct-checkpoint-repair"]
+        direct = resolve(daisy, flag)
+        self.assertTrue(direct["direct_checkpoint_repair"])
+        self.assertEqual(resolve(daisy, p.loop_flags(**direct)), direct)
+        self.assertNotIn("direct_checkpoint_repair", resolve(daisy, []))
+        with self.assertRaisesRegex(ValueError, "DaisyRose"):
+            resolve(p.INKLING_PROFILE, flag)
+        with self.assertRaisesRegex(ValueError, "DaisyRose"):
+            p.loop_policy("pi", daisy, direct_checkpoint_repair=True)
         off = {"reasoning_loop": False, "preloop_recovery": False}
         defaults = {
             *p.ACCELERATED_INKLING,

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parents[2]
+DAISY_MTP_PROFILE = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
 FLASH_NEXT_PROFILE = "flash-next-mapped-32k"
 GPT_OSS_LOW_PROFILE = "gpt-oss120b-low-24k-cpu28-ub512-fit3072"
 QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
@@ -42,7 +43,7 @@ REGISTRY_SAMPLED_WORKER_PROFILES = (
     *INKLING_DSPARK7_PROFILES,
     "inkling-iq4nl-b13171-32k-dflash2-n7",
     *SWIFT_DSPARK7_PROFILES,
-    "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+    DAISY_MTP_PROFILE,
     "tml-varloop-iq4nl-32k-pass3-zero-budget",
     "tml-varloop-iq4nl-64k-pass3-zero-budget",
 )
@@ -151,6 +152,11 @@ def supports_cancellation_accounting(profile_name, profile):
 
 def add_loop_arguments(parser):
     parser.add_argument(
+        "--worker-direct-checkpoint-repair",
+        action="store_true",
+        help="Disable thinking only on the existing checkpoint repair turn (experimental DaisyRose MTP 2 Worker)",
+    )
+    parser.add_argument(
         "--worker-reasoning-loop",
         action=argparse.BooleanOptionalAction,
         default=None,
@@ -171,8 +177,16 @@ def add_loop_arguments(parser):
 
 
 def loop_policy(
-    runner, profile, reasoning_loop=None, preloop_recovery=None, paragraph_copies=None
+    runner,
+    profile,
+    reasoning_loop=None,
+    preloop_recovery=None,
+    paragraph_copies=None,
+    *,
+    direct_checkpoint_repair=False,
 ):
+    if direct_checkpoint_repair and (runner != "worker" or profile != DAISY_MTP_PROFILE):
+        raise ValueError("Direct checkpoint repair requires the DaisyRose MTP 2 Worker")
     if runner != "worker":
         if any(
             v is not None for v in (reasoning_loop, preloop_recovery, paragraph_copies)
@@ -191,13 +205,21 @@ def loop_policy(
             "--worker-paragraph-copies requires loop detection and 3 or 6 copies"
         )
     policy = {"reasoning_loop": enabled, "preloop_recovery": retain}
+    if direct_checkpoint_repair:
+        policy["direct_checkpoint_repair"] = True
     if enabled:
         policy["paragraph_copies"] = paragraph_copies or (3 if qualified else 6)
     return policy
 
 
-def loop_flags(reasoning_loop=None, preloop_recovery=None, paragraph_copies=None):
-    args = []
+def loop_flags(
+    reasoning_loop=None,
+    preloop_recovery=None,
+    paragraph_copies=None,
+    *,
+    direct_checkpoint_repair=False,
+):
+    args = ["--worker-direct-checkpoint-repair"] if direct_checkpoint_repair else []
     for name, value in (
         ("worker-reasoning-loop", reasoning_loop),
         ("worker-preloop-recovery", preloop_recovery),

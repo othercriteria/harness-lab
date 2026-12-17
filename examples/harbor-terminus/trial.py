@@ -146,6 +146,7 @@ async def run_trial(root, args, parser):
         args.worker_reasoning_loop,
         args.worker_preloop_recovery,
         args.worker_paragraph_copies,
+        direct_checkpoint_repair=args.worker_direct_checkpoint_repair,
     )
     if (
         args.worker_profile != QWEN_PROFILE or args.seed != 19550
