@@ -37,7 +37,13 @@ allow_internet = true
         ):
             self.assertFalse(env["allow_internet"])
             self.assertEqual(
-                env["env"], {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+                env["env"],
+                {
+                    "OPENBLAS_NUM_THREADS": "1",
+                    "OMP_NUM_THREADS": "1",
+                    "PIP_NO_INDEX": "1",
+                    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+                },
             )
             self.assertEqual(
                 env["docker_image"], f"harness078/raman-fitting-{role}:wheelhouse-1"
@@ -57,6 +63,8 @@ allow_internet = true
 [environment.env]
 OPENBLAS_NUM_THREADS = "2"
 EXTRA = "untouched"
+PIP_FIND_LINKS = "/opt/local"
+PIP_NO_INDEX = "0"
 [solution.env]
 """
         for task in (
@@ -72,13 +80,18 @@ EXTRA = "untouched"
                 result = tomllib.loads(prepare.offline_manifest(source, task))
                 expected = tomllib.loads(source)["environment"]["env"]
                 verifier = result["verifier"]["environment"]
+                expected["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
                 if task == "fix-git":
-                    self.assertNotIn("env", verifier)
+                    self.assertEqual(verifier["env"], prepare.OFFLINE_PIP)
                 else:
                     expected["OMP_NUM_THREADS"] = "1"
                     self.assertEqual(
                         verifier["env"],
-                        {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
+                        {
+                            **prepare.OFFLINE_PIP,
+                            "OPENBLAS_NUM_THREADS": "1",
+                            "OMP_NUM_THREADS": "1",
+                        },
                     )
                     with self.assertRaisesRegex(ValueError, "thread defaults"):
                         prepare.offline_manifest(
@@ -155,7 +168,7 @@ source $HOME/.local/bin/env
                 script.replace("pyarrow==22", "pyarrow==23"), extra
             )
 
-    def prepare_overlay(self, task):
+    def prepare_overlay(self, task, *, instruction=None, stage_wheels=False):
         base = f"alexgshaw/{task}@sha256:{prepare.TASKS[task]['digest']}"
         info = [{"Id": "test", "Config": {"WorkingDir": "/app"}, "RepoDigests": [base]}]
         directory = tempfile.TemporaryDirectory()
@@ -164,6 +177,8 @@ source $HOME/.local/bin/env
         source = root / "source"
         (source / "tests").mkdir(parents=True)
         (source / "tests/test.sh").write_text("upstream launcher")
+        if instruction is not None:
+            (source / "instruction.md").write_text(instruction)
         (source / "task.toml").write_text(
             "artifacts = []\n[verifier]\n[environment]\ncpus = 1\n"
             f'docker_image = "alexgshaw/{task}:test"\nallow_internet = true\n'
@@ -178,7 +193,7 @@ source $HOME/.local/bin/env
             ),
         ):
             run.return_value.returncode = 0
-            prepare.prepare_task(root, task, source)
+            prepare.prepare_task(root, task, source, stage_wheels=stage_wheels)
 
         return root / "build" / task
 
@@ -196,7 +211,22 @@ source $HOME/.local/bin/env
             prepare.offline_verifier(original)
 
     def test_eigenvalue_overlay_shares_runtime_but_only_grades_submitted_module(self):
-        build = self.prepare_overlay("largest-eigenval")
+        instruction = (
+            "First line.\nYou may install system-wide python packages or even use other "
+            "languages, but the entrypoint must be a Python function in /app/eigen.py.\nLast line."
+        )
+        build = self.prepare_overlay("largest-eigenval", instruction=instruction)
+        root = build.parents[1]
+        text = (root / "prepared" / build.name / "instruction.md").read_text()
+        self.assertEqual((root / "source/instruction.md").read_text(), instruction)
+        self.assertTrue(text.startswith("First line.\n"))
+        self.assertTrue(text.endswith("\nLast line."))
+        self.assertIn("transfers only /app/eigen.py", text)
+        self.assertNotIn("eigenpy", text)
+        self.assertNotIn("system-wide", text)
+        for changed in ("Other contract", instruction * 2):
+            with self.assertRaisesRegex(ValueError, "delivery instructions"):
+                self.prepare_overlay("largest-eigenval", instruction=changed)
         artifacts = json.loads((build / "overlay.json").read_text())["trial_artifacts"]
         self.assertEqual(artifacts, ["/app/eigen.py"])
         lock = (build / "requirements.lock").read_text()
@@ -210,6 +240,16 @@ source $HOME/.local/bin/env
         self.assertNotIn("rm /app/eigen.py", agent)
         self.assertIn("rm /app/eigen.py /app/eval.py", verifier)
         self.assertIn("COPY tests /tests", verifier)
+
+    def test_staged_wheels_remain_available_with_runtime_index_disabled(self):
+        build = self.prepare_overlay("raman-fitting", stage_wheels=True)
+        dockerfile = (build / "Dockerfile").read_text()
+        self.assertIn("pip download", dockerfile)
+        self.assertIn("PIP_FIND_LINKS=/opt/wheels", dockerfile)
+        manifest = build.parents[1] / "prepared" / build.name / "task.toml"
+        env = tomllib.loads(manifest.read_text())["environment"]["env"]
+        self.assertEqual(env["PIP_NO_INDEX"], "1")
+        self.assertNotIn("PIP_FIND_LINKS", env)
 
     def test_circuit_verifier_uses_only_the_transferred_gates(self):
         build = self.prepare_overlay("circuit-fibsqrt")
