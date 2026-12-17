@@ -61,6 +61,7 @@ EXTRA = "untouched"
 """
         for task in (
             "distribution-search",
+            "largest-eigenval",
             "portfolio-optimization",
             "multi-source-data-merger",
             "gcode-to-text",
@@ -180,6 +181,35 @@ source $HOME/.local/bin/env
             prepare.prepare_task(root, task, source)
 
         return root / "build" / task
+
+    def test_system_pytest_preserves_invocation_and_rejects_dependency_drift(self):
+        install = (
+            "pip install pytest==8.4.1 pytest-json-ctrf==0.3.5 --break-system-packages"
+        )
+        invoke = "python -m pytest --ctrf /logs/verifier/ctrf.json /tests/test_outputs.py -rA\n"
+        original = f"{install}\n{invoke}"
+        self.assertEqual(prepare.offline_verifier(original, system_pytest=True), invoke)
+        for modified in (invoke, original * 2, original.replace("8.4.1", "9.0.0")):
+            with self.subTest(modified=modified), self.assertRaises(ValueError):
+                prepare.offline_verifier(modified, system_pytest=True)
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(original)
+
+    def test_eigenvalue_overlay_shares_runtime_but_only_grades_submitted_module(self):
+        build = self.prepare_overlay("largest-eigenval")
+        artifacts = json.loads((build / "overlay.json").read_text())["trial_artifacts"]
+        self.assertEqual(artifacts, ["/app/eigen.py"])
+        lock = (build / "requirements.lock").read_text()
+        for pin in ("numpy==2.3.0", "eigenpy==3.10.3", "pytest==8.4.1"):
+            self.assertIn(pin + " --hash=sha256:", lock)
+        stages = (build / "Dockerfile").read_text()
+        agent, verifier = stages.split("FROM runtime AS verifier")
+        self.assertIn("FROM runtime AS agent", agent)
+        self.assertIn("import eigenpy", agent)
+        self.assertNotIn("COPY tests", agent)
+        self.assertNotIn("rm /app/eigen.py", agent)
+        self.assertIn("rm /app/eigen.py /app/eval.py", verifier)
+        self.assertIn("COPY tests /tests", verifier)
 
     def test_circuit_verifier_uses_only_the_transferred_gates(self):
         build = self.prepare_overlay("circuit-fibsqrt")

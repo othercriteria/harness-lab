@@ -155,3 +155,8 @@ artifacts = [
 [circuit-fibsqrt]
 digest = "29783439f529eaed2145592f15af7a2281161528860392a382c825489030ae3a"
 artifacts = ["/app/gates.txt"]
+
+[largest-eigenval]
+digest = "cb9e3e3b09d0783f3bbcfeec8d77bc32d3791204fb2be6650b19be4fbc082b2e"
+numerical_threads = 1
+artifacts = ["/app/eigen.py"]

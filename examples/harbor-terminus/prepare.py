@@ -78,7 +78,17 @@ def offline_manifest(config, task, image_tag="1"):
     return config
 
 
-def offline_verifier(script, extra=(), *, install_git=False):
+def offline_verifier(script, extra=(), *, install_git=False, system_pytest=False):
+    if system_pytest:
+        # largest-eigenval already uses the image interpreter. Keep the exact
+        # pytest invocation, timing checks and reward handling.
+        install = (
+            "pip install pytest==8.4.1 pytest-json-ctrf==0.3.5 --break-system-packages"
+        )
+        if script.splitlines().count(install) != 1 or extra or install_git:
+            raise ValueError("Unexpected system pytest installer")
+        return script.replace(install + "\n", "")
+
     # Remove only the admitted upstream installer. Preserve task-specific setup,
     # pytest arguments, working-directory checks and the original reward logic.
     packages = ("curl", "git") if install_git else ("curl",)
@@ -245,6 +255,7 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         (source / "tests/test.sh").read_text(),
         overlay.get("verifier_extra", ()),
         install_git=task == "merge-diff-arc-agi-task",
+        system_pytest=task == "largest-eigenval",
     )
     if stage_wheels and not overlay.get("pip"):
         raise ValueError(f"No wheel dependencies declared for {task}")
@@ -326,6 +337,24 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
+    if task == "largest-eigenval":
+        # Install the oracle library offline for everyone. Match the upstream
+        # interpreter and NumPy build on both sides of the timing comparison.
+        lock = Path(__file__).with_name("eigen-verifier-linux-amd64.txt")
+        shutil.copyfile(lock, build / "requirements.lock")
+        dockerfile = (
+            f"FROM {base} AS runtime\n"
+            "RUN --mount=type=bind,source=requirements.lock,target=/requirements.lock "
+            "grep -E '^(cmeel|cmeel-boost|eigenpy|numpy)==' /requirements.lock > /tmp/runtime.lock && "
+            "python -m pip install --no-cache-dir --only-binary=:all: --require-hashes "
+            "-r /tmp/runtime.lock && rm /tmp/runtime.lock && python -c 'import eigenpy'\n"
+            + agent_stage.replace(f"FROM {base} AS agent", "FROM runtime AS agent")
+            + "FROM runtime AS verifier\n"
+            "RUN --mount=type=bind,source=requirements.lock,target=/requirements.lock "
+            "python -m pip install --no-cache-dir --only-binary=:all: --require-hashes "
+            "-r /requirements.lock && rm /app/eigen.py /app/eval.py\n"
+            "COPY tests /tests\n"
+        )
     if task == "query-optimize":
         # This upstream test reads only image fixtures. Certify it before removing the
         # image database so that runtime checks always see the transferred database.
