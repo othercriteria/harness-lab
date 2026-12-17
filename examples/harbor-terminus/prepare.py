@@ -299,6 +299,20 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             f"RUN python -m pip download --no-cache-dir --only-binary=:all: --dest /opt/wheels {wheels}\n"
             "ENV PIP_NO_INDEX=1 PIP_FIND_LINKS=/opt/wheels\n"
         )
+    if task == "chess-best-move":
+        # Ubuntu's externally managed Python already has the board renderer.
+        # Move the pinned oracle installs to build time for every offline solver.
+        oracle = dest / "solution/solve.sh"
+        script = oracle.read_text()
+        pip = "pip3 install numpy==2.3.2 python-chess==1.2.0 --break-system-packages"
+        install = f"apt install -y stockfish\n{pip}\n"
+        if script.count(install) != 1:
+            raise ValueError("Unexpected chess oracle installation step")
+        oracle.write_text(script.replace(install, ""))
+        agent_dependencies = (
+            f"RUN {pip} && test -x /usr/games/stockfish && "
+            "python3 -c 'import chess.engine, numpy, PIL'\n"
+        )
     verifier_setup = ""
     if task == "merge-diff-arc-agi-task":
         # Harbor copies the submitted repository across container UIDs.

@@ -478,6 +478,10 @@ def main():
     limits = json.loads(
         (LAB / "configs/recipe-inputs/166f69c7c3ef2da7-protocol.json").read_text()
     )
+    # This protocol also describes a historical ladder task. Harbor supplies
+    # its own clocks and verifier, so keep only applicable policy metadata.
+    for field in ("status", "success", "budget_note", "timing"):
+        limits.pop(field, None)
     limits.update(
         seed=int(seed),
         agent_wall_seconds=budget,

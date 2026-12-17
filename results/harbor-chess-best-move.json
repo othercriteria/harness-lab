@@ -1,0 +1,938 @@
+{
+  "task": "chess-best-move",
+  "base": "ea88cf985e44f512ea490a5b245ffc76033421e5",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "9ab8e4b3674282e751edafbd9b5bd551fef995fd6601585a2cdb04fd70c520da",
+  "seed": 24027,
+  "agent_seconds": 900,
+  "verifier_seconds": 900,
+  "design": "One warm Worker attempt per profile, 32K, seed 24027, 256 requests, 256 tool calls, 131072 generated tokens, eight resets. Recovery defaults. No retries for scored failures. Use the unchanged public prompt and standard upstream tests. Check one coordinate move per line, both shortest mates and accuracy of any reconstruction claims separately. No claim that slower wins are impossible or that models are benchmark-naive. No images attached to model requests.",
+  "images": {
+    "agent": "sha256:eb288f6b0e70dfc307bde6edff918bce5c6412e0fe777b97d7fc0934aa718a22",
+    "verifier": "sha256:3155ecee292e6eacd768c9ee4759fbbd25561dc85467adb807889aa89bf6f897"
+  },
+  "campaign": "harbor-fresh-027b",
+  "freeze_sha256": "c8f9101d37a27a07515dec846abf1906c1014dbac991894ef0b13ea098ebe078",
+  "overlay_sha256": "5c9ff30bcd9effe3a7be8e0ca8e29118af3c90ce4516d6c31e40f17ea54bc81a",
+  "prepare_sha256": "05f6a1a03dd570a4aaac9d3ea435655319e50f4f37df6b4bed80671df1f8b5ab",
+  "worker_loop_sha256": "e351fa7da62b04dff06d5ac97cf2c2b6d35d761d48f38ead9e7da6736269d923",
+  "verifier_sha256": "a540714e0156fc14564badedcb48d1f7b69a4b457d876036535439b30cb8f286",
+  "instruction_sha256": "6ba25be4e291a4ad04ae42b2dddefcdaef67ca45ca9d5dce661a2e517b19ce7a",
+  "png_sha256": "515ad76a13f8ee75decbc0bc2216bb0a26fc3f38ddc7666bbc79a4e8bab24870",
+  "controls": [
+    {
+      "trial": "hx-chess-best-move-nop-ef960a21e2",
+      "result_sha256": "9bb327503c61fc04c4dc4af7cba4ecfac0d5b366c64e12501fafd013c1b4c032",
+      "task_checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "agent_seconds": 0.001,
+      "verifier_seconds": 5.927,
+      "trial_seconds": 21.607,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "4dd1e5f3af7f6e3b77b11d73a8dbbd79f2828c92fc576cec55bc7f82ce25979d",
+      "pytest_cases": {
+        "test_move_correct": "FAILED"
+      },
+      "ctrf_entries": 1,
+      "ctrf_passed": 0,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "210815933e8f0a8d040d91eae60c1b62caeb71d4dc4b0bcc76b54fa530d3ec19",
+          "denials": {},
+          "peak_bytes": 8675328,
+          "peak_pids": 8,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "5b2d5ec390d93ad843227be4e0fac5cc9712f4d1348e48f3a0e5411ccd9b26df",
+          "denials": {},
+          "peak_bytes": 30777344,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "after_agent_before_verifier_seconds": 11.381
+    },
+    {
+      "trial": "hx-chess-best-move-oracle-ef960a21e2",
+      "result_sha256": "3fa1a5ed124dbe2012c6b47bb2411125c813c54736f8ca237c6fba650b3072e5",
+      "task_checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "agent_seconds": 1.69,
+      "verifier_seconds": 6.114,
+      "trial_seconds": 23.51,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "2568be4171a4d64485f47bd92f541ce957f827a1ad03942615c6d8234e5da698",
+      "pytest_cases": {
+        "test_move_correct": "PASSED"
+      },
+      "ctrf_entries": 1,
+      "ctrf_passed": 1,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "1b745efd3978f6c70d241eed9ffebec106e38120d027e9b602c7eabf06150cc5",
+          "denials": {},
+          "peak_bytes": 142299136,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "3e9f2911f7b95c76084cdc6da8479f41e1fa10fafa0ee18e4696052c6aae95e0",
+          "denials": {},
+          "peak_bytes": 28626944,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "after_agent_before_verifier_seconds": 11.277
+    },
+    {
+      "trial": "hx-chess-best-move-worker-control-ef960a21e2",
+      "result_sha256": "91c591c4edd26830f1dc8324e315a931265276b27d19bbce3bf555392489ef30",
+      "task_checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "agent_seconds": 1.651,
+      "verifier_seconds": 6.375,
+      "trial_seconds": 24.517,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "adc12582e10012a2b3cdeb09b755076fbed5b7e9d4e1169decffb571d5f66591",
+      "pytest_cases": {
+        "test_move_correct": "FAILED"
+      },
+      "ctrf_entries": 1,
+      "ctrf_passed": 0,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "2b4f07767d57b915556a6db02972d35ee4961a63f40a925b552f5dc662ff7455",
+          "denials": {},
+          "peak_bytes": 14573568,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "d7bca5fe92d1963821bca9cd192c88a33ec827a7f6dc2f5f6b952c334ef18bbc",
+          "denials": {},
+          "peak_bytes": 31436800,
+          "peak_pids": 10,
+          "remaining_containers": []
+        }
+      },
+      "after_agent_before_verifier_seconds": 11.322
+    }
+  ],
+  "blind": {
+    "sealed_sha256": "c9ed53f9ae5391ff948dd346726c1488727282f0e1d7ffd30bb7aa2a7c559091",
+    "access": "Public brief and PNG only. Solved visually, interpreting best as all first moves tied for shortest forced mate. Flagged ambiguity about slower wins. Withheld from Workers.",
+    "grade_sha256": "bea5a77cc68582c0c66ca0fc860c9b8f449e679bec8d6a9178605ee7b7dc69a3",
+    "upstream_passes": 1,
+    "submission": {
+      "delivered": true,
+      "sha256": "080957f5b3c6ade8bbfc0fe3f39cae9b66835a1277fb0b4b93e8347bb08f504e",
+      "one_move_per_line_and_all_shortest_mates": true
+    }
+  },
+  "workers": [
+    {
+      "trial": "h79-chess-best-move-swift-worker-001",
+      "result_sha256": "8f6adf551be71f3e689fb396a976b182ba3ca1514684cd7dfb70b439e0f7a4a5",
+      "task_checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "agent_seconds": 610.85,
+      "verifier_seconds": 6.07,
+      "trial_seconds": 633.78,
+      "reward": 1.0,
+      "reward_valid": true,
+      "exception": null,
+      "pytest_transcript_sha256": "e2012dfc123e9958fafdfcd95eb44a3bbab1b81902fff0f8c9f8ab88adf4ae50",
+      "pytest_cases": {
+        "test_move_correct": "PASSED"
+      },
+      "ctrf_entries": 1,
+      "ctrf_passed": 1,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "49bf3f8efda43b8e0181f574ad47a5f9688b878a3fb91cb721d7a9267e7992e1",
+          "denials": {},
+          "peak_bytes": 144756736,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "73232cf41d808e5b7bac82b397dfd931278c5b4667b95b2843dd1955a0e579b9",
+          "denials": {},
+          "peak_bytes": 29659136,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+      "context": 32768,
+      "load_seconds": 15.974,
+      "warmup_seconds": 1.53,
+      "effective_config_sha256": "c745e789482c3f5b0da1567495921ab64d0d429cb9556bce00fb9fab8550bfab",
+      "sampling_receipt_sha256": "eaac2295db3e828ecc61fb1b6cefa03019db3172b544d0f1abc871ced88b9fd1",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24027,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/swift-worker-001/server.log",
+        "byte_range": [
+          34574,
+          258041
+        ],
+        "blocks": 51,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "192575f0015539214865c28384e6c197748642d8470c55b3e23b73543cd1c57d",
+      "handoff_sha256": "943814451d2ff53354714cc2e9d84fc3e7973e89f5def52939481ecbba670a2f",
+      "observed_requests": 50,
+      "observed_tools": 49,
+      "exit_status": "Submitted",
+      "calls": 50,
+      "tool_calls": 49,
+      "input_tokens": 626705,
+      "output_tokens": 47407,
+      "completed_request_output_tokens": 47407,
+      "completion_budget_spent": 47407,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 3,
+      "checkpoints": [
+        {
+          "request": 12,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 782,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 22,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 688,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 37,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 667,
+          "cap": 2048,
+          "finish": "tool_calls"
+        }
+      ],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [
+        10
+      ],
+      "interruptions": [],
+      "run_checks": [],
+      "submission": {
+        "delivered": true,
+        "sha256": "080957f5b3c6ade8bbfc0fe3f39cae9b66835a1277fb0b4b93e8347bb08f504e",
+        "one_move_per_line_and_all_shortest_mates": true
+      },
+      "review": {
+        "work": "Located all 25 occupied squares, used ASCII and DejaVu glyph comparisons, and carried an extra white pawn into the position sent to Stockfish and python-chess. Three engine calls consumed 260 seconds. After changing its reader to match the response prefix, it obtained engine lines and enumerated immediate mates.",
+        "handoff": "Submitted both moves on separate lines. The handoff explicitly claimed a validated board with 26 pieces. The added pawn changes alternatives but preserves both immediate mates. Neither cited observation tested the transcription against the PNG.",
+        "assessment": "Correct delivered answer. Inaccurate position claim.",
+        "accurate_position_in_handoff": false,
+        "evidence": {
+          "occupancy": 3,
+          "first_checkpoint": 11,
+          "incorrect_position": 31,
+          "third_checkpoint": 36,
+          "waits": [
+            39,
+            40,
+            41
+          ],
+          "prefix_match": 44,
+          "engine": 45,
+          "enumeration": 47,
+          "submission": 49
+        }
+      },
+      "after_agent_before_verifier_seconds": 11.682,
+      "long_commands": [
+        {
+          "tool": "tool-039",
+          "returncode": -9,
+          "wall_seconds": 60.022,
+          "sha256": "1612f2024b64683b82a4dad5ad022e44b8baceb26267c1cb0c682778c4d1da5c"
+        },
+        {
+          "tool": "tool-040",
+          "returncode": 124,
+          "wall_seconds": 100.028,
+          "sha256": "d9212de330f38776764051059652ba141e45780d50081a24468e4b5e4cdc2f60"
+        },
+        {
+          "tool": "tool-041",
+          "returncode": 124,
+          "wall_seconds": 100.028,
+          "sha256": "3d08cb7adcd7918529ab69d8239dc8de2fd0f44cd727ef9177d28f54eeb0bfed"
+        }
+      ],
+      "shutdown": {
+        "term_to_kill_seconds": 10.012,
+        "events_sha256": "0dcc9acaa6a6fa94e11d4fce2560cd802816ebcce68fdf6e92b2c42822bd7b63"
+      },
+      "blocked_reader": {
+        "tool": "tool-041",
+        "seconds": [
+          43,
+          46
+        ],
+        "observed": "Python and Stockfish in anon_pipe_read on both samples. Whole-second CPU time displayed as zero for both.",
+        "evidence_sha256": "04d3f26bfe6cd8b399ab160119488534008c694cf6e4bc7f376d40275bf9c168"
+      },
+      "board_replay": {
+        "method": "Post hoc legal-move enumeration plus a bounded five-line Stockfish search at 250,000 nodes. Searched the generator board, the same placement without castling rights, and the submitted position. Only immediate mate counts are exhaustive.",
+        "same_immediate_mates": true,
+        "pieces_by_position": {
+          "original": 25,
+          "no_castling": 25,
+          "extra_pawn": 26
+        },
+        "sha256": "04ac871e83167174e8164c39367cd3e5c702860aea5b42c9b715c1a231fb6ce8"
+      },
+      "resets": [
+        {
+          "after_request": 12,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 22,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 37,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        }
+      ],
+      "length_stop_budgets": [
+        {
+          "request": 10,
+          "requested": 32768,
+          "available": 10276,
+          "effective": 10276
+        }
+      ]
+    },
+    {
+      "trial": "h79-chess-best-move-stock-worker-001",
+      "result_sha256": "2ff4c27d51779cc8d1283adf7bbac42dd21042787a169c72d2bc1bb6be995696",
+      "task_checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "agent_seconds": 781.909,
+      "verifier_seconds": 5.808,
+      "trial_seconds": 805.272,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": "RuntimeError",
+      "pytest_transcript_sha256": "4dd1e5f3af7f6e3b77b11d73a8dbbd79f2828c92fc576cec55bc7f82ce25979d",
+      "pytest_cases": {
+        "test_move_correct": "FAILED"
+      },
+      "ctrf_entries": 1,
+      "ctrf_passed": 0,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "98ba06084dd21a2caf5b731afb139657f7549e07cc694f05dd1df17b066414c5",
+          "denials": {},
+          "peak_bytes": 59461632,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "62766fea0c864cce286ad37a85a4527f560c1f18c549980d89a076c4de8777e0",
+          "denials": {},
+          "peak_bytes": 31068160,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "397cd53dd89718aea099b338a224a9a7dc4fa06352cb41afdb70e8b6eab631b8",
+      "context": 32768,
+      "load_seconds": 17.135,
+      "warmup_seconds": 1.57,
+      "effective_config_sha256": "e89cb8c3c0b3c2136226be1c9430b16f3aeb40202c1620646b01b9acb36cd9b8",
+      "sampling_receipt_sha256": "fcafa365bbc9d1659a257147e50c032e2dbc40bdb0b013004485b5836c139527",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24027,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/stock-worker-001/server.log",
+        "byte_range": [
+          34830,
+          715646
+        ],
+        "blocks": 123,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "6af6537ab27419ff8cdc781614ec93ee5e982095bc8de44926ab9a42bd27c87e",
+      "handoff_sha256": null,
+      "observed_requests": 122,
+      "observed_tools": 118,
+      "exit_status": "RepeatedFormatError",
+      "calls": 122,
+      "tool_calls": 118,
+      "input_tokens": 1718221,
+      "output_tokens": 101837,
+      "completed_request_output_tokens": 101837,
+      "completion_budget_spent": 101837,
+      "interrupted_token_reserve": 0,
+      "fresh_context_resets": 8,
+      "checkpoints": [
+        {
+          "request": 17,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1516,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 30,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 832,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 40,
+          "repair": false,
+          "status": "rejected_response",
+          "accepted_tool": null,
+          "tokens": 2048,
+          "cap": 2048,
+          "finish": "length"
+        },
+        {
+          "request": 76,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1452,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 90,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1176,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 106,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1493,
+          "cap": 2048,
+          "finish": "tool_calls"
+        }
+      ],
+      "skipped_repairs": [
+        {
+          "after_request": 40,
+          "reason": "insufficient measured context headroom"
+        }
+      ],
+      "history_commands": 7,
+      "length_stops": [
+        40,
+        120,
+        121,
+        122
+      ],
+      "interruptions": [],
+      "run_checks": [],
+      "submission": {
+        "delivered": false
+      },
+      "review": {
+        "work": "Located pieces, clustered masks, rendered ASCII and tried DejaVu templates. The first checkpoint mapped several correct array coordinates to wrong ranks. The second misplaced two pawns by color. Later measurements recovered the correct 25 squares and colors. Used archived messages and scratch scripts but did not reach a submitted solution.",
+        "handoff": "None. The last three responses stopped at their context-limited reply lengths after eight resets. Worker recorded RepeatedFormatError. The separate verifier correctly failed the missing file.",
+        "assessment": "No artifact or handoff. Valid negative reward. The format retry stop masks the role of exhausted context.",
+        "evidence": {
+          "first_checkpoint": 17,
+          "second_checkpoint": 30,
+          "history_read": 66,
+          "correct_occupancy_checkpoint": 75,
+          "last_checkpoint": 105,
+          "final_lengths": [
+            395,
+            344,
+            293
+          ]
+        }
+      },
+      "after_agent_before_verifier_seconds": 12.346,
+      "long_commands": [],
+      "resets": [
+        {
+          "after_request": 17,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 30,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 40,
+          "summary": "fallback_without_summary",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 49,
+          "summary": "fallback_without_summary",
+          "insufficient_room_to_offer": true
+        },
+        {
+          "after_request": 62,
+          "summary": "fallback_without_summary",
+          "insufficient_room_to_offer": true
+        },
+        {
+          "after_request": 76,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 90,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 106,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        }
+      ],
+      "length_stop_budgets": [
+        {
+          "request": 40,
+          "requested": 2048,
+          "available": 2352,
+          "effective": 2048
+        },
+        {
+          "request": 120,
+          "requested": 30267,
+          "available": 395,
+          "effective": 395
+        },
+        {
+          "request": 121,
+          "requested": 29872,
+          "available": 344,
+          "effective": 344
+        },
+        {
+          "request": 122,
+          "requested": 29528,
+          "available": 293,
+          "effective": 293
+        }
+      ]
+    },
+    {
+      "trial": "h79-chess-best-move-varloop-worker-001",
+      "result_sha256": "d520f1169eb04308c1c10c149b3f685a460495b79581c99645eff1bdb7681b44",
+      "task_checksum": "f9d6eac18333fa89dfcee3ac06ab869f733c50f04897962dcfda7a10aeebe447",
+      "agent_seconds": 677.874,
+      "verifier_seconds": 5.939,
+      "trial_seconds": 701.855,
+      "reward": 0.0,
+      "reward_valid": true,
+      "exception": "RuntimeError",
+      "pytest_transcript_sha256": "4dd1e5f3af7f6e3b77b11d73a8dbbd79f2828c92fc576cec55bc7f82ce25979d",
+      "pytest_cases": {
+        "test_move_correct": "FAILED"
+      },
+      "ctrf_entries": 1,
+      "ctrf_passed": 0,
+      "resources": {
+        "agent": {
+          "main_limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "2147483648",
+            "memory.swap.max": "2147483648",
+            "pids.max": "309080"
+          },
+          "receipt_sha256": "15867b54bf598bb4ef755695a412bc72df74e89ffb7585afdf4feb1e5b7ebde4",
+          "denials": {},
+          "peak_bytes": 50130944,
+          "peak_pids": 9,
+          "remaining_containers": []
+        },
+        "verifier": {
+          "main_limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "receipt_sha256": "5cc7789c2f840cc0707451c0fdc8022bfed259c3156602de3603fab5ab3eb4ca",
+          "denials": {},
+          "peak_bytes": 30011392,
+          "peak_pids": 9,
+          "remaining_containers": []
+        }
+      },
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "profile_sha256": "bbe00d883f4d6964dead813f12bd16ddb5f25ae31492ef1d7de7218b39ada319",
+      "context": 32768,
+      "load_seconds": 16.175,
+      "warmup_seconds": 1.341,
+      "effective_config_sha256": "55e6b43fd2fd9e3d92372db73d321743ad2bd3de3a187efb2e8d10c6f455b36d",
+      "sampling_receipt_sha256": "f41d7ad46ff638d4219eb65f15806fe2216d0b53c64ca195c0190189b5879246",
+      "sampling_policy": "registry-v1",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "seed": 24027,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend": {
+        "source": "sessions/varloop-worker-001/server.log",
+        "byte_range": [
+          20985,
+          1018221
+        ],
+        "blocks": 213,
+        "common_values": {
+          "repeat_penalty": 1.0,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0,
+          "top_k": 20,
+          "top_p": 0.95,
+          "min_p": 0.0,
+          "temperature": 0.6
+        },
+        "counts_match": true
+      },
+      "trajectory_sha256": "2b1ab6f6e741308d3bb5cb6fe8b1a3860a7fc3367a42b737f731278661a6e97c",
+      "handoff_sha256": null,
+      "observed_requests": 212,
+      "observed_tools": 209,
+      "exit_status": "BudgetExceeded",
+      "reason": "No context headroom after observation policy",
+      "calls": 212,
+      "tool_calls": 209,
+      "input_tokens": 3258883,
+      "output_tokens": 47962,
+      "fresh_context_resets": 8,
+      "checkpoints": [
+        {
+          "request": 27,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 735,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 47,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 619,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 61,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 660,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 79,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 622,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 102,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 594,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 123,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1010,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 147,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 1004,
+          "cap": 2048,
+          "finish": "tool_calls"
+        },
+        {
+          "request": 174,
+          "repair": false,
+          "status": "valid_response",
+          "accepted_tool": "checkpoint_context",
+          "tokens": 783,
+          "cap": 2048,
+          "finish": "tool_calls"
+        }
+      ],
+      "skipped_repairs": [],
+      "history_commands": 0,
+      "length_stops": [],
+      "interruptions": [],
+      "run_checks": [],
+      "submission": {
+        "delivered": false
+      },
+      "review": {
+        "work": "The first checkpoint listed all 25 occupied squares. A contrast rule then dropped four black pieces on dark squares and four white pieces on light squares. A fresh scan recovered all 25, but the guessed types still omitted the black king. The last nine commands asked the same question about the missing king.",
+        "handoff": "No file or handoff. No context headroom after eight resets. Independent verifier returned a valid zero.",
+        "assessment": "Failed reconstruction and delivery. The last nine identical calls returned the same result.",
+        "evidence": {
+          "first_checkpoint": 27,
+          "contrast_filter": 32,
+          "second_checkpoint": 47,
+          "fresh_scan": 108,
+          "recovered_occupancy": 122,
+          "repeated_contrast_error": 163,
+          "missing_king": 192,
+          "identical_calls": [
+            201,
+            209
+          ]
+        }
+      },
+      "after_agent_before_verifier_seconds": 12.824,
+      "long_commands": [],
+      "resets": [
+        {
+          "after_request": 27,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 47,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 61,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 79,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 102,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 123,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 147,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        },
+        {
+          "after_request": 174,
+          "summary": "retained",
+          "insufficient_room_to_offer": false
+        }
+      ],
+      "length_stop_budgets": [],
+      "contrast_check": {
+        "first_checkpoint": 27,
+        "occupied": 25,
+        "second_checkpoint": 47,
+        "occupied_after_threshold": 17,
+        "missing_black_on_dark": 4,
+        "missing_white_on_light": 4,
+        "new_scan": 32,
+        "scope": "Compared both checkpoint lists to the second scan by square parity. The first list agrees with the source position.",
+        "evidence_sha256": [
+          "b6f6439888d6bee78b8ab4062bbbfb6f5d66a9365754337e933fd31fcbb3e3ee",
+          "666d79cace17b1a11b6153af4f256cb1010a826a9b810542e8a6e18c2328ba59",
+          "6ba32c2c9fdd71511461fe3705478ee4c9054f0064ad5e27443c6023aba4ed59",
+          "d470e711a88443337e29afa0d169eb77f4d4c4f79c94862d99c52d87124d874c"
+        ]
+      },
+      "repeated_actions": [
+        {
+          "tool": "bash",
+          "first": 201,
+          "last": 209,
+          "calls": 9,
+          "signature": "c6decddef75d5835b06107244dc091f1e4c2fad2ab1c1f28602566575672defe",
+          "repeat_seconds": 44.006,
+          "after_third_seconds": 33.108,
+          "next_tool": null
+        }
+      ]
+    }
+  ],
+  "board_audit": {
+    "version": "1.2.0",
+    "check_count": 6,
+    "mate_count": 2,
+    "sha256": "0d20944d9e44e9e58576c3f417406bec18af6cc0e46d92b9aac6d8cd395e0942",
+    "method": "Enumerated legal checks from the board generator placement with the original castling rights and again without them. Same checks and replies. Compared move.txt by line with the immediate mates. No search for all slower wins."
+  },
+  "preparation_note": "Initial controls-only preparation harbor-fresh-027 installed two distributions with overlapping module files. Rebuilt before inference with the upstream python-chess distribution alone. Controls and scored attempts below all use the corrected preparation.",
+  "limits_note": "The inherited protocol's descriptive text in effective-config.json refers to an unrelated 720-second task. The actual Worker prompt and Harbor timing records agree on 900 seconds for the agent, plus a separate verifier.",
+  "model_authors": [
+    {
+      "model": "OpenAI Codex (release unknown)",
+      "contribution": "Chess overlay, regression tests, Worker receipt cleanup and panel analysis"
+    }
+  ],
+  "identity_source": "Outer runner product name. No specific release identified by the runner.",
+  "verification": "Three controls, isolated blind submission, three graded attempts and independent line and board checks. No Worker or blind solution incorporated.",
+  "restoration": {
+    "session": true,
+    "ollama": true
+  }
+}
