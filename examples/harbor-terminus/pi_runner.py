@@ -97,18 +97,21 @@ class PiImages:
         self.tool = tool
         self.image_attempts = 0
         self.latest = None
+        self.last_image_turn = None
 
     def remote(self, mode, args, *, timeout):
         if mode != "view_image":
             raise ValueError("Expected image read")
         return self.tool(args, timeout, image=True)
 
-    def read(self, path, call_id, remaining):
+    def read(self, path, call_id, remaining, *, turn):
         import base64
         import vision
 
         if not isinstance(path, str) or not isinstance(call_id, str):
             raise ValueError("Expected pi path and tool call id")
+        if self.last_image_turn == turn:
+            return {"error": "Only one PNG per turn. Read this image on the next turn."}
         if path.startswith(self.cwd + "/"):
             path = path[len(self.cwd) + 1 :]
         path = path.removeprefix("./")
@@ -119,7 +122,8 @@ class PiImages:
         except ValueError as error:
             return {"error": str(error).replace("/workspace", self.cwd)}
         self.agent_deadline = time.monotonic() + remaining
-        prefix = self.output / f"image-{self.image_attempts + 1:03d}"
+        self.image_attempts += 1
+        prefix = self.output / f"image-{self.image_attempts:03d}"
         result = vision.inspect(self, action, prefix, remaining - 5)
         if result["returncode"]:
             return {"error": result["output"]}
@@ -127,6 +131,7 @@ class PiImages:
         png = (self.output / "images" / (digest + ".png")).read_bytes()
         if hashlib.sha256(png).hexdigest() != digest:
             raise ValueError("pi image snapshot changed")
+        self.last_image_turn = turn
         data = base64.b64encode(png).decode("ascii")
         self.latest = (
             "data:image/png;base64," + data,
@@ -196,7 +201,10 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     if images and "image_path" in data:
                         reply = images.read(
-                            data["image_path"], data["call_id"], bridge.remaining()
+                            data["image_path"],
+                            data["call_id"],
+                            bridge.remaining(),
+                            turn=bridge.calls,
                         )
                     else:
                         reply = bridge.tool(

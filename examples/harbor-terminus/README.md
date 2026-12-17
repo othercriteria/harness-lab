@@ -223,6 +223,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | Question | Examples and measurements |
 | --- | --- |
 | What survives artifact transfer? | [Native layout](native-layout.md), [certificates](verifier-modes.md), [Git merge](arc-merge.md), [branch and handoff audit](arc-sweep.md) |
+| Can a local model use images? | [Reading a chessboard and rendering G-code with Worker and pi](vision.md#what-changed-on-chess) |
 | What did the verifier miss? | [Chessboard reconstruction](chess-best-move.md), [calendar formats](scheduling.md), [SPARQL](sparql.md), [SQLite recovery](sqlite-recovery.md), [data merger](merger.md), [COBOL port](cobol-modernization.md) |
 | What changes a numerical verdict? | [Eigenvalue speed](largest-eigenval.md), [portfolio safety](portfolio-optimization.md), [distribution reproducibility](distribution-search.md), [batch padding](batching-scheduler.md) |
 | What happens on difficult implementations? | [Self-hosting Scheme](scheme.md), [compression](write-compressor.md), [Fibonacci circuit](circuit-fibsqrt.md), [G-code](gcode-to-text.md), [WordNet query](query-optimize.md) |

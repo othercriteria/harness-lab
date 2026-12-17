@@ -84,7 +84,6 @@ class ContainerEnvironment(IsolatedEnvironment):
         if limits.get("view_image"):
             self.extra_tools.append(vision.TOOL)
             self.extra_actions[vision.NAME] = vision.action
-            self.image_attempts = 0
         self.published_history = None
         self.published_checks = set()
         self.initial_snapshot = self.remote("snapshot", {"cwd": "."}) if cid else {}

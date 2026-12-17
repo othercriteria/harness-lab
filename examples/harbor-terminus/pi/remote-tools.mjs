@@ -51,7 +51,7 @@ export default function remoteTools(pi) {
   // The native description advertises attachments even with MIME detection off.
   const vision = process.env.LAB_PI_VISION === "1";
   const capability = vision
-    ? "Read text or view a workspace .png file, including one you create. PNG limits are 16 MiB, 8 megapixels and 32 attempts. The latest successful view is attached at up to 768 x 768 while in context."
+    ? "Read text or view a workspace .png file, including one you create. Read only one PNG per turn. PNG limits are 16 MiB and 8 megapixels. The latest successful view is attached at up to 768 x 768 while in context."
     : "Read a text file. This remote adapter cannot attach images.";
   let latest;
   pi.registerTool({

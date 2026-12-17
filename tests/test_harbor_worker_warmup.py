@@ -85,7 +85,7 @@ class HarborWarmupTests(unittest.TestCase):
                 reset()
             env.read_tools[1] = "view_image"
             self.assertTrue(reset())
-            self.assertEqual(env.image_attempts, 1)
+            self.assertEqual(env.calls, 1)
 
     def test_warmup_uses_the_scored_request_and_transport(self):
         example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"

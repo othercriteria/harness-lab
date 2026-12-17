@@ -69,7 +69,6 @@ class VisionTests(unittest.TestCase):
         self.model.output = self.output
         self.env = SimpleNamespace(
             output=self.output,
-            image_attempts=0,
             agent_deadline=time.monotonic() + 60,
             remote=Mock(return_value=image_result()),
         )
@@ -94,9 +93,14 @@ class VisionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             call(start_line=1)
         self.assertEqual(call("/workspace/a.png")["arguments"], {"path": "a.png"})
-        self.env.image_attempts = vision.LIMIT
-        self.assertIn("exhausted", self.view(1)["content"])
+        too_late = vision.inspect(self.env, call(), self.output / "tool-001", 4)
+        self.assertIn("Insufficient time", too_late["output"])
         self.env.remote.assert_not_called()
+        for n in range(2, 68):
+            result = vision.inspect(self.env, call(), self.output / f"tool-{n:03d}", 50)
+            self.assertEqual(result["returncode"], 0)
+            self.assertNotIn("remaining_image_views", result)
+        self.assertEqual(len(list((self.output / "images").iterdir())), 1)
 
     def test_untrusted_pixels_and_encoding(self):
         meta, png = vision.encode(image_result())
@@ -184,11 +188,14 @@ class VisionTests(unittest.TestCase):
         images = pi.PiImages(self.output, "/app", tool)
         with patch.dict(sys.modules, vision=vision):
             for path in ("/tmp/other.png", "../other.png", "/app/../other.png"):
-                self.assertIn("error", images.read(path, "bad", 60))
+                self.assertIn("error", images.read(path, "bad", 60, turn=1))
             tool.assert_not_called()
-            reply = images.read("/app/sample.png", "a", 60)
+            reply = images.read("/app/sample.png", "a", 60, turn=1)
+            same_turn = images.read("second.png", "second", 60, turn=1)
+            self.assertIn("next turn", same_turn["error"])
+            self.assertEqual(images.image_attempts, 1)
             tool.assert_called_once_with({"path": "sample.png"}, 5, image=True)
-            self.assertIn("error", images.read("missing.png", "b", 60))
+            self.assertIn("error", images.read("missing.png", "b", 60, turn=2))
         part = {
             "type": "image_url",
             "image_url": {"url": "data:image/png;base64," + reply["data"]},

@@ -10,6 +10,8 @@ To prepare both images and run the CPU controls from the project development she
 python examples/harbor-terminus/setup_tasks.py /bulk/dlk/local-harness/research/gcode-local gcode-to-text
 ```
 
+We later [let Worker and pi inspect their own plots](vision.md#g-code-needed-a-different-kind-of-vision) with native image input.
+
 ## Five scored originals
 
 Each run used seed 21841, temperature 0.6, a fresh model server, a harness-specific one-token warmup and a 900-second agent limit. The Inkling profile used native low reasoning effort. Qwen used its standard RANA Worker profile with a 2,048-token reasoning allowance. The 128-request Workers each had a 131,072-token cumulative output allowance. Each row is one run on this fixture.

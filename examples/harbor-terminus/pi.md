@@ -34,7 +34,7 @@ Stage pi as above, preparing `chess-best-move` or `gcode-to-text` instead. Insta
   --profile inkling-iq4nl-b13171-32k-dspark-n7-vision --seed 24027
 ```
 
-Drop `-vision` for a text control with a fresh label. Both 32K dSpark n7 profiles use the full registered sampler. Swift uses the corresponding `swift-` prefix. The four tools stay the same. On a vision profile, `read` on a workspace path ending in `.png` uses [the same bounded decoder as Worker](vision.md#what-reaches-the-model). A shell command that prints a path cannot trigger it. Save generated plots under the task working directory.
+Drop `-vision` for a text control with a fresh label. Both 32K dSpark n7 profiles use the full registered sampler. Swift uses the corresponding `swift-` prefix. The four tools stay the same. On a vision profile, `read` on a workspace path ending in `.png` uses [the same bounded decoder as Worker](vision.md#what-reaches-the-model). A shell command that prints a path cannot trigger it. Save generated plots under the task working directory. Read one PNG per turn. If a second read would replace the first before the model sees it, the bridge asks pi to retry on the next turn without spending a view.
 
 Pi's context extension attaches the latest successful snapshot while its matching read result remains in context. Its OpenAI-compatible transport puts the image in a subsequent user message. Worker sends it in the tool result and pre-counts the whole prompt. Pi keeps its own context management, response limit and compaction. These are comparisons of complete harnesses.
 

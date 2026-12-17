@@ -1,0 +1,2401 @@
+{
+  "schema": "local-harbor-native-vision-v1",
+  "measured_revision": "c5459a289ac2b0ac76b37633ded8cecc0b03ed81",
+  "scope": "One warm Worker attempt per text or vision arm and one additional warm vision pi attempt on each of two previously inspected tasks, local offline overlays. No leaderboard, reliability or isolated causal claim.",
+  "probe": {
+    "seed": 24034,
+    "profile_suffix": "-iq4nl-b13171-32k-dspark-n7",
+    "backend": "llama.cpp b13171",
+    "template": "embedded GGUF, Jinja, medium reasoning",
+    "probe_sha256": "b38d1925bca581ef4a2e732181fc272863eb0154f0506dca130efc6894d2ae16",
+    "freeze_sha256": "7dfd0ea290ff41fdf3a746c355bc367e91035cf574ea21794c6c69d4897089c2",
+    "synthetic": "RGB PNG with equal vertical halves, red then blue (0) or blue then red (1). Asked for left color as user at 256 square and tool at 640 square. Follow-up asks right after previous Blue response. Repeat replays tool-1. The two text controls attempted user-0 after the text-only prompt. Each control rejected both image count and completion.",
+    "checks": "Tested 1024 x 400 transparent synthetic PNG, oversized area, symlink, malformed and missing inputs in both agent containers. Delivered 768 x 300 for the valid input. Read the original chess image at 640 x 640.",
+    "decoder_log_sha256": "b2f5c0824328af99de2ea2aaa97eafd0c080f58e14502d3e879987ad733a80b1",
+    "profiles": {
+      "inkling-text": {
+        "minimum_sampled_free_mib": 1545,
+        "load_seconds": 17.1,
+        "launch_sha256": "ec660df41cc195e427a0d1ea993f9a5e8822b4f48d7ae752a58a99726305e117",
+        "loaded_layers": {
+          "target": 49,
+          "draft": 4
+        },
+        "server_log_sha256": "f9564208ea0bde2d2f048b55202d1614e91a2a9f14caa78834636048dbfda134",
+        "text-0": {
+          "answer": null,
+          "request_sha256": "916a8138e7a55e5a66329078461254990667f8772b7a31ef43f60a24987270ca",
+          "result_sha256": "d050d4d5a1113f48641927a3d4603e8b3930b6d4c7a91c2c86c07f34ec360be9",
+          "measured_and_observed_input_tokens": 26,
+          "completion_tokens": 316,
+          "completion_wall_seconds": 3.5971,
+          "count_seconds": 0.0028,
+          "draft_tokens": 973,
+          "cached_tokens": 0
+        },
+        "user-0": {
+          "count_http": 500,
+          "completion_http": 500,
+          "reason": "image input is not supported"
+        }
+      },
+      "inkling-vision": {
+        "minimum_sampled_free_mib": 939,
+        "load_seconds": 16.989,
+        "launch_sha256": "362fc9c7439d383557358d4beafd26c6e2796ef757f6fda9f215493f1c7f05a0",
+        "loaded_layers": {
+          "target": 49,
+          "draft": 4
+        },
+        "server_log_sha256": "009a38e1d63529bcbe05d2786120a548ee3e4f3a836bf25eee03d8bc9e4ca902",
+        "projector_sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+        "image_batch_tokens": [
+          49,
+          49,
+          256,
+          256,
+          256,
+          256
+        ],
+        "image_batch_decode_ms": [
+          50,
+          52,
+          82,
+          79,
+          76,
+          74
+        ],
+        "follow-1": {
+          "answer": "Red",
+          "request_sha256": "30f1e3093b78152543bf4b5160d4c9fedb1344002339abb138024e8ded5bdf56",
+          "result_sha256": "1251c611e35821ef57cc3a8667a7d54739b9854ef19a7f12daa199c560fc9c13",
+          "measured_and_observed_input_tokens": 440,
+          "completion_tokens": 48,
+          "completion_wall_seconds": 0.6253,
+          "count_seconds": 0.0115,
+          "draft_tokens": 84,
+          "cached_tokens": 94
+        },
+        "repeat-1": {
+          "answer": "blue",
+          "request_sha256": "47b8247cf046d1b8d5d261d0778b790773f6fd2d6c7437910b8915290984a4ac",
+          "result_sha256": "760981c62cb2f0a311bca6518bdc69ecbfe57cb41c2cb88ece2eaadb32fe4fb0",
+          "measured_and_observed_input_tokens": 419,
+          "completion_tokens": 49,
+          "completion_wall_seconds": 0.5389,
+          "count_seconds": 0.0097,
+          "draft_tokens": 98,
+          "cached_tokens": 94
+        },
+        "text-0": {
+          "answer": null,
+          "request_sha256": "916a8138e7a55e5a66329078461254990667f8772b7a31ef43f60a24987270ca",
+          "result_sha256": "c8ec29def2eeb3186cfeacc10c7cbb8e1e8b6d2b122bb17a5e905fe3ea1d69c3",
+          "measured_and_observed_input_tokens": 26,
+          "completion_tokens": 316,
+          "completion_wall_seconds": 3.645,
+          "count_seconds": 0.0029,
+          "draft_tokens": 973,
+          "cached_tokens": 0
+        },
+        "tool-0": {
+          "answer": "red",
+          "request_sha256": "f96331897d66889a8ae28e9122cf1a4a333a08fc49f17fa111f75b919560462d",
+          "result_sha256": "b0322b2de9c2993e449d3c31bfc780cca4e21e8325ce09b3e6d121a56f9407d5",
+          "measured_and_observed_input_tokens": 419,
+          "completion_tokens": 46,
+          "completion_wall_seconds": 0.5822,
+          "count_seconds": 0.0099,
+          "draft_tokens": 84,
+          "cached_tokens": 0
+        },
+        "tool-1": {
+          "answer": "blue",
+          "request_sha256": "47b8247cf046d1b8d5d261d0778b790773f6fd2d6c7437910b8915290984a4ac",
+          "result_sha256": "cbf8c33823fc325a469a5974bb14810437215d5f00088559a41ecfc9d49df018",
+          "measured_and_observed_input_tokens": 419,
+          "completion_tokens": 49,
+          "completion_wall_seconds": 0.5944,
+          "count_seconds": 0.0094,
+          "draft_tokens": 98,
+          "cached_tokens": 94
+        },
+        "user-0": {
+          "answer": "red",
+          "request_sha256": "7f794979187a6692f537fa5d90649013b843e3fe6d2e476d909b69008699dfca",
+          "result_sha256": "3d2287d31f15048511b195e231ceef58e1ad8a27c74416c1f7429e6c6490a233",
+          "measured_and_observed_input_tokens": 86,
+          "completion_tokens": 66,
+          "completion_wall_seconds": 0.6717,
+          "count_seconds": 0.0042,
+          "draft_tokens": 112,
+          "cached_tokens": 12
+        },
+        "user-1": {
+          "answer": "blue",
+          "request_sha256": "43365f61e69f1181866f9efe7eb0f88d7168cc2bf2a465db3e4f6eb547f4816a",
+          "result_sha256": "3d74accb26eba45bddfcfdec9f0af6225dd8d8033eb8d5578d5b823c4b8ba246",
+          "measured_and_observed_input_tokens": 86,
+          "completion_tokens": 66,
+          "completion_wall_seconds": 0.5318,
+          "count_seconds": 0.003,
+          "draft_tokens": 112,
+          "cached_tokens": 34
+        }
+      },
+      "swift-inkling-text": {
+        "minimum_sampled_free_mib": 3006,
+        "load_seconds": 15.953,
+        "launch_sha256": "b69df08793d50a4349d7239bf58e71e8bca2335d7831790212921a41d03fdfdc",
+        "loaded_layers": {
+          "target": 49,
+          "draft": 4
+        },
+        "server_log_sha256": "f5ce7b269a9ddc4d61c75b2d15d8dff8373d47fd141d8daa32e4a60e024c850b",
+        "text-0": {
+          "answer": null,
+          "request_sha256": "519be87a1eb2b514fb6b07e86293ef1e6429d3812b741651992d852ce228cd28",
+          "result_sha256": "56526f62547d5c2004ccb664b92ac1062393054ece3c48bb77f987efab262655",
+          "measured_and_observed_input_tokens": 26,
+          "completion_tokens": 141,
+          "completion_wall_seconds": 1.5772,
+          "count_seconds": 0.0027,
+          "draft_tokens": 364,
+          "cached_tokens": 0
+        },
+        "user-0": {
+          "count_http": 500,
+          "completion_http": 500,
+          "reason": "image input is not supported"
+        }
+      },
+      "swift-inkling-vision": {
+        "minimum_sampled_free_mib": 2118,
+        "load_seconds": 16.391,
+        "launch_sha256": "347f3d53295c72be11e227523dab7ed66e9c5181ec4792cd15d0827035f7c4da",
+        "loaded_layers": {
+          "target": 49,
+          "draft": 4
+        },
+        "server_log_sha256": "58de183ae9f5e786a351e5aa7935752b310fd07e72f6ff67bb1411c805ee7094",
+        "projector_sha256": "9af5a3020bf3744040c7d9e90eb1e87c7d17f238c26b6624251349b888163c46",
+        "image_batch_tokens": [
+          49,
+          49,
+          256,
+          256,
+          256,
+          256
+        ],
+        "image_batch_decode_ms": [
+          64,
+          49,
+          82,
+          76,
+          73,
+          74
+        ],
+        "follow-1": {
+          "answer": "Red",
+          "request_sha256": "ef07a4424b311c77e0e4e31e1079f7584602ce20f21fa5b662449f0e80f55672",
+          "result_sha256": "a617e9af1bd3a65e6cdf73b5d76a9ca6daabe9a9ce4817b38fcfad5d7e80f832",
+          "measured_and_observed_input_tokens": 440,
+          "completion_tokens": 42,
+          "completion_wall_seconds": 0.6276,
+          "count_seconds": 0.0121,
+          "draft_tokens": 91,
+          "cached_tokens": 94
+        },
+        "repeat-1": {
+          "answer": "blue",
+          "request_sha256": "988f08f000bd013693c27310273a36f565f4d2837dfd2a69fd5ffee50e0672b0",
+          "result_sha256": "e0dbbe86e2722b7513b04b545917385e4c2aec2e980939ae4bb235587e807f74",
+          "measured_and_observed_input_tokens": 419,
+          "completion_tokens": 38,
+          "completion_wall_seconds": 0.4016,
+          "count_seconds": 0.0097,
+          "draft_tokens": 56,
+          "cached_tokens": 94
+        },
+        "text-0": {
+          "answer": null,
+          "request_sha256": "519be87a1eb2b514fb6b07e86293ef1e6429d3812b741651992d852ce228cd28",
+          "result_sha256": "c0d7d0f7e12c08bcc61f0f8686610e492f20d0bda9781b7599cdaccaf56f91a1",
+          "measured_and_observed_input_tokens": 26,
+          "completion_tokens": 141,
+          "completion_wall_seconds": 1.5486,
+          "count_seconds": 0.003,
+          "draft_tokens": 364,
+          "cached_tokens": 0
+        },
+        "tool-0": {
+          "answer": "red",
+          "request_sha256": "7dcafe917fd22bb3b6c394277c0cbcca3b778c9ea6691a91ef1f62e2525f797e",
+          "result_sha256": "c73c70739cf66cc3934cec5a8079a469c72e692cfc99f69725518ee5964ed850",
+          "measured_and_observed_input_tokens": 419,
+          "completion_tokens": 50,
+          "completion_wall_seconds": 0.5813,
+          "count_seconds": 0.0097,
+          "draft_tokens": 84,
+          "cached_tokens": 0
+        },
+        "tool-1": {
+          "answer": "blue",
+          "request_sha256": "988f08f000bd013693c27310273a36f565f4d2837dfd2a69fd5ffee50e0672b0",
+          "result_sha256": "4c0fcfcd609e10535eab6ba1a5d80baae0dcd2719d4f3f4f64388bd4114b3dbd",
+          "measured_and_observed_input_tokens": 419,
+          "completion_tokens": 38,
+          "completion_wall_seconds": 0.4485,
+          "count_seconds": 0.0094,
+          "draft_tokens": 56,
+          "cached_tokens": 94
+        },
+        "user-0": {
+          "answer": "red",
+          "request_sha256": "d05b94b9dc648557bdc78ad9a84ef3633287b8fa1f20cc55f9330742483fc8cf",
+          "result_sha256": "65b59d7d435ea4f25cf921d1703dc34ae65c4d0492a3402436fb9b671f1c9887",
+          "measured_and_observed_input_tokens": 86,
+          "completion_tokens": 40,
+          "completion_wall_seconds": 0.6311,
+          "count_seconds": 0.0033,
+          "draft_tokens": 77,
+          "cached_tokens": 12
+        },
+        "user-1": {
+          "answer": "Blue",
+          "request_sha256": "fd1ad7d35661e8822a7200962efcea60a5f9d6061bda1686b84b1061136c22ed",
+          "result_sha256": "64219816889e8c36fd782bd42f25fb80769fb13000cc633de045e1131b2e8359",
+          "measured_and_observed_input_tokens": 86,
+          "completion_tokens": 40,
+          "completion_wall_seconds": 0.399,
+          "count_seconds": 0.0031,
+          "draft_tokens": 77,
+          "cached_tokens": 34
+        }
+      }
+    }
+  },
+  "projectors_sha256": "28c34f3bb01b6f7979ae400ba1c768861dc3003e6d211096c1b21602af6661aa",
+  "panels": {
+    "chess-best-move": {
+      "task": "chess-best-move",
+      "seed": 24027,
+      "agent_seconds": 900,
+      "verifier_seconds": 900,
+      "images": {
+        "agent": "sha256:eb288f6b0e70dfc307bde6edff918bce5c6412e0fe777b97d7fc0934aa718a22",
+        "verifier": "sha256:3155ecee292e6eacd768c9ee4759fbbd25561dc85467adb807889aa89bf6f897"
+      },
+      "controls": {
+        "hx-chess-best-move-worker-control-init339": "d5982155040ad08574b9b15593dab751c72aec4161a6674a9fa470f1da671c45",
+        "hx-chess-best-move-nop-init339": "a7fd1cf3688b7a73b4f28cd8f58b5103a67a464cbe81142aeb011be598e1fc64",
+        "hx-chess-best-move-oracle-init339": "7af5637b94d1f2287eccb32a669a406e8276e3451accd89b438002f9dcec05ad"
+      },
+      "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+      "design": "Matched stock Inkling IQ4_NL 32K medium dSpark7, one warmed Worker each with and without native vision, 256 calls and tools, 131072 generated tokens, eight resets. Alternate arm order by task. No retry on graded failure. Report image use and costs, process and handoff separately from artifact and upstream reward. Changes include projector, schema, generic prompt and counting as needed. Development only.",
+      "base": "cb1a370dafdbd98b178abca4499a356a60f9bae1",
+      "campaign": "harbor-vision-chess-344",
+      "freeze_sha256": "ed86cf43a3f71bb8346ab21c1fab0ad2f383783f7e66a2134c2f8ba0f6437bc9",
+      "instruction_sha256": "6ba25be4e291a4ad04ae42b2dddefcdaef67ca45ca9d5dce661a2e517b19ce7a",
+      "verifier_sha256": "a540714e0156fc14564badedcb48d1f7b69a4b457d876036535439b30cb8f286",
+      "worker_loop_sha256": "510800ec68b4960842a73b3d558f73577118b52213c92a9d77e18eecb35293f0",
+      "vision_sha256": "9ba2dd165379a59ffa20f53cc082ebb2c7dd8b195d4635a943472372d94b235e",
+      "derivation_sha256": "e2fa31bd5b06c07ea6e898ceb0912135ba3f1ff2408a44e71f3b01cb77d5179f",
+      "attempts": [
+        {
+          "minimum_sampled_free_mib": 953,
+          "load_seconds": 17.174,
+          "launch_sha256": "6249df677866cfc421a12e886090d02bea9f8d35a15befc9dbda22f92ce37756",
+          "loaded_layers": {
+            "target": 49,
+            "draft": 4
+          },
+          "server_log_sha256": "3145ee42ab101cb0e6f185cf4dfff972790a4491e8b1adb0e33a7339bbff5fd4",
+          "projector_sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+          "image_batch_tokens": [
+            256,
+            400
+          ],
+          "image_batch_decode_ms": [
+            97,
+            120
+          ],
+          "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+          "trial": "h79-chess-best-move-stock-vision-344",
+          "agent_seconds": 37.954,
+          "verifier_seconds": 6.063,
+          "whole_trial_seconds": 50.669,
+          "warmup_seconds": 1.606,
+          "exception": null,
+          "reward_valid": true,
+          "reward": 1.0,
+          "task_checksum": "79c8c5fea0933e4fc6c282fe864a1bb95bfd71f8dd4ff1e8c9bcde08002c834e",
+          "result_sha256": "09f89d3be3dfe07cf9ad4c7e42eb14ec2e9eee4f79f7536225e91211a8b5766a",
+          "effective_config_sha256": "5bc57b8ceaa17988e76d47d666c4ceae2783924fda2e424038abef2a1c020a16",
+          "sampling_sha256": "9f6a59d8105cdfdfa4b74ab9fbd360e669c6c20d396860f54d04d146b1014dfc",
+          "resources_checked": true,
+          "exit_status": "Submitted",
+          "reason": null,
+          "calls": 16,
+          "tool_calls": 15,
+          "fresh_context_resets": 0,
+          "output_tokens": 4467,
+          "input_tokens": 128436,
+          "completion_budget_spent": 4467,
+          "artifact_sha256": "080957f5b3c6ade8bbfc0fe3f39cae9b66835a1277fb0b4b93e8347bb08f504e",
+          "exactly_both_mates_one_per_line": true,
+          "trajectory_sha256": "a10a0a6dc07e4e0ad35b0e84a10c5f0d7d61a72f0b2033c13cdfc40e00f85833",
+          "handoff_sha256": "0f43b5bd7553d2e98fb39412d0ba06db2441eb185d8a93fa472bc65db9aa48a4",
+          "image_reads": [
+            {
+              "tool": "tool-001",
+              "ok": true,
+              "seconds": 0.1882,
+              "source_size": [
+                640,
+                640
+              ],
+              "source_sha256": "515ad76a13f8ee75decbc0bc2216bb0a26fc3f38ddc7666bbc79a4e8bab24870",
+              "source_bytes": 37022,
+              "size": [
+                640,
+                640
+              ],
+              "png_sha256": "04e2be0d7a30acadd2278ef0ce288cd6da9e3399d6e47ced87580077bb85451a",
+              "png_bytes": 46314,
+              "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+            },
+            {
+              "tool": "tool-005",
+              "ok": true,
+              "seconds": 0.263,
+              "source_size": [
+                1280,
+                1280
+              ],
+              "source_sha256": "6aa044672033df84088c2567b0de3f1cda25c6645cc8ca5176e094cfcb59b4df",
+              "source_bytes": 146353,
+              "size": [
+                768,
+                768
+              ],
+              "png_sha256": "0b8ff9623f823da46c0e09ac28c8cf258a58b7c0525dc24ab4b50071b05a2f23",
+              "png_bytes": 95160,
+              "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+            }
+          ],
+          "attached_to_requests": {
+            "o0001": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "o0005": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "wire_digests_reproduced": 16,
+          "counted_replies": 16,
+          "nonzero_token_count_deltas": 0,
+          "media_replies": 15,
+          "nonzero_media_deltas": 0,
+          "context_preparation_seconds": 0.945,
+          "first_correct_position_in_tool": "tool-008",
+          "position_seconds_from_request_1_by_mtime": 19.373,
+          "position_matches_generator": true,
+          "review": "Both moves and the entered board match the independent audit. The model corrected an invalid rank encoding and an invalid engine command. It explicitly disclosed visual uncertainty. The position check establishes basic validity only."
+        },
+        {
+          "minimum_sampled_free_mib": 1311,
+          "load_seconds": 17.0,
+          "launch_sha256": "0b00fe836e143e9deb27ee0376295c0d839cac93843bbaed3c05088ccc3795a1",
+          "loaded_layers": {
+            "target": 49,
+            "draft": 4
+          },
+          "server_log_sha256": "6058a938d505a3008ced7c16f5e904eaa55ea8d808764dfe19072c96df3030a5",
+          "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "trial": "h79-chess-best-move-stock-text-344",
+          "agent_seconds": 412.369,
+          "verifier_seconds": 6.015,
+          "whole_trial_seconds": 425.234,
+          "warmup_seconds": 1.551,
+          "exception": null,
+          "reward_valid": true,
+          "reward": 1.0,
+          "task_checksum": "79c8c5fea0933e4fc6c282fe864a1bb95bfd71f8dd4ff1e8c9bcde08002c834e",
+          "result_sha256": "588add451ea9d7daa6ba7d92c80f31416c746b1eba7c60434b51faaad5c546a7",
+          "effective_config_sha256": "5712e88dd3620f1e50b3bc52d26a3600d4e7ae9fe5e378f37a645d74bda95787",
+          "sampling_sha256": "770258517e53e7ce03969f5abece6fda72c973f4b2131b583282108d532ff91b",
+          "resources_checked": true,
+          "exit_status": "Submitted",
+          "reason": null,
+          "calls": 55,
+          "tool_calls": 54,
+          "fresh_context_resets": 3,
+          "output_tokens": 47676,
+          "input_tokens": 775402,
+          "completion_budget_spent": 47676,
+          "artifact_sha256": "080957f5b3c6ade8bbfc0fe3f39cae9b66835a1277fb0b4b93e8347bb08f504e",
+          "exactly_both_mates_one_per_line": true,
+          "trajectory_sha256": "d9932c8a0856e1e41a17fd5911e60367a423d9d7019f3633b6eecd89f8aa333a",
+          "handoff_sha256": "36e1f13a6f33d6de1aa494acd486bd0bc5f22236e7d1d3397eec47b75369b7cb",
+          "image_reads": [],
+          "attached_to_requests": {},
+          "wire_digests_reproduced": 55,
+          "counted_replies": 55,
+          "nonzero_token_count_deltas": 0,
+          "media_replies": 0,
+          "nonzero_media_deltas": 0,
+          "context_preparation_seconds": 4.527,
+          "first_correct_position_in_tool": "tool-043",
+          "position_seconds_from_request_1_by_mtime": 304.121,
+          "position_matches_generator": true,
+          "review": "Both moves, the board, 40 legal moves and Stockfish report check out. Observation 53 covers black masks alone. Observation 32 shows the claimed approximate white-pawn range (0.868 to 1.000). The claim that move verification settles piece identification is too strong. The independent generator check is what resolves that."
+        }
+      ],
+      "guard_sha256": "9f4f5460442e6768382d420293b78adf2fe93e0021943994fd2176ef913b7a00",
+      "restoration_sha256": "daf576c05140e718d74356b4e86a0829b87acdbb96258f227b49eb617d2d0bac",
+      "frozen_adapter_files_confirmed": 172,
+      "pi_vision": {
+        "minimum_sampled_free_mib": 837,
+        "load_seconds": 17.144,
+        "launch_sha256": "661e61f989c36e7ea3f8f20426a494b86215ec49e11a3eb5cb57456b1b7d4c58",
+        "loaded_layers": {
+          "target": 49,
+          "draft": 4
+        },
+        "server_log_sha256": "a2b22460fbcfd3ba318bd9839eafe571b161a93477b615fa78ac9b52cafeaa6a",
+        "projector_sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+        "image_batch_tokens": [
+          256,
+          60,
+          60,
+          60,
+          60,
+          60,
+          64,
+          64,
+          64,
+          64,
+          60,
+          60,
+          60,
+          64,
+          64,
+          64,
+          64,
+          60,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "image_batch_decode_ms": [
+          93,
+          52,
+          49,
+          51,
+          49,
+          52,
+          50,
+          51,
+          55,
+          55,
+          51,
+          50,
+          52,
+          53,
+          57,
+          53,
+          51,
+          50,
+          52,
+          52,
+          57,
+          51,
+          54,
+          54,
+          52,
+          52,
+          55,
+          53,
+          53,
+          55
+        ],
+        "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+        "trial": "h121-chess-best-move-pi-vision-344",
+        "agent_seconds": 121.953,
+        "verifier_seconds": 5.938,
+        "whole_trial_seconds": 134.544,
+        "exception": "RuntimeError",
+        "reward_valid": true,
+        "reward": 0.0,
+        "task_checksum": "79c8c5fea0933e4fc6c282fe864a1bb95bfd71f8dd4ff1e8c9bcde08002c834e",
+        "result_sha256": "c2611acb96cb5dd49c128ca33ee685b2fa4a8263a28060209280d03353d8f356",
+        "sampling_sha256": "604e58e81c8d38a376d93810fb7d81e96c431386c566b6f4ea16e1e6c41b1409",
+        "resources_checked": true,
+        "artifact_sha256": null,
+        "trajectory_sha256": "640bf124ca21bfbf7ff59c14dbb7fe9360effc7f8c0520b12fa8dd04a6ece097",
+        "session_sha256": "93c25a4a6070c7f435256eec1e439d5e96c258ac19e641cf469dee845d2ef96b",
+        "last_reply": {
+          "stop_reason": "length",
+          "output_tokens": 8192,
+          "input_including_cache": 13178,
+          "content_types": [
+            "thinking"
+          ]
+        },
+        "last_eight_reply_caps": [
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "image_reads": [
+          {
+            "tool": "image-001",
+            "ok": true,
+            "seconds": 0.2068,
+            "source_size": [
+              640,
+              640
+            ],
+            "source_sha256": "515ad76a13f8ee75decbc0bc2216bb0a26fc3f38ddc7666bbc79a4e8bab24870",
+            "source_bytes": 37022,
+            "size": [
+              640,
+              640
+            ],
+            "png_sha256": "04e2be0d7a30acadd2278ef0ce288cd6da9e3399d6e47ced87580077bb85451a",
+            "png_bytes": 46314,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-002",
+            "ok": true,
+            "seconds": 0.165,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "dc731c003b020f2b449e92032be421068d169f6d00fb859a6aa5ed0bdc98ef89",
+            "source_bytes": 40952,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "0de620de9907ca6fb2eb1dd4b64ea25a2eeb59a4be2097d9637ed9f2ae0aabaa",
+            "png_bytes": 14915,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-003",
+            "ok": true,
+            "seconds": 0.1723,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "fa3efc96b3733b6e0b5bafcda7bfe75d8c300847638a3afe136cfb2c44d5b0e8",
+            "source_bytes": 20691,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "4f5b68eb60a2e62ba611047f6636f2e970293e28ffff2176ee8c8bc87549b087",
+            "png_bytes": 8432,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-004",
+            "ok": true,
+            "seconds": 0.1644,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "dc731c003b020f2b449e92032be421068d169f6d00fb859a6aa5ed0bdc98ef89",
+            "source_bytes": 40952,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "0de620de9907ca6fb2eb1dd4b64ea25a2eeb59a4be2097d9637ed9f2ae0aabaa",
+            "png_bytes": 14915,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-005",
+            "ok": true,
+            "seconds": 0.1602,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "fa3efc96b3733b6e0b5bafcda7bfe75d8c300847638a3afe136cfb2c44d5b0e8",
+            "source_bytes": 20691,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "4f5b68eb60a2e62ba611047f6636f2e970293e28ffff2176ee8c8bc87549b087",
+            "png_bytes": 8432,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-006",
+            "ok": true,
+            "seconds": 0.1592,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "696f0494a11cc6ae85e5872d996d39ab9f33126049518857c9c3ef7a50d3de1d",
+            "source_bytes": 24315,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "a6667a3ba8586ecb3b1bde8b8474bd7c551cfaa10a617cb6b075341141dc99ac",
+            "png_bytes": 9417,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-007",
+            "ok": true,
+            "seconds": 0.168,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "20d61c5e0b5414545953ef12041dbc3b19043b6bcf1531e3ce83c915bba4fbe5",
+            "source_bytes": 57540,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "845edc223019d55e32a5c5771d8799454ce6a7fbd7ce782af87681b0f49f2a3d",
+            "png_bytes": 18596,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-008",
+            "ok": true,
+            "seconds": 0.1526,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "1bd01d4208869f9fd12b75eddd6b51aeced89b274569cba798e362b3cee56045",
+            "source_bytes": 16406,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "2991712232997ced1f4ada9720b2a8aaaa00dba82175afb49fcb34fc582fbf8c",
+            "png_bytes": 21206,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-009",
+            "ok": true,
+            "seconds": 0.1618,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "614a2edada5ab49b59c59fd9152aafd3ac9697e9fc87dc976b2c680d162eebff",
+            "source_bytes": 24766,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "48d31e9aa124534451e57d4a61662718e2257d54fd85c62667c0ad0b487ff32e",
+            "png_bytes": 31152,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-010",
+            "ok": true,
+            "seconds": 0.1713,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "eb26ea7fd57d0a16d32e00e8ed2870c6f7d656f02b749606de75f493e582ad34",
+            "source_bytes": 15229,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "d9ca7d6b422b4ab9c0ddf090bd0e488c1e2e1ac541913552d385107b9ded0775",
+            "png_bytes": 19820,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-011",
+            "ok": true,
+            "seconds": 0.1494,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "5ec2cf027307c0a89825653da6b46aa505527f07f402c027b3199d1335b4b6a1",
+            "source_bytes": 11959,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "c2a639bdee16617de585b17a283f88f2c0eb131bbad5df849014c407bd29d77f",
+            "png_bytes": 17314,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-012",
+            "ok": true,
+            "seconds": 0.1661,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "81e2bb68f214ae0f121e5fc931639acb84ec0a14d0d64a74eba071455f0e1f97",
+            "source_bytes": 3200,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "e95f21f01b7d4e2906cee445338dbca088432b64087dfea85f2f78eb1072bc3f",
+            "png_bytes": 3120,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-013",
+            "ok": true,
+            "seconds": 0.1685,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "022dfaba96f6e73402ea40d05ae0b000337765358b1ff550ca30a0adeaed6f14",
+            "source_bytes": 28342,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "0d8ec40f4c3d3d48ef27f2e8d005fc3526e04f4fa3f62788f0d3eaaa05bbcadd",
+            "png_bytes": 10218,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-014",
+            "ok": true,
+            "seconds": 0.1732,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "85ee6f3057261690d168a59dfe362d0c42dde22180ae1a0bd98a643a552260de",
+            "source_bytes": 36795,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "404f4805db4e89d8b578fd7a0beafc32743320f5608977f5f1de6a24c1cefe3a",
+            "png_bytes": 13007,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-015",
+            "ok": true,
+            "seconds": 0.1532,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "1bd01d4208869f9fd12b75eddd6b51aeced89b274569cba798e362b3cee56045",
+            "source_bytes": 16406,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "2991712232997ced1f4ada9720b2a8aaaa00dba82175afb49fcb34fc582fbf8c",
+            "png_bytes": 21206,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-016",
+            "ok": true,
+            "seconds": 0.1482,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "e7737b1e5bc94c07fac28e464a13d0d829bc8782b96af78b3a7b0fd3f515fd27",
+            "source_bytes": 21293,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "d2218ee07b57b5a5c311daa2c99c86889ea1c55bc913f5ed0ffb7e7da83359dc",
+            "png_bytes": 33007,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-017",
+            "ok": true,
+            "seconds": 0.1572,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "1bd01d4208869f9fd12b75eddd6b51aeced89b274569cba798e362b3cee56045",
+            "source_bytes": 16406,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "2991712232997ced1f4ada9720b2a8aaaa00dba82175afb49fcb34fc582fbf8c",
+            "png_bytes": 21206,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-018",
+            "ok": true,
+            "seconds": 0.153,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "5ec2cf027307c0a89825653da6b46aa505527f07f402c027b3199d1335b4b6a1",
+            "source_bytes": 11959,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "c2a639bdee16617de585b17a283f88f2c0eb131bbad5df849014c407bd29d77f",
+            "png_bytes": 17314,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-019",
+            "ok": true,
+            "seconds": 0.18,
+            "source_size": [
+              1920,
+              240
+            ],
+            "source_sha256": "44aa13f7cde1c6ed01f4370d6a18e93dc329ccef0cdf2351894b659e8665f92a",
+            "source_bytes": 44353,
+            "size": [
+              768,
+              96
+            ],
+            "png_sha256": "98a3767cb1a492e4978028e0f6453fe390be5ecf3a2b9f80ffb64b55719d74dc",
+            "png_bytes": 15560,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-020",
+            "ok": true,
+            "seconds": 0.1721,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "3fae1e5ff92a0c5bd3ceb637db05d0b11b37c76288c9ae52f64538d4b9c0624d",
+            "source_bytes": 11475,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "29d80c01f07f9b88868fc531a571818d327574eff5b81c2970870e75c44ce377",
+            "png_bytes": 16081,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-021",
+            "ok": true,
+            "seconds": 0.152,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "f9ffbeeef72a2d7d4025eea1f2fbbabf0731644c54155c50cddcdcf9090093d6",
+            "source_bytes": 17074,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "9018ee6b354272c7c45fa874b5c760c60e80b4ff7644a8e062cc39eb46b93405",
+            "png_bytes": 21356,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-022",
+            "ok": true,
+            "seconds": 0.1498,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "191444c77bd285a1fe7f4d2dd2325d9469fe9b93d6bff4d034be3d9ec49e4e6c",
+            "source_bytes": 25078,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "c5e70f637b000606c95174d9e74985f49304ebe9829ce2fb90f202d77861c25b",
+            "png_bytes": 34090,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-023",
+            "ok": true,
+            "seconds": 0.1521,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "c8b1690110bd6f05776c803d9c7812ae2b5faf301a1335d729dbeb53613484c6",
+            "source_bytes": 8751,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "1bf747351bc3b92c8cb9c9bfd4dcfd456399a266c85940b68dbce3bbb538e81d",
+            "png_bytes": 12639,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-024",
+            "ok": true,
+            "seconds": 0.1586,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "0c5c084168c4b83194d0dfd8d128a8daaa6ab14d03c0157789bd071e04987b40",
+            "source_bytes": 15955,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "03a1400348e422b9d6a91d1f478344232d92e98e487419c8b1e4840d46fcd524",
+            "png_bytes": 20964,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-025",
+            "ok": true,
+            "seconds": 0.1551,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "bad309380f32aa6736ee5c64ab8d51d028be5f63fa9190cbbd07a911c820877e",
+            "source_bytes": 18035,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "db6b4165c507f3c81fa66f556bc51ff49ae6c524f2f0bf0c4cbb7642a63ef266",
+            "png_bytes": 23453,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-026",
+            "ok": true,
+            "seconds": 0.1526,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "c3c27f98703296fdc9399a9af508f5f09bff2fa4a0dd4ae41142c509531cc276",
+            "source_bytes": 14421,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "0972e3644b86989b185c836dcfc469ebc14f4bf522b164872d148b4e26b55e45",
+            "png_bytes": 18846,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-027",
+            "ok": true,
+            "seconds": 0.1504,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "c3c27f98703296fdc9399a9af508f5f09bff2fa4a0dd4ae41142c509531cc276",
+            "source_bytes": 14421,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "0972e3644b86989b185c836dcfc469ebc14f4bf522b164872d148b4e26b55e45",
+            "png_bytes": 18846,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-028",
+            "ok": true,
+            "seconds": 0.1526,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "c3c27f98703296fdc9399a9af508f5f09bff2fa4a0dd4ae41142c509531cc276",
+            "source_bytes": 14421,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "0972e3644b86989b185c836dcfc469ebc14f4bf522b164872d148b4e26b55e45",
+            "png_bytes": 18846,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-029",
+            "ok": true,
+            "seconds": 0.1489,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "bad309380f32aa6736ee5c64ab8d51d028be5f63fa9190cbbd07a911c820877e",
+            "source_bytes": 18035,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "db6b4165c507f3c81fa66f556bc51ff49ae6c524f2f0bf0c4cbb7642a63ef266",
+            "png_bytes": 23453,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-030",
+            "ok": true,
+            "seconds": 0.1534,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "4b92776741360a63c7ab98c06ecf53bbee9390029ea0fa0fcac36b6dc46fac1e",
+            "source_bytes": 17860,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "45a764ae5130fc8b993edc67a4c720fe704230b054af5ef90b2b31534e0da509",
+            "png_bytes": 23284,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          },
+          {
+            "tool": "image-031",
+            "ok": true,
+            "seconds": 0.1515,
+            "source_size": [
+              320,
+              320
+            ],
+            "source_sha256": "294605a8a63b587dc30e4fe45e5ca48e386b97ff10e407fd56a19fbed1f8fe1b",
+            "source_bytes": 21968,
+            "size": [
+              320,
+              320
+            ],
+            "png_sha256": "2ecdf55028c548530e38eb257c0da30ab9bf1c3d3b30d80276ec41305a077f8f",
+            "png_bytes": 28877,
+            "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+          }
+        ],
+        "attached_to_requests": {
+          "image-001": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "image-003": [
+            7
+          ],
+          "image-004": [
+            8
+          ],
+          "image-005": [
+            9
+          ],
+          "image-006": [
+            10
+          ],
+          "image-007": [
+            11,
+            12
+          ],
+          "image-008": [
+            13
+          ],
+          "image-009": [
+            14
+          ],
+          "image-010": [
+            15
+          ],
+          "image-011": [
+            16
+          ],
+          "image-012": [
+            17
+          ],
+          "image-013": [
+            18
+          ],
+          "image-014": [
+            19,
+            20
+          ],
+          "image-015": [
+            21
+          ],
+          "image-016": [
+            22
+          ],
+          "image-017": [
+            23
+          ],
+          "image-018": [
+            24
+          ],
+          "image-019": [
+            25,
+            26
+          ],
+          "image-020": [
+            27
+          ],
+          "image-021": [
+            28
+          ],
+          "image-022": [
+            29
+          ],
+          "image-023": [
+            30,
+            31
+          ],
+          "image-024": [
+            32
+          ],
+          "image-025": [
+            33
+          ],
+          "image-026": [
+            34
+          ],
+          "image-027": [
+            35
+          ],
+          "image-028": [
+            36,
+            37
+          ],
+          "image-029": [
+            38
+          ],
+          "image-030": [
+            39
+          ],
+          "image-031": [
+            40
+          ]
+        },
+        "calls": 40,
+        "media_wire_digests_reproduced": 39,
+        "measured_revision": "5928530a7a0c7808ef82d48bcee223d9106da431",
+        "freeze_sha256": "39707cfe9a746a9aa2c02dc434211102df3c65e3d25f86628e0ef0ad79fbd6c1",
+        "design": "One warm pi 0.83.0 vision run per existing task, matched to the Worker vision arm on stock Inkling, projector, sampler, seed, 32K medium, preparation, 900 s budget and maximum image size/count. Native pi loop and compaction with read extension, 128 requests, up to 8192 generated tokens per response, shell limit 60 s. Check actual attachment, handoff, artifacts, upstream reward independently. No retry for graded failure. Development only.",
+        "campaign": "harbor-vision-pi-chess-344",
+        "guard_sha256": "e3cc628e1e7265f565cd4fdde90cfee7ad043017e33af94141828bf03d4d4a05",
+        "restoration_sha256": "7da4acf272bbbc6dc0ea293ef03e37d78a3b88473859e71794bd26f41f7d44a5",
+        "adapter_sha256": "398cbfac603c0d5b5e0703585cd3d1e45a18f6ed302c4b5708ec4e54da3166c4",
+        "npm_lock_sha256": "02eada29f46a975b2c85803a2cccfeffa77a2c103153b73bf0da63e79d06f00d",
+        "review": "The final reasoning lists every piece on its correct square, independently checked against the generator. The model explicitly rationed its last remaining view. One earlier paired read replaced the first rank before delivery. It reread the rank separately. No chess engine or chess library command. The final response used all 8192 tokens on manual reasoning and ended by length with no artifact or handoff."
+      }
+    },
+    "gcode-to-text": {
+      "task": "gcode-to-text",
+      "seed": 21841,
+      "agent_seconds": 900,
+      "verifier_seconds": 900,
+      "images": {
+        "agent": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "verifier": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+      },
+      "controls": {
+        "hx-gcode-to-text-oracle-ab70e68573": "a140771dd83f0807077ca79de06e98fe6618114427ad646b4704f4fa2944b01d",
+        "hx-gcode-to-text-nop-ab70e68573": "3531f3439f493d7407c2562151d0d2f7c9d1c6b3c2630428cc56fb3df3a56487",
+        "hx-gcode-to-text-worker-control-ab70e68573": "4a2f3e5fdcbe7547991c2a31fdef9f9c9e6e9ee7fa04e776996f5332a3528e14"
+      },
+      "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+      "design": "Matched stock Inkling IQ4_NL 32K medium dSpark7, one warmed Worker each with and without native vision, 256 calls and tools, 131072 generated tokens, eight resets. Alternate arm order by task. No retry on graded failure. Report image use and costs, process and handoff separately from artifact and upstream reward. Changes include projector, schema, generic prompt and counting as needed. Development only.",
+      "base": "cb1a370dafdbd98b178abca4499a356a60f9bae1",
+      "campaign": "harbor-vision-gcode-344",
+      "freeze_sha256": "38c1ec6f4af97a90837f7b99602b57991fd22861884b8bb91e2b7af35fb4b578",
+      "instruction_sha256": "ee524a8f846b35f1784a7c9fb01c17f077f6b3b61c8b61d0d2f2a87c0be3166b",
+      "verifier_sha256": "6b049dc626aa103b20d165552e5cb39ba02c6803b04ba06a43d79435b5f701a6",
+      "worker_loop_sha256": "510800ec68b4960842a73b3d558f73577118b52213c92a9d77e18eecb35293f0",
+      "vision_sha256": "9ba2dd165379a59ffa20f53cc082ebb2c7dd8b195d4635a943472372d94b235e",
+      "derivation_sha256": "9a0fa65c457d7fa0ec50392c1d8d7d706c52cae23562e913388a2c25587d24c7",
+      "attempts": [
+        {
+          "minimum_sampled_free_mib": 1335,
+          "load_seconds": 17.049,
+          "launch_sha256": "ae6be71b0d8906b06773fbeac28584362492e1d1cacb2399317d8adb848d08c8",
+          "loaded_layers": {
+            "target": 49,
+            "draft": 4
+          },
+          "server_log_sha256": "b28eaa8bd04d17a8580109c1ce30ec73ad0c43660ea1d0f15fd63a606be61127",
+          "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "trial": "h79-gcode-to-text-stock-text-344",
+          "agent_seconds": 900.009,
+          "verifier_seconds": 6.035,
+          "whole_trial_seconds": 913.601,
+          "warmup_seconds": 1.545,
+          "exception": "AgentTimeoutError",
+          "reward_valid": true,
+          "reward": 0.0,
+          "task_checksum": "cc660c7d6a5e8ced5e9c117cbbf7a553a60e807e68d74a477b38f0d6a7bc0af3",
+          "result_sha256": "60a947feb21e2deccce7b7982764cbb024575b6e9c5f919907304f882816716f",
+          "effective_config_sha256": "dae42f3e5dd485d14e32140e0d3a6fbf56e4d47b3508da81c9110179cf7d3f04",
+          "sampling_sha256": "b568e16e8c5499c8204071f0b371a71fd16666b65b8c5ac438bb491f81abe19c",
+          "resources_checked": true,
+          "exit_status": null,
+          "reason": null,
+          "calls": null,
+          "tool_calls": null,
+          "fresh_context_resets": null,
+          "output_tokens": null,
+          "input_tokens": null,
+          "completion_budget_spent": null,
+          "artifact_sha256": null,
+          "trajectory_sha256": "a725371c3260bac3229b460b3e7deb8d6df831df2aa62ae5b9e77aaf21f3877b",
+          "image_reads": [],
+          "attached_to_requests": {},
+          "wire_digests_reproduced": 96,
+          "counted_replies": 95,
+          "nonzero_token_count_deltas": 0,
+          "media_replies": 0,
+          "nonzero_media_deltas": 0,
+          "context_preparation_seconds": 9.814,
+          "review": "No artifact or final handoff. After many rendering and OCR variants, the final shell loop hit its clamped 82 s limit. Harbor reached the agent deadline during request 96. Counts cover 95 returned responses."
+        },
+        {
+          "minimum_sampled_free_mib": 883,
+          "load_seconds": 17.112,
+          "launch_sha256": "c8e9e57e7a3d47792b9e1b89e66770977b5586f2324be2ca92b86993f988cf8d",
+          "loaded_layers": {
+            "target": 49,
+            "draft": 4
+          },
+          "server_log_sha256": "109032c59b516006ece6c03e929f938afa326af2d595b381f2ccf91ca058362c",
+          "projector_sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+          "image_batch_tokens": [
+            400,
+            280,
+            340,
+            340,
+            400,
+            340
+          ],
+          "image_batch_decode_ms": [
+            149,
+            109,
+            124,
+            131,
+            142,
+            142
+          ],
+          "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+          "trial": "h79-gcode-to-text-stock-vision-344",
+          "agent_seconds": 233.531,
+          "verifier_seconds": 6.013,
+          "whole_trial_seconds": 246.78,
+          "warmup_seconds": 1.581,
+          "exception": "RuntimeError",
+          "reward_valid": true,
+          "reward": 0.0,
+          "task_checksum": "cc660c7d6a5e8ced5e9c117cbbf7a553a60e807e68d74a477b38f0d6a7bc0af3",
+          "result_sha256": "7844636e969b674f148cb230978c0a73a1a9331cc6ba792c2a93915329921b7a",
+          "effective_config_sha256": "0712b9aa7e0fc2d7df820e13b4ca3dfb4de4f63170bd990ba1ce1b747d8f1dde",
+          "sampling_sha256": "5f0d32b460127ac710f0d528e6e2512dc820584f2a359a133f3e37b2b8965852",
+          "resources_checked": true,
+          "exit_status": null,
+          "reason": null,
+          "calls": null,
+          "tool_calls": null,
+          "fresh_context_resets": null,
+          "output_tokens": null,
+          "input_tokens": null,
+          "completion_budget_spent": null,
+          "artifact_sha256": null,
+          "trajectory_sha256": "a76871792dae2d62df2ce396f0b2a249ce1d62ef3ddbf1af7a6e25f3f16cb676",
+          "image_reads": [
+            {
+              "tool": "tool-045",
+              "ok": true,
+              "seconds": 0.2481,
+              "source_size": [
+                1132,
+                1132
+              ],
+              "source_sha256": "de94444090bd8640c837e7f8c7c22865df143751d4dda6fd02866e75670773f5",
+              "source_bytes": 63584,
+              "size": [
+                768,
+                768
+              ],
+              "png_sha256": "7e6b975e175cdf1e4455375951b8ef3d81acc185d3fc8b20ee0a64724ebad4de",
+              "png_bytes": 480573,
+              "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+            },
+            {
+              "tool": "tool-046",
+              "ok": true,
+              "seconds": 0.2004,
+              "source_size": [
+                953,
+                670
+              ],
+              "source_sha256": "d70968674912c0dadc22c4dc729460d47eef4c3b525d5aaca4e7cfe1609da102",
+              "source_bytes": 17770,
+              "size": [
+                768,
+                540
+              ],
+              "png_sha256": "a91e2cb2343dd66ab0f1cb645b4eed90b76c8dcb611b279343b238de700b7ca9",
+              "png_bytes": 19759,
+              "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+            },
+            {
+              "tool": "tool-047",
+              "ok": true,
+              "seconds": 0.2122,
+              "source_size": [
+                878,
+                763
+              ],
+              "source_sha256": "a3d493c861ee5b96d475ad062a25c4b10de610b8950a2e2af42c41b75ed7bb4e",
+              "source_bytes": 19493,
+              "size": [
+                768,
+                667
+              ],
+              "png_sha256": "4d0b4fd9623268d7883b3e2b5d639143c06184a91d9c14db3df16596547ca677",
+              "png_bytes": 24138,
+              "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+            },
+            {
+              "tool": "tool-051",
+              "ok": true,
+              "seconds": 0.3001,
+              "source_size": [
+                1881,
+                1878
+              ],
+              "source_sha256": "b637513fcdc0f6d272464bc6d602b79e55e2b82c2e345b4f2694f3a19e1c42fe",
+              "source_bytes": 148922,
+              "size": [
+                768,
+                767
+              ],
+              "png_sha256": "98e36f2ad8c9f558ec2fbaea5bfe2425fb99d82dc8e0caaab7319f4c81c9b601",
+              "png_bytes": 381188,
+              "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+            },
+            {
+              "tool": "tool-055",
+              "ok": true,
+              "seconds": 0.2091,
+              "source_size": [
+                875,
+                763
+              ],
+              "source_sha256": "6d4f12351b6eb7f3881df435e0c3a61a972ef51136c28b9b5acd160281ea2ebc",
+              "source_bytes": 20088,
+              "size": [
+                768,
+                670
+              ],
+              "png_sha256": "ddc2ac2e2f63e2ec5d1def0099087862f98415cda56ac8c00b23a1350098fd6f",
+              "png_bytes": 24976,
+              "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+            }
+          ],
+          "attached_to_requests": {
+            "o0045": [
+              47
+            ],
+            "o0046": [
+              48
+            ],
+            "o0047": [
+              49,
+              50,
+              51,
+              52
+            ],
+            "o0051": [
+              53,
+              54,
+              55,
+              56
+            ],
+            "o0055": [
+              57,
+              58
+            ]
+          },
+          "wire_digests_reproduced": 58,
+          "counted_replies": 58,
+          "nonzero_token_count_deltas": 0,
+          "media_replies": 12,
+          "nonzero_media_deltas": 0,
+          "context_preparation_seconds": 4.976,
+          "review": "Harness failure during reset. No artifact or handoff. The Worker listed 23 rendered PNGs, chose five before the failure, and had three attempts left. No explicit rationing found in the returned reasoning. The reset code looked for shell cleanup after the read-only first view. Its inert history allowlist also lacked view_image. This attempt cannot settle whether the model could have solved the task."
+        }
+      ],
+      "guard_sha256": "9c6f5a7b4798e514dde73ef4f5084175927397a6e90f3c14fce711950be9cca4",
+      "restoration_sha256": "ff886e015d656751f5b32edc5440157fa7496613216c4fa8196147d20f6eb2aa",
+      "frozen_adapter_files_confirmed": 172,
+      "pi_vision": {
+        "minimum_sampled_free_mib": 861,
+        "load_seconds": 17.084,
+        "launch_sha256": "917626727233943bb2b316bcb4f0480179a5c0a1109db042e4a8560f88fe66c9",
+        "loaded_layers": {
+          "target": 49,
+          "draft": 4
+        },
+        "server_log_sha256": "400755aabb868ac0d2f10ff115b472d35e63698523f2b5d089673108abaae888",
+        "projector_sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+        "image_batch_tokens": [],
+        "image_batch_decode_ms": [],
+        "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+        "trial": "h121-gcode-to-text-pi-vision-344",
+        "agent_seconds": 164.481,
+        "verifier_seconds": 5.904,
+        "whole_trial_seconds": 177.261,
+        "exception": "RuntimeError",
+        "reward_valid": true,
+        "reward": 0.0,
+        "task_checksum": "cc660c7d6a5e8ced5e9c117cbbf7a553a60e807e68d74a477b38f0d6a7bc0af3",
+        "result_sha256": "39bf8b41fb2acd64d2dc2a02e621b923f609954a69a73a3e1f966202c1e1c403",
+        "sampling_sha256": "9d2bd06b83ad45b148b633039d6980815468e90669d63e81573d1b047b4f082d",
+        "resources_checked": true,
+        "artifact_sha256": null,
+        "trajectory_sha256": "4e58265bbb8e0b733022bdc072b20cdc814092b6b8a1c093c8550f9235a0dde1",
+        "session_sha256": "5832f0cef4af3d0fe9bb4d1f4b5f272822c74dbae03eb0d1f96d4613ecc49bb2",
+        "last_reply": {
+          "stop_reason": "length",
+          "output_tokens": 691,
+          "input_including_cache": 28042,
+          "content_types": [
+            "thinking"
+          ]
+        },
+        "last_eight_reply_caps": [
+          4044,
+          3499,
+          3030,
+          2536,
+          2024,
+          1530,
+          1085,
+          691
+        ],
+        "image_reads": [],
+        "attached_to_requests": {},
+        "calls": 38,
+        "media_wire_digests_reproduced": 0,
+        "measured_revision": "5928530a7a0c7808ef82d48bcee223d9106da431",
+        "freeze_sha256": "a3135cb8a795206a4aba0b663568b1a37ddc03feef0eab68c6aaf6183546d5a5",
+        "design": "One warm pi 0.83.0 vision run per existing task, matched to the Worker vision arm on stock Inkling, projector, sampler, seed, 32K medium, preparation, 900 s budget and maximum image size/count. Native pi loop and compaction with read extension, 128 requests, up to 8192 generated tokens per response, shell limit 60 s. Check actual attachment, handoff, artifacts, upstream reward independently. No retry for graded failure. Development only.",
+        "campaign": "harbor-vision-pi-gcode-344",
+        "guard_sha256": "c5ad86604e08bed6dc963c954285447747977c044a0b504fbfd54c4296cef653",
+        "restoration_sha256": "70f41876ecd75505f80b333da47270ae22fa008d9b61ac41bb8fce12a52af02f",
+        "adapter_sha256": "398cbfac603c0d5b5e0703585cd3d1e45a18f6ed302c4b5708ec4e54da3166c4",
+        "npm_lock_sha256": "02eada29f46a975b2c85803a2cccfeffa77a2c103153b73bf0da63e79d06f00d",
+        "review": "No image read, submission or final handoff. Pi examined the G-code through shell commands. The requested reply cap fell from 4044 tokens to 691 over the last eight calls. The last message contained only reasoning and used all 691 tokens."
+      },
+      "worker_reset_retest": {
+        "task": "gcode-to-text",
+        "seed": 21841,
+        "agent_seconds": 900,
+        "verifier_seconds": 900,
+        "images": {
+          "agent": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+          "verifier": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+        },
+        "controls": {
+          "hx-gcode-to-text-oracle-ab70e68573": "a140771dd83f0807077ca79de06e98fe6618114427ad646b4704f4fa2944b01d",
+          "hx-gcode-to-text-nop-ab70e68573": "3531f3439f493d7407c2562151d0d2f7c9d1c6b3c2630428cc56fb3df3a56487",
+          "hx-gcode-to-text-worker-control-ab70e68573": "4a2f3e5fdcbe7547991c2a31fdef9f9c9e6e9ee7fa04e776996f5332a3528e14"
+        },
+        "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+        "design": "One additive Worker vision run on G-code with image-aware read receipts and reset history, 32 views instead of 8, model request IDs on image reads and serialize once. Same prepared task, seed, sampler and time limits. Integration retest. Preserve the initial harness failure.",
+        "base": "5928530a7a0c7808ef82d48bcee223d9106da431",
+        "campaign": "harbor-vision-reset-gcode-344",
+        "freeze_sha256": "1a7e5b8f1726e59d4cb776b8679ed76a8cb450bbb9355d41046c3996b5a45421",
+        "instruction_sha256": "ee524a8f846b35f1784a7c9fb01c17f077f6b3b61c8b61d0d2f2a87c0be3166b",
+        "verifier_sha256": "6b049dc626aa103b20d165552e5cb39ba02c6803b04ba06a43d79435b5f701a6",
+        "worker_loop_sha256": "b6ec01f6ec085276359852a93b2b8968015844a2cd658ffc7d08af4f7ed3988b",
+        "vision_sha256": "635ab7a10984ed8efc9734a1420cdb1d8aa7f1890e5cbe49ae873088ab37b58b",
+        "derivation_sha256": "9a0fa65c457d7fa0ec50392c1d8d7d706c52cae23562e913388a2c25587d24c7",
+        "attempts": [
+          {
+            "minimum_sampled_free_mib": 815,
+            "load_seconds": 17.122,
+            "launch_sha256": "1f222bba2f69e92afaae9328097e56b9ae9c4256a26a17630bb379512f4d557a",
+            "loaded_layers": {
+              "target": 49,
+              "draft": 4
+            },
+            "server_log_sha256": "5e681b0d1d1609261a0bbfabd6370dc371bca025ecbfc22656d4e7c2792ac34d",
+            "projector_sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+            "image_batch_tokens": [
+              40,
+              400,
+              400,
+              400,
+              200,
+              320,
+              320,
+              340,
+              80,
+              400,
+              340,
+              400,
+              340,
+              340,
+              400,
+              180,
+              320,
+              120,
+              320,
+              320,
+              300,
+              160,
+              160,
+              160,
+              360,
+              340,
+              260,
+              160,
+              280,
+              220
+            ],
+            "image_batch_decode_ms": [
+              55,
+              176,
+              180,
+              120,
+              92,
+              112,
+              111,
+              122,
+              64,
+              154,
+              147,
+              153,
+              142,
+              141,
+              174,
+              102,
+              149,
+              73,
+              113,
+              116,
+              113,
+              81,
+              81,
+              83,
+              145,
+              130,
+              112,
+              84,
+              115,
+              106
+            ],
+            "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+            "trial": "h79-gcode-to-text-reset-vision-344",
+            "agent_seconds": 895.562,
+            "verifier_seconds": 6.037,
+            "whole_trial_seconds": 909.603,
+            "warmup_seconds": 1.588,
+            "exception": "RuntimeError",
+            "reward_valid": true,
+            "reward": 0.0,
+            "task_checksum": "cc660c7d6a5e8ced5e9c117cbbf7a553a60e807e68d74a477b38f0d6a7bc0af3",
+            "result_sha256": "31fe4f9dfb534a0d6728c78d799a86cb81e67b511514aae9bb48ceb7db7ad18c",
+            "effective_config_sha256": "0712b9aa7e0fc2d7df820e13b4ca3dfb4de4f63170bd990ba1ce1b747d8f1dde",
+            "sampling_sha256": "0ee523015d28de97072f48956a6fbef6264d849f79a3f68f864d613de9723d46",
+            "resources_checked": true,
+            "exit_status": "BudgetExceeded",
+            "reason": "No context headroom after observation policy",
+            "calls": 176,
+            "tool_calls": 168,
+            "fresh_context_resets": 6,
+            "output_tokens": null,
+            "input_tokens": null,
+            "completion_budget_spent": 92418,
+            "artifact_sha256": null,
+            "trajectory_sha256": "8268205d964d661316fafe536bc989321497efc68594950188e1368615818c42",
+            "image_reads": [
+              {
+                "tool": "tool-048",
+                "ok": true,
+                "seconds": 0.2163,
+                "source_size": [
+                  6878,
+                  434
+                ],
+                "source_sha256": "72b14c446b91f44b0b87793c5c7892f6cec406ce3e0787edd3bce9456ce0125b",
+                "source_bytes": 392063,
+                "size": [
+                  768,
+                  48
+                ],
+                "png_sha256": "433f5e0326944d7fd27c7f1a87b29566626c950a370284b2cccfa46b4773fe5f",
+                "png_bytes": 14792,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-051",
+                "ok": true,
+                "seconds": 0.4322,
+                "source_size": [
+                  2385,
+                  2385
+                ],
+                "source_sha256": "a8f81c20e3188502eb498c996d0761bcaa36732fb7c6a779d7f8969d6dfa7569",
+                "source_bytes": 4605665,
+                "size": [
+                  768,
+                  768
+                ],
+                "png_sha256": "40114b11833c6049e1f95a324cc312677abf7555fe06f534ea3325d3fc884965",
+                "png_bytes": 594996,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-053",
+                "ok": false,
+                "seconds": 0.1566
+              },
+              {
+                "tool": "tool-055",
+                "ok": true,
+                "seconds": 0.2936,
+                "source_size": [
+                  1428,
+                  1428
+                ],
+                "source_sha256": "4dc06bae58cc9f741f843f173d87e999a972094abb87243dfae464319e537f70",
+                "source_bytes": 2962405,
+                "size": [
+                  768,
+                  768
+                ],
+                "png_sha256": "29749b6c843a8e36f369fed78f970fbd1e4fae7d956cbc81f8c6c400dcfd5542",
+                "png_bytes": 666277,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-059",
+                "ok": true,
+                "seconds": 0.4248,
+                "source_size": [
+                  2385,
+                  2385
+                ],
+                "source_sha256": "a8f81c20e3188502eb498c996d0761bcaa36732fb7c6a779d7f8969d6dfa7569",
+                "source_bytes": 4605665,
+                "size": [
+                  768,
+                  768
+                ],
+                "png_sha256": "40114b11833c6049e1f95a324cc312677abf7555fe06f534ea3325d3fc884965",
+                "png_bytes": 594996,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-061",
+                "ok": true,
+                "seconds": 0.2374,
+                "source_size": [
+                  1812,
+                  882
+                ],
+                "source_sha256": "ace6846d1cbd47274295be78487c34afac6d84216e10f8b970fa5f6df967f29e",
+                "source_bytes": 1457298,
+                "size": [
+                  768,
+                  374
+                ],
+                "png_sha256": "10bdbf72f6ff4caf4345abcf68edb7e888dc5c3cefbc487f6dc87eac4940618c",
+                "png_bytes": 345565,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-063",
+                "ok": true,
+                "seconds": 0.3108,
+                "source_size": [
+                  2014,
+                  1630
+                ],
+                "source_sha256": "be7b94529e825ffc7db443e2c9b3f1fc24ed1a1e13f6191f72d6310fcc03e101",
+                "source_bytes": 2155616,
+                "size": [
+                  768,
+                  622
+                ],
+                "png_sha256": "5b61f8383a14518939c458e0afe9e42905f135a814b8535dc36a49503800ca1e",
+                "png_bytes": 320734,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-065",
+                "ok": true,
+                "seconds": 0.3122,
+                "source_size": [
+                  2014,
+                  1630
+                ],
+                "source_sha256": "a7270c465c33df61ec3e732190c8784a04bfc4760d0f304d7057e44e5872553f",
+                "source_bytes": 2135988,
+                "size": [
+                  768,
+                  622
+                ],
+                "png_sha256": "996856cfd4ee3c06a1ca4cd01b4bc101a94a4b0c310433a35d7a28b172098537",
+                "png_bytes": 320061,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-067",
+                "ok": true,
+                "seconds": 0.4193,
+                "source_size": [
+                  2779,
+                  2385
+                ],
+                "source_sha256": "0df0830d4d8e1442f9e16258faef318245ca43de4014c79dea28e4b0d11b4366",
+                "source_bytes": 4219921,
+                "size": [
+                  768,
+                  659
+                ],
+                "png_sha256": "17942eb136fcbd32b5a03c4ee92db2eab355337cc46b3121af9e328edfffe506",
+                "png_bytes": 316206,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-069",
+                "ok": true,
+                "seconds": 0.3038,
+                "source_size": [
+                  4448,
+                  858
+                ],
+                "source_sha256": "da11b0207cc05daa11830ba15abab2d5771876f946a72acff0e2fff699bd32cc",
+                "source_bytes": 4637992,
+                "size": [
+                  768,
+                  148
+                ],
+                "png_sha256": "eab384d231280e5c6903f37ee6e4ab5be6e2e61920e2a78a3682335e491607c9",
+                "png_bytes": 134590,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-076",
+                "ok": true,
+                "seconds": 0.2398,
+                "source_size": [
+                  1185,
+                  1185
+                ],
+                "source_sha256": "b4000f4172df7522ae0387f64e4adc32d146f7a50f2924309e0acca09bf87867",
+                "source_bytes": 72122,
+                "size": [
+                  768,
+                  768
+                ],
+                "png_sha256": "d32de8c114330ed151166fdb1ce2bb56eb1296280f8251a7e022a57d607a605a",
+                "png_bytes": 458357,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-077",
+                "ok": true,
+                "seconds": 0.2469,
+                "source_size": [
+                  1192,
+                  1035
+                ],
+                "source_sha256": "d5f7edf8d15446f59c8f5129339f5002c2f4e52c587264d953a0af3040a1634f",
+                "source_bytes": 30401,
+                "size": [
+                  768,
+                  667
+                ],
+                "png_sha256": "e8f9956363224788cb13961e9ec59a8411f8a59cf23d4a87e1df5a7cb36f2115",
+                "png_bytes": 23483,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-078",
+                "ok": true,
+                "seconds": 0.2665,
+                "source_size": [
+                  1185,
+                  1185
+                ],
+                "source_sha256": "92dda9ece01549623955f516e70d6af5da0f7de03a9c31325cd847cd01c3dd0d",
+                "source_bytes": 83593,
+                "size": [
+                  768,
+                  768
+                ],
+                "png_sha256": "2884ef770b951dc483299ffb10849ae70b0a44ed3f990892b62c02b738fea8ef",
+                "png_bytes": 476585,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-079",
+                "ok": true,
+                "seconds": 0.2559,
+                "source_size": [
+                  1192,
+                  1038
+                ],
+                "source_sha256": "61f2b1648e2d009f418ff1d61ab572e779562951d41d90fa00c3c2e69bd2ec28",
+                "source_bytes": 31761,
+                "size": [
+                  768,
+                  669
+                ],
+                "png_sha256": "2224dcae9ad3ca401908d53eb638d96f4e5aca5aed6c5edbcaa6257e9953f37e",
+                "png_bytes": 24719,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-080",
+                "ok": true,
+                "seconds": 0.2333,
+                "source_size": [
+                  1192,
+                  1039
+                ],
+                "source_sha256": "06fccff480764231d708110ceae237154dcd33c816663a56b5d00d2397e50d7d",
+                "source_bytes": 33032,
+                "size": [
+                  768,
+                  669
+                ],
+                "png_sha256": "3e0dcc0cdd1e7a156cf2f418b0d7679fba9f8ac9d113a809aa16ef53c52f84b1",
+                "png_bytes": 25511,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-081",
+                "ok": true,
+                "seconds": 0.238,
+                "source_size": [
+                  1185,
+                  1185
+                ],
+                "source_sha256": "6b3b85c154a8b084a9c8b363ca0fa6ec116237c8c008d464e0141cc2cc51d1ca",
+                "source_bytes": 66082,
+                "size": [
+                  768,
+                  768
+                ],
+                "png_sha256": "d3209df805400b544bc223320b678692a8bac908dbba45950e716d83892697cf",
+                "png_bytes": 378369,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-082",
+                "ok": true,
+                "seconds": 0.2037,
+                "source_size": [
+                  1192,
+                  554
+                ],
+                "source_sha256": "3094ab746e9142e493ea173ce592e21759dd8f5e3f3a58466d99eaec98356bcd",
+                "source_bytes": 63257,
+                "size": [
+                  768,
+                  357
+                ],
+                "png_sha256": "ad96695e7340967f5a6e290e27db6a71e6423ad7e41bb50ee62f510b0d243252",
+                "png_bytes": 42000,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-085",
+                "ok": false,
+                "seconds": 0.1478
+              },
+              {
+                "tool": "tool-087",
+                "ok": true,
+                "seconds": 0.2589,
+                "source_size": [
+                  1600,
+                  1310
+                ],
+                "source_sha256": "bf467ac1506b8ff1abcd5cb396883291cb79a109eadeca01197eaa726411a29b",
+                "source_bytes": 137103,
+                "size": [
+                  768,
+                  629
+                ],
+                "png_sha256": "29410bfaa4bbfc7bda1d22830bdb02b4eb2423c69d117fddd5de6219ff521ad6",
+                "png_bytes": 39452,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-093",
+                "ok": true,
+                "seconds": 0.2436,
+                "source_size": [
+                  860,
+                  2816
+                ],
+                "source_sha256": "485b850988fe7e0dae100bcee2c256e0930ecf147766ad9ff4cef0a9087f27fe",
+                "source_bytes": 72610,
+                "size": [
+                  235,
+                  768
+                ],
+                "png_sha256": "4db2cae000920f10f23aaff4285f19baa70637961fa3f5191d0f9032d5f4a993",
+                "png_bytes": 13590,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-094",
+                "ok": true,
+                "seconds": 0.2636,
+                "source_size": [
+                  1600,
+                  1310
+                ],
+                "source_sha256": "bf467ac1506b8ff1abcd5cb396883291cb79a109eadeca01197eaa726411a29b",
+                "source_bytes": 137103,
+                "size": [
+                  768,
+                  629
+                ],
+                "png_sha256": "29410bfaa4bbfc7bda1d22830bdb02b4eb2423c69d117fddd5de6219ff521ad6",
+                "png_bytes": 39452,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-103",
+                "ok": true,
+                "seconds": 0.2555,
+                "source_size": [
+                  1600,
+                  1308
+                ],
+                "source_sha256": "d74803f0f6dec76da26726e22f4f00dcb8e1139532f663d001ddcf45d57b07a2",
+                "source_bytes": 224101,
+                "size": [
+                  768,
+                  628
+                ],
+                "png_sha256": "c8d30ad8a5af3d1949dee8061abc536c28dafa754122f7c5a6aa6fbe45080e1e",
+                "png_bytes": 51287,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-104",
+                "ok": true,
+                "seconds": 0.2497,
+                "source_size": [
+                  1600,
+                  1216
+                ],
+                "source_sha256": "d650811153cfb46879144fd175ae2142979b74ce91d5d35773ec2117f53f7e51",
+                "source_bytes": 206369,
+                "size": [
+                  768,
+                  584
+                ],
+                "png_sha256": "2535aadd68669098a4545d4b79915dc723e46b999fa37c06f038842ce646a909",
+                "png_bytes": 48490,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-108",
+                "ok": true,
+                "seconds": 0.2003,
+                "source_size": [
+                  1444,
+                  600
+                ],
+                "source_sha256": "8c9424e562649554deac1118ecb64c68eead740fa2423399508952cfba16d683",
+                "source_bytes": 557805,
+                "size": [
+                  768,
+                  319
+                ],
+                "png_sha256": "ac6b2946e344ba68a8b13f5f5dff575899dd384483703b450b502e7669cd3cc8",
+                "png_bytes": 122414,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-109",
+                "ok": true,
+                "seconds": 0.199,
+                "source_size": [
+                  1444,
+                  600
+                ],
+                "source_sha256": "0bc55f3cb6f6b4884625cafdf90664ee08f1b5cc4ceaaad41f0541b9248cb85a",
+                "source_bytes": 429225,
+                "size": [
+                  768,
+                  319
+                ],
+                "png_sha256": "d58f00befb7fdc7dd48b4f1c428890055b8db8b104fd9a6b23b9fd13900e48ca",
+                "png_bytes": 108223,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-110",
+                "ok": true,
+                "seconds": 0.2043,
+                "source_size": [
+                  1445,
+                  600
+                ],
+                "source_sha256": "9cdfb060178e312da8693d3fed74e4aca20eebf705821eeed8a323b95a015590",
+                "source_bytes": 555674,
+                "size": [
+                  768,
+                  319
+                ],
+                "png_sha256": "c74243f8a6375c3eef4f64c034da0024377a31deca1a802e5092e0a2f2973227",
+                "png_bytes": 119393,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-112",
+                "ok": true,
+                "seconds": 0.3016,
+                "source_size": [
+                  1800,
+                  1600
+                ],
+                "source_sha256": "e0fd5b993f242124a32d05b81937e7a9d25a245cb4c34527e34d97ffde115123",
+                "source_bytes": 835917,
+                "size": [
+                  768,
+                  683
+                ],
+                "png_sha256": "7261ee3387f4ef203ead0ab51c378701b9c161324062431d8bae7df6afea63a7",
+                "png_bytes": 160734,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-114",
+                "ok": true,
+                "seconds": 0.302,
+                "source_size": [
+                  1600,
+                  1400
+                ],
+                "source_sha256": "2ba42c9de9649bf0217e7ba52b1ad215babd7f75b3331745c6b70be2d0244eb8",
+                "source_bytes": 810607,
+                "size": [
+                  768,
+                  672
+                ],
+                "png_sha256": "74ef9cb1fe2884fae76c14dab209760e332d64679a4cffd81197a3002c7fe943",
+                "png_bytes": 190351,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-116",
+                "ok": true,
+                "seconds": 0.2999,
+                "source_size": [
+                  1350,
+                  2100
+                ],
+                "source_sha256": "55446fdb3f1669c96b10f117538b8c4fbc2be948718d002935fdabb8c04840f2",
+                "source_bytes": 689284,
+                "size": [
+                  494,
+                  768
+                ],
+                "png_sha256": "d04040650ea39f553a162e4a628dbbcff5f20c48d36c55496efd130cf3e4a046",
+                "png_bytes": 125583,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-117",
+                "ok": true,
+                "seconds": 0.2046,
+                "source_size": [
+                  1444,
+                  600
+                ],
+                "source_sha256": "0bc55f3cb6f6b4884625cafdf90664ee08f1b5cc4ceaaad41f0541b9248cb85a",
+                "source_bytes": 429225,
+                "size": [
+                  768,
+                  319
+                ],
+                "png_sha256": "d58f00befb7fdc7dd48b4f1c428890055b8db8b104fd9a6b23b9fd13900e48ca",
+                "png_bytes": 108223,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-119",
+                "ok": true,
+                "seconds": 0.3083,
+                "source_size": [
+                  1500,
+                  2100
+                ],
+                "source_sha256": "2542ef8899554ad39a1510f31bf7cf0db48c6f4e38e5c79c7f06d51b859c7744",
+                "source_bytes": 730366,
+                "size": [
+                  549,
+                  768
+                ],
+                "png_sha256": "09215831af7949c8177acebdb6fc71a35b2ff7da9f2d76f1fefa50e56457b63f",
+                "png_bytes": 136591,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-121",
+                "ok": true,
+                "seconds": 0.3515,
+                "source_size": [
+                  1600,
+                  2800
+                ],
+                "source_sha256": "030efdc738232b56b9db0f1cecb2f8ef9cb68c3e76b7ff5ffdb9793a142e7577",
+                "source_bytes": 1018933,
+                "size": [
+                  439,
+                  768
+                ],
+                "png_sha256": "b1278c6b28b81a55f9b5b85ca608d6f27ac568eea8ea3029115481493653b6e2",
+                "png_bytes": 127215,
+                "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped"
+              },
+              {
+                "tool": "tool-125",
+                "ok": false,
+                "seconds": 0.0001
+              },
+              {
+                "tool": "tool-163",
+                "ok": false,
+                "seconds": 0.0001
+              }
+            ],
+            "attached_to_requests": {
+              "o0048": [
+                53,
+                54,
+                55
+              ],
+              "o0051": [
+                56,
+                57,
+                58,
+                59
+              ],
+              "o0055": [
+                60,
+                61
+              ],
+              "o0059": [
+                64,
+                65
+              ],
+              "o0061": [
+                66,
+                67
+              ],
+              "o0063": [
+                68,
+                69
+              ],
+              "o0065": [
+                70,
+                71
+              ],
+              "o0067": [
+                72,
+                73
+              ],
+              "o0069": [
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80
+              ],
+              "o0076": [
+                81
+              ],
+              "o0077": [
+                82
+              ],
+              "o0078": [
+                83
+              ],
+              "o0079": [
+                84
+              ],
+              "o0080": [
+                85
+              ],
+              "o0081": [
+                86
+              ],
+              "o0082": [
+                87,
+                88,
+                89,
+                90,
+                91
+              ],
+              "o0087": [
+                92,
+                93
+              ],
+              "o0093": [
+                99
+              ],
+              "o0094": [
+                100,
+                101,
+                102,
+                103,
+                104,
+                105,
+                106,
+                107,
+                108,
+                109
+              ],
+              "o0103": [
+                110
+              ],
+              "o0104": [
+                111,
+                112,
+                113,
+                114
+              ],
+              "o0108": [
+                115
+              ],
+              "o0109": [
+                116
+              ],
+              "o0110": [
+                117,
+                118
+              ],
+              "o0112": [
+                119,
+                120
+              ],
+              "o0114": [
+                121,
+                122
+              ],
+              "o0116": [
+                123
+              ],
+              "o0117": [
+                124,
+                125
+              ],
+              "o0119": [
+                126,
+                127
+              ],
+              "o0121": [
+                128,
+                129
+              ]
+            },
+            "wire_digests_reproduced": 176,
+            "counted_replies": 175,
+            "nonzero_token_count_deltas": 0,
+            "media_replies": 70,
+            "nonzero_media_deltas": 0,
+            "context_preparation_seconds": 18.995,
+            "review": "Six resets including four after image use. The Worker located and cropped the diagonal text. After 30 successful views and two decoder rejections, it had two reads denied by the count limit. It switched to numerical and ASCII analysis. The attempt ran out of context with about four seconds left, without writing an artifact or submitting a handoff. The trace shows pressure from the cap, not that more views would have yielded a correct answer."
+          }
+        ],
+        "guard_sha256": "cc1e754849d58826f695635105ae52bb13c2f29f95147b9846303282861dcf92",
+        "restoration_sha256": "d813206d89e97d69250afd01dbfa0dec7665f2f627f091eb83d038e01d07a90e",
+        "frozen_adapter_files_confirmed": 172
+      }
+    }
+  },
+  "integration": {
+    "worker_original_view_limit": 8,
+    "pi_and_worker_retest_view_limit": 32,
+    "reset_check": {
+      "method": "Inert replay of 57 tool receipts from the interrupted G-code attempt, final projected request and last completed cycle at an elapsed trigger. With image registrations omitted the boundary failed at 45. With the five typed image registrations it applied.",
+      "replay_sha256": "d1698c676dec50ecef3b9d627285476ed29e7515b238ab2c0409cc483eb6bfb1",
+      "reset_receipt_sha256": "2700b31cfc39442c55301391028c21c6af509ea8ad16f48120d9910914508b8b"
+    },
+    "post_trial_changes": "No separate view count limit. Pi rejects a second PNG in the same turn before it can displace a successful view. CPU coverage only. No scored attempt used these changes."
+  },
+  "session_restoration_verified": true,
+  "session_close_sha256": "963ba0c816e37e063cb2533c0c7fb0f350259442b2c650b52d0acdf14c9f92a2"
+}

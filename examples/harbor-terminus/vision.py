@@ -14,7 +14,6 @@ from harness_lab.runtime.sandbox import write_json
 from harness_lab.tools import read_file
 from harness_lab.tools.arguments import load_arguments
 
-LIMIT = 32
 EDGE = 768
 NAME = "view_image"
 TOOL = {
@@ -24,7 +23,7 @@ TOOL = {
         "description": (
             "Inspect one workspace PNG visually. Use alone. Up to 16 MiB and 8 megapixels, "
             "scaled to fit 768 x 768 on white. Only the latest successful view is attached "
-            f"until context reset or masking. Up to {LIMIT} attempts."
+            "until context reset or masking."
         ),
         "parameters": {
             "type": "object",
@@ -130,7 +129,6 @@ class ImageHistory(ObservationHistory):
 
 def inspect(env, call, prefix, available):
     started = time.monotonic()
-    env.image_attempts += 1
     args = call["arguments"]
     write_json(
         prefix.with_suffix(".request.json"),
@@ -143,16 +141,13 @@ def inspect(env, call, prefix, available):
             model_request=call.get("model_request"),
         ),
     )
-    if env.image_attempts > LIMIT:
-        result = {"error": "Image view budget exhausted"}
-    elif available < 5:
+    if available < 5:
         result = {"error": "Insufficient time for image view"}
     else:
         result = env.remote(NAME, args, timeout=5)
     visible = dict(
         returncode=1,
         truncated=False,
-        remaining_image_views=max(0, LIMIT - env.image_attempts),
     )
     if "error" in result:
         visible["output"] = str(result["error"])[:300]
