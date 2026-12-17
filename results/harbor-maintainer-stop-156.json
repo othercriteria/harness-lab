@@ -1,0 +1,111 @@
+{
+  "purpose": "Issue 156 tests process control on a previously studied task. The two stops were scheduled drills. No inference about automatic futility, speedup or solution quality.",
+  "panel": "harbor-stop-156",
+  "task": "Terminal-Bench 2.1 polyglot-c-py",
+  "task_checksum": "57eb1ed0a3d05ff8dea89a594081c3f1c2912569e40d0e5c4aeeae00cdfb18d6",
+  "freeze_sha256": "069cd26fb7ca5168068254b40c1faf5e449be0d5071af38e48067b751a84f556",
+  "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+  "seed": 24026,
+  "design": "Process control acceptance only. Request stop after 16 KiB of SSE. On blocking path request stop after 0.65 seconds in a later completion, after a likely edit or on request three. Repeat each command, try after closure, then run without a stop. Standard declared budgets. No inference about futility or model quality.",
+  "agent_limit_seconds": 900,
+  "trials": [
+    {
+      "trial": "h79-polyglot-c-py-stop-stream-001",
+      "agent_seconds": 7.226,
+      "verifier_seconds": 5.844,
+      "reward": 0,
+      "reward_valid": true,
+      "worker_exit": "MaintainerStopped",
+      "calls": 2,
+      "tools": 1,
+      "polyglot_export": "failed",
+      "result_sha256": "192c9944e9a61d641e99835862d0e9a48530dfd7bfe3cc271805833ad3f88bab",
+      "outcome_sha256": "a669afef46efb43ceedbd964aae21c80b35dd6451bb8951784d78bdb500636db",
+      "request": "request-002",
+      "observed_after_ms": 46.8,
+      "completion_reservation": 27954,
+      "charge": 523,
+      "basis": "owned_metrics_upper_bound",
+      "usage_exact": false,
+      "late_stop_state": "stopped",
+      "repeat_state": "requested"
+    },
+    {
+      "trial": "h79-polyglot-c-py-stop-blocking-001",
+      "agent_seconds": 168.68,
+      "verifier_seconds": 5.759,
+      "reward": 0,
+      "reward_valid": true,
+      "worker_exit": "MaintainerStopped",
+      "calls": 3,
+      "tools": 1,
+      "polyglot_export": "failed",
+      "result_sha256": "d8789502d77ad44786dbd172bb44bdedbd14d2bdf394d5b90a1ae8a154ab695f",
+      "outcome_sha256": "75ff05c2acdb6895d91e35236bfb9aac1d260a5a88aa3acdf1a6997b2fb21414",
+      "request": "request-003",
+      "observed_after_ms": 23.2,
+      "completion_reservation": 27903,
+      "charge": 27903,
+      "basis": "full_reservation",
+      "usage_exact": false,
+      "late_stop_state": "stopped",
+      "repeat_state": "stopped"
+    },
+    {
+      "trial": "h79-polyglot-c-py-stop-control-001",
+      "agent_seconds": 321.213,
+      "verifier_seconds": 6.083,
+      "reward": 0,
+      "reward_valid": true,
+      "worker_exit": "RepeatedFormatError",
+      "calls": 7,
+      "tools": 4,
+      "polyglot_export": "ok",
+      "result_sha256": "899c02ce8dcab672c1f2036054b71166aa485daab8ebd057a2029d16164e0dcf",
+      "outcome_sha256": "2ca7f4cb0695f11b46f99efa558bb939e85db8ec1ca9e1ed41fa9bd3bbff8165",
+      "reasoning_interruptions": 3,
+      "panel_exit": 1,
+      "late_stop_state": "closed"
+    }
+  ],
+  "interpretation": [
+    "Both requests were acknowledged. Duplicate requests preserved the first decision. Each stopped trial advanced to the next trial without manual teardown. Neither had created /app/polyglot. Harbor recorded failed exports for that source and valid negative rewards.",
+    "The third trial ran without a Maintainer intervention. Its own repetition retries ran out. Harbor graded the empty directory and the panel exited nonzero on the Worker exception. The late stop check for that trial ran separately after closure and wrote no request.",
+    "The live panel predates the partial blocking JSON accounting fix, which was exercised separately against a stalled HTTP body. Observation latency excludes export, verifier time and backend settlement."
+  ],
+  "scripted_transfer": {
+    "description": "Separate CPU-only control. A scripted loopback endpoint with synthetic counts requested one marker write followed by a stop on the next request. The marker survived export and the isolated task verifier rejected the incomplete workspace.",
+    "marker_sha256": "d4169ac586761c1e922c624e2655466dea2b3266c3c9af4c88b08908f8a12ce8",
+    "trial": "scripted-stop-after-edit-001",
+    "agent_seconds": 0.869,
+    "verifier_seconds": 6.105,
+    "reward": 0,
+    "reward_valid": true,
+    "worker_exit": "MaintainerStopped",
+    "calls": 2,
+    "tools": 1,
+    "polyglot_export": "ok",
+    "result_sha256": "75e15d6ca2016611aab1078cf34a0eb45943ff7077212c3b366b5f8130f84448",
+    "outcome_sha256": "70b3f4f6a4ca4b745c7ddee2401a171a14a455dbf598c6f83f258d2d9e325535",
+    "request": "request-002",
+    "observed_after_ms": 69.1,
+    "completion_reservation": 32412,
+    "charge": 32412,
+    "basis": "full_reservation",
+    "usage_exact": false
+  },
+  "host_guard": {
+    "trial": "h78-large-scale-text-editing-vim-paced-001",
+    "attribution": "Retrospective, matched to the archived Vim panel. Both original container IDs checked absent. No Harbor result or reward.",
+    "config_sha256": "760fef39a5f938739019a7558aae2e49100b6f34d2280b26e9019d3aee96dda4",
+    "scope_result_sha256": "519a767968c40bdeabeaf99cd2e639be97d32796b3994571daae8b677d233cd5",
+    "limits": [
+      {
+        "limit": "maximum_swap_out_mib",
+        "measured": 274.99609375,
+        "threshold": 256
+      }
+    ]
+  },
+  "cleanup": "Each agent and verifier project reported zero remaining containers. All three model servers exited normally. Memory scope cleanup, model restoration and session service restoration verified."
+}

@@ -1,5 +1,6 @@
 """Read Harbor's outer results and reuse Observatory's native Worker trace reader."""
 
+import hashlib
 import json
 import re
 from collections import Counter
@@ -32,7 +33,9 @@ def reward_status(summary):
         return "invalid"
     if summary.get("upstream_reward") is not None:
         return "valid" if summary.get("reward_valid") is True else "unconfirmed"
-    return "missing" if summary.get("result_recorded") else "pending"
+    if summary.get("host_guard") or summary.get("result_recorded"):
+        return "missing"
+    return "pending"
 
 
 def pytest_crash(transcript):
@@ -118,6 +121,8 @@ def campaign_state(trials):
             parts.append(f"{statuses[key]} {label}")
     stops = Counter(t["stop_kind"] for t in trials)
     for kind, label in (
+        ("maintainer", "Maintainer stop"),
+        ("guard", "host guard stop"),
         ("limit", "limit stop"),
         ("harness", "harness stop"),
         ("error", "trial error"),
@@ -163,6 +168,8 @@ class HarborSource(Evidence):
             detail = message.removeprefix("Worker stopped: ")
             reason = reason or detail
             status = status or detail
+        if not error and status == "MaintainerStopped":
+            return "maintainer", "stopped by Maintainer"
         if isinstance(reason, str):
             if re.fullmatch(r"Model request limit reached \(\d+/\d+\)", reason):
                 return "limit", reason.lower()
@@ -275,8 +282,27 @@ class HarborSource(Evidence):
         outcome = self.read(root / "outcome.json") or {}
         handoff = self.read(root / "final-handoff.json") if include_evidence else None
         error = result.get("exception_info") or {}
-        if not (result or outcome or handoff):
+        guard = self.read(trial / "host-guard.json") if not result else None
+        if guard:
+            raw, clipped = self.text(trial / "config.json")
+            if (
+                not isinstance(guard, dict)
+                or guard.get("trial") != trial.name
+                or not raw or clipped
+                or guard.get("config_sha256") != hashlib.sha256(raw.encode()).hexdigest()
+            ):
+                guard = None
+        if not (result or outcome or handoff or guard):
             return {}
+        failed_exports = []
+        if include_evidence and outcome.get("maintainer_stop"):
+            manifest = self.read(self.child(trial, "artifacts") / "manifest.json")
+            if isinstance(manifest, list):
+                failed_exports = [
+                    item["source"] for item in manifest
+                    if isinstance(item, dict) and item.get("status") == "failed"
+                    and isinstance(item.get("source"), str)
+                ]
         ctrf = cases = crash = None
         if include_evidence:
             verifier = self.child(trial, "verifier")
@@ -298,6 +324,9 @@ class HarborSource(Evidence):
         )
         return {
             "result_recorded": bool(result),
+            "host_guard": guard,
+            "failed_exports": failed_exports,
+            "maintainer_stop": outcome.get("maintainer_stop"),
             "upstream_reward": (result.get("verifier_result") or {})
             .get("rewards", {})
             .get("reward"),
@@ -370,10 +399,13 @@ class HarborSource(Evidence):
         }
 
     @staticmethod
-    def deadline_stream(root, event, summary):
+    def partial_stream(root, event, summary):
         if (
             root.name != "worker"
-            or (summary.get("agent_error") or {}).get("type") != "AgentTimeoutError"
+            or (
+                (summary.get("agent_error") or {}).get("type") != "AgentTimeoutError"
+                and (summary.get("maintainer_stop") or {}).get("unfinished_request") != event
+            )
             or not re.fullmatch(r"request-[0-9]+", event)
         ):
             return None
@@ -390,7 +422,7 @@ class HarborSource(Evidence):
     def interrupted_reasoning(self, run, trial, event):
         root = self.trial(run, trial)
         summary = self.trace_summary(root, include_evidence=False)
-        stream = self.deadline_stream(root, event, summary)
+        stream = self.partial_stream(root, event, summary)
         if stream is None:
             return super().interrupted_reasoning(run, trial, event)
         # Recheck the final request independently of the browser. Use the same
@@ -401,7 +433,7 @@ class HarborSource(Evidence):
         )
         last = max(requests, key=lambda p: (p.stat().st_mtime, p.name), default=None)
         if last is None or last.name != event + ".request.json":
-            raise ValueError("Only the final deadline-interrupted request is available")
+            raise ValueError("Only the final interrupted request is available")
         from harness_lab.inference.reasoning_stream import read_deadline_reasoning
 
         with self.child(root, stream.name).open("rb") as archive:
@@ -410,6 +442,20 @@ class HarborSource(Evidence):
                 "agent_finished_at": summary["agent_finished_at"],
             }
 
+    def stop_request(self, root, trial):
+        info = self.read(root / "maintainer.json")
+        if not isinstance(info, dict) or info.get("trial") != trial:
+            return None
+        attempt = info.get("attempt")
+        if not isinstance(attempt, str) or not re.fullmatch("[0-9a-f]{32}", attempt):
+            return None
+        record = self.read(root / f"maintainer-request-{attempt}.json")
+        if isinstance(record, dict) and all(
+            record.get(k) == info.get(k) for k in ("attempt", "trial", "started_at")
+        ):
+            return record
+        return None
+
     def trace(self, run, trial, start=None):
         root = self.trial(run, trial)
         if root.name == "agent":
@@ -417,6 +463,10 @@ class HarborSource(Evidence):
         trace = super().trace(run, trial, start)
         cost = trace["cost_breakdown"]
         summary = trace["summary"] or {}
+        # A published decision can race with a submission or a deadline. It
+        # does not end an in-flight request or establish the reason for exit.
+        if not summary.get("maintainer_stop"):
+            trace["stop_request"] = self.stop_request(root, trial)
         terminal = self.read(root / "starter-terminal.json") or {}
         if terminal.get("job") and trace["summary"] is not None:
             trace["summary"]["starter_terminal"] = terminal["job"]
@@ -429,7 +479,18 @@ class HarborSource(Evidence):
                 )
                 if job:
                     event["starter_job"] = job
-            if event["state"] == "attempt deadline reached" and self.deadline_stream(
+            stop = summary.get("maintainer_stop") or {}
+            if event["id"] == stop.get("unfinished_request") and event.get("request_end"):
+                event["state"] = "stopped by Maintainer"
+                event["request_end"].update(
+                    state=event["state"], reason=stop["reason"],
+                    cancellation_accounting=stop.get("accounting"),
+                    request_completion_cap=stop.get("request_completion_cap"),
+                    executed_tool_calls=0,
+                )
+                if self.partial_stream(root, event["id"], summary):
+                    event["interrupted_reasoning"] = "maintainer"
+            elif event["state"] == "attempt deadline reached" and self.partial_stream(
                 root, event["id"], summary
             ):
                 event["interrupted_reasoning"] = "deadline"
@@ -460,14 +521,18 @@ class HarborSource(Evidence):
                 self.trial_stop(
                     w, agent["runner"], error, summary.get("agent_outcome") or {}
                 )
-                if summary.get("result_recorded")
+                if summary.get("result_recorded") or summary.get("maintainer_stop")
                 else (None, None)
             )
             warmup = (
                 self.prefix_warmup(path.name) if agent["runner"] == "Worker" else None
             )
+            if summary.get("host_guard"):
+                stop_kind, stop_label = "guard", "host guard interrupted"
             if stop_label:
                 state = stop_label
+                if stop_kind == "maintainer" and score == "pending":
+                    state += " · awaiting verifier"
             elif score == "valid":
                 state = f"upstream reward {reward:g}"
             elif score == "pending" and warmup and not (path / "config.json").exists():

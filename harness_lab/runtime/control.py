@@ -79,3 +79,11 @@ def cancellation():
     finally:
         for sig, handler in previous.items():
             signal.signal(sig, handler)
+
+
+class MaintainerStop(BaseException):
+    """Explicit outer decision, independent of model errors and wall deadlines."""
+
+    def __init__(self, receipt):
+        super().__init__("Maintainer requested a stop")
+        self.receipt = receipt

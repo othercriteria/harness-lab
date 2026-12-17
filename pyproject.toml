@@ -21,6 +21,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP"]
 executor.type = "simple"
 
 [tool.poe.tasks]
+harbor-stop = { cmd = "python -BS -m examples.harbor-terminus.maintainer", help = "Inspect or request a Maintainer stop for one live Harbor Worker" }
 harbor-register = { cmd = "python -BS -m harness_lab.observatory.harbor_registry", help = "Register a selected Harbor panel in a local Observatory registry" }
 harbor-setup = { cmd = "python examples/harbor-terminus/setup_tasks.py", help = "Fetch pinned Terminal-Bench tasks and run offline Harbor controls" }
 lint.help = "Run Ruff on the package, scripts, selected tests and replay example"

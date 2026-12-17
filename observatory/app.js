@@ -212,10 +212,11 @@ function interruptedReasoning(event) {
   const key = JSON.stringify(selection);
   const details = node('details');
   const output = node('pre', 'Loading recorded reasoning…');
-  const deadline = event.interrupted_reasoning === 'deadline';
+  const maintainer = event.interrupted_reasoning === 'maintainer';
+  const partial = maintainer || event.interrupted_reasoning === 'deadline';
   const evidence = node('p');
-  details.append(node('summary', deadline ? 'Recorded reasoning before Harbor deadline' : 'Reasoning emitted before interruption'));
-  if (deadline) details.append(evidence);
+  details.append(node('summary', maintainer ? 'Recorded reasoning before Maintainer stop' : partial ? 'Recorded reasoning before Harbor deadline' : 'Reasoning emitted before interruption'));
+  if (partial) details.append(evidence);
   details.append(output);
   details.addEventListener('toggle', async () => {
     if (!details.open) return;
@@ -229,7 +230,7 @@ function interruptedReasoning(event) {
     }
     try {
       const result = await pending;
-      if (deadline) {
+      if (partial) {
         const frameTime = new Date(result.last_frame_created * 1000);
         const last = result.last_frame_created == null || !Number.isFinite(frameTime.getTime()) ? 'unrecorded' : frameTime.toISOString();
         evidence.textContent = [
@@ -240,7 +241,7 @@ function interruptedReasoning(event) {
           'Exact token usage unknown',
         ].join(' · ');
       }
-      output.textContent = result.text || (deadline ? 'No reasoning text in the intact frames.' : '');
+      output.textContent = result.text || (partial ? 'No reasoning text in the intact frames.' : '');
     } catch (error) {
       if (interruptedReasoningCache.get(key) === pending) interruptedReasoningCache.delete(key);
       output.textContent = 'Recorded reasoning unavailable. ' + error.message;
@@ -641,6 +642,10 @@ function renderMemoryGuard(container, evidence) {
 }
 
 function harborCheckMetrics(summary){
+  if(summary?.host_guard){
+    const guard=summary.host_guard;
+    return [['Host guard','Interrupted',`${guard.by} · ${guard.reason} · ${guard.container_cleanup_note}`]];
+  }
   if(summary?.pytest_crash){
     return [['Pytest process',summary.pytest_crash,'Reported by the verifier shell. No complete pytest case count.']];
   }
@@ -675,6 +680,11 @@ $('subtitle').textContent=[headerModel||(run.kind==='control'?'':'Model not reco
 const summary=trace?.summary;const control=current?.kind==='control';const adjudication=current?.adjudication??trace?.outer_adjudication??summary?.task_adjudication;const pending=['pending_outer_rubric','pending_outer_review'].includes(adjudication?.status);const reviewed=adjudication?.status==='adjudicated';const blocker=reviewed&&adjudication?.disposition==='supported_blocker';const rejectedBlocker=reviewed&&adjudication?.disposition==='unsupported_blocker';const nonconforming=reviewed&&adjudication?.disposition==='nonconforming_run';const metrics=run.kind==='harbor'&&!current?[]:run.kind==='harbor'?[
   ...(current?.prefix_warmup?[['Prefix warmup',current.prefix_warmup.state==='complete'?secs(current.prefix_warmup.seconds):'Requested',current.prefix_warmup.state==='complete'?`${current.prefix_warmup.prompt_tokens??'Unknown'} prompt tokens · before trial start`:'Completion has not been recorded.']]:[]),
   ['Upstream reward',current?.reward_valid===false?'INVALID':current?.reward??'—',current?.reward_valid===false?(current.reward==null?'Harbor recorded no usable reward.':`Harbor marked the recorded value ${current.reward} invalid.`):current?.reward_status==='unconfirmed'?'Harbor did not record validity.':'Reported by the separate Harbor verifier.'],
+  ...(trace?.stop_request ? [['Stop requested',trace.stop_request.by,
+    `${trace.stop_request.reason} · ${trace.stop_request.requested_at} · No acknowledgement recorded.`]] : []),
+  ...(summary?.maintainer_stop ? [['Maintainer stop',summary.maintainer_stop.by,
+    `${summary.maintainer_stop.reason} · requested ${summary.maintainer_stop.requested_at} · observed ${summary.maintainer_stop.observed_at}`]] : []),
+  ...(summary?.failed_exports?.length ? [['Artifact export','Failed',summary.failed_exports.join(', ')]] : []),
   ...harborCheckMetrics(summary),
   ...(['Terminus-2','pi'].includes(current?.runner)?[]:[['Worker exit',current?.outcome??'—']]),['Agent time',secs(current?.seconds),current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s execution limit`:undefined],['Verifier phase',secs(current?.verifier_seconds),current?.verifier_limit_seconds!=null?`${current.verifier_limit_seconds}s verification limit`:undefined],['Whole Harbor trial',secs(current?.whole_trial_seconds),'Includes setup, transfer, grading and teardown. Model loading and prompt warming precede the trial.']
 ]:run.kind==='delegated'?delegatedMetrics(run,trace):current?.kind==='diagnostic'?diagnosticMetrics(current,adjudication):control?[['Control result',current?.passed===true?'PASS':current?.passed===false?'FAIL':'PENDING'],['Commands executed',current?.commands_executed??'PENDING'],['Control time',secs(current?.seconds)],['Service restoration',run.host_profile==='dedicated'?'NO MANAGED SERVICES':run.restored===true?'VERIFIED':run.restored===false?'FAILED':'PENDING']]:[[(blocker||rejectedBlocker)?'Blocker review':'Verified correctness',blocker?'SUPPORTED':rejectedBlocker?'UNSUPPORTED':nonconforming?'UNQUALIFIED':pending?'PENDING OUTER REVIEW':current?.correct===true?'PASS':current?.correct===false?'FAIL':'PENDING'],...(nonconforming?[['Runtime conformance','FAIL']]:[]),...(blocker?[['Canonical checks (diagnostic)',summary?.canonical_correctness===true?'SATISFIED':summary?.canonical_correctness===false?'NOT SATISFIED':'UNAVAILABLE','Coding checks are diagnostic for a supported blocker; a coding pass is not required.']]:((pending||reviewed)&&summary?.canonical_correctness!=null?[['Canonical checks'+(summary?.agent_outcome?.exit_status==='Blocked'?' (diagnostic)':''),summary?.canonical_correctness===true?'PASS':summary?.canonical_correctness===false?'FAIL':'PENDING']]:[])),[(pending||reviewed)&&summary?.agent_outcome?.exit_status==='Blocked'?'Clean halt':'Clean completion',(pending||reviewed)&&summary?.agent_outcome?.exit_status==='Blocked'?(summary?.clean_agent_halt===true?'YES':'NO'):current?.clean===true?'YES':current?.clean===false?'NO':'PENDING'],[current?.continuation?'Continuation time':'Task time',secs(current?.seconds),current?.continuation?'From sealed historical boundary; excludes prior work and inert cache priming. Not whole-task timing.':undefined],['Service restoration',run.host_profile==='dedicated'?'NO MANAGED SERVICES':run.restored===true?'VERIFIED':run.restored===false?'FAILED':'PENDING']];if(current?.comparison_review){const status=current.comparison_review.status;metrics.unshift(['Full-result review',status==='accepted'?'ACCEPTED':status==='rejected'?'REJECTED':status==='operationally_invalid'?'OPERATIONALLY INVALID':'PENDING',status==='operationally_invalid'?'Test scores below are preserved diagnostics; this attempt is excluded from model-quality comparisons.':'Source and handoff review is separate from canonical checks.']);}$('metrics').replaceChildren(...metrics.map(([label,value,note])=>{const m=node('div',undefined,'metric');m.append(node('strong',value),node('span',label));if(note)m.append(node('small',note));return m;}));
