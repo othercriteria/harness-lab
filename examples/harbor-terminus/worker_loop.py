@@ -442,7 +442,6 @@ def main():
         options.worker_reasoning_loop,
         options.worker_preloop_recovery,
         options.worker_paragraph_copies,
-        direct_checkpoint_repair=options.worker_direct_checkpoint_repair,
     )
     limits["interrupt_repeated_reasoning"] = policy.get("reasoning_loop", False)
     limits["preloop_recovery"] = policy.get("preloop_recovery", False)
@@ -453,8 +452,6 @@ def main():
         limits["paragraph_repetition_min_copies"] = policy["paragraph_copies"]
         if profile in RECOVERY_PROFILES:
             limits["inline_reasoning_repetition"] = True
-    if policy.get("direct_checkpoint_repair"):
-        limits["direct_checkpoint_repair"] = True
     sampling = worker_inference(profile, limits)
     if mode == "warm" and profile == FLASH_NEXT_PROFILE:
         # The largest prior mapped cold start took 240 s for only 1,245 tokens.

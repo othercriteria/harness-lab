@@ -262,9 +262,7 @@ class LocalModel:
             payload["tool_choice"] = "required"
         inference_phase = None
         thinking_enabled = True
-        if checkpoint_request and self.fresh_context.configure_direct_repair(payload):
-            thinking_enabled = False
-        elif self.limits.get("review_reasoning_only", False):
+        if self.limits.get("review_reasoning_only", False):
             from harness_lab.inference.phase import select
 
             inference_phase = select(self.fresh_context)

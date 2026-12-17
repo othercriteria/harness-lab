@@ -59,7 +59,6 @@ class Worker(BaseAgent):
         reasoning_loop=None,
         preloop_recovery=None,
         paragraph_copies=None,
-        direct_checkpoint_repair=False,
         pi_reasoning_tokens=None,
         **kwargs,
     ):
@@ -75,7 +74,6 @@ class Worker(BaseAgent):
         self.starter = starter_flags(starter_bash, task_key, "worker")
         self.preloop_recovery = preloop_recovery
         self.paragraph_copies = paragraph_copies
-        self.direct_checkpoint_repair = direct_checkpoint_repair
         self.reasoning_loop = reasoning_loop
         self.pi_reasoning_tokens = pi_reasoning_tokens
         super().__init__(*args, **kwargs)
@@ -188,10 +186,7 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
                     self.worker_tool_limit,
                 ),
                 *loop_flags(
-                    self.reasoning_loop,
-                    self.preloop_recovery,
-                    self.paragraph_copies,
-                    direct_checkpoint_repair=self.direct_checkpoint_repair,
+                    self.reasoning_loop, self.preloop_recovery, self.paragraph_copies
                 ),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,

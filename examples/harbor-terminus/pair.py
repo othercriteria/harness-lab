@@ -75,7 +75,6 @@ def run(
     worker_reasoning_loop=None,
     worker_preloop_recovery=None,
     worker_paragraph_copies=None,
-    worker_direct_checkpoint_repair=False,
 ):
     from harness_lab.inference.endpoint import owned_listener, process_identity
     from harness_lab.inference.serve_trial import (
@@ -122,7 +121,6 @@ def run(
         worker_reasoning_loop,
         worker_preloop_recovery,
         worker_paragraph_copies,
-        direct_checkpoint_repair=worker_direct_checkpoint_repair,
     )
     if single_runner is not None and (
         not single_task or single_runner not in {"worker", "terminus-2", "pi"}

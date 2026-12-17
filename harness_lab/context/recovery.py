@@ -412,15 +412,6 @@ class FreshContext:
         with self.artifact(stem).open("x") as stream:
             json.dump(record, stream, indent=2)
 
-    def configure_direct_repair(self, payload):
-        """Use the same template for repair admission and the actual retry."""
-        if self.checkpoint_attempts != 1 or not self.model.limits.get(
-            "direct_checkpoint_repair", False
-        ):
-            return False
-        payload["chat_template_kwargs"] = {"enable_thinking": False}
-        return True
-
     def offer_checkpoint_repair(self, messages, model):
         """Reuse ordinary validation repair, once, without renewing any allowance."""
         from harness_lab.context.checkpoint import REPLY_TOKENS, repair_request
@@ -452,7 +443,6 @@ class FreshContext:
                 (self.output / f"request-{model.calls:03d}.request.json").read_text()
             )
             payload["messages"] = model.history.wire(self.project([*messages, notice]))
-            self.configure_direct_repair(payload)
             tokens = model.count_tokens(payload, "checkpoint-repair")
             available = (
                 model.limits["context_capacity_tokens"]

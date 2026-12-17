@@ -123,32 +123,6 @@ class CheckpointTests(unittest.TestCase):
     def checkpoint_audit(self):
         return verify_checkpoint_evidence(self.root, self.limits)["checkpoints"][0]
 
-    def test_direct_checkpoint_repair_only_then_resume_ordinary_generation(self):
-        self.use_headroom(max_resets=1)
-        self.limits["direct_checkpoint_repair"] = True
-        self.limits.pop("reasoning_budget_tokens")
-        admission = []
-
-        def count(payload, phase):
-            if phase == "checkpoint-repair":
-                admission.append(payload.get("chat_template_kwargs"))
-            return 26000
-
-        self.model.count_tokens = count
-        deadline = self.env.agent_deadline
-        self.run_sequence(
-            checkpoint=self.terminal_call(), finish_reason="length",
-            repair=call("checkpoint_context", {"summary": SUMMARY}), prompt_tokens=26000,
-        )
-        direct = {"enable_thinking": False}
-        self.assertEqual(admission, [direct])
-        self.assertEqual([p.get("chat_template_kwargs") for p in self.requests],
-                         [None, None, direct, None, None])
-        self.assertEqual([p["max_tokens"] for p in self.requests[1:3]], [2048, 2048])
-        self.assertEqual(self.env.agent_deadline, deadline)
-        self.assertEqual(self.model.completion_tokens, 25)
-        self.assertEqual(self.checkpoint_audit()["status"], "saved")
-
     def test_pressure_checkpoint_can_finalize_without_reset_or_budget_renewal(self):
         self.use_headroom()
         deadline = self.env.agent_deadline
