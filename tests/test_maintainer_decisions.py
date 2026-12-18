@@ -21,6 +21,31 @@ check = import_module("examples.maintainer-decisions.check")
 
 
 class DecisionTests(unittest.TestCase):
+    def test_observation_is_one_bounded_statement_for_exact_submitted_bytes(self):
+        subject = {"job_id": "a" * 32, "artifact_sha256": "b" * 64}
+        row = dict(subject, observation="literal $(example)\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "approved.json"
+            path.write_text(json.dumps(row))
+            self.assertEqual(
+                prepare.observation_bytes(path, subject), b"literal $(example)\n"
+            )
+            for change in (
+                {"job_id": "c" * 32},
+                {"artifact_sha256": "d" * 64},
+                {"private": "unapproved"},
+                {"observation": ["not text"]},
+                {"observation": " "},
+                {"observation": "x\0y"},
+                {"observation": "x" * 16384},
+            ):
+                path.write_text(json.dumps(row | change))
+                with self.subTest(change=list(change)), self.assertRaises(ValueError):
+                    prepare.observation_bytes(path, subject)
+            path.write_text('{"observation":"other",' + json.dumps(row)[1:])
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                prepare.observation_bytes(path, subject)
+
     def test_shape_is_bound_to_inputs_and_case(self):
         decision = dict(
             case="one",
@@ -119,7 +144,7 @@ class DecisionTests(unittest.TestCase):
             )
             atomic(job / "result.json", dict(result=result))
 
-            def make():
+            def make(observation=None):
                 with patch.object(stage, "verify_package", return_value=(package, {})):
                     return prepare.prepare(
                         job_id,
@@ -127,6 +152,7 @@ class DecisionTests(unittest.TestCase):
                         case="one",
                         recipe="test",
                         reason="test",
+                        observation=observation,
                         store=store,
                         runs=runs,
                     )
@@ -163,6 +189,30 @@ class DecisionTests(unittest.TestCase):
             )
             with self.assertRaises(FileExistsError):
                 make()
+            plan = root / "observation.json"
+            statement = dict(
+                job_id=job_id,
+                artifact_sha256=artifact["manifest_sha256"],
+                observation="Tests run: 1. Errors: 0.",
+            )
+            output = root / "supplemented"
+            atomic(plan, statement | {"job_id": "a" * 32})
+            with self.assertRaisesRegex(ValueError, "job and artifact"):
+                make(plan)
+            self.assertFalse(output.exists())
+            atomic(plan, statement)
+            extra = make(plan)
+            _, disclosed = load_snapshot(output / "source")
+            data = statement["observation"].encode()
+            self.assertEqual(disclosed, files | {"observation.txt": data})
+            self.assertEqual(extra["observation_sha256"], digest(data))
+            self.assertIn("observation.txt", read(output / "spec.json")["brief"])
+            self.assertIn("observation.txt", read(output / "packet.json")["inputs"])
+            output = root / "revised"
+            atomic(plan, statement | {"observation": "Different check"})
+            updated = make(plan)
+            for key in ("review_snapshot_id", "public_contract_sha256"):
+                self.assertNotEqual(extra[key], updated[key])
             output = root / "second"
             trial = runs / ("delegate-" + job_id) / prepare.TRIAL_PATH
             trial.mkdir(parents=True)
@@ -340,6 +390,15 @@ class FirstReadTests(unittest.TestCase):
                 )
 
             link = step("start")
+            with (
+                patch.object(
+                    sequence,
+                    "load_snapshot",
+                    return_value=(snap, self.files | {"observation.txt": b"extra"}),
+                ),
+                self.assertRaisesRegex(ValueError, "without an observation"),
+            ):
+                step("mixed")
             after = (job, package, link["plan_sha256"])
             for change in (
                 {"withheld": ""},

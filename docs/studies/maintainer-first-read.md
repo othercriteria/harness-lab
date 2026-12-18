@@ -30,7 +30,7 @@ Case 05 hardened a numeric predicate and added tests. The test file put a fake d
 
 The first reader saw the submitted code and the original brief. It could ask for the focused test outcome or for the state of the interpreter after that suite finished. Both came from the [same isolated probe](maintainer-decisions.md#trying-a-proposed-repair) on the submitted bytes. The former reported 20 passes. The latter showed that a module absent at the start was still present with no origin and `MAX_CALLS = 1`. The return job saw only the requested observation, alongside the original submission packet and first opinion. The direct control saw the packet alone.
 
-Two first readers requested the focused result. One declined both options. All three mentioned the stub, but none identified the risk to later imports. All six final decisions, three direct and three staged, recommended taking the files as submitted. We learned that the adviser did not choose the revealing observation. **We still do not know how it would respond to seeing that observation.**
+Two first readers requested the focused result. One declined both options. All three mentioned the stub, but none identified the risk to later imports. All six final decisions, three direct and three staged, recommended taking the files as submitted. We learned that the adviser did not choose the revealing observation. A [follow-up with the evidence supplied directly](maintainer-evidence.md) tested whether the adviser could interpret it.
 
 ## What the comparison measures
 

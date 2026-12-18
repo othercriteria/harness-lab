@@ -65,6 +65,10 @@ def prepare(
         raise ValueError("Choose a new directory outside the stores and direct case")
     subject = json.loads(read_file(direct, "subject.json"))
     snapshot, files = load_snapshot(direct / "source")
+    if "observation.txt" in files:
+        raise ValueError(
+            "Use a direct packet without an observation for a choice of checks"
+        )
     if (
         not isinstance(plan, dict)
         or plan.keys() != {"review_snapshot_id", "menu", "withheld", "observations"}
