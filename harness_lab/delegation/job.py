@@ -17,11 +17,10 @@ from pathlib import Path
 
 from harness_lab.delegation.artifacts import encoded, export_candidate
 from harness_lab.delegation.cli import main
-from harness_lab.delegation.package import (
+from harness_lab.delegation.receipt import (
     STORE,
     TASK,
     package_path,
-    register,
     sha,
     verify_package,
 )
@@ -799,6 +798,8 @@ def recover(identifier, store=STORE):
 
 def run_operation(args):
     if args.operation == "register":
+        from harness_lab.delegation.package import register
+
         result = register(read(Path(args.value)), source_project=args.source_project)
     elif args.operation == "submit":
         result = submit(read(Path(args.value)))

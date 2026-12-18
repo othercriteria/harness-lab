@@ -1,6 +1,26 @@
 """Copy explicitly listed package sources into a Worker runtime or trial freeze."""
 
+import hashlib
+import json
 import shutil
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parents[2]
+
+
+def manifest(root):
+    files = {}
+    for path in sorted(root.rglob("*")):
+        if "__pycache__" in path.relative_to(root).parts:
+            continue
+        if path.is_symlink():
+            raise ValueError(f"Symlink in fixture: {path}")
+        if path.is_file():
+            files[path.relative_to(root).as_posix()] = hashlib.sha256(
+                path.read_bytes()
+            ).hexdigest()
+    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+    return {"sha256": digest, "files": files}
 
 
 def regular_source(path):
@@ -9,7 +29,7 @@ def regular_source(path):
     return path
 
 
-def manifest_sources(source, manifest, *, include_task_graders):
+def manifest_sources(source, manifest, *, delegated):
     names = regular_source(manifest).read_text(encoding="utf-8").splitlines()
     files = set(names)
     if len(files) != len(names) or "__init__.py" not in files:
@@ -20,10 +40,15 @@ def manifest_sources(source, manifest, *, include_task_graders):
         if not (
             filename.endswith(".py")
             and filename[:-3].isidentifier()
-            and all(part.isidentifier() for part in directories)
+            and all(
+                part.isidentifier() and part != "__pycache__" for part in directories
+            )
         ):
             raise ValueError(f"Invalid Python module path in {manifest}: {name!r}")
-        if not include_task_graders and directories[:1] == ["task_graders"]:
+        if delegated and directories[:1] == ["task_graders"]:
+            if manifest.name == "delegated-modules.txt":
+                raise ValueError("Delegated modules cannot include ladder graders")
+            # Historical Lab trees used the full list minus ladder graders.
             continue
         package = source
         for part in directories:
@@ -37,14 +62,22 @@ def manifest_sources(source, manifest, *, include_task_graders):
     return paths
 
 
-def copy_package(project, destination, *, include_task_graders=True):
+def copy_package(project, destination, *, delegated=False):
     source = project / "harness_lab"
     if source.is_symlink():
         raise ValueError(f"Symlink package source: {source}")
-    # Flat historical trees predate both the package and this copier.
-    if not source.exists() and not any(
-        (project / "scripts" / marker).exists()
-        for marker in ("harness_lab.py", "runtime_sources.py")
+    # Only explicitly supplied historical trees may predate the selection.
+    modules = source / "delegated-modules.txt"
+    selected = delegated and (
+        project.resolve() == PROJECT or modules.exists() or modules.is_symlink()
+    )
+    if (
+        not selected
+        and not source.exists()
+        and not any(
+            (project / "scripts" / marker).exists()
+            for marker in ("harness_lab.py", "runtime_sources.py")
+        )
     ):
         return
     if not source.is_dir():
@@ -52,10 +85,11 @@ def copy_package(project, destination, *, include_task_graders=True):
 
     target = destination / "harness_lab"
     target.mkdir()
-    manifest = source / "runtime-files.txt"
+    listing = modules if selected else source / "runtime-files.txt"
     if (
-        not manifest.exists()
-        and not manifest.is_symlink()
+        not selected
+        and not listing.exists()
+        and not listing.is_symlink()
         and (project / "scripts/bounded_diff.py").is_file()
     ):
         # The first packaged layout used a fixed list and a per-module alias.
@@ -63,12 +97,13 @@ def copy_package(project, destination, *, include_task_graders=True):
             regular_source(source / name) for name in ("__init__.py", "bounded_diff.py")
         ]
     else:
-        paths = manifest_sources(source, manifest, include_task_graders=include_task_graders)
-        if include_task_graders:
-            shutil.copyfile(manifest, target / manifest.name)
+        paths = manifest_sources(source, listing, delegated=delegated)
+        # Both campaign and trial re-freezes read the exact shipped inventory.
+        inventory = target / "runtime-files.txt"
+        if not delegated:
+            shutil.copyfile(listing, inventory)
         else:
-            # Campaign and trial re-freezes can replay this manifest verbatim.
-            (target / manifest.name).write_text(
+            inventory.write_text(
                 "".join(f"{path.relative_to(source).as_posix()}\n" for path in paths),
                 encoding="utf-8",
             )

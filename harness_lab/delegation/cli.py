@@ -3,6 +3,7 @@
 import argparse
 import json
 import subprocess
+from importlib.util import find_spec
 from pathlib import Path
 
 
@@ -33,6 +34,13 @@ def main():
     cancel.add_argument("value", metavar="JOB_ID")
     cancel.add_argument("--reason", default="Outer caller requested cancellation")
     args = parser.parse_args()
+    # Receiver checkouts and frozen jobs contain different subsets of this CLI.
+    required = {"prepare": "prepare", "register": "package"}.get(args.operation, "job")
+    if find_spec(f"harness_lab.delegation.{required}") is None:
+        parser.error(
+            "Run this operation from a full operator checkout outside the frozen job. "
+            "In a sparse clone, run git sparse-checkout disable."
+        )
     if args.operation == "prepare":
         from harness_lab.delegation.prepare import prepare
 
@@ -47,14 +55,8 @@ def main():
         ) as exc:
             parser.error(str(exc))
     else:
-        try:
-            from harness_lab.delegation.job import run_operation
-        except ModuleNotFoundError as exc:
-            if exc.name != "harness_lab.delegation.job":
-                raise
-            parser.error(
-                "This operation requires the full operator checkout. In a sparse clone, run git sparse-checkout disable."
-            )
+        from harness_lab.delegation.job import run_operation
+
         if args.operation == "wait":
             try:
                 result = run_operation(args)
