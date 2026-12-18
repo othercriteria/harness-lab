@@ -9,7 +9,7 @@ function execute(command, timeout) {
   return send({command, timeout});
 }
 
-function send(payload) {
+function send(payload, bash = false) {
   const body = JSON.stringify(payload);
   return new Promise((resolve, reject) => {
     const request = http.request({
@@ -20,7 +20,7 @@ function send(payload) {
         const chunks = [];
         for await (const chunk of response) chunks.push(chunk);
         const data = JSON.parse(Buffer.concat(chunks));
-        if (response.statusCode !== 200 || data.stopped_by || data.error)
+        if (response.statusCode !== 200 || (!bash && data.stopped_by) || data.error)
           throw new Error(data.error ?? data.stopped_by);
         resolve(data);
       } catch (error) { reject(error); }
@@ -89,11 +89,36 @@ export default function remoteTools(pi) {
   pi.registerTool(createEditToolDefinition(cwd, {operations: {
     readFile, writeFile, access: (path) => checked("test -r " + quote(path) + " && test -w " + quote(path)),
   }}));
-  pi.registerTool(createBashToolDefinition(cwd, {operations: {
-    exec: async (command, dir, {onData, timeout}) => {
-      const result = await execute("cd " + quote(dir) + " && " + command, timeout);
-      onData(Buffer.from(result.stdout + result.stderr));
-      return {exitCode: result.returncode};
+  const cap = Number(process.env.LAB_PI_TOOL_SECONDS);
+  if (!Number.isFinite(cap) || cap <= 0) throw new Error("Invalid shell time limit");
+  const bash = createBashToolDefinition(cwd, {
+    exposeSessionEnvironment: false,
+    operations: {
+      exec: async (command, dir, {onData, timeout}) => {
+        if (timeout !== undefined && (!Number.isFinite(timeout) || timeout <= 0))
+          throw new Error("Use a positive timeout in seconds.");
+        const result = await send({command: "cd " + quote(dir) + " && " + command, timeout}, true);
+        if (result.stopped_by) {
+          const elapsed = result.wall_seconds.toFixed(2);
+          const limit = result.effective_seconds;
+          const partial = result.stdout + result.stderr;
+          const tail = partial.includes("\0") ? "[binary output omitted]" : partial.slice(-2048);
+          throw new Error(`${result.stopped_by} after ${elapsed} s (effective timeout ${limit} s). Command stopped and descendants cleaned up.` +
+            (tail ? "\nPartial output (tail):\n" + tail : ""));
+        }
+        onData(Buffer.from(result.stdout + result.stderr));
+        return {exitCode: result.returncode};
+      },
     },
-  }}));
+  });
+  // pi's local temporary output files and session environment are outside the task.
+  const budget = `Positive seconds. Default and maximum ${cap} s, shortened by the remaining trial time.`;
+  const properties = bash.parameters.properties;
+  pi.registerTool({
+    ...bash,
+    description: `Run Bash in the task. Returns the last 2000 lines or 50 KiB of combined output at most. Redirect large output to a workspace file. Timeout: ${budget}`,
+    parameters: {...bash.parameters, properties: {
+      ...properties, timeout: {...properties.timeout, description: budget},
+    }},
+  });
 }

@@ -178,3 +178,10 @@ numerical_threads = 1
 digest = "74ef87375ce2b6332ca9fe0180eb541b64cf4ef4188edd5b1be22c272e5a5b4b"
 artifacts = ["/app/solution.txt"]
 apt = ["python3", "python3-pil", "python3-numpy", "python3-opencv", "ffmpeg", "tesseract-ocr"]
+
+[video-processing]
+numerical_threads = 1
+digest = "a2c0f39e3ab04e67ac6e49cad9167bb0d987babe32511768c01aa0c6905a875f"
+artifacts = ["/app/jump_analyzer.py"]
+pip = ["toml==0.10.2", "pillow==11.3.0"]
+verifier_extra = ["toml==0.10.2", "opencv-contrib-python==4.11.0.86"]

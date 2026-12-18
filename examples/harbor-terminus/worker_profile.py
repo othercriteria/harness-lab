@@ -31,6 +31,7 @@ VISION_TASKS = {
     "gcode-to-text",
     "code-from-image",
     "extract-moves-from-video",
+    "video-processing",
 }
 DAISYROSE_MTP = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
 QWEN4_MTP = "qwen4-35b-iq4xs-32k-low-mtp2"
@@ -302,6 +303,11 @@ def add_budget_arguments(parser):
         help=f"Cumulative Worker generation allowance (default {DEFAULT_WORKER_TOTAL_TOKENS})",
     )
     parser.add_argument(
+        "--pi-continue-on-length",
+        action="store_true",
+        help="Reopen pi once after a length stop with no visible answer or tool call",
+    )
+    parser.add_argument(
         "--pi-reasoning-tokens",
         type=int,
         help="Per-response backend reasoning allowance for pi",
@@ -314,8 +320,13 @@ def budget_arguments(
     pi_reasoning_tokens,
     worker_request_limit=None,
     worker_tool_limit=None,
+    pi_continue_on_length=False,
 ):
     args = []
+    if pi_continue_on_length:
+        if runner != "pi":
+            raise ValueError("--pi-continue-on-length requires the pi runner")
+        args.append("--pi-continue-on-length")
     for flag, value, allowed, minimum in (
         ("--worker-total-tokens", worker_total_tokens, "worker", 1),
         ("--pi-reasoning-tokens", pi_reasoning_tokens, "pi", 0),

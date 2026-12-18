@@ -65,6 +65,8 @@ Pi recovered from an [undisclosed 60-second shell limit](https://github.com/othe
 
 Worker spent 1,412 seconds in tools and reset context four times. It eventually used the 190-frame sample at one frame per second, read overlapping sections of the scrolling transcript with OCR and tried to join them. The handoff warned that many commands needed review. The file repeated some sequences and omitted others. At most 173 of the 280 reference lines could be matched exactly in order, or 193 after lowercasing and trimming whitespace. Even perfect deletion of extra lines would leave missing or misread commands. These line counts are diagnostic. The upstream grader scores characters.
 
+In a [bounded continuation trial](pi-recovery.md#two-different-one-token-replies-in-one-video), pi recovered five tool calls after an image read left only one reply token. A large text observation then consumed most of the recovered space.
+
 ## Scope and reproduction
 
 We used the [offline Harbor setup](README.md#set-up-a-task-by-name) with the upstream briefs, checks and agent ceilings of 1,200 seconds for `code-from-image` and 1,800 seconds for `extract-moves-from-video`. The oracle passed, the empty submission failed and a scripted Worker transfer reached the verifier and failed on each preparation. Both sealed blind submissions passed in isolation. The agent and verifier ran in different containers. Neither scored agent had network access.

@@ -47,6 +47,32 @@ class BridgeDeadlineTests(unittest.TestCase):
                     self.bridge.tool.assert_called_once_with("pwd", allowed)
                     handler.send_response.assert_called_once_with(200)
 
+    def test_budget_ceiling_default_and_interrupted_receipts(self):
+        self.bridge.tool_lock = Mock()
+        self.bridge.tool_seconds = 12
+        for requested, expected in ((None, 12), (1200, 12), (0.25, 0.25)):
+            with self.subTest(requested=requested):
+                self.bridge.tool = Mock(
+                    return_value={"stopped_by": "tool_wall_limit", "stdout": "partial"}
+                )
+                payload = {"command": "sleep 20"}
+                if requested is not None:
+                    payload["timeout"] = requested
+                with patch.object(pi.time, "monotonic", return_value=20):
+                    handler = self.post("/tool", payload)
+                self.bridge.tool.assert_called_once_with("sleep 20", expected)
+                self.assertEqual(
+                    json.loads(handler.wfile.getvalue()),
+                    {
+                        "effective_seconds": expected,
+                        "stopped_by": "tool_wall_limit",
+                        "stdout": "partial",
+                    },
+                )
+        for invalid in (-1, 0, None, True, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                pi.tool_budget(invalid)
+
     def test_tool_lock_times_out(self):
         self.bridge.tool_seconds = 60
         self.bridge.tool = Mock()
@@ -87,3 +113,74 @@ class BridgeDeadlineTests(unittest.TestCase):
                     else:
                         connection.assert_not_called()
                         handler.send_error.assert_called_once_with(502, "TimeoutError")
+
+
+class ContinuationTests(unittest.TestCase):
+    def test_resume_only_empty_or_thinking_only_length(self):
+        base = {"role": "assistant", "stopReason": "length", "content": []}
+        self.assertTrue(pi.empty_length_stop(base))
+        self.assertTrue(
+            pi.empty_length_stop(
+                base
+                | {"content": [{"type": "thinking"}, {"type": "text", "text": " "}]}
+            )
+        )
+        for changes in (
+            {"role": "toolResult"},
+            {"stopReason": "stop"},
+            {"stopReason": "error"},
+            {"content": [{"type": "text", "text": "partial"}]},
+            {"content": [{"type": "toolCall"}]},
+        ):
+            self.assertFalse(pi.empty_length_stop(base | changes))
+
+    def test_resume_uses_original_bridge_and_preserves_prefix_and_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sessions = root / "sessions"
+            sessions.mkdir()
+            path = sessions / "one.jsonl"
+            record = {
+                "type": "message",
+                "message": {"role": "assistant", "stopReason": "length", "content": []},
+            }
+            path.write_text(json.dumps(record) + "\n")
+            settings = root / "settings.json"
+            settings.write_text("{}")
+            bridge = Mock(output=root, calls=5, max_requests=5, images=None)
+            bridge.remaining.return_value = 7
+            with patch.object(pi, "invoke_pi") as invoke:
+                pi.resume_once([], sessions, bridge)
+                invoke.assert_not_called()
+                self.assertFalse((root / "continuation.json").exists())
+                bridge.max_requests = 6
+
+                def append(args, prompt, output, owner):
+                    self.assertIs(owner, bridge)
+                    self.assertEqual(args[-2:], ["--session", "/sessions/one.jsonl"])
+                    self.assertEqual(
+                        json.loads(Path(args[0]).read_bytes())["compaction"][
+                            "keepRecentTokens"
+                        ],
+                        4096,
+                    )
+                    with path.open("a") as f:
+                        f.write(json.dumps(record) + "\n")
+
+                invoke.side_effect = append
+                pi.resume_once([str(settings)], sessions, bridge)
+                invoke.assert_called_once()
+                self.assertEqual(settings.read_text(), "{}")
+                receipt = json.loads((root / "continuation.json").read_text())
+                self.assertEqual(
+                    (receipt["prior_calls"], receipt["seconds_remaining"]), (5, 7)
+                )
+
+    def test_only_pi_can_opt_in(self):
+        profiles = import_module("examples.harbor-terminus.worker_profile")
+        self.assertEqual(
+            profiles.budget_arguments("pi", None, None, pi_continue_on_length=True),
+            ["--pi-continue-on-length"],
+        )
+        with self.assertRaises(ValueError):
+            profiles.budget_arguments("worker", None, None, pi_continue_on_length=True)

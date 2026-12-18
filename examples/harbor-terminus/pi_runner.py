@@ -4,6 +4,7 @@ import contextlib
 import hashlib
 import http.client
 import json
+import math
 import os
 import shutil
 import signal
@@ -106,6 +107,7 @@ class PiImages:
 
     def read(self, path, call_id, remaining, *, turn):
         import base64
+
         import vision
 
         if not isinstance(path, str) or not isinstance(call_id, str):
@@ -177,6 +179,12 @@ def archive_request(path, data, images):
     return body
 
 
+def tool_budget(seconds):
+    if type(seconds) not in (float, int) or not 0 < seconds < math.inf:
+        raise ValueError("Expected a finite positive command timeout")
+    return seconds
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -192,10 +200,6 @@ class Handler(BaseHTTPRequestHandler):
                 raise RuntimeError("Previous bridge failure")
             data = json.loads(self.rfile.read(size))
             if self.path == "/tool" and bridge.tool:
-                timeout = min(
-                    bridge.tool_seconds,
-                    max(1, int(data.get("timeout") or bridge.tool_seconds)),
-                )
                 if not bridge.tool_lock.acquire(timeout=bridge.remaining()):
                     raise TimeoutError("Pi deadline elapsed waiting for a tool")
                 try:
@@ -207,9 +211,14 @@ class Handler(BaseHTTPRequestHandler):
                             turn=bridge.calls,
                         )
                     else:
-                        reply = bridge.tool(
-                            data["command"], min(timeout, bridge.remaining())
+                        requested = data.get("timeout", bridge.tool_seconds)
+                        effective = min(
+                            tool_budget(requested),
+                            bridge.tool_seconds,
+                            bridge.remaining(),
                         )
+                        reply = bridge.tool(data["command"], effective)
+                        reply["effective_seconds"] = effective
                 finally:
                     bridge.tool_lock.release()
                 self.send_response(200)
@@ -303,6 +312,93 @@ class Bridge(socketserver.ThreadingUnixStreamServer):
         return left
 
 
+def session_tail(sessions):
+    (path,) = sessions.glob("*.jsonl")
+    last = {}
+    with path.open() as stream:
+        for line in stream:
+            event = json.loads(line)
+            if event.get("type") == "message":
+                last = event["message"]
+    return path, last
+
+
+def empty_length_stop(message):
+    return (
+        message.get("role") == "assistant"
+        and message.get("stopReason") == "length"
+        and all(
+            part["type"] == "thinking"
+            or (part["type"] == "text" and not part["text"].strip())
+            for part in message["content"]
+        )
+    )
+
+
+def invoke_pi(args, prompt, output, bridge):
+    before = bridge.calls
+    with (output / "pi.log").open("ab") as log:
+        child = subprocess.Popen(
+            args, stdin=subprocess.PIPE, stdout=log, stderr=log, start_new_session=True
+        )
+        try:
+            child.communicate(prompt.encode(), timeout=bridge.remaining())
+        finally:
+            if child.poll() is None:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.wait()
+    if child.returncode or bridge.error or bridge.calls == before:
+        raise RuntimeError(
+            f"pi exit {child.returncode}, calls {bridge.calls}, bridge {bridge.error}; see {output}/pi.log"
+        )
+
+
+def resume_once(args, sessions, bridge):
+    session, last = session_tail(sessions)
+    if not empty_length_stop(last) or bridge.calls >= bridge.max_requests:
+        return
+    prompt = (
+        "Your last reply hit the output limit without a visible answer. "
+        "Continue the original task from the current workspace. Take a concrete "
+        "next step or give your final handoff if finished."
+    )
+    if bridge.images:
+        bridge.images.latest = None
+        prompt += " Previous images are no longer attached. Read a PNG again if needed."
+    # pi normally keeps 20k estimated recent tokens. At 32k the archived
+    # length stops can leave no history eligible for a summary, even when
+    # the backend has charged nearly the entire context. Only the resumed
+    # CLI receives the smaller retention target.
+    settings = bridge.output / "settings.json"
+    config = json.loads(settings.read_bytes())
+    config["compaction"] = {"keepRecentTokens": 4096}
+    resumed_settings = bridge.output / "resume-settings.json"
+    resumed_settings.write_text(json.dumps(config))
+    args = [str(resumed_settings) if arg == str(settings) else arg for arg in args]
+    prior = session.read_bytes()
+    receipt = {
+        "trigger": "empty_length_stop",
+        "session": session.name,
+        "prior_session_bytes": len(prior),
+        "prior_session_sha256": hashlib.sha256(prior).hexdigest(),
+        "prior_calls": bridge.calls,
+        "max_calls": bridge.max_requests,
+        "seconds_remaining": bridge.remaining(),
+        "prompt": prompt,
+    }
+    (bridge.output / "continuation.json").write_text(json.dumps(receipt, indent=2))
+    invoke_pi(
+        [*args, "--session", "/sessions/" + session.name], prompt, bridge.output, bridge
+    )
+    current = session.read_bytes()
+    if (
+        session_tail(sessions)[0] != session
+        or len(current) <= len(prior)
+        or not current.startswith(prior)
+    ):
+        raise RuntimeError("pi continuation replaced the original session")
+
+
 def run_pi(
     root,
     output,
@@ -318,8 +414,10 @@ def run_pi(
     max_tokens=8192,
     max_requests=128,
     vision_enabled=False,
+    continue_on_length=False,
 ):
     """A missing tool transport selects a one-token preflight before the scored clock."""
+    tool_budget(tool_seconds)
     node = staged_runtime(root)
     closure = subprocess.check_output(
         ["nix-store", "--query", "--requisites", node.parents[1]], text=True
@@ -405,6 +503,9 @@ def run_pi(
                 "PATH",
                 str(node.parent),
                 "--setenv",
+                "LAB_PI_TOOL_SECONDS",
+                str(tool_seconds),
+                "--setenv",
                 "PI_OFFLINE",
                 "1",
                 "--ro-bind",
@@ -455,40 +556,17 @@ def run_pi(
             bridge.deadline = time.monotonic() + seconds
             thread.start()
             try:
-                with (output / "pi.log").open("wb") as log:
-                    child = subprocess.Popen(
-                        args,
-                        stdin=subprocess.PIPE,
-                        stdout=log,
-                        stderr=log,
-                        start_new_session=True,
-                    )
-                    try:
-                        child.communicate(
-                            instruction.encode(), timeout=bridge.remaining()
-                        )
-                    finally:
-                        if child.poll() is None:
-                            os.killpg(child.pid, signal.SIGKILL)
-                            child.wait()
+                invoke_pi(args, instruction, output, bridge)
+                if not warm and continue_on_length:
+                    resume_once(args, sessions, bridge)
             finally:
                 bridge.shutdown()
                 thread.join()
-            if child.returncode or bridge.error or not bridge.calls:
-                raise RuntimeError(
-                    f"pi exit {child.returncode}, calls {bridge.calls}, bridge {bridge.error}; see {output}/pi.log"
-                )
     if warm:
         if not (output / "warmup.json").is_file():
             raise RuntimeError("No completed backend warmup")
         return
-    (session,) = sessions.glob("*.jsonl")
-    messages = [
-        entry["message"]
-        for line in session.read_text().splitlines()
-        if (entry := json.loads(line)).get("type") == "message"
-    ]
-    last = messages[-1]
+    _, last = session_tail(sessions)
     if (
         last.get("role") != "assistant"
         or last.get("stopReason") != "stop"
@@ -533,6 +611,7 @@ def pi_options(profile, seed, reasoning_tokens=None):
 
 
 if __name__ == "__main__":
+    import argparse
     import sys
     from functools import partial
 
@@ -541,7 +620,12 @@ if __name__ == "__main__":
 
     sys.path.insert(0, str(HERE.parents[1]))
 
-    root, output, task, origin, profile, seed, seconds, cid, *reasoning = sys.argv[1:]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--continue-on-length", action="store_true")
+    parser.add_argument("inputs", nargs=8)
+    parser.add_argument("reasoning", type=int, nargs="?")
+    options = parser.parse_args()
+    root, output, task, origin, profile, seed, seconds, cid = options.inputs
     run_pi(
         Path(root),
         Path(output),
@@ -549,7 +633,8 @@ if __name__ == "__main__":
         WORKDIR[task],
         origin,
         model_name(profile),
-        **pi_options(profile, int(seed), int(reasoning[0]) if reasoning else None),
+        **pi_options(profile, int(seed), options.reasoning),
+        continue_on_length=options.continue_on_length,
         seconds=float(seconds),
         tool=partial(docker_tool, cid),
     )

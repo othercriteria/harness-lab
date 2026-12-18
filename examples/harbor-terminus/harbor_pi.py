@@ -9,6 +9,10 @@ from pi_runner import VERSION
 
 
 class ExternalPi(Worker):
+    def __init__(self, *args, pi_continue_on_length=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.pi_continue_on_length = pi_continue_on_length
+
     @staticmethod
     def name():
         return "harness-lab-pi"
@@ -36,6 +40,7 @@ class ExternalPi(Worker):
                     if self.pi_reasoning_tokens is not None
                     else []
                 ),
+                *(["--continue-on-length"] if self.pi_continue_on_length else []),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,
                 stderr=asyncio.subprocess.STDOUT,

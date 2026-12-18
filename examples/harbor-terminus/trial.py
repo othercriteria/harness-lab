@@ -140,6 +140,7 @@ async def run_trial(root, args, parser):
         args.pi_reasoning_tokens,
         args.worker_request_limit,
         args.worker_tool_limit,
+        args.pi_continue_on_length,
     )
     policy = loop_policy(
         args.agent,
@@ -315,6 +316,11 @@ async def run_trial(root, args, parser):
                 **(
                     {"pi_reasoning_tokens": args.pi_reasoning_tokens}
                     if args.pi_reasoning_tokens is not None
+                    else {}
+                ),
+                **(
+                    {"pi_continue_on_length": True}
+                    if args.pi_continue_on_length
                     else {}
                 ),
                 "budget_seconds": budget,

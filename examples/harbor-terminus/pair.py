@@ -72,6 +72,7 @@ def run(
     exact_preparation=False,
     completion_aware=False,
     pi_reasoning_tokens=None,
+    pi_continue_on_length=False,
     worker_reasoning_loop=None,
     worker_preloop_recovery=None,
     worker_paragraph_copies=None,
@@ -97,6 +98,7 @@ def run(
         pi_reasoning_tokens,
         worker_request_limit,
         worker_tool_limit,
+        pi_continue_on_length,
     )
     overrides.extend(starter_flags(starter_bash, agent, single_runner))
     if completion_aware:

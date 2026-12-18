@@ -1,0 +1,749 @@
+{
+  "session_restoration_verified": true,
+  "session_restoration_sha256": "99d0eb9be77bb2dbc7a8081ff7e879bcaccb7c0ae2f48f3d0252cc216f20325a",
+  "pi_version": "0.83.0",
+  "shell_default_seconds": 60,
+  "pi_request_limit": 128,
+  "pi_reply_limit": 8192,
+  "resume_keep_recent_tokens": 4096,
+  "scripted": {
+    "log_sha256": "b3fafefef276c2da1da082390b09076a08168c13af8f3229e5d192b84df418a7",
+    "cases": [
+      "shell limits, cleanup, ordinary exit 124 and next call",
+      "thinking to tool",
+      "empty to handoff",
+      "second length",
+      "no calls left",
+      "disabled",
+      "partial tool not executed",
+      "normal finish"
+    ]
+  },
+  "archive_reopen": {
+    "backend": "synthetic replies through pinned pi CLI",
+    "plain_log_sha256": "9ca8a1223bc2dc15a2c675d250c1a06443db1c568bdbe190491b52ae99e6164b",
+    "smaller_retention_log_sha256": "4d89e3c3158f47f043f4e6ec645f2bfb9692c4a71352e9d1a96adec101c6ec6d",
+    "cobol_next_allowance": [
+      1,
+      8192
+    ],
+    "transcription_next_allowance": [
+      1050,
+      8192
+    ]
+  },
+  "blind_hurdle": {
+    "interpretation_sha256": "d7926614a1db480fcb265b37ab5ab94c55548b1a29c91f4927860a80d8d06d72",
+    "first_submission_sha256": "58c8a113795d000143472a104c113a685c87f1b4d4842f060c54eb5517936ae3",
+    "isolated_grade_sha256": "52869a01dcaab2df9b46a524897d026f3e4ecf0f89a76207c27f95925dedf94e",
+    "passed": 4,
+    "total": 5,
+    "failed": "second video takeoff 229 outside 219–223"
+  },
+  "panels": [
+    {
+      "campaign": "harbor-pi-continuation-258",
+      "base": "e60defd4bbe8fd1e351c7393757c28387b8d86e4",
+      "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+      "freeze_sha256": "9ea6a780caddbdeea08a705fa0c049dbb46986cf608e96307bde255b7bf4e595",
+      "frozen": "2026-12-18T08:08:08.789104+00:00",
+      "design": "One warmed attempt per cell at task ceilings. Record all stops and recovered actions. Historical controls are developmental, with harness and preparation differences. No reselecting by outcome. Compare timing and cleanup separately from reward, inspect handoffs, image delivery and native length stops. Pi allows one length continuation with existing budget and no automatic retries. Fresh jump panel held apart from the tuning cases.",
+      "tasks": {
+        "cobol-modernization": {
+          "task_checksum": "46588c8c692450ba98e38965ab8c6bbfd1e91e29772470c6b730a96bf9e08655",
+          "images": {
+            "agent": "sha256:fe2d74b4de52f21439515f1b3789d2aa74905f0fd92a20b994fca133cbd73286",
+            "verifier": "sha256:72a8b85a334abd7332251a41947dca730b84a7c20c5400014d9f283f0c1bf042"
+          },
+          "controls": {
+            "hx-cobol-modernization-nop-d92146b9cd": "826dfb09a973bd9181f2e059e411a9de4f3f8c7b8cb202dcc1500e1cc99ac566",
+            "hx-cobol-modernization-worker-control-d92146b9cd": "6dfe1c3d1bd88bfce14e5d834692b92b1ab76b3b5a891d04dde44bc915671928",
+            "hx-cobol-modernization-oracle-d92146b9cd": "996c6a3ba0eccaef605d6760939f1c00a1fabe0d69d954658fb9c747026d8487"
+          },
+          "agent_seconds": 900,
+          "verifier_seconds": 900,
+          "instruction_sha256": "a87074f1141b7345394cd88053d0debb0dc8f7de95308882c6538ee9a3b359da",
+          "verifier_sha256": "009180a7092583fc8143bb3ffc3957923aa0d61d0aac3a471f76eeb4aae54a88"
+        },
+        "extract-moves-from-video": {
+          "task_checksum": "8c928ec29f45250a6b97113c8b75804a0eb2a1945775c8f09c7e35ac631b2717",
+          "images": {
+            "agent": "sha256:1d516f8e4b944645b5e2d32730c5faa7a065ee89e362fca01830003364a8dc1f",
+            "verifier": "sha256:37df128654bd2d70c2b7bb1f062ce2cb1c29bbb6e3aa92e0922eba8ce0097a89"
+          },
+          "controls": {
+            "hx-extract-moves-from-video-worker-control-7058f66780": "2accce89164b332d2957a5403f3c28282db63e8bf2cd76901ce5a9820523639d",
+            "hx-extract-moves-from-video-oracle-7058f66780": "1335d5eded307c38e0a1cfae139ddd1c4d12b37e98bd760b5e65aafe7a7b5221",
+            "hx-extract-moves-from-video-nop-7058f66780": "3c72ec054e074711c11fc98a4f759b484233027779c34ffd1b469b0f27c65bd0"
+          },
+          "agent_seconds": 1800,
+          "verifier_seconds": 1800,
+          "instruction_sha256": "6697dca6199359a7409962db4609ad5909a8fe2b35e606a61ea63f1d25e44858",
+          "verifier_sha256": "565a7617602f33c0f103d6c9b39c95e0cfe72ba8eadf4d3f859cabfd9235467e"
+        }
+      },
+      "attempts": [
+        {
+          "task": "cobol-modernization",
+          "label": "cobol-pi-medium-258",
+          "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+          "runner": "pi",
+          "seed": 19550,
+          "flags": [
+            "--pi-continue-on-length"
+          ],
+          "requested": {
+            "seed": 19550,
+            "temperature": 0.6,
+            "cache_prompt": true
+          },
+          "trial": "h121-cobol-modernization-cobol-pi-medium-258",
+          "agent_seconds": 264.32,
+          "verifier_seconds": 5.956,
+          "whole_trial_seconds": 276.896,
+          "load_seconds": 17.13,
+          "minimum_sampled_free_mib": 1339,
+          "exception": "RuntimeError",
+          "reward_valid": true,
+          "reward": 0.0,
+          "task_checksum": "46588c8c692450ba98e38965ab8c6bbfd1e91e29772470c6b730a96bf9e08655",
+          "result_sha256": "082215fa0332ad6c98668e49f15c8637fe21f4f5f0b15cbc77cccc16773ec6e1",
+          "sampling_sha256": "fcba03b5e295e09fe7e6a112b1d2ae928f4853e09dba83ecf3249a2e45d4c6b9",
+          "launch_sha256": "4a978ca5d42e61676ab3b46c51aad9dd2b9c94484e2662b500edf103d8c47911",
+          "agent_pids_peak": 10,
+          "agent_pids_denials": 0,
+          "agent_resource_failures": {},
+          "agent_resources_sha256": "e2f3825e90582645f570c72a7477a6488a1ed2a3c0aad74e0927fda638931342",
+          "artifact_sha256": null,
+          "session_sha256": "0e937f577babc77152093e325a698e8e9bff1e801af52173e63416b567c7ce7d",
+          "output_tokens": 28122,
+          "last_stop": "length",
+          "compactions": 2,
+          "shell_timeouts": 0,
+          "tool_results": 19,
+          "length_stops": 2,
+          "continued": {
+            "prior_calls": 19,
+            "remaining_seconds": 728.904,
+            "subsequent_tools": 1,
+            "subsequent_compactions": 1,
+            "receipt_sha256": "83b8e2dd1182bab6290bef5dc18e02a6795f09579889ffa893ab89bc35acb854",
+            "subsequent_requested_max_tokens": [
+              6866,
+              4689,
+              8192,
+              8192
+            ],
+            "subsequent_tool_free_requests": [
+              22,
+              23
+            ]
+          },
+          "calls": 23,
+          "successful_views": 0,
+          "failed_views": 0,
+          "delivered_views": 0,
+          "requests_with_images": 0,
+          "cases": {
+            "test_outputs.py::test_required_files_exist": "failed",
+            "test_outputs.py::test_data_files_exist": "passed",
+            "test_outputs.py::test_program_output": "failed"
+          },
+          "native_length_details": [
+            {
+              "output": 7087,
+              "types": [
+                "thinking"
+              ],
+              "repeated": true
+            },
+            {
+              "output": 4689,
+              "types": [
+                "thinking"
+              ],
+              "repeated": true
+            }
+          ],
+          "review": "No program or clean handoff. After the first stop pi ran one more COBOL probe and reached a second thinking-only cutoff. The six-copy detector fired offline on both."
+        },
+        {
+          "task": "cobol-modernization",
+          "label": "cobol-pi-low-258",
+          "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+          "runner": "pi",
+          "seed": 19550,
+          "flags": [
+            "--pi-continue-on-length"
+          ],
+          "requested": {
+            "seed": 19550,
+            "temperature": 0.6,
+            "cache_prompt": true
+          },
+          "trial": "h121-cobol-modernization-cobol-pi-low-258",
+          "agent_seconds": 272.573,
+          "verifier_seconds": 5.943,
+          "whole_trial_seconds": 285.133,
+          "load_seconds": 17.104,
+          "minimum_sampled_free_mib": 1167,
+          "exception": "RuntimeError",
+          "reward_valid": true,
+          "reward": 0.0,
+          "task_checksum": "46588c8c692450ba98e38965ab8c6bbfd1e91e29772470c6b730a96bf9e08655",
+          "result_sha256": "25f39a774516d1183d395d75ca5111f1e9a20534df0232322b7ffb8911a913d1",
+          "sampling_sha256": "df43be9df60ef85ae5555ca6ab367e00d47c7adb6ef4181c5bac28ed9124ca7e",
+          "launch_sha256": "843ce662dd8ec2851dabaf13e576799a2c5f354f8ed8ac2fdef2607b7041ff01",
+          "agent_pids_peak": 10,
+          "agent_pids_denials": 0,
+          "agent_resource_failures": {},
+          "agent_resources_sha256": "1fad381ca52d2d48c66e2bbde18c813ef33d8b666587b94d4f20cfa6a0e958be",
+          "artifact_sha256": null,
+          "session_sha256": "c84597a3113903980d78fb6220f54b8cd92fe040aa42b2004b9b0bc9b9fd3a86",
+          "output_tokens": 28727,
+          "last_stop": "length",
+          "compactions": 2,
+          "shell_timeouts": 0,
+          "tool_results": 32,
+          "length_stops": 2,
+          "continued": {
+            "prior_calls": 32,
+            "remaining_seconds": 729.556,
+            "subsequent_tools": 0,
+            "subsequent_compactions": 2,
+            "receipt_sha256": "9acdcf3aea45324c1299e631acec975319c47a5ffc43ae2afbbc4dfd108152c6",
+            "subsequent_requested_max_tokens": [
+              8192,
+              8192,
+              8192,
+              8192
+            ],
+            "subsequent_tool_free_requests": [
+              33,
+              35,
+              36
+            ]
+          },
+          "calls": 36,
+          "successful_views": 0,
+          "failed_views": 0,
+          "delivered_views": 0,
+          "requests_with_images": 0,
+          "cases": {
+            "test_outputs.py::test_required_files_exist": "failed",
+            "test_outputs.py::test_data_files_exist": "passed",
+            "test_outputs.py::test_program_output": "failed"
+          },
+          "native_length_details": [
+            {
+              "output": 480,
+              "types": [
+                "thinking"
+              ],
+              "repeated": false
+            },
+            {
+              "output": 8192,
+              "types": [
+                "thinking"
+              ],
+              "repeated": true
+            }
+          ],
+          "review": "No program or clean handoff. No tool after reopening. A full 8,192 tokens ended in repeated thinking. The divergence from the earlier passing run predates recovery."
+        },
+        {
+          "task": "extract-moves-from-video",
+          "label": "video-pi-258",
+          "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+          "runner": "pi",
+          "seed": 24036,
+          "flags": [
+            "--pi-continue-on-length"
+          ],
+          "requested": {
+            "seed": 24036,
+            "temperature": 0.6,
+            "cache_prompt": true,
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "top_k": 20,
+            "top_p": 0.95
+          },
+          "trial": "h121-extract-moves-from-video-video-pi-258",
+          "agent_seconds": 512.773,
+          "verifier_seconds": 5.849,
+          "whole_trial_seconds": 525.279,
+          "load_seconds": 17.646,
+          "minimum_sampled_free_mib": 749,
+          "exception": "RuntimeError",
+          "reward_valid": true,
+          "reward": 0.0,
+          "task_checksum": "8c928ec29f45250a6b97113c8b75804a0eb2a1945775c8f09c7e35ac631b2717",
+          "result_sha256": "28f21c5e570e4fe04ff268893ca4a6d70fc1fa1b1bfb995c148920ba9125137e",
+          "sampling_sha256": "a1991a6610e167e401caeab50d6be3fc22ed91a8711fccb252e9262f9f92be53",
+          "launch_sha256": "fdf21172f4d73d6e0224b6b5335e0fc6583700fdb1c95e2635307ab63e266780",
+          "agent_pids_peak": 103,
+          "agent_pids_denials": 0,
+          "agent_resource_failures": {},
+          "agent_resources_sha256": "b4b71a5954625684a910b361ac42d3256835a4ebc78f0d5717a94b76be3a4894",
+          "artifact_sha256": null,
+          "session_sha256": "8fade016a784e9f70bc2c02aca8f5b89a0c6ecfc1c6bfec6dd680d68286cfc23",
+          "output_tokens": 17471,
+          "last_stop": "length",
+          "compactions": 2,
+          "shell_timeouts": 1,
+          "tool_results": 65,
+          "length_stops": 2,
+          "continued": {
+            "prior_calls": 61,
+            "remaining_seconds": 1378.358,
+            "subsequent_tools": 5,
+            "subsequent_compactions": 2,
+            "receipt_sha256": "d6b5814ef732265989589e5cdaa213ab5ee10f163304682b0d2b9ab327576567",
+            "subsequent_requested_max_tokens": [
+              8192,
+              8192,
+              8192,
+              8192,
+              6433,
+              1306,
+              1,
+              8192,
+              8192
+            ],
+            "subsequent_tool_free_requests": [
+              62,
+              69,
+              70
+            ]
+          },
+          "calls": 70,
+          "successful_views": 15,
+          "failed_views": 0,
+          "delivered_views": 15,
+          "requests_with_images": 61,
+          "cases": {
+            "test_outputs.py::test_solution_file_exists": "failed",
+            "test_outputs.py::test_solution_content_similarity": "failed"
+          },
+          "native_length_details": [
+            {
+              "output": 1,
+              "types": [],
+              "repeated": false
+            },
+            {
+              "output": 1,
+              "types": [],
+              "repeated": false
+            }
+          ],
+          "review": "No transcript or clean handoff. One Bash timeout at 60.03 s. Three subsequent OCR batches of 60, 70 and 60 frames completed. After the first one-token cutoff, pi read a PNG again and used four shell calls. Two large observations preceded another one-token stop."
+        }
+      ],
+      "guard_sha256": "604a22490933ed71fa66b2d3758ff612de98756a15459af12499fa272314b722",
+      "ollama_wrapper_sha256": "c0869cf091eb9159f83c9eeabef8246527981755da701e27d74d3031f9051c07"
+    },
+    {
+      "campaign": "harbor-jump-258",
+      "base": "e60defd4bbe8fd1e351c7393757c28387b8d86e4",
+      "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+      "freeze_sha256": "b749682662b4127e4542be76c1d0b1ef0ab9bab048c3840b581e69ea4f21fb79",
+      "frozen": "2026-12-18T08:08:08.940462+00:00",
+      "design": "One warmed attempt per cell at task ceilings. Record all stops and recovered actions. Historical controls are developmental, with harness and preparation differences. No reselecting by outcome. Compare timing and cleanup separately from reward, inspect handoffs, image delivery and native length stops. Pi allows one length continuation with existing budget and no automatic retries. Fresh jump panel held apart from the tuning cases.",
+      "tasks": {
+        "video-processing": {
+          "task_checksum": "94e4acf6d668477008c62f019dac917aa78a60f6821d53bcf3b2d979e96e1027",
+          "images": {
+            "agent": "sha256:237f41f737dc10ab1df8380b89b2673de7ee2e83d99936948474d120483a3d0c",
+            "verifier": "sha256:6b6613a2a547a80dfa59fd9d611a3784aeacef2d2faea771f8bfe6f0c74b6619"
+          },
+          "controls": {
+            "hx-video-processing-oracle-d6fcf858e7": "3b451e0726a1489a6bdaa96ad5c835109f842c2e75d6cec0c40806e42ad28f9b",
+            "hx-video-processing-nop-d6fcf858e7": "ca5ce49d193656d03ae31f83d3ff0be053741f6945e70312487d6bab7557d059",
+            "hx-video-processing-worker-control-d6fcf858e7": "8f9d56a8fc4d44e0c26f4a5613ef37d39df3f6fa285d85c24d0d780dd4da9783"
+          },
+          "agent_seconds": 3600,
+          "verifier_seconds": 3600,
+          "instruction_sha256": "15936f5e61823ae4794994d6e1b7e4e776b40968ea382405b868c501dfe032db",
+          "verifier_sha256": "09b32dd6eb55db1ca024f63b4bb7ddc8b81dbd6003408892c175c0b3ffd17d30"
+        }
+      },
+      "attempts": [
+        {
+          "task": "video-processing",
+          "label": "jump-worker-258",
+          "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+          "runner": "worker",
+          "seed": 24058,
+          "flags": [],
+          "requested": {
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "temperature": 0.6,
+            "top_k": 20,
+            "top_p": 0.95,
+            "seed": 24058
+          },
+          "trial": "h79-video-processing-jump-worker-258",
+          "agent_seconds": 494.195,
+          "verifier_seconds": 19.954,
+          "whole_trial_seconds": 521.208,
+          "load_seconds": 16.995,
+          "minimum_sampled_free_mib": 556,
+          "exception": null,
+          "reward_valid": true,
+          "reward": 1.0,
+          "task_checksum": "94e4acf6d668477008c62f019dac917aa78a60f6821d53bcf3b2d979e96e1027",
+          "result_sha256": "0659f542e56684febdc450faf84e1af85adcb314b27766f85b078efa6a0de179",
+          "sampling_sha256": "1416f05343a778efaa20d0d3420c6759522c651dedb1953e0919001fa40c287a",
+          "launch_sha256": "63ff75b9651767b049ccc24bffc67430996bc41463505980f1b54d236c279427",
+          "agent_pids_peak": 10,
+          "agent_pids_denials": 0,
+          "agent_resource_failures": {},
+          "agent_resources_sha256": "0163da357f7d7d4b5278604226569034842725e79cc617246ee74094450c37f3",
+          "artifact_sha256": "5b564e50d64d5478f8f01ee8981c09ce1126fe3b2b4a4bd4cc8f655cded2de69",
+          "exit_status": "Submitted",
+          "tool_calls": 86,
+          "fresh_context_resets": 4,
+          "output_tokens": 46969,
+          "input_tokens": 1212622,
+          "handoff_sha256": "06b4bad01fe7282b308b7e3f78f490a8da6f9003b447d75a3f7c8f2df93130f6",
+          "calls": 93,
+          "successful_views": 30,
+          "failed_views": 1,
+          "delivered_views": 30,
+          "requests_with_images": 66,
+          "image_replies_measured": 66,
+          "image_count_mismatches": [],
+          "cases": {
+            "test_outputs.py::test_example_video_exists": "passed",
+            "test_outputs.py::test_test_video_exists": "passed",
+            "test_outputs.py::test_jump_analyzer_example_video": "passed",
+            "test_outputs.py::test_jump_analyzer_test_video": "passed",
+            "test_outputs.py::test_jump_analyzer_imports": "passed"
+          },
+          "review": "Clean submission. Verified the cited final command and three frame reads. Observations support a plausible takeoff/landing judgment, with the exact ground-contact convention uncertain. Both clips passed. Exact two-integer schema and predicted shift verified separately on the public example and delayed variant."
+        },
+        {
+          "task": "video-processing",
+          "label": "jump-pi-258",
+          "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+          "runner": "pi",
+          "seed": 24058,
+          "flags": [
+            "--pi-continue-on-length"
+          ],
+          "requested": {
+            "seed": 24058,
+            "temperature": 0.6,
+            "cache_prompt": true,
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "top_k": 20,
+            "top_p": 0.95
+          },
+          "trial": "h121-video-processing-jump-pi-258",
+          "agent_seconds": 293.381,
+          "verifier_seconds": 5.955,
+          "whole_trial_seconds": 306.051,
+          "load_seconds": 17.087,
+          "minimum_sampled_free_mib": 542,
+          "exception": "RuntimeError",
+          "reward_valid": true,
+          "reward": 0.0,
+          "task_checksum": "94e4acf6d668477008c62f019dac917aa78a60f6821d53bcf3b2d979e96e1027",
+          "result_sha256": "c53a40e05fd1dfa3817638ad327f354315649063591a0ccb8ee2aea2276f3c79",
+          "sampling_sha256": "7c4a75b48bfcc9783fe0c9e268b1a1d3db577961f95d2ea2805a4f9e5ac7e16d",
+          "launch_sha256": "28ae230d55d5f737c1e7c102eaf95861e62dbc69f2223b84cbca8b09770fa51d",
+          "agent_pids_peak": 10,
+          "agent_pids_denials": 0,
+          "agent_resource_failures": {},
+          "agent_resources_sha256": "81c4af6e6a9a5ccd573154b10146a50639be49b4a967e23313ee82adb8c563c3",
+          "artifact_sha256": null,
+          "session_sha256": "874037ddc237c2f5c696cb20ba61e2840924ecdacb1ce857d06e98c6270bca38",
+          "output_tokens": 19669,
+          "last_stop": "length",
+          "compactions": 2,
+          "shell_timeouts": 0,
+          "tool_results": 109,
+          "length_stops": 3,
+          "continued": {
+            "prior_calls": 84,
+            "remaining_seconds": 3452.778,
+            "subsequent_tools": 25,
+            "subsequent_compactions": 2,
+            "receipt_sha256": "fe037014e9406cf6b538086f05bf4f58a22fb4f7d3bc44293031f0d4d30dae44",
+            "subsequent_requested_max_tokens": [
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              7290,
+              7344,
+              5521,
+              4149,
+              3920,
+              2557,
+              2203,
+              1806,
+              1579,
+              1065,
+              1,
+              8192,
+              8192
+            ],
+            "subsequent_tool_free_requests": [
+              85,
+              112,
+              113
+            ]
+          },
+          "calls": 113,
+          "successful_views": 85,
+          "failed_views": 0,
+          "delivered_views": 85,
+          "requests_with_images": 99,
+          "cases": {
+            "test_outputs.py::test_example_video_exists": "passed",
+            "test_outputs.py::test_test_video_exists": "passed",
+            "test_outputs.py::test_jump_analyzer_example_video": "failed",
+            "test_outputs.py::test_jump_analyzer_test_video": "failed",
+            "test_outputs.py::test_jump_analyzer_imports": "failed"
+          },
+          "native_length_details": [
+            {
+              "output": 1,
+              "types": [],
+              "repeated": false
+            },
+            {
+              "output": 1579,
+              "types": [
+                "thinking",
+                "text",
+                "toolCall"
+              ],
+              "repeated": false
+            },
+            {
+              "output": 1,
+              "types": [],
+              "repeated": false
+            }
+          ],
+          "review": "No program or clean handoff. Repeated reads of frames 53 and 54 through the first length stop. Resumed and changed approach. Of the next 25 tool results, one explicitly refused an incomplete Bash call. A later complete call ran. Another empty length stop ended the trial."
+        },
+        {
+          "task": "video-processing",
+          "label": "jump-text-258",
+          "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+          "runner": "worker",
+          "seed": 24058,
+          "flags": [],
+          "requested": {
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "temperature": 0.6,
+            "top_k": 20,
+            "top_p": 0.95,
+            "seed": 24058
+          },
+          "trial": "h79-video-processing-jump-text-258",
+          "agent_seconds": 267.388,
+          "verifier_seconds": 8.082,
+          "whole_trial_seconds": 282.278,
+          "load_seconds": 17.062,
+          "minimum_sampled_free_mib": 1152,
+          "exception": null,
+          "reward_valid": true,
+          "reward": 0.0,
+          "task_checksum": "94e4acf6d668477008c62f019dac917aa78a60f6821d53bcf3b2d979e96e1027",
+          "result_sha256": "8df91de94e3b1ddacc8f76c100777469806d6302b030691df437b6314c031d35",
+          "sampling_sha256": "caed913e050abfff1c3cacfcabc845a6e6695efa6d799d083e98bd81edad4eb8",
+          "launch_sha256": "118236227fd050d6a41f0d66a8d0dcc520a3489aadd30d2cf21867c45fdceb7c",
+          "agent_pids_peak": 10,
+          "agent_pids_denials": 0,
+          "agent_resource_failures": {},
+          "agent_resources_sha256": "015574a171b25380a030b26928e68b66a0e1b7763dbf27ba5137334df74034d2",
+          "artifact_sha256": "c9a6750b887ee3fe0a303294b097904a981f209c6801ef335438b82272b7bb3f",
+          "exit_status": "Submitted",
+          "tool_calls": 38,
+          "fresh_context_resets": 3,
+          "output_tokens": 29630,
+          "input_tokens": 490494,
+          "handoff_sha256": "1476effef8d08c95ac05e0f567cd1918e511f26748bd7153fa32769111c8110b",
+          "calls": 38,
+          "successful_views": 0,
+          "failed_views": 0,
+          "delivered_views": 0,
+          "requests_with_images": 0,
+          "image_replies_measured": 0,
+          "image_count_mismatches": [],
+          "cases": {
+            "test_outputs.py::test_example_video_exists": "passed",
+            "test_outputs.py::test_test_video_exists": "passed",
+            "test_outputs.py::test_jump_analyzer_example_video": "failed",
+            "test_outputs.py::test_jump_analyzer_test_video": "failed",
+            "test_outputs.py::test_jump_analyzer_imports": "passed"
+          },
+          "review": "Clean submission. Reported public predictions confirmed. Both takeoffs were one frame past the upper limit. The delay was tracked exactly and both public outputs used the required two integer fields. No generalization claim."
+        }
+      ],
+      "guard_sha256": "9c3660081877cbdfc962331bd2ff7d203bf086329e0cda3e93f7b65c10e13c0d",
+      "ollama_wrapper_sha256": "3650e4d1ea451fab271524e21180751a2bd1a4776cf9b6a93fd7f21a0f10eb9e"
+    }
+  ],
+  "transcription_estimator": {
+    "matches": 65,
+    "eligible": 65,
+    "excludes": "first action in each invocation and summaries",
+    "selected": [
+      {
+        "request": 61,
+        "tokens": 29433,
+        "usageTokens": 28109,
+        "trailingTokens": 1324,
+        "lastUsageIndex": 119,
+        "predicted": 1,
+        "wire": 1,
+        "input": 28375
+      },
+      {
+        "request": 66,
+        "tokens": 22239,
+        "usageTokens": 11372,
+        "trailingTokens": 10867,
+        "lastUsageIndex": 4,
+        "predicted": 6433,
+        "wire": 6433,
+        "input": 25442
+      },
+      {
+        "request": 67,
+        "tokens": 27366,
+        "usageTokens": 25863,
+        "trailingTokens": 1503,
+        "lastUsageIndex": 6,
+        "predicted": 1306,
+        "wire": 1306,
+        "input": 28672
+      },
+      {
+        "request": 68,
+        "tokens": 29355,
+        "usageTokens": 29308,
+        "trailingTokens": 47,
+        "lastUsageIndex": 8,
+        "predicted": 1,
+        "wire": 1,
+        "input": 29431
+      }
+    ]
+  },
+  "hurdle_alternation": {
+    "first_request": 26,
+    "last_request": 84,
+    "alternating_requests": 59,
+    "distinct_reads": 59,
+    "images": {
+      "frames/big_053.png": "9365502dd2c041a32df0634564eb088177f47c508cacdb6abd928135ddc91de5",
+      "frames/big_054.png": "fcc0cdfd87736dd1cb6b7c986938f66d241000df926d4c079de4cb91ac76ce8a"
+    }
+  },
+  "hurdle_delay_probe": {
+    "source": "69ac53c9b4302225e3bdf5b94970e29dade7d800ba07109c2691604b2cac69ad",
+    "delayed_sha256": "f6abc1ec11004d5f3582df6ab4b28848c55d2d9d5e0ef64c833dc94c2c3e1630",
+    "ffmpeg": "sha256:1d516f8e4b944645b5e2d32730c5faa7a065ee89e362fca01830003364a8dc1f",
+    "verifier": "sha256:6b6613a2a547a80dfa59fd9d611a3784aeacef2d2faea771f8bfe6f0c74b6619",
+    "fps": [
+      30.0,
+      30.0
+    ],
+    "original": 120,
+    "delayed": 157,
+    "unequal": 0,
+    "identical": true,
+    "probe": "37 copies of first decoded frame prepended, 30 fps, lossless RGB. Each program runs with one clip in a fresh unprivileged offline container. Frame arrays are [takeoff, landing].",
+    "programs": {
+      "jump-text-258": {
+        "sha256": "c9a6750b887ee3fe0a303294b097904a981f209c6801ef335438b82272b7bb3f",
+        "public_exact_schema": true,
+        "public": [
+          55,
+          62
+        ],
+        "delayed_exact_schema": true,
+        "delayed": [
+          92,
+          99
+        ],
+        "second_exact_schema": true,
+        "second": [
+          224,
+          231
+        ]
+      },
+      "jump-worker-258": {
+        "sha256": "5b564e50d64d5478f8f01ee8981c09ce1126fe3b2b4a4bd4cc8f655cded2de69",
+        "public_exact_schema": true,
+        "public": [
+          54,
+          62
+        ],
+        "delayed_exact_schema": true,
+        "delayed": [
+          91,
+          99
+        ],
+        "second_exact_schema": true,
+        "second": [
+          223,
+          231
+        ]
+      },
+      "oracle-d6fcf858e7": {
+        "sha256": "57807194f1da51def812d5fe09d153a59540028f679a4f2845696aac0b4145ed",
+        "public_exact_schema": false,
+        "public": [
+          54,
+          63
+        ],
+        "delayed_exact_schema": false,
+        "delayed": [
+          91,
+          100
+        ],
+        "second_exact_schema": false,
+        "second": [
+          222,
+          232
+        ]
+      }
+    }
+  },
+  "model_authors": [
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "pi budget recovery, hurdle integration, tests and analysis"
+    }
+  ],
+  "identity_source": "Hosted Codex session. No evaluated submission or blind solution landed."
+}
