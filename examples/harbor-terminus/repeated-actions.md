@@ -40,7 +40,7 @@ Pass a Harbor trial's `agent/worker` directory or a native `experiment/trial-*` 
 python3 -BS examples/harbor-terminus/repeated_actions.py /path/to/worker-trace
 ```
 
-The reader compares consecutively numbered `bash` or shell-backed `run_checks` records within one attempt. It matches the public tool, arguments, shell command, recorded timeout or command budget, captured stdout and stderr, exit status and stop reason. Different tools, missing results and gaps in numbering break a burst. A result represents what the trace captured. Identical results do not establish identical workspace state. Repetition across an intervening edit, equivalent commands with different spelling and cycles involving several commands are outside this measure.
+The reader compares consecutively numbered `bash` or shell-backed `run_checks` records within one attempt. It matches the public tool, arguments, shell command, recorded timeout or command budget, captured stdout and stderr, exit status and stop reason. Different tools, missing results and gaps in numbering break a burst. A result represents what the trace captured. Identical results do not establish identical workspace state. The burst measure excludes intervening edits and cycles. See [separated visits](#short-cycles-and-separated-visits) for both. Different spellings of equivalent commands still count as different requests.
 
 Duration uses the recorded tool-message timestamps. Result-file modification times identify the closest matching tool and command within one second. Ambiguous, missing or non-increasing matches leave the duration unknown. The reports carry the burst boundaries even when the clock cannot be recovered. The controls exercise unchanged polling, an append with no visible output change, tests repeated across an edit, a changed observation or budget, and separated attempts.
 
@@ -59,3 +59,31 @@ This retrospective threshold fired in 34 of 181 completed Harbor Worker traces. 
 A timing command can produce a new number on every call. The adjacent exact-match test then finds no burst. The separate `varying_results` list groups identical shell-backed requests with at least three completed calls and at least two distinct recorded results anywhere in one attempt. It preserves tool indices, so a reviewer can look for intervening edits or other reasons to run the command again. The same request can also appear in an exact burst when some of its results match.
 
 In the [eigenvalue panels](largest-eigenval.md#offline-rerun), Swift ran one timing command ten times in the original attempt. Stock Inkling ran another seven times in the rerun. In the latter case the two functions being compared performed the same operations under different variable names. This is a diagnostic for review. It does not stop execution or imply that repeated measurements are unnecessary.
+
+## Short cycles and separated visits
+
+The offline reader now distinguishes a repeated sequence from a return to an earlier result. Each letter below means a shell request **and** its captured result, including the same tool and budget. These reports can overlap. Neither changes what Worker sees or does.
+
+- **`cycles`** finds consecutive `ABAB` or `ABCABC` patterns with distinct member signatures. The reader reports complete rotations starting at the earliest match. A missing number, incomplete exchange or non-shell tool interrupts a cycle. Indices cover every member. Distinct observations count different captured results, so two different commands that both print the same output can give a count of one. The report includes boundary information immediately outside the cycle.
+- **`recurrences`** groups visits to an exact exchange anywhere in the attempt. At least one intervening recorded tool is required. A numbering hole alone does not create a new visit. For example, in the MuJoCo trace the same inspection occurred at 18, 20–23 and 26. The reader reports starts `[18, 20, 26]`, ends `[18, 23, 26]` and gaps `[2, 3]`. Gaps are index differences from the previous end to the next start. Distinct observations count all different results for that request across the attempt. A poll that returns pending, ready, pending gives two visits to pending and two distinct results.
+- **Clocks and boundaries.** Cycle time spans the first and last reported calls. Visit time spans the first and last visit starts. Both include intervening work and use the conservative timestamp join described above. `checkpoint_context` lists recorded checkpoint calls. It does not prove a reset took place. `missing_ranges` gives inclusive ranges. Absence of a record does not identify what happened.
+- **Limits.** The reader keeps the first 20 reports of each kind in start order, with separate `cycles_truncated` and `recurrences_truncated` flags. It indexes timestamps per command and represents large numbering gaps without enumerating missing calls. Only `--include-commands` includes literal commands.
+
+### What the broader scan found
+
+We repeated the historical selection on 813 attempts with 17,661 tool records. Six other directories lacked eligible terminal records. We projected the existing reader's shell signatures, result digests, event kinds and timing data into isolated replay, replacing commands with digests. All previous report fields matched the old reader on that projection. Raw multiline reuse cannot be measured from digests. Synthetic traces also checked compatibility using literal commands. No new report reached the truncation limit.
+
+| Attempts | Adjacent burst of 3+ | Cycle | 2+ visits | 3+ visits | 3+ visits without a 3-call burst |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Harbor Worker, 275 | 11 | 5 | 31 | 13 | 7 |
+| Two ladder studies, 176 | 2 | 2 | 20 | 7 | 5 |
+| Delegated work, 362 | 0 | 0 | 20 | 6 | 6 |
+
+A third visit is worth inspecting. None of the 13 Harbor attempts with three visits earned upstream reward, and none of the seven ladder attempts passed full review. Twelve of these 20 would escape the adjacent three-call rule. All seven cycle cases used the same three-pass Inkling profile. Fifteen of the 20 three-visit cases used three-pass Inkling across two context lengths. We chose this threshold after inspecting the archive. Longer, harder attempts have more chances to trigger it, and four Harbor cases come from one SQL task. These counts cannot establish the value of intervening.
+
+- **Costly revisits.** In `circuit-fibsqrt`, the longest observed return spanned 3,079 seconds from tool 85 to 122. Several other versions of the computation ran in between. Those intervals overlap. In `query-optimize`, alternating a SQL run with inspection of its output produced a six-call cycle lasting 355 seconds. The attempt ended in error without a three-call adjacent burst.
+- **Recoveries.** Seven Harbor attempts with exactly two visits earned reward. One Scheme interpreter submission reread a source slice 366 seconds later across a checkpoint and succeeded. Two of six delegated jobs with three or more visits supplied changes the receiver repaired and applied. The other four were rejected. A repeated inspection can be useful even on a failed task.
+
+Use these reports for review. A prospective test should record the first point where a signal was available, what remained of the budget and whether a later action recovered. Time between visits is not a savings estimate.
+
+[Attempt counts and boundaries](../../results/repeated-visits-362.json) · [How a local Maintainer helped develop this reader](../../docs/studies/prospective-maintainer.md) · [Progress and later recovery](https://github.com/othercriteria/harness-lab/issues/27)
