@@ -158,6 +158,8 @@ def preflight(profile):
 
 
 def operate(action, identifier=None):
+    if action != "probe":
+        job.validate_session_id(identifier)
     if os.environ.get("BIG_MODELS_GPU_LOCK_FD"):
         raise RuntimeError("Session operations require a fresh outer GPU lease")
     profile = host_policy.gpu_profile() if action != "close" else None
@@ -169,7 +171,6 @@ def operate(action, identifier=None):
                 "entry_states": states,
                 "would_gate": groups,
             }
-        job.validate_session_id(identifier)
         directory = job.SESSIONS / identifier
         if directory.is_symlink():
             raise ValueError("Aliased session directory")
@@ -218,7 +219,7 @@ def main(argv=None, *, prog=None):
         "probe", help="Check idle services, jobs and GPU lock without gating"
     )
     for name in ("open", "close"):
-        actions.add_parser(name).add_argument("session_id")
+        actions.add_parser(name).add_argument("session_id", help=job.SESSION_ID_HELP)
     args = parser.parse_args(argv)
     result = operate(args.action, getattr(args, "session_id", None))
     print(json.dumps(result, indent=2))

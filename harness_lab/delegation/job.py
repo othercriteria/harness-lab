@@ -36,6 +36,11 @@ from harness_lab.runtime.paths import LAB_ROOT, RUNS_ROOT
 RUNS = RUNS_ROOT
 SESSIONS = LAB_ROOT / "sessions"
 TERMINAL = {"completed", "failed", "cancelled", "timed_out"}
+SESSION_ID_HELP = (
+    "Use YYYY-MM-DD-label-001 for the session ID (100 characters max). "
+    "Use lowercase ASCII letters or digits in each hyphen-separated label part "
+    "and end with exactly three digits."
+)
 
 
 def boot_id():
@@ -193,7 +198,7 @@ def validate_session_id(session_id):
         or len(session_id) > 100
         or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-(?:[a-z0-9]+-)+[0-9]{3}", session_id)
     ):
-        raise ValueError("Expected an explicit recorded work session")
+        raise ValueError(SESSION_ID_HELP)
 
 
 def validate_request(request, store=STORE):
