@@ -17,6 +17,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 - [Event ownership](event-importer-v13.md) and [its verifier](../../examples/checking-event-verifier/README.md) show how cleanup failures can escape a passing suite.
 - [Release selection](../../examples/checking-release-verifier/README.md) and [Git backport](../../examples/checking-backport-verifier/README.md) replay stronger checks against earlier submissions.
 - [Handoff decisions](worker-handoff-decisions.md) compare what a reviewer would do near the deadline with what Worker did. [Replay reviewer objections](../../examples/replaying-review-objections/README.md) or [inspect a landed change](../../examples/reviewing-worker-output/README.md).
+- [Local Maintainer decisions](maintainer-decisions.md) compare nine recommendations with independent checks on original Worker submissions.
 - [Terminal-Bench studies](../../examples/harbor-terminus/README.md#experiments-by-question) separate the upstream verifier, transfer conditions and independent checks. [Worker controls](../../examples/worker-default-comparison/README.md) explore changes to the harness.
 
 For earlier Flint and Tinfield screens, dispatch and serial retry studies, and superseded procedures, use [the earlier docs tree](https://github.com/othercriteria/harness-lab/tree/619daa2ac66ac3af14d5cef0e4a4530400c92f0b/docs) or `git log --all -- docs/`. Historical recipes and timings describe their original conditions.
