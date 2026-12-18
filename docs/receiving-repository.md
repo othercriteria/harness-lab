@@ -102,7 +102,7 @@ nix develop
 python scripts/lab.py setup
 ```
 
-Before each session, inspect host access and the GPU lease.
+Before each session, inspect [local host access](operations.md#inspect-local-readiness) and the GPU lease. The routine check skips PyPI, so `SKIP package_network` is expected.
 
 ```sh
 python scripts/lab.py doctor --require-access --probe-write
