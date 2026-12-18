@@ -28,6 +28,10 @@ def _read(store, path):
     return data
 
 
+def _sha(value):
+    return value if isinstance(value, str) and SHA.fullmatch(value) else None
+
+
 def _stamp(store, path):
     # Check directory aliases even on cache hits. read_file also opens every
     # component without following links on misses.
@@ -50,8 +54,8 @@ def _job(store, identifier, stamp):
     label = state.get("label")
     return Job(
         label if isinstance(label, str) and 0 < len(label) <= 120 else None,
-        state.get("package_id"),
-        state.get("request_sha256"),
+        _sha(state.get("package_id")),
+        _sha(state.get("request_sha256")),
     )
 
 
@@ -76,14 +80,16 @@ def _package(store, package, stamp):
     if not isinstance(admission, dict) or admission.get("approved") is not True:
         raise ValueError("Missing admission")
     contract = admission.get("public_contract_sha256")
-    if not isinstance(contract, str) or not SHA.fullmatch(contract):
+    if not _sha(contract):
         raise ValueError("Invalid public contract")
     profile = record.get("profile")
-    return contract, profile if isinstance(profile, str) else None
+    return contract, profile if isinstance(profile, str) and len(
+        profile
+    ) <= 256 else None
 
 
 def _identity(store, job):
-    if job and isinstance(job.package, str) and SHA.fullmatch(job.package):
+    if job and job.package:
         try:
             path = f"packages/{job.package}/package.json"
             return _package(store, job.package, _stamp(store, path))
@@ -115,12 +121,17 @@ def _attempt(store, name, job, profile):
     result = record.get("result")
     result = result if isinstance(result, dict) else {}
     clean = result.get("clean_agent_completion")
+    # Artifact collection may fail after a recorded Worker handoff.
+    evidence = record.get("trial_evidence")
+    if clean is None and isinstance(evidence, dict):
+        clean = evidence.get("clean_agent_completion")
     review = review_label(name, store)
     delivery = None
     if review and review.endswith(" · applied to checkout"):
         receipt = delivery_record(store / "jobs" / identifier)
         if receipt and "error" not in receipt:
             delivery = {k: receipt[k] for k in ("pr", "state", "observed_at")}
+            delivery["head_changed"] = receipt["head"] != receipt["revision"]
     return {
         "run": name,
         "label": job.label,

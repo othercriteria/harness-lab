@@ -455,12 +455,13 @@ function relatedJobs(run){
     else name.setAttribute('href','/?'+new URLSearchParams({run:attempt.run}));
     job.append(name,node('small',attempt.session_id||'Session unavailable'),
       node('small',(current?'Selected · ':'')+attempt.run));
-    review.append(node('span',attempt.review||'No recorded review'));
+    review.append(node('span',attempt.review||'No Lab review recorded'));
     if(attempt.delivery){
       const {pr,state,observed_at}=attempt.delivery;
       const link=node('a',`PR #${pr.split('/').pop()} · ${state.toLowerCase()}`);
       link.setAttribute('href',pr);
       review.append(link,node('small','Observed '+observed_at));
+      if(attempt.delivery.head_changed)review.append(node('small','PR head differs from the checked revision.'));
     }
     const clean=attempt.clean===true?'Yes':attempt.clean===false?'No':'Unknown';
     row.append(job,node('td',attempt.profile||'Unknown'),node('td',secs(attempt.worker_seconds)),node('td',clean),review);

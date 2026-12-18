@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.parse import urlencode
 
 from harness_lab.observatory.server import EXAMPLE_ROOT, Evidence, Handler, main
@@ -44,6 +44,15 @@ class ExampleTests(unittest.TestCase):
         header, body = output.getvalue().split(b"\r\n\r\n", 1)
         self.assertIn(b"200 OK", header)
         return json.loads(body)
+
+    def test_navigation_can_cancel_an_inflight_trace_response(self):
+        for failure in (BrokenPipeError, ConnectionResetError):
+            with self.subTest(failure=failure):
+                handler = Mock()
+                handler.wfile.write.side_effect = failure
+                Handler.respond(handler, b"{}", "application/json")
+                handler.send_response.assert_called_once_with(200)
+                self.assertIs(handler.close_connection, True)
 
     def test_example_uses_an_available_port_and_honors_explicit_ports(self):
         for arguments, expected in [

@@ -1197,8 +1197,13 @@ class Handler(BaseHTTPRequestHandler):
             "Content-Security-Policy",
             "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
         )
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            # A job link may navigate away during a trace refresh. There is
+            # no client left to receive a second, error response.
+            self.close_connection = True
 
     def log_message(self, fmt, *args):
         if args and str(args[1] if len(args) > 1 else "") not in ("200",):

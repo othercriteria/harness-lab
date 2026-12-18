@@ -205,6 +205,38 @@ console.log('Paginated count, empty search, controls and off-page selection pass
 // Genuine finalization renders one shared text-only handoff for both dispositions.
 const hostile='<img src=x onerror=globalThis.pwned=1> javascript:alert(1) /etc/passwd';
 const allTags=e=>[e.tag,...e.children.flatMap(allTags)];
+// Labels are searchable display text. Only the run ID selects an attempt.
+{
+  const name='delegate-'+ 'a'.repeat(32), peer='delegate-'+ 'b'.repeat(32);
+  context.assignment={kind:'delegated',name,assignment_label:hostile,state:'complete',trials:[],
+    related_assignments:{public_contract_sha256:'f'.repeat(64),attempts:[
+      {run:name,label:hostile,session_id:'session-one',profile:'model A',worker_seconds:225,clean:false},
+      {run:peer,label:'Another attempt',session_id:'session-two',profile:'model B',worker_seconds:70,clean:true,
+       review:'outer review accepted · applied to checkout',
+       delivery:{pr:'https://github.com/org/repo/pull/2',state:'MERGED',observed_at:'2026-12-07T00:00:00Z',head_changed:true}},
+      {run:'delegate-'+ 'c'.repeat(32),label:null,clean:null,worker_seconds:null}
+    ]}};
+  vm.runInContext('state.runs=[assignment];state.pagination.matching=1;runList();relatedJobs(assignment)',context);
+  const list=elements.get('runs'), panel=elements.get('related');
+  assert.ok(text(list).includes(hostile) && text(list).includes(name));
+  assert.equal(panel.hidden,false);
+  assert.match(text(elements.get('related-title')),/3 jobs with this public contract/);
+  const table=elements.get('related-jobs').firstChild;
+  const [,selected,other,older]=table.children;
+  assert.equal(selected.attributes['aria-current'],'true');
+  assert.match(text(selected),/session-one.*Selected.*model A.*225.0s.*No.*No Lab review recorded/);
+  assert.doesNotMatch(text(selected),/merged|accepted/);
+  assert.equal(other.firstChild.firstChild.attributes.href,'/?run='+peer);
+  assert.match(text(other),/session-two.*model B.*70.0s.*Yes.*accepted.*PR #2.*merged.*head differs/);
+  assert.match(text(older),/Session unavailable.*Unknown.*—.*Unknown/);
+  assert.ok(!allTags(table).some(tag=>['img','script'].includes(tag)));
+  panel.open=true;
+  vm.runInContext('relatedJobs(assignment)',context);
+  assert.equal(panel.open,true);
+  vm.runInContext('relatedJobs({name:"unrelated"})',context);
+  assert.equal(panel.hidden,true);
+  assert.equal(elements.get('related-jobs').children.length,0);
+}
 for(const disposition of ['submitted','blocked']) {
   const terminal=disposition==='submitted'?'Submitted':'Blocked';
   const handoff={disposition,summary:hostile,evidence:[{kind:'public_contract',public_clause:hostile,supports:'Unverified argument.'}],unverified:['Not independently checked.'],blocker:disposition==='blocked'?{category:'open_problem',argument:hostile,necessary_change:'Weaken obligation.'}:null};

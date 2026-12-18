@@ -24,6 +24,7 @@ CASES = (
     "tests.test_submission_review_evidence",
     "tests.test_check_fixtures",
     "tests.test_observe",
+    "tests.test_observe_assignments",
     "tests.test_observe_example",
     "tests.test_observe_harbor",
     "tests.test_observe_snapshots",
