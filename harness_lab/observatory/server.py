@@ -1133,6 +1133,12 @@ class Handler(BaseHTTPRequestHandler):
                 )
             elif route.path == "/api/interrupted-reasoning":
                 data = evidence.interrupted_reasoning(arg("run"), arg("trial"), arg("event"))
+            elif route.path == "/api/snapshot" and hasattr(evidence, "snapshot"):
+                self.respond(
+                    evidence.snapshot(arg("run"), arg("trial"), arg("event"), arg("digest")),
+                    "image/png",
+                )
+                return
             elif route.path == "/api/artifact":
                 data = evidence.artifact(arg("run"), arg("trial"), arg("name"))
             elif route.path in ("/", "/app.js", "/style.css"):
@@ -1161,7 +1167,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def respond(self, body, mime, status=200):
         self.send_response(status)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Type", mime if mime == "image/png" else mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")

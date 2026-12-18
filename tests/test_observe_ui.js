@@ -234,7 +234,7 @@ assert.ok(editRendered.includes(hostile));assert.equal(context.pwned,undefined);
 assert.ok(!allTags(elements.get('events')).some(t=>['a','img','script','iframe'].includes(t)));
 console.log('Exact edit arguments and real cleanup render as inert text.');
 
-// Image observations expose inert metadata only, including the model request link.
+// Raw tool metadata alone cannot introduce an image URL.
 context.imageEvent={id:'tool-001',kind:'tool',tool_name:'view_image',state:'read returned',
   arguments:{path:hostile},result:{ok:true,wall_seconds:0.2,visible:{image:{size:[768,300],png_sha256:'digest'}}}};
 const imageCard=vm.runInContext('eventCard(imageEvent,true)',context);
@@ -243,6 +243,23 @@ assert.ok(text(imageCard).includes(hostile));
 assert.match(text(imageCard),/png_sha256/);
 assert.doesNotMatch(text(imageCard),/BASH|from line|Cleanup/);
 assert.ok(!allTags(imageCard).some(t=>['a','img','script','iframe'].includes(t)));
+context.testSnapshots=[{event:'tool-001',digest:'d'.repeat(64),size:[768,300]}];
+const findTag=(el,tag)=>el.tag===tag?el:el.children.map(c=>findTag(c,tag)).find(Boolean);
+for(const expr of ['eventCard({...imageEvent,snapshots:testSnapshots},false)', 'trajectoryCard({id:"step-2",step:{},snapshots:testSnapshots},false)']){
+  const card=vm.runInContext(expr,context);
+  const image=findTag(card,'img');
+  assert.equal(image.src,undefined);
+  card.open=true;
+  card.toggle();
+  const parsed=new URL(image.src,'http://localhost');
+  assert.equal(parsed.origin,'http://localhost');
+  assert.equal(parsed.pathname,'/api/snapshot');
+  assert.equal(parsed.searchParams.get('digest'),'d'.repeat(64));
+  assert.equal(parsed.searchParams.get('event'),'tool-001');
+  assert.equal(image.width,768);
+  image.error();
+  assert.match(text(card),/unavailable or changed/);
+}
 context.imageModel={id:'request-002',kind:'model',state:'returned',image_refs:[{observation_id:'o0001',png_sha256:'digest'}]};
 assert.match(text(vm.runInContext('eventCard(imageModel,true)',context)),/Attached image snapshots.*o0001/s);
 
