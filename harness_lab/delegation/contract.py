@@ -74,9 +74,21 @@ def render_task(brief, snapshot, apprentice_notes, condition):
     return "\n".join(lines) + "\n"
 
 
+def validate_budget(seconds, reserve):
+    if type(seconds) is not int or not 30 <= seconds <= 600:
+        raise ValueError("Invalid delegated task ceiling")
+    if type(reserve) is not int or not 5 <= reserve <= min(120, seconds // 2):
+        raise ValueError("Invalid independent verification reserve")
+
+
 def validate_specification(specification):
     """Check the outer contract independently of the operator runtime."""
+    if isinstance(specification, dict) and "recipe_task" in specification:
+        raise ValueError(
+            "recipe_task was retired. Choose a recipe_id using docs/delegate-preparation.md"
+        )
     required = {
+        "recipe_id",
         "label",
         "input_files",
         "allowed_write_paths",
@@ -91,18 +103,14 @@ def validate_specification(specification):
         not isinstance(specification, dict)
         or not required <= set(specification)
         or set(specification) - required - {
-            "checkpoint_progress", "apprentice_notes", "recipe_task", "recipe_id",
+            "checkpoint_progress", "apprentice_notes",
             "public_conditions",
         }
     ):
         raise ValueError("Invalid outer job specification")
     s = specification
-    selectors = {"recipe_task", "recipe_id"} & set(s)
-    if len(selectors) != 1:
-        raise ValueError("Select exactly one of recipe_task or recipe_id")
-    selector = next(iter(selectors))
-    if not isinstance(s[selector], str) or not 1 <= len(s[selector]) <= 120:
-        raise ValueError("Invalid recipe selector")
+    if not isinstance(s["recipe_id"], str) or not 1 <= len(s["recipe_id"]) <= 120:
+        raise ValueError("Invalid recipe_id")
     if type(s.get("checkpoint_progress", False)) is not bool:
         raise ValueError("checkpoint_progress must be a boolean")
     notes_enabled = s.get("apprentice_notes", False)
@@ -112,11 +120,7 @@ def validate_specification(specification):
         raise ValueError("Invalid job label")
     if not isinstance(s["brief"], str) or not 1 <= len(s["brief"].encode()) <= 32768:
         raise ValueError("Invalid public brief")
-    seconds, reserve = s["task_seconds"], s["verification_seconds"]
-    if type(seconds) is not int or not 30 <= seconds <= 600:
-        raise ValueError("Invalid delegated task ceiling")
-    if type(reserve) is not int or not 5 <= reserve <= min(120, seconds // 2):
-        raise ValueError("Invalid independent verification reserve")
+    validate_budget(s["task_seconds"], s["verification_seconds"])
     admission = s["admission"]
     if not isinstance(admission, dict) or admission.get("approved") is not True:
         raise ValueError("Outer public-contract admission required")
@@ -152,7 +156,7 @@ def validate_specification(specification):
             or name == "checks.json"
         ):
             raise ValueError("Invalid private check filename")
-    return selector, plan, condition
+    return plan, condition
 
 
 def validate_public_scope(s, snapshot, condition):

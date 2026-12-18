@@ -308,6 +308,61 @@
       "protocol_path": "configs/recipe-inputs/37ea546533715e81-protocol.json",
       "protocol_sha256": "37ea546533715e815b482381fcf34801ff5003631d9896fb17ba2359e499add4",
       "qualification": "Exact visible read reuse enabled. Other settings match apprentice-inkling-iq4nl-64k-dspark2-ub512-128req-v1."
+    },
+    {
+      "id": "frontier-coder-32k-cpu32-v1",
+      "runtime_freeze": "results/success-freeze-359.json",
+      "runtime_freeze_sha256": "831e598f93f371e72661eadf98f180de3e959c2bf589ade38aa172061edd2b90",
+      "profile": "comparison-coder-32k-cpu32-fit2048-temp06",
+      "server_config_path": "configs/recipe-inputs/bc069c302e3370c6-servers.json",
+      "server_config_sha256": "bc069c302e3370c64e3cf11bfb6b76fbc4004f760c0ec2252f22a9049912e131",
+      "protocol_path": "configs/recipe-inputs/80bd91ccbd98f967-protocol.json",
+      "protocol_sha256": "80bd91ccbd98f967e2a0a5fd38d383ba963f6fc6f6da3fef9d2f2c1c2e51adf1",
+      "qualification": "Historical frontier settings. See the recipe migration table in docs/delegate-preparation.md."
+    },
+    {
+      "id": "frontier-qwen-24k-v1",
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "profile": "qwen38-27b-ranalayout-24k-temp06-dflash3-fit2304-dio",
+      "server_config_path": "configs/recipe-inputs/2e562a10a26b9377-servers.json",
+      "server_config_sha256": "2e562a10a26b93775969ed2140b6b353206fc3270d12f0466dff7a4a18339d61",
+      "protocol_path": "configs/recipe-inputs/10521b622eb7bf50-protocol.json",
+      "protocol_sha256": "10521b622eb7bf509e03cb88382e9eb68731490820b016560088f351de7912fe",
+      "qualification": "Historical frontier settings. See the recipe migration table in docs/delegate-preparation.md."
+    },
+    {
+      "id": "frontier-rana-24k-4resets-v1",
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "profile": "rana-qwen38-27b-24k-temp06-dflash3-fit2304-dio",
+      "server_config_path": "configs/recipe-inputs/2e562a10a26b9377-servers.json",
+      "server_config_sha256": "2e562a10a26b93775969ed2140b6b353206fc3270d12f0466dff7a4a18339d61",
+      "protocol_path": "configs/recipe-inputs/0de8b006f8b617d7-protocol.json",
+      "protocol_sha256": "0de8b006f8b617d791d72f28f219e16ef6983e71ef4b879a5028c78675452848",
+      "qualification": "Historical frontier settings. See the recipe migration table in docs/delegate-preparation.md."
+    },
+    {
+      "id": "frontier-rana-24k-8resets-v1",
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "profile": "rana-qwen38-27b-24k-temp06-dflash3-fit2304-dio",
+      "server_config_path": "configs/recipe-inputs/2e562a10a26b9377-servers.json",
+      "server_config_sha256": "2e562a10a26b93775969ed2140b6b353206fc3270d12f0466dff7a4a18339d61",
+      "protocol_path": "configs/recipe-inputs/8ba26936536f5bd0-protocol.json",
+      "protocol_sha256": "8ba26936536f5bd03e3f516d410be7fdd722eff1a0dcbba132e8d285cf79d911",
+      "qualification": "Historical frontier settings. See the recipe migration table in docs/delegate-preparation.md."
+    },
+    {
+      "id": "frontier-qwen-32k-xhigh-v1",
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "profile": "qwen38-27b-xhigh-32k-temp06-dflash3-ub128-fit1536-dio",
+      "server_config_path": "configs/recipe-inputs/2e562a10a26b9377-servers.json",
+      "server_config_sha256": "2e562a10a26b93775969ed2140b6b353206fc3270d12f0466dff7a4a18339d61",
+      "protocol_path": "configs/recipe-inputs/7401be671a1453c2-protocol.json",
+      "protocol_sha256": "7401be671a1453c264e9de0ccc4f8f9f4eb6c74ea8d9680d50aa6203c209ca70",
+      "qualification": "Historical frontier settings. See the recipe migration table in docs/delegate-preparation.md."
     }
   ]
 }

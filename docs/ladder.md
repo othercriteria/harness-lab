@@ -13,7 +13,7 @@ Start with the kind of work you expect to delegate. The single-branch Git backpo
 
 ## Working ceilings
 
-The [ladder registry](../configs/ladder-recipes-v2.json) selects a **server profile, task protocol and warmup request** for each task. A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.json). Compare the exact profiles, context, tool limits and sampling settings before transferring a choice. For example, the SQLite selection uses DaisyRose with MTP at depth two. The delegated DaisyRose entry names a different profile.
+The [ladder registry](../configs/ladder-recipes-v2.json) selects a **server profile, task protocol and warmup request** for each task. A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.json). [Compare the two](#compare-a-rung-with-delegate) before transferring a choice.
 
 | Public brief | Ceiling | Selected recipe on the reference workstation | Evidence at selection |
 | --- | ---: | --- | --- |
@@ -30,6 +30,22 @@ The [ladder registry](../configs/ladder-recipes-v2.json) selects a **server prof
 Acceptance requires correct work or a supported blocker, a clean finish in budget and a handoff supported by evidence. These small development samples came from different campaigns. The last row has no new qualifying run. Keep both codecs on the same recipe because feasibility is unknown at dispatch. Event v13 remains a [diagnostic variant](studies/event-importer-v13.md).
 
 The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v6 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
+
+## Compare a rung with Delegate
+
+From a full checkout, compare a rung or a named server profile using only Python and the checked-in files.
+
+```sh
+python3 -S scripts/lab.py compare-recipes --task frame-decoder-focused
+python3 -S scripts/lab.py compare-recipes --task sqlite-migrations-core-guided-v8
+python3 -S scripts/lab.py compare-recipes --profile swift-inkling-iq4nl-b13171-32k-dspark-n7
+```
+
+An exact server match means the entire selected server record agrees with the recipe’s pinned copy, including the weights, backend, ordered arguments and sampling. Frame has two Swift matches. The v2 recipe enables duplicate-read suppression. SQLite has no exact match. The delegated DaisyRose recipes use a different backend and omit the ladder’s depth-two MTP flags. Entries with a shared profile name or target artifact ID appear separately when their records differ.
+
+A rung includes its protocol. For a pilot, add `--protocol NAME` to `--profile` to compare policy too. Read changes from source to Delegate at the source budget. Registration sets new clocks, omits ladder warmup and uses the assignment’s own checks. Choose an explicit [recipe ID and budget](delegate-preparation.md#preparing-the-assignment). Delegate accepts 30 to 600 seconds, so the two-branch Git ceiling cannot transfer.
+
+The command checks the hashes of the recipe’s server file, protocol and runtime freeze. A complete comparison exits successfully even with zero matches. Unresolved inputs give a nonzero exit. The command never registers a job, opens weights or tests host readiness.
 
 ## Preview and run a rung
 

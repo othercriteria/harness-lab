@@ -84,26 +84,50 @@ def copy_runtime_sources(project, runtime):
         shutil.copyfile(regular_source(scripts / name), destination / name)
 
 
+def catalog(project):
+    return read(project / "configs/delegate-recipes-v1.json")["recipes"]
+
+
+def pinned_inputs(project, recipe):
+    profiles = read_pinned(project / recipe["server_config_path"], recipe["server_config_sha256"])
+    limits = read_pinned(project / recipe["protocol_path"], recipe["protocol_sha256"])
+    freeze = read_pinned(project / recipe["runtime_freeze"], recipe["runtime_freeze_sha256"])
+    return profiles[recipe["profile"]], limits, freeze
+
+
+def delegated_limits(limits, seconds, reserve, checkpoint_progress=False):
+    """Turn a pinned template into the protocol written at registration."""
+    limits = limits.copy()
+    limits.pop("behavioral_gate", None)
+    limits.pop("python_test_library", None)
+    limits.update(
+        protocol="delegated-v1",
+        status="Real delegated work; outer review required",
+        task_wall_seconds=seconds,
+        agent_wall_seconds=seconds - reserve,
+        verification_reserve_seconds=reserve,
+        request_timeout_seconds=seconds - reserve,
+        success="Outer reviewed useful patch; no benchmark canonical score",
+        budget_note="New-task setup is charged in job total; no prefix warmup",
+    )
+    if checkpoint_progress:
+        limits["checkpoint_progress"] = True
+    return limits
+
+
 def register(specification, *, project=PROJECT, store=STORE, source_project=None):
     """Prepare only; no GPU/service/network/model activity or candidate execution."""
     s = specification
-    selector, plan, condition = validate_specification(s)
+    plan, condition = validate_specification(s)
     seconds, reserve = s["task_seconds"], s["verification_seconds"]
     admission = s["admission"]
     mode = admission.get("mode", "blind_reviewed")
     notes_enabled = s.get("apprentice_notes", False)
-    index, key = (
-        ("delegate-recipes-v1.json", "id") if selector == "recipe_id"
-        else ("frontier-practical-recipes-v1.json", "task")
-    )
-    recipes = read(project / "configs" / index)["recipes"]
-    choices = [r for r in recipes if r[key] == s[selector]]
+    choices = [r for r in catalog(project) if r["id"] == s["recipe_id"]]
     if len(choices) != 1:
         raise ValueError("Select one registered recipe")
     recipe = choices[0]
-    profiles = read_pinned(project / recipe["server_config_path"], recipe["server_config_sha256"])
-    limits = read_pinned(project / recipe["protocol_path"], recipe["protocol_sha256"])
-    freeze = read_pinned(project / recipe["runtime_freeze"], recipe["runtime_freeze_sha256"])
+    profile, limits, freeze = pinned_inputs(project, recipe)
     packages = store / "packages"
     packages.mkdir(parents=True, exist_ok=True)
     pending = packages / (".preparing-" + uuid.uuid4().hex)
@@ -129,22 +153,9 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
         for name in ("uv.lock", "flake.lock", "pyproject.toml"):
             shutil.copyfile(project / name, runtime / name)
         (runtime / "configs/servers.json").write_bytes(
-            encoded({recipe["profile"]: profiles[recipe["profile"]]})
+            encoded({recipe["profile"]: profile})
         )
-        limits.pop("behavioral_gate", None)
-        limits.pop("python_test_library", None)
-        limits.update(
-            protocol="delegated-v1",
-            status="Real delegated work; outer review required",
-            task_wall_seconds=seconds,
-            agent_wall_seconds=seconds - reserve,
-            verification_reserve_seconds=reserve,
-            request_timeout_seconds=seconds - reserve,
-            success="Outer reviewed useful patch; no benchmark canonical score",
-            budget_note="New-task setup is charged in job total; no prefix warmup",
-        )
-        if s.get("checkpoint_progress", False):
-            limits["checkpoint_progress"] = True
+        limits = delegated_limits(limits, seconds, reserve, s.get("checkpoint_progress", False))
         (runtime / "configs/protocols/delegated-v1.json").write_bytes(encoded(limits))
         task = runtime / "tasks" / TASK
         shutil.copytree(pending / "source/public", task / "public")
@@ -189,7 +200,7 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
                 "editable": notes_enabled and "SUBAGENTS.md" in contract["allowed_write_paths"],
             },
             "venv": str(project / ".venv"),
-            "runtime_dependencies": profile_dependencies(freeze, profiles[recipe["profile"]]),
+            "runtime_dependencies": profile_dependencies(freeze, profile),
             "files": file_manifest(pending),
         }
         if condition is not None:

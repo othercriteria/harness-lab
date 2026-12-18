@@ -45,6 +45,7 @@ class ScriptInterfaceTests(unittest.TestCase):
         for command, expected in (
             ("observe", "--harbor"),
             ("registry", "verify"),
+            ("compare-recipes", "--profile"),
             ("results", "--report"),
             ("session", "probe"),
             ("pilot", "--prefix-warmup-request"),
@@ -55,6 +56,38 @@ class ScriptInterfaceTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn(f"lab.py {command}", result.stdout)
                 self.assertIn(expected, result.stdout)
+
+    def test_compare_recipes_without_weights_services_or_host_profile(self):
+        def compare(*args):
+            return self.invoke("lab.py", "compare-recipes", *args)
+
+        frame = compare("--task", "frame-decoder-focused")
+        self.assertEqual(frame.returncode, 0, frame.stderr)
+        self.assertIn("Exact server matches (2)", frame.stdout)
+        self.assertIn("recipe_id=apprentice-swift-32k-dspark7-v2", frame.stdout)
+        self.assertIn("protocol.deduplicate_file_reads false -> true", frame.stdout)
+        self.assertIn('protocol.python_test_library "hypothesis" -> <unset>', frame.stdout)
+        sqlite = compare("--task", "sqlite-migrations-core-guided-v8")
+        self.assertEqual(sqlite.returncode, 0, sqlite.stderr)
+        self.assertIn("Exact server matches (0)", sqlite.stdout)
+        self.assertIn("server.backend_revision", sqlite.stdout)
+        self.assertIn("'draft-mtp', '--spec-draft-n-max', '2'] -> []", sqlite.stdout)
+        self.assertIn("protocol.reasoning_budget_tokens 2048 -> <unset>", sqlite.stdout)
+        self.assertEqual(list(self.cwd.iterdir()), [])
+
+    def test_compare_recipes_rejects_unresolved_or_ambiguous_source(self):
+        for args, reason in (
+            (["--task", "missing"], "Unknown rung"),
+            (["--profile", "missing"], "Unknown server profile"),
+            (["--task", "release-channel", "--protocol", "mvp"], "selected protocol"),
+            (["--profile", "gemma4-12b-b12966-16k", "--protocol", "ceiling-frame-ink-60-v1"],
+             "Server context differs"),
+        ):
+            with self.subTest(args=args):
+                result = self.invoke("lab.py", "compare-recipes", *args)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(reason, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
 
     def test_catalogs_are_opt_in_and_match_the_command(self):
         recipes = SCRIPTS.parent / "configs/ladder-recipes-v2.json"
