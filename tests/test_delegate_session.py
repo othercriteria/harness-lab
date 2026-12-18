@@ -175,6 +175,7 @@ class SessionTests(unittest.TestCase):
     def test_busy_lock_and_invalid_id_cannot_change_services(self):
         with self.assertRaises(ValueError):
             session.operate("open", "../invalid")
+        session.ollama.gpu_experiment_lock.assert_not_called()
         with patch.object(
             session.ollama, "gpu_experiment_lock", side_effect=BlockingIOError
         ):

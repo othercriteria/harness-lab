@@ -144,6 +144,19 @@ class ScriptInterfaceTests(unittest.TestCase):
         self.assertEqual(preview.returncode, 0, preview.stderr)
         self.assertFalse((self.cwd / "store").exists())
 
+    def test_session_id_guidance_precedes_gpu_setup(self):
+        for action in ("open", "close"):
+            with self.subTest(action=action):
+                help_text = self.invoke("lab.py", "session", action, "--help")
+                self.assertEqual(help_text.returncode, 0, help_text.stderr)
+                self.assertIn("YYYY-MM-DD-label-001", help_text.stdout)
+                result = self.invoke("lab.py", "session", action, "2026-12-18-test-374b")
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("YYYY-MM-DD-label-001", result.stderr)
+                self.assertIn("exactly three digits", result.stderr)
+        self.assertFalse((self.cwd / "store").exists())
+        self.assertFalse((self.cwd / "weights").exists())
+
     def test_job_options_belong_to_their_operation(self):
         result = self.invoke("delegate_job.py", "cancel", "--help")
         self.assertEqual(result.returncode, 0, result.stderr)
