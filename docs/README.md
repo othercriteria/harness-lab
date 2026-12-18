@@ -17,6 +17,8 @@
 
 ## Develop the Lab
 
+[Design for composing maintenance assignments](assignments.md) describes how a local Maintainer could commission work, yield the GPU and resume from evidence.
+
 [Development and PR workflow](development.md) · [Grader boundaries](ladder.md#where-grading-code-belongs) · [Third-party sources](third-party-attribution.md) · [Public history](../SNAPSHOT.md)
 
 Keep commands and defaults in the operating guides. Put a comparison in a study with its revision, scope and evidence. Link to the selection in configuration when it changes. Track proposed work and conditions for revisiting it in [Issues](https://github.com/othercriteria/harness-lab/issues).
