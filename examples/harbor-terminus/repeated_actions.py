@@ -5,9 +5,11 @@ import hashlib
 import json
 import math
 import re
-from itertools import groupby
+from bisect import bisect_left
+from itertools import groupby, pairwise
 from pathlib import Path
 
+REPORT_LIMIT = 20
 REQUEST = re.compile(r"tool-(\d+)\.request\.json")
 
 
@@ -56,6 +58,7 @@ def exchanges(root):
                 event.update(
                     request_digest=digest(action),
                     signature=digest([*action, observation]),
+                    observation_digest=digest(observation),
                     command=(interface.get("arguments") or {}).get(
                         "command", arguments["command"]
                     ),
@@ -88,8 +91,14 @@ def observation_times(root):
         if message.get("role") == "tool":
             command = commands.get(message.get("tool_call_id"))
             timestamp = (message.get("extra") or {}).get("timestamp")
-            if command is not None and isinstance(timestamp, (int, float)):
+            if (
+                command is not None
+                and type(timestamp) in (int, float)
+                and math.isfinite(timestamp)
+            ):
                 times.setdefault(command, []).append(timestamp)
+    for stamps in times.values():
+        stamps.sort()
     return times
 
 
@@ -123,6 +132,133 @@ def varying_results(events, *, include_commands):
             if include_commands:
                 result["command"] = group[0]["command"]
             yield result
+
+
+def _clean_stamps(events, times):
+    """Require a unique nearest same-command time and strictly increasing matches."""
+    stamps = []
+    for event in events:
+        candidates = times.get((event["name"], event["command"]), [])
+        target = event["mtime"]
+        pos = bisect_left(candidates, target)
+        # Include one more neighbor on each side to catch duplicate timestamps.
+        nearby = sorted(
+            (abs(t - target), t) for t in candidates[max(0, pos - 2) : pos + 2]
+        )
+        if (
+            not nearby
+            or nearby[0][0] > 1
+            or (len(nearby) > 1 and nearby[0][0] == nearby[1][0])
+            or (stamps and stamps[-1] >= nearby[0][1])
+        ):
+            return None
+        stamps.append(nearby[0][1])
+    return stamps
+
+
+def _cycle_spans(events):
+    """Find maximal periodic stretches, ignoring an incomplete final rotation."""
+    for width in (2, 3):
+        start = 0
+        while start + 2 * width <= len(events):
+            pattern = [e["signature"] for e in events[start : start + width]]
+            if None in pattern or len(set(pattern)) != width:
+                start += 1
+                continue
+            end = start
+            while (
+                end < len(events)
+                and events[end]["number"] == events[start]["number"] + end - start
+                and events[end]["signature"] == pattern[(end - start) % width]
+            ):
+                end += 1
+            complete = (end - start) // width
+            if complete >= 2:
+                yield start, start + complete * width, width
+            # A new pattern may start in the suffix of the previous one.
+            start = max(start + 1, end - width + 1)
+
+
+def _boundaries(events):
+    """Report checkpoint calls and inclusive missing ranges without expanding holes."""
+    return {
+        "checkpoint_context": [
+            e["number"] for e in events if e["name"] == "checkpoint_context"
+        ],
+        "missing_ranges": [
+            [a["number"] + 1, b["number"] - 1]
+            for a, b in pairwise(events)
+            if b["number"] > a["number"] + 1
+        ],
+    }
+
+
+def _elapsed(events, times):
+    stamps = _clean_stamps(events, times)
+    return round(stamps[-1] - stamps[0], 3) if stamps else None
+
+
+def short_cycles(events, times, *, include_commands):
+    spans = sorted(_cycle_spans(events))
+    reports = []
+    for start, end, width in spans[:REPORT_LIMIT]:
+        members = events[start:end]
+        pattern = members[:width]
+        indices = [e["number"] for e in members]
+        report = dict(
+            tools=[e["name"] for e in pattern],
+            signatures=[e["signature"] for e in pattern],
+            cycle_length=width,
+            indices=indices,
+            gaps=[b - a for a, b in pairwise(indices)],
+            distinct_observations=len({e["observation_digest"] for e in pattern}),
+            repeat_seconds=_elapsed(members, times),
+            **_boundaries(events[max(0, start - 1) : end + 1]),
+        )
+        if include_commands:
+            report["commands"] = [e["command"] for e in pattern]
+        reports.append(report)
+    return reports, len(spans) > REPORT_LIMIT
+
+
+def recurrent_exchanges(events, times, *, include_commands):
+    """Count a new visit only after an intervening recorded tool, never a hole alone."""
+    visits = {}
+    results = {}
+    for pos, event in enumerate(events):
+        sig = event["signature"]
+        if sig:
+            results.setdefault(event["request_digest"], set()).add(sig)
+            group = visits.setdefault(sig, [])
+            if not group or group[-1][1] != pos - 1:
+                group.append((pos, pos))
+            else:
+                group[-1] = (group[-1][0], pos)
+
+    reports = []
+    for sig, group in visits.items():
+        if len(group) < 2:
+            continue
+        if len(reports) == REPORT_LIMIT:
+            return reports, True
+        starts = [events[a] for a, _ in group]
+        indices = [e["number"] for e in starts]
+        ends = [events[b]["number"] for _, b in group]
+        first = starts[0]
+        report = dict(
+            tool=first["name"],
+            signature=sig,
+            indices=indices,
+            visit_ends=ends,
+            gaps=[b - a for a, b in zip(ends, indices[1:])],
+            distinct_observations=len(results[first["request_digest"]]),
+            repeat_seconds=_elapsed(starts, times),
+            **_boundaries(events[group[0][0] : group[-1][1] + 1]),
+        )
+        if include_commands:
+            report["command"] = first["command"]
+        reports.append(report)
+    return reports, False
 
 
 def multiline_reuse(events):
@@ -167,83 +303,79 @@ def multiline_reuse(events):
             ):
                 seconds = None
             matches.append(
-                dict(
-                    tool=number,
-                    earlier_tool=first_source,
-                    repeated_bytes=shared,
-                    command_bytes=len(data),
-                    wall_seconds=seconds,
-                )
+                {
+                    "tool": number,
+                    "earlier_tool": first_source,
+                    "repeated_bytes": shared,
+                    "command_bytes": len(data),
+                    "wall_seconds": seconds,
+                }
             )
             if threshold is None and len(matches) >= 3 and repeated >= 2048:
                 threshold = number
-    return dict(
-        command_bytes=total,
-        repeated_bytes=repeated,
-        first_threshold_tool=threshold,
-        matches=matches,
-    )
+    return {
+        "command_bytes": total,
+        "repeated_bytes": repeated,
+        "first_threshold_tool": threshold,
+        "matches": matches,
+    }
 
 
 def analyze(root, *, include_commands=False):
     events = exchanges(root)
     matches = list(spans(events))
-    times = observation_times(root) if matches else {}
+    signatures = [e["signature"] for e in events if e["signature"]]
+    times = observation_times(root) if len(set(signatures)) < len(signatures) else {}
     bursts = []
     for start, end in matches:
         first, last = events[start], events[end]
-        # Associate each stored result with the closest same-command observation. Withhold
-        # duration when copying, clipping or a clock discrepancy makes the join uncertain.
-        stamps = []
-        for event in events[start : end + 1]:
-            nearby = sorted(
-                (abs(t - event["mtime"]), t)
-                for t in times.get((event["name"], event["command"]), [])
-            )
-            if (
-                not nearby
-                or nearby[0][0] > 1
-                or (len(nearby) > 1 and nearby[0][0] == nearby[1][0])
-            ):
-                break
-            stamps.append(nearby[0][1])
+        stamps = _clean_stamps(events[start : end + 1], times)
         count = end - start + 1
-        timed = len(stamps) == count and all(a < b for a, b in zip(stamps, stamps[1:]))
         following = events[end + 1] if end + 1 < len(events) else None
         if following and following["number"] != last["number"] + 1:
             following = None
-        burst = dict(
-            tool=first["name"],
-            first=first["number"],
-            last=last["number"],
-            calls=count,
-            signature=first["signature"],
-            repeat_seconds=round(stamps[-1] - stamps[0], 3) if timed else None,
-            after_third_seconds=round(stamps[-1] - stamps[2], 3)
-            if timed and count >= 3
+        burst = {
+            "tool": first["name"],
+            "first": first["number"],
+            "last": last["number"],
+            "calls": count,
+            "signature": first["signature"],
+            "repeat_seconds": round(stamps[-1] - stamps[0], 3) if stamps else None,
+            "after_third_seconds": round(stamps[-1] - stamps[2], 3)
+            if stamps and count >= 3
             else None,
-            next_tool=following["name"] if following else None,
-        )
+            "next_tool": following["name"] if following else None,
+        }
         if include_commands:
             burst["command"] = first["command"]
             burst["next_command"] = following.get("command") if following else None
         bursts.append(burst)
+    cycles, cycles_truncated = short_cycles(
+        events, times, include_commands=include_commands
+    )
+    recurrences, recurrences_truncated = recurrent_exchanges(
+        events, times, include_commands=include_commands
+    )
     adjacent = sum(
         a["signature"] is not None
         and b["signature"] is not None
         and a["number"] + 1 == b["number"]
-        for a, b in zip(events, events[1:])
+        for a, b in pairwise(events)
     )
-    return dict(
-        tool_records=len(events),
-        shell_exchanges=sum(e["signature"] is not None for e in events),
-        adjacent_pairs=adjacent,
-        bursts=bursts,
-        varying_results=list(
+    return {
+        "tool_records": len(events),
+        "shell_exchanges": len(signatures),
+        "adjacent_pairs": adjacent,
+        "bursts": bursts,
+        "varying_results": list(
             varying_results(events, include_commands=include_commands)
         ),
-        multiline_reuse=multiline_reuse(events),
-    )
+        "cycles": cycles,
+        "cycles_truncated": cycles_truncated,
+        "recurrences": recurrences,
+        "recurrences_truncated": recurrences_truncated,
+        "multiline_reuse": multiline_reuse(events),
+    }
 
 
 if __name__ == "__main__":

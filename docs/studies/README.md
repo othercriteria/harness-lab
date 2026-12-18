@@ -22,6 +22,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 - [Independent first reads](maintainer-first-read.md) test whether a local adviser can resist a misleading handoff and choose a revealing check.
 - [Interpreting supplied evidence](maintainer-evidence.md) compares seeing a test's leftover state with seeing a later import fail, then checks the proposed repairs.
 - [Sequential assignments](sequential-assignments.md) compare a commissioned repair and a planned split with giving the same work to one Worker.
+- [A prospective local Maintainer](prospective-maintainer.md) plans and reviews a real trace reader change, then revisits its advice after one failing example.
 - [Terminal-Bench studies](../../examples/harbor-terminus/README.md#experiments-by-question) separate the upstream verifier, transfer conditions and independent checks. [Worker controls](../../examples/worker-default-comparison/README.md) explore changes to the harness.
 
 For earlier Flint and Tinfield screens, dispatch and serial retry studies, and superseded procedures, use [the earlier docs tree](https://github.com/othercriteria/harness-lab/tree/619daa2ac66ac3af14d5cef0e4a4530400c92f0b/docs) or `git log --all -- docs/`. Historical recipes and timings describe their original conditions.

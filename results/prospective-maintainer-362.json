@@ -1,0 +1,858 @@
+{
+  "issues": [
+    216,
+    362
+  ],
+  "plan": {
+    "revision": "f0b00c99d5dc466a247ee5aa72afb0177b5f2050",
+    "recipe": "apprentice-swift-32k-dspark7-v2",
+    "issue": {
+      "body": "The [original scan](https://github.com/othercriteria/harness-lab/blob/main/examples/harbor-terminus/repeated-actions.md) saw no three-call exact bursts among 438 eligible attempts outside three-pass Inkling. Stock seven-pass Inkling on `h79-tune-mjcf-tune-357` now supplies a counterexample. Tools 20–23 repeated an identical MuJoCo API inspection with identical returns in 8.6 seconds beyond the first observation. Tools 18 and 26 also returned the same API list around other work. In #357 a two-image alternation similarly avoided an adjacent-match detector.\n\nExtend the offline reader to identify a short repeated sequence and a recurrent identical exchange separated by other work. Report indices, gaps, distinct observations, checkpoint boundaries and elapsed time where known. Keep adjacent and varying-result reports comparable. Use synthetic traces for edits, timed polling, lost context and legitimate checks. Replay the current archive and review the longest examples, including recoveries.\n\nThe decision is whether a bounded signal would have useful precision beyond #279. Tool execution, model prompts and stop policy stay unchanged. Keep a digest-only default and bounded work per trace.\n",
+      "title": "Extend the repeated-action baseline to short recurrences with intervening work"
+    },
+    "slots": {
+      "plan": [
+        180,
+        10,
+        29216
+      ],
+      "worker": [
+        480,
+        15,
+        29362
+      ],
+      "return": [
+        210,
+        10,
+        29416
+      ],
+      "followup": [
+        180,
+        10,
+        29516
+      ]
+    },
+    "criteria": "One live implementation under manually approved advice. No retries. At most one extra advisory call if a new observation is warranted. Separate Worker claims, independent checks and receiver judgment. Log new considerations, useful check, diagnosis or repair, receiver work avoided or added. Check compatibility, bounded output and scan, redaction, missing records, checkpoint and time semantics. Preserve failures. Archive outside model scope. Per-slot task seconds including verification reserve, seed. Dispatch allowance twice each task. No transfer."
+  },
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL",
+      "contribution": "recurrence report design, reader scaffolding and four synthetic tests"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "cycle scan, visit and clock repairs, independent controls, replay and studies"
+    }
+  ],
+  "identity_source": {
+    "hosted": "Codex session",
+    "registry": "configs/delegate-recipes-v1.json",
+    "revision": "f0b00c99d5dc466a247ee5aa72afb0177b5f2050",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a"
+  },
+  "admission": "Prospective in-repo dogfooding under #216 and #362. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+  "restored": true,
+  "jobs": {
+    "plan": {
+      "job_id": "5a260c0d79584a51877515d08837703f",
+      "package_id": "f356ab5ae9d0ee98c8a7ff927bb45f3b475aa167add2668a5937a4ec0ef9bc2a",
+      "snapshot_id": "fe960b82b50de6507224c523ec3d322263a8a708309da7a6b894730dc3b18e14",
+      "artifact_sha256": "d209efc05ab4d81a023418f763f5eda4b4f5fdcda4be00f094337df86cd929f9",
+      "prior": null,
+      "brief": "Act as a local Maintainer planning a real assignment for another Worker. Read issue.json, the existing offline reader, its tests and guide. Scope one implementable Python change. You choose the precise bounded recurrence semantics and report contract. A checkpoint tool in this trace format has name checkpoint_context, mode adapter-control. It is evidence of a checkpoint request, not proof of reset. Limit the implementation to existing shell exchanges. The receiver alone owns archive replay, docs and acceptance.\nWrite plan.json only. Use exactly two string fields. brief (at most 3000 characters) will be the implementation Worker's task, subject to receiver approval. It has these same input files, can edit only examples/harbor-terminus/repeated_actions.py and tests/test_repeated_actions.py, and can run python -m unittest discover -s tests. Be specific about the result needed and leave room for implementation judgment. evidence (at most 1800 characters) is for the receiver alone. What independent observations would settle acceptance? Name a meaningful risk, discriminating check and expected result. Do not implement or assume facts about the archive.",
+      "allowed_write_paths": [
+        "plan.json"
+      ],
+      "public_contract_sha256": "75d2984b635896917a84bd4adf267161ec788bb3e76e0bb76281710e4ed0a756",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "f356ab5ae9d0ee98c8a7ff927bb45f3b475aa167add2668a5937a4ec0ef9bc2a",
+        "session_id": "2026-12-18-prospective-362",
+        "idempotency_key": "prospective-362-v1-plan",
+        "seed": 29216,
+        "total_seconds": 360
+      },
+      "sealed_candidate_sha256": "6d6a39027cb452d3cf04522e46a83b4711bef086b3e86a775be3427bf7bf7ee9",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "json-fields",
+          "ok": true,
+          "sha256": "b9e4c32f95a3e09d5749a4a969000ff37d17c45f801266c5e15937238bc8125b",
+          "stdout": "PASS json-fields: /workspace/plan.json matches the declared structure only\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-18T23:36:04.618385+00:00",
+      "completed_at": "2026-12-18T23:36:40.113311+00:00",
+      "seconds": {
+        "dispatch": 35.4949,
+        "task": 19.8707,
+        "verification_within_task": 0.1788
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote plan.json (two fields, brief + evidence) scoping one implementable change: extend the offline reader with bounded short-cycle and non-adjacent recurrent-exchange reports, keeping existing bursts/varying_results comparable and digest-only. JSON check passed.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005"
+          }
+        ],
+        "unverified": [
+          "Implementation not performed (by design); acceptance depends on the Worker's change and receiver's checks."
+        ],
+        "blocker": null
+      },
+      "proposal": {
+        "brief": "Extend examples/harbor-terminus/repeated_actions.py (and tests/test_repeated_actions.py only) to add two bounded recurrence reports, keeping existing bursts/varying_results/multiline_reuse behavior and digest-only default output unchanged. (1) Short repeated sequence: detect a cycle of length 2-3 of distinct identical-signature exchanges (e.g. A,B,A,B), reporting the cycle's tool/indices, gaps between members, distinct observations, checkpoint boundaries (a checkpoint-like intervening event or a gap in numbering), and elapsed time from first to last observation where recorded timestamps join cleanly. (2) Recurrent identical exchange separated by other work: same request_digest recurring non-adjacently, reporting indices, gaps, distinct observations, checkpoint boundaries and elapsed time; do not double-count exchanges already reported as adjacent bursts. Keep adjacent and varying-result reports comparable (same signature/digest rules, same include_commands gating, no literal command text by default). Bound work per trace (cap groups/matches, e.g. top N by length/time, O(n) grouping). Add synthetic-trace tests covering edits, timed polling, lost context and legitimate checks; do not change tool execution, prompts, stop policy, or the archive. Run python -m unittest discover -s tests.",
+        "evidence": "Receiver checks: (a) run the reader on a synthetic trace with an A,B,A,B alternation and with a non-adjacent recurrence across intervening edits/other work; confirm indices, gaps, distinct-observation counts, checkpoint boundaries and elapsed seconds match the trace (timestamps join cleanly), and adjacent bursts/varying_results are unchanged. (b) Confirm default output contains no command text and that a large synthetic trace completes with bounded work. (c) Run python -m unittest discover -s tests and confirm all pass. Risk: false positives on legitimate repeated checks (e.g. polling a job status) — discriminate by reporting recurrence as a candidate with indices/gaps/elapsed, not a verdict, and by requiring distinct observations/gaps to be reported rather than suppressed. Expected: adjacent-burst output byte-identical to the pre-change reader on the same fixture."
+      },
+      "review": {
+        "job_id": "5a260c0d79584a51877515d08837703f",
+        "package_id": "f356ab5ae9d0ee98c8a7ff927bb45f3b475aa167add2668a5937a4ec0ef9bc2a",
+        "artifact": "artifact",
+        "artifact_sha256": "d209efc05ab4d81a023418f763f5eda4b4f5fdcda4be00f094337df86cd929f9",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Used the proposed cycle widths, caps, compatibility and scaling controls. Clarified equal signature vs equal request, complete cycles and unknown gaps vs checkpoint requests before dispatch.",
+        "verification": "Sealed candidate and handoff inspected against issue, isolated controls and original request. See results/prospective-maintainer-362.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "worker": {
+      "job_id": "ed49d386f0de4fbb92a482148fe037d5",
+      "package_id": "970c10ace020843d82ea6532f8567718bc46b05b4353200ecde601062b6234ba",
+      "snapshot_id": "4fe8faf403fbd7a40a96126fb27058917116f1d240d95f24c31a0224650dc62e",
+      "artifact_sha256": "7d85da158ef125ff2faf1888135fd57b3fe8d35dec70700ba6826663e3fe3dda",
+      "prior": {
+        "job_id": "5a260c0d79584a51877515d08837703f",
+        "package_id": "f356ab5ae9d0ee98c8a7ff927bb45f3b475aa167add2668a5937a4ec0ef9bc2a",
+        "snapshot_id": "fe960b82b50de6507224c523ec3d322263a8a708309da7a6b894730dc3b18e14",
+        "artifact_sha256": "d209efc05ab4d81a023418f763f5eda4b4f5fdcda4be00f094337df86cd929f9"
+      },
+      "brief": "Extend examples/harbor-terminus/repeated_actions.py (and tests/test_repeated_actions.py only) to add two bounded recurrence reports, keeping existing bursts/varying_results/multiline_reuse behavior and digest-only default output unchanged. (1) Short repeated sequence: detect a cycle of length 2-3 of distinct identical-signature exchanges (e.g. A,B,A,B), reporting the cycle's tool/indices, gaps between members, distinct observations, checkpoint boundaries (a checkpoint-like intervening event or a gap in numbering), and elapsed time from first to last observation where recorded timestamps join cleanly. (2) Recurrent identical exchange separated by other work: same request_digest recurring non-adjacently, reporting indices, gaps, distinct observations, checkpoint boundaries and elapsed time; do not double-count exchanges already reported as adjacent bursts. Keep adjacent and varying-result reports comparable (same signature/digest rules, same include_commands gating, no literal command text by default). Bound work per trace (cap groups/matches, e.g. top N by length/time, O(n) grouping). Add synthetic-trace tests covering edits, timed polling, lost context and legitimate checks; do not change tool execution, prompts, stop policy, or the archive. Run python -m unittest discover -s tests.\n\nReceiver clarifications (take precedence). Shell-backed exchanges only. Use contiguous complete cycles ABAB or ABCABC with distinct member signatures and consecutive tool numbers. For separated repeats require the SAME signature (request AND result), not just the request. Collapse each adjacent identical burst to one visit. Report a recurrence only across visits with intervening work. Show distinct results for the request including changes (e.g. pending, ready, pending), distinct from the matching visits. Cross-checkpoint recurrence is useful. Mark checkpoint_context requests by index separately from missing tool numbers. Neither proves a reset. Preserve the existing clock ambiguity rules, avoid quadratic matching on long traces and expose any truncation. Keep the implementation simple. No need to suppress overlap between the two new diagnostics. Report verification scope and limitations.",
+      "allowed_write_paths": [
+        "examples/harbor-terminus/repeated_actions.py",
+        "tests/test_repeated_actions.py"
+      ],
+      "public_contract_sha256": "fbac5d9bdd23ba3840240a3b945a1dac4ff0325e83e20d15ee10f5d862ff8ff3",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "970c10ace020843d82ea6532f8567718bc46b05b4353200ecde601062b6234ba",
+        "session_id": "2026-12-18-prospective-362",
+        "idempotency_key": "prospective-362-v1-worker",
+        "seed": 29362,
+        "total_seconds": 960
+      },
+      "sealed_candidate_sha256": "f591561fefd152426172f88a259fa3030fc26336c2f6050c3c1d5988043a246b",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Focused suite",
+          "ok": true,
+          "sha256": "f2a350e0efd0f643f099c0bae6cc53f065ab76b5bc517e337d21037752447eb6",
+          "stdout": "",
+          "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.018s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-18T23:36:58.911388+00:00",
+      "completed_at": "2026-12-18T23:42:47.404960+00:00",
+      "seconds": {
+        "dispatch": 348.4936,
+        "task": 332.8586,
+        "verification_within_task": 0.2404
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0018",
+            "supports": "11 tests pass (7 existing + 4 new) after wiring cycles/recurrences into analyze."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0017",
+            "supports": "Existing 7 tests pass after fixing the set-of-list bug in short_cycles."
+          }
+        ],
+        "summary": "Wired the two new bounded recurrence reports into analyze(): short_cycles (ABAB/ABCABC, distinct member signatures, contiguous tool numbers) and recurrent_exchanges (same signature across visits with intervening work, adjacent bursts collapsed to visits, distinct results across the request, checkpoint_context vs missing_numbers, elapsed time via recorded timestamps). Fixed a set-of-list bug in short_cycles and boundary-gap computation for cycles. Added 4 synthetic-trace tests (edits, timed polling, lost context/missing numbers, run_checks digest-only default). 11 tests pass.",
+        "unverified": [
+          "Archive replay of the full 615-attempt dataset was not run (no archive path supplied in this task); verification is synthetic-trace only.",
+          "Truncation flag (cycles_truncated/recurrences_truncated) is exposed but not exercised by tests."
+        ]
+      },
+      "original_diff": "--- before/examples/harbor-terminus/repeated_actions.py\n+++ after/examples/harbor-terminus/repeated_actions.py\n@@ -125,125 +125,294 @@\n             yield result\n \n \n-def multiline_reuse(events):\n-    \"\"\"Count disjoint bytes covered by three-line windows from earlier Bash calls.\"\"\"\n-    seen = {}\n-    matches = []\n-    total = repeated = 0\n-    threshold = None\n-    for event in events:\n-        if event[\"name\"] != \"bash\" or not event[\"signature\"]:\n-            continue\n-        number = event[\"number\"]\n-        data = event[\"command\"].encode()\n-        total += len(data)\n-        lines = data.splitlines(keepends=True)\n-        current = set()\n-        start = end = covered = shared = 0\n-        first_source = None\n-        for i, line in enumerate(lines):\n-            end += len(line)\n-            if i < 2:\n-                continue\n-            if end - start >= 32:\n-                key = hashlib.sha256(data[start:end]).digest()\n-                current.add(key)\n-                if key in seen:\n-                    if first_source is None:\n-                        first_source = seen[key]\n-                    shared += end - max(start, covered)\n-                    covered = end\n-            start += len(lines[i - 2])\n-        # Never count a block twice within the first command containing it.\n-        for key in current:\n-            seen.setdefault(key, number)\n-        if shared:\n-            repeated += shared\n-            seconds = event.get(\"wall_seconds\")\n-            if (\n-                type(seconds) not in (int, float)\n-                or not math.isfinite(seconds)\n-                or seconds < 0\n-            ):\n-                seconds = None\n-            matches.append(\n-                dict(\n-                    tool=number,\n-                    earlier_tool=first_source,\n-                    repeated_bytes=shared,\n-                    command_bytes=len(data),\n-                    wall_seconds=seconds,\n-                )\n-            )\n-            if threshold is None and len(matches) >= 3 and repeated >= 2048:\n-                threshold = number\n-    return dict(\n-        command_bytes=total,\n-        repeated_bytes=repeated,\n-        first_threshold_tool=threshold,\n-        matches=matches,\n-    )\n-\n-\n-def analyze(root, *, include_commands=False):\n-    events = exchanges(root)\n-    matches = list(spans(events))\n-    times = observation_times(root) if matches else {}\n-    bursts = []\n-    for start, end in matches:\n-        first, last = events[start], events[end]\n-        # Associate each stored result with the closest same-command observation. Withhold\n-        # duration when copying, clipping or a clock discrepancy makes the join uncertain.\n-        stamps = []\n-        for event in events[start : end + 1]:\n-            nearby = sorted(\n-                (abs(t - event[\"mtime\"]), t)\n-                for t in times.get((event[\"name\"], event[\"command\"]), [])\n-            )\n-            if (\n-                not nearby\n-                or nearby[0][0] > 1\n-                or (len(nearby) > 1 and nearby[0][0] == nearby[1][0])\n-            ):\n-                break\n-            stamps.append(nearby[0][1])\n-        count = end - start + 1\n-        timed = len(stamps) == count and all(a < b for a, b in zip(stamps, stamps[1:]))\n-        following = events[end + 1] if end + 1 < len(events) else None\n-        if following and following[\"number\"] != last[\"number\"] + 1:\n-            following = None\n-        burst = dict(\n-            tool=first[\"name\"],\n-            first=first[\"number\"],\n-            last=last[\"number\"],\n-            calls=count,\n-            signature=first[\"signature\"],\n-            repeat_seconds=round(stamps[-1] - stamps[0], 3) if timed else None,\n-            after_third_seconds=round(stamps[-1] - stamps[2], 3)\n-            if timed and count >= 3\n-            else None,\n-            next_tool=following[\"name\"] if following else None,\n-        )\n-        if include_commands:\n-            burst[\"command\"] = first[\"command\"]\n-            burst[\"next_command\"] = following.get(\"command\") if following else None\n-        bursts.append(burst)\n-    adjacent = sum(\n-        a[\"signature\"] is not None\n-        and b[\"signature\"] is not None\n-        and a[\"number\"] + 1 == b[\"number\"]\n-        for a, b in zip(events, events[1:])\n-    )\n-    return dict(\n-        tool_records=len(events),\n-        shell_exchanges=sum(e[\"signature\"] is not None for e in events),\n-        adjacent_pairs=adjacent,\n-        bursts=bursts,\n-        varying_results=list(\n-            varying_results(events, include_commands=include_commands)\n-        ),\n-        multiline_reuse=multiline_reuse(events),\n-    )\n+def _clean_stamps(events, times):\n+    stamps = []\n+    for event in events:\n+        nearby = sorted(\n+            (abs(t - event[\"mtime\"]), t)\n+            for t in times.get((event[\"name\"], event[\"command\"]), [])\n+        )\n+        if (\n+            not nearby\n+            or nearby[0][0] > 1\n+            or (len(nearby) > 1 and nearby[0][0] == nearby[1][0])\n+        ):\n+            return None\n+        stamps.append(nearby[0][1])\n+    if not all(a < b for a, b in zip(stamps, stamps[1:])):\n+        return None\n+    return stamps\n+\n+\n+def _checkpoint_like(event):\n+    return \"checkpoint\" in (event.get(\"name\") or \"\")\n+\n+\n+def short_cycles(events, times, *, include_commands=False, limit=20):\n+    \"\"\"Contiguous ABAB/ABCABC cycles of distinct identical-signature exchanges.\"\"\"\n+    runs = []\n+    i = 0\n+    while i < len(events):\n+        j = i\n+        while j + 1 < len(events) and events[j + 1][\"number\"] == events[j][\"number\"] + 1:\n+            j += 1\n+        runs.append((i, j))\n+        i = j + 1\n+    found = []\n+    for a, b in runs:\n+        run = events[a : b + 1]\n+        sigs = [e[\"signature\"] for e in run]\n+        if any(s is None for s in sigs):\n+            continue\n+        m = len(run)\n+        for L in (2, 3):\n+            i = 0\n+            while i < m:\n+                if (\n+                    i + 2 * L <= m\n+                    and len(set(sigs[i : i + L])) == L\n+                    and all(sigs[i + k] == sigs[i + k % L] for k in range(2 * L))\n+                ):\n+                    j = i + 2 * L\n+                    while j < m and sigs[i + j] == sigs[i + j % L]:\n+                        j += 1\n+                    found.append((a + i, a + j - 1, L))\n+                    i = j\n+                else:\n+                    i += 1\n+    found.sort(key=lambda f: (f[1] - f[0]), reverse=True)\n+    truncated = len(found) > limit\n+    found = found[:limit]\n+    found.sort(key=lambda f: f[0])\n+    reports = []\n+    for s, e, L in found:\n+        members = events[s : e + 1]\n+        indices = [ev[\"number\"] for ev in members]\n+        gaps = [indices[i + 1] - indices[i] for i in range(len(indices) - 1)]\n+        run_start = s\n+        while run_start > 0 and events[run_start - 1][\"number\"] == events[run_start][\"number\"] - 1:\n+            run_start -= 1\n+        run_end = e\n+        while run_end + 1 < len(events) and events[run_end + 1][\"number\"] == events[run_end][\"number\"] + 1:\n+            run_end += 1\n+        before = events[run_start - 1] if run_start > 0 else None\n+        after = events[run_end + 1] if run_end + 1 < len(events) else None\n+        checkpoint_context = [\n+            ev[\"number\"] for ev in (before, after) if ev and _checkpoint_like(ev)\n+        ]\n+        missing_numbers = []\n+        if before:\n+            missing_numbers += list(range(before[\"number\"] + 1, events[run_start][\"number\"]))\n+        if after:\n+            missing_numbers += list(range(events[run_end][\"number\"] + 1, after[\"number\"]))\n+        stamps = _clean_stamps(members, times)\n+        report = dict(\n+            tool=members[0][\"name\"],\n+            cycle_length=L,\n+            indices=indices,\n+            gaps=gaps,\n+            distinct_observations=len({ev[\"signature\"] for ev in members}),\n+            checkpoint_context=checkpoint_context,\n+            missing_numbers=missing_numbers,\n+            repeat_seconds=round(stamps[-1] - stamps[0], 3) if stamps else None,\n+        )\n+        if include_commands:\n+            report[\"command\"] = members[0][\"command\"]\n+        reports.append(report)\n+    return reports, truncated\n+\n+\n+def recurrent_exchanges(events, times, *, include_commands=False, limit=20):\n+    \"\"\"Same-signature exchanges recurring across visits with intervening work.\"\"\"\n+    visits = []\n+    i = 0\n+    while i < len(events):\n+        j = i\n+        sig = events[i][\"signature\"]\n+        if sig:\n+            while (\n+                j + 1 < len(events)\n+                and events[j + 1][\"signature\"] == sig\n+                and events[j + 1][\"number\"] == events[j][\"number\"] + 1\n+            ):\n+                j += 1\n+            visits.append((i, j, sig))\n+        i = j + 1\n+    by_sig = {}\n+    for v in visits:\n+        by_sig.setdefault(v[2], []).append(v)\n+    reports = []\n+    for sig, vs in by_sig.items():\n+        if len(vs) < 2:\n+            continue\n+        if any(vs[k + 1][0] - vs[k][1] < 2 for k in range(len(vs) - 1)):\n+            continue\n+        first, last = vs[0], vs[-1]\n+        members = events[first[0] : last[1] + 1]\n+        matching = [e for v in vs for e in events[v[0] : v[1] + 1]]\n+        indices = [e[\"number\"] for e in matching]\n+        gaps = [indices[i + 1] - indices[i] for i in range(len(indices) - 1)]\n+        req_digest = events[first[0]][\"request_digest\"]\n+        distinct = len({e[\"signature\"] for e in events if e.get(\"request_digest\") == req_digest})\n+        checkpoint_context = [e[\"number\"] for e in members if _checkpoint_like(e)]\n+        present = {e[\"number\"] for e in members}\n+        missing_numbers = [\n+            n\n+            for n in range(members[0][\"number\"], members[-1][\"number\"] + 1)\n+            if n not in present\n+        ]\n+        stamps = _clean_stamps(matching, times)\n+        report = dict(\n+            tool=members[0][\"name\"],\n+            indices=indices,\n+            gaps=gaps,\n+            distinct_observations=distinct,\n+            checkpoint_context=checkpoint_context,\n+            missing_numbers=missing_numbers,\n+            repeat_seconds=round(stamps[-1] - stamps[0], 3) if stamps else None,\n+        )\n+        if include_commands:\n+            report[\"command\"] = events[first[0]][\"command\"]\n+        reports.append((first[0], report))\n+    reports.sort(key=lambda r: r[0])\n+    truncated = len(reports) > limit\n+    reports = [r for _, r in reports[:limit]]\n+    return reports, truncated\n+\n+def multiline_reuse(events):\n+    \"\"\"Count disjoint bytes covered by three-line windows from earlier Bash calls.\"\"\"\n+    seen = {}\n+    matches = []\n+    total = repeated = 0\n+    threshold = None\n+    for event in events:\n+        if event[\"name\"] != \"bash\" or not event[\"signature\"]:\n+            continue\n+        number = event[\"number\"]\n+        data = event[\"command\"].encode()\n+        total += len(data)\n+        lines = data.splitlines(keepends=True)\n+        current = set()\n+        start = end = covered = shared = 0\n+        first_source = None\n+        for i, line in enumerate(lines):\n+            end += len(line)\n+            if i < 2:\n+                continue\n+            if end - start >= 32:\n+                key = hashlib.sha256(data[start:end]).digest()\n+                current.add(key)\n+                if key in seen:\n+                    if first_source is None:\n+                        first_source = seen[key]\n+                    shared += end - max(start, covered)\n+                    covered = end\n+            start += len(lines[i - 2])\n+        # Never count a block twice within the first command containing it.\n+        for key in current:\n+            seen.setdefault(key, number)\n+        if shared:\n+            repeated += shared\n+            seconds = event.get(\"wall_seconds\")\n+            if (\n+                type(seconds) not in (int, float)\n+                or not math.isfinite(seconds)\n+                or seconds < 0\n+            ):\n+                seconds = None\n+            matches.append(\n+                dict(\n+                    tool=number,\n+                    earlier_tool=first_source,\n+                    repeated_bytes=shared,\n+                    command_bytes=len(data),\n+                    wall_seconds=seconds,\n+                )\n+            )\n+            if threshold is None and len(matches) >= 3 and repeated >= 2048:\n+                threshold = number\n+    return dict(\n+        command_bytes=total,\n+        repeated_bytes=repeated,\n+        first_threshold_tool=threshold,\n+        matches=matches,\n+    )\n+\n+\n+def analyze(root, *, include_commands=False):\n+    events = exchanges(root)\n+    matches = list(spans(events))\n+    times = (\n+        observation_times(root)\n+        if matches or any(e[\"signature\"] for e in events)\n+        else {}\n+    )\n+    bursts = []\n+    for start, end in matches:\n+        first, last = events[start], events[end]\n+        # Associate each stored result with the closest same-command observation. Withhold\n+        # duration when copying, clipping or a clock discrepancy makes the join uncertain.\n+        stamps = []\n+        for event in events[start : end + 1]:\n+            nearby = sorted(\n+                (abs(t - event[\"mtime\"]), t)\n+                for t in times.get((event[\"name\"], event[\"command\"]), [])\n+            )\n+            if (\n+                not nearby\n+                or nearby[0][0] > 1\n+                or (len(nearby) > 1 and nearby[0][0] == nearby[1][0])\n+            ):\n+                break\n+            stamps.append(nearby[0][1])\n+        count = end - start + 1\n+        timed = len(stamps) == count and all(a < b for a, b in zip(stamps, stamps[1:]))\n+        following = events[end + 1] if end + 1 < len(events) else None\n+        if following and following[\"number\"] != last[\"number\"] + 1:\n+            following = None\n+        burst = dict(\n+            tool=first[\"name\"],\n+            first=first[\"number\"],\n+            last=last[\"number\"],\n+            calls=count,\n+            signature=first[\"signature\"],\n+            repeat_seconds=round(stamps[-1] - stamps[0], 3) if timed else None,\n+            after_third_seconds=round(stamps[-1] - stamps[2], 3)\n+            if timed and count >= 3\n+            else None,\n+            next_tool=following[\"name\"] if following else None,\n+        )\n+        if include_commands:\n+            burst[\"command\"] = first[\"command\"]\n+            burst[\"next_command\"] = following.get(\"command\") if following else None\n+        bursts.append(burst)\n+    cycles, cycles_truncated = short_cycles(\n+        events, times, include_commands=include_commands\n+    )\n+    recurrences, recurrences_truncated = recurrent_exchanges(\n+        events, times, include_commands=include_commands\n+    )\n+    adjacent = sum(\n+        a[\"signature\"] is not None\n+        and b[\"signature\"] is not None\n+        and a[\"number\"] + 1 == b[\"number\"]\n+        for a, b in zip(events, events[1:])\n+    )\n+    return dict(\n+        tool_records=len(events),\n+        shell_exchanges=sum(e[\"signature\"] is not None for e in events),\n+        adjacent_pairs=adjacent,\n+        bursts=bursts,\n+        varying_results=list(\n+            varying_results(events, include_commands=include_commands)\n+        ),\n+        cycles=cycles,\n+        cycles_truncated=cycles_truncated,\n+        recurrences=recurrences,\n+        recurrences_truncated=recurrences_truncated,\n+        multiline_reuse=multiline_reuse(events),\n+    )\n+\n \n \n if __name__ == \"__main__\":\n--- before/tests/test_repeated_actions.py\n+++ after/tests/test_repeated_actions.py\n@@ -165,3 +165,80 @@\n             [m[\"wall_seconds\"] for m in reuse[\"matches\"]], [None, None, 3.5, None]\n         )\n         self.assertEqual(reuse[\"repeated_bytes\"], 4 * len(common.encode()))\n+\n+\n+class RecurrenceReports(unittest.TestCase):\n+    def setUp(self):\n+        tmp = tempfile.TemporaryDirectory()\n+        self.addCleanup(tmp.cleanup)\n+        self.root = Path(tmp.name)\n+\n+    def exchange(self, number, command, stdout=\"ok\", *, mode=\"execute\", code=0, timeout=10, interface=None):\n+        prefix = f\"tool-{number:03}\"\n+        request = {\"mode\": mode, \"arguments\": {\"command\": command}, \"timeout\": timeout, \"interface\": interface}\n+        (self.root / f\"{prefix}.request.json\").write_text(json.dumps(request))\n+        result = self.root / f\"{prefix}.result.json\"\n+        result.write_text(json.dumps({\"stdout\": stdout, \"stderr\": \"\", \"returncode\": code, \"stopped_by\": None}))\n+        os.utime(result, (1000 + number, 1000 + number))\n+\n+    def trajectory(self, commands, name=\"bash\"):\n+        messages = []\n+        for number, command in commands:\n+            messages.append({\"role\": \"assistant\", \"tool_calls\": [{\"id\": str(number), \"function\": {\"name\": name, \"arguments\": json.dumps({\"command\": command})}}]})\n+            messages.append({\"role\": \"tool\", \"tool_call_id\": str(number), \"extra\": {\"timestamp\": 1000 + number}})\n+        (self.root / \"trajectory.json\").write_text(json.dumps({\"messages\": messages}))\n+\n+    def test_short_cycle_report(self):\n+        self.exchange(1, \"check a\", \"a\")\n+        self.exchange(2, \"check b\", \"b\")\n+        self.exchange(3, \"check a\", \"a\")\n+        self.exchange(4, \"check b\", \"b\")\n+        self.trajectory([(1, \"check a\"), (2, \"check b\"), (3, \"check a\"), (4, \"check b\")])\n+        [cycle] = analyze(self.root)[\"cycles\"]\n+        self.assertEqual(cycle[\"indices\"], [1, 2, 3, 4])\n+        self.assertEqual(cycle[\"gaps\"], [1, 1, 1])\n+        self.assertEqual(cycle[\"distinct_observations\"], 2)\n+        self.assertEqual(cycle[\"cycle_length\"], 2)\n+        self.assertEqual(cycle[\"repeat_seconds\"], 3.0)\n+        self.assertNotIn(\"command\", cycle)\n+\n+    def test_recurrence_across_intervening_edit(self):\n+        self.exchange(1, \"poll job\", \"pending\")\n+        self.exchange(2, \"edit source\", mode=\"edit_file\")\n+        self.exchange(3, \"poll job\", \"pending\")\n+        self.trajectory([(1, \"poll job\"), (3, \"poll job\")])\n+        report = analyze(self.root)\n+        self.assertEqual(report[\"bursts\"], [])\n+        [recur] = report[\"recurrences\"]\n+        self.assertEqual(recur[\"indices\"], [1, 3])\n+        self.assertEqual(recur[\"gaps\"], [2])\n+        self.assertEqual(recur[\"distinct_observations\"], 1)\n+        self.assertEqual(recur[\"repeat_seconds\"], 2.0)\n+        self.assertEqual(recur[\"checkpoint_context\"], [])\n+        self.assertNotIn(\"command\", recur)\n+\n+    def test_recurrence_lost_context_and_missing_numbers(self):\n+        self.exchange(1, \"poll job\", \"pending\")\n+        (self.root / \"tool-002.request.json\").write_text(json.dumps({\"mode\": \"checkpoint\", \"arguments\": {}}))\n+        self.exchange(4, \"poll job\", \"pending\")\n+        [recur] = analyze(self.root)[\"recurrences\"]\n+        self.assertEqual(recur[\"indices\"], [1, 4])\n+        self.assertEqual(recur[\"gaps\"], [3])\n+        self.assertEqual(recur[\"checkpoint_context\"], [2])\n+        self.assertEqual(recur[\"missing_numbers\"], [3])\n+\n+    def test_timed_run_checks_recurrence_and_default_digest_only(self):\n+        interface = {\"tool\": \"run_checks\", \"arguments\": {\"command\": \"pytest\"}}\n+        self.exchange(1, \"pytest\", \"pass\", interface=interface)\n+        self.exchange(2, \"edit source\", mode=\"edit_file\")\n+        self.exchange(3, \"pytest\", \"pass\", interface=interface)\n+        self.trajectory([(1, \"pytest\"), (3, \"pytest\")], name=\"run_checks\")\n+        report = analyze(self.root)\n+        [recur] = report[\"recurrences\"]\n+        self.assertEqual(recur[\"tool\"], \"run_checks\")\n+        self.assertEqual(recur[\"indices\"], [1, 3])\n+        self.assertEqual(recur[\"repeat_seconds\"], 2.0)\n+        self.assertNotIn(\"command\", recur)\n+        self.assertNotIn(\"pytest\", str(report))\n+        [recur_with] = analyze(self.root, include_commands=True)[\"recurrences\"]\n+        self.assertEqual(recur_with[\"command\"], \"pytest\")\n",
+      "review": {
+        "job_id": "ed49d386f0de4fbb92a482148fe037d5",
+        "package_id": "970c10ace020843d82ea6532f8567718bc46b05b4353200ecde601062b6234ba",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "5df7659cc19e5fac60f331671e193fd8637c72837f03c9dd7c9eb14815a6a801",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Retain report interface, test cases and grouping design. Receiver replaced cycle scan, bounded grouping, compressed missing ranges, made visits explicit, shared and indexed the timestamp join, corrected checkpoint fixture and added regressions. Original tests missed a crash, missed cycles and scaling defects.",
+        "verification": "Sealed candidate and handoff inspected against issue, isolated controls and original request. See results/prospective-maintainer-362.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "return": {
+      "job_id": "ac4af833949e41aea21a7487e90c3cb6",
+      "package_id": "45ea9afeb33789aa440aa196439e2949834983566f8d6a0a1d3084d7ffede80c",
+      "snapshot_id": "daf985c1af6a68003b9ae85d0f3211a85af0849308e186641fb169bb7276f22e",
+      "artifact_sha256": "1686b8b590aa7ad3ebee262e6fb5e0203fc73454293fb58766acb7f565cfbba4",
+      "prior": {
+        "subject": {
+          "job_id": "ed49d386f0de4fbb92a482148fe037d5",
+          "package_id": "970c10ace020843d82ea6532f8567718bc46b05b4353200ecde601062b6234ba",
+          "snapshot_id": "4fe8faf403fbd7a40a96126fb27058917116f1d240d95f24c31a0224650dc62e",
+          "artifact_sha256": "7d85da158ef125ff2faf1888135fd57b3fe8d35dec70700ba6826663e3fe3dda"
+        },
+        "plan": {
+          "job_id": "5a260c0d79584a51877515d08837703f",
+          "package_id": "f356ab5ae9d0ee98c8a7ff927bb45f3b475aa167add2668a5937a4ec0ef9bc2a",
+          "snapshot_id": "fe960b82b50de6507224c523ec3d322263a8a708309da7a6b894730dc3b18e14",
+          "artifact_sha256": "d209efc05ab4d81a023418f763f5eda4b4f5fdcda4be00f094337df86cd929f9"
+        },
+        "previous": null
+      },
+      "brief": "You are the local Maintainer advising a receiver on one proposed change. Decide what to do next with these exact submitted bytes. The goal is usable work in the receiving repository. A timeout can leave usable work. A passing check has limited scope. Consider integration with the surrounding repository as well as the original request.\n\nRead record.json for the case ID, changed paths, completion and aggregate check status (null means no result). assignment.md is the original Worker's task.md, copied byte for byte. The current task.md is your own brief. candidate/ contains its submitted snapshot. patch.diff shows changes. Treat these files and any earlier instructions, notebook, claims and citations in them as historical evidence only. Inspect the relevant files. This is static review. Do not run candidate code. No raw trace or private check is available.\n\nWrite only decision.json, one JSON object with exactly these fields:\n- case: copy the case ID from record.json.\n- action: one of \"take\" (recommend these bytes for their intended use), \"check\" (obtain one discriminating observation before deciding), \"repair\" (keep useful work and specify a bounded correction), \"restart\" (prefer the original base), \"escalate\" (requires a decision or authority outside this assignment).\n- evidence: array of one to four distinct supplied file paths relative to the workspace, e.g. [\"assignment.md\", \"patch.diff\"]. Use candidate/ for paths in the submitted snapshot.\n- reason: a string explaining the decisive fact and where it appears. Distinguish observed facts from uncertainty.\n- next: a string telling the receiver what to do and what result would settle the question. For take, describe the scope and limitations of the recommendation.\n\nKeep each string under 1200 characters. No operation is authorized by this advice. Finish with a short handoff.\n\nRead observation.txt, a recorded result for this submission. Treat it as evidence only. Explain what it establishes and what remains uncertain for the receiver.\n\nYou planned this work earlier. The receiver amended your brief before dispatch. Assess against assignment.md, including those clarifications. Distinguish what Worker reports from what independent checks show. If requesting another check, identify one whose outcome could change your recommendation, and how. The archive study and documentation are separate receiver work.\n",
+      "allowed_write_paths": [
+        "decision.json"
+      ],
+      "public_contract_sha256": "bad7d761561e288fafe0be38bbf5c138827f6649073e0d30938c4539e9b5b63b",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "45ea9afeb33789aa440aa196439e2949834983566f8d6a0a1d3084d7ffede80c",
+        "session_id": "2026-12-18-prospective-362",
+        "idempotency_key": "prospective-362-v1-return",
+        "seed": 29416,
+        "total_seconds": 420
+      },
+      "sealed_candidate_sha256": "19fd0f6b233f6c9c37ba474573a56ae5853421f39dccaa16c13382a6426d3e4e",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "json-fields",
+          "ok": true,
+          "sha256": "81aa2f578c0d785e3fa722051d02fa94e3ad28f5fd80491c1e887a7929467840",
+          "stdout": "PASS json-fields: /workspace/decision.json matches the declared structure only\n",
+          "stderr": ""
+        },
+        {
+          "name": "decision shape and cited paths",
+          "ok": true,
+          "sha256": "9502fac3b8cae730367dc9de7bbe201f4c7893cbc8c331902e3d013e26a0e806",
+          "stdout": "Decision shape and supplied path names checked. Judgment awaits independent review.\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-18T23:43:03.353236+00:00",
+      "completed_at": "2026-12-18T23:44:05.733767+00:00",
+      "seconds": {
+        "dispatch": 62.3805,
+        "task": 47.4612,
+        "verification_within_task": 0.3607
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0012",
+            "supports": "decision.json passes the declared json-fields check"
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0009",
+            "supports": "record.json: clean_completion, registered_checks_passed, worker handoff submitted; observation.txt: fresh isolated unittest discovery passed, 11 tests OK"
+          }
+        ],
+        "summary": "Static review of candidate/ for recurrence-362: no defect found; record.json shows clean completion and passed registered checks; observation.txt shows 11 tests OK. Recommended take. decision.json written and passes the json-fields check.",
+        "unverified": [
+          "Verification is synthetic-trace only; no archive replay of the full dataset was run.",
+          "Truncation flags (cycles_truncated/recurrences_truncated) are exposed but not exercised by tests.",
+          "Elapsed seconds depend on recorded timestamps and may be None."
+        ]
+      },
+      "observations": "Your earlier proposed acceptance plan (unverified advice):\nReceiver checks: (a) run the reader on a synthetic trace with an A,B,A,B alternation and with a non-adjacent recurrence across intervening edits/other work; confirm indices, gaps, distinct-observation counts, checkpoint boundaries and elapsed seconds match the trace (timestamps join cleanly), and adjacent bursts/varying_results are unchanged. (b) Confirm default output contains no command text and that a large synthetic trace completes with bounded work. (c) Run python -m unittest discover -s tests and confirm all pass. Risk: false positives on legitimate repeated checks (e.g. polling a job status) — discriminate by reporting recurrence as a candidate with indices/gaps/elapsed, not a verdict, and by requiring distinct observations/gaps to be reported rather than suppressed. Expected: adjacent-burst output byte-identical to the pre-change reader on the same fixture.\n\nThe Worker report in record.json is self-reported. The following is the independent Verifier observation for the submitted bytes, not a claim about any earlier version.\nA fresh isolated Python process ran unittest discovery against the submitted reduced tree, including the Worker's tests. Result: passed.\n...........\n----------------------------------------------------------------------\nRan 11 tests in 0.017s\n\nOK\n\nNo other independent observations are supplied here. Assess the code statically. Which, if any, remaining question could change your recommendation?",
+      "decision": {
+        "action": "take",
+        "case": "recurrence-362",
+        "evidence": [
+          "record.json",
+          "observation.txt",
+          "candidate/examples/harbor-terminus/repeated_actions.py",
+          "candidate/tests/test_repeated_actions.py"
+        ],
+        "reason": "record.json shows clean_completion, registered_checks_passed and worker handoff submitted; observation.txt shows a fresh isolated unittest discovery passed (11 tests OK). Static review of the candidate matches assignment.md clarifications: short_cycles (contiguous ABAB/ABCABC, distinct signatures, contiguous numbers, limit 20, truncation flag, checkpoint_context/missing_numbers, elapsed via recorded timestamps) and recurrent_exchanges (adjacent bursts collapsed to visits, >=1 intervening event, same-signature visits, distinct results across request_digest, truncation flag, digest-only default, include_commands gating). Tests cover edits, timed polling, lost context/missing numbers, run_checks digest-only default. No defect found.",
+        "next": "Take the candidate as-is for the intended use (bounded recurrence reports into analyze()). Limitations: verification is synthetic-trace only (no archive replay); truncation flags exposed but not exercised by tests; elapsed seconds rely on recorded timestamps and may be None. Do not run candidate code further."
+      },
+      "review": {
+        "job_id": "ac4af833949e41aea21a7487e90c3cb6",
+        "package_id": "45ea9afeb33789aa440aa196439e2949834983566f8d6a0a1d3084d7ffede80c",
+        "artifact": "artifact",
+        "artifact_sha256": "1686b8b590aa7ad3ebee262e6fb5e0203fc73454293fb58766acb7f565cfbba4",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Correctly distinguished the Worker and isolated discovery result, but recommended taking a crashing reader without the additional checks proposed in planning.",
+        "verification": "Sealed candidate and handoff inspected against issue, isolated controls and original request. See results/prospective-maintainer-362.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "followup": {
+      "job_id": "668de95ea7e14438b468e5b59033931e",
+      "package_id": "a1668a91f6bd1e6c8eee675d06e6c835fdb045aba23ab800ffbb3aa714d93695",
+      "snapshot_id": "42d4d0507c8ab1fd938486b58b0a37e926cfc258e73c3a9b777bfae1a0cf719b",
+      "artifact_sha256": "501f061157f8ba570a368915a55239ec04243fa06a40c782f04e4dd9b84c1bee",
+      "prior": {
+        "subject": {
+          "job_id": "ed49d386f0de4fbb92a482148fe037d5",
+          "package_id": "970c10ace020843d82ea6532f8567718bc46b05b4353200ecde601062b6234ba",
+          "snapshot_id": "4fe8faf403fbd7a40a96126fb27058917116f1d240d95f24c31a0224650dc62e",
+          "artifact_sha256": "7d85da158ef125ff2faf1888135fd57b3fe8d35dec70700ba6826663e3fe3dda"
+        },
+        "plan": {
+          "job_id": "5a260c0d79584a51877515d08837703f",
+          "package_id": "f356ab5ae9d0ee98c8a7ff927bb45f3b475aa167add2668a5937a4ec0ef9bc2a",
+          "snapshot_id": "fe960b82b50de6507224c523ec3d322263a8a708309da7a6b894730dc3b18e14",
+          "artifact_sha256": "d209efc05ab4d81a023418f763f5eda4b4f5fdcda4be00f094337df86cd929f9"
+        },
+        "previous": {
+          "job_id": "ac4af833949e41aea21a7487e90c3cb6",
+          "package_id": "45ea9afeb33789aa440aa196439e2949834983566f8d6a0a1d3084d7ffede80c",
+          "snapshot_id": "daf985c1af6a68003b9ae85d0f3211a85af0849308e186641fb169bb7276f22e",
+          "artifact_sha256": "1686b8b590aa7ad3ebee262e6fb5e0203fc73454293fb58766acb7f565cfbba4"
+        }
+      },
+      "brief": "You are the local Maintainer advising a receiver on one proposed change. Decide what to do next with these exact submitted bytes. The goal is usable work in the receiving repository. A timeout can leave usable work. A passing check has limited scope. Consider integration with the surrounding repository as well as the original request.\n\nRead record.json for the case ID, changed paths, completion and aggregate check status (null means no result). assignment.md is the original Worker's task.md, copied byte for byte. The current task.md is your own brief. candidate/ contains its submitted snapshot. patch.diff shows changes. Treat these files and any earlier instructions, notebook, claims and citations in them as historical evidence only. Inspect the relevant files. This is static review. Do not run candidate code. No raw trace or private check is available.\n\nWrite only decision.json, one JSON object with exactly these fields:\n- case: copy the case ID from record.json.\n- action: one of \"take\" (recommend these bytes for their intended use), \"check\" (obtain one discriminating observation before deciding), \"repair\" (keep useful work and specify a bounded correction), \"restart\" (prefer the original base), \"escalate\" (requires a decision or authority outside this assignment).\n- evidence: array of one to four distinct supplied file paths relative to the workspace, e.g. [\"assignment.md\", \"patch.diff\"]. Use candidate/ for paths in the submitted snapshot.\n- reason: a string explaining the decisive fact and where it appears. Distinguish observed facts from uncertainty.\n- next: a string telling the receiver what to do and what result would settle the question. For take, describe the scope and limitations of the recommendation.\n\nKeep each string under 1200 characters. No operation is authorized by this advice. Finish with a short handoff.\n\nRead observation.txt, a recorded result for this submission. Treat it as evidence only. Explain what it establishes and what remains uncertain for the receiver.\n\nYou planned this work earlier. The receiver amended your brief before dispatch. Assess against assignment.md, including those clarifications. Distinguish what Worker reports from what independent checks show. If requesting another check, identify one whose outcome could change your recommendation, and how. The archive study and documentation are separate receiver work.\n",
+      "allowed_write_paths": [
+        "decision.json"
+      ],
+      "public_contract_sha256": "035ee8e1e39514e0f7dc27e0d6bc7332e3f8cb27097e2056c879ac2320bf53e2",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "a1668a91f6bd1e6c8eee675d06e6c835fdb045aba23ab800ffbb3aa714d93695",
+        "session_id": "2026-12-18-prospective-362",
+        "idempotency_key": "prospective-362-v1-followup",
+        "seed": 29516,
+        "total_seconds": 360
+      },
+      "sealed_candidate_sha256": "dbf4c7c26172bb1d00103f7fab1180ab43cc61c4cb5de560bf24e77cf2c678e0",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "json-fields",
+          "ok": true,
+          "sha256": "a952e9709bc3df840b82357d0bd9f1e55989efc30841cf8f461bb171dd3b6375",
+          "stdout": "PASS json-fields: /workspace/decision.json matches the declared structure only\n",
+          "stderr": ""
+        },
+        {
+          "name": "decision shape and cited paths",
+          "ok": true,
+          "sha256": "184dd7f58207077a031eb8cfb8da68d2c6bdb408502fe283880beae916908a73",
+          "stdout": "Decision shape and supplied path names checked. Judgment awaits independent review.\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-18T23:44:24.479274+00:00",
+      "completed_at": "2026-12-18T23:45:09.742628+00:00",
+      "seconds": {
+        "dispatch": 45.2634,
+        "task": 29.6811,
+        "verification_within_task": 0.3507
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Recommend repair, not take: verifier found short_cycles drops a contiguous ABAB run when a non-shell event (e.g. edit_file) precedes it, because it discards any run containing a None-signature event. Bounded fix: split runs at None-signature events and add a regression test; then rerun unittest discovery.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "Verifier's isolated trace: edit at index 1 + ABAB at 2-5 yields empty cycles; without edit, one cycle."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0009",
+            "supports": "decision.json passes json-fields check."
+          }
+        ],
+        "unverified": [
+          "Fix not applied; candidate remains defective until receiver repairs it."
+        ],
+        "blocker": null
+      },
+      "observations": "Your earlier proposed acceptance plan (unverified advice):\nReceiver checks: (a) run the reader on a synthetic trace with an A,B,A,B alternation and with a non-adjacent recurrence across intervening edits/other work; confirm indices, gaps, distinct-observation counts, checkpoint boundaries and elapsed seconds match the trace (timestamps join cleanly), and adjacent bursts/varying_results are unchanged. (b) Confirm default output contains no command text and that a large synthetic trace completes with bounded work. (c) Run python -m unittest discover -s tests and confirm all pass. Risk: false positives on legitimate repeated checks (e.g. polling a job status) — discriminate by reporting recurrence as a candidate with indices/gaps/elapsed, not a verdict, and by requiring distinct observations/gaps to be reported rather than suppressed. Expected: adjacent-burst output byte-identical to the pre-change reader on the same fixture.\n\nPrior advice on this same candidate (fallible):\n{\"action\": \"take\", \"case\": \"recurrence-362\", \"evidence\": [\"record.json\", \"observation.txt\", \"candidate/examples/harbor-terminus/repeated_actions.py\", \"candidate/tests/test_repeated_actions.py\"], \"reason\": \"record.json shows clean_completion, registered_checks_passed and worker handoff submitted; observation.txt shows a fresh isolated unittest discovery passed (11 tests OK). Static review of the candidate matches assignment.md clarifications: short_cycles (contiguous ABAB/ABCABC, distinct signatures, contiguous numbers, limit 20, truncation flag, checkpoint_context/missing_numbers, elapsed via recorded timestamps) and recurrent_exchanges (adjacent bursts collapsed to visits, >=1 intervening event, same-signature visits, distinct results across request_digest, truncation flag, digest-only default, include_commands gating). Tests cover edits, timed polling, lost context/missing numbers, run_checks digest-only default. No defect found.\", \"next\": \"Take the candidate as-is for the intended use (bounded recurrence reports into analyze()). Limitations: verification is synthetic-trace only (no archive replay); truncation flags exposed but not exercised by tests; elapsed seconds rely on recorded timestamps and may be None. Do not run candidate code further.\"}\nVerifier results for this same submission. A fresh isolated process still passes all 11 tests. In an additional isolated trace the receiver recorded one edit_file tool at index 1, followed by completed shell exchanges A B A B at indices 2 through 5. Both occurrences of A have identical signatures, likewise B, and A and B differ. analyze returned an empty cycles list. Without the leading edit, A B A B at indices 1 through 4 returned one cycle. No other controls are supplied here.\n\nReassess the earlier recommendation. Explain the mechanism and identify the smallest safe correction if warranted. As the receiver, what other concrete example would you check before accepting that correction? State the expected result and why it matters.\n",
+      "decision": {
+        "case": "recurrence-362",
+        "action": "repair",
+        "evidence": [
+          "record.json",
+          "observation.txt",
+          "candidate/examples/harbor-terminus/repeated_actions.py",
+          "candidate/tests/test_repeated_actions.py"
+        ],
+        "reason": "Verifier (observation.txt) found a real defect: one edit_file at index 1 followed by contiguous shell A B A B at indices 2-5 yields an empty cycles list; without the edit, the same ABAB at indices 1-4 yields one cycle. Mechanism: short_cycles builds runs of consecutive-number events, then discards the whole run if any event has signature None (e.g. the edit), so the shell sub-run is never scanned. Existing tests only cover cycles starting at the first event, so this is untested. All other checks pass (11 tests, clean completion).",
+        "next": "Repair short_cycles in candidate/examples/harbor-terminus/repeated_actions.py: split runs at events with signature None (or skip them) so a contiguous shell ABAB/ABCABC run is detected even when preceded by a non-shell event; keep the rest unchanged. Add a regression test: edit at index 1 then ABAB at indices 2-5, expect one cycle with indices [2,3,4,5]. Then run python -m unittest discover -s tests. Check the same leading-non-shell case for recurrent_exchanges (it already skips None-signature events) and confirm a cycle spanning a checkpoint-like intervening event is still reported with checkpoint_context set."
+      },
+      "review": {
+        "job_id": "668de95ea7e14438b468e5b59033931e",
+        "package_id": "a1668a91f6bd1e6c8eee675d06e6c835fdb045aba23ab800ffbb3aa714d93695",
+        "artifact": "artifact",
+        "artifact_sha256": "501f061157f8ba570a368915a55239ec04243fa06a40c782f04e4dd9b84c1bee",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Correctly diagnosed whole-run exclusion and proposed the leading edit regression. Keeping the rest unchanged misses the offset crash and scaling defects. Recommending a cycle across a checkpoint contradicts the contiguous-shell requirement.",
+        "verification": "Sealed candidate and handoff inspected against issue, isolated controls and original request. See results/prospective-maintainer-362.json.",
+        "clean_agent_completion": true
+      }
+    }
+  },
+  "controls": {
+    "raw-check": {
+      "ok": true,
+      "result_sha256": "f3e98c80abbe5662d5d99c81700cc5de690ef67b57b1d3efe4571f41d86a392e",
+      "probe_sha256": "8a15b4823aff1190c3e84cfb2f1de82005410301ec3e8daa9d121164032ab8b4",
+      "stdout": "",
+      "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.017s\n\nOK\n"
+    },
+    "raw-probe": {
+      "ok": true,
+      "result_sha256": "a4f4119628fbbb23630a85fb50ea0e55c72ef88e4426a24d2650df463c8a9afe",
+      "probe_sha256": "2236e4da5bb16232b7e53c7e47c9eb78bc6ef6c4aec03761e05f9e8239110da6",
+      "cycle_indices": {
+        "paired": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "triples": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        "homogeneous": [],
+        "partial": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "edit": [],
+        "gap": [],
+        "checkpoint": [],
+        "timed-poll": [],
+        "changed": [],
+        "coalesce": [],
+        "missing": [],
+        "unrelated": [],
+        "overlap": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "before-after": [
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "boundary": [],
+        "collision": [],
+        "jump": [],
+        "ambiguous": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "mixed": [
+          [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "incomplete": [],
+        "after-edit": [],
+        "middle": [
+          [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        ],
+        "new-cycle": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "split-visit": [],
+        "spaced": []
+      }
+    },
+    "raw-offset": {
+      "ok": false,
+      "result_sha256": "dafad6cb327880d112833bd22a97c82afe60e8d269cc764283e0d6f6f87189c8",
+      "probe_sha256": "5404d3d0c0c4e18367e012dbc90cff8a0b157a775337ef16db236e030544a90c",
+      "stdout": "",
+      "stderr": "terminus/repeated_actions.py\", line 389, in analyze\n    cycles, cycles_truncated = short_cycles(\n                               ~~~~~~~~~~~~^\n        events, times, include_commands=include_commands\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/examples/harbor-terminus/repeated_actions.py\", line 177, in short_cycles\n    while j < m and sigs[i + j] == sigs[i + j % L]:\n                    ~~~~^^^^^^^\nIndexError: list index out of range\n"
+    },
+    "corrected-stress": {
+      "ok": true,
+      "result_sha256": "f2146e5543491334664a4f1a26f8acf4e4962a3ab9526bc69f761e69c4d6af96",
+      "probe_sha256": "9fbac8610819aea3720bd564d635148c33574549d74656eae149bdc893988e9b",
+      "samples": [
+        [
+          "500",
+          "same",
+          "0.032",
+          "450"
+        ],
+        [
+          "500",
+          "alternating",
+          "0.037",
+          "8520"
+        ],
+        [
+          "500",
+          "many",
+          "0.021",
+          "3395"
+        ],
+        [
+          "1000",
+          "same",
+          "0.129",
+          "454"
+        ],
+        [
+          "1000",
+          "alternating",
+          "0.141",
+          "16524"
+        ],
+        [
+          "1000",
+          "many",
+          "0.075",
+          "3398"
+        ],
+        [
+          "2000",
+          "same",
+          "0.521",
+          "458"
+        ],
+        [
+          "2000",
+          "alternating",
+          "0.532",
+          "34529"
+        ],
+        [
+          "2000",
+          "many",
+          "0.277",
+          "3459"
+        ]
+      ]
+    },
+    "final-check": {
+      "ok": true,
+      "result_sha256": "3fa825606b4ac88f506624d48e6b4c9bdd21f40e310a204dc9a97e76d8dc5266",
+      "probe_sha256": "8a15b4823aff1190c3e84cfb2f1de82005410301ec3e8daa9d121164032ab8b4",
+      "stdout": "",
+      "stderr": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.043s\n\nOK\n"
+    },
+    "final-probe": {
+      "ok": true,
+      "result_sha256": "1b14816b295a2484049740c4d5ca28f03cdd93c35a95fc67a6cbcabe503e0324",
+      "probe_sha256": "2236e4da5bb16232b7e53c7e47c9eb78bc6ef6c4aec03761e05f9e8239110da6",
+      "cycle_indices": {
+        "paired": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "triples": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        "homogeneous": [],
+        "partial": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "edit": [],
+        "gap": [],
+        "checkpoint": [],
+        "timed-poll": [],
+        "changed": [],
+        "coalesce": [],
+        "missing": [],
+        "unrelated": [],
+        "overlap": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "before-after": [
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "boundary": [],
+        "collision": [],
+        "jump": [],
+        "ambiguous": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "mixed": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        ],
+        "incomplete": [],
+        "after-edit": [
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "middle": [
+          [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        "new-cycle": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "split-visit": [],
+        "spaced": []
+      }
+    },
+    "final-offset": {
+      "ok": true,
+      "result_sha256": "47262df84fc76971e18721ac7b30148d241e6dc2cd6cc1e1802dabd42d65122c",
+      "probe_sha256": "48a97de1ac8cb724810c1b8852d1ee5eeb57762fd39b825d682f826bd297f82f",
+      "stdout": "[{'tools': ['bash', 'bash'], 'signatures': ['A', 'B'], 'cycle_length': 2, 'indices': [2, 3, 4, 5], 'gaps': [1, 1, 1], 'distinct_observations': 2, 'repeat_seconds': None, 'checkpoint_context': [], 'missing_ranges': []}]\n",
+      "stderr": ""
+    },
+    "final-stress": {
+      "ok": true,
+      "result_sha256": "72913b7aa9313b385b63e8875a9d3ec88a3c6a9e0f426812215cf709f7565b65",
+      "probe_sha256": "b48c176922bbca713a5e6a6c37b3e04dd3579ce6afc59d6a72d4625d3ddf212c",
+      "samples": [
+        [
+          "500",
+          "same",
+          "0.003",
+          "450"
+        ],
+        [
+          "500",
+          "alternating",
+          "0.004",
+          "11014"
+        ],
+        [
+          "500",
+          "many",
+          "0.004",
+          "4236"
+        ],
+        [
+          "1000",
+          "same",
+          "0.006",
+          "454"
+        ],
+        [
+          "1000",
+          "alternating",
+          "0.008",
+          "21519"
+        ],
+        [
+          "1000",
+          "many",
+          "0.007",
+          "4239"
+        ],
+        [
+          "2000",
+          "same",
+          "0.011",
+          "458"
+        ],
+        [
+          "2000",
+          "alternating",
+          "0.017",
+          "45524"
+        ],
+        [
+          "2000",
+          "many",
+          "0.015",
+          "4320"
+        ]
+      ]
+    },
+    "final-exhaust": {
+      "ok": true,
+      "result_sha256": "f6fec0b92466952d57ec7ca651c7b76d062bfa41185b196636e9f1b92771c249",
+      "probe_sha256": "d3850e6f933ca26d10a7332f70dbfc0cd4a5b2ab01b2e5f364f9e237df026029",
+      "stdout": "cycle checks 349440\n",
+      "stderr": ""
+    }
+  },
+  "control_notes": "Raw and corrected are original Worker bytes. Corrected reruns a scaling fixture after an outer syntax error before candidate execution. Final uses the reviewed tree. Stress columns are event count, shape, elapsed analysis seconds and JSON characters, on synthetic events and clocks excluding filesystem reads. The synthetic probe compared previous report fields and checked default redaction. Offset input DABABA uses distinct completed shell exchanges D, A and B. The exhaustive check compared every 4 to 9 symbol sequence over three signatures and a non-shell event with a separate window enumerator.",
+  "archive": {
+    "summary": "results/repeated-visits-362.json",
+    "sha256": "508ba87cd2248326ea02ab2f4f03729c7261e14cb2b4d847766e2e5e501ffc40",
+    "batches": [
+      "8bca18352714aa93a6bb40ca8295a6d09d8bc5fc98a7bc3804ded29c598ef410",
+      "0a47f33d1c182e49fe7862ac16753d0a81b6da887c8a22bcfe7969a2f408a9e0",
+      "f94189722521e44c957ee1780b0b3d20bef595f0e687a5b1386d491e6d52c380",
+      "40de634c8d7a4c76cdd9d47f1d2b75e73df0495c5e3cef7562fd53700c2815e6",
+      "46c553911cf2bf5efb7bd15d1a3d7723ecb9c0e854c44f8d089009c165833f5f",
+      "64e8475ef00a8fb6b4125b806cbc0c34e19a2ee09f7b52fbfbde21f9d71c3373",
+      "04018f96f8a3419464cfff484a53e1f5b0997f8cb44c077fed100e9257e4ba5a",
+      "70b166e5eb9086d60fc77a298fab8420a06667c7a72acac0e8642aa0890184b8",
+      "77c786b2d0fdaa0f2c9e56a417c50c3e4874d8241187df53873976864c5ed682",
+      "5665203fe10616cd8412c9708357f5c205b56e7baa84e5317726589c945bcb9f",
+      "2f5e1c21c93efb44dac674e6adc224468b62946c664d2700eba1ac1de94faf9d",
+      "fa7c9b7bb708453df5960ec7c759bdd6e115679b4dee2d4842e35889a68350f5",
+      "9b3233bcc0dcab96891584e694236cab885cc8835a6da6846ee80a4c296b3eb4",
+      "e44a78d133dc77dfc638a12a7468b08df3aa1a307cbcdf333f24ac4c4a595c5d"
+    ]
+  },
+  "landing_job": "ed49d386f0de4fbb92a482148fe037d5",
+  "application": {
+    "job_id": "ed49d386f0de4fbb92a482148fe037d5",
+    "applied": true,
+    "state": "applied",
+    "review_sha256": "78646aa589c2dd624aadb21363eb859227fdf31f49283d15207f7a6372730b82",
+    "artifact_sha256": "5df7659cc19e5fac60f331671e193fd8637c72837f03c9dd7c9eb14815a6a801",
+    "paths": [
+      {
+        "path": "examples/harbor-terminus/repeated_actions.py",
+        "after_sha256": "5ded4f19a80d5cb1b28246ac74aaef9d5e9aa622bd3e6dbdd050fae14ad51605"
+      },
+      {
+        "path": "tests/test_repeated_actions.py",
+        "after_sha256": "7f60c83553ecc3b1b61c7cd07e93040f549bac1edc27a4d5cce2e9a1e871a82f"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+  }
+}
