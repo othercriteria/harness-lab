@@ -7,8 +7,25 @@ For the commands to prepare and dispatch a job, follow the [receiving guide](rec
 1. **Name the behavior and its caller.** Ask for one change with an observable outcome. For example, a polling helper can raise correctly while the CLI catches the error and keeps polling. Include the caller and test through it. [A real missed failure](../results/worker-long-request-replay-001.json)
 2. **Select the smallest coherent set of files.** Put the dependencies, relevant tests, fixtures and every existing editable file in `input_files`. Put permitted edits and new files in `allowed_write_paths`. Delegate checks the final changes. Worker may temporarily change context files in its disposable copy. Reserve `task.md` for the generated brief. [Path rules](delegation-artifacts.md#snapshot-and-export)
 3. **Make the public contract sufficient.** Give Worker the requirements needed to choose a correct implementation. Keep the independent checker and expected answers outside the public snapshot. Exercise the failing base and a success control before relying on the check.
-4. **Choose an exact [recipe](../configs/delegate-recipes-v1.json).** Set `task_seconds` and `verification_seconds`. A 600 s task with 30 s reserved gives Worker 570 s. A recipe also limits requests, tool calls and generated tokens. One response can request multiple tools. [Choosing a candidate](ladder.md#choosing-a-recipe-for-your-workstation)
+4. **Choose an exact [recipe](../configs/delegate-recipes-v1.json).** Set `recipe_id`, `task_seconds` and `verification_seconds`. [Compare a ladder choice with Delegate](ladder.md#compare-a-rung-with-delegate) before carrying over a model choice. A 600 s task with 30 s reserved gives Worker 570 s. A recipe also limits requests, tool calls and generated tokens. One response can request multiple tools. [Choosing a candidate](ladder.md#choosing-a-recipe-for-your-workstation)
 5. **Choose admission and review the frozen inputs.** Check the generated brief and public files for missing context and accidental disclosure. A change to the brief can change the public contract even if the file snapshot is identical.
+
+## Migrating a task selector
+
+New assignments require `recipe_id`. Older specs may use `recipe_task`, which selected a [historical configuration](../configs/frontier-practical-recipes-v1.json) even after the ladder moved to a different model. To keep the old settings, replace that field using the table below and prepare a new package. For example, `recipe_task` set to `frame-decoder-focused` used Qwen. The current Frame rung uses Swift.
+
+| Old `recipe_task` | Equivalent `recipe_id` |
+| --- | --- |
+| `git-config-backport-smoke-basic` | `frontier-rana-24k-8resets-v1` |
+| `tabreport-diff` | `frontier-rana-24k-8resets-v1` |
+| `event-import-guided-v12` | `frontier-rana-24k-4resets-v1` |
+| `contract-codec-a` | `frontier-coder-32k-cpu32-v1` |
+| `contract-codec-b` | `frontier-coder-32k-cpu32-v1` |
+| `frame-decoder-focused` | `frontier-qwen-24k-v1` |
+| `sqlite-migrations-core-guided-v8` | `frontier-qwen-32k-xhigh-v1` |
+| `git-config-backport-dual-public-tests` | `apprentice-qwen-32k-v1` |
+
+At the same assignment budget these IDs preserve the server, delegated protocol and runtime dependency pins. Some ladder templates become identical when registration sets the job clocks and removes task-specific grading. Existing sealed packages and landing receipts keep their original identities.
 
 ## Admission modes
 

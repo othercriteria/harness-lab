@@ -68,7 +68,11 @@ def load_protocol(name, root=PROJECT):
         not name or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in name)
     ):
         raise ValueError("Invalid protocol name")
-    data = json.loads(path.read_text())
+    return validate_protocol(json.loads(path.read_text()))
+
+
+def validate_protocol(data):
+    """Apply runtime defaults and checks to a freshly decoded protocol."""
     reject_retired_options(data)
     data.setdefault("tool_call_limit", 24)
     data.setdefault("seed", 42)
@@ -337,6 +341,14 @@ def admit_tasks(names, split, root=PROJECT):
         meta = json.loads((root / "tasks" / name / "task.json").read_text())
         if meta["split"] != split:
             raise ValueError(f"{name} is {meta['split']}, not requested {split}")
+
+
+def require_server_context(profile, limits):
+    context = int(
+        profile["server_args"][profile["server_args"].index("--ctx-size") + 1]
+    )
+    if context != limits["context_capacity_tokens"]:
+        raise ValueError("Server context differs from protocol capacity")
 
 
 def server_resources(profile):

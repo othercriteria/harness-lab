@@ -121,7 +121,7 @@ def prepare(manifest, repo, output):
         options = {"public_conditions": spec.get("public_conditions")}
         contract = public_contract_id(snapshot["snapshot_id"], spec["brief"], **options)
         admission.setdefault("public_contract_sha256", contract)
-        _, _, condition = validate_specification(spec)
+        _, condition = validate_specification(spec)
         validate_public_scope(spec, snapshot, condition)
         task = task_text(
             spec["brief"], snapshot, spec.get("apprentice_notes", False), **options

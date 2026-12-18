@@ -89,7 +89,6 @@ class PackageRegistrationTests(unittest.TestCase):
         )
         fixture_recipe = {
             "id": "fixture",
-            "task": "example",
             "profile": "chosen",
             "server_config_path": "profiles.json",
             "protocol_path": "limits.json",
@@ -103,11 +102,10 @@ class PackageRegistrationTests(unittest.TestCase):
                 self.project / "freeze.json", json_bytes(freeze)
             ),
         }
-        for index in ("delegate-recipes-v1.json", "frontier-practical-recipes-v1.json"):
-            put(
-                self.project / "configs" / index,
-                json_bytes({"recipes": [fixture_recipe]}),
-            )
+        put(
+            self.project / "configs/delegate-recipes-v1.json",
+            json_bytes({"recipes": [fixture_recipe]}),
+        )
         put(self.repo / "bin/tool", b"starter")
         (self.repo / "bin/tool").chmod(0o750)
         put(self.repo / "guide.md", b"documentation")
@@ -465,11 +463,14 @@ class PackageRegistrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate check name"):
             self.register()
 
-    def test_task_selector_and_blind_admission_with_writable_notebook(self):
+    def test_retired_task_selector_cannot_choose_a_recipe(self):
         del self.spec["recipe_id"]
-        self.spec.update(
-            recipe_task="example", apprentice_notes=True, checkpoint_progress=True
-        )
+        self.spec["recipe_task"] = "example"
+        with self.assertRaisesRegex(ValueError, "retired.*recipe_id"):
+            self.register()
+
+    def test_blind_admission_with_writable_notebook(self):
+        self.spec.update(apprentice_notes=True, checkpoint_progress=True)
         put(self.repo / "SUBAGENTS.md", b"working notes")
         self.spec["input_files"].append("SUBAGENTS.md")
         self.spec["allowed_write_paths"].append("SUBAGENTS.md")
@@ -563,7 +564,7 @@ class PackageRegistrationTests(unittest.TestCase):
 
     def test_rejects_unadmitted_or_unverifiable_assignments(self):
         cases = [
-            ({"recipe_task": "example"}, "exactly one"),
+            ({"recipe_task": "example"}, "retired"),
             ({"recipe_id": "unregistered"}, "registered recipe"),
             ({"verification_seconds": 46}, "verification reserve"),
             ({"admission": {"approved": False}}, "admission required"),

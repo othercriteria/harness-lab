@@ -29,6 +29,7 @@ from harness_lab.runtime.protocol import (
     RUNS_ROOT,
     admit_tasks,
     load_protocol,
+    require_server_context,
     server_resources,
 )
 from harness_lab.runtime.sandbox import protected_cleanup, write_json
@@ -218,11 +219,7 @@ def main():
     profile = json.loads((PROJECT / "configs/servers.json").read_text())[args.profile]
     allowances = server_resources(profile)
     write_json(output / "server-resources.json", allowances)
-    context = int(
-        profile["server_args"][profile["server_args"].index("--ctx-size") + 1]
-    )
-    if context != limits["context_capacity_tokens"]:
-        raise ValueError("Server context differs from protocol capacity")
+    require_server_context(profile, limits)
     write_json(output / "protocol.json", limits)
     write_json(output / "profile.json", profile)
     write_json(output / "sampling.json", profile["sampling"])

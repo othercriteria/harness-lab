@@ -210,6 +210,7 @@ def main():
     for name, module, help_text in (
         ("session", "harness_lab.delegation.session", "Probe, open or restore a GPU session"),
         ("registry", "harness_lab.inference.registry", "Inspect profiles, weights and timings"),
+        ("compare-recipes", "harness_lab.delegation.compare", "Compare ladder and Delegate recipes offline"),
         ("observe", "harness_lab.observatory.server", "Serve the read-only loopback dashboard"),
         ("results", "harness_lab.observatory.summarize_runs", "Read preserved campaign summaries"),
     ):

@@ -7,6 +7,7 @@ CASES = (
     "tests.test_backend_tcp",
     "tests.test_readonly_receiver",
     "tests.test_docs_ladder",
+    "tests.test_compare_recipes",
     "tests.test_docs_links",
     "tests.test_example_evidence",
     "tests.test_export_issue_context",
