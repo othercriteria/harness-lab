@@ -20,6 +20,39 @@ prepare = import_module("examples.maintainer-decisions.prepare")
 check = import_module("examples.maintainer-decisions.check")
 
 
+class RepairRehearsalTests(unittest.TestCase):
+    def test_replay_charges_every_job_and_rejects_a_swapped_revision(self):
+        replay = import_module("examples.maintainer-decisions.replay_repair")
+        report = read(replay.RESULT)
+        jobs = report["jobs"]
+        rows = replay.compare(report)
+        self.assertEqual(len(rows), 4)
+        self.assertAlmostEqual(
+            sum(row["dispatch_seconds"] for row in rows),
+            sum(job["seconds"]["dispatch"] for job in jobs.values()),
+            delta=0.021,
+        )
+        for target, key, value in (
+            (jobs["a-return"]["subject"], "job_id", jobs["a-direct"]["job_id"]),
+            (jobs["a-child"], "commissioned_by", jobs["b-parent"]["job_id"]),
+            (
+                jobs["b-child"],
+                "brief",
+                jobs["b-child"]["brief"].replace(
+                    "Local Maintainer", "Additional instructions from the Maintainer"
+                ),
+            ),
+            (jobs["b-return"]["seconds"], "verification_within_task", 6),
+            (jobs["a-child"], "allowed_write_paths", ["scripts/control.py"]),
+            (jobs["b-direct"]["seconds"], "dispatch", 661),
+            (jobs["a-return"], "submitted_at", jobs["a-parent"]["submitted_at"]),
+            (report["plan"]["limits"], "child", [310, 150, 20]),
+        ):
+            with self.subTest(key=key), patch.dict(target, {key: value}):
+                with self.assertRaises(ValueError):
+                    replay.compare(report)
+
+
 class DecisionTests(unittest.TestCase):
     def test_observation_is_one_bounded_statement_for_exact_submitted_bytes(self):
         subject = {"job_id": "a" * 32, "artifact_sha256": "b" * 64}

@@ -89,3 +89,15 @@ python3 -BS -m examples.maintainer-decisions.sequence "$assignment" "$plan" "$ba
 This stages the sealed opinion from the specified package. A changed plan, different visible inputs, incomplete job or invalid request stops preparation. No new job starts automatically. Inspect the return packet, register and dispatch it separately, then assess `decision.json` as above. Keep both `sequence.json` records and the two job receipts together. Never register a parent directory containing the plan or the private observation set.
 
 The [paired study](../../docs/studies/maintainer-first-read.md) allowed 160 seconds per dispatch, including a 75 second task and a 5 second verification allowance, against 320 seconds for one direct dispatch. The caller has to enforce any overall deadline and charge both jobs, preparation and time between them. This example has no persistent scheduler or shared model state.
+
+## Replay a commissioned repair
+
+From the repository root, run this offline. It needs neither the private job store nor a model.
+
+```sh
+python3 -BS examples/maintainer-decisions/replay_repair.py
+```
+
+The [repair study](../../docs/studies/sequential-assignments.md) follows two pairs. In each pair, compare the direct Worker with a chain of Maintainer, Worker and returning Maintainer. The replay checks the recorded job links, original and child identities, edit scopes, advice passed to the child and dispatch accounting. It reads the [published receipt](../../results/commission-repair-217.json). It cannot authenticate those records, execute the private checks or reproduce the reviewer's judgments.
+
+`checks` lists the reduced, integrated and preloaded results in that order. `repair_usable` covers the patch. `worker_review` also considers the claims in the handoff. `return_action` is the local Maintainer's advice and `return_review` records whether the receiver could use that advice as written. Rejected jobs still cost time.
