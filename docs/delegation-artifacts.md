@@ -36,6 +36,12 @@ For older receipts, the result command and Observatory reconstruct available
 facts from retained outer records when read. New receipts persist the facts at
 closure, so they remain readable even if the raw trace moves later.
 
+## Account for dispatch time
+
+From the Lab root, run `python3 -BS -m harness_lab.inference.residency --job JOB_ID` for a completed single-trial job on the original operator store. The command checks the trial and experiment summaries against their closure digests and uses the original resource baseline and job state for the outer clocks. It needs those files in place.
+
+The entries under `outside_task` sum to `gap`, the recorded dispatch time minus the task time. Verification is **inside** the task. The load interval ends at verified server readiness. The two owner boundaries are the first and last resource samples of the serving wrapper. The final interval can include restoring an Ollama model. Caller wait time after terminal status, registration and outer review are outside dispatch. [Worked examples and remaining uncertainty](studies/dispatch-timing.md)
+
 ## Three distinct activities
 
 - **Validation/export** (`create_snapshot`, `export_candidate`): structural

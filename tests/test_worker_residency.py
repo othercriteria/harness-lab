@@ -1,10 +1,18 @@
 """Check potential residency savings against a hand-calculated job timeline."""
 
+import hashlib
+import json
+import tempfile
 import unittest
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
-
-from harness_lab.inference.residency import opportunity, price
+from harness_lab.inference.residency import (
+    dispatch_phases,
+    job_timing,
+    opportunity,
+    price,
+)
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -31,6 +39,101 @@ def abc():
 
 def link_ids(links):
     return [(a["id"], b["id"], gap) for a, b, gap in links]
+
+
+class DispatchTimingTest(unittest.TestCase):
+    def setUp(self):
+        self.state = dict(
+            state="completed",
+            cleanup_verified=True,
+            submitted_monotonic=100,
+            dispatch_seconds=40,
+        )
+        self.summary = dict(
+            completed=True,
+            server_stopped=True,
+            client_stopped=True,
+            trials=[dict(process_wall_seconds=16)],
+            resources_after=dict(monotonic=135),
+            model_load_seconds=12,
+            weight_verification_seconds=1,
+            prefix_warmup=dict(process_wall_seconds=3),
+        )
+        self.trial = dict(task_wall_seconds=15, verification_wall_seconds=2)
+
+    def phases(self):
+        return dispatch_phases(self.state, {"monotonic": 102}, self.summary, self.trial)
+
+    def test_no_double_billing_verification_and_prefix(self):
+        result = self.phases()
+        self.assertEqual(result["gap"], 25)
+        self.assertEqual(result["verification_within_task"], 2)
+        self.assertEqual(
+            result["outside_task"],
+            dict(
+                before_owner=2,
+                weights=1,
+                load=12,
+                prefix_warmup=3,
+                client_extra=1,
+                owner_other=1,
+                after_owner=5,
+            ),
+        )
+        self.assertEqual(sum(result["outside_task"].values()), result["gap"])
+        del self.summary["prefix_warmup"]
+        self.assertEqual(self.phases()["outside_task"]["owner_other"], 4)
+
+    def test_read_timing_checks_both_summary_receipts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            identifier = "a" * 32
+            job = root / "delegation/jobs" / identifier
+            job.mkdir(parents=True)
+            exp = root / "runs" / ("delegate-" + identifier) / "experiment"
+            trial = exp / "trial-00-delegated-task"
+            trial.mkdir(parents=True)
+            (job / "state.json").write_text(
+                json.dumps(self.state | {"job_id": identifier})
+            )
+            (exp / "resources-before.json").write_text('{"monotonic":102}')
+            files = {
+                exp / "summary.json": self.summary | {"profile": "example"},
+                trial / "summary.json": self.trial,
+            }
+            receipts = {}
+            for path, data in files.items():
+                path.write_text(json.dumps(data))
+                receipts[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+            (job / "closure.json").write_text(
+                json.dumps(dict(verified=True, receipts=receipts))
+            )
+            self.assertEqual(job_timing(root, identifier)["seconds"], self.phases())
+            for path, data in files.items():
+                path.write_text("{}")
+                with self.assertRaisesRegex(ValueError, "changed timing summary"):
+                    job_timing(root, identifier)
+                path.write_text(json.dumps(data))
+
+    def test_ambiguous_or_overlapping_jobs_are_unavailable(self):
+        for field, value in [
+            ("trials", []),
+            ("trials", self.summary["trials"] * 2),
+            ("model_load_seconds", 15),
+            ("model_load_seconds", float("nan")),
+            ("client_stopped", False),
+            ("resources_after", {"monotonic": 141}),
+        ]:
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                dispatch_phases(
+                    self.state,
+                    {"monotonic": 102},
+                    self.summary | {field: value},
+                    self.trial,
+                )
+        self.state["cleanup_verified"] = False
+        with self.assertRaises(ValueError):
+            self.phases()
 
 
 class OpportunityTest(unittest.TestCase):

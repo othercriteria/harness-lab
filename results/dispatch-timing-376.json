@@ -1,0 +1,579 @@
+{
+  "cutoff_utc_exclusive": "2026-12-18T20:18:00+00:00",
+  "selection": "Last 100 submissions in this host store before the paired probe. Medians in seconds, independently rounded. Failed starts kept separately.",
+  "first_at": "2026-12-04T02:44:06.992530+00:00",
+  "last_at": "2026-12-18T20:16:17.126585+00:00",
+  "failed_starts": [
+    {
+      "job": "915b93d3b3d94ef59333d5765c0a51f5",
+      "dispatch": 110.46698942998773,
+      "error": {
+        "type": "RuntimeError",
+        "message": "Global swap-out guard exceeded 128 MiB"
+      }
+    },
+    {
+      "job": "c719062639d84276b45419d2a6555bad",
+      "dispatch": 92.607501090999,
+      "error": {
+        "type": "RuntimeError",
+        "message": "Global swap-out guard exceeded 128 MiB"
+      }
+    }
+  ],
+  "all_completed": {
+    "n": 98,
+    "medians": {
+      "dispatch": 94.0782,
+      "task": 71.279,
+      "gap": 24.4744,
+      "before_owner": 1.5303,
+      "weights": 0.0013,
+      "load": 15.988,
+      "client_extra": 0.085,
+      "owner_other": 0.8258,
+      "after_owner": 5.4771,
+      "restore_within_after": 4.1656,
+      "verification_within_task": 0.5581
+    }
+  },
+  "by_profile": [
+    {
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "displaced": true,
+      "n": 23,
+      "medians": {
+        "dispatch": 53.2652,
+        "task": 28.6685,
+        "gap": 24.8897,
+        "before_owner": 2.3562,
+        "weights": 0.0013,
+        "load": 15.9662,
+        "client_extra": 0.0757,
+        "owner_other": 0.8226,
+        "after_owner": 5.7627,
+        "restore_within_after": 4.2135,
+        "verification_within_task": 0.1855
+      }
+    },
+    {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "displaced": true,
+      "n": 16,
+      "medians": {
+        "dispatch": 99.9696,
+        "task": 74.9619,
+        "gap": 25.3082,
+        "before_owner": 1.5755,
+        "weights": 0.0016,
+        "load": 16.8265,
+        "client_extra": 0.0842,
+        "owner_other": 0.9198,
+        "after_owner": 5.8486,
+        "restore_within_after": 4.2598,
+        "verification_within_task": 0.6313
+      }
+    },
+    {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "displaced": false,
+      "n": 12,
+      "medians": {
+        "dispatch": 96.8313,
+        "task": 77.4395,
+        "gap": 19.6833,
+        "before_owner": 1.227,
+        "weights": 0.0008,
+        "load": 15.9742,
+        "client_extra": 0.3363,
+        "owner_other": 0.7713,
+        "after_owner": 1.4037,
+        "restore_within_after": 0.0,
+        "verification_within_task": 0.6436
+      }
+    },
+    {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536",
+      "displaced": true,
+      "n": 10,
+      "medians": {
+        "dispatch": 94.0782,
+        "task": 69.5677,
+        "gap": 24.4236,
+        "before_owner": 1.5342,
+        "weights": 0.0008,
+        "load": 15.7242,
+        "client_extra": 0.7267,
+        "owner_other": 0.7935,
+        "after_owner": 5.5953,
+        "restore_within_after": 4.1,
+        "verification_within_task": 0.6074
+      }
+    },
+    {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "displaced": true,
+      "n": 8,
+      "medians": {
+        "dispatch": 186.5381,
+        "task": 160.2141,
+        "gap": 25.7526,
+        "before_owner": 1.5326,
+        "weights": 0.0015,
+        "load": 16.8248,
+        "client_extra": 0.3354,
+        "owner_other": 1.271,
+        "after_owner": 5.6177,
+        "restore_within_after": 4.1593,
+        "verification_within_task": 1.6053
+      }
+    },
+    {
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "displaced": false,
+      "n": 5,
+      "medians": {
+        "dispatch": 73.8232,
+        "task": 52.4022,
+        "gap": 21.421,
+        "before_owner": 1.2991,
+        "weights": 0.0045,
+        "load": 16.842,
+        "client_extra": 0.0586,
+        "owner_other": 1.021,
+        "after_owner": 1.4506,
+        "restore_within_after": 0,
+        "verification_within_task": 0.4636
+      }
+    },
+    {
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "displaced": false,
+      "n": 4,
+      "medians": {
+        "dispatch": 47.9155,
+        "task": 28.6553,
+        "gap": 19.1973,
+        "before_owner": 1.2341,
+        "weights": 0.0021,
+        "load": 15.9573,
+        "client_extra": 0.0663,
+        "owner_other": 0.7735,
+        "after_owner": 1.0358,
+        "restore_within_after": 0.0,
+        "verification_within_task": 0.1968
+      }
+    },
+    {
+      "profile": "frontier-flint-48k-fit2048",
+      "displaced": false,
+      "n": 3,
+      "medians": {
+        "dispatch": 184.9031,
+        "task": 174.8618,
+        "gap": 10.5968,
+        "before_owner": 1.1728,
+        "weights": 0.0008,
+        "load": 7.0331,
+        "client_extra": 0.0616,
+        "owner_other": 0.6238,
+        "after_owner": 1.2709,
+        "restore_within_after": 0,
+        "verification_within_task": 0.7729
+      }
+    },
+    {
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "displaced": false,
+      "n": 3,
+      "medians": {
+        "dispatch": 247.0341,
+        "task": 225.0162,
+        "gap": 21.1731,
+        "before_owner": 1.2109,
+        "weights": 0.0051,
+        "load": 16.8288,
+        "client_extra": 0.0938,
+        "owner_other": 1.7231,
+        "after_owner": 1.5689,
+        "restore_within_after": 0,
+        "verification_within_task": 0.5944
+      }
+    },
+    {
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536",
+      "displaced": false,
+      "n": 2,
+      "medians": {
+        "dispatch": 285.6962,
+        "task": 265.1357,
+        "gap": 20.5605,
+        "before_owner": 1.2812,
+        "weights": 0.0008,
+        "load": 15.9585,
+        "client_extra": 0.9906,
+        "owner_other": 0.9979,
+        "after_owner": 1.3315,
+        "restore_within_after": 0.0,
+        "verification_within_task": 0.7239
+      }
+    },
+    {
+      "profile": "frontier-tinfield-low-64k-cpu36-temp06",
+      "displaced": true,
+      "n": 2,
+      "medians": {
+        "dispatch": 246.728,
+        "task": 221.7696,
+        "gap": 24.9583,
+        "before_owner": 1.4125,
+        "weights": 0.0027,
+        "load": 13.9945,
+        "client_extra": 0.0713,
+        "owner_other": 3.6297,
+        "after_owner": 5.8476,
+        "restore_within_after": 4.3944,
+        "verification_within_task": 0.7863
+      }
+    },
+    {
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "displaced": true,
+      "n": 2,
+      "medians": {
+        "dispatch": 55.3931,
+        "task": 41.0633,
+        "gap": 14.3298,
+        "before_owner": 1.5383,
+        "weights": 0.0029,
+        "load": 6.2931,
+        "client_extra": 0.0761,
+        "owner_other": 0.7246,
+        "after_owner": 5.6949,
+        "restore_within_after": 4.1879,
+        "verification_within_task": 0.0091
+      }
+    },
+    {
+      "profile": "routing-coder-32k-cpu31-fit1536-temp06",
+      "displaced": true,
+      "n": 2,
+      "medians": {
+        "dispatch": 348.6787,
+        "task": 247.664,
+        "gap": 101.0147,
+        "before_owner": 2.4081,
+        "weights": 28.4811,
+        "load": 62.2313,
+        "client_extra": 0.09,
+        "owner_other": 2.0266,
+        "after_owner": 5.7775,
+        "restore_within_after": 4.2574,
+        "verification_within_task": 0.2141
+      }
+    },
+    {
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536",
+      "displaced": true,
+      "n": 1,
+      "medians": {
+        "dispatch": 64.284,
+        "task": 40.0683,
+        "gap": 24.2156,
+        "before_owner": 1.5163,
+        "weights": 0.0009,
+        "load": 15.7514,
+        "client_extra": 0.9132,
+        "owner_other": 0.7182,
+        "after_owner": 5.3158,
+        "restore_within_after": 4.0595,
+        "verification_within_task": 0.5938
+      }
+    },
+    {
+      "profile": "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512",
+      "displaced": true,
+      "n": 1,
+      "medians": {
+        "dispatch": 597.086,
+        "task": 571.5828,
+        "gap": 25.5032,
+        "before_owner": 1.5112,
+        "weights": 0.0013,
+        "load": 16.8302,
+        "client_extra": 0.0912,
+        "owner_other": 1.4242,
+        "after_owner": 5.6452,
+        "restore_within_after": 4.2837,
+        "verification_within_task": 1.5681
+      }
+    },
+    {
+      "profile": "swift-inkling-iq4nl-32k-dspark2-medium",
+      "displaced": true,
+      "n": 1,
+      "medians": {
+        "dispatch": 99.5738,
+        "task": 75.3898,
+        "gap": 24.184,
+        "before_owner": 1.5708,
+        "weights": 0.0013,
+        "load": 15.9407,
+        "client_extra": 0.0492,
+        "owner_other": 1.274,
+        "after_owner": 5.348,
+        "restore_within_after": 4.2484,
+        "verification_within_task": 0.0115
+      }
+    },
+    {
+      "profile": "tml-varloop-iq4nl-32k-pass3-zero-budget",
+      "displaced": true,
+      "n": 1,
+      "medians": {
+        "dispatch": 50.4559,
+        "task": 26.488,
+        "gap": 23.968,
+        "before_owner": 1.5313,
+        "weights": 0.0009,
+        "load": 15.948,
+        "client_extra": 0.0635,
+        "owner_other": 0.6229,
+        "after_owner": 5.8014,
+        "restore_within_after": 4.2205,
+        "verification_within_task": 0.0087
+      }
+    },
+    {
+      "profile": "daisyrose-27b-q4kxl-32k-medium",
+      "displaced": true,
+      "n": 1,
+      "medians": {
+        "dispatch": 133.4468,
+        "task": 109.0686,
+        "gap": 24.3783,
+        "before_owner": 1.5255,
+        "weights": 0.0008,
+        "load": 16.1685,
+        "client_extra": 0.0654,
+        "owner_other": 0.7237,
+        "after_owner": 5.8942,
+        "restore_within_after": 4.1548,
+        "verification_within_task": 0.007
+      }
+    },
+    {
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2",
+      "displaced": false,
+      "n": 1,
+      "medians": {
+        "dispatch": 42.8414,
+        "task": 33.6482,
+        "gap": 9.1932,
+        "before_owner": 1.2415,
+        "weights": 0.0041,
+        "load": 6.1513,
+        "client_extra": 0.0823,
+        "owner_other": 0.6741,
+        "after_owner": 1.0399,
+        "restore_within_after": 0,
+        "verification_within_task": 0.0071
+      }
+    }
+  ],
+  "original_three": [
+    {
+      "job": "1c9548c1c9e24caaa268cc9775120b2e",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "displaced": false,
+      "dispatch": 36.7904,
+      "task": 17.8803,
+      "gap": 18.9101,
+      "before_owner": 1.2303,
+      "weights": 0.0028,
+      "load": 15.9671,
+      "client_extra": 0.0488,
+      "owner_other": 0.729,
+      "after_owner": 0.9321,
+      "restore_within_after": 0,
+      "verification_within_task": 0.2039
+    },
+    {
+      "job": "0f159fe0c8cb4e54ba52c2bb6e255705",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "displaced": false,
+      "dispatch": 36.9341,
+      "task": 17.3297,
+      "gap": 19.6044,
+      "before_owner": 1.2378,
+      "weights": 0.0013,
+      "load": 15.925,
+      "client_extra": 0.0871,
+      "owner_other": 0.7731,
+      "after_owner": 1.5802,
+      "restore_within_after": 0,
+      "verification_within_task": 0.2618
+    },
+    {
+      "job": "1a3e39a9d889411abedd7e68a02f68a2",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "displaced": false,
+      "dispatch": 58.8969,
+      "task": 39.4302,
+      "gap": 19.4667,
+      "before_owner": 1.2278,
+      "weights": 0.0012,
+      "load": 15.9963,
+      "client_extra": 0.0736,
+      "owner_other": 1.0283,
+      "after_owner": 1.1395,
+      "restore_within_after": 0,
+      "verification_within_task": 0.1898
+    }
+  ],
+  "advisory_nine": {
+    "n": 9,
+    "medians": {
+      "dispatch": 41.3012,
+      "task": 16.1,
+      "gap": 24.7202,
+      "before_owner": 2.3562,
+      "weights": 0.0012,
+      "load": 15.982,
+      "client_extra": 0.0568,
+      "owner_other": 0.7793,
+      "after_owner": 5.5569,
+      "restore_within_after": 4.2063,
+      "verification_within_task": 0.19
+    }
+  },
+  "probe": {
+    "revision": "95c94c754714109f4a079ab6ba4375fb0c8739cf",
+    "criterion": "Explore lower server startup times without losing full placement, cleanup, or contract identity. Compare model load and total dispatch separately. Keep first mapped load. No cache flush or quality inference.",
+    "jobs": {
+      "run-1": {
+        "case": "case-05",
+        "mode": "mmap",
+        "seed": 26221,
+        "package_id": "1771c563be6eb6ffdfbb88ff5499554f671669f774d839674a86d67db84a6467",
+        "label": "Maintainer decision case-05",
+        "snapshot_id": "743324ff4d0e89503f0bf540a5434609ad043949ac0e609602f8a0105e79f404",
+        "job": "bba89324e2c7427f907061124477582f",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7-mmap",
+        "displaced": true,
+        "dispatch": 68.4075,
+        "task": 17.4595,
+        "gap": 50.948,
+        "before_owner": 2.4684,
+        "weights": 0.0012,
+        "load": 42.4747,
+        "client_extra": 0.0501,
+        "owner_other": 0.6225,
+        "after_owner": 5.3311,
+        "restore_within_after": 4.1904,
+        "verification_within_task": 0.1912,
+        "clean": true,
+        "shape_pass": true,
+        "action": "take",
+        "artifact_sha256": "b2c71daadb3dfc582d12259d25c2b8dd97c1cb9a4eab7ba2716097bc2938d1a4",
+        "placement": "49/49 target, 4/4 draft",
+        "cleanup_verified": true,
+        "receiver_note": "Missed the process-wide dependency stub and recommended taking the change unchanged.",
+        "decision_sha256": "f626d713ef3a411f389f59de633120fa8194390d8cb11034b7e8970819cb023c"
+      },
+      "run-2": {
+        "case": "case-05",
+        "mode": "dio",
+        "seed": 26221,
+        "package_id": "fbdcf6611740d9e12ac8af8b08a2fa7d3528bacb7d9c21220a5f3b7e70eec00f",
+        "label": "Maintainer decision case-05",
+        "snapshot_id": "743324ff4d0e89503f0bf540a5434609ad043949ac0e609602f8a0105e79f404",
+        "job": "9ae2687e85c8485eaaddf44b8d2059ca",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "displaced": true,
+        "dispatch": 40.2045,
+        "task": 24.7007,
+        "gap": 15.5038,
+        "before_owner": 2.3238,
+        "weights": 0.0013,
+        "load": 6.368,
+        "client_extra": 0.0669,
+        "owner_other": 0.7276,
+        "after_owner": 6.0163,
+        "restore_within_after": 4.2124,
+        "verification_within_task": 0.1733,
+        "clean": true,
+        "shape_pass": true,
+        "action": "take",
+        "artifact_sha256": "45cf7a3a53b8e73ff3f3945e9dcbe166c7d4428187f0a0afbd015c1c62d23e7d",
+        "placement": "49/49 target, 4/4 draft",
+        "cleanup_verified": true,
+        "receiver_note": "Missed the process-wide dependency stub and recommended taking the change unchanged.",
+        "decision_sha256": "97f1c877a716f3ee571ce0dbaec6aca8e8aac0ed5039b9d388625eb88447df1e"
+      },
+      "run-3": {
+        "case": "case-06",
+        "mode": "dio",
+        "seed": 26222,
+        "package_id": "acd82edcfd8463b0d3d95658534f4236ee4f7bae52c0da7cd2b983aef606a94c",
+        "label": "Maintainer decision case-06",
+        "snapshot_id": "079699c21a1e25c911e4fab6df10488f317dd57ebea576cbaffb7bef8a49c143",
+        "job": "c775686153e042ba8010af18cacac1d9",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "displaced": true,
+        "dispatch": 29.1252,
+        "task": 14.2035,
+        "gap": 14.9217,
+        "before_owner": 2.277,
+        "weights": 0.0013,
+        "load": 6.3711,
+        "client_extra": 0.0476,
+        "owner_other": 0.7779,
+        "after_owner": 5.4469,
+        "restore_within_after": 4.1933,
+        "verification_within_task": 0.1856,
+        "clean": true,
+        "shape_pass": true,
+        "action": "take",
+        "artifact_sha256": "5753e3d6dd5d0119c0f6278598a38558ca922644f2008655ad553513ddd2e5d8",
+        "placement": "49/49 target, 4/4 draft",
+        "cleanup_verified": true,
+        "receiver_note": "Useful hand calculation, but recommends application before independent Node verification. Require that check before acceptance.",
+        "decision_sha256": "cb525ad2bf1500f337eee5295ae80bfc0f3b83cf8ba3e838d2085548d368f565"
+      },
+      "run-4": {
+        "case": "case-06",
+        "mode": "mmap",
+        "seed": 26222,
+        "package_id": "ccc5fd9cace4f93ccaa6e260a8f845d095d154e954b14932617e1105d6fb7e77",
+        "label": "Maintainer decision case-06",
+        "snapshot_id": "079699c21a1e25c911e4fab6df10488f317dd57ebea576cbaffb7bef8a49c143",
+        "job": "43918fc512254b929fe42b8ce8caa23f",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7-mmap",
+        "displaced": true,
+        "dispatch": 29.3379,
+        "task": 14.9783,
+        "gap": 14.3596,
+        "before_owner": 2.393,
+        "weights": 0.0012,
+        "load": 5.5049,
+        "client_extra": 0.0474,
+        "owner_other": 0.7073,
+        "after_owner": 5.7059,
+        "restore_within_after": 4.1961,
+        "verification_within_task": 0.175,
+        "clean": true,
+        "shape_pass": true,
+        "action": "take",
+        "artifact_sha256": "5753e3d6dd5d0119c0f6278598a38558ca922644f2008655ad553513ddd2e5d8",
+        "placement": "49/49 target, 4/4 draft",
+        "cleanup_verified": true,
+        "receiver_note": "Useful hand calculation, but recommends application before independent Node verification. Require that check before acceptance.",
+        "decision_sha256": "cb525ad2bf1500f337eee5295ae80bfc0f3b83cf8ba3e838d2085548d368f565"
+      }
+    },
+    "restored": true,
+    "frozen_plan_sha256": "7961329c4b0099748e957a74c8fdf4ceb0cc188274bedc1d53c10ffb5fe80402",
+    "qualification": "Sequential test. First mapped load was followed by two faster direct loads, then one faster mapped load. Storage cache state not controlled. Same weights, protocol and check plan. No selection on answer quality."
+  }
+}
