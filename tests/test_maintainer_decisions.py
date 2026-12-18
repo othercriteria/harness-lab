@@ -148,3 +148,228 @@ class DecisionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "diff hash"):
                 make()
             self.assertFalse(output.exists())
+
+
+first = import_module("examples.maintainer-decisions.first_read")
+
+
+class FirstReadTests(unittest.TestCase):
+    def setUp(self):
+        self.files = {
+            "assignment.md": b"Check the guide.",
+            "record.json": b"result and rationale",
+            "patch.diff": b"diff containing the verdict",
+            "candidate/guide.md": b"content",
+            "candidate/review.json": b"first report",
+        }
+        self.menu = {"unit": "Focused test", "whole": "Integration result"}
+        self.options = dict(withheld=["candidate/review.json"], menu=self.menu)
+        self.visible = first.project(self.files, **self.options)
+        self.answer = dict(
+            position="check",
+            basis="guide.md",
+            request="whole",
+            change_if="would accept on independent confirmation",
+        )
+        self.receipts = {"unit": "unrequested", "whole": "approved observation"}
+
+    def resume(self, **overrides):
+        args = dict(
+            files=self.files,
+            **self.options,
+            expected_binding=first.binding(self.visible),
+            response=json.dumps(self.answer).encode(),
+            observations=self.receipts,
+        )
+        return first.resume(**(args | overrides))
+
+    def test_opposing_reports_can_share_only_the_same_first_read(self):
+        self.assertEqual(
+            set(self.visible), {"assignment.md", "candidate/guide.md", "menu.json"}
+        )
+        other = self.files | {
+            "candidate/review.json": b"second report",
+            "patch.diff": b"other diff",
+        }
+        left, right = self.resume(), self.resume(files=other)
+        self.assertEqual(left["prior.json"], right["prior.json"])
+        self.assertEqual(right["candidate/review.json"], b"second report")
+        self.assertEqual(
+            json.loads(left["prior.json"]),
+            {"first": self.answer, "observation": "approved observation"},
+        )
+        for change in (
+            {"candidate/guide.md": b"changed"},
+            {"assignment.md": b"new"},
+            {"candidate/extra": b"also visible"},
+        ):
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(ValueError, "different evidence"),
+            ):
+                self.resume(files=self.files | change)
+        with self.assertRaisesRegex(ValueError, "different evidence"):
+            self.resume(menu={"unit": "changed", "whole": "Integration result"})
+
+    def test_no_model_selected_execution_or_unrequested_evidence(self):
+        self.answer["request"] = "none"
+        self.answer["basis"] = "$(touch untrusted)"
+        prior = json.loads(self.resume()["prior.json"])
+        self.assertIsNone(prior["observation"])
+        self.assertEqual(prior["first"], self.answer)
+        for request in ("../review.json", "WHOLE", "whole\n", None, ["whole"]):
+            with self.subTest(request=request), self.assertRaises(ValueError):
+                self.resume(
+                    response=json.dumps(self.answer | {"request": request}).encode()
+                )
+        raw = json.dumps(self.answer).encode()
+        with self.assertRaisesRegex(ValueError, "Repeated field"):
+            self.resume(response=b'{"request":"whole",' + raw[1:])
+        with self.assertRaisesRegex(ValueError, "menu mismatch"):
+            self.resume(observations={"whole": "missing a key"})
+        with self.assertRaisesRegex(ValueError, "Oversized"):
+            self.resume(response=b" " * 32769 + raw)
+
+    def test_two_packages_expose_only_the_approved_step(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, files, menu, allowed in [
+                ("start", self.visible, self.menu, "first.json"),
+                ("return", self.resume(), None, "decision.json"),
+            ]:
+                directory = Path(tmp) / name
+                spec = first.prepare_step(
+                    directory,
+                    files,
+                    menu=menu,
+                    case="case",
+                    recipe="test",
+                    reason="test",
+                )
+                snap, copied = load_snapshot(directory / "source")
+                self.assertEqual(copied, files)
+                self.assertEqual(snap["contract"]["allowed_write_paths"], [allowed])
+                self.assertEqual(spec["allowed_write_paths"], [allowed])
+                self.assertEqual(
+                    (spec["task_seconds"], spec["verification_seconds"]), (75, 5)
+                )
+                self.assertNotIn(b"unrequested", b"".join(copied.values()))
+            with self.assertRaisesRegex(ValueError, "menu differs"):
+                first.prepare_step(
+                    Path(tmp) / "bad",
+                    self.visible,
+                    menu={"x": "other"},
+                    case="case",
+                    recipe="test",
+                    reason="test",
+                )
+
+    def test_sequence_pins_the_plan_and_requires_a_closed_checked_opinion(self):
+        sequence = import_module("examples.maintainer-decisions.sequence")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            direct = root / "direct"
+            inputs = root / "inputs"
+            direct.mkdir()
+            inputs.mkdir()
+            for name, data in self.files.items():
+                path = inputs / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(data)
+            snap = create_snapshot(
+                inputs, list(self.files), ["decision.json"], direct / "source"
+            )
+            subject = dict(case="one", review_snapshot_id=snap["snapshot_id"])
+            atomic(direct / "subject.json", subject)
+            plan = dict(
+                **self.options,
+                observations=self.receipts,
+                review_snapshot_id=snap["snapshot_id"],
+            )
+            store = root / "store"
+            job, package = "1" * 32, "2" * 64
+            closed = store / "jobs" / job
+            closed.mkdir(parents=True)
+            registered = store / "packages" / package
+
+            def step(output, after=None, **changes):
+                return sequence.prepare(
+                    direct,
+                    plan | changes,
+                    root / output,
+                    recipe="test",
+                    reason="test",
+                    after=after,
+                    store=store,
+                    runs=root / "runs",
+                )
+
+            link = step("start")
+            after = (job, package, link["plan_sha256"])
+            for change in (
+                {"withheld": ""},
+                {"withheld": ["candidate/missing"]},
+                {"withheld": ["candidate/guide.md"] * 2},
+                {"observations": {"unit": "pass", "whole": None}},
+                {"unrecognized": "ignore"},
+            ):
+                with (
+                    self.subTest(change=change),
+                    self.assertRaisesRegex(ValueError, "Invalid private"),
+                ):
+                    step("wrong", **change)
+            with self.assertRaisesRegex(ValueError, "different review"):
+                step("wrong", review_snapshot_id="another")
+            with self.assertRaisesRegex(ValueError, "plan changed"):
+                step("wrong", after, observations=self.receipts | {"whole": "edited"})
+            with self.assertRaisesRegex(ValueError, "outside"):
+                step("store/unsafe")
+
+            # Use real staging and reconstruction. Stub only the frozen runtime.
+            registered.mkdir(parents=True)
+            (root / "start/source").rename(registered / "source")
+            atomic(
+                registered / "package.json",
+                dict(admission=read(root / "start/spec.json")["admission"]),
+            )
+            proposal = root / "start/inputs"
+            atomic(proposal / "first.json", self.answer)
+            export_candidate(registered / "source", proposal, closed / "artifact")
+            artifact = digest((closed / "artifact/artifact.json").read_bytes())
+            result = dict(
+                artifact=dict(manifest_sha256=artifact),
+                checks_passed=True,
+                within_task_budget=True,
+                clean_agent_completion=True,
+            )
+            atomic(
+                closed / "state.json",
+                dict(state="completed", cleanup_verified=True, package_id=package),
+            )
+            with patch.object(stage, "verify_package", return_value=(registered, {})):
+                for key in (
+                    "checks_passed",
+                    "clean_agent_completion",
+                    "within_task_budget",
+                ):
+                    atomic(closed / "result.json", dict(result=result | {key: False}))
+                    with (
+                        self.subTest(key=key),
+                        self.assertRaisesRegex(ValueError, "No usable"),
+                    ):
+                        step("return", after)
+                atomic(closed / "result.json", dict(result=result))
+                with self.assertRaisesRegex(ValueError, "No usable"):
+                    step("return", (job, "3" * 64, after[2]))
+                receipt = step("return", after)
+                self.assertEqual(receipt["first"]["artifact_sha256"], artifact)
+                snap, files = load_snapshot(root / "return/source")
+                self.assertEqual(receipt["snapshot_id"], snap["snapshot_id"])
+                self.assertEqual(
+                    files, self.resume(response=(proposal / "first.json").read_bytes())
+                )
+                atomic(
+                    registered / "package.json",
+                    dict(admission=dict(public_contract_sha256="other")),
+                )
+                with self.assertRaisesRegex(ValueError, "Unexpected first read scope"):
+                    step("other", after)
