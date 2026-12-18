@@ -76,6 +76,9 @@ PIP_NO_INDEX = "0"
             "gcode-to-text",
             "extract-moves-from-video",
             "video-processing",
+            "tune-mjcf",
+            "path-tracing",
+            "bn-fit-modify",
             "fix-git",
         ):
             with self.subTest(task=task):
@@ -232,6 +235,33 @@ source $HOME/.local/bin/env
             prepare.prepare_task(root, task, source, stage_wheels=stage_wheels)
 
         return root / "build" / task
+
+    def test_discovery_overlays_keep_private_tests_out_of_agent(self):
+        install = (
+            """R -e 'if (!require("remotes")) install.packages("remotes"); """
+            """remotes::install_version("remotes", version = "2.5.0"); """
+            """remotes::install_version("bnlearn", version = "4.9")'"""
+        )
+        for task in ("tune-mjcf", "path-tracing", "bn-fit-modify"):
+            with self.subTest(task=task):
+                build = self.prepare_overlay(task, oracle=install + "\nRscript fit.R")
+                agent, private = (build / "Dockerfile").read_text().split(" AS deps\n")
+                self.assertNotIn("COPY tests", agent)
+                self.assertIn("COPY tests /tests", private)
+                for pin in prepare.TASKS[task]["verifier_extra"]:
+                    self.assertIn(pin, private)
+                if task == "tune-mjcf":
+                    self.assertIn("RUN rm /app/model_ref.xml", private)
+                    self.assertIn(
+                        "/app/model_ref.xml", prepare.TASKS[task]["artifacts"]
+                    )
+                if task == "bn-fit-modify":
+                    self.assertIn("ADD --checksum=sha256:", agent)
+                    self.assertIn("RUN --network=none R CMD INSTALL", agent)
+                    oracle = build.parents[1] / "prepared" / task / "solution/solve.sh"
+                    self.assertEqual(oracle.read_text().strip(), "Rscript fit.R")
+        with self.assertRaisesRegex(ValueError, "bnlearn oracle"):
+            self.prepare_overlay("bn-fit-modify", oracle="unexpected")
 
     def test_video_processing_keeps_the_test_clip_and_grader_pins_private(self):
         build = self.prepare_overlay("video-processing")

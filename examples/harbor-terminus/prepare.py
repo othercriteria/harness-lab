@@ -343,7 +343,27 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             f"RUN {pip} && test -x /usr/games/stockfish && "
             "python3 -c 'import chess.engine, numpy, PIL'\n"
         )
+    if task == "bn-fit-modify":
+        # Stage the oracle's exact R package before disconnecting the workspace.
+        oracle = dest / "solution/solve.sh"
+        script = oracle.read_text()
+        install = (
+            'R -e \'if (!require("remotes")) install.packages("remotes"); '
+            'remotes::install_version("remotes", version = "2.5.0"); '
+            'remotes::install_version("bnlearn", version = "4.9")\''
+        )
+        if script.count(install) != 1:
+            raise ValueError("Unexpected bnlearn oracle installation step")
+        oracle.write_text(script.replace(install, ""))
+        agent_dependencies = (
+            "ADD --checksum=sha256:5159ab0e4b4785ce830726284bdd52d8e1e444a34109b657d022c07b14449227 "
+            "https://cran.r-project.org/src/contrib/Archive/bnlearn/bnlearn_4.9.tar.gz /tmp/bnlearn.tar.gz\n"
+            "RUN --network=none R CMD INSTALL /tmp/bnlearn.tar.gz && rm /tmp/bnlearn.tar.gz\n"
+        )
     verifier_setup = ""
+    if task == "tune-mjcf":
+        # The integrity test must see deletions as well as edits.
+        verifier_setup = "RUN rm /app/model_ref.xml\n"
     if task == "merge-diff-arc-agi-task":
         # Harbor copies the submitted repository across container UIDs.
         verifier_setup = (
@@ -376,10 +396,15 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         f"RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends {apt} && rm -rf /var/lib/apt/lists/*\n"
         f"{agent_dependencies}"
     )
+    # The generic verifier installs the same pins accepted by offline_verifier.
+    # Tasks with dedicated wheelhouses replace this stage below.
+    pytest_deps = " ".join(
+        ["pytest==8.4.1", "pytest-json-ctrf==0.3.5", *overlay.get("verifier_extra", ())]
+    )
     dockerfile = (
         f"{agent_stage}"
         f"FROM {PYTHON_IMAGE} AS deps\n"
-        "RUN python -m pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5\n"
+        f"RUN python -m pip install --no-cache-dir {pytest_deps}\n"
         f"FROM {base} AS verifier\nCOPY --from=deps /usr/local /usr/local\n"
         f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"

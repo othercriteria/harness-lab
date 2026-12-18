@@ -32,6 +32,7 @@ VISION_TASKS = {
     "code-from-image",
     "extract-moves-from-video",
     "video-processing",
+    "path-tracing",
 }
 DAISYROSE_MTP = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
 QWEN4_MTP = "qwen4-35b-iq4xs-32k-low-mtp2"
