@@ -439,6 +439,61 @@ class PackageRegistrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integrity"):
             packages.verify_package(result["package_id"], self.store)
 
+    def test_json_condition_combines_with_memo_and_stays_out_of_public_inputs(self):
+        fields = {"choice": {"enum": ["a", "b"]}}
+        rule = {"path": "new.md", "fields": fields}
+        self.spec["public_conditions"] = {
+            "json-fields": rule,
+            "memo-length": {"path": "bin/tool", "max_words": 5},
+        }
+        self.admit()
+        result = self.register()
+        package, record = packages.verify_package(result["package_id"], self.store)
+        task = package / "runtime/tasks/delegated-task"
+        public = task / "public-conditions"
+        trusted = task / "private/public-conditions"
+        self.assertEqual(
+            {p.name for p in public.iterdir()},
+            {"memo_length.py", "json_fields.py", "json_fields.json"},
+        )
+        for path in public.iterdir():
+            self.assertEqual(path.read_bytes(), (trusted / path.name).read_bytes())
+            self.assertFalse((task / "public" / path.name).exists())
+        self.assertEqual(packages.read(public / "json_fields.json"), rule)
+        self.assertEqual(
+            record["public_conditions"]["json-fields"],
+            {
+                **rule,
+                "checker_sha256": hashlib.sha256(
+                    (public / "json_fields.py").read_bytes()
+                ).hexdigest(),
+            },
+        )
+        plan = packages.read(task / "private/checks.json")["checks"]
+        self.assertEqual(
+            [c["name"] for c in plan], ["memo-length", "json-fields", "outer check"]
+        )
+        self.assertEqual(
+            plan[1]["argv"][-1], "/evaluation/public-conditions/json_fields.py"
+        )
+        brief = (task / "public/task.md").read_text()
+        self.assertIn("/bin/python3 -I -S /conditions/json_fields.py", brief)
+        self.assertEqual(brief.count("## Public acceptance conditions"), 1)
+        self.assertNotIn("outer check", brief)
+        self.assertNotIn("expected.txt", brief)
+        with patch.dict(fields, choice={"enum": ["b"]}):
+            with self.assertRaisesRegex(ValueError, "different public contract"):
+                self.register()
+        with patch.dict(rule, path="guide.md"):
+            with self.assertRaisesRegex(ValueError, "allowed write path"):
+                self.register()
+        with patch.dict(self.spec["checks"][0], name="json-fields"):
+            with self.assertRaisesRegex(ValueError, "duplicate check"):
+                self.register()
+        (public / "json_fields.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "integrity"):
+            packages.verify_package(result["package_id"], self.store)
+
     def test_rejects_invalid_public_conditions_and_duplicate_check_names(self):
         for value in [
             None,

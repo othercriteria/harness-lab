@@ -6,6 +6,8 @@ from pathlib import Path
 
 from harness_lab.delegation.artifacts import digest, encoded
 
+from .check import decision_conditions
+
 validate = import_module(".check_first", __package__).validate
 HERE = Path(__file__).resolve().parent
 
@@ -86,7 +88,9 @@ def prepare_step(directory, files, *, case, recipe, reason, menu=None):
     packet = directory / "packet.json"
     packet.write_bytes(encoded(menu if first else {"inputs": names, "case": case}))
     checker = HERE / ("check_first.py" if first else "check.py")
+    conditions = {} if first else decision_conditions(case)
     spec = {
+        "public_conditions": conditions,
         "label": f"Maintainer {'first read' if first else 'return'} {case}",
         "brief": brief,
         "recipe_id": recipe,
@@ -108,7 +112,7 @@ def prepare_step(directory, files, *, case, recipe, reason, menu=None):
             "mode": "outer_only_experimental",
             "approved": True,
             "public_contract_sha256": public_contract_id(
-                snapshot["snapshot_id"], brief
+                snapshot["snapshot_id"], brief, public_conditions=conditions
             ),
             "reason": reason,
         },

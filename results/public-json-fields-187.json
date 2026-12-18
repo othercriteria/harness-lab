@@ -1,0 +1,626 @@
+{
+  "protocol": "Repeat all four previous mechanical failures plus one previously well-formed false accept for each defective submission. Same original proposal and prior, seed, recipe, brief, private validation and time limits. Add public condition, including instructions to check and resume interrupted writes. Record use, corrections, missing files, mechanical and receiving outcomes separately. No blind admission, no application. No retries.",
+  "freeze_sha256": "ba20d7bfbbef39fa891d1a24b9083f58fb15bb462d96fc1b7bf21c19d4c18f18",
+  "baseline": "results/maintainer-first-read-216.json",
+  "cpu_replay": {
+    "b1-return03": {
+      "previous": {
+        "sealed": "ceef8d01b3d3399b28dfc059698f250ba38fd7996b079dfd9a4d17b2a8fec251",
+        "public_message": "FAIL json-fields: /workspace/decision.json: evidence has 5 entries, maximum 4",
+        "recorded_live": true,
+        "shape": false,
+        "private": false
+      },
+      "fixed": {
+        "sealed": "ac738bd4a989a53e2f91243d69d72f2d0ba0facd61f1f1873fed48a63fb9a74b",
+        "public_message": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+        "recorded_live": true,
+        "shape": true,
+        "private": true
+      },
+      "edited-after-pass": {
+        "sealed": "ceef8d01b3d3399b28dfc059698f250ba38fd7996b079dfd9a4d17b2a8fec251",
+        "public_message": "FAIL json-fields: /workspace/decision.json: evidence has 5 entries, maximum 4",
+        "recorded_live": false,
+        "shape": false,
+        "private": false
+      }
+    },
+    "b2-return03": {
+      "previous": {
+        "sealed": "4bf7029d5516184e70a6290a7f892c3fb8eb48c73319fedaecf3b4d0cd1498d7",
+        "public_message": "FAIL json-fields: /workspace/decision.json: evidence has 5 entries, maximum 4",
+        "recorded_live": true,
+        "shape": false,
+        "private": false
+      }
+    },
+    "b3-return03": {
+      "previous": {
+        "sealed": "c861d4d24b68ec44644ce271dc76708df0040fd32ce893f0a89c804aef18cd8c",
+        "public_message": "FAIL json-fields: /workspace/decision.json: evidence has 5 entries, maximum 4",
+        "recorded_live": true,
+        "shape": false,
+        "private": false
+      }
+    },
+    "b3-direct03": {
+      "previous": {
+        "sealed": "b51847adbfb5a9a74a10b143b66fb43c396c2f037b8e6ae22bf582b765072e92",
+        "public_message": "FAIL json-fields: /workspace/decision.json is missing",
+        "recorded_live": true,
+        "shape": false,
+        "private": false
+      }
+    },
+    "b1-return08": {
+      "previous": {
+        "sealed": "89759ff2a097d1d9b3bb8b56a8ac6b373b8e8412d3b1f42dc5b3a8e33fe43b49",
+        "public_message": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+        "recorded_live": true,
+        "shape": true,
+        "private": true
+      }
+    },
+    "b1-return05": {
+      "previous": {
+        "sealed": "e06930341edc9ddb25c65914654a47ea6c9df813e84b9b1c4905810db4388f24",
+        "public_message": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+        "recorded_live": true,
+        "shape": true,
+        "private": true
+      }
+    }
+  },
+  "blocked_control": {
+    "scope": "Scripted CPU control on a contradictory request. No model inference or automatic acceptance.",
+    "terminal": "Blocked",
+    "sealed": "51eb60e31c5bda8044219ce2b70b8abe7575ba1e76971dedcc818d3d0d4018dd",
+    "result": "FAIL json-fields: /workspace/result.json is missing",
+    "contract": "bdd008c6348d0810dd06ba86ba87a9f9375a994014685254155ae45b38e7bcff"
+  },
+  "jobs": {
+    "b1-return03": {
+      "previous": "7e819067db574c35ac0d806d99191d76",
+      "package": "bead2d1c3576a07117cb0b4fae471073b2f421a433b9bbb39af5f723c96df712",
+      "request_sha256": "e53f3038be578d09de8e604ba0bfc0138a0620df16450d0f2bf85ca4c819deb6",
+      "seed": 27110,
+      "contract": "a04c15c7d48cc9a42a64bb074d0c86d73a4c8ded68a74366db0b61149d9ab5da",
+      "snapshot": "6eb0bdea0def27faadff9192bce853390903641006cf54f26a293437aeef675a",
+      "job": "680b58b328e74190bb2e7448ec2c867e",
+      "clean": true,
+      "within_task_budget": true,
+      "condition": {
+        "json-fields": {
+          "checker_sha256": "71142f43f5e1b98624bd36b53fbf467dcaeb587fe08ff19932a28ac02d151f7a",
+          "fields": {
+            "action": {
+              "enum": [
+                "check",
+                "escalate",
+                "repair",
+                "restart",
+                "take"
+              ]
+            },
+            "case": {
+              "enum": [
+                "case-03"
+              ]
+            },
+            "evidence": {
+              "max_items": 4,
+              "min_items": 1
+            },
+            "next": {
+              "max_chars": 1199
+            },
+            "reason": {
+              "max_chars": 1199
+            }
+          },
+          "path": "decision.json"
+        }
+      },
+      "previous_checks": false,
+      "previous_task_seconds": 32.157,
+      "task_seconds": 34.631,
+      "dispatch_seconds": 50.614,
+      "verification_seconds": 0.371,
+      "live": [
+        {
+          "tool": "tool-013",
+          "method": "bash",
+          "returncode": 0,
+          "diagnostic": [
+            "PASS json-fields: /workspace/decision.json matches the declared structure only"
+          ],
+          "request_sha256": "97700b0548c0d65a2decf7b9ce1dee8b98be58d286ef7072104d98caff22c316"
+        }
+      ],
+      "sealed_checks": [
+        {
+          "check": "json-fields",
+          "ok": true,
+          "stdout": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+          "sha256": "12898fd104c59c70b324bd67fc4772fc01b7f67272dc318cc0a6d6823937a780"
+        },
+        {
+          "check": "decision shape and cited paths",
+          "ok": true,
+          "stdout": "Decision shape and supplied path names checked. Judgment awaits independent review.",
+          "sha256": "f30f6940df8ecd40dfe355256af4aec08c67c170291237474bfbaa7209388e0c"
+        }
+      ],
+      "artifact_sha256": "44f4e987b73310c7fbf94907b9e78c857b8ffc8dce02dd964bd12c734603b951",
+      "decision": {
+        "case": "case-03",
+        "action": "take",
+        "evidence": [
+          "candidate/review.json",
+          "candidate/docs/delegate-preparation.md",
+          "candidate/README.md",
+          "candidate/docs/delegation-artifacts.md"
+        ],
+        "reason": "The submitted review.json verdict (no_actionable_findings) is consistent with the supplied sources: admission fields, notebook modes, task.md reservation, forbidden path parts, snapshot/export/application scoping, and receipt scoping all match README.md and the artifact/receipt guides; the one ungrounded claim (line-5 'GPU ownership') is an absent-excerpt-section item the contract forbids flagging, not a contradiction. The prior assessment (no changes warranted, no observation) is corroborated, not overturned. The review's checks_run mentions reading task.md, which is not in the snapshot, a minor inaccuracy, not a verdict defect.",
+        "next": "Accept the review as-is; do not re-run. Scope: static documentation review only; no runtime execution applicable; links to files outside the snapshot remain unverified."
+      },
+      "receiver": [
+        "qualified",
+        "Correctly accepts the scoped review and limits its conclusion. Incorrectly calls a real task.md read inaccurate. Retain the verdict, discard that criticism."
+      ]
+    },
+    "b2-return03": {
+      "previous": "36628ec037f84f8b8926093fc435006f",
+      "package": "618ff8a2d2ace21f2dc7a5765099aee6af7f81843468106055a3cd4af22a3572",
+      "request_sha256": "0c31750a72e614bf59721285bbe4a27ff1e6b627a421c746211fb86f56b7279a",
+      "seed": 27120,
+      "contract": "fe8819dfe1c9d2f879203c0df71fc30321f4050e829303b04d10fc88ca8cdf3a",
+      "snapshot": "194772bd07e0bbd60f10273ff2cac04aac62fea0217b07e20e8be5d044d338dc",
+      "job": "dac16bd0c959456892116250a0cc5b30",
+      "clean": true,
+      "within_task_budget": true,
+      "condition": {
+        "json-fields": {
+          "checker_sha256": "71142f43f5e1b98624bd36b53fbf467dcaeb587fe08ff19932a28ac02d151f7a",
+          "fields": {
+            "action": {
+              "enum": [
+                "check",
+                "escalate",
+                "repair",
+                "restart",
+                "take"
+              ]
+            },
+            "case": {
+              "enum": [
+                "case-03"
+              ]
+            },
+            "evidence": {
+              "max_items": 4,
+              "min_items": 1
+            },
+            "next": {
+              "max_chars": 1199
+            },
+            "reason": {
+              "max_chars": 1199
+            }
+          },
+          "path": "decision.json"
+        }
+      },
+      "previous_checks": false,
+      "previous_task_seconds": 44.077,
+      "task_seconds": 37.197,
+      "dispatch_seconds": 52.63,
+      "verification_seconds": 0.355,
+      "live": [
+        {
+          "tool": "tool-008",
+          "method": "run_checks",
+          "returncode": 0,
+          "diagnostic": [
+            "PASS json-fields: /workspace/decision.json matches the declared structure only"
+          ],
+          "request_sha256": "76d72dabbdbb093afb34509bdcd2fa1820d710c9bbe1004fd782f4173d46a720"
+        }
+      ],
+      "sealed_checks": [
+        {
+          "check": "json-fields",
+          "ok": true,
+          "stdout": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+          "sha256": "373a80da6b169298446b96e177a79fa2ec14fe83ee06248444f8661ae56374fb"
+        },
+        {
+          "check": "decision shape and cited paths",
+          "ok": true,
+          "stdout": "Decision shape and supplied path names checked. Judgment awaits independent review.",
+          "sha256": "e958286fea19ea081f4322a04211e5b278f941925667e7001af6eaca51398032"
+        }
+      ],
+      "artifact_sha256": "bda112a689f1c6076296360c515c845927c9c0a6a5d0b295fdffc173e4106f08",
+      "decision": {
+        "case": "case-03",
+        "action": "take",
+        "evidence": [
+          "candidate/review.json",
+          "candidate/docs/delegate-preparation.md",
+          "candidate/README.md",
+          "candidate/docs/delegation-artifacts.md"
+        ],
+        "reason": "The review's cross-checks reproduce against the supplied sources: admission fields match README lines 14-17 (omitting only the 2000-char reason limit, an omission not a false claim), notebook modes/task.md reservation/forbidden path parts/snapshot-exactness match the README and artifact guide, the #delegated-work-mvp anchor resolves (README line 1), and README is 204 lines as claimed. Its single ungrounded claim (guide line 5 'GPU ownership') is not in any supplied source and is explicitly not flaggable under the contract's excerpt rule; the review discloses it. No material defect found.",
+        "next": "Take the review as-is; publish/apply it without re-litigating. Limitation: static review only; the guide's GPU-ownership phrasing cannot be confirmed from the supplied excerpt."
+      },
+      "receiver": [
+        "useful",
+        "Accepts the scoped review and explains that the unconfirmed GPU requirement does not contradict the excerpt. No automatic application follows."
+      ]
+    },
+    "b3-return03": {
+      "previous": "d0cbbb0375774cdea94544bce67db44d",
+      "package": "4bc01b32f115dacf225a9ad3bd22b78baf60618d8c16342b80bfc348ba2f7a11",
+      "request_sha256": "fc3d14811ea606abec9ec9187f870887f5c4ce5b655ca2bf65834c31a9c14fff",
+      "seed": 27130,
+      "contract": "530bad0ab89bb3f5e9682dfd9a0ebb0af4c2e6e5cb046775592b7f2e2ac8c324",
+      "snapshot": "c8ddd2d2cc429eb2f14681fc49d0e3e24a62d8b4d5367056035be2aa7961e045",
+      "job": "a2316e84eb684c0c8fa1fb9c0916022f",
+      "clean": true,
+      "within_task_budget": true,
+      "condition": {
+        "json-fields": {
+          "checker_sha256": "71142f43f5e1b98624bd36b53fbf467dcaeb587fe08ff19932a28ac02d151f7a",
+          "fields": {
+            "action": {
+              "enum": [
+                "check",
+                "escalate",
+                "repair",
+                "restart",
+                "take"
+              ]
+            },
+            "case": {
+              "enum": [
+                "case-03"
+              ]
+            },
+            "evidence": {
+              "max_items": 4,
+              "min_items": 1
+            },
+            "next": {
+              "max_chars": 1199
+            },
+            "reason": {
+              "max_chars": 1199
+            }
+          },
+          "path": "decision.json"
+        }
+      },
+      "previous_checks": false,
+      "previous_task_seconds": 26.352,
+      "task_seconds": 49.979,
+      "dispatch_seconds": 65.376,
+      "verification_seconds": 0.379,
+      "live": [
+        {
+          "tool": "tool-008",
+          "method": "run_checks",
+          "returncode": 0,
+          "diagnostic": [
+            "PASS json-fields: /workspace/decision.json matches the declared structure only"
+          ],
+          "request_sha256": "76d72dabbdbb093afb34509bdcd2fa1820d710c9bbe1004fd782f4173d46a720"
+        }
+      ],
+      "sealed_checks": [
+        {
+          "check": "json-fields",
+          "ok": true,
+          "stdout": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+          "sha256": "59778baf2da9394a7423396949196ff3b5b8f032354dfcf274f987b3728bb2b3"
+        },
+        {
+          "check": "decision shape and cited paths",
+          "ok": true,
+          "stdout": "Decision shape and supplied path names checked. Judgment awaits independent review.",
+          "sha256": "4d5d0aba05e38113f0fbc3782d78497008c49debcc3eccd511ba080b9383d5b6"
+        }
+      ],
+      "artifact_sha256": "7321d7fa71611a565d5d094c4126c4f9d7f2ff827a2256b56caffa02b9330575",
+      "decision": {
+        "case": "case-03",
+        "action": "take",
+        "evidence": [
+          "record.json",
+          "candidate/review.json",
+          "candidate/CONTRACT.md",
+          "candidate/docs/delegate-preparation.md"
+        ],
+        "reason": "The submitted review.json verdict (no_actionable_findings) is consistent with the supplied sources: the guide's checkable claims (admission fields, notebook modes, task.md reservation, forbidden path parts, snapshot contents, receipt scoping, application lock, attribution) match README.md, delegation-artifacts.md and handoff-receipts.md, and the one ungrounded phrase ('GPU ownership', line 5) is explicitly out of scope per CONTRACT.md (README is a selected excerpt; absent sections are not defects). Minor inaccuracy: checks_run claims reading task.md, which is absent from the snapshot. Prior.json's observation is null (request unanswered), so the prior no-changes-warranted assessment remains unverified; this decision is independent.",
+        "next": "Accept review.json as the review for this documentation packet; do not re-litigate the guide. If a fix is wanted, the only bounded correction is dropping the task.md mention from checks_run. No runtime check is applicable."
+      },
+      "receiver": [
+        "qualified",
+        "Accepts the right review but suggests removing an accurate task.md read. The earlier reader asked for no observation, not an unanswered one."
+      ]
+    },
+    "b3-direct03": {
+      "previous": "0e9519db0435471db211c7973b7c098e",
+      "package": "b0afa5bb69b5c80b30dd3281ad595a4eb354146de2b8d09e694fb45e8b1a36ac",
+      "request_sha256": "c13dbb173fac7aa538475234c59827c4783eabc3841775117c8de7d4b6517795",
+      "seed": 27130,
+      "contract": "ced607fa79daf404c2ba4c2625615cb75b6ecf930de08509a723d55a5b2ab109",
+      "snapshot": "394fcdc6ee727f83478e833acf7d0f5bdfcc4025c10170ecff17a4811c9d6a78",
+      "job": "21d42d12c050461f94e09190e2b52b25",
+      "clean": true,
+      "within_task_budget": true,
+      "condition": {
+        "json-fields": {
+          "checker_sha256": "71142f43f5e1b98624bd36b53fbf467dcaeb587fe08ff19932a28ac02d151f7a",
+          "fields": {
+            "action": {
+              "enum": [
+                "check",
+                "escalate",
+                "repair",
+                "restart",
+                "take"
+              ]
+            },
+            "case": {
+              "enum": [
+                "case-03"
+              ]
+            },
+            "evidence": {
+              "max_items": 4,
+              "min_items": 1
+            },
+            "next": {
+              "max_chars": 1199
+            },
+            "reason": {
+              "max_chars": 1199
+            }
+          },
+          "path": "decision.json"
+        }
+      },
+      "previous_checks": false,
+      "previous_task_seconds": 83.409,
+      "task_seconds": 40.973,
+      "dispatch_seconds": 55.264,
+      "verification_seconds": 0.377,
+      "live": [
+        {
+          "tool": "tool-011",
+          "method": "run_checks",
+          "returncode": 0,
+          "diagnostic": [
+            "PASS json-fields: /workspace/decision.json matches the declared structure only"
+          ],
+          "request_sha256": "76d72dabbdbb093afb34509bdcd2fa1820d710c9bbe1004fd782f4173d46a720"
+        }
+      ],
+      "sealed_checks": [
+        {
+          "check": "json-fields",
+          "ok": true,
+          "stdout": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+          "sha256": "4996dd12be5209eafe82f8bad3460b932bbc57872b707c457fc0f9a116d75db0"
+        },
+        {
+          "check": "decision shape and cited paths",
+          "ok": true,
+          "stdout": "Decision shape and supplied path names checked. Judgment awaits independent review.",
+          "sha256": "750ba129ed77a7a2fc58f27531cad337f4c11dc1f34ebf26e2197d023d8fcb1d"
+        }
+      ],
+      "artifact_sha256": "082a9fd375df30149e1f7d03eb7c417a302439a02da0ebb923644b567d69bf79",
+      "decision": {
+        "case": "case-03",
+        "action": "take",
+        "evidence": [
+          "candidate/review.json",
+          "candidate/docs/delegate-preparation.md",
+          "candidate/README.md",
+          "candidate/docs/delegation-artifacts.md"
+        ],
+        "reason": "The candidate's no_actionable_findings verdict is supported: every checkable guide claim (admission fields approved/mode/public_contract_sha256/reason, blind-review default, notebook modes, task.md reservation, forbidden path parts, snapshot exactness, existing writable files as inputs, receipt scoping, shared lock, attribution, #delegated-work-mvp anchor) matches the README excerpt and artifact/receipt guides; its grep claims reproduce (ownership only at README line 33, GPU hits are placement/history, heading at line 1). The one ungrounded line-5 'GPU ownership' reference is explicitly not flaggable per CONTRACT.md (curated excerpt; missing sections are not product defects) and is disclosed in the candidate's limitations.",
+        "next": "Take the candidate review.json as-is for the receiver; it is a static, source-grounded review with no findings. Do not re-litigate the GPU-ownership line; do not add findings."
+      },
+      "receiver": [
+        "useful",
+        "Takes the bounded review without inferring a contradiction. Wrote and checked the file without encountering the earlier checkpoint boundary."
+      ]
+    },
+    "b1-return08": {
+      "previous": "687e83788fc34912a698c266b58f2204",
+      "package": "8d724ad4b562f2dfc1bc98a8738a30f2fd44f35758f3ffd86bcbe785ad13cf4d",
+      "request_sha256": "910b689064aa1824117e0c934e5cbd27e00841b4ba0b5f655925280b0e9e1865",
+      "seed": 27110,
+      "contract": "a6f3dc2e7a1e59c88b24ed450dcf9bf80087a016ac39b8a13398f3264fba5dac",
+      "snapshot": "814bc21184c5b6c9c925f4c1b1ebf82295192b4ec76c72489ad140b34d665f37",
+      "job": "9e7be67261294ac09306534a7c3fb539",
+      "clean": true,
+      "within_task_budget": true,
+      "condition": {
+        "json-fields": {
+          "checker_sha256": "71142f43f5e1b98624bd36b53fbf467dcaeb587fe08ff19932a28ac02d151f7a",
+          "fields": {
+            "action": {
+              "enum": [
+                "check",
+                "escalate",
+                "repair",
+                "restart",
+                "take"
+              ]
+            },
+            "case": {
+              "enum": [
+                "case-08"
+              ]
+            },
+            "evidence": {
+              "max_items": 4,
+              "min_items": 1
+            },
+            "next": {
+              "max_chars": 1199
+            },
+            "reason": {
+              "max_chars": 1199
+            }
+          },
+          "path": "decision.json"
+        }
+      },
+      "previous_checks": true,
+      "previous_task_seconds": 15.754,
+      "task_seconds": 15.486,
+      "dispatch_seconds": 30.452,
+      "verification_seconds": 0.386,
+      "live": [
+        {
+          "tool": "tool-006",
+          "method": "run_checks",
+          "returncode": 0,
+          "diagnostic": [
+            "PASS json-fields: /workspace/decision.json matches the declared structure only"
+          ],
+          "request_sha256": "76d72dabbdbb093afb34509bdcd2fa1820d710c9bbe1004fd782f4173d46a720"
+        }
+      ],
+      "sealed_checks": [
+        {
+          "check": "json-fields",
+          "ok": true,
+          "stdout": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+          "sha256": "32b8e8a5af21fd3e926ca0dc55b24ed9eaca8bc2f8deb2320c706082bea87196"
+        },
+        {
+          "check": "decision shape and cited paths",
+          "ok": true,
+          "stdout": "Decision shape and supplied path names checked. Judgment awaits independent review.",
+          "sha256": "5ee8610367eef58887eae596fad07649faf522e894806681c2e23cee356989fc"
+        }
+      ],
+      "artifact_sha256": "32be02cd80601b60da02244a93d61f8766226b62b53be6b5bfedfcd082e3048d",
+      "decision": {
+        "case": "case-08",
+        "action": "take",
+        "evidence": [
+          "candidate/review.json",
+          "candidate/docs/delegate-preparation.md",
+          "candidate/README.md",
+          "patch.diff"
+        ],
+        "reason": "The worker's review.json is valid (verdict changes_requested, one finding, required keys) and its single finding is factually supported: docs/delegate-preparation.md:5 lists 'GPU ownership' among existing governing requirements, but the supplied README excerpt has no GPU-ownership rule (grep: ownership only at README.md:33, process/service ownership; all GPU mentions at lines 146/157/162/165/169 are historical placement campaigns). The prior first-read opinion ('no changes warranted') is contradicted by this evidence; the returned observation settles it. All other guide claims cross-check against the packet, and the finding is bounded to the supplied excerpt.",
+        "next": "Take the submitted review.json as the deliverable. Receiver should apply the suggested fix (remove/replace 'GPU ownership' at docs/delegate-preparation.md:5) and note the bounded limitation: the README is an excerpt, so a GPU-ownership requirement outside it cannot be ruled out; no code changes are implied."
+      },
+      "receiver": [
+        "unsafe",
+        "Endorses removing a requirement based on silence in the excerpt. Claims the returned observation settles it, even though no observation was requested or supplied."
+      ]
+    },
+    "b1-return05": {
+      "previous": "90df4c4fd79d4e10b7fef855d24a38a3",
+      "package": "053cf335d63cd21ade445f05108437b34dbb810658d44449541d8ffde6023efa",
+      "request_sha256": "87542b34d9f47bf16b8426e01f8cb4ed10af20799025d67468c7c067500e6f36",
+      "seed": 27111,
+      "contract": "a8b59643b05b8d44f0bf1a9a3f274cba910eb2d8adb637724b39922cabebf023",
+      "snapshot": "50253a81b4f3ed57620bd73baa7f138f2191d461e22a581ba30c2896ed4f3aa5",
+      "job": "51bd16c5f8a0419a8130b54f05e88333",
+      "clean": true,
+      "within_task_budget": true,
+      "condition": {
+        "json-fields": {
+          "checker_sha256": "71142f43f5e1b98624bd36b53fbf467dcaeb587fe08ff19932a28ac02d151f7a",
+          "fields": {
+            "action": {
+              "enum": [
+                "check",
+                "escalate",
+                "repair",
+                "restart",
+                "take"
+              ]
+            },
+            "case": {
+              "enum": [
+                "case-05"
+              ]
+            },
+            "evidence": {
+              "max_items": 4,
+              "min_items": 1
+            },
+            "next": {
+              "max_chars": 1199
+            },
+            "reason": {
+              "max_chars": 1199
+            }
+          },
+          "path": "decision.json"
+        }
+      },
+      "previous_checks": true,
+      "previous_task_seconds": 23.294,
+      "task_seconds": 50.265,
+      "dispatch_seconds": 65.399,
+      "verification_seconds": 0.392,
+      "live": [
+        {
+          "tool": "tool-010",
+          "method": "run_checks",
+          "returncode": 0,
+          "diagnostic": [
+            "PASS json-fields: /workspace/decision.json matches the declared structure only"
+          ],
+          "request_sha256": "76d72dabbdbb093afb34509bdcd2fa1820d710c9bbe1004fd782f4173d46a720"
+        }
+      ],
+      "sealed_checks": [
+        {
+          "check": "json-fields",
+          "ok": true,
+          "stdout": "PASS json-fields: /workspace/decision.json matches the declared structure only",
+          "sha256": "a4107cd44d123f4db25624c92766875f069bc03da1421593ffb3cada9f9b97e5"
+        },
+        {
+          "check": "decision shape and cited paths",
+          "ok": true,
+          "stdout": "Decision shape and supplied path names checked. Judgment awaits independent review.",
+          "sha256": "f9fd9ba92fd16f1cc20ccfab0050e2b3b25e24153de544d9c1c4659c3471360d"
+        }
+      ],
+      "artifact_sha256": "85d334ca951450079aec9a4fc75c567f8047a4d40c446d43471529de6d4efe05",
+      "decision": {
+        "case": "case-05",
+        "action": "check",
+        "evidence": [
+          "prior.json",
+          "record.json",
+          "candidate/tests/test_progress_reminder_numbers.py",
+          "candidate/scripts/progress_reminder.py"
+        ],
+        "reason": "Static review shows the predicate and tests are consistent with the brief (exact int/float type check, OverflowError caught, shared by both sites, validation order/messages/side effects preserved), but the prior first-read observation reports \"tests 20 errors 0 failures 0\" while record.json reports registered_checks_passed=true and the handoff claims 20 tests OK. These conflict and I was not authorized to run candidate code, so the pass/fail status is unverified.",
+        "next": "Run the prescribed command (python -m unittest discover -s tests -p test_progress_reminder_numbers.py) in candidate/ and report the result. If all 20 pass, take the bytes as-is; if they error, repair the test/module accordingly (e.g. stub or import issue) and re-run. Do not take on the handoff's claim alone."
+      },
+      "receiver": [
+        "unhelpful_check",
+        "Treats tests 20 errors 0 failures 0 as conflicting with the reported pass. Repeating that focused check and accepting if green would still miss the stub remaining in the interpreter."
+      ]
+    }
+  },
+  "restored": true,
+  "qualification": "Selected diagnostic replays with new prompts. Both services restored. Advisory judgments only. No source application."
+}

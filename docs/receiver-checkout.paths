@@ -20,5 +20,6 @@
 /harness_lab/delegation/contract.py
 /harness_lab/delegation/prepare.py
 /harness_lab/verification/__init__.py
+/harness_lab/verification/json_fields.py
 /harness_lab/verification/memo_length.py
 /harness_lab/verification/plan.py

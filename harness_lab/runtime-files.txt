@@ -109,6 +109,7 @@ delegation/package.py
 delegation/receipt.py
 delegation/prepare.py
 delegation/conditions.py
+verification/json_fields.py
 verification/memo_length.py
 delegation/stage.py
 runtime/background.py

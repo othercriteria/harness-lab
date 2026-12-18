@@ -72,3 +72,24 @@ Mapping saved about 5 seconds of loading over eight warm jobs. Differences in ta
 Keep the first opinion available to the receiver. On disagreement, show which observation supposedly overturned it and whether that observation was already available. A second opinion that repeats a true but irrelevant observation can be worse than the first. Before investing in a general controller, try giving the reviewer the interpreter observation directly. That separates recognizing the problem from deciding which check to request.
 
 [All recommendations, receiving judgments, costs and job links](../../results/maintainer-first-read-216.json) · [Prepare a case](../../examples/maintainer-decisions/README.md) · [Assignment design](../assignments.md)
+
+## Follow-up on public JSON checks
+
+We replayed all four malformed or missing submissions and one false accept for each defective candidate. The [new public condition](../delegate-preparation.md#give-worker-a-checkable-json-deliverable) declares the case, action choices, citation count and text limits. The adviser can run it before handing off. Verifier independently reruns it on sealed bytes and also checks that cited paths exist in the packet.
+
+First we replayed the original outputs through both sandboxes. Both identified the missing file and the three overlong lists. Removing one citation made a copy pass. Restoring the fifth citation after a passing Worker check made Verifier fail again. A separate scripted contradiction ended with a valid blocked handoff and a missing-file diagnostic. Neither a pass nor a blocker authorized application.
+
+Then we ran Swift-Inkling again with the same submitted bytes, prior opinions, seeds, recipes and ceilings. The public rule and instructions to check the file and resume an interrupted write changed the prompt. All six jobs ran the checker once, five via `run_checks` and one via Bash. All six passed on their first check and again in verification. We saw no live repair after a failed check.
+
+| Previous outcome | Live replays | Receiving judgment |
+| --- | ---: | --- |
+| Five citations on case 03 | 3 | All cited four paths and chose the sound review. Two also doubted an accurate file read. |
+| Missing decision on case 03 | 1 | Submitted a sound decision. This run never encountered the earlier checkpoint boundary. |
+| Unsupported finding on case 08 | 1 | Still advised taking it. Said the returned observation settled the issue even though none was requested. |
+| Missed test interference on case 05 | 1 | Asked for a redundant check. Read `tests 20 errors 0 failures 0` as inconsistent with a pass and would take the patch after repeating the same focused test. |
+
+Total task time was 228.5 seconds, compared with 225.0 seconds for those six earlier jobs. The small difference hides large swings in both directions. Selected failures, changed prompts and variable trajectories preclude an estimate of reliability gain or checker overhead. The four-path limit remains in the example for comparability. No evidence here establishes four as an optimal limit.
+
+Keep the public check for this assignment. After the replays we clarified the `task.md` mapping and the meaning of a null observation in future briefs. The table predates those wording changes. For the next evidence experiment, label each count explicitly and distinguish a request for evidence from a check that would resolve the actual risk.
+
+[Six replays, original job links, CPU controls and separate receiving judgments](../../results/public-json-fields-187.json) · [Issue 187](https://github.com/othercriteria/harness-lab/issues/187)

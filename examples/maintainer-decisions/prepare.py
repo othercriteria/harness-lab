@@ -21,6 +21,8 @@ from harness_lab.delegation.contract import (
 from harness_lab.delegation.job import RUNS, STORE, TRIAL_PATH
 from harness_lab.delegation.stage import stage
 
+from .check import decision_conditions
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -75,13 +77,17 @@ def prepare(job_id, output, *, case, recipe, reason, store=STORE, runs=RUNS):
             inputs = sorted(tree_files(directory))
             snapshot = create_snapshot(directory, inputs, writes, output / "source")
         brief = (HERE / "brief.md").read_text()
-        contract = public_contract_id(snapshot["snapshot_id"], brief)
+        conditions = decision_conditions(case)
+        contract = public_contract_id(
+            snapshot["snapshot_id"], brief, public_conditions=conditions
+        )
         private = output / "packet.json"
         private.write_text(
             json.dumps({"case": case, "inputs": inputs}, sort_keys=True) + "\n"
         )
         spec = {
             "label": f"Maintainer decision {case}",
+            "public_conditions": conditions,
             "brief": brief,
             "recipe_id": recipe,
             "input_files": inputs,

@@ -99,6 +99,39 @@ stale after an edit. Worker can still hand off an overlong memo and explain
 what remains. The Maintainer reviews both the measured limit and the substance
 of the memo before accepting it.
 
+### Give Worker a checkable JSON deliverable
+
+For a flat report, declare the exact fields and one rule per field. For example, this assignment permits two decisions and requires one to four distinct citations.
+
+```json
+{
+  "public_conditions": {
+    "json-fields": {
+      "path": "decision.json",
+      "fields": {
+        "action": {"enum": ["take", "repair"]},
+        "evidence": {"min_items": 1, "max_items": 4},
+        "reason": {"max_chars": 1199}
+      }
+    }
+  }
+}
+```
+
+Include the path in `allowed_write_paths`. The file must be one UTF-8 JSON object of at most 16,384 bytes. Extra, missing and repeated fields fail. All limits are inclusive.
+
+| Rule | Required value |
+| --- | --- |
+| `enum` | One of the listed strings, matching exactly. |
+| `max_chars` | Nonblank text within the limit, counted in Unicode code points. |
+| `min_items` and `max_items` | An array of distinct, nonblank strings within the count limits. |
+
+A declaration supports 1 to 32 fields and up to 4,096 bytes of canonical field rules. Use ASCII letters, digits, hyphens and underscores for field names (1 to 64 characters). An enum permits 1 to 32 distinct identifiers of up to 80 characters, also allowing periods. Text limits range from 1 to 16,384 and list bounds from 0 to 256. All values and rules are public. Keep private expectations out of them.
+
+Worker can run `/bin/python3 -I -S /conditions/json_fields.py` with `run_checks` from `.`. For example, the checker reports `evidence has 5 entries, maximum 4`. Worker can revise the file and run it again. A pending write at a checkpoint requires a continuation. Worker can still report a supported blocker without a file. Verifier records the missing deliverable independently.
+
+You can combine this condition with `memo-length`. Both count toward the verification plan's 16 checks and share its time allowance. The frozen checker and declaration run again on the sealed submission. A passing list of citations can still name nonexistent files. The [Maintainer example](../examples/maintainer-decisions/README.md) checks membership separately and leaves the truth of the claims to the receiver.
+
 ### Include GitHub Issues in a planning assignment
 
 From the authenticated Maintainer shell, select the issues needed for the assignment. To write issues 34 and 35 to a new file in the staging directory named by `$packet`, run
