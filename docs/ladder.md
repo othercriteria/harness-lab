@@ -33,14 +33,16 @@ The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Gi
 
 ## Preview and run a rung
 
-In a [configured dev shell](operations.md#select-a-host-profile) with an explicit GPU profile, preview the exact launch. After the operator preflight, omit `--dry-run` to start the campaign. Choose a fresh output directory for each run.
+Run `python3 -S scripts/lab.py ladder --list-tasks` to see which tasks have a selected recipe. For the full task catalog, use `python3 -S scripts/lab.py pilot --list-tasks`.
+
+To preview a rung, set the [storage root and GPU host profile](operations.md#select-a-host-profile). The profile determines which guards appear in the command. You can inspect the plan before installing the runtime or accessing a GPU.
 
 ```sh
-python scripts/lab.py ladder frame-decoder-focused --seeds 23301 23302 \
+python3 -S scripts/lab.py ladder frame-decoder-focused --seeds 23301 23302 \
   --output "$LOCAL_HARNESS_ROOT/runs/frame-local-001" --dry-run
 ```
 
-For a new workstation, check that the selected profile fits and its backend and weight locations are available before spending GPU time. A dry run previews the launch arguments. It cannot establish GPU fit or model quality.
+Before launching, finish setup and operator preflight in the dev shell. Check that the selected model fits and its backend and weights are available. Then omit `--dry-run` and use a fresh output directory for each campaign.
 
 ## Why independent review matters
 

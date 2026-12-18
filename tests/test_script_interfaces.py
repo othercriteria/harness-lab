@@ -8,6 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from harness_lab.runtime.protocol import profiles, protocols, tasks
+
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
 
@@ -17,12 +19,17 @@ class ScriptInterfaceTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.cwd = Path(temp.name)
 
-    def invoke(self, name, *args):
+    def invoke(self, name, *args, host=None):
+        env = os.environ.copy()
+        if host is None:
+            env.pop("LOCAL_HARNESS_HOST_PROFILE", None)
+        else:
+            env["LOCAL_HARNESS_HOST_PROFILE"] = host
         return subprocess.run(
             [sys.executable, "-EBS", SCRIPTS / name, *args],
             cwd=self.cwd,
             # No service, GPU or external binary is needed for these commands.
-            env=os.environ
+            env=env
             | {
                 "PATH": str(self.cwd),
                 "LOCAL_HARNESS_ROOT": str(self.cwd / "store"),
@@ -48,6 +55,94 @@ class ScriptInterfaceTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn(f"lab.py {command}", result.stdout)
                 self.assertIn(expected, result.stdout)
+
+    def test_catalogs_are_opt_in_and_match_the_command(self):
+        recipes = SCRIPTS.parent / "configs/ladder-recipes-v2.json"
+        ladder = json.loads(recipes.read_text())
+        for command, kind, expected in (
+            ("ladder", "task", list(ladder["tasks"])),
+            ("pilot", "profile", profiles()),
+            ("pilot", "task", tasks()),
+            ("pilot", "protocol", protocols()),
+        ):
+            with self.subTest(command=command, kind=kind):
+                result = self.invoke("lab.py", command, f"--list-{kind}s")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), expected)
+        self.assertFalse((self.cwd / "store").exists())
+
+    def test_invalid_selection_points_to_the_matching_list(self):
+        for entry, args, kind in (
+            ("lab.py", ["ladder"], "task"),
+            ("lab.py", ["pilot", "--profile"], "profile"),
+            ("lab.py", ["pilot", "--tasks", "config-overlay"], "task"),
+            ("lab.py", ["pilot", "--protocol"], "protocol"),
+            ("launch_pilot.py", ["--profile"], "profile"),
+            ("serve_trial.py", ["--tasks"], "task"),
+            ("run_trial.py", ["--protocol"], "protocol"),
+        ):
+            with self.subTest(entry=entry, args=args):
+                result = self.invoke(entry, *args, "typo")
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertLess(len(result.stderr), 1200)
+                self.assertIn(f"unknown {kind} 'typo'", result.stderr)
+                self.assertIn(f"--list-{kind}s", result.stderr.splitlines()[-1])
+
+    def test_preview_needs_explicit_gpu_policy_but_no_gpu_or_setup(self):
+        for args, task in (
+            (["ladder", "frame-decoder-focused"], "frame-decoder-focused"),
+            (["pilot", "--profile", "qwen36-instruct"], "config-overlay"),
+        ):
+            with self.subTest(command=args[0]):
+                preview = [
+                    *args,
+                    "--seeds",
+                    "23301",
+                    "23302",
+                    "--output",
+                    "store/runs/preview",
+                    "--dry-run",
+                ]
+                missing = self.invoke("lab.py", *preview)
+                self.assertEqual(missing.returncode, 2, missing.stderr)
+                self.assertLess(len(missing.stderr), 1000)
+                self.assertIn("LOCAL_HARNESS_HOST_PROFILE=dedicated", missing.stderr)
+                self.assertIn("LOCAL_HARNESS_HOST_PROFILE=skaia", missing.stderr)
+                cpu = self.invoke("lab.py", *preview, host="cpu")
+                self.assertEqual(cpu.returncode, 2, cpu.stderr)
+                self.assertIn("GPU", cpu.stderr)
+                result = self.invoke("lab.py", *preview, host="dedicated")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                plan = json.loads(result.stdout)
+                self.assertEqual(Path(plan[1]).name, "with_dedicated_gpu.py")
+                self.assertIn("--require-inherited-gpu-lock", plan)
+                self.assertEqual(plan[plan.index("--tasks") + 1], task)
+                start = plan.index("--seeds") + 1
+                self.assertEqual(plan[start : start + 2], ["23301", "23302"])
+                self.assertEqual("--prefix-warmup-request" in plan, args[0] == "ladder")
+                self.assertFalse((self.cwd / "store").exists())
+
+    def test_unconfigured_checkout_explains_setup_and_allows_preview(self):
+        scripts = self.cwd / "scripts"
+        scripts.mkdir()
+        for name in ("lab.py", "harness_lab.py"):
+            (scripts / name).write_bytes((SCRIPTS / name).read_bytes())
+        (self.cwd / "harness_lab").symlink_to(SCRIPTS.parent / "harness_lab")
+        args = [
+            scripts / "lab.py",
+            "pilot",
+            "--profile",
+            "qwen36-instruct",
+            "--output",
+            "store/runs/preview",
+        ]
+        result = self.invoke(*args, host="dedicated")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("lab.py setup", result.stderr)
+        self.assertIn("--dry-run", result.stderr)
+        preview = self.invoke(*args, "--dry-run", host="dedicated")
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertFalse((self.cwd / "store").exists())
 
     def test_job_options_belong_to_their_operation(self):
         result = self.invoke("delegate_job.py", "cancel", "--help")

@@ -7,16 +7,14 @@ import shutil
 from pathlib import Path
 
 from harness_lab.runtime import host_policy
+from harness_lab.runtime.cli import add_pilot_arguments
 from harness_lab.runtime.protocol import (
     RUNS_ROOT,
     admit_tasks,
     campaign_timeout,
     load_protocol,
-    profiles,
-    protocols,
     require_task_protocol,
     server_resources,
-    tasks,
 )
 from harness_lab.runtime.sandbox import write_json
 from harness_lab.runtime.sources import copy_package
@@ -25,46 +23,17 @@ from harness_lab.verification.fixtures import manifest
 PROJECT = Path(__file__).resolve().parents[2]
 
 
-def add_run_arguments(parser):
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--seeds", nargs="+", type=int, default=[42])
-    parser.add_argument(
-        "--weight-verification", choices=("full", "metadata"), default="full"
-    )
-
-
-def add_pilot_arguments(parser):
-    add_run_arguments(parser)
-    parser.add_argument("--profile", choices=profiles(), required=True)
-    parser.add_argument(
-        "--tasks",
-        nargs="+",
-        choices=tasks(),
-        default=["config-overlay"],
-    )
-    parser.add_argument("--protocol", choices=protocols(), default="mvp")
-    parser.add_argument("--prefix-warmup-request", type=Path)
-    parser.add_argument(
-        "--split", choices=["development", "reserved"], default="development"
-    )
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    add_pilot_arguments(parser)
-    args = parser.parse_args()
-    try:
-        host = host_policy.gpu_profile()
-    except ValueError as error:
-        parser.error(str(error))
-    if args.prefix_warmup_request:
+def launch_plan(args):
+    """Validate the selections and construct the exact command without side effects."""
+    host = host_policy.gpu_profile()
+    warmup = args.prefix_warmup_request
+    if warmup:
         from harness_lab.inference.prefix_warmup import initial_request
 
         if len(args.tasks) != 1:
-            parser.error("Prefix warm-up requires one task per campaign")
-        args.prefix_warmup_request = args.prefix_warmup_request.resolve(strict=True)
-        initial_request(json.loads(args.prefix_warmup_request.read_text()))
+            raise ValueError("Prefix warm-up requires one task per campaign")
+        warmup = warmup.resolve(strict=True)
+        initial_request(json.loads(warmup.read_text()))
     admit_tasks(args.tasks, args.split)
     limits = load_protocol(args.protocol)
     for task in args.tasks:
@@ -77,13 +46,13 @@ def main():
         len(args.tasks) * len(args.seeds),
         resources["setup_allowance_seconds"],
     )
-    if args.prefix_warmup_request:
+    if warmup:
         from harness_lab.inference.prefix_warmup import TIMEOUT_SECONDS
 
         budget += TIMEOUT_SECONDS + 30
     output = args.output.resolve()
     if not output.is_relative_to(RUNS_ROOT) or output.exists():
-        parser.error("Use a fresh directory under project bulk runs")
+        raise ValueError(f"Use a fresh output directory under {RUNS_ROOT}")
     python = str(PROJECT / ".venv/bin/python")
     command = [
         python,
@@ -103,8 +72,8 @@ def main():
         "--seeds",
         *map(str, args.seeds),
     ]
-    if args.prefix_warmup_request:
-        command.extend(["--prefix-warmup-request", str(args.prefix_warmup_request)])
+    if warmup:
+        command.extend(["--prefix-warmup-request", str(warmup)])
     wrappers = [
         (
             "with_memory_scope.py",
@@ -153,6 +122,14 @@ def main():
             "--",
             *command,
         ]
+    return output, command
+
+
+def run(parser, args):
+    try:
+        output, command = launch_plan(args)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     if args.dry_run:
         print(json.dumps(command, indent=2))
         return
@@ -169,6 +146,12 @@ def main():
     write_json(output / "inputs.json", manifest(inputs))
     write_json(output / "command.json", command)
     os.execv(command[0], command)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_pilot_arguments(parser)
+    return run(parser, parser.parse_args())
 
 
 if __name__ == "__main__":

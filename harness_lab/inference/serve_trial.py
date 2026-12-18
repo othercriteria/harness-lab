@@ -16,6 +16,7 @@ from pathlib import Path
 from harness_lab.inference.registry import record_campaign, verify_weight
 from harness_lab.runtime import host_policy
 from harness_lab.runtime import ollama as lifecycle
+from harness_lab.runtime.cli import add_pilot_arguments
 from harness_lab.runtime.control import RunCancelled, cancellation, defer_launch_signals
 from harness_lab.runtime.host_memory import sample as host_memory_sample
 from harness_lab.runtime.paths import (
@@ -28,10 +29,7 @@ from harness_lab.runtime.protocol import (
     RUNS_ROOT,
     admit_tasks,
     load_protocol,
-    profiles,
-    protocols,
     server_resources,
-    tasks,
 )
 from harness_lab.runtime.sandbox import protected_cleanup, write_json
 
@@ -204,20 +202,7 @@ def require_safe_trial(trial, returncode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=profiles(), required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument(
-        "--tasks", nargs="+", choices=tasks(), default=["config-overlay"]
-    )
-    parser.add_argument("--protocol", choices=protocols(), default="mvp")
-    parser.add_argument("--seeds", nargs="+", type=int, default=[42])
-    parser.add_argument("--prefix-warmup-request", type=Path)
-    parser.add_argument(
-        "--weight-verification", choices=("full", "metadata"), default="full"
-    )
-    parser.add_argument(
-        "--split", choices=["development", "reserved"], default="development"
-    )
+    add_pilot_arguments(parser, allow_preview=False)
     args = parser.parse_args()
     profile_name = host_policy.gpu_profile()
     if args.prefix_warmup_request and len(args.tasks) != 1:
