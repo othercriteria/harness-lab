@@ -185,3 +185,22 @@ digest = "a2c0f39e3ab04e67ac6e49cad9167bb0d987babe32511768c01aa0c6905a875f"
 artifacts = ["/app/jump_analyzer.py"]
 pip = ["toml==0.10.2", "pillow==11.3.0"]
 verifier_extra = ["toml==0.10.2", "opencv-contrib-python==4.11.0.86"]
+
+[tune-mjcf]
+numerical_threads = 1
+digest = "56c197739db2db79562384581fcc9d3d71e6c171bf052104b1a7ee0282e7c3cf"
+artifacts = ["/app/model.xml", "/app/model_ref.xml"]
+verifier_extra = ["mujoco==3.3.5"]
+
+[bn-fit-modify]
+numerical_threads = 1
+digest = "5aeb11ca6e802b83816c9a31f055ac9d028309a853509400c2e3139ac2d8380d"
+artifacts = ["/app/learned_dag.csv", "/app/intervened_dag.csv", "/app/final_bn_sample.csv"]
+verifier_extra = ["pandas==2.3.2", "scipy==1.16.1"]
+
+[path-tracing]
+numerical_threads = 1
+digest = "4b44725102cd627dfa895191a5a30d16dae3c5623bb43da6459f79135db6b482"
+artifacts = ["/app/image.c"]
+apt = ["python3", "python3-pil", "python3-numpy"]
+verifier_extra = ["pillow==11.2.1", "numpy==2.3.1"]

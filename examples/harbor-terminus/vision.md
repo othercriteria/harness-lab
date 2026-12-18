@@ -6,7 +6,7 @@ The opt-in `view_image` tool gives a Harbor Worker a visual observation of a wor
 
 ## Run it
 
-Prepare a task using the [Harbor guide](README.md#set-up-a-task-by-name). The [offline overlays](overlays.toml) provide Pillow for the decoder in five task images.
+Prepare a task using the [Harbor guide](README.md#set-up-a-task-by-name). The [offline overlays](overlays.toml) provide Pillow for the decoder in these task images.
 
 | Task | What the agent can inspect |
 | --- | --- |
@@ -15,6 +15,7 @@ Prepare a task using the [Harbor guide](README.md#set-up-a-task-by-name). The [o
 | `video-processing` | Frames from a public example of an athlete jumping a hurdle. The submitted program must also handle another video it never sees during development. |
 | `chess-best-move` | A supplied board image and any crops the agent makes. |
 | `gcode-to-text` | Plots the agent renders from machine instructions. |
+| `path-tracing` | PNG conversions or crops of the supplied PPM and the agent’s reconstructed scene. |
 
 The pseudocode and transcription overlays include Tesseract in every arm, including text controls. The hurdle task permits OpenCV, NumPy and TOML in the submitted program. Tools and verifiers run offline.
 
