@@ -45,6 +45,7 @@ from harness_lab.context.observations import ObservationHistory
 from harness_lab.context.recovery import FreshContext
 from harness_lab.context.resumption_digest import from_snapshots
 from harness_lab.inference.http import NoRedirect
+from harness_lab.inference.preloop import REPLY_FLOOR
 from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop, deadline
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
@@ -55,6 +56,8 @@ from harness_lab.tools.command_timeout import effective_timeout
 MAX_COMMAND_SECONDS = 120
 # Container cleanup allows three seconds. Leave time to return the observation.
 COMMAND_RETURN_RESERVE_SECONDS = 5
+# Roughly the upper quartile of measured Harbor handoff generation times.
+HANDOFF_SECONDS = 8
 
 
 class ContainerEnvironment(IsolatedEnvironment):
@@ -205,6 +208,7 @@ class ContainerEnvironment(IsolatedEnvironment):
                 MAX_COMMAND_SECONDS,
                 remaining,
                 reserve=COMMAND_RETURN_RESERVE_SECONDS,
+                handoff=HANDOFF_SECONDS,
             )
             budget = {
                 "command_budget": {
@@ -293,6 +297,25 @@ class CompletionHandler(urllib.request.HTTPHandler):
 
 
 class HarborModel(LocalModel):
+    def context_notice(self, report, remaining):
+        fresh = self.fresh_context
+        room = report["available_completion_tokens"]
+        if (
+            fresh is not None
+            and fresh.trigger == "context_headroom"
+            and fresh.reset_count == fresh.max_resets
+            and REPLY_FLOOR <= room <= fresh.headroom_tokens
+            and remaining >= REPLY_FLOOR
+        ):
+            return (
+                f"Last context window. No resets remain. Before this notice, {room} "
+                f"context tokens remained for ALL replies and tool results, with "
+                f"{remaining} generation tokens left. Save your best deliverable now "
+                "in the requested location. Keep any final check and its output short. "
+                "Reserve room for finish_attempt and report any gaps honestly."
+            )
+        return super().context_notice(report, remaining)
+
     def query(self, messages):
         self.control.check()
         with ExitStack() as stack:

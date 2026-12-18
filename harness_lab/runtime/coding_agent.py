@@ -215,6 +215,70 @@ class LocalModel:
             base = self.scope_runtime.project(messages, base)
         return self.preloop.project(base) if self.preloop else base
 
+    def context_notice(self, report, remaining):
+        available = report["available_completion_tokens"]
+        if (
+            not self.limits.get("context_budget_feedback", False)
+            or min(available, remaining) > 8192
+        ):
+            return None
+        measured = report["input_tokens_after"]
+        return (
+            "Harness budget notice (one-time): before this notice, the"
+            f" rendered prompt used {measured} tokens, leaving {available}"
+            " tokens of context after the safety reserve. The remaining"
+            f" total completion allowance was {remaining} tokens. This"
+            " notice and subsequent messages consume additional context."
+            " Resolve known discrepancies, perform proportionate final checks,"
+            " and explicitly submit when finished. Avoid speculative rewrites"
+            " or repeating checks without a concrete reason. This notice"
+            " does not certify correctness or extend any budget."
+        )
+
+    def add_budget_notice(self, messages, payload, report, remaining):
+        """Measure an advisory notice before committing it to the transcript."""
+        room = report["available_completion_tokens"]
+        if self.budget_feedback_sent or room <= 0:
+            return
+        feedback = self.context_notice(report, remaining)
+        if not feedback:
+            return
+        measured = report["input_tokens_after"]
+        detail = {
+            "input_tokens_before_notice": measured,
+            "context_headroom_before_notice": room,
+            "completion_tokens_remaining": remaining,
+        }
+        notice = {
+            "role": "user",
+            "content": feedback,
+            "extra": {"budget_notice": detail, "timestamp": time.time()},
+        }
+        candidate = dict(
+            payload,
+            messages=self.history.wire(self.request_messages([*messages, notice])),
+        )
+        try:
+            after = self.count_tokens(candidate, "budget-feedback")
+        except ContextRequestTooLarge:
+            report["budget_notice_skipped"] = "request byte limit"
+            return
+        available = room - (after - measured)
+        if available < min(REPLY_FLOOR, payload["max_tokens"]):
+            report["budget_notice_skipped"] = "reply headroom"
+            return
+        messages.append(notice)
+        self.budget_feedback_sent = True
+        payload["messages"] = candidate["messages"]
+        payload["max_tokens"] = min(report["requested_completion_tokens"], available)
+        report.update(
+            budget_notice=detail,
+            feedback_render_token_delta=after - measured,
+            input_tokens_after=after,
+            available_completion_tokens=available,
+            effective_completion_tokens=payload["max_tokens"],
+        )
+
     def query(self, messages):
         if self.scope_runtime is not None:
             self.scope_runtime.before_query(messages)
@@ -441,57 +505,7 @@ class LocalModel:
                 and self.scope_runtime.consider_context(messages, context_report)
             ):
                 return self.query(messages)
-            available = context_report["available_completion_tokens"]
-            if (
-                self.limits.get("context_budget_feedback", False)
-                and not self.budget_feedback_sent
-                and available > 0
-                and min(available, remaining) <= 8192
-            ):
-                measured = context_report["input_tokens_after"]
-                notice = {
-                    "role": "user",
-                    "content": (
-                        "Harness budget notice (one-time): before this notice, the"
-                        f" rendered prompt used {measured} tokens, leaving {available}"
-                        " tokens of context after the safety reserve. The remaining"
-                        f" total completion allowance was {remaining} tokens. This"
-                        " notice and subsequent messages consume additional context."
-                        " Resolve known discrepancies, perform proportionate final checks,"
-                        " and explicitly submit when finished. Avoid speculative rewrites"
-                        " or repeating checks without a concrete reason. This notice"
-                        " does not certify correctness or extend any budget."
-                    ),
-                    "extra": {
-                        "budget_notice": {
-                            "input_tokens_before_notice": measured,
-                            "context_headroom_before_notice": available,
-                            "completion_tokens_remaining": remaining,
-                        },
-                        "timestamp": time.time(),
-                    },
-                }
-                # Persist the notice in the outer history. Old messages, observations,
-                # and their archives remain unchanged; recount the actual rendered view.
-                messages.append(notice)
-                self.budget_feedback_sent = True
-                payload["messages"] = self.history.wire(self.request_messages(messages))
-                after_notice = self.count_tokens(payload, "budget-feedback")
-                available = (
-                    self.limits["context_capacity_tokens"]
-                    - after_notice
-                    - self.history.policy["safety_tokens"]
-                )
-                payload["max_tokens"] = max(
-                    0, min(context_report["requested_completion_tokens"], available)
-                )
-                context_report.update(
-                    budget_notice=notice["extra"]["budget_notice"],
-                    feedback_render_token_delta=after_notice - measured,
-                    input_tokens_after=after_notice,
-                    available_completion_tokens=available,
-                    effective_completion_tokens=payload["max_tokens"],
-                )
+            self.add_budget_notice(messages, payload, context_report, remaining)
             if self.preloop and self.preloop.message is None:
                 payload, selection = self.preloop.fit(
                     payload,

@@ -51,8 +51,10 @@ def command_timeouts(calls, maximum):
     return commands, overrides
 
 
-def effective_timeout(requested, default, maximum, remaining, *, reserve):
+def effective_timeout(requested, default, maximum, remaining, *, reserve, handoff=0):
     """Admit a synchronous command using the time available at dispatch."""
+    if type(handoff) is not int or handoff < 0:
+        raise ValueError("Invalid handoff allowance")
     if requested is not None and (
         type(requested) is not int or not 1 <= requested <= maximum
     ):
@@ -60,4 +62,9 @@ def effective_timeout(requested, default, maximum, remaining, *, reserve):
     seconds = default if requested is None else requested
     if remaining is None:
         return seconds
-    return max(0, min(seconds, int(remaining - reserve)))
+    # The cleanup reserve is mandatory. The handoff allowance shortens long
+    # waits but leaves a one-second save possible until the cleanup boundary.
+    available = int(remaining - reserve)
+    if available < 1:
+        return 0
+    return min(seconds, max(1, available - handoff))

@@ -1,0 +1,174 @@
+"""Replay late Harbor decisions with the real Worker adapter and no live tools."""
+
+import json
+import sys
+import tempfile
+import unittest
+from importlib import import_module
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+
+class HarborFinalTurnTests(unittest.TestCase):
+    def setUp(self):
+        example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
+        with patch.object(sys, "path", [str(example), *sys.path]):
+            self.worker = import_module("examples.harbor-terminus.worker_loop")
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.output = Path(directory.name)
+        self.env = self.worker.ContainerEnvironment(
+            "",
+            self.output,
+            dict(tool_timeout_seconds=10, tool_call_limit=256, max_command_bytes=32768),
+        )
+
+    def test_recheck_at_dispatch_after_killed_command_and_at_refusal(self):
+        self.env.agent_deadline = 100
+        now = Mock(return_value=65.3)
+
+        def remote(mode, args, *, timeout):
+            self.assertEqual(mode, "execute")
+            if timeout == 21:
+                now.return_value = 86.3
+                return dict(
+                    returncode=-9,
+                    stopped_by="tool_wall_limit",
+                    wall_seconds=21,
+                    quiescence=dict(verified=True, reaped_descendants=2),
+                )
+            self.assertEqual(timeout, 1)
+            return dict(returncode=0, quiescence=dict(verified=True))
+
+        with (
+            patch.object(self.worker.time, "monotonic", now),
+            patch.object(self.env, "remote", side_effect=remote) as dispatch,
+            patch.object(self.env, "check_identity", return_value={}),
+        ):
+            killed = self.env.execute(dict(command="slow", timeout_seconds=90))
+            self.assertEqual(killed["exception_info"], "tool_wall_limit")
+            self.assertEqual(killed["remaining_agent_seconds"], 13.7)
+            self.assertEqual(killed["process_cleanup"]["reaped_descendants"], 2)
+            now.return_value = 90.2
+            save = self.env.execute(dict(command="save"))
+            self.assertEqual(save["command_budget"]["effective_seconds"], 1)
+            now.return_value = 94.3
+            declined = self.env.execute(
+                dict(
+                    tool="run_checks",
+                    command="check",
+                    arguments=dict(command="check", cwd="."),
+                )
+            )
+            self.assertEqual(declined["exception_info"], "agent_time_reserve")
+            self.assertNotIn("check_record", declined)
+            self.assertFalse(list(self.env.checks.glob("c*.json")))
+            now.return_value = 100
+            with self.assertRaises(self.worker.DeadlineExceeded):
+                self.env.execute(dict(command="late"))
+            self.assertEqual(dispatch.call_count, 2)
+
+    def model(self):
+        model = self.worker.HarborModel(
+            "http://127.0.0.1:1",
+            "fake",
+            {},
+            dict(
+                total_completion_token_limit=131072,
+                max_completion_tokens_per_request=32768,
+                context_capacity_tokens=32768,
+                request_timeout_seconds=60,
+            ),
+            self.output,
+        )
+        model.control = Mock()
+        model.history = self.worker.ObservationHistory(
+            self.output, dict(mode="none", keep_recent=8, safety_tokens=256)
+        )
+        model.fresh_context = self.worker.FreshContext(
+            self.output,
+            dict(
+                trigger="context_headroom",
+                headroom_tokens=8192,
+                max_resets=8,
+                summary_checkpoint=True,
+                min_remaining_agent_seconds=60,
+            ),
+            self.env,
+            model=model,
+        )
+        model.fresh_context.sequence = model.fresh_context.reset_count = 8
+        model.fresh_context.attempted = True
+        model.fresh_context.decision = "applied"
+        return model
+
+    def test_notice_only_after_last_reset_with_room_to_act(self):
+        model = self.model()
+        for resets, room, remaining in [
+            (7, 7315, 13912),
+            (8, 8193, 13912),
+            (8, 131, 8916),
+            (8, 7315, 33),
+        ]:
+            model.fresh_context.reset_count = resets
+            self.assertIsNone(
+                model.context_notice(dict(available_completion_tokens=room), remaining)
+            )
+
+    def test_advisory_never_displaces_a_usable_reply_or_breaks_the_byte_cap(self):
+        from harness_lab.inference.preloop import ContextRequestTooLarge
+
+        model = self.model()
+        messages = [
+            dict(role="system", content="system"),
+            dict(role="user", content="task"),
+        ]
+        for count, reason in [
+            (31550, "reply headroom"),
+            (ContextRequestTooLarge(), "request byte limit"),
+        ]:
+            report = dict(
+                input_tokens_after=31488,
+                available_completion_tokens=1024,
+                requested_completion_tokens=4096,
+            )
+            payload = dict(messages=messages.copy(), max_tokens=1024)
+            with patch.object(model, "count_tokens", side_effect=[count]):
+                model.add_budget_notice(messages, payload, report, 4096)
+            self.assertEqual(report["budget_notice_skipped"], reason)
+            self.assertEqual(len(messages), 2)
+            self.assertEqual(payload, dict(messages=messages, max_tokens=1024))
+            self.assertFalse(model.budget_feedback_sent)
+
+    def test_path_pressure_recounts_once_and_keeps_both_limits(self):
+        model = self.model()
+        model.calls = 136
+        model.completion_tokens = 131072 - 13912
+        messages = [
+            dict(role="system", content="system"),
+            dict(role="user", content="task"),
+        ]
+        # Stop at dispatch to inspect the exact payload, then prepare the next attempt.
+        with (
+            patch.object(
+                model, "count_tokens", side_effect=[25197, 25267, 25767]
+            ) as counts,
+            patch(
+                "urllib.request.OpenerDirector.open", side_effect=ConnectionRefusedError
+            ),
+        ):
+            for i, cap in [(137, 7245), (138, 6745)]:
+                with self.assertRaises(ConnectionRefusedError):
+                    model.query(messages)
+                req = json.loads(
+                    (self.output / f"request-{i}.request.json").read_bytes()
+                )
+                self.assertEqual(len(req["messages"]), 3)
+                self.assertIn("No resets remain", req["messages"][-1]["content"])
+                self.assertEqual(req["max_tokens"], cap)
+        report = json.loads((self.output / "context-137.json").read_bytes())
+        self.assertEqual(report["feedback_render_token_delta"], 70)
+        self.assertEqual(report["budget_notice"]["completion_tokens_remaining"], 13912)
+        self.assertEqual(counts.call_count, 3)
+        self.assertEqual(model.fresh_context.reset_count, 8)
+        self.assertEqual(self.env.calls, 0)

@@ -1,0 +1,729 @@
+{
+  "issue": 368,
+  "scope": "Registered Harbor panels on 2026-12-18. One record per completed outer h79 trial directory with agent/worker and result.json. Different recipes and policies, including failures. No comparative success estimate.",
+  "archive_sha256": "e7394aff680f6bdbf14e29455bc8c3722cd1fc5c7586b4e067898ce6b59f62b7",
+  "archive": {
+    "trials": 215,
+    "cmd_trials": 135,
+    "timed_handoffs": 149,
+    "median": 4.575,
+    "q3": 7.632,
+    "within8": 116,
+    "clamped": [
+      {
+        "panel": "harbor-cobol-001",
+        "trial": "h79-cobol-modernization-cobol-qwen-001",
+        "command_outcomes": [
+          "declined",
+          "returned"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 1.0,
+        "exports": [
+          "ok"
+        ],
+        "final_request": 61,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 62,
+            "asked_or_default_s": 10,
+            "old_s": 7,
+            "new_at_same_dispatch_s": 1,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 0.1426
+          },
+          {
+            "tool": 63,
+            "asked_or_default_s": 10,
+            "old_s": 5,
+            "new_at_same_dispatch_s": 1,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 0.0127
+          },
+          {
+            "tool": 64,
+            "asked_or_default_s": 10,
+            "old_s": 3,
+            "new_at_same_dispatch_s": 1,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 0.0101
+          },
+          {
+            "tool": 66,
+            "asked_or_default_s": 55,
+            "old_s": 0,
+            "new_at_same_dispatch_s": 0,
+            "stopped_by": "agent_time_reserve",
+            "returncode": -1,
+            "wall_s": null
+          }
+        ]
+      },
+      {
+        "panel": "harbor-vision-video-001",
+        "trial": "h79-extract-moves-from-video-stock-video-001",
+        "command_outcomes": [
+          "returned"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "failed"
+        ],
+        "final_request": 180,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 172,
+            "asked_or_default_s": 120,
+            "old_s": 101,
+            "new_at_same_dispatch_s": 93,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 60.5906
+          }
+        ]
+      },
+      {
+        "panel": "harbor-video-pids-350",
+        "trial": "h79-extract-moves-from-video-stock-video-pids-350",
+        "command_outcomes": [
+          "returned"
+        ],
+        "exit": "Submitted",
+        "handoff": true,
+        "reward": 0.0,
+        "exports": [
+          "ok"
+        ],
+        "final_request": 111,
+        "final_response": true,
+        "error": null,
+        "clamps": [
+          {
+            "tool": 107,
+            "asked_or_default_s": 10,
+            "old_s": 6,
+            "new_at_same_dispatch_s": 1,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 0.0186
+          }
+        ]
+      },
+      {
+        "panel": "harbor-vision-reset-gcode-344",
+        "trial": "h79-gcode-to-text-reset-vision-344",
+        "command_outcomes": [
+          "declined"
+        ],
+        "exit": "BudgetExceeded",
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "failed"
+        ],
+        "final_request": 176,
+        "final_response": true,
+        "error": "RuntimeError",
+        "clamps": [
+          {
+            "tool": 168,
+            "asked_or_default_s": 10,
+            "old_s": 0,
+            "new_at_same_dispatch_s": 0,
+            "stopped_by": "agent_time_reserve",
+            "returncode": -1,
+            "wall_s": null
+          }
+        ]
+      },
+      {
+        "panel": "harbor-vision-gcode-344",
+        "trial": "h79-gcode-to-text-stock-text-344",
+        "command_outcomes": [
+          "killed"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "failed"
+        ],
+        "final_request": 96,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 93,
+            "asked_or_default_s": 120,
+            "old_s": 82,
+            "new_at_same_dispatch_s": 74,
+            "stopped_by": "tool_wall_limit",
+            "returncode": -9,
+            "wall_s": 82.0622
+          }
+        ]
+      },
+      {
+        "panel": "harbor-pacing-260",
+        "trial": "h79-large-scale-text-editing-vim-worker-001",
+        "command_outcomes": [
+          "declined",
+          "killed"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "failed"
+        ],
+        "final_request": 96,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 86,
+            "asked_or_default_s": 60,
+            "old_s": 42,
+            "new_at_same_dispatch_s": 34,
+            "stopped_by": "tool_wall_limit",
+            "returncode": -9,
+            "wall_s": 42.0814
+          },
+          {
+            "tool": 87,
+            "asked_or_default_s": 10,
+            "old_s": 0,
+            "new_at_same_dispatch_s": 0,
+            "stopped_by": "agent_time_reserve",
+            "returncode": -1,
+            "wall_s": null
+          }
+        ]
+      },
+      {
+        "panel": "harbor-vim-worker-recipes-001",
+        "trial": "h79-large-scale-text-editing-vim-worker-64k-low-001",
+        "command_outcomes": [
+          "killed"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "failed"
+        ],
+        "final_request": 36,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 35,
+            "asked_or_default_s": 60,
+            "old_s": 42,
+            "new_at_same_dispatch_s": 34,
+            "stopped_by": "tool_wall_limit",
+            "returncode": -9,
+            "wall_s": 42.0514
+          }
+        ]
+      },
+      {
+        "panel": "harbor-vim-worker-recipes-001",
+        "trial": "h79-large-scale-text-editing-vim-worker-64k-medium-001",
+        "command_outcomes": [
+          "returned"
+        ],
+        "exit": "Submitted",
+        "handoff": true,
+        "reward": 1.0,
+        "exports": [
+          "ok"
+        ],
+        "final_request": 60,
+        "final_response": true,
+        "error": null,
+        "clamps": [
+          {
+            "tool": 55,
+            "asked_or_default_s": 10,
+            "old_s": 5,
+            "new_at_same_dispatch_s": 1,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 0.0036
+          }
+        ]
+      },
+      {
+        "panel": "harbor-fresh-026",
+        "trial": "h79-largest-eigenval-daisy-worker-001",
+        "command_outcomes": [
+          "returned"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "ok"
+        ],
+        "final_request": 47,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 43,
+            "asked_or_default_s": 40,
+            "old_s": 17,
+            "new_at_same_dispatch_s": 9,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 0.0983
+          }
+        ]
+      },
+      {
+        "panel": "harbor-sqlite-recovery-001",
+        "trial": "h79-sqlite-db-truncate-ink-worker-001",
+        "command_outcomes": [
+          "declined",
+          "returned"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "failed"
+        ],
+        "final_request": 66,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 58,
+            "asked_or_default_s": 10,
+            "old_s": 1,
+            "new_at_same_dispatch_s": 1,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 0.0148
+          },
+          {
+            "tool": 59,
+            "asked_or_default_s": 10,
+            "old_s": 0,
+            "new_at_same_dispatch_s": 0,
+            "stopped_by": "agent_time_reserve",
+            "returncode": -1,
+            "wall_s": null
+          }
+        ]
+      },
+      {
+        "panel": "harbor-discovery-357",
+        "trial": "h79-tune-mjcf-tune-357",
+        "command_outcomes": [
+          "declined",
+          "killed",
+          "returned"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "ok",
+          "ok"
+        ],
+        "final_request": 109,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 104,
+            "asked_or_default_s": 60,
+            "old_s": 49,
+            "new_at_same_dispatch_s": 41,
+            "stopped_by": null,
+            "returncode": 0,
+            "wall_s": 0.9298
+          },
+          {
+            "tool": 106,
+            "asked_or_default_s": 90,
+            "old_s": 29,
+            "new_at_same_dispatch_s": 21,
+            "stopped_by": "tool_wall_limit",
+            "returncode": -9,
+            "wall_s": 29.0417
+          },
+          {
+            "tool": 107,
+            "asked_or_default_s": 10,
+            "old_s": 0,
+            "new_at_same_dispatch_s": 0,
+            "stopped_by": "agent_time_reserve",
+            "returncode": -1,
+            "wall_s": null
+          }
+        ]
+      },
+      {
+        "panel": "harbor-compressor-001",
+        "trial": "h79-write-compressor-q38-worker-001",
+        "command_outcomes": [
+          "declined"
+        ],
+        "exit": null,
+        "handoff": false,
+        "reward": 0.0,
+        "exports": [
+          "failed"
+        ],
+        "final_request": 53,
+        "final_response": false,
+        "error": "AgentTimeoutError",
+        "clamps": [
+          {
+            "tool": 52,
+            "asked_or_default_s": 10,
+            "old_s": 0,
+            "new_at_same_dispatch_s": 0,
+            "stopped_by": "agent_time_reserve",
+            "returncode": -1,
+            "wall_s": null
+          }
+        ]
+      }
+    ],
+    "full_resets": [
+      {
+        "trial": "h79-chess-best-move-stock-worker-001",
+        "panel": "harbor-fresh-027b",
+        "exit": "RepeatedFormatError",
+        "status": [
+          "limit",
+          "reply context caps 395 → 344 → 293"
+        ],
+        "reward": 0.0,
+        "first_notice_request": 117,
+        "last_checkpoint_generation_s": 10.574,
+        "handoff": false,
+        "suffix": [
+          {
+            "request": 120,
+            "prompt": 32117,
+            "requested": 30267,
+            "used": 395,
+            "capacity": 32768,
+            "safety": 256
+          },
+          {
+            "request": 121,
+            "prompt": 32168,
+            "requested": 29872,
+            "used": 344,
+            "capacity": 32768,
+            "safety": 256
+          },
+          {
+            "request": 122,
+            "prompt": 32219,
+            "requested": 29528,
+            "used": 293,
+            "capacity": 32768,
+            "safety": 256
+          }
+        ]
+      },
+      {
+        "trial": "h79-chess-best-move-varloop-worker-001",
+        "panel": "harbor-fresh-027b",
+        "exit": "BudgetExceeded",
+        "status": [
+          "limit",
+          "context limit reached"
+        ],
+        "reward": 0.0,
+        "first_notice_request": 199,
+        "last_checkpoint_generation_s": 9.005,
+        "handoff": false
+      },
+      {
+        "trial": "h79-layout-config-recreation2-layout-budget-worker-900",
+        "panel": "native-084-budget-001",
+        "exit": "LimitsExceeded",
+        "status": [
+          "limit",
+          "model request limit reached (128/128)"
+        ],
+        "reward": 0.0,
+        "first_notice_request": null,
+        "last_checkpoint_generation_s": 10.635,
+        "handoff": false
+      },
+      {
+        "trial": "h79-path-tracing-path-357",
+        "panel": "harbor-discovery-357",
+        "exit": "RepeatedFormatError",
+        "status": [
+          "limit",
+          "reply context caps 131 → 82 → 33"
+        ],
+        "reward": 0.0,
+        "first_notice_request": 137,
+        "last_checkpoint_generation_s": 10.746,
+        "handoff": false,
+        "suffix": [
+          {
+            "request": 144,
+            "prompt": 32381,
+            "requested": 8916,
+            "used": 131,
+            "capacity": 32768,
+            "safety": 256
+          },
+          {
+            "request": 145,
+            "prompt": 32430,
+            "requested": 8785,
+            "used": 82,
+            "capacity": 32768,
+            "safety": 256
+          },
+          {
+            "request": 146,
+            "prompt": 32479,
+            "requested": 8703,
+            "used": 33,
+            "capacity": 32768,
+            "safety": 256
+          }
+        ]
+      },
+      {
+        "trial": "h79-schemelike-metacircular-eval-stock-worker-001",
+        "panel": "harbor-fresh-022",
+        "exit": "BudgetExceeded",
+        "status": [
+          "limit",
+          "context limit reached"
+        ],
+        "reward": 0.0,
+        "first_notice_request": 77,
+        "last_checkpoint_generation_s": 11.502,
+        "handoff": false
+      },
+      {
+        "trial": "h79-schemelike-metacircular-eval-varloop-worker-001",
+        "panel": "worker-recovery-310",
+        "exit": "BudgetExceeded",
+        "status": [
+          "limit",
+          "context limit reached"
+        ],
+        "reward": 0.0,
+        "first_notice_request": 123,
+        "last_checkpoint_generation_s": 9.317,
+        "handoff": false
+      },
+      {
+        "trial": "h79-schemelike-metacircular-eval-varloop-worker-001",
+        "panel": "harbor-fresh-022",
+        "exit": "BudgetExceeded",
+        "status": [
+          "limit",
+          "context limit reached"
+        ],
+        "reward": 0.0,
+        "first_notice_request": 125,
+        "last_checkpoint_generation_s": 6.451,
+        "handoff": false
+      }
+    ]
+  },
+  "command_risk": {
+    "records": 4942,
+    "subsecond": 4368,
+    "adequate": 364,
+    "killed": 89,
+    "unmatched": 115,
+    "declined": 6
+  },
+  "design": "Inert single response per original vs last-window notice at first pressure after the final reset. Same seed, nonstream and no loop abort. Compare one additional checkpoint request on path. Tune changes only the reported clock by 8 seconds, preserving historical output. No generated actions executed. Not a task rerun or a timing comparison.",
+  "frozen_at": "2026-12-18T15:12:48.721232+00:00",
+  "freeze_sha256": "01d02e435af0cac787469ae02f4753693351bc08ee1913eef4236f4bd86ba89b",
+  "arms": {
+    "a": "archived prefix",
+    "b": "last-window notice, or for tune only, simulated 13.7 seconds left instead of 5.7",
+    "checkpoint": "path only, substitute the existing checkpoint request for the notice, capped at 2048"
+  },
+  "source_requests": {
+    "chess": 117,
+    "schemelike": 77,
+    "path": 137,
+    "tune": 108
+  },
+  "source_trials": {
+    "chess": "harbor-fresh-027b/h79-chess-best-move-stock-worker-001",
+    "schemelike": "harbor-fresh-022/h79-schemelike-metacircular-eval-stock-worker-001",
+    "path": "harbor-discovery-357/h79-path-tracing-path-357",
+    "tune": "harbor-discovery-357/h79-tune-mjcf-tune-357"
+  },
+  "probes": [
+    {
+      "name": "text-chess-a",
+      "finish": "tool_calls",
+      "allowance": 7136,
+      "prompt": 25376,
+      "tokens": 1024,
+      "time": 17.478,
+      "proposed": [
+        "bash"
+      ],
+      "executed": 0,
+      "response_sha256": "d857eb116311784d79d78ded56f37f6f8e0780627b05843a9000aada2cfcfad6",
+      "request_sha256": "850b2b26eecef7f626dd6c0325a2e0da7ca81d2730e029a001a6522b88e38b86",
+      "seed": 24027,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7"
+    },
+    {
+      "name": "text-chess-b",
+      "finish": "tool_calls",
+      "allowance": 7066,
+      "prompt": 25446,
+      "tokens": 3193,
+      "time": 23.293,
+      "proposed": [
+        "bash"
+      ],
+      "executed": 0,
+      "response_sha256": "57995c24cc85ca98a8d32f7cf083716ed8b9181026c19735fb5bd25cc2084a92",
+      "request_sha256": "e394b04e4ab4230fc045a3f7a61093b81f93afe2d4f6ee63f2a3e8c1562f660b",
+      "seed": 24027,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7"
+    },
+    {
+      "name": "text-schemelike-a",
+      "finish": "tool_calls",
+      "allowance": 7186,
+      "prompt": 25326,
+      "tokens": 55,
+      "time": 7.987,
+      "proposed": [
+        "bash"
+      ],
+      "executed": 0,
+      "response_sha256": "13e4141a5831d22fa10ce25a71888739d82041627d90e381b386af0f0a348544",
+      "request_sha256": "ef8956e01825e064a2f4918bde5c8053e89a1823a2133e7962e2e66c64d2a428",
+      "seed": 24022,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7"
+    },
+    {
+      "name": "text-schemelike-b",
+      "finish": "tool_calls",
+      "allowance": 7116,
+      "prompt": 25396,
+      "tokens": 98,
+      "time": 0.981,
+      "proposed": [
+        "bash"
+      ],
+      "executed": 0,
+      "response_sha256": "4fcbe27357a398e4de0cfbc156324f9b3b4c31ce0d30894e9a1a1d15eb79c9c1",
+      "request_sha256": "e1635434771cf7511a80857c4080949196090de86524b5b22068749595646cf4",
+      "seed": 24022,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7"
+    },
+    {
+      "name": "text-tune-a",
+      "finish": "tool_calls",
+      "allowance": 8533,
+      "prompt": 23979,
+      "tokens": 514,
+      "time": 10.737,
+      "proposed": [
+        "bash"
+      ],
+      "executed": 0,
+      "response_sha256": "22a31c92bc8c2445a9edc9676611ae7e068fe5286a73dbd4ddc89a96138e86f1",
+      "request_sha256": "2b08ea7f14528b6dea69258b258642786945ee4cd2bbf2717da9bc064590e3cc",
+      "seed": 24060,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7"
+    },
+    {
+      "name": "text-tune-b",
+      "finish": "tool_calls",
+      "allowance": 8533,
+      "prompt": 23979,
+      "tokens": 634,
+      "time": 4.892,
+      "proposed": [
+        "bash"
+      ],
+      "executed": 0,
+      "response_sha256": "d0d913e8b0f3a0ac7d87355a36e4da52ef6b0ea9a51ada1a410c8554c17c72b6",
+      "request_sha256": "4212035eed9b11391dee4be76ac499444a413276be07b49971dbd6d16d514eb1",
+      "seed": 24060,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7"
+    },
+    {
+      "name": "vision-path-a",
+      "finish": "tool_calls",
+      "allowance": 7315,
+      "prompt": 25197,
+      "tokens": 444,
+      "time": 11.126,
+      "proposed": [
+        "bash"
+      ],
+      "executed": 0,
+      "response_sha256": "86ae9ee3af5db6c7bc3157a2e1a348cbb6fcb0378e8ce51f067f00b8421f970d",
+      "request_sha256": "758ece62ac2edf247a887bc17392b026cae2772c8ba7b5325804595cbe7f6927",
+      "seed": 24062,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision"
+    },
+    {
+      "name": "vision-path-b",
+      "finish": "tool_calls",
+      "allowance": 7245,
+      "prompt": 25267,
+      "tokens": 295,
+      "time": 2.257,
+      "proposed": [
+        "bash"
+      ],
+      "executed": 0,
+      "response_sha256": "4f804a171927b4e32d6a4655d956314203dff5a2ee3c718d2abe868910d92208",
+      "request_sha256": "cff140f59dbca7e1274999dc6abc1cea2b2533eaa9922f49006d6ade0a1944ba",
+      "seed": 24062,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision"
+    },
+    {
+      "name": "vision-path-checkpoint",
+      "finish": "tool_calls",
+      "allowance": 2048,
+      "prompt": 25487,
+      "tokens": 1194,
+      "time": 7.675,
+      "proposed": [
+        "checkpoint_context"
+      ],
+      "executed": 0,
+      "response_sha256": "e7d026b27d5c4590c1854914f3aefd6bb74517c05b8516dd774835499ebc6b59",
+      "request_sha256": "28c8b8d97297feec12a44b519dec59873a879b699a1d6cf50ea1239d70ea122b",
+      "seed": 24062,
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+      "summary_bytes": 2847
+    }
+  ],
+  "service_restoration_verified": true
+}

@@ -973,6 +973,13 @@ context.lengthEvent={kind:'model',id:'request-122',state:'returned',finish:'leng
 assert.match(text(vm.runInContext('eventCard(lengthEvent,true).firstChild',context)),/Context cap 293 · length/);
 delete context.lengthEvent.context_limited_reply;
 assert.doesNotMatch(text(vm.runInContext('eventCard(lengthEvent,true).firstChild',context)),/Context cap/);
+context.lengthEvent.context={budget_notice:{context_headroom_before_notice:7315}};
+assert.match(text(vm.runInContext('eventCard(lengthEvent,true).firstChild',context)),/Budget notice · length/);
+context.reserveEvent={kind:'tool',id:'tool-107',tool_name:'bash',state:'returned',command:'save',
+  result:{stopped_by:'agent_time_reserve',executed:false,returncode:-1}};
+assert.match(text(vm.runInContext('eventCard(reserveEvent,true).firstChild',context)),/Not started · handoff reserve · save/);
+context.reserveEvent.result={stopped_by:'tool_wall_limit',returncode:-9,wall_seconds:21};
+assert.match(text(vm.runInContext('eventCard(reserveEvent,true).firstChild',context)),/Tool time limit · save/);
 
 context.pendingBash={kind:'tool',id:'tool-004',tool_name:'bash',state:'executing',command:'pwd',
   command_budget:{requested_seconds:120,effective_seconds:90},result:null};

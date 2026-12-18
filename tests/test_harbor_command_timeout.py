@@ -52,6 +52,31 @@ class CommandTimeoutTests(unittest.TestCase):
         self.assertEqual(effective_timeout(120, 10, 120, 69, reserve=5), 64)
         self.assertEqual(effective_timeout(None, 10, 120, 900, reserve=5), 10)
 
+    def test_short_save_can_still_start_but_cannot_borrow_cleanup_time(self):
+        def timeout(requested, default, remaining):
+            return effective_timeout(
+                requested, default, 120, remaining, reserve=5, handoff=8
+            )
+
+        for requested, remaining, expected in [
+            (None, None, 10),
+            (None, 27, 10),
+            (90, 34.7, 21),
+            (120, 500, 120),
+            (1, 500, 1),
+            (None, 15, 2),
+            (None, 11.6, 1),
+            (90, 6, 1),
+            (1, 5.99, 0),
+            (None, 0, 0),
+        ]:
+            with self.subTest(requested=requested, remaining=remaining):
+                self.assertEqual(timeout(requested, 10, remaining), expected)
+        with self.assertRaises(ValueError):
+            timeout(121, 10, 0)
+        with self.assertRaises(ValueError):
+            effective_timeout(120, 10, 120, 6, reserve=5, handoff=-1)
+
     def test_bounds_and_legacy_schemas(self):
         schema = {
             "function": {"parameters": {"properties": {"command": {"type": "string"}}}}

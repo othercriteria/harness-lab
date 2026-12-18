@@ -77,9 +77,15 @@ Worker and [pi](pi.md#let-pi-see-a-workspace-png) can [inspect PNGs on selected 
 
 ### Synchronous shell timeouts
 
-Harbor Worker gives `bash` and `run_checks` 10 seconds by default. Pass an integer `timeout_seconds` from 1 to 120 for a particular command, for example `{"command":"make test","cwd":".","timeout_seconds":45}` with `run_checks`. The controller clamps the wait to the time available at dispatch, reserving five seconds for cleanup and returning control. A command can finish early. An inner shell utility such as GNU `timeout` can also stop it earlier. When the supervisor reaps descendants, Worker receives their count in the same observation. A shell-printed PID cannot be used to continue that job on a later call. Worker sees the recorded `wall_seconds` for every executed shell command alongside its `command_budget`. The clock includes shell startup and descendant cleanup inside the container. The agent deadline also charges the Docker round trip.
+Harbor Worker gives `bash` and `run_checks` 10 seconds by default. Pass an integer `timeout_seconds` from 1 to 120 for a particular command, for example `{"command":"make test","cwd":".","timeout_seconds":45}` with `run_checks`. At dispatch the controller sets aside five seconds for cleanup and returning control, plus up to eight seconds for a handoff. A one-second shell command can still start with six seconds left. Below six seconds the controller declines the command. Each command in a batch gets a fresh calculation. A command can finish early. An inner shell utility such as GNU `timeout` can also stop it earlier. When the supervisor reaps descendants, Worker receives their count in the same observation. A shell-printed PID cannot be used to continue that job on a later call. Worker sees the recorded `wall_seconds` for every executed shell command alongside its `command_budget`. The clock includes shell startup and descendant cleanup inside the container. The agent deadline also charges the Docker round trip.
 
 A tool wall limit returns partial output with `exception_info=tool_wall_limit`. A command declined at the reserve returns `agent_time_reserve` and creates no check evidence. [Tool timeout audit](../../results/harbor-tool-timeout-audit-041.json)
+
+### The last context window
+
+After the eighth and final reset, Worker gets a one-time warning when the measured context has at most 8,192 tokens of room left. The warning distinguishes this shared space for replies and tool results from the remaining generation allowance. The adapter skips the warning if it would leave fewer than 1,024 reply tokens or exceed the request byte limit. The original deadline, call counts and cumulative token budget still apply.
+
+[Why leave time for a quick save and keep the reset limit?](final-turn.md)
 
 ### One long command on the WordNet starter
 
