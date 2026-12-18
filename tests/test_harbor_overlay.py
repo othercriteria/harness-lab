@@ -163,9 +163,21 @@ source $HOME/.local/bin/env
             "# Install curl\n", "# Install curl and git\n"
         ).replace("install -y curl\n", "install -y curl git\n")
         self.assertEqual(
-            prepare.offline_verifier(git_installer, install_git=True),
+            prepare.offline_verifier(git_installer, task="merge-diff-arc-agi-task"),
             setup + "/usr/local/bin/python3.13 -m pytest" + grading,
         )
+        gcc_installer = original.replace(
+            "# Install curl\n", "# Install curl and gcc (gcc needed for compiling new.c in tests)\n"
+        ).replace("install -y curl\n", "install -y curl gcc\n")
+        self.assertEqual(
+            prepare.offline_verifier(gcc_installer, task="extract-elf"),
+            setup + "/usr/local/bin/python3.13 -m pytest" + grading,
+        )
+        self.assertEqual(prepare.TASKS["extract-elf"]["artifacts"], ["/app/extract.js"])
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(gcc_installer)
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(original, task="extract-elf")
         with self.assertRaises(ValueError):
             prepare.offline_verifier(git_installer)
         with self.assertRaises(ValueError):
@@ -305,10 +317,10 @@ source $HOME/.local/bin/env
         )
         invoke = "python -m pytest --ctrf /logs/verifier/ctrf.json /tests/test_outputs.py -rA\n"
         original = f"{install}\n{invoke}"
-        self.assertEqual(prepare.offline_verifier(original, system_pytest=True), invoke)
+        self.assertEqual(prepare.offline_verifier(original, task="largest-eigenval"), invoke)
         for modified in (invoke, original * 2, original.replace("8.4.1", "9.0.0")):
             with self.subTest(modified=modified), self.assertRaises(ValueError):
-                prepare.offline_verifier(modified, system_pytest=True)
+                prepare.offline_verifier(modified, task="largest-eigenval")
         with self.assertRaises(ValueError):
             prepare.offline_verifier(original)
 

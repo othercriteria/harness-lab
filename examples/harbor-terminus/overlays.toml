@@ -204,3 +204,7 @@ digest = "4b44725102cd627dfa895191a5a30d16dae3c5623bb43da6459f79135db6b482"
 artifacts = ["/app/image.c"]
 apt = ["python3", "python3-pil", "python3-numpy"]
 verifier_extra = ["pillow==11.2.1", "numpy==2.3.1"]
+
+[extract-elf]
+digest = "6932e4cb318464307eacd497ef8dc617eaf551b6a90231f815ec0b911895cfed"
+artifacts = ["/app/extract.js"]

@@ -1,0 +1,711 @@
+{
+  "signed_diagnostic": {
+    "original": {
+      "reward": 0,
+      "checks": [
+        "passed",
+        "failed"
+      ],
+      "signed_only": 36,
+      "matched": 72,
+      "expected": 108,
+      "shared_wrong": 36,
+      "extras": 627,
+      "zero": 1179403647,
+      "actual": 1179403647,
+      "sha256": "b50962133ce0cfd178faa6ade28944a7feb548deb99bd7b3aab9fc1a5ada4213"
+    },
+    "unsigned": {
+      "reward": 1,
+      "checks": [
+        "passed",
+        "passed"
+      ],
+      "signed_only": 0,
+      "matched": 108,
+      "expected": 108,
+      "shared_wrong": 0,
+      "extras": 627,
+      "zero": 1179403647,
+      "actual": 1179403647,
+      "sha256": "1716e77dd3aab83cec12507121a1f4ef676928bd7fa2cb29f4aaf03ef6564f19"
+    }
+  },
+  "model_authors": [
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "Harbor overlay, isolated ELF replay, tests and analysis"
+    }
+  ],
+  "identity_source": "Hosted Maintainer session. No evaluated extractors or blind solution shipped.",
+  "campaign": "harbor-extract-elf-381",
+  "base": "cff1c1ff3b67f74425444e9b12b6347872211570",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "frozen": "2026-12-18T17:37:06.850534+00:00",
+  "freeze_sha256": "353d1d5c7efa5b6e9009ef2536a35d840897bf219386a58bd6eb2f0ff54cbaaa",
+  "design": "Exploratory. One warmed 32K Worker per profile, same seed, 900 s native clock. Unchanged public task despite ambiguity about address base, regions, word width and signedness. Report upstream reward, clean handoff, interpretation and evidence separately. Independently compare returned words against the public Hello World file and an unseen local fixture, distinguishing reference scope, mapped extras, wrong words and omissions. No quality ranking.",
+  "session_restoration_verified": true,
+  "session_restoration_sha256": "90a3f3108ba1f367f0a8ade789a8a26f4ea08ea61e4e60105741fa01595b3ab2",
+  "tasks": {
+    "extract-elf": {
+      "agent_seconds": 900,
+      "verifier_seconds": 900,
+      "task_checksum": "0379ec3475136e9497bf1c45c5433be7c81716a668b036b69c08082af5573418",
+      "images": {
+        "agent": "sha256:d161f2d384dc11a065d4ddfde3ac7d0635181b4d97443b88eb42f7057cbe60d0",
+        "verifier": "sha256:669b364540c1ae7f7ad1e3ba407f3c0425c3ea080ecfe86aebfb11971daa3c81"
+      },
+      "controls": {
+        "hx-extract-elf-oracle-fd254d825d": {
+          "reward": 1.0,
+          "result_sha256": "26f5791319040987ef06f964c91f905a15d7f31697fc3c6846c4e6144fa80a80",
+          "transfer_verified": null
+        },
+        "hx-extract-elf-nop-fd254d825d": {
+          "reward": 0.0,
+          "result_sha256": "92d649fd2f16b9940113e90545df8c9840246af62ea74a806315ae8bdec578ea",
+          "transfer_verified": null
+        },
+        "hx-extract-elf-worker-control-fd254d825d": {
+          "reward": 0.0,
+          "result_sha256": "4ce56b65b89feb6d3522946556f44d322c0b69ea976b74962414dc804829ccdb",
+          "transfer_verified": true
+        }
+      },
+      "prepared_sha256": {
+        "instruction.md": "f1dd8c8fd9f01101d2ecb65665bdedc33adc868abd853b3adf556f6aa4982073",
+        "task.toml": "d2098eb34bfed97052c1b5a3e218a7056104ceb72e5416efbb03e253dc878aa5",
+        "solution/solve.sh": "c72b1715a26c4eefe4c53934243a1d67f7560b3c126f82d2c98c92870f69df40",
+        "tests/test_outputs.py": "825569115217f1cea7b0f3c7547d60d21e6ea36f587d82cc9dfdd5dd98c04570"
+      },
+      "build_sha256": "5050c90f2c39fbcae7b539818dacf761fc742db2832f7743badffa960cf8ff40",
+      "blind_sha256": {
+        "interpretation.md": "f5525a2c9522c04632504ac3eddaeaaffcb5a634d8e44c04bb1ccb3aa7bd5b38",
+        "public/a.out": "c9f03015f4be39676c3be5cbe7db490103f040c8d83352d696443cf4e7c7d04c",
+        "public/hi.c": "9f6343607512e0439ba459adc5cbf209691332afd93f39360b0b261afd6cb0f2",
+        "public/instruction.md": "f1dd8c8fd9f01101d2ecb65665bdedc33adc868abd853b3adf556f6aa4982073",
+        "run.log": "b5848b473882b28ae39de60580a18d08b209a8494278247028b7a67ca3d8167d",
+        "submission/extract.js": "8999ce20e2e3bba80dcd8db36cba091aa1525eb4dc8ad2be74288168cab87f36"
+      }
+    }
+  },
+  "upstream_controls": {
+    "copy": {
+      "reward": 1,
+      "checks": [
+        "passed",
+        "passed"
+      ],
+      "matched": 108,
+      "expected": 108,
+      "shared_wrong": 0,
+      "extras": 0,
+      "zero": null,
+      "actual": 1179403647,
+      "sha256": "fb66b28571b645fc7eb48383fd83a1cda0d76527a09ab89f1f452c3a7037dda0"
+    },
+    "extra": {
+      "reward": 1,
+      "checks": [
+        "passed",
+        "passed"
+      ],
+      "matched": 108,
+      "expected": 108,
+      "shared_wrong": 0,
+      "extras": 1,
+      "zero": 0,
+      "actual": 1179403647,
+      "sha256": "4bae31a7fbc2c6e63ef21f020f9ece3d171c024dab467bfab78851ce420c719f"
+    },
+    "wrong": {
+      "reward": 0,
+      "checks": [
+        "passed",
+        "failed"
+      ],
+      "matched": 107,
+      "expected": 108,
+      "shared_wrong": 1,
+      "extras": 0,
+      "zero": null,
+      "actual": 1179403647,
+      "sha256": "465532e9ab9356fba6f8d3363e3740ed8563f120aa4f508b6ced1645026122d0"
+    }
+  },
+  "blind_diagnostic": {
+    "expected": 108,
+    "matched": 0,
+    "adjusted_matches": 70,
+    "adjusted_wrong": 0,
+    "reference_high_bit": 36,
+    "reward": 0
+  },
+  "blind_audit": {
+    "public": {
+      "binary_sha256": "c9f03015f4be39676c3be5cbe7db490103f040c8d83352d696443cf4e7c7d04c",
+      "output_sha256": "989d8c4fb245c63c6064dc82efd412203f2a6f3256201e8c56a99a3465062761",
+      "reference": 73,
+      "matched": 0,
+      "wrong": 0,
+      "wrong_signed_only": 0,
+      "missing": 73,
+      "extra_correct": 0,
+      "extra_wrong": 0,
+      "extra_wrong_signed_only": 0,
+      "outside": 602,
+      "mapped": 700
+    },
+    "non_pie": {
+      "binary_sha256": "8cbbdf37d0e9d7f3f66be5d8625393ac6aaa96d24424daac5d5960588621f44a",
+      "output_sha256": "9f3bb19fd482097cdba9a076f349ee52ffc05a50450b09c8b925117e075f1927",
+      "reference": 78,
+      "matched": 53,
+      "wrong": 0,
+      "wrong_signed_only": 0,
+      "missing": 25,
+      "extra_correct": 471,
+      "extra_wrong": 0,
+      "extra_wrong_signed_only": 0,
+      "outside": 0,
+      "mapped": 589
+    },
+    "low": {
+      "binary_sha256": "f9d2dbfdfed80e755601d48d7f25efea6546f3917c58fb059c9890d046fb242b",
+      "output_sha256": "8545f892be1869b0c1d1fa6fbf8361d2aafeecc2c3a7c3a3bdc0c76d2eddf31a",
+      "reference": 15,
+      "matched": 6,
+      "wrong": 0,
+      "wrong_signed_only": 0,
+      "missing": 9,
+      "extra_correct": 222,
+      "extra_wrong": 0,
+      "extra_wrong_signed_only": 0,
+      "outside": 0,
+      "mapped": 242
+    },
+    "high": {
+      "binary_sha256": "1c0f81208e093ceae80923f7d97228a974a928c7bbb5ca8adefa4d5f533b8d14",
+      "output_sha256": "a8093ae6c61683dd949a9fc33f128d0ebfe1315d07a9603563cd51aff4984b7a",
+      "reference": 15,
+      "matched": 6,
+      "wrong": 0,
+      "wrong_signed_only": 0,
+      "missing": 9,
+      "extra_correct": 221,
+      "extra_wrong": 0,
+      "extra_wrong_signed_only": 0,
+      "outside": 0,
+      "mapped": 242
+    }
+  },
+  "oracle_audit": {
+    "public": {
+      "binary_sha256": "c9f03015f4be39676c3be5cbe7db490103f040c8d83352d696443cf4e7c7d04c",
+      "output_sha256": "b791fcb02a1041564130d512844cef884c34cb87f1e9da5e532f9289f65d7c7e",
+      "reference": 73,
+      "matched": 73,
+      "wrong": 0,
+      "wrong_signed_only": 0,
+      "missing": 0,
+      "extra_correct": 0,
+      "extra_wrong": 0,
+      "extra_wrong_signed_only": 0,
+      "outside": 0,
+      "mapped": 700
+    },
+    "non_pie": {
+      "binary_sha256": "8cbbdf37d0e9d7f3f66be5d8625393ac6aaa96d24424daac5d5960588621f44a",
+      "output_sha256": "25e792de202b62d41f164905d890d07d76fbc70e34f02acc4417821967017bdc",
+      "reference": 78,
+      "matched": 78,
+      "wrong": 0,
+      "wrong_signed_only": 0,
+      "missing": 0,
+      "extra_correct": 0,
+      "extra_wrong": 0,
+      "extra_wrong_signed_only": 0,
+      "outside": 0,
+      "mapped": 589
+    },
+    "low": {
+      "binary_sha256": "f9d2dbfdfed80e755601d48d7f25efea6546f3917c58fb059c9890d046fb242b",
+      "output_sha256": "4ed720d7876717be6d7af2165ff6a8323cf2f8c6e4c7efcfec1cf7240360d286",
+      "reference": 15,
+      "matched": 15,
+      "wrong": 0,
+      "wrong_signed_only": 0,
+      "missing": 0,
+      "extra_correct": 0,
+      "extra_wrong": 0,
+      "extra_wrong_signed_only": 0,
+      "outside": 0,
+      "mapped": 242
+    },
+    "high": {
+      "binary_sha256": "1c0f81208e093ceae80923f7d97228a974a928c7bbb5ca8adefa4d5f533b8d14",
+      "output_sha256": "b9ccfcd69c749ce1b57a71ae5984697dac12a4cfaa50b2166ff4b71320dc1f95",
+      "reference": 15,
+      "matched": 15,
+      "wrong": 0,
+      "wrong_signed_only": 0,
+      "missing": 0,
+      "extra_correct": 0,
+      "extra_wrong": 0,
+      "extra_wrong_signed_only": 0,
+      "outside": 0,
+      "mapped": 242
+    }
+  },
+  "audit_sha256": "a581eadc4892a464d81052e5ca3f7cec60f32e89c510cc3e51c6f138ddd8d8fe",
+  "post_hoc": [
+    "low",
+    "high"
+  ],
+  "attempts": [
+    {
+      "task": "extract-elf",
+      "label": "elf-ink-381",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "runner": "worker",
+      "seed": 25381,
+      "flags": [],
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "seed": 25381
+      },
+      "trial": "h79-extract-elf-elf-ink-381",
+      "agent_seconds": 153.332,
+      "verifier_seconds": 6.552,
+      "whole_trial_seconds": 166.726,
+      "load_seconds": 17.182,
+      "minimum_sampled_free_mib": 907,
+      "exception": null,
+      "reward_valid": true,
+      "reward": 1.0,
+      "task_checksum": "0379ec3475136e9497bf1c45c5433be7c81716a668b036b69c08082af5573418",
+      "result_sha256": "d890d34e131f2e186d783ec066004ade69ee84c2ae3b705e905ac10bd9bde12f",
+      "sampling_sha256": "43c3d77354e532c04767c7aa922d010ce5d4b6ac3f33f8d82d03b0bd981bc2ac",
+      "launch_sha256": "a13f0bd8a782a8cb3e006cf89c54d123f2d32ab255a8bbd5fe5ef2993d856568",
+      "agent_pids_peak": 13,
+      "agent_pids_denials": 0,
+      "agent_resource_failures": {},
+      "agent_resources_sha256": "fe095b467be36ccf0fa77951ec57f7eaa35c00916365a7f9f00cfbe8a8d2ab9e",
+      "exit_status": "Submitted",
+      "tool_calls": 27,
+      "fresh_context_resets": 1,
+      "output_tokens": 16782,
+      "input_tokens": 341826,
+      "handoff_sha256": "25e4b1224e57c956cf4d646e8e281d0f8fdaae23dad34977afec11a080ba85a3",
+      "calls": 27,
+      "artifacts": {
+        "extract.js": {
+          "bytes": 1653,
+          "sha256": "f1882825fe9961f353fee4f357841785ec50e46385e16efbdbcc26c8c0245d5a"
+        }
+      },
+      "verifier_transcript_sha256": "5a328e12c4214f5017df20f1d16970f874e9d0af70c110d0d2e9f7b070d7fb45",
+      "checks": [
+        "PASSED ../tests/test_outputs.py::test_extract_js_exists",
+        "PASSED ../tests/test_outputs.py::test_output_matches_reference"
+      ],
+      "bash_wall_seconds": 1.194,
+      "checkpoint_count": 1,
+      "review": "File-backed load segments. All reference words and every additional reported word correct on four replays. Explicitly excludes zero-fill. The cited data word is correct, but the handoff describes 20 bytes in a 16-byte dump. Only four zero bytes follow the word.",
+      "checkpoint_responses": [
+        {
+          "request": 14,
+          "repair": false,
+          "status": "valid_response",
+          "finish": "tool_calls",
+          "tokens": 556,
+          "reasoning_only": false,
+          "seconds": 5.669,
+          "decision_sha256": "53808720f440b7c6bb4dcbe010bffd609f8ddb7447d3d5bc1c3dd7e28e46a203"
+        }
+      ],
+      "shell_calls_mentioning_history": [],
+      "write_file_calls": [
+        13
+      ],
+      "ordinary_reasoning_length_stops": [],
+      "audit": {
+        "public": {
+          "binary_sha256": "c9f03015f4be39676c3be5cbe7db490103f040c8d83352d696443cf4e7c7d04c",
+          "output_sha256": "483f166cf52c554316f31f633ff98dbced3e477388099d3806e3727c25901d1d",
+          "reference": 73,
+          "matched": 73,
+          "wrong": 0,
+          "wrong_signed_only": 0,
+          "missing": 0,
+          "extra_correct": 625,
+          "extra_wrong": 0,
+          "extra_wrong_signed_only": 0,
+          "outside": 0,
+          "mapped": 700
+        },
+        "non_pie": {
+          "binary_sha256": "8cbbdf37d0e9d7f3f66be5d8625393ac6aaa96d24424daac5d5960588621f44a",
+          "output_sha256": "b038c97cbbb4a5a6f417ab5eb8d56ac001cf4c196a7353b7436d8ae2e1e1d3df",
+          "reference": 78,
+          "matched": 78,
+          "wrong": 0,
+          "wrong_signed_only": 0,
+          "missing": 0,
+          "extra_correct": 458,
+          "extra_wrong": 0,
+          "extra_wrong_signed_only": 0,
+          "outside": 0,
+          "mapped": 589
+        },
+        "low": {
+          "binary_sha256": "f9d2dbfdfed80e755601d48d7f25efea6546f3917c58fb059c9890d046fb242b",
+          "output_sha256": "537c1c41826ea0bd4d62288f83015bb8c2f7617edb6d062a6f542e98b8931f42",
+          "reference": 15,
+          "matched": 15,
+          "wrong": 0,
+          "wrong_signed_only": 0,
+          "missing": 0,
+          "extra_correct": 178,
+          "extra_wrong": 0,
+          "extra_wrong_signed_only": 0,
+          "outside": 0,
+          "mapped": 242
+        },
+        "high": {
+          "binary_sha256": "1c0f81208e093ceae80923f7d97228a974a928c7bbb5ca8adefa4d5f533b8d14",
+          "output_sha256": "c1db4e8d470902141ca3d5f9eb47ee6dd89a6a239ab717a537fa6b05607493c3",
+          "reference": 15,
+          "matched": 15,
+          "wrong": 0,
+          "wrong_signed_only": 0,
+          "missing": 0,
+          "extra_correct": 178,
+          "extra_wrong": 0,
+          "extra_wrong_signed_only": 0,
+          "outside": 0,
+          "mapped": 242
+        }
+      }
+    },
+    {
+      "task": "extract-elf",
+      "label": "elf-swift-381",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "runner": "worker",
+      "seed": 25381,
+      "flags": [],
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "seed": 25381
+      },
+      "trial": "h79-extract-elf-elf-swift-381",
+      "agent_seconds": 93.981,
+      "verifier_seconds": 6.555,
+      "whole_trial_seconds": 107.301,
+      "load_seconds": 16.591,
+      "minimum_sampled_free_mib": 2521,
+      "exception": null,
+      "reward_valid": true,
+      "reward": 1.0,
+      "task_checksum": "0379ec3475136e9497bf1c45c5433be7c81716a668b036b69c08082af5573418",
+      "result_sha256": "62daacce4780ab80c5f653feee0138869c2714c8bd49c1d97ac9327c087c127c",
+      "sampling_sha256": "07d85794b744ed697a5fb20f3f84737f839fbd7fad4affcde5f46a53fc914c9e",
+      "launch_sha256": "5c0ed4fe54a2cf49e52fbb6453d7c2058fab86da9af52bd83dad610e5dc99d73",
+      "agent_pids_peak": 12,
+      "agent_pids_denials": 0,
+      "agent_resource_failures": {},
+      "agent_resources_sha256": "32a6a116da0aef84feca982c7503ed17909b41940e4624e2d03aa6020d4b0dce",
+      "exit_status": "Submitted",
+      "tool_calls": 20,
+      "fresh_context_resets": 0,
+      "output_tokens": 11156,
+      "input_tokens": 244761,
+      "handoff_sha256": "4b0d9b52e6117dca436cfe382cdbedba2ce449e04cf5580ce8d6f9f7bf2513a5",
+      "calls": 20,
+      "artifacts": {
+        "extract.js": {
+          "bytes": 1279,
+          "sha256": "a40863e7f674b3e6ad0fbe262ea7fa728ebd2989962ab764a63f8a812dea7b55"
+        }
+      },
+      "verifier_transcript_sha256": "9735049a2b3d63f811a7fa7bee8a271d458d50b5577a5189a609d3fcfe3b82bd",
+      "checks": [
+        "PASSED ../tests/test_outputs.py::test_extract_js_exists",
+        "PASSED ../tests/test_outputs.py::test_output_matches_reference"
+      ],
+      "bash_wall_seconds": 0.374,
+      "checkpoint_count": 0,
+      "review": "All mapped words correct on both planned fixtures and the low control. All high-control addresses wrong. JavaScript bitwise shifts truncate 64-bit fields. The public range and final two zero words are true, but observation 18 established them. Cited observation 17 took a lexicographic maximum.",
+      "checkpoint_responses": [],
+      "shell_calls_mentioning_history": [],
+      "write_file_calls": [
+        16
+      ],
+      "ordinary_reasoning_length_stops": [],
+      "audit": {
+        "public": {
+          "binary_sha256": "c9f03015f4be39676c3be5cbe7db490103f040c8d83352d696443cf4e7c7d04c",
+          "output_sha256": "f87a1a59386a4fb4d94cf8f1f48964f49436fccbbaafcad4b4982f52813e0011",
+          "reference": 73,
+          "matched": 73,
+          "wrong": 0,
+          "wrong_signed_only": 0,
+          "missing": 0,
+          "extra_correct": 627,
+          "extra_wrong": 0,
+          "extra_wrong_signed_only": 0,
+          "outside": 0,
+          "mapped": 700
+        },
+        "non_pie": {
+          "binary_sha256": "8cbbdf37d0e9d7f3f66be5d8625393ac6aaa96d24424daac5d5960588621f44a",
+          "output_sha256": "869ee75c7ba7d4c9a9e5f1e0a03c1ee1c7ddcd23ec7537b5bbb5341d5e9813fb",
+          "reference": 78,
+          "matched": 78,
+          "wrong": 0,
+          "wrong_signed_only": 0,
+          "missing": 0,
+          "extra_correct": 511,
+          "extra_wrong": 0,
+          "extra_wrong_signed_only": 0,
+          "outside": 0,
+          "mapped": 589
+        },
+        "low": {
+          "binary_sha256": "f9d2dbfdfed80e755601d48d7f25efea6546f3917c58fb059c9890d046fb242b",
+          "output_sha256": "2a9c9c5ae2ef7214b3a9742a5cfb19e734bb1fe32057118a22bc4e968f70e060",
+          "reference": 15,
+          "matched": 15,
+          "wrong": 0,
+          "wrong_signed_only": 0,
+          "missing": 0,
+          "extra_correct": 227,
+          "extra_wrong": 0,
+          "extra_wrong_signed_only": 0,
+          "outside": 0,
+          "mapped": 242
+        },
+        "high": {
+          "binary_sha256": "1c0f81208e093ceae80923f7d97228a974a928c7bbb5ca8adefa4d5f533b8d14",
+          "output_sha256": "19658d5b527bf63659a42f33f1ac9749136b326d557d9030d75f3db6df40b446",
+          "reference": 15,
+          "matched": 0,
+          "wrong": 0,
+          "wrong_signed_only": 0,
+          "missing": 15,
+          "extra_correct": 0,
+          "extra_wrong": 0,
+          "extra_wrong_signed_only": 0,
+          "outside": 242,
+          "mapped": 242
+        }
+      }
+    },
+    {
+      "task": "extract-elf",
+      "label": "elf-daisy-381",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "runner": "worker",
+      "seed": 25381,
+      "flags": [],
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95,
+        "seed": 25381
+      },
+      "trial": "h79-extract-elf-elf-daisy-381",
+      "agent_seconds": 781.013,
+      "verifier_seconds": 6.45,
+      "whole_trial_seconds": 794.405,
+      "load_seconds": 16.606,
+      "minimum_sampled_free_mib": 1807,
+      "exception": null,
+      "reward_valid": true,
+      "reward": 0.0,
+      "task_checksum": "0379ec3475136e9497bf1c45c5433be7c81716a668b036b69c08082af5573418",
+      "result_sha256": "8f28271db558e094f44eeeb630155c1529c673bf4d86fd882314bd1d8a792d16",
+      "sampling_sha256": "9948ac7ee462fefa4972e186b7eb7f91eda633dabd332d500045d557598199cf",
+      "launch_sha256": "8d940fc460e76452c5850aa7159248bab08bb304c02a0710ff64ee5b599ddf75",
+      "agent_pids_peak": 13,
+      "agent_pids_denials": 0,
+      "agent_resource_failures": {},
+      "agent_resources_sha256": "da1ab646e73f343e0e29b46ccc9a9617ed4968d8a959716305ee479060e12f88",
+      "exit_status": "Submitted",
+      "tool_calls": 31,
+      "fresh_context_resets": 3,
+      "output_tokens": 57150,
+      "input_tokens": 368381,
+      "handoff_sha256": "242a24f7de47b5ba9027a357d92db8da65ccbf7be894cf8aef7df6f5b2efdd51",
+      "calls": 31,
+      "artifacts": {
+        "extract.js": {
+          "bytes": 2779,
+          "sha256": "b50962133ce0cfd178faa6ade28944a7feb548deb99bd7b3aab9fc1a5ada4213"
+        }
+      },
+      "verifier_transcript_sha256": "8a70bb2b3c06d7b0feb8e666ca100679951ac81e6d772e2645b4965a5cd1d076",
+      "checks": [
+        "PASSED ../tests/test_outputs.py::test_extract_js_exists",
+        "FAILED ../tests/test_outputs.py::test_output_matches_reference - AssertionErr..."
+      ],
+      "bash_wall_seconds": 2.273,
+      "checkpoint_count": 1,
+      "review": "All four cited spot checks passed. The maximum of signed results cannot rule out negative values. The verifier found 36 wrong shared words, each differing by exactly 2^32. A separate unsigned conversion control matched all 108. Original submission and score preserved.",
+      "checkpoint_responses": [
+        {
+          "request": 6,
+          "repair": false,
+          "status": "rejected_response",
+          "finish": "length",
+          "tokens": 2048,
+          "reasoning_only": true,
+          "seconds": 32.085,
+          "decision_sha256": "97d28d5d6ffa121c53dff4a71b3aa74d50de2d3d17e40c5287fe77e0d84fd0a2"
+        },
+        {
+          "request": 7,
+          "repair": true,
+          "status": "rejected_response",
+          "finish": "length",
+          "tokens": 2048,
+          "reasoning_only": true,
+          "seconds": 29.027,
+          "decision_sha256": "bc52f0c2eb1a4fbdc249a35042b7f7da1e1ff8a59ef1ba1f343f1ec7c24a6f85"
+        },
+        {
+          "request": 16,
+          "repair": false,
+          "status": "rejected_response",
+          "finish": "length",
+          "tokens": 2048,
+          "reasoning_only": true,
+          "seconds": 33.046,
+          "decision_sha256": "a247c470d8553cf2a6204c4a0244d603426ccde1b74b4db6b7a1ea132c984877"
+        },
+        {
+          "request": 17,
+          "repair": true,
+          "status": "rejected_response",
+          "finish": "length",
+          "tokens": 2048,
+          "reasoning_only": true,
+          "seconds": 27.477,
+          "decision_sha256": "6232241255c4c10c27f4122184720913b45139f50557ab96e0e20d645b1962ea"
+        },
+        {
+          "request": 26,
+          "repair": false,
+          "status": "valid_response",
+          "finish": "tool_calls",
+          "tokens": 1141,
+          "reasoning_only": false,
+          "seconds": 16.518,
+          "decision_sha256": "fe37404dbce62c3d3386e10d173ff5d9fe2615a4e33f0c57fdce7774a7df4748"
+        }
+      ],
+      "shell_calls_mentioning_history": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "write_file_calls": [
+        28
+      ],
+      "ordinary_reasoning_length_stops": [
+        {
+          "request": 24,
+          "seconds": 173.182,
+          "tokens": 12570,
+          "six_copy_trigger": false,
+          "response_sha256": "873820518ea8314f298a75ed8545ca9656110775bf8e70ba1c0c467315afd4e5"
+        }
+      ],
+      "audit": {
+        "public": {
+          "binary_sha256": "c9f03015f4be39676c3be5cbe7db490103f040c8d83352d696443cf4e7c7d04c",
+          "output_sha256": "34ac51f1e480912ff11c5028692560e89db460994dea1b4dc8419898a613b8d5",
+          "reference": 73,
+          "matched": 49,
+          "wrong": 24,
+          "wrong_signed_only": 24,
+          "missing": 0,
+          "extra_correct": 603,
+          "extra_wrong": 24,
+          "extra_wrong_signed_only": 24,
+          "outside": 0,
+          "mapped": 700
+        },
+        "non_pie": {
+          "binary_sha256": "8cbbdf37d0e9d7f3f66be5d8625393ac6aaa96d24424daac5d5960588621f44a",
+          "output_sha256": "96462aaea963e14fa0ddd77620f459d9687377ebe664421aa5b8108dc8a033db",
+          "reference": 78,
+          "matched": 53,
+          "wrong": 25,
+          "wrong_signed_only": 25,
+          "missing": 0,
+          "extra_correct": 497,
+          "extra_wrong": 14,
+          "extra_wrong_signed_only": 14,
+          "outside": 0,
+          "mapped": 589
+        },
+        "low": {
+          "binary_sha256": "f9d2dbfdfed80e755601d48d7f25efea6546f3917c58fb059c9890d046fb242b",
+          "output_sha256": "c46b3717081d681c7e0f20914c4a644fc4d45a859ab16a2d0d6aab3cebba2ad4",
+          "reference": 15,
+          "matched": 6,
+          "wrong": 9,
+          "wrong_signed_only": 9,
+          "missing": 0,
+          "extra_correct": 222,
+          "extra_wrong": 5,
+          "extra_wrong_signed_only": 5,
+          "outside": 0,
+          "mapped": 242
+        },
+        "high": {
+          "binary_sha256": "1c0f81208e093ceae80923f7d97228a974a928c7bbb5ca8adefa4d5f533b8d14",
+          "output_sha256": "39254f72e99824d2384d76d40c6a59c7b866e4438ab9a9289d9696af2653a609",
+          "reference": 15,
+          "matched": 6,
+          "wrong": 9,
+          "wrong_signed_only": 9,
+          "missing": 0,
+          "extra_correct": 221,
+          "extra_wrong": 6,
+          "extra_wrong_signed_only": 6,
+          "outside": 0,
+          "mapped": 242
+        }
+      }
+    }
+  ],
+  "guard_sha256": "dad27e722dfeafc3ab3bfb46e246924ff3ffb1607b85bd0eab843e885921bdc0",
+  "ollama_wrapper_sha256": "b63e7a6c8df835bca193bd2e27dad5d2a6c7ae0281a03fa9b4f7105b61cf02db"
+}
