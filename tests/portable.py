@@ -17,6 +17,7 @@ CASES = (
     "tests.test_json_fields",
     "tests.test_delegate_verify",
     "tests.test_verification_plan",
+    "tests.test_evidence_contract",
     "tests.test_delegate_runtime",
     "tests.test_delegate_apply",
     "tests.test_checkpoint_policy",
