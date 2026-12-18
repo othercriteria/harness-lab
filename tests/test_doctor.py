@@ -1,0 +1,166 @@
+"""Doctor access policy, using fake host commands and HTTP transports."""
+
+import io
+import json
+import os
+import sys
+import tempfile
+import tomllib
+import unittest
+import urllib.request
+import urllib.response
+from contextlib import redirect_stdout
+from http.client import IncompleteRead
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import lab
+
+
+class DoctorTests(unittest.TestCase):
+    def setUp(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.root = Path(folder)
+        self.enterContext(patch.object(lab, "LAB_ROOT", self.root))
+        self.enterContext(patch.dict(os.environ, clear=True))
+        self.command = self.enterContext(patch.object(lab, "command"))
+        self.command.side_effect = lambda argv: dict(
+            argv=argv, returncode=0, stdout="disk"
+        )
+        self.pypi = self.enterContext(patch("urllib.request.urlopen"))
+        self.http = self.enterContext(
+            patch.object(urllib.request.HTTPHandler, "http_open")
+        )
+        self.enterContext(
+            patch("socket.create_connection", side_effect=AssertionError("live HTTP"))
+        )
+
+    def invoke(self, *args):
+        report = self.root / "doctor.json"
+        stdout = io.StringIO()
+        with (
+            patch.object(
+                sys, "argv", ["lab.py", "doctor", "--report", str(report), *args]
+            ),
+            redirect_stdout(stdout),
+        ):
+            code = lab.main()
+        result = json.loads(report.read_bytes())
+        report.unlink()
+        return code, stdout.getvalue(), result
+
+    def test_default_skips_pypi_and_keeps_profile_specific_commands(self):
+        for profile in (None, "cpu", "dedicated"):
+            with self.subTest(profile=profile):
+                if profile is not None:
+                    os.environ["LOCAL_HARNESS_HOST_PROFILE"] = profile
+                code, stdout, result = self.invoke("--require-access", "--probe-write")
+                self.assertEqual(code, 0)
+                self.assertIn("SKIP package_network", stdout)
+                self.assertNotIn("OK package_network", stdout)
+                self.assertEqual(result["host_profile"], profile)
+                self.assertEqual(
+                    result["observations"]["package_network"],
+                    {"status": "not_requested"},
+                )
+                expected = {"nix_daemon", "storage_mount", "bulk_write"}
+                if profile == "dedicated":
+                    expected.update({"gpu", "user_services"})
+                self.assertEqual(result["checks"], dict.fromkeys(expected, True))
+                self.assertEqual(
+                    result["observations"]["nix_daemon"]["argv"],
+                    ["nix", "store", "info", "--store", "auto", "--json"],
+                )
+        self.pypi.assert_not_called()
+        self.http.assert_not_called()
+
+    def test_local_failure_still_gates_access_when_network_probe_skipped(self):
+        self.command.side_effect = lambda argv: dict(
+            argv=argv, returncode=int(argv[0] == "nix"), stdout="disk"
+        )
+        code, stdout, result = self.invoke("--require-access")
+        self.assertEqual(code, 1)
+        self.assertFalse(result["passed"])
+        self.assertIn("FAIL nix_daemon", stdout)
+        self.assertIn("SKIP package_network", stdout)
+        self.pypi.assert_not_called()
+
+    def test_explicit_pypi_check_uses_the_project_pin(self):
+        os.environ["LOCAL_HARNESS_HOST_PROFILE"] = "cpu"
+        project = tomllib.loads((lab.PROJECT / "pyproject.toml").read_text())["project"]
+        self.assertIn("mini-swe-agent==" + lab.PACKAGE_VERSION, project["dependencies"])
+        self.pypi.return_value = io.BytesIO(
+            json.dumps({"info": {"version": lab.PACKAGE_VERSION}}).encode()
+        )
+        code, stdout, result = self.invoke(
+            "--probe-package-network", "--require-access"
+        )
+        self.pypi.assert_called_once_with(
+            f"https://pypi.org/pypi/mini-swe-agent/{lab.PACKAGE_VERSION}/json",
+            timeout=10,
+        )
+        self.http.assert_not_called()
+        self.assertEqual(code, 0)
+        self.assertIn("OK package_network", stdout)
+        self.assertTrue(result["checks"]["package_network"])
+        self.assertEqual(result["observations"]["package_network"]["status"], "passed")
+
+    def test_requested_failure_is_distinct_from_skip_and_exit_is_opt_in(self):
+        for response in (
+            OSError("offline"),
+            IncompleteRead(b""),
+            b'{"info": null}',
+            b'{"info":{"version":"wrong"}}',
+        ):
+            for args in ((), ("--require-access",)):
+                with self.subTest(response=response, args=args):
+                    self.pypi.side_effect = [
+                        io.BytesIO(response) if isinstance(response, bytes) else response
+                    ]
+                    code, stdout, result = self.invoke("--probe-package-network", *args)
+                    self.assertEqual(code, int(bool(args)))
+                    self.assertIn("FAIL package_network", stdout)
+                    self.assertNotIn("SKIP package_network", stdout)
+                    self.assertFalse(result["passed"])
+                    self.assertFalse(result["checks"]["package_network"])
+                    observation = result["observations"]["package_network"]
+                    self.assertEqual(observation["status"], "failed")
+                    self.assertIn("error", observation)
+
+    def test_skaia_contacts_loopback_directly_and_rejects_redirects(self):
+        os.environ.update(
+            LOCAL_HARNESS_HOST_PROFILE="skaia", http_proxy="http://proxy.invalid:8080"
+        )
+
+        def response(code, headers):
+            reply = urllib.response.addinfourl(
+                io.BytesIO(b'{"models":[]}'), headers, lab.OLLAMA_URL, code
+            )
+            reply.msg = "stub"
+            return reply
+
+        redirect = response(302, {"location": "http://elsewhere.invalid/"})
+        self.http.side_effect = [
+            response(200, {}),
+            redirect,
+            response(200, {}),
+        ]
+        result = lab.doctor()
+        self.pypi.assert_not_called()
+        self.assertEqual(result["observations"]["ollama"]["data"], {"models": []})
+        self.assertTrue(result["checks"]["services"])
+        result = lab.doctor()
+        self.assertIn("error", result["observations"]["ollama"])
+        self.assertTrue(redirect.closed)
+        self.assertNotIn("ollama", result["checks"])
+        self.assertTrue(result["passed"])
+        self.pypi.assert_not_called()
+        self.pypi.side_effect = OSError("offline")
+        result = lab.doctor(probe_package_network=True)
+        self.assertFalse(result["checks"]["package_network"])
+        self.assertEqual(result["observations"]["ollama"]["data"], {"models": []})
+        self.assertEqual(self.http.call_count, 3)
+        for call in self.http.call_args_list:
+            request = call.args[0]
+            self.assertEqual(request.host, "127.0.0.1:11434")
+            self.assertEqual(request.selector, "/api/ps")

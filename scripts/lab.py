@@ -10,14 +10,19 @@ import sys
 import tempfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
 from importlib import import_module
 from pathlib import Path
 
+from harness_lab.inference.http import NoRedirect
 from harness_lab.runtime import host_policy
 from harness_lab.runtime.campaign import add_pilot_arguments, add_run_arguments
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, MODELS_ROOT
 
 PROJECT = Path(__file__).resolve().parents[1]
+PACKAGE_VERSION = "2.4.6"
+PACKAGE_URL = f"https://pypi.org/pypi/mini-swe-agent/{PACKAGE_VERSION}/json"
+OLLAMA_URL = "http://127.0.0.1:11434/api/ps"
 
 
 def command(argv, timeout=15):
@@ -40,15 +45,25 @@ def command(argv, timeout=15):
         return {"argv": argv, "error": str(error)}
 
 
-def get_json(url):
+def package_network():
     try:
-        with urllib.request.urlopen(url, timeout=10) as response:
-            data = json.load(response)
-        if "pypi.org" in url:
-            data = {"version": data["info"]["version"]}
-        return {"url": url, "data": data}
-    except (OSError, ValueError, KeyError) as error:
-        return {"url": url, "error": str(error)}
+        with urllib.request.urlopen(PACKAGE_URL, timeout=10) as response:
+            version = json.load(response)["info"]["version"]
+        if version != PACKAGE_VERSION:
+            raise ValueError("Unexpected mini-SWE-agent version in PyPI response")
+        return {"url": PACKAGE_URL, "status": "passed", "data": {"version": version}}
+    except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
+        return {"url": PACKAGE_URL, "status": "failed", "error": str(error)}
+
+
+def ollama_status():
+    # A configured proxy or a redirect must not turn this into an external probe.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    try:
+        with opener.open(OLLAMA_URL, timeout=10) as response:
+            return {"url": OLLAMA_URL, "data": json.load(response)}
+    except (OSError, HTTPException, ValueError) as error:
+        return {"url": OLLAMA_URL, "error": str(error)}
 
 
 def storage():
@@ -78,7 +93,7 @@ def prepare_storage():
     return root
 
 
-def doctor(probe_write=False):
+def doctor(probe_write=False, *, probe_package_network=False):
     root, ancestor, mount = storage()
     jobs = {
         "gpu": lambda: command(
@@ -88,7 +103,10 @@ def doctor(probe_write=False):
                 "--format=csv,noheader",
             ]
         ),
-        "nix_daemon": lambda: command(["nix", "store", "info", "--json"]),
+        # Override a remote default store while retaining local single-user Nix.
+        "nix_daemon": lambda: command(
+            ["nix", "store", "info", "--store", "auto", "--json"]
+        ),
         "services": lambda: command(
             [
                 "systemctl",
@@ -102,16 +120,15 @@ def doctor(probe_write=False):
         "user_services": lambda: command(
             ["systemctl", "--user", "show", "--property=Version"]
         ),
-        "ollama": lambda: get_json("http://127.0.0.1:11434/api/ps"),
-        "package_network": lambda: get_json(
-            "https://pypi.org/pypi/mini-swe-agent/2.4.6/json"
-        ),
+        "ollama": ollama_status,
     }
     profile = host_policy.selected()
     if profile != "skaia":
         del jobs["services"], jobs["ollama"]
     if profile in (None, "cpu"):
         del jobs["gpu"], jobs["user_services"]
+    if probe_package_network:
+        jobs["package_network"] = package_network
     with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
         futures = {name: pool.submit(job) for name, job in jobs.items()}
         observations = {name: future.result() for name, future in futures.items()}
@@ -133,9 +150,12 @@ def doctor(probe_write=False):
     checks = {
         name: value.get("returncode") == 0
         for name, value in observations.items()
-        if "url" not in value
+        if name not in {"ollama", "package_network"}
     }
-    checks["package_network"] = "data" in observations["package_network"]
+    if probe_package_network:
+        checks["package_network"] = observations["package_network"]["status"] == "passed"
+    else:
+        observations["package_network"] = {"status": "not_requested"}
     checks["storage_mount"] = storage_mount_ok(root, mount)
     if probe_write:
         checks["bulk_write"] = write_probe["status"] == "passed"
@@ -158,7 +178,7 @@ def doctor(probe_write=False):
         "checks": checks,
         "passed": all(checks.values()),
         "limitations": [
-            "No model or service mutations; only --probe-write performs a temporary write",
+            "No model or service changes. --probe-write tests storage and --report saves results.",
             "Does not verify service-control authorization or candidate-code containment",
             "Ollama observation is informational; a dedicated llama.cpp server can be used",
         ],
@@ -191,8 +211,23 @@ def main():
         command_parser = sub.add_parser(name, help=help_text)
         if sys.argv[1:2] == [name]:
             return import_module(module).main(sys.argv[2:], prog=command_parser.prog)
-    preflight = sub.add_parser("doctor", help="Inspect host access; no service changes")
-    preflight.add_argument("--require-access", action="store_true")
+    preflight = sub.add_parser(
+        "doctor",
+        help="Inspect local host access (PyPI optional)",
+        description="Check local readiness without contacting PyPI by default. "
+        "Skaia also queries Ollama on loopback for information only.",
+        allow_abbrev=False,
+    )
+    preflight.add_argument(
+        "--require-access",
+        action="store_true",
+        help="Exit nonzero if a required or explicitly requested check fails",
+    )
+    preflight.add_argument(
+        "--probe-package-network",
+        action="store_true",
+        help="Query PyPI for the pinned mini-SWE-agent release and include it in the access checks",
+    )
     preflight.add_argument(
         "--probe-write",
         action="store_true",
@@ -259,7 +294,9 @@ def main():
     if args.action == "doctor":
         if args.report and args.report.exists():
             parser.error("Report exists; choose a fresh path")
-        result = doctor(args.probe_write)
+        result = doctor(
+            args.probe_write, probe_package_network=args.probe_package_network
+        )
         if args.report:
             with args.report.open("x") as stream:
                 json.dump(result, stream, indent=2)
@@ -269,6 +306,8 @@ def main():
         print(f"Model store and GPU lease: {MODELS_ROOT}")
         for name, passed in result["checks"].items():
             print(f"{'OK' if passed else 'FAIL'} {name}")
+        if not args.probe_package_network:
+            print("SKIP package_network (use --probe-package-network to query PyPI)")
         if not args.probe_write:
             print("Bulk write access untested; use --probe-write to check it.")
         print("This is an access check, not a candidate sandbox validation.")

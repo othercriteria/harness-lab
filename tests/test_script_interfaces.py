@@ -41,6 +41,7 @@ class ScriptInterfaceTests(unittest.TestCase):
             ("results", "--report"),
             ("session", "probe"),
             ("pilot", "--prefix-warmup-request"),
+            ("doctor", "--probe-package-network"),
         ):
             with self.subTest(command=command):
                 result = self.invoke("lab.py", command, "--help")

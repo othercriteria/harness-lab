@@ -23,7 +23,19 @@ python scripts/lab.py doctor --probe-write
 - `BIG_MODELS_ROOT` must exist and allow the operator to open or create `gpu-experiment.lock`. Put each pinned file at `$BIG_MODELS_ROOT/models/<artifact.id>/<revision>/<file.path>`, including the draft when the recipe declares one. The launcher verifies each file against its recorded size and digest. All launchers sharing a GPU must use the same physical lock file and experiment store so they also see outstanding jobs and restoration records.
 - The original defaults are `/bulk/dlk/local-harness` and `/bulk/dlk/big-local-models`, respectively. The original experiment directory retains its `slowdisk/bulk` mount check. With the original model-store default, profiles that historically placed weights in `/bulk/dlk/local-harness/models` still find them there. An alternate model store consolidates both layouts.
 
-Use a private experiment directory. Run `setup` from a trusted checkout. It can install dependencies and update local files. Even the CPU doctor contacts PyPI. [Command access](command-access.md) · [Handling private source](review-disclosure.md)
+Use a private experiment directory. Run `setup` from a trusted checkout. It can install dependencies and update local files. [Command access](command-access.md) · [Handling private source](review-disclosure.md)
+
+### Inspect local readiness
+
+On a provisioned host, run this from the Lab root to check the selected profile without contacting PyPI. The direct Python entry point avoids entering direnv or fetching a Nix shell.
+
+```sh
+python3 -BS scripts/lab.py doctor --require-access
+```
+
+Doctor checks the backing mount and asks Nix about the local store, overriding any remote store selection. GPU profiles add device and user service manager checks. Skaia also checks managed services and reads Ollama status directly on loopback. Ollama status is informational. Add `--probe-write` to test a temporary write in the existing experiment store or `--report PATH` to save a new JSON report.
+
+To diagnose package access, add `--probe-package-network`. This queries PyPI for the pinned mini-SWE-agent release. It does not install anything or check for upgrades. By default the CLI prints `SKIP package_network`, the report records `observations.package_network.status` as `not_requested`, and `checks` omits that probe. When requested, its status is `passed` or `failed` and it counts toward the overall result. With `--require-access`, any failed check makes the command exit nonzero.
 
 ### Select a host profile
 
