@@ -5,11 +5,18 @@ import json
 import subprocess
 from pathlib import Path
 
-from container_resources import Resources, VerifierResourceExhausted, check_limits
+from container_resources import (
+    Resources,
+    VerifierResourceExhausted,
+    check_agent_pids,
+    check_limits,
+)
 from harbor.agents.base import BaseAgent
 from harbor.environments.docker.docker import DockerEnvironment
 from harbor.verifier.verifier import Verifier
 from prepare import (
+    AGENT_PIDS,
+    BOUNDED_AGENT,
     BOUNDED_VERIFIER,
     CONTROL_FILE,
     SERVICE_INIT,
@@ -105,6 +112,11 @@ fi
 if test -f /root/.gitconfig; then cp /root/.gitconfig /tmp/worker-home/.gitconfig; fi
 chown -R 10001:10001 "{cwd}" /tmp/worker-home
 """
+        # Only the trusted setup can mark a verified container. Native and
+        # historical environments keep the per-user fallback.
+        command += f"test ! -e {tool_dir}/bounded-pids\n"
+        if getattr(environment, "bounded_agent_pids", False):
+            command += f"touch {tool_dir}/bounded-pids\n"
         if self.starter:
             command += STARTER_SETUP
         check = await environment.exec(command=command)
@@ -227,11 +239,18 @@ class LabDocker(DockerEnvironment):
         role = {"environment": "agent", "tests": "verifier"}[self.environment_dir.name]
         self.resources = Resources(self.trial_paths.trial_dir, self.session_id, role)
         compose = self.environment_dir / "docker-compose.yaml"
-        policy = SERVICE_INIT if role == "agent" else BOUNDED_VERIFIER
-        if not compose.is_file() or compose.read_bytes() != policy.encode():
+        self.bounded_agent_pids = False
+        policy = compose.read_bytes() if compose.is_file() else None
+        expected = (
+            (SERVICE_INIT, BOUNDED_AGENT) if role == "agent" else (BOUNDED_VERIFIER,)
+        )
+        if policy not in (text.encode() for text in expected):
             return
         if self.resources.main["docker"]["Init"] is not True:
             raise RuntimeError(f"Missing Docker init for {role} keepalive")
+        if role == "agent" and policy == BOUNDED_AGENT.encode():
+            check_agent_pids(self.resources.main, AGENT_PIDS)
+            self.bounded_agent_pids = True
         if role == "verifier":
             check_limits(
                 self.resources.main, VERIFIER_CPUS, VERIFIER_GIB, VERIFIER_PIDS

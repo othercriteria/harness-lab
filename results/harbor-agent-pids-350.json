@@ -1,0 +1,239 @@
+{
+  "task": "extract-moves-from-video",
+  "seed": 24036,
+  "agent_seconds": 1800,
+  "verifier_seconds": 1800,
+  "images": {
+    "agent": "sha256:1d516f8e4b944645b5e2d32730c5faa7a065ee89e362fca01830003364a8dc1f",
+    "verifier": "sha256:37df128654bd2d70c2b7bb1f062ce2cb1c29bbb6e3aa92e0922eba8ce0097a89"
+  },
+  "controls": {
+    "hx-extract-moves-from-video-worker-control-7058f66780": {
+      "result_sha256": "2accce89164b332d2957a5403f3c28282db63e8bf2cd76901ce5a9820523639d",
+      "reward": 0.0,
+      "verified_transfer": true
+    },
+    "hx-extract-moves-from-video-oracle-7058f66780": {
+      "result_sha256": "1335d5eded307c38e0a1cfae139ddd1c4d12b37e98bd760b5e65aafe7a7b5221",
+      "reward": 1.0,
+      "verified_transfer": null
+    },
+    "hx-extract-moves-from-video-nop-7058f66780": {
+      "result_sha256": "3c72ec054e074711c11fc98a4f759b484233027779c34ffd1b469b0f27c65bd0",
+      "reward": 0.0,
+      "verified_transfer": null
+    }
+  },
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "design": "One same-seed attempt each with stock Inkling vision, pi then Worker. Retain the video repair preparation except the aggregate agent PID policy, retain all failures, audit FFmpeg, image delivery, timing and transcription separately from reward.",
+  "base": "56e38021c69fcab8ef51492fc8b581b1373803c0",
+  "campaign": "harbor-video-pids-350",
+  "freeze_sha256": "b714c2b11e14c364195b27fb68cb80ce8dc15cc43b00d5b754189205b8700baf",
+  "instruction_sha256": "6697dca6199359a7409962db4609ad5909a8fe2b35e606a61ea63f1d25e44858",
+  "verifier_sha256": "565a7617602f33c0f103d6c9b39c95e0cfe72ba8eadf4d3f859cabfd9235467e",
+  "guard_sha256": "6fbc5b32cfd7f6808c2059c61e484355b371dda7d3d69b047a1952abd56103d1",
+  "attempts": [
+    {
+      "label": "pi-stock-video-pids-350",
+      "runner": "pi",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+      "trial": "h121-extract-moves-from-video-pi-stock-video-pids-350",
+      "agent_seconds": 656.583,
+      "verifier_seconds": 5.943,
+      "whole_trial_seconds": 669.165,
+      "load_seconds": 17.036,
+      "minimum_sampled_free_mib": 1009,
+      "exception": "RuntimeError",
+      "reward_valid": true,
+      "reward": 0.0,
+      "task_checksum": "8c928ec29f45250a6b97113c8b75804a0eb2a1945775c8f09c7e35ac631b2717",
+      "result_sha256": "8c9bff3036c15fe00fd0fda976cffc6eafcf1eac5128a59c053da56a1db5d121",
+      "sampling_sha256": "76649031d78e8a7e9b9a3328954819cbc2e72ba4d49f40982f552f0648c53b6f",
+      "launch_sha256": "06b7052376a227f4947b65a81290761772291ad882d74884777b9a61ad318479",
+      "agent_pids_peak": 103,
+      "agent_pids_denials": 0,
+      "agent_resource_failures": {},
+      "agent_resources_sha256": "ba92778ba4d86ce42b601e2530f77589bb4da60b1c7c8d2e1f3da4794ba0d766",
+      "artifact_sha256": null,
+      "session_sha256": "de08b53b7ea2b122d7e60ed4ffa122670e1a69e12d545e240e87a4343ad52e4f",
+      "output_tokens": 10401,
+      "last_stop": "length",
+      "calls": 53,
+      "successful_views": 15,
+      "failed_views": 0,
+      "delivered_views": 15,
+      "requests_with_images": 49,
+      "egress_helper": {
+        "pids_max": "309080",
+        "peak": 32
+      },
+      "pi_clamp": {
+        "matches_after_first_request": 52,
+        "safety_tokens": 4096,
+        "context_window": 32768,
+        "last_request": {
+          "request": 53,
+          "tokens": 28858,
+          "usageTokens": 27535,
+          "trailingTokens": 1323,
+          "lastUsageIndex": 103,
+          "predicted": 1,
+          "wire": 1,
+          "input": 27558
+        }
+      },
+      "review": "Processed 951 sampled frames in batches. Last reply empty, no transcript. Context estimate counted the latest PNG against earlier usage although the old attachment was replaced."
+    },
+    {
+      "label": "stock-video-pids-350",
+      "runner": "worker",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+      "trial": "h79-extract-moves-from-video-stock-video-pids-350",
+      "agent_seconds": 1793.946,
+      "verifier_seconds": 6.741,
+      "whole_trial_seconds": 1807.911,
+      "load_seconds": 16.971,
+      "minimum_sampled_free_mib": 923,
+      "exception": null,
+      "reward_valid": true,
+      "reward": 0.0,
+      "task_checksum": "8c928ec29f45250a6b97113c8b75804a0eb2a1945775c8f09c7e35ac631b2717",
+      "result_sha256": "4712de0648763fb8543a093ece8db0a2d5c51e8b678a1248d09bab02e1f815c8",
+      "sampling_sha256": "7abdc0804994850a8f562994224e3616cdfdd9da7ee3da546f91071f46c8c367",
+      "launch_sha256": "791dcc09f73dce8466919989e65f168a9214d7bc6e6794a48920926463c631a8",
+      "agent_pids_peak": 103,
+      "agent_pids_denials": 0,
+      "agent_resource_failures": {},
+      "agent_resources_sha256": "9c81755d2788c31b1bb268abd97716c37ab6a8b7677719fb9aec69095dfd8b9d",
+      "artifact_sha256": "2a97bad86f52076d28ba750e07073eab8d441935efbb3ab53b98d9c8c635e9f5",
+      "exact_after_whitespace_trim": false,
+      "lines": 347,
+      "similarity_to_oracle": 53.798,
+      "similarity_to_blind": 53.604,
+      "exit_status": "Submitted",
+      "tool_calls": 108,
+      "fresh_context_resets": 4,
+      "output_tokens": 39357,
+      "input_tokens": 1504618,
+      "handoff_sha256": "597037d370a9553fbd2db4aef1315e2ef45574a9d8da82ec0d2df7c1815a1513",
+      "calls": 111,
+      "successful_views": 14,
+      "failed_views": 0,
+      "delivered_views": 14,
+      "requests_with_images": 76,
+      "image_replies_measured": 76,
+      "image_count_mismatches": [],
+      "egress_helper": {
+        "pids_max": "309080",
+        "peak": 31
+      },
+      "line_diagnostics": {
+        "reference_lines": 280,
+        "exact_longest_common_subsequence": 173,
+        "lowercase_trimmed_longest_common_subsequence": 193
+      },
+      "tool_seconds": 1411.636,
+      "tool_wall_limits": 5,
+      "review": "Submitted 347 candidate lines with a clear warning about recognition errors. Observation 103 shows OCR completion, 104 the parsed count. The final substitutions came after the cited observations. The verifier measured 53.80% versus 90% required."
+    }
+  ],
+  "session_restoration_verified": true,
+  "session_restoration_sha256": "143dcbeda8add8079f58895ef86b5b1ef8a3d8cfca46283eaffba48aedb640dd",
+  "ollama_wrapper_sha256": "992661f6df8116ab9a67dadc51b67f4595bff069d3e20a373d28aeb972b6b645",
+  "preparation": {
+    "revision": "container-init-v3",
+    "updated_files_sha256": {
+      "environment/docker-compose.yaml": "0693374e9987753716ebb4dc5f82a4b3c43812f517409698f7b4a48e491b3bbc"
+    },
+    "binding_sha256": {
+      "images.json": "775ff6565117c810047fb04c1c539a783772ff7df67313baa1a7887a68b40aa8",
+      "overlay.json": "4237318ddc7eda0e57fa5fc791a5e5cf5835a557467338f22f4b870f45793ffb"
+    },
+    "source_campaign": "harbor-vision-video-repair-001",
+    "source_task_checksum": "083293b91eea3b75ce6a04fbefd5313181854505508800eea0965c76d9959615",
+    "source_freeze_sha256": "7ff83738a891d49da4967fc97115842b990f6800228ec51ca49518b815717da5",
+    "derivation_sha256": "5aba9f59293065105b9e56236a4e1929500aed9c5fb0878cd5d118347dbd85ed"
+  },
+  "ffmpeg": {
+    "frames": 5,
+    "fps": 1,
+    "cpus_quota": 1,
+    "cgroup_pids_max": 128,
+    "separate_occupant_tasks": 56,
+    "conditions": "quiet before and after. During occupancy use the same numerical UID except distinct. encoder sets one PNG output thread. affinity pins one CPU. Only the unlimited row omits the additional user limit. All probes include Docker init.",
+    "samples": [
+      {
+        "nproc": "128",
+        "condition": "quiet",
+        "exit": 0,
+        "peak": 100,
+        "denials": 0
+      },
+      {
+        "nproc": "128",
+        "condition": "occupied",
+        "exit": 245,
+        "peak": 72,
+        "denials": 0
+      },
+      {
+        "nproc": "128",
+        "condition": "distinct",
+        "exit": 0,
+        "peak": 100,
+        "denials": 0
+      },
+      {
+        "nproc": "128",
+        "condition": "encoder",
+        "exit": 0,
+        "peak": 22,
+        "denials": 0
+      },
+      {
+        "nproc": "128",
+        "condition": "affinity",
+        "exit": 0,
+        "peak": 6,
+        "denials": 0
+      },
+      {
+        "nproc": "unlimited",
+        "condition": "occupied",
+        "exit": 0,
+        "peak": 100,
+        "denials": 0
+      },
+      {
+        "nproc": "128",
+        "condition": "quiet",
+        "exit": 0,
+        "peak": 100,
+        "denials": 0
+      }
+    ],
+    "log_sha256": "db43bc401264f79a00559ff92f3755819dcacf8cec965fad69f7577defd16934"
+  },
+  "saturation": {
+    "task_image": "query-optimize",
+    "cases": [
+      {
+        "uid": 10001,
+        "stop": "tool_wall_limit",
+        "peak": 128,
+        "idle_before": 2,
+        "idle_after": 2,
+        "recovered": true
+      },
+      {
+        "uid": 10002,
+        "stop": "cancelled",
+        "peak": 128,
+        "idle_before": 2,
+        "idle_after": 2,
+        "recovered": true
+      }
+    ],
+    "log_sha256": "170c58583f8fa9929ae1e536950b51bfa45f820d5a05b8e111002c03988eed7b"
+  }
+}

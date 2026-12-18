@@ -160,7 +160,10 @@ def main():
         PR_SET_CHILD_SUBREAPER = 36
         if ctypes.CDLL(None).prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) != 0:
             raise RuntimeError("Cannot supervise task descendants")
-        resource.setrlimit(resource.RLIMIT_NPROC, (128, 128))
+        # RLIMIT_NPROC includes unrelated threads with the same real UID.
+        # Only omit it when setup verified the aggregate Docker cgroup cap.
+        if not (Path(TOOL_DIR) / "bounded-pids").is_file():
+            resource.setrlimit(resource.RLIMIT_NPROC, (128, 128))
         resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))
         if mode == "starter":
             return starter_command(

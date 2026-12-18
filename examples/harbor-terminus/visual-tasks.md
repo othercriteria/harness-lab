@@ -40,7 +40,7 @@ The supplied 190.1-second recording shows someone playing Zork. The brief asks f
 
 ### Two sources of wasted work
 
-Both agents hit [FFmpeg thread failures](https://github.com/othercriteria/harness-lab/issues/350). With 48 CPUs visible and a quota of one, a short reproduction peaked at 99 tasks. A 64-slot limit reproduced the failure. A single PNG encoder thread was enough to avoid it. Host processes mapping to the same UID may also consume slots.
+Both agents hit [FFmpeg thread failures](https://github.com/othercriteria/harness-lab/issues/350). With 48 CPUs visible and a quota of one, a short reproduction peaked at 99 tasks. A 64-slot limit reproduced the failure. A single PNG encoder thread was enough to avoid it. A [controlled follow-up](timing.md#agent-processes-and-threads) reproduced the error with a second container using the same numerical UID.
 
 Tesseract could start multiple threads even with `OMP_NUM_THREADS=1`. We timed sequential OCR on the same six 640 × 360 frames after warmup. The default took 4.80 and 4.71 seconds, bracketing two runs at 1.67 and 1.63 seconds with `OMP_THREAD_LIMIT=1`. Output hashes matched. [Fresh OCR preparations](README.md#numerical-thread-pools) now set that variable. The timing covers this small sample only.
 
@@ -52,8 +52,21 @@ Pi encountered a JPEG again, converted it and made three successful image reads.
 
 The binary guard addressed one way to fill a context window. The remaining failure also occurs with legitimate text output. This is a useful [pi continuation case](https://github.com/othercriteria/harness-lab/issues/258). We have no end-to-end estimate of the OCR change alone.
 
+### Did fixing FFmpeg solve the video task?
+
+Both agents extracted 951 PNGs at five frames per second with default encoder threading. Each peaked at 103 of 128 process slots with no denials. We kept the repaired pi trial’s images, OpenMP setting, model, seed and time limits. Only the agent Compose file changed in the task preparation. Worker’s original run also predates the OpenMP change. [Replay evidence](../../results/harbor-agent-pids-350.json)
+
+| Agent | Delivered views | Requests | Agent time | Verification | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| pi | 15 | 53 | 656.6 s | 5.9 s | No transcript, reward 0 |
+| Worker | 14 | 111 | 1,793.9 s | 6.7 s | 347 lines, 53.80% similarity, reward 0 |
+
+Pi recovered from an [undisclosed 60-second shell limit](https://github.com/othercriteria/harness-lab/issues/352) by batching OCR. It ran into a different limit on the final image read. Pi estimated 27,535 tokens from previous usage plus 123 for the latest tool text and 1,200 for the image. That left less than its 4,096-token reserve in a 32,768-token window. Pi requested one output token and returned no visible answer. The backend reported 27,558 input tokens. Our bridge replaces the older image while pi estimates the new one as an addition. Replaying the pinned estimator matched the requested maximum on all 52 calls after the first. [Continuation investigation](https://github.com/othercriteria/harness-lab/issues/258#issuecomment-7826452049)
+
+Worker spent 1,412 seconds in tools and reset context four times. It eventually used the 190-frame sample at one frame per second, read overlapping sections of the scrolling transcript with OCR and tried to join them. The handoff warned that many commands needed review. The file repeated some sequences and omitted others. At most 173 of the 280 reference lines could be matched exactly in order, or 193 after lowercasing and trimming whitespace. Even perfect deletion of extra lines would leave missing or misread commands. These line counts are diagnostic. The upstream grader scores characters.
+
 ## Scope and reproduction
 
 We used the [offline Harbor setup](README.md#set-up-a-task-by-name) with the upstream briefs, checks and agent ceilings of 1,200 seconds for `code-from-image` and 1,800 seconds for `extract-moves-from-video`. The oracle passed, the empty submission failed and a scripted Worker transfer reached the verifier and failed on each preparation. Both sealed blind submissions passed in isolation. The agent and verifier ran in different containers. Neither scored agent had network access.
 
-The [profile table](vision.md#run-it) gives the exact 32K recipes. Seeds were 24035 for code and 24036 for video. Agent times exclude loading, warmup and grading. Backend loading alone took about 5–18 seconds. Worker and pi kept their own prompts, tool protocols and generation budgets. For the original environment use the measured revision in the [receipts](../../results/harbor-vision-expansion.json). New preparations include the OCR change. We make no leaderboard claim.
+The [profile table](vision.md#run-it) gives the exact 32K recipes. Seeds were 24035 for code and 24036 for video. Agent times exclude loading, warmup and grading. Backend loading alone took about 5–18 seconds. Worker and pi kept their own prompts, tool protocols and generation budgets. For the original environment use the measured revision in the [receipts](../../results/harbor-vision-expansion.json). New preparations include the OCR change and container PID limit. We make no leaderboard claim.
