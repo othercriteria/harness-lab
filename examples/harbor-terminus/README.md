@@ -231,7 +231,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | Question | Examples and measurements |
 | --- | --- |
 | What survives artifact transfer? | [Native layout](native-layout.md), [certificates](verifier-modes.md), [Git merge](arc-merge.md), [branch and handoff audit](arc-sweep.md) |
-| What can a numerical score miss? | [Simulation speed, a Bayesian intervention and image reconstruction](scientific-tasks.md) |
+| What can a numerical score miss? | [Simulation speed, a Bayesian intervention and image reconstruction](scientific-tasks.md) · [Replay two undetected errors](scientific-tasks.md#replay-the-bayesian-controls) |
 | Can a local model use images? | [Reading a chessboard and rendering G-code with Worker and pi](vision.md#what-changed-on-chess) |
 | Can the model turn a visual judgment into code? | [Detecting takeoff and landing in two hurdle videos](hurdles.md) |
 | Can pi recover from a cutoff? | [Shell feedback, one restart and a second cutoff](pi-recovery.md) |

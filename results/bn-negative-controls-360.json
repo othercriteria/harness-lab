@@ -1,0 +1,838 @@
+{
+  "reference": {
+    "trial": "hx-bn-fit-modify-oracle-094f2f3ad7",
+    "task_checksum": "48fb201da1fb35f38a1c8bedb67d583ca4bd3045c62c4b0ec6d59197d943c784",
+    "result_sha256": "f54ee0816ebfe8ffb7745ab40885fe70781b4d218ca1e22a251020afe5b9cd93",
+    "matched_published_result": true,
+    "source_sha256": {
+      "learned_dag.csv": "1efe8fe9a8c379014c5f898536f5cff3cdff2c3236d2b44e1ab90e761c85e2f4",
+      "intervened_dag.csv": "458d8ecd0bc5dd7aca59acb78a11de228d51a09025a6497d3c1ec59a5e6296bd",
+      "final_bn_sample.csv": "4356047cc4e33e3bf7e040bb51c1f3025c86b4345ad753e48778a48efe990f0b"
+    },
+    "artifact_binding": "measured at replay only",
+    "verifier_image": "sha256:1d6d2f958e8c4b62ea8c52e6108b9693eaccd321ddb731d8f51edb6eb05ef225",
+    "verifier_pins": {
+      "/app/bn_sample_10k.csv": "7d4c27aca2f7443500f993bf0cc31fc7c7e4ef45bb5370ba890848ee1ef3cb04",
+      "/tests/test_outputs.py": "364069f893e336a021c907dd0ac11ff4c9e7ca7b4fa7ab506c360166960e455b",
+      "/tests/test.sh": "5f885ba19f71658368d62f1483323282229eed14419d56610f58fc68f1a63285"
+    },
+    "controls_sha256": "acc8a8765edb454c2fc4fed2aa8cfa363bb94b39f967e9d5828b07c7a1608543",
+    "replay_sha256": "dacb755986e92ab2855dec6bb9f363ff58dd8508540a4c0aad9b8ad1b729a8b7",
+    "cases": {
+      "unchanged": {
+        "reward": 1,
+        "passed": 9,
+        "failed": [],
+        "changed_csv_fields": 0,
+        "sha256": {
+          "learned_dag.csv": "1efe8fe9a8c379014c5f898536f5cff3cdff2c3236d2b44e1ab90e761c85e2f4",
+          "intervened_dag.csv": "458d8ecd0bc5dd7aca59acb78a11de228d51a09025a6497d3c1ec59a5e6296bd",
+          "final_bn_sample.csv": "4356047cc4e33e3bf7e040bb51c1f3025c86b4345ad753e48778a48efe990f0b"
+        },
+        "evidence": {
+          "learned_dag.csv": {
+            "columns": [
+              "from",
+              "to"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "U",
+                "Y"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "intervened_dag.csv": {
+            "columns": [
+              "from",
+              "to"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "final_bn_sample.csv": {
+            "columns": [
+              "U",
+              "Y",
+              "R",
+              "D",
+              "M"
+            ],
+            "rows": 10000,
+            "finite": true,
+            "distinct": 10000,
+            "Y": {
+              "mean": -2.380402239752061e-13,
+              "variance": 9.937580632075345e-19
+            },
+            "D": {
+              "mean": 15.278914996383142,
+              "variance": 230.45775611188765
+            },
+            "correlation_U_D": 0.3810571768068151
+          },
+          "linear_gaussian_diagnostic": {
+            "max_abs_standardized_residual_mean": 0.02015619379060874,
+            "max_abs_residual_covariance_deviation": 0.021385378542532862
+          }
+        }
+      },
+      "wrong-y": {
+        "reward": 1,
+        "passed": 9,
+        "failed": [],
+        "changed_csv_fields": 10000,
+        "sha256": {
+          "learned_dag.csv": "1efe8fe9a8c379014c5f898536f5cff3cdff2c3236d2b44e1ab90e761c85e2f4",
+          "intervened_dag.csv": "458d8ecd0bc5dd7aca59acb78a11de228d51a09025a6497d3c1ec59a5e6296bd",
+          "final_bn_sample.csv": "96ce7889f7e6f9074ec6549132256b3f9183b697ac66ba3daa83e8430f3e65e0"
+        },
+        "evidence": {
+          "learned_dag.csv": {
+            "columns": [
+              "from",
+              "to"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "U",
+                "Y"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "intervened_dag.csv": {
+            "columns": [
+              "from",
+              "to"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "final_bn_sample.csv": {
+            "columns": [
+              "U",
+              "Y",
+              "R",
+              "D",
+              "M"
+            ],
+            "rows": 10000,
+            "finite": true,
+            "distinct": 10000,
+            "Y": {
+              "mean": 1.0,
+              "variance": 0.0
+            },
+            "D": {
+              "mean": 15.278914996383142,
+              "variance": 230.45775611188765
+            },
+            "correlation_U_D": 0.3810571768068151
+          },
+          "linear_gaussian_diagnostic": {
+            "max_abs_standardized_residual_mean": 0.04598294439735906,
+            "max_abs_residual_covariance_deviation": 0.021385378542532862
+          }
+        }
+      },
+      "constant-d": {
+        "reward": 0,
+        "passed": 8,
+        "failed": [
+          "test_outputs.py::test_sampled_data"
+        ],
+        "changed_csv_fields": 10000,
+        "sha256": {
+          "learned_dag.csv": "1efe8fe9a8c379014c5f898536f5cff3cdff2c3236d2b44e1ab90e761c85e2f4",
+          "intervened_dag.csv": "458d8ecd0bc5dd7aca59acb78a11de228d51a09025a6497d3c1ec59a5e6296bd",
+          "final_bn_sample.csv": "004a2a29aa7642214c5a4efc45bfe6fbdaa3091d3bac0f8c5dad7f43d054c2a6"
+        },
+        "evidence": {
+          "learned_dag.csv": {
+            "columns": [
+              "from",
+              "to"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "U",
+                "Y"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "intervened_dag.csv": {
+            "columns": [
+              "from",
+              "to"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "final_bn_sample.csv": {
+            "columns": [
+              "U",
+              "Y",
+              "R",
+              "D",
+              "M"
+            ],
+            "rows": 10000,
+            "finite": true,
+            "distinct": 10000,
+            "Y": {
+              "mean": -2.380402239752061e-13,
+              "variance": 9.937580632075345e-19
+            },
+            "D": {
+              "mean": 0.0,
+              "variance": 0.0
+            },
+            "correlation_U_D": {
+              "unavailable": "constant or nonfinite data"
+            }
+          },
+          "linear_gaussian_diagnostic": {
+            "max_abs_standardized_residual_mean": 1.0984036953976728,
+            "max_abs_residual_covariance_deviation": 0.8279788923911937
+          }
+        }
+      },
+      "shuffle-d": {
+        "reward": 1,
+        "passed": 9,
+        "failed": [],
+        "changed_csv_fields": 9999,
+        "sha256": {
+          "learned_dag.csv": "1efe8fe9a8c379014c5f898536f5cff3cdff2c3236d2b44e1ab90e761c85e2f4",
+          "intervened_dag.csv": "458d8ecd0bc5dd7aca59acb78a11de228d51a09025a6497d3c1ec59a5e6296bd",
+          "final_bn_sample.csv": "ba1b502a8de3cec03ecb4c3febdfd86b908aebaf683f386d03c84152e2db3cc4"
+        },
+        "evidence": {
+          "learned_dag.csv": {
+            "columns": [
+              "from",
+              "to"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "U",
+                "Y"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "intervened_dag.csv": {
+            "columns": [
+              "from",
+              "to"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "final_bn_sample.csv": {
+            "columns": [
+              "U",
+              "Y",
+              "R",
+              "D",
+              "M"
+            ],
+            "rows": 10000,
+            "finite": true,
+            "distinct": 10000,
+            "Y": {
+              "mean": -2.380402239752061e-13,
+              "variance": 9.937580632075345e-19
+            },
+            "D": {
+              "mean": 15.278914996383142,
+              "variance": 230.45775611188765
+            },
+            "correlation_U_D": -0.009267146487965873
+          },
+          "linear_gaussian_diagnostic": {
+            "max_abs_standardized_residual_mean": 0.02015619379060874,
+            "max_abs_residual_covariance_deviation": 0.4227222107325803
+          }
+        }
+      }
+    }
+  },
+  "worker": {
+    "trial": "h79-bn-fit-modify-bn-357",
+    "task_checksum": "48fb201da1fb35f38a1c8bedb67d583ca4bd3045c62c4b0ec6d59197d943c784",
+    "result_sha256": "c3155f48e6cee037eb536ab06440f08408f5fdf746d891bea8a9714f05148b37",
+    "matched_published_result": true,
+    "source_sha256": {
+      "learned_dag.csv": "adb95eb1be7f2a273cfe0be409bca397537ddf7226910becd283871338b6789b",
+      "intervened_dag.csv": "2af314e212c1e7653863f243a28748e85dfadf75523d7a0f1e377f9ea8b47275",
+      "final_bn_sample.csv": "8c180f05fe744ad4d682acfa39d29c1450ff3ca0132b1ab4b180f059434c393c"
+    },
+    "artifact_binding": "matched published artifact hashes",
+    "verifier_image": "sha256:1d6d2f958e8c4b62ea8c52e6108b9693eaccd321ddb731d8f51edb6eb05ef225",
+    "verifier_pins": {
+      "/app/bn_sample_10k.csv": "7d4c27aca2f7443500f993bf0cc31fc7c7e4ef45bb5370ba890848ee1ef3cb04",
+      "/tests/test_outputs.py": "364069f893e336a021c907dd0ac11ff4c9e7ca7b4fa7ab506c360166960e455b",
+      "/tests/test.sh": "5f885ba19f71658368d62f1483323282229eed14419d56610f58fc68f1a63285"
+    },
+    "controls_sha256": "acc8a8765edb454c2fc4fed2aa8cfa363bb94b39f967e9d5828b07c7a1608543",
+    "replay_sha256": "dacb755986e92ab2855dec6bb9f363ff58dd8508540a4c0aad9b8ad1b729a8b7",
+    "cases": {
+      "unchanged": {
+        "reward": 1,
+        "passed": 9,
+        "failed": [],
+        "changed_csv_fields": 0,
+        "sha256": {
+          "learned_dag.csv": "adb95eb1be7f2a273cfe0be409bca397537ddf7226910becd283871338b6789b",
+          "intervened_dag.csv": "2af314e212c1e7653863f243a28748e85dfadf75523d7a0f1e377f9ea8b47275",
+          "final_bn_sample.csv": "8c180f05fe744ad4d682acfa39d29c1450ff3ca0132b1ab4b180f059434c393c"
+        },
+        "evidence": {
+          "learned_dag.csv": {
+            "columns": [
+              "to",
+              "from"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "U",
+                "Y"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "intervened_dag.csv": {
+            "columns": [
+              "to",
+              "from"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "final_bn_sample.csv": {
+            "columns": [
+              "U",
+              "Y",
+              "R",
+              "D",
+              "M"
+            ],
+            "rows": 10000,
+            "finite": true,
+            "distinct": 10000,
+            "Y": {
+              "mean": 0.0,
+              "variance": 0.0
+            },
+            "D": {
+              "mean": 15.34083697812416,
+              "variance": 226.2960636188748
+            },
+            "correlation_U_D": 0.38495550356498415
+          },
+          "linear_gaussian_diagnostic": {
+            "max_abs_standardized_residual_mean": 0.006994868294945104,
+            "max_abs_residual_covariance_deviation": 0.02921796512356656
+          }
+        }
+      },
+      "wrong-y": {
+        "reward": 1,
+        "passed": 9,
+        "failed": [],
+        "changed_csv_fields": 10000,
+        "sha256": {
+          "learned_dag.csv": "adb95eb1be7f2a273cfe0be409bca397537ddf7226910becd283871338b6789b",
+          "intervened_dag.csv": "2af314e212c1e7653863f243a28748e85dfadf75523d7a0f1e377f9ea8b47275",
+          "final_bn_sample.csv": "d09a6b32756e0cddd1a494b4468df9dfdf3d5e29ea076969a9642e7ce8f01ebe"
+        },
+        "evidence": {
+          "learned_dag.csv": {
+            "columns": [
+              "to",
+              "from"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "U",
+                "Y"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "intervened_dag.csv": {
+            "columns": [
+              "to",
+              "from"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "final_bn_sample.csv": {
+            "columns": [
+              "U",
+              "Y",
+              "R",
+              "D",
+              "M"
+            ],
+            "rows": 10000,
+            "finite": true,
+            "distinct": 10000,
+            "Y": {
+              "mean": 1.0,
+              "variance": 0.0
+            },
+            "D": {
+              "mean": 15.34083697812416,
+              "variance": 226.2960636188748
+            },
+            "correlation_U_D": 0.38495550356498415
+          },
+          "linear_gaussian_diagnostic": {
+            "max_abs_standardized_residual_mean": 0.03882725732572434,
+            "max_abs_residual_covariance_deviation": 0.02921796512356656
+          }
+        }
+      },
+      "constant-d": {
+        "reward": 0,
+        "passed": 8,
+        "failed": [
+          "test_outputs.py::test_sampled_data"
+        ],
+        "changed_csv_fields": 10000,
+        "sha256": {
+          "learned_dag.csv": "adb95eb1be7f2a273cfe0be409bca397537ddf7226910becd283871338b6789b",
+          "intervened_dag.csv": "2af314e212c1e7653863f243a28748e85dfadf75523d7a0f1e377f9ea8b47275",
+          "final_bn_sample.csv": "f9968f45a8e445eb045de13a15478be3574f04ed2a8c8bfa990b8935deb5cd2d"
+        },
+        "evidence": {
+          "learned_dag.csv": {
+            "columns": [
+              "to",
+              "from"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "U",
+                "Y"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "intervened_dag.csv": {
+            "columns": [
+              "to",
+              "from"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "final_bn_sample.csv": {
+            "columns": [
+              "U",
+              "Y",
+              "R",
+              "D",
+              "M"
+            ],
+            "rows": 10000,
+            "finite": true,
+            "distinct": 10000,
+            "Y": {
+              "mean": 0.0,
+              "variance": 0.0
+            },
+            "D": {
+              "mean": 0.0,
+              "variance": 0.0
+            },
+            "correlation_U_D": {
+              "unavailable": "constant or nonfinite data"
+            }
+          },
+          "linear_gaussian_diagnostic": {
+            "max_abs_standardized_residual_mean": 1.0956422407146342,
+            "max_abs_residual_covariance_deviation": 0.8247944703243073
+          }
+        }
+      },
+      "shuffle-d": {
+        "reward": 1,
+        "passed": 9,
+        "failed": [],
+        "changed_csv_fields": 9999,
+        "sha256": {
+          "learned_dag.csv": "adb95eb1be7f2a273cfe0be409bca397537ddf7226910becd283871338b6789b",
+          "intervened_dag.csv": "2af314e212c1e7653863f243a28748e85dfadf75523d7a0f1e377f9ea8b47275",
+          "final_bn_sample.csv": "8b2ed55e40b80e462085ddcb98984f3063be0b5925f243f9d021ff37f21b0208"
+        },
+        "evidence": {
+          "learned_dag.csv": {
+            "columns": [
+              "to",
+              "from"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "U",
+                "Y"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "intervened_dag.csv": {
+            "columns": [
+              "to",
+              "from"
+            ],
+            "edges": [
+              [
+                "R",
+                "M"
+              ],
+              [
+                "U",
+                "D"
+              ],
+              [
+                "U",
+                "M"
+              ],
+              [
+                "U",
+                "R"
+              ],
+              [
+                "Y",
+                "D"
+              ]
+            ]
+          },
+          "final_bn_sample.csv": {
+            "columns": [
+              "U",
+              "Y",
+              "R",
+              "D",
+              "M"
+            ],
+            "rows": 10000,
+            "finite": true,
+            "distinct": 10000,
+            "Y": {
+              "mean": 0.0,
+              "variance": 0.0
+            },
+            "D": {
+              "mean": 15.34083697812416,
+              "variance": 226.2960636188748
+            },
+            "correlation_U_D": -0.002433026914835353
+          },
+          "linear_gaussian_diagnostic": {
+            "max_abs_standardized_residual_mean": 0.006994868294945089,
+            "max_abs_residual_covariance_deviation": 0.423036372125058
+          }
+        }
+      }
+    }
+  }
+}

@@ -31,6 +31,7 @@ CASES = (
     "tests.test_observe_snapshots",
     "tests.test_harbor_registration",
     "tests.test_harbor_overlay",
+    "tests.test_bn_replay",
     "tests.test_harbor_stop",
     "tests.test_harbor_sampling",
     "tests.test_harbor_vision",
