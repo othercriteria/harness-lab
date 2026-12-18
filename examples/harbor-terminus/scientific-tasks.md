@@ -34,13 +34,39 @@ The trace also suggests three experiments.
 
 The brief gives graph constraints and a tie-break rule. It leaves the distribution family implicit. The independent solver used a linear Gaussian network, numerical fits and a point mass at zero. The upstream R reference used a tiny variance for Y. Its graph headers are `from,to` even though the brief illustrates `to,from`. The grader looks up column names.
 
-**A deliberately wrong intervention passed all nine tests.** In a separate verifier we took the reference’s three output files, set every Y in the final sample to 1.0, saved the CSV without an index and checked the change after reading it back. We left the two graphs intact. The tests check the graph edges, column names, sample dimensions and a distribution for D. They do not check the intervened values of Y. The control demonstrates a gap in the tests. [Negative controls, #360](https://github.com/othercriteria/harness-lab/issues/360)
+**Two different mistakes passed all nine tests.** We replayed both the upstream reference and Worker submission in separate verifiers. Setting Y to 1 throughout violated the requested zero intervention. Shuffling D preserved its distribution while breaking its relationship with U. The grader accepted both changes on both submissions. [Replay the controls](#replay-the-bayesian-controls)
 
-Worker earned the same nine passes with a correct intervention. It used Python’s standard library after finding NumPy and pandas unavailable. Its trace shows partial correlations, least-squares fits and sampling with a fixed seed. The exploratory t statistic used one too few degrees of freedom. At 10,000 rows this leaves the six edge choices unchanged. The brief’s constraints and tie-break matter to their orientation.
+Worker’s original submission earned nine passes with a correct intervention. It used Python’s standard library after finding NumPy and pandas unavailable. Its trace shows partial correlations, least-squares fits and sampling with a fixed seed. The exploratory t statistic used one too few degrees of freedom. At 10,000 rows this leaves the six edge choices unchanged. The brief’s constraints and tie-break matter to their orientation.
 
 Independent review confirmed both `to,from` headers, the requested five sample columns, 10,000 distinct finite rows and Y exactly zero throughout. We refit the original regressions and standardized the residuals for U, R, D and M in the submitted sample. The largest absolute residual mean was 0.007. The largest absolute entry of the residual covariance minus the identity was 0.029. These checks are consistent with the stated sampling method. They do not uniquely identify a causal model.
 
 The missing packages also exposed a shell detail seen during simulation tuning. Pip’s failed install piped through `tail` returned zero. So did a pipeline starting with the missing `strings` utility. The Worker read the errors and moved on. [Reviewing pipeline status, #361](https://github.com/othercriteria/harness-lab/issues/361)
+
+### Replay the Bayesian controls
+
+The grader checks the graphs, CSV structure and the distribution of D in isolation. Here is what happened when we changed just one column of the final sample. Each result below holds for both submissions. The graphs stayed byte-identical. [Replay receipts](../../results/bn-negative-controls-360.json) · [Original trials](../../results/harbor-discovery-357.json)
+
+| Change to the 10,000 rows | Tests passed | Reward | Correlation of U and D, reference | Correlation of U and D, Worker |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged | 9 of 9 | 1 | 0.381 | 0.385 |
+| Set Y to 1 | 9 of 9 | 1 | 0.381 | 0.385 |
+| Set D to 0 | 8 of 9 | 0 | Undefined | Undefined |
+| Shuffle D across rows | 9 of 9 | 1 | −0.009 | −0.002 |
+
+Setting D to zero failed exactly the sampling test. That control confirms the grader responded to changes in the sample. Shuffling D with seed 360 moved 9,999 entries in each file while preserving every column’s distribution. The largest deviation of the standardized residual covariance from the identity rose from 0.021 to 0.423 for the reference and from 0.029 to 0.423 for Worker. The diagnostic assumes linear Gaussian relationships. It can flag an inconsistency without establishing how anyone generated the data.
+
+From the repository root, use an existing [prepared trial](README.md#set-up-a-task-by-name) with reward 1. The CPU setup’s own reference trial works. For a new preparation, supply the immutable verifier image ID from your trusted local build. With the original discovery image you can omit the flag.
+
+```sh
+image=$(python3 -S -c 'import json, sys; print(json.load(open(sys.argv[1]))["verifier"])' \
+  "$HARBOR_SMOKE_ROOT/build/bn-fit-modify/images.json")
+python3 -BS -m examples.harbor-terminus.replay_bn \
+  "$HARBOR_SMOKE_ROOT"/trials/hx-bn-fit-modify-oracle-* --verifier-image "$image"
+```
+
+Select one trial directory explicitly if the glob matches several. Use only a trusted local verifier image. The command checks the recorded image, transfer manifest and files, then sends copies of the three CSVs through standard input to four fresh, networkless containers. Each checks the input data, tests and offline launcher against pinned hashes before grading. The command prints JSON and rechecks the source trial. It needs no GPU, model or host Python packages. A failed replay exits nonzero. An observed reward of zero is a valid measurement.
+
+The original report pins both trial results and the Worker CSV hashes. We first recorded the reference CSV hashes at replay. For other trials the report distinguishes hashes measured now from independently recorded ones. Missing statistical evidence appears as `unavailable`. Neither the diagnostics nor the mutations change a trial’s upstream score.
 
 ## Rendering a scene in C
 
