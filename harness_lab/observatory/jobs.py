@@ -64,6 +64,18 @@ def review_label(run_name, store=STORE):
         return "outer review needs reconciliation"
 
 
+def delivery_record(root):
+    delivery = None
+    try:
+        raw = read_file(root, "delivery.json", missing=True, limit=32 * 1024)
+        if raw is not None:
+            review_bytes = read_file(root, "review.json", limit=1024 * 1024)
+            delivery = validate_delivery(json.loads(raw), root.name, hashlib.sha256(review_bytes).hexdigest())
+    except (KeyError, OSError, TypeError, ValueError):
+        delivery = {"error": "Receiving record needs reconciliation"}
+    return delivery
+
+
 def projection(run_name, store=STORE, runs=RUNS):
     match = re.fullmatch(r"delegate-([a-f0-9]{32})", run_name)
     if not match:
@@ -96,19 +108,11 @@ def projection(run_name, store=STORE, runs=RUNS):
                 reviewed_diff = patch.decode()
         except (KeyError, OSError, TypeError, ValueError):
             pass
-    delivery = None
-    try:
-        raw = read_file(root, "delivery.json", missing=True, limit=32 * 1024)
-        if raw is not None:
-            review_bytes = read_file(root, "review.json", limit=1024 * 1024)
-            delivery = validate_delivery(json.loads(raw), identifier, hashlib.sha256(review_bytes).hexdigest())
-    except (KeyError, OSError, TypeError, ValueError):
-        delivery = {"error": "Receiving record needs reconciliation"}
     return {
-        "delivery": delivery,
+        "delivery": delivery_record(root),
         "reviewed_diff": reviewed_diff,
         "job_id": identifier,
-        "label": record["label"],
+        "label": record.get("label"),
         "state": record,
         "result": result,
         "result_provisional": result is not None and record["state"] not in TERMINAL,

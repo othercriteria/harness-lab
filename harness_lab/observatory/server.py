@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+from harness_lab.observatory import assignments
 from harness_lab.observatory.costs import CostProjection
 from harness_lab.observatory.diff import review_diff
 from harness_lab.observatory.jobs import projection as job_projection
@@ -71,11 +72,14 @@ STANDARD_WORKER_ARTIFACT = re.compile(
 
 
 class RunCatalog:
+    def assignment_label(self, name):
+        return None
+
     def runs(self, page=1, page_size=20, query=""):
         """Index names/mtimes globally, then read evidence only for the visible page.
 
-        No persistent cache: new campaigns, terminal receipts and outer verdicts
-        remain visible on the next refresh. Search covers all campaign names.
+        Search also uses small, change-tracked job labels. New campaigns,
+        terminal receipts and outer verdicts remain live on refresh.
         """
         if type(page) is not int or page < 1:
             raise ValueError("page must be a positive integer")
@@ -85,7 +89,12 @@ class RunCatalog:
             raise ValueError("query must be at most 200 characters")
         index = self.run_index()
         index.sort(key=lambda item: (-item[1], item[0]))
-        matching = [item for item in index if query.casefold() in item[0].casefold()]
+        needle = query.casefold()
+        matching = [
+            item for item in index
+            if needle in item[0].casefold()
+            or needle in (self.assignment_label(item[0]) or "").casefold()
+        ]
         pages = max(1, (len(matching) + page_size - 1) // page_size)
         page = min(page, pages)
         start = (page - 1) * page_size
@@ -116,6 +125,11 @@ class Evidence(RunCatalog):
         self.root = root.resolve()
         self.archived_example = archived_example
         self.costs = CostProjection()
+        self.store = self.root.parent / "delegation"
+
+    def assignment_label(self, name):
+        job = assignments.lookup(self.store, name)
+        return job.label if job else None
 
     def child(self, parent, name):
         if not NAME.fullmatch(name) or name in (".", ".."):
@@ -429,9 +443,9 @@ class Evidence(RunCatalog):
 
     def run(self, name, details=True):
         root = self.child(self.root, name)
-        delegated = bool(re.fullmatch(r"delegate-[a-f0-9]{32}", name))
+        delegated = bool(assignments.DELEGATE.fullmatch(name))
         delegation_review = (
-            job_review_label(name, self.root.parent / "delegation")
+            job_review_label(name, self.store)
             if delegated
             else None
         )
@@ -657,6 +671,12 @@ class Evidence(RunCatalog):
             "restored": bg.get("restored"),
             "host_profile": host.get("host_profile"),
         }
+        if delegated:
+            result["assignment_label"] = self.assignment_label(name)
+            if details and not self.archived_example:
+                result["related_assignments"] = assignments.related(
+                    self.store, name, self.run_index(delegated_only=True)
+                )
         if not delegated and not trials:
             replay = self.replay_measurements(root, exp, details)
             if replay is not None:
@@ -666,7 +686,7 @@ class Evidence(RunCatalog):
             result["archived_example"] = self.archived_example
             result["source"] = str(root.relative_to(PROJECT) if root.is_relative_to(PROJECT) else root)
             result["delegation"] = (
-                job_projection(name, self.root.parent / "delegation", self.root)
+                job_projection(name, self.store, self.root)
                 if delegated
                 else None
             )
@@ -692,9 +712,11 @@ class Evidence(RunCatalog):
             }
         return result
 
-    def run_index(self):
+    def run_index(self, *, delegated_only=False):
         index = []
         for path in self.root.iterdir():
+            if delegated_only and not assignments.DELEGATE.fullmatch(path.name):
+                continue
             try:
                 if (
                     not NAME.fullmatch(path.name)

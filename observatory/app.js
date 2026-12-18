@@ -88,7 +88,15 @@ function runList(){
   const signature=json([state.runs,state.run,p.query]);if(signature===state.listSignature)return;
   state.listSignature=signature;
   const frag=document.createDocumentFragment();
-  for(const r of state.runs){const b=node('button',undefined,`run ${r.name===state.run?'selected':''}`);b.append(node('span',r.name,'run-name'),node('span',r.kind==='harbor'?runOutcomeSummary(r):`${r.kind==='replay'?replayState(r):r.state} · ${runOutcomeSummary(r)}`,'run-meta'));b.onclick=()=>select(r.name);frag.append(b);}
+  for(const r of state.runs){
+    const b=node('button',undefined,`run ${r.name===state.run?'selected':''}`);
+    b.append(node('span',r.assignment_label || r.name,'run-name'));
+    if(r.assignment_label)b.append(node('span',r.name,'run-meta'));
+    const outcome=r.kind==='harbor'?runOutcomeSummary(r):`${r.kind==='replay'?replayState(r):r.state} · ${runOutcomeSummary(r)}`;
+    b.append(node('span',outcome,'run-meta'));
+    b.onclick=()=>select(r.name);
+    frag.append(b);
+  }
   if(!p.matching)frag.append(node('p',p.query?'No matching campaigns.':'No campaigns yet.','hint'));
   $('runs').replaceChildren(frag);
 }
@@ -423,6 +431,43 @@ function costBreakdown(value){
   $('cost-coverage').textContent=c?`Full-trial coverage: ${c.timed_requests}/${c.requests} request timings; ${c.responses}/${c.requests} responses; backend prefill/generation reports ${c.backend_prompt_reports}/${c.backend_decode_reports}. ${c.trajectory_available?'Checkpoint counts and legacy read counts use the latest saved trajectory.':'Saved trajectory unavailable. Only separately recorded counts are shown.'}${c.trajectory_truncated?' Trajectory exceeds the display reader’s size bound.':''}`:'';
   $('cost-note').textContent=value.note||'';
 }
+function relatedJobs(run){
+  const panel=$('related'), jobs=$('related-jobs');
+  const group=run.related_assignments;
+  panel.hidden=!group?.attempts?.length;
+  if(panel.dataset.run!==run.name){
+    panel.open=false;
+    panel.dataset.run=run.name;
+  }
+  jobs.replaceChildren();
+  if(panel.hidden)return;
+  $('related-title').textContent=`${group.attempts.length} jobs with this public contract · ${group.public_contract_sha256.slice(0,12)}`;
+  const table=node('table'), header=node('tr');
+  for(const title of ['Assignment and session','Model profile','Worker time','Clean submission','Lab review and delivery']){
+    header.append(node('th',title));
+  }
+  table.append(header);
+  for(const attempt of group.attempts){
+    const row=node('tr'), job=node('td'), review=node('td');
+    const current=attempt.run===run.name;
+    const name=node(current?'strong':'a',attempt.label||attempt.run);
+    if(current)row.setAttribute('aria-current','true');
+    else name.setAttribute('href','/?'+new URLSearchParams({run:attempt.run}));
+    job.append(name,node('small',attempt.session_id||'Session unavailable'),
+      node('small',(current?'Selected · ':'')+attempt.run));
+    review.append(node('span',attempt.review||'No recorded review'));
+    if(attempt.delivery){
+      const {pr,state,observed_at}=attempt.delivery;
+      const link=node('a',`PR #${pr.split('/').pop()} · ${state.toLowerCase()}`);
+      link.setAttribute('href',pr);
+      review.append(link,node('small','Observed '+observed_at));
+    }
+    const clean=attempt.clean===true?'Yes':attempt.clean===false?'No':'Unknown';
+    row.append(job,node('td',attempt.profile||'Unknown'),node('td',secs(attempt.worker_seconds)),node('td',clean),review);
+    table.append(row);
+  }
+  jobs.append(table);
+}
 function deliverySteps(run,trace,decision,verified){
   const panel=$('delivery'), rows=$('delivery-steps');
   panel.hidden=run.kind!=='delegated';
@@ -503,6 +548,7 @@ function jobDetails(run,trace){
   const verifiedReview=label && (decision===`outer review ${label}` || decision===`outer review ${label} · applied to checkout`);
   review.hidden=!(verifiedReview && run.delegation?.outer_review?.notes);
   review.textContent=review.hidden?'':run.delegation.outer_review.notes;
+  relatedJobs(run);
   deliverySteps(run,trace,decision,verifiedReview);
   $('job-details').hidden=!delegated;
   $('outcome-title').textContent=delegated?'Worker result and unverified handoff':run.kind==='harbor'?(['Terminus-2','pi'].includes(selected?.runner||trace?.runner)?'Harbor verifier':'Harbor verifier and Worker handoff'):'Verified outcome';
