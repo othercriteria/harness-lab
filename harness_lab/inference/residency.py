@@ -1,8 +1,9 @@
-"""Rebuild the #19 timing study from outer receipts. Reads no model output."""
+"""Account for individual job clocks or rebuild the historical #19 timing study."""
 
 import argparse
 import hashlib
 import json
+import math
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -17,6 +18,87 @@ def read(path):
 
 def epoch(timestamp):
     return datetime.fromisoformat(timestamp).timestamp()
+
+
+def dispatch_phases(state, baseline, summary, trial):
+    """Partition one submission's monotonic clock, with task verification inside it."""
+    if (
+        state["state"] != "completed"
+        or state["cleanup_verified"] is not True
+        or summary["completed"] is not True
+        or summary["server_stopped"] is not True
+        or summary["client_stopped"] is not True
+        or len(summary["trials"]) != 1
+    ):
+        raise ValueError("Expected a completed single-trial job with verified cleanup")
+    dispatch = state["dispatch_seconds"]
+    task = trial["task_wall_seconds"]
+    start = baseline["monotonic"]
+    before = start - state["submitted_monotonic"]
+    owner = summary["resources_after"]["monotonic"] - start
+    client = summary["trials"][0]["process_wall_seconds"]
+    load = summary["model_load_seconds"]
+    weights = summary["weight_verification_seconds"]
+    warmup = (
+        summary["prefix_warmup"]["process_wall_seconds"]
+        if "prefix_warmup" in summary
+        else 0
+    )
+    verification = trial["verification_wall_seconds"]
+    parts = {
+        "before_owner": before,
+        "weights": weights,
+        "load": load,
+        "prefix_warmup": warmup,
+        "client_extra": client - task,
+        "owner_other": owner - load - weights - warmup - client,
+        "after_owner": dispatch - before - owner,
+    }
+    if not 0 <= verification <= task or any(
+        not math.isfinite(x) or x < 0 for x in (task, *parts.values())
+    ):
+        raise ValueError("Inconsistent dispatch clocks")
+    return {
+        "dispatch": dispatch,
+        "task": task,
+        "verification_within_task": verification,
+        "gap": dispatch - task,
+        "outside_task": parts,
+    }
+
+
+def job_timing(root, identifier):
+    from harness_lab.delegation.job import job_path
+    from harness_lab.delegation.trial_evidence import TRIAL_PATH
+
+    job = job_path(identifier, root / "delegation")
+    run = root / "runs" / ("delegate-" + identifier)
+    exp = run / "experiment"
+    state = read(job / "state.json")
+    if state["job_id"] != identifier:
+        raise ValueError("Wrong job identity")
+    closure = read(job / "closure.json")
+    if closure.get("verified") is not True:
+        raise ValueError("Missing verified closure")
+
+    def bound_summary(directory):
+        path = directory / "summary.json"
+        raw = path.read_bytes()
+        if closure["receipts"].get(str(path)) != hashlib.sha256(raw).hexdigest():
+            raise ValueError("Missing or changed timing summary")
+        return json.loads(raw)
+
+    summary = bound_summary(exp)
+    return {
+        "job": identifier,
+        "profile": summary["profile"],
+        "seconds": dispatch_phases(
+            state,
+            read(exp / "resources-before.json"),
+            summary,
+            bound_summary(run / TRIAL_PATH),
+        ),
+    }
 
 
 def server_key(experiment):
@@ -264,9 +346,20 @@ def study(root, cutoff):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bulk", type=Path, default=LAB_ROOT)
-    parser.add_argument("--before", default="2026-11-18T19:20:00+00:00")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--before", default="2026-11-18T19:20:00+00:00")
+    mode.add_argument(
+        "--job", help="show dispatch phases for one completed delegated job"
+    )
     args = parser.parse_args()
-    print(json.dumps(study(args.bulk, args.before), indent=2))
+    if args.job is None:
+        result = study(args.bulk, args.before)
+    else:
+        try:
+            result = job_timing(args.bulk.resolve(), args.job)
+        except (OSError, KeyError, ValueError, TypeError) as error:
+            parser.error(f"Job timing unavailable: {error}")
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

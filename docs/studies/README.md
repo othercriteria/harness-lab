@@ -11,6 +11,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 | [Does DaisyRose improve on base Qwen?](daisyrose-qualification.md) | A five-task queue that stops attempting each task at quota. The sample sizes differ by arm. |
 | [What qualifies a new model?](december-model-intake.md) | Tool compatibility, fit, reasoning visibility and first assignments, including Qwen4. |
 | [Does faster decoding transfer?](draft-recipe-transfer.md) | Compare the [inference measurements](draft-decoding-267.md) with finished work on the ladder and terminal tasks. |
+| [Where does short-job time go?](dispatch-timing.md) | Server startup, verification and cleanup across recent jobs, plus four fresh-server loading probes. |
 
 ## Where can a score mislead me?
 

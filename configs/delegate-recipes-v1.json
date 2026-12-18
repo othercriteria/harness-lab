@@ -363,6 +363,17 @@
       "protocol_path": "configs/recipe-inputs/7401be671a1453c2-protocol.json",
       "protocol_sha256": "7401be671a1453c264e9de0ccc4f8f9f4eb6c74ea8d9680d50aa6203c209ca70",
       "qualification": "Historical frontier settings. See the recipe migration table in docs/delegate-preparation.md."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-swift-32k-dspark7-mmap-v1",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7-mmap",
+      "server_config_path": "configs/recipe-inputs/94e611f93a3d0cd8-servers.json",
+      "server_config_sha256": "94e611f93a3d0cd89ef95006672c9acc72abfc0d4097be0003fcf60b0df61851",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "Memory-mapped loading probe on the same Swift weights and DSpark depth. No task quality claim."
     }
   ]
 }
