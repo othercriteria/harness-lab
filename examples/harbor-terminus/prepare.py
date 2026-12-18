@@ -87,23 +87,27 @@ def offline_manifest(config, task, image_tag="1"):
     return config
 
 
-def offline_verifier(script, extra=(), *, install_git=False, system_pytest=False):
-    if system_pytest:
+def offline_verifier(script, extra=(), *, task=None):
+    if task == "largest-eigenval":
         # largest-eigenval already uses the image interpreter. Keep the exact
         # pytest invocation, timing checks and reward handling.
         install = (
             "pip install pytest==8.4.1 pytest-json-ctrf==0.3.5 --break-system-packages"
         )
-        if script.splitlines().count(install) != 1 or extra or install_git:
+        if script.splitlines().count(install) != 1 or extra:
             raise ValueError("Unexpected system pytest installer")
         return script.replace(install + "\n", "")
 
     # Remove only the admitted upstream installer. Preserve task-specific setup,
     # pytest arguments, working-directory checks and the original reward logic.
-    packages = ("curl", "git") if install_git else ("curl",)
+    # The extract-elf base already supplies gcc and Node to both stages.
+    packages, comment = {
+        "merge-diff-arc-agi-task": ("curl git", "curl and git"),
+        "extract-elf": ("curl gcc", "curl and gcc (gcc needed for compiling new.c in tests)"),
+    }.get(task, ("curl", "curl"))
     bootstrap = (
-        f"# Install {' and '.join(packages)}\napt-get update\n"
-        f"apt-get install -y {' '.join(packages)}\n\n"
+        f"# Install {comment}\napt-get update\n"
+        f"apt-get install -y {packages}\n\n"
         "# Install uv\ncurl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh\n"
     )
     installer = re.escape(bootstrap) + r"\n?source \$HOME/\.local/bin/env\n"
@@ -288,8 +292,7 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     verifier = offline_verifier(
         (source / "tests/test.sh").read_text(),
         overlay.get("verifier_extra", ()),
-        install_git=task == "merge-diff-arc-agi-task",
-        system_pytest=task == "largest-eigenval",
+        task=task,
     )
     if stage_wheels and not overlay.get("pip"):
         raise ValueError(f"No wheel dependencies declared for {task}")
