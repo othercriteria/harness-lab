@@ -21,3 +21,7 @@ aside{min-width:0}.artifact-bar{flex-wrap:wrap}@media(max-width:850px){.shell{gr
 
 .memory-guard-quantities {display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem}
 .memory-guard-quantities dd {margin:0}
+
+.snapshot{margin:0 0 12px;max-width:100%}
+.snapshot img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:5px;vertical-align:top}
+.snapshot figcaption{font-size:12px;color:var(--muted);margin-top:5px}

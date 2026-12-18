@@ -49,9 +49,9 @@ Select an explicit `worker` or [`pi`](pi.md#let-pi-see-a-workspace-png) runner. 
 
 ## Audit a run
 
-In [Harbor Observatory](README.md#follow-a-harbor-trial-in-observatory), expand an **IMAGE** card for the source digest, original and delivered dimensions and transformation. The following model cards identify attached snapshots by observation ID and PNG digest. Check the context report and observed usage to see whether the token count matched.
+In [Harbor Observatory](README.md#follow-a-harbor-trial-in-observatory), expand an **IMAGE** card to see the normalized PNG, source digest, dimensions and transformation. A pi read shows a preview when its native tool call ID matches a unique image receipt. The preview records the tool result. It does not by itself prove that the next model request included the image. The following model cards identify attached snapshots by observation ID and PNG digest. Check the context report and observed usage to see whether the token count matched.
 
-The local `agent/worker/images/` directory holds normalized snapshots by SHA-256. Keep it private with the rest of the trial. Tool receipts and the Worker trajectory retain metadata. The archived request stores an `image_ref` in place of the attachment. Replaying the original wire request requires the matching local snapshot. A shared text trace alone cannot recreate the pixels. Observatory does not serve the snapshot directory. The tool cannot prevent a Worker from printing file contents in ordinary shell output.
+The local `agent/worker/images/` directory holds normalized snapshots by SHA-256. Keep it private with the rest of the trial. Tool receipts and the Worker trajectory retain metadata. The archived request stores an `image_ref` in place of the attachment. Replaying the original wire request requires the matching local snapshot. A shared text trace alone cannot recreate the pixels. The loopback viewer loads individual snapshots when you expand their cards. It checks the read receipt, PNG format, dimensions and digest. It never accepts a workspace path or a model-supplied URL. The tool cannot prevent a Worker from printing file contents in ordinary shell output.
 
 The tool changes the available observations. These runs are local development comparisons on previously explored problems. We make no leaderboard eligibility claim.
 
