@@ -6,16 +6,17 @@ The opt-in `view_image` tool gives a Harbor Worker a visual observation of a wor
 
 ## Run it
 
-Prepare a task using the [Harbor guide](README.md#set-up-a-task-by-name). The [offline overlays](overlays.toml) provide Pillow for the decoder in four task images.
+Prepare a task using the [Harbor guide](README.md#set-up-a-task-by-name). The [offline overlays](overlays.toml) provide Pillow for the decoder in five task images.
 
 | Task | What the agent can inspect |
 | --- | --- |
 | `code-from-image` | A supplied PNG of pseudocode. The original file bytes still matter to the calculation. |
 | `extract-moves-from-video` | PNG frames or crops the agent generates using FFmpeg or OpenCV. The backend receives no MP4 or audio. |
+| `video-processing` | Frames from a public example of an athlete jumping a hurdle. The submitted program must also handle another video it never sees during development. |
 | `chess-best-move` | A supplied board image and any crops the agent makes. |
 | `gcode-to-text` | Plots the agent renders from machine instructions. |
 
-The code and video overlays include Tesseract in every arm, including text controls. The video image also includes NumPy. Tools and verifiers run offline.
+The pseudocode and transcription overlays include Tesseract in every arm, including text controls. The hurdle task permits OpenCV, NumPy and TOML in the submitted program. Tools and verifiers run offline.
 
 In the [guarded launch](README.md#run-one-warm-attempt-per-task), select a fresh label and use these trailing arguments to `pair.py` after the root and label.
 

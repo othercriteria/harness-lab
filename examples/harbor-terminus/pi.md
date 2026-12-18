@@ -25,6 +25,14 @@ Under the restoring GPU transaction described in the [Harbor guide](README.md), 
 
 The task declares a 900-second agent phase. Model loading, a one-token warm-up using pi's first prompt and tools, and verifier execution have separate clocks. The scored CLI starts a fresh session. The controller requests medium thinking in pi. The local provider uses the backend's thinking template and sends the Qwen recipe's 2,048-token reasoning budget. Inkling uses its backend default. Both use temperature 0.6 and seed 19550. The Harbor pi adapter allows 8,192 generated tokens per response, 128 model requests and up to 60 seconds per shell operation, all subject to the agent deadline.
 
+## Shell and reply limits
+
+The Bash description and timeout parameter advertise the configured command ceiling. Omitting the parameter uses that ceiling. A positive timeout can shorten it. The remaining trial time can shorten either value. When the controller stops a command, pi sees the reason, elapsed time, effective limit and up to 2,048 trailing characters of captured output. It omits output containing NUL. A program that exits with status 124 still reports an ordinary nonzero exit. The Lab keeps the 60-second default to bound synchronous calls. Split longer work into batches and save intermediate results in the workspace.
+
+For a recovery experiment, append `--pi-continue-on-length` to a scored pi invocation. The default is off. If pi exits normally but the final assistant message ends in `length` with only thinking, whitespace or no content, the controller can reopen the same session **once**. A visible partial answer or tool call is ineligible. The controller never replays a partial call. The reopened CLI keeps the workspace and uses pi's native compaction with a smaller recent-history target of 4,096 tokens. It asks for a concrete next step or final handoff. Read a PNG again to reattach it.
+
+The original deadline and request count include summaries and the second invocation. A second incomplete ending still fails the clean-finish check. Inspect `agent/pi/continuation.json` for the original session prefix length and hash, prompt, prior call count and remaining time. The session log preserves both attempts. [What recovered in the trials](pi-recovery.md)
+
 ## Let pi see a workspace PNG
 
 Stage pi as above, choosing a [supported task, model and matching projector](vision.md#run-it). Use the same guarded launcher.

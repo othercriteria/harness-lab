@@ -73,7 +73,7 @@ Worker gets 128 requests and 128 tool calls below 900 s of agent time, or 256 of
 
 On [qualified Inkling profiles](worker_profile.py), Worker streams replies and interrupts repeated reasoning. It retries with a warning and keeps the prefix through one copy when it fits. Use `--no-worker-reasoning-loop` for a blocking control. [Detection and recovery](reasoning-repetition.md#running-the-online-detector)
 
-Worker and [pi](pi.md#let-pi-see-a-workspace-png) can [inspect PNGs](vision.md) on `code-from-image`, `extract-moves-from-video`, `chess-best-move` and `gcode-to-text`. Select a vision profile explicitly. Both runners default to text.
+Worker and [pi](pi.md#let-pi-see-a-workspace-png) can [inspect PNGs](vision.md) on `code-from-image`, `extract-moves-from-video`, `video-processing`, `chess-best-move` and `gcode-to-text`. Select a vision profile explicitly. Both runners default to text.
 
 ### Synchronous shell timeouts
 
@@ -212,7 +212,7 @@ See the [eigenvalue rerun](largest-eigenval.md#offline-rerun) for install timing
 
 A one-CPU Docker quota can leave all host CPUs visible to numerical libraries. On the reference workstation, NumPy and SciPy tried to start separate pools sized for 48 CPUs. The optimizer import failed under Worker's process limit even though importing the top-level packages worked.
 
-For new preparations of `extract-moves-from-video`, `chess-best-move`, `largest-eigenval`, `portfolio-optimization`, `distribution-search`, `raman-fitting`, `multi-source-data-merger` and `gcode-to-text`, the registry sets `numerical_threads = 1`. This adds `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` at container startup for Worker, Terminus-2, pi, the oracle and the separate verifier. The first setting covers the pthreads OpenBLAS builds here. The second also controls PyArrow's default CPU pool. These are library defaults. A command can override them, and the adapter preserves explicit task environment variables. CPU quotas and process limits still apply.
+For new preparations of `extract-moves-from-video`, `video-processing`, `chess-best-move`, `largest-eigenval`, `portfolio-optimization`, `distribution-search`, `raman-fitting`, `multi-source-data-merger` and `gcode-to-text`, the registry sets `numerical_threads = 1`. This adds `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1` at container startup for Worker, Terminus-2, pi, the oracle and the separate verifier. The first setting covers the pthreads OpenBLAS builds here. The second also controls PyArrow's default CPU pool. These are library defaults. A command can override them, and the adapter preserves explicit task environment variables. CPU quotas and process limits still apply.
 
 New one-CPU overlays that install Tesseract also set `OMP_THREAD_LIMIT=1` unless the task already specifies a value. This affects `code-from-image`, `extract-moves-from-video` and `gcode-to-text`. Tesseract can start several threads even with `OMP_NUM_THREADS=1`. See the [video timing check](visual-tasks.md#video-transcription).
 
@@ -226,6 +226,8 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | --- | --- |
 | What survives artifact transfer? | [Native layout](native-layout.md), [certificates](verifier-modes.md), [Git merge](arc-merge.md), [branch and handoff audit](arc-sweep.md) |
 | Can a local model use images? | [Reading a chessboard and rendering G-code with Worker and pi](vision.md#what-changed-on-chess) |
+| Can the model turn a visual judgment into code? | [Detecting takeoff and landing in two hurdle videos](hurdles.md) |
+| Can pi recover from a cutoff? | [Shell feedback, one restart and a second cutoff](pi-recovery.md) |
 | What did the verifier miss? | [Chessboard reconstruction](chess-best-move.md), [calendar formats](scheduling.md), [SPARQL](sparql.md), [SQLite recovery](sqlite-recovery.md), [data merger](merger.md), [COBOL port](cobol-modernization.md) |
 | What changes a numerical verdict? | [Eigenvalue speed](largest-eigenval.md), [portfolio safety](portfolio-optimization.md), [distribution reproducibility](distribution-search.md), [batch padding](batching-scheduler.md) |
 | What happens on difficult implementations? | [Self-hosting Scheme](scheme.md), [compression](write-compressor.md), [Fibonacci circuit](circuit-fibsqrt.md), [G-code](gcode-to-text.md), [WordNet query](query-optimize.md) |
