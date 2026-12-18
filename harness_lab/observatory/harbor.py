@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import struct
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -166,6 +167,25 @@ def context_limited_reply(report, limit, usage):
         and usage["prompt_tokens"] == prompt
         and usage["completion_tokens"] == limit
     )
+
+
+def preview_metadata(event, result):
+    if not isinstance(result, dict) or result.get("ok") is not True:
+        return None
+    visible = result.get("visible")
+    image = visible.get("image") if isinstance(visible, dict) else None
+    if not isinstance(image, dict):
+        return None
+    digest, size = image.get("png_sha256"), image.get("size")
+    if (
+        not isinstance(digest, str)
+        or not re.fullmatch("[0-9a-f]{64}", digest)
+        or not isinstance(size, list)
+        or len(size) != 2
+        or not all(type(n) is int and 0 < n <= 768 for n in size)
+    ):
+        return None
+    return {"event": event, "digest": digest, "size": size}
 
 
 class HarborSource(Evidence):
@@ -335,6 +355,70 @@ class HarborSource(Evidence):
         agent = self.child(root, "agent")
         return agent if config["runner"] != "Worker" else self.child(agent, "worker")
 
+    def snapshot(self, run, trial, event, digest):
+        # Resolve an issued observation, never a workspace path or a browser URL.
+        root = self.trial(run, trial)
+        if root.name == "agent" and self.config(root.parent)["runner"] == "pi":
+            root = self.child(root, "pi")
+            prefix = "image"
+        elif root.name == "worker":
+            prefix = "tool"
+        else:
+            raise ValueError("Runner has no image receipts")
+        if not re.fullmatch(prefix + r"-[0-9]{3,4}", event):
+            raise ValueError("Invalid image event")
+        request = self.read(self.child(root, event + ".request.json"))
+        result = self.read(self.child(root, event + ".result.json"))
+        meta = preview_metadata(event, result)
+        if (
+            not isinstance(request, dict)
+            or request.get("name") != "view_image"
+            or request.get("mode") != "adapter-read"
+            or not meta
+            or meta["digest"] != digest
+        ):
+            raise ValueError("No matching image receipt")
+        path = self.child(self.child(root, "images"), digest + ".png")
+        if not path.is_file():
+            raise ValueError("Image unavailable")
+        with path.open("rb") as stream:
+            data = stream.read(2 * 1024 * 1024 + 1)
+        # The adapter emits noninterlaced RGB, with one IDAT and no metadata.
+        header = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + struct.pack(">II5B", *meta["size"], 8, 2, 0, 0, 0)
+        if (
+            len(data) > 2 * 1024 * 1024
+            or not data.startswith(header)
+            or data[37:41] != b"IDAT"
+            or int.from_bytes(data[33:37], "big") + 57 != len(data)
+            or not data.endswith(b"\0\0\0\0IEND\xaeB`\x82")
+            or hashlib.sha256(data).hexdigest() != digest
+        ):
+            raise ValueError("Invalid recorded snapshot")
+        return data
+
+    def pi_previews(self, agent, events):
+        root = self.child(agent, "pi")
+        by_call = {}
+        for path in root.glob("image-[0-9][0-9][0-9].request.json"):
+            if path.is_symlink() or not path.is_file():
+                continue
+            request = self.read(path)
+            if not isinstance(request, dict) or request.get("name") != "view_image":
+                continue
+            key = request.get("tool_call_id")
+            if not isinstance(key, str) or not key:
+                continue
+            event = path.name.removesuffix(".request.json")
+            result = self.read(root / (event + ".result.json"))
+            # An ambiguous ID cannot identify the right read.
+            by_call[key] = None if key in by_call else preview_metadata(event, result)
+        for event in events:
+            for call in event["step"].get("tool_calls") or ():
+                if isinstance(call, dict) and call.get("function_name") == "read":
+                    key = call.get("tool_call_id")
+                    if isinstance(key, str) and by_call.get(key):
+                        event.setdefault("snapshots", []).append(by_call[key])
+
     def attempts(self):
         rows = []
         for path in self.root.iterdir():
@@ -472,6 +556,8 @@ class HarborSource(Evidence):
             {"id": f"step-{i + 1}", "kind": "atif", "step": step}
             for i, step in enumerate(steps[first:end], first)
         ]
+        if runner == "pi":
+            self.pi_previews(root, events)
         return {
             "events": events,
             "trace_note": note,
@@ -567,6 +653,10 @@ class HarborSource(Evidence):
             ):
                 event["context_limited_reply"] = True
             if event["kind"] == "tool":
+                if event.get("tool_name") == "view_image":
+                    meta = preview_metadata(event["id"], event.get("result"))
+                    if meta:
+                        event["snapshots"] = [meta]
                 # The event records only what the Worker could see at that turn.
                 # Cancellation during teardown belongs to the trial summary.
                 job = (event.get("result") or {}).get("starter_job") or self.read(
@@ -802,6 +892,11 @@ class HarborCatalog(RunCatalog):
     def interrupted_reasoning(self, run, trial, event):
         return self.sources[self.aliases.get(run, run)].interrupted_reasoning(
             run, trial, event
+        )
+
+    def snapshot(self, run, trial, event, digest):
+        return self.sources[self.aliases.get(run, run)].snapshot(
+            run, trial, event, digest
         )
 
     def artifact(self, run, trial, name):
