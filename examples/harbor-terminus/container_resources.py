@@ -86,6 +86,12 @@ def service_record(info, controller):
     }
 
 
+def check_agent_pids(main, pids):
+    effective = main["limits"][main["cgroup"]].get("pids.max")
+    if main["docker"]["PidsLimit"] != pids or effective != str(pids):
+        raise RuntimeError(f"Expected {pids} agent PID slots, got {effective}")
+
+
 def check_limits(main, cpus, gib, pids):
     limits = main["limits"][main["cgroup"]]
     quota, period = limits["cpu.max"].split()

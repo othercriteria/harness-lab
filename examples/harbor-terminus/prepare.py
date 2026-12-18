@@ -142,8 +142,10 @@ def prepare(root, tasks=ORIGINAL):
 SERVICE_INIT = "services:\n  main:\n    init: true\n"
 AGENT_COMPOSE = Path("environment/docker-compose.yaml")
 VERIFIER_COMPOSE = Path("tests/docker-compose.yaml")
-# The agent budget belongs to the upstream task. Only the Lab's newly
-# introduced, separate verifier gets this policy. Keep init for fast teardown.
+# Keep the task's CPU and memory settings. Count processes and threads
+# together in the main service, regardless of their real user IDs.
+AGENT_PIDS = 128
+BOUNDED_AGENT = SERVICE_INIT + f"    pids_limit: {AGENT_PIDS}\n"
 VERIFIER_CPUS = 2
 VERIFIER_GIB = 4
 VERIFIER_PIDS = 256
@@ -157,7 +159,7 @@ BOUNDED_VERIFIER = (
 )
 
 
-COMPOSE_POLICY = {AGENT_COMPOSE: SERVICE_INIT, VERIFIER_COMPOSE: BOUNDED_VERIFIER}
+COMPOSE_POLICY = {AGENT_COMPOSE: BOUNDED_AGENT, VERIFIER_COMPOSE: BOUNDED_VERIFIER}
 
 
 def compose_updates(source, verifier):
@@ -175,7 +177,7 @@ def compose_updates(source, verifier):
             content = target.read_bytes()
             if content == policy.encode():
                 continue
-            if path != VERIFIER_COMPOSE or content != SERVICE_INIT.encode():
+            if content != SERVICE_INIT.encode():
                 raise ValueError(f"Task already defines custom services in {path}")
         updates[str(path)] = policy
     return updates
@@ -189,7 +191,7 @@ def preparation_derivation(source, bindings, updates):
             return hashlib.file_digest(stream, "sha256").hexdigest()
 
     return {
-        "revision": "container-init-v2",
+        "revision": "container-init-v3",
         "original_prepared_files_sha256": {
             p.relative_to(source).as_posix(): digest(p)
             for p in sorted(source.rglob("*"))

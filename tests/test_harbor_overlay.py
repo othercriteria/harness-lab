@@ -243,7 +243,7 @@ source $HOME/.local/bin/env
         prepared = build.parents[1] / "prepared" / task
         self.assertEqual((prepared / "solution/solve.sh").read_text(), body)
         self.assertEqual(
-            (prepared / prepare.AGENT_COMPOSE).read_text(), prepare.SERVICE_INIT
+            (prepared / prepare.AGENT_COMPOSE).read_text(), prepare.BOUNDED_AGENT
         )
         agent, verifier = (build / "Dockerfile").read_text().split(" AS deps\n")
         self.assertIn("asciinema stockfish", agent)
@@ -415,7 +415,7 @@ source $HOME/.local/bin/env
                 prepare.BOUNDED_VERIFIER,
             )
             self.assertEqual(
-                (updated / prepare.AGENT_COMPOSE).read_text(), prepare.SERVICE_INIT
+                (updated / prepare.AGENT_COMPOSE).read_text(), prepare.BOUNDED_AGENT
             )
             self.assertFalse((old / prepare.AGENT_COMPOSE).exists())
             for name in ("task.toml", "tests/test.sh"):
@@ -444,7 +444,7 @@ source $HOME/.local/bin/env
             receipt = json.loads(
                 (root / "from-init/build" / task / "derivation.json").read_bytes()
             )
-            self.assertEqual(receipt["revision"], "container-init-v2")
+            self.assertEqual(receipt["revision"], "container-init-v3")
             self.assertEqual(
                 receipt["original_prepared_files_sha256"][
                     str(prepare.VERIFIER_COMPOSE)
@@ -462,12 +462,26 @@ source $HOME/.local/bin/env
                 receipt["updated_files_sha256"],
                 {
                     str(prepare.AGENT_COMPOSE): hashlib.sha256(
-                        prepare.SERVICE_INIT.encode()
+                        prepare.BOUNDED_AGENT.encode()
                     ).hexdigest()
                 },
             )
             agent = old / prepare.AGENT_COMPOSE
             agent.parent.mkdir()
+            agent.write_text(prepare.SERVICE_INIT)
+            upgraded = root / "from-v2"
+            prepare.upgrade_preparation(upgraded, task, source)
+            self.assertEqual(agent.read_text(), prepare.SERVICE_INIT)
+            self.assertEqual(
+                (upgraded / "prepared" / task / prepare.AGENT_COMPOSE).read_text(),
+                "services:\n  main:\n    init: true\n    pids_limit: 128\n",
+            )
+            self.assertEqual(
+                json.loads(
+                    (upgraded / "build" / task / "derivation.json").read_bytes()
+                )["updated_files_sha256"],
+                receipt["updated_files_sha256"],
+            )
             agent.write_text("services: {main: {init: false}}")
             with self.assertRaisesRegex(ValueError, "custom services"):
                 prepare.upgrade_preparation(root / "custom", task, source)
@@ -501,6 +515,10 @@ source $HOME/.local/bin/env
             agent = root / "prepared" / task / prepare.AGENT_COMPOSE
             agent.parent.mkdir()
             agent.write_text(prepare.SERVICE_INIT)
+            with self.assertRaisesRegex(ValueError, "--upgrade-verifier-from"):
+                prepare.check_preparation_reuse(root, task)
+            prepare.check_preparation_reuse(root, task, exact_preparation=True)
+            agent.write_text(prepare.BOUNDED_AGENT)
             prepare.check_preparation_reuse(root, task)
             for path in (agent, compose):
                 original = path.read_text()
@@ -508,6 +526,19 @@ source $HOME/.local/bin/env
                 with self.assertRaisesRegex(ValueError, "custom services"):
                     prepare.check_preparation_reuse(root, task)
                 path.write_text(original)
+
+    def test_agent_pid_budget_requires_docker_and_kernel_agreement(self):
+        main = {
+            "docker": {"PidsLimit": 128},
+            "limits": {"leaf": {"pids.max": "128"}},
+            "cgroup": "leaf",
+        }
+        resources.check_agent_pids(main, 128)
+        for limits in ({}, {"pids.max": "max"}, {"pids.max": "256"}):
+            with self.assertRaisesRegex(RuntimeError, "PID slots"):
+                resources.check_agent_pids({**main, "limits": {"leaf": limits}}, 128)
+        with self.assertRaisesRegex(RuntimeError, "PID slots"):
+            resources.check_agent_pids({**main, "docker": {"PidsLimit": None}}, 128)
 
     def test_verifier_checks_kernel_limits_and_distinguishes_pressure_from_denial(self):
         limits = {
