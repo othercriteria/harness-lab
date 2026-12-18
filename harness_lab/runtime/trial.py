@@ -12,6 +12,7 @@ from pathlib import Path
 from harness_lab.bounded_diff import DiffView
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.runtime import sandbox
+from harness_lab.runtime.cli import add_selection
 from harness_lab.runtime.control import (
     RunCancelled,
     UnsafeCleanup,
@@ -806,14 +807,14 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--task", choices=tasks())
+    add_selection(parser, "--task", "task", tasks)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mode", choices=["model", "reference"], default="model")
     parser.add_argument("--origin", default="http://127.0.0.1:18080")
     parser.add_argument("--model", default="local-pilot")
     parser.add_argument("--sampling", type=Path)
     parser.add_argument("--prefix-warmup-receipt", type=Path)
-    parser.add_argument("--protocol", choices=protocols(), default="mvp")
+    add_selection(parser, "--protocol", "protocol", protocols, default="mvp")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--continuation-case", type=Path)
     parser.add_argument(

@@ -51,7 +51,9 @@ For a CPU demonstration, follow [the package preparation walkthrough](receiving-
 
 The dedicated native backend launcher requires Linux seccomp filters and enabled Landlock TCP support (ABI 4 or later) on native x86-64 or arm64. Run `python3 -BS -m unittest -v tests.test_backend_tcp` to check this on your operator host. A skip means the live restriction still needs verification there. Policy installation failures appear in the experiment’s `server.log`. [Dedicated job and host controls](dedicated-worker-authority.md)
 
-The `gemma4-12b-b12966-16k` profile requires 36 GiB of available host RAM at admission. It uses the flake backend built by `nix build .#inkling-llama-server`. Stage the pinned Gemma Q4_K_M file in the model-store layout above. Invoke `python scripts/lab.py registry verify --profile gemma4-12b-b12966-16k` to hash it. A single standalone trial runs with:
+Use `python3 -S scripts/lab.py pilot --list-profiles` to list model profiles. Substitute `--list-tasks` or `--list-protocols` to inspect the other catalogs. Listing requires no host selection. Add `--dry-run` to a complete pilot command to validate the selection and print the launch plan. Even a preview needs an explicit GPU host profile to select the guards.
+
+The `gemma4-12b-b12966-16k` profile requires 36 GiB of available host RAM at admission. It uses the flake backend built by `nix build .#inkling-llama-server`. Stage the pinned Gemma Q4_K_M file in the model-store layout above. Invoke `python scripts/lab.py registry verify --profile gemma4-12b-b12966-16k` to hash it. Run a single standalone trial with the following command.
 
 ```sh
 python scripts/lab.py pilot --profile gemma4-12b-b12966-16k --protocol mvp \

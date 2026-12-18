@@ -10,13 +10,18 @@ import sys
 import tempfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 from http.client import HTTPException
 from importlib import import_module
 from pathlib import Path
 
 from harness_lab.inference.http import NoRedirect
 from harness_lab.runtime import host_policy
-from harness_lab.runtime.campaign import add_pilot_arguments, add_run_arguments
+from harness_lab.runtime.cli import (
+    add_pilot_arguments,
+    add_run_arguments,
+    add_selection,
+)
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, MODELS_ROOT
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -247,10 +252,16 @@ def main():
     memory.add_argument(
         "--seconds", type=int, default=5, help="Observation interval (default 5)"
     )
+
+    @cache
+    def ladder_recipes():
+        path = PROJECT / "configs/ladder-recipes-v2.json"
+        return json.loads(path.read_text())["tasks"]
+
     ladder = sub.add_parser(
         "ladder", help="Run one task with its current workstation recipe"
     )
-    ladder.add_argument("task")
+    add_selection(ladder, "task", "task", ladder_recipes)
     add_run_arguments(ladder)
     pilot = sub.add_parser("pilot", help="Run a guarded, restoring GPU campaign")
     add_pilot_arguments(pilot)
@@ -263,14 +274,7 @@ def main():
         print(json.dumps(report(args.seconds), indent=2))
         return 0
     if args.action == "ladder":
-        selections = json.loads(
-            (PROJECT / "configs/ladder-recipes-v2.json").read_text()
-        )["tasks"]
-        if args.task not in selections:
-            parser.error(
-                f"Unknown ladder task {args.task!r}. Choose from {', '.join(selections)}"
-            )
-        selected = selections[args.task]
+        selected = ladder_recipes()[args.task]
         split = json.loads(
             (PROJECT / "tasks" / args.task / "task.json").read_text()
         )["split"]
@@ -284,12 +288,21 @@ def main():
             "--seeds", *map(str, args.seeds),
             "--prefix-warmup-request", str(PROJECT / selected["warm_request"]),
         ]
-        if args.dry_run:
-            pilot_args.append("--dry-run")
     elif args.action == "pilot":
         pilot_args = sys.argv[2:]
     if args.action in ("pilot", "ladder"):
+        if args.dry_run:
+            from harness_lab.runtime import campaign
+
+            if args.action == "ladder":
+                return campaign.run(ladder, pilot.parse_args([*pilot_args, "--dry-run"]))
+            return campaign.run(pilot, args)
         python = str(PROJECT / ".venv/bin/python")
+        if not os.access(python, os.X_OK):
+            launcher = ladder if args.action == "ladder" else pilot
+            launcher.error(
+                "Run python scripts/lab.py setup before launching, or use --dry-run."
+            )
         os.execv(python, [python, str(PROJECT / "scripts/launch_pilot.py"), *pilot_args])
     if args.action == "doctor":
         if args.report and args.report.exists():

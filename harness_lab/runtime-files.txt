@@ -95,6 +95,7 @@ runtime/host_memory.py
 runtime/host_policy.py
 runtime/paths.py
 runtime/protocol.py
+runtime/cli.py
 runtime/python_test_library.py
 runtime/sources.py
 delegation/apply.py
