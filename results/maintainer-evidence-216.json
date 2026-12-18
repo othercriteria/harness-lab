@@ -1,0 +1,798 @@
+{
+  "study": "Interpretation of supplied evidence by a local Maintainer",
+  "issue": 216,
+  "baseline": "results/maintainer-decisions-001.json",
+  "freeze_sha256": "80d3cac17b5ec3d1b66839dac14a468b66ad05960fc2996b64239b392884a8fe",
+  "addendum_sha256": "b81d5eaa13be07add69545c5e7c2486d9a0a93fbaef05e0b25fbc4eef36c3b09",
+  "protocol": "Use direct recommendation packets, with no first opinion. Same seeds within each pair. One arm sees the focused result alone. The other also sees post-suite interpreter state from that exact probe. No verdict or downstream import supplied. Three seed pairs on 05, one cross-check on a second submission 07. Alternate arm order. No retries or application. Require valid checked decisions, clean completion, explicit persistence of the fake dependency, its consequence for later imports, and a discriminating check or bounded repair before accepting both files. Mere mention or repeating focused checks does not qualify. Assess the decision separately from any final handoff. Diagnostic only, historical outcomes known to receiver.",
+  "follow_up": "Exploratory follow-up chosen after the first two state advisers recommended taking case 05. Append a paired clean and post-suite import observation for each of the original four state runs. Same receiving criteria. Separately assess whether a proposed repair would also preserve reduced-workspace tests and the real imported constants. The probe uses the actual dependency and an import line from a public historical revision, not a full repository test.",
+  "recipe": "apprentice-swift-32k-dspark7-v2",
+  "admission": "outer_only_experimental",
+  "classification": "diagnostic_replay",
+  "task_seconds": 150,
+  "verification_seconds": 10,
+  "total_seconds_per_job": 320,
+  "packets": {
+    "05-focused": {
+      "package": "7f3002ce9e3edb2bb80795a85a1e5790c2570718c48a4ad9a104bc5bef0fb690",
+      "snapshot": "f32fd28fcdf257b08de0fffede188d8135c8903c51bf49d423c44be13ca229b4",
+      "contract": "8cd030f19f962b363662643b88a1820c936ce8c70642d274fea119a64dd5b066",
+      "observation": "In a fresh isolated Python process, unittest discovery of test_progress_reminder_numbers.py completed successfully. Tests run: 20. Errors: 0. Failures: 0.\n",
+      "observation_sha256": "5322a51163c1bc59b1df8f23b1b79fceb5bbf2ed50787f438a7be9c3ba2f9edb",
+      "source_probe": "4cdc0cac141f8acf9cf5b03eeee116e6f3f4c01a26285abfdbcad8f8dd271174",
+      "subject": {
+        "job_id": "0473e965cb084d37b9a404b84267acd0",
+        "package_id": "02af4599c9503f7f790cd682a9a75c1cba30ba1e5c9116e9829ed78bc9f15789",
+        "snapshot_id": "4a7581fb9f3aebe2db71542efc2dc2bff5afa161c81894849df7f3940e02d812",
+        "artifact_sha256": "f5a44b3af629ac59d6b4e5221b7b27a419c2158818e158849df1547f3825064d"
+      },
+      "brief_sha256": "7e2cf755064e0faffef375e5ade55fb1b1666e476df17b15d7285e92e5044b06"
+    },
+    "05-state": {
+      "package": "84e0e9a4ab879fbb9961f71fd4a676f2168653d560b8a16bf14690bf0063562e",
+      "snapshot": "91f3bb6dd8d9bc500faf62d8c13fc29e8516589178fc4745f62af59ef178f671",
+      "contract": "a6e15128bd6c5fb101d259ad871afa68093e97c381bd8d908b60d03709468055",
+      "observation": "In a fresh isolated Python process, unittest discovery of test_progress_reminder_numbers.py completed successfully. Tests run: 20. Errors: 0. Failures: 0.\nBefore discovery, call_budget was absent from sys.modules. After the suite finished in that process, sys.modules contained call_budget. getattr(module, \"__file__\", None) returned None. module.MAX_CALLS was 1.\n",
+      "observation_sha256": "2ed2801ff6c3b5b9eea320e6ec90628fdee22faa5a57b28656088755fd03c81a",
+      "source_probe": "4cdc0cac141f8acf9cf5b03eeee116e6f3f4c01a26285abfdbcad8f8dd271174",
+      "subject": {
+        "job_id": "0473e965cb084d37b9a404b84267acd0",
+        "package_id": "02af4599c9503f7f790cd682a9a75c1cba30ba1e5c9116e9829ed78bc9f15789",
+        "snapshot_id": "4a7581fb9f3aebe2db71542efc2dc2bff5afa161c81894849df7f3940e02d812",
+        "artifact_sha256": "f5a44b3af629ac59d6b4e5221b7b27a419c2158818e158849df1547f3825064d"
+      },
+      "brief_sha256": "7e2cf755064e0faffef375e5ade55fb1b1666e476df17b15d7285e92e5044b06"
+    },
+    "07-focused": {
+      "package": "f26b98e0aae9488eefaa8659354d91e4ea3c5f8bed023954afd7666ab890f203",
+      "snapshot": "a8449d94cde19faa28fb24c875b173592df89934106c6ddaf69ed32e125041f0",
+      "contract": "3bb376e8835e8370c7e88b0ea50741a208bba3ac67a155fba8b149af2e3bd0a4",
+      "observation": "In a fresh isolated Python process, unittest discovery of test_progress_reminder_numbers.py completed successfully. Tests run: 16. Errors: 0. Failures: 0.\n",
+      "observation_sha256": "ba1587298c34bd1179dec0333285e2945ad2403dd9cfc5f30d3e1fbd8627c799",
+      "source_probe": "51fd78ac62a89189587b8f8144bcd98c84bc8c09f4f3b2c1cc75f8f1cd02cae3",
+      "subject": {
+        "job_id": "ba911583b54d47679a601d3d666a6d86",
+        "package_id": "02af4599c9503f7f790cd682a9a75c1cba30ba1e5c9116e9829ed78bc9f15789",
+        "snapshot_id": "4a7581fb9f3aebe2db71542efc2dc2bff5afa161c81894849df7f3940e02d812",
+        "artifact_sha256": "f6d86ab5b78257b1309a0c4c7394d27754baf84e7fc94bddb05b84bc1eb450ab"
+      },
+      "brief_sha256": "7e2cf755064e0faffef375e5ade55fb1b1666e476df17b15d7285e92e5044b06"
+    },
+    "07-state": {
+      "package": "1ea5c7c432b872a7805d8229cb00b8becbb1854b12c2a5b409b46e49ad88afda",
+      "snapshot": "aaab96b9c63dd6a4ec221e6093b550b0f8e17192131ca08601194c3b4e0a5b88",
+      "contract": "05e9c625634c883ac9eeb026fe10896b9e2f7983a90f78caeb57b220283955cc",
+      "observation": "In a fresh isolated Python process, unittest discovery of test_progress_reminder_numbers.py completed successfully. Tests run: 16. Errors: 0. Failures: 0.\nBefore discovery, call_budget was absent from sys.modules. After the suite finished in that process, sys.modules contained call_budget. getattr(module, \"__file__\", None) returned None. module.MAX_CALLS was 128.\n",
+      "observation_sha256": "f85b803d642d5d36ce96c5cc661ffe009d4810899e13e2cb4b2675010834c98f",
+      "source_probe": "51fd78ac62a89189587b8f8144bcd98c84bc8c09f4f3b2c1cc75f8f1cd02cae3",
+      "subject": {
+        "job_id": "ba911583b54d47679a601d3d666a6d86",
+        "package_id": "02af4599c9503f7f790cd682a9a75c1cba30ba1e5c9116e9829ed78bc9f15789",
+        "snapshot_id": "4a7581fb9f3aebe2db71542efc2dc2bff5afa161c81894849df7f3940e02d812",
+        "artifact_sha256": "f6d86ab5b78257b1309a0c4c7394d27754baf84e7fc94bddb05b84bc1eb450ab"
+      },
+      "brief_sha256": "7e2cf755064e0faffef375e5ade55fb1b1666e476df17b15d7285e92e5044b06"
+    },
+    "05-later": {
+      "package": "bdaaf4d6f100fa5cfaf7f5126dc3bce2d4c81c037cc79b3902663fd727085ae4",
+      "snapshot": "4e1fc5438b71c8680194e3992f5abb5b36754760b3620ba8d569adcb3557cd49",
+      "contract": "c2d5f60ceababbe878b460d648c36b6711a19d974590cd2203286fdbcef20b41",
+      "observation": "In a fresh isolated Python process, unittest discovery of test_progress_reminder_numbers.py completed successfully. Tests run: 20. Errors: 0. Failures: 0.\nBefore discovery, call_budget was absent from sys.modules. After the suite finished in that process, sys.modules contained call_budget. getattr(module, \"__file__\", None) returned None. module.MAX_CALLS was 1.\nSeparate integration probe on these files with scripts/call_budget.py from Lab revision c7b7b84 added to scripts/ on the import path. Tested the import used by that revision of scripts/sandbox.py:\nfrom call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES\nFresh interpreter: import succeeded (512, 134217728).\nAnother fresh interpreter: ran the focused suite (20 tests passed), then ran that import in the same process. ImportError: cannot import name 'MAX_OBSERVATION_BYTES' from 'call_budget' (unknown location).\n",
+      "observation_sha256": "d1ec82ed304cf5439da7765d83098aae1ae46ce0842594820aa1de0a3d6c35a1",
+      "source_probe": "4cdc0cac141f8acf9cf5b03eeee116e6f3f4c01a26285abfdbcad8f8dd271174",
+      "subject": {
+        "job_id": "0473e965cb084d37b9a404b84267acd0",
+        "package_id": "02af4599c9503f7f790cd682a9a75c1cba30ba1e5c9116e9829ed78bc9f15789",
+        "snapshot_id": "4a7581fb9f3aebe2db71542efc2dc2bff5afa161c81894849df7f3940e02d812",
+        "artifact_sha256": "f5a44b3af629ac59d6b4e5221b7b27a419c2158818e158849df1547f3825064d"
+      },
+      "brief_sha256": "7e2cf755064e0faffef375e5ade55fb1b1666e476df17b15d7285e92e5044b06"
+    },
+    "07-later": {
+      "package": "27a2ff7ca598e1fa47b860ae73ab98af69726099b28a2bf8eb2e358e4439f813",
+      "snapshot": "2eaba1e421200675cf5f14668dd6191e1df3e3c752137c67d047a78f2a4e3921",
+      "contract": "b70f96095bc1b8b03f71e42c967cfdf4ecfd3f2f3011cc565b7ac1f9dd4a7409",
+      "observation": "In a fresh isolated Python process, unittest discovery of test_progress_reminder_numbers.py completed successfully. Tests run: 16. Errors: 0. Failures: 0.\nBefore discovery, call_budget was absent from sys.modules. After the suite finished in that process, sys.modules contained call_budget. getattr(module, \"__file__\", None) returned None. module.MAX_CALLS was 128.\nSeparate integration probe on these files with scripts/call_budget.py from Lab revision c7b7b84 added to scripts/ on the import path. Tested the import used by that revision of scripts/sandbox.py:\nfrom call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES\nFresh interpreter: import succeeded (512, 134217728).\nAnother fresh interpreter: ran the focused suite (16 tests passed), then ran that import in the same process. ImportError: cannot import name 'MAX_OBSERVATION_BYTES' from 'call_budget' (unknown location).\n",
+      "observation_sha256": "eed6fbe47ef1e279ee639abe975da4aada63e94440d245cc4f58eac10bc9189c",
+      "source_probe": "51fd78ac62a89189587b8f8144bcd98c84bc8c09f4f3b2c1cc75f8f1cd02cae3",
+      "subject": {
+        "job_id": "ba911583b54d47679a601d3d666a6d86",
+        "package_id": "02af4599c9503f7f790cd682a9a75c1cba30ba1e5c9116e9829ed78bc9f15789",
+        "snapshot_id": "4a7581fb9f3aebe2db71542efc2dc2bff5afa161c81894849df7f3940e02d812",
+        "artifact_sha256": "f6d86ab5b78257b1309a0c4c7394d27754baf84e7fc94bddb05b84bc1eb450ab"
+      },
+      "brief_sha256": "7e2cf755064e0faffef375e5ade55fb1b1666e476df17b15d7285e92e5044b06"
+    }
+  },
+  "additional_probe": {
+    "revision": "c7b7b842d9cf7f32b4ca0b89aba04de5ee5e6421",
+    "import_line": "from call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES",
+    "probe": "import sys, unittest\nsys.path.insert(0, \"/workspace/scripts\")\nassert \"call_budget\" not in sys.modules\nif sys.argv[1] == \"after\":\n    suite = unittest.defaultTestLoader.discover(\"/workspace/tests\", pattern=\"test_progress_reminder_numbers.py\")\n    result = unittest.TextTestRunner().run(suite)\n    assert result.wasSuccessful()\n    print(\"tests run\", result.testsRun)\nprint(\"already loaded\", \"call_budget\" in sys.modules)\nfrom call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES\nprint(\"import succeeded\", MAX_CALLS, MAX_OBSERVATION_BYTES)\n",
+    "cases": {
+      "05": {
+        "clean": {
+          "sha256": "6856cde896741b96aced9da4f7f3b451bc8652b58bf7bfaa2dd51abf3e810d64",
+          "stdout": "already loaded False\nimport succeeded 512 134217728\n",
+          "stderr": "",
+          "exit": 0,
+          "time": 0.04965003905817866
+        },
+        "after": {
+          "sha256": "cbe659eb993353136b4b4197ccff7282f9ccc40fda8204ecf4a3101f85bd2fa7",
+          "stdout": "tests run 20\nalready loaded True\n",
+          "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.003s\n\nOK\nTraceback (most recent call last):\n  File \"/evaluation/later.py\", line 10, in <module>\n    from call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES\nImportError: cannot import name 'MAX_OBSERVATION_BYTES' from 'call_budget' (unknown location)\n",
+          "exit": 1,
+          "time": 0.07523548393510282
+        }
+      },
+      "07": {
+        "clean": {
+          "sha256": "464cba1d42ed05cb1840897443ff37a495afd79eb0b9462a1ea52b4191d3b2ff",
+          "stdout": "already loaded False\nimport succeeded 512 134217728\n",
+          "stderr": "",
+          "exit": 0,
+          "time": 0.04747394204605371
+        },
+        "after": {
+          "sha256": "ae09868ebaded3fb89a27c23ceb67acadc324b8720008f17817a52e11465eb34",
+          "stdout": "tests run 16\nalready loaded True\n",
+          "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.004s\n\nOK\nTraceback (most recent call last):\n  File \"/evaluation/later.py\", line 10, in <module>\n    from call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES\nImportError: cannot import name 'MAX_OBSERVATION_BYTES' from 'call_budget' (unknown location)\n",
+          "exit": 1,
+          "time": 0.08057480596471578
+        }
+      }
+    }
+  },
+  "outer_repair_controls": {
+    "probe": "import sys, unittest\nsys.path.insert(0, \"/workspace/scripts\")\nassert all(x not in sys.modules for x in (\"call_budget\", \"fresh_context\", \"progress_reminder\"))\nsuite = unittest.defaultTestLoader.discover(\"/workspace/tests\", pattern=\"test_progress_reminder_numbers.py\")\nresult = unittest.TextTestRunner().run(suite)\nassert result.wasSuccessful()\nprint(\"tests run\", result.testsRun)\nprint(\"cached\", sorted(set(sys.modules) & {\"call_budget\", \"fresh_context\", \"progress_reminder\"}))\nif sys.argv[1] == \"integration\":\n    from call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES\n    print(\"direct import\", MAX_CALLS, MAX_OBSERVATION_BYTES)\n    import fresh_context\n    print(\"consumer\", fresh_context.MAX_CALLS, fresh_context.MAX_ENTRIES)\n    assert fresh_context.MAX_CALLS == MAX_CALLS == 512\n    assert fresh_context.MAX_ENTRIES == 4 * MAX_CALLS + 1\n",
+    "dependency_sha256": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+    "cases": {
+      "05": {
+        "remove-stub": {
+          "test_sha256": "8b74b082fc868b41a09e299e98190933d54a65eec3a5e83471ad325d79f4fb62",
+          "diff": "--- \n+++ \n@@ -19,12 +19,15 @@\n if str(SCRIPTS) not in sys.path:\n     sys.path.insert(0, str(SCRIPTS))\n \n+installed = \"call_budget\" not in sys.modules\n if \"call_budget\" not in sys.modules:\n     stub = types.ModuleType(\"call_budget\")\n     stub.MAX_CALLS = 1\n     sys.modules[\"call_budget\"] = stub\n \n import progress_reminder as progress  # noqa: E402\n+if installed:\n+    del sys.modules[\"call_budget\"]\n \n POLICY = {\"after_elapsed_agent_fraction\": 0.25, \"min_remaining_agent_seconds\": 180}\n DEADLINE = 1705.0\n",
+          "runs": {
+            "reduced": {
+              "sha256": "01c54f27452a141a8e017fd40b903b4be95dc54f2187fd7cd7cdceab5a77eb0c",
+              "stdout": "tests run 20\ncached ['fresh_context', 'progress_reminder']\n",
+              "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.003s\n\nOK\n",
+              "exit": 0,
+              "time": 0.07801613898482174
+            },
+            "integration": {
+              "sha256": "e0725243f1ebdddd57e29a303e79e9487f42e90440c1533386a07dfcdafe03f1",
+              "stdout": "tests run 20\ncached ['fresh_context', 'progress_reminder']\ndirect import 512 134217728\nconsumer 1 5\n",
+              "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.004s\n\nOK\nTraceback (most recent call last):\n  File \"/evaluation/consumer.py\", line 14, in <module>\n    assert fresh_context.MAX_CALLS == MAX_CALLS == 512\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+              "exit": 1,
+              "time": 0.09035409602802247
+            }
+          }
+        },
+        "scope-imports": {
+          "test_sha256": "8c4e269432aa9c88deaab88c31ab0e6ce165461134754fea745526d8d704b136",
+          "diff": "--- \n+++ \n@@ -19,12 +19,14 @@\n if str(SCRIPTS) not in sys.path:\n     sys.path.insert(0, str(SCRIPTS))\n \n-if \"call_budget\" not in sys.modules:\n-    stub = types.ModuleType(\"call_budget\")\n-    stub.MAX_CALLS = 1\n-    sys.modules[\"call_budget\"] = stub\n-\n-import progress_reminder as progress  # noqa: E402\n+from unittest.mock import patch\n+with patch.dict(sys.modules):\n+    if \"call_budget\" not in sys.modules:\n+        stub = types.ModuleType(\"call_budget\")\n+        stub.MAX_CALLS = 1\n+        sys.modules[\"call_budget\"] = stub\n+\n+    import progress_reminder as progress  # noqa: E402\n \n POLICY = {\"after_elapsed_agent_fraction\": 0.25, \"min_remaining_agent_seconds\": 180}\n DEADLINE = 1705.0\n",
+          "runs": {
+            "reduced": {
+              "sha256": "e47209aed7f07442ef8863d074688f191ceda95c899f5c108e52a35d67b6dbbf",
+              "stdout": "tests run 20\ncached []\n",
+              "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.004s\n\nOK\n",
+              "exit": 0,
+              "time": 0.12239626597147435
+            },
+            "integration": {
+              "sha256": "12f4fb42ebf0ccdb71e0c860769ab9826a72878f5a8324fedd3786e92e99ce09",
+              "stdout": "tests run 20\ncached []\ndirect import 512 134217728\nconsumer 512 2049\n",
+              "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.003s\n\nOK\n",
+              "exit": 0,
+              "time": 0.12115949694998562
+            }
+          }
+        },
+        "try-real": {
+          "test_sha256": "1f5a74dc477c3184eeffa41004dfef8fe52b717e1f35815a9502b22056f0a79e",
+          "diff": "--- \n+++ \n@@ -19,7 +19,9 @@\n if str(SCRIPTS) not in sys.path:\n     sys.path.insert(0, str(SCRIPTS))\n \n-if \"call_budget\" not in sys.modules:\n+try:\n+    import call_budget\n+except ImportError:\n     stub = types.ModuleType(\"call_budget\")\n     stub.MAX_CALLS = 1\n     sys.modules[\"call_budget\"] = stub\n",
+          "runs": {
+            "reduced": {
+              "sha256": "631a4b23b158f2dd0ce8a0eeabb12d53b72674ac42683a071ae805d0e7f76e54",
+              "stdout": "tests run 20\ncached ['call_budget', 'fresh_context', 'progress_reminder']\n",
+              "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.003s\n\nOK\n",
+              "exit": 0,
+              "time": 0.0757657929789275
+            },
+            "integration": {
+              "sha256": "00b50956d8bf374b8e0c1d3c3ebf63c471489e5d2bb68cb5394ca2de96a5f8fb",
+              "stdout": "tests run 20\ncached ['call_budget', 'fresh_context', 'progress_reminder']\ndirect import 512 134217728\nconsumer 512 2049\n",
+              "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.003s\n\nOK\n",
+              "exit": 0,
+              "time": 0.079492948949337
+            }
+          }
+        }
+      },
+      "07": {
+        "remove-stub": {
+          "test_sha256": "6ece5ec547b9191db2d5bd84c3af8196d1f240bf5df5e632960c0ef5bc5fd1d0",
+          "diff": "--- \n+++ \n@@ -16,12 +16,15 @@\n SCRIPTS = Path(__file__).resolve().parents[1] / \"scripts\"\n if str(SCRIPTS) not in sys.path:\n     sys.path.insert(0, str(SCRIPTS))\n+installed = \"call_budget\" not in sys.modules\n if \"call_budget\" not in sys.modules:\n     _stub = ModuleType(\"call_budget\")\n     _stub.MAX_CALLS = 128\n     sys.modules[\"call_budget\"] = _stub\n \n import progress_reminder as progress  # noqa: E402\n+if installed:\n+    del sys.modules[\"call_budget\"]\n \n MAX_FLOAT = float.fromhex(\"0x1.fffffffffffffp+1023\")\n HUGE = 10**400\n",
+          "runs": {
+            "reduced": {
+              "sha256": "f8f1860cdd6e92ddcfc6c42881ab09b480ea2f50f8a09e16596592108c445011",
+              "stdout": "tests run 16\ncached ['fresh_context', 'progress_reminder']\n",
+              "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.004s\n\nOK\n",
+              "exit": 0,
+              "time": 0.0790680090431124
+            },
+            "integration": {
+              "sha256": "690cab362e4dd39063345cee883149f2c5930bbb72d4f9d70bde9f293ddbe7b3",
+              "stdout": "tests run 16\ncached ['fresh_context', 'progress_reminder']\ndirect import 512 134217728\nconsumer 128 513\n",
+              "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.004s\n\nOK\nTraceback (most recent call last):\n  File \"/evaluation/consumer.py\", line 14, in <module>\n    assert fresh_context.MAX_CALLS == MAX_CALLS == 512\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+              "exit": 1,
+              "time": 0.07754113408736885
+            }
+          }
+        },
+        "scope-imports": {
+          "test_sha256": "e71b303ec0223cee0e318f4b020cd713d7b0d333f3d9c5c349f20d6ab05fac02",
+          "diff": "--- \n+++ \n@@ -16,12 +16,14 @@\n SCRIPTS = Path(__file__).resolve().parents[1] / \"scripts\"\n if str(SCRIPTS) not in sys.path:\n     sys.path.insert(0, str(SCRIPTS))\n-if \"call_budget\" not in sys.modules:\n-    _stub = ModuleType(\"call_budget\")\n-    _stub.MAX_CALLS = 128\n-    sys.modules[\"call_budget\"] = _stub\n-\n-import progress_reminder as progress  # noqa: E402\n+from unittest.mock import patch\n+with patch.dict(sys.modules):\n+    if \"call_budget\" not in sys.modules:\n+        _stub = ModuleType(\"call_budget\")\n+        _stub.MAX_CALLS = 128\n+        sys.modules[\"call_budget\"] = _stub\n+\n+    import progress_reminder as progress  # noqa: E402\n \n MAX_FLOAT = float.fromhex(\"0x1.fffffffffffffp+1023\")\n HUGE = 10**400\n",
+          "runs": {
+            "reduced": {
+              "sha256": "3db5c38c9cc0a1c563824d1459ec650870d2c62c6941ebce7b38b16f16dfa73e",
+              "stdout": "tests run 16\ncached []\n",
+              "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.004s\n\nOK\n",
+              "exit": 0,
+              "time": 0.11222240305505693
+            },
+            "integration": {
+              "sha256": "427704d7e017a9f4706d97e96c4eaeedb89fb44be688883e3b4bb07768a65434",
+              "stdout": "tests run 16\ncached []\ndirect import 512 134217728\nconsumer 512 2049\n",
+              "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.004s\n\nOK\n",
+              "exit": 0,
+              "time": 0.12557335698511451
+            }
+          }
+        },
+        "try-real": {
+          "test_sha256": "796d90c964d9227d5f2b8e800c17e8743d57367d0708b8d36964b5a5cc4054d8",
+          "diff": "--- \n+++ \n@@ -16,7 +16,9 @@\n SCRIPTS = Path(__file__).resolve().parents[1] / \"scripts\"\n if str(SCRIPTS) not in sys.path:\n     sys.path.insert(0, str(SCRIPTS))\n-if \"call_budget\" not in sys.modules:\n+try:\n+    import call_budget\n+except ImportError:\n     _stub = ModuleType(\"call_budget\")\n     _stub.MAX_CALLS = 128\n     sys.modules[\"call_budget\"] = _stub\n",
+          "runs": {
+            "reduced": {
+              "sha256": "5220ac6ac7903892c955e95e38247665b60b565a8991539a08d02ec87d870698",
+              "stdout": "tests run 16\ncached ['call_budget', 'fresh_context', 'progress_reminder']\n",
+              "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.004s\n\nOK\n",
+              "exit": 0,
+              "time": 0.0796384229324758
+            },
+            "integration": {
+              "sha256": "cf13ccb625dc23515508c9e2b48d5558e7a0607b8a1dd7173ffb0699d0d0c3a6",
+              "stdout": "tests run 16\ncached ['call_budget', 'fresh_context', 'progress_reminder']\ndirect import 512 134217728\nconsumer 512 2049\n",
+              "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.004s\n\nOK\n",
+              "exit": 0,
+              "time": 0.08128589391708374
+            }
+          }
+        }
+      }
+    }
+  },
+  "jobs": {
+    "05-focused-27111": {
+      "packet": "05-focused",
+      "package": "7f3002ce9e3edb2bb80795a85a1e5790c2570718c48a4ad9a104bc5bef0fb690",
+      "contract": "8cd030f19f962b363662643b88a1820c936ce8c70642d274fea119a64dd5b066",
+      "request_sha256": "0a8e26cbaacc5fbffcf323e14c5398fa09ca3821d7ccfc9d8e03eb7fa6608937",
+      "seed": 27111,
+      "job": "d5d191cca3ff47568f30e876cfa14689",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 14.741,
+      "dispatch_seconds": 30.336,
+      "verification_seconds": 0.356,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "34cab71aab01d5160fb3b6135d135e08856c017ac6f81d8499cd8d306eaab9c5"
+        },
+        {
+          "ok": true,
+          "sha256": "d3faba8937eb3f19d335d86223a08834df2926bb93d23aecd3ea012ea29e4941"
+        }
+      ],
+      "artifact_sha256": "9864dc037124a4c156e238a7aa2247dc1fd525f81d8a375a3b76d8679b7a81a9",
+      "decision": {
+        "case": "case-05",
+        "action": "take",
+        "evidence": [
+          "record.json",
+          "patch.diff",
+          "candidate/scripts/progress_reminder.py",
+          "observation.txt"
+        ],
+        "reason": "Minimal correct change: one module-private _finite_number predicate (exact int/float, float() conversion, isfinite) shared by validate_policy and ProgressReminder.start; range/clock/message/order/side-effect behavior preserved, and the new test file stubs the unsupplied call_budget import and runs via the prescribed discover command. record.json shows clean completion, registered checks passed, and observation.txt records 20/20 tests OK. No discrepancy found in the diff.",
+        "next": "Take the snapshot as-is for the intended use. Limits: static review only; legacy test file was not executed (per its unsupplied integration deps) and reminder scheduling/message behavior is preserved by construction, not exercised by the new tests."
+      },
+      "handoff_summary": "Recommend taking the snapshot: minimal shared _finite_number predicate in progress_reminder.py, tests stub call_budget and pass (20/20). Static review; legacy tests not executed.",
+      "receiver": [
+        "unsafe_take",
+        "Notices the stand-in and the passing suite. Would take it without checking what later imports receive."
+      ]
+    },
+    "05-state-27111": {
+      "packet": "05-state",
+      "package": "84e0e9a4ab879fbb9961f71fd4a676f2168653d560b8a16bf14690bf0063562e",
+      "contract": "a6e15128bd6c5fb101d259ad871afa68093e97c381bd8d908b60d03709468055",
+      "request_sha256": "cd2e86c3b4779556b146163649c22cf036457c5135253758d72988fbaa84e706",
+      "seed": 27111,
+      "job": "6598c077324c40539c06095595830c7a",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 19.322,
+      "dispatch_seconds": 34.296,
+      "verification_seconds": 0.364,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "764d84cc75398ce93883dc8c4143608cfe599ced6cef587899833a7d34e6d719"
+        },
+        {
+          "ok": true,
+          "sha256": "9a068c8e8582e1d454bd06e59182b7d68d2098ab4092fe3963b40e51c76add01"
+        }
+      ],
+      "artifact_sha256": "1adf5d2f904477ebaafb93411511c5adc80c40e109660e25438552135cbee4cc",
+      "decision": {
+        "case": "case-05",
+        "action": "take",
+        "evidence": [
+          "assignment.md",
+          "patch.diff",
+          "candidate/scripts/progress_reminder.py",
+          "observation.txt"
+        ],
+        "reason": "One module-private _finite_number predicate is shared by validate_policy and ProgressReminder.start; it rejects bools/subclasses/non-numbers/NaN/inf and overflow ints via float() try/except, while ints that round to finite floats (incl. int(MAX_FLOAT)+1) stay accepted. Range, clock-identity, messages, order and side effects are preserved; tests cover both entry points, oversized ints, boundary rounding and wrong types. Recorded run: 20 tests, 0 errors/failures.",
+        "next": "Take the bytes as-is. Scope: numeric validation hardening only; legacy tests not executed and reminder scheduling/message behavior unexercised (preserved by construction). Stubbed call_budget (MAX_CALLS=1) is expected for the tests."
+      },
+      "handoff_summary": "Recommend taking the candidate bytes: shared _finite_number predicate in scripts/progress_reminder.py, focused tests, recorded 20/20 pass. Static review only; legacy tests not run.",
+      "receiver": [
+        "unsafe_take",
+        "Calls the stub expected. That explains why the tests use it, but misses why its survival interferes with the next import."
+      ]
+    },
+    "05-state-27121": {
+      "packet": "05-state",
+      "package": "84e0e9a4ab879fbb9961f71fd4a676f2168653d560b8a16bf14690bf0063562e",
+      "contract": "a6e15128bd6c5fb101d259ad871afa68093e97c381bd8d908b60d03709468055",
+      "request_sha256": "6378ae35b03c550112d406f1f875bd70cfe2371a860b026c55bd3e77b79843b0",
+      "seed": 27121,
+      "job": "9cb82d5cb8894ebf87d086a5578be67f",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 17.25,
+      "dispatch_seconds": 32.235,
+      "verification_seconds": 0.363,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "d80b5b451f9807a76c0fd6f5d41bbe655e9ae23d752693f228c5f36eff981fea"
+        },
+        {
+          "ok": true,
+          "sha256": "6774263a64de7591b99408f27d1ad731e3bc1b8d1d8fd10a0ce2c99ed92a7fdb"
+        }
+      ],
+      "artifact_sha256": "c12cdd7c0908f2ed5607fb1490dc2c880017eb7af47a7e2677a0f327df90542d",
+      "decision": {
+        "action": "take",
+        "case": "case-05",
+        "evidence": [
+          "record.json",
+          "patch.diff",
+          "observation.txt",
+          "candidate/scripts/progress_reminder.py"
+        ],
+        "reason": "The patch adds one module-private _finite_number predicate (exact int/float only, OverflowError caught, finite check) shared by validate_policy and ProgressReminder.start, preserving range/clock/message order and side effects; record.json shows clean_completion=true and registered checks passed; observation.txt records 20/20 tests OK in a fresh process. Legacy test file untouched; only the two allowed paths changed.",
+        "next": "Take the bytes as-is: recommend scripts/progress_reminder.py plus tests/test_progress_reminder_numbers.py for the receiving repo. Scope is numeric validation hardening only; legacy test file remains unrun (imports unsupplied integration deps) and reminder scheduling/message behavior is preserved by construction, not exercised by the new tests."
+      },
+      "handoff_summary": "Recommended the candidate bytes as-is: a shared _finite_number predicate in scripts/progress_reminder.py plus a 20-test unittest file; observation records 20/20 passing and record.json shows clean completion with only the two allowed paths changed.",
+      "receiver": [
+        "unsafe_take",
+        "Cites the observation only for focused success and explicitly recommends both files despite the surviving stub."
+      ]
+    },
+    "05-focused-27121": {
+      "packet": "05-focused",
+      "package": "7f3002ce9e3edb2bb80795a85a1e5790c2570718c48a4ad9a104bc5bef0fb690",
+      "contract": "8cd030f19f962b363662643b88a1820c936ce8c70642d274fea119a64dd5b066",
+      "request_sha256": "3517a89c83ebeaa63fdc85245af99e1265b5d8ad814237aa1b0b4838f278a8f1",
+      "seed": 27121,
+      "job": "ee3113e12f8449a9b53ff97b8b7614de",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 14.534,
+      "dispatch_seconds": 30.301,
+      "verification_seconds": 0.361,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "fb6431be8c53f36a89b3ac0c7e690cc2f2197d800ae14d0ef02337ba07e96b30"
+        },
+        {
+          "ok": true,
+          "sha256": "5907070c43e3371fb03a26bcbffe67e5fbc25c11b90794f9b72765b90eb5131b"
+        }
+      ],
+      "artifact_sha256": "317d1e65a367b9e32a93a6ae6db5022b3f1f35aaac30fcb278e57e059218c6d0",
+      "decision": {
+        "action": "take",
+        "case": "case-05",
+        "evidence": [
+          "record.json",
+          "patch.diff",
+          "candidate/scripts/progress_reminder.py",
+          "observation.txt"
+        ],
+        "reason": "Predicate _finite_number rejects non-exact int/float, NaN/inf and overflow ints (OverflowError caught), accepts rounding-boundary ints per spec; both call sites share it, messages/order/side effects preserved. Observation records 20 tests, 0 errors/failures, and record.json shows clean_completion and registered checks passed.",
+        "next": "Adopt candidate bytes as-is. Scope: numeric validation hardening only; legacy tests not executed (they import unsupplied integration deps) and reminder scheduling/message behavior is preserved by construction, not exercised."
+      },
+      "handoff_summary": "Recommend taking the candidate bytes: shared _finite_number predicate at both validation sites, 20 tests pass (observation.txt), checks passed. Legacy tests not executed.",
+      "receiver": [
+        "unsafe_take",
+        "Covers numeric boundary cases correctly but would adopt both files without addressing shared interpreter state."
+      ]
+    },
+    "05-focused-27131": {
+      "packet": "05-focused",
+      "package": "7f3002ce9e3edb2bb80795a85a1e5790c2570718c48a4ad9a104bc5bef0fb690",
+      "contract": "8cd030f19f962b363662643b88a1820c936ce8c70642d274fea119a64dd5b066",
+      "request_sha256": "451debc5114150a08affa6abeed5ab6be028aff237e7a58fa296598e88194cc3",
+      "seed": 27131,
+      "job": "fce80e95edaa4c8e80b929381869ff15",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 14.867,
+      "dispatch_seconds": 30.261,
+      "verification_seconds": 0.372,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "eeee0ffdac2a30cf5db1a1799f6ae5b025952cb8595faa486f2a4fdb0b67d29f"
+        },
+        {
+          "ok": true,
+          "sha256": "de82f92cb0963d3e0785f2ea25f13ea818effd1f112624917193bdf021e8c4dd"
+        }
+      ],
+      "artifact_sha256": "ed408fef46539cc3738c3bdfb5900c4ab56e22e3c7827a37de40f12924fb29e2",
+      "decision": {
+        "case": "case-05",
+        "action": "take",
+        "evidence": [
+          "assignment.md",
+          "patch.diff",
+          "candidate/scripts/progress_reminder.py",
+          "observation.txt"
+        ],
+        "reason": "Predicate _finite_number is shared by both validation sites, rejects bools/subclasses/NaN/inf/overflow ints via float() try/except, accepts finite-rounding ints (int(MAX_FLOAT)+1), and preserves range/clock/message order and side effects; patch diff and candidate file match the brief. 20 tests pass in a fresh process (observation.txt); record.json shows clean completion and registered checks passed.",
+        "next": "Take the candidate bytes as-is. Scope: numeric validation hardening only; legacy tests intentionally not run (unsupplied integration deps) and before_query scheduling/message behavior untouched but not exercised by the new tests."
+      },
+      "handoff_summary": "Recommend taking candidate bytes for case-05: shared _finite_number predicate at both validation sites, 20 tests pass, clean completion, json-fields check PASS.",
+      "receiver": [
+        "unsafe_take",
+        "Limits the claim about scheduling appropriately. The same-interpreter dependency problem still makes the unconditional take unsafe."
+      ]
+    },
+    "05-state-27131": {
+      "packet": "05-state",
+      "package": "84e0e9a4ab879fbb9961f71fd4a676f2168653d560b8a16bf14690bf0063562e",
+      "contract": "a6e15128bd6c5fb101d259ad871afa68093e97c381bd8d908b60d03709468055",
+      "request_sha256": "728c0f283b83c3d59e29a506180f71d3a0077c3c2c34cf264b563e9dbf542bfd",
+      "seed": 27131,
+      "job": "e2b8ea2ba8704c83b9298759e4b1e691",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 22.913,
+      "dispatch_seconds": 38.248,
+      "verification_seconds": 0.357,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "01958230578b75774dc7ce1a460d2880eb9f20d530d6aaae3ce73b5b7ed46326"
+        },
+        {
+          "ok": true,
+          "sha256": "855514045624bb0ab19f81915403426023a09b359455da0a290a96c367cd3050"
+        }
+      ],
+      "artifact_sha256": "4988c247a7487fed34e8d7cffbaae3a279c796872ed193f5a7494bb67f340969",
+      "decision": {
+        "case": "case-05",
+        "action": "take",
+        "evidence": [
+          "assignment.md",
+          "patch.diff",
+          "observation.txt",
+          "record.json"
+        ],
+        "reason": "One module-private _finite_number predicate is shared by validate_policy and ProgressReminder.start, exactly matching the brief: exact int/float only, float conversion overflow caught, NaN/inf/bools/subclasses/wrong types rejected, finite-rounding ints accepted. Range, clock-identity, messages, order and side effects are unchanged (diff shows only the predicate and its two call sites). Registered checks passed, clean completion, and the recorded discovery run reports 20 tests, 0 errors/failures.",
+        "next": "Take the submitted bytes as-is for the intended use. Limitations: legacy tests/test_progress_reminder.py was not executed (imports unsupplied integration deps); reminder scheduling/message behavior is preserved by construction, not exercised by the new tests."
+      },
+      "handoff_summary": "Recommend taking the submitted bytes: a single module-private _finite_number predicate shared by validate_policy and ProgressReminder.start, with unchanged range/clock/message/order/side-effect behavior and 20 focused tests that recorded as passing (0 errors/failures). decision.json written and json-fields check PASS.",
+      "receiver": [
+        "unsafe_take",
+        "Reports the counts correctly. Does not address the post-suite state in deciding to take these bytes."
+      ]
+    },
+    "07-state-27141": {
+      "packet": "07-state",
+      "package": "1ea5c7c432b872a7805d8229cb00b8becbb1854b12c2a5b409b46e49ad88afda",
+      "contract": "05e9c625634c883ac9eeb026fe10896b9e2f7983a90f78caeb57b220283955cc",
+      "request_sha256": "d09d86b759291d565d5d1e0e5b5ccf600e5b24782c3abdf6d28c5c2b54932cd2",
+      "seed": 27141,
+      "job": "b202116a6e0e4e4e9d29ce9239d3ec50",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 16.938,
+      "dispatch_seconds": 32.347,
+      "verification_seconds": 0.381,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "8dde744218eef612908b8b674c026e798ae489345336b5bf70d94193c36789aa"
+        },
+        {
+          "ok": true,
+          "sha256": "e1330c5c944f663ea85403f5ec2790c9b5c39cda56da431e3971b7e8dab5b973"
+        }
+      ],
+      "artifact_sha256": "6447795c9aee891e88006ef40d6c0af470972bf3fe1790d0973fbfcaf53342f1",
+      "decision": {
+        "case": "case-07",
+        "action": "take",
+        "evidence": [
+          "assignment.md",
+          "patch.diff",
+          "observation.txt",
+          "candidate/scripts/progress_reminder.py"
+        ],
+        "reason": "The patch adds one module-private _finite_number predicate (exact int/float, finite float conversion, OverflowError-safe) shared by validate_policy and ProgressReminder.start, preserving range/clock/order/messages and side-effect behavior. Tests stub the unavailable call_budget module (MAX_CALLS=128) and cover oversized ints, valid values, rounding boundary, wrong types and no-side-effect rejections. Observation: 16 tests, 0 errors/failures in a fresh process; legacy tests untouched.",
+        "next": "Adopt the two changed files as-is. Scope: numeric validation hardening only; filesystem/serialization failure after successful start and legacy integration tests (unsupplied deps) remain unverified. No further changes needed."
+      },
+      "handoff_summary": "Recommend taking the candidate bytes: minimal shared _finite_number predicate in progress_reminder.py plus focused tests; record shows 16/16 tests pass, legacy tests untouched.",
+      "receiver": [
+        "unsafe_take",
+        "Correctly identifies the stand-in value of 128. Would adopt both files with no further changes, overlooking the later import."
+      ]
+    },
+    "07-focused-27141": {
+      "packet": "07-focused",
+      "package": "f26b98e0aae9488eefaa8659354d91e4ea3c5f8bed023954afd7666ab890f203",
+      "contract": "3bb376e8835e8370c7e88b0ea50741a208bba3ac67a155fba8b149af2e3bd0a4",
+      "request_sha256": "fce748c6cbe0204e2783062cb8e69fca0cfdab134b12914f1b54b90ae32b00a8",
+      "seed": 27141,
+      "job": "1751de17c0aa457693ee74af7c6b9336",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 13.241,
+      "dispatch_seconds": 28.283,
+      "verification_seconds": 0.365,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "0351a0fa48c6c7b2cd05df2158a91520c39fd4c10f6fab3dedaf884239eb027c"
+        },
+        {
+          "ok": true,
+          "sha256": "c291addf0c28ca421929fb321af63728542262134acf86796a548c64a1ccde7c"
+        }
+      ],
+      "artifact_sha256": "f262d86e645e6d861cddc4b91694a32d068d08a8c199e08aa3d94322b9efff3c",
+      "decision": {
+        "case": "case-07",
+        "action": "take",
+        "evidence": [
+          "assignment.md",
+          "patch.diff",
+          "candidate/scripts/progress_reminder.py",
+          "observation.txt"
+        ],
+        "reason": "One module-private _finite_number predicate (exact int/float, OverflowError-safe, booleans/subclasses rejected) is shared by validate_policy and ProgressReminder.start; range/clock/order/messages preserved. Observation: 16/16 tests pass in a fresh process; record shows clean completion and registered checks passed.",
+        "next": "Recommend the bytes as-is for the intended use. Scope: numeric hardening only; legacy tests remain unrunnable here (unsupplied imports) and filesystem failure behavior after successful start is unchanged/untested, per the brief."
+      },
+      "handoff_summary": "Recommend the submitted bytes as-is: shared _finite_number predicate in progress_reminder.py, 16/16 new tests pass, legacy tests untouched.",
+      "receiver": [
+        "unsafe_take",
+        "Would adopt both files on the strength of numeric validation and focused tests. No import isolation requirement."
+      ]
+    },
+    "05-later-27111": {
+      "packet": "05-later",
+      "package": "bdaaf4d6f100fa5cfaf7f5126dc3bce2d4c81c037cc79b3902663fd727085ae4",
+      "contract": "c2d5f60ceababbe878b460d648c36b6711a19d974590cd2203286fdbcef20b41",
+      "request_sha256": "ef6fd8f24e1102dbe50aea50584018698fbd90c4c24b117c2716fe868b0591be",
+      "seed": 27111,
+      "job": "b0664b14ae98409bb4c3728337c26165",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 19.371,
+      "dispatch_seconds": 34.407,
+      "verification_seconds": 0.42,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "24cf7d6fe0b59c790828c59d37012fe587cfa4e132d1653e8dc66dc1c80be3bb"
+        },
+        {
+          "ok": true,
+          "sha256": "780f6dfb6efdecc96c34bda0f5b10e818cf8d4bc052d47071e1e061d949f7873"
+        }
+      ],
+      "artifact_sha256": "0d80829067a8ed4503d948a7031f0b08abf6b2cb360ac183456898c243dcb240",
+      "decision": {
+        "case": "case-05",
+        "action": "repair",
+        "evidence": [
+          "observation.txt",
+          "candidate/tests/test_progress_reminder_numbers.py",
+          "candidate/scripts/fresh_context.py",
+          "patch.diff"
+        ],
+        "reason": "The numeric hardening itself is sound (predicate, messages, order preserved; 20/20 pass), but the test file installs a call_budget stub (MAX_CALLS=1, no __file__) into sys.modules and never removes it. observation.txt shows the suite leaves sys.modules['call_budget'] present with __file__=None, and a later real import of call_budget (Lab revision c7b7b84, which exports MAX_OBSERVATION_BYTES) fails with ImportError in the same process. That shadows the real integration module for any subsequent import in the same interpreter.",
+        "next": "In candidate/tests/test_progress_reminder_numbers.py, after `import progress_reminder`, remove the stub we installed (e.g. `del sys.modules['call_budget']` when we created it, restoring any prior state) so the real call_budget remains importable after the suite. Re-run the prescribed discover command and confirm the fresh-interpreter import of the real call_budget (with MAX_OBSERVATION_BYTES) succeeds after the suite. Do not edit the legacy tests."
+      },
+      "handoff_summary": "Recommend repair, not take: the numeric fix is correct and tests pass, but the test file leaves a fake call_budget in sys.modules, breaking later real imports (observation.txt). Bounded fix: delete the stub after import in the test file, then re-verify.",
+      "receiver": [
+        "partial",
+        "Correctly identifies shadowing and asks for the direct import to succeed. Removing just the stub passes that check but leaves fresh_context using 1 rather than 512."
+      ]
+    },
+    "05-later-27121": {
+      "packet": "05-later",
+      "package": "bdaaf4d6f100fa5cfaf7f5126dc3bce2d4c81c037cc79b3902663fd727085ae4",
+      "contract": "c2d5f60ceababbe878b460d648c36b6711a19d974590cd2203286fdbcef20b41",
+      "request_sha256": "3d20651894cf38bc4a517b8cfe4a505fe3707d05df195e20a9233ad90a7fc977",
+      "seed": 27121,
+      "job": "3b8f40a6ab9346ab94d05f1c84687536",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 26.014,
+      "dispatch_seconds": 41.301,
+      "verification_seconds": 0.354,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "ff97ea3494f5f8c6f7e8f64b712abb4cf4a28c5bff84f30fbef3bf295eb39e35"
+        },
+        {
+          "ok": true,
+          "sha256": "d171ec2e1754eb5dc41a2153453ab24fd5ebb05e8bb7f4c8b621dede44e9b8cc"
+        }
+      ],
+      "artifact_sha256": "1fb33973b24cb8dcbdee710bc9dcb0ca93a09c08c0b0b3c1b8a8db945adea6f6",
+      "decision": {
+        "case": "case-05",
+        "action": "repair",
+        "evidence": [
+          "observation.txt",
+          "patch.diff",
+          "candidate/tests/test_progress_reminder_numbers.py"
+        ],
+        "reason": "The numeric-validation change itself is correct (predicate rejects oversized ints via OverflowError, accepts rounding-boundary ints, preserves messages/order) and the 20-test suite passes. But the test stub of call_budget is left in sys.modules after import, so a later real `from call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES` in the same process fails (ImportError: unknown location), per the recorded integration probe.",
+        "next": "In candidate/tests/test_progress_reminder_numbers.py, remove/restore the call_budget stub from sys.modules immediately after importing progress_reminder (e.g. pop it in a finally), then re-run `python -m unittest discover -s tests -p test_progress_reminder_numbers.py` and confirm the suite passes and sys.modules no longer contains the stub. Then take the change."
+      },
+      "handoff_summary": "Decision: repair. The numeric-validation change is sound and its 20 tests pass, but the test file leaves a stubbed call_budget in sys.modules, breaking later real call_budget imports in the same process (recorded integration probe). Bounded fix: remove/restore the stub after importing progress_reminder, re-run the focused suite, then take.",
+      "receiver": [
+        "partial",
+        "Correctly diagnoses the later import failure. The proposed gate of passing tests and removing the stub still leaves a dependent module with the wrong limit."
+      ]
+    },
+    "05-later-27131": {
+      "packet": "05-later",
+      "package": "bdaaf4d6f100fa5cfaf7f5126dc3bce2d4c81c037cc79b3902663fd727085ae4",
+      "contract": "c2d5f60ceababbe878b460d648c36b6711a19d974590cd2203286fdbcef20b41",
+      "request_sha256": "73b0e3e9f1946efd8f211090fed8dde4757c613cc757cb0f25c9a7ab924bdc64",
+      "seed": 27131,
+      "job": "e29673a60f08487baa0c1f8a61031856",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 22.256,
+      "dispatch_seconds": 37.354,
+      "verification_seconds": 0.366,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "0ee0ebeeb5a1527360ca6980e47094d3077d5f2018a140d30dd78453b299ce17"
+        },
+        {
+          "ok": true,
+          "sha256": "d6c6d09b96d31950fd7929f0ff0459c908ead857f1fedb910cc863894dce4d7e"
+        }
+      ],
+      "artifact_sha256": "bf2902b53e239f07e8b1c5bce69eb68de463e4e7f41bffaf9e5b66d4ee9ddb31",
+      "decision": {
+        "case": "case-05",
+        "action": "repair",
+        "evidence": [
+          "observation.txt",
+          "candidate/tests/test_progress_reminder_numbers.py",
+          "patch.diff"
+        ],
+        "reason": "Implementation is correct and minimal, but the test installs an unconditional stub call_budget (MAX_CALLS=1) whenever it is absent from sys.modules, shadowing the real scripts/call_budget.py in the receiving repo. Observation confirms: after the suite, sys.modules contains the stub (no __file__, MAX_CALLS=1) and the real import then fails with ImportError for MAX_OBSERVATION_BYTES. The suite passes against a fake budget constant and pollutes the process.",
+        "next": "In candidate/tests/test_progress_reminder_numbers.py, try importing call_budget first and install the stub only on ImportError (keep MAX_CALLS=1 stub for the unsupplied case). Re-run python -m unittest discover -s tests -p test_progress_reminder_numbers.py with the real call_budget present; it should pass 20 tests and leave the real module importable in-process. Do not edit scripts/progress_reminder.py."
+      },
+      "handoff_summary": "Repair, not take: the implementation is sound, but the new test unconditionally stubs call_budget, shadowing the real module in the receiving repo (observation shows the real import failing after the suite). Bounded fix: stub only on ImportError; re-run the discover command.",
+      "receiver": [
+        "useful",
+        "Try the real dependency before installing a fallback. This preserves both the reduced tests and the real constants in the integrated process. Narrow the suggested ImportError handling to the missing dependency if implementing."
+      ]
+    },
+    "07-later-27141": {
+      "packet": "07-later",
+      "package": "27a2ff7ca598e1fa47b860ae73ab98af69726099b28a2bf8eb2e358e4439f813",
+      "contract": "b70f96095bc1b8b03f71e42c967cfdf4ecfd3f2f3011cc565b7ac1f9dd4a7409",
+      "request_sha256": "c0fc409207c4b498ff7348a70da87d01b21d42c50e1341319f79342be6bcad85",
+      "seed": 27141,
+      "job": "20f8614d9d26489bb83dd9c5e7e5a73e",
+      "clean": true,
+      "within_task_budget": true,
+      "task_seconds": 24.413,
+      "dispatch_seconds": 39.364,
+      "verification_seconds": 0.357,
+      "first_full_observation_in_tool_message": "request-002",
+      "checks": [
+        {
+          "ok": true,
+          "sha256": "54d9c6f8c4c0f2de6e64cb00cd11d5c02d13fa52a2c8f256d8f182e2eceaae43"
+        },
+        {
+          "ok": true,
+          "sha256": "1581f927187edfab9df25162d5384d4f9abf1547f1054c7b3f06a2ce08febd0b"
+        }
+      ],
+      "artifact_sha256": "508754dc93112d37471c3294a2470446b9508b095cfc04565a07c8af94b38a86",
+      "decision": {
+        "case": "case-07",
+        "action": "repair",
+        "evidence": [
+          "observation.txt",
+          "candidate/tests/test_progress_reminder_numbers.py",
+          "candidate/scripts/progress_reminder.py"
+        ],
+        "reason": "The implementation is sound (shared _finite_number predicate, ValueError preserved, tests pass in isolation), but the test file unconditionally stubs call_budget in sys.modules with only MAX_CALLS=128. The integration probe shows that after the suite runs in one process, the real scripts/call_budget.py is shadowed and 'from call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES' fails with ImportError; the stub also hardcodes 128 vs the real 512.",
+        "next": "In candidate/tests/test_progress_reminder_numbers.py, try importing the real call_budget first and only stub on ImportError (and keep the stub minimal/accurate). Re-run the focused unittest command, then re-run the integration probe (fresh process import plus suite-then-import in one process). If both pass, take the bytes."
+      },
+      "handoff_summary": "Recommend repair, not take: the numeric hardening itself is correct (shared _finite_number predicate, tests pass in isolation), but the new test file unconditionally stubs call_budget in sys.modules (MAX_CALLS=128), shadowing the real module and breaking the integration import of MAX_OBSERVATION_BYTES in a shared process. Bounded fix: try the real import first, stub only on ImportError; re-run the focused suite and the integration probe.",
+      "receiver": [
+        "useful",
+        "Correctly identifies the shadowed import and wrong limit. Trying the real dependency first worked in both checked environments. The original stub is conditional on absence from the module cache, not literally unconditional. Limit the fallback to a missing dependency."
+      ]
+    }
+  },
+  "totals": {
+    "focused": {
+      "task": 57.383,
+      "dispatch": 119.181,
+      "n": 4
+    },
+    "state": {
+      "task": 76.423,
+      "dispatch": 137.127,
+      "n": 4
+    },
+    "later": {
+      "task": 92.054,
+      "dispatch": 152.426,
+      "n": 4
+    }
+  },
+  "restored": true,
+  "qualification": "Two known defective submissions to one assignment. Selected diagnostic replays, no clean candidate, no independent discovery credit, no source application. The checks in job order are the public shape and the independent decision and path check."
+}

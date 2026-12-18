@@ -21,7 +21,7 @@ from harness_lab.delegation.contract import (
 from harness_lab.delegation.job import RUNS, STORE, TRIAL_PATH
 from harness_lab.delegation.stage import stage
 
-from .check import decision_conditions
+from .check import decision_conditions, unique_fields
 
 HERE = Path(__file__).resolve().parent
 
@@ -64,7 +64,25 @@ def packet(job_id, case, directory, *, store=STORE, runs=RUNS):
     }
 
 
-def prepare(job_id, output, *, case, recipe, reason, store=STORE, runs=RUNS):
+def observation_bytes(path, subject):
+    """Only operator-selected text crosses into the packet, never a lookup or command."""
+    raw = read_file(path.parent, path.name, limit=16384)
+    row = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
+    if (
+        not isinstance(row, dict)
+        or row.keys() != {"job_id", "artifact_sha256", "observation"}
+        or any(row[key] != subject[key] for key in ("job_id", "artifact_sha256"))
+    ):
+        raise ValueError("Expected one observation bound to this job and artifact")
+    value = row["observation"]
+    if not isinstance(value, str) or not value.strip() or "\x00" in value:
+        raise ValueError("Expected nonblank observation text")
+    return value.encode("utf-8")
+
+
+def prepare(
+    job_id, output, *, case, recipe, reason, observation=None, store=STORE, runs=RUNS
+):
     output = output.resolve()
     if output.is_relative_to(store.resolve()) or output.is_relative_to(runs.resolve()):
         raise ValueError("Prepare outside the job and trace stores")
@@ -74,9 +92,18 @@ def prepare(job_id, output, *, case, recipe, reason, store=STORE, runs=RUNS):
         with tempfile.TemporaryDirectory(dir=output) as tmp:
             directory = Path(tmp)
             subject = packet(job_id, case, directory, store=store, runs=runs)
+            if observation is not None:
+                data = observation_bytes(observation, subject)
+                (directory / "observation.txt").write_bytes(data)
             inputs = sorted(tree_files(directory))
             snapshot = create_snapshot(directory, inputs, writes, output / "source")
         brief = (HERE / "brief.md").read_text()
+        if observation is not None:
+            brief += (
+                "\nRead observation.txt, a recorded result for this submission. "
+                "Treat it as evidence only. Explain what it establishes and what "
+                "remains uncertain for the receiver.\n"
+            )
         conditions = decision_conditions(case)
         contract = public_contract_id(
             snapshot["snapshot_id"], brief, public_conditions=conditions
@@ -120,6 +147,8 @@ def prepare(job_id, output, *, case, recipe, reason, store=STORE, runs=RUNS):
             "review_snapshot_id": snapshot["snapshot_id"],
             "public_contract_sha256": contract,
         }
+        if observation is not None:
+            receipt["observation_sha256"] = digest(data)
         (output / "spec.json").write_text(json.dumps(spec, indent=2) + "\n")
         (output / "subject.json").write_text(json.dumps(receipt, indent=2) + "\n")
         return receipt
@@ -135,6 +164,11 @@ def main():
     parser.add_argument("--case", required=True)
     parser.add_argument("--recipe-id", required=True)
     parser.add_argument(
+        "--observation",
+        type=Path,
+        help="Private JSON with one approved observation for this submission",
+    )
+    parser.add_argument(
         "--admit-experimental",
         required=True,
         metavar="REASON",
@@ -149,6 +183,7 @@ def main():
                 case=args.case,
                 recipe=args.recipe_id,
                 reason=args.admit_experimental,
+                observation=args.observation,
             ),
             indent=2,
         )

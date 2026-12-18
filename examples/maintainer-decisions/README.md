@@ -21,6 +21,29 @@ The last flag records explicit experimental admission. Use it only when authoriz
 - Look for accidental disclosures or spoilers in the selected files themselves. The preparer skips the outer review, later repairs, private check code and raw logs. It cannot redact information embedded in source, notes, diffs or handoffs. Review the [disclosure boundary](../../docs/review-disclosure.md) before dispatch.
 - The [brief](brief.md) requests static inspection. Ordinary sandbox tools remain available. Inspect the trace to establish what the adviser actually did. The only permitted output path is `decision.json`.
 
+## Supply one observation directly
+
+Use this when you already know which result the adviser should interpret. To find out which check it would choose, use the [independent first read](#ask-for-an-independent-first-read) instead.
+
+Keep the result of the original check with the receiver. Verify that it concerns this submission. From the freshly prepared `subject.json`, take `subject.job_id` and `subject.artifact_sha256`. Set `scratch` to a private directory outside the assignment. Save the following as `"$scratch/approved.json"`, replacing the placeholders and example result with the values and text cleared for disclosure.
+
+```json
+{
+  "job_id": "original job ID",
+  "artifact_sha256": "original sealed artifact digest",
+  "observation": "Fresh isolated interpreter, focused suite. Tests run: 20. Errors: 0. Failures: 0."
+}
+```
+
+```sh
+python3 -BS -m examples.maintainer-decisions.prepare "$job" "$scratch/with-result" \
+  --case case-01 --recipe-id apprentice-swift-32k-dspark7-v2 \
+  --observation "$scratch/approved.json" \
+  --admit-experimental 'Advisory replay only. No blind brief review or sealed solution. No application.'
+```
+
+The preparer accepts at most 16 KiB of JSON and checks both identifiers against the staged submission. Only the text enters the workspace as `observation.txt`. Its digest appears in the new `subject.json`. The review snapshot and contract bind those bytes. They cannot establish whether the text is true or safe to disclose. Inspect the new packet before registering it. Dispatch only the version you intend to assess.
+
 ## Dispatch and assess
 
 Use the [operator procedure](../../docs/receiving-repository.md#dispatch-on-a-configured-workstation) with the prepared assignment. Register from `"$assignment/source/public"` and compare the returned snapshot ID with `review_snapshot_id`. For a retrospective run choose `diagnostic_replay` as the request classification. The first panel used a 320 second end-to-end ceiling, including the 150 second task allowance and 10 second verification allowance. Preserve the new job ID, seed, package and costs. Wait for cleanup, stage the new job in a fresh directory and restore the session after the last job.

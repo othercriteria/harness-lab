@@ -20,6 +20,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 - [Handoff decisions](worker-handoff-decisions.md) compare what a reviewer would do near the deadline with what Worker did. [Replay reviewer objections](../../examples/replaying-review-objections/README.md) or [inspect a landed change](../../examples/reviewing-worker-output/README.md).
 - [Local Maintainer decisions](maintainer-decisions.md) compare nine recommendations with independent checks on original Worker submissions.
 - [Independent first reads](maintainer-first-read.md) test whether a local adviser can resist a misleading handoff and choose a revealing check.
+- [Interpreting supplied evidence](maintainer-evidence.md) compares seeing a test's leftover state with seeing a later import fail, then checks the proposed repairs.
 - [Terminal-Bench studies](../../examples/harbor-terminus/README.md#experiments-by-question) separate the upstream verifier, transfer conditions and independent checks. [Worker controls](../../examples/worker-default-comparison/README.md) explore changes to the harness.
 
 For earlier Flint and Tinfield screens, dispatch and serial retry studies, and superseded procedures, use [the earlier docs tree](https://github.com/othercriteria/harness-lab/tree/619daa2ac66ac3af14d5cef0e4a4530400c92f0b/docs) or `git log --all -- docs/`. Historical recipes and timings describe their original conditions.
