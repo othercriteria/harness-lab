@@ -5,7 +5,17 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from harness_lab.runtime import store_view
+from harness_lab.runtime import sandbox, store_view
+
+
+class SandboxLauncherTests(unittest.TestCase):
+    def test_missing_bubblewrap_refuses_launch_without_scanning_the_store(self):
+        with (
+            patch.object(shutil, "which", return_value=None),
+            patch.object(Path, "glob", side_effect=AssertionError("unexpected scan")),
+            self.assertRaisesRegex(RuntimeError, "bubblewrap unavailable"),
+        ):
+            sandbox.Runtime()
 
 
 class StoreViewTests(unittest.TestCase):

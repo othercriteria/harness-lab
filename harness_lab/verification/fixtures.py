@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 
 from harness_lab.runtime.protocol import requires_outer_adjudication
+from harness_lab.runtime.sources import manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITE_RUNNER = r"""
@@ -34,21 +35,6 @@ print(json.dumps({
     'log': output.getvalue(),
 }))
 """
-
-
-def manifest(root):
-    files = {}
-    for path in sorted(root.rglob("*")):
-        if "__pycache__" in path.parts:
-            continue
-        if path.is_symlink():
-            raise ValueError(f"Symlink in fixture: {path}")
-        if path.is_file():
-            files[path.relative_to(root).as_posix()] = hashlib.sha256(
-                path.read_bytes()
-            ).hexdigest()
-    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
-    return {"sha256": digest, "files": files}
 
 
 def run_suite(workspace, suite):

@@ -14,7 +14,7 @@ from threading import Barrier
 from unittest.mock import patch
 
 from harness_lab.delegation import package as packages
-from harness_lab.delegation.artifacts import create_snapshot
+from harness_lab.delegation.artifacts import create_snapshot, load_snapshot
 from harness_lab.delegation.prepare import prepare
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -386,7 +386,7 @@ class PackageRegistrationTests(unittest.TestCase):
             },
         )
         brief = (task / "public/task.md").read_text()
-        snapshot = packages.load_snapshot(package / "source")[0]
+        snapshot = load_snapshot(package / "source")[0]
         self.assertEqual(
             brief,
             packages.task_text(
@@ -639,7 +639,10 @@ class PackageRegistrationTests(unittest.TestCase):
             shutil.copyfile(script, self.project / "scripts" / script.name)
         source_package = self.project / "harness_lab"
         manifest = ROOT / "harness_lab/runtime-files.txt"
-        for name in ("runtime-files.txt", "delegated-entrypoints.txt", *manifest.read_text().splitlines()):
+        for name in (
+            "runtime-files.txt", "delegated-entrypoints.txt", "delegated-modules.txt",
+            *manifest.read_text().splitlines(),
+        ):
             put(source_package / name, (ROOT / "harness_lab" / name).read_bytes())
 
     def test_delegated_entrypoints_bind_only_selected_scripts(self):
@@ -689,6 +692,88 @@ class PackageRegistrationTests(unittest.TestCase):
             self.register()
         self.assertEqual(list((self.store / "packages").iterdir()), [])
 
+    def test_only_shipped_modules_bind_the_package_and_its_receipt(self):
+        self.install_current_runtime()
+        # Only cache directories inside a package may be ignored.
+        self.store = self.root / "__pycache__" / "store"
+        source = self.project / "harness_lab"
+        first = self.register()
+        package, record = packages.verify_package(first["package_id"], self.store)
+        inventory = (source / "delegated-modules.txt").read_text().splitlines()
+        prefix = "runtime/harness_lab/"
+        self.assertEqual(
+            {
+                name.removeprefix(prefix)
+                for name in record["files"]
+                if name.startswith(prefix)
+            },
+            {"runtime-files.txt", *inventory},
+        )
+        for name in (
+            "observatory/server.py",
+            "delegation/apply.py",
+            "runtime/reference_model.py",
+        ):
+            with self.subTest(unrelated=name):
+                with (source / name).open("a") as stream:
+                    stream.write("\n# operator edit\n")
+                self.assertEqual(self.register(), first)
+        required = "runtime/coding_agent.py"
+        with (source / required).open("a") as stream:
+            stream.write("\n# Worker edit\n")
+        second = self.register()
+        self.assertEqual(first["snapshot_id"], second["snapshot_id"])
+        self.assertNotEqual(first["package_id"], second["package_id"])
+        packages.verify_package(first["package_id"], self.store)
+        (package / prefix / required).write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "integrity mismatch"):
+            packages.verify_package(first["package_id"], self.store)
+
+    def test_module_selection_cannot_fall_back_in_the_operator_checkout(self):
+        self.install_current_runtime()
+        selection = self.project / "harness_lab/delegated-modules.txt"
+        with patch("harness_lab.runtime.sources.PROJECT", self.project):
+            selection.unlink()
+            with self.assertRaisesRegex(ValueError, "delegated-modules.txt"):
+                self.register()
+            selection.symlink_to(ROOT / "harness_lab/delegated-modules.txt")
+            with self.assertRaisesRegex(ValueError, "regular package source"):
+                self.register()
+        self.assertEqual(list((self.store / "packages").iterdir()), [])
+
+    def test_delegated_inventory_rejects_graders_and_unreceipted_paths(self):
+        self.install_current_runtime()
+        selection = self.project / "harness_lab/delegated-modules.txt"
+        for extra, message in (
+            ("task_graders/__init__.py", "ladder graders"),
+            ("__pycache__/__init__.py", "Invalid Python module path"),
+        ):
+            with self.subTest(extra=extra):
+                selection.write_text(f"__init__.py\n{extra}\n")
+                with self.assertRaisesRegex(ValueError, message):
+                    self.register()
+        self.assertEqual(list((self.store / "packages").iterdir()), [])
+
+    def test_pre_selection_receipt_keeps_its_original_inventory(self):
+        self.install_current_runtime()
+        source = self.project / "harness_lab"
+        selection = source / "delegated-modules.txt"
+        selection.unlink()
+        old = self.register()
+        selection.write_bytes((ROOT / "harness_lab/delegated-modules.txt").read_bytes())
+        new = self.register()
+        self.assertEqual(old["snapshot_id"], new["snapshot_id"])
+        self.assertNotEqual(old["package_id"], new["package_id"])
+        path = "runtime/harness_lab/observatory/server.py"
+        root, record = packages.verify_package(old["package_id"], self.store)
+        self.assertIn(path, record["files"])
+        self.assertNotIn(
+            path, packages.verify_package(new["package_id"], self.store)[1]["files"]
+        )
+        (root / path).unlink()
+        with self.assertRaisesRegex(ValueError, "integrity mismatch"):
+            packages.verify_package(old["package_id"], self.store)
+
     def test_invalid_entrypoint_list_refuses_registration(self):
         self.install_current_runtime()
         selection = self.project / "harness_lab/delegated-entrypoints.txt"
@@ -706,7 +791,8 @@ class PackageRegistrationTests(unittest.TestCase):
     def test_frozen_runtime_exports_diff_without_checkout(self):
         self.install_current_runtime()
         source_package = self.project / "harness_lab"
-        runtime_files = {"runtime-files.txt", *(source_package / "runtime-files.txt").read_text().splitlines()}
+        selected = (source_package / "delegated-modules.txt").read_text()
+        runtime_files = {"runtime-files.txt", *selected.splitlines()}
         put(source_package / "observatory/unlisted.py", b"")
         put(source_package / "notes.txt", b"unrelated")
         put(source_package / "__pycache__/bounded_diff.pyc", b"stale")
@@ -718,14 +804,25 @@ class PackageRegistrationTests(unittest.TestCase):
             cwd=self.root, capture_output=True, text=True, check=True, timeout=10,
         )
         self.assertIn("--timeout", help_result.stdout)
+        for args in (
+            ["register", "unused"],
+            ["prepare", "unused", "--source-project", ".", "--output", "unused"],
+        ):
+            result = subprocess.run(
+                [sys.executable, "-EBS", runtime / "scripts/delegate_job.py", *args],
+                cwd=self.root, capture_output=True, text=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("full operator checkout", result.stderr)
         self.assertEqual(
             {
                 p.relative_to(runtime / "harness_lab").as_posix()
                 for p in (runtime / "harness_lab").rglob("*") if p.is_file()
             },
-            {name for name in runtime_files if not name.startswith("task_graders/")},
+            runtime_files,
         )
         copied_manifest = (runtime / "harness_lab/runtime-files.txt").read_text()
+        self.assertEqual(copied_manifest, selected)
         self.assertNotIn("task_graders/", copied_manifest)
         grader = source_package / "task_graders/tabreport.py"
         grader.write_text("# Changed ladder implementation\n")
@@ -735,8 +832,10 @@ class PackageRegistrationTests(unittest.TestCase):
             dest = self.root / name
             dest.mkdir()
             copy_package(source, dest)
-            self.assertEqual((dest / "harness_lab/task_graders/tabreport.py").exists(),
-                             name == "ladder")
+            for module in ("task_graders/tabreport.py", "observatory/server.py"):
+                self.assertEqual((dest / "harness_lab" / module).exists(), name == "ladder")
+            if name == "campaign":
+                self.assertEqual((dest / "harness_lab/runtime-files.txt").read_text(), selected)
         # Both launch styles must resolve to the files in this frozen runtime.
         probe = """\
 import sys
@@ -744,21 +843,20 @@ from pathlib import Path
 
 original = sys.path.copy()
 from harness_lab import bounded_diff
-from harness_lab.observatory import costs, diff
-from harness_lab.progress import summary, values
+from importlib.util import find_spec
+from harness_lab.delegation import job, receipt
+from harness_lab.progress import report, values
 from harness_lab.evidence import citations, contract
+from harness_lab.runtime import trial
+from harness_lab.verification import delegated
 import harness_lab
 
 assert list(harness_lab.__path__) == [sys.argv[1]]
-assert Path(diff.__file__) == Path(sys.argv[1], "observatory/diff.py")
-assert Path(costs.__file__) == Path(sys.argv[1], "observatory/costs.py")
-assert Path(values.__file__) == Path(sys.argv[1], "progress/values.py")
-assert Path(summary.__file__) == Path(sys.argv[1], "progress/summary.py")
-assert Path(citations.__file__) == Path(sys.argv[1], "evidence/citations.py")
-assert Path(contract.__file__) == Path(sys.argv[1], "evidence/contract.py")
-assert diff.span_range is bounded_diff.span_range
-assert costs.CostProjection is not None
-assert summary.summarize([])["change_counts"] == dict.fromkeys(values.CHANGE_VALUES, 0)
+for module in (bounded_diff, job, receipt, report, values, citations, contract, trial, delegated):
+    assert Path(module.__file__).is_relative_to(sys.argv[1])
+for omitted in ("observatory", "delegation.package", "verification.git", "task_graders"):
+    assert find_spec("harness_lab." + omitted) is None
+assert job.verify_package is receipt.verify_package
 assert sys.path == original
 """
         for cwd in (runtime, runtime / "scripts"):

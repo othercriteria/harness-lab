@@ -29,8 +29,7 @@ from harness_lab.runtime.protocol import (
     tasks,
 )
 from harness_lab.runtime.sandbox import Runtime, write_json
-from harness_lab.runtime.sources import copy_package
-from harness_lab.verification.fixtures import manifest
+from harness_lab.runtime.sources import copy_package, manifest
 
 ENTRY_STARTED = float(os.environ.get("HARNESS_DISPATCH_MONOTONIC", time.monotonic()))
 PROJECT = Path(__file__).resolve().parents[2]
@@ -419,7 +418,6 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
 def run(args):
     from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
     from harness_lab.runtime.mini_bootstrap import DefaultAgent
-    from harness_lab.runtime.reference_model import ReferenceModel
 
     output = args.output.resolve()
     if not output.is_relative_to(RUNS_ROOT):
@@ -544,9 +542,12 @@ def run(args):
         deduplicate_file_reads=limits.get("deduplicate_file_reads", False),
         run_checks=limits.get("run_checks", False),
     )
-    model_class = ReferenceModel if args.mode == "reference" else LocalModel
-    extra_args = (task,) if args.mode == "reference" else ()
-    model = model_class(*extra_args, args.origin, args.model, sampling, limits, output)
+    if args.mode == "reference":
+        from harness_lab.runtime.reference_model import ReferenceModel
+
+        model = ReferenceModel(task, args.origin, args.model, sampling, limits, output)
+    else:
+        model = LocalModel(args.origin, args.model, sampling, limits, output)
     model.tool_environment = env
     if getattr(args, "prefix_warmup_receipt", None):
         if args.mode != "model":

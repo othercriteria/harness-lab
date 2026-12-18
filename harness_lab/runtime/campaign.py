@@ -17,8 +17,7 @@ from harness_lab.runtime.protocol import (
     server_resources,
 )
 from harness_lab.runtime.sandbox import write_json
-from harness_lab.runtime.sources import copy_package
-from harness_lab.verification.fixtures import manifest
+from harness_lab.runtime.sources import copy_package, manifest
 
 PROJECT = Path(__file__).resolve().parents[2]
 

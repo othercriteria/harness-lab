@@ -7,7 +7,6 @@ only runtime/tasks/delegated-task/public may be mounted into the solver.
 import errno
 import hashlib
 import json
-import re
 import shutil
 import uuid
 from pathlib import Path
@@ -16,7 +15,6 @@ from harness_lab.delegation.artifacts import (
     create_snapshot,
     digest,
     encoded,
-    load_snapshot,
 )
 from harness_lab.delegation.contract import (
     public_contract_id as public_contract_id,
@@ -29,21 +27,20 @@ from harness_lab.delegation.contract import (
 from harness_lab.delegation.contract import (
     task_text as task_text,
 )
-from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, relocated_dependency
+from harness_lab.delegation.receipt import (
+    STORE,
+    TASK,
+    file_manifest,
+    package_path,
+    read,
+    verify_contents,
+    verify_package,
+)
+from harness_lab.runtime.paths import DEFAULT_LAB_ROOT
 from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 from harness_lab.runtime.sources import copy_package, regular_source
 
 PROJECT = Path(__file__).resolve().parents[2]
-STORE = LAB_ROOT / "delegation"
-TASK = "delegated-task"
-
-
-def read(path):
-    return json.loads(Path(path).read_text())
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def read_pinned(path, expected):
@@ -51,27 +48,6 @@ def read_pinned(path, expected):
     if digest(data) != expected:
         raise ValueError(f"Recipe input changed: {path}")
     return json.loads(data)
-
-
-def file_manifest(root):
-    result = {}
-    for p in sorted(root.rglob("*")):
-        if ".venv" in p.relative_to(root).parts or "__pycache__" in p.parts:
-            continue
-        if p.is_symlink():
-            raise ValueError(f"Symlink in outer package: {p}")
-        if p.is_file():
-            result[p.relative_to(root).as_posix()] = sha(p)
-    return result
-
-
-def package_path(identifier, store=STORE):
-    if not isinstance(identifier, str) or not re.fullmatch("[a-f0-9]{64}", identifier):
-        raise ValueError("Invalid package ID")
-    path = store / "packages" / identifier
-    if path.is_symlink():
-        raise ValueError("Package aliases are forbidden")
-    return path
 
 
 def profile_dependencies(freeze, profile):
@@ -84,56 +60,9 @@ def profile_dependencies(freeze, profile):
     return pins
 
 
-def verify_package(identifier, store=STORE):
-    root = package_path(identifier, store)
-    return root, verify_contents(root, identifier)
-
-
-def verify_contents(root, identifier):
-    record = read(root / "package.json")
-    if hashlib.sha256(encoded(record)).hexdigest() != identifier:
-        raise ValueError("Package identity mismatch")
-    actual = file_manifest(root)
-    actual.pop("package.json")
-    if actual != record["files"]:
-        raise ValueError("Package file integrity mismatch")
-    runtime_venv = root / "runtime/.venv"
-    if runtime_venv.resolve() != Path(record["venv"]).resolve():
-        raise ValueError("Changed runtime environment link")
-    dependencies = record["runtime_dependencies"]
-    # Historical freezes store absolute paths. Identify their environment from
-    # the pinned launcher without opening anything in the originating checkout.
-    launchers = [
-        path for path in map(Path, dependencies)
-        if path.parts[-3:] == (".venv", "bin", "python")
-    ]
-    if len(launchers) != 1:
-        raise ValueError("Expected one frozen .venv/bin/python launcher")
-    frozen_venv = launchers[0].parents[1]
-    for name, expected_digest in dependencies.items():
-        path = Path(name)
-        if path.is_relative_to(frozen_venv):
-            path = runtime_venv / path.relative_to(frozen_venv)
-        else:
-            path = relocated_dependency(path)
-        if sha(path) != expected_digest:
-            raise ValueError(f"Changed harness dependency: {path}")
-    snapshot, _ = load_snapshot(root / "source")
-    if snapshot["snapshot_id"] != record["snapshot_id"]:
-        raise ValueError("Registered snapshot mismatch")
-    # File hashes already cover the bytes. Both task copies must also carry the
-    # execute bits admitted for each input in the authoritative source snapshot.
-    task = root / "runtime/tasks" / TASK
-    for public in (task / "public", task / "private/snapshot/public"):
-        for name, expected in snapshot["contract"]["executable_bits"].items():
-            if ((public / name).stat().st_mode & 0o111) != expected:
-                raise ValueError(f"Changed input execute permissions: {public / name}")
-    return record
-
-
 def copy_runtime_sources(project, runtime):
     """Freeze operator-selected modules and the launchers used by a delegated job."""
-    copy_package(project, runtime, include_task_graders=False)
+    copy_package(project, runtime, delegated=True)
     scripts = project / "scripts"
     if scripts.is_symlink() or not scripts.is_dir():
         raise ValueError(f"Expected a regular scripts directory: {scripts}")

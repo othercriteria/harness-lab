@@ -14,9 +14,9 @@ from harness_lab.evidence.citations import read_archived_message
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from harness_lab.runtime.paths import LAB_ROOT, RUNS_ROOT
 from harness_lab.runtime.sandbox import write_json
+from harness_lab.runtime.sources import manifest
 from harness_lab.tools.read_file import read_bytes
 from harness_lab.tools.run_checks import snapshot
-from harness_lab.verification.fixtures import manifest
 
 
 def read(path):

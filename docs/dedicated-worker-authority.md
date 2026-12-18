@@ -37,7 +37,7 @@ In the original TCP-only rehearsal, the restriction followed the backend's desce
 
 ## What changed since the rehearsal
 
-The original package included 20 ladder grader files. [Delegated registration](../harness_lab/delegation/package.py) now excludes those modules and selects [the required launchers](../harness_lab/delegated-entrypoints.txt). Review the actual package manifest when investigating a particular job. Operator-only modules remain a [separate question](https://github.com/othercriteria/harness-lab/issues/253).
+The original package included 20 ladder grader files. [Registration](../harness_lab/delegation/package.py) now selects the [job modules](../harness_lab/delegated-modules.txt) and [launchers](../harness_lab/delegated-entrypoints.txt) explicitly. The detached owner checks the [receipt](../harness_lab/delegation/receipt.py) without loading the registration code. Observatory, staging, application and ladder graders stay in the operator checkout. This reduces the code that can change package identity. The operator account retains its existing OS permissions. For a particular job, inspect the file hashes in its own `package.json`.
 
 To withhold receiving write access during proposal generation, [run under the read-only mount wrapper](receiving-repository.md#keep-the-receiving-checkout-read-only-while-generating-a-proposal) and apply separately after review. The original rehearsal relied on operator discipline for this boundary.
 

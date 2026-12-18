@@ -123,12 +123,7 @@ class Runtime:
         memo_length_checker=None,
     ):
         self.memo_length_checker = memo_length_checker
-        candidates = sorted(Path("/nix/store").glob("*-bubblewrap-0.11.2/bin/bwrap"))
-        self.bwrap = (
-            str(Path(bwrap).resolve())
-            if bwrap
-            else shutil.which("bwrap") or (str(candidates[0]) if candidates else None)
-        )
+        self.bwrap = str(Path(bwrap).resolve()) if bwrap else shutil.which("bwrap")
         if not self.bwrap:
             raise RuntimeError("bubblewrap unavailable; no unsandboxed fallback")
         self.systemd_run = tool_path("systemd-run")

@@ -105,6 +105,7 @@ delegation/job.py
 delegation/landing.py
 delegation/delivery.py
 delegation/package.py
+delegation/receipt.py
 delegation/prepare.py
 delegation/conditions.py
 verification/memo_length.py
