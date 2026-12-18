@@ -79,6 +79,31 @@ On the chess task, Docker sent TERM to the agent keepalive after artifact collec
 
 The scripted Worker still reaped its own background child and transferred the marker. A separate WordNet rehearsal exercised an overlapping starter job, cancellation, a nonzero exit and cleanup on close. These are CPU controls. The change saves trial overhead without extending the agent allowance. [Events and phase times](../../results/harbor-agent-init-339.json)
 
+## Agent processes and threads
+
+Worker and pi both saw `ff_frame_thread_encoder_init failed` while extracting PNGs from a video. We reproduced the failure with a five-frame command. FFmpeg could see 48 logical CPUs. Linux applied the shell’s `RLIMIT_NPROC` to all threads charged to the same real user ID, including threads outside the container.
+
+We ran FFmpeg in an offline container with one CPU of quota and a 128-task cgroup limit. A second container held 56 sleeping tasks. We checked that both test user IDs were unused before starting.
+
+| Five PNGs at one frame per second | Peak tasks in FFmpeg container | Exit |
+| --- | ---: | ---: |
+| Per-user limit 128, no competing tasks, before and after | 100 | 0 |
+| Same user as sleeping tasks, per-user limit 128 | 72 | 245 |
+| Different user, per-user limit 128 | 100 | 0 |
+| Same user and limit, one PNG encoder thread | 22 | 0 |
+| Same user and limit, affinity restricted to one CPU | 6 | 0 |
+| Same user, container limit alone | 100 | 0 |
+
+The failed run had **zero cgroup denials**. The 72 tasks plus the 56 sleepers exhausted the per-user allowance first. This reproduces the mechanism. We do not know the exact occupancy during the original failures. A separate UID worked in the test, but assigning one globally unused UID per trial would require coordination across the host. Encoder flags address only FFmpeg, and affinity changes scheduling for every command. [Control and trial evidence](../../results/harbor-agent-pids-350.json)
+
+New standard preparations give the agent’s main container **128 slots in total**. The count includes init, the keepalive, supervisors, shell commands, library threads and any overlapping starter job. The quota on CPU time and the memory limit still come from the task. The separate network helper has its own cgroup. Check its limits separately.
+
+The controller checks Docker’s `PidsLimit` and the kernel’s `pids.max` before enabling the new policy for Worker and pi. The trusted setup records that check outside the writable workspace. Historical and native-layout runs without that marker keep the per-user limit. The image decoder still cannot create children. The Lab never raises a lower limit inherited from the host.
+
+If thread creation fails, inspect the main service in `agent-resources.json`. A positive `pids.events.max` means the kernel refused at least one creation. A zero count cannot rule out a separate per-user or library limit. The agent can recover and submit a valid result after a refusal. A denial in the separate verifier has [different consequences](#verifier-resources).
+
+Under deliberate saturation, a foreground timeout and cancellation of a starter job each returned the container from 128 tasks to the two idle processes. Each supervisor confirmed cleanup and a fresh shell worked. The starter runs as UID 10002 and the foreground job as UID 10001. The cancellation pipe is already open, which matters because a full container may be unable to launch another command.
+
 ## Verifier shutdown on the reference workstation
 
 On one Git recovery trial, the upstream tests took 0.02 seconds and Harbor recorded 16.19 seconds for verification. Docker events placed a 10.01-second wait between sending TERM and sending KILL to the main verifier container, after result collection. The egress sidecar exited promptly. On the async cancellation task, pytest itself took about 12.8 seconds, so fixing container shutdown addresses only part of that task's verifier time.
@@ -91,7 +116,7 @@ New preparations use this setting for the separate verifier when the task has no
 
 The verifier runs in its own Compose project. On the reference workstation Docker created system service cgroups outside the controller's memory scope. The agent's one-CPU quota did not carry over to grading. Lab overlays now set **2 CPUs, 4 GiB of memory, no additional swap and 256 process or thread slots** on the verifier main service. This allows headroom for pytest, compilers and numerical libraries while bounding, for example, allocation when decoding a malformed array. These are Lab defaults for the admitted tasks. They do not bound host-side artifact copies, disk use, the egress helper or the native-layout pilot. Review a task with its own limits or Compose services separately.
 
-The controller requires local Linux Docker and readable cgroup v2 files. Before artifact upload it checks the verifier's kernel limits. Each trial records `agent-resources.json` and `verifier-resources.json` with Docker settings, cgroup and ancestor limits, peaks where available, denial counters and a check for leftover containers. These local records include service identities and cgroup paths. They omit environment variables. The helper is measured separately. Its kernel PID ceiling here was 309,080 and it had no CPU or memory cap. The agent's per-user shell limit is independent of these container-wide settings.
+The controller requires local Linux Docker and readable cgroup v2 files. Before artifact upload it checks the verifier's kernel limits. Each trial records `agent-resources.json` and `verifier-resources.json` with Docker settings, cgroup and ancestor limits, peaks where available, denial counters and a check for leftover containers. These local records include service identities and cgroup paths. They omit environment variables. The helper is measured separately. Its kernel PID ceiling here was 309,080 and it had no CPU or memory cap.
 
 If the verifier project reports an out-of-memory event or refused process creation, the adapter preserves raw logs and withholds a reward. Inspect the resource receipt even if Harbor reports an earlier agent exception first. CPU throttling and memory reclaim alone leave the score intact. Investigate resource errors separately before deciding whether to change budgets or reject an artifact.
 
@@ -105,13 +130,13 @@ Choose a new root and point the setup command at the trusted Lab preparation who
 poe harbor-setup "$NEW_ROOT" fix-git --upgrade-verifier-from "$OLD_ROOT"
 ```
 
-The existing `--upgrade-verifier-from` command now updates both services. It adds `environment/docker-compose.yaml` for agent init and adds or upgrades `tests/docker-compose.yaml` for the bounded verifier when needed. The derivative records original file digests, changed Compose digests and image and artifact binding digests in `build/fix-git/derivation.json`. Use its new Harbor task digest when reporting results. The original trials retain their measured clocks. Custom agent or verifier Compose files require individual inspection. The native-layout pilot uses its own preparation path. For a fresh model comparison, point every harness at the same preparation.
+The existing `--upgrade-verifier-from` command now updates both services. It adds `environment/docker-compose.yaml` for agent init and the PID ceiling, upgrading an init-only file on the copy. It adds or upgrades `tests/docker-compose.yaml` for the bounded verifier when needed. The derivative records original file digests, changed Compose digests and image and artifact binding digests in `build/fix-git/derivation.json`. Use its new Harbor task digest when reporting results. The original trials retain their measured clocks. Custom agent or verifier Compose files require individual inspection. The native-layout pilot uses its own preparation path. For a fresh model comparison, point every harness at the same preparation.
 
 We backported twelve existing Terminal-Bench preparations on the reference workstation. All 36 CPU controls kept their expected rewards and each scripted marker reached the verifier. Thirty controls had matching archived task digests and image IDs. Their median verifier-phase reduction was 9.87 seconds, with observed reductions from 7.70 to 10.41 seconds. The archived and upgraded controls ran at different times. The upgraded TeX verifier still took 56.8–57.9 seconds because its tests reinstall the compiler package and rebuild the document. The receipt lists original and derived Harbor lock digests for each task. [Preparation inventory and control timings](../../results/harbor-verifier-init-backports.json)
 
 These twelve init-only backports are historical inputs to the upgrade command above. Use the published inventory to match the retained images and digest. The upgrade keeps that task's existing library settings. Prepare from scratch to pick up newer numerical defaults as well.
 
-Both the paired launcher and the single-trial entry check the Lab verifier Compose file before model startup. For an explicit historical reproduction pass `--exact-preparation` to `pair.py` or `trial.py` and record the original digest. The CPU-only `--controls-only` mode also uses the existing files unchanged. Neither option silently changes the preparation.
+The paired launcher and single-trial entry check both Lab Compose files before model startup. For an explicit historical reproduction pass `--exact-preparation` to `pair.py` or `trial.py` and record the original digest. The CPU-only `--controls-only` mode also uses the existing files unchanged. Neither option silently changes the preparation.
 
 ## Did a long command spend its time computing?
 
