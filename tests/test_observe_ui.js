@@ -280,6 +280,39 @@ for(const variant of ['contents','reference','failure','pending']) {
   assert.equal(context.pwned,undefined);
   assert.ok(!allTags(card).some(t=>['a','img','script','iframe'].includes(t)));
 }
+// Only the captured stream and the shell's own status inform the badge.
+const diagnostic='bash: line 1: strings: command not found';
+for (const [tool_name,command,returncode,stdout,stderr,label] of [
+  ['bash','strings file | grep word | head',0,'',diagnostic,'exit 0 · stderr'],
+  ['execute','grep missing file',1,'','','exit 1'],
+  ['bash','grep missing file | head',0,'','','exit 0'],
+  ['bash','cat large | head -1',0,'first line','','exit 0'],
+  ['execute','strings file || echo fallback',0,'fallback',diagnostic,'exit 0 · stderr'],
+  ['bash','echo warning >&2',0,'',hostile,'exit 0 · stderr'],
+  ['bash','echo message',0,diagnostic,'','exit 0'],
+]) {
+  context.shellEvent={kind:'tool',id:'tool-011',tool_name,state:'returned',command,
+    result:{returncode,stdout,stderr}};
+  const card=vm.runInContext('eventCard(shellEvent,false)',context);
+  const status=card.firstChild.children.at(-1);
+  assert.equal(status.textContent,label);
+  assert.doesNotMatch(status.className,/\b(good|bad)\b/);
+  assert.match(text(card),/last stage/);
+  assert.ok(text(card).includes(stdout) && text(card).includes(stderr));
+  assert.ok(!allTags(card).some(t=>['a','img','script','iframe'].includes(t)));
+}
+for (const [tool_name,result] of [
+  ['bash',{returncode:-9,stopped_by:'tool_wall_limit'}],
+  ['execute',{returncode:0,executed:false}],
+  ['bash',{returncode:null,stderr:diagnostic}],
+  ['run_checks',{returncode:0,stderr:diagnostic}],
+  ['edit_file',{returncode:0,stderr:diagnostic}],
+]) {
+  context.shellEvent={kind:'tool',id:'tool-011',tool_name,state:'returned',result};
+  const card=vm.runInContext('eventCard(shellEvent,false)',context);
+  assert.equal(card.firstChild.children.at(-1).textContent,'returned');
+  assert.doesNotMatch(text(card),/last stage/);
+}
 // The collapsed tool card shows measured wall time, including for timeouts.
 for(const [result,expected] of [
   [{wall_seconds:60.081,stopped_by:'tool_wall_limit'},'60.1s'],
@@ -617,6 +650,7 @@ context.handoffExample = {
 };
 vm.runInContext('handoffEvidence(handoffExample)',context);
 const claimsPanel = elements.get('handoff-evidence');
+assert.match(text(claimsPanel),/pipeline normally reports the status of its last stage/);
 assert.match(text(claimsPanel), /o0002.*Resolved links <script>.*command \(clipped\).*print\(links\).*exit 0.*original tool output truncated.*excerpt clipped.*Two link strings.*o0001.*test -e one.*exit 1.*File missing/s);
 assert.match(text(claimsPanel), /Unmatched citation.*unavailable.*Time bound.*Finite domain.*Unexamined target.*Harness file comparison/s);
 vm.runInContext('handoffEvidence({handoff:{summary:"Older summary"}})',context);
