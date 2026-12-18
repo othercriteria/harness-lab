@@ -46,3 +46,15 @@ video-processing worker --profile inkling-iq4nl-b13171-32k-dspark-n7 --seed 2405
 ```
 
 Each arm ran once, warm, with a 32K window and 3,600 agent seconds. Pi allowed 128 requests, Worker 256. The vision profiles add a projector and tool instructions. The text-only Worker still has the full video and OpenCV. This was a fresh task for the Lab, with unknown model training exposure. [Frozen panels, scores and extra checks](../../results/harbor-pi-recovery-258.json)
+
+## Can pi recognize a repeated comparison?
+
+Across 16 earlier vision trials, 92 of 266 successful reads revisited a normalized PNG. We replayed pi’s native messages, splitting at compactions, and projected Worker tool receipts into the same sequence, splitting on errors and other tools. Only one sequence reached six strictly alternating reads of two distinct images. It was the failed pi run above. Repeated viewing alone would have flagged the successful Worker too.
+
+We added a Lab option, [`--pi-image-hint`](pi.md#let-pi-see-a-workspace-png). In a scripted eight-read cycle with the pinned pi CLI, request 7 carried the hint once. With the option off, no request did. In both arms every request after the first carried exactly one PNG.
+
+The live retry kept the seed, model, task and one permitted length continuation. Its path diverged before the hint. It had already spent the continuation after request 27. Requests 47 through 62 then carried 16 fresh receipts for the same alternating pair. Request 52 included the comparison suggestion with room for 4,981 output tokens. Ten more alternating reads followed. The last reply hit a four-token allowance. Native compaction ran, but pi produced no final answer or program. Reward was 0 after 227.2 seconds of agent time and 6.1 seconds of verification. The shorter run gives no evidence of time saved by the hint.
+
+Keeping both frames would address a different problem. The preceding PNG here would have added about 0.75 MB of base64 per request, plus image tokens and processing. Pi’s bridge accepts only the latest issued snapshot. A two-view experiment would need to bind both receipts, retire each when its observation leaves context, and account for both in the archived request and viewer. A side-by-side crop can already fit in one view.
+
+[Replay and live receipts](../../results/harbor-pi-image-cycle-357.json)
