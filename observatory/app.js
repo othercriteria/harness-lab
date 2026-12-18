@@ -127,6 +127,8 @@ function requestedTools(parent,calls){
   }
   rawDetails(parent,'Raw requested tools (API representation)',calls);
 }
+const shellStatusHint = 'For Bash calls, exit 0 can hide an earlier failure. A pipeline normally reports the status of its last stage.';
+
 function handoffEvidence(envelope) {
   const panel = $('handoff-evidence');
   const handoff = envelope?.handoff;
@@ -137,6 +139,7 @@ function handoffEvidence(envelope) {
   block(panel, 'Worker summary', handoff.summary);
   const receipt = envelope.execution_receipt;
   const observations = receipt?.selected_observations?.observations ?? [];
+  if (observations.length) panel.append(node('p', shellStatusHint, 'hint'));
   for (const item of handoff.evidence ?? []) {
     if (item.kind === 'public_contract') {
       block(panel, 'Public contract clause cited by Worker', item.public_clause);
@@ -354,7 +357,16 @@ function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);cons
   if(!e.result&&e.state==='executing'&&Number.isFinite(budget?.effective_seconds)){
     title.append(node('span',secs(budget.effective_seconds)+' limit'));
   }
-  title.append(badge(e.state));d.append(title);const body=node('div',undefined,'event-body');
+  const shellExit = kind === 'BASH' && e.state === 'returned' &&
+    e.result?.executed !== false && !e.result?.stopped_by &&
+    Number.isInteger(e.result?.returncode) && e.result.returncode >= 0;
+  const hasStderr = shellExit && typeof e.result.stderr === 'string' && e.result.stderr.length > 0;
+  const status = shellExit ? 'exit ' + e.result.returncode + (hasStderr ? ' · stderr' : '') : e.state;
+  title.append(badge(status));d.append(title);const body=node('div',undefined,'event-body');
+  if (shellExit) {
+    const note = hasStderr ? ' Inspect stderr for diagnostics or routine messages.' : '';
+    body.append(node('p', shellStatusHint + note, 'hint'));
+  }
   if(job)block(body,'Starter job at this turn',job);
   if(budget)block(body,'Command budget',budget);
   if(e.result?.quiescence?.reaped_descendants)block(body,'Background processes stopped',e.result.quiescence.reaped_descendants);
