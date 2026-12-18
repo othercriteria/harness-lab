@@ -120,9 +120,9 @@ class Runtime:
         library_catalog=None,
         node=False,
         gnu_make=False,
-        memo_length_checker=None,
+        public_checkers=(),
     ):
-        self.memo_length_checker = memo_length_checker
+        self.public_checkers = public_checkers
         self.bwrap = str(Path(bwrap).resolve()) if bwrap else shutil.which("bwrap")
         if not self.bwrap:
             raise RuntimeError("bubblewrap unavailable; no unsandboxed fallback")
@@ -259,10 +259,10 @@ class Runtime:
         Behavioral probes use tool transport, so request mode alone does not
         identify the evaluator. Keep this view separate from the agent runtime.
         """
-        if self.test_library is None and self.memo_length_checker is None:
+        if self.test_library is None and not self.public_checkers:
             return self
         runtime = copy.copy(self)
-        runtime.memo_length_checker = None
+        runtime.public_checkers = ()
         runtime.test_library = None
         runtime.library_store_view = None
         runtime.manifest = self.manifest.copy()
@@ -519,14 +519,8 @@ class Runtime:
             )
         export_path = None
         if request["mode"] == "tool":
-            if self.memo_length_checker is not None:
-                command.extend(
-                    (
-                        "--ro-bind",
-                        str(self.memo_length_checker),
-                        "/conditions/memo_length.py",
-                    )
-                )
+            for checker in self.public_checkers:
+                command.extend(("--ro-bind", str(checker), "/conditions/" + checker.name))
             if observations is not None:
                 archive = validate_observation_archive(observations, prefix)
                 command.extend(("--ro-bind", str(archive), "/observations"))

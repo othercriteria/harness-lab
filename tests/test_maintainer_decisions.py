@@ -52,6 +52,34 @@ class DecisionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             validate(b'{"action":"take",' + raw[1:])
 
+    def test_public_shape_cannot_certify_citations_or_recommendations(self):
+        from harness_lab.verification.json_fields import validate
+
+        fields = check.decision_conditions("one")["json-fields"]["fields"]
+        row = dict(
+            case="one",
+            action="take",
+            evidence=["unavailable"],
+            reason="?",
+            next="accept",
+        )
+        raw = json.dumps(row).encode()
+        validate(raw, fields)
+        with self.assertRaisesRegex(ValueError, "supplied paths"):
+            check.validate(raw, "one", ["assignment.md"])
+        for change in (
+            dict(case="another"),
+            dict(action="merge"),
+            dict(reason=" " * 10),
+            dict(next="x" * 1200),
+            dict(evidence=[]),
+            dict(evidence=["a", "a"]),
+            dict(evidence=list("abcde")),
+            dict(extra="unexpected"),
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate(json.dumps(row | change).encode(), fields)
+
     def test_only_original_submission_and_selected_evidence_cross_the_boundary(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -129,6 +157,10 @@ class DecisionTests(unittest.TestCase):
                 read(output / "spec.json")["allowed_write_paths"], ["decision.json"]
             )
             self.assertEqual(read(output / "packet.json")["inputs"], sorted(files))
+            self.assertEqual(
+                read(output / "spec.json")["public_conditions"],
+                check.decision_conditions("one"),
+            )
             with self.assertRaises(FileExistsError):
                 make()
             output = root / "second"
@@ -249,6 +281,10 @@ class FirstReadTests(unittest.TestCase):
                 self.assertEqual(copied, files)
                 self.assertEqual(snap["contract"]["allowed_write_paths"], [allowed])
                 self.assertEqual(spec["allowed_write_paths"], [allowed])
+                self.assertEqual(
+                    spec["public_conditions"],
+                    {} if menu else check.decision_conditions("case"),
+                )
                 self.assertEqual(
                     (spec["task_seconds"], spec["verification_seconds"]), (75, 5)
                 )

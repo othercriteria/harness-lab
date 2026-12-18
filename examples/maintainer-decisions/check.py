@@ -6,6 +6,22 @@ from pathlib import Path
 ACTIONS = {"take", "check", "repair", "restart", "escalate"}
 
 
+def decision_conditions(case):
+    """Public shape check. The independent check also resolves cited paths."""
+    return {
+        "json-fields": {
+            "path": "decision.json",
+            "fields": {
+                "case": {"enum": [case]},
+                "action": {"enum": sorted(ACTIONS)},
+                "evidence": {"min_items": 1, "max_items": 4},
+                "reason": {"max_chars": 1199},
+                "next": {"max_chars": 1199},
+            },
+        }
+    }
+
+
 def unique_fields(pairs):
     if len(dict(pairs)) != len(pairs):
         raise ValueError("Duplicate field")

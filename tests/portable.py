@@ -14,6 +14,7 @@ CASES = (
     "tests.test_export_issue_context",
     "tests.test_delegate_artifacts",
     "tests.test_delegate_package",
+    "tests.test_json_fields",
     "tests.test_delegate_verify",
     "tests.test_verification_plan",
     "tests.test_delegate_runtime",

@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 from harness_lab.delegation.artifacts import digest, encoded
-from harness_lab.delegation.conditions import MemoLength
+from harness_lab.delegation.conditions import parse_conditions
 from harness_lab.verification.plan import validate_plan
 
 
@@ -12,9 +12,7 @@ def public_contract_id(snapshot_id, brief, *, public_conditions=None):
     if not isinstance(brief, str):
         raise ValueError("Invalid public brief")
     condition = (
-        MemoLength.from_conditions(public_conditions)
-        if public_conditions is not None
-        else None
+        parse_conditions(public_conditions) if public_conditions is not None else None
     )
     return _contract_id(snapshot_id, brief, condition)
 
@@ -29,9 +27,7 @@ def _contract_id(snapshot_id, brief, condition):
 def task_text(brief, snapshot, apprentice_notes=False, *, public_conditions=None):
     """Render the public assignment for preview with the same rules as registration."""
     condition = (
-        MemoLength.from_conditions(public_conditions)
-        if public_conditions is not None
-        else None
+        parse_conditions(public_conditions) if public_conditions is not None else None
     )
     return render_task(brief, snapshot, apprentice_notes, condition)
 
@@ -143,11 +139,10 @@ def validate_specification(specification):
     else:
         raise ValueError("Unsupported delegated admission mode")
     plan = validate_plan({"version": 1, "checks": s["checks"]})
-    condition = MemoLength.from_conditions(s.get("public_conditions", {}))
+    condition = parse_conditions(s.get("public_conditions", {}))
     if condition is not None:
-        plan = validate_plan(
-            {"version": 1, "checks": [condition.verifier_check(), *plan["checks"]]}
-        )
+        public = [check.verifier_check() for check in condition.checks]
+        plan = validate_plan({"version": 1, "checks": public + plan["checks"]})
     if not isinstance(s["check_files"], dict) or len(s["check_files"]) > 32:
         raise ValueError("Invalid private check selection")
     for name in s["check_files"]:
@@ -166,8 +161,10 @@ def validate_public_scope(s, snapshot, condition):
             raise ValueError("Enabled apprentice notes require SUBAGENTS.md as an explicit input")
     elif "SUBAGENTS.md" in contract["base"]:
         raise ValueError("Disabled apprentice notes require omitting SUBAGENTS.md from inputs and writes")
-    if condition is not None and condition.path not in contract["allowed_write_paths"]:
-        raise ValueError("memo-length path must be an allowed write path")
+    if condition is not None:
+        for check in condition.checks:
+            if check.rule["path"] not in contract["allowed_write_paths"]:
+                raise ValueError(f"{check.name} path must be an allowed write path")
     if s["admission"].get("public_contract_sha256") != _contract_id(
         snapshot["snapshot_id"], s["brief"], condition
     ):
