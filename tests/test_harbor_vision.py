@@ -278,6 +278,7 @@ class VisionTests(unittest.TestCase):
                     "gcode-to-text",
                     "code-from-image",
                     "extract-moves-from-video",
+                    "video-processing",
                 ):
                     profiles.validate_runner(name, runner, task=task)
                 with self.assertRaisesRegex(ValueError, "qualified task image"):

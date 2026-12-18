@@ -75,6 +75,7 @@ PIP_NO_INDEX = "0"
             "multi-source-data-merger",
             "gcode-to-text",
             "extract-moves-from-video",
+            "video-processing",
             "fix-git",
         ):
             with self.subTest(task=task):
@@ -231,6 +232,19 @@ source $HOME/.local/bin/env
             prepare.prepare_task(root, task, source, stage_wheels=stage_wheels)
 
         return root / "build" / task
+
+    def test_video_processing_keeps_the_test_clip_and_grader_pins_private(self):
+        build = self.prepare_overlay("video-processing")
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertIn("pillow==11.3.0", agent)
+        self.assertIn("toml==0.10.2", agent)
+        self.assertNotIn("COPY tests", agent)
+        self.assertIn("COPY tests /tests", verifier)
+        self.assertIn("toml==0.10.2 opencv-contrib-python==4.11.0.86", verifier)
+        self.assertNotIn("pillow", verifier)
+        self.assertEqual(
+            prepare.TASKS["video-processing"]["artifacts"], ["/app/jump_analyzer.py"]
+        )
 
     def test_chess_preinstalls_oracle_tools_and_transfers_only_the_answer(self):
         bootstrap = (

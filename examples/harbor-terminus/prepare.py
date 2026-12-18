@@ -384,6 +384,17 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
+    if task == "video-processing":
+        # Retain the public example and the image's OpenCV system libraries.
+        # Grade with the upstream test.sh pins, separate from the agent's OpenCV.
+        pins = " ".join(overlay["verifier_extra"])
+        dockerfile = (
+            f"{agent_stage}"
+            f"FROM {base} AS verifier\n"
+            "RUN python -m pip install --no-cache-dir --only-binary=:all: "
+            f"pytest==8.4.1 pytest-json-ctrf==0.3.5 {pins}\n"
+            "COPY tests /tests\n"
+        )
     if task == "largest-eigenval":
         # System installs cannot follow the module into the clean verifier.
         instruction = dest / "instruction.md"
