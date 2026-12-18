@@ -1,5 +1,6 @@
 // Use pi's native tool definitions and edit semantics with remote operations.
 import http from "node:http";
+import { alternatingViews, comparisonHint } from "./image-cycle.mjs";
 import {
   createBashToolDefinition, createEditToolDefinition, createReadToolDefinition,
   createWriteToolDefinition,
@@ -80,7 +81,12 @@ export default function remoteTools(pi) {
     if (!latest) return;
     const match = messages.findLast(m => m.role === "toolResult" && m.toolName === "read"
       && m.toolCallId === latest.id && m.content[0]?.text === latest.text);
-    if (match) match.content.push({type: "image", mimeType: "image/png", data: latest.data});
+    if (match) {
+      if (process.env.LAB_PI_IMAGE_HINT === "1" && match === messages.at(-1) && alternatingViews(messages)) {
+        match.content.push({type: "text", text: comparisonHint});
+      }
+      match.content.push({type: "image", mimeType: "image/png", data: latest.data});
+    }
     return {messages};
   });
   pi.registerTool(createWriteToolDefinition(cwd, {operations: {

@@ -141,6 +141,8 @@ async def run_trial(root, args, parser):
         args.worker_request_limit,
         args.worker_tool_limit,
         args.pi_continue_on_length,
+        pi_image_hint=args.pi_image_hint,
+        profile=args.worker_profile,
     )
     policy = loop_policy(
         args.agent,
@@ -323,6 +325,7 @@ async def run_trial(root, args, parser):
                     if args.pi_continue_on_length
                     else {}
                 ),
+                **({"pi_image_hint": True} if args.pi_image_hint else {}),
                 "budget_seconds": budget,
                 "endpoint": origin,
                 "control": agent == "worker-control",

@@ -415,8 +415,11 @@ def run_pi(
     max_requests=128,
     vision_enabled=False,
     continue_on_length=False,
+    image_hint=False,
 ):
     """A missing tool transport selects a one-token preflight before the scored clock."""
+    if image_hint and not vision_enabled:
+        raise ValueError("Image hint requires vision")
     tool_budget(tool_seconds)
     node = staged_runtime(root)
     closure = subprocess.check_output(
@@ -487,6 +490,7 @@ def run_pi(
                 "--tmpfs",
                 "/tmp",
                 *(["--setenv", "LAB_PI_VISION", "1"] if vision_enabled else []),
+                *(["--setenv", "LAB_PI_IMAGE_HINT", "1"] if image_hint else []),
                 "--dir",
                 "/home/pi",
                 "--dir",
@@ -622,6 +626,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--continue-on-length", action="store_true")
+    parser.add_argument("--image-hint", action="store_true")
     parser.add_argument("inputs", nargs=8)
     parser.add_argument("reasoning", type=int, nargs="?")
     options = parser.parse_args()
@@ -635,6 +640,7 @@ if __name__ == "__main__":
         model_name(profile),
         **pi_options(profile, int(seed), options.reasoning),
         continue_on_length=options.continue_on_length,
+        image_hint=options.image_hint,
         seconds=float(seconds),
         tool=partial(docker_tool, cid),
     )

@@ -9,9 +9,10 @@ from pi_runner import VERSION
 
 
 class ExternalPi(Worker):
-    def __init__(self, *args, pi_continue_on_length=False, **kwargs):
+    def __init__(self, *args, pi_continue_on_length=False, pi_image_hint=False, **kwargs):
         super().__init__(*args, **kwargs)
         self.pi_continue_on_length = pi_continue_on_length
+        self.pi_image_hint = pi_image_hint
 
     @staticmethod
     def name():
@@ -41,6 +42,7 @@ class ExternalPi(Worker):
                     else []
                 ),
                 *(["--continue-on-length"] if self.pi_continue_on_length else []),
+                *(["--image-hint"] if self.pi_image_hint else []),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,
                 stderr=asyncio.subprocess.STDOUT,

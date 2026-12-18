@@ -303,6 +303,11 @@ def add_budget_arguments(parser):
         help=f"Cumulative Worker generation allowance (default {DEFAULT_WORKER_TOTAL_TOKENS})",
     )
     parser.add_argument(
+        "--pi-image-hint",
+        action="store_true",
+        help="Suggest a comparison after six alternating image reads on vision pi",
+    )
+    parser.add_argument(
         "--pi-continue-on-length",
         action="store_true",
         help="Reopen pi once after a length stop with no visible answer or tool call",
@@ -321,8 +326,15 @@ def budget_arguments(
     worker_request_limit=None,
     worker_tool_limit=None,
     pi_continue_on_length=False,
+    *,
+    pi_image_hint=False,
+    profile=None,
 ):
     args = []
+    if pi_image_hint:
+        if runner != "pi" or profile not in VISION_PROFILES:
+            raise ValueError("--pi-image-hint requires pi with a vision profile")
+        args.append("--pi-image-hint")
     if pi_continue_on_length:
         if runner != "pi":
             raise ValueError("--pi-continue-on-length requires the pi runner")

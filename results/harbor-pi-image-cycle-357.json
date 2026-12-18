@@ -1,0 +1,305 @@
+{
+  "campaign": "harbor-comparison-357",
+  "base": "e9b12eb7b0f80153768f7ff2c43ccdbf6634505d",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "freeze_sha256": "633deec2811b75cec4890eb6172c20c9597e4136cc76e5e1ecf2fc8777156fe2",
+  "frozen": "2026-12-18T09:02:28.214875+00:00",
+  "design": "Historical jump-pi-258 versus one same seed diagnostic plus comparison hint. Inspect activation and downstream actions separately from reward. No effect estimate.",
+  "tasks": {
+    "video-processing": {
+      "controls": {
+        "hx-video-processing-oracle-d6fcf858e7": "3b451e0726a1489a6bdaa96ad5c835109f842c2e75d6cec0c40806e42ad28f9b",
+        "hx-video-processing-nop-d6fcf858e7": "ca5ce49d193656d03ae31f83d3ff0be053741f6945e70312487d6bab7557d059",
+        "hx-video-processing-worker-control-d6fcf858e7": "8f9d56a8fc4d44e0c26f4a5613ef37d39df3f6fa285d85c24d0d780dd4da9783"
+      },
+      "agent_seconds": 3600,
+      "verifier_seconds": 3600,
+      "task_checksum": "94e4acf6d668477008c62f019dac917aa78a60f6821d53bcf3b2d979e96e1027",
+      "prepared": {
+        "README.md": "52207c57073009fd3aa72668b1f2e8b2527b653a0af1b7374b1bbcb161bcf1c0",
+        "environment/Dockerfile": "d251d457e6bfb182afd6e2aaf209ada81339fb4415d3913c9db171a8995393f8",
+        "environment/docker-compose.yaml": "0693374e9987753716ebb4dc5f82a4b3c43812f517409698f7b4a48e491b3bbc",
+        "environment/example_video.mp4": "69ac53c9b4302225e3bdf5b94970e29dade7d800ba07109c2691604b2cac69ad",
+        "instruction.md": "15936f5e61823ae4794994d6e1b7e4e776b40968ea382405b868c501dfe032db",
+        "solution/solve.sh": "6db47fdd921f40b338685c1144bcf763f259304ad35fea5a9c69b04eef30bb89",
+        "task.toml": "decf04b690f7c95c1134174a7edee3170024fdaf9e650b62ccc1af48d6a7448c",
+        "tests/docker-compose.yaml": "1df06641d034f5255d32d296d9e619b094b6e1ff954bdbbf4224bd88b0dab65e",
+        "tests/test.sh": "836bc8f77561680c6bf5b3f76905da87e8a2315e2885d36c3f9ee9a29fb99ef9",
+        "tests/test_outputs.py": "09b32dd6eb55db1ca024f63b4bb7ddc8b81dbd6003408892c175c0b3ffd17d30",
+        "tests/test_video.mp4": "46b237abcaff81c7d3817f2943da1b913f4ab0106d62afb4be73f67259f09c7a"
+      },
+      "build": {
+        "Dockerfile": "994bbcad7e348fa851463d504af9a83a9f9ef2ca052dead5a34c171858557b36",
+        "images.json": "345e6794b5fd427ac8ba28f51d2a12b9f19b2c233b42e21753b4b20ac2a92bb7",
+        "overlay.json": "64dbe84bac3a75b4461be59b61ceef829e1d05c4ba88cd748fa69f1759d2349f",
+        "tests/test.sh": "5f885ba19f71658368d62f1483323282229eed14419d56610f58fc68f1a63285",
+        "tests/test_outputs.py": "09b32dd6eb55db1ca024f63b4bb7ddc8b81dbd6003408892c175c0b3ffd17d30",
+        "tests/test_video.mp4": "46b237abcaff81c7d3817f2943da1b913f4ab0106d62afb4be73f67259f09c7a"
+      },
+      "images": {
+        "agent": "sha256:237f41f737dc10ab1df8380b89b2673de7ee2e83d99936948474d120483a3d0c",
+        "verifier": "sha256:6b6613a2a547a80dfa59fd9d611a3784aeacef2d2faea771f8bfe6f0c74b6619"
+      }
+    }
+  },
+  "adapter": {
+    "examples/harbor-terminus/harbor_pi.py": "b674291da55f918c42bcece21bfeabf97dc51f4fd78112a6bab14bb08ada0ccf",
+    "examples/harbor-terminus/pair.py": "a92e259d7c6d241d5afed248ace63e3c4b9430a440f85eee2f32c4a3827ee3a6",
+    "examples/harbor-terminus/pi_runner.py": "15b025e08b70ee61feb62a2f89218b26b13498fe33218720439daef0898cca45",
+    "examples/harbor-terminus/trial.py": "ef0a39e985c52ffb68549d0a243bf74b1f184685cb12b202e42a1f47bdec2388",
+    "examples/harbor-terminus/worker_profile.py": "de2111a99284c1b23ec1fd2a81d5ced6b894432c0a6e167512a8424af4cae0b1",
+    "examples/harbor-terminus/pi/package.json": "3a505d04fda40ea3171d032f2682cf7c3b8ddc44a52d9adfddb7bf17156ff7b8",
+    "examples/harbor-terminus/pi/relay.mjs": "86c74fad669aa41f7f62747f753179f213d42429c6b8f8f1b058bff86da5f09d",
+    "examples/harbor-terminus/pi/package-lock.json": "02eada29f46a975b2c85803a2cccfeffa77a2c103153b73bf0da63e79d06f00d",
+    "examples/harbor-terminus/pi/remote-tools.mjs": "c288091a761712e8345ac6f0e89ee7237410c67751f6a5abd8f02cabeeebf380",
+    "examples/harbor-terminus/pi/image-cycle.mjs": "ecc8f9188cc4fab9a3c5c2533644b1d167e3f601cc1223a2f5737d5510a30ab1"
+  },
+  "pi_version": "0.83.0",
+  "replay": [
+    {
+      "trial": "h79-chess-best-move-stock-vision-344",
+      "reads": 2,
+      "revisit": 0,
+      "hits": []
+    },
+    {
+      "trial": "h79-gcode-to-text-stock-vision-344",
+      "reads": 5,
+      "revisit": 0,
+      "hits": []
+    },
+    {
+      "trial": "h121-chess-best-move-pi-vision-344",
+      "reads": 31,
+      "revisit": 8,
+      "hits": []
+    },
+    {
+      "trial": "h79-gcode-to-text-reset-vision-344",
+      "reads": 30,
+      "revisit": 3,
+      "hits": []
+    },
+    {
+      "trial": "h121-code-from-image-pi-stock-code-001",
+      "reads": 4,
+      "revisit": 0,
+      "hits": []
+    },
+    {
+      "trial": "h79-code-from-image-daisy-code-001",
+      "reads": 1,
+      "revisit": 0,
+      "hits": []
+    },
+    {
+      "trial": "h79-code-from-image-stock-code-001",
+      "reads": 1,
+      "revisit": 0,
+      "hits": []
+    },
+    {
+      "trial": "h79-code-from-image-swift-code-001",
+      "reads": 1,
+      "revisit": 0,
+      "hits": []
+    },
+    {
+      "trial": "h79-extract-moves-from-video-stock-video-001",
+      "reads": 28,
+      "revisit": 2,
+      "hits": []
+    },
+    {
+      "trial": "h79-code-from-image-qwen4-repair-001",
+      "reads": 1,
+      "revisit": 0,
+      "hits": []
+    },
+    {
+      "trial": "h121-extract-moves-from-video-pi-stock-video-repair-001",
+      "reads": 3,
+      "revisit": 0,
+      "hits": []
+    },
+    {
+      "trial": "h121-extract-moves-from-video-pi-stock-video-pids-350",
+      "reads": 15,
+      "revisit": 5,
+      "hits": []
+    },
+    {
+      "trial": "h79-extract-moves-from-video-stock-video-pids-350",
+      "reads": 14,
+      "revisit": 1,
+      "hits": []
+    },
+    {
+      "trial": "h121-extract-moves-from-video-video-pi-258",
+      "reads": 15,
+      "revisit": 1,
+      "hits": []
+    },
+    {
+      "trial": "h121-video-processing-jump-pi-258",
+      "reads": 85,
+      "revisit": 61,
+      "hits": [
+        20
+      ]
+    },
+    {
+      "trial": "h79-video-processing-jump-worker-258",
+      "reads": 30,
+      "revisit": 11,
+      "hits": []
+    }
+  ],
+  "replay_note": "Native pi messages split at compactions. Worker projected from successful tool receipts, resetting on other tools and errors. Not a reconstruction of masked model contexts.",
+  "scripted_control": {
+    "requests_per_arm": 9,
+    "reads": 8,
+    "hints_disabled": [],
+    "hints_enabled": [
+      7
+    ],
+    "attachments_per_request_after_first": 1,
+    "script_sha256": "11a5bd5d0b7e97dab957715a8c4c1ea8329a71bb1524626b1ab6ffa3708ba24c"
+  },
+  "attempts": [
+    {
+      "task": "video-processing",
+      "label": "hint-357",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-vision",
+      "runner": "pi",
+      "seed": 24058,
+      "flags": [
+        "--pi-continue-on-length",
+        "--pi-image-hint"
+      ],
+      "requested": {
+        "seed": 24058,
+        "temperature": 0.6,
+        "cache_prompt": true,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "trial": "h121-video-processing-hint-357",
+      "agent_seconds": 227.207,
+      "verifier_seconds": 6.109,
+      "whole_trial_seconds": 240.027,
+      "load_seconds": 17.072,
+      "minimum_sampled_free_mib": 1137,
+      "exception": "RuntimeError",
+      "reward_valid": true,
+      "reward": 0.0,
+      "task_checksum": "94e4acf6d668477008c62f019dac917aa78a60f6821d53bcf3b2d979e96e1027",
+      "result_sha256": "94c3e6176951120c3b2a14b3a9befd7bbd526ccd743fd0640e34df1da1527510",
+      "sampling_sha256": "e1591adef26fe588b096765660eb0a9c01656d43b38f9a3a12bf953cbbf57e03",
+      "launch_sha256": "a9cc1335d771a0dbf7957cad95651b6f0e193f3318d7aec51f4bced4c295f05c",
+      "agent_pids_peak": 9,
+      "agent_pids_denials": 0,
+      "agent_resource_failures": {},
+      "agent_resources_sha256": "66cecc6f29300b264ae0eb67639214569b2d562925cbe204e32ceb3f0080cf5d",
+      "artifact_sha256": null,
+      "session_sha256": "d83954b3c5bb6ebe596d619a740fbbd41395000a00ff5e9b3b756d28607294bd",
+      "output_tokens": 15462,
+      "last_stop": "length",
+      "compactions": 2,
+      "shell_timeouts": 0,
+      "tool_results": 60,
+      "length_stops": 2,
+      "continued": {
+        "prior_calls": 27,
+        "remaining_seconds": 3508.405,
+        "subsequent_tools": 33,
+        "subsequent_compactions": 2,
+        "receipt_sha256": "caa731ec78060f1f833fea645057d8cc90c0ee9aa5883390b18d766746ae895e"
+      },
+      "calls": 64,
+      "successful_views": 46,
+      "failed_views": 0,
+      "delivered_views": 46,
+      "requests_with_images": 56
+    }
+  ],
+  "live": {
+    "hint_request": 52,
+    "hint_request_sha256": "2551085acbd765617fbc5cb27c2f1c4d31f016b0fad97a21a51783f9ef208663",
+    "first_request": 47,
+    "alternating_receipts": [
+      {
+        "receipt": "image-031",
+        "png_sha256": "5ea7f1c1dc560aad9f24f17f6c611e6fb66b4fa16beb70585f50aa92fb50c904"
+      },
+      {
+        "receipt": "image-032",
+        "png_sha256": "c1b9bb136e4c25b12be5acdfa758f36edd4823a4007da5b3422cfc0c20a01021"
+      },
+      {
+        "receipt": "image-033",
+        "png_sha256": "5ea7f1c1dc560aad9f24f17f6c611e6fb66b4fa16beb70585f50aa92fb50c904"
+      },
+      {
+        "receipt": "image-034",
+        "png_sha256": "c1b9bb136e4c25b12be5acdfa758f36edd4823a4007da5b3422cfc0c20a01021"
+      },
+      {
+        "receipt": "image-035",
+        "png_sha256": "5ea7f1c1dc560aad9f24f17f6c611e6fb66b4fa16beb70585f50aa92fb50c904"
+      },
+      {
+        "receipt": "image-036",
+        "png_sha256": "c1b9bb136e4c25b12be5acdfa758f36edd4823a4007da5b3422cfc0c20a01021"
+      },
+      {
+        "receipt": "image-037",
+        "png_sha256": "5ea7f1c1dc560aad9f24f17f6c611e6fb66b4fa16beb70585f50aa92fb50c904"
+      },
+      {
+        "receipt": "image-038",
+        "png_sha256": "c1b9bb136e4c25b12be5acdfa758f36edd4823a4007da5b3422cfc0c20a01021"
+      },
+      {
+        "receipt": "image-039",
+        "png_sha256": "5ea7f1c1dc560aad9f24f17f6c611e6fb66b4fa16beb70585f50aa92fb50c904"
+      },
+      {
+        "receipt": "image-040",
+        "png_sha256": "c1b9bb136e4c25b12be5acdfa758f36edd4823a4007da5b3422cfc0c20a01021"
+      },
+      {
+        "receipt": "image-041",
+        "png_sha256": "5ea7f1c1dc560aad9f24f17f6c611e6fb66b4fa16beb70585f50aa92fb50c904"
+      },
+      {
+        "receipt": "image-042",
+        "png_sha256": "c1b9bb136e4c25b12be5acdfa758f36edd4823a4007da5b3422cfc0c20a01021"
+      },
+      {
+        "receipt": "image-043",
+        "png_sha256": "5ea7f1c1dc560aad9f24f17f6c611e6fb66b4fa16beb70585f50aa92fb50c904"
+      },
+      {
+        "receipt": "image-044",
+        "png_sha256": "c1b9bb136e4c25b12be5acdfa758f36edd4823a4007da5b3422cfc0c20a01021"
+      },
+      {
+        "receipt": "image-045",
+        "png_sha256": "5ea7f1c1dc560aad9f24f17f6c611e6fb66b4fa16beb70585f50aa92fb50c904"
+      },
+      {
+        "receipt": "image-046",
+        "png_sha256": "c1b9bb136e4c25b12be5acdfa758f36edd4823a4007da5b3422cfc0c20a01021"
+      }
+    ],
+    "more_after_hint": 10,
+    "remaining_allowance_at_hint": 4981,
+    "review": "No submitted analyzer. The one length continuation had already been used before this cycle. A second length stop and native compaction did not yield a final answer."
+  },
+  "guard_sha256": "2d0a0483f8ee7497591512725bf8bba2cc2f84e01afaa91d16207376b6316836",
+  "ollama_wrapper_sha256": "bd2e6660c575456248bc213ea7d7b4231bcc9416b78c3868982c87c2fc44b09d"
+}

@@ -184,3 +184,17 @@ class ContinuationTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             profiles.budget_arguments("worker", None, None, pi_continue_on_length=True)
+
+    def test_image_hint_requires_a_vision_pi_profile(self):
+        profiles = import_module("examples.harbor-terminus.worker_profile")
+        vision = next(iter(profiles.VISION_PROFILES))
+
+        def flags(runner, profile):
+            return profiles.budget_arguments(
+                runner, None, None, pi_image_hint=True, profile=profile
+            )
+
+        self.assertEqual(flags("pi", vision), ["--pi-image-hint"])
+        for runner, profile in [("worker", vision), ("pi", profiles.QWEN_PROFILE)]:
+            with self.assertRaisesRegex(ValueError, "vision profile"):
+                flags(runner, profile)
