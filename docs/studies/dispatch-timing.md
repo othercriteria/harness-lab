@@ -44,6 +44,6 @@ We did not flush the host caches. After the first mapped load, `fincore` reporte
 
 Keep `apprentice-swift-32k-dspark7-v2` for ordinary jobs. For a predeclared batch on this host, `apprentice-swift-32k-dspark7-mmap-v1` is an experimental alternative. At 16 seconds per ordinary launch, a 42.5 second first launch would need three subsequent launches saving roughly 10 seconds each to pay back. A nine-job batch might save about 50 seconds if that pattern persists. This projection excludes changes in task time. An already warm cache, eviction or a different filesystem changes the calculation.
 
-The next test should compare **whole batches** starting from recorded file residency, charging any preparation. Keep the first launch in each total. Compare a direct-only sequence with mapped loading and with a mapped first job followed by direct loads. Keep the per-job process boundary, service restoration, memory guard and artifact checks. There is no need to share a live model or a prompt cache to try this.
+Our [follow-up on a warm host](maintainer-first-read.md) compares three whole batches with the first launch in each total. It preserves the per-job process boundary, service restoration, memory guard and artifact checks. Both files were already resident before the first batch. The cost of warming them deliberately remains open.
 
 [Phase medians, original jobs and paired receipts](../../results/dispatch-timing-376.json) · [Earlier model residency analysis](https://github.com/othercriteria/harness-lab/issues/19)

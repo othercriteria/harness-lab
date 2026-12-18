@@ -17,7 +17,7 @@ python3 -BS -m examples.maintainer-decisions.prepare "$job" "$assignment" \
 The last flag records explicit experimental admission. Use it only when authorized for this lower-ceremony work. Preparing a case does not register it or start inference.
 
 - Inspect `subject.json` for the original job, package, source snapshot and artifact digest, plus the new review snapshot and contract. Keep it outside the adviser's inputs.
-- Inspect `source/public/`. It contains the submitted tree under `candidate/`, the original public assignment, the recorded diff and `record.json`. That record includes changed paths, completion, aggregate registered check status and the original handoff when available. A missing handoff is unknown. Treat all claims and cited observations as unverified.
+- Inspect `source/public/`. It contains the submitted tree under `candidate/`, the original public `task.md` copied byte for byte as `assignment.md`, the recorded diff and `record.json`. That record includes changed paths, completion, aggregate registered check status and the original handoff when available. A missing handoff is unknown. Treat all claims and cited observations as unverified.
 - Look for accidental disclosures or spoilers in the selected files themselves. The preparer skips the outer review, later repairs, private check code and raw logs. It cannot redact information embedded in source, notes, diffs or handoffs. Review the [disclosure boundary](../../docs/review-disclosure.md) before dispatch.
 - The [brief](brief.md) requests static inspection. Ordinary sandbox tools remain available. Inspect the trace to establish what the adviser actually did. The only permitted output path is `decision.json`.
 
@@ -28,3 +28,41 @@ Use the [operator procedure](../../docs/receiving-repository.md#dispatch-on-a-co
 The [checker](check.py) validates fields, the case ID, one of five actions and citations to supplied paths. It cannot tell if those paths support the claim. If the check fails, keep the malformed response as evidence and leave the decision unresolved. Never execute the proposed next step as a command.
 
 For each valid response, compare the decisive observation with the cited files and the scope of the actual checks. Would the proposed next step settle the receiving question? Would it preserve useful work? Record your judgment separately from the original review and the adviser's recommendation. Any new check or follow-up requires separate authorization and its own evidence.
+
+## Ask for an independent first read
+
+Use this variant when the handoff itself might sway the decision. The first job sees the original assignment, selected candidate files and a menu. It can ask for one recorded observation or decline. The return job sees the original review packet plus the first opinion and the selected observation in `prior.json`. Each job starts with a fresh conversation. Neither job can run a host action by naming it.
+
+Prepare the direct case above, but leave it undispatched unless you also want a control. Make a private plan outside the case directory. For example, for a review submitted as `review.json`, a plan could look like this. Replace the snapshot ID and supply a statement you have independently verified for **that exact submission**.
+
+```json
+{
+  "review_snapshot_id": "copy from subject.json",
+  "withheld": ["candidate/review.json"],
+  "menu": {"registered": "Scope and result of the submission check"},
+  "observations": {"registered": "The report passed the format check. That check did not assess the truth of its findings."}
+}
+```
+
+For an implementation review, use `"withheld": []` to show the submitted files. In either case the first job omits the diff, completion record and submitting Worker's rationale. Inspect the remaining files for embedded verdicts. Only offer observations cleared for disclosure. Keep the supporting receipts yourself. The preparer checks the plan's identity and the chosen key. You are responsible for whether the observation belongs to these bytes and what it proves.
+
+Set `plan` to the private file and `first` and `back` to new directories alongside `assignment`. Use the same authorization rules as above.
+
+```sh
+recipe=apprentice-swift-32k-dspark7-v2
+reason='Advisory rehearsal only. No blind review or sealed reference. No application.'
+python3 -BS -m examples.maintainer-decisions.sequence "$assignment" "$plan" "$first" \
+  --recipe-id "$recipe" --admit-experimental "$reason"
+```
+
+Inspect `"$first/source/public"`. Save the printed `plan_sha256` as `plan_hash`. Register this step using its own `spec.json` and `source/public`. Match its `snapshot_id` against `sequence.json`. Save the registered package ID as `first_package` and the submitted job ID as `first_job`. Wait for terminal cleanup. Review the first opinion as untrusted text before returning it.
+
+```sh
+python3 -BS -m examples.maintainer-decisions.sequence "$assignment" "$plan" "$back" \
+  --recipe-id "$recipe" --admit-experimental "$reason" \
+  --after "$first_job" "$first_package" "$plan_hash"
+```
+
+This stages the sealed opinion from the specified package. A changed plan, different visible inputs, incomplete job or invalid request stops preparation. No new job starts automatically. Inspect the return packet, register and dispatch it separately, then assess `decision.json` as above. Keep both `sequence.json` records and the two job receipts together. Never register a parent directory containing the plan or the private observation set.
+
+The [paired study](../../docs/studies/maintainer-first-read.md) allowed 160 seconds per dispatch, including a 75 second task and a 5 second verification allowance, against 320 seconds for one direct dispatch. The caller has to enforce any overall deadline and charge both jobs, preparation and time between them. This example has no persistent scheduler or shared model state.

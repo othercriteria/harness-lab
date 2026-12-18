@@ -1,6 +1,6 @@
 # Composing maintenance assignments on one GPU
 
-**Design proposal for [#216](https://github.com/othercriteria/harness-lab/issues/216), [#217](https://github.com/othercriteria/harness-lab/issues/217) and [#284](https://github.com/othercriteria/harness-lab/issues/284).** For today's operating procedure see [Receive a patch](receiving-repository.md). You can already [ask a local model for advice](../examples/maintainer-decisions/README.md). The [first nine decisions](studies/maintainer-decisions.md) illustrate where it needs help. Nested calls below describe the intended design.
+**Design proposal for [#216](https://github.com/othercriteria/harness-lab/issues/216), [#217](https://github.com/othercriteria/harness-lab/issues/217) and [#284](https://github.com/othercriteria/harness-lab/issues/284).** For today's operating procedure see [Receive a patch](receiving-repository.md). You can already [ask a local model for advice](../examples/maintainer-decisions/README.md). The [first nine decisions](studies/maintainer-decisions.md) and [two-stage follow-up](studies/maintainer-first-read.md) illustrate where it needs help. Nested calls below describe the intended design.
 
 A receiving Maintainer wants a change it can defend. Can local models deliver more of that change if they can commission smaller pieces of work and decide what to do with the results? A useful test is an assignment a single Worker struggles with, under the same total resources and the same independent review.
 
