@@ -139,6 +139,8 @@ Use `clean` when Worker completed its handoff. If it timed out with useful edits
 
 Keep the viewer on a trusted host. Other clients that can reach the loopback listener can read job details. [What a trace can disclose](review-disclosure.md)
 
+Search **Campaigns** by assignment label or job ID. If several jobs share an admitted public contract, expand **jobs with this public contract** above Delivery. Follow a job link to inspect its own trace. The match uses the snapshot, brief and any public conditions. Labels, model profiles, time limits and private checks can differ. Use the session and review records to distinguish a rehearsal from a receiving run. A match alone cannot establish retry intent or which patch landed. Older jobs without a usable contract remain accessible by ID.
+
 On a Bash card, `exit 0 · stderr` means the shell returned zero and the harness captured text on stderr. Expand the card to read the two streams separately. For example, `strings file | grep key | head` can return zero with no matches or with `strings` missing. Bash normally reports the status of `head` in both cases. A handled fallback can also leave a diagnostic on stderr.
 
 When reviewing a claim, check the output of the step that matters. Worker sees stdout followed by stderr within a shared output limit, and a citation may show only an excerpt. To inspect each stage yourself, run the pipeline in a trusted fixture and immediately run `printf '%s\n' "${PIPESTATUS[@]}"` in the same Bash call. A producer may exit on a broken pipe when `head` has enough input.

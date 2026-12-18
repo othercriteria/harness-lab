@@ -25,3 +25,14 @@ aside{min-width:0}.artifact-bar{flex-wrap:wrap}@media(max-width:850px){.shell{gr
 .snapshot{margin:0 0 12px;max-width:100%}
 .snapshot img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:5px;vertical-align:top}
 .snapshot figcaption{font-size:12px;color:var(--muted);margin-top:5px}
+
+#related {margin:1rem 0;border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:14px}
+#related summary {cursor:pointer;font-size:13px}
+#related-jobs {overflow-x:auto}
+#related table {width:100%;border-collapse:collapse;table-layout:fixed;min-width:670px;text-align:left;font-size:12px;line-height:1.5}
+#related th,#related td {padding:9px;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+#related th:first-child {width:34%}
+#related th:nth-child(2),#related th:last-child {width:22%}
+#related tr[aria-current] {background:var(--line)}
+#related a {color:var(--accent);display:block}
+#related small {color:var(--muted);display:block;margin-top:3px}
