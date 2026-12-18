@@ -1,0 +1,99 @@
+{
+  "base_revision": "f5d97887df3bde4aafe6860c5d318f5e6334b33b",
+  "purpose": "Real small maintenance assignments after the delegated module selection change. No blind pre-review or sealed reference. Each proposal received separate outer review and repairs.",
+  "identity_source": "Frozen Worker profile and recipe plus hosted session identity",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL (DSpark 7)",
+      "contribution": "Verifier plan tests, dedicated host test cases and private checker guide"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "Test consolidation, boundary and mock refinements, CI integration, checker guide corrections and independent controls"
+    }
+  ],
+  "restoration_verified": true,
+  "jobs": [
+    {
+      "job_id": "1c9548c1c9e24caaa268cc9775120b2e",
+      "package_id": "24893d9ace7a56c63500d882d3dbaf43615df342c7f453bd75226bce9de60351",
+      "recipe_id": "apprentice-swift-32k-dspark7-v2",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "seed": 24374,
+      "task_ceiling_seconds": 180,
+      "clean_completion": true,
+      "cleanup_verified": true,
+      "scope": "Verifier argument, byte, name and timeout boundary tests",
+      "paths": [
+        "tests/test_verification_plan.py"
+      ],
+      "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+      "worker_seconds": 17.88,
+      "dispatch_seconds": 36.79,
+      "summary_sha256": "ca3932daa942d654d367eaa25deb095f9e075623a1df1a6b074933138ddffa74",
+      "reviewer": "outer Maintainer",
+      "repairs": "Consolidated the byte checks into exact and one-over multibyte cases for each executable. Simplified positive cases and removed an object identity requirement.",
+      "verification": "The submitted seven tests and the reviewed five passed the real validator and detected all 13 altered validators in separate isolated runs. Controls changed byte counting, argument limits, NUL and type checks, name and timeout limits, and Bash support.",
+      "format": "applied-proposal-v1",
+      "snapshot_sha256": "0e4d56171d2325f549ffd755e15040833f40d7fe36a2ab808357e436335c7f53",
+      "submitted_artifact_sha256": "f0497355a30e1ef6fcd20470397f46368d69851bb38f23797a79477feb513252",
+      "applied_artifact_sha256": "6f36555b3e6c4fa842ef9b9c1eb30b3220ed2ac7296ad0b8fdd10d27e584c6f7",
+      "outer_decision": "accepted_with_repairs",
+      "submitted_artifact_frozen_checks_passed": true
+    },
+    {
+      "job_id": "0f159fe0c8cb4e54ba52c2bb6e255705",
+      "package_id": "0532f0390e2b6558c6d0ea1b3fbf05f79853ca171dbdf35ff603007acd1238c3",
+      "recipe_id": "apprentice-swift-32k-dspark7-v2",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "seed": 24374,
+      "task_ceiling_seconds": 180,
+      "clean_completion": true,
+      "cleanup_verified": true,
+      "scope": "Dedicated GPU readiness and process inspection test cases",
+      "paths": [
+        "tests/test_dedicated_host.py"
+      ],
+      "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+      "worker_seconds": 17.33,
+      "dispatch_seconds": 36.93,
+      "summary_sha256": "16eb922bb8c09702f14a44fcccbb6dd1aa5f28a51b0ede08b7f84b9ef514b1ba",
+      "reviewer": "outer Maintainer",
+      "repairs": "Consolidated the subprocess mocks to cover both probes even when inspection fails. Added a mixed owned and foreign PID case.",
+      "verification": "The submitted ten tests and the reviewed seven passed the real policy and detected all seven altered versions in isolated runs. The controls changed device counts, inspection failure, idle handling and process ownership. The suite mocks host probes.",
+      "format": "applied-proposal-v1",
+      "snapshot_sha256": "dcf17cca64d6bdd14ed3de7181cddc99f6551a8753dfbdce9fc19924b44665ae",
+      "submitted_artifact_sha256": "7d2344d2bc51228ecba5f321592e35476fc5bd7c9e24399990c58626517196f4",
+      "applied_artifact_sha256": "e1712fab80ef2c6150b4fa3a932f931805761544773903b177c1771d26fc4712",
+      "outer_decision": "accepted_with_repairs",
+      "submitted_artifact_frozen_checks_passed": true
+    },
+    {
+      "job_id": "1a3e39a9d889411abedd7e68a02f68a2",
+      "package_id": "fb000007980e1461b4c765e882121533bf157f6fb3e76ade908d16ffd09e8b84",
+      "recipe_id": "apprentice-swift-32k-dspark7-v2",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "seed": 24374,
+      "task_ceiling_seconds": 180,
+      "clean_completion": true,
+      "cleanup_verified": true,
+      "scope": "Private checker guide and example manifest fragment",
+      "paths": [
+        "docs/delegate-preparation.md"
+      ],
+      "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+      "worker_seconds": 39.43,
+      "dispatch_seconds": 58.9,
+      "summary_sha256": "bfffbcde4afe5c3185c6621373846c39291439e70e7b104dbef2e89c59e79814",
+      "reviewer": "outer Maintainer",
+      "repairs": "Added isolated Python flags, named the candidate mount and distinguished an empty user list from an empty final plan.",
+      "verification": "The original fragment passed JSON and plan checks. Replayed the reviewed fragment through preparation, registration and isolated grading. A two-word memo passed and a three-word memo failed. With no declared checks, both returned null unless a public word limit supplied a check. The checker also confirmed a read-only candidate and its own exclusion from the workspace.",
+      "format": "applied-proposal-v1",
+      "snapshot_sha256": "d171f998a4baab14d569481b86c6f5cf970b08f104aa8a76bf7955b1fb6aec44",
+      "submitted_artifact_sha256": "f1133ac29c12f8552bec7a10afc2089eacd95ba2849e0b46adc3e2930fa19d31",
+      "applied_artifact_sha256": "0a10345ef7189090a66c8bf9195532be5040df0cc8439ad446f6685df7fdc39a",
+      "outer_decision": "accepted_with_repairs",
+      "submitted_artifact_frozen_checks_passed": true
+    }
+  ]
+}

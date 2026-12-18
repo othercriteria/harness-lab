@@ -38,6 +38,23 @@ not establish a general benefit or timing effect.
 
 ## Optional inputs and checks
 
+### Supply a private Python checker
+
+Keep `check.py` beside your assignment manifest and outside `input_files`. Add these fields to the manifest.
+
+```json
+{
+  "checks": [
+    {"name": "check-py", "argv": ["/bin/python3", "-IBS", "/evaluation/check.py"], "timeout": 30}
+  ],
+  "check_files": {"check.py": "check.py"}
+}
+```
+
+`check_files` maps each private filename to its source path relative to the manifest. Worker sees the public snapshot and brief. The private checker stays outside its workspace. In each fresh evaluator sandbox, the Verifier mounts the checker at `/evaluation/check.py` and the sealed candidate at `/workspace`, both read-only. Have the checker read the submitted files by path.
+
+Each check must exit with status 0 within its time limit. Set `timeout` to an integer from 1 to 120 seconds. The remaining verification budget can shorten it. All checks must pass. An empty `checks` list can still gain checks from public conditions such as `memo-length`. If the final plan has no checks, `passed` is `null` and the submission remains unverified.
+
 ### Give Worker a checkable word limit
 
 For an assignment that asks for a memo under 400 words, put the limit in the
