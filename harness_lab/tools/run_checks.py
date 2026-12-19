@@ -70,7 +70,7 @@ TOOL = {
 }
 
 
-def validate(value):
+def validate(value, *, workspace_alias=None):
     if not isinstance(value, dict) or set(value) != {"command", "cwd"}:
         raise ValueError("run_checks requires command and cwd")
     command, cwd = value["command"], value["cwd"]
@@ -83,6 +83,12 @@ def validate(value):
         raise ValueError("Check command must be nonempty text of at most 8192 bytes")
     if not isinstance(cwd, str) or not cwd or "\0" in cwd or len(cwd.encode()) > 512:
         raise ValueError("Invalid check directory")
+    # Harbor mounts /workspace as an alias of the task's physical working
+    # directory. Map only that prefix, then apply the same lexical checks.
+    if workspace_alias and (
+        cwd == workspace_alias or cwd.startswith(workspace_alias + "/")
+    ):
+        cwd = "/workspace" + cwd[len(workspace_alias) :]
     if cwd in (".", "/workspace", "/workspace/"):
         cwd = "."
     else:
@@ -100,11 +106,11 @@ def validate(value):
     return normalized
 
 
-def action(call):
+def action(call, *, workspace_alias=None):
     raw = call["function"]["arguments"]
     if not isinstance(raw, str) or len(raw.encode()) > 65536:
         raise ValueError("Oversized run_checks arguments")
-    arguments = validate(load_arguments(raw))
+    arguments = validate(load_arguments(raw), workspace_alias=workspace_alias)
     return {
         "tool": NAME,
         "arguments": arguments,

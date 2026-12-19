@@ -28,6 +28,43 @@ def make_output(text, returncode, limit=12000):
     }
 
 
+class CheckDirectoryTests(unittest.TestCase):
+    def test_configured_workspace_alias_preserves_call_and_command(self):
+        for cwd, expected in [
+            ("/app/site", "."),
+            ("/app/site/", "."),
+            ("/app/site/sub path", "sub path"),
+            ("/workspace/sub", "sub"),
+            ("sub", "sub"),
+        ]:
+            with self.subTest(cwd=cwd):
+                raw = json.dumps({"command": "ls /app/site", "cwd": cwd})
+                call = {"id": "check", "function": {"arguments": raw}}
+                action = run_checks.action(call, workspace_alias="/app/site")
+                self.assertEqual(
+                    action["arguments"], {"command": "ls /app/site", "cwd": expected}
+                )
+                self.assertEqual(call["function"]["arguments"], raw)
+
+    def test_directory_alias_does_not_expand_native_or_neighboring_paths(self):
+        with self.assertRaises(ValueError):
+            run_checks.validate({"command": "true", "cwd": "/app"})
+        for cwd in (
+            "/app",
+            "/app/sites",
+            "/tmp",
+            "/app/site/../other",
+            "/app/site//x",
+            "/app/site/.",
+            "/app/site/x/..",
+            "/app/site/" + "x" * 510,
+        ):
+            with self.subTest(cwd=cwd), self.assertRaises(ValueError):
+                run_checks.validate(
+                    {"command": "true", "cwd": cwd}, workspace_alias="/app/site"
+                )
+
+
 class CheckReceiptTests(unittest.TestCase):
     def setUp(self):
         self._temp = tempfile.TemporaryDirectory()

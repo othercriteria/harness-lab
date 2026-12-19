@@ -240,6 +240,7 @@ def actions(
     write_file_enabled=False,
     read_file_enabled=False,
     run_checks_enabled=False,
+    workspace_alias=None,
     max_command_timeout=None,
     max_calls=4,
     extra_actions=None,
@@ -342,7 +343,7 @@ def actions(
                 elif call["function"]["name"] == "read_file":
                     parsed.append(read_action(call))
                 elif call["function"]["name"] == "run_checks":
-                    parsed.append(check_action(call))
+                    parsed.append(check_action(call, workspace_alias=workspace_alias))
                 else:
                     parsed.extend(
                         parse_toolcall_actions(
