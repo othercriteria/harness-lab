@@ -73,7 +73,10 @@ def load_protocol(name, root=PROJECT):
 
 def validate_protocol(data):
     """Apply runtime defaults and checks to a freshly decoded protocol."""
+    from harness_lab.tools import static_review
+
     reject_retired_options(data)
+    static_review.validate_protocol(data)
     data.setdefault("tool_call_limit", 24)
     data.setdefault("seed", 42)
     data.setdefault("max_command_bytes", 8192)
@@ -299,6 +302,10 @@ def requires_outer_adjudication(metadata):
 
 
 def require_task_protocol(metadata, limits):
+    if metadata.get("tool_profile") != limits.get("tool_profile") or (
+        "tool_profile" in limits and metadata.get("kind") != "delegated-repository"
+    ):
+        raise ValueError("Task and protocol tool profiles disagree")
     if limits.get("behavioral_gate") == "event-ownership-v2" and metadata.get("id") != "event-import-guided-v13":
         raise ValueError("Event ownership verification is admitted only for event-import-guided-v13")
     if (

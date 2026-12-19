@@ -25,11 +25,12 @@ def stage(identifier, destination, *, reviewed=False, store=STORE):
         if not result or not result.get("artifact"):
             raise ValueError("Job has no sealed submission")
         artifact_digest = result["artifact"]["manifest_sha256"]
-    package, _ = verify_package(package_id, store)
+    package, config = verify_package(package_id, store)
     snapshot, manifest = reconstruct(job / kind, package, artifact_digest, destination)
     return {
         "job_id": identifier,
         "package_id": package_id,
+        **({"tool_profile": config["tool_profile"]} if "tool_profile" in config else {}),
         "snapshot_id": snapshot["snapshot_id"],
         "artifact": kind,
         "artifact_sha256": artifact_digest,

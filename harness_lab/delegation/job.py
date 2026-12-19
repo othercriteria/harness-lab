@@ -330,6 +330,7 @@ def submit(request, store=STORE, *, latest_start=None):
                 {
                     "job_id": identifier,
                     "label": config["label"],
+                    **({"tool_profile": config["tool_profile"]} if "tool_profile" in config else {}),
                     "state": "accepted",
                     "owner": owner,
                     "owner_role": "submitter",
@@ -572,6 +573,8 @@ def collect(job, package, run):
                 "exit_status", "no_submission"
             ),
             "trial": str(trial),
+            **({"tool_profile": summary["limits"]["tool_profile"]}
+               if "tool_profile" in summary.get("limits", {}) else {}),
             "summary_sha256": sha(summary_path),
             "artifact": {
                 "manifest": str(job / "artifact/artifact.json"),
