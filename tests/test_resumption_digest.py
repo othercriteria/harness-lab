@@ -7,7 +7,9 @@ logic from run_checks; no shell commands, services, or Git are involved.
 import os
 import tempfile
 import unittest
+from unittest import mock
 
+from harness_lab.context import resumption_digest
 from harness_lab.context.json_text import encoded
 from harness_lab.context.resumption_digest import MAX_BYTES, MAX_FILES, build
 from harness_lab.tools.run_checks import identity, snapshot
@@ -245,6 +247,66 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(entry["cwd"], "é" * 42)
         self.assertIs(entry["cwd_clipped"], True)
         self.assertIs(entry["current_files_match_after_check"], True)
+
+    def history_with_checks(self):
+        self.history.records.clear()
+        for index in range(1, 6):
+            key = f"o{index}"
+            self.history.records[key] = record(key, f"c{index}", "checked", self.after)
+            if index == 4:
+                self.history.records["note"] = {"id": "note", "command": "ls"}
+
+    def assert_checks(self, digest, ids, omitted):
+        self.assertEqual([row["check_id"] for row in digest["recent_checks"]], ids)
+        self.assertEqual(digest["recent_checks_omitted"], omitted)
+
+    def test_exception_preview_clips_independently_of_command(self):
+        item = self.history.records["o0001"]
+        item["command"] = "python -m unittest tests.test_x"
+        # 127 quotes encode to exactly 256 bytes (127*2 + 2 quotes); the
+        # 128th would overflow, so the preview stops at 127.
+        item["check_record"]["exception_info"] = '"' * 128
+        entry = self.check_entry(self.digest())
+        self.assertEqual(entry["exception_info"], '"' * 127)
+        self.assertIs(entry["exception_info_clipped"], True)
+        self.assertEqual(entry["command"], "python -m unittest tests.test_x")
+        self.assertIs(entry["command_clipped"], False)
+
+    def test_byte_pressure_evicts_files_before_checks(self):
+        self.history_with_checks()
+        no_files = self.digest()
+        self.assert_checks(no_files, ["c3", "c4", "c5"], 2)
+        for name in ("aaa.txt", "zzz.txt"):
+            write(os.path.join(self.current, name), b"x")
+        baseline = self.digest()
+        self.assertEqual(
+            [entry["path"] for entry in baseline["changed_files"]],
+            ["aaa.txt", "zzz.txt"],
+        )
+        self.assert_checks(baseline, ["c3", "c4", "c5"], 2)
+
+        # Size each limit from the fixture so changes in digest prose are harmless.
+        def just_below(reference):
+            limit = len(encoded(reference).encode()) - 1
+            with mock.patch.object(resumption_digest, "MAX_BYTES", limit):
+                result = self.digest()
+            self.assertLessEqual(len(encoded(result).encode()), limit)
+            self.assertEqual(result["changed_files_total"], 2)
+            return result
+
+        # Mild pressure drops the last changed file and preserves every check.
+        digest = just_below(baseline)
+        self.assertEqual(
+            [entry["path"] for entry in digest["changed_files"]], ["aaa.txt"]
+        )
+        self.assertEqual(digest["changed_files_omitted"], 1)
+        self.assert_checks(digest, ["c3", "c4", "c5"], 2)
+
+        # Even with both files gone, the oldest remaining check must now go.
+        digest = just_below(no_files)
+        self.assertEqual(digest["changed_files"], [])
+        self.assertEqual(digest["changed_files_omitted"], 2)
+        self.assert_checks(digest, ["c4", "c5"], 3)
 
     def test_unclipped_multibyte_and_quote_path_keeps_flag_false(self):
         entry = self.digest_with_path('quotes "and" é')

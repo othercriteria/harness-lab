@@ -19,6 +19,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 
 ## Where can a score mislead me?
 
+- [Glimmer as a local Maintainer](glimmer-maintainer.md) compares general review with a focused challenge and follows the resulting test repairs.
 - [When to ask a local Maintainer for help](receiver-effort.md) brings the assignment studies together and compares direct delivery with review on two fresh changes.
 - [Event ownership](event-importer-v13.md) and [its verifier](../../examples/checking-event-verifier/README.md) show how cleanup failures can escape a passing suite.
 - [Release selection](../../examples/checking-release-verifier/README.md) and [Git backport](../../examples/checking-backport-verifier/README.md) replay stronger checks against earlier submissions.

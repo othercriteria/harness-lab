@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from harness_lab.call_budget import MAX_CALLS
 from harness_lab.observatory.stops import delegated_stop
 
 LOOP, FALLBACK, LENGTH = (
@@ -126,19 +127,33 @@ class DelegatedStopTests(unittest.TestCase):
         self.length_response(3)
         self.assertEqual(self.repeated(3, 2)["reason"], FALLBACK)
 
-    def test_absurd_config_is_bounded_to_fallback(self):
-        self.interruption(2)
-        self.interruption(3)
+    def test_valid_boundary_windows_are_loop_interruptions(self):
+        for n in range(1, 9):
+            self.interruption(n)
+        self.assertEqual(self.repeated(8, 8)["reason"], LOOP)
+        self.interruption(MAX_CALLS - 1)
+        self.interruption(MAX_CALLS)
+        self.assertEqual(self.repeated(MAX_CALLS, 2)["reason"], LOOP)
 
-        def config_only(path):
-            self.assertEqual(path.name, "agent-config.json")
-            return self.read(path)
-
-        for end, retries in [(3, 9999), (9999, 2), (3, 1)]:
+    def test_invalid_limits_read_only_config(self):
+        # Use a complete terminal window per case. A later request from a
+        # previous case would independently force the stale-window fallback.
+        parent = self.root
+        for end, retries in [(3, 1), (9, 9), (MAX_CALLS + 1, 2)]:
             with self.subTest(end=end, retries=retries):
-                self.assertEqual(
-                    self.repeated(end, retries, config_only)["reason"], FALLBACK
-                )
+                self.root = parent / f"{end}-{retries}"
+                self.root.mkdir()
+                for n in range(end - retries + 1, end + 1):
+                    self.interruption(n)
+                reads = []
+
+                def tracking_read(path):
+                    reads.append(path.name)
+                    return self.read(path)
+
+                result = self.repeated(end, retries, tracking_read)
+                self.assertEqual(result["reason"], FALLBACK)
+                self.assertEqual(reads, ["agent-config.json"])
 
 
 if __name__ == "__main__":

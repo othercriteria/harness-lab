@@ -4,7 +4,7 @@
 
 We tried this on two real maintenance issues. Both implementation routes produced usable patches. Both initial local reviews ran out of time. [One longer follow-up](#did-the-reviewers-just-need-longer) found a gap even in the receiver’s revised tests. The receiver selected the implementation from the reviewed route on both issues, based on the submitted code and tests. Neither choice can be credited to a review.
 
-[Campaign lessons](#what-changed-over-the-campaign) · [Operating choice](#the-next-assignment) · [Effort accounting](#what-we-paid-for)
+[Follow-up with Glimmer](glimmer-maintainer.md) · [Campaign lessons](#what-changed-over-the-campaign) · [Operating choice](#the-next-assignment) · [Effort accounting](#what-we-paid-for)
 
 ## Two issues, four submissions
 
