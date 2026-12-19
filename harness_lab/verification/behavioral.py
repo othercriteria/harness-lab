@@ -236,10 +236,8 @@ def verify_behavior(runtime, submission, task, output, *, revision="cli-state-v1
         from harness_lab.task_graders.build_flow.step_fingerprints import check
     elif task in {
         "build-flow-artifacts",
-        "build-flow-engine",
         "build-flow-engine-v2",
         "build-flow-core",
-        "build-flow-persistence",
         "build-flow-persistence-v2",
     }:
         from harness_lab.task_graders.build_flow.artifact_receipts import check

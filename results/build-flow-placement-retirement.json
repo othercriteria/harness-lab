@@ -1,0 +1,245 @@
+{
+  "pin": "fea1ead10dda81fac65ac44913ccf2a383919df4",
+  "retired": {
+    "build-flow-engine": {
+      "sha256": "83d00819ca0d74537f29acbc17db28ba2818a2eb8ae61308127cc0a152a21e5c",
+      "files": 16,
+      "split": "development",
+      "policy": "host",
+      "changed_in_successor": [
+        "public/task.md",
+        "task.json"
+      ],
+      "successor_sha256": "5727125a5e10c47db1d3f8d699928cb34d2a516fa01ff33ca05f176e30338f6b"
+    },
+    "build-flow-persistence": {
+      "sha256": "a4dff3a3de3d1e864111e8c1df5349af5ebd78412e2adc913d41520134c3d227",
+      "files": 16,
+      "split": "development",
+      "policy": "host",
+      "changed_in_successor": [
+        "private/test_acceptance.py",
+        "public/task.md",
+        "task.json"
+      ],
+      "successor_sha256": "047be17e8d960e973f4d6e1f60ae51e10611eff1f73ce445a263215d4e2159a3"
+    },
+    "placement-capacity-a": {
+      "sha256": "2b2e7fd7d69d30f4e9dbe3b154835f203970f613723075452fd3e0b8d6b7c25d",
+      "files": 16,
+      "split": "development",
+      "policy": "outer adjudication",
+      "changed_in_successor": [
+        "public/task.md",
+        "task.json"
+      ],
+      "successor_sha256": "66c70435b613798f8e148ba2c5d30db8761c106e22b3186bd9eaf8273e3f45dc"
+    },
+    "placement-capacity-b": {
+      "sha256": "3272a5e73a11a60c5239ee1ff14c13c078560ad4e07c455539bd22d85b5bd67e",
+      "files": 13,
+      "split": "development",
+      "policy": "outer adjudication",
+      "changed_in_successor": [
+        "public/task.md",
+        "task.json"
+      ],
+      "successor_sha256": "fd1e1b83a5a895ffff82aeea7d697749ab092cca9bf53347d2728b07a6b89d02"
+    }
+  },
+  "historical": {
+    "engine-qwen27-history-001/trial-00-build-flow-engine": {
+      "task": "build-flow-engine",
+      "inputs_sha256": "23135bdac6346bfea2daa6b19e1070aad6f5e9f24486ea2d665996731d650a25",
+      "task_sha256": "83d00819ca0d74537f29acbc17db28ba2818a2eb8ae61308127cc0a152a21e5c",
+      "summary_sha256": "58705278ef93120f91bd96facf2c35ee34e0b149370101c610d617cb517f5208",
+      "differs_from_pin": []
+    },
+    "engine-qwen27-history-001/trial-01-build-flow-engine": {
+      "task": "build-flow-engine",
+      "inputs_sha256": "23135bdac6346bfea2daa6b19e1070aad6f5e9f24486ea2d665996731d650a25",
+      "task_sha256": "83d00819ca0d74537f29acbc17db28ba2818a2eb8ae61308127cc0a152a21e5c",
+      "summary_sha256": "3eb4b7dca61bd21b9c99ca8bf39e9442471a0bbd7886e333e03783950fa03d1d",
+      "differs_from_pin": []
+    },
+    "twelve-persistence-cpu40-600-seed42-001/trial-00-build-flow-persistence": {
+      "task": "build-flow-persistence",
+      "inputs_sha256": "6e18b007869f1b4d847652ac660f0b19eafdb3ecde33b11bc8b394b67dad6d17",
+      "task_sha256": "a4dff3a3de3d1e864111e8c1df5349af5ebd78412e2adc913d41520134c3d227",
+      "summary_sha256": "b99041988177ab1689cfeeceb0aa7affbffb12a2f91c58086e77c630f058a090",
+      "differs_from_pin": []
+    },
+    "btl4-ladder-placement-300-seed97-001/trial-00-placement-capacity-b": {
+      "task": "placement-capacity-b",
+      "inputs_sha256": "596114c5f7291ee875570b0c362f2d196341bf1ddf0ddcb167fe0f340697a176",
+      "task_sha256": "3272a5e73a11a60c5239ee1ff14c13c078560ad4e07c455539bd22d85b5bd67e",
+      "summary_sha256": "b38d7f42b516f77fc17f06dbf94cdef2a86e6a2fb49a12f8825ea03711ff78da",
+      "differs_from_pin": []
+    },
+    "btl4-ladder-placement-300-seed97-001/trial-01-placement-capacity-a": {
+      "task": "placement-capacity-a",
+      "inputs_sha256": "a22c1d47673ecc4f856fa9f5d625960dc7398f4a54aed821caf34cdff0c52ccc",
+      "task_sha256": "2b2e7fd7d69d30f4e9dbe3b154835f203970f613723075452fd3e0b8d6b7c25d",
+      "summary_sha256": "c24b14b53015cfb1c76f51d31114252afae08a763cce986a3d767a26f513ca5d",
+      "differs_from_pin": []
+    }
+  },
+  "before": {
+    "fixtures": 44,
+    "files": 509,
+    "policy": {
+      "host": 11,
+      "isolated-only validation": 21,
+      "outer adjudication": 12
+    }
+  },
+  "after": {
+    "fixtures": 40,
+    "files": 448,
+    "policy": {
+      "host": 9,
+      "isolated-only validation": 21,
+      "outer adjudication": 10
+    }
+  },
+  "unchanged_ladder": [
+    "release-channel",
+    "git-config-backport-smoke-basic",
+    "contract-codec-a",
+    "contract-codec-b",
+    "frame-decoder-focused",
+    "event-import-guided-v12",
+    "tabreport-diff",
+    "sqlite-migrations-core-guided-v8",
+    "git-config-backport-dual-public-tests"
+  ],
+  "validation": "Compared every retired file and path with the Git pin. Verified frozen input manifests and compared five historical task snapshots with the pin. All surviving fixture digests, splits and validation policies matched. Only the retired IDs left the pilot. Both v2 placement tasks still require a blocker-capable protocol and outer adjudication.",
+  "interpretation": "Both Build-flow successors preserve the starter code. Engine v2 changes the test authorship obligation. Persistence v2 clarifies preflight and has stronger private and behavioral checks. The placement revisions clarify CLI and test scope. Historical scores stay with the original inputs and checks.",
+  "replay_method": "Isolated CPU replays from the checkout before and after retirement. Each pair matched on workspace digest, canonical verdict, test count and, for Build-flow, ordered behavioral check names and verdicts. Placement required separate outer review. No model runs or new task specifications.",
+  "matched_replays": {
+    "build-flow-artifacts-reference": {
+      "canonical": true,
+      "tests": 30,
+      "workspace": "96af00d6b665d9b327974424e35f687117dcbef08a5c2d2b265832221e6e3b46",
+      "behavioral": true,
+      "checks": 34,
+      "passed": 34,
+      "sandbox_calls": 11,
+      "ordered_verdicts_sha256": "df08660807669e1611588041e2cf0dc0bedf0a6b748176b76fd87ccb023e77c8",
+      "verified_cleanups": 12
+    },
+    "build-flow-artifacts-starter": {
+      "canonical": false,
+      "tests": 30,
+      "workspace": "f3e3cca6b2d932f0230967fe00bb3e9c8bc911416031ddf5d5fecdb977152df0",
+      "behavioral": false,
+      "checks": 34,
+      "passed": 12,
+      "sandbox_calls": 11,
+      "ordered_verdicts_sha256": "0e41fe8464546760307d19f38aaf36d2fd07d148c8b4f789ddc1607931627cd6",
+      "verified_cleanups": 12
+    },
+    "build-flow-core-reference": {
+      "canonical": true,
+      "tests": 32,
+      "workspace": "8b889fc3b4aab96d83616ae1cc48cb564b2ca196d323f0a7aa6739854bbc1c77",
+      "behavioral": true,
+      "checks": 41,
+      "passed": 41,
+      "sandbox_calls": 14,
+      "ordered_verdicts_sha256": "36417868520c612b54a2561757e5879e2d0bfe0b3df230ad4209c5983f04ccc9",
+      "verified_cleanups": 15
+    },
+    "build-flow-core-starter": {
+      "canonical": false,
+      "tests": 32,
+      "workspace": "ab7b32c71d237275543dc44bb01caf6471e4ce624dd80974730dd170adea62f2",
+      "behavioral": false,
+      "checks": 41,
+      "passed": 15,
+      "sandbox_calls": 14,
+      "ordered_verdicts_sha256": "a9f493ec2500c90f45eb224c25869ecbd2373f3ba616432a33b37fa0e8212824",
+      "verified_cleanups": 15
+    },
+    "build-flow-engine-v2-reference": {
+      "canonical": true,
+      "tests": 32,
+      "workspace": "2d0301268eb84929a6bd0872632937e99f895695acf23931525381ada160971c",
+      "behavioral": true,
+      "checks": 34,
+      "passed": 34,
+      "sandbox_calls": 11,
+      "ordered_verdicts_sha256": "df08660807669e1611588041e2cf0dc0bedf0a6b748176b76fd87ccb023e77c8",
+      "verified_cleanups": 12
+    },
+    "build-flow-engine-v2-starter": {
+      "canonical": false,
+      "tests": 32,
+      "workspace": "f2f5583615bb08b343b0cf64a2aa9ef37e3a896766cdf2e40247415676db3dab",
+      "behavioral": false,
+      "checks": 34,
+      "passed": 12,
+      "sandbox_calls": 11,
+      "ordered_verdicts_sha256": "0e41fe8464546760307d19f38aaf36d2fd07d148c8b4f789ddc1607931627cd6",
+      "verified_cleanups": 12
+    },
+    "build-flow-persistence-v2-reference": {
+      "canonical": true,
+      "tests": 34,
+      "workspace": "2ee88d5432a741f46760e90b9188ea03f1a11f39baedd3c4823acbb7664a2fcb",
+      "behavioral": true,
+      "checks": 43,
+      "passed": 43,
+      "sandbox_calls": 14,
+      "ordered_verdicts_sha256": "5a7aa470d3f6a45b7e19e32db6dc0d65baf42364c65372715bcd27185930eb10",
+      "verified_cleanups": 15
+    },
+    "build-flow-persistence-v2-starter": {
+      "canonical": false,
+      "tests": 34,
+      "workspace": "452f975a3ba1cab18645d7f59249245a213b4e9f4bc3af4a2500ed04783caed3",
+      "behavioral": false,
+      "checks": 43,
+      "passed": 15,
+      "sandbox_calls": 14,
+      "ordered_verdicts_sha256": "c2e1446e026bbdf792cb26867b966c769308559107ef4015c0435009661fe25e",
+      "verified_cleanups": 15
+    },
+    "build-flow-reference": {
+      "canonical": true,
+      "tests": 18,
+      "workspace": "53b7639d4b77ada54805d330796e841b2d8b1f1da9799c4bd8b6c7a289f6acd0",
+      "behavioral": true,
+      "checks": 26,
+      "passed": 26,
+      "sandbox_calls": 9,
+      "ordered_verdicts_sha256": "e3a7850d0179cf8ffc74a401514e207503d9ac6c100bb2f58be0a615568ee9d4",
+      "verified_cleanups": 10
+    },
+    "build-flow-starter": {
+      "canonical": false,
+      "tests": 18,
+      "workspace": "e6ee24f788adfe3c8c578233b6fd4605956840db4209a6a0969c1d60c1c00f5e",
+      "behavioral": false,
+      "checks": 26,
+      "passed": 4,
+      "sandbox_calls": 9,
+      "ordered_verdicts_sha256": "9ea9e9fe25da1d39aae521f0002cea075cc7295ff31032831df05b2786682744",
+      "verified_cleanups": 10
+    },
+    "placement-capacity-a-v2-reference": {
+      "canonical": true,
+      "tests": 11,
+      "workspace": "47f92456e212993f7021e643584ab0d82c7f78ac7dac6426feed19b7337c7b05",
+      "verified_cleanups": 1
+    }
+  },
+  "placement_review": "The feasible reference passed all 11 canonical tests. Independently intersecting the three public eligibility constraints for the other task confirmed the private rubric witness in both profiles. Failed tests alone cannot establish infeasibility.",
+  "identity_source": "Hosted Codex session model selection",
+  "model_authors": [
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "fixture retirement, dispatch regression and isolated replays"
+    }
+  ]
+}
