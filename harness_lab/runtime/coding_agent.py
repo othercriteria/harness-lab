@@ -29,7 +29,11 @@ from harness_lab.runtime.mini_bootstrap import (
 )
 from harness_lab.runtime.protocol import remaining_completion_tokens
 from harness_lab.runtime.sandbox import ScratchState, perform_tool, write_json
-from harness_lab.tools.command_timeout import long_command_cpu, with_timeout
+from harness_lab.tools.command_timeout import (
+    command_recovery,
+    long_command_cpu,
+    with_timeout,
+)
 
 TOOL_OUTPUT_CHARS = 12000
 
@@ -1121,6 +1125,10 @@ class IsolatedEnvironment:
 
         return build(self.initial_workspace, self.workspace, history)
 
+    def next_command_limit(self):
+        """Native tools have fixed deadlines and no timeout argument."""
+        return None
+
     def workspace_tool(self, mode, arguments, prefix, **options):
         result, self.workspace = perform_tool(
             self.runtime,
@@ -1532,6 +1540,11 @@ class IsolatedEnvironment:
                 self.output / f"tool-{self.calls:03d}.check.json",
                 output["check_record"],
             )
+        # Advice is for the next decision, not historical evidence in /checks.
+        if not (editing or writing) and self.calls < self.tool_call_limit:
+            hint = command_recovery(result, next_limit=self.next_command_limit())
+            if hint:
+                output["command_recovery"] = hint
         if (
             not self.structured_finalization
             and action["command"].strip()

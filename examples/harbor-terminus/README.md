@@ -81,6 +81,8 @@ Harbor Worker gives `bash` and `run_checks` 10 seconds by default. Pass an integ
 
 A tool wall limit returns partial output with `exception_info=tool_wall_limit`. A command declined at the reserve returns `agent_time_reserve` and creates no check evidence. [Tool timeout audit](../../results/harbor-tool-timeout-audit-041.json)
 
+When another tool call is available, `command_recovery` in the observation suggests checking partial effects and trying a smaller foreground probe. After a wall stop it gives a `timeout_seconds` example only if a longer command could fit at that moment. After verified descendant cleanup without a supervisor stop it warns against waiting for the ended job. This guidance leaves the recorded check intact. Worker still decides what to run and the controller recalculates the allowance at dispatch. [Decision replay and limitations](../../results/command-recovery-429.json)
+
 ### The last context window
 
 After the eighth and final reset, Worker gets a one-time warning when the measured context has at most 8,192 tokens of room left. The warning distinguishes this shared space for replies and tool results from the remaining generation allowance. The adapter skips the warning if it would leave fewer than 1,024 reply tokens or exceed the request byte limit. The original deadline, call counts and cumulative token budget still apply.

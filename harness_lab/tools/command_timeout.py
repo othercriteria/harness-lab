@@ -51,6 +51,35 @@ def command_timeouts(calls, maximum):
     return commands, overrides
 
 
+def command_recovery(result, *, next_limit):
+    """Use supervisor facts only. A wall stop can itself account for cleanup."""
+    if result.get("executed") is False:
+        return None
+    if result.get("stopped_by") == "tool_wall_limit":
+        guidance = (
+            "Inspect partial effects before retrying. Try a smaller foreground probe."
+        )
+        effective = result.get("command_budget", {}).get("effective_seconds")
+        if next_limit is not None and effective is not None and next_limit > effective:
+            guidance += (
+                f' If more time is needed, set e.g. "timeout_seconds": {next_limit}'
+                " in the tool arguments. Shell timeout cannot extend the tool limit."
+            )
+        return guidance
+
+    cleanup = result.get("quiescence") or {}
+    if (
+        not result.get("stopped_by")
+        and cleanup.get("verified") is True
+        and cleanup.get("reaped_descendants", 0) > 0
+    ):
+        return (
+            "This command has no surviving background job. Do not sleep or poll for it. "
+            "Check partial results now. If needed, run a smaller command in the foreground."
+        )
+    return None
+
+
 def effective_timeout(requested, default, maximum, remaining, *, reserve, handoff=0):
     """Admit a synchronous command using the time available at dispatch."""
     if type(handoff) is not int or handoff < 0:

@@ -2,6 +2,7 @@ import json
 import unittest
 
 from harness_lab.tools.command_timeout import (
+    command_recovery,
     command_timeouts,
     effective_timeout,
     long_command_cpu,
@@ -76,6 +77,87 @@ class CommandTimeoutTests(unittest.TestCase):
             timeout(121, 10, 0)
         with self.assertRaises(ValueError):
             effective_timeout(120, 10, 120, 6, reserve=5, handoff=-1)
+
+    def test_command_recovery_wall_limit_with_default_budget(self):
+        result = {
+            "stopped_by": "tool_wall_limit",
+            "command": "SECRET_COMMAND",
+            "output": "SECRET_OUTPUT",
+            "command_budget": {"requested_seconds": None, "effective_seconds": 10},
+        }
+        guidance = command_recovery(result, next_limit=30)
+        self.assertIn("Inspect partial effects", guidance)
+        self.assertIn("smaller foreground probe", guidance)
+        self.assertIn('"timeout_seconds": 30', guidance)
+        self.assertIn("cannot extend the tool limit", guidance)
+        self.assertNotIn("SECRET_COMMAND", guidance)
+        self.assertNotIn("SECRET_OUTPUT", guidance)
+        # Fixed-limit runtime and zero headroom offer no longer call.
+        self.assertNotIn("timeout_seconds", command_recovery(result, next_limit=None))
+        self.assertNotIn("timeout_seconds", command_recovery(result, next_limit=0))
+
+    def test_command_recovery_wall_limit_explicit_and_clamped(self):
+        result = {
+            "stopped_by": "tool_wall_limit",
+            "command_budget": {"requested_seconds": 30, "effective_seconds": 30},
+        }
+        self.assertIn('"timeout_seconds": 60', command_recovery(result, next_limit=60))
+        # At or below the allowance actually used, do not suggest longer.
+        for next_limit in (30, 29, 10):
+            with self.subTest(next_limit=next_limit):
+                self.assertNotIn(
+                    "timeout_seconds",
+                    command_recovery(result, next_limit=next_limit),
+                )
+        # Without a budget there is no trusted effective allowance to beat.
+        self.assertNotIn(
+            "timeout_seconds",
+            command_recovery({"stopped_by": "tool_wall_limit"}, next_limit=60),
+        )
+
+    def test_command_recovery_cleanup_after_normal_completion(self):
+        result = {
+            "returncode": 0,
+            "quiescence": {"verified": True, "reaped_descendants": 2},
+        }
+        guidance = command_recovery(result, next_limit=None)
+        self.assertIn("Do not sleep or poll", guidance)
+        self.assertIn("Check partial results", guidance)
+        self.assertIn("in the foreground", guidance)
+
+    def test_command_recovery_negative_cases_and_priority(self):
+        # Ordinary success/failure, including shell exit 124, stays quiet.
+        for result in (
+            {"returncode": 0},
+            {"returncode": 1},
+            {"returncode": 124},
+            {"executed": False, "stopped_by": "agent_time_reserve"},
+            {"quiescence": {"verified": False, "reaped_descendants": 2}},
+            {"quiescence": {"verified": True, "reaped_descendants": 0}},
+            {"quiescence": {"verified": True}},
+        ):
+            with self.subTest(result=result):
+                self.assertIsNone(command_recovery(result, next_limit=60))
+        # Other stops stay quiet even with cleanup evidence.
+        self.assertIsNone(
+            command_recovery(
+                {
+                    "stopped_by": "other",
+                    "quiescence": {"verified": True, "reaped_descendants": 1},
+                },
+                next_limit=60,
+            )
+        )
+        # Supervisor wall stop wins over cleanup guidance.
+        guidance = command_recovery(
+            {
+                "stopped_by": "tool_wall_limit",
+                "quiescence": {"verified": True, "reaped_descendants": 1},
+            },
+            next_limit=None,
+        )
+        self.assertIn("smaller foreground probe", guidance)
+        self.assertNotIn("reaped", guidance)
 
     def test_bounds_and_legacy_schemas(self):
         schema = {
