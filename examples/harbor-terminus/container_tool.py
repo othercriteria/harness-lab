@@ -208,7 +208,7 @@ def main():
         args["path"] = args["path"].removeprefix("/workspace/")
     sandbox_worker.WORKSPACE = root
     try:
-        outcome = getattr(sandbox_worker, mode)(args)
+        outcome = getattr(sandbox_worker, mode)(args, persistent_scratch=True)
         return {"returncode": 0, "stdout": json.dumps(outcome), "stderr": ""}
     except sandbox_worker.EditError as error:
         return {"returncode": 1, "stderr": json.dumps(error.details), "stdout": ""}

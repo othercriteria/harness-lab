@@ -208,6 +208,8 @@ For a task using the standard pytest verifier, pin the discovered digest in the 
 
 New offline overlays set `PIP_NO_INDEX=1` and `PIP_DISABLE_PIP_VERSION_CHECK=1` in the solver and verifier environments. Explicit task settings take precedence. The default takes effect after the image build. It leaves wheel paths alone, including `PIP_FIND_LINKS=/opt/wheels` for staged dependencies. Existing preparations retain their recorded settings.
 
+Worker’s prompt describes the package and transfer limits before the first tool call. Only the overlay’s declared artifacts reach the fresh verifier. A package installed in a user directory during the attempt can help with local checks, but the verifier will need its own copy.
+
 Pip can still install a local wheel. A package missing from an offline image may produce “No matching distribution found” even if it exists on PyPI. Check installed packages and local wheels before planning around an extra dependency. Network isolation is enforced separately. See `agent-boundary.json` for the initial egress policy and observed pip flags. The pip record accepts only these two flags with values of `0` or `1`.
 
 A pipeline such as `python -m pip install PACKAGE 2>&1 | tail -2` normally returns the status of `tail`. Use `set -o pipefail` in the same shell when the install status matters, or run the install directly and check the import in a fresh process. Changes made inside the solver container do not modify the verifier image.

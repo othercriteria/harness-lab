@@ -73,7 +73,7 @@ def validate_edit_arguments(arguments):
     return arguments
 
 
-def _mutation_path(root, name, *, rollback=None):
+def _mutation_path(root, name, *, persistent_scratch, rollback=None):
     # Path() drops a trailing slash or dot, and abspath() also cancels "..".
     # Check directory intent and walk each named parent before resolving "..".
     path = root / name
@@ -81,7 +81,12 @@ def _mutation_path(root, name, *, rollback=None):
         raise EditError(
             "PATH_NOT_ALLOWED",
             "Outside the workspace. Retry with a workspace-relative path, "
-            "or use Bash for scratch data. Temporary files may not persist between calls.",
+            "or use Bash for scratch data. "
+            + (
+                "Files in /tmp persist across calls during this attempt."
+                if persistent_scratch
+                else "Files in /tmp are discarded after each call."
+            ),
         )
     if name.rsplit("/", 1)[-1] in ("", ".", "..") or path == root:
         raise EditError(
@@ -158,14 +163,16 @@ def _replace_bytes(path, data, mode):
         raise
 
 
-def write_file(arguments):
+def write_file(arguments, *, persistent_scratch=False):
     """Atomic bounded UTF-8 write inside the isolated worker; no shell parsing."""
     validate_write_arguments(arguments)
     root = WORKSPACE.resolve()
     try:
         # Only remove empty directories created by this call, deepest first.
         with contextlib.ExitStack() as rollback:
-            path = _mutation_path(root, arguments["path"], rollback=rollback)
+            path = _mutation_path(
+                root, arguments["path"], persistent_scratch=persistent_scratch, rollback=rollback
+            )
             original, mode = _read_mutation_target(path, allow_create=True)
             content = arguments["content"].encode("utf-8")
             changed = original != content
@@ -184,12 +191,14 @@ def write_file(arguments):
         raise EditError("IO_ERROR", str(error)[:300]) from error
 
 
-def edit_file(arguments):
+def edit_file(arguments, *, persistent_scratch=False):
     """Replace one exact match in an existing workspace file, counting overlaps."""
     validate_edit_arguments(arguments)
     root = WORKSPACE.resolve()
     try:
-        path = _mutation_path(root, arguments["path"])
+        path = _mutation_path(
+            root, arguments["path"], persistent_scratch=persistent_scratch
+        )
         data, mode = _read_mutation_target(path)
         old, new = (arguments[k].encode("utf-8") for k in ("old_text", "new_text"))
         count, start, found = 0, 0, -1
@@ -578,11 +587,8 @@ def main():
                 )
             elif name in ("edit_file", "write_file"):
                 try:
-                    edited = (
-                        edit_file(arguments)
-                        if name == "edit_file"
-                        else write_file(arguments)
-                    )
+                    mutate = edit_file if name == "edit_file" else write_file
+                    edited = mutate(arguments, persistent_scratch=persistent_scratch)
                 except EditError as error:
                     edited = {"ok": False, "error": error.details}
                 result = {
