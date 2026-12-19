@@ -24,7 +24,10 @@ TOOL = {
             "properties": {
                 "path": {
                     "type": "string",
-                    "description": "File inside /workspace. Missing parent directories are created.",
+                    "description": (
+                        "File inside /workspace only. Use Bash for /tmp scratch files."
+                        " Missing parent directories are created."
+                    ),
                 },
                 "content": {
                     "type": "string",

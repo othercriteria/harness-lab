@@ -7,9 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from harness_lab.tools import edit_file
 from harness_lab.runtime import sandbox_worker as worker
-from harness_lab.tools import write_file
+from harness_lab.tools import edit_file, write_file
 
 
 class FileMutationTests(unittest.TestCase):
@@ -123,6 +122,23 @@ class FileMutationTests(unittest.TestCase):
         self.assertTrue(self.write("old")["ok"])
         self.assertTrue(self.edit("old", "new")["ok"])
         self.assertEqual(self.file.read_bytes(), b"new")
+
+    def test_large_draft_can_be_retried_inside_workspace(self):
+        description = write_file.TOOL["function"]["parameters"]["properties"]["path"][
+            "description"
+        ]
+        self.assertIn("/tmp", description)
+        self.assertIn("Bash", description)
+        self.assertIn("/workspace", description)
+        outside = Path(self.enterContext(tempfile.TemporaryDirectory())) / "draft.txt"
+        content = "café draft line\r\n" * 800
+        with self.assertRaises(worker.EditError) as caught:
+            self.write(content, str(outside))
+        self.assertEqual(caught.exception.details["code"], "PATH_NOT_ALLOWED")
+        self.assertFalse(outside.exists())
+        self.assertFalse((self.root / "draft.txt").exists())
+        self.assertTrue(self.write(content, "draft.txt")["created"])
+        self.assertEqual((self.root / "draft.txt").read_bytes(), content.encode())
 
     def test_persistent_scratch_changes_guidance_without_granting_write_access(self):
         outside = Path(self.enterContext(tempfile.TemporaryDirectory())) / "notes"
