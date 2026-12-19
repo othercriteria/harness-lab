@@ -257,6 +257,67 @@ source $HOME/.local/bin/env
 
         return root / "build" / task
 
+    def test_quixbugs_keeps_original_in_both_images_and_only_transfers_fix(self):
+        quix = import_module("examples.harbor-terminus.quixbugs")
+        task = "quix-find-in-sorted"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            (source / "environment").mkdir(parents=True)
+            (source / "environment/find_in_sorted.py").write_text("original")
+            (source / "tests").mkdir()
+            (source / "tests/test_outputs.py").write_text("private")
+            (source / "task.toml").write_text(
+                '[task]\nname = "quixbugs/python-find_in_sorted"\n'
+                "[agent]\ntimeout_sec = 600\n[verifier]\ntimeout_sec = 600\n"
+                "[environment]\nallow_internet = true\n"
+            )
+            launcher = source / "tests/test.sh"
+            launcher.write_text(
+                "# Initialize uv and add pytest\nuv init\nuv add pytest pytest-timeout\n\n"
+                "if uv run pytest test_outputs.py -v -rA; then echo success; fi\n"
+            )
+            with self.assertRaisesRegex(ValueError, "installer"):
+                prepare.prepare_task(root, task, source)
+            with (
+                patch.object(
+                    quix, "TEST_SH", hashlib.sha256(launcher.read_bytes()).hexdigest()
+                ),
+                patch.object(prepare, "resolve_image", return_value={"Id": "pinned"}),
+                patch.object(prepare.subprocess, "run"),
+                patch.object(
+                    prepare.subprocess,
+                    "check_output",
+                    side_effect=["agent", "verifier"],
+                ),
+            ):
+                prepare.prepare_task(root, task, source)
+            build = root / "build" / task
+            dest = root / "prepared" / task
+            prepare.check_preparation_reuse(root, task)
+            config = tomllib.loads((dest / "task.toml").read_text())
+            for role in ("agent", "verifier"):
+                self.assertEqual(config[role]["timeout_sec"], 600)
+            for env in (config["environment"], config["verifier"]["environment"]):
+                self.assertFalse(env["allow_internet"])
+            self.assertEqual(
+                json.loads((build / "overlay.json").read_text())["trial_artifacts"],
+                ["/app/fixed_find_in_sorted.py"],
+            )
+            agent, verifier = (
+                (build / "Dockerfile").read_text().split("FROM runtime AS verifier")
+            )
+            for part in (agent, verifier):
+                self.assertIn("COPY find_in_sorted.py /app/", part)
+            self.assertNotIn("/tests", agent)
+            self.assertIn("COPY tests /tests", verifier)
+            self.assertEqual((build / "tests/test_outputs.py").read_text(), "private")
+            self.assertEqual(
+                (build / "tests/test.sh").read_text(),
+                "if python -m pytest test_outputs.py -v -rA; then echo success; fi\n",
+            )
+            self.assertIn("uv init", launcher.read_text())
+
     def test_terminal_keeps_pytest_and_requires_known_installs(self):
         task = "headless-terminal"
         pins = prepare.TASKS[task]["verifier_extra"]

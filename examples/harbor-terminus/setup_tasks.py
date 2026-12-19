@@ -41,9 +41,10 @@ async def fetch(root, names):
     from harbor.publisher.packager import Packager
     from harbor.tasks.client import TaskClient
 
-    pins = dataset_pins(root) if any("/" not in n for n in names) else {}
+    refs = [TASKS.get(name, {}).get("package", name) for name in names]
+    pins = dataset_pins(root) if any("/" not in n for n in refs) else {}
     ids = []
-    for name in names:
+    for name in refs:
         if "/" in name:
             package, digest = name.split("@")
         else:
@@ -135,7 +136,7 @@ def main():
     parser.add_argument(
         "tasks",
         nargs="+",
-        help="Terminal-Bench task names, or org/name@sha256:… for fetch-only",
+        help="Lab overlay names, or org/name@sha256:… for fetch-only",
     )
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument(
@@ -166,14 +167,16 @@ def main():
     )
     args = parser.parse_args()
     tasks = list(dict.fromkeys(args.tasks))
-    simple = r"[a-z0-9][a-z0-9.-]*"
+    simple = r"[a-z0-9][a-z0-9._-]*"
     if not all(
         re.fullmatch(simple, t)
         or re.fullmatch(rf"{simple}/{simple}@sha256:[a-f0-9]{{64}}", t)
         for t in tasks
     ):
         parser.error("Expected a task name or a digest-pinned Harbor package")
-    if args.inspect_image and any("/" in task for task in tasks):
+    if args.inspect_image and any(
+        "/" in task or "package" in TASKS.get(task, {}) for task in tasks
+    ):
         parser.error("--inspect-image accepts short names from the pinned dataset")
     prepare_images = not (args.fetch_only or args.inspect_image or args.controls_only)
     if (prepare_images or args.controls_only) and set(tasks).difference(TASKS):

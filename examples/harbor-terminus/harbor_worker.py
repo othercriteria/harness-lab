@@ -282,7 +282,9 @@ class ControlVerifier(LabVerifier):
     """Observe the scripted control after the standard artifact transfer, before grading."""
 
     async def verify(self):
-        task = self.task.short_name
+        # The preparation directory is keyed by Lab alias, which may differ
+        # from the upstream package name or collide across suites.
+        task = self.task.paths.task_dir.name
         probe = (
             f"cat {WORKDIR[task]}/{CONTROL_FILE[task]}"
             if task != "fix-git"
