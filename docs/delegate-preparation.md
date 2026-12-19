@@ -103,7 +103,7 @@ of the memo before accepting it.
 
 ### Give Worker a checkable JSON deliverable
 
-For a flat report, declare the exact fields and one rule per field. For example, this assignment permits two decisions and requires one to four distinct citations.
+For a flat report, declare the exact fields and one rule per field. For example, this assignment permits two decisions and requires one to four distinct evidence keys. Define what each key means in the public brief.
 
 ```json
 {
@@ -112,7 +112,7 @@ For a flat report, declare the exact fields and one rule per field. For example,
       "path": "decision.json",
       "fields": {
         "action": {"enum": ["take", "repair"]},
-        "evidence": {"min_items": 1, "max_items": 4},
+        "evidence": {"min_items": 1, "max_items": 4, "item_enum": ["Q", "R", "I", "O"]},
         "reason": {"max_chars": 1199}
       }
     }
@@ -127,12 +127,15 @@ Include the path in `allowed_write_paths`. The file must be one UTF-8 JSON objec
 | `enum` | One of the listed strings, matching exactly. |
 | `max_chars` | Nonblank text within the limit, counted in Unicode code points. |
 | `min_items` and `max_items` | An array of distinct, nonblank strings within the count limits. |
+| Both list bounds plus `item_enum` | Each entry must also match a listed identifier exactly. Order is free. The maximum count cannot exceed the number of choices. |
 
-A declaration supports 1 to 32 fields and up to 4,096 bytes of canonical field rules. Use ASCII letters, digits, hyphens and underscores for field names (1 to 64 characters). An enum permits 1 to 32 distinct identifiers of up to 80 characters, also allowing periods. Text limits range from 1 to 16,384 and list bounds from 0 to 256. All values and rules are public. Keep private expectations out of them.
+A declaration supports 1 to 32 fields and up to 4,096 bytes of canonical field rules. Use ASCII letters, digits, hyphens and underscores for field names (1 to 64 characters). Both `enum` and `item_enum` permit 1 to 32 distinct identifiers of up to 80 characters, also allowing periods. Text limits range from 1 to 16,384 and list bounds from 0 to 256. All values and rules are public. Keep private expectations out of them.
 
 Worker can run `/bin/python3 -I -S /conditions/json_fields.py` with `run_checks` from `.`. For example, the checker reports `evidence has 5 entries, maximum 4`. Worker can revise the file and run it again. A pending write at a checkpoint requires a continuation. Worker can still report a supported blocker without a file. Verifier records the missing deliverable independently.
 
-You can combine this condition with `memo-length`. Both count toward the verification plan's 16 checks and share its time allowance. The frozen checker and declaration run again on the sealed submission. A passing list of citations can still name nonexistent files. The [Maintainer example](../examples/maintainer-decisions/README.md) checks membership separately and leaves the truth of the claims to the receiver.
+You can combine this condition with `memo-length`. Both count toward the verification plan's 16 checks and share its time allowance. The frozen checker and declaration run again on the sealed submission. If the receiver and operator use different checker revisions, prepare and review a new public contract before registration.
+
+Build `item_enum` from the identifiers approved for this packet alone. For instance, omit `O` and lower the maximum to three if only `Q`, `R` and `I` are available. The contract pins the list and checker. A citation pass establishes membership only. The receiver still checks what the cited evidence supports. See the [Maintainer example](../examples/maintainer-decisions/README.md).
 
 ### Limit a review to supplied evidence
 

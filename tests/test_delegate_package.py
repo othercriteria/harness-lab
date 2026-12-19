@@ -226,6 +226,8 @@ class PackageRegistrationTests(unittest.TestCase):
 
     def test_static_review_binds_profile_and_inputs_through_preparation(self):
         self.static_review_spec()
+        citations = {"min_items": 1, "max_items": 2, "item_enum": ["Q", "I"]}
+        self.spec["public_conditions"]["json-fields"]["fields"]["citations"] = citations
         manifest = self.receiving_manifest()
         out = self.root / "prepared"
         ids = prepare(manifest, self.repo, out)
@@ -253,7 +255,17 @@ class PackageRegistrationTests(unittest.TestCase):
             self.assertEqual(config["tool_profile"], "static-review-v1")
         self.assertNotIn("fresh_context", limits)
         self.assertFalse(limits["run_checks"])
-        self.assertEqual(limits["review_fields"], {"answer": {"max_chars": 200}})
+        self.assertEqual(
+            limits["review_fields"], {"answer": {"max_chars": 200}, "citations": citations}
+        )
+        self.assertIn('"item_enum":["Q","I"]', brief)
+        for directory in ("public-conditions", "private/public-conditions"):
+            frozen = packages.read(task / directory / "json_fields.json")
+            self.assertEqual(frozen["fields"], limits["review_fields"])
+        fields = self.spec["public_conditions"]["json-fields"]["fields"]
+        with patch.dict(fields["citations"], item_enum=["Q", "R"]):
+            with self.assertRaisesRegex(ValueError, "different public contract"):
+                self.register()
         from harness_lab.runtime.protocol import (
             require_task_protocol,
             validate_protocol,

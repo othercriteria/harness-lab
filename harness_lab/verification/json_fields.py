@@ -60,6 +60,12 @@ def validate(data, fields):
                 )
             if not all(map(text, value)) or len(set(value)) != len(value):
                 raise ValueError(f"{name} must contain distinct nonblank strings")
+            if "item_enum" in rule:
+                for index, item in enumerate(value):
+                    if item not in rule["item_enum"]:
+                        raise ValueError(
+                            f"{name}[{index}] must be one of {', '.join(rule['item_enum'])}"
+                        )
     if row.keys() != fields.keys():
         raise ValueError(f"unexpected fields, use only {', '.join(fields)}")
 

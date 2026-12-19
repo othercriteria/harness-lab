@@ -60,3 +60,13 @@ With the two outputs missing, one reviewer asked for the right invocation’s fu
 The longer explanation cost another 78 initial tokens per job. On these **six selected cases**, the receiver accepted five reports without references, two with the first key and five with explicit scope. The last six were a diagnostic follow-up selected after observing mistakes. Acceptance means the outer reviewer would use the report with the caveats in the receipt. It grants no application authority.
 
 **What to reuse.** Show the receiver’s comparison even when the model never sees it. Name the historical source and requesting review separately. For a live reviewer, supply a scoped link when attribution matters, check citation membership before relying on it and inspect what the model says follows. We would keep these links local to the packet for now. Neither trial justifies requiring every assignment to carry a new evidence format.
+
+## Can a reviewer correct a rejected citation?
+
+In [#458](https://github.com/othercriteria/harness-lab/issues/458) we restricted `citations` to the public keys in each packet with [`item_enum`](../delegate-preparation.md#give-worker-a-checkable-json-deliverable). The write check and isolated Verifier both rejected the old three filenames. Both also rejected `D`, a valid key on the return but absent from the first packet. Substituting just `I` and `Q` passed both checks while leaving the incorrect `contradicted` judgment intact.
+
+We repeated two scoped reviews with the same snapshots, briefs, recipe, seed and budgets. Glimmer used valid keys on its first write in each. Without the output it chose `unknown` and requested the pinned result. With the original request and result supplied it credited all four passes. The second packet still answers the historical question. We gave neither reviewer the old draft.
+
+To exercise correction separately, we asked Glimmer to try the historical draft first. The harness rejected the batch before execution with `citations[0] must be one of Q, R, I`. Glimmer kept trying to satisfy the first-call instruction. Three rejections ended the run without a file. We clarified that one rejection fulfilled that instruction. This time Glimmer replaced the filenames with `I`, `Q` and `R`, changed the finding to `unknown` and requested the missing evidence.
+
+These [four diagnostic runs](../../results/public-list-458.json) show that a correction turn can work. They give no estimate of spontaneous recovery or of how often a valid citation supports a sound conclusion.
