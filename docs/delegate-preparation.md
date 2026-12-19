@@ -10,6 +10,8 @@ For the commands to prepare and dispatch a job, follow the [receiving guide](rec
 4. **Choose an exact [recipe](../configs/delegate-recipes-v1.json).** Set `recipe_id`, `task_seconds` and `verification_seconds`. [Compare a ladder choice with Delegate](ladder.md#compare-a-rung-with-delegate) before carrying over a model choice. A 600 s task with 30 s reserved gives Worker 570 s. A recipe also limits requests, tool calls and generated tokens. One response can request multiple tools. [Choosing a candidate](ladder.md#choosing-a-recipe-for-your-workstation)
 5. **Choose admission and review the frozen inputs.** Check the generated brief and public files for missing context and accidental disclosure. A change to the brief can change the public contract even if the file snapshot is identical.
 
+For each proposed check, name who can run it and which files it needs. Try the imports in a reduced workspace before dispatch. Keep a checkout-wide suite with the receiver when Worker can run a focused check. In [one local planning trial](studies/scope-selection.md), the proposed files supported all 12 new tests but left 85 existing modules unable to load.
+
 ## Migrating a task selector
 
 New assignments require `recipe_id`. Older specs may use `recipe_task`, which selected a [historical configuration](../configs/frontier-practical-recipes-v1.json) even after the ladder moved to a different model. To keep the old settings, replace that field using the table below and prepare a new package. For example, `recipe_task` set to `frame-decoder-focused` used Qwen. The current Frame rung uses Swift.
