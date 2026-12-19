@@ -15,6 +15,7 @@ from harness_lab.delegation.package import (
     profile_dependencies,
 )
 from harness_lab.delegation.receipt import read
+from harness_lab.inference.recovery_policy import accounting_args
 from harness_lab.runtime.protocol import (
     load_protocol,
     require_server_context,
@@ -71,6 +72,14 @@ def check_recipe(project, row, limits):
     return server, delegated
 
 
+def launch_profile(name, server, limits):
+    """Include the protocol-dependent launch flags in server equivalence."""
+    extra = accounting_args(name, server, (limits or {}).get("interrupt_repeated_reasoning"))
+    if not extra:
+        return server
+    return {**server, "server_args": [*server["server_args"], *extra]}
+
+
 def report(project, *, task=None, profile=None, protocol=None):
     if task is not None:
         tasks = read(project / "configs/ladder-recipes-v2.json")["tasks"]
@@ -113,6 +122,7 @@ def report(project, *, task=None, profile=None, protocol=None):
     )
     print("Each change shows source -> Delegate before optional job overrides.")
 
+    target = launch_profile(profile, target, limits)
     exact, related, errors = [], [], []
     try:
         recipes = catalog(project)
@@ -130,6 +140,7 @@ def report(project, *, task=None, profile=None, protocol=None):
             pinned, policy = check_recipe(project, row, limits)
             if row["profile"] != profile and pinned["artifact"]["id"] != artifact:
                 continue
+            pinned = launch_profile(row["profile"], pinned, policy)
             changes = list(fields(target, pinned, "server"))
             group = exact if encoded(target) == encoded(pinned) else related
             if limits:
@@ -140,7 +151,8 @@ def report(project, *, task=None, profile=None, protocol=None):
                 changes.append(
                     f"Delegate allows {policy['step_limit']} requests and "
                     f"{policy['tool_call_limit']} tool calls. "
-                    f"Duplicate-read suppression is {'on' if policy.get('deduplicate_file_reads') else 'off'}."
+                    f"Duplicate-read suppression is {'on' if policy.get('deduplicate_file_reads') else 'off'}. "
+                    f"Streaming loop detection is {'on' if policy.get('interrupt_repeated_reasoning') else 'off'}."
                 )
             group.append((label, row["profile"], changes))
         except INPUT_ERRORS as error:

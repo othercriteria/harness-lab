@@ -249,7 +249,7 @@ function interruptedReasoning(event) {
   const maintainer = event.interrupted_reasoning === 'maintainer';
   const partial = maintainer || event.interrupted_reasoning === 'deadline';
   const evidence = node('p');
-  details.append(node('summary', maintainer ? 'Recorded reasoning before Maintainer stop' : partial ? 'Recorded reasoning before Harbor deadline' : 'Reasoning emitted before interruption'));
+  details.append(node('summary', maintainer ? 'Recorded reasoning before Maintainer stop' : partial ? 'Recorded reasoning before deadline' : 'Reasoning emitted before interruption'));
   if (partial) details.append(evidence);
   details.append(output);
   details.addEventListener('toggle', async () => {
@@ -270,7 +270,7 @@ function interruptedReasoning(event) {
         evidence.textContent = [
           `${result.frames} intact data frames`,
           `Last frame’s backend timestamp: ${last}`,
-          `Harbor agent phase ended: ${result.agent_finished_at ?? 'unrecorded'}`,
+          `Agent phase ended: ${result.agent_finished_at ?? 'unrecorded'}`,
           result.incomplete_tail ? 'Incomplete trailing frame omitted' : 'Archive ends at a frame boundary',
           'Exact token usage unknown',
         ].join(' · ');
@@ -382,7 +382,7 @@ function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);cons
     block(body,'Call',e.arguments);
     block(body,'Call status',e.result?{wall_seconds:e.result.wall_seconds,returncode:e.result.returncode,exception_info:e.result.exception_info,truncated:e.result.truncated}:e.state);
     block(body,job?.state==='running'?'Partial output':'Output',e.result?.output);
-  }else if(e.kind==='context'){block(body,'Context recovery',e.lifecycle);block(body,'Receipt',e.artifact);}else if(e.kind==='model'){block(body,'Request', {seed:e.seed,max_tokens:e.limit,messages:e.messages,finish_reason:e.finish,usage:e.usage});block(body,'Attached image snapshots',e.image_refs);block(body,'Request ended',e.request_end);block(body,'Parser-control evidence',e.control_case);block(body,'Context policy',e.context);block(body,'Context accounting',e.context_usage);if(e.initial_prompt){const prompt=node('details');prompt.append(node('summary','Initial system & task prompts'),node('pre',json(e.initial_prompt)));body.append(prompt);}if(e.interrupted_reasoning){body.append(interruptedReasoning(e));}else if(e.reasoning){const reasoning=node('details');reasoning.append(node('summary','Reasoning emitted by model'),node('pre',e.reasoning));body.append(reasoning);}block(body,'Assistant content',e.content);requestedTools(body,e.tool_calls);}else if(e.adapter_control){block(body,'Tool',e.tool_name);if(e.tool_name==='checkpoint_context')progressReport(body,e.arguments?.progress,e.progress_measurement);block(body,e.tool_name==='checkpoint_context'?'Checkpoint (unverified memory)':'Model handoff (unverified)',e.arguments);block(body,'Adapter status',{terminal:(e.review_control||['checkpoint_context','return_scope'].includes(e.tool_name))?'not submitted':e.terminal_control??'pending',review:e.review_control??null,checkpoint:e.checkpoint_control??null,scope:e.scope_control??null,request_accepted:e.result?.ok??null,executed:e.executed,cleanup_required:e.cleanup_required,notice:e.executed===false?'No shell command executed. No new sandbox cleanup receipt is required.':'Execution status not established.'});block(body,'Adapter message',e.result?.stdout);block(body,'Adapter error',e.result?.stderr);if(e.cleanup)block(body,'Unexpected cleanup artifact (inspect raw evidence)',e.cleanup);}else if(e.tool_name==='view_image'){
+  }else if(e.kind==='context'){block(body,'Context recovery',e.lifecycle);block(body,'Receipt',e.artifact);}else if(e.kind==='model'){block(body,'Request', {seed:e.seed,max_tokens:e.limit,messages:e.messages,finish_reason:e.finish,usage:e.usage});block(body,'Attached image snapshots',e.image_refs);block(body,'Request ended',e.request_end);block(body,'Interrupted reasoning recovery',e.preloop);block(body,'Recovered excerpt retired',e['preloop-eviction']);block(body,'Parser-control evidence',e.control_case);block(body,'Context policy',e.context);block(body,'Context accounting',e.context_usage);if(e.initial_prompt){const prompt=node('details');prompt.append(node('summary','Initial system & task prompts'),node('pre',json(e.initial_prompt)));body.append(prompt);}if(e.interrupted_reasoning){body.append(interruptedReasoning(e));}else if(e.reasoning){const reasoning=node('details');reasoning.append(node('summary','Reasoning emitted by model'),node('pre',e.reasoning));body.append(reasoning);}block(body,'Assistant content',e.content);requestedTools(body,e.tool_calls);}else if(e.adapter_control){block(body,'Tool',e.tool_name);if(e.tool_name==='checkpoint_context')progressReport(body,e.arguments?.progress,e.progress_measurement);block(body,e.tool_name==='checkpoint_context'?'Checkpoint (unverified memory)':'Model handoff (unverified)',e.arguments);block(body,'Adapter status',{terminal:(e.review_control||['checkpoint_context','return_scope'].includes(e.tool_name))?'not submitted':e.terminal_control??'pending',review:e.review_control??null,checkpoint:e.checkpoint_control??null,scope:e.scope_control??null,request_accepted:e.result?.ok??null,executed:e.executed,cleanup_required:e.cleanup_required,notice:e.executed===false?'No shell command executed. No new sandbox cleanup receipt is required.':'Execution status not established.'});block(body,'Adapter message',e.result?.stdout);block(body,'Adapter error',e.result?.stderr);if(e.cleanup)block(body,'Unexpected cleanup artifact (inspect raw evidence)',e.cleanup);}else if(e.tool_name==='view_image'){
   snapshots(d,body,e);
   block(body,'PNG snapshot',e.arguments);
   block(body,'Image read status',e.result);
@@ -408,7 +408,7 @@ function costBreakdown(value){
     ['First structured edit attempt ≈',secs(value.first_structured_edit_seconds_approx)],
     ['After last structured edit attempt ≈',secs(value.after_last_structured_edit_seconds_approx)],
     ['Recorded model request time',secs(value.model_request_seconds)],
-    ['Recovery requests · within model time',secs(value.checkpoint_request_seconds)],
+    ['Checkpoint requests · within model time',secs(value.checkpoint_request_seconds)],
     ['Finalization requests · within model time',secs(value.finalization_request_seconds)],
     ['Backend prefill · overlaps model time',secs(value.backend_prompt_seconds)],
     ['Backend generation · overlaps model time',secs(value.backend_predicted_seconds)],
@@ -417,6 +417,11 @@ function costBreakdown(value){
     ['Checkpoint tool calls',value.checkpoint_calls??'—'],
     ['read_file calls',value.read_usage?.direct_reads??value.read_calls??'—']
   ];
+  if(value.reasoning_interruptions){
+    fields.push(['Reasoning interruptions',value.reasoning_interruptions],
+      ['Interrupted requests · within model time',secs(value.interrupted_request_seconds)],
+      ['Interrupted token debit · upper bound',value.interrupted_completion_debit??'—']);
+  }
   const usage=value.read_usage;
   if(typeof usage?.enabled==='boolean'){
     fields.push(['Duplicate suppression',usage.enabled?'On':'Off'],

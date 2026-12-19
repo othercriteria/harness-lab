@@ -74,6 +74,7 @@ class HarborFinalTurnTests(unittest.TestCase):
             "fake",
             {},
             dict(
+                structured_finalization=True,
                 total_completion_token_limit=131072,
                 max_completion_tokens_per_request=32768,
                 context_capacity_tokens=32768,
@@ -114,6 +115,16 @@ class HarborFinalTurnTests(unittest.TestCase):
             self.assertIsNone(
                 model.context_notice(dict(available_completion_tokens=room), remaining)
             )
+
+    def test_shared_notice_only_names_available_tools(self):
+        from harness_lab.runtime.coding_agent import LocalModel
+
+        model = self.model()
+        self.assertIs(type(model).context_notice, LocalModel.context_notice)
+        room = dict(available_completion_tokens=4096)
+        self.assertIn("finish_attempt", model.context_notice(room, 8192))
+        model.limits["structured_finalization"] = False
+        self.assertIsNone(model.context_notice(room, 8192))
 
     def test_advisory_never_displaces_a_usable_reply_or_breaks_the_byte_cap(self):
         from harness_lab.inference.preloop import ContextRequestTooLarge

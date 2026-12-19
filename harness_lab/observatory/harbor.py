@@ -8,7 +8,12 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from harness_lab.observatory.server import NAME, Evidence, RunCatalog
+from harness_lab.observatory.server import (
+    NAME,
+    Evidence,
+    RunCatalog,
+    context_limited_reply,
+)
 
 # Recorded aliases of the four local artifacts admitted to the Harbor panel.
 # A LiteLLM provider prefix selects a client transport in these trials.
@@ -131,42 +136,6 @@ def campaign_state(trials):
         if count := stops[kind]:
             parts.append(f"{count} {label}{'s' if count != 1 else ''}")
     return " · ".join(parts)
-
-
-def context_limited_reply(report, limit, usage):
-    """Require a strict cut below the already budgeted request, not a tie."""
-    if not isinstance(report, dict) or not isinstance(usage, dict):
-        return False
-    # Worker applies the remaining total, per-call and optional checkpoint
-    # ceilings before recording requested_completion_tokens.
-    requested = report.get("requested_completion_tokens")
-    capacity = report.get("capacity_tokens")
-    safety = report.get("safety_tokens")
-    prompt = report.get("input_tokens_after")
-    if any(
-        type(n) is not int or n < 0
-        for n in (
-            requested,
-            capacity,
-            safety,
-            prompt,
-            limit,
-            report.get("effective_completion_tokens"),
-            report.get("available_completion_tokens"),
-            usage.get("prompt_tokens"),
-            usage.get("completion_tokens"),
-        )
-    ):
-        return False
-    return (
-        0 < limit < requested
-        and capacity - safety - prompt == limit
-        and report["effective_completion_tokens"]
-        == report["available_completion_tokens"]
-        == limit
-        and usage["prompt_tokens"] == prompt
-        and usage["completion_tokens"] == limit
-    )
 
 
 def preview_metadata(event, result):
@@ -577,47 +546,9 @@ class HarborSource(Evidence):
 
     @staticmethod
     def partial_stream(root, event, summary):
-        if (
-            root.name != "worker"
-            or (
-                (summary.get("agent_error") or {}).get("type") != "AgentTimeoutError"
-                and (summary.get("maintainer_stop") or {}).get("unfinished_request") != event
-            )
-            or not re.fullmatch(r"request-[0-9]+", event)
-        ):
-            return None
-        # A complete or detector-cut response has its own evidence rules.
-        for suffix in (".response.bin", ".repetition.json"):
-            path = root / (event + suffix)
-            if path.exists() or path.is_symlink():
-                return None
-        stream = root / (event + ".stream.sse")
-        if not stream.is_symlink() and stream.is_file() and stream.stat().st_size:
-            return stream
+        if root.name == "worker":
+            return Evidence.partial_stream(root, event, summary)
         return None
-
-    def interrupted_reasoning(self, run, trial, event):
-        root = self.trial(run, trial)
-        summary = self.trace_summary(root, include_evidence=False)
-        stream = self.partial_stream(root, event, summary)
-        if stream is None:
-            return super().interrupted_reasoning(run, trial, event)
-        # Recheck the final request independently of the browser. Use the same
-        # ordering as the timeline, including its tie breaker for archived files.
-        requests = (
-            p for p in self.request_files(root)
-            if p.parent == root and p.name.startswith("request-")
-        )
-        last = max(requests, key=lambda p: (p.stat().st_mtime, p.name), default=None)
-        if last is None or last.name != event + ".request.json":
-            raise ValueError("Only the final interrupted request is available")
-        from harness_lab.inference.reasoning_stream import read_deadline_reasoning
-
-        with self.child(root, stream.name).open("rb") as archive:
-            return {
-                **read_deadline_reasoning(archive),
-                "agent_finished_at": summary["agent_finished_at"],
-            }
 
     def stop_request(self, root, trial):
         info = self.read(root / "maintainer.json")
@@ -648,10 +579,6 @@ class HarborSource(Evidence):
         if terminal.get("job") and trace["summary"] is not None:
             trace["summary"]["starter_terminal"] = terminal["job"]
         for event in trace["events"]:
-            if event.get("finish") == "length" and context_limited_reply(
-                event.get("context"), event.get("limit"), event.get("usage")
-            ):
-                event["context_limited_reply"] = True
             if event["kind"] == "tool":
                 if event.get("tool_name") == "view_image":
                     meta = preview_metadata(event["id"], event.get("result"))
@@ -675,10 +602,6 @@ class HarborSource(Evidence):
                 )
                 if self.partial_stream(root, event["id"], summary):
                     event["interrupted_reasoning"] = "maintainer"
-            elif event["state"] == "attempt deadline reached" and self.partial_stream(
-                root, event["id"], summary
-            ):
-                event["interrupted_reasoning"] = "deadline"
         if cost:
             finished = summary.get("whole_trial_seconds") is not None
             trace["cost_breakdown"] = {

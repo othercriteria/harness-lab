@@ -31,6 +31,7 @@ class CostProjection:
             "request-*.request.json",
             "request-*.response.bin",
             "request-*.timing.json",
+            "request-*.repetition.json",
             "context-checkpoint-request-*.json",
             "context-checkpoint-repair-request-*.json",
             "fresh-context-reset-*.json",
@@ -102,6 +103,7 @@ class CostProjection:
         prompt = []
         predicted = []
         responses = 0
+        interruptions = []
         for prefix in requests:
             seconds = number(read(root / (prefix + ".timing.json")).get("wall_seconds"))
             response = read(root / (prefix + ".response.bin"))
@@ -110,6 +112,14 @@ class CostProjection:
                 if int(prefix.split("-")[1]) in checkpoint_indices:
                     checkpoint.append(seconds)
             if not response:
+                name = prefix + ".repetition.json"
+                if name in names and prefix + ".response.bin" not in names:
+                    cut = read(root / name)
+                    if cut.get("event") == "reasoning_repetition_interrupted":
+                        debit = cut.get("reserved_completion_tokens")
+                        interruptions.append(
+                            (seconds, debit if type(debit) is int and debit > 0 else None)
+                        )
                 continue
             responses += 1
             timing = response.get("timings") or {}
@@ -218,6 +228,13 @@ class CostProjection:
             else None,
             "model_request_seconds": sum(wall) if wall else None,
             "checkpoint_request_seconds": sum(checkpoint) if wall else None,
+            "reasoning_interruptions": len(interruptions),
+            "interrupted_request_seconds": sum(t for t, _ in interruptions)
+            if interruptions and all(t is not None for t, _ in interruptions)
+            else None,
+            "interrupted_completion_debit": sum(n for _, n in interruptions)
+            if interruptions and all(n is not None for _, n in interruptions)
+            else None,
             "finalization_request_seconds": sum(finalization) if wall else None,
             "backend_prompt_seconds": sum(prompt) if prompt else None,
             "backend_predicted_seconds": sum(predicted) if predicted else None,

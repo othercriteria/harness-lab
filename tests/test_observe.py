@@ -1185,6 +1185,57 @@ class ObservatoryTests(unittest.TestCase):
         (self.run / "command.json").write_text("[]")
         self.data = Evidence(self.root)
 
+    def test_worker_deadline_requires_the_last_unfinished_request(self):
+        def events():
+            return self.data.trace("campaign", self.trial.name)["events"]
+
+        def partial(event):
+            return self.data.interrupted_reasoning("campaign", self.trial.name, event)
+
+        for key in ("request-001", "request-002"):
+            (self.trial / (key + ".request.json")).write_text('{"max_tokens":42}')
+            (self.trial / (key + ".stream.sse")).write_bytes(
+                b'data: {"choices":[{"index":0,"delta":{"reasoning_content":"partial"}}]}\n\ndata: {'
+            )
+        summary = self.trial / "summary.json"
+        for error in (None, dict(type="DeadlineExceeded", message="Completion-token budget exhausted")):
+            summary.write_text(json.dumps({"agent_error": error}))
+            self.assertFalse(any(e.get("interrupted_reasoning") for e in events()))
+            with self.assertRaises(ValueError):
+                partial("request-002")
+
+        for kind, message in (
+            ("DeadlineExceeded", "Whole-stage wall deadline expired"),
+            ("TimeoutError", "Streaming completion deadline expired"),
+        ):
+            summary.write_text(json.dumps({"agent_error": dict(type=kind, message=message)}))
+            earlier, final = events()
+            self.assertNotIn("interrupted_reasoning", earlier)
+            with self.assertRaises(ValueError):
+                partial("request-001")
+            self.assertEqual(final["interrupted_reasoning"], "deadline")
+            self.assertEqual(partial("request-002")["text"], "partial")
+            self.assertIsNone(partial("request-002")["agent_finished_at"])
+        (self.trial / "request-002.response.bin").write_text("{}")
+        with self.assertRaises(ValueError):
+            partial("request-002")
+
+    def test_worker_context_cap_and_recovered_history_on_retry(self):
+        (self.trial / "request-002.request.json").write_text('{"max_tokens":42}')
+        (self.trial / "request-002.response.bin").write_text(json.dumps({
+            "choices": [{"finish_reason": "length"}],
+            "usage": {"prompt_tokens": 50, "completion_tokens": 42},
+        }))
+        context = dict(requested_completion_tokens=60, available_completion_tokens=42,
+                       capacity_tokens=100, safety_tokens=8, input_tokens_after=50,
+                       effective_completion_tokens=42)
+        (self.trial / "context-002.json").write_text(json.dumps(context))
+        excerpt = dict(source_receipt="request-001.repetition.json", status="suffix", retained_bytes=56)
+        (self.trial / "request-002.preloop.json").write_text(json.dumps(excerpt))
+        event, = self.data.trace("campaign", self.trial.name)["events"]
+        self.assertTrue(event["context_limited_reply"])
+        self.assertEqual(event["preloop"], excerpt)
+
     def test_setup_guard_keeps_inner_and_outer_measurements_separate(self):
         self.trial.rmdir()
         experiment = self.run / "experiment"

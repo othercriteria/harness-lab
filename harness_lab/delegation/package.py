@@ -36,6 +36,7 @@ from harness_lab.delegation.receipt import (
     verify_contents,
     verify_package,
 )
+from harness_lab.inference.recovery_policy import supports_cancellation_accounting
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT
 from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 from harness_lab.runtime.sources import copy_package, regular_source
@@ -92,7 +93,13 @@ def pinned_inputs(project, recipe):
     profiles = read_pinned(project / recipe["server_config_path"], recipe["server_config_sha256"])
     limits = read_pinned(project / recipe["protocol_path"], recipe["protocol_sha256"])
     freeze = read_pinned(project / recipe["runtime_freeze"], recipe["runtime_freeze_sha256"])
-    return profiles[recipe["profile"]], limits, freeze
+    name = recipe["profile"]
+    server = profiles[name]
+    if limits.get("interrupt_repeated_reasoning") and not supports_cancellation_accounting(
+        name, server
+    ):
+        raise ValueError("Delegate recovery requires a qualified single-slot backend")
+    return server, limits, freeze
 
 
 def delegated_limits(limits, seconds, reserve, checkpoint_progress=False):

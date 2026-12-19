@@ -34,6 +34,7 @@ runtime/control.py
 inference/reasoning_deadline.py
 inference/cancellation.py
 inference/reasoning_stream.py
+inference/recovery_policy.py
 inference/repetition.py
 inference/inline_repetition.py
 inference/preloop.py

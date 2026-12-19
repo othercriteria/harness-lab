@@ -100,6 +100,25 @@ class WorkerReasoningLoopTests(unittest.TestCase):
         self.assertNotIn("private draft", str(payload))
         self.assertEqual(remaining_completion_tokens(self.model), 14)
 
+    def test_listener_must_come_from_the_current_qualified_launch(self):
+        from harness_lab.inference.recovery_policy import (
+            OWNER_VARIABLE,
+            client_environment,
+        )
+
+        inherited = {OWNER_VARIABLE: "stale", "OTHER": "preserve"}
+        owner = {"port": 12345}
+        for flags, listener in (([], owner), (["--sleep-idle-seconds", "-1"], None)):
+            self.assertEqual(client_environment(inherited, flags, listener), {"OTHER": "preserve"})
+        env = client_environment(inherited, ["--sleep-idle-seconds", "-1"], owner)
+        with patch.dict("os.environ", env):
+            for enabled in (False, True):
+                model = LocalModel(
+                    self.model.origin, "fake", {},
+                    self.model.limits | {"interrupt_repeated_reasoning": enabled}, self.output,
+                )
+                self.assertEqual(model.cancellation_owner, owner if enabled else None)
+
     def test_blocking_length_exhaustion_and_truncated_action(self):
         self.model.interrupt_repeated_reasoning = False
         self.model.limits["total_completion_token_limit"] = 36
@@ -153,6 +172,11 @@ class WorkerReasoningLoopTests(unittest.TestCase):
         self.assertIn("interrupted", body["messages"][-1]["content"])
         self.assertEqual(body["max_tokens"], 18)
         self.assertEqual(reply["extra"]["actions"][0]["command"], "pwd")
+        usage = self.model.serialize()["info"]["local_model"]
+        self.assertIsNone(usage["output_tokens"])
+        self.assertEqual(usage["completion_budget_spent"], 36)
+        self.assertEqual(usage["interrupted_token_reserve"], 32)
+        self.assertEqual(usage["completed_request_output_tokens"], 4)
         self.assertEqual(
             (
                 self.model.calls,

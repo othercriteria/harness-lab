@@ -28,7 +28,6 @@ from worker_profile import (
     loop_policy,
     registered_profile,
     starter_flags,
-    supports_cancellation_accounting,
     validate_runner,
 )
 
@@ -79,6 +78,10 @@ def run(
     worker_paragraph_copies=None,
 ):
     from harness_lab.inference.endpoint import owned_listener, process_identity
+    from harness_lab.inference.recovery_policy import (
+        accounting_args,
+        client_environment,
+    )
     from harness_lab.inference.serve_trial import (
         local_json,
         resolved_server_args,
@@ -181,12 +184,8 @@ def run(
         profile["artifact"]["id"],
         *resolved_server_args(profile),
     ]
-    account_cuts = policy.get("reasoning_loop") and supports_cancellation_accounting(
-        worker_profile, profile
-    )
-    if account_cuts:
-        # Sleeping endpoints may expose cached counters and idle gauges.
-        argv.extend(["--sleep-idle-seconds", "-1"])
+    accounting = accounting_args(worker_profile, profile, policy.get("reasoning_loop"))
+    argv.extend(accounting)
     save(
         output / "launch.json",
         {
@@ -245,8 +244,7 @@ def run(
                     "owner": owner,
                 },
             )
-            if account_cuts and owner:
-                client_env["HARNESS_LAB_CANCELLATION_OWNER"] = json.dumps(owner)
+            client_env = client_environment(client_env, accounting, owner)
             for task, agent in schedule:
                 prefix = {"worker": "h79", "terminus-2": "h78", "pi": "h121"}[agent]
                 name = f"{prefix}-{task}-{label}"

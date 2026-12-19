@@ -290,6 +290,17 @@
     {
       "runtime_freeze": "results/success-freeze-342.json",
       "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-swift-32k-dspark7-v3",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "server_config_path": "configs/recipe-inputs/764ee23aa73f597a-servers.json",
+      "server_config_sha256": "764ee23aa73f597a451a09d20cfbbbf8486fd4b3c0c8c4468a11c93fef14aa3f",
+      "protocol_path": "configs/recipe-inputs/6730114e8e7bf855-protocol.json",
+      "protocol_sha256": "6730114e8e7bf85596489f5568728a236074f330e59eacc5b6c784cbc01ca14a",
+      "qualification": "Swift DSpark 7 with streamed loop detection, retained reasoning through one copy and owned cancellation accounting. Same model, sampling and budgets as v2."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
       "id": "apprentice-coder-32k-cpu31-v2",
       "profile": "routing-coder-32k-cpu31-fit1536-temp06",
       "server_config_path": "configs/recipe-inputs/aa4ecf4640015a9e-servers.json",

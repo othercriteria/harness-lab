@@ -168,6 +168,10 @@ Stage the submission, inspect the complete changed files and run the receiving c
 
 Look for a saved edit before increasing the request limit. On one 24-path migration, 128 requests and a longer clock still left no edits at 32K. Narrowing the assignment worked. A 64K replay also succeeded. On Footsteps, more context reduced resets but still produced no patch. [Migration trials](../results/worker-migration-time-context-panel-001.json) · [External comparison](../results/inkling-dogfood-transfer-stocktake.json)
 
+For new Swift reviews on the qualified backend, use `apprentice-swift-32k-dspark7-v3`. It adds the [Harbor Worker recovery policy](../examples/harbor-terminus/worker-recovery.md) to v2. An interrupted response issues no tool calls. The next request can carry unverified working notes through one copy of the repeated passage, with a warning. The normal request, retry, deadline and token limits still apply. A new interruption can replace those notes.
+
+In Observatory, compare interrupted request time with total model time. The token debit is an upper bound. Expand a cut for the original reasoning and the next request for the excerpt decision. A deadline can leave only partial frames. [Six review runs](studies/swift-recovery.md) illustrate why a tool call after a cut is weak evidence of progress. Select v2 for a blocking control. Existing jobs keep their registered recipe.
+
 ### Did the model reread the same text?
 
 The frozen protocol determines whether a duplicate `read_file` result can be replaced by a reference. For example, `apprentice-swift-32k-dspark7-v2` enables suppression.
