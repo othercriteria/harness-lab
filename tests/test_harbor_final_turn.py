@@ -49,9 +49,12 @@ class HarborFinalTurnTests(unittest.TestCase):
             self.assertEqual(killed["exception_info"], "tool_wall_limit")
             self.assertEqual(killed["remaining_agent_seconds"], 13.7)
             self.assertEqual(killed["process_cleanup"]["reaped_descendants"], 2)
+            self.assertIn("smaller", killed["command_recovery"])
+            self.assertNotIn("timeout_seconds", killed["command_recovery"])
             now.return_value = 90.2
             save = self.env.execute(dict(command="save"))
             self.assertEqual(save["command_budget"]["effective_seconds"], 1)
+            self.assertNotIn("command_recovery", save)
             now.return_value = 94.3
             declined = self.env.execute(
                 dict(
@@ -61,12 +64,80 @@ class HarborFinalTurnTests(unittest.TestCase):
                 )
             )
             self.assertEqual(declined["exception_info"], "agent_time_reserve")
+            self.assertNotIn("command_recovery", declined)
             self.assertNotIn("check_record", declined)
             self.assertFalse(list(self.env.checks.glob("c*.json")))
             now.return_value = 100
             with self.assertRaises(self.worker.DeadlineExceeded):
                 self.env.execute(dict(command="late"))
             self.assertEqual(dispatch.call_count, 2)
+
+    def test_check_timeout_uses_post_command_budget_and_keeps_evidence_literal(self):
+        self.env.agent_deadline = 100
+        now = Mock(return_value=40)
+
+        def remote(mode, args, *, timeout):
+            self.assertEqual(timeout, 10)
+            now.return_value = 50
+            return dict(
+                stopped_by="tool_wall_limit",
+                returncode=-9,
+                stdout="partial output\n",
+                quiescence=dict(verified=True, reaped_descendants=2),
+            )
+
+        with (
+            patch.object(self.worker.time, "monotonic", now),
+            patch.object(self.env, "remote", side_effect=remote) as dispatch,
+            patch.object(self.env, "check_identity", return_value={}),
+        ):
+            result = self.env.execute(
+                dict(
+                    tool="run_checks",
+                    command="slow",
+                    arguments=dict(command="slow", cwd="."),
+                )
+            )
+        dispatch.assert_called_once()
+        self.assertIn('"timeout_seconds": 37', result["command_recovery"])
+        self.assertEqual(result["output"], "partial output\n")
+        record = json.loads((self.env.checks / "c0001.json").read_bytes())
+        self.assertNotIn("command_recovery", record)
+        self.assertEqual(record["command_budget"]["effective_seconds"], 10)
+        self.assertEqual(record["process_cleanup"]["reaped_descendants"], 2)
+        self.assertEqual(record["output"], result["output"])
+
+    def test_cleanup_hint_and_shell_timeout_are_distinct(self):
+        with patch.object(
+            self.env,
+            "remote",
+            side_effect=[
+                dict(
+                    returncode=0, quiescence=dict(verified=True, reaped_descendants=1)
+                ),
+                dict(
+                    returncode=124,
+                    stdout="tool_wall_limit",
+                    quiescence=dict(verified=True),
+                ),
+            ],
+        ) as dispatch:
+            ended = self.env.execute(dict(command="job &"))
+            expired = self.env.execute(dict(command="timeout 1 check"))
+        self.assertEqual(dispatch.call_count, 2)
+        self.assertIn("foreground", ended["command_recovery"])
+        self.assertNotIn("timeout_seconds", ended["command_recovery"])
+        self.assertNotIn("command_recovery", expired)
+
+    def test_fixed_native_budget_never_offers_an_unavailable_parameter(self):
+        env = self.worker.IsolatedEnvironment(None, None, self.output, 10, 2)
+        with patch.object(
+            env, "workspace_tool", return_value=dict(stopped_by="tool_wall_limit")
+        ):
+            first = env.execute(dict(command="check"))
+            last = env.execute(dict(command="check"))
+        self.assertNotIn("timeout_seconds", first["command_recovery"])
+        self.assertNotIn("command_recovery", last)
 
     def model(self):
         model = self.worker.HarborModel(

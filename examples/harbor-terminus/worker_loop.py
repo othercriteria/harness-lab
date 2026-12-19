@@ -171,6 +171,25 @@ class ContainerEnvironment(IsolatedEnvironment):
     def read_workspace(self, arguments):
         return self.remote("read_file", arguments)
 
+    def command_limit(self, requested):
+        remaining = (
+            self.agent_deadline - time.monotonic()
+            if self.agent_deadline is not None
+            else None
+        )
+        return effective_timeout(
+            requested,
+            self.timeout,
+            MAX_COMMAND_SECONDS,
+            remaining,
+            reserve=COMMAND_RETURN_RESERVE_SECONDS,
+            handoff=HANDOFF_SECONDS,
+        )
+
+    def next_command_limit(self):
+        # A suggestion only. Recompute at dispatch after generation and setup.
+        return self.command_limit(MAX_COMMAND_SECONDS)
+
     def workspace_tool(self, mode, arguments, prefix, **options):
         if (
             self.history_archive is not None
@@ -195,19 +214,7 @@ class ContainerEnvironment(IsolatedEnvironment):
         effective = None
         if mode == "execute":
             requested = options.get("command_timeout")
-            remaining = (
-                self.agent_deadline - time.monotonic()
-                if self.agent_deadline is not None
-                else None
-            )
-            effective = effective_timeout(
-                requested,
-                self.timeout,
-                MAX_COMMAND_SECONDS,
-                remaining,
-                reserve=COMMAND_RETURN_RESERVE_SECONDS,
-                handoff=HANDOFF_SECONDS,
-            )
+            effective = self.command_limit(requested)
             budget = {
                 "command_budget": {
                     "requested_seconds": requested,

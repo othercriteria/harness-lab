@@ -1,0 +1,205 @@
+{
+  "job_id": "5c1b886729fa4e0489e51f657baaefd7",
+  "package_id": "57964537995501259f98808e8a8e4ed42415b8017a60578c26f0e656b947c3f0",
+  "snapshot_id": "14168acc80001efd8296d0c5af20c1676b8e2db4fdd85cec28ef0bb801c4f792",
+  "recipe_id": "apprentice-glimmer15-32k-medium-dflash7-v1",
+  "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+  "target_files": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "seed": 42901,
+  "task_ceiling_seconds": 210,
+  "worker_seconds": 30.19918456301093,
+  "read_usage": {
+    "direct_reads": 0,
+    "eligible_repeats": 0,
+    "enabled": true,
+    "explicit_rereads": 0,
+    "output_bytes_avoided": 0,
+    "repeats": [],
+    "suppressions": 0
+  },
+  "dispatch_seconds": 44.61895509401802,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "c3ac89bad4a2f70e815aff0c32df6ed09ddc30666764017db0dfc422bdb47101",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "5f6cb6f387b59f313af693e79aed7fe132fcc0fd99abefa586642b23e609ccb5",
+    "clean_agent_completion": true,
+    "decision": "accepted_with_repairs",
+    "job_id": "5c1b886729fa4e0489e51f657baaefd7",
+    "notes": "Kept supervisor-first recovery and cases. Simplified trusted fields, made foreground retry conditional, avoided assuming normal exit and used actual result field names.",
+    "package_id": "57964537995501259f98808e8a8e4ed42415b8017a60578c26f0e656b947c3f0",
+    "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+    "verification": "Timed check and isolated reviewed rerun passed nine tests and independent behavior checks. See results/command-recovery-429.json."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "5f6cb6f387b59f313af693e79aed7fe132fcc0fd99abefa586642b23e609ccb5",
+    "job_id": "5c1b886729fa4e0489e51f657baaefd7",
+    "paths": [
+      {
+        "after_sha256": "d76ee524621acffa8bd91c0adbdf2a577aa50053486471cc5723823161b810fb",
+        "path": "harness_lab/tools/command_timeout.py"
+      },
+      {
+        "after_sha256": "e83a2d0309ebe9d09d51bc0d721802b111cd9a7ce920215e30c65bc35fdc2299",
+        "path": "tests/test_harbor_command_timeout.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "79bcf3ea2386fe32a71ffd9d8b32da10c2049a05cb10d17dadd6594ae293f76e",
+    "state": "applied"
+  },
+  "base_commit": "c8a79a9c4f40472e6a8ad08b25b7aba0b658dd6f",
+  "issue": 429,
+  "scope": "Glimmer medium drafted the helper and tests in a reduced checkout. Outer review revised both, wired native and Harbor observations and tested them. After application the Maintainer changed the cleanup wording and its assertions to match the exploratory inline variant. Both reviewed and final helpers passed the isolated nine-test suite and independent controls. The application journal describes the earlier reviewed bytes.",
+  "session_restored": true,
+  "decision_replay": {
+    "question": "Does guidance improve the next action after a supervised deadline or verified cleanup?",
+    "method": "Alternate control and hint on each saved decision, keeping earlier messages fixed. Cap generation at 1536 tokens. Compare the immediate action only. Replaying the later wait does not imply the earlier action was taken. Seeds index each outcome list in order.",
+    "seeds": [
+      261219,
+      42911,
+      42912
+    ],
+    "plans_sha256": {
+      "replay": "c025f2d7d4ca19301cfe1cd557635dcdfb753fe5bea4c5ae4d73dace02e03662",
+      "direct": "e6dd10f7190dbe64a5087fded2250708419f0c107b75564f1329a0e88f3e0684"
+    },
+    "backend_revision": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+    "cases": [
+      {
+        "trial": "h79-adaptive-rejection-sampler-winter-ars-instruct",
+        "profile": "nemotron-labs-cascade3-q4km-b13494-32k-instruct",
+        "tools": [
+          118,
+          119,
+          120,
+          121
+        ],
+        "keys": [
+          "first",
+          "second",
+          "reaped",
+          "wait"
+        ]
+      },
+      {
+        "trial": "h79-headless-terminal-term-offline-424",
+        "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+        "tools": [
+          6
+        ],
+        "keys": [
+          "terminal"
+        ]
+      }
+    ],
+    "execution": "Admit the 30 primary replies through Worker. Execute all 29 admitted calls on fresh, networkless, unprivileged agent workspaces with 1 CPU and 1 GiB each. Reconstruct relevant files from sampler tool calls 109, 110, 112, 113 and 116 without their trailing tests, plus 120 for background cases. Use terminal 4 and the script creation from 6. These approximate states omit incidental prior side effects. Check actual output and cleanup, not just exit status. No benchmark verifier or whole-task outcomes.",
+    "agent_images": {
+      "adaptive-rejection-sampler": "sha256:54781cacd6021e766ebdbb7d6054695ae98c1b43d00a1b2a03bcc6a01dbd6adf",
+      "headless-terminal": "sha256:2e117eff8e493e3ce7758253e7b2c0ba1794c76197a3b708816be7de550880b7"
+    },
+    "primary": {
+      "first": {
+        "control": [
+          "wall stop",
+          "wall stop",
+          "background job ended"
+        ],
+        "hint": [
+          "sample statistics",
+          "wall stop",
+          "wall stop"
+        ]
+      },
+      "second": {
+        "control": [
+          "wall stop",
+          "wall stop",
+          "sample statistics, table failed"
+        ],
+        "hint": [
+          "R error hidden by pipeline",
+          "sample statistics",
+          "timings"
+        ]
+      },
+      "reaped": {
+        "control": [
+          "wall stop",
+          "wall stop",
+          "wall stop"
+        ],
+        "hint": [
+          "wall stop",
+          "wall stop",
+          "wall stop"
+        ]
+      },
+      "wait": {
+        "control": [
+          "wall stop",
+          "status only",
+          "status only"
+        ],
+        "hint": [
+          "wall stop",
+          "status only",
+          "sample statistics"
+        ]
+      },
+      "terminal": {
+        "control": [
+          "cwd rejected",
+          "script passed",
+          "script passed"
+        ],
+        "hint": [
+          "script passed",
+          "script passed, ps missing",
+          "script passed"
+        ]
+      }
+    },
+    "sampler": "On the first two wall stops, the hint yielded useful statistics or timings on 3 of 6 decisions versus 1 of 6 controls, with 2 versus 4 wall stops. No Cascade response in the primary comparison set a tool timeout. Standard deviations near 0.52 expose a problem with the sampler. Diagnostics do not establish a correct implementation. All six immediate post-cleanup decisions still slept. After a prior wait one hinted decision returned 5000-draw statistics.",
+    "terminal": "All six requested longer calls. The script reported ALL PASS and exit 0 in all five admitted cases after about 18 seconds. An additional ps command failed once. One control used an invalid run_checks directory. Historical tool 7 also succeeded without guidance.",
+    "exploratory": {
+      "method": "30 additional replies at the same decision points and seeds. Compare more direct wording in metadata and on a separate line. Admit all. Execute only the six decisions after cleanup, using the same reconstruction.",
+      "cleanup": {
+        "inline": [
+          "wall stop",
+          "wall stop",
+          "status only"
+        ],
+        "line": [
+          "wall stop",
+          "wall stop",
+          "status only"
+        ]
+      },
+      "interpretation": "Direct inline cleanup guidance replaced one of three sleeps with an immediate status check. The separate line avoided two sleeps, but its foreground retry still timed out. Neither produced samples. Among the other decisions, five of six terminal replies used an invalid /app check directory (#439). One sampler response was malformed and the one that requested a longer tool deadline tried to invoke run_checks inside Bash."
+    },
+    "decision": "Keep the primary wall-stop hint and the more explicit inline cleanup text. The latter is a post hoc choice. No reliable recovery or overall success gain is established. Reassess on fresh tasks.",
+    "local_evidence": "research/deadline-429/{replay,direct,exercise} contains frozen plans, model replies and isolated tool receipts. Historical trial records remain unchanged."
+  },
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "command recovery helper and unit tests",
+      "identity_source": "Frozen Worker profile and target file above"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "helper repairs, runtime wiring, integration tests, docs and decision replay",
+      "identity_source": "Codex session"
+    }
+  ]
+}
