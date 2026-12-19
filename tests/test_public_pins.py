@@ -131,38 +131,53 @@ class PublicPinTests(unittest.TestCase):
                 brief="Review the receiver guide.",
             )
             manifest_path = scratch / "manifest.json"
-            manifest_path.write_text(json.dumps(manifest))
-            products = []
-            for lab, dest in ((ROOT, scratch / "full"), (clone, scratch / "sparse")):
-                stdout = subprocess.check_output(
-                    [
-                        *python,
-                        lab / "scripts/delegate_job.py",
-                        "prepare",
-                        manifest_path,
-                        "--source-project",
-                        clone,
-                        "--output",
-                        dest,
-                    ],
-                    env=env,
-                    cwd=scratch,
-                )
-                products.append(
-                    (
-                        json.loads(stdout),
-                        *(
-                            (dest / p).read_bytes()
-                            for p in (
-                                "source/snapshot.json",
-                                "source/public/" + name,
-                                "spec.json",
-                                "task.md",
-                            )
-                        ),
+
+            def compare_preparation(label):
+                manifest_path.write_text(json.dumps(manifest))
+                products = []
+                for lab, dest in ((ROOT, scratch / (label + "-full")), (clone, scratch / (label + "-sparse"))):
+                    stdout = subprocess.check_output(
+                        [
+                            *python,
+                            lab / "scripts/delegate_job.py",
+                            "prepare",
+                            manifest_path,
+                            "--source-project",
+                            clone,
+                            "--output",
+                            dest,
+                        ],
+                        env=env,
+                        cwd=scratch,
                     )
-                )
-            self.assertEqual(*products)
+                    products.append(
+                        (
+                            json.loads(stdout),
+                            *(
+                                (dest / p).read_bytes()
+                                for p in (
+                                    "source/snapshot.json",
+                                    "source/public/" + name,
+                                    "spec.json",
+                                    "task.md",
+                                )
+                            ),
+                        )
+                    )
+                self.assertEqual(*products)
+
+            compare_preparation("ordinary")
+            manifest.update(
+                tool_profile="static-review-v1",
+                allowed_write_paths=["review.json"],
+                public_conditions={
+                    "json-fields": {
+                        "path": "review.json",
+                        "fields": {"advice": {"max_chars": 500}},
+                    }
+                },
+            )
+            compare_preparation("static")
             operator = subprocess.run(
                 [*python, "scripts/delegate_job.py", "status", "unused"],
                 cwd=clone,
