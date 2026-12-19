@@ -15,6 +15,7 @@ from harness_lab.observatory.diff import review_diff
 from harness_lab.observatory.jobs import projection as job_projection
 from harness_lab.observatory.jobs import review_label as job_review_label
 from harness_lab.observatory.memory_guard import setup_memory_guard
+from harness_lab.observatory.replies import reply_preview
 from harness_lab.observatory.review import rejected_trial_label
 from harness_lab.observatory.workload import project as workload_projection
 from harness_lab.runtime.paths import RUNS_ROOT
@@ -1039,8 +1040,7 @@ class Evidence(RunCatalog):
                     seed=req.get("seed"),
                     limit=req.get("max_tokens"),
                     messages=len(req.get("messages", [])),
-                    content=(msg.get("content") or "")[:24000],
-                    reasoning=(msg.get("reasoning_content") or "")[:24000],
+                    **reply_preview(msg),
                     tool_calls=msg.get("tool_calls") or [],
                 )
                 if record["finish"] == "length" and context_limited_reply(

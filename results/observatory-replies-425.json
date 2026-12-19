@@ -1,0 +1,88 @@
+{
+  "job_id": "e93c34124d6e4a5fa15e864f8b325816",
+  "package_id": "99bbffefa54f8a709439da19625a72a8afcbe7181fefaf0f6d0ecd3123ac8088",
+  "snapshot_id": "d85a4fb932ad2f03dad3ab701b83a46e900daf47ee25c4ef7f3663d4743ef8fd",
+  "recipe_id": "apprentice-glimmer15-32k-medium-dflash7-v1",
+  "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+  "target_files": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "seed": 42501,
+  "task_ceiling_seconds": 180,
+  "worker_seconds": 22.61240473599173,
+  "read_usage": {
+    "direct_reads": 0,
+    "eligible_repeats": 0,
+    "enabled": true,
+    "explicit_rereads": 0,
+    "output_bytes_avoided": 0,
+    "repeats": [],
+    "suppressions": 0
+  },
+  "dispatch_seconds": 36.20655651204288,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "91961dc6857bd5529494e9de5d7d4d2bcc5fcdef3b8574e6f09e5a4ca29c6464",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "b2b97bea0ba1a343c9418d1165fa0ea20a0b3d9477c933fc72e68cfd01d99154",
+    "clean_agent_completion": true,
+    "decision": "accepted_with_repairs",
+    "job_id": "e93c34124d6e4a5fa15e864f8b325816",
+    "notes": "Kept preview logic and cases. Derived split constants, simplified field handling and consolidated overlapping tests with distinct tail sentinels.",
+    "package_id": "99bbffefa54f8a709439da19625a72a8afcbe7181fefaf0f6d0ecd3123ac8088",
+    "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+    "verification": "Timed checks passed. Independent isolated replay passed six tests and separate boundary controls. See results/observatory-replies-425.json."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "b2b97bea0ba1a343c9418d1165fa0ea20a0b3d9477c933fc72e68cfd01d99154",
+    "job_id": "e93c34124d6e4a5fa15e864f8b325816",
+    "paths": [
+      {
+        "after_sha256": "1463423e3e778c526f5fdcb2c6f4d36e9c9b213743f1f7ba8bca7e017602a5f3",
+        "path": "harness_lab/observatory/replies.py"
+      },
+      {
+        "after_sha256": "d3ec15eef5031ff5b9d287ea0926d59cd43e174338d3c5ae039e04b70a0e9330",
+        "path": "tests/test_reply_preview.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "0c3131bb724f5a4b31b8119aa288ac693b63b198abca40354513258f6e160ed6",
+    "state": "applied"
+  },
+  "base_commit": "38a51b32593f9164e141d69a190fff091d64c381",
+  "issue": 425,
+  "admission": "outer_only_experimental",
+  "verification": "The Worker passed its timed checker. The Maintainer ran the revised artifact in isolation with six tests plus independent controls for missing fields, Unicode and sizes through 500000 characters. The shared renderer and both server paths were tested with synthetic fixtures. The saved Harbor reply preserved the two 12000-character ends and the tool calls.",
+  "historical_replay": {
+    "trial": "h79-adaptive-rejection-sampler-winter-ars-glim",
+    "event": "request-002",
+    "finish": "tool_calls",
+    "display_omissions": {
+      "reasoning": {
+        "original_chars": 38374,
+        "omitted_chars": 14374
+      }
+    },
+    "tool_calls_preserved": 1
+  },
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "bounded reply previews and unit tests",
+      "identity_source": "Frozen Worker profile and target file above"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "preview simplification, field and tail checks, Observatory integration and rendering tests",
+      "identity_source": "Codex session"
+    }
+  ]
+}
