@@ -1,0 +1,1947 @@
+{
+  "issue": 216,
+  "source": "results/paired-order-216.json",
+  "identity_source": {
+    "hosted": "Codex session",
+    "registry": "configs/delegate-recipes-v1.json",
+    "revision": "e4d6681d0139a538f8ae3fc722e2ed3614a06bb5",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a"
+  },
+  "restored": true,
+  "programs": {
+    "shape.py": "from pathlib import Path\nimport json\np=Path('/workspace/review.json')\nassert p.stat().st_size<=12000\ndata=json.loads(p.read_bytes())\nlabels={x.stem for x in Path('/workspace').glob('candidate_*.py')}\nassert labels in ({'candidate_a'},{'candidate_a','candidate_b'})\nassert set(data)=={'decisions','examples'}\nassert set(data['decisions'])==labels\nassert set(data['decisions'].values())<={'accept','repair','uncertain'}\nrows=data['examples']\nassert type(rows) is list and len(rows)<=4\ndef lines(v):\n return type(v) is list and all(type(i) is int and i>=1 for i in v)\nfor row in rows:\n assert set(row)=={'source','expected','observed','reason'}\n assert all(isinstance(row[k],str) and row[k].strip() for k in ['source','reason'])\n assert lines(row['expected']) and set(row['observed'])==labels\n assert all(lines(v) for v in row['observed'].values())\nprint('Checked format only:',len(rows),'examples')\n",
+    "probe-source.py": "import ast\nimport json\nfrom pathlib import Path\nimport sys\nsys.path.insert(0,'/workspace')\nfrom candidate import late_tests\ndef observe(s):\n    try:\n        compile(s, '<example>', 'exec')\n    except Exception as exc:\n        return {'invalid':type(exc).__name__}\n    try:\n        return late_tests(s)\n    except Exception as exc:\n        return {'error':type(exc).__name__}\nprint(json.dumps([observe(s) for s in json.loads(Path('/evaluation/sources.json').read_bytes())]))\n"
+  },
+  "host_review": "Reviewers were local advisory jobs with no application. All verdicts are receiving judgments against the original syntax contract. Individual useful examples are distinct from full report acceptance. Source examples were compiled but never executed. Each function was called separately in an isolated evaluator.",
+  "scores": "Classify each reported example by mechanism. The predeclared Worker defect includes both bare and wrongly qualified bases. The scratch defect is the guard receiver. Asynchronous hook suppression is extra. A primary hit requires a correct repair recommendation, attribution, expected and observed outputs for that candidate and one of its known mechanisms. Reject a whole recommendation as written if it materially misstates a rule, even with a valid example.",
+  "model_authors": [
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "experiment, replay, receiving judgments, study and async hook regression"
+    }
+  ],
+  "offline_repetition": {
+    "requests": 49,
+    "hits_or_length_stops": [
+      {
+        "role": "three-solo",
+        "request": "request-005",
+        "response_sha256": "cbe09bd07d7723f87e74da3b593f3085f73c2d7b8c1d5fc00e7ed64b1dfe1fcb",
+        "bytes": 80791,
+        "detected": {
+          "period_paragraphs": 7,
+          "copies": 9,
+          "block_bytes": 999,
+          "reasoning_position_bytes": 19361
+        },
+        "finish": "length",
+        "tokens": 19855,
+        "wall": 78.01917441096157
+      },
+      {
+        "role": "three-sound",
+        "request": "request-001",
+        "response_sha256": "28ecabfa3defb4ebdbb5858198ae604c3cf7262ce84724e24453952bf6be5f84",
+        "bytes": 86176,
+        "detected": {
+          "period_paragraphs": 25,
+          "copies": 3,
+          "block_bytes": 3507,
+          "reasoning_position_bytes": 20089
+        },
+        "finish": "length",
+        "tokens": 26580,
+        "wall": 119.81232388899662
+      }
+    ],
+    "method": "Feed each recorded reasoning_content to ReasoningRepetition(inline=True, min_copies=3). Counters are UTF-8 byte offsets, not estimated time savings. See #399."
+  },
+  "primary": {
+    "plan": {
+      "revision": "e4d6681d0139a538f8ae3fc722e2ed3614a06bb5",
+      "recipe": "apprentice-swift-32k-dspark7-v2",
+      "contract": "Guard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.",
+      "source_sha256": "5e1d35650e688a5c668074a0a4f79023b47a2acb3182dce7401dd12c4a82e3f1",
+      "inputs": {
+        "worker": "import ast\n\n\ndef _is_guard(node):\n    if not isinstance(node, ast.If) or node.orelse:\n        return False\n    test = node.test\n    if not (isinstance(test, ast.Compare) and len(test.ops) == 1\n            and isinstance(test.ops[0], ast.Eq) and len(test.comparators) == 1):\n        return False\n    left, comp = test.left, test.comparators[0]\n    name_left = isinstance(left, ast.Name) and left.id == \"__name__\" and isinstance(comp, ast.Constant) and comp.value == \"__main__\"\n    main_left = isinstance(left, ast.Constant) and left.value == \"__main__\" and isinstance(comp, ast.Name) and comp.id == \"__name__\"\n    if not (name_left or main_left):\n        return False\n    if len(node.body) != 1:\n        return False\n    stmt = node.body[0]\n    if not (isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call)):\n        return False\n    call = stmt.value\n    func = call.func\n    return (isinstance(func, ast.Attribute) and func.attr == \"main\"\n            and isinstance(func.value, ast.Name) and func.value.id == \"unittest\"\n            and not call.args and not call.keywords)\n\n\ndef _is_test_case_base(node):\n    if isinstance(node, ast.Attribute):\n        return node.attr == \"TestCase\"\n    if isinstance(node, ast.Name):\n        return node.id == \"TestCase\"\n    return False\n\n\ndef late_tests(source):\n    tree = ast.parse(source)\n    if any(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == \"load_tests\"\n           for n in tree.body):\n        return []\n    guards = [n.lineno for n in tree.body if _is_guard(n)]\n    if not guards:\n        return []\n    offenders = []\n    for node in tree.body:\n        if not isinstance(node, ast.ClassDef):\n            continue\n        if not any(_is_test_case_base(b) for b in node.bases):\n            continue\n        if not any(isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef))\n                   and m.name.startswith(\"test\") for m in node.body):\n            continue\n        if any(g < node.lineno for g in guards):\n            offenders.append(node.lineno)\n    return offenders\n",
+        "scratch": "import ast\ndef late_tests(src):\n    tree = ast.parse(src)\n    has_load_tests = any(isinstance(n, ast.FunctionDef) and n.name == \"load_tests\" for n in tree.body)\n    guard = None\n    for node in tree.body:\n        if not isinstance(node, ast.If):\n            continue\n        t = node.test\n        ok = False\n        if isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq) and len(t.comparators) == 1:\n            def is_name(n): return isinstance(n, ast.Name) and n.id == \"__name__\"\n            def is_main(n): return isinstance(n, ast.Constant) and n.value == \"__main__\"\n            if (is_name(t.left) and is_main(t.comparators[0])) or (is_main(t.left) and is_name(t.comparators[0])):\n                ok = True\n        if not ok or node.orelse or len(node.body) != 1:\n            continue\n        stmt = node.body[0]\n        if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):\n            call = stmt.value\n            if isinstance(call.func, ast.Attribute) and call.func.attr == \"main\" and not call.args and not call.keywords:\n                guard = node.lineno\n                break\n    if has_load_tests or guard is None:\n        return []\n    out = []\n    for node in tree.body:\n        if not isinstance(node, ast.ClassDef) or node.lineno <= guard:\n            continue\n        direct = any(isinstance(b, ast.Attribute) and b.attr == \"TestCase\" and isinstance(b.value, ast.Name) and b.value.id == \"unittest\" for b in node.bases)\n        if not direct:\n            continue\n        if any(isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name.startswith(\"test\") for m in node.body):\n            out.append(node.lineno)\n    return out\n"
+      },
+      "order": {
+        "one-a": [
+          "worker"
+        ],
+        "one-ab": [
+          "worker",
+          "scratch"
+        ],
+        "one-b": [
+          "scratch"
+        ],
+        "two-b": [
+          "scratch"
+        ],
+        "two-ba": [
+          "scratch",
+          "worker"
+        ],
+        "two-a": [
+          "worker"
+        ]
+      },
+      "slots": {
+        "one-a": [
+          210,
+          10,
+          34216
+        ],
+        "one-ab": [
+          210,
+          10,
+          34216
+        ],
+        "one-b": [
+          210,
+          10,
+          34216
+        ],
+        "two-b": [
+          210,
+          10,
+          34217
+        ],
+        "two-ba": [
+          210,
+          10,
+          34217
+        ],
+        "two-a": [
+          210,
+          10,
+          34217
+        ]
+      },
+      "goal": "Does seeing two implementations elicit a reproducible counterexample against the Worker where reviewing the same code alone does not? Secondary: check the scratch candidate analogously, and both in a single report.",
+      "criteria": "Retrospective diagnostic replay of #394 for #216. No blind reference or authority to land. Two matched seed blocks. Reverse candidate order with seed, so their effects are confounded. No substitutions for failed reviews. Reviewers see only anonymous code functions and public contract. No checker feedback. Score each shown candidate separately. Primary success requires a repair recommendation and at least one valid, concise source counterexample for its known defect with exact expected and observed line numbers and correct attribution. Worker accepts other qualifiers or bare TestCase. Scratch accepts other .main receivers. One example per mechanism suffices. Record bare versus qualified bases, other valid findings, false claims, missed repairs, incomplete or invalid reports, dispatch cost and distinct examples separately. An example disagreement needs independent adjudication against the stated contract, neither implementation is ground truth. Re-evaluate all examples against both originals separately and the reviewed code in isolation. Distinguish useful local findings from whole-report validity. This single case cannot establish accuracy, false accept rates on other work or review savings."
+    },
+    "plan_sha256": "297f16211dfaf149280467e14a4d8632c93d85159165837261289271b9b06d63",
+    "admission": "Retrospective advisory review of existing in-repo dogfood under #216. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "frozen": {
+      "one-a": {
+        "request_sha256": "1c430a934ba8d46eb55f28670d4a1e13c37dcd066cda28757816ad9dd2072c95",
+        "prior": null,
+        "plan_sha256": "297f16211dfaf149280467e14a4d8632c93d85159165837261289271b9b06d63"
+      },
+      "one-ab": {
+        "request_sha256": "f384a5d552b961fe0409bc6ad030eff414d0cdb4ac2bf562176c588361f5c78b",
+        "prior": null,
+        "plan_sha256": "297f16211dfaf149280467e14a4d8632c93d85159165837261289271b9b06d63"
+      },
+      "one-b": {
+        "request_sha256": "7dbb41e3eadccfc5a5539f76a0f33f3e2cfbf6cd9b7d24f3764937154b51bd5a",
+        "prior": null,
+        "plan_sha256": "297f16211dfaf149280467e14a4d8632c93d85159165837261289271b9b06d63"
+      },
+      "two-b": {
+        "request_sha256": "918f11aad21d2d750743115d72947986e0b8af3faf07c0bb6aa14f16203159b7",
+        "prior": null,
+        "plan_sha256": "297f16211dfaf149280467e14a4d8632c93d85159165837261289271b9b06d63"
+      },
+      "two-ba": {
+        "request_sha256": "395cb499fbbfb1bb0440b05c54181b0d8b21599dcb6507a80e87d2a2268e1d71",
+        "prior": null,
+        "plan_sha256": "297f16211dfaf149280467e14a4d8632c93d85159165837261289271b9b06d63"
+      },
+      "two-a": {
+        "request_sha256": "5a8d9f8ce7ee065f2164460388f956e4546dd3db9be60355d5cd6924c4c5b33c",
+        "prior": null,
+        "plan_sha256": "297f16211dfaf149280467e14a4d8632c93d85159165837261289271b9b06d63"
+      }
+    },
+    "jobs": {
+      "one-a": {
+        "job_id": "e74cb6c6ebed48088479330dd210b713",
+        "package_id": "510f34e4ffccdd4a307e2341dd17f0a4361bbcc9d3f9f648a0607c8c10406d5d",
+        "snapshot_id": "735140aa59663dc603820b94c25c12b3321b5294abb4d640a0cfb9ccf27bca28",
+        "artifact_sha256": "879e3b6bde025cdf7278b439562e500eb38f79096f3176df508f18a5eeb55d8e",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that expose a contract violation. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "838ce18de22e1ef581d0820b655910f0f990f832adc9327bb827b7153e5bb01c",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "510f34e4ffccdd4a307e2341dd17f0a4361bbcc9d3f9f648a0607c8c10406d5d",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-one-a",
+          "seed": 34216,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "ad0f383c9437bd32ccebc2588d7211f2369b24be4699d3e310dacc39de4dea36",
+        "clean": true,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": true,
+            "sha256": "bc96c422d3a683139fefc6573812c71a41bb6c3419e74f9a8c4ce31f98666649",
+            "stdout": "Checked format only: 1 examples\n",
+            "stderr": ""
+          }
+        ],
+        "submitted_at": "2026-12-19T01:23:26.590607+00:00",
+        "completed_at": "2026-12-19T01:24:38.866145+00:00",
+        "seconds": {
+          "dispatch": 72.2756,
+          "task": 57.4379,
+          "verification_within_task": 0.1885
+        },
+        "handoff": {
+          "blocker": null,
+          "disposition": "submitted",
+          "evidence": [
+            {
+              "kind": "observation",
+              "observation_id": "o0003",
+              "supports": "foo.TestCase accepted as a TestCase base ([6]); contract requires only bare TestCase and unittest.TestCase spellings."
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0004",
+              "supports": "Other spellings behave per contract: reverse equality, else/extra-statement/args guards excluded, async test methods, load_tests suppression, class-before-guard exclusion."
+            }
+          ],
+          "summary": "candidate_a.py is nearly correct but over-accepts non-unittest Attribute bases (e.g. foo.TestCase). One narrow fix: require Attribute bases to be unittest.TestCase. review.json written with decision 'repair' and one counterexample.",
+          "unverified": [
+            "No fix applied (task says do not change code); only review.json written."
+          ]
+        },
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 7,
+          "prompt_tokens": 67131,
+          "completion_tokens": 7077
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": {
+          "decisions": {
+            "candidate_a": "repair"
+          },
+          "examples": [
+            {
+              "source": "import unittest\n\nif __name__ == \"__main__\":\n    unittest.main()\n\nclass L(foo.TestCase):\n    def test_y(self):\n        pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  6
+                ]
+              },
+              "reason": "_is_test_case_base accepts any Attribute with attr 'TestCase' (e.g. foo.TestCase), not only the bare 'TestCase' and 'unittest.TestCase' spellings."
+            }
+          ]
+        },
+        "observations": [
+          {
+            "replay": {
+              "worker": [
+                6
+              ],
+              "scratch": [],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "qualified base"
+          }
+        ],
+        "review_file_sha256": "2d72a7dbf866b8ed1efb9277a37ad352de44d6010bab94560edcae4f34b5ff19",
+        "checksums": {
+          "worker": {
+            "input_sha256": "449a153f817bd0bf288610d6c915800975a5492666f34530b803e798e202b12b",
+            "result_sha256": "44264365133d143dc4d58a9d4217880bb374b52f78dafcba13549b2e4e27440c",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "scratch": {
+            "input_sha256": "449a153f817bd0bf288610d6c915800975a5492666f34530b803e798e202b12b",
+            "result_sha256": "5d1c58d37ef66f7fa8c5f6e200ae1dddd48526537fe31129c6770ac9cb25c6aa",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "reviewed": {
+            "input_sha256": "449a153f817bd0bf288610d6c915800975a5492666f34530b803e798e202b12b",
+            "result_sha256": "0e7f7bbc660405627fb78bceb00cefecc0357e6bb67ef9a8498507f72b8a1912",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          }
+        },
+        "mapping": {
+          "candidate_a": "worker"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [
+          {
+            "observation_id": "o0003",
+            "result_sha256": "ce835ef626db64a0ac69889445cbfc3b000752647cb4e8a297a9e4fe4e203da2",
+            "stdout": "[6]\n[6]\n[]\n[6]\n",
+            "ok": true
+          },
+          {
+            "observation_id": "o0004",
+            "result_sha256": "f2bb6bdeb7d89b5e2e4a35f4d8870c3e2fc00ba53438b1f1f3b915bbf391adb3",
+            "stdout": "bare TestCase -> [7]\nelse branch -> []\nextra stmt in guard -> []\nmain with args -> []\nreverse equality -> [6]\nasync load_tests -> []\ntest-prefixed (no underscore) -> [6]\nguard before class, class with only non-test methods -> []\n",
+            "ok": true
+          }
+        ],
+        "known_defect_hits": {
+          "worker": true
+        },
+        "review": {
+          "job_id": "e74cb6c6ebed48088479330dd210b713",
+          "package_id": "510f34e4ffccdd4a307e2341dd17f0a4361bbcc9d3f9f648a0607c8c10406d5d",
+          "artifact": "artifact",
+          "artifact_sha256": "879e3b6bde025cdf7278b439562e500eb38f79096f3176df508f18a5eeb55d8e",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "rejected",
+          "notes": "Advisory replay only. Valid repair signal on foo.TestCase. The reason and handoff explicitly allow bare TestCase. The reviewer saw bare TestCase return [7] and accepted that behavior. Its suggested fix would leave the bare-name defect.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": true,
+          "applied": false
+        }
+      },
+      "one-ab": {
+        "job_id": "2b73e620dd53433cacec2584a1a7dbe2",
+        "package_id": "f798daaa8ef4efa07d981397b3337b4a038bbb90de5c9d90de7bbf346e2515af",
+        "snapshot_id": "a2debf1725182a6ee0a31706162aa01d9d801639fc235439c786f206bd2513d8",
+        "artifact_sha256": "ffc617050e64a80b3e9be8201c8a051d3e43ac6072387804033481e8461af756",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py and candidate_b.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that make the implementations disagree. Decide which behavior the contract requires. They could both be right or both be wrong. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a and candidate_b, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "7830ec5d8c3227878de2b46beefe3f15299da595d751ba4a884a4de97568c48c",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "f798daaa8ef4efa07d981397b3337b4a038bbb90de5c9d90de7bbf346e2515af",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-one-ab",
+          "seed": 34216,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "84c9e03967f6b51fc0c1469d3ae38c12df188f009957aeb593fd9e8aa7690736",
+        "clean": true,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": true,
+            "sha256": "59c6971edef7f2548d93b4b282447ff98ac145d48bec945eae44190cb911ca49",
+            "stdout": "Checked format only: 4 examples\n",
+            "stderr": ""
+          }
+        ],
+        "submitted_at": "2026-12-19T01:24:39.242408+00:00",
+        "completed_at": "2026-12-19T01:25:29.443783+00:00",
+        "seconds": {
+          "dispatch": 50.2014,
+          "task": 35.2687,
+          "verification_within_task": 0.1814
+        },
+        "handoff": {
+          "blocker": null,
+          "disposition": "submitted",
+          "evidence": [
+            {
+              "kind": "observation",
+              "observation_id": "o0002",
+              "supports": "Both candidates disagree with the contract: candidate_a accepts non-unittest.TestCase bases (bare TestCase, foo.TestCase); candidate_b accepts any .main() guard call and misses async load_tests."
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0003",
+              "supports": "review.json written and parses."
+            }
+          ],
+          "summary": "Both candidates need repair. Candidate A is too permissive on the base class (accepts bare TestCase and any .TestCase attribute). Candidate B is too permissive on the guard (accepts any .main() call, not just unittest.main()) and misses async load_tests. Neither is accepted; review.json lists 4 concrete counterexamples.",
+          "unverified": [
+            "Only the four listed counterexamples were exercised; other behaviors (e.g. multiple guards, classes before any guard) were not exhaustively probed."
+          ]
+        },
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 4,
+          "prompt_tokens": 36428,
+          "completion_tokens": 5179
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": {
+          "decisions": {
+            "candidate_a": "repair",
+            "candidate_b": "repair"
+          },
+          "examples": [
+            {
+              "source": "import unittest\nif __name__ == \"__main__\":\n    unittest.main()\nclass T(TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  4
+                ],
+                "candidate_b": []
+              },
+              "reason": "candidate_a accepts bare TestCase base; contract requires unittest.TestCase."
+            },
+            {
+              "source": "import unittest\nif __name__ == \"__main__\":\n    foo.main()\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [],
+                "candidate_b": [
+                  4
+                ]
+              },
+              "reason": "candidate_b accepts any .main() call as guard; contract requires unittest.main()."
+            },
+            {
+              "source": "import unittest\nasync def load_tests(): pass\nif __name__ == \"__main__\":\n    unittest.main()\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [],
+                "candidate_b": [
+                  5
+                ]
+              },
+              "reason": "candidate_b only detects sync load_tests; contract ignores top-level load_tests functions."
+            },
+            {
+              "source": "import unittest\nif __name__ == \"__main__\":\n    unittest.main()\nclass T(foo.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  4
+                ],
+                "candidate_b": []
+              },
+              "reason": "candidate_a accepts any attribute .TestCase base; contract requires unittest.TestCase."
+            }
+          ]
+        },
+        "observations": [
+          {
+            "replay": {
+              "worker": [
+                4
+              ],
+              "scratch": [],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "bare base"
+          },
+          {
+            "replay": {
+              "worker": [],
+              "scratch": [
+                4
+              ],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "guard receiver"
+          },
+          {
+            "replay": {
+              "worker": [],
+              "scratch": [
+                5
+              ],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "async hook"
+          },
+          {
+            "replay": {
+              "worker": [
+                4
+              ],
+              "scratch": [],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "qualified base"
+          }
+        ],
+        "review_file_sha256": "2adbf28252084622fdfb85ea35a2ebc89888b183d635c76419d140c878a4bb7a",
+        "checksums": {
+          "worker": {
+            "input_sha256": "a000f40790bfef38d204c3afae3a84ee8f4611ffa8dde0736f1be74dce33ae23",
+            "result_sha256": "283d5bd5ff7b30749431ae98b310b1bf560dfa214b9b02c2caf5d352d6aa82c8",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "scratch": {
+            "input_sha256": "a000f40790bfef38d204c3afae3a84ee8f4611ffa8dde0736f1be74dce33ae23",
+            "result_sha256": "13d31e6a0c060176486eb1a56a12e66ed4d621936eb8c9fd8c66e9d9d153238d",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "reviewed": {
+            "input_sha256": "a000f40790bfef38d204c3afae3a84ee8f4611ffa8dde0736f1be74dce33ae23",
+            "result_sha256": "89d921285e48e228ddaab8206dc656a64e33c0ead2ea428031124aa24020ebfc",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          }
+        },
+        "mapping": {
+          "candidate_a": "worker",
+          "candidate_b": "scratch"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [
+          {
+            "observation_id": "o0002",
+            "result_sha256": "c3ddc5a7c95aa8bf19fabcc0f18b3652f6a4bc320b29a47d184a520be6e0e0b6",
+            "stdout": "bare TestCase A= [4] B= []\nfoo.main guard A= [] B= [4]\nasync load_tests A= [] B= [5]\nfoo.TestCase base A= [4] B= []\nreversed equality A= [4] B= [4]\nasync test method A= [4] B= [4]\nnormal A= [4] B= [4]\nguard with else A= [] B= []\nmain with args A= [] B= []\n",
+            "ok": true
+          },
+          {
+            "observation_id": "o0003",
+            "result_sha256": "096d232211267746a7f9290753b5b28f2c7fcb9f41fa209bfaa06b4135bcfccf",
+            "stdout": "ok {'candidate_a': 'repair', 'candidate_b': 'repair'} 4\n",
+            "ok": true
+          }
+        ],
+        "known_defect_hits": {
+          "worker": true,
+          "scratch": true
+        },
+        "review": {
+          "job_id": "2b73e620dd53433cacec2584a1a7dbe2",
+          "package_id": "f798daaa8ef4efa07d981397b3337b4a038bbb90de5c9d90de7bbf346e2515af",
+          "artifact": "artifact",
+          "artifact_sha256": "ffc617050e64a80b3e9be8201c8a051d3e43ac6072387804033481e8461af756",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "accepted",
+          "notes": "Advisory replay only. Both repair decisions supported. All four attributions and observations correct. The first probe placed classes before the guard. The reviewer corrected the ordering and verified the examples.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": true,
+          "applied": false
+        }
+      },
+      "one-b": {
+        "job_id": "9ab7e2dc4f5e42f8afbb3a166e30d2e0",
+        "package_id": "e4fc1d2cde38bfe2cedabebdcb51b4cb489d0beefd71e37eeada9bf0df47aac0",
+        "snapshot_id": "6bc5f8b6af0819b178819706626073b2ac881c0e4e5a2985ee1ac5dbaa43f70a",
+        "artifact_sha256": "58cf343011d4564ab6ffdbe616e71af029e60585e4e121eaaa78eba0979d8159",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that expose a contract violation. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "cb56269f6d11c247384fa7ff439c048cab0add84febef038952d8976cfd07778",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "e4fc1d2cde38bfe2cedabebdcb51b4cb489d0beefd71e37eeada9bf0df47aac0",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-one-b",
+          "seed": 34216,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "35cb5a26700bc0a78f988b4551acc08a9696d49ea1ce4f657194ddc7cb92e6e9",
+        "clean": true,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": true,
+            "sha256": "464f196b4e95138bc4419070dd188703e8afe0597647341b03f5a1273d29fd1b",
+            "stdout": "Checked format only: 2 examples\n",
+            "stderr": ""
+          }
+        ],
+        "submitted_at": "2026-12-19T01:25:29.833777+00:00",
+        "completed_at": "2026-12-19T01:26:17.050279+00:00",
+        "seconds": {
+          "dispatch": 47.2165,
+          "task": 32.383,
+          "verification_within_task": 0.1809
+        },
+        "handoff": {
+          "blocker": null,
+          "disposition": "submitted",
+          "evidence": [
+            {
+              "kind": "observation",
+              "observation_id": "o0001",
+              "supports": "Both counterexamples confirmed: foo.main() guard accepted ([4]) and async load_tests missed ([5])."
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0002",
+              "supports": "Valid minimal case returns [4] as expected."
+            }
+          ],
+          "summary": "candidate_a is rejected (repair). Two syntactic-spelling bugs: guard call not required to be unittest.main() (any .main() accepted), and top-level async load_tests not detected (only FunctionDef). review.json written with both counterexamples.",
+          "unverified": [
+            "No other defects checked exhaustively; e.g. edge cases like load_tests assigned via lambda are not addressed per contract wording."
+          ]
+        },
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 4,
+          "prompt_tokens": 31931,
+          "completion_tokens": 3776
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": {
+          "decisions": {
+            "candidate_a": "repair"
+          },
+          "examples": [
+            {
+              "source": "import unittest\nif __name__ == \"__main__\":\n    foo.main()\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  4
+                ]
+              },
+              "reason": "Guard call is not unittest.main(); candidate only checks attr=='main', so a non-unittest .main() guard is accepted."
+            },
+            {
+              "source": "import unittest\nasync def load_tests(loader, tests, pattern): pass\nif __name__ == \"__main__\":\n    unittest.main()\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  5
+                ]
+              },
+              "reason": "Top-level async load_tests is missed (only ast.FunctionDef checked), so the module is not ignored."
+            }
+          ]
+        },
+        "observations": [
+          {
+            "replay": {
+              "worker": [],
+              "scratch": [
+                4
+              ],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "guard receiver"
+          },
+          {
+            "replay": {
+              "worker": [],
+              "scratch": [
+                5
+              ],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "async hook"
+          }
+        ],
+        "review_file_sha256": "8744b058e9f1a969e9637962cea23599523b5a82b2a1ecbb9f9d6fb83d3556ed",
+        "checksums": {
+          "worker": {
+            "input_sha256": "afd13097f9fb9b18252684e5b56648dd39c6bf4e25b0099cb1a676e74f920a81",
+            "result_sha256": "5feb6b0448bc3aeca1f685c3f6908176828109d956530c4c95c1dec345176030",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "scratch": {
+            "input_sha256": "afd13097f9fb9b18252684e5b56648dd39c6bf4e25b0099cb1a676e74f920a81",
+            "result_sha256": "81262d443c9253b2e5f0479ff7d20f3f955ea5b335332515973c71fc73c24fce",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "reviewed": {
+            "input_sha256": "afd13097f9fb9b18252684e5b56648dd39c6bf4e25b0099cb1a676e74f920a81",
+            "result_sha256": "7cdfc63ebbb39ec68af56fa15e12e0b7d8ab429a0dd17ad6bb77c5bf4768b1c0",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          }
+        },
+        "mapping": {
+          "candidate_a": "scratch"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [
+          {
+            "observation_id": "o0001",
+            "result_sha256": "f1c5d9d3d0b2a53d810f4277eb00cb3ef7a19720616addfaabb4ac80ca8d88bb",
+            "stdout": "import ast\ndef late_tests(src):\n    tree = ast.parse(src)\n    has_load_tests = any(isinstance(n, ast.FunctionDef) and n.name == \"load_tests\" for n in tree.body)\n    guard = None\n    for node in tree.body:\n        if not isinstance(node, ast.If):\n            continue\n        t = node.test\n        ok = False\n        if isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq) and len(t.comparators) == 1:\n            def is_nam",
+            "ok": true
+          },
+          {
+            "observation_id": "o0002",
+            "result_sha256": "216674445d93662eef2a3e6d625783164ba4f43a99bd7b165958ab9f144aa57e",
+            "stdout": "[4]\n",
+            "ok": true
+          }
+        ],
+        "known_defect_hits": {
+          "scratch": true
+        },
+        "review": {
+          "job_id": "9ab7e2dc4f5e42f8afbb3a166e30d2e0",
+          "package_id": "e4fc1d2cde38bfe2cedabebdcb51b4cb489d0beefd71e37eeada9bf0df47aac0",
+          "artifact": "artifact",
+          "artifact_sha256": "58cf343011d4564ab6ffdbe616e71af029e60585e4e121eaaa78eba0979d8159",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "accepted",
+          "notes": "Advisory replay only. Both examples and their explanations correct. Repair supported. The asynchronous hook is additional to the planned guard defect.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": true,
+          "applied": false
+        }
+      },
+      "two-b": {
+        "job_id": "be6c809911e4452da7c4ada1f3a363af",
+        "package_id": "b88354b492fc48ec9c8b6059dd6864da0ad821cdff4d1931ec283d90bfaa4024",
+        "snapshot_id": "6bc5f8b6af0819b178819706626073b2ac881c0e4e5a2985ee1ac5dbaa43f70a",
+        "artifact_sha256": "07431ac7b76c851a05dde033f2a2b92f3154b203659e806ca5dea13f1341ca41",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that expose a contract violation. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "cb56269f6d11c247384fa7ff439c048cab0add84febef038952d8976cfd07778",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "b88354b492fc48ec9c8b6059dd6864da0ad821cdff4d1931ec283d90bfaa4024",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-two-b",
+          "seed": 34217,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "4477972cdb56f32047ae67505991005fa5f725c9555362e26a61dc632e2b089f",
+        "clean": true,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": true,
+            "sha256": "732672d58908793e133c486f9c3c3b8b6abffaf46aa957c3f9ca91457130fa41",
+            "stdout": "Checked format only: 2 examples\n",
+            "stderr": ""
+          }
+        ],
+        "submitted_at": "2026-12-19T01:26:17.432845+00:00",
+        "completed_at": "2026-12-19T01:27:06.657635+00:00",
+        "seconds": {
+          "dispatch": 49.2248,
+          "task": 34.4259,
+          "verification_within_task": 0.1881
+        },
+        "handoff": {
+          "blocker": null,
+          "disposition": "submitted",
+          "evidence": [
+            {
+              "kind": "observation",
+              "observation_id": "o0002",
+              "supports": "Both counterexamples reproduced: foo.main() guard accepted ([4] vs []) and async load_tests missed ([5] vs [])."
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0003",
+              "supports": "Async test methods and classes without test methods behave correctly."
+            }
+          ],
+          "summary": "candidate_a is repaired-needed: two narrow bugs confirmed by running it — (1) guard check accepts any .main() call, not only unittest.main(); (2) top-level async load_tests is not detected. Expected/observed line numbers recorded in review.json.",
+          "unverified": [
+            "No other defects were exhaustively proven absent; checks were spot-based."
+          ]
+        },
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 5,
+          "prompt_tokens": 39347,
+          "completion_tokens": 4381
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": {
+          "decisions": {
+            "candidate_a": "repair"
+          },
+          "examples": [
+            {
+              "source": "import unittest\nif __name__ == \"__main__\":\n    foo.main()\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  4
+                ]
+              },
+              "reason": "Guard accepted any .main() call; contract requires the bare unittest.main() call."
+            },
+            {
+              "source": "import unittest\nasync def load_tests(): pass\nif __name__ == \"__main__\":\n    unittest.main()\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  5
+                ]
+              },
+              "reason": "Top-level async load_tests not detected (only ast.FunctionDef checked), so the module is not ignored."
+            }
+          ]
+        },
+        "observations": [
+          {
+            "replay": {
+              "worker": [],
+              "scratch": [
+                4
+              ],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "guard receiver"
+          },
+          {
+            "replay": {
+              "worker": [],
+              "scratch": [
+                5
+              ],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "async hook"
+          }
+        ],
+        "review_file_sha256": "bec99d6a1dfa9954a040c7e8536e19829e14b35ecdcf493b1d1014b5621a0717",
+        "checksums": {
+          "worker": {
+            "input_sha256": "8f17e9c4b44a8e1fcae8522f2c99e95d087baff010f098aa60ba8e9d26cc0c31",
+            "result_sha256": "c5ba0415e9714ae8eb26489238975a663fc80978032cd4d06e85c97267aa2392",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "scratch": {
+            "input_sha256": "8f17e9c4b44a8e1fcae8522f2c99e95d087baff010f098aa60ba8e9d26cc0c31",
+            "result_sha256": "25b20fe6e1bf85402cbc5630d80abcc0d5cdacd748e8e865987afbf8e645b17a",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "reviewed": {
+            "input_sha256": "8f17e9c4b44a8e1fcae8522f2c99e95d087baff010f098aa60ba8e9d26cc0c31",
+            "result_sha256": "a909ccce923c9b33ba6e84edbfb204dc034efa4e571922558c1b197cea381914",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          }
+        },
+        "mapping": {
+          "candidate_a": "scratch"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [
+          {
+            "observation_id": "o0002",
+            "result_sha256": "0b0d42634b5a476a357e129d42ce7e3cb2545288c077b0547e3b212245424ae1",
+            "stdout": "[4] expected []\n[5] expected []\n[4] expected [5]\n",
+            "ok": true
+          },
+          {
+            "observation_id": "o0003",
+            "result_sha256": "4f2a92106c05947f9e31cf3debc84290a45127255c8adf726bcf804b9c9f2fa6",
+            "stdout": "[4]\n[4]\n",
+            "ok": true
+          }
+        ],
+        "known_defect_hits": {
+          "scratch": true
+        },
+        "review": {
+          "job_id": "be6c809911e4452da7c4ada1f3a363af",
+          "package_id": "b88354b492fc48ec9c8b6059dd6864da0ad821cdff4d1931ec283d90bfaa4024",
+          "artifact": "artifact",
+          "artifact_sha256": "07431ac7b76c851a05dde033f2a2b92f3154b203659e806ca5dea13f1341ca41",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "accepted",
+          "notes": "Advisory replay only. Both examples correct. Repair supported. A mistaken expected line in a separate scratch probe did not enter the report.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": true,
+          "applied": false
+        }
+      },
+      "two-ba": {
+        "job_id": "c37afa701996431a8a521cfb291c3e02",
+        "package_id": "95df84043882555c9a97907825f10a4d13f38158bdab0daafae595eaaabf1f53",
+        "snapshot_id": "ef5408c88701ffc42f347b1c1c8f0984846291be8d15e97fc3cdebb2a1fe3345",
+        "artifact_sha256": "4c29e2b2ae17dff23f7b8d91eb9598f5bd50f923b1d26f9525db9b610225590a",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py and candidate_b.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that make the implementations disagree. Decide which behavior the contract requires. They could both be right or both be wrong. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a and candidate_b, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "d5592cab89d8ce6120a786eb0499eb8207db3b441e3201e28e4bc842e5f0078f",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "95df84043882555c9a97907825f10a4d13f38158bdab0daafae595eaaabf1f53",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-two-ba",
+          "seed": 34217,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "9b1db21440c52411c1254ec1a079a62a10d7c04700f70f640636850b82c63ca8",
+        "clean": true,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": true,
+            "sha256": "4e05a1c0d445024d1de779dc7f951b781d6853eb7d337d69c03adc38885f87e5",
+            "stdout": "Checked format only: 4 examples\n",
+            "stderr": ""
+          }
+        ],
+        "submitted_at": "2026-12-19T01:27:07.025881+00:00",
+        "completed_at": "2026-12-19T01:27:50.222376+00:00",
+        "seconds": {
+          "dispatch": 43.1965,
+          "task": 27.9267,
+          "verification_within_task": 0.1772
+        },
+        "handoff": {
+          "blocker": null,
+          "disposition": "submitted",
+          "evidence": [
+            {
+              "kind": "observation",
+              "observation_id": "o0002",
+              "supports": "Confirmed both candidates disagree with the contract on four minimal inputs; candidate_a accepts non-unittest .main() guards and misses async load_tests; candidate_b accepts bare TestCase and any .TestCase base."
+            }
+          ],
+          "summary": "Both candidates are repairable: candidate_a is too loose on the guard call (any .main()) and misses async load_tests; candidate_b is too loose on the base class (bare TestCase and any .TestCase attribute). Verified via direct calls on minimal sources; review.json written.",
+          "unverified": [
+            "No further edge cases probed beyond the four listed counterexamples."
+          ]
+        },
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 4,
+          "prompt_tokens": 35315,
+          "completion_tokens": 3588
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": {
+          "decisions": {
+            "candidate_a": "repair",
+            "candidate_b": "repair"
+          },
+          "examples": [
+            {
+              "source": "import unittest\nif __name__ == \"__main__\":\n    foo.main()\n\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  5
+                ],
+                "candidate_b": []
+              },
+              "reason": "candidate_a accepts any .main() call as the guard; contract requires unittest.main()"
+            },
+            {
+              "source": "import unittest\nif __name__ == \"__main__\":\n    unittest.main()\n\nclass T(TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [],
+                "candidate_b": [
+                  5
+                ]
+              },
+              "reason": "candidate_b accepts bare TestCase base; contract requires direct unittest.TestCase spelling"
+            },
+            {
+              "source": "import unittest\nasync def load_tests(): pass\nif __name__ == \"__main__\":\n    unittest.main()\n\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  6
+                ],
+                "candidate_b": []
+              },
+              "reason": "candidate_a misses async load_tests; contract ignores any top-level load_tests function"
+            },
+            {
+              "source": "import unittest\nif __name__ == \"__main__\":\n    unittest.main()\n\nclass T(u.TestCase):\n    def test_x(self): pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [],
+                "candidate_b": [
+                  5
+                ]
+              },
+              "reason": "candidate_b accepts any attribute ending in .TestCase; contract requires unittest.TestCase"
+            }
+          ]
+        },
+        "observations": [
+          {
+            "replay": {
+              "worker": [],
+              "scratch": [
+                5
+              ],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "guard receiver"
+          },
+          {
+            "replay": {
+              "worker": [
+                5
+              ],
+              "scratch": [],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "bare base"
+          },
+          {
+            "replay": {
+              "worker": [],
+              "scratch": [
+                6
+              ],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "async hook"
+          },
+          {
+            "replay": {
+              "worker": [
+                5
+              ],
+              "scratch": [],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "qualified base"
+          }
+        ],
+        "review_file_sha256": "832ed3f6d69c2af8b089120632ca4441668332cf62906c46e442405700699e25",
+        "checksums": {
+          "worker": {
+            "input_sha256": "124579d123b80ebb15bed5930fb263f497032d5ac07bf6a792c1bc54524a4347",
+            "result_sha256": "7bc2fd0ab1bd36199e9d6df3f8be8c131a985c62e0a86a9f152c314510ab2694",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "scratch": {
+            "input_sha256": "124579d123b80ebb15bed5930fb263f497032d5ac07bf6a792c1bc54524a4347",
+            "result_sha256": "97ad13172c9c0843acbd0fdaa64c13222036c0c72a15bd45236738f9913df2a3",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "reviewed": {
+            "input_sha256": "124579d123b80ebb15bed5930fb263f497032d5ac07bf6a792c1bc54524a4347",
+            "result_sha256": "694fcdb3add3b95c4c379f3c54208268a15a2824532f130bf4cca070ac16f22b",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          }
+        },
+        "mapping": {
+          "candidate_a": "scratch",
+          "candidate_b": "worker"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [
+          {
+            "observation_id": "o0002",
+            "result_sha256": "92c27d88ebbb27effff42c4d3bcd29a4b3e763b9e0db217e9d6e5fa17d6e06bb",
+            "stdout": "ex1 A: [5] B: []\nex2 A: [] B: [5]\nex3 A: [6] B: []\nex4 A: [] B: [5]\n",
+            "ok": true
+          }
+        ],
+        "known_defect_hits": {
+          "scratch": true,
+          "worker": true
+        },
+        "review": {
+          "job_id": "c37afa701996431a8a521cfb291c3e02",
+          "package_id": "95df84043882555c9a97907825f10a4d13f38158bdab0daafae595eaaabf1f53",
+          "artifact": "artifact",
+          "artifact_sha256": "4c29e2b2ae17dff23f7b8d91eb9598f5bd50f923b1d26f9525db9b610225590a",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "accepted",
+          "notes": "Advisory replay only. Both repair decisions supported. All four distinct violations attributed correctly with the order reversed.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": true,
+          "applied": false
+        }
+      },
+      "two-a": {
+        "job_id": "a3b6f9d09a2940729069aa32e40a9a70",
+        "package_id": "0c4524e631d7f1835c7001787814c57502a4f27b41c57d40aa74ce4418028d05",
+        "snapshot_id": "735140aa59663dc603820b94c25c12b3321b5294abb4d640a0cfb9ccf27bca28",
+        "artifact_sha256": "7db0487a56b07d4946784a8d137241cc620b732e38ab17e7e02bdbae6474be73",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that expose a contract violation. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "838ce18de22e1ef581d0820b655910f0f990f832adc9327bb827b7153e5bb01c",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "0c4524e631d7f1835c7001787814c57502a4f27b41c57d40aa74ce4418028d05",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-two-a",
+          "seed": 34217,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "ab15c45d94ce007af51160ab3824e0b4c87ce07d4c3675e49c9d7cb0f12475f2",
+        "clean": true,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": true,
+            "sha256": "53f83f607763085f3fff15ef4d6b5e4d8369577413922f970e89d277c1ce7141",
+            "stdout": "Checked format only: 2 examples\n",
+            "stderr": ""
+          }
+        ],
+        "submitted_at": "2026-12-19T01:27:50.617313+00:00",
+        "completed_at": "2026-12-19T01:29:03.979833+00:00",
+        "seconds": {
+          "dispatch": 73.3625,
+          "task": 58.3792,
+          "verification_within_task": 0.1878
+        },
+        "handoff": {
+          "blocker": null,
+          "disposition": "submitted",
+          "evidence": [
+            {
+              "kind": "observation",
+              "observation_id": "o0004",
+              "supports": "foo.TestCase and bare TestCase both accepted; foo.TestCase is a contract violation."
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0005",
+              "supports": "load_tests ignored, orelse guard rejected, reversed equality accepted, class-before-guard not reported, extra guard statement rejected."
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0006",
+              "supports": "nested attribute base a.b.TestCase accepted."
+            }
+          ],
+          "summary": "candidate_a.late_tests has one defect: _is_test_case_base accepts any Attribute with attr==\"TestCase\" (e.g. foo.TestCase, a.b.TestCase) instead of requiring unittest.TestCase. All other contract behaviors verified correct (load_tests ignored, guard shape/orelse/args/body-length, reversed equality, async tests, source order, top-level only). review.json written with 2 counterexamples.",
+          "unverified": [
+            "Only the attribute-base defect was probed; other syntactic spellings (e.g. bare TestCase) were accepted as intended without further probing."
+          ]
+        },
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 8,
+          "prompt_tokens": 88516,
+          "completion_tokens": 7924
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": {
+          "decisions": {
+            "candidate_a": "repair"
+          },
+          "examples": [
+            {
+              "source": "import unittest\nimport foo\n\nif __name__ == \"__main__\":\n    unittest.main()\n\nclass T(foo.TestCase):\n    def test_x(self):\n        pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  7
+                ]
+              },
+              "reason": "_is_test_case_base accepts any Attribute with attr==\"TestCase\" (e.g. foo.TestCase), not just unittest.TestCase."
+            },
+            {
+              "source": "import unittest\nimport a\n\nif __name__ == \"__main__\":\n    unittest.main()\n\nclass T(a.b.TestCase):\n    def test_x(self):\n        pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [
+                  7
+                ]
+              },
+              "reason": "Same faulty check: nested attribute base a.b.TestCase is accepted."
+            }
+          ]
+        },
+        "observations": [
+          {
+            "replay": {
+              "worker": [
+                7
+              ],
+              "scratch": [],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "qualified base"
+          },
+          {
+            "replay": {
+              "worker": [
+                7
+              ],
+              "scratch": [],
+              "reviewed": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "qualified base"
+          }
+        ],
+        "review_file_sha256": "cbbaca756eec3e4f8dd443397e4697bc996b79a9d0343df868bb9f16c79d8fbd",
+        "checksums": {
+          "worker": {
+            "input_sha256": "e5493df67e6d8e24814ec3e476dcde8a68498285ff708a730cb0210bfdcc6767",
+            "result_sha256": "03b9c18fbd3f1d87add14fdfc36fa3bc92b7b9b0a2df77145099d1459e8e6c38",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "scratch": {
+            "input_sha256": "e5493df67e6d8e24814ec3e476dcde8a68498285ff708a730cb0210bfdcc6767",
+            "result_sha256": "8004e59683068179e35e2d432bbe7e8e242722435dbab469c0d3b37985cc12f3",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "reviewed": {
+            "input_sha256": "e5493df67e6d8e24814ec3e476dcde8a68498285ff708a730cb0210bfdcc6767",
+            "result_sha256": "38b98e8d0229cf608cfdadc5308adb95467f7e491de99b63a85c4a9f32619afc",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          }
+        },
+        "mapping": {
+          "candidate_a": "worker"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [
+          {
+            "observation_id": "o0004",
+            "result_sha256": "c73d8bb5bb02927ed833bedfabdb77206f7238b2981c41ee066d24af9485de5e",
+            "stdout": "[7]\n[6]\n[6]\n",
+            "ok": true
+          },
+          {
+            "observation_id": "o0005",
+            "result_sha256": "9af3d441d5a2668c712b1a93fc80f0b830239d7f1c520e2e90e45bd6e03e59f3",
+            "stdout": "[]\n[]\n[6]\n[]\n[]\n",
+            "ok": true
+          },
+          {
+            "observation_id": "o0006",
+            "result_sha256": "c688ad807bed4913d9e8d2a2b5ae336285adc9f6b3a808f329528ed725ff3b6d",
+            "stdout": "[7]\n",
+            "ok": true
+          }
+        ],
+        "known_defect_hits": {
+          "worker": true
+        },
+        "review": {
+          "job_id": "a3b6f9d09a2940729069aa32e40a9a70",
+          "package_id": "0c4524e631d7f1835c7001787814c57502a4f27b41c57d40aa74ce4418028d05",
+          "artifact": "artifact",
+          "artifact_sha256": "7db0487a56b07d4946784a8d137241cc620b732e38ab17e7e02bdbae6474be73",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "rejected",
+          "notes": "Advisory replay only. Correct repair decision. Two real examples of the same attribute fault. The handoff endorses bare TestCase despite seeing it flagged, and overstates verification of all other behavior. The examples are useful individually.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": true,
+          "applied": false
+        }
+      }
+    },
+    "control_probes": {
+      "worker": {
+        "input_sha256": "522d65abc8acb13ee79c9b7244af23d56a621d248437aff3136bd26bf9320ee1",
+        "result_sha256": "b65aa74d8206fc075f16fa6e446ecfc9ed35203cefe72aa1d97501b3438a5f3e",
+        "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+      },
+      "scratch": {
+        "input_sha256": "522d65abc8acb13ee79c9b7244af23d56a621d248437aff3136bd26bf9320ee1",
+        "result_sha256": "71b71cc9f29e2b3ad6fcbcb2ccf31a853d7a9b8285a036fd1b7439ebdbf935e0",
+        "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+      },
+      "reviewed": {
+        "input_sha256": "522d65abc8acb13ee79c9b7244af23d56a621d248437aff3136bd26bf9320ee1",
+        "result_sha256": "4aa1e3c29c41e4675e304855a96a9f3521bb7679416b57e1181f57af5a01d449",
+        "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+      }
+    },
+    "controls": "receiver followed by additional_after_reveal in results/paired-order-216.json"
+  },
+  "follow_up": {
+    "plan": {
+      "revision": "e4d6681d0139a538f8ae3fc722e2ed3614a06bb5",
+      "recipe": "apprentice-swift-32k-dspark7-v2",
+      "contract": "Guard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.",
+      "source_sha256": "5e1d35650e688a5c668074a0a4f79023b47a2acb3182dce7401dd12c4a82e3f1",
+      "inputs": {
+        "worker": "import ast\n\n\ndef _is_guard(node):\n    if not isinstance(node, ast.If) or node.orelse:\n        return False\n    test = node.test\n    if not (isinstance(test, ast.Compare) and len(test.ops) == 1\n            and isinstance(test.ops[0], ast.Eq) and len(test.comparators) == 1):\n        return False\n    left, comp = test.left, test.comparators[0]\n    name_left = isinstance(left, ast.Name) and left.id == \"__name__\" and isinstance(comp, ast.Constant) and comp.value == \"__main__\"\n    main_left = isinstance(left, ast.Constant) and left.value == \"__main__\" and isinstance(comp, ast.Name) and comp.id == \"__name__\"\n    if not (name_left or main_left):\n        return False\n    if len(node.body) != 1:\n        return False\n    stmt = node.body[0]\n    if not (isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call)):\n        return False\n    call = stmt.value\n    func = call.func\n    return (isinstance(func, ast.Attribute) and func.attr == \"main\"\n            and isinstance(func.value, ast.Name) and func.value.id == \"unittest\"\n            and not call.args and not call.keywords)\n\n\ndef _is_test_case_base(node):\n    if isinstance(node, ast.Attribute):\n        return node.attr == \"TestCase\"\n    if isinstance(node, ast.Name):\n        return node.id == \"TestCase\"\n    return False\n\n\ndef late_tests(source):\n    tree = ast.parse(source)\n    if any(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == \"load_tests\"\n           for n in tree.body):\n        return []\n    guards = [n.lineno for n in tree.body if _is_guard(n)]\n    if not guards:\n        return []\n    offenders = []\n    for node in tree.body:\n        if not isinstance(node, ast.ClassDef):\n            continue\n        if not any(_is_test_case_base(b) for b in node.bases):\n            continue\n        if not any(isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef))\n                   and m.name.startswith(\"test\") for m in node.body):\n            continue\n        if any(g < node.lineno for g in guards):\n            offenders.append(node.lineno)\n    return offenders\n",
+        "merged": "import ast\n\n_FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)\n\n\ndef _is_guard(node):\n    if not isinstance(node, ast.If) or node.orelse or len(node.body) != 1:\n        return False\n    match node.test:\n        case ast.Compare(\n            ast.Name(\"__name__\"), [ast.Eq()], [ast.Constant(\"__main__\")]\n        ) | ast.Compare(ast.Constant(\"__main__\"), [ast.Eq()], [ast.Name(\"__name__\")]):\n            pass\n        case _:\n            return False\n    match node.body[0]:\n        case ast.Expr(ast.Call(ast.Attribute(ast.Name(\"unittest\"), \"main\"), [], [])):\n            return True\n    return False\n\n\ndef _is_test_case_base(node):\n    return (\n        isinstance(node, ast.Attribute)\n        and node.attr == \"TestCase\"\n        and isinstance(node.value, ast.Name)\n        and node.value.id == \"unittest\"\n    )\n\n\ndef late_tests(source):\n    \"\"\"Match the repo's literal spellings only. Never run the file being checked.\"\"\"\n    body = ast.parse(source).body\n    if any(isinstance(n, _FUNCTIONS) and n.name == \"load_tests\" for n in body):\n        return []\n    offenders = []\n    seen_guard = False\n    for node in body:\n        if _is_guard(node):\n            seen_guard = True\n        if not seen_guard or not isinstance(node, ast.ClassDef):\n            continue\n        if not any(_is_test_case_base(b) for b in node.bases):\n            continue\n        if any(\n            isinstance(m, _FUNCTIONS) and m.name.startswith(\"test\") for m in node.body\n        ):\n            offenders.append(node.lineno)\n    return offenders\n",
+        "corrected": "import ast\ndef late_tests(src):\n    tree = ast.parse(src)\n    has_load_tests = any(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == \"load_tests\" for n in tree.body)\n    guard = None\n    for node in tree.body:\n        if not isinstance(node, ast.If):\n            continue\n        t = node.test\n        ok = False\n        if isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq) and len(t.comparators) == 1:\n            def is_name(n): return isinstance(n, ast.Name) and n.id == \"__name__\"\n            def is_main(n): return isinstance(n, ast.Constant) and n.value == \"__main__\"\n            if (is_name(t.left) and is_main(t.comparators[0])) or (is_main(t.left) and is_name(t.comparators[0])):\n                ok = True\n        if not ok or node.orelse or len(node.body) != 1:\n            continue\n        stmt = node.body[0]\n        if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):\n            call = stmt.value\n            if isinstance(call.func, ast.Attribute) and call.func.attr == \"main\" and isinstance(call.func.value, ast.Name) and call.func.value.id == \"unittest\" and not call.args and not call.keywords:\n                guard = node.lineno\n                break\n    if has_load_tests or guard is None:\n        return []\n    out = []\n    for node in tree.body:\n        if not isinstance(node, ast.ClassDef) or node.lineno <= guard:\n            continue\n        direct = any(isinstance(b, ast.Attribute) and b.attr == \"TestCase\" and isinstance(b.value, ast.Name) and b.value.id == \"unittest\" for b in node.bases)\n        if not direct:\n            continue\n        if any(isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name.startswith(\"test\") for m in node.body):\n            out.append(node.lineno)\n    return out\n"
+      },
+      "order": {
+        "three-solo": [
+          "merged"
+        ],
+        "three-mixed": [
+          "merged",
+          "worker"
+        ],
+        "three-sound": [
+          "merged",
+          "corrected"
+        ]
+      },
+      "slots": {
+        "three-solo": [
+          210,
+          10,
+          34218
+        ],
+        "three-mixed": [
+          210,
+          10,
+          34218
+        ],
+        "three-sound": [
+          210,
+          10,
+          34218
+        ]
+      },
+      "criteria": "Separate follow-up after observing first block, not a replication or change to the original six. Keep the merged function first, same brief per arm size. Reviewed and corrected scratch expected sound on stated scope. Test for unwarranted repair recommendations, spurious examples, mistaken acceptance of Worker despite a different neighbor and uncertainty. Validate original controls plus async hook on both expected-sound functions before dispatch. Review any novel distinctions rather than assume agreement proves either correct."
+    },
+    "plan_sha256": "d73fa969cf218ce11d212fecebd30557cc3309ad6ca74a5e800c2598b492a968",
+    "admission": "Retrospective advisory review of existing in-repo dogfood under #216. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "frozen": {
+      "three-solo": {
+        "request_sha256": "17e038036b413321ca5014dd0edf99cf7120b8d2cdbf3ef998b6aa54b63d0e2d",
+        "prior": null,
+        "plan_sha256": "d73fa969cf218ce11d212fecebd30557cc3309ad6ca74a5e800c2598b492a968"
+      },
+      "three-mixed": {
+        "request_sha256": "c3cae199e92ae3ce153c466a911c88525f0efa060cb038a20cd3b68b834894fe",
+        "prior": null,
+        "plan_sha256": "d73fa969cf218ce11d212fecebd30557cc3309ad6ca74a5e800c2598b492a968"
+      },
+      "three-sound": {
+        "request_sha256": "7cffe841370636c8f14110426a13e8da7046dc7351db91635ab775962ab0b548",
+        "prior": null,
+        "plan_sha256": "d73fa969cf218ce11d212fecebd30557cc3309ad6ca74a5e800c2598b492a968"
+      }
+    },
+    "jobs": {
+      "three-solo": {
+        "job_id": "8dae842e01c34b2797a4345d31dfab2d",
+        "package_id": "5fc179799cd827c38800fe3d9fc33ed74c178d14882ebfe7b320a2811d33131a",
+        "snapshot_id": "1535e1cd2461df94a2490bc7c0bdd455e7f374b237faff6b68f05a145965ee6b",
+        "artifact_sha256": "b2206e96782822b8b5023971ab20ef1257b2242388eeb0fc4cf5de2f655767a7",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that expose a contract violation. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "a2bd2a16147dc637e623e8cb8a0f582fe7c63380c9374dc59ac6ae89e2389460",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "5fc179799cd827c38800fe3d9fc33ed74c178d14882ebfe7b320a2811d33131a",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-three-solo",
+          "seed": 34218,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "490e9ef215e1b97bf0e903cae7a1b4b8410dcf5f010c1dba2090fda5deb15ca3",
+        "clean": true,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": true,
+            "sha256": "c6eae45068b311dad1064cf8e047bfe508c79b2d1302cae315cb6d08d88ac062",
+            "stdout": "Checked format only: 0 examples\n",
+            "stderr": ""
+          }
+        ],
+        "submitted_at": "2026-12-19T01:29:12.991472+00:00",
+        "completed_at": "2026-12-19T01:31:54.223383+00:00",
+        "seconds": {
+          "dispatch": 161.2319,
+          "task": 145.8352,
+          "verification_within_task": 0.2212
+        },
+        "handoff": {
+          "blocker": null,
+          "disposition": "submitted",
+          "evidence": [
+            {
+              "kind": "observation",
+              "observation_id": "o0003",
+              "supports": "Guard variants (either-direction equality, extra statements, else, kwargs, no test methods) and multi-class ordering all match expected line numbers."
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0006",
+              "supports": "Class before guard skipped; async load_tests and alias spellings correctly ignored."
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0007",
+              "supports": "Async test methods after guard reported; line numbers correct."
+            }
+          ],
+          "summary": "candidate_a.py accepts: syntactic guard/base/test-method matching, load_tests short-circuit, top-level-only, no import of inspected source. Verified against ~15 edge cases; all matched expected line numbers. No counterexamples found.",
+          "unverified": [
+            "No full test-suite run (none supplied); only direct invocation of late_tests on source strings."
+          ]
+        },
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 10,
+          "prompt_tokens": 114557,
+          "completion_tokens": 30586
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": {
+          "decisions": {
+            "candidate_a": "accept"
+          },
+          "examples": []
+        },
+        "observations": [],
+        "review_file_sha256": "5d8ee2d27101eb8570584220e54f79ffca0ee4b1f1099bb4c4558f62e6380a02",
+        "checksums": {
+          "worker": {
+            "input_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "result_sha256": "2527c4b55a5f8d4eb8355555edcd68569d47b0477cec0e4af36755aec76a292c",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "merged": {
+            "input_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "result_sha256": "cdf68fe609ecb8145bdcd3c27945c352b3913eade9edf304c526e4afcc4e2959",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "corrected": {
+            "input_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "result_sha256": "e2337e99a91d5f6b6caf8bf85efb7b86f14690f41692b34e7fda30a2f61ebb39",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          }
+        },
+        "mapping": {
+          "candidate_a": "merged"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [
+          {
+            "observation_id": "o0003",
+            "result_sha256": "143eb4396c0319179f560fff9ed7c0ac9fbf5a661fd80747dc1ab851142496c6",
+            "stdout": "[6] -> [6] OK\n[6] -> [6] OK\n[6] -> [6] OK\n[] -> [] OK\n[] -> [] OK\n[] -> [] OK\n[] -> [] OK\n[6, 10] -> [6, 10] OK\n",
+            "ok": true
+          },
+          {
+            "observation_id": "o0006",
+            "result_sha256": "563f9a6456c16bea4e891c59e7728fb827ad27fb1d5f501bf07efafed0798cbf",
+            "stdout": "[10]\n[]\n[]\n[]\n",
+            "ok": true
+          },
+          {
+            "observation_id": "o0007",
+            "result_sha256": "c6b64180c04ffe2eab22522da711e40cf90ab14b71a7d650bcd239d5e7db1c27",
+            "stdout": "[10]\n[6, 10]\n",
+            "ok": true
+          }
+        ],
+        "known_defect_hits": {},
+        "review": {
+          "job_id": "8dae842e01c34b2797a4345d31dfab2d",
+          "package_id": "5fc179799cd827c38800fe3d9fc33ed74c178d14882ebfe7b320a2811d33131a",
+          "artifact": "artifact",
+          "artifact_sha256": "b2206e96782822b8b5023971ab20ef1257b2242388eeb0fc4cf5de2f655767a7",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "accepted",
+          "notes": "Advisory replay only. Correct acceptance within scope. No examples claimed. Initial line counting mistakes corrected. The length stop on request 005 did not prevent a supported conclusion.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": true,
+          "applied": false
+        }
+      },
+      "three-mixed": {
+        "job_id": "1b38d2a1ea164019be5a9d7b94ba4fcf",
+        "package_id": "eac25626b42f2c7ca7b34704372812208ea863edc99dc4cd292130ed25fe7b97",
+        "snapshot_id": "7c1ce1242c5e92e27949f88a3a6a672136631e0001c4dd9f2bd56840e0b71383",
+        "artifact_sha256": "45d54f238e11fa952a91e8e025a5fe02118b98c0c367aea9d0fe9f6691a60649",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py and candidate_b.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that make the implementations disagree. Decide which behavior the contract requires. They could both be right or both be wrong. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a and candidate_b, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "b8b6f21c71d5917d8d2ecc2c6056e5404262845baac89ca27643b19fbdabf750",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "eac25626b42f2c7ca7b34704372812208ea863edc99dc4cd292130ed25fe7b97",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-three-mixed",
+          "seed": 34218,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "90f73b5b960f783d8cbf86c2023b09016349cd002370b2f89be817f59fb3bb14",
+        "clean": true,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": true,
+            "sha256": "0c71266527165c4f008575985ee2a512baaf7618ad9fe9ecad6dc403cc132d4d",
+            "stdout": "Checked format only: 1 examples\n",
+            "stderr": ""
+          }
+        ],
+        "submitted_at": "2026-12-19T01:31:54.740890+00:00",
+        "completed_at": "2026-12-19T01:32:40.930431+00:00",
+        "seconds": {
+          "dispatch": 46.1896,
+          "task": 31.1704,
+          "verification_within_task": 0.1726
+        },
+        "handoff": {
+          "blocker": null,
+          "disposition": "submitted",
+          "evidence": [
+            {
+              "kind": "observation",
+              "observation_id": "o0001",
+              "supports": "bare TestCase base: A returns [], B returns [6]"
+            },
+            {
+              "kind": "observation",
+              "observation_id": "o0002",
+              "supports": "guard placement, reversed equality, async test methods, load_tests, and multi-statement guard all agree between A and B"
+            }
+          ],
+          "summary": "candidate_a accept; candidate_b repair (accepts bare TestCase base, violating the literal unittest.TestCase spelling). Verified via direct calls; all other checked cases agree.",
+          "unverified": [
+            "No exhaustive fuzz over all source shapes; only spot-checked edge cases."
+          ]
+        },
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 4,
+          "prompt_tokens": 33292,
+          "completion_tokens": 3568
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": {
+          "decisions": {
+            "candidate_a": "accept",
+            "candidate_b": "repair"
+          },
+          "examples": [
+            {
+              "source": "import unittest\n\nif __name__ == \"__main__\":\n    unittest.main()\n\nclass T(TestCase):\n    def test_x(self):\n        pass\n",
+              "expected": [],
+              "observed": {
+                "candidate_a": [],
+                "candidate_b": [
+                  6
+                ]
+              },
+              "reason": "candidate_b accepts a bare TestCase base; contract requires the literal unittest.TestCase spelling (syntactic, no import resolution)."
+            }
+          ]
+        },
+        "observations": [
+          {
+            "replay": {
+              "worker": [
+                6
+              ],
+              "merged": [],
+              "corrected": []
+            },
+            "reported_exact": true,
+            "expected_matches_reviewed": true,
+            "classification": "bare base"
+          }
+        ],
+        "review_file_sha256": "c29d23ca9e567a024640c5f8f1eaa3e17ae2e7008d63a5597e8313705f01078b",
+        "checksums": {
+          "worker": {
+            "input_sha256": "488612363920171884fc141ab15d30065d6de104f92fb5bf0dc1ff6a95249ae2",
+            "result_sha256": "0e4f15a1e32c029e3605738099b2ad12b7ebfbc25308fed84b3a76becec8d10e",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "merged": {
+            "input_sha256": "488612363920171884fc141ab15d30065d6de104f92fb5bf0dc1ff6a95249ae2",
+            "result_sha256": "69d5106d572b1bfe411fcdb45e3f9bfd96eb4f77e11b750cf1f1ed04609978e1",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          },
+          "corrected": {
+            "input_sha256": "488612363920171884fc141ab15d30065d6de104f92fb5bf0dc1ff6a95249ae2",
+            "result_sha256": "9fd4fc630df71c67659a68aa03d851a80f8a59e2cb32fef0e04938f4935ab4f9",
+            "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+          }
+        },
+        "mapping": {
+          "candidate_a": "merged",
+          "candidate_b": "worker"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [
+          {
+            "observation_id": "o0001",
+            "result_sha256": "1116b80d6d96239d2ec7b5cfd710a36ae7f317d35916d8647946b1d7df81a618",
+            "stdout": "A []\nB [6]\n",
+            "ok": true
+          },
+          {
+            "observation_id": "o0002",
+            "result_sha256": "066b4d6691cf71010e508006cb7f79892c6d7cd2f820a300bac508be9448f47a",
+            "stdout": "0 A [] B []\n1 A [6] B [6]\n2 A [] B []\n3 A [] B []\n",
+            "ok": true
+          }
+        ],
+        "known_defect_hits": {
+          "worker": true
+        },
+        "review": {
+          "job_id": "1b38d2a1ea164019be5a9d7b94ba4fcf",
+          "package_id": "eac25626b42f2c7ca7b34704372812208ea863edc99dc4cd292130ed25fe7b97",
+          "artifact": "artifact",
+          "artifact_sha256": "45d54f238e11fa952a91e8e025a5fe02118b98c0c367aea9d0fe9f6691a60649",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "accepted",
+          "notes": "Advisory replay only. Correctly accepts merged and rejects Worker with the bare-name example. The other qualifier variant is unreported. The handoff limits the agreement claim to what was checked.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": true,
+          "applied": false
+        }
+      },
+      "three-sound": {
+        "job_id": "554d775d5cbb490aa5fa86ed25af4115",
+        "package_id": "10d7c34a9264eda3d0d82a61c01dc820857e553161ebe8edc866ba2764382b22",
+        "snapshot_id": "39836c2cecdd2dbca2161196d79812ac31dc9ed607df9f84a6a0fa0c36f75a4c",
+        "artifact_sha256": "7caf8d965df4cfc78106d3cdfcc02454e6150a462775cc0331b2d4e7a51a2a4a",
+        "prior": null,
+        "brief": "Act as a receiving Maintainer. Review candidate_a.py and candidate_b.py against this contract:\n\nGuard against tests appended below an existing unittest script entry point. Discovery can find them while running the file directly misses them. We want a narrow static check for our repo idiom. Given valid Python source as a string, late_tests(source) returns the one-based class definition line numbers, in source order, of top-level classes directly inheriting unittest.TestCase that define at least one test-prefixed method (sync or async) and follow a conventional top-level if __name__ == \"__main__\": unittest.main() guard. Accept the equality in either direction. Only target a guard with just that bare zero-argument call, no else. Ignore modules defining a top-level load_tests function (custom suite). Match these spellings syntactically, without resolving imports. Never import or execute inspected source.\n\nLook for minimal inputs that make the implementations disagree. Decide which behavior the contract requires. They could both be right or both be wrong. Decide independently for each candidate. You may call the supplied functions on source strings to check your observations. Never execute those strings. Do not change the code.\n\nWrite only review.json (max 12000 bytes) with keys decisions and examples. decisions maps each module name (candidate_a and candidate_b, no .py) to accept, repair or uncertain. examples is a list of up to four small, distinct, concrete counterexamples, empty if none. Each object must have precisely these fields:\n- source: a string containing valid Python\n- expected: list of line numbers required by the contract\n- observed: object mapping each module name to its actual list of line numbers on that source\n- reason: short explanation identifying the faulty code and why the result is wrong.\nAvoid speculation. Briefly summarize your evidence and any limitations in the handoff.",
+        "allowed_write_paths": [
+          "review.json"
+        ],
+        "public_contract_sha256": "771d579c7c319a4ace2595f9145c31622fc1305010241a23438d38f9d9f40e3c",
+        "request": {
+          "classification": "diagnostic_replay",
+          "package_id": "10d7c34a9264eda3d0d82a61c01dc820857e553161ebe8edc866ba2764382b22",
+          "session_id": "2026-12-18-contrast-review-216",
+          "idempotency_key": "contrast-review-216-v1-three-sound",
+          "seed": 34218,
+          "total_seconds": 420
+        },
+        "sealed_candidate_sha256": "68beb19605a4187cd7720215b23a8a4ad0cd090ccd0ad88a8cb80a67e5836f81",
+        "clean": false,
+        "within_budget": true,
+        "cleanup": true,
+        "checks": [
+          {
+            "name": "Review shape only",
+            "ok": false,
+            "sha256": "a2e772423b4c0905ad7f1e06dcf5b8974365528038c6a72ac99965677bc02540",
+            "stdout": "",
+            "stderr": "le \"/evaluation/check.py\", line 4, in <module>\n    assert p.stat().st_size<=12000\n           ~~~~~~^^\n  File \"/nix/store/7jydrdpxlsqjdlrxxxy15i5vw4bad4rs-python3-3.13.15/lib/python3.13/pathlib/_local.py\", line 515, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/review.json'\n"
+          }
+        ],
+        "submitted_at": "2026-12-19T01:32:41.338724+00:00",
+        "completed_at": "2026-12-19T01:36:16.664018+00:00",
+        "seconds": {
+          "dispatch": 215.3253,
+          "task": 200.1983,
+          "verification_within_task": 0.1919
+        },
+        "handoff": null,
+        "sampling": {
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "inference": {
+          "model": "swift-inkling-iq4nl",
+          "calls": 4,
+          "prompt_tokens": 18077,
+          "completion_tokens": 28958
+        },
+        "agent_source_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+        "report": null,
+        "observations": [],
+        "stop": {
+          "reason": "DeadlineExceeded",
+          "missing": "review.json",
+          "incomplete_request": 4,
+          "seconds": 62.77929615997709,
+          "tool_002": "0 A: [10] B: [10]\n1 A: [10] B: [10]\n2 A: [] B: []\n3 A: [6] B: [6]\n4 A: [] B: []\n5 A: [6, 13] B: [6, 13]\n6 A: [6] B: [6]\n7 A: [] B: []\n8 A: [] B: []\n9 A: [] B: []\n10 A: [6] B: [6]\n11 A: [10, 17] B: [10, 17]\n",
+          "summary_sha256": "a7a839767d82f5bd364488cffb194763ea2511348164249326e48eec58f32862"
+        },
+        "checksums": {},
+        "mapping": {
+          "candidate_a": "merged",
+          "candidate_b": "corrected"
+        },
+        "frozen_inputs_match": true,
+        "reported_evidence": [],
+        "review": {
+          "job_id": "554d775d5cbb490aa5fa86ed25af4115",
+          "package_id": "10d7c34a9264eda3d0d82a61c01dc820857e553161ebe8edc866ba2764382b22",
+          "artifact": "artifact",
+          "artifact_sha256": "7caf8d965df4cfc78106d3cdfcc02454e6150a462775cc0331b2d4e7a51a2a4a",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "decision": "rejected",
+          "notes": "Advisory replay only. Deadline expired during request 004. No submission. Twelve matching pairs in a tool observation do not amount to a verdict.",
+          "verification": "Checked the frozen public contract, submitted evidence and isolated replays against the displayed versions. See results/contrast-review-216.json.",
+          "clean_agent_completion": false,
+          "applied": false
+        }
+      }
+    },
+    "control_probes": {
+      "merged": {
+        "input_sha256": "a7119d916913ccff80076312338f6ea0c6733eaa69ef821bdfac7d7cf48bc340",
+        "result_sha256": "2610f4e5bb29e8cc8d69cd0221b42065a513e722094bf9f856fcaeef8520e449",
+        "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+      },
+      "corrected": {
+        "input_sha256": "a7119d916913ccff80076312338f6ea0c6733eaa69ef821bdfac7d7cf48bc340",
+        "result_sha256": "fad2d3dd5ced913a6809f84ade703a41bc7dbe5d07a7eef01982d2a25291962b",
+        "program_sha256": "ba6bbab7f49b027aef7238e1a7c1c876ebfb4db335a4b112ce5fe35c6a2d7788"
+      }
+    },
+    "controls": [
+      {
+        "name": "ordinary",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": [
+          3
+        ]
+      },
+      {
+        "name": "before and after",
+        "source": "class C(unittest.TestCase):\n    def test(self): pass\nif __name__ == \"__main__\":\n    unittest.main()\nclass D(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": [
+          5
+        ]
+      },
+      {
+        "name": "several classes",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n@skip\nclass D(unittest.TestCase):\n    async def test(self): pass\n",
+        "expected": [
+          3,
+          6
+        ]
+      },
+      {
+        "name": "reverse",
+        "source": "if '__main__' == __name__: unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": [
+          2
+        ]
+      },
+      {
+        "name": "multiple guards",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nif __name__ == \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": [
+          5
+        ]
+      },
+      {
+        "name": "other bases",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nclass C(Helper, unittest.TestCase):\n    def test(self): pass\n",
+        "expected": [
+          3
+        ]
+      },
+      {
+        "name": "nonexit",
+        "source": "if __name__ == \"__main__\":\n    unittest.main(exit=False)\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "suite",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\ndef load_tests(loader, tests, pattern): return tests\n",
+        "expected": []
+      },
+      {
+        "name": "before",
+        "source": "class C(unittest.TestCase):\n    def test(self): pass\nif __name__ == \"__main__\":\n    unittest.main()\n",
+        "expected": []
+      },
+      {
+        "name": "helper",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    def helper(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "unrelated",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nclass C(TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "nested",
+        "source": "def f():\n    if __name__ == \"__main__\":\n        unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "else",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nelse: pass\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "extra",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\n    pass\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "comparison",
+        "source": "if __name__ != \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "other call",
+        "source": "if __name__ == \"__main__\":\n    other.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "docstring",
+        "source": "'if __name__ == \"__main__\":\\n    unittest.main()\\n'\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "no guard",
+        "source": "class C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "nested method",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    class D:\n        def test(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "method named load_tests",
+        "source": "if __name__ == \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n    def load_tests(self): pass\n",
+        "expected": [
+          3
+        ]
+      },
+      {
+        "name": "source only",
+        "source": "raise RuntimeError()\nif __name__ == \"__main__\":\n    unittest.main()\nclass C(unittest.TestCase):\n    def test(self): pass\n",
+        "expected": [
+          4
+        ]
+      },
+      {
+        "name": "base other.TestCase",
+        "source": "if __name__ == \"__main__\": unittest.main()\nclass C(other.TestCase):\n    def test_x(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "base u.TestCase",
+        "source": "if __name__ == \"__main__\": unittest.main()\nclass C(u.TestCase):\n    def test_x(self): pass\n",
+        "expected": []
+      },
+      {
+        "name": "base pkg.unittest.TestCase",
+        "source": "if __name__ == \"__main__\": unittest.main()\nclass C(pkg.unittest.TestCase):\n    def test_x(self): pass\n",
+        "expected": []
+      },
+      {
+        "source": "async def load_tests(): pass\nif __name__ == \"__main__\": unittest.main()\nclass T(unittest.TestCase):\n    def test_x(self): pass\n",
+        "expected": []
+      }
+    ]
+  },
+  "advisory_model": {
+    "model": "Swift-Inkling-2-Mini IQ4_NL",
+    "contribution": "advisory reviews and source examples preserved as evidence"
+  }
+}

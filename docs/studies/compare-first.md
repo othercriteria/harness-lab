@@ -90,7 +90,7 @@ The author had also tried its examples against a temporary checker in the sandbo
 | `unittest.main()` | `TestCase` | Quiet | Flag | Quiet |
 | `other.main()` | `unittest.TestCase` | Flag | Quiet | Quiet |
 
-Neither local function could stand in for the receiver. A next experiment could give a local reviewer two implementations and ask for a small input that makes them disagree. The receiver would still decide the expected result from the contract.
+Neither local function could stand in for the receiver. In the [follow-up review](contrast-review.md), we gave local reviewers the two implementations and asked for small inputs that made them disagree. The receiver judged the expected result from the contract.
 
 We added the check to the Lab's portable suite. The initial audit found 25 conventional guards in 88 test files and no violations, so the suite scans the whole flat `tests/test_*.py` set without needing Git history. The check found all three original omissions when supplied their source. It only parses the files. It skips custom `load_tests` suites and makes no attempt to resolve imports or establish that arbitrary script and discovery runs agree.
 

@@ -84,6 +84,7 @@ class LateTestsTest(unittest.TestCase):
     def test_load_tests_ignored(self):
         hook = "def load_tests(loader, tests, pattern): return tests\n"
         self.assertEqual(late_tests(GUARD + CASE + hook), [])
+        self.assertEqual(late_tests(GUARD + CASE + "async " + hook), [])
 
     def test_helpers_and_unrelated_bases(self):
         self.assertEqual(late_tests(GUARD + CASE.replace("test_x", "helper")), [])
