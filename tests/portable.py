@@ -35,6 +35,7 @@ CASES = (
     "tests.test_progress_reminder",
     "tests.test_submission_review_evidence",
     "tests.test_check_fixtures",
+    "tests.test_grader_freeze",
     "tests.test_observe",
     "tests.test_reply_preview",
     "tests.test_worker_stops",

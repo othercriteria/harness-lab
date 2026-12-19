@@ -151,7 +151,7 @@ def run(parser, args):
         )
     for name in ("uv.lock", "flake.lock", "pyproject.toml"):
         shutil.copyfile(PROJECT / name, inputs / name)
-    copy_package(PROJECT, inputs)
+    copy_package(PROJECT, inputs, task_names=args.tasks)
     if args.warm_current_prefix:
         from harness_lab.inference.prefix_warmup import current_request
 

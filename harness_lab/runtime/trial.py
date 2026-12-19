@@ -45,14 +45,14 @@ print(json.dumps({'passed':result.wasSuccessful(), 'tests_run':result.testsRun,
 """
 
 
-def freeze(output, task):
+def freeze(output, task, *, task_name):
     inputs = output / "inputs"
     inputs.mkdir()
     shutil.copytree(task, inputs / "task", ignore=shutil.ignore_patterns("__pycache__"))
     (inputs / "scripts").mkdir()
     for path in (PROJECT / "scripts").glob("*.py"):
         shutil.copyfile(path, inputs / "scripts" / path.name)
-    copy_package(PROJECT, inputs)
+    copy_package(PROJECT, inputs, task_names=[task_name])
     shutil.copytree(PROJECT / "configs", inputs / "configs")
     for name in ("uv.lock", "pyproject.toml", "flake.lock"):
         shutil.copyfile(PROJECT / name, inputs / name)
@@ -447,7 +447,7 @@ def run(args):
     else:
         admit_tasks([args.task], args.split)
         task = PROJECT / "tasks" / args.task
-    inputs = freeze(output, task)
+    inputs = freeze(output, task, task_name=args.task)
     task = inputs / "task"
     limits = (
         dict(continuation["limits"])
