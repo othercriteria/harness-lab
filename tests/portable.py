@@ -13,6 +13,7 @@ CASES = (
     "tests.test_docs_spacing",
     "tests.test_example_evidence",
     "tests.test_maintainer_decisions",
+    "tests.test_evidence_references",
     "tests.test_yield_check",
     "tests.test_assignment",
     "tests.test_assignment_view",

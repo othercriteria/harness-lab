@@ -164,7 +164,7 @@ python -BS -m examples.maintainer-decisions.live "$plan"
 python -BS -m examples.maintainer-decisions.live "$plan" --return-on "$observation"
 ```
 
-Only the selected check name and result or unavailability reason enter the review alongside the prior opinion. Checker code, raw output and private journal stay outside the model workspace. The ordinary Worker tools remain available. Static reading is an instruction, with [a restricted tool profile under consideration](https://github.com/othercriteria/harness-lab/issues/410). Inspect the trace before relying on a claim about how the reviewer obtained evidence.
+Only the selected check name and result or unavailability reason enter the review alongside the prior opinion. Checker code, raw output and private journal stay outside the model workspace. The ordinary Worker tools remain available. This example relies on instructions to keep the review static. For new sealed-record questions, consider the [restricted tool profile](../../docs/delegate-preparation.md#limit-a-review-to-supplied-evidence). Inspect the trace before relying on a claim about how the reviewer obtained evidence.
 
 ### Interruption and costs
 
@@ -186,3 +186,17 @@ To try another recipe, use `boundary.brief` and `boundary.rule` from the [receip
 Collect each returned JSON object under its case ID in a single JSON file. Omit missing reports and represent unparseable or schema-invalid reports as `null`. Score with `python3 -BS -m examples.maintainer-decisions.escalation --responses answers.json`. The scorer checks packet digests and counts decisions. It cannot assess whether the requested fact would resolve the question. Read every escalation and check that the answer would let the reviewer choose between the two possible outcomes.
 
 For a real patch, start with `plan.select` and `plan.pick_rule` from the same receipt. Supply the original assignment and cleared candidate files. Allow stopping. Before using another job, inspect the proposed evidence. If it already describes a reproducible test, consider checking it directly. Otherwise give a fresh reviewer the same files, the question and the relevant observation marked as unverified. Use `plan.audit` and `plan.audit_rule`. Independently verify any proposed change on the intended revision. An advisory label alone cannot authorize a repair.
+
+## Audit the evidence behind a review
+
+From a public clone, compare Glimmer's answers to ten historical questions on CPU. The [evidence study](../../docs/studies/evidence-references.md) explains the controls. Try the mislabeled result, then compare the jobs named in a partial disclosure.
+
+```sh
+python3 -BS -m examples.maintainer-decisions.references
+python3 -BS -m examples.maintainer-decisions.references --case crossed
+python3 -BS -m examples.maintainer-decisions.references --case partial
+```
+
+Read `receiver` first. Its subject identifies what the question concerns. A separate requesting review may have asked for more evidence. The receiver reconstructs which files arrived in response. Compare each recommendation with those facts. A reviewer can cite a valid key and draw an unsupported conclusion.
+
+This replay trusts the published receipts. It checks the two earlier study pins, rebuilds the input manifests and public contracts, and checks the new reports against the archived artifact manifests. It uses the original logged bytes for the test records and pinned file digests for the source example. It does not authenticate the archive, execute a candidate or grade the prose.
