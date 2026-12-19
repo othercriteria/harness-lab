@@ -107,8 +107,14 @@ class BehavioralGradeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             require_task_protocol({"id": "sqlite-migrations-core-guided-v7"}, limits)
 
-    def test_retired_sqlite_ids_rejected_before_any_probe(self):
-        for task in ("sqlite-migrations-core-guided-v7", "sqlite-migrations-v2"):
+    def test_retired_ids_rejected_before_any_probe(self):
+        for task in (
+            "build-flow-engine",
+            "build-flow-persistence",
+            "event-import-guided-v11",
+            "sqlite-migrations-core-guided-v7",
+            "sqlite-migrations-v2",
+        ):
             output = self.root / task
             with self.subTest(task=task), patch.object(grade, "perform_tool") as dispatch:
                 with self.assertRaisesRegex(ValueError, "No external behavioral gate"):

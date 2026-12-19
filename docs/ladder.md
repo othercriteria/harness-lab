@@ -90,6 +90,10 @@ The campaign records each selected fixture once in `inputs/tasks/`, including pr
 | --- | --- | --- |
 | [Event audit](../results/campaign-fixtures-438.json) | Guided v12 for the ladder and v13 for diagnostics | [Original, guided and guided v2–v11](https://github.com/othercriteria/harness-lab/tree/948e11085c1eb41c301559179d3e5e4664c4d2b4/tasks) |
 | [SQLite audit](../results/sqlite-fixture-retirement.json) | The reserved original and core-guided v8 for the ladder | [v2–v5, v5-guided, core-guided and core-guided v2–v7](https://github.com/othercriteria/harness-lab/tree/82a33d816527a219f362fbaee45dd018451473d5/tasks) |
+| [Build-flow audit](../results/build-flow-placement-retirement.json) | Original, artifacts, core, engine v2 and persistence v2 | [Engine and persistence v1](https://github.com/othercriteria/harness-lab/tree/fea1ead10dda81fac65ac44913ccf2a383919df4/tasks) |
+| [Placement audit](../results/build-flow-placement-retirement.json) | Both capacity v2 tasks, with outer adjudication | [Capacity A and B v1](https://github.com/othercriteria/harness-lab/tree/fea1ead10dda81fac65ac44913ccf2a383919df4/tasks) |
+
+Build-flow variants differ in what the Worker must implement. The original checks step fingerprints. The artifacts task adds generated inputs and output verification. To narrow the task, choose [core](../tasks/build-flow-core/public/task.md) for planning and execution, [engine v2](../tasks/build-flow-engine-v2/public/task.md) to include CLI integration, or [persistence v2](../tasks/build-flow-persistence-v2/public/task.md) to include state validation and storage. The last two supply different modules.
 
 Use the family’s pin to resolve historical ancestry fields in task metadata. To inspect Event v10 in a full clone or preview the old catalog in a separate directory, run
 
