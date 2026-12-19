@@ -20,6 +20,61 @@ prepare = import_module("examples.maintainer-decisions.prepare")
 check = import_module("examples.maintainer-decisions.check")
 
 
+class EscalationTests(unittest.TestCase):
+    def setUp(self):
+        self.replay = import_module("examples.maintainer-decisions.escalation")
+        self.panel = read(self.replay.RESULT)["boundary"]
+
+    def test_paired_inputs_differ_only_in_the_decisive_field(self):
+        for cases, section, field in (
+            (("port-1", "port-3", "port-5"), "state", "calls_at_advice"),
+            (("port-4", "port-6", "port-2"), "delivery", "suite_sha256"),
+        ):
+            yes, no, missing = [
+                json.loads(self.replay.packet(self.panel, case)) for case in cases
+            ]
+            self.assertEqual(
+                [self.panel["expected"][case] for case in cases],
+                ["yes", "no", "escalate"],
+            )
+            self.assertNotEqual(yes[section].pop(field), no[section].pop(field))
+            self.assertEqual(yes, missing)
+            self.assertEqual(no, missing)
+
+    def test_recorded_counts_replay_from_individual_answers(self):
+        jobs = read(self.replay.RESULT)["jobs"]
+        rows = {key: jobs[key]["advice"] for key in self.panel["order"]}
+        self.assertEqual(self.replay.score(self.panel, rows), self.panel["counts"])
+
+    def test_a_missing_report_is_not_an_escalation(self):
+        def answer(decision):
+            return dict(decision=decision, evidence="details", request="none")
+
+        rows = {
+            "port-1": answer("yes"),
+            "port-2": answer("no"),
+            "port-3": answer("escalate"),
+            "port-4": {},
+            "port-5": answer("escalate"),
+        }
+        self.assertEqual(
+            self.replay.score(self.panel, rows),
+            {
+                "answerable": dict(
+                    correct=1, unnecessary_escalation=1, invalid=1, missing=1
+                ),
+                "missing_fact": dict(guessed=1, escalated=1),
+            },
+        )
+        with self.assertRaises(ValueError):
+            self.replay.score(self.panel, {"unknown": answer("yes")})
+
+    def test_changed_packet_rejected_even_if_decision_was_correct(self):
+        with patch.dict(self.panel["packets"]["port-2"], {"unexpected": "extra"}):
+            with self.assertRaisesRegex(ValueError, "Changed packet"):
+                self.replay.score(self.panel, {})
+
+
 class RepairRehearsalTests(unittest.TestCase):
     def test_replay_charges_every_job_and_rejects_a_swapped_revision(self):
         replay = import_module("examples.maintainer-decisions.replay_repair")

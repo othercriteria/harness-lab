@@ -19,6 +19,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 
 ## Where can a score mislead me?
 
+- [Let the local Maintainer choose a question](claim-selection.md) follows a lost finding through a handoff and tests when to ask for help.
 - [Glimmer as a local Maintainer](glimmer-maintainer.md) compares general review with a focused challenge and follows the resulting test repairs.
 - [When to ask a local Maintainer for help](receiver-effort.md) brings the assignment studies together and compares direct delivery with review on two fresh changes.
 - [Event ownership](event-importer-v13.md) and [its verifier](../../examples/checking-event-verifier/README.md) show how cleanup failures can escape a passing suite.
