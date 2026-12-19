@@ -12,6 +12,7 @@ from harness_lab.runtime.control import deadline
 from harness_lab.runtime.sandbox import write_json
 from harness_lab.verification.behavioral import require_cleanup
 from harness_lab.verification.git_task import specification
+from harness_lab.verification.json_values import json_equal
 
 GRADE = """
 import io,json,sys,unittest
@@ -38,6 +39,7 @@ def verify(runtime, workspace, task, output, remaining):
     end = time.monotonic() + remaining
     report = {
         "passed": False,
+        "evaluator_revision": metadata.get("evaluator_revision", {}).get("version"),
         "branches": {},
         "behavioral": {"passed": False},
         "delivery": {"passed": False, "errors": ["Git export unavailable"]},
@@ -154,7 +156,8 @@ def verify(runtime, workspace, task, output, remaining):
         behavior.append(
             {
                 "branch": name,
-                "passed": observed.get("ok") is True and actual == expected_behavior,
+                "passed": observed.get("ok") is True
+                and json_equal(actual, expected_behavior),
                 "expected": expected_behavior,
                 "observed": actual,
                 "transport": observed,

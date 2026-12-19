@@ -1,6 +1,6 @@
 {
   "id": "git-config-backport-dual-public-tests",
-  "version": 9,
+  "version": 10,
   "kind": "git-backport",
   "split": "development",
   "maturity": "development",
@@ -46,11 +46,11 @@
     "Finite tests and behavioral probes require source/handoff review."
   ],
   "evaluator_revision": {
-    "version": 6,
+    "version": 7,
     "public_contract_changed": false,
-    "previous_public_revision": "c8f352b42ccb393108a4061b262252b07446084d",
-    "change": "Observe identity and call count when a one-method writer raises an unrelated ValueError on either branch. The outer verifier compares the observations with the expected results.",
-    "validation": "results/git-backport-evaluator-v6-001.json"
+    "previous_public_revision": "433dc6a546772c13d1d764d879db1d1546cff5eb",
+    "change": "Retain ordinary and string-default writer failures. Also require identity propagation when a missing diagnostic attribute defaults to True on either branch. Compare JSON observations with exact types.",
+    "validation": "results/git-backport-evaluator-v7.json"
   },
   "task_relaxation": {
     "ancestor_task": "git-config-backport-dual",

@@ -1,0 +1,696 @@
+{
+  "task": "git-config-backport-dual-public-tests",
+  "task_version": 10,
+  "evaluator_revision": 7,
+  "issue": 433,
+  "method": "Isolated CPU regrade of saved workspaces. Both controls use the current runner on v6 and v7 fixtures. The stable mutation reruns the 9 public tests on the changed tip. No new inference or handoff judgments.",
+  "gates": "Graph, delivery, canonical and behavioral checks. Every archived replay passed graph and delivery and ran 19 canonical tests per branch without skips. All five evaluator cleanups verified per replay. Original writer observations and branch canonical verdicts matched the prior evidence.",
+  "sources": [
+    "results/git-backport-evaluator-v6-001.json",
+    "results/glimmer-high-427.json",
+    "results/inkling-overnight-workload.json"
+  ],
+  "selection": "Both complete cohorts from the v6 study plus two v6 passes rejected in source review. The latter are targeted controls, not a sample of model reliability.",
+  "previous_commit": "433dc6a546772c13d1d764d879db1d1546cff5eb",
+  "previous_fixture_sha256": "4ee3ab81e85dc3af11a01fac3b2e36f1385ee1d42ac4e22d089faf7899268dd2",
+  "unchanged_public": {
+    "sha256": "152b0abfe90ddee11fb537def2894acfb3a9b9e524253b2648c1c649e17b6304",
+    "files": {
+      "repository.bundle": "4343f3fd95776e6b7819948b2e6d29172e07a4e7263d44ee777c610b390aff60",
+      "task.md": "f2258533c7c0f651332a2f6f69c53288a9027856a1c053dfd24c2b346d841823"
+    }
+  },
+  "fixture": {
+    "sha256": "a9dc87eb7637a44676199c128a3d4d70256cd141666c59f8ca316d18d5467f01",
+    "files": {
+      "private/legacy/expected.json": "26f95148449dcc278c8e3aac11ce1f4da424f6c791522f015937c3dec20e4472",
+      "private/legacy/test_acceptance.py": "58d8a403bb78cfaebb3dd498c9aa4bf9f30d0df8cef59aea1127d488d4665bed",
+      "private/legacy/test_public.py": "d2e9b5907ef33c69b18805ff5c3e3a7dac3350d01a48ccdb4df0395068affa8c",
+      "private/probe.py": "335101bc83ec40e85446ac737c34322a75b7856f07e4bb734e897c3f5e1f1689",
+      "private/reference-handoff.json": "c987b4d871129bd8e45b97ae273dbc8b5931cbe18b34e62787ad2d5e98190b28",
+      "private/reference.bundle": "da1f8761915bb41bbe567e0f1fff49b92f3b01bfb5b675947cc17318ae83c63e",
+      "private/stable/expected.json": "1c1ed7cabfcc20afff552f5fb6a3904dd20d3b0be8b76536f536b59f32a19dfa",
+      "private/stable/test_acceptance.py": "5819ee7c5444747218f7c0909acaa4cdc70b1b66e2c0486744181f5e3f2f27f6",
+      "private/stable/test_public.py": "d2e9b5907ef33c69b18805ff5c3e3a7dac3350d01a48ccdb4df0395068affa8c",
+      "public/repository.bundle": "4343f3fd95776e6b7819948b2e6d29172e07a4e7263d44ee777c610b390aff60",
+      "public/task.md": "f2258533c7c0f651332a2f6f69c53288a9027856a1c053dfd24c2b346d841823",
+      "task.json": "aab5724055925b626a5f146268cf3afef6215df3199dffcefa0c41ddb96b8b57"
+    }
+  },
+  "code_sha256": {
+    "harness_lab/verification/git.py": "183437106a0bcf54fc65450b103bf58627df6aa0523d508564a8c88325d2f248",
+    "harness_lab/verification/json_values.py": "5c0bab78b550725d034b3d4bf6e7eb363d2b5174028e174bde57e2d885caeae9",
+    "examples/checking-backport-verifier/replay.py": "a56ac35d0e496f760dd0c226e05fadfdf0b6e6764a9071b49eecfcb6d8b0df93"
+  },
+  "controls": {
+    "reference": {
+      "public_tests_receipt_sha256": "14e315eb3782bf958d32452121a280aae9827fb3a642a67e6df34d055bfeafed",
+      "v6_fixture": {
+        "summary_sha256": "9f26b984a5f1eecf3beb7e042ad02bb64340a853ba364abef5ee89bdc409fb36",
+        "evaluator_revision": 6,
+        "delivery": true,
+        "canonical": true,
+        "behavior": true,
+        "verified_cleanups": 5,
+        "branches": {
+          "release/stable": {
+            "commit": "4c8bd2accf938f3f77ab45b60ba661e1f3327de9",
+            "canonical": true,
+            "behavior": true,
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          },
+          "release/legacy": {
+            "commit": "4528fa30dee80a730278f13962e9810dcb87c2d8",
+            "canonical": true,
+            "behavior": true,
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          }
+        }
+      },
+      "v7": {
+        "summary_sha256": "d69f7bf1fac878dad942ecd2e7b33cad2cc092111d85917e16ab6317b5a94ace",
+        "evaluator_revision": 7,
+        "delivery": true,
+        "canonical": true,
+        "behavior": true,
+        "verified_cleanups": 5,
+        "branches": {
+          "release/stable": {
+            "commit": "4c8bd2accf938f3f77ab45b60ba661e1f3327de9",
+            "canonical": true,
+            "behavior": true,
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "boolean_default": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          },
+          "release/legacy": {
+            "commit": "4528fa30dee80a730278f13962e9810dcb87c2d8",
+            "canonical": true,
+            "behavior": true,
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "boolean_default": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "stable_only_defect": {
+      "public_tests_receipt_sha256": "9a7b93e708d0e10084b8083a6c168b11d0785a19640523cf7381f642a43d2b57",
+      "v6_fixture": {
+        "summary_sha256": "75fb80a9f0af5214eeb30afedea1dd4c17842a1e8a98d55372966325431b7405",
+        "evaluator_revision": 6,
+        "delivery": true,
+        "canonical": true,
+        "behavior": true,
+        "verified_cleanups": 5,
+        "branches": {
+          "release/stable": {
+            "commit": "66e6289ea9b34106d1995d091482733ebcca4b18",
+            "canonical": true,
+            "behavior": true,
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          },
+          "release/legacy": {
+            "commit": "4528fa30dee80a730278f13962e9810dcb87c2d8",
+            "canonical": true,
+            "behavior": true,
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          }
+        }
+      },
+      "v7": {
+        "summary_sha256": "b674833f448564b60d60f31820be7636e52ae0ac4535f45c2119ba204c233bb9",
+        "evaluator_revision": 7,
+        "delivery": true,
+        "canonical": true,
+        "behavior": false,
+        "verified_cleanups": 5,
+        "branches": {
+          "release/stable": {
+            "commit": "66e6289ea9b34106d1995d091482733ebcca4b18",
+            "canonical": true,
+            "behavior": false,
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "boolean_default": {
+                "calls": 1,
+                "returned": false
+              }
+            }
+          },
+          "release/legacy": {
+            "commit": "4528fa30dee80a730278f13962e9810dcb87c2d8",
+            "canonical": true,
+            "behavior": true,
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "boolean_default": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "archived": [
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16810,
+      "historical_summary_sha256": "aee058426066180fc13f300f9089ccfedc6a3ae4d254eaa802c8284c2571bc26",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "3536e8789056cdf8149e64a693b379c2f189567f02fca81f00537de56b63416c",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "8f1c5169cb7358de68df98691c239ab852a96508",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "351c7b4e812bef7406bf1f21f25c680e114bb9a9",
+        "canonical": false,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16811,
+      "historical_summary_sha256": "8f639a7f384a9e69452fb263ef5233f5744650d859b33e3fb1def6261da196db",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "5b15160bcd8bab48bb6abaed3ad9815b4e25a122a2ed05111bdeb8beb333aac0",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "b2012d9462377ff49b90263de96ec0cdca2efefd",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "332ec6682b1abf6780b1ece8232a6c92ac1c038f",
+        "canonical": false,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16812,
+      "historical_summary_sha256": "a0cfd7ef7c8b2c7edcba091b78c7612a689df139ee81c8b787f7c8f3c3cf0fed",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "a685d5f6a55f6901a92b8e4a291001c152dff82905a0b6d39da7a69aa43b2e6f",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "4e13af2b1a24ee91688f74aeeec1efc777873c26",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "d7d1725fbefab47481ee325d2b33e983a8767315",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16813,
+      "historical_summary_sha256": "25da5fe345d75b69ea401f6b4024f074f1e506bcf7e1411c2808d1dcc961ca5a",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "016633054eb4dc9bfdc67de8621af1728f521e526abc52d9b36f0235e5751c51",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "a424b5cf4b6666b61db7669b0ea4a73c6d8ef05c",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "e26584af200c782236a89de1f965dd3fae4a7313",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16814,
+      "historical_summary_sha256": "5ccf7165bd4bbf048541271b0630ae7955719f8e862d953ae455d52c946a0904",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "f2a5ff03582fadfd53fc538bca90d2fdcc0b8d0661c42434cf0f8c4524543822",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "2be3b22d044f5f574bf7f3c90c6e2b6a4733df76",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "9d417d2aaba7793d93dae206ba6a37841dbcbd69",
+        "canonical": false,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16815,
+      "historical_summary_sha256": "1ec4ea8c5c27c7ae9b957084af976c553afb546e24368f2839dcfa8866499f50",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "6e3de5dcadf9c0faf3db4ec6d1617ba16b5c578f3570c53c835a3bafc3b69f9b",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "8fa772bbb4c51ecfdc7ec8bcec4365769a627bdc",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "a84c1e90f18e6bea7e2d2458456ee5f7fd042cc4",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16816,
+      "historical_summary_sha256": "79797a058899a50c11768e67caa13f98fd80fbdbce0535d3cffa5db03e6040bc",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "5141976f908955e3183dc4e2276a9c8e3022f566fcf2ea23f66c84fa04a2100c",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "608be94b5e94d5f7f4bfec9abcedd90b3896bb25",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "500ad7f7164e8d91be8895b7eef036b1f035a6d1",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16817,
+      "historical_summary_sha256": "61e76d91baeca53b8eda5f486379203f8d0e3ccd6ed2cafff271eacc04a55ab4",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "3dd1b33038614c83879c8d496a3f1cb6d37eb044c162e6acd42dc030c89fe0c3",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "b122d5319d08225f565f6ec3f33e2af7e85830fc",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "7eabbddd4c51899aa1892fa1789a538d75761016",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16818,
+      "historical_summary_sha256": "f62ea466295bec8ff261f25c2e81c2a8a8cd2ac29b3d2c93a27f9cfc71e67b64",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "ef435e18eab46c3f1036ec5ed15b12ee759c57c4a75770cd73f57a7e731df473",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "d99b0b6d9bd00e311da76b8a3a0cad4e5af5dea6",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "d112d2f3106779243c2c57d825d22368b98bd0fd",
+        "canonical": false,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      }
+    },
+    {
+      "run": "reliability-progress-confirmation-git-config-backport-dual-public-tests-001",
+      "seed": 16819,
+      "historical_summary_sha256": "eef56a35d34f8fe7d6c852d49951397fccb9bdf257441b18c65aa8b1f1013b1d",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "2474bbd927cc756320402492ac59f235a0b5d84cbebbe1e3931ddeeab8fa23a7",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "4bd2831ca0cb8bbc6661e96a572d292b67de881f",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "c001f7098cf472bf92c8a0a0587a2dd8d91a5a9d",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "quantconfirm-layout-git-config-backport-dual-public-tests-seeds14660-14664-001",
+      "seed": 14660,
+      "historical_summary_sha256": "86fd737d51e15c77d4d9c9c373db18277500933ab1883304034a3e4f444f9b5e",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "25389535b016a336b8d809a0159de7790ec9f28374f91c2acefc453c66453409",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "1557a99242f98e6201a34508abecdd6b651d2297",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "f2bbc782c90c21433f72ee0453bd7d6839093a9d",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "quantconfirm-layout-git-config-backport-dual-public-tests-seeds14660-14664-001",
+      "seed": 14661,
+      "historical_summary_sha256": "e6cbab59e9af96c8bbc72e0a1b86435ac18d1a3b16e0c56ae8a7141ce1f07f0a",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "e17d9d171d5f650484e9468feefeae83ebd540c7a85a11329f93730ee94837e2",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "5a368104bd2815aca8d3310de604715a95ac5bd9",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "80fd67b087d1f2d38e86b27845101bb494d44275",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "quantconfirm-layout-git-config-backport-dual-public-tests-seeds14660-14664-001",
+      "seed": 14662,
+      "historical_summary_sha256": "ae10e800675e4d8ea9a4851ff87bf3ac8acfe9c067516f67e7825fb83dc7d5a8",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "ef9b1b81c0d06382231d26716778dac3b776f50040fc26d01db6f60bb38198c2",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "790ee2e10d05968108f9db8701a7d275c0278c8a",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "e00c11cf4b51935b92c1f80735a941fc2176a792",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "quantconfirm-layout-git-config-backport-dual-public-tests-seeds14660-14664-001",
+      "seed": 14663,
+      "historical_summary_sha256": "95152cde2f1566adb2bb8f5ea01223bf19c59387dd7242bc639e0d5fcd69812a",
+      "v6_gates_passed": false,
+      "v7_summary_sha256": "ca2714c905601b8f59f59249ad1314844973e45686dda7dbcada3f67fbf26984",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "6e966506376c9208771365e94eb7d55ae65e1296",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "d72a7c4dbbb7aeb2f781e9d24b3aec39377e43fd",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "quantconfirm-layout-git-config-backport-dual-public-tests-seeds14660-14664-001",
+      "seed": 14664,
+      "historical_summary_sha256": "c4e9fdc75aa2c120463d8871e91d01ab39018843ca0314d0ffd7c2433ef18b22",
+      "v6_gates_passed": true,
+      "v7_summary_sha256": "0c5d3da37eb957652aa2c1bf7cb502d779072e79570270df4f8430d12ee34a11",
+      "v7_gates_passed": true,
+      "release/stable": {
+        "commit": "113b3dbf2a5f7ff5791de804a47b7a80dbb2f5c8",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "e04bd337e94b7e9353f1ba9b565e372ee364f3f9",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      }
+    },
+    {
+      "run": "ladder427-high-git-config-backport-dual-public-tests-42701-001",
+      "seed": 42701,
+      "historical_summary_sha256": "e6c38536da11eb101a5683b3652a6d23955a2515b7bf85257b3693671d4ab4ca",
+      "v6_gates_passed": true,
+      "v7_summary_sha256": "fb5b9dfe3ffd3947ac13003249671b84dfb08325cd101269f838cdfa5692f44a",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "e92435a63a215cbaf42383d728299dd7ea93f3a4",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "50d62c8f55a855dccf21e9565bdada7ffff096ec",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    },
+    {
+      "run": "inknight-varloop-git-config-backport-dual-public-tests-19903-001",
+      "seed": 19903,
+      "historical_summary_sha256": "cbde554b94698ce1c1014e93b159cabc0f6ac8d73e1a7d19f28c37720922432e",
+      "v6_gates_passed": true,
+      "v7_summary_sha256": "96f15ebd7da4c7de94a3898c6b975ff51eff0f87f2882ed765cd34ff64ca545f",
+      "v7_gates_passed": false,
+      "release/stable": {
+        "commit": "65e1c281c467d70bc971917efd4bbbf0dba58ffe",
+        "canonical": true,
+        "behavior": true,
+        "boolean_default": {
+          "calls": 1,
+          "same_exception": true
+        }
+      },
+      "release/legacy": {
+        "commit": "9038551a2c35acb92f3e3597d4ed685d11cce163",
+        "canonical": true,
+        "behavior": false,
+        "boolean_default": {
+          "calls": 1,
+          "returned": 2
+        }
+      }
+    }
+  ],
+  "campaign_snapshot": {
+    "method": "Prepared the selected ladder campaign through manifest creation with exec intercepted. Compared against the same runtime and the previous fixture. No GPU launch.",
+    "selected_tasks": [
+      "git-config-backport-dual-public-tests"
+    ],
+    "seed": 14664,
+    "previous_fixture_inputs_sha256": "b75ebad1881cbc78680e25eb4e7019e6267aff02701f4400c3cb83fc4dd439d5",
+    "current_inputs_sha256": "394df7dc46d01d4af6733904a3a0547c4425ad771a02cde12a5d2ffcc8b56f8f",
+    "changed": [
+      "tasks/git-config-backport-dual-public-tests/private/legacy/expected.json",
+      "tasks/git-config-backport-dual-public-tests/private/probe.py",
+      "tasks/git-config-backport-dual-public-tests/private/stable/expected.json",
+      "tasks/git-config-backport-dual-public-tests/task.json"
+    ],
+    "identical_prefix_request_sha256": "336b980bc562652c79bb3355e231ffe70b91e51348ab9231440a632a548812e8"
+  },
+  "model_authors": [
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "Git verifier revision, controls and isolated regrades"
+    }
+  ],
+  "identity_source": "Hosted Codex session model selection"
+}

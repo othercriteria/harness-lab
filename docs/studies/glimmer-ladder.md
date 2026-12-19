@@ -35,7 +35,7 @@ We tried the same seed again with high effort, without hints. [High-effort recei
 * SQLite took 93 seconds and made the same schema lookup error.
 * Git took 73 seconds and **passed the v6 verifier**. Both release commits and nine tests per branch checked out. Its legacy handler tested whether an exception attribute was exactly `True`. The v6 stand-in supplies the string `"unspecified"` for missing attributes. Changing only that fallback to `True` made the handler return status 2 instead of propagating the original exception. The [sealed reference](../../examples/checking-backport-verifier/README.md) passed both versions in isolation.
 
-The second check was prompted by reading the submitted code. The receipts keep the original mechanical pass and the later rejection separate. [Issue #433](https://github.com/othercriteria/harness-lab/issues/433) tracks the verifier gap. Neither high-effort attempt justifies changing a long-task ceiling.
+The second check was prompted by reading the submitted code. The receipts keep the original mechanical pass and the later rejection separate. The [revision 7 replay](../../results/git-backport-evaluator-v7.json) now catches this failure on legacy while stable passes. Neither high-effort attempt justifies changing a long-task ceiling.
 
 ## Shorter clocks on fresh seeds
 
