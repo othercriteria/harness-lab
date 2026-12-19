@@ -321,6 +321,44 @@ def multiline_reuse(events):
     }
 
 
+def exact_repeats(events):
+    """Count each signed event once against its nearest previous occurrence."""
+    last_pos = {}
+    total = adjacent = gap_only = revisit = timed = 0
+    wall = 0.0
+    for pos, event in enumerate(events):
+        sig = event["signature"]
+        if not sig:
+            continue
+        prev = last_pos.get(sig)
+        if prev is not None:
+            total += 1
+            if pos == prev + 1:
+                if event["number"] == events[prev]["number"] + 1:
+                    adjacent += 1
+                else:
+                    gap_only += 1
+            else:
+                revisit += 1
+            seconds = event.get("wall_seconds")
+            if (
+                type(seconds) in (int, float)
+                and math.isfinite(seconds)
+                and seconds >= 0
+            ):
+                timed += 1
+                wall += seconds
+        last_pos[sig] = pos
+    return {
+        "total": total,
+        "adjacent": adjacent,
+        "gap_only": gap_only,
+        "revisit": revisit,
+        "timed": timed,
+        "known_wall_seconds": round(wall, 3),
+    }
+
+
 def analyze(root, *, include_commands=False):
     events = exchanges(root)
     matches = list(spans(events))
@@ -366,6 +404,7 @@ def analyze(root, *, include_commands=False):
         "tool_records": len(events),
         "shell_exchanges": len(signatures),
         "adjacent_pairs": adjacent,
+        "exact_repeats": exact_repeats(events),
         "bursts": bursts,
         "varying_results": list(
             varying_results(events, include_commands=include_commands)

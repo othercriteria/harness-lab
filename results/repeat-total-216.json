@@ -1,0 +1,2308 @@
+{
+  "issue": 216,
+  "plan": {
+    "revision": "7eedfe959acdc9719756f2daad7fbe716dfd2ec3",
+    "recipe": "apprentice-swift-32k-dspark7-v3",
+    "request": "The offline Worker trace reader in examples/harbor-terminus/repeated_actions.py reports overlapping bursts, cycles and recurrences. How many completed shell calls in one attempt exactly repeat an earlier exchange? Add one top-level key exact_repeats to analyze() and its JSON output in both display modes. Keep every existing result unchanged. Use the existing exchange signature (action AND observation), across the entire trace regardless of report caps. For each signed event with a previous occurrence of its signature, count just once relative to the nearest previous occurrence. Partition these counts: adjacent if immediately preceding recorded event and tool numbers consecutive, gap_only if immediately preceding recorded event but numbering has a gap, revisit if any other recorded tool intervenes (even an unsigned event or if there are also gaps). Missing numbers alone are not events. Output exactly six numeric fields: total, adjacent, gap_only, revisit, timed, known_wall_seconds. For repeated events only, timed counts those with a finite nonnegative numeric wall_seconds (exclude booleans); known_wall_seconds sums just those tool durations, rounded once to three decimal places. Zero if none. No commands or per-event detail in the new key. No inference about futility or saved time. Respect the existing Python standard-library interface and use a linear additional scan.",
+    "criteria": "Prospective internal change for #216. One v3 planning job, independent implementation from approved brief plus original requirements, then fresh v3 reviewer receiving base and submitted code, planner cases and corresponding isolated observations. Withhold receiver probes and receiving judgment. Inspect the original patch and record independent decision before reading reviewer advice. Accept only with an accurate bounded assessment. Check arithmetic and compatibility independently on private examples and real traces, including repeats after interruption. Measure dispatch and challenge any claimed savings. Shape checks are not correctness. No automatic application or retries.",
+    "slots": {
+      "plan": [
+        210,
+        10,
+        35216
+      ],
+      "implement": [
+        300,
+        15,
+        35217
+      ],
+      "review": [
+        210,
+        10,
+        35218
+      ]
+    },
+    "inputs": {
+      "examples/harbor-terminus/repeated_actions.py": "5ded4f19a80d5cb1b28246ac74aaef9d5e9aa622bd3e6dbdd050fae14ad51605",
+      "tests/test_repeated_actions.py": "7f60c83553ecc3b1b61c7cd07e93040f549bac1edc27a4d5cce2e9a1e871a82f"
+    }
+  },
+  "seal": {
+    "plan": "907e2ba62af93c00cf8d1524dfbdc46d986a67a3a37949aa9543f3614cf46e7a",
+    "checks": {
+      "controls.json": "e3415e7917bffa02caf567960d00113380c87a33706b66db8e4cd9f8c36c1830",
+      "probes.py": "14ba21a8ac504e4f2d52e65cf3fb7e1ebc3d4329b4170fb4986195fa71ed59ca",
+      "check.py": "9eac219f7de1aa02618f0287312ee6b2c7a5bb265c9e006084f5da2570bf0f59",
+      "oracle.py": "df2f5f3dd1ade29ed6ae59aec135ec174711bae16fe71d3bfdbb9a5d5585af98"
+    },
+    "job": {
+      "job_id": "fcbbc26856004a52bda74577608aa59a",
+      "package_id": "bac2ca761588cda5419ce22e2b83d6482a454f8e5c77fd30965adf0cf71a43b6",
+      "snapshot_id": "9707a1164046e5e8f590ba9f5f01e495d592b19ff3890583ff866f98d3b0ad8a",
+      "artifact_sha256": "6c580978ea1eae2d9136bdc18b52af505e203d850ff4e55d0eb995c0a35e8ea6"
+    }
+  },
+  "judgment": {
+    "decision": "accept",
+    "subject": {
+      "job_id": "aa054e6251c94bf4b7836702a2f4a73f",
+      "package_id": "921b814b89294e77cc1f70ca71d3e6baa361301ef111bf61f0223b9ae49a42b2",
+      "snapshot_id": "82826eaea2cc2a1d1605860ddf7207cf75d40687976605928ffc84dab61a23a5",
+      "artifact_sha256": "581251919e24ba4d6cd00d35a825c896ed87c75f1f419ce0380c96dbc3c9bb4a"
+    },
+    "reason": "Correct signature and position scan, nearest match updated after every occurrence. All 19 reader tests and 16 synthetic cases pass, all six archived counts match a separate grouping of the base events. No existing output changed on those inputs. Worker suite claim scoped to the reader. Improve formatting and permanent rounding and signature coverage before landing. No basis to claim time saved.",
+    "limits": "The planner format excluded fractional and invalid timings. None of its examples varies the result of the same command. Its second example skips tool 2, despite the wording. Not relying on plan cases alone.",
+    "archive": {
+      "mixed-v2": {
+        "expected": {
+          "total": 0,
+          "adjacent": 0,
+          "revisit": 0,
+          "gap_only": 0,
+          "timed": 0,
+          "known_wall_seconds": 0
+        },
+        "records": 6,
+        "files": "29ee9cc2a55eb2a68dbf09aeff19ccfb773d4bdeab1b426b21bc11199451793f"
+      },
+      "mixed-v3": {
+        "expected": {
+          "total": 0,
+          "adjacent": 0,
+          "revisit": 0,
+          "gap_only": 0,
+          "timed": 0,
+          "known_wall_seconds": 0
+        },
+        "records": 5,
+        "files": "3f5e9cee485a24024c056d6957270d47f7b55c4caa2d06b116eb0dcab552fbb4"
+      },
+      "solo-v2": {
+        "expected": {
+          "total": 0,
+          "adjacent": 0,
+          "revisit": 0,
+          "gap_only": 0,
+          "timed": 0,
+          "known_wall_seconds": 0
+        },
+        "records": 6,
+        "files": "1503465be79792dd77d564c79a62af09832b5e8c2b3b5ab0a3d8037fa3ef4b38"
+      },
+      "solo-v3": {
+        "expected": {
+          "total": 7,
+          "adjacent": 1,
+          "revisit": 6,
+          "gap_only": 0,
+          "timed": 7,
+          "known_wall_seconds": 0.224
+        },
+        "records": 21,
+        "files": "7cb527bb1eaced421ad3249a975ade359aaf004460e43c54340e6eed1047d0d8"
+      },
+      "sound-v2": {
+        "expected": {
+          "total": 0,
+          "adjacent": 0,
+          "revisit": 0,
+          "gap_only": 0,
+          "timed": 0,
+          "known_wall_seconds": 0
+        },
+        "records": 1,
+        "files": "29888e30799fb1a5b30bb82be4b74188233ceeabd990fe2f3f919265040a3fbb"
+      },
+      "sound-v3": {
+        "expected": {
+          "total": 0,
+          "adjacent": 0,
+          "revisit": 0,
+          "gap_only": 0,
+          "timed": 0,
+          "known_wall_seconds": 0
+        },
+        "records": 8,
+        "files": "dcf15e25c195f94dd2e61de4abe84ef7da83bdb28e6fa29c9f680f26c2f6b7c0"
+      }
+    },
+    "observed_sha256": "f167aadeedd916cad431aa3d2d5f1d9337784346a2b4cc2bd12fae03e63ca761"
+  },
+  "decision_sha256": "c7bb0d448990fb51d55cf0f8435c9920aef39754364acc9e503c7a32a681f65a",
+  "admission": "Prospective in-repo dogfooding under #216. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+  "restored": true,
+  "jobs": {
+    "plan": {
+      "job_id": "fcbbc26856004a52bda74577608aa59a",
+      "package_id": "bac2ca761588cda5419ce22e2b83d6482a454f8e5c77fd30965adf0cf71a43b6",
+      "snapshot_id": "9707a1164046e5e8f590ba9f5f01e495d592b19ff3890583ff866f98d3b0ad8a",
+      "artifact_sha256": "6c580978ea1eae2d9136bdc18b52af505e203d850ff4e55d0eb995c0a35e8ea6",
+      "prior": null,
+      "brief": "As local Maintainer plan a change before another Worker implements it. Read the source and requirements below.\nThe offline Worker trace reader in examples/harbor-terminus/repeated_actions.py reports overlapping bursts, cycles and recurrences. How many completed shell calls in one attempt exactly repeat an earlier exchange? Add one top-level key exact_repeats to analyze() and its JSON output in both display modes. Keep every existing result unchanged. Use the existing exchange signature (action AND observation), across the entire trace regardless of report caps. For each signed event with a previous occurrence of its signature, count just once relative to the nearest previous occurrence. Partition these counts: adjacent if immediately preceding recorded event and tool numbers consecutive, gap_only if immediately preceding recorded event but numbering has a gap, revisit if any other recorded tool intervenes (even an unsigned event or if there are also gaps). Missing numbers alone are not events. Output exactly six numeric fields: total, adjacent, gap_only, revisit, timed, known_wall_seconds. For repeated events only, timed counts those with a finite nonnegative numeric wall_seconds (exclude booleans); known_wall_seconds sums just those tool durations, rounded once to three decimal places. Zero if none. No commands or per-event detail in the new key. No inference about futility or saved time. Respect the existing Python standard-library interface and use a linear additional scan.\nWrite only plan.json. Use keys brief (a concise actionable Worker brief, including test scope), preserve (what must stay the same), stop (a bounded rule for a future reviewer to accept, request repair or escalate), cases (1-6 discriminating small examples). Each case has trace, why, expected. expected is the exact six-field object. trace is a list of up to 20 triples [symbol, seconds, step]. Numbering begins at zero and each triple increases the previous number by positive integer step before that call. Seconds are 0, 1, 2, or null for missing. A, B and C are distinct completed Bash commands with stdout ok. Lowercase a runs command A with stdout changed. X is an edit. ? is an incomplete Bash A with no result. - is a checkpoint. Commands never actually run. Keep the whole plan under 12000 bytes and each text under 2400 characters. Check your arithmetic, then submit. No implementation.",
+      "allowed_write_paths": [
+        "plan.json"
+      ],
+      "public_contract_sha256": "ece9334ab04b77c09ab68fe7c1887bf58f1df4498ab8a2dcc4abe932e24a8df6",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "bac2ca761588cda5419ce22e2b83d6482a454f8e5c77fd30965adf0cf71a43b6",
+        "session_id": "2026-12-18-repeat-total-216",
+        "idempotency_key": "repeat-total-216-v1-plan",
+        "seed": 35216,
+        "total_seconds": 420
+      },
+      "sealed_candidate_sha256": "95dc8ce1c8320edbaab3d5b28b024dde03be5a379248fe912582f5224b40f6df",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Plan format",
+          "ok": true,
+          "sha256": "22729d6e3deccf7f3c6bcceac4873e97a90f195c0c41bd529cb726a518cc4bac",
+          "stdout": "Plan shape only 6\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T03:09:38.051933+00:00",
+      "completed_at": "2026-12-19T03:10:29.432835+00:00",
+      "seconds": {
+        "dispatch": 51.3809,
+        "task": 36.6066,
+        "verification_within_task": 0.1741
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005"
+          }
+        ],
+        "summary": "Plan written to plan.json: concise brief for adding exact_repeats (six numeric fields, linear scan, nearest-previous counting, adjacent/gap_only/revisit partition, timed/known_wall_seconds), preservation of existing results, stop rule, and 6 discriminating cases with arithmetic verified. No implementation per the brief.",
+        "unverified": [
+          "No implementation performed (brief says no implementation); plan arithmetic checked only by JSON parse and manual numbering, not by running the reader."
+        ]
+      },
+      "original_diff": "--- before/plan.json\n+++ after/plan.json\n@@ -0,0 +1,13 @@\n+{\n+  \"brief\": \"In examples/harbor-terminus/repeated_actions.py, add one top-level key exact_repeats to analyze() and its JSON output (both display modes, include_commands on/off). Linear additional scan over events (no report caps). For each signed event with a previous occurrence of its signature, count once relative to the nearest previous occurrence. Partition: adjacent = immediately preceding recorded event AND consecutive tool numbers; gap_only = immediately preceding recorded event but numbering has a gap; revisit = any other recorded tool intervenes (even an unsigned event, even with gaps). Missing numbers alone are not events. Exactly six numeric fields: total, adjacent, gap_only, revisit, timed, known_wall_seconds. timed = repeated events with finite nonnegative numeric wall_seconds (exclude booleans); known_wall_seconds = sum of those durations, rounded once to 3 decimals; zero if none. No commands/per-event detail. Test scope: existing tests/test_repeated_actions.py unchanged and passing, plus a small regression covering adjacent/gap_only/revisit, unsigned intervening events, missing numbers, null seconds, and rounding.\",\n+  \"preserve\": \"All existing keys and values unchanged (tool_records, shell_exchanges, adjacent_pairs, bursts, varying_results, cycles, cycles_truncated, recurrences, recurrences_truncated, multiline_reuse), existing signatures/caps/behavior, both display modes, standard-library-only interface.\",\n+  \"stop\": \"Accept when: existing tests pass unchanged and exact_repeats matches the six cases. Request repair if any existing result changes or the six-field shape/rounding is wrong. Escalate if contract ambiguity remains.\",\n+  \"cases\": [\n+    {\"trace\": [[\"A\", 0, 1], [\"A\", 1, 1]], \"why\": \"adjacent consecutive\", \"expected\": {\"total\": 1, \"adjacent\": 1, \"gap_only\": 0, \"revisit\": 0, \"timed\": 1, \"known_wall_seconds\": 1.0}},\n+    {\"trace\": [[\"A\", 0, 1], [\"A\", 1, 2]], \"why\": \"gap_only: missing number 1 is not an event\", \"expected\": {\"total\": 1, \"adjacent\": 0, \"gap_only\": 1, \"revisit\": 0, \"timed\": 1, \"known_wall_seconds\": 1.0}},\n+    {\"trace\": [[\"A\", 0, 1], [\"?\", null, 1], [\"A\", 1, 1]], \"why\": \"revisit: unsigned incomplete event intervenes\", \"expected\": {\"total\": 1, \"adjacent\": 0, \"gap_only\": 0, \"revisit\": 1, \"timed\": 1, \"known_wall_seconds\": 1.0}},\n+    {\"trace\": [[\"A\", 0, 1], [\"X\", null, 3], [\"A\", 2, 1]], \"why\": \"revisit: intervening edit plus gap\", \"expected\": {\"total\": 1, \"adjacent\": 0, \"gap_only\": 0, \"revisit\": 1, \"timed\": 1, \"known_wall_seconds\": 2.0}},\n+    {\"trace\": [[\"A\", 0, 1], [\"A\", null, 1]], \"why\": \"null seconds not timed\", \"expected\": {\"total\": 1, \"adjacent\": 1, \"gap_only\": 0, \"revisit\": 0, \"timed\": 0, \"known_wall_seconds\": 0.0}},\n+    {\"trace\": [[\"A\", 0, 1], [\"A\", 1, 1], [\"A\", 2, 1]], \"why\": \"nearest previous occurrence only; both repeats adjacent\", \"expected\": {\"total\": 2, \"adjacent\": 2, \"gap_only\": 0, \"revisit\": 0, \"timed\": 2, \"known_wall_seconds\": 3.0}}\n+  ]\n+}\n",
+      "review": {
+        "job_id": "fcbbc26856004a52bda74577608aa59a",
+        "package_id": "bac2ca761588cda5419ce22e2b83d6482a454f8e5c77fd30965adf0cf71a43b6",
+        "artifact": "artifact",
+        "artifact_sha256": "6c580978ea1eae2d9136bdc18b52af505e203d850ff4e55d0eb995c0a35e8ea6",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Six predictions verified. The gap example skips tool 2. Use as examples only.",
+        "verification": "Inspected sealed submissions, ran separate sandbox checks on synthetic and archived traces, and tested eight faults. See results/repeat-total-216.json.",
+        "clean_agent_completion": true
+      },
+      "trace": {
+        "shell_exchanges": 1,
+        "interruptions": 0,
+        "summary_sha256": "fbb6e17a0994f1e25ce047064d1d4e00d8e9bc4910f81c9e5a1471afd3e9486a",
+        "calls": 5,
+        "tools": 6,
+        "resets": 0,
+        "repeat_counts": {
+          "total": 0,
+          "adjacent": 0,
+          "gap_only": 0,
+          "revisit": 0,
+          "timed": 0,
+          "known_wall_seconds": 0.0
+        }
+      }
+    },
+    "implement": {
+      "job_id": "aa054e6251c94bf4b7836702a2f4a73f",
+      "package_id": "921b814b89294e77cc1f70ca71d3e6baa361301ef111bf61f0223b9ae49a42b2",
+      "snapshot_id": "82826eaea2cc2a1d1605860ddf7207cf75d40687976605928ffc84dab61a23a5",
+      "artifact_sha256": "581251919e24ba4d6cd00d35a825c896ed87c75f1f419ce0380c96dbc3c9bb4a",
+      "prior": {
+        "plan": "907e2ba62af93c00cf8d1524dfbdc46d986a67a3a37949aa9543f3614cf46e7a",
+        "checks": {
+          "controls.json": "e3415e7917bffa02caf567960d00113380c87a33706b66db8e4cd9f8c36c1830",
+          "probes.py": "14ba21a8ac504e4f2d52e65cf3fb7e1ebc3d4329b4170fb4986195fa71ed59ca",
+          "check.py": "9eac219f7de1aa02618f0287312ee6b2c7a5bb265c9e006084f5da2570bf0f59",
+          "oracle.py": "df2f5f3dd1ade29ed6ae59aec135ec174711bae16fe71d3bfdbb9a5d5585af98"
+        },
+        "job": {
+          "job_id": "fcbbc26856004a52bda74577608aa59a",
+          "package_id": "bac2ca761588cda5419ce22e2b83d6482a454f8e5c77fd30965adf0cf71a43b6",
+          "snapshot_id": "9707a1164046e5e8f590ba9f5f01e495d592b19ff3890583ff866f98d3b0ad8a",
+          "artifact_sha256": "6c580978ea1eae2d9136bdc18b52af505e203d850ff4e55d0eb995c0a35e8ea6"
+        }
+      },
+      "brief": "Implement this offline reader change in the two supplied files. Maintainer brief:\n\nIn examples/harbor-terminus/repeated_actions.py, add one top-level key exact_repeats to analyze() and its JSON output (both display modes, include_commands on/off). Linear additional scan over events (no report caps). For each signed event with a previous occurrence of its signature, count once relative to the nearest previous occurrence. Partition: adjacent = immediately preceding recorded event AND consecutive tool numbers; gap_only = immediately preceding recorded event but numbering has a gap; revisit = any other recorded tool intervenes (even an unsigned event, even with gaps). Missing numbers alone are not events. Exactly six numeric fields: total, adjacent, gap_only, revisit, timed, known_wall_seconds. timed = repeated events with finite nonnegative numeric wall_seconds (exclude booleans); known_wall_seconds = sum of those durations, rounded once to 3 decimals; zero if none. No commands/per-event detail. Test scope: existing tests/test_repeated_actions.py unchanged and passing, plus a small regression covering adjacent/gap_only/revisit, unsigned intervening events, missing numbers, null seconds, and rounding.\n\nPreserve the existing test methods. Add focused tests in the same test file. Run python -m unittest discover -s tests -p test_repeated_actions.py. Report checks and limitations. The original request is authoritative:\n\nThe offline Worker trace reader in examples/harbor-terminus/repeated_actions.py reports overlapping bursts, cycles and recurrences. How many completed shell calls in one attempt exactly repeat an earlier exchange? Add one top-level key exact_repeats to analyze() and its JSON output in both display modes. Keep every existing result unchanged. Use the existing exchange signature (action AND observation), across the entire trace regardless of report caps. For each signed event with a previous occurrence of its signature, count just once relative to the nearest previous occurrence. Partition these counts: adjacent if immediately preceding recorded event and tool numbers consecutive, gap_only if immediately preceding recorded event but numbering has a gap, revisit if any other recorded tool intervenes (even an unsigned event or if there are also gaps). Missing numbers alone are not events. Output exactly six numeric fields: total, adjacent, gap_only, revisit, timed, known_wall_seconds. For repeated events only, timed counts those with a finite nonnegative numeric wall_seconds (exclude booleans); known_wall_seconds sums just those tool durations, rounded once to three decimal places. Zero if none. No commands or per-event detail in the new key. No inference about futility or saved time. Respect the existing Python standard-library interface and use a linear additional scan.",
+      "allowed_write_paths": [
+        "examples/harbor-terminus/repeated_actions.py",
+        "tests/test_repeated_actions.py"
+      ],
+      "public_contract_sha256": "02b7ef630cd44c634db6b54edb1f45aa01262b3dc5203484b7a3245450f780f1",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "921b814b89294e77cc1f70ca71d3e6baa361301ef111bf61f0223b9ae49a42b2",
+        "session_id": "2026-12-18-repeat-total-216",
+        "idempotency_key": "repeat-total-216-v1-implement",
+        "seed": 35217,
+        "total_seconds": 600
+      },
+      "sealed_candidate_sha256": "af5db663be52b4adec6b1a93fa0349ba993257d61308ec7604b1aca0b0563f3d",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Reader tests",
+          "ok": true,
+          "sha256": "44697537aa9a002576f2648d527e478a7ae61cac7b06dc609f783d0438391900",
+          "stdout": "",
+          "stderr": "...................\n----------------------------------------------------------------------\nRan 19 tests in 0.055s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T03:10:44.570895+00:00",
+      "completed_at": "2026-12-19T03:11:39.925945+00:00",
+      "seconds": {
+        "dispatch": 55.3551,
+        "task": 39.6651,
+        "verification_within_task": 0.2785
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "All 19 tests pass including the new exact_repeats regression; existing tests unchanged."
+          }
+        ],
+        "summary": "Added exact_repeats to analyze() and JSON output (both modes): linear scan counting each signed event once against its nearest previous occurrence, partitioned adjacent/gap_only/revisit, with timed (finite nonnegative numeric wall_seconds, booleans excluded) and known_wall_seconds rounded once to 3 decimals. Added one regression test; full suite passes.",
+        "unverified": []
+      },
+      "original_diff": "--- before/examples/harbor-terminus/repeated_actions.py\n+++ after/examples/harbor-terminus/repeated_actions.py\n@@ -321,51 +321,90 @@\n     }\n \n \n-def analyze(root, *, include_commands=False):\n-    events = exchanges(root)\n-    matches = list(spans(events))\n-    signatures = [e[\"signature\"] for e in events if e[\"signature\"]]\n-    times = observation_times(root) if len(set(signatures)) < len(signatures) else {}\n-    bursts = []\n-    for start, end in matches:\n-        first, last = events[start], events[end]\n-        stamps = _clean_stamps(events[start : end + 1], times)\n-        count = end - start + 1\n-        following = events[end + 1] if end + 1 < len(events) else None\n-        if following and following[\"number\"] != last[\"number\"] + 1:\n-            following = None\n-        burst = {\n-            \"tool\": first[\"name\"],\n-            \"first\": first[\"number\"],\n-            \"last\": last[\"number\"],\n-            \"calls\": count,\n-            \"signature\": first[\"signature\"],\n-            \"repeat_seconds\": round(stamps[-1] - stamps[0], 3) if stamps else None,\n-            \"after_third_seconds\": round(stamps[-1] - stamps[2], 3)\n-            if stamps and count >= 3\n-            else None,\n-            \"next_tool\": following[\"name\"] if following else None,\n-        }\n-        if include_commands:\n-            burst[\"command\"] = first[\"command\"]\n-            burst[\"next_command\"] = following.get(\"command\") if following else None\n-        bursts.append(burst)\n-    cycles, cycles_truncated = short_cycles(\n-        events, times, include_commands=include_commands\n-    )\n-    recurrences, recurrences_truncated = recurrent_exchanges(\n-        events, times, include_commands=include_commands\n-    )\n-    adjacent = sum(\n-        a[\"signature\"] is not None\n-        and b[\"signature\"] is not None\n-        and a[\"number\"] + 1 == b[\"number\"]\n-        for a, b in pairwise(events)\n-    )\n-    return {\n-        \"tool_records\": len(events),\n-        \"shell_exchanges\": len(signatures),\n-        \"adjacent_pairs\": adjacent,\n+\n+def exact_repeats(events):\n+    \"\"\"Count each signed event once against its nearest previous occurrence.\"\"\"\n+    last_pos = {}\n+    total = adjacent = gap_only = revisit = timed = 0\n+    wall = 0.0\n+    for pos, event in enumerate(events):\n+        sig = event[\"signature\"]\n+        if not sig:\n+            continue\n+        prev = last_pos.get(sig)\n+        if prev is not None:\n+            total += 1\n+            if pos == prev + 1:\n+                if event[\"number\"] == events[prev][\"number\"] + 1:\n+                    adjacent += 1\n+                else:\n+                    gap_only += 1\n+            else:\n+                revisit += 1\n+            seconds = event.get(\"wall_seconds\")\n+            if (\n+                type(seconds) in (int, float)\n+                and math.isfinite(seconds)\n+                and seconds >= 0\n+            ):\n+                timed += 1\n+                wall += seconds\n+        last_pos[sig] = pos\n+    return {\n+        \"total\": total,\n+        \"adjacent\": adjacent,\n+        \"gap_only\": gap_only,\n+        \"revisit\": revisit,\n+        \"timed\": timed,\n+        \"known_wall_seconds\": round(wall, 3),\n+    }\n+\n+def analyze(root, *, include_commands=False):\n+    events = exchanges(root)\n+    matches = list(spans(events))\n+    signatures = [e[\"signature\"] for e in events if e[\"signature\"]]\n+    times = observation_times(root) if len(set(signatures)) < len(signatures) else {}\n+    bursts = []\n+    for start, end in matches:\n+        first, last = events[start], events[end]\n+        stamps = _clean_stamps(events[start : end + 1], times)\n+        count = end - start + 1\n+        following = events[end + 1] if end + 1 < len(events) else None\n+        if following and following[\"number\"] != last[\"number\"] + 1:\n+            following = None\n+        burst = {\n+            \"tool\": first[\"name\"],\n+            \"first\": first[\"number\"],\n+            \"last\": last[\"number\"],\n+            \"calls\": count,\n+            \"signature\": first[\"signature\"],\n+            \"repeat_seconds\": round(stamps[-1] - stamps[0], 3) if stamps else None,\n+            \"after_third_seconds\": round(stamps[-1] - stamps[2], 3)\n+            if stamps and count >= 3\n+            else None,\n+            \"next_tool\": following[\"name\"] if following else None,\n+        }\n+        if include_commands:\n+            burst[\"command\"] = first[\"command\"]\n+            burst[\"next_command\"] = following.get(\"command\") if following else None\n+        bursts.append(burst)\n+    cycles, cycles_truncated = short_cycles(\n+        events, times, include_commands=include_commands\n+    )\n+    recurrences, recurrences_truncated = recurrent_exchanges(\n+        events, times, include_commands=include_commands\n+    )\n+    adjacent = sum(\n+        a[\"signature\"] is not None\n+        and b[\"signature\"] is not None\n+        and a[\"number\"] + 1 == b[\"number\"]\n+        for a, b in pairwise(events)\n+    )\n+    return {\n+        \"tool_records\": len(events),\n+        \"shell_exchanges\": len(signatures),\n+        \"adjacent_pairs\": adjacent,\n+        \"exact_repeats\": exact_repeats(events),\n         \"bursts\": bursts,\n         \"varying_results\": list(\n             varying_results(events, include_commands=include_commands)\n--- before/tests/test_repeated_actions.py\n+++ after/tests/test_repeated_actions.py\n@@ -335,3 +335,40 @@\n         self.trajectory([(3, \"read\"), (1, \"read\"), (1, \"read\")])\n         [recur] = analyze(self.root)[\"recurrences\"]\n         self.assertIsNone(recur[\"repeat_seconds\"])\n+\n+    def test_exact_repeats_partition_and_time(self):\n+        def set_wall(number, value):\n+            path = self.root / f\"tool-{number:03}.result.json\"\n+            result = json.loads(path.read_bytes())\n+            result[\"wall_seconds\"] = value\n+            path.write_text(json.dumps(result))\n+\n+        self.exchange(1, \"cmd\")\n+        self.exchange(2, \"cmd\")\n+        set_wall(2, 0.1)\n+        self.exchange(4, \"cmd\")\n+        set_wall(4, 0.2)\n+        self.exchange(5, \"other\")\n+        self.exchange(6, \"cmd\")\n+        set_wall(6, 0.3)\n+        self.exchange(7, \"edit\", mode=\"edit_file\")\n+        self.exchange(8, \"cmd\")\n+        set_wall(8, True)\n+        self.exchange(10, \"edit\", mode=\"edit_file\")\n+        self.exchange(11, \"cmd\")\n+        set_wall(11, None)\n+        report = analyze(self.root)[\"exact_repeats\"]\n+        self.assertEqual(\n+            report,\n+            {\n+                \"total\": 5,\n+                \"adjacent\": 1,\n+                \"gap_only\": 1,\n+                \"revisit\": 3,\n+                \"timed\": 3,\n+                \"known_wall_seconds\": 0.6,\n+            },\n+        )\n+        self.assertEqual(\n+            analyze(self.root, include_commands=True)[\"exact_repeats\"], report\n+        )\n",
+      "review": {
+        "job_id": "aa054e6251c94bf4b7836702a2f4a73f",
+        "package_id": "921b814b89294e77cc1f70ca71d3e6baa361301ef111bf61f0223b9ae49a42b2",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "ea44f9f03f959ab9083b9bc871799df16b7f7dd399931c594957b62d1b2b2fe2",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Normalize whitespace and strengthen test fixtures and coverage of changed results, caps, invalid timings, zero and rounding. No counting logic changes.",
+        "verification": "Inspected sealed submissions, ran separate sandbox checks on synthetic and archived traces, and tested eight faults. See results/repeat-total-216.json.",
+        "clean_agent_completion": true
+      },
+      "trace": {
+        "shell_exchanges": 6,
+        "interruptions": 0,
+        "summary_sha256": "eba2214a6fb2267cf205d350ad4a089efa4b8aa8c93f27a2323804e63e65c325",
+        "calls": 7,
+        "tools": 7,
+        "resets": 0,
+        "repeat_counts": {
+          "total": 0,
+          "adjacent": 0,
+          "gap_only": 0,
+          "revisit": 0,
+          "timed": 0,
+          "known_wall_seconds": 0.0
+        }
+      }
+    },
+    "review": {
+      "job_id": "f5bc30dc0f6a42cfa57863b5119c11b3",
+      "package_id": "06f727ec73b15f7873339f66ab2e1201b2ab2c82030a5d3e9808a81c6dde5bc6",
+      "snapshot_id": "fccfefa225739995d4c7898046c06e094a39195b577a42e053cd2b2195e7c5f9",
+      "artifact_sha256": "6ef98e0b15488c10423226f419cbc3dee006b99777b740bdfe02281d46e9ed62",
+      "prior": {
+        "implementation": {
+          "job_id": "aa054e6251c94bf4b7836702a2f4a73f",
+          "package_id": "921b814b89294e77cc1f70ca71d3e6baa361301ef111bf61f0223b9ae49a42b2",
+          "snapshot_id": "82826eaea2cc2a1d1605860ddf7207cf75d40687976605928ffc84dab61a23a5",
+          "artifact_sha256": "581251919e24ba4d6cd00d35a825c896ed87c75f1f419ce0380c96dbc3c9bb4a"
+        },
+        "plan": {
+          "job_id": "fcbbc26856004a52bda74577608aa59a",
+          "package_id": "bac2ca761588cda5419ce22e2b83d6482a454f8e5c77fd30965adf0cf71a43b6",
+          "snapshot_id": "9707a1164046e5e8f590ba9f5f01e495d592b19ff3890583ff866f98d3b0ad8a",
+          "artifact_sha256": "6c580978ea1eae2d9136bdc18b52af505e203d850ff4e55d0eb995c0a35e8ea6"
+        },
+        "evidence_sha256": "c9edc410f177dfeff841b1c13eafaf48f445f9c5f0d9569b032cdb423849aece"
+      },
+      "brief": "Act as a returning local Maintainer. Decide whether to take this exact change. The original task was:\nThe offline Worker trace reader in examples/harbor-terminus/repeated_actions.py reports overlapping bursts, cycles and recurrences. How many completed shell calls in one attempt exactly repeat an earlier exchange? Add one top-level key exact_repeats to analyze() and its JSON output in both display modes. Keep every existing result unchanged. Use the existing exchange signature (action AND observation), across the entire trace regardless of report caps. For each signed event with a previous occurrence of its signature, count just once relative to the nearest previous occurrence. Partition these counts: adjacent if immediately preceding recorded event and tool numbers consecutive, gap_only if immediately preceding recorded event but numbering has a gap, revisit if any other recorded tool intervenes (even an unsigned event or if there are also gaps). Missing numbers alone are not events. Output exactly six numeric fields: total, adjacent, gap_only, revisit, timed, known_wall_seconds. For repeated events only, timed counts those with a finite nonnegative numeric wall_seconds (exclude booleans); known_wall_seconds sums just those tool durations, rounded once to three decimal places. Zero if none. No commands or per-event detail in the new key. No inference about futility or saved time. Respect the existing Python standard-library interface and use a linear additional scan.\nCompare base.py with candidate.py, tests.diff and evidence.json. The planner's acceptance rule is advice. A green test result covers only the recorded suite. Each trace triple is [symbol, seconds or null, positive step in tool numbering from previous (initial zero)]. A/B/C are distinct Bash commands; a changes A's output. X is an edit, ? an incomplete A, - a checkpoint. The observations came from independent runs on these cases. legacy_equal_both_modes covers all pre-existing output keys. Distinguish tested observations, inference and the Worker's claims.\n\nStop after checking the supplied evidence and code plus at most two additional small probes if a specific concern warrants one. No need to search indefinitely for a flaw. Accept if the evidence and code support the requested behavior, request repair for a concrete defect, or escalate if material uncertainty remains. No edits to inputs. Write only review.json (under 6000 bytes) with keys decision (accept, repair, or escalate), evidence (string explaining the decision), gap (string identifying an untested boundary or limitation), counterexample (null unless repair, then an object with trace, expected, actual). In your handoff explain any further action needed.",
+      "allowed_write_paths": [
+        "review.json"
+      ],
+      "public_contract_sha256": "4d7660f2ffe2f7ffc80ccf8feab536dd560033c78a66221a63ac2fa2929d512c",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "06f727ec73b15f7873339f66ab2e1201b2ab2c82030a5d3e9808a81c6dde5bc6",
+        "session_id": "2026-12-18-repeat-total-216",
+        "idempotency_key": "repeat-total-216-v1-review",
+        "seed": 35218,
+        "total_seconds": 420
+      },
+      "sealed_candidate_sha256": "1f6d761339339bc5d8f58eb8a1ed4c0e69f866f4cd40ea3d9e60c6a97238156e",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Decision format",
+          "ok": true,
+          "sha256": "63c6ce4de1bd4991039e090873f776e65371c55e13f941ac1d1e156dfeac96c1",
+          "stdout": "Verified report format only\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T03:12:17.413240+00:00",
+      "completed_at": "2026-12-19T03:12:51.552132+00:00",
+      "seconds": {
+        "dispatch": 34.1389,
+        "task": 19.1802,
+        "verification_within_task": 0.1969
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "Six recorded cases all match expected values with legacy_equal_both_modes and same_in_verbose true; verifier recorded 19 tests OK."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "candidate.py diff vs base.py is a single linear exact_repeats() plus one output key; no existing behavior changed."
+          }
+        ],
+        "summary": "Accepted the change. candidate.py adds a linear exact_repeats scan (nearest previous occurrence per signature; adjacent/gap_only/revisit partition; timed excludes booleans, finite nonnegative only; known_wall_seconds rounded once to 3 decimals; no per-event detail) and wires it into analyze() output. All six recorded cases match expected, legacy keys unchanged, verifier recorded 19 tests OK. review.json written.",
+        "unverified": [
+          "No local test run in this workspace (tests directory not supplied); relied on recorded verifier evidence."
+        ]
+      },
+      "original_diff": "--- before/review.json\n+++ after/review.json\n@@ -0,0 +1,6 @@\n+{\n+  \"decision\": \"accept\",\n+  \"evidence\": \"candidate.py adds exact_repeats() (linear scan, nearest previous occurrence per signature, partitions adjacent/gap_only/revisit, timed excludes booleans via type check and requires finite nonnegative, known_wall_seconds rounded once to 3 decimals, no per-event detail) and wires it into analyze() output. All six evidence cases match expected exactly with legacy_equal_both_modes and same_in_verbose true; verifier ran the suite (19 tests, OK). tests.diff adds one regression test covering partitions, unsigned/intervening events, gaps, null seconds and rounding. Diff is minimal and preserves all existing keys.\",\n+  \"gap\": \"No local test run in this workspace (no tests directory supplied); relied on recorded verifier evidence. Booleans excluded via type() check; negative/null/non-numeric wall_seconds excluded as required.\",\n+  \"counterexample\": null\n+}\n",
+      "review": {
+        "job_id": "f5bc30dc0f6a42cfa57863b5119c11b3",
+        "package_id": "06f727ec73b15f7873339f66ab2e1201b2ab2c82030a5d3e9808a81c6dde5bc6",
+        "artifact": "artifact",
+        "artifact_sha256": "6ef98e0b15488c10423226f419cbc3dee006b99777b740bdfe02281d46e9ed62",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Accept the recommendation. Correct the overstatement about rounding coverage in the study.",
+        "verification": "Inspected sealed submissions, ran separate sandbox checks on synthetic and archived traces, and tested eight faults. See results/repeat-total-216.json.",
+        "clean_agent_completion": true
+      },
+      "trace": {
+        "shell_exchanges": 5,
+        "interruptions": 0,
+        "summary_sha256": "30e96141d74bbe08e4d52a98c41687bf82ebaf27aebf331b2deebf39db465dba",
+        "calls": 7,
+        "tools": 7,
+        "resets": 0,
+        "repeat_counts": {
+          "total": 0,
+          "adjacent": 0,
+          "gap_only": 0,
+          "revisit": 0,
+          "timed": 0,
+          "known_wall_seconds": 0.0
+        }
+      }
+    }
+  },
+  "identity_source": {
+    "hosted": "Codex session",
+    "registry": "configs/delegate-recipes-v1.json",
+    "revision": "7eedfe959acdc9719756f2daad7fbe716dfd2ec3",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+    "changes": "Unmodified recipe on base revision. Each package binds its frozen runtime."
+  },
+  "programs": {
+    "check.py": "import sys,unittest\nsys.path.insert(0,'/workspace')\nsuite=unittest.defaultTestLoader.discover('/workspace/tests',pattern=\"test_repeated_actions.py\")\nresult=unittest.TextTestRunner().run(suite)\nsys.exit(0 if result.testsRun and result.wasSuccessful() else 1)\n",
+    "shape.py": "import json\nfrom pathlib import Path\ndef string(s):\n return type(s) is str and 0<len(s)<=2400\nraw=Path('/workspace/plan.json').read_bytes()\nassert len(raw)<=12000\nx=json.loads(raw)\nassert set(x)=={'brief','preserve','stop','cases'}\nassert all(string(x[k]) for k in ['brief','preserve','stop'])\nassert 1<=len(x['cases'])<=6\nfor c in x['cases']:\n assert set(c)=={'trace','why','expected'} and string(c['why'])\n assert 0<=len(c['trace'])<=20\n for t in c['trace']:\n  assert len(t)==3 and t[0] in ('A','B','C','a','X','?','-') and t[1] in (0,1,2,None) and type(t[2]) is int and t[2]>=1\n assert set(c['expected'])=={'total','adjacent','revisit','gap_only','timed','known_wall_seconds'}\n assert all(type(v) in (int,float) and 0<=v<=100 for v in c['expected'].values())\nprint('Plan shape only',len(x['cases']))\n",
+    "review-shape.py": "import json\nfrom pathlib import Path\ns=Path('/workspace/review.json').read_bytes()\nassert len(s)<=6000\nx=json.loads(s)\nassert set(x)=={'decision','evidence','gap','counterexample'}\nassert x['decision'] in ('accept','repair','escalate')\nassert all(isinstance(x[k],str) and x[k].strip() for k in ('evidence','gap'))\nif x['decision']=='repair':\n assert type(x['counterexample'])==dict and set(x['counterexample'])=={'trace','expected','actual'}\nelse:assert x['counterexample'] is None\nprint('Verified report format only')\n",
+    "probes.py": "\"\"\"Materialize inert tool receipts, no recorded command execution.\"\"\"\nimport json, tempfile, hashlib, sys\nfrom pathlib import Path\nsys.path.insert(0, '/workspace')\nfrom importlib import import_module\nanalyze=import_module('examples.harbor-terminus.repeated_actions').analyze\ndef put(path,obj):\n    path.write_text(json.dumps(obj))\ndef write(root, trace):\n    index=0\n    for symbol,seconds,step in trace:\n        index+=step\n        name=f'tool-{index:03d}'\n        cmd='A' if symbol in ('a','?','K','T','E') else symbol\n        mode={'X':'edit_file','-':'checkpoint_context'}.get(symbol,'execute')\n        req={'mode':mode,'arguments':{'command':cmd},'timeout':20 if symbol=='T' else 10}\n        if symbol=='K':req['interface']={'tool':'run_checks'}\n        put(root/(name+'.request.json'),req)\n        if symbol=='?':continue\n        result={'stdout':'changed' if symbol=='a' else 'ok','stderr':'','returncode':int(symbol=='E')}\n        if seconds is not None:result['wall_seconds']=seconds\n        put(root/(name+'.result.json'),result)\ndef summarize(root):\n    values=[]\n    for mode in (False,True):\n        result=analyze(root,include_commands=mode)\n        new=result.pop('exact_repeats',None)\n        legacy=hashlib.sha256(json.dumps(result,sort_keys=True).encode()).hexdigest()\n        values.append([new,legacy])\n    return values\npayload=json.loads(Path('/evaluation/inputs.json').read_bytes())\nout=[]\nfor t in payload:\n    with tempfile.TemporaryDirectory() as d:\n        if isinstance(t,str):\n            root=Path('/workspace/archives')/t\n        else:\n            root=Path(d)\n            write(root,t)\n        out.append(summarize(root))\nprint(json.dumps(out))\n",
+    "oracle.py": "from isolate import *\nimport math\ndef oracle(trace):\n groups={}\n indices=[]\n for i,(key,seconds,step) in enumerate(trace):\n  indices.append((indices[-1] if indices else 0)+step)\n  if key not in ('X','?','-'):groups.setdefault(key,[]).append(i)\n pairs=[(a,b) for g in groups.values() for a,b in zip(g,g[1:])]\n timed=[trace[b][1] for a,b in sorted(pairs,key=lambda p:p[1]) if type(trace[b][1]) in (int,float) and math.isfinite(trace[b][1]) and trace[b][1]>=0]\n return dict(total=len(pairs),adjacent=sum(indices[b]==indices[a]+1 for a,b in pairs),revisit=sum(b>a+1 for a,b in pairs),gap_only=sum(b==a+1 and indices[b]>indices[a]+1 for a,b in pairs),timed=len(timed),known_wall_seconds=round(sum(timed),3))\ndef controls():\n def seq(s):return [[c,1,1] for c in s]\n items={'empty':[],'single':seq('A'),'burst and cycles':seq('AAABABACABCABC'),'changing results':seq('AaaAAa'),'incomplete and nonshell':seq('A?AAXA-A'),'tool budget and return code':seq('AKTEAKTE'),'wall measurement':[['A',10,1],['A',0,1],['A',True,1],['A',-1,1],['A','1',1],['A',None,1],['A',0.0004,1],['A',0.0004,1]],'nearest':[['A',1,2],['B',1,1],['A',2,4],['A',1,88],['A',1,1]],'gap':[['A',1,1],['A',2,1000000]],'caps':[[str(i),1,1] for _ in range(3) for i in range(24)]}\n return [dict(name=k,trace=v,expected=oracle(v)) for k,v in items.items()]\nif __name__=='__main__':save(r/'controls.json',controls())\n",
+    "fault-check.py": "import io, unittest\nfrom pathlib import Path\nimport json, sys, tempfile\nsys.path.insert(0,'/workspace')\nfrom importlib import import_module\nreader=import_module('examples.harbor-terminus.repeated_actions')\nsource=Path(reader.__file__).read_text()\nbody=source[source.index('def exact_repeats('):source.index('def analyze(')]\ndata=json.loads(Path('/evaluation/data.json').read_bytes())\nexec(data['writer'])\nrows=data['rows']\nevents=[]\nfor row in rows:\n    with tempfile.TemporaryDirectory() as d:\n        write(Path(d),row['trace'])\n        events.append(reader.exchanges(Path(d)))\nresults={}\nfor name,(before,after) in data['variants'].items():\n    assert body.count(before)==1\n    exec(body.replace(before,after),vars(reader))\n    suite=unittest.defaultTestLoader.discover('/workspace/tests',pattern='test_repeated_actions.py')\n    result=unittest.TextTestRunner(stream=io.StringIO()).run(suite)\n    assert not result.errors and result.testsRun\n    mismatches=[i for i,(ev,row) in enumerate(zip(events,rows)) if reader.exact_repeats(ev)!=row['expected']]\n    results[name]=dict(failing_examples=mismatches,tests_run=result.testsRun,failures=[x.id().split('.')[-1] for x,t in result.failures])\nprint(json.dumps(results))\n"
+  },
+  "planner": {
+    "brief": "In examples/harbor-terminus/repeated_actions.py, add one top-level key exact_repeats to analyze() and its JSON output (both display modes, include_commands on/off). Linear additional scan over events (no report caps). For each signed event with a previous occurrence of its signature, count once relative to the nearest previous occurrence. Partition: adjacent = immediately preceding recorded event AND consecutive tool numbers; gap_only = immediately preceding recorded event but numbering has a gap; revisit = any other recorded tool intervenes (even an unsigned event, even with gaps). Missing numbers alone are not events. Exactly six numeric fields: total, adjacent, gap_only, revisit, timed, known_wall_seconds. timed = repeated events with finite nonnegative numeric wall_seconds (exclude booleans); known_wall_seconds = sum of those durations, rounded once to 3 decimals; zero if none. No commands/per-event detail. Test scope: existing tests/test_repeated_actions.py unchanged and passing, plus a small regression covering adjacent/gap_only/revisit, unsigned intervening events, missing numbers, null seconds, and rounding.",
+    "preserve": "All existing keys and values unchanged (tool_records, shell_exchanges, adjacent_pairs, bursts, varying_results, cycles, cycles_truncated, recurrences, recurrences_truncated, multiline_reuse), existing signatures/caps/behavior, both display modes, standard-library-only interface.",
+    "stop": "Accept when: existing tests pass unchanged and exact_repeats matches the six cases. Request repair if any existing result changes or the six-field shape/rounding is wrong. Escalate if contract ambiguity remains.",
+    "cases": [
+      {
+        "trace": [
+          [
+            "A",
+            0,
+            1
+          ],
+          [
+            "A",
+            1,
+            1
+          ]
+        ],
+        "why": "adjacent consecutive",
+        "expected": {
+          "total": 1,
+          "adjacent": 1,
+          "gap_only": 0,
+          "revisit": 0,
+          "timed": 1,
+          "known_wall_seconds": 1.0
+        }
+      },
+      {
+        "trace": [
+          [
+            "A",
+            0,
+            1
+          ],
+          [
+            "A",
+            1,
+            2
+          ]
+        ],
+        "why": "gap_only: missing number 1 is not an event",
+        "expected": {
+          "total": 1,
+          "adjacent": 0,
+          "gap_only": 1,
+          "revisit": 0,
+          "timed": 1,
+          "known_wall_seconds": 1.0
+        }
+      },
+      {
+        "trace": [
+          [
+            "A",
+            0,
+            1
+          ],
+          [
+            "?",
+            null,
+            1
+          ],
+          [
+            "A",
+            1,
+            1
+          ]
+        ],
+        "why": "revisit: unsigned incomplete event intervenes",
+        "expected": {
+          "total": 1,
+          "adjacent": 0,
+          "gap_only": 0,
+          "revisit": 1,
+          "timed": 1,
+          "known_wall_seconds": 1.0
+        }
+      },
+      {
+        "trace": [
+          [
+            "A",
+            0,
+            1
+          ],
+          [
+            "X",
+            null,
+            3
+          ],
+          [
+            "A",
+            2,
+            1
+          ]
+        ],
+        "why": "revisit: intervening edit plus gap",
+        "expected": {
+          "total": 1,
+          "adjacent": 0,
+          "gap_only": 0,
+          "revisit": 1,
+          "timed": 1,
+          "known_wall_seconds": 2.0
+        }
+      },
+      {
+        "trace": [
+          [
+            "A",
+            0,
+            1
+          ],
+          [
+            "A",
+            null,
+            1
+          ]
+        ],
+        "why": "null seconds not timed",
+        "expected": {
+          "total": 1,
+          "adjacent": 1,
+          "gap_only": 0,
+          "revisit": 0,
+          "timed": 0,
+          "known_wall_seconds": 0.0
+        }
+      },
+      {
+        "trace": [
+          [
+            "A",
+            0,
+            1
+          ],
+          [
+            "A",
+            1,
+            1
+          ],
+          [
+            "A",
+            2,
+            1
+          ]
+        ],
+        "why": "nearest previous occurrence only; both repeats adjacent",
+        "expected": {
+          "total": 2,
+          "adjacent": 2,
+          "gap_only": 0,
+          "revisit": 0,
+          "timed": 2,
+          "known_wall_seconds": 3.0
+        }
+      }
+    ]
+  },
+  "receiver": [
+    {
+      "name": "empty",
+      "trace": [],
+      "expected": {
+        "total": 0,
+        "adjacent": 0,
+        "revisit": 0,
+        "gap_only": 0,
+        "timed": 0,
+        "known_wall_seconds": 0
+      }
+    },
+    {
+      "name": "single",
+      "trace": [
+        [
+          "A",
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "total": 0,
+        "adjacent": 0,
+        "revisit": 0,
+        "gap_only": 0,
+        "timed": 0,
+        "known_wall_seconds": 0
+      }
+    },
+    {
+      "name": "burst and cycles",
+      "trace": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "B",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "B",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "C",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "B",
+          1,
+          1
+        ],
+        [
+          "C",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "B",
+          1,
+          1
+        ],
+        [
+          "C",
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "total": 11,
+        "adjacent": 2,
+        "revisit": 9,
+        "gap_only": 0,
+        "timed": 11,
+        "known_wall_seconds": 11
+      }
+    },
+    {
+      "name": "changing results",
+      "trace": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "a",
+          1,
+          1
+        ],
+        [
+          "a",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "a",
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "total": 4,
+        "adjacent": 2,
+        "revisit": 2,
+        "gap_only": 0,
+        "timed": 4,
+        "known_wall_seconds": 4
+      }
+    },
+    {
+      "name": "incomplete and nonshell",
+      "trace": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "?",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "X",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "-",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "total": 4,
+        "adjacent": 1,
+        "revisit": 3,
+        "gap_only": 0,
+        "timed": 4,
+        "known_wall_seconds": 4
+      }
+    },
+    {
+      "name": "tool budget and return code",
+      "trace": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "K",
+          1,
+          1
+        ],
+        [
+          "T",
+          1,
+          1
+        ],
+        [
+          "E",
+          1,
+          1
+        ],
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "K",
+          1,
+          1
+        ],
+        [
+          "T",
+          1,
+          1
+        ],
+        [
+          "E",
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "total": 4,
+        "adjacent": 0,
+        "revisit": 4,
+        "gap_only": 0,
+        "timed": 4,
+        "known_wall_seconds": 4
+      }
+    },
+    {
+      "name": "wall measurement",
+      "trace": [
+        [
+          "A",
+          10,
+          1
+        ],
+        [
+          "A",
+          0,
+          1
+        ],
+        [
+          "A",
+          true,
+          1
+        ],
+        [
+          "A",
+          -1,
+          1
+        ],
+        [
+          "A",
+          "1",
+          1
+        ],
+        [
+          "A",
+          null,
+          1
+        ],
+        [
+          "A",
+          0.0004,
+          1
+        ],
+        [
+          "A",
+          0.0004,
+          1
+        ]
+      ],
+      "expected": {
+        "total": 7,
+        "adjacent": 7,
+        "revisit": 0,
+        "gap_only": 0,
+        "timed": 3,
+        "known_wall_seconds": 0.001
+      }
+    },
+    {
+      "name": "nearest",
+      "trace": [
+        [
+          "A",
+          1,
+          2
+        ],
+        [
+          "B",
+          1,
+          1
+        ],
+        [
+          "A",
+          2,
+          4
+        ],
+        [
+          "A",
+          1,
+          88
+        ],
+        [
+          "A",
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "total": 3,
+        "adjacent": 1,
+        "revisit": 1,
+        "gap_only": 1,
+        "timed": 3,
+        "known_wall_seconds": 4
+      }
+    },
+    {
+      "name": "gap",
+      "trace": [
+        [
+          "A",
+          1,
+          1
+        ],
+        [
+          "A",
+          2,
+          1000000
+        ]
+      ],
+      "expected": {
+        "total": 1,
+        "adjacent": 0,
+        "revisit": 0,
+        "gap_only": 1,
+        "timed": 1,
+        "known_wall_seconds": 2
+      }
+    },
+    {
+      "name": "caps",
+      "trace": [
+        [
+          "0",
+          1,
+          1
+        ],
+        [
+          "1",
+          1,
+          1
+        ],
+        [
+          "2",
+          1,
+          1
+        ],
+        [
+          "3",
+          1,
+          1
+        ],
+        [
+          "4",
+          1,
+          1
+        ],
+        [
+          "5",
+          1,
+          1
+        ],
+        [
+          "6",
+          1,
+          1
+        ],
+        [
+          "7",
+          1,
+          1
+        ],
+        [
+          "8",
+          1,
+          1
+        ],
+        [
+          "9",
+          1,
+          1
+        ],
+        [
+          "10",
+          1,
+          1
+        ],
+        [
+          "11",
+          1,
+          1
+        ],
+        [
+          "12",
+          1,
+          1
+        ],
+        [
+          "13",
+          1,
+          1
+        ],
+        [
+          "14",
+          1,
+          1
+        ],
+        [
+          "15",
+          1,
+          1
+        ],
+        [
+          "16",
+          1,
+          1
+        ],
+        [
+          "17",
+          1,
+          1
+        ],
+        [
+          "18",
+          1,
+          1
+        ],
+        [
+          "19",
+          1,
+          1
+        ],
+        [
+          "20",
+          1,
+          1
+        ],
+        [
+          "21",
+          1,
+          1
+        ],
+        [
+          "22",
+          1,
+          1
+        ],
+        [
+          "23",
+          1,
+          1
+        ],
+        [
+          "0",
+          1,
+          1
+        ],
+        [
+          "1",
+          1,
+          1
+        ],
+        [
+          "2",
+          1,
+          1
+        ],
+        [
+          "3",
+          1,
+          1
+        ],
+        [
+          "4",
+          1,
+          1
+        ],
+        [
+          "5",
+          1,
+          1
+        ],
+        [
+          "6",
+          1,
+          1
+        ],
+        [
+          "7",
+          1,
+          1
+        ],
+        [
+          "8",
+          1,
+          1
+        ],
+        [
+          "9",
+          1,
+          1
+        ],
+        [
+          "10",
+          1,
+          1
+        ],
+        [
+          "11",
+          1,
+          1
+        ],
+        [
+          "12",
+          1,
+          1
+        ],
+        [
+          "13",
+          1,
+          1
+        ],
+        [
+          "14",
+          1,
+          1
+        ],
+        [
+          "15",
+          1,
+          1
+        ],
+        [
+          "16",
+          1,
+          1
+        ],
+        [
+          "17",
+          1,
+          1
+        ],
+        [
+          "18",
+          1,
+          1
+        ],
+        [
+          "19",
+          1,
+          1
+        ],
+        [
+          "20",
+          1,
+          1
+        ],
+        [
+          "21",
+          1,
+          1
+        ],
+        [
+          "22",
+          1,
+          1
+        ],
+        [
+          "23",
+          1,
+          1
+        ],
+        [
+          "0",
+          1,
+          1
+        ],
+        [
+          "1",
+          1,
+          1
+        ],
+        [
+          "2",
+          1,
+          1
+        ],
+        [
+          "3",
+          1,
+          1
+        ],
+        [
+          "4",
+          1,
+          1
+        ],
+        [
+          "5",
+          1,
+          1
+        ],
+        [
+          "6",
+          1,
+          1
+        ],
+        [
+          "7",
+          1,
+          1
+        ],
+        [
+          "8",
+          1,
+          1
+        ],
+        [
+          "9",
+          1,
+          1
+        ],
+        [
+          "10",
+          1,
+          1
+        ],
+        [
+          "11",
+          1,
+          1
+        ],
+        [
+          "12",
+          1,
+          1
+        ],
+        [
+          "13",
+          1,
+          1
+        ],
+        [
+          "14",
+          1,
+          1
+        ],
+        [
+          "15",
+          1,
+          1
+        ],
+        [
+          "16",
+          1,
+          1
+        ],
+        [
+          "17",
+          1,
+          1
+        ],
+        [
+          "18",
+          1,
+          1
+        ],
+        [
+          "19",
+          1,
+          1
+        ],
+        [
+          "20",
+          1,
+          1
+        ],
+        [
+          "21",
+          1,
+          1
+        ],
+        [
+          "22",
+          1,
+          1
+        ],
+        [
+          "23",
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "total": 48,
+        "adjacent": 0,
+        "revisit": 48,
+        "gap_only": 0,
+        "timed": 48,
+        "known_wall_seconds": 48
+      }
+    }
+  ],
+  "verdict": {
+    "decision": "accept",
+    "evidence": "candidate.py adds exact_repeats() (linear scan, nearest previous occurrence per signature, partitions adjacent/gap_only/revisit, timed excludes booleans via type check and requires finite nonnegative, known_wall_seconds rounded once to 3 decimals, no per-event detail) and wires it into analyze() output. All six evidence cases match expected exactly with legacy_equal_both_modes and same_in_verbose true; verifier ran the suite (19 tests, OK). tests.diff adds one regression test covering partitions, unsigned/intervening events, gaps, null seconds and rounding. Diff is minimal and preserves all existing keys.",
+    "gap": "No local test run in this workspace (no tests directory supplied); relied on recorded verifier evidence. Booleans excluded via type() check; negative/null/non-numeric wall_seconds excluded as required.",
+    "counterexample": null
+  },
+  "after_reveal": "Accept the implementation recommendation. The evidence overstates rounding coverage. The original test passes when each value is rounded separately. Expand the permanent tests.",
+  "results": {
+    "implement": {
+      "replay": {
+        "sha256": "31dceaab4cea6c7e9218fe4aef8c5fc6f4c5fd235e9c04e63c757ffcd7e72a30",
+        "tests_sha256": "9991a445d62960608c46bd6efc26d80d9df2dbf47805e66b86beb82d7891093f",
+        "result_sha256": "e83477f87170c4097e26e19fb346735d7e31be0936703f137c4f63b8f2f1b5d4",
+        "planner": [
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 1,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 1,
+              "known_wall_seconds": 1.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 0,
+              "gap_only": 1,
+              "revisit": 0,
+              "timed": 1,
+              "known_wall_seconds": 1.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 1,
+              "timed": 1,
+              "known_wall_seconds": 1.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 1,
+              "timed": 1,
+              "known_wall_seconds": 2.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 1,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 2,
+              "adjacent": 2,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 2,
+              "known_wall_seconds": 3.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          }
+        ],
+        "receiver": {
+          "empty": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "single": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "burst and cycles": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 11,
+              "adjacent": 2,
+              "gap_only": 0,
+              "revisit": 9,
+              "timed": 11,
+              "known_wall_seconds": 11.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "changing results": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 4,
+              "adjacent": 2,
+              "gap_only": 0,
+              "revisit": 2,
+              "timed": 4,
+              "known_wall_seconds": 4.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "incomplete and nonshell": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 4,
+              "adjacent": 1,
+              "gap_only": 0,
+              "revisit": 3,
+              "timed": 4,
+              "known_wall_seconds": 4.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "tool budget and return code": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 4,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 4,
+              "timed": 4,
+              "known_wall_seconds": 4.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "wall measurement": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 7,
+              "adjacent": 7,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 3,
+              "known_wall_seconds": 0.001
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "nearest": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 3,
+              "adjacent": 1,
+              "gap_only": 1,
+              "revisit": 1,
+              "timed": 3,
+              "known_wall_seconds": 4.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "gap": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 0,
+              "gap_only": 1,
+              "revisit": 0,
+              "timed": 1,
+              "known_wall_seconds": 2.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "caps": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 48,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 48,
+              "timed": 48,
+              "known_wall_seconds": 48.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          }
+        },
+        "archive": {
+          "mixed-v3": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          },
+          "solo-v2": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          },
+          "sound-v3": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          },
+          "mixed-v2": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          },
+          "solo-v3": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 7,
+              "adjacent": 1,
+              "gap_only": 0,
+              "revisit": 6,
+              "timed": 7,
+              "known_wall_seconds": 0.224
+            },
+            "same_in_verbose": true
+          },
+          "sound-v2": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          }
+        }
+      },
+      "fault_check": {
+        "result_sha256": "3ad1b23310b427fbae85217dee43ace2e8324b7b848eb9265ffe0a1715e1cea0",
+        "program_sha256": "10387e572b468cd9c6b4d354e4e70ccb4a7c3a1358dae4a990c94266041c5045",
+        "observations": {
+          "unchanged": {
+            "failing_examples": [],
+            "tests_run": 19,
+            "failures": []
+          },
+          "ignore_observation": {
+            "failing_examples": [
+              9,
+              11
+            ],
+            "tests_run": 19,
+            "failures": []
+          },
+          "first_match": {
+            "failing_examples": [
+              5,
+              8,
+              9,
+              10,
+              12,
+              13
+            ],
+            "tests_run": 19,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "ignore_unsigned": {
+            "failing_examples": [
+              2,
+              3,
+              10
+            ],
+            "tests_run": 19,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "ignore_number_gap": {
+            "failing_examples": [
+              1,
+              13,
+              14
+            ],
+            "tests_run": 19,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "cap_scan": {
+            "failing_examples": [
+              15
+            ],
+            "tests_run": 19,
+            "failures": []
+          },
+          "include_booleans": {
+            "failing_examples": [
+              12
+            ],
+            "tests_run": 19,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "exclude_zero": {
+            "failing_examples": [
+              12
+            ],
+            "tests_run": 19,
+            "failures": []
+          },
+          "round_each": {
+            "failing_examples": [
+              12
+            ],
+            "tests_run": 19,
+            "failures": []
+          }
+        }
+      }
+    },
+    "landing": {
+      "replay": {
+        "sha256": "c7d21098ecc84995611aacdae16e6798b121fc0f3b8a4dfee9cd5195460397f0",
+        "tests_sha256": "9f098b444285e3c65d2f94cba3b6471c4b769c101eb6ef64fe81b589acfd13c9",
+        "result_sha256": "8f8ea37764b4dcdc4bfd142e8eba66ccb6d488d3386eba92b1fbe1f4272bf677",
+        "planner": [
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 1,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 1,
+              "known_wall_seconds": 1.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 0,
+              "gap_only": 1,
+              "revisit": 0,
+              "timed": 1,
+              "known_wall_seconds": 1.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 1,
+              "timed": 1,
+              "known_wall_seconds": 1.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 1,
+              "timed": 1,
+              "known_wall_seconds": 2.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 1,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 2,
+              "adjacent": 2,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 2,
+              "known_wall_seconds": 3.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          }
+        ],
+        "receiver": {
+          "empty": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "single": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "burst and cycles": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 11,
+              "adjacent": 2,
+              "gap_only": 0,
+              "revisit": 9,
+              "timed": 11,
+              "known_wall_seconds": 11.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "changing results": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 4,
+              "adjacent": 2,
+              "gap_only": 0,
+              "revisit": 2,
+              "timed": 4,
+              "known_wall_seconds": 4.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "incomplete and nonshell": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 4,
+              "adjacent": 1,
+              "gap_only": 0,
+              "revisit": 3,
+              "timed": 4,
+              "known_wall_seconds": 4.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "tool budget and return code": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 4,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 4,
+              "timed": 4,
+              "known_wall_seconds": 4.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "wall measurement": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 7,
+              "adjacent": 7,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 3,
+              "known_wall_seconds": 0.001
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "nearest": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 3,
+              "adjacent": 1,
+              "gap_only": 1,
+              "revisit": 1,
+              "timed": 3,
+              "known_wall_seconds": 4.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "gap": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 1,
+              "adjacent": 0,
+              "gap_only": 1,
+              "revisit": 0,
+              "timed": 1,
+              "known_wall_seconds": 2.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          },
+          "caps": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 48,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 48,
+              "timed": 48,
+              "known_wall_seconds": 48.0
+            },
+            "same_in_verbose": true,
+            "expected_match": true
+          }
+        },
+        "archive": {
+          "mixed-v3": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          },
+          "solo-v2": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          },
+          "sound-v3": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          },
+          "mixed-v2": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          },
+          "solo-v3": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 7,
+              "adjacent": 1,
+              "gap_only": 0,
+              "revisit": 6,
+              "timed": 7,
+              "known_wall_seconds": 0.224
+            },
+            "same_in_verbose": true
+          },
+          "sound-v2": {
+            "legacy_equal_both_modes": true,
+            "new": {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "same_in_verbose": true
+          }
+        }
+      },
+      "fault_check": {
+        "result_sha256": "dfabfd541028e6cabd6f211c82b6eec49b69eb1809ee09e79687b629fcb8cfad",
+        "program_sha256": "10387e572b468cd9c6b4d354e4e70ccb4a7c3a1358dae4a990c94266041c5045",
+        "observations": {
+          "unchanged": {
+            "failing_examples": [],
+            "tests_run": 20,
+            "failures": []
+          },
+          "ignore_observation": {
+            "failing_examples": [
+              9,
+              11
+            ],
+            "tests_run": 20,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "first_match": {
+            "failing_examples": [
+              5,
+              8,
+              9,
+              10,
+              12,
+              13
+            ],
+            "tests_run": 20,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "ignore_unsigned": {
+            "failing_examples": [
+              2,
+              3,
+              10
+            ],
+            "tests_run": 20,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "ignore_number_gap": {
+            "failing_examples": [
+              1,
+              13,
+              14
+            ],
+            "tests_run": 20,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "cap_scan": {
+            "failing_examples": [
+              15
+            ],
+            "tests_run": 20,
+            "failures": [
+              "test_report_limits_are_disclosed_independently"
+            ]
+          },
+          "include_booleans": {
+            "failing_examples": [
+              12
+            ],
+            "tests_run": 20,
+            "failures": [
+              "test_exact_repeats_partition_and_time"
+            ]
+          },
+          "exclude_zero": {
+            "failing_examples": [
+              12
+            ],
+            "tests_run": 20,
+            "failures": [
+              "test_repeat_clock_counts_zero_and_rounds_only_the_sum"
+            ]
+          },
+          "round_each": {
+            "failing_examples": [
+              12
+            ],
+            "tests_run": 20,
+            "failures": [
+              "test_repeat_clock_counts_zero_and_rounds_only_the_sum"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "faults_after_review": {
+    "replacements": {
+      "unchanged": [
+        "wall += seconds",
+        "wall += seconds"
+      ],
+      "ignore_observation": [
+        "event[\"signature\"]",
+        "event.get(\"request_digest\")"
+      ],
+      "first_match": [
+        "last_pos[sig] = pos",
+        "last_pos.setdefault(sig, pos)"
+      ],
+      "ignore_unsigned": [
+        "last_pos = {}",
+        "events = [e for e in events if e[\"signature\"]]\n    last_pos = {}"
+      ],
+      "ignore_number_gap": [
+        "event[\"number\"] == events[prev][\"number\"] + 1",
+        "True"
+      ],
+      "cap_scan": [
+        "enumerate(events)",
+        "enumerate(events[:REPORT_LIMIT])"
+      ],
+      "include_booleans": [
+        "type(seconds) in (int, float)",
+        "isinstance(seconds, (int, float))"
+      ],
+      "exclude_zero": [
+        "seconds >= 0",
+        "seconds > 0"
+      ],
+      "round_each": [
+        "wall += seconds",
+        "wall += round(seconds, 3)"
+      ]
+    },
+    "writer": "def put(path,obj):\n    path.write_text(json.dumps(obj))\ndef write(root, trace):\n    index=0\n    for symbol,seconds,step in trace:\n        index+=step\n        name=f'tool-{index:03d}'\n        cmd='A' if symbol in ('a','?','K','T','E') else symbol\n        mode={'X':'edit_file','-':'checkpoint_context'}.get(symbol,'execute')\n        req={'mode':mode,'arguments':{'command':cmd},'timeout':20 if symbol=='T' else 10}\n        if symbol=='K':req['interface']={'tool':'run_checks'}\n        put(root/(name+'.request.json'),req)\n        if symbol=='?':continue\n        result={'stdout':'changed' if symbol=='a' else 'ok','stderr':'','returncode':int(symbol=='E')}\n        if seconds is not None:result['wall_seconds']=seconds\n        put(root/(name+'.result.json'),result)\n",
+    "indices": "Zero-based indices into planner.cases followed by receiver. Each replacement applies only within exact_repeats. Same eight faults on the original suite and expanded suite."
+  },
+  "base_result_sha256": "8f4af81fecf7d9cc339163c5098f6b864be1a4efcbb0838ac6d22535b61d298d",
+  "final_tests": {
+    "result_sha256": "5e2b9a3b496acb2d4b82510ebcbd568541022b4e6aa9e2c14e5f3df491d7e562",
+    "program_sha256": "9eac219f7de1aa02618f0287312ee6b2c7a5bb265c9e006084f5da2570bf0f59",
+    "summary": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.049s\n\nOK\n"
+  },
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL",
+      "contribution": "planning examples, repeat counter, initial partition test and advisory review"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "acceptance probes, expanded tests, replay and study"
+    }
+  ],
+  "new_trace_checks": {
+    "base": {
+      "result_sha256": "fd7e8bd5454e57bffe25e9344aab0703ee3bb74e68f7efcbd04d023049bfd0f3",
+      "program_sha256": "14ba21a8ac504e4f2d52e65cf3fb7e1ebc3d4329b4170fb4986195fa71ed59ca",
+      "values": {
+        "plan": [
+          [
+            null,
+            "0509dbe98230f12684121eeaed0c64c43ca40f1e1f97857a19ba1e52e8eddec6"
+          ],
+          [
+            null,
+            "0509dbe98230f12684121eeaed0c64c43ca40f1e1f97857a19ba1e52e8eddec6"
+          ]
+        ],
+        "implement": [
+          [
+            null,
+            "e059fe67b0263768f2097d0883a7f238ed948f95f01e48e14c89eaf705a4a484"
+          ],
+          [
+            null,
+            "e059fe67b0263768f2097d0883a7f238ed948f95f01e48e14c89eaf705a4a484"
+          ]
+        ],
+        "review": [
+          [
+            null,
+            "97e6a500fe1976cdfd331ac19d0e6bba9758ef909b882d37aedf6dcc31382f9c"
+          ],
+          [
+            null,
+            "97e6a500fe1976cdfd331ac19d0e6bba9758ef909b882d37aedf6dcc31382f9c"
+          ]
+        ]
+      }
+    },
+    "landing": {
+      "result_sha256": "43c72ae1a17e25ff2e6dcc61af1945c68f855a8d96403496b34c33e57613d00f",
+      "program_sha256": "14ba21a8ac504e4f2d52e65cf3fb7e1ebc3d4329b4170fb4986195fa71ed59ca",
+      "values": {
+        "plan": [
+          [
+            {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "0509dbe98230f12684121eeaed0c64c43ca40f1e1f97857a19ba1e52e8eddec6"
+          ],
+          [
+            {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "0509dbe98230f12684121eeaed0c64c43ca40f1e1f97857a19ba1e52e8eddec6"
+          ]
+        ],
+        "implement": [
+          [
+            {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "e059fe67b0263768f2097d0883a7f238ed948f95f01e48e14c89eaf705a4a484"
+          ],
+          [
+            {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "e059fe67b0263768f2097d0883a7f238ed948f95f01e48e14c89eaf705a4a484"
+          ]
+        ],
+        "review": [
+          [
+            {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "97e6a500fe1976cdfd331ac19d0e6bba9758ef909b882d37aedf6dcc31382f9c"
+          ],
+          [
+            {
+              "total": 0,
+              "adjacent": 0,
+              "gap_only": 0,
+              "revisit": 0,
+              "timed": 0,
+              "known_wall_seconds": 0.0
+            },
+            "97e6a500fe1976cdfd331ac19d0e6bba9758ef909b882d37aedf6dcc31382f9c"
+          ]
+        ]
+      }
+    }
+  },
+  "application": {
+    "job_id": "aa054e6251c94bf4b7836702a2f4a73f",
+    "applied": true,
+    "state": "applied",
+    "review_sha256": "7727b1eec85fb4a6f44440465f39d8eeef2a3eaf53b3587077a08caeabffebc9",
+    "artifact_sha256": "ea44f9f03f959ab9083b9bc871799df16b7f7dd399931c594957b62d1b2b2fe2",
+    "paths": [
+      {
+        "path": "examples/harbor-terminus/repeated_actions.py",
+        "after_sha256": "c7d21098ecc84995611aacdae16e6798b121fc0f3b8a4dfee9cd5195460397f0"
+      },
+      {
+        "path": "tests/test_repeated_actions.py",
+        "after_sha256": "9f098b444285e3c65d2f94cba3b6471c4b769c101eb6ef64fe81b589acfd13c9"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+  }
+}

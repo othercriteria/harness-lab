@@ -40,11 +40,25 @@ Pass a Harbor trial's `agent/worker` directory or a native `experiment/trial-*` 
 python3 -BS examples/harbor-terminus/repeated_actions.py /path/to/worker-trace
 ```
 
-The reader compares consecutively numbered `bash` or shell-backed `run_checks` records within one attempt. It matches the public tool, arguments, shell command, recorded timeout or command budget, captured stdout and stderr, exit status and stop reason. Different tools, missing results and gaps in numbering break a burst. A result represents what the trace captured. Identical results do not establish identical workspace state. The burst measure excludes intervening edits and cycles. See [separated visits](#short-cycles-and-separated-visits) for both. Different spellings of equivalent commands still count as different requests.
+For a burst, the reader compares consecutively numbered `bash` or shell-backed `run_checks` records within one attempt. It matches the public tool, arguments, shell command, recorded timeout or command budget, captured stdout and stderr, exit status and stop reason. Different tools, missing results and gaps in numbering break a burst. A result represents what the trace captured. Identical results do not establish identical workspace state. The burst measure excludes intervening edits and cycles. See [separated visits](#short-cycles-and-separated-visits) for both. Different spellings of equivalent commands still count as different requests.
 
 Duration uses the recorded tool-message timestamps. Result-file modification times identify the closest matching tool and command within one second. Ambiguous, missing or non-increasing matches leave the duration unknown. The reports carry the burst boundaries even when the clock cannot be recovered. The controls exercise unchanged polling, an append with no visible output change, tests repeated across an edit, a changed observation or budget, and separated attempts.
 
 The archive selection used completed Harbor result records under `research/*/trials/*/agent/worker`, the two pinned ladder receipts, and delegate trials with both experiment and trial summaries. It includes graded failures, timeouts and trials that produced no tool record. One Harbor trial and four delegate trial directories lacked the required terminal records. The receipt records a digest of the attempt list and omits raw command and output text. [Inkling panel](../../results/inkling-overnight-workload.json) · [DaisyRose and Qwen panel](../../results/daisyrose-base-qualification.json)
+
+## How many calls repeated?
+
+Use `exact_repeats.total` for an entire attempt. Adding up the detailed reports would double-count some calls and miss others. The reader counts every matching exchange after its first occurrence, even beyond the display limits. Each repeat goes in one bucket according to its nearest previous match.
+
+| Bucket | What separates the two matching exchanges |
+| --- | --- |
+| `adjacent` | Nothing. The tool numbers are consecutive. |
+| `gap_only` | Only a hole in the numbering. |
+| `revisit` | At least one recorded tool, even an incomplete request or an edit. A numbering gap can also occur. |
+
+For example, `A A B A` at tools 1, 3, 4 and 5 has two repeats. Tool 3 follows a gap and tool 5 revisits A after B. A different result for the same command would be a different exchange.
+
+`timed` counts repeats with a finite, nonnegative numeric `wall_seconds`. `known_wall_seconds` sums those tool durations and rounds once to milliseconds. Check `timed` before interpreting a zero. The sum excludes model generation and intervening work. In [one Swift review](../../docs/studies/repeat-total.md), seven repeats took just 0.224 s of tool time.
 
 ## Repeated programs with changing arguments
 
