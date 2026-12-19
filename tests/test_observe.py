@@ -1526,6 +1526,41 @@ class ObservatoryTests(unittest.TestCase):
         )
         self.assertEqual(event["usage"]["completion_tokens"], 2048)
 
+    def test_long_worker_reply_keeps_tail_tool_call_and_raw_evidence(self):
+        from harness_lab.observatory.harbor import HarborSource
+
+        call = {"id": "a", "function": {"name": "bash", "arguments": "{}"}}
+        message = {
+            "content": "a" * 24001,
+            "reasoning_content": "λ" * 38371 + "END",
+            "tool_calls": [call],
+        }
+        choice = {"finish_reason": "tool_calls", "message": message}
+        raw = json.dumps({"choices": [choice]}, ensure_ascii=False).encode()
+        harbor = self.root / "harbor"
+        worker = harbor / "example/agent/worker"
+        worker.mkdir(parents=True)
+        (harbor / "example/config.json").write_text(json.dumps({
+            "agent": {"import_path": "harbor_worker:Worker", "model_name": "test",
+                      "kwargs": {"control": False, "task_key": "test"}}
+        }))
+        for source, root, trial in [
+            (self.data, self.trial, self.trial.name),
+            (HarborSource(harbor), worker, "example"),
+        ]:
+            with self.subTest(source=type(source).__name__):
+                (root / "request-002.request.json").write_text('{"messages":[]}')
+                path = root / "request-002.response.bin"
+                path.write_bytes(raw)
+                [event] = source.trace("campaign", trial)["events"]
+                self.assertEqual(event["finish"], "tool_calls")
+                self.assertEqual(event["tool_calls"], [call])
+                self.assertNotIn("interrupted_reasoning", event)
+                self.assertTrue(event["reasoning"].endswith("END"))
+                self.assertEqual(event["display_omissions"]["reasoning"]["omitted_chars"], 14374)
+                self.assertEqual(event["display_omissions"]["content"]["omitted_chars"], 1)
+                self.assertEqual(path.read_bytes(), raw)
+
     def test_worker_diff_display_and_original_artifact(self):
         from harness_lab.bounded_diff import file_diff
 

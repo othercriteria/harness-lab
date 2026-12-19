@@ -764,6 +764,19 @@ async function paginationRefreshChecks(){
   vm.runInContext('costBreakdown(costSample)',context);
   assert.equal(elements.get('read-repeats').hidden,true);
   assert.doesNotMatch(text(elements.get('cost-metrics')),/Duplicate suppression/);
+  context.longReply = {
+    kind:'model', id:'request-002', finish:'tool_calls', usage:{completion_tokens:7500},
+    content:'body', reasoning:'<script>tail</script>',
+    display_omissions:{reasoning:{original_chars:38374, omitted_chars:14374},
+                       content:{original_chars:24001, omitted_chars:1}}
+  };
+  const longCard = vm.runInContext('eventCard(longReply,true)',context);
+  assert.match(text(longCard.firstChild), /tool_calls.*shortened display/);
+  assert.match(text(longCard), /Reasoning emitted by model · display omits 14,374 of 38,374 characters/);
+  assert.match(text(longCard), /Assistant content · display omits 1 of 24,001 characters/);
+  assert.ok(text(longCard).includes('<script>tail</script>'));
+  assert.doesNotMatch(text(longCard), /loop interrupted|Context cap/);
+  assert.doesNotMatch(text(vm.runInContext('eventCard({...longReply,display_omissions:null},true)',context)), /shortened display|display omits/);
   let reasoningFetches = 0;
   context.fetch = async url => {
     assert.match(url, /interrupted-reasoning.*event=request-017/);
