@@ -14,7 +14,7 @@ For each proposed check, name who can run it and which files it needs. Try the i
 
 ## Migrating a task selector
 
-New assignments require `recipe_id`. Older specs may use `recipe_task`, which selected a [historical configuration](../configs/frontier-practical-recipes-v1.json) even after the ladder moved to a different model. To keep the old settings, replace that field using the table below and prepare a new package. For example, `recipe_task` set to `frame-decoder-focused` used Qwen. The current Frame rung uses Swift.
+New assignments require `recipe_id`. Older specs may use `recipe_task`, which selected a [historical configuration](../configs/frontier-practical-recipes-v1.json) even after the ladder moved to a different model. To keep the old settings, replace that field using the table below and prepare a new package. For example, `recipe_task` set to `frame-decoder-focused` used Qwen. Check the [working ladder](ladder.md#working-ceilings) for the current choice.
 
 | Old `recipe_task` | Equivalent `recipe_id` |
 | --- | --- |

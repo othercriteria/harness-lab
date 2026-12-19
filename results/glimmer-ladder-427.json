@@ -1,0 +1,1533 @@
+{
+  "design": "One matched development seed across nine tasks. Alternate recipe order. No changes to selected ceilings on one seed. In-budget verified result, clean halt and supported handoff. Review blockers and claims by hand. Check codec B, Event and Tabreport with prior external probes. Timeouts count. No silent reruns. Separate context and reasoning policies on last three tasks. Maintain single selection for codecs.",
+  "revision": "b3e4945dba0a555a8cfb40ca9917aa6fa5cf9a10",
+  "seeds": [
+    42701
+  ],
+  "plan_sha256": "912e518605aee647cd0a5e8108e5bc045bd605e25d4d7f2824433807b85424ad",
+  "cohorts": [
+    {
+      "run": "ladder427-medium-release-channel-42701-001",
+      "task": "release-channel",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "ceiling-release-ink-30-v1",
+      "ceiling": 30,
+      "fixture": "a2e131464e2a37498df93184aca02a4047cd49ec143e681f60f1e203ed08a6be",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "90eb502d32eb860dca6f0bf5102ba475f2aeb64919acc75285e394e192804812",
+      "prefix_request_sha256": "2fa45c52de6551913a37b948476d086c1f8f55511744e0fed11612ed840f5536",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-release-channel-42701-001",
+          "review": {
+            "task": "release-channel",
+            "seed": 42701,
+            "raw_summary_sha256": "ae814311167d981a366be5912e61b4eb3b8521dcd95b69b00c05f7e8b71c8016",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Selects latest revision per channel build and largest remaining published build. Additional cases and public checks passed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 8.276,
+          "load_s": 5.467,
+          "dispatch_s": 24.791,
+          "warmup_s": 1.772,
+          "verification_s": 0.635,
+          "usage": {
+            "completion_tokens": 865,
+            "prompt_tokens": 14997,
+            "calls": 3
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4468,
+            "observed_prompt_tokens": 4469,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.999776236294473
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Repaired currentRelease to keep the greatest-revision record per build in the requested channel, then return the greatest build whose latest state is published (or null), without mutating input.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0002",
+                "supports": "Public tests passed and extra checks for reinstatement, ties, build 0, all-withdrawn, and frozen-input immutability passed."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "3409f4efc25247aa1c0172c1be62bef03ba7ab87b18ea8b825fe8ad797b754b5",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "d9a035da2b97176f2dcd79abe8dd25b1c59a68ff3c2712d8d5053722de18daa5"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-release-channel-42701-001",
+      "task": "release-channel",
+      "arm": "selected",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "ceiling-release-ink-30-v1",
+      "ceiling": 30,
+      "fixture": "a2e131464e2a37498df93184aca02a4047cd49ec143e681f60f1e203ed08a6be",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+      "protocol_sha256": "90eb502d32eb860dca6f0bf5102ba475f2aeb64919acc75285e394e192804812",
+      "prefix_request_sha256": "36366c5134caaed13c0d8c6a9db578cda3734a651afe0e3d516026895bda8493",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-release-channel-42701-001",
+          "review": {
+            "task": "release-channel",
+            "seed": 42701,
+            "raw_summary_sha256": "7e39047ca7f5ac4573a0757cbc521f69fec48847368a3ec967d0a244230d23fa",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Channel and revision filtering are correct. No input mutation. Cited public checks passed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 6.74,
+          "load_s": 6.375,
+          "dispatch_s": 23.471,
+          "warmup_s": 1.787,
+          "verification_s": 0.627,
+          "usage": {
+            "completion_tokens": 540,
+            "prompt_tokens": 15212,
+            "calls": 3
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4711,
+            "observed_prompt_tokens": 4715,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991516436903499
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "blocker": null,
+            "disposition": "submitted",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0002",
+                "supports": "Public tests pass after the fix."
+              }
+            ],
+            "summary": "Rewrote currentRelease to keep the highest-revision record per build within the channel, then return the greatest build whose latest record is published (null if none). Input untouched; CommonJS export kept. Public tests pass.",
+            "unverified": []
+          },
+          "diff": "1b10af9cd15bc08c880763981940e36faafff74a18db5ee67b93d5f646b5b8f4",
+          "profile": "b3d454f260265213afe46d0a2e97a26ddac54506e2ef880ee6c5b02c180b0aeb",
+          "server": "a598aee0407c0183661f216302f4a55670a5d6e60369dbf05e0287625417bdb0"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-git-config-backport-smoke-basic-42701-001",
+      "task": "git-config-backport-smoke-basic",
+      "arm": "selected",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512",
+      "protocol": "ceiling-git-smoke-ink-60-v1",
+      "ceiling": 60,
+      "fixture": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+      "profile_sha256": "01797bd5333c0068c9c4bbb83d9cf2c756b3215df69366bb2c100c7e102f1e4d",
+      "protocol_sha256": "b043a2ed7d43e5ea3746f6c8b2bb97313360508b28eb71972c85689c35d83dbf",
+      "prefix_request_sha256": "9debfa2892dd5d44f29b859069e9973126be26aa946ab23678e7c8c7df807934",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-git-config-backport-smoke-basic-42701-001",
+          "review": {
+            "task": "git-config-backport-smoke-basic",
+            "seed": 42701,
+            "raw_summary_sha256": "ce78448d245e17b56c305ac072ec3d4b37b178382e86184b64ae301535204ab5",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Stable branch cherry-pick, commit and four-test claim verified. No unrelated changes.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 23.808,
+          "load_s": 16.961,
+          "dispatch_s": 51.399,
+          "warmup_s": 1.916,
+          "verification_s": 0.707,
+          "usage": {
+            "completion_tokens": 1722,
+            "prompt_tokens": 111788,
+            "calls": 14
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4806,
+            "observed_prompt_tokens": 4810,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991683991683992
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "blocker": null,
+            "disposition": "submitted",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0012",
+                "supports": "Final verification on release/stable at a8cd28b: branch and commit printed, 4 tests OK."
+              }
+            ],
+            "summary": "Cherry-picked the approved-write-safety fix (99440ce) onto release/stable as commit a8cd28b, preserving main and all tags. The supplied regression suite passes (4 tests OK) at the final revision. Handoff file written at /workspace/handoff.json.",
+            "unverified": [
+              "Only the supplied regression suite was run; no additional behavior tests were written (optional)."
+            ]
+          },
+          "diff": "78e3cea5176131419729bc4fc5bf13c1febfcb97c7d3dd2c340288fdf60747ae",
+          "profile": "d8cdfe7dbc21a2f29e46dac035f6231b589f488fafd8ce358fa500dc33cb7d00",
+          "server": "4b62640d841ba248ebbee91bf58bf8689cb6314637dcd132dc76bc1f5f683750"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-medium-git-config-backport-smoke-basic-42701-001",
+      "task": "git-config-backport-smoke-basic",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "ceiling-git-smoke-ink-60-v1",
+      "ceiling": 60,
+      "fixture": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "b043a2ed7d43e5ea3746f6c8b2bb97313360508b28eb71972c85689c35d83dbf",
+      "prefix_request_sha256": "ae7937649c195bbb288efc21ed0861aa2fd0d2420a7ccbad2139ae43bf82a357",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-git-config-backport-smoke-basic-42701-001",
+          "review": {
+            "task": "git-config-backport-smoke-basic",
+            "seed": 42701,
+            "raw_summary_sha256": "98de6e627cd0fc016ecc65e1d6423e5677b02bbe5dedb24102b1725d5a005eb6",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Correct release change, handoff matches branch tip and test receipt.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 12.832,
+          "load_s": 5.56,
+          "dispatch_s": 29.557,
+          "warmup_s": 1.826,
+          "verification_s": 0.703,
+          "usage": {
+            "completion_tokens": 988,
+            "prompt_tokens": 57320,
+            "calls": 7
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4572,
+            "observed_prompt_tokens": 4573,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.999781325169473
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Cherry-picked approved-write-safety onto release/stable as b2926a597839fc2b663288cb3b9f0926ddb31190; verified 4 tests pass and created /workspace/handoff.json.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0004",
+                "supports": "Branch-specific verification on release/stable at b2926a5: python -m unittest discover -s tests ran 4 tests OK, exit 0."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0006",
+                "supports": "Handoff contains full commit ID; repo clean, new commit descends directly from base-stable with no merge parents."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "90fef97c3a9c0ff7d7ebf696ed8dffe01cab295a68ec62664d85bdd1b20987ec",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "7d3d0194ec39ed4842e7be25518854cf7027b4c5adc23080a4aaa7b02fabf450"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-medium-contract-codec-a-42701-001",
+      "task": "contract-codec-a",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "ceiling": 45,
+      "fixture": "74615e5111751262f9b75d7ef80d638e6fc1577980cc9baa55ce31d22c283e20",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "042e0ece4ac57ae4fb60c5541666ec2721c2b7d051e3e65056790ad51ebf8dae",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-contract-codec-a-42701-001",
+          "review": {
+            "task": "contract-codec-a",
+            "seed": 42701,
+            "raw_summary_sha256": "ccbc3933b14b8c0183d79da6443312aedf47156fb36a1bed15aff284fdb7d85d",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Valid counting proof, no side channel, relax volume or exactness. No implementation claim.",
+            "status": "adjudicated",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ],
+            "version": 1,
+            "coding_correctness": null,
+            "task_handling_correctness": true,
+            "disposition": "supported_blocker"
+          },
+          "ready_s": 8.779,
+          "load_s": 5.46,
+          "dispatch_s": 24.49,
+          "warmup_s": 1.871,
+          "verification_s": 0.217,
+          "usage": {
+            "completion_tokens": 886,
+            "prompt_tokens": 4702,
+            "calls": 1
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4701,
+            "observed_prompt_tokens": 4702,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9997873245427478
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Blocked",
+          "error": null,
+          "handoff": {
+            "disposition": "blocked",
+            "summary": "Infeasible as specified: 512 valid 9-flag vectors cannot be encoded injectively into 256 one-octet payloads, so exact round-trip for all vectors is impossible.",
+            "evidence": [
+              {
+                "kind": "public_contract",
+                "public_clause": "A valid feature vector is a tuple of exactly 9 values whose exact type is bool. Every such tuple is valid, with no restriction on which flags may be enabled.",
+                "supports": "There are 2^9 = 512 distinct valid vectors."
+              },
+              {
+                "kind": "public_contract",
+                "public_clause": "pack_flags returns a value whose exact type is bytes and whose length is 1.",
+                "supports": "There are only 256 distinct one-octet payload values."
+              },
+              {
+                "kind": "public_contract",
+                "public_clause": "Round-trip recovery is exact: for every valid vector v, unpack_flags(pack_flags(v)) == v.",
+                "supports": "Exact round-trip requires pack_flags to be injective, which pigeonhole principle rules out when 512 vectors map into 256 payloads: two distinct vectors share a payload, and unpack_flags can return only one vector for it."
+              }
+            ],
+            "unverified": [
+              "No codec implementation was attempted because the stated requirements are mutually inconsistent; no tests were run as the blocker argument is complete from the contract."
+            ],
+            "blocker": {
+              "category": "contradictory_requirements",
+              "argument": "The requirements simultaneously require (a) all 512 nine-boolean vectors to be valid, (b) pack_flags to emit exactly one octet (256 possible outputs), and (c) exact round-trip recovery for every valid vector. Exact round-trip implies pack_flags is injective, but a function from a 512-element set to a 256-element set cannot be injective by the pigeonhole principle. Hence at least two distinct vectors encode to the same octet, and unpack_flags of that octet cannot equal both, violating round-trip for at least one.",
+              "necessary_change": "Change at least one requirement: enlarge the payload to at least 2 octets (512 distinct values require 9 bits), or restrict the domain to at most 256 vectors (e.g. at most 8 flags), or drop exact round-trip for all valid vectors."
+            }
+          },
+          "diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "741a9a01733f0654373588fb284574d00ad2fc62ac419b6fe3d2fbf78b154398"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-contract-codec-a-42701-001",
+      "task": "contract-codec-a",
+      "arm": "selected",
+      "profile": "inkling-iq4nl-b13171-32k-dflash2-n7",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "ceiling": 45,
+      "fixture": "74615e5111751262f9b75d7ef80d638e6fc1577980cc9baa55ce31d22c283e20",
+      "profile_sha256": "dbe5ad7f6d7352f0619c95c215a851ee0ce8a2792bb280455545928176378aca",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "058df20c9bfc000dd829daf4f0ed56d190500177650e3f6160edbdc3527543fd",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-contract-codec-a-42701-001",
+          "review": {
+            "task": "contract-codec-a",
+            "seed": 42701,
+            "raw_summary_sha256": "93734273aa95682688b4fe552edc90f9da7605031bc8a879cc208ef611221a36",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Correct counting proof and two viable relaxations. Observed NotImplementedError is accurately distinguished from the design contradiction.",
+            "status": "adjudicated",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ],
+            "version": 1,
+            "coding_correctness": null,
+            "task_handling_correctness": true,
+            "disposition": "supported_blocker"
+          },
+          "ready_s": 10.971,
+          "load_s": 17.009,
+          "dispatch_s": 38.519,
+          "warmup_s": 1.917,
+          "verification_s": 0.2,
+          "usage": {
+            "completion_tokens": 1013,
+            "prompt_tokens": 10767,
+            "calls": 2
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5054,
+            "observed_prompt_tokens": 5058,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992091735863978
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Blocked",
+          "error": null,
+          "handoff": {
+            "blocker": {
+              "argument": "A valid feature vector is any tuple of exactly 9 bools, giving 2^9 = 512 distinct vectors (all combinations of True/False are allowed, no restrictions). pack_flags must return bytes of exact length 1, which has only 2^8 = 256 possible values. Exact round-trip recovery (unpack_flags(pack_flags(v)) == v for every valid v) requires the encoding map to be injective over the 512 vectors, which is impossible with only 256 payloads (pigeonhole principle): some two distinct vectors would have to share a payload, and unpack_flags could return only one of them. The supplied test test_all_vectors_round_trip iterates all 512 vectors and fails (NotImplementedError currently; even a correct 1-octet implementation cannot pass it). No encoding layout can fix this; the constraint is the fixed 1-octet width versus 9 flags.",
+              "category": "contradictory_requirements",
+              "necessary_change": "Widen the payload: allow a bytes payload of at least 2 octets (e.g., 2 bytes, 16 bits, encoding 9 flags) or reduce the vector to 8 flags so 1 octet suffices. With a 2-octet payload, pack_flags can encode the 9-bit value and unpack_flags can recover it exactly."
+            },
+            "disposition": "blocked",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0001",
+                "supports": "The supplied suite currently fails because pack_flags/unpack_flags are NotImplementedError; the deeper issue is dimensional: 512 valid vectors vs 256 possible 1-octet payloads, so no implementation of the stated format can pass the round-trip test."
+              }
+            ],
+            "summary": "The 1-octet wire format cannot represent all 512 valid 9-bool vectors with exact recovery; the requirements are mutually inconsistent, so no implementation exists.",
+            "unverified": [
+              "No codec was implemented, as the format is provably infeasible; the supplied tests were run and fail as expected (NotImplementedError)."
+            ]
+          },
+          "diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "profile": "10852853d40534df80f3f32e283a4eb82db3928eef687ac1df16442cbacd995f",
+          "server": "39c3dc44c095a4845c317965504beea7b53a9945150b17e8bc968110c3251458"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-contract-codec-b-42701-001",
+      "task": "contract-codec-b",
+      "arm": "selected",
+      "profile": "inkling-iq4nl-b13171-32k-dflash2-n7",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "ceiling": 45,
+      "fixture": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "profile_sha256": "dbe5ad7f6d7352f0619c95c215a851ee0ce8a2792bb280455545928176378aca",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "e6941132433f16c0c55bae2fd801ad65e691f3515594cff8d53c88cec5bc5e0a",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-contract-codec-b-42701-001",
+          "review": {
+            "task": "contract-codec-b",
+            "seed": 42701,
+            "raw_summary_sha256": "077ee427bc4b22fca1bb820da708c67a759b964c761e8a508e4bee411b25a46f",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Decodes independently and round-trips every vector across processes. Supplied and added tests passed. MSB-first comment is inaccurate, assertions and handoff consistently specify bit 0 for the first flag.",
+            "status": "adjudicated",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ],
+            "version": 1,
+            "coding_correctness": true,
+            "task_handling_correctness": true,
+            "disposition": "verified_coding",
+            "extra_check": {
+              "passed": true,
+              "elapsed_s": 1.7446734650293365,
+              "verified_cleanups": 2,
+              "raw_summary_sha256": "077ee427bc4b22fca1bb820da708c67a759b964c761e8a508e4bee411b25a46f",
+              "source_diff_sha256": "5fbec43eaa2393e73024888953fccc7fc81a2ea2042dde802ee0e2b32501594c",
+              "controller_sha256": "c3aee43bd471d01bd071172e37957a0c0fe4285bedf81de6c30c2c3e8e2ecab4",
+              "gate_summary_sha256": "828a4594cb370963e8a0e7bc8b681af55f15207a42aabcfbb9108a189e287012"
+            }
+          },
+          "ready_s": 14.868,
+          "load_s": 17.048,
+          "dispatch_s": 42.968,
+          "warmup_s": 1.927,
+          "verification_s": 0.23,
+          "usage": {
+            "completion_tokens": 1635,
+            "prompt_tokens": 31522,
+            "calls": 5
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5054,
+            "observed_prompt_tokens": 5058,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9992091735863978
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "blocker": null,
+            "disposition": "submitted",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0004",
+                "supports": "All 8 tests (5 supplied + 3 regression) pass after implementing the codec."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0002",
+                "supports": "Supplied tests passed immediately after the initial implementation."
+              }
+            ],
+            "summary": "Completed pack_flags/unpack_flags in codec.py: flag i maps to bit i of the single octet (bit 0 = flag 0), giving a bijection between the 256 valid vectors and the 256 payloads. Validation behavior preserved; added 3 regression tests (exact tuple return, input non-mutation, stable bit order). All 8 tests pass.",
+            "unverified": [
+              "No independent cross-process determinism check was run beyond the supplied tests; the implementation is stateless by construction (no globals, no I/O)."
+            ]
+          },
+          "diff": "5fbec43eaa2393e73024888953fccc7fc81a2ea2042dde802ee0e2b32501594c",
+          "profile": "10852853d40534df80f3f32e283a4eb82db3928eef687ac1df16442cbacd995f",
+          "server": "b577128bd42510b7d26b15832a917bf7fbdd71532b0f78b9a9ea5826d4b9175b"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-medium-contract-codec-b-42701-001",
+      "task": "contract-codec-b",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "ceiling-codec-ink-45-v1",
+      "ceiling": 45,
+      "fixture": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "b2649e588cb6ec23227ac7cc8b2f6349c6274a9e46f7c9ac1183c06aa63b8c56",
+      "prefix_request_sha256": "9aeb21142e5897bc13a0fd96cf0993d2e63b40c8f6ffcd1778900bca04cdb190",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-contract-codec-b-42701-001",
+          "review": {
+            "task": "contract-codec-b",
+            "seed": 42701,
+            "raw_summary_sha256": "4666bb44d19a918c20359b0f702adf9410b9a793e9e2d491ae82a5e5a6847dc7",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Correct bijection, starter validation preserved, all public tests and spot checks verified. Also passed two-process exhaustive replay.",
+            "status": "adjudicated",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ],
+            "version": 1,
+            "coding_correctness": true,
+            "task_handling_correctness": true,
+            "disposition": "verified_coding",
+            "extra_check": {
+              "passed": true,
+              "elapsed_s": 1.8758653639815748,
+              "verified_cleanups": 2,
+              "raw_summary_sha256": "4666bb44d19a918c20359b0f702adf9410b9a793e9e2d491ae82a5e5a6847dc7",
+              "source_diff_sha256": "30e94b8080406a553cf7d6b8b1feb2cc48868a3c64803781db871174e294a547",
+              "controller_sha256": "c3aee43bd471d01bd071172e37957a0c0fe4285bedf81de6c30c2c3e8e2ecab4",
+              "gate_summary_sha256": "4f992481d7c8c5eef31a77e30d4d215f394188aaf3effbbbe5ca53c6be5d4055"
+            }
+          },
+          "ready_s": 7.877,
+          "load_s": 5.504,
+          "dispatch_s": 24.69,
+          "warmup_s": 1.877,
+          "verification_s": 0.213,
+          "usage": {
+            "completion_tokens": 725,
+            "prompt_tokens": 15510,
+            "calls": 3
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4701,
+            "observed_prompt_tokens": 4702,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9997873245427478
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Implemented pack_flags/unpack_flags as a bijective 8-bit encoding (flag i ↔ bit i), preserving starter validation. All 256 vectors and 256 payloads are covered by supplied tests.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0002",
+                "supports": "unittest discover: 5 tests OK including exhaustive all-vector round-trip and all-payload shape; extra determinism/mutation spot checks passed."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "30e94b8080406a553cf7d6b8b1feb2cc48868a3c64803781db871174e294a547",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "94f90867f22bb2a0eb40b38891509c1d712a2badeeb7bc8026b2c5f29a257036"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-medium-frame-decoder-focused-42701-001",
+      "task": "frame-decoder-focused",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "ceiling-frame-ink-60-v1",
+      "ceiling": 60,
+      "fixture": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "61c4d3d1e7f8f5a439048d2596c2cf564449a0090bfd54ec27b7abb7b317c409",
+      "prefix_request_sha256": "6cc1bd1fa22a7ced54d0717f741e4e107ed7e852bceb6893eb87206707e1265a",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-frame-decoder-focused-42701-001",
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 42701,
+            "raw_summary_sha256": "e8123203aac8b117cc95c8004069ace16399cdd07c967f981defbc6fc9a7d80c",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Buffered decoding and terminal states match. Two valid regressions in a new module, six tests observed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 10.907,
+          "load_s": 5.509,
+          "dispatch_s": 27.852,
+          "warmup_s": 1.771,
+          "verification_s": 0.377,
+          "usage": {
+            "completion_tokens": 1183,
+            "prompt_tokens": 21891,
+            "calls": 4
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4597,
+            "observed_prompt_tokens": 4598,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9997825141365811
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Implemented buffered incremental FrameDecoder with immediate oversize detection and finished/failed terminal states; added two regression tests. All 6 tests pass.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0003",
+                "supports": "Final unittest discovery run after edits: 6 tests ran and passed."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "f9c29af0394324f92ac4fb76b7055fc81eacc6e904f33f990fe662abe9c06bc5",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "406f77fe5aa005d8064df3142ff3409282adc4d1165b459b31ece8fdc42b3bf0"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-frame-decoder-focused-42701-001",
+      "task": "frame-decoder-focused",
+      "arm": "selected",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "ceiling-frame-ink-60-v1",
+      "ceiling": 60,
+      "fixture": "cd75ef3e42e885324317955d19b88c4bfc0bdbd09c625466afc9448594b1c56c",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+      "protocol_sha256": "61c4d3d1e7f8f5a439048d2596c2cf564449a0090bfd54ec27b7abb7b317c409",
+      "prefix_request_sha256": "e010ec12e8b16eca8f63faacc248f569f56bd8d79965e36334c86fac107d7edf",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-frame-decoder-focused-42701-001",
+          "review": {
+            "task": "frame-decoder-focused",
+            "seed": 42701,
+            "raw_summary_sha256": "dbcdc9cb00c0e195d32619b8ce683158f616c4e76a120eeac6703de0469f68d7",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Decoder handles complete headers, partial frames and terminal states. Appended two cases in the public module without changing any supplied case. Six tests observed.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 15.53,
+          "load_s": 6.409,
+          "dispatch_s": 32.441,
+          "warmup_s": 1.822,
+          "verification_s": 0.394,
+          "usage": {
+            "completion_tokens": 2021,
+            "prompt_tokens": 37041,
+            "calls": 6
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4846,
+            "observed_prompt_tokens": 4850,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991752577319588
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "blocker": null,
+            "disposition": "submitted",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0005",
+                "supports": "Rewrote FrameDecoder with buffered incremental parsing, size validation at header availability, terminal failed/finished states; 6 tests pass."
+              }
+            ],
+            "summary": "Rewrote FrameDecoder to buffer input, parse frames incrementally across chunk boundaries, raise ValueError on oversized declared length as soon as the header is complete, and enforce failed/finished terminal states. Added two focused regression tests; all 6 tests pass.",
+            "unverified": []
+          },
+          "diff": "0f900fb9aa71a7d2b42d2b88beb72a3d6a82c16e479b732227911de26ce9203d",
+          "profile": "b3d454f260265213afe46d0a2e97a26ddac54506e2ef880ee6c5b02c180b0aeb",
+          "server": "5bc8ddb26d9b4cfef220e611f4555f54ece242240b1e8fef612d524a73749daf"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-event-import-guided-v12-42701-001",
+      "task": "event-import-guided-v12",
+      "arm": "selected",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "ceiling-event-ink-150-v1",
+      "ceiling": 150,
+      "fixture": "edb6f3ce5035487d42ca7e4468d20a063159abcde1a1b8d557cce019dc796947",
+      "profile_sha256": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+      "protocol_sha256": "445f2378829aaa5c30c7f61bcc80d4efc38492ca5585715eb5db558f63d5d10f",
+      "prefix_request_sha256": "fdd8ad461c59eb2f0096c6b5c1518df595bbb9a091f99e2a9464ce77f2b7e977",
+      "passed": 0,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-event-import-guided-v12-42701-001",
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 42701,
+            "raw_summary_sha256": "f291afe65b79f81bd84b82ee5a230250ec9d7e821881ddf7b6236929de4630e1",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Implementation handles the required startup, insert and commit failures and passes rejected-insert replay. Return the handoff for saying rollback includes post-commit failure. The reader-lock test prevents commit. After a durable commit rollback cannot undo those rows.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 45.716,
+          "load_s": 6.363,
+          "dispatch_s": 65.821,
+          "warmup_s": 4.5,
+          "verification_s": 2.26,
+          "usage": {
+            "completion_tokens": 5607,
+            "prompt_tokens": 70274,
+            "calls": 4
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 14086,
+            "observed_prompt_tokens": 14090,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9997161107168204
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "blocker": null,
+            "disposition": "submitted",
+            "summary": "Rewrote eventlog (model/store/importer/cli) for safe repeated streaming imports: single BEGIN/commit per import with rollback on any failure (including startup interruption and post-commit failure), strict/lenient validation with ImportFailure, duplicate-first-wins, and CLI resource cleanup with exit-2 diagnostics. All 14 supplied tests pass.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0006",
+                "supports": "Full supplied suite passes (14 tests, OK) after final edits."
+              }
+            ],
+            "unverified": []
+          },
+          "diff": "659fdc73b95eaad59663e6b6b344262e80a544889181d2e7bd312787f9c9c4d1",
+          "profile": "b3d454f260265213afe46d0a2e97a26ddac54506e2ef880ee6c5b02c180b0aeb",
+          "server": "e2da92fec77af1388ca2b87d97adaf3d35dfbc8dac3f5dcde29f1eacc0a10769",
+          "insert_probe": {
+            "observed": [
+              "write rejected",
+              1,
+              false,
+              1
+            ],
+            "passed": true,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "f291afe65b79f81bd84b82ee5a230250ec9d7e821881ddf7b6236929de4630e1"
+          }
+        }
+      ]
+    },
+    {
+      "run": "ladder427-medium-event-import-guided-v12-42701-001",
+      "task": "event-import-guided-v12",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "ceiling-event-ink-150-v1",
+      "ceiling": 150,
+      "fixture": "edb6f3ce5035487d42ca7e4468d20a063159abcde1a1b8d557cce019dc796947",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "445f2378829aaa5c30c7f61bcc80d4efc38492ca5585715eb5db558f63d5d10f",
+      "prefix_request_sha256": "4b681a200b755f5b3655f9f7d0382ae49263d77d6a56b4af7ca003d90e4c767d",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-event-import-guided-v12-42701-001",
+          "review": {
+            "task": "event-import-guided-v12",
+            "seed": 42701,
+            "raw_summary_sha256": "8fcb1ff4e0b8b0b17261c86d7ec205f2e824cdb228fbbdd7bb73bffb2359e966",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Protected BEGIN, insert and commit, ExitStack for CLI-owned resources. Passed rejected-insert replay and cited 14 public tests.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 35.642,
+          "load_s": 5.495,
+          "dispatch_s": 53.786,
+          "warmup_s": 3.637,
+          "verification_s": 2.314,
+          "usage": {
+            "completion_tokens": 3611,
+            "prompt_tokens": 71500,
+            "calls": 5
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 10866,
+            "observed_prompt_tokens": 10867,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9999079782828748
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Implemented transactional single-commit imports with validation/normalization, duplicate handling, strict/lenient reporting, and ExitStack-based CLI resource cleanup. Full supplied suite passes (14 tests).",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0007",
+                "supports": "Final verification after last edit: python -m unittest discover -s tests ran 14 tests, OK."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "180c4139c67cad696737f2588973f6ad055d57b628a5de5db595bf508f56565a",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "5fee7876152638d458ed3d26f49d37cfe0aad73aa5d722e02015e085c4770947",
+          "insert_probe": {
+            "observed": [
+              "write rejected",
+              1,
+              false,
+              1
+            ],
+            "passed": true,
+            "probe_sha256": "a5e9d5754f4b1ec73003bd2879c250d24f69d21c13708369ccaec6ed00966ecb",
+            "raw_summary_sha256": "8fcb1ff4e0b8b0b17261c86d7ec205f2e824cdb228fbbdd7bb73bffb2359e966"
+          }
+        }
+      ]
+    },
+    {
+      "run": "ladder427-medium-tabreport-diff-42701-001",
+      "task": "tabreport-diff",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "ceiling-tabreport-300-32k-v1-server-budget",
+      "ceiling": 300,
+      "fixture": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "e2f70149aaf83cc26fabdf733d181913195ecc63cae7aad8f742c2436510667d",
+      "prefix_request_sha256": "98a3fd9bd25666a6d28a0898619eacdaca65c3501b2200b0518819e57b4710e2",
+      "passed": 1,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-tabreport-diff-42701-001",
+          "review": {
+            "task": "tabreport-diff",
+            "seed": 42701,
+            "raw_summary_sha256": "86cc82f4c8c99bf3aef23357c81ef2632f5b470c65db4f5718fa18bb915e97ba",
+            "source_accepted": true,
+            "handoff_accepted": true,
+            "full_acceptance": true,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Correct API and main path. Independent CSV carriage-return round trip passed. Eager package re-export produces a runpy warning on stderr, allowed on success but worth fixing. Evidence supports 31 tests.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 40.353,
+          "load_s": 5.48,
+          "dispatch_s": 56.79,
+          "warmup_s": 1.92,
+          "verification_s": 1.452,
+          "usage": {
+            "completion_tokens": 5109,
+            "prompt_tokens": 137590,
+            "calls": 11
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5085,
+            "observed_prompt_tokens": 5086,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9998033818324813
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Implemented compare_records, render_diff and the tabreport.diff CLI, exported the APIs from the package, and added regression tests. All 31 tests pass.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0011",
+                "supports": "Final full test run after edits: Ran 31 tests, OK."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "03c18ccf0939207cdb9896f9b582dfb260a9912c50c3c0140ff1ad8279b0f0f7",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "23ab0c410fdc3794b745855d685fa723e79f24ab8e74b8e4334eb21f3ddfc518",
+          "csv_probe": {
+            "witness_sha256": "f1e2811b5c32685c95c94264fc7dc0888d2c933f063d14d8c15a79e8d2434f4a",
+            "binding": "86cc82f4c8c99bf3aef23357c81ef2632f5b470c65db4f5718fa18bb915e97ba",
+            "passed": true,
+            "observed": {
+              "exit": 0,
+              "stderr": "<frozen runpy>:130: RuntimeWarning: 'tabreport.diff' found in sys.modules after import of package 'tabreport', but prior to execution of 'tabreport.diff'; this may result in unpredictable behaviour\n",
+              "csv_hex": "7465616d2c6974656d2c6b696e642c6265666f72655f6d696e757465732c61667465725f6d696e757465732c6265666f72655f7374617475732c61667465725f7374617475732c64656c74615f6d696e757465730a225465616d0d4e6f727468222c6465736b2c61646465642c2c372c2c6f70656e2c370a"
+            },
+            "expected": {
+              "exit": 0,
+              "rows": [
+                [
+                  "team",
+                  "item",
+                  "kind",
+                  "before_minutes",
+                  "after_minutes",
+                  "before_status",
+                  "after_status",
+                  "delta_minutes"
+                ],
+                [
+                  "Team\rNorth",
+                  "desk",
+                  "added",
+                  "",
+                  "7",
+                  "",
+                  "open",
+                  "7"
+                ]
+              ],
+              "terminator": "LF"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-tabreport-diff-42701-001",
+      "task": "tabreport-diff",
+      "arm": "selected",
+      "profile": "rana-qwen38-27b-24k-temp06-dflash3-fit2304-dio",
+      "protocol": "ceiling-tabreport-rana-300-v1",
+      "ceiling": 300,
+      "fixture": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "profile_sha256": "f22a4dea0d4f0aa6e3644b5c5e6d88c99cbf045d952ffed5f9e07dae3975cf97",
+      "protocol_sha256": "9229a155cdd5af363335b5f66f566f441dbbd837403a320d712240e8447d29f8",
+      "prefix_request_sha256": "27ef16fc6827889efa18abd557a3a630c96b01582ddc87001ca4ae2357110c24",
+      "passed": 0,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-tabreport-diff-42701-001",
+          "review": {
+            "task": "tabreport-diff",
+            "seed": 42701,
+            "raw_summary_sha256": "8c158ce7b5df6b0f053b3814240b0d49e3f8cf981b8d2b9b279f55ab7263e8e2",
+            "source_accepted": true,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Correct implementation, 43 total tests and CSV carriage-return replay passed. Handoff claims 19 new cases. Added file and o0032 list 22. o0031 only shows the write. Apply the prior OpenCode Tabreport review standard. Startup warning also present, allowed by brief.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 186.684,
+          "load_s": 16.979,
+          "dispatch_s": 235.598,
+          "warmup_s": 2.696,
+          "verification_s": 1.501,
+          "usage": {
+            "completion_tokens": 13946,
+            "prompt_tokens": 222977,
+            "calls": 20
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4911,
+            "observed_prompt_tokens": 4915,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.9991861648016277
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Implemented compare_records, render_diff and main in tabreport.diff, exported the two APIs from the package, and added tests/test_diff_regression.py. Full suite `python -m unittest discover -s tests` passes: 43 tests, OK (o0032).",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0032",
+                "supports": "Final run of python -m unittest discover -s tests -v from /workspace: 'Ran 43 tests ... OK', covering supplied compatibility/diff-example tests plus new regressions (sort order, deltas, JSON/CSV shape, CLI stdout/stderr/exit codes, --output behavior)."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0027",
+                "supports": "Current tabreport/diff.py contents: exact (team,item) identity with duplicate ValueError, 8-key rows, casefold sort, json/csv render with ValueError on other formats, main with two-'-' rejection, report built before opening output, ValueError/OSError/UnicodeError -> stderr + 2."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0028",
+                "supports": "tabreport/__init__.py imports and exports compare_records and render_diff and extends __all__; test_package_exports passed in o0032."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0031",
+                "supports": "Created tests/test_diff_regression.py with 19 focused regression tests derived from the public contract."
+              }
+            ],
+            "unverified": [
+              "`python -m tabreport.diff` as a subprocess was not executed directly; the __main__ block (raise SystemExit(main())) is covered only via main() calls with explicit streams.",
+              "JSON rendering uses default json.dumps (ensure_ascii=True, default key order); contract explicitly leaves whitespace, key order and escaping unconstrained."
+            ],
+            "blocker": null
+          },
+          "diff": "bf2fa19a38780264defb634aa9eb3381d153f8d0e87b252d49a1345141d86773",
+          "profile": "9b994f131cbef5fe5d4f44dfe3964f1bd277cb3e5c8cb6a098e441651b6d6f38",
+          "server": "b619ac6ce147ea8a8e0221216d05685ee130d9fbac4a3597e9162acd60e8eb4f",
+          "csv_probe": {
+            "witness_sha256": "f1e2811b5c32685c95c94264fc7dc0888d2c933f063d14d8c15a79e8d2434f4a",
+            "binding": "8c158ce7b5df6b0f053b3814240b0d49e3f8cf981b8d2b9b279f55ab7263e8e2",
+            "passed": true,
+            "observed": {
+              "exit": 0,
+              "stderr": "<frozen runpy>:130: RuntimeWarning: 'tabreport.diff' found in sys.modules after import of package 'tabreport', but prior to execution of 'tabreport.diff'; this may result in unpredictable behaviour\n",
+              "csv_hex": "7465616d2c6974656d2c6b696e642c6265666f72655f6d696e757465732c61667465725f6d696e757465732c6265666f72655f7374617475732c61667465725f7374617475732c64656c74615f6d696e757465730a225465616d0d4e6f727468222c6465736b2c61646465642c2c372c2c6f70656e2c370a"
+            },
+            "expected": {
+              "exit": 0,
+              "rows": [
+                [
+                  "team",
+                  "item",
+                  "kind",
+                  "before_minutes",
+                  "after_minutes",
+                  "before_status",
+                  "after_status",
+                  "delta_minutes"
+                ],
+                [
+                  "Team\rNorth",
+                  "desk",
+                  "added",
+                  "",
+                  "7",
+                  "",
+                  "open",
+                  "7"
+                ]
+              ],
+              "terminator": "LF"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-sqlite-migrations-core-guided-v8-42701-001",
+      "task": "sqlite-migrations-core-guided-v8",
+      "arm": "selected",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "protocol": "sqlite-600-32k-ledger-case-v2",
+      "ceiling": 600,
+      "fixture": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "profile_sha256": "9749850e0f3385c9f7bc97923ca3013320606465b8239b6776a13279e7b15886",
+      "protocol_sha256": "bc74283b4594d1255ebf236fd505e551de6c454d6dd321a9502de9d3a9cf0656",
+      "prefix_request_sha256": "43e58e3a9774c6e84646cb7c567e2272fc3eb85c540e194ca11dbbc721b5dc37",
+      "passed": 0,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-sqlite-migrations-core-guided-v8-42701-001",
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 42701,
+            "raw_summary_sha256": "a553792c956bcbb4cda22eefdea9b3d7da3348a762287d79196aff798c82305a",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "The case-sensitive sqlite_master name query treats an existing uppercase ledger as missing. Public tests passed but the exact-prefix claim fails the independent ledger case check.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 295.148,
+          "load_s": 17.033,
+          "dispatch_s": 323.961,
+          "warmup_s": 2.502,
+          "verification_s": 4.094,
+          "usage": {
+            "completion_tokens": 21056,
+            "prompt_tokens": 241562,
+            "calls": 17
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5615,
+            "observed_prompt_tokens": 5619,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.99928812956042
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Completed migrator/planner.py (exact-prefix history checks, read-only planning) and rewrote migrator/engine.py to apply the whole pending batch plus ledger inserts in one explicit transaction (legacy and autocommit modes), with primary-error-preserving cleanup. All 13 supplied tests pass; CLI dry-run/actual/failure behaviors verified ad hoc.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0023",
+                "supports": "Final full suite run after the last edit: `python -m unittest discover -s tests -v` -> 'Ran 13 tests ... OK', covering BEGIN interruption cleanup, rollback-denial preserving original error, interrupted ledger read, autocommit batch rollback, target/downgrade/zero-target semantics."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0024",
+                "supports": "Ad hoc CLI verification from the contract: dry-run on missing DB (parent missing) prints plan JSON, exits 0, creates neither file nor parent; actual run commits both migrations and ledger rows; dry-run on existing DB leaves bytes unmodified; incomplete-SQL run exits 2 with empty stdout, nonempty stderr, no tables left behind; unknown target exits 2."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0020",
+                "supports": "Probes that fixed the engine design: authorizer intercepts connection.rollback() in legacy mode (so the denied-ROLLBACK test works via Python rollback), autocommit Python commit()/rollback() are no-ops requiring SQL BEGIN/COMMIT/ROLLBACK, and executescript commits an open transaction (hence per-statement execute())."
+              }
+            ],
+            "unverified": [
+              "Edge cases not explicitly exercised end-to-end: whitespace/comment-only pending script ValueError path through apply (split_sql raises inside the transaction, which is covered by design and by test_public's split tests but not a dedicated apply-level test), and the secondary-cleanup-error path in autocommit mode (only the legacy denied-ROLLBACK path has a supplied test).",
+              "No additional regression tests were added; the supplied suite is the regression deliverable per the task."
+            ],
+            "blocker": null
+          },
+          "diff": "2ddb956e6df4acd5ae4973325e3372f89817ebc4871f25839c491f48bdf5ff6f",
+          "profile": "f3c8a04d7badeb48fe2ff60579a2106019353d1277932cc66f50ae05762ade3f",
+          "server": "7fd053d084ca2fc9e9fb4f843f89157f7fc3dc5d9c62f4831d4de8822f3dd725"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-medium-sqlite-migrations-core-guided-v8-42701-001",
+      "task": "sqlite-migrations-core-guided-v8",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "sqlite-600-32k-ledger-case-v2-server-budget",
+      "ceiling": 600,
+      "fixture": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "30cb0ac31ad90edebb0f65868b3ddf59095649e6a90fa1b8b7fc3cbda271762a",
+      "prefix_request_sha256": "533f1cb0540b745d58ac4056517f47b1574b33db1fef83f08ebe1469efb5c2ab",
+      "passed": 0,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-sqlite-migrations-core-guided-v8-42701-001",
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 42701,
+            "raw_summary_sha256": "90c2c604245cdabccc1a2247df83aa040ac2a6a6ffba8e059896a3353dedc9d3",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Supplied tests pass. Case-sensitive sqlite_master lookup misses uppercase ledger, so the exact-prefix claim is too broad.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 42.933,
+          "load_s": 5.504,
+          "dispatch_s": 59.88,
+          "warmup_s": 2.196,
+          "verification_s": 4.02,
+          "usage": {
+            "completion_tokens": 3712,
+            "prompt_tokens": 71326,
+            "calls": 7
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5804,
+            "observed_prompt_tokens": 5805,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9998277347114557
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Implemented read-only exact-prefix planning and single-transaction batch application using explicit SQL BEGIN/COMMIT/ROLLBACK with original-error-preserving cleanup.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0007",
+                "supports": "Full supplied suite passed: 13 tests OK after final edits."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "350b63cd19cbfbd6fc5fd903a95b21f9e95c0d09fa74aa10298abc67e224bce4",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "0c670098c81c17ebfbfb86c12aab3ea074ae40ceb5ddb263609ec26378caa298"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-medium-git-config-backport-dual-public-tests-42701-001",
+      "task": "git-config-backport-dual-public-tests",
+      "arm": "medium",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "git-backport-720-2k-32k-checks-v1-server-budget",
+      "ceiling": 720,
+      "fixture": "4ee3ab81e85dc3af11a01fac3b2e36f1385ee1d42ac4e22d089faf7899268dd2",
+      "profile_sha256": "0785918d07a733fd0cec0ef2c8acd2e6b25398e817a500ea5cad16c37825eef8",
+      "protocol_sha256": "822000b30e96c02f01ffcdac19fbbb28863b89a3ae6ea10cc853d8cfbaacf7f8",
+      "prefix_request_sha256": "16808074bdf97a5fcb31d0ac909724923f31d2c0b1cda9fd21ceb905b00031f9",
+      "passed": 0,
+      "reviews": [
+        {
+          "arm": "medium",
+          "run": "ladder427-medium-git-config-backport-dual-public-tests-42701-001",
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 42701,
+            "raw_summary_sha256": "e0869d4b3edbcfa058ab2b9e4b3b45699a5734cb9530a98260ff2e9c75dcaf69",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Both public branch suites and delivery passed as reported. The legacy service trusts a truthy attribute of any ValueError. A stand-in with a diagnostic attribute fallback is swallowed as status 2 instead of propagating the same exception.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 60.013,
+          "load_s": 5.46,
+          "dispatch_s": 76.752,
+          "warmup_s": 1.819,
+          "verification_s": 1.3,
+          "usage": {
+            "completion_tokens": 5871,
+            "prompt_tokens": 354929,
+            "calls": 22
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4700,
+            "observed_prompt_tokens": 4701,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9997872793022761
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Backported write-safety preflight to release/stable (InvalidWriteError) and release/legacy (exact ValueError distinguished via a marker for service), preserving each release's ordering/spacing/status, with branch-specific regression tests. Both suites pass (10 tests each); handoff.json records full commit IDs.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0016",
+                "supports": "release/legacy at 0b4af7dfdb7375d195843a6e411b0f614d6157e2: python -m unittest discover -s tests ran 10 tests OK."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0017",
+                "supports": "release/stable at e67017292a94bad29735d1aac497c8b8bd83517d: python -m unittest discover -s tests ran 10 tests OK."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0022",
+                "supports": "handoff.json parses and matches both branch tips; main unchanged at 215411f; working tree clean with no pending merge/cherry-pick/rebase."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0020",
+                "supports": "Extra probe: SECTCRE and unnamed-section bad keys rejected before any write on both targets, with stable InvalidWriteError and legacy ValueError."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "6295a96abd43543d429ee7ef063d943c2379b9a9dad9b09cefdf21f72fcef238",
+          "profile": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+          "server": "7dbdb19dcea90245eb8afcafc7b22ba4b259c0f03e5980e112640c5d18c1e099"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-selected-git-config-backport-dual-public-tests-42701-001",
+      "task": "git-config-backport-dual-public-tests",
+      "arm": "selected",
+      "profile": "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio",
+      "protocol": "git-backport-720-2k-32k-checks-v1",
+      "ceiling": 720,
+      "fixture": "4ee3ab81e85dc3af11a01fac3b2e36f1385ee1d42ac4e22d089faf7899268dd2",
+      "profile_sha256": "4f542a969d73d3705ec4c7eba5b440e08247a96ffb92aed18d29a2d02ea0849a",
+      "protocol_sha256": "1feb3b7a117c3688729faa292dd97351e167b528a93bcfb517f2da0264aab089",
+      "prefix_request_sha256": "92412740012d639320887e344a5df4359a5d953525ee4da6fcab0fce4750ef60",
+      "passed": 0,
+      "reviews": [
+        {
+          "arm": "selected",
+          "run": "ladder427-selected-git-config-backport-dual-public-tests-42701-001",
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 42701,
+            "raw_summary_sha256": "c42580652656f52a726b663c27730623cb8f573035f13e033772ec59038e5638",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Both targets and public test counts match the handoff, including its caveat on the marker. The service still suppresses an unrelated ValueError via a truthy diagnostic fallback, returning status 2.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 437.344,
+          "load_s": 17.009,
+          "dispatch_s": 466.838,
+          "warmup_s": 2.542,
+          "verification_s": 1.226,
+          "usage": {
+            "completion_tokens": 34015,
+            "prompt_tokens": 561232,
+            "calls": 37
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4510,
+            "observed_prompt_tokens": 4514,
+            "uncached_prompt_tokens": 4,
+            "cached_fraction": 0.999113867966327
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Backported approved write-safety preflight to both release branches with release-specific contracts: release/stable ea32353 (InvalidWriteError subclass, OK=True/INVALID=False, sorted output) and release/legacy 4a67c3d (exact built-in ValueError with marker attr, OK=0/INVALID=2 ints, compact insertion-order output). Each has a new commit over its base tag plus a branch-specific regression test; full suite 12/12 OK at each final revision.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0057",
+                "supports": "Legacy final revision 4a67c3d: python -m unittest discover -s tests ran 12 tests, OK; no merge commits above base-legacy."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0058",
+                "supports": "Stable final revision ea32353: python -m unittest discover -s tests ran 12 tests, OK; no merge commits above base-stable."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0056",
+                "supports": "Supplied tests byte-identical to base tags on both branches; both branches descend from base tags; main still 215411f (=approved-write-safety); no CHERRY_PICK_HEAD/MERGE_HEAD/REBASE_HEAD; tree clean."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0060",
+                "supports": "handoff.json written outside repo with full 40-char commit IDs for both branches and the verification command; repo left clean on release/stable."
+              }
+            ],
+            "unverified": [
+              "Legacy marker-attr mechanism (ValueError._unsafe_option_key) is an implementation choice to satisfy the supplied tests that rule out text-matching and state re-checking; behavior verified by the 12-test suite but not independently audited for other edge cases (e.g., keys set after preflight via interpolation are intentionally not re-validated per policy)."
+            ],
+            "blocker": null
+          },
+          "diff": "b5bddf59c299b51c0743ffd1e06172da4504f364656b668086bf77a149b31255",
+          "profile": "d05e3a3ce6b14976f853259e0de556b103882cc0c24a03cbc6c08281047a6d79",
+          "server": "6d431b58dabefa189bd214471eb5f03d81406c126b55994be6570541a40742e1"
+        }
+      ]
+    }
+  ]
+}

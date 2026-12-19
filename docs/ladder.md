@@ -7,29 +7,31 @@ These are budgets for a ready model on the reference RTX 4090. A ceiling include
 Start with the kind of work you expect to delegate. The single-branch Git backport exercises repository navigation and a narrowly scoped edit. Frame Decoder exercises Python implementation and tests. The codec pair also asks whether the model can recognize an impossible contract and support that conclusion. Start with one short task. Add a second that exercises a different skill your project needs.
 
 1. **Find a candidate that fits.** Inventory your GPU, available host RAM and local weights. From the Lab checkout, `python scripts/lab.py registry list` lists the recorded model profiles. Inspect a candidate’s backend, weight pins, context window, launch flags and memory requirements before provisioning it. Listed profiles include historical workstation configurations. The host profile selects service and GPU policy independently of the model you run. [Model profiles](../configs/servers.json) · [Setup and 12 GiB smoke recipe](operations.md#select-a-host-profile)
-2. **Run a short comparison.** The `ladder` command below reproduces the Lab’s selected model, protocol and warmup for a rung. To test your own candidate, use `python scripts/lab.py pilot` with an explicit model profile and a compatible protocol. The protocol supplies the context capacity, tools and budget. Keep the task version, verifier, time ceiling, seeds and warmup conditions matched where possible. Use a fresh output directory for each campaign and run one GPU campaign at a time. Record any differences you need for a model to run. [Pilot command](operations.md#select-a-host-profile) · [Selected ladder recipes](../configs/ladder-recipes-v2.json)
+2. **Run a short comparison.** The `ladder` command below runs the selected model and protocol with the current Worker prompt. To test your own candidate, use `python scripts/lab.py pilot` with an explicit model profile, a compatible protocol and `--warm-current-prefix`. The protocol supplies the context capacity, tools and budget. Keep the task version, verifier, time ceiling, seeds and warmup conditions matched where possible. Use a fresh output directory for each campaign and run one GPU campaign at a time. Record any differences you need for a model to run. [Pilot command](operations.md#select-a-host-profile) · [Selected ladder recipes](../configs/ladder-recipes-v2.json)
 3. **Review an attempt before repeating it.** Check the artifact, clean submission and handoff against the trace. Record the ready-model time, including timed verification. Add model loading, warmup, cleanup and Maintainer review when estimating the cost of a real job. If one attempt looks promising, repeat it with a few fresh seeds. [Review a recorded handoff](../examples/replaying-worker-trace/README.md)
 4. **Check transfer.** For terminal-heavy work, a supported Harbor task gives you an upstream verifier and a choice of harness on the same prepared images. For repository maintenance, give your preferred candidate one bounded issue and run a receiving-side check on the base and proposed patch. Record the recipe, elapsed time, review effort and decision. Use this first receiving decision to judge whether the recipe is ready for similar issues. [Harbor setup](../examples/harbor-terminus/README.md#set-up-a-task-by-name) · [First receiving assignment](receiving-repository.md) · [Recording effort](maintenance-effort.md)
 
 ## Working ceilings
 
-The [ladder registry](../configs/ladder-recipes-v2.json) selects a **server profile, task protocol and warmup request** for each task. A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.json). [Compare the two](#compare-a-rung-with-delegate) before transferring a choice.
+The [ladder registry](../configs/ladder-recipes-v2.json) selects a **server profile and task protocol** for each task. Its stored warmup files document the historical selection runs. Each new launch writes `current-prefix.json` from the public fixture and current tools before loading the model. Worker checks that the rendered prompt matches before generating. The first response’s `prefix-warmup-usage.json` reports observed cache reuse when available.
+
+A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.json). [Compare the two](#compare-a-rung-with-delegate) before transferring a choice.
 
 | Public brief | Ceiling | Selected recipe on the reference workstation | Evidence at selection |
 | --- | ---: | --- | --- |
 | [Release channel](../tasks/release-channel/public/task.md) | 30 s | Swift-Inkling, DSpark 7 | 8 of 8 accepted |
-| [Codec A, infeasible](../tasks/contract-codec-a/public/task.md) | 45 s | Inkling, DFlash 2 depth 7 | 4 of 4 supported blockers |
-| [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 45 s | Inkling, DFlash 2 depth 7 | 4 of 4 accepted implementations |
-| [Single-branch Git backport](../tasks/git-config-backport-smoke-basic/public/task.md) | 60 s | Inkling, DSpark 2 | 3 of 3 accepted |
-| [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 60 s | Swift-Inkling, DSpark 7 | 8 of 8 accepted |
+| [Codec A, infeasible](../tasks/contract-codec-a/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 supported blockers |
+| [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
+| [Single-branch Git backport](../tasks/git-config-backport-smoke-basic/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
+| [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Event importer v12](../tasks/event-import-guided-v12/public/task.md) | 150 s | Swift-Inkling, DSpark 7 | 5 of 8 accepted |
-| [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 300 s | RANA Qwen3.8-27B | 2 of 2 accepted and rechecked |
+| [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 120 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [SQLite migrations v8](../tasks/sqlite-migrations-core-guided-v8/public/task.md) | 600 s | DaisyRose-27B, MTP 2 | 2 of 6 accepted |
 | [Two-branch Git backport](../tasks/git-config-backport-dual-public-tests/public/task.md) | 720 s | Base Qwen3.8-27B, RANA tensor layout | Retained. Only 1 of 5 historical artifacts passed verifier v6. |
 
 Acceptance requires correct work or a supported blocker, a clean finish in budget and a handoff supported by evidence. These small development samples came from different campaigns. The last row has no new qualifying run. Keep both codecs on the same recipe because feasibility is unknown at dispatch. Event v13 remains a [diagnostic variant](studies/event-importer-v13.md).
 
-The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v6 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
+See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md) for the current one-seed screen and provisional three-seed choices. The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v6 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
 
 ## Compare a rung with Delegate
 
@@ -41,11 +43,23 @@ python3 -S scripts/lab.py compare-recipes --task sqlite-migrations-core-guided-v
 python3 -S scripts/lab.py compare-recipes --profile swift-inkling-iq4nl-b13171-32k-dspark-n7
 ```
 
-An exact server match requires the same weights, backend, sampling and server record including protocol-dependent launch arguments. Frame has two Swift matches. The v2 recipe enables duplicate-read suppression. The [v3 recipe](delegate-preparation.md#if-the-job-stalls) also streams reasoning and keeps the server awake for cancellation accounting. It appears separately because that changes the launch arguments. SQLite has no exact match. The delegated DaisyRose recipes use a different backend and omit the ladder’s depth-two MTP flags. Entries with a shared profile name or target artifact ID appear separately when their records differ.
+An exact server match requires the same weights, backend, sampling and server record including protocol-dependent launch arguments. Frame matches `apprentice-glimmer15-32k-medium-dflash7-v1`. The Swift server in the last command has two Delegate matches. The v2 recipe enables duplicate-read suppression. The [v3 recipe](delegate-preparation.md#if-the-job-stalls) also streams reasoning and keeps the server awake for cancellation accounting. It appears separately because that changes the launch arguments. SQLite has no exact match. The delegated DaisyRose recipes use a different backend and omit the ladder’s depth-two MTP flags. Entries with a shared profile name or target artifact ID appear separately when their records differ.
 
 A rung includes its protocol. For a pilot, add `--protocol NAME` to `--profile` to compare policy too. Read changes from source to Delegate at the source budget. Registration sets new clocks, omits ladder warmup and uses the assignment’s own checks. Choose an explicit [recipe ID and budget](delegate-preparation.md#preparing-the-assignment). Delegate accepts 30 to 600 seconds, so the two-branch Git ceiling cannot transfer.
 
 The command checks the hashes of the recipe’s server file, protocol and runtime freeze. A complete comparison exits successfully even with zero matches. Unresolved inputs give a nonzero exit. The command never registers a job, opens weights or tests host readiness.
+
+## Inspect the initial request offline
+
+From a checkout with [setup](operations.md) complete, print the public messages and tools without loading weights, opening a server or running candidate code. This also works for a challenger outside the selected ladder recipes.
+
+```sh
+.venv/bin/python scripts/lab.py prefix contract-codec-a \
+  --profile muse-glimmer-15-int4-b13494-32k-medium-dflash7 \
+  --protocol ceiling-codec-ink-45-v1 --seed 42701
+```
+
+For timing runs, `ladder` and `pilot --warm-current-prefix` build that request from the campaign snapshot. A batch warms once before the first seed. Every scored first prompt must match the rendered warmup, even if a later seed gets fewer cache hits. Use `pilot --prefix-warmup-request FILE` for a deliberately fixed request. Changes to the task ceiling, instructions or tools can invalidate a saved request. Warmup measures a repeated public task, so report setup and first-use latency separately.
 
 ## Preview and run a rung
 

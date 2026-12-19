@@ -49,6 +49,7 @@ class ScriptInterfaceTests(unittest.TestCase):
             ("results", "--report"),
             ("session", "probe"),
             ("pilot", "--prefix-warmup-request"),
+            ("prefix", "--profile"),
             ("doctor", "--probe-package-network"),
         ):
             with self.subTest(command=command):
@@ -61,7 +62,10 @@ class ScriptInterfaceTests(unittest.TestCase):
         def compare(*args):
             return self.invoke("lab.py", "compare-recipes", *args)
 
-        frame = compare("--task", "frame-decoder-focused")
+        frame = compare(
+            "--profile", "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+            "--protocol", "ceiling-frame-ink-60-v1",
+        )
         self.assertEqual(frame.returncode, 0, frame.stderr)
         self.assertIn("Exact server matches (2)", frame.stdout)
         self.assertIn("recipe_id=apprentice-swift-32k-dspark7-v2", frame.stdout)
@@ -156,6 +160,9 @@ class ScriptInterfaceTests(unittest.TestCase):
                 start = plan.index("--seeds") + 1
                 self.assertEqual(plan[start : start + 2], ["23301", "23302"])
                 self.assertEqual("--prefix-warmup-request" in plan, args[0] == "ladder")
+                if args[0] == "ladder":
+                    warm = Path(plan[plan.index("--prefix-warmup-request") + 1])
+                    self.assertEqual(warm.name, "current-prefix.json")
                 self.assertFalse((self.cwd / "store").exists())
 
     def test_unconfigured_checkout_explains_setup_and_allows_preview(self):
