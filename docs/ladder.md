@@ -84,6 +84,10 @@ The pilot and fixture checker discover the same `tasks/*/task.json` files. An ex
 
 The campaign records each selected fixture once in `inputs/tasks/`, including private checks. Each trial takes its own snapshot from that copy. Worker starts from the public tree only. Never give a Worker the outer snapshot.
 
+For a `release-channel` campaign with a named protocol other than `mvp`, `inputs/configs/` holds the agent settings, Python test library catalog, selected protocol and one server profile. The campaign and trial digests cover that selection. Beside `inputs.json`, `config-source.json` records the names and the original server file and catalog digests. An unrelated profile edit changes this provenance while leaving the execution inputs stable. Other tasks, mixed batches and `mvp` still copy the full catalog. Delegate retains its own recipe freeze.
+
+Use the checkout for discovery and `compare-recipes`. To compare with an earlier run, compare the decoded profile and protocol, including sampling and launch settings. The [paired capture check](../results/config-freeze-468.json) preserved both first requests even though the server file was reserialized and the snapshot digests changed. Historical readers can still look up the selected key in `servers.json`.
+
 Keep the checkout stable until the launcher writes `command.json`. The service wrappers, server, warmup and later trials use the captured scripts and modules. The server checks `inputs.json` at startup and rechecks the captured files before warmup and each trial. Its summary records `campaign_inputs_sha256`. A changed campaign copy stops dispatch. The checks detect accidental drift between steps. They cannot protect against a writer racing execution.
 
 Keep the installed `.venv`, model store, backend and host tools available throughout the run. These remain external. A separate sealed continuation explicitly selects its own historical fixture and budget. Older campaign records retain their original launch paths.

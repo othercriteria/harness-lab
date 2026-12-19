@@ -137,6 +137,7 @@ inference/serve_trial.py
 runtime/memory_scope.py
 observatory/summarize_runs.py
 runtime/campaign.py
+runtime/config_capture.py
 runtime/coding_agent.py
 runtime/trial.py
 runtime/reference_model.py

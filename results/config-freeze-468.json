@@ -1,0 +1,354 @@
+{
+  "issue": 468,
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "583fe747cb41ae9c403646f495a4feadea92e5fa",
+    "brief": "Add harness_lab/runtime/config_capture.py with copy_selected(source, target, profile, protocol). source is a configs directory, target is a new configs directory. For a validated named protocol (lowercase ASCII letters, digits and hyphen only), copy exactly agent.json, python-test-libraries.json, protocols/<protocol>.json byte for byte and write a deterministic JSON servers.json with just the requested profile key and its original value. Return a provenance dict with profile, protocol and source_catalog_sha256 (use sources.manifest on the whole source). Caller stores this outside target and handles mvp separately. Reject missing selection, invalid name or symlinks, do not overwrite a target. Keep it small, stdlib only. Add focused unittest scratch tests including mutation controls for selected vs unrelated row and protocol changes, showing effects on target identity vs provenance. Run python -BS -m unittest tests.test_config_capture. Report checks and limits.",
+    "admission": "Bounded internal dogfooding for #468 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "child": [
+        210,
+        8,
+        46801
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/runtime/__init__.py": "d0f6aa92f773663fbceec3bb9018ad9a5a348d5eb475a2e474510713a5333e0f",
+      "harness_lab/runtime/sources.py": "c256e1023de754b20a6cffcf00dc1f7b6c1d83c1e341560226f757f30304feef"
+    },
+    "writes": [
+      "harness_lab/runtime/config_capture.py",
+      "tests/test_config_capture.py"
+    ],
+    "checker": "import sys, unittest\nsys.path.insert(0, \"/workspace\")\ntests=unittest.defaultTestLoader.loadTestsFromName(\"tests.test_config_capture\")\nresult=unittest.TextTestRunner().run(tests)\nsys.exit(0 if result.testsRun and result.wasSuccessful() and not result.skipped else 1)\n"
+  },
+  "worker": {
+    "job_id": "f83910f291fc4a2780a1bb6840e7df8e",
+    "package_id": "9cdd8e8c69421a0627b54c3ea1117f2303bba4de4485c850bc5350de1bb69294",
+    "snapshot_id": "38173ed862ce5997b64a80f0da1ef752939bf4d39e8359fefe31fe47dbee80be",
+    "artifact_sha256": "41ec2b511858a781916d89ae5e017deaac1906467f6df52ac7927fce4aaa0223",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "a380ad4c09249235d10cfafb9f51c3e037fd7737d70c8aac1a755ae1aabb38d7",
+    "seed": 46801,
+    "runtime": "6600fd0df9d040ca18687509a128ea510bc54ab0deacdfef7c0e0bb9e70bdd57",
+    "summary_sha256": "10726436e9ef5d4b5d7be45f87627fdd17af14c7b78788bad9c12666bcadc0a8",
+    "server_sha256": "acfc93b984dbaa7a6d9b53e849d01fb5578d53f0f3a7f3d0045afbd3cde8c9d8",
+    "protocol_sha256": "d200992ed8f604226ebf739ebe68873fda4c78bc54b7a89536db37caea308a0b",
+    "request_sha256": "6cfc32738c339bcfb14ebcf235fb0337326052ee99fb28e53aabb64d215020c0",
+    "seconds": {
+      "dispatch": 57.536,
+      "load": 5.434,
+      "weights": 0.001,
+      "task": 42.758,
+      "verification": 0.255
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 7,
+      "completion_tokens": 5504,
+      "prompt_tokens": 63397
+    },
+    "task_limit_s": 210,
+    "verification_reserve_s": 8,
+    "dispatch_limit_s": 420,
+    "classification": "useful_work",
+    "plan_sha256": "bae83ebe41f6a98e206b350a369945989403d287f14dde9c2a310e2b2042b993",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Added config_capture.copy_selected (byte-for-byte selected files, single-profile deterministic servers.json, whole-source manifest provenance, strict validation/no-overwrite/symlink rejection) and 12 unittest mutation-control tests; all pass.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0006",
+          "supports": "python -BS -m unittest tests.test_config_capture -v ran 12 tests OK, exit 0, no pycache artifacts; limits: hidden expectations beyond literal charset/profile rules (e.g. hyphen position) not specified."
+        }
+      ],
+      "unverified": [
+        "No hidden-suite verification; protocol charset taken literally as ^[a-z0-9-]+$ and profile only checked non-empty/present."
+      ],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/runtime/config_capture.py": "ab51e5b8b7771dc2843dc9ba29a813bade2717229ff995684d1e2601da66d767",
+      "tests/test_config_capture.py": "bab3f36fae669d2302019a091d70c24936afab9916416318e0e8658a2ae9d701"
+    },
+    "applied": {
+      "harness_lab/runtime/config_capture.py": "e71dba66c18c67e7fa675c1a120a9690e6bf6ecbbc08918319efe010de68176f",
+      "tests/test_config_capture.py": "21b484fb5a807a5b617a0ec1d83dd09b46c8a20e7cb62e682b10a057a50dd250"
+    }
+  },
+  "review": {
+    "job_id": "f83910f291fc4a2780a1bb6840e7df8e",
+    "package_id": "9cdd8e8c69421a0627b54c3ea1117f2303bba4de4485c850bc5350de1bb69294",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "e09a17430f941e425c52ea5d2957c39696b8b6dea7942ddd40d3ea399d2957ca",
+    "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+    "decision": "accepted_with_repairs",
+    "notes": "Enforced a full protocol name match. Simplified file checks and serialization, recorded the source servers digest and strengthened regression controls.",
+    "verification": "Reviewed both files. Isolated suites and independent newline probe on both versions. See results/config-freeze-468.json",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "eecade3f10f82552c37194b8611c10c362e6075ac98e83b2f05dcb9b6effb30c",
+  "checks": {
+    "worker-suite": {
+      "passed": true,
+      "check_sha256": "5b149a9904ee0fc44ff0ed1b7b6042616856032a650e71e2bbd7cb8e675df7ea",
+      "result_sha256": "73af46dea07072c593b4823b2d63864fca6ed12d89d62116e0d634ad41384667",
+      "source": "83f08d1b20914e2774a4d4497d760a06ec621f831ff1bc068cddbf1fc8d6091e"
+    },
+    "worker-probe": {
+      "passed": false,
+      "check_sha256": "2c224eed2933862068d5728c0bf784d3ef03000da25c6fd1eb720d682cf3321a",
+      "result_sha256": "f125f9bfe1cd332a6f87e9ab053897fe266b58b6818612e90253d43bd14c51dc",
+      "source": "83f08d1b20914e2774a4d4497d760a06ec621f831ff1bc068cddbf1fc8d6091e"
+    },
+    "fixed-suite": {
+      "passed": true,
+      "check_sha256": "5b149a9904ee0fc44ff0ed1b7b6042616856032a650e71e2bbd7cb8e675df7ea",
+      "result_sha256": "573d3f180fa0028d4dfe3a9b8a2002a7c1bedd8ebba1a3380019ea096422a240",
+      "source": "2434d204d52bb179ca7e2dbc89a314677726c91bb40987b091b73634b5d1cc14"
+    },
+    "fixed-probe": {
+      "passed": true,
+      "check_sha256": "2c224eed2933862068d5728c0bf784d3ef03000da25c6fd1eb720d682cf3321a",
+      "result_sha256": "a80328bc9a3451909bfdf412733edf3a55cc44887e182419085cd3b6f790c841",
+      "source": "2434d204d52bb179ca7e2dbc89a314677726c91bb40987b091b73634b5d1cc14"
+    }
+  },
+  "probe": "import sys,json\nfrom pathlib import Path\nsys.path.insert(0,'/workspace')\nfrom harness_lab.runtime.config_capture import copy_selected\nsrc=Path('/tmp/source')\n(src/'protocols').mkdir(parents=True)\nfor n in ['agent.json','python-test-libraries.json','protocols/a.json','protocols/a\\n.json']:\n (src/n).write_bytes(b'{}')\n(src/'servers.json').write_text('{\"prod\":{\"a\":1},\"x\":2}')\ntry:\n copy_selected(src,Path('/tmp/bad'),'prod','a\\n')\nexcept ValueError:\n pass\nelse:\n raise AssertionError('Accepted newline in protocol name')\ndest=Path('/tmp/out')\ncopy_selected(src,dest,'prod','a')\nassert json.loads((dest/'servers.json').read_bytes())=={'prod':{'a':1}}\nassert not (dest/'protocols/a\\n.json').exists()\nprint('OK')\n",
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "initial campaign config helper and selection tests"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "helper repairs, campaign integration, checks and measurement"
+    }
+  ],
+  "scope": "Named release-channel campaign capture only. No change to model or task settings. No inference speed or reliability claim.",
+  "services_restored": true,
+  "measurement": "Ten alternating-order pairs on the same workstation with warm filesystem caches. Timed config capture alone including provenance for the selection, and full manifest rechecks via client_command on each real campaign. The new runtime also contains the selection helper. Durations exclude inference.",
+  "measurements": {
+    "full": {
+      "run": "binding465-release-swift-seeds46501-46502-001",
+      "configs": {
+        "files": 366,
+        "bytes": 2979055
+      },
+      "all_inputs": {
+        "files": 528,
+        "bytes": 4287767
+      },
+      "recheck_ms": [
+        49.16,
+        52.12,
+        50.5,
+        50.74,
+        49.62,
+        50.42,
+        50.73,
+        50.96,
+        50.57,
+        49.65
+      ],
+      "config_capture_ms": [
+        56.55,
+        57.55,
+        58.25,
+        60.65,
+        57.06,
+        59.17,
+        57.25,
+        57.67,
+        57.99,
+        56.9
+      ],
+      "median_config_capture_ms": 57.61,
+      "median_recheck_ms": 50.53
+    },
+    "selected": {
+      "run": "config468-release-swift-seeds46501-46502-001",
+      "configs": {
+        "files": 4,
+        "bytes": 5100
+      },
+      "all_inputs": {
+        "files": 167,
+        "bytes": 1316239
+      },
+      "recheck_ms": [
+        16.62,
+        16.94,
+        15.87,
+        15.97,
+        16.16,
+        15.95,
+        16.66,
+        17.6,
+        16.71,
+        16.08
+      ],
+      "config_capture_ms": [
+        33.72,
+        35.09,
+        33.9,
+        35.16,
+        33.43,
+        33.36,
+        36.17,
+        35.61,
+        36.78,
+        34.6
+      ],
+      "median_config_capture_ms": 34.84,
+      "median_recheck_ms": 16.39
+    }
+  },
+  "reference": {
+    "method": "Captured cold and warm campaigns in a disposable checkout. Invalidated original launcher, modules, fixture, protocol and servers. Re-rendered the same warmup and ran three isolated reference clients from the copies without inference.",
+    "results": {
+      "cold": {
+        "inputs": "d2adca01c060024a7d97da61f50302158240dc2fb70cef4776fbe194c1527cfb",
+        "seeds": [
+          17
+        ],
+        "attempts": [
+          {
+            "seed": 17,
+            "trial_inputs": "a9088f19d5b82b6f72eb7a246c6213be407775e5c43e6aa8a31adb92f5f0ccf8",
+            "verified": true,
+            "clean": true,
+            "exit": 0,
+            "check_ms": 15.65
+          }
+        ]
+      },
+      "warm": {
+        "inputs": "dd0ee648939db60575a2770e93bc12e4fce4385c2effd760f6ed90a119952e78",
+        "seeds": [
+          18,
+          19
+        ],
+        "attempts": [
+          {
+            "seed": 18,
+            "trial_inputs": "a9088f19d5b82b6f72eb7a246c6213be407775e5c43e6aa8a31adb92f5f0ccf8",
+            "verified": true,
+            "clean": true,
+            "exit": 0,
+            "check_ms": 15.48
+          },
+          {
+            "seed": 19,
+            "trial_inputs": "a9088f19d5b82b6f72eb7a246c6213be407775e5c43e6aa8a31adb92f5f0ccf8",
+            "verified": true,
+            "clean": true,
+            "exit": 0,
+            "check_ms": 17.81
+          }
+        ],
+        "fresh_render_matches": true
+      }
+    }
+  },
+  "portable": "Ran the 12 selection and 4 campaign binding tests with Nix CPython 3.13.15 and relocated storage on two other Linux hosts. Verified CPU refusal and dedicated GPU dry-run wrapper selection. No remote inference.",
+  "live": {
+    "run": "config468-release-swift-seeds46501-46502-001",
+    "source": {
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "ceiling-release-ink-30-v1",
+      "source_catalog_sha256": "ef0a3a2c3fcee6b857ba8fccfd9c3ad928566cff0c83d535bc5a27db91dc969f",
+      "source_servers_sha256": "f1b99c2dd0d043efa54ddf2e7e7ff8d04fc818a6b7b7f3b43a8e6c1055be33fb"
+    },
+    "profile_identity": "f0f515864b151d7626e718c9b25730fbbb7109ba11413595fbf4dff30936b6d5",
+    "campaign_inputs_sha256": "513bd4fdbc805ea987b6e8672c0bcd5c6a26dc7fdcf98d2549dc83cfa5026edf",
+    "common_trial_inputs_sha256": "a9088f19d5b82b6f72eb7a246c6213be407775e5c43e6aa8a31adb92f5f0ccf8",
+    "prompt_sha256": "aebf5eaabaef9fb33f37316dc583b39b8bb2f2ead60da6f627ac43f511e3df97",
+    "trials": [
+      {
+        "seed": 46501,
+        "seconds": 5.803,
+        "first_prompt_tokens": 4725,
+        "cached_tokens": 4721,
+        "verified_correctness": true,
+        "clean_completion": true,
+        "source_and_handoff_accepted": true,
+        "summary_sha256": "52f100aebc572df580a1be4ee12d7bd369a005071be7a7664062160177d253be",
+        "first_request_sha256": "671352750e3ba32bf45b17c9600afa91611f6215ca01767856aba7d65ae662c8"
+      },
+      {
+        "seed": 46502,
+        "seconds": 5.534,
+        "first_prompt_tokens": 4725,
+        "cached_tokens": 4721,
+        "verified_correctness": true,
+        "clean_completion": true,
+        "source_and_handoff_accepted": true,
+        "summary_sha256": "456ad45ec7462620a0c6a8a6e547117772e0ddabcf782b82df05547d87c67d30",
+        "first_request_sha256": "6a0fe41d9a039fc52fbe7591f1273f4976ba6182da257ae25697c75d39585a4b"
+      }
+    ],
+    "comparison": "Matched the earlier full campaign on decoded profile, protocol and sampling. Identical warmup bytes, public fixture, initial task and repository, first request per seed and verifier stdout. Both seeds passed all 13 private cases. Profile serialization order changed."
+  },
+  "discovery_followup": {
+    "note": "The live pair preceded a listing fix. Copied clients now list mvp only when pilot.json exists. Only runtime/protocol.py changed in the two CPU input manifests. Repeated all three isolated references and both remote test runs after this fix.",
+    "references": {
+      "cold": {
+        "inputs": "99b7908f4f5cd3217fcd724c0d0bd4cdbcd8620cb9c5c3a160d16f5d84a64a2d",
+        "seeds": [
+          17
+        ],
+        "attempts": [
+          {
+            "seed": 17,
+            "trial_inputs": "e8de65456f062671c56e731c01870cb191150001c43cf571f6ad36ebbc55e6cc",
+            "verified": true,
+            "clean": true,
+            "exit": 0,
+            "check_ms": 15.97
+          }
+        ]
+      },
+      "warm": {
+        "inputs": "32a9b9dbf7993a8619578957b6ce7302ddb180064b5da85f580f125f52069a7f",
+        "seeds": [
+          18,
+          19
+        ],
+        "attempts": [
+          {
+            "seed": 18,
+            "trial_inputs": "e8de65456f062671c56e731c01870cb191150001c43cf571f6ad36ebbc55e6cc",
+            "verified": true,
+            "clean": true,
+            "exit": 0,
+            "check_ms": 17.96
+          },
+          {
+            "seed": 19,
+            "trial_inputs": "e8de65456f062671c56e731c01870cb191150001c43cf571f6ad36ebbc55e6cc",
+            "verified": true,
+            "clean": true,
+            "exit": 0,
+            "check_ms": 19.15
+          }
+        ],
+        "fresh_render_matches": true
+      }
+    }
+  }
+}
