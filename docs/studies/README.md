@@ -27,6 +27,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 - [Comparing two decoders](compare-first.md) follows a local comparison that caught a real regression through diagnosis, repair and a second failure at the edge of the checker's own capabilities.
 - [Six examples for Observatory](compare-first.md#six-examples-for-observatory) tests whether a local Maintainer can turn a short change request into reviewable expectations.
 - [Pairing examples](compare-first.md#pairing-examples) asks what a nearby case that must remain quiet adds to a diagnostic test. Two local implementations passed all ten examples and made different mistakes.
+- [Review by comparison](contrast-review.md) asks whether a reviewer who sees both implementations can find and explain the mistakes that the examples missed.
 - [Terminal-Bench studies](../../examples/harbor-terminus/README.md#experiments-by-question) separate the upstream verifier, transfer conditions and independent checks. [Worker controls](../../examples/worker-default-comparison/README.md) explore changes to the harness.
 
 For earlier Flint and Tinfield screens, dispatch and serial retry studies, and superseded procedures, use [the earlier docs tree](https://github.com/othercriteria/harness-lab/tree/619daa2ac66ac3af14d5cef0e4a4530400c92f0b/docs) or `git log --all -- docs/`. Historical recipes and timings describe their original conditions.
