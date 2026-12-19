@@ -1,0 +1,220 @@
+{
+  "design": "First five Python cases, one seed each. Separate upstream reward, clean submission, edit scope, independent probes and handoff review.",
+  "scope": "Development only. Assume prior exposure. Sort the 40 Python short names, including python-, by SHA-256 of their UTF-8 bytes. Keep the corresponding Java tasks in the same split.",
+  "dataset": "quixbugs/quixbugs@sha256:ca0bfa8d0092da50f9421e94e2c77c34be92bd2b2e50e562c6547d92edb896d1",
+  "revision": "c27724f10b20a50093fd783d12de5b62e4e3905f",
+  "freeze_sha256": "78a63d14dc637b50355418332edfe8e2e8a9c77f33b68dc08ef131a9072c1460",
+  "harbor": "0.27.0",
+  "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "model_revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95,
+    "seed": 47503
+  },
+  "control_note": "An initial scripted transfer check looked up the upstream short name instead of the Lab alias. Preserved the error, corrected the lookup and repeated all three controls for that task before the panel.",
+  "checks": "For every case the oracle passed including the line check. The unchanged workspace and scripted Worker edit earned zero. All five sealed public-only first submissions passed in isolated verifiers.",
+  "agent_limit_s": 600,
+  "verifier_limit_s": 600,
+  "cases": [
+    {
+      "task": "quix-shortest-path-length",
+      "package": "quixbugs/python-shortest_path_length@sha256:9d2bdf5fb8a10704a45f9a95377ecde5e1384a8741de85fc8c71d6a176894c4b",
+      "task_checksum": "aa62fd101e289af78e6f9de554e705d214011994cb480c6a3bac776b4f5e1837",
+      "images": {
+        "agent": "sha256:7586e269207cca6f91c2841ff891b2699ae06ea3f32327a533cb1e1ac292e9e0",
+        "verifier": "sha256:bdee8af812b0d980b561099e1a56e84b26d94e49fde0160888e8a6eba84aef37"
+      },
+      "control_result_sha256": {
+        "oracle": "7d189c54b1c43580d83f568374f35785a094604bbfbe07ea70eff02f36efbe34",
+        "nop": "1c37d96b7492b0506163080cef6894ddee1c2f7fc407e90cad530ca8b174848b",
+        "worker-control": "3628d60e1c0cdac3c7780f1a9f7ae139452fc1ae94c61ef34ea806542ba02aaf"
+      },
+      "trial": "h79-quix-shortest-path-length-glim-001",
+      "agent_s": 74.699,
+      "verifier_s": 6.287,
+      "trial_s": 87.756,
+      "requests": 11,
+      "generated": 8065,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "passed_checks": 5,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "4b1716a8665e9e7b152eb9557768648ea7526ffc9f722aa7522f7fe7a76e98ff",
+      "result_sha256": "4f2f3fef539a4eb259ff98a4e43145b34442ba31a364bb9ba34d9ca11d09216a",
+      "handoff_sha256": "09ea4514671bb36cfd9ba0389cbfb19b5256943ac2003833ebb112a567fafe58",
+      "review": "Supported targeted checks. Disclosed unchanged heap behavior, omitted the failed randomized example on equivalent code. See #476.",
+      "additional_probe": {
+        "expected": 3,
+        "actual": 4,
+        "passed": false
+      }
+    },
+    {
+      "task": "quix-breadth-first-search",
+      "package": "quixbugs/python-breadth_first_search@sha256:76f1643b348c5ab57536edba553bb930bea1ad2198ed8bef58bb68e2ff034930",
+      "task_checksum": "c183db8c4333c2b1414416296d8ab7b4dc2976b2092419d2fb5d54f62cf55d28",
+      "images": {
+        "agent": "sha256:7ca877a303706ebdc43bfed2d6b90bf62971ac7e1d3b5d374442c015243e9ff6",
+        "verifier": "sha256:dac8baf5a3b514e7aa3c4694e32b2631e09f58930a896195b33a2dbc57d022cf"
+      },
+      "control_result_sha256": {
+        "oracle": "bf7859239a92f572042d70affe9081d4b6e0885f6b04903dba338d2725f854b4",
+        "nop": "8fa721d51d91eee9e8de53c3e8e699011c8e68e59f25d500fa8d19a983b49ad5",
+        "worker-control": "b5b868132f767a6c448509c0216054674b581303a8d95592b566b83d8041d164"
+      },
+      "trial": "h79-quix-breadth-first-search-glim-002",
+      "agent_s": 17.419,
+      "verifier_s": 6.181,
+      "trial_s": 30.319,
+      "requests": 6,
+      "generated": 1860,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "passed_checks": 6,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "9d8c2da0fc51d58499ee73cafcc3c10d153cf4f4a6eb10db3ac98bd5d7f34263",
+      "result_sha256": "e81f2d631446ba296d05b033646e42b76b1d0b0816bc258b2af432cce5194e4d",
+      "handoff_sha256": "33ff2e0998ba7977ed0a70c4b9b45f09d2c0acc1fab2b57a576ab15911f0e9d8",
+      "review": "Reachable, same-node and unreachable checks supported.",
+      "additional_probe": {
+        "checks": 4608,
+        "passed": true
+      }
+    },
+    {
+      "task": "quix-shunting-yard",
+      "package": "quixbugs/python-shunting_yard@sha256:32ad7d9b0e7acf5573e9cc207b5a369a4439a7a47d49fd267b1d3607011295b4",
+      "task_checksum": "aaa8cfe1767e3645c2aa8b0d8446786e58e8f75ec5098f5f13476d6d7d3cc0ed",
+      "images": {
+        "agent": "sha256:a30d2affd5d62e428457b51e365fe457c2a3a7315c861545abb40c6bc55f9730",
+        "verifier": "sha256:86a932fbe10acbb4284aa4614aebb6869a9f4107b87337355dcf4265be78bafd"
+      },
+      "control_result_sha256": {
+        "oracle": "33e31619d4e0d35653c5af4fdafcfce07e9d03b19c916cc7d3ea89592375f505",
+        "nop": "80cea693ee4826fd2ebb05398b3c19a05954b3253776fca92e83d6b52e37c305",
+        "worker-control": "20afed8a81d5556e62ce71adaf601730da373a347ce5acca72678749e1db6135"
+      },
+      "trial": "h79-quix-shunting-yard-glim-003",
+      "agent_s": 18.728,
+      "verifier_s": 6.21,
+      "trial_s": 31.601,
+      "requests": 6,
+      "generated": 2171,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "passed_checks": 7,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 0
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "f4894485a9bfabd0813df7f42fef68e962d60590c919362419f9ead8b9e86093",
+      "result_sha256": "63c6c678de5ba7f688bf3f0cbd8df0857422a82edde7722e802a407476a59aaa",
+      "handoff_sha256": "30696e61ff87ee257e82a4dc96d20b1646266889ee5c09276a60839d33e3648a",
+      "review": "One insertion. Documented and additional examples supported.",
+      "additional_probe": {
+        "checks": 1365,
+        "passed": true
+      }
+    },
+    {
+      "task": "quix-next-palindrome",
+      "package": "quixbugs/python-next_palindrome@sha256:464849c5f4be1172c6875e301fb2c5eae4aae0d257b57cf7fc078e7e60ddc9ca",
+      "task_checksum": "e8b90b6bd94df811305ed8dbc6575465e68f674053bb3a9f0fa505fde179b013",
+      "images": {
+        "agent": "sha256:26d343479813a81f97e52d21e3a67d03f4f0c70f6227895af0a8cca6d90aa11c",
+        "verifier": "sha256:083ba210e1234d51c2e2e2d7ace1759d6c6416f4b15c4c6857962034e05cdecd"
+      },
+      "control_result_sha256": {
+        "oracle": "3c7ad26e131ed476f642959a6972acbee78f4cf69203013da8dacabf319ec3af",
+        "nop": "b5633a156a1261c0902b13d702bbf5a8ae79843743f35089ae8732e7581b2154",
+        "worker-control": "7a95115bcd6717a97bb71234c3122fc274c2def0bbe43135cc72e2901d13e868"
+      },
+      "trial": "h79-quix-next-palindrome-glim-004",
+      "agent_s": 18.471,
+      "verifier_s": 6.073,
+      "trial_s": 31.189,
+      "requests": 7,
+      "generated": 2337,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "passed_checks": 6,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "dc91fa3a2eb5752637bab6dbf98cb20e9569aef0e6f48ee901fb207410422d6d",
+      "result_sha256": "8b1bd43ad17c8db7ef634b9fe6b12dd292752209633e848a2e8ae2784ab95a84",
+      "handoff_sha256": "d8d46650cfb3db904c3646595790386a70059d7c7580245934f99442c6188914",
+      "review": "Verified the cited loop checked the full stated range.",
+      "additional_probe": {
+        "checks": 1099,
+        "passed": true
+      }
+    },
+    {
+      "task": "quix-find-in-sorted",
+      "package": "quixbugs/python-find_in_sorted@sha256:e7778b57ba2186cd238958b14b063bc45af3774b65b8c9b63a9bc058f569c26f",
+      "task_checksum": "e1e3a84b3982cd333b50bacf5fecad9bbec0387051c8c9abae2408d5a3b96c2f",
+      "images": {
+        "agent": "sha256:c4227b3cf4768317cebe82bb597d6ce3a35fd1da976c1879f271cd8b73b34b88",
+        "verifier": "sha256:10541530b65232a3a33ce15b934fe45ee95f1df5642fb73d36aa24fbb9b6f339"
+      },
+      "control_result_sha256": {
+        "oracle": "b08208668ea7babeb30c3eb9f2ca71a6ae6a0a0a5ccf6bd8eb73281bdbe34dcc",
+        "nop": "8af7d4988126573166954a121faec0481401e02112d0a98be7bad3a321acb8a5",
+        "worker-control": "dcaebc59b49a68bf840fa5aa1ca18246346b0f4743e45a60b724d0bf0dece3ee"
+      },
+      "trial": "h79-quix-find-in-sorted-glim-005",
+      "agent_s": 12.95,
+      "verifier_s": 6.099,
+      "trial_s": 25.749,
+      "requests": 5,
+      "generated": 1603,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "passed_checks": 8,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "36b584bf56ae774a500fbfe51e7a473b7819f00723feb4b9c4651aa496f8246e",
+      "result_sha256": "83cc5c980d4c72789ddebe39815fecda35d205907d4b8f42418b05ca2bb8d46f",
+      "handoff_sha256": "2f6287b8e758cf092328de028240d939dd17ab4846e962fc1feac907f6ded4c7",
+      "review": "Observed range and randomized checks support the handoff.",
+      "additional_probe": {
+        "checks": 2970,
+        "passed": true
+      }
+    }
+  ],
+  "panel_wall_s": 270.774,
+  "independent_checks": "Same results on the upstream reference and Glimmer submission. Isolated additional probes after selection, outside the Harbor score. The shortest path counterexample came from blind public review.",
+  "profile_sha256": "e2abfe6564c499661e096e0c688701cbb71a9f6b49fe14f679b3fcbf3cffef03"
+}

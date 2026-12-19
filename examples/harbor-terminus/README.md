@@ -1,6 +1,6 @@
-# Run a Terminal-Bench 2.1 task with Harbor
+# Run Terminal-Bench 2.1 and QuixBugs tasks with Harbor
 
-Choose a supported task and inspect its [transfer rules](overlays.toml). The Lab prepares offline containers, hands selected artifacts to a separate verifier and records the upstream reward. A score can miss a defect in the artifact or the handoff. For example, [six calendar attempts](scheduling.md#what-the-scheduling-verifier-sees) earned full reward despite format problems.
+Start with Terminal-Bench 2.1 below or [try five small QuixBugs repairs](quixbugs.md). Inspect the chosen task’s [transfer rules](overlays.toml). The Lab prepares offline containers, hands selected artifacts to a separate verifier and records the upstream reward. A score can miss a defect in the artifact or the handoff. For example, [six calendar attempts](scheduling.md#what-the-scheduling-verifier-sees) earned full reward despite format problems.
 
 | Runner | How it works | What to inspect |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ export HARBOR_SMOKE_ROOT="$LOCAL_HARNESS_ROOT/research/my-coq-smoke"
 poe harbor-setup "$HARBOR_SMOKE_ROOT" prove-plus-comm
 ```
 
-The command installs the pinned Harbor controller in the experiment directory, resolves short names against the pinned Terminal-Bench 2.1 manifest, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
+The command installs the pinned Harbor controller in the experiment directory, resolves names through the pinned Terminal-Bench 2.1 manifest or the QuixBugs package pins, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
 
 New Lab overlays use [Docker init](timing.md#agent-shutdown-on-the-reference-workstation), a [128-slot agent process limit](timing.md#agent-processes-and-threads) and a [bounded separate verifier](timing.md#verifier-resources) on local Linux Docker with a readable cgroup v2 hierarchy. Before freezing a new panel, [upgrade a retained preparation](timing.md#upgrade-an-existing-preparation) if it lacks any of these settings. The upgrade reuses the original images and changes the task digest. Use the same derived preparation for every arm. Historical reproduction and the native-layout pilot are separate paths.
 
@@ -210,7 +210,7 @@ Terminus-2 records the direct warmup and configured LiteLLM options. Treat its a
 
 Select the deliverable paths from the [overlay registry](overlays.toml). For example, `prove-plus-comm` transfers source and a compiled proof. For pip dependencies, the default preinstalls packages. Use `--stage-wheels` to make the agent perform the installation offline. Keep the chosen mode fixed across arms.
 
-To investigate another task from this release, run `poe harbor-setup "$HARBOR_SMOKE_ROOT" TASK --inspect-image`. It verifies the package, pulls the tag named in its manifest and reports the image digest, working directory and upstream artifact declaration. Use `--fetch-only` to inspect the package without pulling its image. Fetch-only also accepts public packages as `org/name@sha256:<digest>`.
+To investigate another Terminal-Bench 2.1 task, run `poe harbor-setup "$HARBOR_SMOKE_ROOT" TASK --inspect-image`. It verifies the package, pulls the tag named in its manifest and reports the image digest, working directory and upstream artifact declaration. Use `--fetch-only` to inspect the package without pulling its image. Fetch-only also accepts public packages as `org/name@sha256:<digest>`.
 
 For a task using the standard pytest verifier, pin the discovered digest in the registry, select the outputs the verifier needs, and list any extra agent-side packages. Preparation checks the pinned image's work directory against the expected path (default `/app`). Harbor receives the selected paths as trial artifacts. Use a fresh bulk root for each preparation. New preparations get distinct Docker tags, so a rebuild can coexist with earlier images. Use `--controls-only` to repeat the three checks with fresh trial IDs. Tasks with a different verifier command, special setup or a repository-aware transfer probe still need explicit code. Read the upstream verifier wrapper before admitting a new entry.
 
@@ -248,7 +248,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | Can the model turn a visual judgment into code? | [Detecting takeoff and landing in two hurdle videos](hurdles.md) |
 | Can pi recover from a cutoff? | [Shell feedback, one restart and a second cutoff](pi-recovery.md) |
 | How did recent local models handle new tasks? | [Interactive terminals, rejection sampling and invoice extraction](winter-intake.md) |
-| What did the verifier miss? | [Chessboard reconstruction](chess-best-move.md), [calendar formats](scheduling.md), [SPARQL](sparql.md), [SQLite recovery](sqlite-recovery.md), [data merger](merger.md), [COBOL port](cobol-modernization.md), [ELF address maps](extract-elf.md) |
+| What did the verifier miss? | [One-line repairs](quixbugs.md#when-a-correct-edit-leaves-a-known-defect), [One-line repairs](quixbugs.md#when-a-correct-edit-leaves-a-known-defect), [Chessboard reconstruction](chess-best-move.md), [calendar formats](scheduling.md), [SPARQL](sparql.md), [SQLite recovery](sqlite-recovery.md), [data merger](merger.md), [COBOL port](cobol-modernization.md), [ELF address maps](extract-elf.md) |
 | What changes a numerical verdict? | [Eigenvalue speed](largest-eigenval.md), [portfolio safety](portfolio-optimization.md), [distribution reproducibility](distribution-search.md), [batch padding](batching-scheduler.md) |
 | What happens on difficult implementations? | [Self-hosting Scheme](scheme.md), [compression](write-compressor.md), [Fibonacci circuit](circuit-fibsqrt.md), [regex chess](regex-chess.md), [G-code](gcode-to-text.md), [WordNet query](query-optimize.md) |
 | Does a different agent or model help? | [pi](pi.md), [heavier models](heavier-models.md), [Inkling effort](inkling-effort.md), [low effort across harnesses](inkling-low-cross.md), [Terminus waiting and Vim](large-scale-text-editing.md) |
