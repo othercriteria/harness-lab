@@ -171,3 +171,18 @@ Only the selected check name and result or unavailability reason enter the revie
 The controller reserves twice `task_seconds` for each dispatch, plus 15 seconds for the check. Give `seconds` additional room for staging and your decision. The monotonic deadline includes that pause. It gates new work and cannot truncate mandatory cleanup. The clock and reservations are recorded under `$LOCAL_HARNESS_ROOT/maintainer/<assignment>/` in `assignment.json`. `review_dispatch_seconds` counts each review once, including unsuccessful work. The observation's `seconds` is separate. A lost clock stays unknown.
 
 After interruption rerun the first command with the same plan and ID on the same boot. A recorded return approval still applies to that observation. Delegate looks up already submitted work before checking the cutoff for new dispatch. An incomplete review stays unresolved. A Verifier launch intent prevents replay even if no result survived. With verified cleanup, a missing result can be reported to the reviewer. If cleanup is uncertain, stop and reconcile the original scope or job using [the operations guide](../../docs/operations.md). Keep the private journal intact. Close the GPU session when the work is finished.
+
+## Measure when to ask for help
+
+The [claim selection study](../../docs/studies/claim-selection.md) has six small, self-contained decisions. From the repository root, replay the recorded decisions on CPU or print one packet byte for byte.
+
+```sh
+python3 -BS -m examples.maintainer-decisions.escalation
+python3 -BS -m examples.maintainer-decisions.escalation --packet port-1
+```
+
+To try another recipe, use `boundary.brief` and `boundary.rule` from the [receipt](../../results/claim-selection-451.json). Give each fresh job just one packet as `packet.json`, with only `review.json` writable. Keep case IDs, keys, siblings and earlier answers out of the workspace. Match the recorded seeds, 75 s task limit and 6 s verification reserve when comparing recipes. These public development examples are easy to memorize.
+
+Collect each returned JSON object under its case ID in a single JSON file. Omit missing reports and represent unparseable or schema-invalid reports as `null`. Score with `python3 -BS -m examples.maintainer-decisions.escalation --responses answers.json`. The scorer checks packet digests and counts decisions. It cannot assess whether the requested fact would resolve the question. Read every escalation and check that the answer would let the reviewer choose between the two possible outcomes.
+
+For a real patch, start with `plan.select` and `plan.pick_rule` from the same receipt. Supply the original assignment and cleared candidate files. Allow stopping. Before using another job, inspect the proposed evidence. If it already describes a reproducible test, consider checking it directly. Otherwise give a fresh reviewer the same files, the question and the relevant observation marked as unverified. Use `plan.audit` and `plan.audit_rule`. Independently verify any proposed change on the intended revision. An advisory label alone cannot authorize a repair.

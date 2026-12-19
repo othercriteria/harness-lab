@@ -115,15 +115,21 @@ class CommandTimeoutTests(unittest.TestCase):
             command_recovery({"stopped_by": "tool_wall_limit"}, next_limit=60),
         )
 
-    def test_command_recovery_cleanup_after_normal_completion(self):
-        result = {
-            "returncode": 0,
-            "quiescence": {"verified": True, "reaped_descendants": 2},
-        }
-        guidance = command_recovery(result, next_limit=None)
-        self.assertIn("Do not sleep or poll", guidance)
-        self.assertIn("Check partial results", guidance)
-        self.assertIn("in the foreground", guidance)
+    def test_verified_cleanup_advice_is_independent_of_shell_exit(self):
+        # Exit 124 alone is quiet. Verified cleanup is separate evidence
+        # even if the shell timed out or a signal ended the command.
+        for code in (0, 124, -9):
+            with self.subTest(returncode=code):
+                result = {
+                    "returncode": code,
+                    "quiescence": {"verified": True, "reaped_descendants": 2},
+                }
+                guidance = command_recovery(result, next_limit=60)
+                self.assertIsNotNone(guidance)
+                self.assertIn("Do not sleep or poll", guidance)
+                self.assertIn("Check partial results", guidance)
+                self.assertIn("in the foreground", guidance)
+                self.assertNotIn("timeout_seconds", guidance)
 
     def test_command_recovery_negative_cases_and_priority(self):
         # Ordinary success/failure, including shell exit 124, stays quiet.

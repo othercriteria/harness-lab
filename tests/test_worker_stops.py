@@ -135,11 +135,18 @@ class DelegatedStopTests(unittest.TestCase):
         self.interruption(MAX_CALLS)
         self.assertEqual(self.repeated(MAX_CALLS, 2)["reason"], LOOP)
 
+    def test_different_event_receipt_falls_back(self):
+        self.interruption(2)
+        self.write("request-003.request.json", {"max_tokens": 100})
+        self.write("request-003.repetition.json", {"event": "other_interruption"})
+        self.assertEqual(self.repeated(3, 2)["reason"], FALLBACK)
+
     def test_invalid_limits_read_only_config(self):
         # Use a complete terminal window per case. A later request from a
         # previous case would independently force the stale-window fallback.
+        # (3, 4) deliberately supplies request zero to expose retries > calls.
         parent = self.root
-        for end, retries in [(3, 1), (9, 9), (MAX_CALLS + 1, 2)]:
+        for end, retries in [(3, 1), (3, 4), (9, 9), (MAX_CALLS + 1, 2)]:
             with self.subTest(end=end, retries=retries):
                 self.root = parent / f"{end}-{retries}"
                 self.root.mkdir()
