@@ -16,9 +16,9 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from harness_lab.delegation import job as jobs
+from harness_lab.delegation.artifacts import create_snapshot, encoded, export_candidate
 from harness_lab.observatory import jobs as observe_jobs
 from harness_lab.runtime import ollama as lifecycle
-from harness_lab.delegation.artifacts import create_snapshot, encoded, export_candidate
 
 
 class DelegateJobTests(unittest.TestCase):

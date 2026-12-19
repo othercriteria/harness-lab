@@ -4,6 +4,7 @@ import unittest
 
 CASES = (
     "tests.test_unittest_order",
+    "tests.test_runner",
     "tests.test_behavioral_grade",
     "tests.test_backend_tcp",
     "tests.test_readonly_receiver",
@@ -95,6 +96,7 @@ CASES = (
     "tests.test_worker_residency",
     "tests.test_backtest_dispatch",
     "tests.test_memory_scope.MemoryScopeTests",
+    "tests.test_memory_scope.WholeCommandGlobalGuardTests",
     "tests.test_retired_protocol",
 )
 
@@ -102,4 +104,11 @@ CASES = (
 def load_tests(
     loader: unittest.TestLoader, tests: unittest.TestSuite, pattern: str | None
 ):
-    return loader.loadTestsFromNames(CASES)
+    # Group class selections from one module under a single fixture lifetime.
+    modules: dict[str, list[str]] = {}
+    for name in CASES:
+        module = ".".join(name.split(".")[:2])
+        modules.setdefault(module, []).append(name)
+    return unittest.TestSuite(
+        loader.loadTestsFromNames(names) for names in modules.values()
+    )

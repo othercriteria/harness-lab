@@ -5,7 +5,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 import harness_lab.tools.read_file as read_file
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.evidence.reads import ReadUsage, read_decision, verify_reads

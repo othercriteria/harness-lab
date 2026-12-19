@@ -48,18 +48,23 @@ jobs:
           echo 'import math' > "$probe"
           if poe lint > "$RUNNER_TEMP/lint-control" 2>&1; then exit 1; fi
           grep -F 'F401' "$RUNNER_TEMP/lint-control"
-      - name: Check checkpoint policy types
+      - name: Check maintained Python types
         run: poe typecheck
+      - name: Verify the type check failure control
+        run: |
+          probe=$(mktemp harness_lab/operator/ci_probe_XXXXXX.py)
+          trap 'rm -f "$probe"' EXIT
+          echo 'count: int = "wrong"' > "$probe"
+          if poe typecheck > "$RUNNER_TEMP/type-control" 2>&1; then exit 1; fi
+          grep -F 'invalid-assignment' "$RUNNER_TEMP/type-control"
       - name: Run portable Python tests and report coverage
         run: |
           poe coverage
           coverage json -o "$RUNNER_TEMP/coverage.json"
           jq -r '.totals | "Portable Python tests, scripts/ and harness_lab/ · statements \(.covered_lines)/\(.num_statements) (\(.percent_statements_covered_display)%) · branches \(.covered_branches)/\(.num_branches) (\(.percent_branches_covered_display)%)"' \
             "$RUNNER_TEMP/coverage.json" >> "$GITHUB_STEP_SUMMARY"
-      - name: Test pi image comparison detection
-        run: node tests/test_pi_image_cycle.mjs
-      - name: Test Observatory rendering
-        run: node tests/test_observe_ui.js
+      - name: Test pi image cycles and Observatory rendering
+        run: poe test-js
       - name: Reproduce resource-allocation calculations
         run: |
           python -S scripts/analyze_resource_allocation.py --output "$RUNNER_TEMP/calculations.json"

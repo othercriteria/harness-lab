@@ -29,7 +29,7 @@ class ReminderTests(unittest.TestCase):
         self.model = SimpleNamespace(calls=2, completion_tokens=70)
         self.reminder = ProgressReminder(self.root, limits, self.environment)
         self.reminder.start(1100, 100)
-        self.messages = [
+        self.messages: list[dict[str, object]] = [
             {"role": "system", "content": "System"},
             {"role": "user", "content": "Task"},
         ]
@@ -40,8 +40,8 @@ class ReminderTests(unittest.TestCase):
 
     def cycle(self):
         ident = str(self.reminder.cycles + 1)
-        action = {"role": "assistant", "tool_calls": [{"id": ident}]}
-        observation = {"role": "tool", "tool_call_id": ident, "content": "ok"}
+        action: dict[str, object] = {"role": "assistant", "tool_calls": [{"id": ident}]}
+        observation: dict[str, object] = {"role": "tool", "tool_call_id": ident, "content": "ok"}
         self.messages.extend([action, observation])
         self.reminder.completed_cycle(action, [observation])
 

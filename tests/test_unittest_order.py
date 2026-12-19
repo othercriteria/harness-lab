@@ -1,8 +1,10 @@
-"""Catch test classes discovery sees but a conventional unittest script misses."""
+"""Catch tests omitted by a script entry point or the portable selection."""
 
 import ast
 import unittest
 from pathlib import Path
+
+from tests.portable import CASES
 
 _FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
 
@@ -105,3 +107,48 @@ class ScanRepoTest(unittest.TestCase):
             offenders,
             "Move unittest.main() below the test classes in " + ", ".join(offenders),
         )
+
+    def test_portable_selection_accounts_for_each_module_and_class(self):
+        # Do not import the locked runtime or enable live tests to audit CI.
+        installed = {
+            "test_context_checkpoint",
+            "test_harbor_final_turn",
+            "test_harbor_stop_transport",
+            "test_harbor_worker_warmup",
+            "test_offline_prompt",
+            "test_pressure_recovery",
+            "test_static_review",
+            "test_worker_reasoning_loop",
+        }
+        separate = installed | {"test_public_pins"}  # CI runs this from a full clone.
+        selected = {name.split(".")[1] for name in CASES}
+        self.assertEqual(len(set(CASES)), len(CASES))
+        self.assertFalse(selected & separate)
+        self.assertEqual(
+            selected | separate,
+            {p.stem for p in Path(__file__).parent.glob("test*.py")},
+            "Register new modules in tests/portable.py or document their prerequisites",
+        )
+        # A class-specific selection can otherwise hide a later portable class.
+        omitted = {
+            "test_guarded_host": "GuardedHostTests",
+            "test_memory_scope": "LiveMemoryScopeTests",
+            "test_prefix_warmup": "ScoredRequestTests",
+        }
+        partial = {name.split(".")[1] for name in CASES if name.count(".") == 2}
+        self.assertEqual(partial, set(omitted))
+        for module, excluded in omitted.items():
+            prefix = f"tests.{module}"
+            self.assertNotIn(prefix, CASES)
+            declared = ast.parse(Path(__file__).with_name(module + ".py").read_bytes())
+            classes = {
+                node.name
+                for node in declared.body
+                if isinstance(node, ast.ClassDef)
+                and any(_is_test_case_base(b) for b in node.bases)
+            }
+            self.assertIn(excluded, classes)
+            self.assertEqual(
+                {name.split(".")[2] for name in CASES if name.startswith(prefix + ".")},
+                classes - {excluded},
+            )

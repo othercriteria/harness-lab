@@ -7,7 +7,6 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
-
 from harness_lab.observatory import summarize_runs
 
 

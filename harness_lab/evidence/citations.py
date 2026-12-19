@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import stat
+from typing import NotRequired, TypedDict
 
 from .contract import bounded_text, require_fields
 
@@ -113,10 +114,33 @@ def resolve(evidence, history):
     return citations
 
 
+class CheckExcerpt(TypedDict):
+    id: str
+    record_path: str
+    cwd: str
+    cwd_clipped: NotRequired[bool]
+    exception_info: str
+    exception_info_clipped: bool
+    files_unchanged_by_command: bool | None
+    after_tree_sha256: str | None
+    after_commit: str | None
+
+
+class ObservationExcerpt(TypedDict):
+    observation_id: str
+    command: str
+    command_clipped: bool
+    returncode: int | None
+    originally_truncated: bool | None
+    original_visible_excerpt: str
+    excerpt_clipped: bool
+    check_record: NotRequired[CheckExcerpt]
+
+
 def render(evidence, history):
     """A small resumable view; full original messages remain in the outer artifact."""
     citations = resolve(evidence, history)
-    rows = []
+    rows: list[ObservationExcerpt] = []
     for citation in citations:
         record = citation["record"]
         original = citation["original_visible"]
@@ -175,13 +199,13 @@ def render(evidence, history):
         # exceed the limit, in which case another pass cannot help.
         progressed = False
         for row in rows:
-            for field, clipped in (
-                ("command", "command_clipped"),
-                ("original_visible_excerpt", "excerpt_clipped"),
-            ):
-                progressed |= bool(row[field])
-                row[field] = row[field][: len(row[field]) // 2]
-                row[clipped] = True
+            command = row["command"]
+            excerpt = row["original_visible_excerpt"]
+            progressed |= bool(command or excerpt)
+            row["command"] = command[: len(command) // 2]
+            row["command_clipped"] = True
+            row["original_visible_excerpt"] = excerpt[: len(excerpt) // 2]
+            row["excerpt_clipped"] = True
             if "check_record" in row:
                 check = row["check_record"]
                 progressed |= bool(check["cwd"])
