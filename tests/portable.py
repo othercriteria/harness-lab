@@ -12,6 +12,7 @@ CASES = (
     "tests.test_docs_links",
     "tests.test_example_evidence",
     "tests.test_maintainer_decisions",
+    "tests.test_yield_check",
     "tests.test_assignment",
     "tests.test_assignment_view",
     "tests.test_export_issue_context",

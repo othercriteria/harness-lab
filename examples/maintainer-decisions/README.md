@@ -131,3 +131,43 @@ Add `--json` for full IDs, public contracts, write scopes, supplied observations
 - A planned step keeps its unique job key with null `job_id` and `evidence` until dispatch. A matching dispatch receipt rules out that pending state. Without verified cleanup, both the final cost and remaining allowance are unknown and the child cannot support a return.
 
 This reader supports the two published receipt formats above. It checks consistency within the selected records. It cannot authenticate the archive, rerun the historical checks, authorize a dispatch or apply a patch. [Regression tests](../../tests/test_assignment.py) exercise changed receipts and unfinished assignments. The [implementation receipt](../../results/assignment-404.json) preserves the local renderer contribution, an inconclusive general review and a focused review that caught a missing charge.
+
+## Yield for one live Verifier check
+
+A local Maintainer can now ask for one check on an exact submission. Delegate closes the first review before Verifier starts. The receiver can stop with that observation or spend another review slot. Only the receiver decides what to apply.
+
+### What happened on the display review
+
+We used the [original #404 renderer](../../results/assignment-404.json) before the outer edits. Swift-Inkling reviewed the proposed files and chose a [receiver-written check](display.py) for escaped text, private fields and the distinction between zero and unknown. All three first reads predicted a pass.
+
+| Rehearsal | First dispatch | Verifier | Return dispatch | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| Approved | 31.78 s | Passed in 0.18 s | 23.86 s | Recommended acceptance and qualified what one example established |
+| Withheld | 39.87 s | Denied, no execution | 114.93 s | Return timed out without a recommendation |
+| Withheld, revised explanation | 35.33 s | Denied, no execution | 39.24 s | Recommended acceptance from static evidence and explicitly identified the missing check |
+
+[The six job records](../../results/yield-406.json) include the questions, predictions, returned packets, costs and outer judgments. Times exclude the receiver's pause between jobs. In the first rehearsal we exited immediately after Delegate accepted the return, before the controller recorded its ID. Restarting found the original job. The GPU lease was available between reviews and each dispatch was charged once.
+
+The second first read ran the candidate's tests and its own render probe inside the Worker sandbox despite the static review instruction. It described that work as static while also disclosing the executions. We rejected that advice. The private check never ran. The returning model treated the denial as a reason to look for a defect and ran out of time. For the third rehearsal we clarified the reading instructions and sent a null result with a policy explanation. Swift distinguished the unavailable check from the evidence it could read. These are development examples with one seed. The change in behavior could reflect either edit or ordinary variation.
+
+### Run on a configured host
+
+This is an experimental operator command. It needs a [configured GPU session](../../docs/receiving-repository.md#dispatch-on-a-configured-workstation), the private Delegate store and authorization for the lower-ceremony admission described in the plan. A public clone alone can run the offline examples above.
+
+1. In a new private directory prepare `plan.json`. Use the first `assignments[].plan` in the [receipt](../../results/yield-406.json) as a shape example. Supply your own unique `assignment`, active `session_id`, admitted `recipe_id`, seed, time limits and reason for experimental admission. Use a single trusted checkout throughout. The plan is an authorization written by the receiver. Never pass a model-authored plan directly to the command.
+2. Stage the **original** submission. Fill `subject` from its job ID, package ID, snapshot ID and artifact digest. Put only approved nonexecutable files and their SHA-256 digests in `files`. Both reviews and the check get exactly that projection. Review the public objective, Worker claim, menu descriptions and file contents for disclosure. The first opinion and prediction will also be visible to the returning reviewer.
+3. For each menu key, place a reviewed Python checker named `KEY.py` beside the plan and pin its SHA-256 in `checks`. A check with audience `return` may run once. A description may be public even when its result is receiver-only. In that case use `receiver` and the controller will deny the request without running it. The only checker command is `/bin/python3 -IBS /evaluation/check.py` in the isolated evaluator, with a 4 second timeout. Exit 0 means pass, 10 means a negative observation. Other exits are checker errors. A check that imports candidate code shares that process with it, so its exit status alone cannot establish correctness against deliberate forgery.
+4. Set `plan` to your private plan path. From the Lab root run the first command. Inspect the JSON response, including the question, the candidate and the observation. If the state is `awaiting_receiver` and a return would help, set `observation` to the exact `observation_sha256` shown and run the second command.
+
+```sh
+python -BS -m examples.maintainer-decisions.live "$plan"
+python -BS -m examples.maintainer-decisions.live "$plan" --return-on "$observation"
+```
+
+Only the selected check name and result or unavailability reason enter the review alongside the prior opinion. Checker code, raw output and private journal stay outside the model workspace. The ordinary Worker tools remain available. Static reading is an instruction, with [a restricted tool profile under consideration](https://github.com/othercriteria/harness-lab/issues/410). Inspect the trace before relying on a claim about how the reviewer obtained evidence.
+
+### Interruption and costs
+
+The controller reserves twice `task_seconds` for each dispatch, plus 15 seconds for the check. Give `seconds` additional room for staging and your decision. The monotonic deadline includes that pause. It gates new work and cannot truncate mandatory cleanup. The clock and reservations are recorded under `$LOCAL_HARNESS_ROOT/maintainer/<assignment>/` in `assignment.json`. `review_dispatch_seconds` counts each review once, including unsuccessful work. The observation's `seconds` is separate. A lost clock stays unknown.
+
+After interruption rerun the first command with the same plan and ID on the same boot. A recorded return approval still applies to that observation. Delegate looks up already submitted work before checking the cutoff for new dispatch. An incomplete review stays unresolved. A Verifier launch intent prevents replay even if no result survived. With verified cleanup, a missing result can be reported to the reviewer. If cleanup is uncertain, stop and reconcile the original scope or job using [the operations guide](../../docs/operations.md). Keep the private journal intact. Close the GPU session when the work is finished.

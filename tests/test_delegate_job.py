@@ -95,7 +95,15 @@ class DelegateJobTests(unittest.TestCase):
                 patch.object(jobs, "require_quiet_session", return_value={}),
                 patch.object(jobs.subprocess, "Popen", return_value=Mock(pid=os.getpid())),
             ):
+                with self.assertRaises(TimeoutError):
+                    jobs.submit(payload, store, latest_start=0)
+                jobs.subprocess.Popen.assert_not_called()
                 admitted = jobs.submit(payload, store)
+                # Lost acknowledgement. A closed admission window must still
+                # allow lookup, without a second launch or refreshed deadline.
+                same = jobs.submit(payload, store, latest_start=0)
+                self.assertEqual(same["job_id"], admitted["job_id"])
+                jobs.subprocess.Popen.assert_called_once()
                 self.assertEqual(jobs.status(admitted["job_id"], store)["state"], "starting")
                 receipt = store / "jobs" / admitted["job_id"] / "classification.json"
                 if kind is None:

@@ -271,7 +271,8 @@ def require_no_unclosed_jobs(store):
             )
 
 
-def submit(request, store=STORE):
+def submit(request, store=STORE, *, latest_start=None):
+    """Reconcile a prior submission even after the caller's monotonic cutoff."""
     submitted = time.monotonic()
     submitted_at = now()
     validate_request(request, store)
@@ -292,6 +293,8 @@ def submit(request, store=STORE):
             if record["request_sha256"] != request_hash:
                 raise ValueError("Idempotency key conflicts with another request")
             return status(record["job_id"], store)
+        if latest_start is not None and not time.monotonic() <= latest_start:
+            raise TimeoutError("Insufficient assignment time for a new dispatch")
         host_policy.gpu_profile()
         # Fail before package preparation, accepted-job creation or service changes.
         with lifecycle.gpu_experiment_lock() as gpu:
