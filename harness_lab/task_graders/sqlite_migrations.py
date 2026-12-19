@@ -1,12 +1,7 @@
-"""External behavioral checks for the SQLite migration task family.
+"""Check the SQLite migration CLI and observe committed state independently.
 
-check_cli exercises dry runs, prefix application and resume, batch rollback,
-history drift, invalid targets, duplicate versions, and literal database names.
-It compares CLI results and observes committed state from clean SQLite processes.
-
-check_cli_and_container_validation adds eight observations of apply() on invalid
-containers, on both idle connections and connections with an active transaction.
-The task's canonical tests cover additional API behavior, including autocommit.
+After the CLI checks, exercise apply() with four invalid container types
+on both idle connections and connections with an active transaction.
 """
 
 import hashlib
@@ -106,7 +101,7 @@ def _observe(gate, name, case, database, table, rows, ledger):
     gate.record(name, json_equal(actual, expected), {"actual": actual, "expected": expected})
 
 
-def check_cli(gate):
+def _check_cli(gate):
     suffix = hashlib.sha256(gate.token().encode()).hexdigest()[:12]
     table = "values_" + suffix
     base = "probe_" + suffix
@@ -309,8 +304,8 @@ def check_cli(gate):
         )
 
 
-def check_cli_and_container_validation(gate):
-    check_cli(gate)
+def check(gate):
+    _check_cli(gate)
     marker = int(gate.token()[:6], 16)
     driver = b"""import hashlib, json, sqlite3, sys
 sys.path.insert(0, "/workspace")

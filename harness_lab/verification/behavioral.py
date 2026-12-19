@@ -232,7 +232,6 @@ def verify_behavior(runtime, submission, task, output, *, revision="cli-state-v1
         raise ValueError(f"Ledger casing verification has not been admitted for {task}")
     if revision == "event-ownership-v2" and task != "event-import-guided-v13":
         raise ValueError(f"Event ownership verification has not been admitted for {task}")
-    gate = Gate(runtime, submission, output, revision=revision)
     if task == "build-flow":
         from harness_lab.task_graders.build_flow.step_fingerprints import check
     elif task in {
@@ -262,18 +261,11 @@ def verify_behavior(runtime, submission, task, output, *, revision="cli-state-v1
         from harness_lab.task_graders.file_index import check
     elif task in {"event-import-guided-v12", "event-import-guided-v13"}:
         from harness_lab.task_graders.event_import import check
-    elif task in {"sqlite-migrations-v5", "sqlite-migrations-v5-guided", "sqlite-migrations-core-guided", "sqlite-migrations-core-guided-v2", "sqlite-migrations-core-guided-v3", "sqlite-migrations-core-guided-v4", "sqlite-migrations-core-guided-v5", "sqlite-migrations-core-guided-v6", "sqlite-migrations-core-guided-v7", "sqlite-migrations-core-guided-v8"}:
-        from harness_lab.task_graders.sqlite_migrations import (
-            check_cli_and_container_validation as check,
-        )
-    elif task in {
-        "sqlite-migrations-v2",
-        "sqlite-migrations-v3",
-        "sqlite-migrations-v4",
-    }:
-        from harness_lab.task_graders.sqlite_migrations import check_cli as check
+    elif task == "sqlite-migrations-core-guided-v8":
+        from harness_lab.task_graders.sqlite_migrations import check
     else:
         raise ValueError(f"No external behavioral gate for {task}")
+    gate = Gate(runtime, submission, output, revision=revision)
     try:
         check(gate)
         if revision == "event-ownership-v2":
