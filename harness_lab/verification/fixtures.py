@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 
 from harness_lab.runtime.protocol import requires_outer_adjudication
+from harness_lab.runtime.protocol import tasks as task_names
 from harness_lab.runtime.sources import manifest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -170,10 +171,10 @@ def main():
         parser.error("report already exists; use a fresh path")
     tasks = []
     deferred = {}
-    for path in sorted((ROOT / "tasks").glob("*/task.json")):
-        task = path.parent
+    for name in task_names(ROOT):
+        task = ROOT / "tasks" / name
         if args.host_eligible:
-            reason = separate_evaluation(json.loads(path.read_text()))
+            reason = separate_evaluation(json.loads((task / "task.json").read_text()))
             if reason:
                 deferred[task.name] = reason
                 continue

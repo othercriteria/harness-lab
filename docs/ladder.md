@@ -63,7 +63,7 @@ For timing runs, `ladder` and `pilot --warm-current-prefix` build that request f
 
 ## Preview and run a rung
 
-Run `python3 -S scripts/lab.py ladder --list-tasks` to see which tasks have a selected recipe. For the full task catalog, use `python3 -S scripts/lab.py pilot --list-tasks`.
+Run `python3 -S scripts/lab.py ladder --list-tasks` to see which tasks have a selected recipe. For all live fixtures, including diagnostics and reserved tasks, use `python3 -S scripts/lab.py pilot --list-tasks`.
 
 To preview a rung, set the [storage root and GPU host profile](operations.md#select-a-host-profile). The profile determines which guards appear in the command. You can inspect the plan before installing the runtime or accessing a GPU.
 
@@ -77,6 +77,25 @@ Before launching, finish setup and operator preflight in the dev shell. Check th
 ## Why independent review matters
 
 On SQLite, three implementations passed the original canonical checks but treated an uppercase ledger name as missing. SQLite resolves both spellings to the same table. The working protocol exercises both. On Git, a later verifier found that four of five previously accepted artifacts failed a stronger exception check. Keep the verifier version with any claim about reliability. [SQLite replay](../results/sqlite-ledger-case-140.json) · [Git replay](../examples/checking-backport-verifier/README.md)
+
+## Which fixtures are live?
+
+The pilot and fixture checker discover the same `tasks/*/task.json` files. An explicit pilot selection also checks the split and protocol. The ladder is the smaller set with a chosen recipe. A reserved task, a negative control or a useful diagnostic can stay live without being a rung. For instance, v12 is the Event selection and [v13](../examples/checking-event-verifier/README.md) exercises more demanding resource cleanup.
+
+The campaign records each selected fixture once in `inputs/tasks/`, including private checks, even when a task runs repeatedly. Each trial takes its own snapshot. Keep the checkout fixed through dispatch. Worker starts from the public tree only. Shared runtime code and configs still span families. Never give a Worker the outer snapshot.
+
+**Retiring a generation.** Check the registry, launchers, protocol and grader dispatch, CI, public examples and historical replays before removing a fixture. Keep a Git pin for inactive versions. A parallel archive would leave duplicate trees in every checkout, and hiding names in the CLI alone would still leave them in other directory scans. Never remap a retired ID to a successor. When only private observations change, keep the public task ID, increment the fixture and evaluator revisions and record a fresh verdict separately.
+
+The original `event-import`, `event-import-guided` and guided v2 through v11 are available at [the last full Event tree](https://github.com/othercriteria/harness-lab/tree/948e11085c1eb41c301559179d3e5e4664c4d2b4/tasks). To inspect v10 in a full clone or preview the old catalog in a separate directory, run
+
+```sh
+pin=948e11085c1eb41c301559179d3e5e4664c4d2b4
+git show "$pin:tasks/event-import-guided-v10/public/task.md"
+git worktree add --detach ../lab-event-history "$pin"
+(cd ../lab-event-history && python3 -BS scripts/lab.py pilot --list-tasks)
+```
+
+This recovers source and historical IDs. For an exact past evaluation, use the run’s frozen inputs, grader, protocol and submitted workspace, and verify the recorded digests. A source checkout alone cannot recover an unshared submission. See the [fixture audit](../results/campaign-fixtures-438.json).
 
 ## Where grading code belongs
 

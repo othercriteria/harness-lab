@@ -1,0 +1,354 @@
+{
+  "issue": 438,
+  "application_scope": "Applied to the reduced receiver. Independently checked the selected server record projection and exact base bytes for all other files before transferring the two reviewed paths to the full checkout.",
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "948e11085c1eb41c301559179d3e5e4664c4d2b4",
+    "brief": "Narrow the campaign snapshot in harness_lab/runtime/campaign.py so inputs/tasks contains only the distinct tasks requested, each complete (including private files), still ignoring __pycache__. Keep the order and repeats in the actual command and the dry-run, admission and non-task copies unchanged. Extend tests/test_campaign_startup.py's test_launch_manifest_binds_packaged_sources to check a multi-task selection including a repeat and an unrelated fixture. Check inclusion and exclusion via the manifest and filesystem. Keep edits minimal. Reduced checkout includes config-overlay and ttl-cache metadata and a single server record for the offline test, no other real task tree. Use python -BS -m unittest tests.test_campaign_startup.CampaignStartupTests.test_launch_manifest_binds_packaged_sources with the existing mocked launch. No real operator or GPU commands. Report checks and limits.",
+    "admission": "Bounded internal dogfooding for #438 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "child": [
+        210,
+        8,
+        43801
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/bounded_diff.py": "8360daced22cc98c5a8430920aef6c4ac10ad18b9609bd772dfaa617b1cffd90",
+      "harness_lab/call_budget.py": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+      "harness_lab/context/__init__.py": "eb676febc67bf8debdb5ef0eb52dc00f9643d6aa76fa46692b2a55f96aee38d6",
+      "harness_lab/context/checkpoint_policy.py": "95ff164bbe5c1b2390701b0e3e026b9ea6001fd2f5413c4d9fe389669ff490ee",
+      "harness_lab/context/recovery.py": "5d7bdfebee612b93850eb201e99dc95c9bf371929c9db4f95d59dbe5422778e8",
+      "harness_lab/inference/__init__.py": "972e90b099b29e3da16b198867108b67ab253eb4621f3720c139e86a5add8875",
+      "harness_lab/inference/endpoint.py": "ef412d86528d925c2eb8682ab4a5b739b714a7669a3da1a38a38865d4eb26ea4",
+      "harness_lab/inference/recovery_policy.py": "331d12d1d0b7aefd34ee1109d388e860b6a4bab481f5dcb3912250ef10eeb9fc",
+      "harness_lab/inference/registry.py": "b6ece043e50603eac4bb29338cd31ae2a75d3582efce7da6a899c368a7ee9076",
+      "harness_lab/inference/serve_trial.py": "ed1cc57b9f86df78de07e8bc511ec6c56a5c550f87a01f5d3ebedec08904b9a8",
+      "harness_lab/progress/__init__.py": "8f20768b7dcf03485424b7bd74845d81f18e269bea28a4492fc76dec8e7fb4ae",
+      "harness_lab/progress/reminder.py": "d6233e495f2d38e099973ffc6c024d9e9896588452e29966c20ae1630df0205f",
+      "harness_lab/runtime/__init__.py": "d0f6aa92f773663fbceec3bb9018ad9a5a348d5eb475a2e474510713a5333e0f",
+      "harness_lab/runtime/background.py": "c0a0d89142aa7de9ccc48f23a9cf857ccc7f00682ea61cab85d392aac6728b06",
+      "harness_lab/runtime/campaign.py": "fcfbbd9f52947ebac298964f220d0d2d27fb6ab4b490fe5a6cc6db25f0fd4125",
+      "harness_lab/runtime/cli.py": "537e1fb5ecab1e700ce06a804304d2fbe2f856e2d544bacfb5d8dfc2659641be",
+      "harness_lab/runtime/control.py": "5558399e1805e4c74d7900c1dc815f8d2e0f031e07de6b608737863e6388782d",
+      "harness_lab/runtime/host_memory.py": "495a581f158fc04e7acf6f52a038200905a2b392e9832865bd89a992efb78de0",
+      "harness_lab/runtime/host_policy.py": "948250130adec0f5dd8249d31c587d8669eec98e718fcb170f463993e47e182f",
+      "harness_lab/runtime/ollama.py": "4f658b6b3a48705154807e1fc2f5e1c9829525576b66382295b1de91f3c0f61f",
+      "harness_lab/runtime/paths.py": "36dd57e8bc5faf321ae76653a9a86e35322aa7184eb349b73d1e02f6eab868c9",
+      "harness_lab/runtime/protocol.py": "fa753c2660d8d4fe13bae5bc1066f1aa275360f4b1449bf03379cfa681473353",
+      "harness_lab/runtime/sandbox.py": "20af343218b93ecfb00728d5f6af3a65db8904629212ff897488d6cd6a6825bf",
+      "harness_lab/runtime/sources.py": "d54006c90184ddce0776b109758c328fd70047e7e778da988129332673cd6bbb",
+      "harness_lab/runtime/speech.py": "73acea504423505a32f39d2820aec56f604f92d5df5430a491db697f1a9c95e8",
+      "harness_lab/runtime/store_view.py": "65b3aaf233470d615cf58a72cefdf05dab9048a7962d52ada2f4636602cfa09f",
+      "harness_lab/tools/__init__.py": "a40b17bba9fb92f3541399df922e4db14102cfe1e304c4775b0d10d8ff46759f",
+      "harness_lab/tools/static_review.py": "5f0225faba46a5d3cc6de26c6486acc3add326bb351734678f5d0b1c1d6257c4",
+      "harness_lab/verification/__init__.py": "4be2aeaa20a201460bca5865b255c50a92ac6da4f35d81a1185fc3104b7da368",
+      "harness_lab/verification/json_fields.py": "6ecf54215c4355b4bfa7575d183f45f0f979bd600c4ca9435b993f06a0ca2ebb",
+      "tests/test_campaign_startup.py": "4449bde8d2f83443187ca002ae4db115434b9e6cce28e20c012a1593bdd5c727",
+      "configs/pilot.json": "c31581af2b5e938beeef7f21bfa8a29f20bc3030976a2e90e509e89f3ea82c9a",
+      "tasks/config-overlay/task.json": "beb712293d73edcac20991edcbbabe94eaf27c0e86b11e29d3c46059f3c7d5ea",
+      "tasks/ttl-cache/task.json": "ad51b496a88946a8290b68e90117e18350b85611925b9fdecfe1fb265545c154",
+      "configs/servers.json": "16276647c8d8e81edd0fadc09f996e859a52c12352ef7c136effadbef106d934"
+    },
+    "writes": [
+      "harness_lab/runtime/campaign.py",
+      "tests/test_campaign_startup.py"
+    ],
+    "checker": "import sys,unittest\nsys.path.insert(0,'/workspace')\nsuite=unittest.defaultTestLoader.loadTestsFromName('tests.test_campaign_startup.CampaignStartupTests.test_launch_manifest_binds_packaged_sources')\nresult=unittest.TextTestRunner().run(suite)\nsys.exit(0 if result.testsRun==1 and result.wasSuccessful() and not result.skipped else 1)\n"
+  },
+  "worker": {
+    "job_id": "e2db1d7a8d7d4be1965c4f595dfd139a",
+    "package_id": "ecabd5ca091584935df064e1759859973af12319b9d019605b6a5c3eead04b91",
+    "snapshot_id": "36f00170cd150e6489003bb220401cef6a557f58c97b5f58da448f8ea1442d3c",
+    "artifact_sha256": "0935add3b70d10e6c614c1e2163115a2a20e5d4d7b4d41287dd931f824cdb51b",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "fbdbfe54ce3be9b34cc59d09f7aa3f31542007d0ec6a48b6e53959c621577f84",
+    "seed": 43801,
+    "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+    "summary_sha256": "882eb1e76cd9d6b61374682aafa9cc1d58a7018fdc7fe4b41ad4214738ccea56",
+    "server_sha256": "baa7fbc8261565e4429393740fbbdf3c42852e5b17cc6380e86900b17b0100e7",
+    "protocol_sha256": "d200992ed8f604226ebf739ebe68873fda4c78bc54b7a89536db37caea308a0b",
+    "request_sha256": "d98702ae8d115ea9e695148a65656835efdf38ccf116c003dea99d79b18bf617",
+    "seconds": {
+      "dispatch": 40.012,
+      "load": 5.541,
+      "weights": 0.001,
+      "task": 30.895,
+      "verification": 0.372
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 9,
+      "completion_tokens": 3280,
+      "prompt_tokens": 126616
+    },
+    "task_limit_s": 210,
+    "verification_reserve_s": 8,
+    "dispatch_limit_s": 420,
+    "classification": "useful_work",
+    "plan_sha256": "a62b06f4646012eac7ee191ba72aa1b84362fa18fcb27c91eb79ae1297b24d78",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Narrowed inputs/tasks to distinct requested tasks via per-task copytree ignoring __pycache__, preserving command order/repeats and other copies. Extended the manifest test with a repeated multi-task selection, private files, __pycache__, and an unrelated fixture checked via manifest and filesystem.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0010",
+          "supports": "Specified unittest passed (1 test OK) with mocked execv; no real operator/GPU commands."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0011",
+          "supports": "Inspected campaign.py: command still expands *args.tasks at line 67; new distinct-task copy at lines 145-150."
+        }
+      ],
+      "unverified": [
+        "Only the specified single test was run; other CampaignStartupTests not re-run."
+      ],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/runtime/campaign.py": "0ec187fe1bb9521c80d088f63bbdacaa35928ee93dfe124c9b41732dfdc928c8",
+      "tests/test_campaign_startup.py": "ccd20d6692339e9655b87e774bfe85e1d8e6b75ed593f9215fe6bb17ad62be78"
+    },
+    "applied": {
+      "harness_lab/runtime/campaign.py": "0ec187fe1bb9521c80d088f63bbdacaa35928ee93dfe124c9b41732dfdc928c8",
+      "tests/test_campaign_startup.py": "ccd043381c6a332f78c45fd26ef30b3a50f77344cdcebbda17b8caee68fbd136"
+    }
+  },
+  "review": {
+    "job_id": "e2db1d7a8d7d4be1965c4f595dfd139a",
+    "package_id": "ecabd5ca091584935df064e1759859973af12319b9d019605b6a5c3eead04b91",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "aaffffaad034ed9030d52e239ddd9aab2dcd24cf69c76b0540bdeb380016173e",
+    "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+    "decision": "accepted_with_repairs",
+    "notes": "Shortened the multi-task test while retaining order, byte, scope and cache assertions. Production edit unchanged.",
+    "verification": "Reviewed both files. Isolated offline suites and independent selected vs unselected fixture changes, including baseline failure. See results/campaign-fixtures-438.json",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "3c109f997272f39c2ebca9664f9057a0a1a2293ff6c0779b77830d010e60b116",
+  "services_restored": true,
+  "checks": {
+    "base-suite": {
+      "passed": true,
+      "check_sha256": "0fe082cb69bbe7921ef5f8c58ff7da0f979c6967e845efed657c66fd22eaac9a",
+      "result_sha256": "12419c2b4cff5bc87fe35c1d0c81776a9708340963f838b5f06f647668c84f23",
+      "source": "ccef72d000d00a5cff72ecd2a6a9da752aa29bd59d88fa6f2a8f3dffe9893f4d"
+    },
+    "base-probe": {
+      "passed": false,
+      "check_sha256": "aa611b70813319934fb1a064fa2e9b124407b8f82c8fe4e27dd970d6e2b343b4",
+      "result_sha256": "f194fb44828055521156c64817737c18338397f1521806fab1b6224e68b3d001",
+      "source": "ccef72d000d00a5cff72ecd2a6a9da752aa29bd59d88fa6f2a8f3dffe9893f4d"
+    },
+    "worker-suite": {
+      "passed": true,
+      "check_sha256": "0fe082cb69bbe7921ef5f8c58ff7da0f979c6967e845efed657c66fd22eaac9a",
+      "result_sha256": "fbeb4d84e4e073ab6c494a052c616a971bf162c6f1ca0a78f792f8b9aa553dfe",
+      "source": "65c1c1b8a33c649878f1eae44335c461fde8c743bd4a04055ba7971413906b93"
+    },
+    "worker-probe": {
+      "passed": true,
+      "check_sha256": "aa611b70813319934fb1a064fa2e9b124407b8f82c8fe4e27dd970d6e2b343b4",
+      "result_sha256": "7266fcde067b31ea67ae367c3b47721e76d692f328226175a9193f818159cc1e",
+      "source": "65c1c1b8a33c649878f1eae44335c461fde8c743bd4a04055ba7971413906b93"
+    },
+    "fixed-suite": {
+      "passed": true,
+      "check_sha256": "0fe082cb69bbe7921ef5f8c58ff7da0f979c6967e845efed657c66fd22eaac9a",
+      "result_sha256": "940fac06897ce1631f41d22bb0abf38d81612fe2b0351096121162a51333c3f9",
+      "source": "5339f57ce06fbb912527fbcdd56564a5a0fafd03ca9251cfb5e0232a5bb0fd68"
+    },
+    "fixed-probe": {
+      "passed": true,
+      "check_sha256": "aa611b70813319934fb1a064fa2e9b124407b8f82c8fe4e27dd970d6e2b343b4",
+      "result_sha256": "bd2ca3c96bb4d44fed980f335ffeea2d1a4118ff7bcb6f493e17765d69c34688",
+      "source": "5339f57ce06fbb912527fbcdd56564a5a0fafd03ca9251cfb5e0232a5bb0fd68"
+    }
+  },
+  "probe": "import sys, os, tempfile, json\nfrom pathlib import Path\nfrom unittest.mock import patch\nsys.path.insert(0,'/workspace')\nfrom harness_lab.runtime import campaign\nfrom harness_lab.runtime.sources import manifest\nwith tempfile.TemporaryDirectory() as tmp:\n root=Path(tmp)\n project=root/'lab'\n for name in ('scripts','configs','tasks','harness_lab'):(project/name).mkdir(parents=True)\n for name in ('uv.lock','flake.lock','pyproject.toml','harness_lab/__init__.py'):(project/name).touch()\n (project/'harness_lab/runtime-files.txt').write_text('__init__.py\\n')\n selected=['ttl-cache','config-overlay','ttl-cache']\n for name in ('ttl-cache','unselected','config-overlay'):\n  t=project/'tasks'/name\n  (t/'private').mkdir(parents=True)\n  (t/'private/data').write_text(name)\n  (t/'task.json').write_text('{}')\n def take(tag):\n  out=root/tag\n  with patch.object(campaign,'PROJECT',project), patch.object(campaign,'launch_plan',return_value=(out,['mock'])), patch.object(os,'execv') as launch:\n   campaign.run(None, type('Args',(),dict(dry_run=False,tasks=selected,warm_current_prefix=False)))\n  launch.assert_called_once()\n  m=manifest(out/'inputs')\n  assert m==json.loads((out/'inputs.json').read_text())\n  return m['sha256']\n first=take('one')\n (project/'tasks/unselected/private/data').write_text('changed')\n second=take('two')\n assert first==second, 'unselected inputs changed snapshot digest'\n (project/'tasks/config-overlay/private/data').write_text('changed')\n assert second!=take('three'), 'selected inputs failed to change digest'\n print('OK')\n",
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "selected campaign fixtures and multi-task regression"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "fixture audit, retirement, test simplification and independent controls"
+    }
+  ],
+  "catalog": {
+    "before": {
+      "entries": 68,
+      "files": 936,
+      "bytes": 2451043,
+      "policy": {
+        "host": 15,
+        "isolated-only validation": 41,
+        "outer adjudication": 12
+      }
+    },
+    "after": {
+      "entries": 56,
+      "files": 715,
+      "bytes": 2102654,
+      "policy": {
+        "host": 14,
+        "isolated-only validation": 30,
+        "outer adjudication": 12
+      }
+    },
+    "unchanged_ladder": [
+      "release-channel",
+      "git-config-backport-smoke-basic",
+      "contract-codec-a",
+      "contract-codec-b",
+      "frame-decoder-focused",
+      "event-import-guided-v12",
+      "tabreport-diff",
+      "sqlite-migrations-core-guided-v8",
+      "git-config-backport-dual-public-tests"
+    ],
+    "retired": {
+      "event-import": {
+        "policy": "host",
+        "split": "development",
+        "sha256": "bdc44e721ed68bb2a76678bd346bc50925fe62c5f789c756ec265ec1efad1ce1",
+        "files": 14,
+        "bytes": 16898
+      },
+      "event-import-guided": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "cb797d938382c94b872b02a2515c561806d49e8f7b4ed7d4fc035b1796114476",
+        "files": 15,
+        "bytes": 21704
+      },
+      "event-import-guided-v10": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "f63d505f74e5bd70fa5212c339771f1aa6b81a9edb0d6c71843c7c485efb4f34",
+        "files": 22,
+        "bytes": 37239
+      },
+      "event-import-guided-v11": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "bb710a2851144ec56c827c96a29068b32a3e4a9202467914e330a30aa1ea8b88",
+        "files": 23,
+        "bytes": 39808
+      },
+      "event-import-guided-v2": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "4e8a1b760b0cbbd51df6f130ea52722753079e39c76acd725605da8c6d2528e3",
+        "files": 16,
+        "bytes": 24909
+      },
+      "event-import-guided-v3": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "fae2e971b50064c2f536dbab783842891f0de48e8b81cc2d426f46af0e12b35c",
+        "files": 16,
+        "bytes": 25109
+      },
+      "event-import-guided-v4": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "a092b676149d7bf24d56a18883409ee6cfa4ebda419d2e9ada42f9bc58a837ca",
+        "files": 17,
+        "bytes": 26516
+      },
+      "event-import-guided-v5": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "e81f75ad9ba889d9ab70b46a7e0001d02fa5b1d8f63098beea19b8eb12784a4b",
+        "files": 18,
+        "bytes": 28337
+      },
+      "event-import-guided-v6": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "a339647ee24d244c07c3e42734924ea45a5fe1f2fe814255f0ffc7eec900cda1",
+        "files": 19,
+        "bytes": 30318
+      },
+      "event-import-guided-v7": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "8dfbb810f8de37fe48953b2d7d690ed6d8bc0f240c98f45d59293790e437b447",
+        "files": 20,
+        "bytes": 31198
+      },
+      "event-import-guided-v8": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "ed0adbb1e047d817031f83f007644acd8bcdddbdc450cae579242e6857972964",
+        "files": 20,
+        "bytes": 31655
+      },
+      "event-import-guided-v9": {
+        "policy": "isolated-only validation",
+        "split": "development",
+        "sha256": "eb1c6ae41a3f00521ad32b7fee11be77c792a2a12001d49bac59ff31bad75062",
+        "files": 21,
+        "bytes": 34698
+      }
+    },
+    "unchanged_live_digests": 56,
+    "selected_fixture": {
+      "policy": "isolated-only validation",
+      "split": "development",
+      "sha256": "edb6f3ce5035487d42ca7e4468d20a063159abcde1a1b8d557cce019dc796947",
+      "files": 23,
+      "bytes": 40415,
+      "id": "event-import-guided-v12",
+      "probe": "Mocked execv, generated current warmup and checked manifest. No scored run."
+    },
+    "historical_control": "comparison-final-event-acquisition-batch3-resume-001 trial-00-event-import-guided-v10 frozen task matched retired v10 and trial inputs matched inputs.json.",
+    "isolated": {
+      "v12-base": {
+        "canonical": false,
+        "behavior": false,
+        "checks": 10,
+        "canonical_result": "1b7febd9b2cf9ee8233947021818be59e797bed94051f819e4cd283320cfb1f2",
+        "behavioral_summary": "3a394f578b922618236937f5296e5be7ee6c2367f25b825e49c1c5103d0b22ec"
+      },
+      "v12-reference": {
+        "canonical": true,
+        "behavior": true,
+        "checks": 10,
+        "canonical_result": "4980c87b05272d294de9ce85e04696931f0098a6ebffb11e474961057b0f9921",
+        "behavioral_summary": "372f387c9b8e883f7e1ca2cd333e3d7df5e83e802a1d201994d7bafab3449ca5"
+      },
+      "v13-base": {
+        "canonical": false,
+        "behavior": false,
+        "checks": 13,
+        "canonical_result": "a36fcae6e20e3bfb3fe227d06f106b0baadfca6677f1ed6d11b41c6012d58c48",
+        "behavioral_summary": "1edbe58d07351fcc2bf68ba3976dbc39b2afd0ec591815986694eb8365149707"
+      },
+      "v13-reference": {
+        "canonical": true,
+        "behavior": true,
+        "checks": 13,
+        "canonical_result": "6f8a0a3819671f546dd1c0ab757e7a3619f737fef0e7d6989deed2fef50bb468",
+        "behavioral_summary": "6f4ad7cd845d5e6432461094b9adccfdbd07c5d66fa7a31fbb84a4cc9357cf82"
+      }
+    }
+  }
+}

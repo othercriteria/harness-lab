@@ -141,10 +141,19 @@ class CampaignStartupTests(unittest.TestCase):
 
     def test_launch_manifest_binds_packaged_sources(self):
         project = self.root / "checkout"
-        for name in ("scripts", "configs", "tasks/config-overlay", "harness_lab"):
+        for name in ("scripts", "configs", "harness_lab"):
             (project / name).mkdir(parents=True)
-        for name in ("configs/servers.json", "tasks/config-overlay/task.json"):
-            (project / name).write_bytes((launch_pilot.PROJECT / name).read_bytes())
+        servers = "configs/servers.json"
+        (project / servers).write_bytes((launch_pilot.PROJECT / servers).read_bytes())
+        selected = ["config-overlay", "ttl-cache", "config-overlay"]
+        for task in ("config-overlay", "ttl-cache", "unrelated-task"):
+            fixture = project / "tasks" / task
+            for subdir in ("public", "private", "__pycache__"):
+                (fixture / subdir).mkdir(parents=True)
+            (fixture / "task.json").write_text(json.dumps({"id": task, "split": "development"}))
+            (fixture / "public/task.md").write_text(task)
+            (fixture / "private/secret.txt").write_text("private " + task)
+            (fixture / "__pycache__/stale.pyc").touch()
         for name in ("uv.lock", "flake.lock", "pyproject.toml"):
             (project / name).touch()
         package = project / "harness_lab"
@@ -152,17 +161,34 @@ class CampaignStartupTests(unittest.TestCase):
         (package / "__init__.py").touch()
         (package / "probe.py").write_bytes(b"VALUE = 42\n")
         (package / "unlisted.py").touch()
+        argv = [*self.args[:-1], *selected, "--output", str(self.campaign)]
         with (
             patch.object(launch_pilot, "PROJECT", project),
             patch.object(launch_pilot, "RUNS_ROOT", self.root),
-            patch.object(sys, "argv", [*self.args, "--output", str(self.campaign)]),
+            patch.object(sys, "argv", argv),
             patch.object(os, "execv") as launch,
         ):
             launch_pilot.main()
         launch.assert_called_once()
+        command = json.loads((self.campaign / "command.json").read_bytes())
+        index = command.index("--tasks")
+        self.assertEqual(command[index + 1 : index + 1 + len(selected)], selected)
         files = json.loads((self.campaign / "inputs.json").read_bytes())["files"]
         self.assertEqual(files["harness_lab/probe.py"], hashlib.sha256(b"VALUE = 42\n").hexdigest())
         self.assertNotIn("harness_lab/unlisted.py", files)
+        expected = {
+            f"tasks/{task}/{name}"
+            for task in selected
+            for name in ("task.json", "public/task.md", "private/secret.txt")
+        }
+        self.assertEqual({p for p in files if p.startswith("tasks/")}, expected)
+        inputs = self.campaign / "inputs"
+        self.assertEqual(
+            {p.relative_to(inputs).as_posix() for p in (inputs / "tasks").rglob("*") if p.is_file()},
+            expected,
+        )
+        for name in expected:
+            self.assertEqual(files[name], hashlib.sha256((project / name).read_bytes()).hexdigest())
 
     def test_guard_records_crossing_before_launch_and_closes_campaign(self):
         mib = 2**20

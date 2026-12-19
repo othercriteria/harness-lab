@@ -45,8 +45,9 @@ def profiles():
     return sorted(json.loads((PROJECT / "configs/servers.json").read_text()))
 
 
-def tasks():
-    return sorted(p.parent.name for p in (PROJECT / "tasks").glob("*/task.json"))
+def tasks(root=PROJECT):
+    """One live catalog for pilot selection, admission and fixture checks."""
+    return sorted(p.parent.name for p in (root / "tasks").glob("*/task.json"))
 
 
 def protocols():
@@ -354,8 +355,9 @@ def require_task_protocol(metadata, limits):
 def admit_tasks(names, split, root=PROJECT):
     if split not in ("development", "reserved"):
         raise ValueError("Unknown task split")
+    available = set(tasks(root))
     for name in names:
-        if name not in tasks():
+        if name not in available:
             raise ValueError(f"Unknown task: {name}")
         meta = json.loads((root / "tasks" / name / "task.json").read_text())
         if meta["split"] != split:
