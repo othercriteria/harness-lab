@@ -1,0 +1,282 @@
+{
+  "job_id": "49bfa86d5d7e41e79b21d57dfa51d496",
+  "package_id": "309d995d1815292b4ba038af1047bd938c92559c26453a65122ae7a22ab2a867",
+  "snapshot_id": "2608360becbb30ee507f424751caf7b6d0398f436c75e9e2e1a3aba740700dee",
+  "recipe_id": "apprentice-glimmer15-32k-medium-dflash7-v1",
+  "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+  "target_files": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "seed": 42401,
+  "task_ceiling_seconds": 180,
+  "worker_seconds": 34.48417504201643,
+  "read_usage": {
+    "direct_reads": 2,
+    "eligible_repeats": 0,
+    "enabled": true,
+    "explicit_rereads": 0,
+    "output_bytes_avoided": 0,
+    "repeats": [],
+    "suppressions": 0
+  },
+  "dispatch_seconds": 48.6550348890014,
+  "clean_completion": true,
+  "frozen_check_passed": false,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "d8d5307f2ab9514fe47f4715c35b1da3d684bf2345ca13eade6e8650b4751c89",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "899638fdb7cd2f84828f7f21097f37eec6b201833e085ed65012d535bbac5f7d",
+    "clean_agent_completion": true,
+    "decision": "accepted_with_repairs",
+    "job_id": "49bfa86d5d7e41e79b21d57dfa51d496",
+    "notes": "Kept the Harbor dependency and transfer guidance. Tightened prose and reduced tests, removing the process-global module replacement used in the reduced checkout.",
+    "package_id": "309d995d1815292b4ba038af1047bd938c92559c26453a65122ae7a22ab2a867",
+    "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+    "verification": "Timed checker failed on missing finish_attempt import in my reduced package. Isolated reruns supplying only ECHO in the checker passed on original and repaired patches. See results/harbor-offline-424.json."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "899638fdb7cd2f84828f7f21097f37eec6b201833e085ed65012d535bbac5f7d",
+    "job_id": "49bfa86d5d7e41e79b21d57dfa51d496",
+    "paths": [
+      {
+        "after_sha256": "46aca582b975e005253531bb0b43cef217a8802ad768e555ec06ca9cc7fa022e",
+        "path": "harness_lab/runtime/trial.py"
+      },
+      {
+        "after_sha256": "69b61c782d9aec0804261696188d64c6bc301358924a81927edf25582cdacc59",
+        "path": "tests/test_offline_prompt.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "e7e962a6a28062dd40355f9dd1ede6a4eb232812583fe94898e11542ffdf49ca",
+    "state": "applied"
+  },
+  "issue": 424,
+  "classification": "useful_work",
+  "admission": "outer_only_experimental, no blind reference",
+  "identity_source": "Registered Worker recipe and target file. Outer author from Codex session.",
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "Harbor package and artifact guidance and prompt test cases"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "prompt edits, test repairs, scratch lifetime guidance and Harbor replay"
+    }
+  ],
+  "assignment_revision": "544038f4661d87cee1c0b5db00c9629da1258172",
+  "verification": {
+    "standalone": "Timed check failed before testing the patch. The reduced package lacked harness_lab.tools.finish_attempt. A verifier-only ECHO constant let the isolated original and edited suites run. The landed tests use the full locked library with no stub.",
+    "replay_sha256": [
+      "273125fc56ba51d520d4908591cfed5cb3a4c8048cde17f919eeb5f94e35e4c8",
+      "16f8778b39dfb00f88f6451635fdc843c700da88465fc4ff03f6a2500b2c655e"
+    ],
+    "overlays": "Generated both Raman Dockerfiles using mocked image builds. Only the staged one set PIP_FIND_LINKS. The prompt is conditional and names no path.",
+    "focused_tests": 56,
+    "portable_tests": 748
+  },
+  "harbor": {
+    "design": "One development replay of headless-terminal with the historical high effort profile, seed and prepared images. Agent and verifier clocks are separate. Changes to the adapter since the original run and trajectory variation prevent causal claims.",
+    "previous": {
+      "run": "h79-headless-terminal-winter-term-glim",
+      "seed": 261219,
+      "task_checksum": "cd9d769f712c1256643d175580658fad01b4297106ffcf0e6afcda749765605c",
+      "freeze_sha256": "04aca22d0464c4a8a377c32de78e29d166091c825dbf8534bd23a907302b406c",
+      "result_sha256": "9bdd9ff0df603136068b992dbe83f549fa19fb5143ce85d3c52ece34d17352d2",
+      "images": {
+        "agent": "sha256:2e117eff8e493e3ce7758253e7b2c0ba1794c76197a3b708816be7de550880b7",
+        "verifier": "sha256:e45c289738df154286a4624cb3b2b4a584a576fb48c503853e2a723ea2e24c25"
+      },
+      "source_sha256": "5053d39343ee0df27019fe6a45a8cd660b2f5509910bc2de8729b868519f2d3b",
+      "lines": 474,
+      "effective_config_sha256": "474539690180a0167d7e73f245c83576bbb1c702787948ad093e749a700b9064",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "agent_seconds": 164.913,
+      "verifier_seconds": 19.362,
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 13,
+        "tool_calls": 14,
+        "read_usage": {
+          "enabled": false,
+          "direct_reads": 1,
+          "eligible_repeats": 0,
+          "suppressions": 0,
+          "explicit_rereads": 0,
+          "output_bytes_avoided": 0,
+          "repeats": []
+        },
+        "input_tokens": 198696,
+        "output_tokens": 13168,
+        "fresh_context_resets": 0
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Implemented HeadlessTerminal in /app/headless_terminal.py using only the stdlib PTY: interactive bash (-i, so ~/.bashrc is sourced), verbatim keystroke writes preserving control keys, a background output-draining thread, and extra output-inspection helpers. Verified .bashrc functions/variables/PS1, Ctrl-C, Python REPL, interactive read, file side-effects, expect, Ctrl-Z/fg, and restart after exit.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0011",
+            "supports": "Custom ~/.bashrc variable/function/PS1 were sourced and Ctrl-C interrupted sleep 100 with the shell surviving."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0012",
+            "supports": "Python REPL arithmetic, Ctrl-C survival, and an interactive `read` prompt behaved correctly."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0013",
+            "supports": "File side-effect via keystrokes only, expect(), Ctrl-Z/fg, exit, and restart on next send all passed."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0007",
+            "supports": "pexpect could not be fetched (offline/broken network), so the implementation deliberately uses only the standard library and needs no installed dependency."
+          }
+        ],
+        "unverified": [
+          "Hidden verifier patterns beyond send_keystrokes cannot be fully known; extra get_output/read_available/expect/close APIs were added as compatibility aids but the base contract only defines send_keystrokes."
+        ],
+        "blocker": null
+      },
+      "reward": 1.0,
+      "cleanup_verified": true,
+      "notes": "Tools 5 through 7 probed pip download, an offline system install and pip with the index guard unset. No installation succeeded. First write at tool 8."
+    },
+    "replay": {
+      "run": "h79-headless-terminal-term-offline-424",
+      "seed": 261219,
+      "task_checksum": "cd9d769f712c1256643d175580658fad01b4297106ffcf0e6afcda749765605c",
+      "freeze_sha256": "344670d8ba24414d0dd0387381694438c0f22af8355b018d51f2090e281e1eb4",
+      "result_sha256": "ab53d3926d6b81ba729fc2d412d06eced2dfe6be66286b67e3babdeb7ffb0eb4",
+      "images": {
+        "agent": "sha256:2e117eff8e493e3ce7758253e7b2c0ba1794c76197a3b708816be7de550880b7",
+        "verifier": "sha256:e45c289738df154286a4624cb3b2b4a584a576fb48c503853e2a723ea2e24c25"
+      },
+      "source_sha256": "16f03b126fd8317a4cc27798e03b9a09cb5183955220900aa299cdfb6e6c5ebc",
+      "lines": 277,
+      "effective_config_sha256": "f91f9db48d133cb2e7632af3315addd665a629bab65e5bcca72dbc72d4f271cf",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "agent_seconds": 152.346,
+      "verifier_seconds": 26.457,
+      "outcome": {
+        "exit_status": "Submitted",
+        "calls": 13,
+        "tool_calls": 12,
+        "read_usage": {
+          "enabled": false,
+          "direct_reads": 1,
+          "eligible_repeats": 0,
+          "suppressions": 0,
+          "explicit_rereads": 0,
+          "output_bytes_avoided": 0,
+          "repeats": []
+        },
+        "input_tokens": 164054,
+        "output_tokens": 10125,
+        "fresh_context_resets": 0
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Implemented HeadlessTerminal in /app/headless_terminal.py using a PTY with an interactive `bash -i` shell (sourcing ~/.bashrc), cooked-mode line discipline for modifier keys, and a background output-drain thread. No external dependencies were needed.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0010",
+            "supports": "Final recorded check: basic commands, bashrc alias/function/env, Python REPL, Ctrl-C, Ctrl-D/respawn, >64k output drain, backspace, and zero-wait all passed (ALL PASS, exit 0)."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0008",
+            "supports": "Second suite passed: split typing with CR, prompt-driven input/read, Ctrl-C in a REPL loop, concurrent terminals, and context-manager use."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0009",
+            "supports": "Verified HeadlessTerminal subclasses BaseTerminal with matching send_keystrokes signature and the module compiles; pip list shows only pip, i.e. stdlib-only."
+          }
+        ],
+        "unverified": [
+          "Hidden verifier behavior is unknown beyond the public BaseTerminal contract; extra inspection helpers (read_output/peek_output) are provided but no output-reading method is in the base interface."
+        ],
+        "blocker": null
+      },
+      "reward": 1.0,
+      "cleanup_verified": true,
+      "notes": "Checked PIP_FIND_LINKS, wheels and installed packages. No download or system installation attempted. First write at tool 4. All seven upstream tests passed. The handoff cites working functional checks. Its extra ps command was unavailable, so process cleanup cannot be inferred from the pipeline. No cleanup claim made. Background drain accumulates bytes until read or cleared.",
+      "scratch_guidance": {
+        "code": "PATH_NOT_ALLOWED",
+        "message": "Outside the workspace. Retry with a workspace-relative path, or use Bash for scratch data. Files in /tmp persist across calls during this attempt."
+      },
+      "scratch_recovery": "Tool 6 used Bash to write the test under /tmp. Its test run exceeded the tool deadline. Tool 7 reused that file with a 60 second tool allowance and completed in 17.9 seconds. ALL PASS and exit 0 observed. No supervisor retry.",
+      "tool_clocks": [
+        {
+          "returncode": -9,
+          "wall_seconds": 10.041097505018115,
+          "stopped_by": "tool_wall_limit",
+          "quiescence": {
+            "verified": true,
+            "reaped_descendants": 2
+          },
+          "command_budget": {
+            "requested_seconds": null,
+            "effective_seconds": 10
+          }
+        },
+        {
+          "returncode": 0,
+          "wall_seconds": 17.8541840800317,
+          "stopped_by": null,
+          "quiescence": {
+            "verified": true,
+            "reaped_descendants": 0
+          },
+          "command_budget": {
+            "requested_seconds": 60,
+            "effective_seconds": 60
+          }
+        }
+      ],
+      "independent_checks": {
+        "state": {
+          "probe_sha256": "434abd33573fd8f6399ae3f125ad280161a4cf9e9b26fa2ca236920109172a68",
+          "output": [
+            "state, isolation, partial input passed",
+            "restart passed"
+          ]
+        },
+        "drain": {
+          "probe_sha256": "c549646f09204186ad34eeb008c0da5ea2e6fccf0104c22e2720d336babbfe01",
+          "output": [
+            "default: True",
+            "after positive wait: True"
+          ]
+        }
+      }
+    }
+  }
+}

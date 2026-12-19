@@ -155,6 +155,10 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
             " Workspace tools take paths relative to this directory."
             " Files and /tmp persist during the attempt. Each command uses a fresh shell;"
             " its background processes are stopped before the next call. Every response must include a tool call."
+            " The shell is unprivileged. External package downloads and system installs are unavailable."
+            " Use preinstalled dependencies. Look for staged wheels via"
+            " PIP_FIND_LINKS when configured. Only declared artifacts transfer to a"
+            " fresh verifier. Do not rely on local installs there."
         )
     else:
         config["system_template"] += (

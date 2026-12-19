@@ -117,11 +117,24 @@ class FileMutationTests(unittest.TestCase):
                 "workspace-relative path", caught.exception.details["message"]
             )
             self.assertIn("Bash", caught.exception.details["message"])
+            self.assertIn("discarded after each call", caught.exception.details["message"])
         self.assertFalse(outside.exists())
         self.assertFalse(self.file.exists())
         self.assertTrue(self.write("old")["ok"])
         self.assertTrue(self.edit("old", "new")["ok"])
         self.assertEqual(self.file.read_bytes(), b"new")
+
+    def test_persistent_scratch_changes_guidance_without_granting_write_access(self):
+        outside = Path(self.enterContext(tempfile.TemporaryDirectory())) / "notes"
+        for mutate, fields in (
+            (worker.write_file, {"content": "new"}),
+            (worker.edit_file, {"old_text": "old", "new_text": "new"}),
+        ):
+            with self.subTest(mutate=mutate), self.assertRaises(worker.EditError) as caught:
+                mutate({"path": str(outside), **fields}, persistent_scratch=True)
+            self.assertEqual(caught.exception.details["code"], "PATH_NOT_ALLOWED")
+            self.assertIn("/tmp persist across calls", caught.exception.details["message"])
+        self.assertFalse(outside.exists())
 
     def test_existing_parent_can_be_traversed_in_either_spelling(self):
         (self.root / "sub").mkdir()
