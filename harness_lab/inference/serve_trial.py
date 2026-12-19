@@ -34,6 +34,7 @@ from harness_lab.runtime.protocol import (
     server_resources,
 )
 from harness_lab.runtime.sandbox import protected_cleanup, write_json
+from harness_lab.runtime.sources import manifest
 
 PROJECT = Path(__file__).resolve().parents[2]
 
@@ -202,6 +203,31 @@ def require_safe_trial(trial, returncode):
         )
 
 
+def campaign_inputs(output, warmup):
+    """Only the captured server may drive a campaign, including its warmup."""
+    if PROJECT != output.parent / "inputs":
+        raise ValueError("Server must run from this campaign's captured inputs")
+    expected = json.loads((output.parent / "inputs.json").read_bytes())
+    prefixes = [
+        PROJECT / name
+        for name in ("current-prefix.json", "fixed-prefix.json")
+        if name in expected["files"]
+    ]
+    if prefixes != ([warmup] if warmup else []):
+        raise ValueError("Expected the captured campaign warm-up request")
+    if manifest(PROJECT) != expected:
+        raise ValueError("Campaign inputs differ from their manifest")
+    return expected["sha256"]
+
+
+def client_command(script, expected):
+    # Catch accidental edits between startup, warmup and successive seeds.
+    # Keep the installed interpreter, including its venv path, outside the copy.
+    if manifest(PROJECT)["sha256"] != expected:
+        raise ValueError("Campaign inputs changed before " + script)
+    return [sys.executable, str(PROJECT / "scripts" / script)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_pilot_arguments(parser, allow_preview=False)
@@ -216,6 +242,7 @@ def main():
     output = args.output.resolve()
     if not output.is_relative_to(RUNS_ROOT):
         parser.error("Output must be in project bulk")
+    inputs_sha256 = campaign_inputs(output, args.prefix_warmup_request)
     output.mkdir(parents=True, exist_ok=False)
     profile = json.loads((PROJECT / "configs/servers.json").read_text())[args.profile]
     allowances = server_resources(profile)
@@ -231,6 +258,7 @@ def main():
         raise RuntimeError("Available RAM is below the profile admission requirement")
     record = {
         "profile": args.profile,
+        "campaign_inputs_sha256": inputs_sha256,
         "completed": False,
         "server_stopped": False,
         "trials": [],
@@ -383,13 +411,13 @@ def main():
 
                 # Discarded public-prefix stub, outside scored dispatch. Keep the
                 # resource guard live while warming, just as during scored work.
+                warm_command = client_command("prefix_warmup.py", inputs_sha256)
                 warm_started = time.monotonic()
                 with (output / "prefix-warmup.log").open("wb") as warm_log:
                     with defer_launch_signals():
                         client = subprocess.Popen(
                             [
-                                str(PROJECT / ".venv/bin/python"),
-                                str(PROJECT / "scripts/prefix_warmup.py"),
+                                *warm_command,
                                 "--request",
                                 str(args.prefix_warmup_request),
                                 "--origin",
@@ -426,8 +454,7 @@ def main():
                 guard()
                 trial = output / f"trial-{index:02d}-{task}"
                 command = [
-                    str(PROJECT / ".venv/bin/python"),
-                    str(PROJECT / "scripts/run_trial.py"),
+                    *client_command("run_trial.py", inputs_sha256),
                     "--task",
                     task,
                     "--output",

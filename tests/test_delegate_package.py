@@ -876,11 +876,12 @@ class PackageRegistrationTests(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode, 0, result.stderr)
                 launchers = [Path(arg) for arg in json.loads(result.stdout) if arg.endswith(".py")]
-                self.assertIn(runtime / "scripts/serve_trial.py", launchers)
-                self.assertIn(runtime / "scripts" / wrapper, launchers)
+                captured = root / "runs/control/inputs/scripts"
+                self.assertIn(captured / "serve_trial.py", launchers)
+                self.assertIn(captured / wrapper, launchers)
                 for path in launchers:
-                    self.assertEqual(path.parent, runtime / "scripts")
-                    self.assertTrue(path.is_file(), path)
+                    self.assertEqual(path.parent, captured)
+                    self.assertTrue((runtime / "scripts" / path.name).is_file(), path)
 
     def test_delegated_entrypoint_must_be_present_and_regular(self):
         self.install_current_runtime()

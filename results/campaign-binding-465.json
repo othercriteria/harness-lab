@@ -1,0 +1,50 @@
+{
+  "scope": "Campaign binding smoke on release-channel. No comparative model claim.",
+  "cpu": {
+    "method": "Captured a cold campaign and one with a generated prefix in a scratch checkout. Broke the checkout launcher, trial module, selected and unrelated graders, public brief, private cases, server config and protocol. Rendered the same request again from captured code. Ran isolated reference trials from both captures without inference or cache warmup.",
+    "cold_seed": 17,
+    "prefix_capture_seeds": [
+      18,
+      19
+    ],
+    "prefix_rerender_matched": true,
+    "clean_verified_references": 3,
+    "prelaunch_manifest_check_ms": [
+      51.54,
+      53.17,
+      49.75
+    ]
+  },
+  "live": {
+    "run": "binding465-release-swift-seeds46501-46502-001",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "protocol": "ceiling-release-ink-30-v1",
+    "campaign_inputs_sha256": "6f86b1db4b231906c699db7158f102b7097205e65c56b03f792ba3fb7744bdbf",
+    "prompt_sha256": "aebf5eaabaef9fb33f37316dc583b39b8bb2f2ead60da6f627ac43f511e3df97",
+    "trials": [
+      {
+        "seed": 46501,
+        "seconds": 5.709,
+        "first_prompt_tokens": 4725,
+        "cached_tokens": 4721,
+        "verified_correctness": true,
+        "clean_completion": true,
+        "source_and_handoff_accepted": true,
+        "summary_sha256": "09f906fa0a785938400494b3218afbbb5b8a9be80784438a6ff8f5bc9b2d13ab"
+      },
+      {
+        "seed": 46502,
+        "seconds": 5.582,
+        "first_prompt_tokens": 4725,
+        "cached_tokens": 4721,
+        "verified_correctness": true,
+        "clean_completion": true,
+        "source_and_handoff_accepted": true,
+        "summary_sha256": "e7999a0b366427c170dc7f9b27f5531f893ff90e93361d7ac241479ef2217d36"
+      }
+    ],
+    "services_restored": true
+  },
+  "common_trial_inputs_sha256": "f46285a5949f94fde2bfb528c599b52a566418d5fd8ee753ae12dc3a19ae6dec",
+  "limitations": "The operator keeps the checkout stable during capture, keeps the installed environment and host resources available, and protects the campaign store from concurrent writes. Hash checks detect file drift at dispatch boundaries. Historical runs are unchanged."
+}

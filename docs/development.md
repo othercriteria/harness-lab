@@ -102,7 +102,7 @@ The [serial selection study](../results/serial-selection-001.json) ended with is
 
 ### Maintaining a frozen Worker package
 
-Standalone campaigns capture the full scripts directory and select modules from the [standalone list](../harness_lab/runtime-files.txt). The [ladder grader pilot](ladder.md#task-graders) narrows the grader portion for three tasks. Both campaign and trial snapshots record the exact module list they ship in `harness_lab/runtime-files.txt`.
+Standalone campaigns capture the full scripts directory and select modules from the [standalone list](../harness_lab/runtime-files.txt). The [ladder grader pilot](ladder.md#task-graders) narrows the grader portion for three tasks. Both campaign and trial snapshots record the exact module list they ship in `harness_lab/runtime-files.txt`. The campaign runs from that copy with the original environment’s Python. Use `sys.executable` for children so they inherit the same environment. There is no `.venv` inside the snapshot.
 
 Delegated registration uses two smaller lists. The [delegated modules](../harness_lab/delegated-modules.txt) cover the detached job, both host profiles, inference, Worker tools, verification and artifact collection. The [entry points](../harness_lab/delegated-entrypoints.txt) cover scripts launched by filename. Registration writes the selected module names to `runtime/harness_lab/runtime-files.txt` so later campaign and trial copies keep the same inventory.
 

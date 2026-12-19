@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,9 @@ from unittest.mock import Mock, patch
 from harness_lab.inference import registry as model_registry
 from harness_lab.inference import serve_trial
 from harness_lab.runtime import campaign as launch_pilot
+from harness_lab.runtime import trial
 from harness_lab.runtime.control import DeadlineExceeded, RunCancelled
+from harness_lab.runtime.sources import copy_package
 
 
 class ClientWaitTests(unittest.TestCase):
@@ -123,14 +126,14 @@ class CampaignStartupTests(unittest.TestCase):
         self.assertIn("--require-inherited-gpu-lock", warm["with_memory_scope"])
         self.assertEqual(
             warm["serve_trial"][-5:],
-            ["--seeds", "7", "8", "--prefix-warmup-request", str(request)],
+            ["--seeds", "7", "8", "--prefix-warmup-request", str(self.campaign / "inputs/fixed-prefix.json")],
         )
 
     def test_current_warmup_reserves_the_same_time_and_is_mutually_exclusive(self):
         warm = self.plan(["--warm-current-prefix"])
         self.assertEqual(
             warm["serve_trial"][-2:],
-            ["--prefix-warmup-request", str(self.campaign / "current-prefix.json")],
+            ["--prefix-warmup-request", str(self.campaign / "inputs/current-prefix.json")],
         )
         cold = self.plan([])
         for wrapper in list(warm)[:-1]:
@@ -143,8 +146,8 @@ class CampaignStartupTests(unittest.TestCase):
         project = self.root / "checkout"
         for name in ("scripts", "configs", "harness_lab"):
             (project / name).mkdir(parents=True)
-        servers = "configs/servers.json"
-        (project / servers).write_bytes((launch_pilot.PROJECT / servers).read_bytes())
+        for name in ("configs/servers.json", "configs/pilot.json"):
+            shutil.copyfile(launch_pilot.PROJECT / name, project / name)
         selected = ["config-overlay", "ttl-cache", "config-overlay"]
         for task in ("config-overlay", "ttl-cache", "unrelated-task"):
             fixture = project / "tasks" / task
@@ -217,6 +220,7 @@ class CampaignStartupTests(unittest.TestCase):
 
         with (
             patch.object(serve_trial, "RUNS_ROOT", self.root),
+            patch.object(serve_trial, "campaign_inputs", return_value="a" * 64),
             patch.object(sys, "argv", argv),
             patch.dict(os.environ, BIG_MODELS_GPU_LOCK_FD="synthetic"),
             patch.object(
@@ -269,3 +273,108 @@ class CampaignStartupTests(unittest.TestCase):
         evidence = json.loads(Path(receipt["observation"]).read_bytes())
         self.assertEqual(evidence["stage"], "startup")
         self.assertEqual(evidence["trials"], [])
+
+
+class CampaignBindingTests(unittest.TestCase):
+    task = "release-channel"
+    protocol = "ceiling-release-ink-30-v1"
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.checkout = self.root / "checkout"
+        self.checkout.mkdir()
+        self.source = launch_pilot.PROJECT
+        for name in ("scripts", "configs", "tasks/" + self.task):
+            shutil.copytree(self.source / name, self.checkout / name)
+        for name in ("uv.lock", "flake.lock", "pyproject.toml"):
+            shutil.copyfile(self.source / name, self.checkout / name)
+        copy_package(self.source, self.checkout)
+        self.enterContext(patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="dedicated"))
+        self.enterContext(patch.object(launch_pilot, "PROJECT", self.checkout))
+        self.enterContext(patch.object(launch_pilot, "RUNS_ROOT", self.root))
+
+    def capture(self, name, *options):
+        output = self.root / name
+        argv = [
+            "pilot", "--profile", "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+            "--tasks", self.task, "--protocol", self.protocol, "--output", str(output), *options,
+        ]
+        with patch.object(sys, "argv", argv), patch.object(os, "execv") as launch:
+            launch_pilot.main()
+        command = json.loads((output / "command.json").read_bytes())
+        launch.assert_called_once_with(command[0], command)
+        self.assertEqual(command[0], str(self.checkout / ".venv/bin/python"))
+        scripts = output / "inputs/scripts"
+        self.assertIn(str(scripts / "serve_trial.py"), command)
+        for arg in command:
+            if arg.endswith(".py"):
+                self.assertEqual(Path(arg).parent, scripts)
+        return output, command
+
+    def test_cold_campaign_ignores_unrelated_grader_but_detects_snapshot_edits(self):
+        cold, command = self.capture("cold")
+        self.assertNotIn("--prefix-warmup-request", command)
+        (self.checkout / "harness_lab/task_graders/tabreport.py").write_text("unrelated edit")
+        control, _ = self.capture("control")
+        self.assertEqual((control / "inputs.json").read_bytes(), (cold / "inputs.json").read_bytes())
+
+        inputs = cold / "inputs"
+        experiment = cold / "experiment"
+        with self.assertRaisesRegex(ValueError, "captured inputs"):
+            serve_trial.campaign_inputs(experiment, None)
+        with patch.object(serve_trial, "PROJECT", inputs):
+            digest = serve_trial.campaign_inputs(experiment, None)
+            self.assertEqual(
+                serve_trial.client_command("run_trial.py", digest),
+                [sys.executable, str(inputs / "scripts/run_trial.py")],
+            )
+            (inputs / "harness_lab/task_graders/release_channel.py").write_text("broken snapshot")
+            with self.assertRaisesRegex(ValueError, "changed before"):
+                serve_trial.client_command("run_trial.py", digest)
+            with self.assertRaisesRegex(ValueError, "differ from their manifest"):
+                serve_trial.campaign_inputs(experiment, None)
+
+    def test_saved_prefix_and_repeated_trials_survive_checkout_edits(self):
+        request = self.root / "request.json"
+        original = b'{"messages":[{"role":"system","content":"S"},{"role":"user","content":"U"}]}'
+        request.write_bytes(original)
+        warm, command = self.capture("warm", "--prefix-warmup-request", str(request), "--seeds", "7", "8")
+        saved = Path(command[command.index("--prefix-warmup-request") + 1])
+        request.unlink()
+        self.assertEqual(saved.read_bytes(), original)
+
+        inputs = warm / "inputs"
+        self.enterContext(patch.object(serve_trial, "PROJECT", inputs))
+        experiment = warm / "experiment"
+        for wrong in (request, None):
+            with self.assertRaisesRegex(ValueError, "warm-up request"):
+                serve_trial.campaign_inputs(experiment, wrong)
+        digest = serve_trial.campaign_inputs(experiment, saved)
+        self.assertEqual(
+            serve_trial.client_command("prefix_warmup.py", digest),
+            [sys.executable, str(inputs / "scripts/prefix_warmup.py")],
+        )
+
+        changes = [
+            "harness_lab/task_graders/release_channel.py",
+            "tasks/release-channel/private/cases.json",
+            "tasks/release-channel/public/task.md",
+            f"configs/protocols/{self.protocol}.json",
+            "scripts/run_trial.py",
+        ]
+        for seed in (7, 8):
+            for name in changes:
+                (self.checkout / name).write_text(f"broken checkout {seed}")
+            python, launcher = serve_trial.client_command("run_trial.py", digest)
+            # Resolve imports from the actual launcher, with no installed Lab.
+            catalog = subprocess.check_output(
+                [python, "-EBS", launcher, "--list-tasks"], cwd=self.checkout, timeout=10
+            )
+            self.assertEqual(catalog.decode().splitlines(), [self.task])
+            dest = experiment / str(seed)
+            dest.mkdir(parents=True)
+            with patch.object(trial, "PROJECT", Path(launcher).parents[1]):
+                frozen = trial.freeze(dest, inputs / "tasks" / self.task, task_name=self.task)
+            for name in changes:
+                path = name.replace("tasks/release-channel/", "task/")
+                self.assertEqual((frozen / path).read_bytes(), (self.source / name).read_bytes())
