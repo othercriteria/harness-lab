@@ -13,7 +13,7 @@ Start with the kind of work you expect to delegate. The single-branch Git backpo
 
 ## Working ceilings
 
-The [ladder registry](../configs/ladder-recipes-v2.json) selects a **server profile and task protocol** for each task. Its stored warmup files document the historical selection runs. Each new launch writes `current-prefix.json` from the public fixture and current tools before loading the model. Worker checks that the rendered prompt matches before generating. The first response’s `prefix-warmup-usage.json` reports observed cache reuse when available.
+The [ladder registry](../configs/ladder-recipes-v2.json) selects a **server profile and task protocol** for each task. Its stored warmup files document the historical selection runs. Each new ladder launch writes `inputs/current-prefix.json` from the public fixture and current tools before loading the model. Worker checks that the rendered prompt matches before generating. The first response’s `prefix-warmup-usage.json` reports observed cache reuse when available.
 
 A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.json). [Compare the two](#compare-a-rung-with-delegate) before transferring a choice.
 
@@ -59,7 +59,7 @@ From a checkout with [setup](operations.md) complete, print the public messages 
   --protocol ceiling-codec-ink-45-v1 --seed 42701
 ```
 
-For timing runs, `ladder` and `pilot --warm-current-prefix` build that request from the campaign snapshot. A batch warms once before the first seed. Every scored first prompt must match the rendered warmup, even if a later seed gets fewer cache hits. Use `pilot --prefix-warmup-request FILE` for a deliberately fixed request. Changes to the task ceiling, instructions or tools can invalidate a saved request. Warmup measures a repeated public task, so report setup and first-use latency separately.
+For timing runs, `ladder` and `pilot --warm-current-prefix` build that request from the campaign snapshot. A batch warms once before the first seed. Every scored first prompt must match the rendered warmup, even if a later seed gets fewer cache hits. Use `pilot --prefix-warmup-request FILE` for a deliberately fixed request. The launcher saves the validated bytes as `inputs/fixed-prefix.json`. Changes to the task ceiling, instructions or tools can invalidate a saved request. Warmup measures a repeated public task, so report setup and first-use latency separately.
 
 ## Preview and run a rung
 
@@ -72,7 +72,7 @@ python3 -S scripts/lab.py ladder frame-decoder-focused --seeds 23301 23302 \
   --output "$LOCAL_HARNESS_ROOT/runs/frame-local-001" --dry-run
 ```
 
-Before launching, finish setup and operator preflight in the dev shell. Check that the selected model fits and its backend and weights are available. Then omit `--dry-run` and use a fresh output directory for each campaign.
+The preview shows paths under the future campaign’s `inputs/scripts/`. It creates no files. Before launching, finish setup and operator preflight in the dev shell. Check that the selected model fits and its backend and weights are available. Then omit `--dry-run` and use a fresh output directory for each campaign.
 
 ## Why independent review matters
 
@@ -82,7 +82,11 @@ On SQLite, three implementations passed the original canonical checks but treate
 
 The pilot and fixture checker discover the same `tasks/*/task.json` files. An explicit pilot selection also checks the split and protocol. The ladder is the smaller set with a chosen recipe. A reserved task, a negative control or a useful diagnostic can stay live without being a rung. For instance, v12 is the Event selection and [v13](../examples/checking-event-verifier/README.md) exercises more demanding resource cleanup.
 
-The campaign records each selected fixture once in `inputs/tasks/`, including private checks, even when a task runs repeatedly. Each trial takes its own snapshot. Keep the checkout fixed through dispatch. Worker starts from the public tree only. Shared runtime code and configs still span families. Never give a Worker the outer snapshot.
+The campaign records each selected fixture once in `inputs/tasks/`, including private checks. Each trial takes its own snapshot from that copy. Worker starts from the public tree only. Never give a Worker the outer snapshot.
+
+Keep the checkout stable until the launcher writes `command.json`. The service wrappers, server, warmup and later trials use the captured scripts and modules. The server checks `inputs.json` at startup and rechecks the captured files before warmup and each trial. Its summary records `campaign_inputs_sha256`. A changed campaign copy stops dispatch. The checks detect accidental drift between steps. They cannot protect against a writer racing execution.
+
+Keep the installed `.venv`, model store, backend and host tools available throughout the run. These remain external. A separate sealed continuation explicitly selects its own historical fixture and budget. Older campaign records retain their original launch paths.
 
 **Retiring a generation.** Check the registry, launchers, protocol and grader dispatch, CI, public examples and historical replays before removing a fixture. Keep a Git pin for inactive versions. A parallel archive would leave duplicate trees in every checkout, and hiding names in the CLI alone would still leave them in other directory scans. Never remap a retired ID to a successor. When only private observations change, keep the public task ID, increment the fixture and evaluator revisions and record a fresh verdict separately.
 

@@ -73,6 +73,15 @@ def initial_request(value):
     return value
 
 
+def read_request(path):
+    """Validate and retain exactly the bytes used for a fixed warm-up."""
+    with path.open("rb") as stream:
+        raw = stream.read(BYTE_CAP + 1)
+    if len(raw) > BYTE_CAP:
+        raise ValueError("Warm-up request exceeds byte cap")
+    return raw, initial_request(json.loads(raw))
+
+
 def current_request(inputs, task, protocol, profile, seed):
     """Build a public first turn from the campaign snapshot, without inference."""
     from jinja2 import StrictUndefined, Template
@@ -206,10 +215,7 @@ def main():
         or not 1 <= args.timeout <= 300
     ):
         raise ValueError("Expected a local explicit port and bounded timeout")
-    raw = args.request.read_bytes()
-    if len(raw) > BYTE_CAP:
-        raise ValueError("Warm-up request exceeds byte cap")
-    request = initial_request(json.loads(raw))
+    raw, request = read_request(args.request)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "initial.request.json").write_bytes(raw)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())

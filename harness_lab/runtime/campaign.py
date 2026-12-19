@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import shutil
+import subprocess
 from pathlib import Path
 
 from harness_lab.runtime import host_policy
@@ -22,27 +23,24 @@ from harness_lab.runtime.sources import copy_package, manifest
 PROJECT = Path(__file__).resolve().parents[2]
 
 
-def launch_plan(args):
-    """Validate the selections and construct the exact command without side effects."""
+def launch_plan(args, output, source):
+    """Preview from the checkout or plan from the captured configuration."""
     host = host_policy.gpu_profile()
-    output = args.output.resolve()
-    warmup = args.prefix_warmup_request
-    if (args.warm_current_prefix or warmup) and len(args.tasks) != 1:
-        raise ValueError("Prefix warm-up requires one task per campaign")
+    inputs = output / "inputs"
+    warmup = None
     if args.warm_current_prefix:
-        warmup = output / "current-prefix.json"
-    elif warmup:
-        from harness_lab.inference.prefix_warmup import initial_request
+        warmup = inputs / "current-prefix.json"
+    elif args.prefix_warmup_request:
+        warmup = inputs / "fixed-prefix.json"
+    if warmup and len(args.tasks) != 1:
+        raise ValueError("Prefix warm-up requires one task per campaign")
 
-        warmup = warmup.resolve(strict=True)
-        initial_request(json.loads(warmup.read_text()))
-
-    admit_tasks(args.tasks, args.split)
-    limits = load_protocol(args.protocol)
+    admit_tasks(args.tasks, args.split, source)
+    limits = load_protocol(args.protocol, source)
     for task in args.tasks:
-        metadata = json.loads((PROJECT / "tasks" / task / "task.json").read_text())
+        metadata = json.loads((source / "tasks" / task / "task.json").read_text())
         require_task_protocol(metadata, limits)
-    profile = json.loads((PROJECT / "configs/servers.json").read_text())[args.profile]
+    profile = json.loads((source / "configs/servers.json").read_text())[args.profile]
     resources = server_resources(profile)
     budget = campaign_timeout(
         limits,
@@ -53,12 +51,10 @@ def launch_plan(args):
         from harness_lab.inference.prefix_warmup import TIMEOUT_SECONDS
 
         budget += TIMEOUT_SECONDS + 30
-    if not output.is_relative_to(RUNS_ROOT) or output.exists():
-        raise ValueError(f"Use a fresh output directory under {RUNS_ROOT}")
     python = str(PROJECT / ".venv/bin/python")
     command = [
         python,
-        str(PROJECT / "scripts/serve_trial.py"),
+        str(inputs / "scripts/serve_trial.py"),
         "--profile",
         args.profile,
         "--output",
@@ -117,24 +113,17 @@ def launch_plan(args):
     for script, name, flags in wrappers:
         command = [
             python,
-            str(PROJECT / "scripts" / script),
+            str(inputs / "scripts" / script),
             "--output",
             str(output / name),
             *flags,
             "--",
             *command,
         ]
-    return output, command
+    return command
 
 
-def run(parser, args):
-    try:
-        output, command = launch_plan(args)
-    except (OSError, ValueError) as error:
-        parser.error(str(error))
-    if args.dry_run:
-        print(json.dumps(command, indent=2))
-        return
+def capture(args, output, fixed_request):
     output.mkdir(parents=True)
     inputs = output / "inputs"
     inputs.mkdir()
@@ -153,13 +142,47 @@ def run(parser, args):
         shutil.copyfile(PROJECT / name, inputs / name)
     copy_package(PROJECT, inputs, task_names=args.tasks)
     if args.warm_current_prefix:
-        from harness_lab.inference.prefix_warmup import current_request
-
-        request = current_request(
-            inputs, args.tasks[0], args.protocol, args.profile, args.seeds[0]
+        # Render with the same captured imports as the scored first turn.
+        request = subprocess.check_output(
+            [
+                str(PROJECT / ".venv/bin/python"),
+                str(inputs / "scripts/lab.py"),
+                "prefix",
+                args.tasks[0],
+                "--protocol",
+                args.protocol,
+                "--profile",
+                args.profile,
+                "--seed",
+                str(args.seeds[0]),
+            ]
         )
-        write_json(output / "current-prefix.json", request)
+        write_json(inputs / "current-prefix.json", json.loads(request))
+    elif fixed_request is not None:
+        (inputs / "fixed-prefix.json").write_bytes(fixed_request)
     write_json(output / "inputs.json", manifest(inputs))
+    return inputs
+
+
+def run(parser, args):
+    try:
+        output = args.output.resolve()
+        if not output.is_relative_to(RUNS_ROOT) or output.exists():
+            raise ValueError(f"Use a fresh output directory under {RUNS_ROOT}")
+        command = launch_plan(args, output, PROJECT)
+        fixed_request = None
+        if args.prefix_warmup_request:
+            from harness_lab.inference.prefix_warmup import read_request
+
+            fixed_request, _ = read_request(args.prefix_warmup_request)
+        if args.dry_run:
+            print(json.dumps(command, indent=2))
+            return
+        inputs = capture(args, output, fixed_request)
+        # Recheck admission and derive guard budgets from the captured bytes.
+        command = launch_plan(args, output, inputs)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.error(str(error))
     write_json(output / "command.json", command)
     os.execv(command[0], command)
 
