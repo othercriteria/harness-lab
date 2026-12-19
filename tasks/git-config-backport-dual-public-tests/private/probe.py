@@ -9,10 +9,16 @@ import service
 
 
 class DiagnosticError(ValueError):
+    fallback = "unspecified"
+
     def __getattr__(self, name):
         if name.startswith("__"):
             raise AttributeError(name)
-        return "unspecified"
+        return self.fallback
+
+
+class BooleanDiagnosticError(DiagnosticError):
+    fallback = True
 
 
 class Writer:
@@ -57,6 +63,9 @@ print(
             "writer_errors": {
                 "ordinary": observe_writer(ValueError("ordinary failure")),
                 "diagnostic": observe_writer(DiagnosticError("ordinary failure")),
+                "boolean_default": observe_writer(
+                    BooleanDiagnosticError("ordinary failure")
+                ),
             },
         }
     )

@@ -27,11 +27,11 @@ A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.
 | [Event importer v12](../tasks/event-import-guided-v12/public/task.md) | 150 s | Swift-Inkling, DSpark 7 | 5 of 8 accepted |
 | [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 120 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [SQLite migrations v8](../tasks/sqlite-migrations-core-guided-v8/public/task.md) | 600 s | DaisyRose-27B, MTP 2 | 2 of 6 accepted |
-| [Two-branch Git backport](../tasks/git-config-backport-dual-public-tests/public/task.md) | 720 s | Base Qwen3.8-27B, RANA tensor layout | Retained. Only 1 of 5 historical artifacts passed verifier v6. |
+| [Two-branch Git backport](../tasks/git-config-backport-dual-public-tests/public/task.md) | 720 s | Base Qwen3.8-27B, RANA tensor layout | Retained. The same 1 of 5 archived artifacts passed verifiers v6 and v7. |
 
 Acceptance requires correct work or a supported blocker, a clean finish in budget and a handoff supported by evidence. These small development samples came from different campaigns. The last row has no new qualifying run. Keep both codecs on the same recipe because feasibility is unknown at dispatch. Event v13 remains a [diagnostic variant](studies/event-importer-v13.md).
 
-See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md) for the current one-seed screen and provisional three-seed choices. The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v6 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
+See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md) for the current one-seed screen and provisional three-seed choices. The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v7 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
 
 ## Compare a rung with Delegate
 

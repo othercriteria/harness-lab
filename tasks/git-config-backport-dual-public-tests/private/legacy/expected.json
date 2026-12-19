@@ -19,6 +19,10 @@
     "diagnostic": {
       "calls": 1,
       "same_exception": true
+    },
+    "boolean_default": {
+      "calls": 1,
+      "same_exception": true
     }
   }
 }
