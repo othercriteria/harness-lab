@@ -22,6 +22,7 @@ progress/values.py
 tools/__init__.py
 tools/arguments.py
 tools/command_timeout.py
+tools/definition.py
 tools/read_file.py
 tools/run_checks.py
 evidence/__init__.py

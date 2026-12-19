@@ -6,8 +6,12 @@ import json
 import os
 import stat
 from pathlib import PurePosixPath
+from typing import TYPE_CHECKING
 
 from .arguments import load_arguments
+
+if TYPE_CHECKING:
+    from .definition import FunctionTool
 
 NAME = "read_file"
 MAX_FILE_BYTES = 16 * 1024 * 1024
@@ -18,7 +22,7 @@ INSTRUCTION = (
     " one-based lines. start_line is one-based; max_lines defaults to 200. Bash remains available"
     " for searches and combined inspections."
 )
-TOOL = {
+TOOL: "FunctionTool" = {
     "type": "function",
     "function": {
         "name": NAME,

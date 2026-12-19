@@ -4,6 +4,7 @@ import copy
 import json
 
 from harness_lab.tools.arguments import load_arguments
+from harness_lab.tools.definition import FunctionTool
 
 NAME = "checkpoint_context"
 MAX_BYTES = 8192
@@ -34,7 +35,7 @@ REQUEST = (
     " alone; no implementation tools will execute in this checkpoint response."
     + REQUEST_DETAILS
 )
-TOOL = {
+TOOL: FunctionTool = {
     "type": "function",
     "function": {
         "name": NAME,
@@ -56,11 +57,11 @@ TOOL = {
 }
 
 
-def tool(shared=False, *, progress=False):
+def tool(shared: bool = False, *, progress: bool = False) -> FunctionTool:
     if progress and not shared:
         raise ValueError("Checkpoint progress requires shared evidence")
     if not shared:
-        return TOOL
+        return copy.deepcopy(TOOL)
     from harness_lab.tools.finish_attempt import TOOL as FINISH_TOOL
 
     result = copy.deepcopy(TOOL)

@@ -33,13 +33,19 @@ test-js.sequence = [
     { cmd = "node tests/test_pi_image_cycle.mjs" },
     { cmd = "node tests/test_observe_ui.js" },
 ]
-typecheck.help = "Check types in the operator, campaign setup, evidence, progress and test tooling"
+typecheck.help = "Check types in tool builders, the operator, campaign setup, evidence, progress and test tooling"
 # Keep this list local to the gate. A global ty src.include would also
 # narrow an explicit package-wide audit such as ty check harness_lab.
 typecheck.cmd = """
 ty check
 harness_lab/bounded_diff.py
 harness_lab/call_budget.py
+harness_lab/context/checkpoint.py
+harness_lab/tools/definition.py
+harness_lab/tools/finish_attempt.py
+harness_lab/tools/read_file.py
+harness_lab/tools/static_review.py
+harness_lab/tools/write_file.py
 harness_lab/context/checkpoint_policy.py
 harness_lab/evidence
 harness_lab/operator

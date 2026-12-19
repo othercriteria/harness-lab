@@ -1,6 +1,10 @@
 """Small, closed capability set for advisory review of a public snapshot."""
 
 from copy import deepcopy
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from harness_lab.tools.definition import FunctionTool
 
 from harness_lab.verification.json_fields import validate
 
@@ -60,7 +64,7 @@ def validate_protocol(limits):
         raise ValueError("Unsupported static review protocol")
 
 
-def tools():
+def tools() -> list["FunctionTool"]:
     from harness_lab.tools.finish_attempt import TOOL as finish
     from harness_lab.tools.read_file import TOOL as read
     from harness_lab.tools.write_file import TOOL as write
@@ -72,7 +76,7 @@ def tools():
         "path": {"type": "string", "enum": [ANSWER]},
         "content": {"type": "string", "description": "Complete JSON object as text."},
     }
-    return [finish, read, answer]
+    return [deepcopy(finish), deepcopy(read), answer]
 
 
 def check_write(arguments, fields):
