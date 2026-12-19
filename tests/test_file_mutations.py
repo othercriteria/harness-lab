@@ -161,14 +161,50 @@ class FileMutationTests(unittest.TestCase):
                 self.assertEqual(caught.exception.details["code"], code)
                 self.assertEqual(self.file.read_bytes(), data)
 
-    def test_missing_target_and_missing_parent(self):
+    def test_edit_never_creates_a_target_or_parent(self):
         with self.assertRaises(worker.EditError) as caught:
             self.edit("old", "new")
         self.assertEqual(caught.exception.details["code"], "IO_ERROR")
         with self.assertRaises(worker.EditError) as caught:
-            self.write("new", "missing/notes")
+            self.edit("old", "new", "missing/notes")
         self.assertEqual(caught.exception.details["code"], "PARENT_NOT_FOUND")
         self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_write_creates_nested_parents_only_for_a_direct_destination(self):
+        path = self.root / "new" / "nested" / "notes"
+        first = self.write("café", str(path))
+        self.assertTrue(first["created"])
+        self.assertEqual(first["path"], "new/nested/notes")
+        self.assertEqual(path.read_bytes(), "café".encode())
+        self.assertFalse(self.write("café", "./new/nested/notes")["changed"])
+        self.assertFalse(self.write("", "new/nested/notes")["created"])
+        self.assertEqual(path.read_bytes(), b"")
+        with self.assertRaises(worker.EditError):
+            self.write("new", "absent/deeper/../notes")
+        self.assertFalse((self.root / "absent").exists())
+
+    def test_parent_collisions_are_not_followed_or_replaced(self):
+        self.file.write_bytes(b"old")
+        (self.root / "link").symlink_to(self.root)
+        (self.root / "broken").symlink_to(self.root / "absent")
+        for parent in ("notes", "link", "broken"):
+            with self.subTest(parent=parent), self.assertRaises(worker.EditError) as ex:
+                self.write("new", f"{parent}/sub/file")
+            self.assertEqual(ex.exception.details["code"], "PATH_NOT_ALLOWED")
+        self.assertEqual(self.file.read_bytes(), b"old")
+        self.assertFalse((self.root / "sub").exists())
+        self.assertFalse((self.root / "absent").exists())
+
+    def test_failed_nested_write_rolls_back_only_new_directories(self):
+        existing = self.root / "existing"
+        existing.mkdir()
+        with patch.object(worker.os, "replace", side_effect=OSError("replace failed")):
+            with self.assertRaises(worker.EditError):
+                self.write("new", "existing/one/two/file")
+        self.assertEqual(list(existing.iterdir()), [])
+        with self.assertRaises(worker.EditError):
+            self.write("new", "existing/one/" + "x" * 256 + "/file")
+        self.assertEqual(list(existing.iterdir()), [])
 
     def test_file_links_and_directories_are_never_replaced(self):
         self.file.write_bytes(b"old")

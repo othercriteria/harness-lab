@@ -73,7 +73,7 @@ def validate_edit_arguments(arguments):
     return arguments
 
 
-def _mutation_path(root, name):
+def _mutation_path(root, name, *, rollback=None):
     # Path() drops a trailing slash or dot, and abspath() also cancels "..".
     # Check directory intent and walk each named parent before resolving "..".
     path = root / name
@@ -88,7 +88,8 @@ def _mutation_path(root, name):
             "PATH_NOT_ALLOWED", "Path must identify a file inside /workspace"
         )
     current = root
-    for part in path.relative_to(root).parts[:-1]:
+    parents = path.relative_to(root).parts[:-1]
+    for index, part in enumerate(parents):
         if part == "..":
             if current == root:
                 raise EditError("PATH_NOT_ALLOWED", "Path must stay inside /workspace")
@@ -98,11 +99,17 @@ def _mutation_path(root, name):
             try:
                 mode = current.lstat().st_mode
             except FileNotFoundError as error:
-                raise EditError(
-                    "PARENT_NOT_FOUND",
-                    "Parent directory does not exist. Create parent directories "
-                    "with bash mkdir, then retry; file contents were not saved.",
-                ) from error
+                # Never manufacture a directory just to traverse back out of
+                # it. Existing parents still support paths such as sub/../x.
+                if rollback is None or ".." in parents[index + 1 :]:
+                    raise EditError(
+                        "PARENT_NOT_FOUND",
+                        "Missing parent directory. Use write_file with a direct "
+                        "workspace path to create a new file.",
+                    ) from error
+                current.mkdir()
+                rollback.callback(current.rmdir)
+                continue
             if not stat.S_ISDIR(mode):
                 raise EditError(
                     "PATH_NOT_ALLOWED",
@@ -156,12 +163,15 @@ def write_file(arguments):
     validate_write_arguments(arguments)
     root = WORKSPACE.resolve()
     try:
-        path = _mutation_path(root, arguments["path"])
-        original, mode = _read_mutation_target(path, allow_create=True)
-        content = arguments["content"].encode("utf-8")
-        changed = original != content
-        if changed:
-            _replace_bytes(path, content, mode)
+        # Only remove empty directories created by this call, deepest first.
+        with contextlib.ExitStack() as rollback:
+            path = _mutation_path(root, arguments["path"], rollback=rollback)
+            original, mode = _read_mutation_target(path, allow_create=True)
+            content = arguments["content"].encode("utf-8")
+            changed = original != content
+            if changed:
+                _replace_bytes(path, content, mode)
+            rollback.pop_all()
         return {
             "ok": True,
             "changed": changed,

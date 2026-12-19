@@ -9,8 +9,8 @@ NAME = "write_file"
 INSTRUCTION = (
     "\n\nUse write_file to create or fully rewrite a UTF-8 workspace file without shell"
     " quoting. Supply literal content, not a patch; existing content is replaced."
-    " Parent directories must exist;"
-    " symlink paths are rejected. Content <=32768 UTF-8 bytes; existing file <=262144 bytes."
+    " Missing parent directories are created. Symlink paths are rejected."
+    " Content <=32768 UTF-8 bytes; existing file <=262144 bytes."
 )
 TOOL = {
     "type": "function",
@@ -24,7 +24,7 @@ TOOL = {
             "properties": {
                 "path": {
                     "type": "string",
-                    "description": "File inside /workspace; parent directories must exist.",
+                    "description": "File inside /workspace. Missing parent directories are created.",
                 },
                 "content": {
                     "type": "string",

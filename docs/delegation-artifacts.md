@@ -89,7 +89,11 @@ The observation lives in the outer job directory as `delivery.json`. A local-onl
    which covers per-file SHA-256 digests, executable bits, the base digest of
    every input, and the sorted allowed-write paths. Existing allowed-write
    files must already be selected inputs; a new file may not sit under a
-   selected file. The destination must not exist.
+   selected file. The destination must not exist. In the disposable workspace,
+   `write_file` creates missing parent directories on demand. A failed write
+   removes empty directories it created. Use a direct path such as
+   `tests/unit/test_example.py`. Symlink parents and paths that backtrack
+   through a missing directory are rejected. `edit_file` requires an existing file.
 3. **`export_candidate(snapshot, workspace, destination, brief=None)`**
    enumerates the finished sandbox workspace (never following symlinks) and
    compares it with the snapshot. It refuses changes to unapproved paths,
