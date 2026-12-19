@@ -118,7 +118,7 @@ def prepare(manifest, repo, output):
             if Path(path).stat().st_size > 1024 * 1024:
                 raise ValueError("Private check file exceeds registration size limit")
             spec["check_files"][name] = path
-        options = {"public_conditions": spec.get("public_conditions")}
+        options = {key: spec.get(key) for key in ("public_conditions", "tool_profile")}
         contract = public_contract_id(snapshot["snapshot_id"], spec["brief"], **options)
         admission.setdefault("public_contract_sha256", contract)
         _, condition = validate_specification(spec)

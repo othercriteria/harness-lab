@@ -6,6 +6,8 @@ The portable examples inspect historical evidence and exercise the policy on CPU
 
 Before granting the outer runner live workstation access, you can reproduce a recorded decision under an operator-controlled read-only mount and private network namespace. The walkthrough includes a host-observed positive and negative control for each restriction. [Restricted CPU replay](../examples/replaying-worker-trace/restricted.md)
 
+A receiver can also choose [static review](delegate-preparation.md#limit-a-review-to-supplied-evidence). Delegate narrows the model’s actions before dispatch to text reads, a shape-checked answer and a terminal handoff. The normal isolated writer and independent Verifier still run. This protects against execution of supplied code through reviewer tools. It does not make model advice trustworthy.
+
 For a live job, follow the operator from registration through reviewed application on a dedicated host. The inventory includes the inference backend, administrative sockets, the denied TCP probe and independent cleanup observations. [Dedicated GPU authority](dedicated-worker-authority.md)
 
 For first-run commands, consult the [command-access inventory](command-access.md). For completed jobs, follow the [measured disclosure path](review-disclosure.md) through the evidence store, loopback Observatory and receiving agent.

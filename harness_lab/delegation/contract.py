@@ -5,35 +5,52 @@ from pathlib import Path
 
 from harness_lab.delegation.artifacts import digest, encoded
 from harness_lab.delegation.conditions import parse_conditions
+from harness_lab.tools import static_review
 from harness_lab.verification.plan import validate_plan
 
 
-def public_contract_id(snapshot_id, brief, *, public_conditions=None):
+def public_contract_id(snapshot_id, brief, *, public_conditions=None, tool_profile=None):
     if not isinstance(brief, str):
         raise ValueError("Invalid public brief")
     condition = (
         parse_conditions(public_conditions) if public_conditions is not None else None
     )
-    return _contract_id(snapshot_id, brief, condition)
+    return _contract_id(snapshot_id, brief, condition, tool_profile)
 
 
-def _contract_id(snapshot_id, brief, condition):
+def _contract_id(snapshot_id, brief, condition, tool_profile):
     identity = {"snapshot_id": snapshot_id, "brief_sha256": digest(brief.encode())}
     if condition is not None:
         identity["public_conditions"] = condition.contract()
+    if tool_profile is not None:
+        if tool_profile != static_review.PROFILE:
+            raise ValueError("Unknown tool profile")
+        identity["tool_profile"] = tool_profile
     return digest(encoded(identity))
 
 
-def task_text(brief, snapshot, apprentice_notes=False, *, public_conditions=None):
+def task_text(brief, snapshot, apprentice_notes=False, *, public_conditions=None, tool_profile=None):
     """Render the public assignment for preview with the same rules as registration."""
     condition = (
         parse_conditions(public_conditions) if public_conditions is not None else None
     )
-    return render_task(brief, snapshot, apprentice_notes, condition)
+    return render_task(brief, snapshot, apprentice_notes, condition, tool_profile)
 
 
-def render_task(brief, snapshot, apprentice_notes, condition):
+def render_task(brief, snapshot, apprentice_notes, condition, tool_profile=None):
     contract = snapshot["contract"]
+    if tool_profile is not None:
+        if tool_profile != static_review.PROFILE or condition is None:
+            raise ValueError("Invalid static review")
+        (check,) = condition.checks
+        return "\n".join([
+            brief.rstrip("\n"), "", f"## {tool_profile}", "",
+            "Use read_file to inspect these read-only inputs (SHA-256 of complete files):",
+            *(f"- {name}  {sha}" for name, sha in sorted(contract["inputs"].items())),
+            "", f"Use write_file for review.json only. It must be {check.description()}.",
+            "The Verifier repeats the same structure check after finish_attempt.",
+            "No shell, code execution or other checks are available.", "",
+        ])
     lines = [
         brief.rstrip("\n"),
         "",
@@ -100,7 +117,7 @@ def validate_specification(specification):
         or not required <= set(specification)
         or set(specification) - required - {
             "checkpoint_progress", "apprentice_notes",
-            "public_conditions",
+            "public_conditions", "tool_profile",
         }
     ):
         raise ValueError("Invalid outer job specification")
@@ -140,6 +157,16 @@ def validate_specification(specification):
         raise ValueError("Unsupported delegated admission mode")
     plan = validate_plan({"version": 1, "checks": s["checks"]})
     condition = parse_conditions(s.get("public_conditions", {}))
+    if "tool_profile" in s:
+        if (
+            s["tool_profile"] != static_review.PROFILE
+            or s["allowed_write_paths"] != [static_review.ANSWER]
+            or condition is None
+            or condition.contract().keys() != {"json-fields"}
+            or condition.checks[0].rule["path"] != static_review.ANSWER
+            or s["checks"] or s["check_files"] or notes_enabled or s.get("checkpoint_progress")
+        ):
+            raise ValueError("Static review requires only a json-fields check on a new review.json")
     if condition is not None:
         public = [check.verifier_check() for check in condition.checks]
         plan = validate_plan({"version": 1, "checks": public + plan["checks"]})
@@ -156,6 +183,8 @@ def validate_specification(specification):
 
 def validate_public_scope(s, snapshot, condition):
     contract = snapshot["contract"]
+    if "tool_profile" in s and contract["base"].get(static_review.ANSWER) is not None:
+        raise ValueError("Static review requires a new review.json")
     if s.get("apprentice_notes", False):
         if "SUBAGENTS.md" not in contract["inputs"]:
             raise ValueError("Enabled apprentice notes require SUBAGENTS.md as an explicit input")
@@ -166,6 +195,6 @@ def validate_public_scope(s, snapshot, condition):
             if check.rule["path"] not in contract["allowed_write_paths"]:
                 raise ValueError(f"{check.name} path must be an allowed write path")
     if s["admission"].get("public_contract_sha256") != _contract_id(
-        snapshot["snapshot_id"], s["brief"], condition
+        snapshot["snapshot_id"], s["brief"], condition, s.get("tool_profile")
     ):
         raise ValueError("Admission describes a different public contract")

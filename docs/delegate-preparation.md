@@ -134,6 +134,38 @@ Worker can run `/bin/python3 -I -S /conditions/json_fields.py` with `run_checks`
 
 You can combine this condition with `memo-length`. Both count toward the verification plan's 16 checks and share its time allowance. The frozen checker and declaration run again on the sealed submission. A passing list of citations can still name nonexistent files. The [Maintainer example](../examples/maintainer-decisions/README.md) checks membership separately and leaves the truth of the claims to the receiver.
 
+### Limit a review to supplied evidence
+
+For a short advisory read, add these fields to the [receiving manifest](receiving-repository.md). Give the reviewer a precise question in `brief` and include the relevant files in `input_files`. Ask it to distinguish what the evidence shows from what it recommends doing.
+
+```json
+{
+  "tool_profile": "static-review-v1",
+  "allowed_write_paths": ["review.json"],
+  "checks": [],
+  "check_files": {},
+  "public_conditions": {
+    "json-fields": {
+      "path": "review.json",
+      "fields": {
+        "finding": {"enum": ["supported", "contradicted", "unknown"]},
+        "evidence": {"max_chars": 1300},
+        "request": {"max_chars": 460},
+        "recommendation": {"max_chars": 650}
+      }
+    }
+  }
+}
+```
+
+Choose your own fields. The output must be a **new** `review.json`. Leave apprentice notes and checkpoint progress off. The profile uses one context window. Omit `tool_profile` for ordinary sandbox work, including reviews that benefit from running a public test.
+
+- Delegate lists SHA-256 digests of the complete input files in the brief. To review a recorded observation, include both the record and an independent reference that identifies the expected digest. A matching digest establishes identity only.
+- The model can inspect bounded text with `read_file`, replace its answer with `write_file` and submit with `finish_attempt`. Each write must pass the public JSON shape check. A malformed batch is rejected before any call runs. No shell, imports of supplied code, test runner or alternate edit path is available to the reviewer.
+- Verifier repeats the structure check on the submitted artifact. The receiver inspects the finding and decides whether to disclose more evidence, commission a separate check or stop. A request in the report grants no authority. A denial leaves the requested fact unknown.
+
+The profile changes the contract hash. Pass `tool_profile` to both `public_contract_id` and `task_text` if building a package directly. Check the package, job status, trial summary (`limits.tool_profile`) and staging receipt before relying on the restriction. Older jobs without a profile carry no such assurance.
+
 ### Include GitHub Issues in a planning assignment
 
 From the authenticated Maintainer shell, select the issues needed for the assignment. To write issues 34 and 35 to a new file in the staging directory named by `$packet`, run

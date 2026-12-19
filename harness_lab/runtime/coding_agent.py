@@ -341,6 +341,12 @@ class LocalModel:
             # caps remain independent. Admit model/template support separately.
             payload["reasoning_budget_tokens"] = self.limits["reasoning_budget_tokens"]
             payload["reasoning_budget_message"] = ""
+        if "tool_profile" in self.limits:
+            from harness_lab.tools import static_review
+
+            static_review.validate_protocol(self.limits)
+            payload["tools"] = static_review.tools()
+            return payload, inference_phase
         if self.limits.get("structured_finalization", False):
             from harness_lab.tools.finish_attempt import TOOL as FINISH_TOOL
 
@@ -739,6 +745,7 @@ class LocalModel:
                     write_file_enabled=self.limits.get("whole_file_write", False),
                     read_file_enabled=self.limits.get("read_file", False),
                     run_checks_enabled=self.limits.get("run_checks", False),
+                    review_fields=self.limits.get("review_fields"),
                     workspace_alias=getattr(self.tool_environment, "workspace_alias", None),
                     max_command_timeout=self.limits.get("max_command_timeout_seconds"),
                     max_calls=max_calls,
@@ -1062,7 +1069,14 @@ class IsolatedEnvironment:
         read_file=False,
         deduplicate_file_reads=False,
         run_checks=False,
+        review_fields=None,
     ):
+        if review_fields is not None and (
+            not (structured_finalization and whole_file_write and read_file)
+            or run_checks or exact_text_edit or persistent_scratch or spec_blocker_exit
+        ):
+            raise ValueError("Incompatible static review tools")
+        self.review_fields = review_fields
         self.runtime = runtime
         self.workspace = workspace
         # Tool calls publish new immutable workspace generations. Keep only this
@@ -1131,6 +1145,12 @@ class IsolatedEnvironment:
         return None
 
     def workspace_tool(self, mode, arguments, prefix, **options):
+        if self.review_fields is not None:
+            from harness_lab.tools.static_review import check_write
+
+            if mode != "write_file":
+                raise ValueError("Static review forbids command execution and editing")
+            check_write(arguments, self.review_fields)
         result, self.workspace = perform_tool(
             self.runtime,
             self.workspace,
@@ -1145,6 +1165,12 @@ class IsolatedEnvironment:
         return result
 
     def execute(self, action):
+        if self.review_fields is not None:
+            from harness_lab.tools.static_review import ALLOWED
+
+            # Untagged actions normally fall through to shell execution.
+            if action.get("tool") not in ALLOWED:
+                raise ValueError("Unsupported static review action")
         self.calls += 1
         if self.calls > self.tool_call_limit:
             raise DeadlineExceeded("Tool-call budget exhausted")
@@ -1507,6 +1533,8 @@ class IsolatedEnvironment:
             "truncated": len(text) > TOOL_OUTPUT_CHARS,
             "exception_info": result.get("stopped_by") or result.get("error") or "",
         }
+        if self.review_fields is not None and output["returncode"] == 0:
+            output["output"] += "\nPASS json-fields: review.json matches the declared structure only"
         cleanup = result.get("quiescence") or {}
         if cleanup.get("verified") is True and cleanup.get("reaped_descendants", 0) > 0:
             output["process_cleanup"] = {

@@ -202,11 +202,111 @@ class PackageRegistrationTests(unittest.TestCase):
             "fixture",
         )
         self.spec["revision"] = git("rev-parse", "HEAD").decode().strip()
-        self.spec["check_files"]["expected.txt"] = self.checker.name
+        if "expected.txt" in self.spec["check_files"]:
+            self.spec["check_files"]["expected.txt"] = self.checker.name
         del self.spec["admission"]["public_contract_sha256"]
         manifest = self.root / "assignment.json"
         manifest.write_bytes(json_bytes(self.spec))
         return manifest
+
+    def static_review_spec(self):
+        self.spec.update(
+            tool_profile="static-review-v1",
+            brief="Assess the tool.",
+            allowed_write_paths=["review.json"],
+            checks=[],
+            check_files={},
+            public_conditions={
+                "json-fields": {
+                    "path": "review.json",
+                    "fields": {"answer": {"max_chars": 200}},
+                }
+            },
+        )
+
+    def test_static_review_binds_profile_and_inputs_through_preparation(self):
+        self.static_review_spec()
+        manifest = self.receiving_manifest()
+        out = self.root / "prepared"
+        ids = prepare(manifest, self.repo, out)
+        self.spec = json.loads((out / "spec.json").read_bytes())
+        regular = packages.public_contract_id(
+            ids["snapshot_id"],
+            self.spec["brief"],
+            public_conditions=self.spec["public_conditions"],
+        )
+        self.assertNotEqual(ids["public_contract_sha256"], regular)
+        registration = self.register()
+        package, record = packages.verify_package(
+            registration["package_id"], self.store
+        )
+        runtime = package / "runtime"
+        task = runtime / "tasks/delegated-task"
+        brief = (task / "public/task.md").read_text()
+        self.assertEqual(brief, (out / "task.md").read_text())
+        self.assertIn(hashlib.sha256(b"starter").hexdigest(), brief)
+        self.assertNotIn("run_checks", brief)
+        limits = json.loads(
+            (runtime / "configs/protocols/delegated-v1.json").read_bytes()
+        )
+        for config in (limits, record, json.loads((task / "task.json").read_bytes())):
+            self.assertEqual(config["tool_profile"], "static-review-v1")
+        self.assertNotIn("fresh_context", limits)
+        self.assertFalse(limits["run_checks"])
+        self.assertEqual(limits["review_fields"], {"answer": {"max_chars": 200}})
+        from harness_lab.runtime.protocol import (
+            require_task_protocol,
+            validate_protocol,
+        )
+
+        for change in (
+            {"tool_profile": "unknown"},
+            {"review_fields": None},
+            {"run_checks": True},
+            {"read_file": False},
+            {"fresh_context": {"summary_checkpoint": True}},
+        ):
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(ValueError, "static review"),
+            ):
+                validate_protocol(limits | change)
+        with self.assertRaisesRegex(ValueError, "profiles disagree"):
+            require_task_protocol({"kind": "delegated-repository"}, limits)
+        del self.spec["tool_profile"]
+        with self.assertRaisesRegex(ValueError, "different public contract"):
+            self.register()
+
+    def test_static_review_fails_closed_on_conflicting_options(self):
+        self.static_review_spec()
+        for change in (
+            {"tool_profile": "static"},
+            {"tool_profile": None},
+            {"checkpoint_progress": True},
+            {"apprentice_notes": True},
+            {"allowed_write_paths": ["review.json", "other"]},
+            {"check_files": {"check.py": str(self.checker)}},
+            {
+                "checks": [
+                    {"name": "extra", "argv": ["/bin/python3", "-V"], "timeout": 2}
+                ]
+            },
+            {"public_conditions": {}},
+            {
+                "public_conditions": {
+                    "memo-length": {"path": "review.json", "max_words": 1}
+                }
+            },
+        ):
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(ValueError, "Static review"),
+            ):
+                packages.validate_specification(self.spec | change)
+        put(self.repo / "review.json", b"{}")
+        self.spec["input_files"].append("review.json")
+        with self.assertRaisesRegex(ValueError, "new review.json"):
+            self.register()
 
     def test_receiving_cli_matches_library_and_registers_from_public_snapshot(self):
         self.spec["brief"] += "\n"

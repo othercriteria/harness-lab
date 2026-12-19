@@ -192,7 +192,7 @@ def validate(value, history):
         )
     bounded_text(value["summary"], 1000, "summary")
     if len(json.dumps(value, ensure_ascii=False).encode()) > MAX_BYTES:
-        raise ValueError("Handoff exceeds8192 bytes")
+        raise ValueError("Handoff exceeds 8192 bytes")
     evidence, gaps = value["evidence"], value["unverified"]
     if (
         not isinstance(evidence, list)
@@ -244,6 +244,7 @@ def actions(
     max_command_timeout=None,
     max_calls=4,
     extra_actions=None,
+    review_fields=None,
 ):
     """Admission of complete action batch before DefaultAgent executes any action."""
     try:
@@ -267,6 +268,11 @@ def actions(
             allowed_tools.add("read_file")
         if run_checks_enabled:
             allowed_tools.add("run_checks")
+        if review_fields is not None:
+            from harness_lab.tools.static_review import ALLOWED
+
+            allowed_tools = ALLOWED
+            extra_actions = None
         for call in calls:
             if not isinstance(call, dict) or call.get("type") != "function":
                 raise ValueError("Expected function tool call")
@@ -371,6 +377,10 @@ def actions(
         from harness_lab.tools.spec_blocker import reserved
 
         for action in parsed:
+            if review_fields is not None and action.get("tool") == "write_file":
+                from harness_lab.tools.static_review import check_write
+
+                check_write(action["arguments"], review_fields)
             if action["tool_call_id"] in timeouts:
                 action["timeout_seconds"] = timeouts[action["tool_call_id"]]
             if action.get("tool") in (

@@ -163,11 +163,15 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
             encoded({recipe["profile"]: profile})
         )
         limits = delegated_limits(limits, seconds, reserve, s.get("checkpoint_progress", False))
+        if "tool_profile" in s:
+            from harness_lab.tools.static_review import restrict
+
+            restrict(limits, condition.checks[0].rule["fields"])
         (runtime / "configs/protocols/delegated-v1.json").write_bytes(encoded(limits))
         task = runtime / "tasks" / TASK
         shutil.copytree(pending / "source/public", task / "public")
         (task / "public/task.md").write_text(
-            render_task(s["brief"], snapshot, notes_enabled, condition)
+            render_task(s["brief"], snapshot, notes_enabled, condition, s.get("tool_profile"))
         )
         (task / "private").mkdir()
         # The export policy is outer-only. Check it before running any evaluator.
@@ -189,6 +193,8 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
             "admission_mode": mode,
             "requires_outer_review": True,
         }
+        if "tool_profile" in s:
+            metadata["tool_profile"] = s["tool_profile"]
         (task / "task.json").write_bytes(encoded(metadata))
         require_task_protocol(metadata, load_protocol("delegated-v1", runtime))
         record = {
@@ -212,6 +218,8 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
         }
         if condition is not None:
             record["public_conditions"] = condition.contract()
+        if "tool_profile" in s:
+            record["tool_profile"] = s["tool_profile"]
         identifier = hashlib.sha256(encoded(record)).hexdigest()
         (pending / "package.json").write_bytes(encoded(record) + b"\n")
         (runtime / ".venv").symlink_to(project / ".venv")

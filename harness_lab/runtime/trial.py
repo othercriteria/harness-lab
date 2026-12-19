@@ -146,6 +146,12 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
     config = dict(config)
     config["step_limit"] = limits["step_limit"]
     config["wall_time_limit_seconds"] = limits["agent_wall_seconds"]
+    if "tool_profile" in limits:
+        from harness_lab.tools import static_review
+
+        static_review.validate_protocol(limits)
+        config["system_template"] = static_review.SYSTEM
+        return config
     if harbor_workspace is not None:
         workspace = "/workspace"
         if harbor_workspace != workspace:
@@ -547,6 +553,7 @@ def run(args):
         read_file=limits.get("read_file", False),
         deduplicate_file_reads=limits.get("deduplicate_file_reads", False),
         run_checks=limits.get("run_checks", False),
+        review_fields=limits.get("review_fields"),
     )
     if args.mode == "reference":
         from harness_lab.runtime.reference_model import ReferenceModel

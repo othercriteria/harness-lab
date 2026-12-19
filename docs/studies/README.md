@@ -19,6 +19,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 
 ## Where can a score mislead me?
 
+- [What can a reviewer decide without a shell?](static-review.md) compares restricted reviews with sandbox observations and measures cache reuse.
 - [When does a local Maintainer ask for help?](maintainer-requests.md) follows missing source, misleading shell statuses and five returns to a local reviewer.
 - [Let the local Maintainer choose a question](claim-selection.md) follows a lost finding through a handoff and tests when to ask for help.
 - [Glimmer as a local Maintainer](glimmer-maintainer.md) compares general review with a focused challenge and follows the resulting test repairs.
