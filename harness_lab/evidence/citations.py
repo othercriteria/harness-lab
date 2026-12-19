@@ -171,14 +171,21 @@ def render(evidence, history):
         text = json.dumps(payload, ensure_ascii=False)
         if len(text.encode()) <= RENDER_JSON_UTF8_BYTES:
             return text
+        # Each nonempty field strictly shrinks. Fixed metadata alone may
+        # exceed the limit, in which case another pass cannot help.
+        progressed = False
         for row in rows:
             for field, clipped in (
                 ("command", "command_clipped"),
                 ("original_visible_excerpt", "excerpt_clipped"),
             ):
+                progressed |= bool(row[field])
                 row[field] = row[field][: len(row[field]) // 2]
                 row[clipped] = True
             if "check_record" in row:
                 check = row["check_record"]
+                progressed |= bool(check["cwd"])
                 check["cwd"] = check["cwd"][: len(check["cwd"]) // 2]
                 check["cwd_clipped"] = True
+        if not progressed:
+            raise ValueError("Historical evidence metadata exceeds the render limit")
