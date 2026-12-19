@@ -49,6 +49,18 @@ A rung includes its protocol. For a pilot, add `--protocol NAME` to `--profile` 
 
 The command checks the hashes of the recipe’s server file, protocol and runtime freeze. A complete comparison exits successfully even with zero matches. Unresolved inputs give a nonzero exit. The command never registers a job, opens weights or tests host readiness.
 
+## Inspect the initial request offline
+
+From a checkout with [setup](operations.md) complete, print the public messages and tools without loading weights, opening a server or running candidate code. This also works for a challenger outside the selected ladder recipes.
+
+```sh
+.venv/bin/python scripts/lab.py prefix contract-codec-a \
+  --profile muse-glimmer-15-int4-b13494-32k-medium-dflash7 \
+  --protocol ceiling-codec-ink-45-v1 --seed 42701
+```
+
+For timing runs, `ladder` and `pilot --warm-current-prefix` build that request from the campaign snapshot. A batch warms once before the first seed. Every scored first prompt must match the rendered warmup, even if a later seed gets fewer cache hits. Use `pilot --prefix-warmup-request FILE` for a deliberately fixed request. Changes to the task ceiling, instructions or tools can invalidate a saved request. Warmup measures a repeated public task, so report setup and first-use latency separately.
+
 ## Preview and run a rung
 
 Run `python3 -S scripts/lab.py ladder --list-tasks` to see which tasks have a selected recipe. For the full task catalog, use `python3 -S scripts/lab.py pilot --list-tasks`.

@@ -23,6 +23,7 @@ from harness_lab.runtime.cli import (
     add_selection,
 )
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, MODELS_ROOT
+from harness_lab.runtime.protocol import profiles, protocols, tasks
 
 PROJECT = Path(__file__).resolve().parents[1]
 PACKAGE_VERSION = "2.4.6"
@@ -264,9 +265,29 @@ def main():
     )
     add_selection(ladder, "task", "task", ladder_recipes)
     add_run_arguments(ladder)
+    prefix = sub.add_parser(
+        "prefix", help="Print the initial public Worker request offline (.venv required)"
+    )
+    add_selection(prefix, "task", "task", tasks)
+    add_selection(prefix, "--profile", "profile", profiles, required=True)
+    add_selection(prefix, "--protocol", "protocol", protocols, required=True)
+    prefix.add_argument("--seed", type=int, default=42)
     pilot = sub.add_parser("pilot", help="Run a guarded, restoring GPU campaign")
     add_pilot_arguments(pilot)
     args = parser.parse_args()
+    if args.action == "prefix":
+        from harness_lab.inference.prefix_warmup import current_request
+
+        try:
+            request = current_request(
+                PROJECT, args.task, args.protocol, args.profile, args.seed
+            )
+        except ModuleNotFoundError as error:
+            prefix.error(f"{error}. Run setup and use .venv/bin/python for prefix.")
+        except (ValueError, OSError) as error:
+            prefix.error(str(error))
+        print(json.dumps(request, indent=2, ensure_ascii=False))
+        return 0
     if args.action == "memory":
         from harness_lab.runtime.host_memory import report
 

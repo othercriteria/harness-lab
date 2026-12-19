@@ -197,6 +197,50 @@ class ScoredRequestTests(unittest.TestCase):
                 )
 
 
+    def test_offline_prefix_tracks_ceiling_and_rejects_stale_render(self):
+        from unittest.mock import patch
+
+        from harness_lab.inference.prefix_warmup import current_request
+        from harness_lab.runtime.protocol import load_protocol
+
+        root = Path(__file__).resolve().parents[1]
+        task = "contract-codec-b"
+        row = json.loads((root / "configs/ladder-recipes-v2.json").read_bytes())["tasks"][task]
+        args = root, task, row["protocol"], row["profile"], 17
+        original = current_request(*args)
+        limits = load_protocol(row["protocol"])
+        limits["task_wall_seconds"] += 10
+        limits["agent_wall_seconds"] += 10
+        with patch("harness_lab.runtime.protocol.load_protocol", return_value=limits):
+            changed = current_request(*args)
+        self.assertIn(
+            f"Total task ceiling: {limits['task_wall_seconds']} seconds",
+            changed["messages"][1]["content"],
+        )
+        old = json.dumps(original["messages"])
+        receipt = {"passed": True, "prompt_sha256": hashlib.sha256(old.encode()).hexdigest()}
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            verify_scored_prefix(changed, receipt, json.dumps(changed["messages"]))
+
+    def test_offline_prefix_command_is_read_only_and_respects_recipe(self):
+        import subprocess
+        import sys
+
+        root = Path(__file__).resolve().parents[1]
+        profile = "muse-glimmer-15-int4-b13494-32k-medium-dflash7"
+        invocation = [
+            sys.executable, str(root / "scripts/lab.py"), "prefix", "release-channel",
+            "--profile", profile, "--protocol", "ceiling-release-ink-30-v1",
+            "--seed", "42701",
+        ]
+        with tempfile.TemporaryDirectory() as cwd:
+            request = json.loads(subprocess.check_output(invocation, cwd=cwd))
+            self.assertEqual(list(Path(cwd).iterdir()), [])
+        self.assertEqual(request["model"], "muse-glimmer-15-int4")
+        self.assertEqual(request["seed"], 42701)
+        self.assertEqual([m["role"] for m in request["messages"]], ["system", "user"])
+        self.assertIn("Node.js is available", request["messages"][0]["content"])
+
     def test_missing_optional_telemetry_allows_scored_request_to_finish(self):
         # This integration check runs in the locked mini-SWE-agent environment.
         from harness_lab.runtime.coding_agent import LocalModel

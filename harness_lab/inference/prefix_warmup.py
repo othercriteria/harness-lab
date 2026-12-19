@@ -80,7 +80,11 @@ def current_request(inputs, task, protocol, profile, seed):
     from harness_lab.context.initial_repository import build_task
     from harness_lab.context.recovery import FreshContext
     from harness_lab.runtime.coding_agent import LocalModel
-    from harness_lab.runtime.protocol import load_protocol
+    from harness_lab.runtime.protocol import (
+        load_protocol,
+        require_server_context,
+        require_task_protocol,
+    )
     from harness_lab.runtime.trial import configure_agent
 
     fixture = inputs / "tasks" / task
@@ -88,6 +92,10 @@ def current_request(inputs, task, protocol, profile, seed):
     config = inputs / "configs"
     server = json.loads((config / "servers.json").read_bytes())[profile]
     limits = load_protocol(protocol, inputs)
+    require_server_context(server, limits)
+    require_task_protocol(metadata, limits)
+    if "seed" in server["sampling"]:
+        raise ValueError("Seed must be declared separately from sampling")
     limits["seed"] = seed
     agent = configure_agent(
         json.loads((config / "agent.json").read_bytes()),
