@@ -6,6 +6,12 @@ inference/backend_tcp.py
 inference/endpoint.py
 inference/http.py
 observatory/__init__.py
+observatory/assignments.py
+observatory/harbor_registry.py
+observatory/memory_guard.py
+observatory/replies.py
+observatory/stops.py
+observatory/workload.py
 observatory/costs.py
 observatory/diff.py
 progress/__init__.py
@@ -27,9 +33,15 @@ context/initial_repository.py
 context/json_text.py
 context/resumption_digest.py
 delegation/__init__.py
+delegation/issue_context.py
+delegation/session.py
 delegation/artifacts.py
 delegation/trial_evidence.py
 runtime/__init__.py
+operator/__init__.py
+operator/cli.py
+operator/doctor.py
+operator/docs_spacing.py
 runtime/control.py
 inference/reasoning_deadline.py
 inference/cancellation.py
@@ -44,6 +56,7 @@ tools/repair.py
 tools/spec_blocker.py
 tools/static_review.py
 verification/__init__.py
+verification/observatory.py
 verification/plan.py
 verification/delegated.py
 task_graders/__init__.py

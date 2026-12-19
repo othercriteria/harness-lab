@@ -1,0 +1,166 @@
+{
+  "issue": 437,
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "4cb81245976ee9d5e60747a1b5a94d49e1f5ec82",
+    "brief": "Move the issue exporter implementation to harness_lab/delegation/issue_context.py. Keep scripts/export_issue_context.py as a thin filename launcher like scripts/delegate_stage.py. Import the owning module in tests/test_export_issue_context.py. Preserve existing CLI and packet behavior. Also fix one failure path: if the output cannot be created because its parent is missing, exit with a concise parser diagnostic rather than a traceback, preserving the existing exclusive-create behavior. Cover this case using the existing fake gh in the tests. Keep the diff focused. Run python -BS -m unittest tests.test_export_issue_context and test the absolute filename launcher with --help from /tmp. No real gh or network. Report checks and limits.",
+    "admission": "Bounded internal dogfooding for #437 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "child": [
+        210,
+        8,
+        43701
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/delegation/__init__.py": "2dc5a59f942b23842b82b99f01ac1271cbaf97eadc76527a979c4e51705d28c9",
+      "scripts/harness_lab.py": "87a7aaee8562367482382471acf7d3c42bd4f9304088d8006cbc47854d34a597",
+      "scripts/delegate_stage.py": "89c6137ee35087c5f8b12db8827cedb1fa140f47eca73157a9ca17ab48fdeb4c",
+      "scripts/export_issue_context.py": "5a582b60c2913c43b6d8d2f07d0129f11205348a2b7abcae79b817eac3f95e73",
+      "tests/test_export_issue_context.py": "3d4dcc4ceef4551323dbfd5b287cd23de146dbb7b510d00a0dd648d32179e92b"
+    },
+    "writes": [
+      "scripts/export_issue_context.py",
+      "harness_lab/delegation/issue_context.py",
+      "tests/test_export_issue_context.py"
+    ],
+    "checker": "import sys, unittest\nsys.path.insert(0, \"/workspace\")\ntests=unittest.defaultTestLoader.loadTestsFromName(\"tests.test_export_issue_context\")\nresult=unittest.TextTestRunner().run(tests)\nsys.exit(0 if result.testsRun and result.wasSuccessful() and not result.skipped else 1)\n"
+  },
+  "worker": {
+    "job_id": "ce7a8a8d6e96425a9ed168d94f552f27",
+    "package_id": "d50ba8cff7ed46363ddbe7c45ac462e694013398f91715f4cc984a5f1e5ba534",
+    "snapshot_id": "4cc205709945ab96aacad997fdaf9c9694dc0328bc1e6e28e7606ed66ab61417",
+    "artifact_sha256": "46575de6617517eaadd3f4a7d50bb4843dec688308fe5c1fd87746d49837d862",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "d77c8184b14945e9dbe39a98a5f64ee5485101ed3d1540cf9477061335403386",
+    "seed": 43701,
+    "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+    "summary_sha256": "7e8f30715c4a78bfa5ad54673b829efca44829ecbf29f179a412f2b2199d0003",
+    "server_sha256": "d16ee65201d506786b7196b15bb2a494fa3d2a3a2935cd3549026577b58f470d",
+    "protocol_sha256": "d200992ed8f604226ebf739ebe68873fda4c78bc54b7a89536db37caea308a0b",
+    "request_sha256": "8581516ae42de6bcf8ac3e579a465d44661076338e27f06fc82cb21c19d11fb9",
+    "seconds": {
+      "dispatch": 54.699,
+      "load": 5.563,
+      "weights": 0.001,
+      "task": 39.999,
+      "verification": 0.268
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 13,
+      "completion_tokens": 3657,
+      "prompt_tokens": 163766
+    },
+    "task_limit_s": 210,
+    "verification_reserve_s": 8,
+    "dispatch_limit_s": 420,
+    "classification": "useful_work",
+    "plan_sha256": "278e6848830457b54921be8a1040d6d663c9570def5d83bfb0de6266305402a1",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Moved exporter implementation to harness_lab/delegation/issue_context.py, made scripts/export_issue_context.py a thin launcher that resolves the repo root, switched tests to the owning module, and turned missing-parent output errors into parser diagnostics while preserving exclusive create.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0014",
+          "supports": "python -BS -m unittest tests.test_export_issue_context passed: 12 tests OK, including new missing-parent test."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0017",
+          "supports": "Absolute filename launcher --help from /tmp exited 0 with PYTHONPATH unset, confirming launcher path resolution."
+        }
+      ],
+      "unverified": [
+        "No real gh/network exercised by design; CLI behavior covered only by fake-gh unit tests and --help."
+      ],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/delegation/issue_context.py": "84dbe9fa3ef9d9f4b1eb7527d415075094f342ecf498d7546dab53369415682f",
+      "scripts/export_issue_context.py": "9a60e8494652b11af3454ac68c3653f30b16c5aa60772d5b3d85c8c5c8119848",
+      "tests/test_export_issue_context.py": "f0c2fd0ff4ce75ea01bff8e81a52bdf62e93e2d5d08b5b98e5da29d61ecae3e3"
+    },
+    "applied": {
+      "harness_lab/delegation/issue_context.py": "84dbe9fa3ef9d9f4b1eb7527d415075094f342ecf498d7546dab53369415682f",
+      "scripts/export_issue_context.py": "ff5fffaabdc01f09c23bfb42a99a4a2d98ef752bdf86e40ef03ed239cb8d4fae",
+      "tests/test_export_issue_context.py": "f0c2fd0ff4ce75ea01bff8e81a52bdf62e93e2d5d08b5b98e5da29d61ecae3e3"
+    }
+  },
+  "review": {
+    "job_id": "ce7a8a8d6e96425a9ed168d94f552f27",
+    "package_id": "d50ba8cff7ed46363ddbe7c45ac462e694013398f91715f4cc984a5f1e5ba534",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "a0ef9dbadd19a24e1ad153b5be9b6ccbad4fa65e752312c2ebf39a5bc4dbaa98",
+    "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+    "decision": "accepted_with_repairs",
+    "notes": "Removed the redundant sys.path insertion. Reused the filename bootstrap.",
+    "verification": "Reviewed all three files. Isolated offline suites and independent foreign-directory fake gh checks, including baseline failure. See results/scripts-audit-437.json",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "6df900dad35f28f3add2f22714f08893935a3ccf6a09877c29bf2b394b1ead6b",
+  "services_restored": true,
+  "checks": {
+    "base-suite": {
+      "passed": true,
+      "check_sha256": "fd39b0457f38d62c9fc26e80c2898ab1514ee547ea1b91c4bc77c488b44d29e2",
+      "result_sha256": "7dd28a3385dd4560feaee621ef79c16e9afad019635899083f5ff7cd93cdc271",
+      "source": "71b51a4a3bdb62312d3c14cdc89b0856cbfcf8826672e2be91da25f6140a33bd"
+    },
+    "base-probe": {
+      "passed": false,
+      "check_sha256": "40d913f44bc45f221a34234f5dce8d921d64fd68917087135a78f00310a154d8",
+      "result_sha256": "25ba2ace93d99dd7793da5f5664226fc601b507cfd4cef4619d83c9b0760a9f2",
+      "source": "71b51a4a3bdb62312d3c14cdc89b0856cbfcf8826672e2be91da25f6140a33bd"
+    },
+    "worker-suite": {
+      "passed": true,
+      "check_sha256": "fd39b0457f38d62c9fc26e80c2898ab1514ee547ea1b91c4bc77c488b44d29e2",
+      "result_sha256": "86cf2346da9757cf8a4d75c544bac0696dddaae5fa888ca6003fcd6591287a43",
+      "source": "d6b897947fa0f0c6314c574298473483232ad611963fa30b8cb2eb0efec85a88"
+    },
+    "worker-probe": {
+      "passed": true,
+      "check_sha256": "40d913f44bc45f221a34234f5dce8d921d64fd68917087135a78f00310a154d8",
+      "result_sha256": "98117f1e23233bfa640148d285dfede609ed60f4ccb337f42a42acf87300ec51",
+      "source": "d6b897947fa0f0c6314c574298473483232ad611963fa30b8cb2eb0efec85a88"
+    },
+    "fixed-suite": {
+      "passed": true,
+      "check_sha256": "fd39b0457f38d62c9fc26e80c2898ab1514ee547ea1b91c4bc77c488b44d29e2",
+      "result_sha256": "338956f67e526cbb79288b88ae4efe29c88e50e6b70a337e9ab44d6d42b30254",
+      "source": "14550593c84e15f9fb8adb257ef9f917b0512a27e20063d59d3f6f9a42d25858"
+    },
+    "fixed-probe": {
+      "passed": true,
+      "check_sha256": "40d913f44bc45f221a34234f5dce8d921d64fd68917087135a78f00310a154d8",
+      "result_sha256": "90cbe5ce09df86b3c5083020808aeb15d74a41c89660e51e5f47a64c37ded561",
+      "source": "14550593c84e15f9fb8adb257ef9f917b0512a27e20063d59d3f6f9a42d25858"
+    }
+  },
+  "probe": "import subprocess, sys, pathlib, json, os\nf='/workspace/scripts/export_issue_context.py'\ndef run(*args):\n return subprocess.run(['/bin/python3','-EBS',f,*args],capture_output=True,text=True,cwd='/tmp',env={'PATH':'/tmp:/bin'},timeout=3)\nhelp=run('--help')\nassert help.returncode==0 and '--issue' in help.stdout, help\ngh=pathlib.Path('/tmp/gh')\ngh.write_text('''#!/bin/sh\necho '{\"number\":7,\"url\":\"https://github.com/example/repo/issues/7\",\"labels\":[]}'\n''')\ngh.chmod(0o755)\ndef export(dest):\n return run('example/repo',dest,'--issue','07')\nresult=export('missing/file.json')\nassert result.returncode==2 and 'Traceback' not in result.stderr, result\nassert not pathlib.Path('/tmp/missing').exists()\nresult=export('out.json')\nassert result.returncode==0,result\ndata=pathlib.Path('/tmp/out.json').read_bytes()\nassert json.loads(data)['selection']=={'numbers':[7]}\nagain=export('out.json')\nassert again.returncode==2 and 'already exists' in again.stderr and pathlib.Path('/tmp/out.json').read_bytes()==data\nprint('OK')\n",
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "issue exporter migration and missing-parent diagnostic regression"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "script audit, operator refactor, launcher repair and independent checks"
+    }
+  ]
+}

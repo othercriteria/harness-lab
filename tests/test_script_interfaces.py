@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from harness_lab.runtime.protocol import profiles, protocols, tasks
+from harness_lab.runtime.sources import copy_package
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
@@ -57,6 +59,57 @@ class ScriptInterfaceTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn(f"lab.py {command}", result.stdout)
                 self.assertIn(expected, result.stdout)
+
+    def test_standalone_copy_can_load_the_launchers_it_captures(self):
+        # No imports from the checkout or installed packages can mask an
+        # omitted module. Exercise the lazy subcommands as well as lab --help.
+        frozen = self.cwd / "frozen"
+        scripts = frozen / "scripts"
+        scripts.mkdir(parents=True)
+        copy_package(SCRIPTS.parent, frozen)
+        # Only run known commands. Local scratch files may also live in scripts/.
+        shutil.copyfile(SCRIPTS / "harness_lab.py", scripts / "harness_lab.py")
+        for name in (
+            "analyze_resource_allocation", "check_docs_spacing", "check_fixtures",
+            "check_observatory_node", "delegate_job", "delegate_landing", "delegate_stage",
+            "export_issue_context", "gpu_lease", "guarded_host", "lab", "launch_pilot",
+            "observe", "prefix_warmup", "progress_inspect", "run_trial", "serve_trial",
+            "with_background_released", "with_dedicated_gpu", "with_memory_scope",
+            "with_ollama_released", "with_speech_released",
+        ):
+            with self.subTest(entry=name):
+                entry = scripts / f"{name}.py"
+                shutil.copyfile(SCRIPTS / entry.name, entry)
+                result = self.invoke(entry, "--help")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("usage:", result.stdout)
+        for name in ("doctor", "session", "registry", "compare-recipes", "observe", "results"):
+            with self.subTest(command=name):
+                result = self.invoke(scripts / "lab.py", name, "--help")
+                self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(list(self.cwd.iterdir()), [frozen])
+
+    def test_renderer_check_refuses_symlink_before_creating_output(self):
+        alias = self.cwd / "alias"
+        alias.symlink_to(self.cwd, target_is_directory=True)
+        result = self.invoke(
+            "check_observatory_node.py", "--candidate", alias,
+            "--baseline", self.cwd, "--output", "unused", "--assertion", "witness",
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("physical directory", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertFalse((self.cwd / "unused").exists())
+
+    def test_bad_store_is_a_diagnostic_even_during_import(self):
+        result = subprocess.run(
+            [sys.executable, "-EBS", SCRIPTS / "lab.py", "doctor"],
+            cwd=self.cwd, text=True, capture_output=True, timeout=10,
+            env={"LOCAL_HARNESS_ROOT": "relative", "PATH": str(self.cwd)},
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("lab: LOCAL_HARNESS_ROOT", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
 
     def test_compare_recipes_without_weights_services_or_host_profile(self):
         def compare(*args):

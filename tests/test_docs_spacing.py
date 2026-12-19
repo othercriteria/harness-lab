@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.check_docs_spacing import check_spacing
+from harness_lab.operator.docs_spacing import check_spacing
 
 
 class DocsSpacing(unittest.TestCase):

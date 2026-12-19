@@ -3,7 +3,6 @@
 import io
 import json
 import os
-import sys
 import tempfile
 import tomllib
 import unittest
@@ -14,16 +13,16 @@ from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts import lab
+from harness_lab.operator import doctor
 
 
 class DoctorTests(unittest.TestCase):
     def setUp(self):
         folder = self.enterContext(tempfile.TemporaryDirectory())
         self.root = Path(folder)
-        self.enterContext(patch.object(lab, "LAB_ROOT", self.root))
+        self.enterContext(patch.object(doctor, "LAB_ROOT", self.root))
         self.enterContext(patch.dict(os.environ, clear=True))
-        self.command = self.enterContext(patch.object(lab, "command"))
+        self.command = self.enterContext(patch.object(doctor, "command"))
         self.command.side_effect = lambda argv: dict(
             argv=argv, returncode=0, stdout="disk"
         )
@@ -38,13 +37,8 @@ class DoctorTests(unittest.TestCase):
     def invoke(self, *args):
         report = self.root / "doctor.json"
         stdout = io.StringIO()
-        with (
-            patch.object(
-                sys, "argv", ["lab.py", "doctor", "--report", str(report), *args]
-            ),
-            redirect_stdout(stdout),
-        ):
-            code = lab.main()
+        with redirect_stdout(stdout):
+            code = doctor.main(["--report", str(report), *args])
         result = json.loads(report.read_bytes())
         report.unlink()
         return code, stdout.getvalue(), result
@@ -87,16 +81,16 @@ class DoctorTests(unittest.TestCase):
 
     def test_explicit_pypi_check_uses_the_project_pin(self):
         os.environ["LOCAL_HARNESS_HOST_PROFILE"] = "cpu"
-        project = tomllib.loads((lab.PROJECT / "pyproject.toml").read_text())["project"]
-        self.assertIn("mini-swe-agent==" + lab.PACKAGE_VERSION, project["dependencies"])
+        project = tomllib.loads((doctor.PROJECT / "pyproject.toml").read_text())["project"]
+        self.assertIn("mini-swe-agent==" + doctor.PACKAGE_VERSION, project["dependencies"])
         self.pypi.return_value = io.BytesIO(
-            json.dumps({"info": {"version": lab.PACKAGE_VERSION}}).encode()
+            json.dumps({"info": {"version": doctor.PACKAGE_VERSION}}).encode()
         )
         code, stdout, result = self.invoke(
             "--probe-package-network", "--require-access"
         )
         self.pypi.assert_called_once_with(
-            f"https://pypi.org/pypi/mini-swe-agent/{lab.PACKAGE_VERSION}/json",
+            f"https://pypi.org/pypi/mini-swe-agent/{doctor.PACKAGE_VERSION}/json",
             timeout=10,
         )
         self.http.assert_not_called()
@@ -134,7 +128,7 @@ class DoctorTests(unittest.TestCase):
 
         def response(code, headers):
             reply = urllib.response.addinfourl(
-                io.BytesIO(b'{"models":[]}'), headers, lab.OLLAMA_URL, code
+                io.BytesIO(b'{"models":[]}'), headers, doctor.OLLAMA_URL, code
             )
             reply.msg = "stub"
             return reply
@@ -145,18 +139,18 @@ class DoctorTests(unittest.TestCase):
             redirect,
             response(200, {}),
         ]
-        result = lab.doctor()
+        result = doctor.doctor()
         self.pypi.assert_not_called()
         self.assertEqual(result["observations"]["ollama"]["data"], {"models": []})
         self.assertTrue(result["checks"]["services"])
-        result = lab.doctor()
+        result = doctor.doctor()
         self.assertIn("error", result["observations"]["ollama"])
         self.assertTrue(redirect.closed)
         self.assertNotIn("ollama", result["checks"])
         self.assertTrue(result["passed"])
         self.pypi.assert_not_called()
         self.pypi.side_effect = OSError("offline")
-        result = lab.doctor(probe_package_network=True)
+        result = doctor.doctor(probe_package_network=True)
         self.assertFalse(result["checks"]["package_network"])
         self.assertEqual(result["observations"]["ollama"]["data"], {"models": []})
         self.assertEqual(self.http.call_count, 3)
