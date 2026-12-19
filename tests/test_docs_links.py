@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
-from scripts.check_docs_spacing import prose_lines
+from harness_lab.operator.docs_spacing import prose_lines
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = re.compile(r"^https://github\.com/othercriteria/harness-lab/(?:blob|tree)/main/")

@@ -13,8 +13,8 @@ from unittest.mock import patch
 from harness_lab.delegation.package import profile_dependencies
 from harness_lab.inference import serve_trial
 from harness_lab.inference.registry import verify_weight
+from harness_lab.operator import doctor
 from harness_lab.runtime import host_policy, paths
-from scripts import lab
 
 
 class DedicatedGpuReadinessTests(unittest.TestCase):
@@ -62,7 +62,7 @@ from harness_lab.delegation import job
 from harness_lab.inference.registry import REGISTRY
 from harness_lab.observatory.server import DEFAULT_ROOT
 from harness_lab.runtime import memory_scope, ollama, protocol
-from scripts.lab import prepare_storage
+from harness_lab.operator.doctor import prepare_storage
 
 experiment = prepare_storage()
 with ollama.gpu_experiment_lock() as lease:
@@ -109,17 +109,17 @@ with ollama.gpu_experiment_lock() as lease:
 
     def test_original_mount_guard_and_escaping_child(self):
         other = {"returncode": 0, "stdout": "/dev/nvme0n1"}
-        self.assertFalse(lab.storage_mount_ok(paths.DEFAULT_LAB_ROOT, other))
+        self.assertFalse(doctor.storage_mount_ok(paths.DEFAULT_LAB_ROOT, other))
         self.assertTrue(
-            lab.storage_mount_ok(
+            doctor.storage_mount_ok(
                 paths.DEFAULT_LAB_ROOT, dict(other, stdout="slowdisk/bulk")
             )
         )
-        self.assertFalse(lab.storage_mount_ok(self.root, {"returncode": 1}))
+        self.assertFalse(doctor.storage_mount_ok(self.root, {"returncode": 1}))
         (self.root / "runs").symlink_to(self.root.parent, target_is_directory=True)
-        with patch.object(lab, "storage", return_value=(self.root, self.root, other)):
+        with patch.object(doctor, "storage", return_value=(self.root, self.root, other)):
             with self.assertRaisesRegex(RuntimeError, "escapes"):
-                lab.prepare_storage()
+                doctor.prepare_storage()
 
     def test_config_defaults_and_invalid_explicit_roots(self):
         with patch.dict(os.environ, clear=True):

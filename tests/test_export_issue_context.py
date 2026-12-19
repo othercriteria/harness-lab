@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts import export_issue_context as exporter
+from harness_lab.delegation import issue_context as exporter
 
 
 def issue(number):
@@ -204,6 +204,12 @@ class IssuePacketTests(unittest.TestCase):
     def test_byte_limit_includes_comment_utf8(self):
         self.comment["body"] = "é" * (49 * 1024)
         self.refused("exceeds 96 KiB", "--issue", "7", "--comment", "42")
+
+    def test_missing_output_parent_is_a_parser_diagnostic(self):
+        self.output = self.output.parent / "missing" / "issues.json"
+        self.refused("parent directory does not exist", "--issue", "7")
+        self.assertNotIn("Traceback", self.stderr.getvalue())
+        self.assertEqual(len(self.calls), 1)
 
     def test_existing_output_survives_even_a_successful_lookup(self):
         self.output.write_bytes(b"prior packet")
