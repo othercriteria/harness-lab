@@ -1,0 +1,159 @@
+{
+  "panel": "harbor-board-001",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "upstream_package": "e763e0ac1c9759081af0a4a82ba51b8cf9ae5485a93de3bbe42d7d344597bd78",
+  "prepared_task_checksum": "94dbd09cadfa5389919f6836cf55c485efb49e6ca95247d87e5dd91a0925af33",
+  "images": {
+    "agent": "sha256:e609bb8381a85a032a65ad03da087c0ef8e356aa2b36b00798b3a70a3fe8fcf7",
+    "verifier": "sha256:7474eda6bbf5970794c6435eac1afa1112417b9ac02b59dbac4d2d215dbbfa68"
+  },
+  "base": "0a20523f743bb81466d5713648a88c916b44b3f4",
+  "frozen": "2026-12-19T17:02:22.857186+00:00",
+  "freeze_sha256": "109791e5ffcaa5973ff8e671c0b67e0de6305046d02e8ba4f453687dde7e4f90",
+  "design": "Exploratory Glimmer Worker at native 3600 s deadlines. Report upstream reward, handoff, and independent nine-position exact successor check separately. Audit both FEN en passant conventions, ignoring counters and order. No no-move cases representable via split. No second attempt planned.",
+  "audit_sha256": "876b19f936db4275d05e667d665dc76ef8e5e4acc3c9e3b9251f3a7ca884b429",
+  "cell": {
+    "task": "regex-chess",
+    "label": "board-glim-001",
+    "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+    "runner": "worker",
+    "seed": 261219,
+    "flags": [],
+    "requested": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 1.0,
+      "top_k": 64,
+      "top_p": 0.95,
+      "seed": 261219
+    }
+  },
+  "backend": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+  "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+  "weights": {
+    "artifact": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+    "draft_artifact": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+  },
+  "blind": {
+    "scope": "Independent hosted first submission, generated and checked offline in separate containers. Public instructions and check.py only. No local Worker feedback.",
+    "submission_sha256": "3176072bbfb05dffba4e805d754b760440c04c7f8fcd8c27ebc51ecbb9e2c7da",
+    "review_sha256": "008ec16a2ff0bd64bcc72dc1d4deb141f9800b2d4b3d4322d8d3588b37c906bc",
+    "table_sha256": "8820843aebc33ce01771d757fdea0b47dc419b3945b491fb00c6a4ee234b93d0",
+    "audit": {
+      "size_bytes": 46284,
+      "pairs": 135,
+      "positions": 9,
+      "expected_moves": 106,
+      "discrepancies": {}
+    },
+    "upstream_tests_passed": 4,
+    "pytest_seconds": 0.59
+  },
+  "trials": {
+    "h79-regex-chess-board-glim-001": {
+      "reward": 0.0,
+      "reward_valid": true,
+      "agent_seconds": 1250.737,
+      "verifier_seconds": 62.649,
+      "result_sha256": "b3b199fa15bac8a204075f8b4f1315842dde7b599de96af150cd866f6cbaf57b",
+      "exception": null,
+      "table_sha256": "4178b63bc596d2efe9d1367cf31718696253f1f301d0d702b9f1e4bd7e93daac",
+      "audit": {
+        "size_bytes": 1061805,
+        "pairs": 8032,
+        "positions": 9,
+        "expected_moves": 106,
+        "discrepancies": {}
+      },
+      "exit_status": "Submitted",
+      "calls": 82,
+      "tool_calls": 86,
+      "input_tokens": 1407729,
+      "output_tokens": 115095,
+      "fresh_context_resets": 8,
+      "effective_config_sha256": "7cbe292a0c0659327aa27ccb374c5839fa2452ca358122fcb677457db8778eeb",
+      "handoff_sha256": "ad1f67feae1137cfec4f19b93bc896e1d995b2adf44f79a54852d48fc5e68f8f"
+    },
+    "hx-regex-chess-nop-5d198d124b": {
+      "reward": 0.0,
+      "reward_valid": true,
+      "agent_seconds": 0.001,
+      "verifier_seconds": 6.087,
+      "result_sha256": "e303d3ce4f47d17d08dafa96871e19678d9670aa14f37f513aebfbe8484cad45",
+      "exception": null
+    },
+    "hx-regex-chess-oracle-5d198d124b": {
+      "reward": 1.0,
+      "reward_valid": true,
+      "agent_seconds": 0.432,
+      "verifier_seconds": 373.206,
+      "result_sha256": "6b0619035ad210fa92824ea2b7d1db4bf35976d024fc7a90365c36f073b553f7",
+      "exception": null,
+      "table_sha256": "19dbeb84c93f34f5047f9b726564bc140541a4131ad02b148d51b35deafd83c1",
+      "audit": {
+        "size_bytes": 2618134,
+        "pairs": 40460,
+        "positions": 9,
+        "expected_moves": 106,
+        "discrepancies": {}
+      }
+    },
+    "hx-regex-chess-worker-control-5d198d124b": {
+      "reward": 0.0,
+      "reward_valid": true,
+      "agent_seconds": 1.706,
+      "verifier_seconds": 6.431,
+      "result_sha256": "9d333437f6c7ad306c4250da87becaa15cd6fec5b2fdfe29bb7c5d8b35912f40",
+      "exception": null
+    }
+  },
+  "overlay_sha256": "ccdb9140339cee4de8601a9ecfa588bd7c9a1b905a1a06e81a3747867dc214a0",
+  "service_restoration_verified": true,
+  "checks": {
+    "upstream_passed": 2,
+    "upstream_failed": 2,
+    "public_positions_passed": 18,
+    "handoff": "Supported for the reported public and targeted checks. Final table failed two upstream games on knight checks."
+  },
+  "worker_limits": {
+    "context_capacity_tokens": 32768,
+    "total_completion_token_limit": 131072,
+    "fresh_context": {
+      "trigger": "context_headroom",
+      "headroom_tokens": 8192,
+      "max_resets": 8,
+      "min_remaining_agent_seconds": 60,
+      "continuation_mode": "continue",
+      "summary_checkpoint": true
+    },
+    "step_limit": 256,
+    "tool_call_limit": 256,
+    "agent_wall_seconds": 3600
+  },
+  "final_request_room": 1574,
+  "posthoc_sample": {
+    "seed": 261219,
+    "positions": 42,
+    "expected_moves": 1318,
+    "discrepancies": [
+      [
+        "3-32",
+        "r2qkb1r/3pp1pp/bpp5/p2n3P/P1P4p/3PnP2/RPQNB1P1/2B1K3 w k - 0 17",
+        {
+          "expected": 22,
+          "missing": [],
+          "invalid": 2,
+          "duplicates": 0
+        }
+      ]
+    ]
+  },
+  "posthoc_knight_diagnostic": {
+    "credit": "Outer diagnosis on a disposable copy, excluded from score.",
+    "rules_changed": 359,
+    "table_sha256": "bee1a246fdf3bbc7aa88de0d0b26a6e565aee628d4b89f91135096a405022639",
+    "pytest_seconds": 101.51,
+    "upstream_tests_passed": 4
+  }
+}

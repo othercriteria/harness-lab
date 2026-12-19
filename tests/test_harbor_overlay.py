@@ -292,6 +292,31 @@ source $HOME/.local/bin/env
             self.assertIn(f"rm /protected/{archive}", stage)
             self.assertIn("r-base-core", stage)
 
+    def test_regex_chess_transfers_only_the_table_and_pins_the_verifier(self):
+        build = self.prepare_overlay("regex-chess")
+        agent, deps = (build / "Dockerfile").read_text().split(" AS deps\n")
+        self.assertNotIn("COPY tests", agent)
+        self.assertIn("chess==1.11.2", deps)
+        self.assertIn("COPY tests /tests", deps.split(" AS verifier\n")[1])
+        self.assertEqual(
+            json.loads((build / "overlay.json").read_text())["trial_artifacts"],
+            ["/app/re.json"],
+        )
+
+    def test_chess_audit_counts_moves_instead_of_distinct_fen_spellings(self):
+        audit = import_module("examples.harbor-terminus.audit_regex_chess")
+        lookup = {"a b - -": "e2e4", "a b - e3": "e2e4", "b b - -": "e2e3"}
+        compare = audit.compare_rows
+        self.assertEqual(
+            compare("a b - - 0 1\na b - e3 0 1", lookup),
+            dict(expected=2, missing=["e2e3"], invalid=0, duplicates=1),
+        )
+        self.assertEqual(
+            compare("b b - - 8 9\na b - e3 0 1", lookup),
+            dict(expected=2, missing=[], invalid=0, duplicates=0),
+        )
+        self.assertEqual(compare("a b - h3 0 1", lookup)["invalid"], 1)
+
     def test_document_verifier_observes_the_transferred_source_directory(self):
         task = "financial-document-processor"
         build = self.prepare_overlay(
