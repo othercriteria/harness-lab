@@ -101,3 +101,33 @@ python3 -BS examples/maintainer-decisions/replay_repair.py
 The [repair study](../../docs/studies/sequential-assignments.md) follows two pairs. In each pair, compare the direct Worker with a chain of Maintainer, Worker and returning Maintainer. The replay checks the recorded job links, original and child identities, edit scopes, advice passed to the child and dispatch accounting. It reads the [published receipt](../../results/commission-repair-217.json). It cannot authenticate those records, execute the private checks or reproduce the reviewer's judgments.
 
 `checks` lists the reduced, integrated and preloaded results in that order. `repair_usable` covers the patch. `worker_review` also considers the claims in the handoff. `return_action` is the local Maintainer's advice and `return_review` records whether the receiver could use that advice as written. Rejected jobs still cost time.
+
+## Follow an assignment across jobs
+
+Start here to inspect a complete assignment from the public clone. These commands read two local files each. They need only Python and run no submitted code.
+
+```sh
+examples=examples/maintainer-decisions
+python3 -BS -m harness_lab.evidence.assignment "$examples/repair-a.json" results/commission-repair-217.json
+python3 -BS -m harness_lab.evidence.assignment "$examples/repair-b.json" results/commission-repair-217.json
+python3 -BS -m harness_lab.evidence.assignment "$examples/split.json" results/split-217.json
+python3 -BS -m harness_lab.evidence.assignment "$examples/combined.json" results/split-217.json
+```
+
+| Record | Dispatch | Reserved | What the receiver decided |
+| --- | ---: | ---: | --- |
+| [Repair A](repair-a.json) | 98.80 s | 660 s | Accepted the repair within the checked environments. Neither repair was applied. Rejected the returning adviser's explanation of which dependencies were tested. |
+| [Repair B](repair-b.json) | 114.79 s | 660 s | Rejected the repair after integration failed. Accepted the recommendation to try again. No further repair ran. |
+| [Split](split.json) | 58.52 s | 480 s | Rejected both handoffs despite passing integration. The separate combined submission falls outside this assignment. |
+| [Combined](combined.json) | 40.30 s | 480 s | Accepted with outer repairs. Compare the original artifact with the reviewed artifact and the two integration results. |
+
+Add `--json` for full IDs, public contracts, write scopes, supplied observations, claims, check references, review notes and the separate `applied` flag. In Repair B compare the parent and child **subject** with the return's subject. The parent commissioned the child, but both started from the original submission. The returning adviser saw the child's revision. A passing check of the adviser's JSON says nothing about the patch. For the split, a focused suite recorded only a textual summary and a digest. Its structured outcome is unknown. The separate integration result covers the original suite on the joined files. See the [study](../../docs/studies/sequential-assignments.md) for the fault tests and review rationale.
+
+### What the record establishes
+
+- The receiver names the objective, ordered job keys and IDs, purposes, parent links and reservations. Each record pins the whole receipt by SHA-256. The reader checks selected evidence against artifact, candidate and result digests. It checks the split files against the original candidate seals and applied files against the application journal.
+- `decision_jobs` selects the deliverable reviews that determine the overall decision. The return adviser's review remains separate. An empty selection leaves the decision unknown. The reader cannot discover an omitted job or prove that the receiver selected the right deliverable.
+- Dispatch includes failed and rejected work. Verification inside dispatch is already charged. Integration sandbox time is shown separately. The totals exclude time between jobs and outer review. These rehearsals gave each action a fixed slot. Remaining time counts only unstarted slots, so a closed assignment has zero left even when it finished early.
+- A planned step keeps its unique job key with null `job_id` and `evidence` until dispatch. A matching dispatch receipt rules out that pending state. Without verified cleanup, both the final cost and remaining allowance are unknown and the child cannot support a return.
+
+This reader supports the two published receipt formats above. It checks consistency within the selected records. It cannot authenticate the archive, rerun the historical checks, authorize a dispatch or apply a patch. [Regression tests](../../tests/test_assignment.py) exercise changed receipts and unfinished assignments. The [implementation receipt](../../results/assignment-404.json) preserves the local renderer contribution, an inconclusive general review and a focused review that caught a missing charge.

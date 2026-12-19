@@ -1,0 +1,59 @@
+{
+  "objective": "Repair the numeric tests without leaking a substitute dependency",
+  "receipt_sha256": "90138a639acddb8f59be1fa7af11004345f93df02a34d3e924cf059577067e2b",
+  "steps": [
+    {
+      "job": "b-parent",
+      "job_id": "aa5bcdf0550b42f9bdd797cd0857b561",
+      "purpose": "Assess original submission",
+      "parent": null,
+      "reserved_seconds": 180,
+      "allocation": "parent",
+      "evidence": {
+        "artifact": "999b3f756f82e35cbb7d30a493af6ff9b50d8f8691a09ba5a69f719fda0cf23b",
+        "candidate": "6d70be3658e896e9ec2b1112fbabe38dd177db0dc5faa292570f56bf16c6eeac",
+        "results": [
+          "33e79b3c69147d65ae901d0e5df559504ada8f6b1119168a45740418fe63770e",
+          "e1297921816fc537fb9312b23d0bb94d839789cf66e7ec7bc23451a73f345f1c"
+        ]
+      }
+    },
+    {
+      "job": "b-child",
+      "job_id": "618683ece35b41a2944b86a88eb1ce7a",
+      "purpose": "Repair the test file",
+      "parent": "aa5bcdf0550b42f9bdd797cd0857b561",
+      "reserved_seconds": 300,
+      "allocation": "child",
+      "evidence": {
+        "artifact": "d122ce5579a2bab3f03a1b5a244cc2a939c731410719aa168e69909fb7f66a21",
+        "candidate": "55d5745c233e7cbdfddc1ba5f3242fe36f62b43a11a29c57ff4f24e8c79e1f03",
+        "results": [
+          "8a386580684e22c6214b90f9f034e6b7345067685dcc17903589095ffe872095",
+          "a05998e2a2d8c90794b476b986230fb8669dce5313f15ecb8af5e42670c044b9",
+          "f24fee887070bd04aba30f986b9b2a3300facd790bc3732b3ff342fdebd91feb"
+        ]
+      }
+    },
+    {
+      "job": "b-return",
+      "job_id": "9c68dcb2657846908dd1e34f381586dd",
+      "purpose": "Review the returned repair",
+      "parent": "aa5bcdf0550b42f9bdd797cd0857b561",
+      "reserved_seconds": 180,
+      "allocation": "return",
+      "evidence": {
+        "artifact": "1d5c6cd8475972a9c958f623dae1ca0d28c4b416f140f61d2f5f23df96e7fe25",
+        "candidate": "6d80ea99f5b661f29d62f54f08a5d18f077420b3113588c846230820be24877d",
+        "results": [
+          "44474767df8dfa558dbab82a8aa70e44997b10bfc6d448c84db7d2d7ba7b2772",
+          "0d6bd5a98d5316d4d510ece3d2faa6d2cf46ed716624eae9717cbdd79434f1af"
+        ]
+      }
+    }
+  ],
+  "integrations": [],
+  "decision_jobs": [
+    "618683ece35b41a2944b86a88eb1ce7a"
+  ]
+}

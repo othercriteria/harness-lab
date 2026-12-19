@@ -12,6 +12,8 @@ CASES = (
     "tests.test_docs_links",
     "tests.test_example_evidence",
     "tests.test_maintainer_decisions",
+    "tests.test_assignment",
+    "tests.test_assignment_view",
     "tests.test_export_issue_context",
     "tests.test_delegate_artifacts",
     "tests.test_bounded_diff",
