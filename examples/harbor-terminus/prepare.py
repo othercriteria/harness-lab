@@ -88,6 +88,17 @@ def offline_manifest(config, task, image_tag="1"):
 
 
 def offline_verifier(script, extra=(), *, task=None):
+    if task == "headless-terminal":
+        vim = "# Install curl\napt-get update\napt-get install -y vim\n"
+        pip = "pip install pytest==8.4.1 requests==2.32.5 pytest-json-ctrf==0.3.5\n"
+        if (
+            list(extra) != ["requests==2.32.5"]
+            or script.count(vim) != 1
+            or script.count(pip) != 1
+        ):
+            raise ValueError("Unexpected headless terminal verifier setup")
+        return script.replace(vim, "").replace(pip, "")
+
     if task == "largest-eigenval":
         # largest-eigenval already uses the image interpreter. Keep the exact
         # pytest invocation, timing checks and reward handling.
@@ -364,6 +375,45 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             "RUN --network=none R CMD INSTALL /tmp/bnlearn.tar.gz && rm /tmp/bnlearn.tar.gz\n"
         )
     verifier_setup = ""
+    if task == "headless-terminal":
+        verifier_setup = (
+            "RUN apt-get update && apt-get install -y --no-install-recommends vim "
+            "&& rm -rf /var/lib/apt/lists/*\n"
+        )
+    if task == "adaptive-rejection-sampler":
+        # Upstream ships its sealed answer in the image. Mount it only for
+        # the oracle and give both offline stages the same R installation.
+        archive = "protected.tar.gz.enc"
+        shutil.move(dest / "environment" / archive, dest / "solution" / archive)
+        oracle = dest / "solution/solve.sh"
+        script = oracle.read_text()
+        install = "apt-get update\napt-get install -y openssl\n"
+        copy = f"cp {archive} /app/"
+        if script.count(install) != 1 or script.count(copy) != 1:
+            raise ValueError("Unexpected sampler oracle setup")
+        oracle.write_text(
+            script.replace(install, "").replace(copy, f"cp /solution/{archive} /app/")
+        )
+        agent_dependencies = f"RUN rm /protected/{archive} && Rscript --version\n"
+        verifier_setup = (
+            f"RUN rm /protected/{archive} && apt-get update && "
+            "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends r-base-core "
+            "&& rm -rf /var/lib/apt/lists/*\n"
+        )
+    if task == "financial-document-processor":
+        # Use the upstream Python pins for all solvers. Only transferred
+        # directories may determine which original files remain in place.
+        oracle = dest / "solution/solve.sh"
+        script = oracle.read_text()
+        install = "apt-get update && apt-get install -y tesseract-ocr\n"
+        run = "uv run document_processor.py"
+        if script.count(install) != 1 or script.count(run) != 1:
+            raise ValueError("Unexpected document processor oracle setup")
+        oracle.write_text(script.replace(install, "").replace(run, "python document_processor.py"))
+        agent_dependencies = (
+            "COPY --from=ocr /usr/local /usr/local\nRUN ldconfig && python -c 'import cv2, pymupdf, pytesseract'\n"
+        )
+        verifier_setup = "RUN rm -r /app/documents\n"
     if task == "tune-mjcf":
         # The integrity test must see deletions as well as edits.
         verifier_setup = "RUN rm /app/model_ref.xml\n"
@@ -412,6 +462,15 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
+    if task == "financial-document-processor":
+        dockerfile = (
+            f"FROM {PYTHON_IMAGE} AS ocr\n"
+            "RUN python -m pip install --only-binary=:all: --no-cache-dir "
+            "numpy==2.3.2 opencv-python==4.11.0.86 packaging==25.0 pandas==2.3.2 "
+            "pillow==11.3.0 pymupdf==1.25.2 pytesseract==0.3.13 "
+            "python-dateutil==2.9.0.post0 pytz==2025.2 six==1.17.0 tzdata==2025.2\n"
+            + dockerfile
+        )
     if task == "video-processing":
         # Retain the public example and the image's OpenCV system libraries.
         # Grade with the upstream test.sh pins, separate from the agent's OpenCV.

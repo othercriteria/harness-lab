@@ -78,6 +78,8 @@ PIP_NO_INDEX = "0"
             "video-processing",
             "tune-mjcf",
             "path-tracing",
+            "adaptive-rejection-sampler",
+            "financial-document-processor",
             "bn-fit-modify",
             "fix-git",
         ):
@@ -91,7 +93,11 @@ PIP_NO_INDEX = "0"
                     self.assertEqual(verifier["env"], prepare.OFFLINE_PIP)
                 else:
                     expected["OMP_NUM_THREADS"] = "1"
-                    ocr = task in ("gcode-to-text", "extract-moves-from-video")
+                    ocr = task in (
+                        "gcode-to-text",
+                        "extract-moves-from-video",
+                        "financial-document-processor",
+                    )
                     if ocr:
                         expected["OMP_THREAD_LIMIT"] = "1"
                     self.assertEqual(
@@ -215,7 +221,7 @@ source $HOME/.local/bin/env
             )
 
     def prepare_overlay(
-        self, task, *, instruction=None, oracle=None, stage_wheels=False
+        self, task, *, instruction=None, oracle=None, stage_wheels=False, archive=False
     ):
         base = f"alexgshaw/{task}@sha256:{prepare.TASKS[task]['digest']}"
         info = [{"Id": "test", "Config": {"WorkingDir": "/app"}, "RepoDigests": [base]}]
@@ -225,6 +231,9 @@ source $HOME/.local/bin/env
         source = root / "source"
         (source / "tests").mkdir(parents=True)
         (source / "tests/test.sh").write_text("upstream launcher")
+        if archive:
+            (source / "environment").mkdir()
+            (source / "environment/protected.tar.gz.enc").write_bytes(b"reference")
         if instruction is not None:
             (source / "instruction.md").write_text(instruction)
         if oracle is not None:
@@ -247,6 +256,56 @@ source $HOME/.local/bin/env
             prepare.prepare_task(root, task, source, stage_wheels=stage_wheels)
 
         return root / "build" / task
+
+    def test_terminal_keeps_pytest_and_requires_known_installs(self):
+        task = "headless-terminal"
+        pins = prepare.TASKS[task]["verifier_extra"]
+        script = (
+            "# Install curl\napt-get update\napt-get install -y vim\n"
+            "check_workdir\n"
+            "pip install pytest==8.4.1 requests==2.32.5 pytest-json-ctrf==0.3.5\n"
+            "pytest --ctrf report /tests/test_outputs.py -rA\nwrite_reward\n"
+        )
+        self.assertEqual(
+            prepare.offline_verifier(script, pins, task=task),
+            "check_workdir\npytest --ctrf report /tests/test_outputs.py -rA\nwrite_reward\n",
+        )
+        for changed in (script.replace("vim", "nano"), script.replace("2.32.5", "3")):
+            with self.assertRaises(ValueError):
+                prepare.offline_verifier(changed, pins, task=task)
+
+    def test_sampler_archive_is_only_available_to_the_oracle(self):
+        task = "adaptive-rejection-sampler"
+        archive = "protected.tar.gz.enc"
+        build = self.prepare_overlay(
+            task,
+            archive=True,
+            oracle=f"apt-get update\napt-get install -y openssl\ncp {archive} /app/\n",
+        )
+        prepared = build.parents[1] / "prepared" / task
+        self.assertEqual((prepared / "solution" / archive).read_bytes(), b"reference")
+        self.assertFalse((prepared / "environment" / archive).exists())
+        self.assertEqual(
+            (prepared / "solution/solve.sh").read_text(), f"cp /solution/{archive} /app/\n"
+        )
+        for stage in (build / "Dockerfile").read_text().split(" AS verifier\n"):
+            self.assertIn(f"rm /protected/{archive}", stage)
+            self.assertIn("r-base-core", stage)
+
+    def test_document_verifier_observes_the_transferred_source_directory(self):
+        task = "financial-document-processor"
+        build = self.prepare_overlay(
+            task,
+            oracle="apt-get update && apt-get install -y tesseract-ocr\nuv run document_processor.py\n",
+        )
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertIn("tesseract-ocr", agent)
+        self.assertNotIn("rm -r /app/documents", agent)
+        self.assertIn("rm -r /app/documents", verifier)
+        self.assertEqual(
+            json.loads((build / "overlay.json").read_text())["trial_artifacts"],
+            ["/app/documents", "/app/invoices", "/app/other"],
+        )
 
     def test_discovery_overlays_keep_private_tests_out_of_agent(self):
         install = (
@@ -687,6 +746,10 @@ class HarborBudgetTests(unittest.TestCase):
         profile = import_module("examples.harbor-terminus.worker_profile")
         registry = json.loads((profile.LAB / "configs/servers.json").read_bytes())
         for recipe in (
+            "nemotron-labs-cascade3-q4km-b13494-32k",
+            "nemotron-labs-cascade3-q4km-b13494-32k-instruct",
+            "nemochonk-nano-mxfp4-b13494-32k-low-cache",
+            profile.GLIMMER_DFLASH,
             "qwen4-35b-iq4xs-32k-low-mtp2",
             "swift-inkling-iq4nl-32k-dspark2-medium",
             "daisyrose-27b-q4kxl-32k-medium",
@@ -708,6 +771,7 @@ class HarborBudgetTests(unittest.TestCase):
                         profile.SWIFT_DSPARK7_PROFILES[0],
                         profile.DAISYROSE_MTP,
                         profile.QWEN4_MTP,
+                        profile.GLIMMER_DFLASH,
                     ):
                         profile.validate_runner(recipe, runner)
                         continue

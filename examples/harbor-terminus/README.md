@@ -235,6 +235,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | Can a local model use images? | [Reading a chessboard and rendering G-code with Worker and pi](vision.md#what-changed-on-chess) |
 | Can the model turn a visual judgment into code? | [Detecting takeoff and landing in two hurdle videos](hurdles.md) |
 | Can pi recover from a cutoff? | [Shell feedback, one restart and a second cutoff](pi-recovery.md) |
+| How did recent local models handle new tasks? | [Interactive terminals, rejection sampling and invoice extraction](winter-intake.md) |
 | What did the verifier miss? | [Chessboard reconstruction](chess-best-move.md), [calendar formats](scheduling.md), [SPARQL](sparql.md), [SQLite recovery](sqlite-recovery.md), [data merger](merger.md), [COBOL port](cobol-modernization.md), [ELF address maps](extract-elf.md) |
 | What changes a numerical verdict? | [Eigenvalue speed](largest-eigenval.md), [portfolio safety](portfolio-optimization.md), [distribution reproducibility](distribution-search.md), [batch padding](batching-scheduler.md) |
 | What happens on difficult implementations? | [Self-hosting Scheme](scheme.md), [compression](write-compressor.md), [Fibonacci circuit](circuit-fibsqrt.md), [G-code](gcode-to-text.md), [WordNet query](query-optimize.md) |
