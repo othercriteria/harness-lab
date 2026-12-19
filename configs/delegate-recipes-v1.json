@@ -396,6 +396,28 @@
       "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
       "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
       "qualification": "Mistral 5 Nano Preview, routed MXFP4, low effort and automatic CPU expert placement. Experimental single-GPU evaluation with the shared 32K tool policy. No speculative decoding or qualified reasoning recovery."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-glimmer15-32k-high-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "server_config_path": "configs/recipe-inputs/70d3ce53430b800c-servers.json",
+      "server_config_sha256": "70d3ce53430b800c3e95fda6e2f69fbdfb9138cfcdce59c1648cf5574e2b26c2",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "Muse Glimmer 1.5 INT4 with DFlash 2 depth 7 and high reasoning effort. Experimental single-GPU evaluation with the shared 32K tool policy. No qualified streaming loop recovery."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "server_config_path": "configs/recipe-inputs/2bea038c2f42da1c-servers.json",
+      "server_config_sha256": "2bea038c2f42da1c3b36f912aa4a98edbaef9747593d8382c830b440629d4769",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "Muse Glimmer 1.5 INT4 with DFlash 2 depth 7 and medium reasoning effort. Experimental single-GPU evaluation with the shared 32K tool policy. No qualified streaming loop recovery."
     }
   ]
 }
