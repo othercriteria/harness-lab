@@ -502,6 +502,7 @@ class LiveMemoryScopeTests(unittest.TestCase):
         output_root = Path(os.environ["MEMORY_SCOPE_LIVE_ROOT"])
         lock_root = output_root / "test-lock"
         lock_root.mkdir(parents=True)
+        self.enterContext(mock.patch("harness_lab.runtime.paths.MODELS_ROOT", lock_root))
         with (lock_root / "gpu-experiment.lock").open("a") as original:
             fcntl.flock(original, fcntl.LOCK_EX | fcntl.LOCK_NB)
             code = (
@@ -514,6 +515,12 @@ class LiveMemoryScopeTests(unittest.TestCase):
                 "success-lock", code, fd=original.fileno()
             )
             self.assertEqual(status, 0, result)
+            launch = json.loads((output / "launch.json").read_bytes())
+            self.assertEqual(launch["gpu_lease"], {
+                "path": str(lock_root / "gpu-experiment.lock"),
+                "device": os.fstat(original.fileno()).st_dev,
+                "inode": os.fstat(original.fileno()).st_ino,
+            })
             self.assertTrue(result["final_cgroup_read_complete"])
             self.assertEqual((output / "command.log").read_text().strip(), "$HOME")
             ready = json.loads((output / "anchor-ready.json").read_text())

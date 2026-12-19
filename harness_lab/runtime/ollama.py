@@ -45,7 +45,12 @@ import time
 import urllib.request
 from pathlib import Path
 
-from harness_lab.runtime.paths import LAB_ROOT, MODELS_ROOT
+from harness_lab.runtime.paths import (
+    LAB_ROOT,
+    MODELS_ROOT,
+    gpu_lease_identity,
+    gpu_lease_path,
+)
 
 ORIGIN = "http://127.0.0.1:11434"
 BULK = LAB_ROOT
@@ -197,16 +202,14 @@ def gpu_experiment_lock(
     Duplicates share the parent's open file description. Close them on exit;
     an explicit LOCK_UN would prematurely unlock the entire nested transaction.
     """
-    path = root / "gpu-experiment.lock"
+    path = gpu_lease_path(root)
     inherited = os.environ.get("BIG_MODELS_GPU_LOCK_FD")
     if inherited is None:
         lock = path.open("a")
     else:
         try:
             descriptor = int(inherited)
-            actual, expected = os.fstat(descriptor), path.stat()
-            if (actual.st_dev, actual.st_ino) != (expected.st_dev, expected.st_ino):
-                raise ValueError("Inherited descriptor identifies a different file")
+            gpu_lease_identity(descriptor, root)
             lock = os.fdopen(os.dup(descriptor), "a")
         except (OSError, ValueError) as error:
             raise RuntimeError(f"Invalid inherited GPU lock: {error}") from error

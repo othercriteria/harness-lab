@@ -91,6 +91,7 @@ def run(
     )
     from harness_lab.runtime.control import cancellation, defer_launch_signals
     from harness_lab.runtime.ollama import gpu_experiment_lock
+    from harness_lab.runtime.paths import gpu_lease_identity
 
     validate_runner(worker_profile, single_runner, task=agent)
     root = root.resolve()
@@ -186,15 +187,6 @@ def run(
     ]
     accounting = accounting_args(worker_profile, profile, policy.get("reasoning_loop"))
     argv.extend(accounting)
-    save(
-        output / "launch.json",
-        {
-            "profile": worker_profile,
-            "registered_sampling": profile["sampling"],
-            "argv": argv,
-            "weights": weights,
-        },
-    )
     backend_env = os.environ | {
         "LD_LIBRARY_PATH": "/run/opengl-driver/lib:"
         + os.environ.get("LD_LIBRARY_PATH", "")
@@ -210,9 +202,19 @@ def run(
     }
     with (
         (output / "server.log").open("wb") as log,
-        gpu_experiment_lock(),
+        gpu_experiment_lock() as lease,
         cancellation(),
     ):
+        save(
+            output / "launch.json",
+            {
+                "profile": worker_profile,
+                "gpu_lease": gpu_lease_identity(lease.fileno()),
+                "registered_sampling": profile["sampling"],
+                "argv": argv,
+                "weights": weights,
+            },
+        )
         server = None
         try:
             with defer_launch_signals():

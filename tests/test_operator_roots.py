@@ -61,7 +61,7 @@ import os
 from harness_lab.delegation import job
 from harness_lab.inference.registry import REGISTRY
 from harness_lab.observatory.server import DEFAULT_ROOT
-from harness_lab.runtime import memory_scope, ollama, protocol
+from harness_lab.runtime import memory_scope, ollama, paths, protocol
 from harness_lab.operator.doctor import prepare_storage
 
 experiment = prepare_storage()
@@ -69,11 +69,19 @@ with ollama.gpu_experiment_lock() as lease:
     os.environ["BIG_MODELS_GPU_LOCK_FD"] = str(lease.fileno())
     fd = memory_scope.inherited_lock()
     assert os.path.samestat(os.fstat(fd), os.fstat(lease.fileno()))
+    identity = paths.gpu_lease_identity(fd)
+    assert identity == {"path": str(lease.name), "device": os.fstat(fd).st_dev,
+                        "inode": os.fstat(fd).st_ino}
     os.close(fd)
     with ollama.gpu_experiment_lock() as child:
         assert os.path.samestat(os.fstat(child.fileno()), os.fstat(lease.fileno()))
     with (experiment / "unrelated").open("w") as other:
         os.environ["BIG_MODELS_GPU_LOCK_FD"] = str(other.fileno())
+        try:
+            with ollama.gpu_experiment_lock():
+                raise AssertionError("accepted unrelated lock")
+        except RuntimeError:
+            pass
         try:
             memory_scope.inherited_lock()
         except RuntimeError:
@@ -106,6 +114,13 @@ with ollama.gpu_experiment_lock() as lease:
         )
         for child in ("sessions", "runs", "cache/uv"):
             self.assertTrue((experiment / child).is_dir())
+
+    def test_new_protocol_needs_no_lock_selector(self):
+        from harness_lab.runtime import protocol
+
+        limits = protocol.load_protocol("mvp")
+        limits.pop("gpu_lock", None)
+        self.assertNotIn("gpu_lock", protocol.validate_protocol(limits))
 
     def test_original_mount_guard_and_escaping_child(self):
         other = {"returncode": 0, "stdout": "/dev/nvme0n1"}
