@@ -51,6 +51,7 @@ CASES = (
     "tests.test_progress_reports",
     "tests.test_initial_repository",
     "tests.test_read_file",
+    "tests.test_tool_arguments",
     "tests.test_read_file_evidence",
     "tests.test_file_mutations",
     "tests.test_snapshot_limits",

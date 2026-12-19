@@ -31,4 +31,4 @@ We kept the Worker's progress guard and restored flag compatibility. The reviewe
 
 The two extra jobs cost 142.5 s of dispatch. They supplied a reusable bound on the failing test and several useful fixtures. The receiver still designed the controls, found the actual compatibility defect and consolidated overlapping tests. We have no measure of reviewer time saved. For the next compatibility change, ask the local author to compare two versions on the same input and name the differences the brief allows. The receiver can check that rule before trusting any resulting failures.
 
-[Plan, original submissions, checks, review and application records](../../results/check-first-216.json) · [Maintainer investigation](https://github.com/othercriteria/harness-lab/issues/216)
+[Plan, original submissions, checks, review and application records](../../results/check-first-216.json) · [Follow-up comparing two decoders](compare-first.md) · [Maintainer investigation](https://github.com/othercriteria/harness-lab/issues/216)

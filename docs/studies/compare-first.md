@@ -1,0 +1,52 @@
+# Can a local Maintainer specify a compatibility check?
+
+**Yes, on this change.** Before seeing an implementation, a local Maintainer supplied two inputs that exposed a regression in the incoming patch. The Worker had passed all seven of its tests. The local comparison also had its own failure mode, which mattered when evaluating a repair.
+
+## One input with two problems
+
+The [tool argument decoder](../../harness_lab/tools/arguments.py) already rejected literal `Infinity`. It accepted `1e999` because Python's JSON decoder converted it to an infinite float. We wanted to reject newly detected overflow while preserving the exact class and message of every existing error. This was a decoder contract change. We did not establish that any particular tool would have executed with an infinite argument.
+
+| Input | Original decoder | Worker proposal | Reviewed change |
+| --- | --- | --- | --- |
+| `1e999` | Positive infinity | Overflow error | Overflow error |
+| `{"a": 1e999, "a": 2}` | Duplicate field | Overflow error | Duplicate field |
+| `1e999 garbage` | Extra data at column 7 | Overflow error | Extra data at column 7 |
+
+The two lower rows were in the local author's suite. The Worker tested duplicate keys and overflow separately. Its new float hook raised during parsing, before either the duplicate check or the trailing data check could run.
+
+## Separate the examples from the judgment
+
+The receiver supplied a function interface and the requested behavior. The local author wrote a function selecting raw strings and a second function deciding whether an observed transition was allowed. It chose 31 inputs. Its rule compared prior errors exactly, inspected successful values for nonfinite floats and checked types, key order and signed zeros on successes that should stay unchanged.
+
+We sealed this submission before dispatching a fresh Worker. The receiver ran each decoder in its own sandbox. Another sandbox ran the author's rule on paired observations, without revision names. The receiver independently compared serialized results, allowing only successful decodes containing infinity to become the specified error. Both approaches used the same underlying observations.
+
+- **Input selection.** The local samples exposed 10 of 12 faulty variants reachable through strings, counting the unchanged base as one. They missed rejection of the largest finite float and sorting object keys. The author's multi-key example was already sorted.
+- **Judgment.** The rule agreed with the receiver on every original string transition, including both missed faults once we supplied the right inputs. The 24 preselected receiver strings overlapped the local set on eight inputs. Neither judge rejected the sound control.
+- **Scope.** A thirteenth fault affected only `bytearray`. The receiver had limited the author to strings. We checked 12 binary inputs independently. The initial proposal reproduced one preselected failure mechanism, so it adds a real instance of the failure, not a new class of fault.
+
+## Commissioning a repair
+
+After scoring the original submissions, we gave a fresh local adviser the submitted patch, handoff, test result and just the two discrepancies from the local comparison. It correctly diagnosed premature rejection and proposed checking the decoded tree recursively. A new Worker applied that advice and added tests. The repair passed every original comparison.
+
+Then we varied nesting depth. Three observations mattered.
+
+1. With 508 nested arrays, the local comparison raised `RecursionError` on both the repaired and expected outcomes. Treating this as evidence against the candidate would have been a false accusation.
+2. A separate probe decoded arrays without sending the resulting trees through the comparison. It inspected the leaf iteratively. The repair itself failed starting at 997 levels on this runtime. The base still accepted the finite example at 1,004 levels, the deepest we tried in this sweep. Exact thresholds depend on the runtime and call stack.
+3. Discovery ran nine repair tests. Running the file as a script ran seven. The Worker had appended two tests below `unittest.main()`, as in the [split assignment](sequential-assignments.md).
+
+The receiver kept the float hook, recorded overflow during parsing and deferred the error until decoding succeeded. This avoids traversing the tree again. The [five reviewed tests](../../tests/test_tool_arguments.py) ran through both entry points. They caught the original proposal, the repair and all 13 known faults after revision. These are regression tests informed by the faults.
+
+## What did this buy?
+
+| Fresh Swift-Inkling job | Dispatch through cleanup |
+| --- | ---: |
+| Design comparison | 65.2 s |
+| Implement | 35.3 s |
+| Advise on discrepancies | 31.3 s |
+| Repair | 32.3 s |
+
+This internal exercise used `apprentice-swift-32k-dspark7-v2` with experimental admission and no blind reference. All four jobs completed cleanly. The first two were planned in advance. The last two were an exploratory extension. The receiver selected the contract, froze controls, approved the repair request and retained application authority.
+
+The local comparison would have prevented accepting the first patch on the strength of its tests. The receiver had independently anticipated the failure, so we cannot claim a new discovery or a saving in review time. The next useful question is whether a small set of local examples suffices when the receiver has **not** already specified a detailed comparison rule. Keep the checker outcome separate from the candidate outcome, and retain the actual input and both observations when a check fails.
+
+[Briefs, samples, comparison rule, controls, sealed submissions and application](../../results/compare-first-216.json) · [Previous tests-first exercise](check-first.md) · [Local Maintainer investigation](https://github.com/othercriteria/harness-lab/issues/216)
