@@ -173,7 +173,14 @@ class PublicPinTests(unittest.TestCase):
                 public_conditions={
                     "json-fields": {
                         "path": "review.json",
-                        "fields": {"advice": {"max_chars": 500}},
+                        "fields": {
+                            "advice": {"max_chars": 500},
+                            "topics": {
+                                "min_items": 0,
+                                "max_items": 2,
+                                "item_enum": ["checkout", "preparation"],
+                            },
+                        },
                     }
                 },
             )

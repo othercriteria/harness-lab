@@ -20,6 +20,63 @@ VALID = {"action": "read", "summary": "café!", "evidence": ["x", "y"]}
 
 
 class JSONFieldsTests(unittest.TestCase):
+    def test_array_choices_restrict_only_that_field(self):
+        rule = {"min_items": 0, "max_items": 2, "item_enum": ["A", "b.2", "c"]}
+        fields = FIELDS | {"keys": rule}
+
+        def validate(keys):
+            json_fields.validate(json.dumps(VALID | {"keys": keys}).encode(), fields)
+
+        for keys in ([], ["b.2"], ["c", "A"]):
+            validate(keys)
+        for keys, error in (
+            (["A", "a"], r"keys\[1\] must be one of A, b.2, c"),
+            (["b.2 "], "must be one of"),
+            (["A", "A"], "distinct"),
+            (["A", "b.2", "c"], "maximum 2"),
+            ("A", "array of strings"),
+            ([[]], "nonblank"),
+        ):
+            with self.subTest(keys=keys), self.assertRaisesRegex(ValueError, error):
+                validate(keys)
+
+    def test_array_choices_share_scalar_identifier_and_size_limits(self):
+        def declare(rule):
+            return parse_conditions(
+                {"json-fields": {"path": "out.json", "fields": {"keys": rule}}}
+            )
+
+        bounds = {"min_items": 0, "max_items": 1}
+        for values in (
+            None,
+            [],
+            "x",
+            ["x", "x"],
+            ["a/b"],
+            ["x" * 81],
+            [1],
+            [str(i) for i in range(33)],
+        ):
+            for rule in ({"enum": values}, bounds | {"item_enum": values}):
+                with self.subTest(rule=rule), self.assertRaises(ValueError):
+                    declare(rule)
+        menu = {"item_enum": ["x"]}
+        for change in (
+            {},
+            {"max_items": 1},
+            bounds | {"max_items": 2},
+            bounds | {"min_items": True},
+            bounds | {"enum": ["x"]},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                declare(menu | change)
+        rule = bounds | {"item_enum": [str(i).zfill(80) for i in range(32)]}
+        declare(rule)
+        with self.assertRaisesRegex(ValueError, "4096 bytes"):
+            parse_conditions(
+                {"json-fields": {"path": "out.json", "fields": {"a": rule, "b": rule}}}
+            )
+
     def test_only_exact_declared_fields_and_types(self):
         def validate(row):
             json_fields.validate(json.dumps(row).encode(), FIELDS)

@@ -1,9 +1,16 @@
 """Offline replay of receiver facts, independent of the adviser's conclusion."""
 
 import json
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from copy import deepcopy
 from importlib import import_module
+from io import StringIO
+from pathlib import Path
+
+from harness_lab.tools.static_review import check_write
+from harness_lab.verification.json_fields import check
 
 refs = import_module("examples.maintainer-decisions.references")
 
@@ -95,3 +102,38 @@ class ReferenceTests(unittest.TestCase):
         linked["advice"]["evidence"] = "Nothing supplied"
         with self.assertRaisesRegex(ValueError, "artifact"):
             refs.check_artifact(linked)
+
+    def test_restrict_citations_to_this_packets_public_identifiers(self):
+        case, _, _, failed = refs.replay()["split-5"]
+        basis = self.static["jobs"][case["basis"]]
+        fields = deepcopy(basis["shape"]["json-fields"]["fields"])
+        keys = list(case["links"])
+        fields["citations"] = {
+            "min_items": 1,
+            "max_items": len(keys),
+            "item_enum": keys,
+        }
+        report = failed["advice"]
+        self.assertEqual(len(failed["unknown_keys"]), 3)
+        self.assertIn("D", self.cases["reply-5"]["links"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "review.json"
+            for citations in (report["citations"], ["D"], ["I", "R"]):
+                with self.subTest(citations=citations):
+                    data = json.dumps(report | {"citations": citations})
+                    arguments = {"path": path.name, "content": data}
+                    # Keep the incorrect factual judgment even in the valid subset.
+                    path.write_text(data)
+                    with redirect_stdout(StringIO()) as output:
+                        status = check(path, fields)
+                    if citations == ["I", "R"]:
+                        check_write(arguments, fields)
+                        self.assertEqual(status, 0)
+                    else:
+                        with self.assertRaises(ValueError) as error:
+                            check_write(arguments, fields)
+                        self.assertEqual(status, 1)
+                        self.assertIn(
+                            "citations[0] must be one of Q, R, I", str(error.exception)
+                        )
+                        self.assertIn(str(error.exception), output.getvalue())

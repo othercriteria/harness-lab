@@ -10,6 +10,19 @@ from harness_lab.delegation.artifacts import digest, encoded, relative_path
 from harness_lab.verification import json_fields, memo_length
 
 
+def validate_enum(name, values):
+    if (
+        not isinstance(values, list)
+        or not 1 <= len(values) <= 32
+        or not all(
+            isinstance(v, str) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", v)
+            for v in values
+        )
+        or len(set(values)) != len(values)
+    ):
+        raise ValueError(f"Expected distinct enum identifiers for {name}")
+
+
 def validate_fields(fields):
     if not isinstance(fields, dict) or not 1 <= len(fields) <= 32:
         raise ValueError("json-fields requires 1 to 32 fields")
@@ -19,29 +32,28 @@ def validate_fields(fields):
         if not isinstance(rule, dict):
             raise ValueError(f"Invalid rule for {name}")
         if rule.keys() == {"enum"}:
-            values = rule["enum"]
-            if (
-                not isinstance(values, list)
-                or not 1 <= len(values) <= 32
-                or not all(
-                    isinstance(v, str) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,80}", v)
-                    for v in values
-                )
-                or len(set(values)) != len(values)
-            ):
-                raise ValueError(f"Expected distinct enum identifiers for {name}")
+            validate_enum(name, rule["enum"])
         elif rule.keys() == {"max_chars"}:
             limit = rule["max_chars"]
             if type(limit) is not int or not 1 <= limit <= json_fields.MAX_BYTES:
                 raise ValueError(f"Invalid max_chars for {name}")
-        elif rule.keys() == {"min_items", "max_items"}:
+        elif rule.keys() in (
+            {"min_items", "max_items"},
+            {"min_items", "max_items", "item_enum"},
+        ):
             low, high = rule["min_items"], rule["max_items"]
+            limit = 256
+            if "item_enum" in rule:
+                validate_enum(name, rule["item_enum"])
+                limit = len(rule["item_enum"])
             if (
                 type(low) is not int
                 or type(high) is not int
-                or not 0 <= low <= high <= 256
+                or not 0 <= low <= high <= limit
             ):
-                raise ValueError(f"Invalid array bounds for {name}")
+                raise ValueError(
+                    f"Invalid array bounds for {name}, expected 0 <= min_items <= max_items <= {limit}"
+                )
         else:
             raise ValueError(f"Unknown JSON field rule for {name}")
     if len(encoded(fields)) > 4096:
@@ -69,11 +81,14 @@ class Condition:
     def description(self):
         if self.name == "memo-length":
             return f"valid UTF-8 with at most {self.rule['max_words']} whitespace-separated words (Python Unicode whitespace)"
-        return (
+        description = (
             f"a UTF-8 JSON object of at most {json_fields.MAX_BYTES} bytes with exactly these fields: "
             + encoded(self.rule["fields"]).decode()
             + ". Use nonblank strings for max_chars, one listed string for enum, and distinct nonblank strings in arrays"
         )
+        if any("item_enum" in rule for rule in self.rule["fields"].values()):
+            description += ". For arrays with item_enum, use only the exact identifiers listed for that field"
+        return description
 
     def verifier_check(self):
         return {

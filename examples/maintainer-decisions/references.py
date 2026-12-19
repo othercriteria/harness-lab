@@ -7,7 +7,6 @@ from copy import deepcopy
 from pathlib import Path
 
 from harness_lab.delegation.artifacts import digest, encoded, relative_path
-from harness_lab.delegation.contract import public_contract_id
 from harness_lab.verification.json_fields import validate
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
@@ -15,6 +14,9 @@ EARLIER = RESULTS / "maintainer-requests-453.json"
 STATIC = RESULTS / "static-review-410.json"
 STUDY = RESULTS / "evidence-references-455.json"
 IDENTITY = ("job_id", "package_id", "snapshot_id", "artifact_sha256")
+# The contract includes the checker bytes frozen for #410 and #455. Use the
+# digest of harness_lab/verification/json_fields.py at a2edb25 for replay only.
+STUDY_CHECKER = "71142f43f5e1b98624bd36b53fbf467dcaeb587fe08ff19932a28ac02d151f7a"
 
 
 def packet(value):
@@ -217,8 +219,18 @@ def check_report(row, case, basis, *, linked, scoped=False):
             subject=case["claim"]["subject"] if scoped else None,
         )
     profile = "static-review-v1"
-    contract = public_contract_id(
-        snapshot, brief, public_conditions=shape, tool_profile=profile
+    contract = digest(
+        encoded(
+            {
+                "snapshot_id": snapshot,
+                "brief_sha256": digest(brief.encode()),
+                "public_conditions": {
+                    "json-fields": shape["json-fields"]
+                    | {"checker_sha256": STUDY_CHECKER}
+                },
+                "tool_profile": profile,
+            }
+        )
     )
     if (
         row["inputs"] != inputs
