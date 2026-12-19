@@ -112,7 +112,11 @@ class ProgressReminder:
             return False
         if self.cycles == self.checked_cycles:
             return False
-        if self.started is None or env.agent_deadline != self.deadline:
+        if (
+            self.started is None
+            or self.deadline is None
+            or env.agent_deadline != self.deadline
+        ):
             raise ValueError("Missing or changed original progress-reminder clock")
         now = time.monotonic()
         elapsed, remaining = now - self.started, self.deadline - now

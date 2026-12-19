@@ -9,11 +9,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import harness_lab.tools.run_checks as run_checks
 from harness_lab.context import recovery as fresh
 from harness_lab.context import resumption_digest
-import harness_lab.tools.run_checks as run_checks
-from harness_lab.runtime.control import DeadlineExceeded
 from harness_lab.context.observations import ObservationHistory
+from harness_lab.runtime.control import DeadlineExceeded
 
 POLICY = {"after_elapsed_agent_fraction": 0.5, "min_remaining_agent_seconds": 180}
 

@@ -90,22 +90,23 @@ def _nonfinite(value):
 def inspect_trial(directory):
     """Return a JSON-compatible report; directory access errors propagate."""
     directory = Path(directory)
-    paths = sorted(
-        (path for path in directory.iterdir() if CHECKPOINT_NAME.fullmatch(path.name)),
-        key=lambda path: (int(CHECKPOINT_NAME.fullmatch(path.name)[1]), path.name),
+    checkpoints = sorted(
+        (int(match[1]), path)
+        for path in directory.iterdir()
+        if (match := CHECKPOINT_NAME.fullmatch(path.name))
     )
     counts = dict.fromkeys((
         "checkpoint_file_count", "report_count", "missing_progress_count",
         "malformed_record_count", "malformed_report_count", "unreadable_file_count",
     ), 0)
-    counts["checkpoint_file_count"] = len(paths)
+    counts["checkpoint_file_count"] = len(checkpoints)
     diagnostics, reports, report_files = [], [], []
 
     def diagnostic(path, kind, message):
         counts[kind + "_count"] += 1
         diagnostics.append({"file": path.name, "kind": kind, "message": message})
 
-    for path in paths:
+    for _, path in checkpoints:
         try:
             if not stat.S_ISREG(path.lstat().st_mode):
                 raise OSError("checkpoint is not a regular file (symlinks are not followed)")
@@ -134,7 +135,7 @@ def inspect_trial(directory):
         reports.append(record["progress"])
         report_files.append(path.name)
     counts["report_count"] = len(reports)
-    if not paths:
+    if not checkpoints:
         diagnostics.append({"file": None, "kind": "no_checkpoints", "message": "no accepted checkpoint filenames found"})
     return {
         "counts": counts,

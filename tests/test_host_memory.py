@@ -6,7 +6,6 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-
 from harness_lab.runtime import host_memory
 
 MEMINFO = """\

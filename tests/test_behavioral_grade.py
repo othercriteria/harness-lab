@@ -10,10 +10,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from harness_lab.verification import behavioral as grade
 from harness_lab.runtime.control import UnsafeCleanup
 from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 from harness_lab.task_graders import issue_selection
+from harness_lab.verification import behavioral as grade
 from harness_lab.verification.json_values import json_equal
 
 

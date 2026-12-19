@@ -14,8 +14,10 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from harness_lab.operator.checks import add_jobs
 from harness_lab.runtime.protocol import requires_outer_adjudication
 from harness_lab.runtime.protocol import tasks as task_names
 from harness_lab.runtime.sources import manifest
@@ -64,6 +66,7 @@ def run_suite(workspace, suite):
             "status": "timeout",
             "wall_seconds": time.monotonic() - started,
         }
+    result: dict[str, object]
     try:
         result = json.loads(process.stdout)
     except json.JSONDecodeError:
@@ -160,6 +163,7 @@ def check_task(task):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    add_jobs(parser)
     parser.add_argument("--report", type=Path, help="New JSON report path")
     parser.add_argument(
         "--host-eligible",
@@ -169,16 +173,21 @@ def main():
     args = parser.parse_args()
     if args.report and args.report.exists():
         parser.error("report already exists; use a fresh path")
-    tasks = []
+    selected = []
     deferred = {}
     for name in task_names(ROOT):
         task = ROOT / "tasks" / name
-        if args.host_eligible:
-            reason = separate_evaluation(json.loads((task / "task.json").read_text()))
-            if reason:
-                deferred[task.name] = reason
-                continue
-        tasks.append(check_task(task))
+        reason = separate_evaluation(json.loads((task / "task.json").read_text()))
+        if reason:
+            if not args.host_eligible:
+                raise ValueError(f"{name} requires {reason}; host execution refused")
+            deferred[name] = reason
+        else:
+            selected.append(task)
+    # Each task owns a temporary tree and runs its suites in child processes.
+    # Keep baseline and reference ordered within a task and report in catalog order.
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        tasks = list(pool.map(check_task, selected))
     report = {
         "schema_version": 1,
         "kind": "trusted-fixture-validation",

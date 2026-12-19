@@ -19,9 +19,10 @@ class Dispatched(Exception):
 
 class HarborWarmupTests(unittest.TestCase):
     def test_mixed_image_batch_repair_names_the_tool_and_executes_nothing(self):
+        from unittest.mock import Mock
+
         from harness_lab.runtime.mini_bootstrap import FormatError
         from harness_lab.tools.finish_attempt import actions
-        from unittest.mock import Mock
 
         image = {
             "id": "v",
@@ -53,6 +54,7 @@ class HarborWarmupTests(unittest.TestCase):
         with patch.object(sys, "path", [str(example), *sys.path]):
             worker = import_module("examples.harbor-terminus.worker_loop")
         from types import SimpleNamespace
+
         from harness_lab.runtime.control import UnsafeCleanup
 
         with tempfile.TemporaryDirectory() as root:

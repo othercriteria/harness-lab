@@ -11,13 +11,27 @@ repository root. The flake checks its five tool versions against the CI pins.
 
 | Command | What it runs |
 | --- | --- |
-| `poe lint` | Ruff 0.16.4 with rules E4, E7, E9, F, I and UP on the shared package, all Python files in `scripts/`, selected checkpoint tests, the portable test list and the ATIF replay example. |
-| `poe typecheck` | ty on the checkpoint policy, its evidence auditor and the focused policy tests. The live controller also consumes the same parsed policy. |
-| `poe test` | The portable Python unittest selection in `tests/portable.py`. |
-| `poe check` | Lint, type checking and the portable Python tests. |
-| `poe coverage` | The same Python test selection under coverage.py, with statement and branch measurements for `harness_lab/` and `scripts/` and a per-module report. |
+| `poe lint` | Ruff on `harness_lab/`, `scripts/`, all of `tests/` and the ATIF replay example. Also check `examples/` and `tasks/` for likely execution errors without rewriting pinned files. |
+| `poe typecheck` | Run ty on the operator, evidence and progress packages, selected campaign and checkpoint code, the test runner and focused tests. The exact list lives in [pyproject.toml](../pyproject.toml) in the Poe `typecheck` task. |
+| `poe test` | Run the portable Python selection in [tests/portable.py](../tests/portable.py) in parallel with the standard library. |
+| `poe check` | Lint, type checking and portable Python tests. |
+| `poe test-js` | Run the pi image cycle and Observatory rendering tests with Node. |
+| `poe coverage` | Run the portable Python selection serially under coverage.py, with statement and branch measurements for `harness_lab/` and `scripts/`. |
 
-Use `node tests/test_observe_ui.js` for the separate Observatory rendering checks.
+The [runner](../tests/run.py) uses up to eight processes by default, bounded by
+Python’s available CPU count. Use `poe test -j 2` to share a machine or
+`poe test -j 1` for ordinary serial unittest output. For a single test or
+module, use `python -S -m unittest -v tests.test_runner`. To profile the
+portable suite, run `python -S -m unittest --durations 15 tests.portable`.
+
+Register a portable test module once in `tests/portable.py`. For tests that need
+the locked environment, a full clone or live services, record the exclusion in
+`tests/test_unittest_order.py`. It checks for missing modules and unaccounted
+classes in partially selected modules. Keep module and class fixtures together.
+Each process can run multiple modules, so clean up
+state and avoid shared paths, fixed ports and assumptions about module order.
+Spawned processes import test classes by name. Create resources in fixtures
+instead of attaching unpicklable objects to cases during discovery.
 
 CI records covered and total statements and branches in each run summary.
 Compare runs with the same test selection and source scope. The report measures
@@ -57,22 +71,25 @@ to install the runtime needed by full test discovery. If the workstation’s
 shared uv cache is unavailable, use `uv sync --locked --cache-dir .cache/uv`.
 Then run `./lab check` from the repository root.
 
-The command runs the same maintained lint and type checks as CI, a Ruff pass
-for syntax and likely execution errors across `scripts/`, `tasks/` and
-`tests/`, and full Python test discovery using the checkout’s virtual
-environment. Live cgroup tests require explicit opt-in via
-`MEMORY_SCOPE_LIVE_ROOT` and ordinarily appear as skipped. The fixture stage
-runs the trusted authored starters and references against their public and
-acceptance suites, checks expected test counts and outcomes, and verifies the
-fixture bytes remain intact. It names each task requiring isolated evaluation
-or outer adjudication. Those tasks have no host validation result. A failed
-stage returns a nonzero exit status. To inspect the fixture test counts and
+The command runs the shared lint, type and Node checks, then full Python
+discovery using the checkout’s virtual environment. Use `./lab check -j 1`
+to serialize both Python tests and fixture checks. Setting
+`MEMORY_SCOPE_LIVE_ROOT` or `LAB_TEST_HOST_GUARD=1` enables live host tests
+and forces serial Python discovery. Those tests ordinarily appear as skipped.
+
+The fixture stage runs independent eligible tasks concurrently and reports
+them in catalog order. Within each task it runs the trusted authored starter
+and reference in order, each in a separate temporary workspace. It checks
+public and acceptance suite counts, outcomes and unchanged fixture bytes. It
+names each task requiring isolated evaluation or outer adjudication. Those
+tasks have no host validation result. A failed stage returns a nonzero exit
+status. To inspect the fixture test counts and
 outcomes, run `python scripts/check_fixtures.py --host-eligible --report fixture-report.json`.
 
-For a repository-wide style inventory, run `ruff check scripts tasks tests` and
-`ruff format --check scripts tasks tests` separately. Both include historical
-source and frozen fixtures with known style differences. Preserve their
-recorded bytes when addressing findings.
+For a wider inventory, run `ty check harness_lab`, `ruff check examples tasks`
+and `ruff format --check harness_lab scripts tests examples tasks` separately.
+These commands reach beyond the enforced checks and include historical
+source and frozen fixtures. Preserve their recorded bytes when addressing findings.
 
 ## Importing shared Python code
 

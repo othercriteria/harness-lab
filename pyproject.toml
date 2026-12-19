@@ -22,14 +22,48 @@ executor.type = "simple"
 harbor-stop = { cmd = "python -BS -m examples.harbor-terminus.maintainer", help = "Inspect or request a Maintainer stop for one live Harbor Worker" }
 harbor-register = { cmd = "python -BS -m harness_lab.observatory.harbor_registry", help = "Register a selected Harbor panel in a local Observatory registry" }
 harbor-setup = { cmd = "python examples/harbor-terminus/setup_tasks.py", help = "Fetch pinned Terminal-Bench tasks and run offline Harbor controls" }
-lint.help = "Run Ruff on the package, scripts, selected tests and replay example"
-lint.cmd = """
-ruff check harness_lab scripts
-tests/test_checkpoint_policy.py tests/test_context_checkpoint.py tests/portable.py examples/replaying-worker-trace
+lint.help = "Lint maintained Python and check examples and fixtures for execution errors"
+lint.sequence = [
+    { cmd = "ruff check harness_lab scripts tests examples/replaying-worker-trace" },
+    { cmd = "ruff check --select E9,F63,F7,F82 examples tasks" },
+]
+test = { cmd = "python -S -m tests.run", help = "Run portable Python tests in parallel (-j 1 for serial)" }
+test-js.help = "Run the pi image cycle and Observatory rendering tests with Node"
+test-js.sequence = [
+    { cmd = "node tests/test_pi_image_cycle.mjs" },
+    { cmd = "node tests/test_observe_ui.js" },
+]
+typecheck.help = "Check types in the operator, campaign setup, evidence, progress and test tooling"
+# Keep this list local to the gate. A global ty src.include would also
+# narrow an explicit package-wide audit such as ty check harness_lab.
+typecheck.cmd = """
+ty check
+harness_lab/bounded_diff.py
+harness_lab/call_budget.py
+harness_lab/context/checkpoint_policy.py
+harness_lab/evidence
+harness_lab/operator
+harness_lab/progress
+harness_lab/runtime/campaign.py
+harness_lab/runtime/cli.py
+harness_lab/runtime/config_capture.py
+harness_lab/runtime/protocol.py
+harness_lab/runtime/sources.py
+harness_lab/verification/fixtures.py
+tests/portable.py
+tests/run.py
+tests/test_campaign_startup.py
+tests/test_check_fixtures.py
+tests/test_checkpoint_policy.py
+tests/test_citation_render.py
+tests/test_config_capture.py
+tests/test_evidence_contract.py
+tests/test_progress_reminder.py
+tests/test_progress_reports.py
+tests/test_runner.py
+tests/test_script_interfaces.py
+tests/test_unittest_order.py
 """
-test = { cmd = "python -S -m unittest tests.portable", help = "Run the portable Python tests" }
-typecheck.help = "Check types at the checkpoint policy and audit boundary"
-typecheck.cmd = "ty check harness_lab/context/checkpoint_policy.py harness_lab/evidence/checkpoint.py tests/test_checkpoint_policy.py"
 check = { sequence = ["lint", "typecheck", "test"], help = "Run lint, type checking and portable tests" }
 install-hooks = { cmd = "pre-commit install", help = "Opt this checkout into lint and type checks at commit time" }
 coverage.help = "Measure statement and branch coverage for the portable tests"

@@ -39,6 +39,7 @@ delegation/artifacts.py
 delegation/trial_evidence.py
 runtime/__init__.py
 operator/__init__.py
+operator/checks.py
 operator/cli.py
 operator/doctor.py
 operator/docs_spacing.py

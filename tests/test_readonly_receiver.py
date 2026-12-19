@@ -1,13 +1,12 @@
 """Exercise the operator's real mount view on ordinary and linked worktrees."""
 
 import errno
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
-
+from pathlib import Path
 
 WRAPPER = Path(__file__).resolve().parents[1] / "scripts/with-readonly-receiver"
 
