@@ -50,3 +50,24 @@ This internal exercise used `apprentice-swift-32k-dspark7-v2` with experimental 
 The local comparison would have prevented accepting the first patch on the strength of its tests. The receiver had independently anticipated the failure, so we cannot claim a new discovery or a saving in review time. The next useful question is whether a small set of local examples suffices when the receiver has **not** already specified a detailed comparison rule. Keep the checker outcome separate from the candidate outcome, and retain the actual input and both observations when a check fails.
 
 [Briefs, samples, comparison rule, controls, sealed submissions and application](../../results/compare-first-216.json) · [Previous tests-first exercise](check-first.md) · [Local Maintainer investigation](https://github.com/othercriteria/harness-lab/issues/216)
+
+## Six examples for Observatory
+
+We tried a less prescriptive request. A binary file in a delegated patch made Observatory abandon compaction of neighboring text. We asked for compact text alongside binary notices, keeping the stored patch and the conservative fallback for incomplete or unrecognized input.
+
+This time the local Maintainer could choose up to six examples and specify the exact display and label for each. We ran its generator against the original code in isolation and saved the resulting data before dispatching a separate Worker. Both used the same Swift-Inkling recipe as the decoder study under experimental admission. The author cost 84.0 s of dispatch and the implementer 48.8 s. Both completed cleanly.
+
+**The useful idea was to reuse an existing answer.** Compact a text patch alone with the old code. Prefix the input and expected output with the same binary notice. The notice should survive verbatim, and the text should compact exactly as before. The author also surfaced a judgment call. Does the notice itself make the view mixed? Before seeing the patch, the receiver chose the author's proposed interpretation. The UI says “Compact and recorded hunks,” so only text hunks count.
+
+| Check | Base | Submitted | Reviewed |
+| --- | ---: | ---: | ---: |
+| Local examples, two affected and four unchanged | 4/6 | 6/6 | 6/6 |
+| Receiver examples, shared budget and malformed input | 5/6 | 4/6 | 6/6 |
+
+The positive examples exposed the original problem and made the desired change easy to inspect. The author's negative examples used plain text. None tested a malformed binary notice. The submitted pattern accepted almost anything in braces, including empty metadata and a negative file size. The receiver limited recognition to the producer's quoted name and flat metadata format, and replaced the Worker's abbreviated test hashes with real notices from the producer.
+
+Both implementations gave identical displays on 16 complete archived delegated previews with binary notices. Three became compact, ten mixed and three stayed recorded. Total displayed size fell from 312,765 to 223,624 bytes. Every notice and its position relative to file headers survived. This private sample established usefulness on actual records. It missed both parser defects.
+
+The receiver avoided writing a second compactor. Reviewing the six predictions still took judgment, and the receiver supplied six further checks. A useful next request would ask for one near miss for each proposed change, such as a valid notice with one field damaged. There is no evidence yet of a net saving in review time.
+
+[Original examples, receiver additions, reviewed application and replay totals](../../results/mixed-preview-216.json) · [Inspect a review diff](../delegation-artifacts.md#reviewing-separated-edits-in-observatory)

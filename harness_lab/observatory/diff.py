@@ -1,6 +1,7 @@
 """Read-only review of complete changed-span patches emitted by bounded_diff."""
 
 import difflib
+import json
 import re
 
 from ..bounded_diff import span_range
@@ -11,6 +12,26 @@ HEADER = re.compile(
     r"@@ -([0-9]{1,9})(?:,([0-9]{1,9}))? \+([0-9]{1,9})(?:,([0-9]{1,9}))? @@\n"
 )
 BEFORE = re.compile(r"--- before/([a-zA-Z0-9_./-]{1,512})\n")
+# Recognize the flat metadata emitted by bounded_diff without parsing arbitrary
+# nested JSON from the preview. A missing side denotes creation or deletion.
+_SIDE = r'(?:null|\{"bytes": (?:0|[1-9][0-9]*), "sha256": "[0-9a-f]{64}"\})'
+_BINARY_METADATA = re.compile(
+    r'\{"before": (' + _SIDE + r'), "after": (' + _SIDE + r")\}\n"
+)
+
+
+def _binary_notice(line):
+    if not line.startswith('Binary file "'):
+        return False
+    # The quoted filename can itself contain the delimiter.
+    name, _, metadata = line.removeprefix("Binary file ").rpartition(" changed: ")
+    match = _BINARY_METADATA.fullmatch(metadata)
+    if not match or match[1] == match[2]:
+        return False
+    try:
+        return json.dumps(json.loads(name)) == name
+    except ValueError:
+        return False
 
 
 def _compact_hunks(old, new, old_start, new_start):
@@ -46,6 +67,10 @@ def review_diff(recorded, truncated):
     result = []
     while pos < len(lines):
         start = pos
+        if _binary_notice(lines[pos]):
+            result.append(lines[pos])
+            pos += 1
+            continue
         before = BEFORE.fullmatch(lines[pos])
         if (
             not before

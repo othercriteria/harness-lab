@@ -25,6 +25,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 - [A prospective local Maintainer](prospective-maintainer.md) plans and reviews a real trace reader change, then revisits its advice after one failing example.
 - [Acceptance checks before implementation](check-first.md) compare tests written by a local Maintainer with Worker coverage on two changes. Both suites missed a compatibility regression.
 - [Comparing two decoders](compare-first.md) follows a local comparison that caught a real regression through diagnosis, repair and a second failure at the edge of the checker's own capabilities.
+- [Six examples for Observatory](compare-first.md#six-examples-for-observatory) tests whether a local Maintainer can turn a short change request into reviewable expectations.
 - [Terminal-Bench studies](../../examples/harbor-terminus/README.md#experiments-by-question) separate the upstream verifier, transfer conditions and independent checks. [Worker controls](../../examples/worker-default-comparison/README.md) explore changes to the harness.
 
 For earlier Flint and Tinfield screens, dispatch and serial retry studies, and superseded procedures, use [the earlier docs tree](https://github.com/othercriteria/harness-lab/tree/619daa2ac66ac3af14d5cef0e4a4530400c92f0b/docs) or `git log --all -- docs/`. Historical recipes and timings describe their original conditions.

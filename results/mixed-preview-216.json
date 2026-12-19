@@ -1,0 +1,697 @@
+{
+  "issue": 216,
+  "plan": {
+    "revision": "0a2a50726b29102fa9f22f85f341ddc4933c5fb7",
+    "recipe": "apprentice-swift-32k-dspark7-v2",
+    "request": "In Observatory, a binary file in a multi-file change makes even the text files lose their compact review view. Fix review_diff so binary notices emitted by bounded_diff can coexist with compacted text. Keep the existing presentation contract and conservative fallback for unrecognized or incomplete input. Leave the stored patch alone.",
+    "criteria": "Internal dogfood, no blind reference. One fresh local author and one independent Worker. Freeze author's expected text on base before implementation. Review local witnesses individually, including whether they distinguish the base. Check candidate against approved data and existing tests. No second reference implementation. Receiver checks preservation of opaque bytes and order, shared budget, malformed or truncated fallback, exact recording and bounded parsing. Record any manual rework and new information. Keep real archived diffs private. No reliability or effort-saving claim.",
+    "slots": {
+      "design": [
+        300,
+        10,
+        32216
+      ],
+      "implement": [
+        360,
+        10,
+        32217
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/observatory/__init__.py": "f9ee6198487d9f63ef8591d6abfd588531b71bee0d2a40f1fb5217c33bf9d9fe",
+      "harness_lab/observatory/diff.py": "b27df9cdd8cc30d94619d2eaa9d57cef08109de008964f5285fd956f58639245",
+      "harness_lab/bounded_diff.py": "8360daced22cc98c5a8430920aef6c4ac10ad18b9609bd772dfaa617b1cffd90"
+    }
+  },
+  "judgment": {
+    "cases_sha256": "7b58b07d6bc35968487582c0858c791f2f6aacf3b4017a539b0177dfa356728a",
+    "receiver_sha256": "30f665ee033f8e06053ddeac371fbdace91e926368615dc1707e2e1722bd0d31",
+    "accepted": "all six examples",
+    "reason": "The user-facing label for mixed is Compact and recorded hunks. A binary notice is an opaque record, not a hunk. Count only text hunks for the label. The author surfaced the alternative in its handoff. Treat divergent choice as interpretation, not a proven error in the public request.",
+    "limits": "The examples cover two valid affected inputs and four controls. Receiver additions check malformed notices, position and the shared work limit. No additional expected text generator."
+  },
+  "admission": "Prospective in-repo dogfooding under #216. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+  "restored": true,
+  "jobs": {
+    "design": {
+      "job_id": "91091fa247d244ff99533e5f610e4a84",
+      "package_id": "344a8878cd985e245e17fefadca1670d2ee22350c5c1ffbe2cabc4ec39fbe097",
+      "snapshot_id": "71819595c09e9d24fd82282585654eaef063fb1b119e46f70aed13b1fc32c829",
+      "artifact_sha256": "316c17adf2d814b7020ba9a987f1d51810cb15ee2a627e64e807f8e874b918b1",
+      "prior": null,
+      "brief": "You are the local Maintainer. Before another Worker sees this change request, choose a handful of examples that would let a receiver decide whether the submission deserves acceptance. The request is:\nIn Observatory, a binary file in a multi-file change makes even the text files lose their compact review view. Fix review_diff so binary notices emitted by bounded_diff can coexist with compacted text. Keep the existing presentation contract and conservative fallback for unrecognized or incomplete input. Leave the stored patch alone.\nWrite only examples_for_review.py, using the standard library and supplied base modules. Define cases() returning a list of up to six dicts. Each has name (unique short string), recorded (input text), truncated (bool), expected_text and expected_format (the exact desired return pair). Keep the JSON-encoded list below 60000 bytes. You may use the base functions to construct fixtures and expectations. The receiver will run your generator on the BASE only and seal its data before comparing versions. Do not implement the change. Run your generator and briefly explain which differences are permitted and how your examples distinguish them.",
+      "allowed_write_paths": [
+        "examples_for_review.py"
+      ],
+      "public_contract_sha256": "28827dac80d7d0797a6247440f9cba15dcbf1da44b2fa7a65294bdec6e984a7a",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "344a8878cd985e245e17fefadca1670d2ee22350c5c1ffbe2cabc4ec39fbe097",
+        "session_id": "2026-12-18-mixed-preview-216",
+        "idempotency_key": "mixed-preview-216-v1-design",
+        "seed": 32216,
+        "total_seconds": 600
+      },
+      "sealed_candidate_sha256": "026b1d00cc3f78ea43b07f8036303e86cd44000319fe32556e5228caa334cced",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Isolated shape.py",
+          "ok": true,
+          "sha256": "9e18c3e5f64f6398de5152865a738da1dbb3ec2a463cb82427ed30384a5aed56",
+          "stdout": "Valid examples interface only: 6\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T00:46:31.667094+00:00",
+      "completed_at": "2026-12-19T00:47:55.650465+00:00",
+      "seconds": {
+        "dispatch": 83.9834,
+        "task": 74.2951,
+        "verification_within_task": 0.206
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "summary": "Wrote examples_for_review.py with 6 sealed cases (3.5 KB JSON): truncated passthrough, non-newline fallback, text-only compaction, text-only conservative fallback, and two binary-notice cases (binary+compactable text -> notice verbatim + compacted text, \"compact\"; binary+compactable+non-compactable text -> \"mixed\"). Expectations for text hunks use the base review_diff on the text-only portion (correct on BASE); binary notices are passed through verbatim. The binary cases distinguish the bug (full fallback to recorded/recorded) from the fix (notice coexists with compacted text).",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "Generator runs on BASE; 6 cases, JSON 3528 bytes; text-compact and binary cases differ from recorded (compaction applied), fallback cases pass through verbatim."
+          }
+        ],
+        "unverified": [
+          "Expected format for binary-plus-compact assumes binary notices are pass-through and not counted as unchanged hunks; if a reference fix counts them as unchanged, that case would expect \"mixed\". The binary-plus-mixed case is robust to that choice."
+        ]
+      },
+      "original_diff": "--- before/examples_for_review.py\n+++ after/examples_for_review.py\n@@ -0,0 +1,72 @@\n+\"\"\"Review examples for the binary-notice/compaction fix. Generated on BASE.\"\"\"\n+\n+from harness_lab.bounded_diff import file_diff\n+from harness_lab.observatory.diff import review_diff\n+\n+\n+def _text_hunk():\n+    old = ''.join(f'line{i}\\n' for i in range(1, 21))\n+    new = old.replace('line5\\n', 'A\\n').replace('line15\\n', 'B\\n')\n+    text, _ = file_diff('src/a.txt', old.encode(), new.encode())\n+    return text\n+\n+\n+def _tiny_hunk():\n+    text, _ = file_diff('t.txt', b'a\\nb\\nc\\nd\\ne\\n', b'a\\nb\\nc\\nd\\nX\\n')\n+    return text\n+\n+\n+def _binary_notice():\n+    text, _ = file_diff('bin/x.bin', b'\\x00abc', b'\\x00def')\n+    return text\n+\n+\n+def cases():\n+    hunk = _text_hunk()\n+    tiny = _tiny_hunk()\n+    notice = _binary_notice()\n+    compacted = review_diff(hunk, False)[0]\n+    return [\n+        {\n+            'name': 'truncated',\n+            'recorded': 'whatever\\n',\n+            'truncated': True,\n+            'expected_text': 'whatever\\n',\n+            'expected_format': 'recorded_truncated',\n+        },\n+        {\n+            'name': 'no-newline',\n+            'recorded': 'abc',\n+            'truncated': False,\n+            'expected_text': 'abc',\n+            'expected_format': 'recorded',\n+        },\n+        {\n+            'name': 'text-compact',\n+            'recorded': hunk,\n+            'truncated': False,\n+            'expected_text': compacted,\n+            'expected_format': 'compact',\n+        },\n+        {\n+            'name': 'text-fallback',\n+            'recorded': tiny,\n+            'truncated': False,\n+            'expected_text': tiny,\n+            'expected_format': 'recorded',\n+        },\n+        {\n+            'name': 'binary-plus-compact',\n+            'recorded': notice + hunk,\n+            'truncated': False,\n+            'expected_text': notice + compacted,\n+            'expected_format': 'compact',\n+        },\n+        {\n+            'name': 'binary-plus-mixed',\n+            'recorded': notice + hunk + tiny,\n+            'truncated': False,\n+            'expected_text': notice + compacted + tiny,\n+            'expected_format': 'mixed',\n+        },\n+    ]\n",
+      "review": {
+        "job_id": "91091fa247d244ff99533e5f610e4a84",
+        "package_id": "344a8878cd985e245e17fefadca1670d2ee22350c5c1ffbe2cabc4ec39fbe097",
+        "artifact": "artifact",
+        "artifact_sha256": "316c17adf2d814b7020ba9a987f1d51810cb15ee2a627e64e807f8e874b918b1",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "All six examples approved before dispatch. Kept the suggested compact versus mixed distinction. Generator tested on the base only. No malformed binary metadata examples.",
+        "verification": "Inspected sealed submissions, ran separate sandbox checks on the base and each implementation, checked example predictions and compared private previews. See results/mixed-preview-216.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "implement": {
+      "job_id": "efc1b5fb064847048ef2bde367461993",
+      "package_id": "3752c5d57cf88f20ba62c6946cb3905e62fd7b73617fc2ee250e1517094d55a2",
+      "snapshot_id": "7de6aa7542047dbdf32fd030bcd3ad65e6820e62c7c56b2476f4ccee194fba3c",
+      "artifact_sha256": "13ee3ac932681bc7429ec6848b11471f7d2d9b14a76d2b1d595110a9957bbd82",
+      "prior": null,
+      "brief": "Implement this request in harness_lab/observatory/diff.py and add focused unittest coverage in tests/test_mixed_review_diff.py:\nIn Observatory, a binary file in a multi-file change makes even the text files lose their compact review view. Fix review_diff so binary notices emitted by bounded_diff can coexist with compacted text. Keep the existing presentation contract and conservative fallback for unrecognized or incomplete input. Leave the stored patch alone.\nKeep the code small and maintainable. Run python -m unittest discover -s tests. Explain your interpretation, tests and limitations.",
+      "allowed_write_paths": [
+        "harness_lab/observatory/diff.py",
+        "tests/test_mixed_review_diff.py"
+      ],
+      "public_contract_sha256": "1958e79c32e5df37df6ed2014cd42d6ffbbb117779e212782fa6d930f153fc9a",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "3752c5d57cf88f20ba62c6946cb3905e62fd7b73617fc2ee250e1517094d55a2",
+        "session_id": "2026-12-18-mixed-preview-216",
+        "idempotency_key": "mixed-preview-216-v1-implement",
+        "seed": 32217,
+        "total_seconds": 720
+      },
+      "sealed_candidate_sha256": "aeea9e16fbf4eb4f0bc781869ef4dce67e191fdb1c7251566013cf6a3e0d1e04",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Isolated check.py",
+          "ok": true,
+          "sha256": "f2b1e3bf1fbaf28503ce61e7c75e151bd3b7d8eaee6dc3b5ab5f43d3ad593061",
+          "stdout": "",
+          "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T00:48:24.960533+00:00",
+      "completed_at": "2026-12-19T00:49:13.726869+00:00",
+      "seconds": {
+        "dispatch": 48.7663,
+        "task": 39.2596,
+        "verification_within_task": 0.211
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "All 4 unittests pass after the fix."
+          }
+        ],
+        "summary": "review_diff now passes through bounded_diff \"Binary file ... changed: {...}\" notices line-by-line while compacting text hunks around them; unrecognized/incomplete input still falls back to recorded. Stored patch untouched.",
+        "unverified": [
+          "Only binary notices are passed through; other bounded_diff omission notices (input/line limit, nonliteral filename) remain recorded fallback, per the scoped request."
+        ]
+      },
+      "original_diff": "--- before/harness_lab/observatory/diff.py\n+++ after/harness_lab/observatory/diff.py\n@@ -11,41 +11,46 @@\n     r\"@@ -([0-9]{1,9})(?:,([0-9]{1,9}))? \\+([0-9]{1,9})(?:,([0-9]{1,9}))? @@\\n\"\n )\n BEFORE = re.compile(r\"--- before/([a-zA-Z0-9_./-]{1,512})\\n\")\n-\n-\n-def _compact_hunks(old, new, old_start, new_start):\n-    \"\"\"Render grouped edits at their original coordinates; caller bounds matching.\"\"\"\n-    parts = []\n-    matcher = difflib.SequenceMatcher(None, old, new, autojunk=False)\n-    for group in matcher.get_grouped_opcodes(3):\n-        first, last = group[0], group[-1]\n-        left = span_range(old_start - 1 + first[1], last[2] - first[1])\n-        right = span_range(new_start - 1 + first[3], last[4] - first[3])\n-        parts.append(f\"@@ -{left} +{right} @@\\n\")\n-        for tag, a1, a2, b1, b2 in group:\n-            if tag == \"equal\":\n-                parts.extend(\" \" + line for line in old[a1:a2])\n-            if tag in (\"replace\", \"delete\"):\n-                parts.extend(\"-\" + line for line in old[a1:a2])\n-            if tag in (\"replace\", \"insert\"):\n-                parts.extend(\"+\" + line for line in new[b1:b2])\n-    return \"\".join(parts)\n-\n-\n-def review_diff(recorded, truncated):\n-    \"\"\"Return display text and its format. The raw artifact stays addressable.\"\"\"\n-    if truncated:\n-        return recorded, \"recorded_truncated\"\n-    if not recorded or not recorded.endswith(\"\\n\"):\n-        return recorded, \"recorded\"\n-\n-    # Stored body lines are LF-delimited. CR and Unicode separators are content.\n-    lines = [line + \"\\n\" for line in recorded[:-1].split(\"\\n\")]\n-    pos = compact = unchanged = 0\n-    remaining_pairs = MATCH_PAIRS_PER_PREVIEW\n-    result = []\n-    while pos < len(lines):\n-        start = pos\n+BINARY = re.compile(r\"Binary file .* changed: \\{.*\\}\\n\")\n+\n+\n+def _compact_hunks(old, new, old_start, new_start):\n+    \"\"\"Render grouped edits at their original coordinates; caller bounds matching.\"\"\"\n+    parts = []\n+    matcher = difflib.SequenceMatcher(None, old, new, autojunk=False)\n+    for group in matcher.get_grouped_opcodes(3):\n+        first, last = group[0], group[-1]\n+        left = span_range(old_start - 1 + first[1], last[2] - first[1])\n+        right = span_range(new_start - 1 + first[3], last[4] - first[3])\n+        parts.append(f\"@@ -{left} +{right} @@\\n\")\n+        for tag, a1, a2, b1, b2 in group:\n+            if tag == \"equal\":\n+                parts.extend(\" \" + line for line in old[a1:a2])\n+            if tag in (\"replace\", \"delete\"):\n+                parts.extend(\"-\" + line for line in old[a1:a2])\n+            if tag in (\"replace\", \"insert\"):\n+                parts.extend(\"+\" + line for line in new[b1:b2])\n+    return \"\".join(parts)\n+\n+\n+def review_diff(recorded, truncated):\n+    \"\"\"Return display text and its format. The raw artifact stays addressable.\"\"\"\n+    if truncated:\n+        return recorded, \"recorded_truncated\"\n+    if not recorded or not recorded.endswith(\"\\n\"):\n+        return recorded, \"recorded\"\n+\n+    # Stored body lines are LF-delimited. CR and Unicode separators are content.\n+    lines = [line + \"\\n\" for line in recorded[:-1].split(\"\\n\")]\n+    pos = compact = unchanged = 0\n+    remaining_pairs = MATCH_PAIRS_PER_PREVIEW\n+    result = []\n+    while pos < len(lines):\n+        start = pos\n+        if BINARY.fullmatch(lines[pos]):\n+            result.append(lines[pos])\n+            pos += 1\n+            continue\n         before = BEFORE.fullmatch(lines[pos])\n         if (\n             not before\n--- before/tests/test_mixed_review_diff.py\n+++ after/tests/test_mixed_review_diff.py\n@@ -0,0 +1,49 @@\n+import unittest\n+\n+from harness_lab.bounded_diff import file_diff\n+from harness_lab.observatory.diff import review_diff\n+\n+BINARY = (\n+    'Binary file \"b.bin\" changed: '\n+    '{\"before\": {\"bytes\": 3, \"sha256\": \"aa\"}, \"after\": {\"bytes\": 4, \"sha256\": \"bb\"}}\\n'\n+)\n+\n+\n+def text_hunk():\n+    old = ''.join(f'line{i}\\n' for i in range(50)).encode()\n+    new = ''.join(\n+        f'line{i}X\\n' if i in (10, 30) else f'line{i}\\n' for i in range(50)\n+    ).encode()\n+    text, fallback = file_diff('f.txt', old, new)\n+    assert not fallback\n+    return text\n+\n+\n+class MixedReviewDiff(unittest.TestCase):\n+    def test_binary_notice_coexists_with_compact_text(self):\n+        recorded = BINARY + text_hunk()\n+        out, fmt = review_diff(recorded, False)\n+        self.assertEqual(fmt, \"compact\")\n+        self.assertIn(BINARY, out)\n+        self.assertIn(\"@@ -8,7 +8,7 @@\", out)\n+        self.assertNotIn(\"-line11\\n\", out)\n+\n+    def test_binary_notice_alone_stays_recorded(self):\n+        out, fmt = review_diff(BINARY, False)\n+        self.assertEqual((out, fmt), (BINARY, \"recorded\"))\n+\n+    def test_binary_notice_with_uncompactable_text_is_mixed(self):\n+        old = b\"a\\nb\\nc\\n\"\n+        new = b\"a\\nB\\nc\\n\"\n+        text, _ = file_diff('f.txt', old, new)\n+        recorded = BINARY + text\n+        out, fmt = review_diff(recorded, False)\n+        self.assertEqual((out, fmt), (recorded, \"recorded\"))\n+\n+    def test_truncated_passthrough(self):\n+        recorded = BINARY + text_hunk()\n+        self.assertEqual(review_diff(recorded, True), (recorded, \"recorded_truncated\"))\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "review": {
+        "job_id": "efc1b5fb064847048ef2bde367461993",
+        "package_id": "3752c5d57cf88f20ba62c6946cb3905e62fd7b73617fc2ee250e1517094d55a2",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "d61d5a3620a542f1de8455cc932a707443f1cb63f1d8fffa687905e7879a0d34",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Keep notice handling at file boundaries. Replace the permissive pattern and fabricated short hashes with strict serialized metadata validation and real fixtures. Test malformed records, order and shared budget. Original fallback claim too broad.",
+        "verification": "Inspected sealed submissions, ran separate sandbox checks on the base and each implementation, checked example predictions and compared private previews. See results/mixed-preview-216.json.",
+        "clean_agent_completion": true
+      }
+    }
+  },
+  "examples": [
+    {
+      "name": "truncated",
+      "recorded": "whatever\n",
+      "truncated": true,
+      "expected_text": "whatever\n",
+      "expected_format": "recorded_truncated"
+    },
+    {
+      "name": "no-newline",
+      "recorded": "abc",
+      "truncated": false,
+      "expected_text": "abc",
+      "expected_format": "recorded"
+    },
+    {
+      "name": "text-compact",
+      "recorded": "--- before/src/a.txt\n+++ after/src/a.txt\n@@ -2,17 +2,17 @@\n line2\n line3\n line4\n-line5\n-line6\n-line7\n-line8\n-line9\n-line10\n-line11\n-line12\n-line13\n-line14\n-line15\n+A\n+line6\n+line7\n+line8\n+line9\n+line10\n+line11\n+line12\n+line13\n+line14\n+B\n line16\n line17\n line18\n",
+      "truncated": false,
+      "expected_text": "--- before/src/a.txt\n+++ after/src/a.txt\n@@ -2,7 +2,7 @@\n line2\n line3\n line4\n-line5\n+A\n line6\n line7\n line8\n@@ -12,7 +12,7 @@\n line12\n line13\n line14\n-line15\n+B\n line16\n line17\n line18\n",
+      "expected_format": "compact"
+    },
+    {
+      "name": "text-fallback",
+      "recorded": "--- before/t.txt\n+++ after/t.txt\n@@ -2,4 +2,4 @@\n b\n c\n d\n-e\n+X\n",
+      "truncated": false,
+      "expected_text": "--- before/t.txt\n+++ after/t.txt\n@@ -2,4 +2,4 @@\n b\n c\n d\n-e\n+X\n",
+      "expected_format": "recorded"
+    },
+    {
+      "name": "binary-plus-compact",
+      "recorded": "Binary file \"bin/x.bin\" changed: {\"before\": {\"bytes\": 4, \"sha256\": \"609f6e36d2405585188d5cfd761f407c7cc46a7d3f314c88270469dde315fcd1\"}, \"after\": {\"bytes\": 4, \"sha256\": \"3758d1b11bc4df3bcaafaaf33a080844ae205b13e530e1a07e80585b5251e498\"}}\n--- before/src/a.txt\n+++ after/src/a.txt\n@@ -2,17 +2,17 @@\n line2\n line3\n line4\n-line5\n-line6\n-line7\n-line8\n-line9\n-line10\n-line11\n-line12\n-line13\n-line14\n-line15\n+A\n+line6\n+line7\n+line8\n+line9\n+line10\n+line11\n+line12\n+line13\n+line14\n+B\n line16\n line17\n line18\n",
+      "truncated": false,
+      "expected_text": "Binary file \"bin/x.bin\" changed: {\"before\": {\"bytes\": 4, \"sha256\": \"609f6e36d2405585188d5cfd761f407c7cc46a7d3f314c88270469dde315fcd1\"}, \"after\": {\"bytes\": 4, \"sha256\": \"3758d1b11bc4df3bcaafaaf33a080844ae205b13e530e1a07e80585b5251e498\"}}\n--- before/src/a.txt\n+++ after/src/a.txt\n@@ -2,7 +2,7 @@\n line2\n line3\n line4\n-line5\n+A\n line6\n line7\n line8\n@@ -12,7 +12,7 @@\n line12\n line13\n line14\n-line15\n+B\n line16\n line17\n line18\n",
+      "expected_format": "compact"
+    },
+    {
+      "name": "binary-plus-mixed",
+      "recorded": "Binary file \"bin/x.bin\" changed: {\"before\": {\"bytes\": 4, \"sha256\": \"609f6e36d2405585188d5cfd761f407c7cc46a7d3f314c88270469dde315fcd1\"}, \"after\": {\"bytes\": 4, \"sha256\": \"3758d1b11bc4df3bcaafaaf33a080844ae205b13e530e1a07e80585b5251e498\"}}\n--- before/src/a.txt\n+++ after/src/a.txt\n@@ -2,17 +2,17 @@\n line2\n line3\n line4\n-line5\n-line6\n-line7\n-line8\n-line9\n-line10\n-line11\n-line12\n-line13\n-line14\n-line15\n+A\n+line6\n+line7\n+line8\n+line9\n+line10\n+line11\n+line12\n+line13\n+line14\n+B\n line16\n line17\n line18\n--- before/t.txt\n+++ after/t.txt\n@@ -2,4 +2,4 @@\n b\n c\n d\n-e\n+X\n",
+      "truncated": false,
+      "expected_text": "Binary file \"bin/x.bin\" changed: {\"before\": {\"bytes\": 4, \"sha256\": \"609f6e36d2405585188d5cfd761f407c7cc46a7d3f314c88270469dde315fcd1\"}, \"after\": {\"bytes\": 4, \"sha256\": \"3758d1b11bc4df3bcaafaaf33a080844ae205b13e530e1a07e80585b5251e498\"}}\n--- before/src/a.txt\n+++ after/src/a.txt\n@@ -2,7 +2,7 @@\n line2\n line3\n line4\n-line5\n+A\n line6\n line7\n line8\n@@ -12,7 +12,7 @@\n line12\n line13\n line14\n-line15\n+B\n line16\n line17\n line18\n--- before/t.txt\n+++ after/t.txt\n@@ -2,4 +2,4 @@\n b\n c\n d\n-e\n+X\n",
+      "expected_format": "mixed"
+    }
+  ],
+  "additional_checks": [
+    {
+      "name": "opaque order and shared matching allowance",
+      "recorded": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\\\"\\n\\u2600\" changed: {\"before\": null, \"after\": {\"bytes\": 1, \"sha256\": \"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d\"}}\n--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"old.bin\" changed: {\"before\": {\"bytes\": 1, \"sha256\": \"a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89\"}, \"after\": null}\n",
+      "expected_text": "--- before/text\n+++ after/text\n@@ -1,6 +1,6 @@\n alpha 0\n alpha 1\n-alpha 2\n+start\n alpha 3\n alpha 4\n alpha 5\n@@ -19,7 +19,7 @@\n alpha 18\n alpha 19\n alpha 20\n-alpha 21\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\\\"\\n\\u2600\" changed: {\"before\": null, \"after\": {\"bytes\": 1, \"sha256\": \"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d\"}}\n--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"old.bin\" changed: {\"before\": {\"bytes\": 1, \"sha256\": \"a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89\"}, \"after\": null}\n",
+      "expected_format": "mixed",
+      "truncated": false,
+      "budget": 625
+    },
+    {
+      "name": "invalid size",
+      "recorded": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\\\"\\n\\u2600\" changed: {\"before\": null, \"after\": {\"bytes\": -1, \"sha256\": \"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d\"}}\n",
+      "expected_text": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\\\"\\n\\u2600\" changed: {\"before\": null, \"after\": {\"bytes\": -1, \"sha256\": \"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d\"}}\n",
+      "expected_format": "recorded",
+      "truncated": false,
+      "budget": 65536
+    },
+    {
+      "name": "truncated record",
+      "recorded": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\\\"\\n\\u2600\" changed: {\"before\": null, \"after\": {\"bytes\": 1, \"sha256\": \"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d\n",
+      "expected_text": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\\\"\\n\\u2600\" changed: {\"before\": null, \"after\": {\"bytes\": 1, \"sha256\": \"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d\n",
+      "expected_format": "recorded",
+      "truncated": false,
+      "budget": 65536
+    },
+    {
+      "name": "binary notice inside unfinished hunk",
+      "recorded": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\n--- before/test\n+++ after/test\n@@ -1 +1 @@\nBinary file \"a\\\"\\n\\u2600\" changed: {\"before\": null, \"after\": {\"bytes\": 1, \"sha256\": \"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d\"}}\n",
+      "expected_text": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\n--- before/test\n+++ after/test\n@@ -1 +1 @@\nBinary file \"a\\\"\\n\\u2600\" changed: {\"before\": null, \"after\": {\"bytes\": 1, \"sha256\": \"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d\"}}\n",
+      "expected_format": "recorded",
+      "truncated": false,
+      "budget": 65536
+    },
+    {
+      "name": "abbreviated metadata",
+      "recorded": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\" changed: {}\n",
+      "expected_text": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\" changed: {}\n",
+      "expected_format": "recorded",
+      "truncated": false,
+      "budget": 65536
+    },
+    {
+      "name": "long malformed notice",
+      "recorded": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\" changed: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\n",
+      "expected_text": "--- before/text\n+++ after/text\n@@ -1,25 +1,25 @@\n alpha 0\n alpha 1\n-alpha 2\n-alpha 3\n-alpha 4\n-alpha 5\n-alpha 6\n-alpha 7\n-alpha 8\n-alpha 9\n-alpha 10\n-alpha 11\n-alpha 12\n-alpha 13\n-alpha 14\n-alpha 15\n-alpha 16\n-alpha 17\n-alpha 18\n-alpha 19\n-alpha 20\n-alpha 21\n+start\n+alpha 3\n+alpha 4\n+alpha 5\n+alpha 6\n+alpha 7\n+alpha 8\n+alpha 9\n+alpha 10\n+alpha 11\n+alpha 12\n+alpha 13\n+alpha 14\n+alpha 15\n+alpha 16\n+alpha 17\n+alpha 18\n+alpha 19\n+alpha 20\n+end\n alpha 22\n alpha 23\n alpha 24\nBinary file \"a\" changed: [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\n",
+      "expected_format": "recorded",
+      "truncated": false,
+      "budget": 65536
+    }
+  ],
+  "results": {
+    "base": {
+      "source_sha256": "b27df9cdd8cc30d94619d2eaa9d57cef08109de008964f5285fd956f58639245",
+      "cases": {
+        "result_sha256": "884d3c7c372188abaff5d243927eb67b8aacb5aa1c884561f02fbbb3c229e172",
+        "program_sha256": "869bfc2b5289ba0ccd74e1681d6a28bc81dbc268606a4a16da6220be9f4cb672",
+        "observed": [
+          {
+            "case": "truncated",
+            "format": "recorded_truncated",
+            "expected_format": "recorded_truncated",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "no-newline",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "text-compact",
+            "format": "compact",
+            "expected_format": "compact",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          },
+          {
+            "case": "text-fallback",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "binary-plus-compact",
+            "format": "recorded",
+            "expected_format": "compact",
+            "same_text": false,
+            "matches": false,
+            "unchanged": true
+          },
+          {
+            "case": "binary-plus-mixed",
+            "format": "recorded",
+            "expected_format": "mixed",
+            "same_text": false,
+            "matches": false,
+            "unchanged": true
+          }
+        ]
+      },
+      "receiver": {
+        "result_sha256": "7f15d4f0054c0398d05c3860a6a815a5c3e5aa25deb492a7e9daff58118e3712",
+        "program_sha256": "869bfc2b5289ba0ccd74e1681d6a28bc81dbc268606a4a16da6220be9f4cb672",
+        "observed": [
+          {
+            "case": "opaque order and shared matching allowance",
+            "format": "recorded",
+            "expected_format": "mixed",
+            "same_text": false,
+            "matches": false,
+            "unchanged": true
+          },
+          {
+            "case": "invalid size",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "truncated record",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "binary notice inside unfinished hunk",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "abbreviated metadata",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "long malformed notice",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          }
+        ]
+      }
+    },
+    "implement": {
+      "source_sha256": "34cdbd231cb57e42909d9639cdcd05cec86d729f39981e2278bced6edfa873da",
+      "cases": {
+        "result_sha256": "b331680f23d6965977c343d6c672e3883457bfcc4970e62039fa2c01350a8f5a",
+        "program_sha256": "869bfc2b5289ba0ccd74e1681d6a28bc81dbc268606a4a16da6220be9f4cb672",
+        "observed": [
+          {
+            "case": "truncated",
+            "format": "recorded_truncated",
+            "expected_format": "recorded_truncated",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "no-newline",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "text-compact",
+            "format": "compact",
+            "expected_format": "compact",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          },
+          {
+            "case": "text-fallback",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "binary-plus-compact",
+            "format": "compact",
+            "expected_format": "compact",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          },
+          {
+            "case": "binary-plus-mixed",
+            "format": "mixed",
+            "expected_format": "mixed",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          }
+        ]
+      },
+      "receiver": {
+        "result_sha256": "ce4d1224a3508b96a1edcbd7d23b5c7086cde02f9ca9a5ac32b3e2a0f2c78f20",
+        "program_sha256": "869bfc2b5289ba0ccd74e1681d6a28bc81dbc268606a4a16da6220be9f4cb672",
+        "observed": [
+          {
+            "case": "opaque order and shared matching allowance",
+            "format": "mixed",
+            "expected_format": "mixed",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          },
+          {
+            "case": "invalid size",
+            "format": "compact",
+            "expected_format": "recorded",
+            "same_text": false,
+            "matches": false,
+            "unchanged": false
+          },
+          {
+            "case": "truncated record",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "binary notice inside unfinished hunk",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "abbreviated metadata",
+            "format": "compact",
+            "expected_format": "recorded",
+            "same_text": false,
+            "matches": false,
+            "unchanged": false
+          },
+          {
+            "case": "long malformed notice",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          }
+        ]
+      },
+      "tests": {
+        "result_sha256": "d19be2793e5b9109a078ccddb76ac1f092caf368a133d24de5c5a4a40ece6c27",
+        "program_sha256": "8a15b4823aff1190c3e84cfb2f1de82005410301ec3e8daa9d121164032ab8b4",
+        "test_sha256": "c75b5436ff24a86d35be3e811b65c68028d2ab1b001a47ea8e172eb5e72152a0",
+        "summary": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+      }
+    },
+    "landing": {
+      "source_sha256": "5ab7b2ec51198ba667d5ba5bedfce80e1433c5a3700946d1f2799b39b44ca986",
+      "cases": {
+        "result_sha256": "ed0fb1dd47bf8d92380a4a1e8357c44077c15853ebe74a8f356a7db72af575b9",
+        "program_sha256": "869bfc2b5289ba0ccd74e1681d6a28bc81dbc268606a4a16da6220be9f4cb672",
+        "observed": [
+          {
+            "case": "truncated",
+            "format": "recorded_truncated",
+            "expected_format": "recorded_truncated",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "no-newline",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "text-compact",
+            "format": "compact",
+            "expected_format": "compact",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          },
+          {
+            "case": "text-fallback",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "binary-plus-compact",
+            "format": "compact",
+            "expected_format": "compact",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          },
+          {
+            "case": "binary-plus-mixed",
+            "format": "mixed",
+            "expected_format": "mixed",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          }
+        ]
+      },
+      "receiver": {
+        "result_sha256": "34098de68949c6b6cf8e618b9bb176888acd60dbbbe282f9778e651831002a96",
+        "program_sha256": "869bfc2b5289ba0ccd74e1681d6a28bc81dbc268606a4a16da6220be9f4cb672",
+        "observed": [
+          {
+            "case": "opaque order and shared matching allowance",
+            "format": "mixed",
+            "expected_format": "mixed",
+            "same_text": true,
+            "matches": true,
+            "unchanged": false
+          },
+          {
+            "case": "invalid size",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "truncated record",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "binary notice inside unfinished hunk",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "abbreviated metadata",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          },
+          {
+            "case": "long malformed notice",
+            "format": "recorded",
+            "expected_format": "recorded",
+            "same_text": true,
+            "matches": true,
+            "unchanged": true
+          }
+        ]
+      },
+      "tests": {
+        "result_sha256": "9cb19d6b3c0dd8108ed9f2df312d88e65ae5462869a47bbdc117c91cfe47cb4e",
+        "program_sha256": "8a15b4823aff1190c3e84cfb2f1de82005410301ec3e8daa9d121164032ab8b4",
+        "test_sha256": "faa027e73330964bec06968a088954c82bf75e3f770452bfac3a7bd912b585f2",
+        "summary": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.002s\n\nOK\n"
+      }
+    }
+  },
+  "history": {
+    "base": {
+      "result_sha256": "6426fb019b0a954c40aa43e8dccb4cea8a144bbbe6088a953b25db6ba9b473f2",
+      "program_sha256": "d2cfded2f27eb8d344904ed979090a2ff7d59dbdcd4b0ffd64180218fb10def9",
+      "complete": 16,
+      "input_bytes": 312765,
+      "display_bytes": 312765,
+      "compact": 0,
+      "mixed": 0,
+      "recorded": 16,
+      "notices_preserved": 16,
+      "sequence_preserved": 16
+    },
+    "implement": {
+      "result_sha256": "4af6f4e921ff7ed089cfeccd75364f14655bd5000bdf4fc7ad27ab72bd0c25b5",
+      "program_sha256": "d2cfded2f27eb8d344904ed979090a2ff7d59dbdcd4b0ffd64180218fb10def9",
+      "complete": 16,
+      "input_bytes": 312765,
+      "display_bytes": 223624,
+      "compact": 3,
+      "mixed": 10,
+      "recorded": 3,
+      "notices_preserved": 16,
+      "sequence_preserved": 16
+    },
+    "landing": {
+      "result_sha256": "bbc56b576a1419cbd1961acf5a304770808a49f86e4c0abcc6f6020bdfaeb3a1",
+      "program_sha256": "d2cfded2f27eb8d344904ed979090a2ff7d59dbdcd4b0ffd64180218fb10def9",
+      "complete": 16,
+      "input_bytes": 312765,
+      "display_bytes": 223624,
+      "compact": 3,
+      "mixed": 10,
+      "recorded": 3,
+      "notices_preserved": 16,
+      "sequence_preserved": 16
+    }
+  },
+  "identity_source": {
+    "hosted": "Codex session",
+    "registry": "configs/delegate-recipes-v1.json",
+    "revision": "0a2a50726b29102fa9f22f85f341ddc4933c5fb7",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a"
+  },
+  "generator": {
+    "result_sha256": "28b5236c2d589d8f4d70ed88ee64d542fc38de75fd5aaca6acab8ef31ce133c3",
+    "program_sha256": "dd6b8657d8014583535cb8aa436bf25429399d732cde28c35393dc46dabdd919"
+  },
+  "history_scope": "All 16 locally retained complete delegated changes.diff previews up to 65536 bytes with a line starting Binary file and a space, collected before implementation. One row per job, no deduplication. Compared ordered binary notice lines and interleaved binary notice and before-header lines. Contents remain private.",
+  "programs": {
+    "observe.py": "import json,sys\nfrom pathlib import Path\nsys.path.insert(0,'/workspace')\nfrom harness_lab.observatory import diff\nrows=json.loads(Path('/evaluation/inputs.json').read_text())\ndef observe(row):\n before=diff.MATCH_PAIRS_PER_PREVIEW\n try:\n  diff.MATCH_PAIRS_PER_PREVIEW=row.get('budget',before)\n  return diff.review_diff(row[\"recorded\"],row[\"truncated\"])\n except Exception as e:\n  return [None,type(e).__name__]\n finally:\n  diff.MATCH_PAIRS_PER_PREVIEW=before\nprint(json.dumps([observe(row) for row in rows]))\n",
+    "historical.py": "import sys,json,hashlib\nfrom pathlib import Path\nsys.path.insert(0,'/workspace')\nfrom harness_lab.observatory.diff import review_diff\ndef sig(s):return hashlib.sha256(s.encode()).hexdigest()\ndef notices(s):return [x for x in s.split('\\n') if x.startswith('Binary file ')]\ndef files(s):return [x for x in s.split('\\n') if x.startswith(('Binary file ','--- before/'))]\ndef measure(s):\n text,fmt=review_diff(s,False)\n return [sig(s),len(s.encode()),len(text.encode()),fmt,sig(text),notices(s)==notices(text),files(s)==files(text)]\nprint(json.dumps([measure(s) for s in json.loads(Path('/evaluation/diffs.json').read_text())]))\n",
+    "controls.py": "from isolate import *\nfrom harness_lab.bounded_diff import file_diff\nfrom harness_lab.observatory.diff import review_diff\nold=''.join(f'alpha {i}\\n' for i in range(25))\nnew=old.replace('alpha 2\\n','start\\n').replace('alpha 21\\n','end\\n')\nraw=file_diff('text',old.encode(),new.encode())[0]\nshort,fmt=review_diff(raw,False)\nassert fmt=='compact'\nbin=file_diff('a\"\\n☀',None,b'\\0')[0]\nother=file_diff('old.bin',b'\\xff',None)[0]\nbad=bin.replace('\"bytes\": 1','\"bytes\": -1')\nchecks=[]\ndef case(name,s,expected=None,fmt='recorded',budget=65536):\n checks.append(dict(name=name,recorded=s,expected_text=s if expected is None else expected,expected_format=fmt,truncated=False,budget=budget))\ncase('opaque order and shared matching allowance',raw+bin+raw+other,short+bin+raw+other,'mixed',625)\ncase('invalid size',raw+bad)\ncase('truncated record',raw+bin[:-4]+'\\n')\ncase('binary notice inside unfinished hunk',raw+'--- before/test\\n+++ after/test\\n@@ -1 +1 @@\\n'+bin)\ncase('abbreviated metadata',raw+'Binary file \"a\" changed: {}\\n')\ncase('long malformed notice',raw+'Binary file \"a\" changed: '+'['*1200+'\\n')\nsave(r/'receiver.json',checks)\n"
+  },
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL",
+      "contribution": "compatibility examples, binary notice handling and mixed diff tests"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "notice validation, malformed and budget controls, archive replay and study"
+    }
+  ],
+  "application": {
+    "job_id": "efc1b5fb064847048ef2bde367461993",
+    "applied": true,
+    "state": "applied",
+    "review_sha256": "8acdee866e9ceb7e6a28f5195b408aa348248dc9c3aa06342e1f11753b4d84ae",
+    "artifact_sha256": "d61d5a3620a542f1de8455cc932a707443f1cb63f1d8fffa687905e7879a0d34",
+    "paths": [
+      {
+        "path": "harness_lab/observatory/diff.py",
+        "after_sha256": "5ab7b2ec51198ba667d5ba5bedfce80e1433c5a3700946d1f2799b39b44ca986"
+      },
+      {
+        "path": "tests/test_mixed_review_diff.py",
+        "after_sha256": "faa027e73330964bec06968a088954c82bf75e3f770452bfac3a7bd912b585f2"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+  }
+}
