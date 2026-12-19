@@ -149,7 +149,8 @@ source of truth.
 Open **Diff & verification** on a delegated job. **Compact review diff** groups
 edits with three lines of context and keeps their original file coordinates.
 **Recorded diff** shows the stored representation. A mixed view labels the
-presence of both kinds of hunk. To inspect the recorded text directly, select
+presence of both compact and recorded text hunks. Binary notices stay in place
+and do not affect that label. To inspect the recorded text directly, select
 `changes.diff` under **Raw artifacts**. The manifest's `diff_sha256` covers
 that recorded artifact.
 
