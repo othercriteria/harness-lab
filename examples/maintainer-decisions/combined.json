@@ -1,0 +1,50 @@
+{
+  "objective": "Cover both contracts in one submission and review the amended files",
+  "receipt_sha256": "32764f3797b37b187ac6626b37424b5a27dc0e45e1d9b160e80688dae89bda95",
+  "steps": [
+    {
+      "job": "both",
+      "job_id": "27ddf1f6864141468e42f4fe227ecd88",
+      "purpose": "Cover both contracts",
+      "parent": null,
+      "reserved_seconds": 480,
+      "allocation": null,
+      "evidence": {
+        "artifact": "4dd2c529871b8adcb8e584d6970479e48c576925afbb34f559a8926fe72437c9",
+        "candidate": "62949990a3be864f6621c60b09ad5ee68e6cfef0d7ddea3bd6841d153b97350f",
+        "results": [
+          "9d1d2c85c14da20c19346c868a8423da9d7f097c8f0f8f8b9e8df1c50b786337"
+        ]
+      }
+    }
+  ],
+  "integrations": [
+    {
+      "name": "both",
+      "contributors": [
+        "27ddf1f6864141468e42f4fe227ecd88"
+      ],
+      "paths": {
+        "plan": "tests/test_verification_plan.py",
+        "evidence": "tests/test_evidence_contract.py"
+      },
+      "applied": false,
+      "result_sha256": "6a0f92d7407e4431c7972fb2dd410684f1a83c85238b29d5fb1cd95acf8c3679"
+    },
+    {
+      "name": "landing",
+      "contributors": [
+        "27ddf1f6864141468e42f4fe227ecd88"
+      ],
+      "paths": {
+        "plan": "tests/test_verification_plan.py",
+        "evidence": "tests/test_evidence_contract.py"
+      },
+      "applied": true,
+      "result_sha256": "7abfd4e2ce2bc1ac245ed12697891c6a8deec7353b05d2b3e76ddfd07560aad2"
+    }
+  ],
+  "decision_jobs": [
+    "27ddf1f6864141468e42f4fe227ecd88"
+  ]
+}

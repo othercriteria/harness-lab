@@ -1,0 +1,346 @@
+{
+  "issue": 404,
+  "revision": "68873dd3563c8b810fb4afa1f1d6c3acfa64fdff",
+  "identity_source": {
+    "hosted": "Codex session",
+    "registry": "configs/delegate-recipes-v1.json",
+    "revision": "68873dd3563c8b810fb4afa1f1d6c3acfa64fdff",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+    "changes": "Frozen v3 on the original branch point. The two review jobs used separate draft snapshots."
+  },
+  "admission": "Bounded internal dogfooding for #404. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL",
+      "contribution": "Terminal renderer and unittest fixtures"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "Reader, assignment records, integration checks, renderer revisions, tests and documentation"
+    }
+  ],
+  "jobs": {
+    "view": {
+      "job_id": "567e22d3532447c299b46f1c8b3c6a15",
+      "package_id": "db2a4aadc110c00dcfcf6598a674f5f348d923e4c3e012c5474cc995725b12c0",
+      "snapshot_id": "dc1024cdb3c90154bcead3a57de612dccccd1474c2e99f02f81292981af8b71c",
+      "artifact_sha256": "676ca20f4c0db9122c58e43e6fbcb0b42b3687e75687ae79f5e3034ec3756952",
+      "prior": null,
+      "allowed_write_paths": [
+        "harness_lab/evidence/assignment_view.py",
+        "tests/test_assignment_view.py"
+      ],
+      "public_contract_sha256": "ee7d817a258da438dfd2ac90471e986f45da615d4eced81538be8783a120cd6a",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "db2a4aadc110c00dcfcf6598a674f5f348d923e4c3e012c5474cc995725b12c0",
+        "session_id": "2026-12-18-assignment-404",
+        "idempotency_key": "assignment-404-v1-view",
+        "seed": 40401,
+        "total_seconds": 480
+      },
+      "sealed_candidate_sha256": "4ece83247bcbae3fd4fe027689cdb630ab15d34899100388c2f30c7fcfe7653e",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Display tests",
+          "ok": true,
+          "sha256": "82dfbb879a63b37780479a11ce50f2522d691a785ea8e556d0b29b92cee4f766",
+          "stdout": "",
+          "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T03:40:54.779927+00:00",
+      "completed_at": "2026-12-19T03:41:44.271183+00:00",
+      "seconds": {
+        "dispatch": 49.4913,
+        "task": 33.5077,
+        "verification_within_task": 0.2082
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "unittest discover -s tests: 4 tests, OK"
+          }
+        ],
+        "summary": "Implemented harness_lab/evidence/assignment_view.py (render(report) -> str, ~40 lines) and tests/test_assignment_view.py (4 tests). Escapes untrusted strings via json.dumps(ensure_ascii=True), abbreviates job/digest values to 12 chars, 2-decimal seconds with explicit unknown for nulls, pass/fail/unknown check outcomes, omits null parent/advice, preserves list order, ignores extra fields.",
+        "unverified": [
+          "No separate JSON mode (out of scope).",
+          "No live validated-record fixture beyond the illustrated shape; null handling beyond the listed fields is untested."
+        ]
+      },
+      "original_diff": "--- before/harness_lab/evidence/assignment_view.py\n+++ after/harness_lab/evidence/assignment_view.py\n@@ -0,0 +1,43 @@\n+\"\"\"Compact human view of an assignment report. No I/O, no mutation.\"\"\"\n+import json\n+\n+\n+def _esc(v):\n+    if v is None:\n+        return \"unknown\"\n+    return json.dumps(v, ensure_ascii=True)\n+\n+\n+def _sec(v):\n+    return \"unknown\" if v is None else f\"{float(v):.2f}s\"\n+\n+\n+def _short(v):\n+    return \"unknown\" if v is None else json.dumps(str(v)[:12], ensure_ascii=True)\n+\n+\n+def _pass(v):\n+    return \"unknown\" if v is None else (\"pass\" if v else \"fail\")\n+\n+\n+def render(report):\n+    L = []\n+    L.append(f\"objective: {_esc(report.get('objective'))}\")\n+    L.append(f\"disposition: {_esc(report.get('disposition'))}\")\n+    L.append(f\"dispatch: {_sec(report.get('dispatch_seconds'))} reserved: {_sec(report.get('reserved_seconds'))} remaining: {_sec(report.get('remaining_seconds'))}\")\n+    for s in report.get(\"steps\") or []:\n+        L.append(f\"step: {_esc(s.get('purpose'))} [{_esc(s.get('state'))}]\")\n+        L.append(f\"  job_id: {_short(s.get('job_id'))}\")\n+        if s.get(\"parent\") is not None:\n+            L.append(f\"  parent: {_short(s.get('parent'))}\")\n+        L.append(f\"  input: {_short(s.get('input'))}\")\n+        L.append(f\"  artifact: {_short(s.get('artifact'))}\")\n+        L.append(f\"  reserved: {_sec(s.get('reserved_seconds'))} dispatch: {_sec(s.get('dispatch_seconds'))}\")\n+        if s.get(\"advice\") is not None:\n+            L.append(f\"  advice: {_esc(s.get('advice'))}\")\n+        L.append(f\"  review: {_esc(s.get('review'))}\")\n+        for c in s.get(\"checks\") or []:\n+            L.append(f\"  check {_esc(c.get('name'))}: {_pass(c.get('passed'))}\")\n+    for i in report.get(\"integrations\") or []:\n+        L.append(f\"integration {_esc(i.get('name'))}: {_pass(i.get('passed'))} sandbox: {_sec(i.get('sandbox_seconds'))} files: {_esc(i.get('files'))}\")\n+    return \"\\n\".join(L)\n--- before/tests/test_assignment_view.py\n+++ after/tests/test_assignment_view.py\n@@ -0,0 +1,97 @@\n+import unittest\n+\n+from harness_lab.evidence.assignment_view import render\n+\n+\n+def _report(**over):\n+    r = {\n+        \"objective\": \"Repair tests\",\n+        \"disposition\": \"rejected\",\n+        \"dispatch_seconds\": 32.4,\n+        \"reserved_seconds\": 180,\n+        \"remaining_seconds\": 0,\n+        \"steps\": [\n+            {\n+                \"purpose\": \"review change\",\n+                \"job_id\": \"a\" * 32,\n+                \"state\": \"closed\",\n+                \"parent\": None,\n+                \"input\": \"b\" * 64,\n+                \"artifact\": \"c\" * 64,\n+                \"reserved_seconds\": 180,\n+                \"dispatch_seconds\": 32.4,\n+                \"advice\": \"repair\",\n+                \"review\": \"accepted\",\n+                \"checks\": [{\"name\": \"integration\", \"passed\": False}],\n+            },\n+            {\n+                \"purpose\": \"rerun suite\",\n+                \"job_id\": \"d\" * 32,\n+                \"state\": \"pending\",\n+                \"parent\": \"e\" * 32,\n+                \"input\": \"f\" * 64,\n+                \"artifact\": None,\n+                \"reserved_seconds\": None,\n+                \"dispatch_seconds\": None,\n+                \"advice\": None,\n+                \"review\": None,\n+                \"checks\": [{\"name\": \"unit\", \"passed\": None}],\n+            },\n+        ],\n+        \"integrations\": [\n+            {\"name\": \"joined suite\", \"passed\": True, \"sandbox_seconds\": 1.25, \"files\": 2},\n+        ],\n+    }\n+    r.update(over)\n+    return r\n+\n+\n+class RenderTests(unittest.TestCase):\n+    def test_closed_and_pending_steps(self):\n+        out = render(_report())\n+        self.assertIn('\"Repair tests\"', out)\n+        self.assertIn(\"disposition: \\\"rejected\\\"\", out)\n+        self.assertIn(\"dispatch: 32.40s reserved: 180.00s remaining: 0.00s\", out)\n+        self.assertIn(\"[\\\"closed\\\"]\", out)\n+        self.assertIn(\"[\\\"pending\\\"]\", out)\n+        self.assertIn('\"aaaaaaaaaaaa\"', out)  # abbreviated to 12 chars\n+        self.assertIn('\"bbbbbbbbbbbb\"', out)\n+        self.assertIn('\"cccccccccccc\"', out)\n+        self.assertIn('\"eeeeeeeeeeee\"', out)  # pending step's parent\n+        self.assertIn(\"check \\\"integration\\\": fail\", out)\n+        self.assertIn(\"check \\\"unit\\\": unknown\", out)\n+        self.assertIn(\"integration \\\"joined suite\\\": pass sandbox: 1.25s files: 2\", out)\n+\n+    def test_null_handling_and_omissions(self):\n+        out = render(_report())\n+        lines = out.splitlines()\n+        self.assertNotIn(\"parent:\", lines[0])  # first step has null parent\n+        self.assertIn(\"artifact: unknown\", out)  # pending step artifact null\n+        self.assertIn(\"reserved: unknown dispatch: unknown\", out)\n+        self.assertIn(\"review: unknown\", out)\n+        # advice omitted for the pending step (null), present for closed step\n+        self.assertEqual(out.count(\"advice:\"), 1)\n+        self.assertIn('advice: \"repair\"', out)\n+        # closed step has no parent line; pending step does\n+        self.assertEqual(sum(1 for ln in lines if ln.strip().startswith(\"parent:\")), 1)\n+\n+    def test_escaping_and_single_line_strings(self):\n+        r = _report(objective=\"a\\nb\\x1b\\u202e\")\n+        r[\"steps\"][0][\"purpose\"] = \"x\\ny\"\n+        out = render(r)\n+        self.assertNotIn(\"\\x1b\", out)\n+        self.assertNotIn(\"\\u202e\", out)\n+        self.assertIn('\"a\\\\nb\\\\u001b\\\\u202e\"', out)\n+        for line in out.splitlines():\n+            self.assertNotIn(\"\\n\", line)\n+\n+    def test_no_mutation(self):\n+        r = _report()\n+        import copy\n+        snapshot = copy.deepcopy(r)\n+        render(r)\n+        self.assertEqual(r, snapshot)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "summary_sha256": "5afdad8045214642d22f3468789061a6fa7ff08e2ee633fbb830227e19c42843",
+      "calls": 6,
+      "resets": 0,
+      "tools": 6,
+      "plan": {
+        "revision": "68873dd3563c8b810fb4afa1f1d6c3acfa64fdff",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "slots": {
+          "view": [
+            240,
+            12,
+            40401
+          ]
+        },
+        "goal": "One compact view with fixture tests, then independent behavioral controls. No model-controlled application.",
+        "brief": "Implement a small standard-library Python 3.13 terminal renderer in harness_lab/evidence/assignment_view.py and focused unittest coverage in tests/test_assignment_view.py. Create both files. A separate reader validates records and provides JSON. Only implement render(report) -> str for the compact human view. No I/O. Use readable indented lines, no ANSI. Keep it concise (aim under 65 lines of production code). No mutation. All strings may contain control characters, including newline, ESC and Unicode bidi, so escape untrusted strings to printable ASCII e.g. json.dumps with ensure_ascii=True. Only structural newlines may be literal. Preserve full identities in the separate JSON mode (outside your scope), abbreviate job and digest values to first 12 characters in this view.\n\nExample validated report shape (all keys present):\n{\"objective\":\"Repair tests\",\"disposition\":\"rejected\",\"dispatch_seconds\":32.4,\"reserved_seconds\":180,\"remaining_seconds\":0,\"steps\":[{\"purpose\":\"review change\",\"job_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"state\":\"closed\",\"parent\":null,\"input\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"artifact\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"reserved_seconds\":180,\"dispatch_seconds\":32.4,\"advice\":\"repair\",\"review\":\"accepted\",\"checks\":[{\"name\":\"integration\",\"passed\":false}]}],\"integrations\":[{\"name\":\"joined suite\",\"passed\":true,\"sandbox_seconds\":1.25,\"files\":2}]}\n\nDisplay all these fields, labeling advice separately from receiving review and verification results. Distinguish actual dispatch seconds, reserved seconds, remaining authorized seconds and integration sandbox seconds (separate, do not sum). Render seconds with 2 decimal places, explicit 'unknown' for null amounts, zero is known. States closed/running/pending; step job_id, parent (commissioning job ID), input (snapshot), artifact (original artifact digest), advice, review, check passed, integration passed and disposition may be null: omit absent parent or advice, show unknown for other nulls. Show pass/fail/unknown for check outcomes. Preserve list order. Only rely on the illustrated keys; extra fields include private details and must be ignored. Include tests with pending and closed work. Run python -m unittest discover -s tests. Report checks and limitations."
+      },
+      "review": {
+        "job_id": "567e22d3532447c299b46f1c8b3c6a15",
+        "package_id": "db2a4aadc110c00dcfcf6598a674f5f348d923e4c3e012c5474cc995725b12c0",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "8bae3df03961ba7b93b1567830fda1e8b6dfa1a7c308918d47a7ac035522c0cf",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Clarify labels, add subject and reviewed artifact identities, distinguish applied checks, tighten formatting, unknowns and assertions.",
+        "verification": "Reviewed staged artifacts and trace. Independent sandbox checks for the display and independent receipt controls for the reader. See results/assignment-404.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "review": {
+      "job_id": "77cbdb95fe1142d8b60799ee92b900f1",
+      "package_id": "e607624bc63b6e36076605ff850c44d57b7550734ae9c796599000505b34dc6c",
+      "snapshot_id": "47edb8a180cfa7f38fd6e76be59e338eb6518087382d5cbbe840c064ebf503c3",
+      "artifact_sha256": "8697c55d5fbdd42306788a6d418b430581763a912ffb5ac232934cda7d5e44ed",
+      "prior": null,
+      "allowed_write_paths": [
+        "review.json"
+      ],
+      "public_contract_sha256": "7a200fd58b982da23c2598d4a61e2d7fd97407ab66bf112430b95fcae5f7d3fb",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "e607624bc63b6e36076605ff850c44d57b7550734ae9c796599000505b34dc6c",
+        "session_id": "2026-12-18-assignment-404",
+        "idempotency_key": "assignment-404-v1-review",
+        "seed": 40402,
+        "total_seconds": 420
+      },
+      "sealed_candidate_sha256": "2164110d703dfe47c4134e8f3e82d0e1b620aa8f6ebcd504183e1d0b13cec140",
+      "clean": false,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Review format",
+          "ok": false,
+          "sha256": "1c895e2854565b805b3ab690ec9dabf900d8f53af3933f84372238b6de24c1d0",
+          "stdout": "",
+          "stderr": "in read_bytes\n    with self.open(mode='rb') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"/nix/store/7jydrdpxlsqjdlrxxxy15i5vw4bad4rs-python3-3.13.15/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/review.json'\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T03:44:31.222978+00:00",
+      "completed_at": "2026-12-19T03:48:02.290525+00:00",
+      "seconds": {
+        "dispatch": 211.0676,
+        "task": 200.2072,
+        "verification_within_task": 0.1997
+      },
+      "handoff": null,
+      "original_diff": "",
+      "summary_sha256": "d46dca238dda6c3f1eae0da0639451f941266caa21982c718cb1fd5345ff9073",
+      "calls": 37,
+      "resets": 3,
+      "tools": 36,
+      "plan": {
+        "revision": "68873dd3563c8b810fb4afa1f1d6c3acfa64fdff",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "slots": {
+          "review": [
+            210,
+            10,
+            40402
+          ]
+        },
+        "brief": "Independently review the offline reconstruct(record, receipt_bytes) in harness_lab/evidence/assignment.py. Only write review.json. A maintainer supplies a small assignment JSON plus a pinned historical receipt. The reader should clearly distinguish an advisory recommendation from the receiver's decision about a patch, charge jobs once even when rejected, preserve pending work, and reject inconsistent links, swapped evidence and changed integration files. It cannot authenticate records or establish what the source never recorded. No scheduler. Scope is the two historical receipt formats supplied. Work with the supplied data, no edits to it. repair-a and repair-b use commission-repair-217.json; split and combined use split-217.json. Receipts here omit unrelated large fields and use recalculated byte digests. No renderer is supplied. JSON-only CLI calls might import it, so import reconstruct directly.\n\nFind one or two concrete consistency mistakes worth fixing, if any. Prefer a plausible edit by a record author which silently produces a misleading conclusion. Predict expected and actual outcomes and describe a minimal reproduction as data. You may run short checks in your sandbox to test your hypothesis. Merely changing the pinned receipt without updating its digest should fail by design. Distinguish confirmed observations from inferences. Write review.json with exactly 'findings' (0 to 2 objects each with string keys change, expected, actual, why) and 'limits' (string); 5000 bytes max. Then submit and cite evidence. Finite inspection is enough.",
+        "inputs": {
+          "combined.json": "0de6136ff4c1a905aedbae45cb4b840a352a714af16601506b040801ccd9478b",
+          "commission-repair-217.json": "ca5540084ee364cb1d8b76ffdd4e878b1f5ee2e0144aa6537995143372ee13ba",
+          "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+          "harness_lab/bounded_diff.py": "8360daced22cc98c5a8430920aef6c4ac10ad18b9609bd772dfaa617b1cffd90",
+          "harness_lab/delegation/__init__.py": "2dc5a59f942b23842b82b99f01ac1271cbaf97eadc76527a979c4e51705d28c9",
+          "harness_lab/delegation/artifacts.py": "cb59119ae5050792f0fcec4a29ea698179bd77b4db0823c3197146192571ece7",
+          "harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+          "harness_lab/evidence/assignment.py": "7dc5d937813e99a3cebe79368a4f42dbf868a7e38bf2fed025109901f63b5252",
+          "harness_lab/evidence/contract.py": "d0b176c7796fde0eeb9e8f0b5ecfc8c1175ad2a876b5ca26d44a8feb2f772088",
+          "repair-a.json": "d05215b24ca5f75bf1d6932642e5394de429f32e3fc11567eecd7d7a7f91ebfd",
+          "repair-b.json": "8fab1a3c675baa0398dc8d106cc5d478df680d1025e5236cc3ed6e91d629cda5",
+          "split-217.json": "f0323111e93aa4f16115488833758c4105eb88f529ec54e4fcdf05dd4498cc0b",
+          "split.json": "54e49bf82b2b5af259d07eef8f33099dbae73cbbd42ad61656e7613fa7d946ac"
+        }
+      },
+      "findings": null,
+      "review": {
+        "job_id": "77cbdb95fe1142d8b60799ee92b900f1",
+        "package_id": "e607624bc63b6e36076605ff850c44d57b7550734ae9c796599000505b34dc6c",
+        "artifact": "artifact",
+        "artifact_sha256": "8697c55d5fbdd42306788a6d418b430581763a912ffb5ac232934cda7d5e44ed",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "The broad review timed out without a review artifact. No finding or assurance credited.",
+        "verification": "Reviewed staged artifacts and trace. Independent sandbox checks for the display and independent receipt controls for the reader. See results/assignment-404.json.",
+        "clean_agent_completion": false
+      }
+    },
+    "tally": {
+      "job_id": "cc7f538a2df346c7a3bf33f50e70d3fd",
+      "package_id": "b9107d3f2423dc004238fe26498112038f945ab428acc5b78d4999d3bd5e2c7f",
+      "snapshot_id": "b4505cd75e85ced65ff4a48fc8b14ab9813f1414c70ebcab92d94a219257e30f",
+      "artifact_sha256": "93a000e9cd5f31575e98d8fa117929be1b6c835838e873a3dd895ed12c67f72b",
+      "prior": null,
+      "allowed_write_paths": [
+        "review.json"
+      ],
+      "public_contract_sha256": "769eb5608e7cf0fa3f7314a6e72fe731b9afd38dee50571847f130b55648774c",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "b9107d3f2423dc004238fe26498112038f945ab428acc5b78d4999d3bd5e2c7f",
+        "session_id": "2026-12-18-assignment-404",
+        "idempotency_key": "assignment-404-v1-tally",
+        "seed": 40403,
+        "total_seconds": 340
+      },
+      "sealed_candidate_sha256": "99e5d7016c4c99c86ecd717b57fdd31afff18aa2630b214ff8d79c6e903695d9",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Review format",
+          "ok": true,
+          "sha256": "c19780ca4d53c3afb757a3399241d220400f58a9f1efe48a1dc886e02171258b",
+          "stdout": "Format only\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T03:48:36.233838+00:00",
+      "completed_at": "2026-12-19T03:49:25.254055+00:00",
+      "seconds": {
+        "dispatch": 49.0202,
+        "task": 38.7081,
+        "verification_within_task": 0.1965
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0003",
+            "supports": "Baseline: disposition rejected, dispatch 58.5219, reserved 480.0, remaining 0.0."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "Pending-step edit silently yields dispatch 28.2429, remaining 240.0, disposition None."
+          }
+        ],
+        "summary": "Reconstructed baseline and tested edits in memory. One finding: editing assignment.json to mark the evidence step pending (job/job_id/evidence null, drop its decision_jobs/integrations) silently understates spent (58.52→28.24), overstates remaining (0→240), and erases disposition (rejected→None). review.json written.",
+        "unverified": [
+          "Only totals/disposition checked; no other contracts assessed."
+        ]
+      },
+      "original_diff": "--- before/review.json\n+++ after/review.json\n@@ -0,0 +1 @@\n+{\"findings\":[{\"change\":\"In assignment.json, mark the evidence step as not dispatched (job:null, job_id:null, evidence:null) and drop it from decision_jobs/integrations\",\"expected\":\"dispatch_seconds 58.5219, reserved_seconds 480.0, remaining_seconds 0.0, disposition rejected\",\"actual\":\"dispatch_seconds 28.2429, reserved_seconds 480.0, remaining_seconds 240.0, disposition None\",\"why\":\"_step returns a pending row when job is null (no evidence check), dispatch_seconds sums only non-pending rows and remaining_seconds sums reserved of non-closed rows; decision_jobs=[] passes the decision check and yields empty reviews -> disposition None\"}],\"limits\":\"In-memory copies only; no files modified. Receipt fixed. Only totals/disposition assessed.\"}\n",
+      "summary_sha256": "35aca41ad4e5398750bf899269c98c7beb8b4201d4999ef0181b46459b9cab0b",
+      "calls": 7,
+      "resets": 0,
+      "tools": 7,
+      "plan": {
+        "revision": "68873dd3563c8b810fb4afa1f1d6c3acfa64fdff",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "slots": {
+          "tally": [
+            170,
+            10,
+            40403
+          ]
+        },
+        "brief": "Review one offline accounting calculation. In harness_lab/evidence/assignment.py reconstruct(record,receipt_bytes) is meant to account for each selected job exactly once. A receiver edits assignment.json to point at receipt.json. Can a plausible change to assignment.json alone silently misstate what was spent, what remains authorized or what the receiver decided about the selected work? The receipt is fixed. No need to assess other contracts, campaign history, CLI or authentication. Focus on the totals and disposition in reconstruct. Direct import works: python -c 'import json; from harness_lab.evidence.assignment import reconstruct; print(reconstruct(json.load(open(\"assignment.json\")),open(\"receipt.json\",\"rb\").read())[\"disposition\"])'. No need to read entire files. Inspect relevant lines, run at most 3 focused trials on in-memory copies, then stop and submit. No edits to inputs.\nWrite review.json only: {\"findings\":[{\"change\":\"...\",\"expected\":\"...\",\"actual\":\"...\",\"why\":\"...\"}],\"limits\":\"...\"}. At most one finding; use [] if none. State what you actually observed. Keep under 3000 bytes. Give a concise handoff.",
+        "inputs": {
+          "assignment.json": "6a69d2cb4567f6e139d7896f878b16a72cb4980b1405e01107e1ea858daa08be",
+          "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+          "harness_lab/bounded_diff.py": "8360daced22cc98c5a8430920aef6c4ac10ad18b9609bd772dfaa617b1cffd90",
+          "harness_lab/delegation/__init__.py": "2dc5a59f942b23842b82b99f01ac1271cbaf97eadc76527a979c4e51705d28c9",
+          "harness_lab/delegation/artifacts.py": "cb59119ae5050792f0fcec4a29ea698179bd77b4db0823c3197146192571ece7",
+          "harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+          "harness_lab/evidence/assignment.py": "66f23cb00c153c53476d28da45bfafc43f29760a42498b0f585e337b423f1da4",
+          "harness_lab/evidence/contract.py": "d0b176c7796fde0eeb9e8f0b5ecfc8c1175ad2a876b5ca26d44a8feb2f772088",
+          "receipt.json": "7d7827c9018294179e3e6f44d3f79d4adfbf5c3b4bde15ce4b40768e34f2c76f"
+        }
+      },
+      "findings": {
+        "findings": [
+          {
+            "change": "In assignment.json, mark the evidence step as not dispatched (job:null, job_id:null, evidence:null) and drop it from decision_jobs/integrations",
+            "expected": "dispatch_seconds 58.5219, reserved_seconds 480.0, remaining_seconds 0.0, disposition rejected",
+            "actual": "dispatch_seconds 28.2429, reserved_seconds 480.0, remaining_seconds 240.0, disposition None",
+            "why": "_step returns a pending row when job is null (no evidence check), dispatch_seconds sums only non-pending rows and remaining_seconds sums reserved of non-closed rows; decision_jobs=[] passes the decision check and yields empty reviews -> disposition None"
+          }
+        ],
+        "limits": "In-memory copies only; no files modified. Receipt fixed. Only totals/disposition assessed."
+      },
+      "review": {
+        "job_id": "cc7f538a2df346c7a3bf33f50e70d3fd",
+        "package_id": "b9107d3f2423dc004238fe26498112038f945ab428acc5b78d4999d3bd5e2c7f",
+        "artifact": "artifact",
+        "artifact_sha256": "93a000e9cd5f31575e98d8fa117929be1b6c835838e873a3dd895ed12c67f72b",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Independently reproduced a completed job disappearing from the total and freeing 240 seconds by marking it pending. The receiver now rejects unnamed, duplicate or contradictory pending slots. Advisory finding only.",
+        "verification": "Reviewed staged artifacts and trace. Independent sandbox checks for the display and independent receipt controls for the reader. See results/assignment-404.json.",
+        "clean_agent_completion": true
+      }
+    }
+  },
+  "checks": {
+    "original-check": {
+      "sha256": "3056df9767e1defb6334088c52b5c2af1176b7184618e80c1df3e1f9f1c17f1d",
+      "stdout": "objective: \"review\\n\\u001b[31m\\u202e\"\ndisposition: unknown\ndispatch: 0.00s reserved: 30.00s remaining: unknown\nstep: \"first\" [\"closed\"]\n  job_id: \"111111111111\"\n  input: \"222222222222\"\n  artifact: \"333333333333\"\n  reserved: 30.00s dispatch: 12.12s\n  advice: \"take\"\n  review: \"rejected\"\n  check \"trial\": fail\n  check \"script\": unknown\nstep: \"later\" [\"pending\"]\n  job_id: unknown\n  parent: \"111111111111\"\n  input: unknown\n  artifact: unknown\n  reserved: 0.00s dispatch: unknown\n  review: unknown\nintegration \"merged\": pass sandbox: 0.43s files: 2\n",
+      "stderr": ""
+    },
+    "land-check": {
+      "sha256": "62e8bed58da84d25fcbffdb4ab911aef94f1dd59b39a1d0d7a7c015244989544",
+      "stdout": "Objective  \"review\\n\\u001b[31m\\u202e\"\nReceiver decision  unknown\nDispatch 0.00 s  Reserved 30.00 s  Remaining unknown\n\n\"first\"  [\"closed\"]\n  Job \"111111111111\"  Snapshot \"222222222222\"  Artifact \"333333333333\"\n  Dispatch 12.12 s  Reserved 30.00 s\n  Verifier \"trial\"  fail\n  Verifier \"script\"  unknown\n  Local advice  \"take\"\n  Receiver review  \"rejected\"\n\n\"later\"  [\"pending\"]\n  Job unknown  Snapshot unknown  Artifact unknown\n  Parent \"111111111111\"\n  Dispatch unknown  Reserved 0.00 s\n  Receiver review  unknown\n\nIntegration \"merged\"  pass  Sandbox 0.43 s  Files 2\n",
+      "stderr": ""
+    },
+    "land-tests": {
+      "sha256": "ab24b5ca8c462d327265248433d89996bb05a5fab39b477dbe92975055e94c23",
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+    }
+  },
+  "control": "import copy,sys\nsys.path.insert(0,\"/workspace\")\nfrom harness_lab.evidence.assignment_view import render\nstep=dict(purpose='first',state='closed',job_id='1'*32,parent=None,input='2'*64,artifact='3'*64,reserved_seconds=30,dispatch_seconds=12.125,advice='take',review='rejected',checks=[dict(name='trial',passed=False),dict(name='script',passed=None)])\npending=dict(step,purpose='later',state='pending',parent=step['job_id'],job_id=None,input=None,artifact=None,dispatch_seconds=None,advice=None,review=None,checks=[],reserved_seconds=0)\nrecord=dict(objective='review\\n\\x1b[31m\\u202e',disposition=None,dispatch_seconds=0.0,reserved_seconds=30,remaining_seconds=None,steps=[step,pending],integrations=[dict(name='merged',passed=True,sandbox_seconds=0.43,files=2)])\nfor row in [step,pending,record,*step['checks'],*record['integrations']]:row['secret']='DO NOT DISCLOSE'\nbefore=copy.deepcopy(record)\ns=render(record)\nprint(s)\nassert s==render(record) and before==record\nassert s.isascii() and all(c=='\\n' or c.isprintable() for c in s)\nassert all(x in s.lower() for x in ['first','later','take','rejected','trial','script','merged','unknown','pass','fail','0.00','0.43','30.00','1'*12,'2'*12,'3'*12])\nassert s.count('1'*12)==2 and '1'*13 not in s and 'DO NOT DISCLOSE' not in s\nassert s.index('first')<s.index('later')\n",
+  "application": {
+    "applied": true,
+    "artifact_sha256": "8bae3df03961ba7b93b1567830fda1e8b6dfa1a7c308918d47a7ac035522c0cf",
+    "job_id": "567e22d3532447c299b46f1c8b3c6a15",
+    "paths": [
+      {
+        "after_sha256": "a9c774326a058b133ed94fc9720a5134561c0d6d80d4967379c2b4e1e8f8a8c7",
+        "path": "harness_lab/evidence/assignment_view.py"
+      },
+      {
+        "after_sha256": "26eab50f4c5605d3d78f0962cad27d164c449274eb9cc9dfd4c3c0149a47cac9",
+        "path": "tests/test_assignment_view.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "bf89210185520fa3d867bb591316d5590f2adb83ead97456cb10893c2ec90223",
+    "state": "applied"
+  },
+  "service_restoration_verified": true,
+  "tally": {
+    "repair-a": 98.8048,
+    "repair-b": 114.7945,
+    "split": 58.5219,
+    "combined": 40.302
+  }
+}

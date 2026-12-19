@@ -1,0 +1,55 @@
+{
+  "objective": "Exercise verification plans and evidence handling with separate Workers",
+  "receipt_sha256": "32764f3797b37b187ac6626b37424b5a27dc0e45e1d9b160e80688dae89bda95",
+  "steps": [
+    {
+      "job": "plan",
+      "job_id": "a894244beb2f43e4a428a7a3961a12ef",
+      "purpose": "Cover verification plans",
+      "parent": null,
+      "reserved_seconds": 240,
+      "allocation": null,
+      "evidence": {
+        "artifact": "c00d80e9741a4fe6c0e03b144dc9445edeb04942fa03ffc07b016c205a9fb73a",
+        "candidate": "3d1132acca3909a4821b7cb6a55067781526b8605fd7f3d0c90694cb2f92095f",
+        "results": [
+          "74bfa46c0f8806e980dfd55c5bacac43d387fa409bae2037d9b6265b24c282a4"
+        ]
+      }
+    },
+    {
+      "job": "evidence",
+      "job_id": "19711286ca52401bb0461eddac52fde8",
+      "purpose": "Cover evidence handling",
+      "parent": null,
+      "reserved_seconds": 240,
+      "allocation": null,
+      "evidence": {
+        "artifact": "a0f3cdcc052fb36c9055c46490b128a8923e7a5a4e5b8430ea54fd12ca3be2be",
+        "candidate": "bb5da65fbeb93079330e4a26b9217f05d26451e8650daa5e212a86f85b0daab6",
+        "results": [
+          "96480f74eead2fbd460c1504ceaf6c109c0ccf4c0b3bda1d274d09eb0c7c845b"
+        ]
+      }
+    }
+  ],
+  "integrations": [
+    {
+      "name": "split",
+      "contributors": [
+        "a894244beb2f43e4a428a7a3961a12ef",
+        "19711286ca52401bb0461eddac52fde8"
+      ],
+      "paths": {
+        "plan": "tests/test_verification_plan.py",
+        "evidence": "tests/test_evidence_contract.py"
+      },
+      "applied": false,
+      "result_sha256": "0b975928f90260625bf56ff0cbc35c5a9479fd667c40eb4ce22d7cc83e2cfa09"
+    }
+  ],
+  "decision_jobs": [
+    "a894244beb2f43e4a428a7a3961a12ef",
+    "19711286ca52401bb0461eddac52fde8"
+  ]
+}

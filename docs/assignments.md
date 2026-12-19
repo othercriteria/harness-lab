@@ -80,6 +80,12 @@ Each child has one caller that commissioned and pays for it. Several children ca
 
 For a planned split, two Workers may write disjoint files yet invalidate each other's assumptions. Compare each child's read dependencies with the integrated change. Rerun required checks on the final revision. If the receiving base moves, revalidate the proposal against the new base before application. Count delivery once, even if several jobs and several successful checks contributed.
 
+### Replay an assignment offline
+
+[Follow four assignments from the public clone](../examples/maintainer-decisions/README.md#follow-an-assignment-across-jobs). A small JSON record selects jobs from a pinned receipt. In one repair the receiver accepted the patch and rejected the local advice to take it. In another the receiver rejected the patch and accepted the advice to repair it again. The split example shows why the receiver needs separate evidence for the submitted files, the integrated tests and the version eventually applied.
+
+The reader checks recorded links and costs. The receiver still supplies the grouping and identifies whose reviews decide the outcome. The examples use fixed per-action slots. They cannot show how a live scheduler would reallocate unused time.
+
 ## What cannot be delegated away
 
 - **Authority narrows.** The controller intersects the requested read, write, check, dispatch and disclosure permissions with the caller's authority and host policy. An unavailable resource yields a denial or escalation. A child cannot appoint itself the receiver, authorize a merge, add a mount or grant access to the job store.
