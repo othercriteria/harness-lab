@@ -45,6 +45,7 @@ runtime/background.py
 runtime/campaign.py
 runtime/cli.py
 runtime/coding_agent.py
+runtime/config_capture.py
 runtime/control.py
 runtime/host_memory.py
 runtime/host_policy.py

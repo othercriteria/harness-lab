@@ -9,6 +9,7 @@ from pathlib import Path
 
 from harness_lab.runtime import host_policy
 from harness_lab.runtime.cli import add_pilot_arguments
+from harness_lab.runtime.config_capture import copy_selected
 from harness_lab.runtime.protocol import (
     RUNS_ROOT,
     admit_tasks,
@@ -123,14 +124,26 @@ def launch_plan(args, output, source):
     return command
 
 
+def capture_configs(args, output):
+    source = PROJECT / "configs"
+    target = output / "inputs/configs"
+    # Only this path has been qualified with a reduced catalog. In particular,
+    # mvp uses pilot.json and mixed batches may have other dependencies.
+    if set(args.tasks) == {"release-channel"} and args.protocol != "mvp":
+        provenance = copy_selected(source, target, args.profile, args.protocol)
+        write_json(output / "config-source.json", provenance)
+    else:
+        shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__"))
+
+
 def capture(args, output, fixed_request):
     output.mkdir(parents=True)
     inputs = output / "inputs"
     inputs.mkdir()
-    for name in ("scripts", "configs"):
-        shutil.copytree(
-            PROJECT / name, inputs / name, ignore=shutil.ignore_patterns("__pycache__")
-        )
+    shutil.copytree(
+        PROJECT / "scripts", inputs / "scripts", ignore=shutil.ignore_patterns("__pycache__")
+    )
+    capture_configs(args, output)
     (inputs / "tasks").mkdir()
     for task in dict.fromkeys(args.tasks):
         shutil.copytree(

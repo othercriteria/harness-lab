@@ -19,7 +19,7 @@ from harness_lab.inference import serve_trial
 from harness_lab.runtime import campaign as launch_pilot
 from harness_lab.runtime import trial
 from harness_lab.runtime.control import DeadlineExceeded, RunCancelled
-from harness_lab.runtime.sources import copy_package
+from harness_lab.runtime.sources import copy_package, manifest
 
 
 class ClientWaitTests(unittest.TestCase):
@@ -334,6 +334,54 @@ class CampaignBindingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differ from their manifest"):
                 serve_trial.campaign_inputs(experiment, None)
 
+    def test_catalog_provenance_is_outside_campaign_and_trial_identity(self):
+        configs = self.checkout / "configs"
+        servers = configs / "servers.json"
+        catalog = json.loads(servers.read_bytes())
+
+        def identities(name):
+            output, _ = self.capture(name)
+            inputs = output / "inputs"
+            source = json.loads((output / "config-source.json").read_bytes())
+            self.assertEqual(source["source_catalog_sha256"], manifest(configs)["sha256"])
+            self.assertEqual(source["protocol"], self.protocol)
+            selected = source["profile"]
+            self.assertEqual(
+                json.loads((inputs / "configs/servers.json").read_bytes()),
+                {selected: catalog[selected]},
+            )
+            (output / "experiment").mkdir(exist_ok=True)
+            with patch.object(trial, "PROJECT", inputs):
+                trial.freeze(output / "experiment", inputs / "tasks" / self.task, task_name=self.task)
+            return [
+                json.loads((directory / "inputs.json").read_bytes())["sha256"]
+                for directory in (output, output / "experiment")
+            ]
+
+        original = identities("original")
+        catalog["unrelated"] = {"note": "new profile"}
+        servers.write_text(json.dumps(catalog))
+        (configs / "protocols/unused.json").write_text("{}")
+        self.assertEqual(identities("unrelated"), original)
+        protocol = configs / f"protocols/{self.protocol}.json"
+        protocol.write_bytes(protocol.read_bytes() + b"\n")
+        campaign, attempt = identities("selected")
+        self.assertNotEqual(campaign, original[0])
+        self.assertNotEqual(attempt, original[1])
+
+    def test_unqualified_selections_keep_entire_catalog(self):
+        for tasks, protocol in (
+            ([self.task], "mvp"),
+            ([self.task, "config-overlay"], self.protocol),
+            (["config-overlay"], self.protocol),
+        ):
+            with self.subTest(tasks=tasks, protocol=protocol):
+                output = self.root / ("-".join(tasks) + protocol)
+                (output / "inputs").mkdir(parents=True)
+                launch_pilot.capture_configs(Mock(tasks=tasks, protocol=protocol), output)
+                self.assertEqual(manifest(output / "inputs/configs"), manifest(self.checkout / "configs"))
+                self.assertFalse((output / "config-source.json").exists())
+
     def test_saved_prefix_and_repeated_trials_survive_checkout_edits(self):
         request = self.root / "request.json"
         original = b'{"messages":[{"role":"system","content":"S"},{"role":"user","content":"U"}]}'
@@ -367,10 +415,14 @@ class CampaignBindingTests(unittest.TestCase):
                 (self.checkout / name).write_text(f"broken checkout {seed}")
             python, launcher = serve_trial.client_command("run_trial.py", digest)
             # Resolve imports from the actual launcher, with no installed Lab.
-            catalog = subprocess.check_output(
-                [python, "-EBS", launcher, "--list-tasks"], cwd=self.checkout, timeout=10
-            )
-            self.assertEqual(catalog.decode().splitlines(), [self.task])
+            for listing, expected in (
+                ("--list-tasks", self.task),
+                ("--list-protocols", self.protocol),
+            ):
+                catalog = subprocess.check_output(
+                    [python, "-EBS", launcher, listing], cwd=self.checkout, timeout=10
+                )
+                self.assertEqual(catalog.decode().splitlines(), [expected])
             dest = experiment / str(seed)
             dest.mkdir(parents=True)
             with patch.object(trial, "PROJECT", Path(launcher).parents[1]):

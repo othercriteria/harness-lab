@@ -51,14 +51,13 @@ def tasks(root=PROJECT):
 
 
 def protocols():
-    return [
-        "mvp",
-        *sorted(
-            p.stem
-            for p in (PROJECT / "configs/protocols").glob("*.json")
-            if not retired_options(json.loads(p.read_text()))
-        ),
-    ]
+    configs = PROJECT / "configs"
+    legacy = ["mvp"] if (configs / "pilot.json").is_file() else []
+    return legacy + sorted(
+        p.stem
+        for p in (configs / "protocols").glob("*.json")
+        if not retired_options(json.loads(p.read_text()))
+    )
 
 
 def load_protocol(name, root=PROJECT):

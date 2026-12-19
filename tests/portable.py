@@ -88,6 +88,7 @@ CASES = (
     "tests.test_endpoint_binding",
     "tests.test_prefix_warmup.PrefixWarmupTests",
     "tests.test_campaign_startup",
+    "tests.test_config_capture",
     "tests.test_delegate_job",
     "tests.test_delegate_session",
     "tests.test_delegate_trial_evidence",
