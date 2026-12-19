@@ -157,6 +157,10 @@ For live or completed Harbor trials, run `./lab observe --harbor /path/to/experi
 
 On a configured workstation, `./lab observe` starts the read-only loopback dashboard. It reads the experiment store, displays timelines and tool calls, and distinguishes a submitted patch from its verified review and application. The portable examples include selected records that can be read without running that service. [Replay a trace](../examples/replaying-worker-trace/README.md)
 
+**Worker exit** shows the recorded outcome or error for a delegated trial. A completed job can still have missed its deadline or exhausted retries. For `RepeatedFormatError`, both Observatories inspect the configured final retry window, up to eight requests. Only a full window of interruption receipts supports the reasoning-loop explanation. Incomplete or conflicting evidence leaves the generic reason in place. The exit says nothing about whether the receiving Maintainer accepted the work.
+
+Long Worker replies show the first and last 12,000 characters of each shortened field. The gap marks what the viewer omitted. The generation finish reason and the original response file remain separate evidence.
+
 ## Publishing a workload campaign
 
 Publish a workload receipt alongside the outer campaign’s `command.json` to follow a queue across independent runs. Observatory shows per-task quotas, remaining deficits, review times and links to the original attempts. The worked example includes both a retrospective replay and live dispatch-to-verdict clocks. [Receipt format and examples](../examples/whole-workload/README.md#observe-a-workload-campaign)

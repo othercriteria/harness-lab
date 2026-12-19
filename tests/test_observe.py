@@ -191,6 +191,36 @@ class ObservatoryTests(unittest.TestCase):
         self.assertIn("continuation.json", trace["artifacts"])
         self.assertFalse(self.data.allowed_artifact("scopes/committed.json"))
 
+    def test_delegated_exit_uses_terminal_receipts_even_on_an_earlier_trace_page(self):
+        name = "delegate-" + "b" * 32
+        self.run.rename(self.root / name)
+        trial = self.root / name / "experiment" / self.trial.name
+        summary = {
+            "agent_outcome": {"exit_status": "RepeatedFormatError"},
+            "usage": {"calls": 82},
+        }
+        (trial / "summary.json").write_text(json.dumps(summary))
+        (trial / "agent-config.json").write_text('{"max_consecutive_format_errors":2}')
+        for i in range(1, 83):
+            (trial / f"request-{i:03d}.request.json").write_text('{"messages":[]}')
+        for i in (81, 82):
+            (trial / f"request-{i:03d}.repetition.json").write_text(
+                '{"event":"reasoning_repetition_interrupted"}'
+            )
+        trace = self.data.trace(name, trial.name, start=0)
+        self.assertEqual(trace["summary"], summary)
+        self.assertEqual(trace["worker_stop"], {
+            "status": "RepeatedFormatError",
+            "reason": "reasoning loop interruptions exhausted retries",
+        })
+        config = trial / "agent-config.json"
+        config.unlink()
+        config.symlink_to(trial / "summary.json")
+        self.assertEqual(
+            self.data.trace(name, trial.name)["worker_stop"]["reason"],
+            "format retries exhausted",
+        )
+
     def test_delegated_job_is_not_a_failed_benchmark(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)

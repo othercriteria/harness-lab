@@ -625,6 +625,23 @@ assert.doesNotMatch(text(elements.get('metrics')),/USEFUL WORK|LIFECYCLE CHECK|D
 assert.equal(elements.get('record-type').textContent,'DELEGATED REPOSITORY WORK');
 assert.equal(elements.get('title').textContent,'Docs <script> remains text');
 assert.equal(elements.get('job-details').hidden,false);
+assert.doesNotMatch(text(elements.get('metrics')),/Worker exit/);
+for (const [status,reason] of [
+  ['RepeatedFormatError','reasoning loop interruptions exhausted retries'],
+  ['RepeatedFormatError','format retries exhausted'],
+  ['DeadlineExceeded','agent deadline reached'],
+  ['Submitted',null],
+]) {
+  context.delegatedTrace.worker_stop={status,reason};
+  vm.runInContext('render(delegatedRun,delegatedTrace)',context);
+  const metrics=text(elements.get('metrics'));
+  assert.ok(metrics.includes(status+' Worker exit'));
+  if (reason) assert.ok(metrics.includes(reason));
+  assert.match(metrics,/completed Execution/);
+  assert.match(metrics,/VERIFIED Cleanup/);
+  assert.match(metrics,/accepted with repairs Outer acceptance/);
+}
+delete context.delegatedTrace.worker_stop;
 const record={pr:'https://github.com/owner/repo/pull/10',revision:'1'.repeat(40),
   tree:'2'.repeat(40),head:'3'.repeat(40),checks:'Revised tree passed three checks',
   state:'OPEN',observed_at:'2026-12-07T15:00:00Z'};

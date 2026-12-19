@@ -12,8 +12,8 @@ from harness_lab.observatory.server import (
     NAME,
     Evidence,
     RunCatalog,
-    context_limited_reply,
 )
+from harness_lab.observatory.stops import format_stop, limit_reason
 
 # Recorded aliases of the four local artifacts admitted to the Harbor panel.
 # A LiteLLM provider prefix selects a client transport in these trials.
@@ -158,61 +158,6 @@ def preview_metadata(event, result):
 
 
 class HarborSource(Evidence):
-    def format_stop(self, root, outcome):
-        fallback = "harness", "format retries exhausted"
-        config = self.read(root / "effective-config.json")
-        agent = config.get("agent") if isinstance(config, dict) else None
-        retries = (
-            agent.get("max_consecutive_format_errors")
-            if isinstance(agent, dict)
-            else None
-        )
-        end = outcome.get("calls")
-        # Bound the catalog read even if the archived configuration is broken.
-        if (
-            type(end) is not int
-            or type(retries) is not int
-            or not 2 <= retries <= min(end, 8)
-        ):
-            return fallback
-        caps = []
-        cuts = 0
-        for number in range(end - retries + 1, end + 1):
-            request = root / f"request-{number:03d}"
-            path = request.with_suffix(".response.bin")
-            if not path.exists():
-                cut = self.read(request.with_suffix(".repetition.json"))
-                if (
-                    isinstance(cut, dict)
-                    and cut.get("event") == "reasoning_repetition_interrupted"
-                ):
-                    cuts += 1
-                    continue
-                return fallback
-            response = self.read(path)
-            choices = response.get("choices") if isinstance(response, dict) else None
-            if not (
-                isinstance(choices, list)
-                and len(choices) == 1
-                and isinstance(choices[0], dict)
-                and choices[0].get("finish_reason") == "length"
-            ):
-                return fallback
-            payload = self.read(request.with_suffix(".request.json"))
-            if context_limited_reply(
-                self.read(root / f"context-{number:03d}.json"),
-                payload.get("max_tokens") if isinstance(payload, dict) else None,
-                response.get("usage"),
-            ):
-                caps.append(payload["max_tokens"])
-        if cuts == retries:
-            return "harness", "reasoning loop interruptions exhausted retries"
-        if cuts:
-            return fallback
-        if len(caps) == retries:
-            return "limit", "reply context caps " + " → ".join(map(str, caps))
-        return "harness", "repeated reply length stops"
-
     def trial_stop(self, root, runner, error, outcome):
         """Classify a terminal receipt without inferring a limit from elapsed time."""
         error_type = (error or {}).get("type")
@@ -250,22 +195,19 @@ class HarborSource(Evidence):
             status = status or detail
         if not error and status == "MaintainerStopped":
             return "maintainer", "stopped by Maintainer"
-        if isinstance(reason, str):
-            if re.fullmatch(r"Model request limit reached \(\d+/\d+\)", reason):
-                return "limit", reason.lower()
-            labels = {
-                "Completion-token budget exhausted": "generated-token limit reached",
-                "Tool-call budget exhausted": "tool-call limit reached",
-                "Whole-stage wall deadline expired": "agent deadline reached",
-                "Agent wall budget exhausted": "agent deadline reached",
-                "No context headroom after observation policy": "context limit reached",
-            }
-            if reason in labels:
-                return "limit", labels[reason]
+        if label := limit_reason(reason):
+            return "limit", label
         if status in {"BudgetExceeded", "LimitsExceeded"}:
             return "limit", "Worker limit reached"
         if status == "RepeatedFormatError":
-            return self.format_stop(root, outcome)
+            config = self.read(root / "effective-config.json")
+            agent = config.get("agent") if isinstance(config, dict) else None
+            retries = (
+                agent.get("max_consecutive_format_errors")
+                if isinstance(agent, dict)
+                else None
+            )
+            return format_stop(root, outcome.get("calls"), retries, self.read)
         return fallback
 
     def pi_stop(self, root):
