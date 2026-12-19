@@ -234,3 +234,24 @@ verifier_extra = ["pandas==2.3.2"]
 digest = "e3b6d61d2d3930fbbdc5f7bf091a7f8b7f6125e1951ef8a7dbe165b1ef62942c"
 artifacts = ["/app/re.json"]
 verifier_extra = ["chess==1.11.2"]
+
+# QuixBugs Python pilot. Harbor package digests pin the starter and tests.
+[quix-shortest-path-length]
+package = "quixbugs/python-shortest_path_length@sha256:9d2bdf5fb8a10704a45f9a95377ecde5e1384a8741de85fc8c71d6a176894c4b"
+artifacts = ["/app/fixed_shortest_path_length.py"]
+
+[quix-breadth-first-search]
+package = "quixbugs/python-breadth_first_search@sha256:76f1643b348c5ab57536edba553bb930bea1ad2198ed8bef58bb68e2ff034930"
+artifacts = ["/app/fixed_breadth_first_search.py"]
+
+[quix-shunting-yard]
+package = "quixbugs/python-shunting_yard@sha256:32ad7d9b0e7acf5573e9cc207b5a369a4439a7a47d49fd267b1d3607011295b4"
+artifacts = ["/app/fixed_shunting_yard.py"]
+
+[quix-next-palindrome]
+package = "quixbugs/python-next_palindrome@sha256:464849c5f4be1172c6875e301fb2c5eae4aae0d257b57cf7fc078e7e60ddc9ca"
+artifacts = ["/app/fixed_next_palindrome.py"]
+
+[quix-find-in-sorted]
+package = "quixbugs/python-find_in_sorted@sha256:e7778b57ba2186cd238958b14b063bc45af3774b65b8c9b63a9bc058f569c26f"
+artifacts = ["/app/fixed_find_in_sorted.py"]

@@ -1,4 +1,4 @@
-"""Prepare offline task overlays from a clean Terminal-Bench 2.1 checkout."""
+"""Prepare offline Harbor task overlays with separate, bound agent and verifier images."""
 
 import hashlib
 import json
@@ -298,6 +298,54 @@ def upgrade_preparation(root, task, source_root):
 
 
 def prepare_task(root, task, source, *, stage_wheels=False):
+    if "package" in TASKS[task]:
+        if stage_wheels:
+            raise ValueError("QuixBugs uses a preinstalled verifier")
+        if __package__:
+            from .quixbugs import PYTHON, stage
+        else:
+            from quixbugs import PYTHON, stage
+
+        started = time.monotonic()
+        dest = root / "prepared" / task
+        build = root / "build" / task
+        tag = uuid4().hex
+        names = image_names(task, tag)
+        config = stage(source, dest, build, TASKS[task], names)
+        install_policies(dest)
+        info = resolve_image(PYTHON)
+        build_images(task, build, dest, names, config, PYTHON, started, info["Id"])
+        return
+    prepare_terminal_task(root, task, source, stage_wheels=stage_wheels)
+
+
+def resolve_image(base):
+    # Resolve the immutable reference before using any task image metadata.
+    if subprocess.run(
+        ["docker", "image", "inspect", base],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    ).returncode:
+        subprocess.run(["docker", "pull", base], check=True)
+    info = json.loads(subprocess.check_output(["docker", "image", "inspect", base]))[0]
+    # Docker records repository@digest without the optional descriptive tag.
+    ref = re.sub(r":[^/:@]+@", "@", base)
+    if ref not in info["RepoDigests"]:
+        raise ValueError(f"Unexpected image digest for {base}")
+    return info
+
+
+def image_names(task, tag):
+    return {role: f"harness078/{task}-{role}:{tag}" for role in ("agent", "verifier")}
+
+
+def install_policies(dest):
+    for path, policy in compose_updates(dest, {}).items():
+        (dest / path).parent.mkdir(exist_ok=True)
+        (dest / path).write_text(policy)
+
+
+def prepare_terminal_task(root, task, source, *, stage_wheels):
     started = time.monotonic()
     overlay = TASKS[task]
     verifier = offline_verifier(
@@ -311,16 +359,9 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     image_tag = uuid4().hex
     config = offline_manifest((source / "task.toml").read_text(), task, image_tag)
     base = f"alexgshaw/{task}@sha256:{overlay['digest']}"
-    # Resolve the immutable reference before using any task image metadata.
-    if subprocess.run(
-        ["docker", "image", "inspect", base],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    ).returncode:
-        subprocess.run(["docker", "pull", base], check=True)
-    info = json.loads(subprocess.check_output(["docker", "image", "inspect", base]))[0]
+    info = resolve_image(base)
     workdir = info["Config"]["WorkingDir"]
-    if base not in info["RepoDigests"] or workdir != WORKDIR[task]:
+    if workdir != WORKDIR[task]:
         raise ValueError(
             f"Unexpected image digest or working directory for {task}: {workdir}"
         )
@@ -329,10 +370,7 @@ def prepare_task(root, task, source, *, stage_wheels=False):
     shutil.copytree(source, dest)
     build = root / "build" / task
     shutil.copytree(source / "tests", build / "tests")
-    # Both keepalives need an init process to forward TERM and reap orphans.
-    for path, policy in compose_updates(dest, {}).items():
-        (dest / path).parent.mkdir(exist_ok=True)
-        (dest / path).write_text(policy)
+    install_policies(dest)
     apt = " ".join(["tmux", "asciinema", *overlay.get("apt", [])])
     wheels = " ".join(overlay.get("pip", []))
     agent_dependencies = (
@@ -619,9 +657,21 @@ def prepare_task(root, task, source, *, stage_wheels=False):
             raise ValueError("Unexpected COBOL oracle installation step")
         oracle.write_text(script.replace(install, "cobc --version"))
     (build / "tests/test.sh").write_text(verifier)
+    build_images(
+        task,
+        build,
+        dest,
+        image_names(task, image_tag),
+        config,
+        base,
+        started,
+        info["Id"],
+    )
+
+
+def build_images(task, build, dest, names, config, base, started, base_id):
     images = {}
-    for role in ("agent", "verifier"):
-        image = f"harness078/{task}-{role}:{image_tag}"
+    for role, image in names.items():
         subprocess.run(
             ["docker", "build", "--target", role, "-t", image, build], check=True
         )
@@ -634,9 +684,9 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         json.dumps(
             {
                 "image": base,
-                "id": info["Id"],
-                "workdir": workdir,
-                "trial_artifacts": overlay["artifacts"],
+                "id": base_id,
+                "workdir": WORKDIR[task],
+                "trial_artifacts": TASKS[task]["artifacts"],
                 "prepare_seconds": time.monotonic() - started,
             },
             indent=2,
