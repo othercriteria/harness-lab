@@ -21,6 +21,7 @@ class HarborFinalTurnTests(unittest.TestCase):
             "",
             self.output,
             dict(tool_timeout_seconds=10, tool_call_limit=256, max_command_bytes=32768),
+            workdir="/app",
         )
 
     def test_recheck_at_dispatch_after_killed_command_and_at_refusal(self):
@@ -173,6 +174,42 @@ class HarborFinalTurnTests(unittest.TestCase):
         model.fresh_context.attempted = True
         model.fresh_context.decision = "applied"
         return model
+
+    def test_physical_check_directory_is_canonicalized_before_dispatch(self):
+        from io import BytesIO
+
+        model = self.model()
+        model.tool_environment = self.env
+        model.limits.update(run_checks=True, max_command_timeout_seconds=120)
+        model.history = model.fresh_context = None
+        args = dict(command="python3 /tmp/test_term.py", cwd="/app", timeout_seconds=70)
+        call = dict(
+            id="id",
+            type="function",
+            function=dict(name="run_checks", arguments=json.dumps(args)),
+        )
+        response = dict(
+            choices=[
+                dict(
+                    finish_reason="tool_calls",
+                    message=dict(role="assistant", tool_calls=[call]),
+                )
+            ],
+            usage=dict(prompt_tokens=20, completion_tokens=12),
+        )
+        with patch(
+            "urllib.request.OpenerDirector.open",
+            return_value=BytesIO(json.dumps(response).encode()),
+        ):
+            message = model.query([dict(role="user", content="task")])
+        [action] = message["extra"]["actions"]
+        self.assertEqual(action["arguments"], dict(command=args["command"], cwd="."))
+        self.assertEqual(action["timeout_seconds"], 70)
+        self.assertEqual(message["tool_calls"], [call])
+        self.assertEqual(
+            json.loads((self.output / "request-001.response.bin").read_bytes()),
+            response,
+        )
 
     def test_notice_only_after_last_reset_with_room_to_act(self):
         model = self.model()

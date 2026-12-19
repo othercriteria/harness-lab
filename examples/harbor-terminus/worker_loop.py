@@ -77,6 +77,7 @@ class ContainerEnvironment(IsolatedEnvironment):
             run_checks=True,
         )
         self.cid = cid
+        self.workspace_alias = workdir
         self.starter_mode = limits.get("starter_bash", "off")
         self.starter = Starter(self)
         self.extra_tools = tools(self.starter_mode)
@@ -488,6 +489,7 @@ class ControlModel(LocalModel):
                 write_file_enabled=True,
                 read_file_enabled=True,
                 run_checks_enabled=True,
+                workspace_alias=self.tool_environment.workspace_alias,
             )
         }
         return message

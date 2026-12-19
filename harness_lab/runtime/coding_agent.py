@@ -739,6 +739,7 @@ class LocalModel:
                     write_file_enabled=self.limits.get("whole_file_write", False),
                     read_file_enabled=self.limits.get("read_file", False),
                     run_checks_enabled=self.limits.get("run_checks", False),
+                    workspace_alias=getattr(self.tool_environment, "workspace_alias", None),
                     max_command_timeout=self.limits.get("max_command_timeout_seconds"),
                     max_calls=max_calls,
                     extra_actions=getattr(self.tool_environment, "extra_actions", None),
