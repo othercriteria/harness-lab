@@ -1,0 +1,204 @@
+{
+  "base_commit": "fa22f1af55707084f27b557df5201ad5e5a0005e",
+  "scope": "Standalone ladder, CPU only. Stop before server exec. Re-freeze trials from copied campaign inputs. Import the frozen runtime with python -IBS outside the checkout. Evaluate archived workspaces and references in disposable isolated sandboxes.",
+  "comparisons": [
+    "Matched canonical results, individual grader verdicts, candidate and evaluator file manifests, probe inputs and outputs, return codes, stop reasons, stdout and stderr. Ignore only the unittest duration in the canonical log. Verified sandbox cleanup.",
+    "Historical controls load the original frozen runtime and fixture of the passing run for each indicated task. They replay all three candidates. No original result was overwritten.",
+    "File counts include package initializers. Sizes are logical bytes, including the packaging code changes. Shared runtime, scripts and configs still dominate. No inference or timing claim.",
+    "Each new task mapping must include transitive grader dependencies, including filename loads. Other selections retain the entire listed grader set. Keep the checkout fixed during dispatch."
+  ],
+  "campaigns": {
+    "event-import-guided-v13": {
+      "before": {
+        "files": 562,
+        "grader_files": 20,
+        "bytes": 4385285
+      },
+      "after": {
+        "files": 563,
+        "grader_files": 21,
+        "bytes": 4390515
+      }
+    },
+    "release-channel": {
+      "before": {
+        "files": 545,
+        "grader_files": 20,
+        "bytes": 4347868
+      },
+      "after": {
+        "files": 527,
+        "grader_files": 2,
+        "bytes": 4261255
+      }
+    },
+    "tabreport-diff": {
+      "before": {
+        "files": 558,
+        "grader_files": 20,
+        "bytes": 4397575
+      },
+      "after": {
+        "files": 540,
+        "grader_files": 2,
+        "bytes": 4313509
+      }
+    },
+    "tabreport-maintenance": {
+      "before": {
+        "files": 555,
+        "grader_files": 20,
+        "bytes": 4388829
+      },
+      "after": {
+        "files": 537,
+        "grader_files": 2,
+        "bytes": 4303837
+      }
+    },
+    "tabreport-maintenance+tabreport-diff": {
+      "before": {
+        "files": 575,
+        "grader_files": 20,
+        "bytes": 4447220
+      },
+      "after": {
+        "files": 558,
+        "grader_files": 3,
+        "bytes": 4366997
+      }
+    },
+    "tabreport-maintenance+tabreport-diff+pagination-focused": {
+      "before": {
+        "files": 583,
+        "grader_files": 20,
+        "bytes": 4456232
+      },
+      "after": {
+        "files": 584,
+        "grader_files": 21,
+        "bytes": 4461462
+      }
+    }
+  },
+  "identity_controls": {
+    "harness_lab/task_graders/tabreport.py": [
+      "joint/campaign",
+      "joint/tabreport-maintenance",
+      "maintenance/campaign",
+      "maintenance/tabreport-maintenance"
+    ],
+    "harness_lab/task_graders/tabreport_diff.py": [
+      "joint/campaign",
+      "joint/tabreport-diff",
+      "diff/campaign",
+      "diff/tabreport-diff"
+    ],
+    "harness_lab/task_graders/release_channel.py": [],
+    "tasks/tabreport-maintenance/private/test_acceptance.py": [
+      "joint/campaign",
+      "joint/tabreport-maintenance",
+      "maintenance/campaign",
+      "maintenance/tabreport-maintenance"
+    ],
+    "harness_lab/task_graders/__init__.py": [
+      "joint/campaign",
+      "joint/tabreport-maintenance",
+      "joint/tabreport-diff",
+      "maintenance/campaign",
+      "maintenance/tabreport-maintenance",
+      "diff/campaign",
+      "diff/tabreport-diff"
+    ]
+  },
+  "replays": {
+    "release-channel": {
+      "trial_inputs_sha256": "ce615bddb40f0653b37772f89ac7b59f612693230a8cfaaa238408aa447d15be",
+      "historical_inputs_sha256": "6b6f931254981a2e37251ed04f172af589ea129d1112c7d93a7d587d46b23a66",
+      "cases": {
+        "ladder427-medium-release-channel-42701-001": {
+          "canonical": true,
+          "checks_passed": 13,
+          "checks_total": 13,
+          "sandbox_calls": 1,
+          "comparison_sha256": "df5854aec832bcd61cca58eb602c77f0ce551b6a2db916c76b050355e2e54e6c"
+        },
+        "qualification266-combined-base-qwen-release-channel-19813-001": {
+          "canonical": false,
+          "checks_passed": 10,
+          "checks_total": 13,
+          "sandbox_calls": 1,
+          "comparison_sha256": "7b220d0f4bd3e13ae6e23bb38c45e7e543863010ad43dcb03e084aecb0bbd6f7"
+        },
+        "reference": {
+          "canonical": true,
+          "checks_passed": 13,
+          "checks_total": 13,
+          "sandbox_calls": 1,
+          "comparison_sha256": "ce8eafca9f71a4851bb07a345bbc6e93024f0c2f8020ca47cacef2bc65350c55"
+        }
+      }
+    },
+    "tabreport-maintenance": {
+      "trial_inputs_sha256": "23abbec56e9559a34455981f2686fc0402d32a5d23cd3332f1e13a746c88676a",
+      "cases": {
+        "editing-tabreport-bash-180-seed65-001": {
+          "canonical": true,
+          "checks_passed": 6,
+          "checks_total": 6,
+          "sandbox_calls": 7,
+          "comparison_sha256": "a7c4f6a2e7a06d2ac1d35ade46f1f44631504605a463dfb862f4ab76d39c9d35"
+        },
+        "editing-tabreport-edit-180-seed65-001": {
+          "canonical": false,
+          "checks_passed": 2,
+          "checks_total": 6,
+          "sandbox_calls": 7,
+          "comparison_sha256": "d91d88f59cff1e23c809d0e9b5e84422d2edee6c5c2ebf36a9fe3817f59ab312"
+        },
+        "reference": {
+          "canonical": true,
+          "checks_passed": 6,
+          "checks_total": 6,
+          "sandbox_calls": 7,
+          "comparison_sha256": "03a313a80da92298c0bff5b453af4bada5dfc4dc5264aeec37f04993346d4a0a"
+        }
+      }
+    },
+    "tabreport-diff": {
+      "trial_inputs_sha256": "5326bf0c9d6bb08150cd3703af46841e6d043a0a8d6b941462843d4e14277d2e",
+      "historical_inputs_sha256": "9a32d9e9edf29a8b4ad7aef33a9c9f136610bc85f7d9b5b88bb24aa41ab7d052",
+      "cases": {
+        "ladder427-medium-tabreport-diff-42701-001": {
+          "canonical": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "sandbox_calls": 6,
+          "comparison_sha256": "628d88ad474b86a14780f3c63e4035cc727558927805748d2e41a03ce9739cce"
+        },
+        "standard-workers-opencode-tabreport-diff-seeds18100-18101-002": {
+          "canonical": false,
+          "checks_passed": 0,
+          "checks_total": 5,
+          "sandbox_calls": 6,
+          "comparison_sha256": "d6079500c669430590b36e2d149e9a008eaf1c04dba03535f63f517e01ce9eb0"
+        },
+        "reference": {
+          "canonical": true,
+          "checks_passed": 5,
+          "checks_total": 5,
+          "sandbox_calls": 6,
+          "comparison_sha256": "f50213f3135c4c41d82c144077150d24a867076d0755cadd80b205d360b3658e"
+        }
+      }
+    }
+  },
+  "fallback_probe": {
+    "task": "event-import-guided-v13",
+    "candidate": "reference",
+    "canonical_tests": 28,
+    "behavioral_checks": 13,
+    "passed": true,
+    "change": "Added the filename-loaded event_ownership_probe.py to the full standalone inventory."
+  }
+}

@@ -114,4 +114,10 @@ Shared verification code handles how to obtain and record evidence. The delegate
 
 Trace the task dispatcher and imports before retiring a versioned grader. For example, the [SQLite grader](../harness_lab/task_graders/sqlite_migrations.py) still needs the CLI checks shared with earlier tasks. Its single entry point runs those checks and then observes how `apply()` handles invalid containers. The v8 ladder protocol adds the [ledger spelling check](../harness_lab/task_graders/sqlite_ledger_case.py).
 
-The trusted runner selects the grader. Include packaged modules in [the runtime list](../harness_lab/runtime-files.txt). Delegated jobs omit ladder graders. [Development guide](development.md#importing-shared-python-code)
+The trusted runner selects the grader. Include packaged modules in [the runtime list](../harness_lab/runtime-files.txt), including probes loaded by filename. Delegated jobs omit ladder graders. [Development guide](development.md#maintaining-a-frozen-worker-package)
+
+### Task graders
+
+For `release-channel`, `tabreport-maintenance` and `tabreport-diff`, the [operator mapping](../harness_lab/runtime/sources.py) selects one grader module per task. The two Tabreport tasks share the behavioral runner and the grader package initializer. Each has its own CLI checks and private acceptance suite. Release-channel uses its own Node probe and private cases. The campaign takes the union of selected modules. A trial only needs its own selection. Any selection containing an unmapped task keeps the full grader inventory.
+
+The [pilot replays](../results/grader-freezes-112.json) matched both successful and failing submissions. Single-task snapshots went from 20 grader files to 2, saving about 2% of total bytes. The main benefit is that editing an unrelated grader leaves the snapshot digest alone. Before extending the mapping, check dependencies loaded by filename, run `python3 -BS -m unittest tests.test_grader_freeze` and replay passing and failing work from the copied runtime.

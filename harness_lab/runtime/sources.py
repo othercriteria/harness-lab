@@ -7,6 +7,14 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[2]
 
+# Trusted module paths, relative to task_graders/. Never infer a filename
+# from a task, submission, or import discovered inside a candidate workspace.
+GRADER_MODULES = {
+    "release-channel": ("release_channel.py",),
+    "tabreport-maintenance": ("tabreport.py",),
+    "tabreport-diff": ("tabreport_diff.py",),
+}
+
 
 def manifest(root):
     files = {}
@@ -29,11 +37,22 @@ def regular_source(path):
     return path
 
 
-def manifest_sources(source, manifest, *, delegated):
+def manifest_sources(source, manifest, *, delegated, task_names=()):
     names = regular_source(manifest).read_text(encoding="utf-8").splitlines()
     files = set(names)
     if len(files) != len(names) or "__init__.py" not in files:
         raise ValueError(f"Expected unique module paths and __init__.py in {manifest}")
+    selected = set(task_names)
+    graders = {
+        "task_graders/" + module
+        for task in selected
+        for module in GRADER_MODULES.get(task, ())
+    }
+    if missing := graders - files:
+        raise ValueError(f"Missing required graders in {manifest}: {sorted(missing)}")
+    # An unqualified task keeps the full inventory, including in a mixed batch.
+    narrow = bool(selected) and selected <= GRADER_MODULES.keys()
+    graders.add("task_graders/__init__.py")
     paths = []
     for name in names:
         *directories, filename = name.split("/")
@@ -50,6 +69,8 @@ def manifest_sources(source, manifest, *, delegated):
                 raise ValueError("Delegated modules cannot include ladder graders")
             # Historical Lab trees used the full list minus ladder graders.
             continue
+        if narrow and directories[:1] == ["task_graders"] and name not in graders:
+            continue
         package = source
         for part in directories:
             package = package / part
@@ -62,7 +83,7 @@ def manifest_sources(source, manifest, *, delegated):
     return paths
 
 
-def copy_package(project, destination, *, delegated=False):
+def copy_package(project, destination, *, delegated=False, task_names=()):
     source = project / "harness_lab"
     if source.is_symlink():
         raise ValueError(f"Symlink package source: {source}")
@@ -97,10 +118,12 @@ def copy_package(project, destination, *, delegated=False):
             regular_source(source / name) for name in ("__init__.py", "bounded_diff.py")
         ]
     else:
-        paths = manifest_sources(source, listing, delegated=delegated)
+        paths = manifest_sources(
+            source, listing, delegated=delegated, task_names=task_names
+        )
         # Both campaign and trial re-freezes read the exact shipped inventory.
         inventory = target / "runtime-files.txt"
-        if not delegated:
+        if not delegated and not task_names:
             shutil.copyfile(listing, inventory)
         else:
             inventory.write_text(
