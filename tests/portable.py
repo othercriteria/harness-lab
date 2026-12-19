@@ -10,6 +10,7 @@ CASES = (
     "tests.test_docs_ladder",
     "tests.test_compare_recipes",
     "tests.test_docs_links",
+    "tests.test_docs_spacing",
     "tests.test_example_evidence",
     "tests.test_maintainer_decisions",
     "tests.test_yield_check",

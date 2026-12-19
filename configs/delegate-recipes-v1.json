@@ -385,6 +385,17 @@
       "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
       "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
       "qualification": "Memory-mapped loading probe on the same Swift weights and DSpark depth. No task quality claim."
+    },
+    {
+      "runtime_freeze": "results/success-freeze-342.json",
+      "runtime_freeze_sha256": "ad3716d23fbacc008ca6f622f9768ef41728a565b3e0b45dbe5d076e2faea406",
+      "id": "apprentice-nemochonk-nano-32k-low-v1",
+      "profile": "nemochonk-nano-mxfp4-b13494-32k-low",
+      "server_config_path": "configs/recipe-inputs/e753a5238e46e21b-servers.json",
+      "server_config_sha256": "e753a5238e46e21b3453f1d0d2ae89b6fd8f60ec0d764d137f8dd90e6f67839f",
+      "protocol_path": "configs/recipe-inputs/ef16f06d2bbc2678-protocol.json",
+      "protocol_sha256": "ef16f06d2bbc2678367972a4a7f8456559e3ce228abd11953dcef4c7d66e2ede",
+      "qualification": "Mistral 5 Nano Preview, routed MXFP4, low effort and automatic CPU expert placement. Experimental single-GPU evaluation with the shared 32K tool policy. No speculative decoding or qualified reasoning recovery."
     }
   ]
 }

@@ -30,6 +30,11 @@
           release = "b13171";
           archiveHash = "sha256-zzIWrRDHWRUs7654/ZntBsNGOg++DKkNA6zyN89mZ0I=";
         };
+        packages.nano-llama-server = cudaPkgs.callPackage ./nix/inkling-llama-server.nix {
+          packageName = "nano-llama-server";
+          release = "b13494";
+          archiveHash = "sha256-YRiJSOJa6I+yIzTILeQe81WYEh9WLMzK4VqT8PkqW08=";
+        };
         devShells.default =
           assert pkgs.lib.assertMsg
             (builtins.readFile ./requirements-dev.txt == pkgs.lib.concatLines pipPins)

@@ -32,21 +32,30 @@ def prose_lines(path):
         yield number, line
 
 
-def findings(path):
+def findings(path, root):
     for number, line in prose_lines(path):
         if JOIN.search(LITERALS.sub(" ", line)):
-            yield f"{path.relative_to(ROOT)}:{number}: check spacing: {line.strip()}"
+            yield f"{path.relative_to(root)}:{number}: check spacing: {line.strip()}"
+
+
+def check_spacing(root):
+    paths = [*root.glob("*.md"), *(root / "docs").rglob("*.md")]
+    paths.extend(
+        path
+        for path in (root / "examples").rglob("*.md")
+        if path.name != "brief.md"
+    )
+    return [
+        message
+        for path in sorted(paths)
+        if "archive" not in path.relative_to(root).parts
+        for message in findings(path, root)
+    ]
 
 
 if __name__ == "__main__":
     argparse.ArgumentParser(description=__doc__).parse_args()
-    paths = [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md")]
-    errors = [
-        message
-        for path in sorted(paths)
-        if "archive" not in path.relative_to(ROOT).parts
-        for message in findings(path)
-    ]
+    errors = check_spacing(ROOT)
     for message in errors:
         print(message, file=sys.stderr)
     sys.exit(bool(errors))

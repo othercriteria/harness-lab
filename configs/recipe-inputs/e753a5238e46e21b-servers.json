@@ -1,0 +1,65 @@
+{
+  "nemochonk-nano-mxfp4-b13494-32k-low": {
+    "artifact": {
+      "id": "nemochonk-nano-mxfp4",
+      "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "revision": "48991d10ec5bf9742ac5f36964b3109b393728db",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+          "size": 53382640032,
+          "sha256": "6df4f05d9a7baabed209a5b935de5c5fe4770665915a1c1b07f1fa04f617da7b"
+        }
+      ]
+    },
+    "backend_revision": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+    "binary": "/nix/store/gkgl77s7lag4li6ln5rfsmdw27vway3g-nano-llama-server-b13494/libexec/llama/llama-server",
+    "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+    "sampling": {
+      "min_p": 0.005,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 1.0,
+      "top_k": 0,
+      "top_p": 1.0
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"low\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--log-verbosity",
+      "4"
+    ],
+    "server_resources": {
+      "memory_max_gib": 76,
+      "minimum_available_gib": 100
+    }
+  }
+}

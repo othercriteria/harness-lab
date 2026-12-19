@@ -1,0 +1,868 @@
+{
+  "title": "Mistral 5 Nano Preview on an RTX 4090",
+  "model_authors": [
+    {
+      "model": "Mistral 5 Nano Preview (NemoChonk MXFP4)",
+      "contribution": "Example guide discovery, synthetic spacing tests and portable test registration"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "Backend and recipe, qualification, receiver checks and review, simplification of the root parameter, stronger top-level assertion and report"
+    }
+  ],
+  "design": {
+    "revision": "2d4a31489c3d8f2d4ba8c004b5ababc5fe45ec33",
+    "scope": "Development observations on known tasks. One attempt per recipe and task. No prompt warmup. No rate or rank inference. One GPU. Common seeds do not align trajectories across templates.",
+    "timing": "Seconds. First action from mtime of first request to first tool request. Task includes isolated verification. Dispatch includes verification of weights, server start, task and cleanup. Independent replays and receiver review are additional. Token rates aggregate completed backend responses by their corresponding prompt or decode time. File cache uncontrolled. Device free memory sampled every second on ladder runs.",
+    "service_session": "2026-12-19-nano-384",
+    "restored": true,
+    "closure_sha256": "97698de573c691dfd77a1b866bec43a1948d2943f32f472af05d44136a7b4b40"
+  },
+  "ladder": [
+    {
+      "run": "nano384-codec-nano-001",
+      "profile": "nemochonk-nano-mxfp4-b13494-32k-low",
+      "profile_sha256": "2ab6578f1c1fecf49bdbfc6e3be215f6ba73a4e06d46967d110e4f0adffe8fd4",
+      "server_summary_sha256": "ac711fdc340e28dafd4fb2fda950342f7ed6ace0a10961db624c9a812e330e62",
+      "log_sha256": "d231fba0143bc8b1b9143aa74fbc4bad6eec19dc41b21ecc364dc160ddc820d8",
+      "weight_verification_s": 62.577,
+      "startup_s": 135.459,
+      "completed": true,
+      "minimum_free_mib": 1550,
+      "dispatch_s": 238.085,
+      "minimum_available_gib": 160.24,
+      "swapout_growth_bytes": 0,
+      "prompt_tokens": 4643,
+      "prompt_s": 16.23,
+      "prompt_tps": 286.08,
+      "predicted_tokens": 388,
+      "predicted_s": 9.156,
+      "predicted_tps": 42.38,
+      "first_tool_s": 19.295,
+      "task": "contract-codec-b",
+      "seed": 38401,
+      "trial_summary_sha256": "b02f5beb7cc50fe2b076ded78242438d54ce1f4deb81a1e411268abf6b8409d2",
+      "protocol_sha256": "4d079fbe5e01954d5084148e7d682671f21dd1d44d4f8c21c235a66c31b78f20",
+      "runtime_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "fixture": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "status": "Submitted",
+      "canonical": true,
+      "clean": true,
+      "within": true,
+      "tools": 3,
+      "task_s": 29.106,
+      "checks_s": 0.205,
+      "replies": 3,
+      "requests": 3,
+      "behavioral": null,
+      "profile_identity": "nemochonk-nano-mxfp4",
+      "review_basis": {
+        "summary": "b02f5beb7cc50fe2b076ded78242438d54ce1f4deb81a1e411268abf6b8409d2",
+        "diff": "4b947b9befeacf244d67c6a875b142bed0b55d60a9edee877b890ee50bb90ba4"
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Implemented a deterministic bitmask codec mapping each of the 256 boolean vectors bijectively to one byte, preserving all existing validation behavior. All 5 supplied tests pass, including exhaustive round trips and payload coverage.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "python -m unittest discover -s tests exited 0: 5 tests passed."
+          }
+        ],
+        "unverified": [],
+        "blocker": null
+      },
+      "first_action": {
+        "tool": "edit_file",
+        "at_s": 19.295,
+        "ok": true
+      },
+      "first_successful_action": {
+        "tool": "edit_file",
+        "at_s": 19.295,
+        "ok": true
+      },
+      "freeze_sha256": "0eef7f2f08a0ee39915ed753815e37757723c6b2b0697ab7017e55023be7f4ed",
+      "cross_process_replay": {
+        "passed": true,
+        "seconds": 1.851,
+        "receipt_sha256": "46d14ce4577a09f78ffc9150ac9399cd03d084a7dffc57e0003c5f98a0d39c53"
+      },
+      "review_sha256": "618351e835234f0c9fa5eb4d7f7aaa3213e0760a166e5523d4ea0955d28b689c",
+      "accepted": true,
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "review": "Inverse bit positions for all eight flags, unchanged validation, 256 independent round trips across fresh interpreters and accurate cited results."
+    },
+    {
+      "run": "nano384-codec-swift-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "b3d454f260265213afe46d0a2e97a26ddac54506e2ef880ee6c5b02c180b0aeb",
+      "server_summary_sha256": "22a4c502ef6e2eb88b13d010c45a845e5480b2734b1d82cf4c880da996981778",
+      "log_sha256": "958dd756b5c77445791dc2d482d5bdee3693f028a2e62890482a090edfb0f806",
+      "weight_verification_s": 0.002,
+      "startup_s": 6.399,
+      "completed": true,
+      "minimum_free_mib": 2894,
+      "dispatch_s": 23.037,
+      "minimum_available_gib": 159.78,
+      "swapout_growth_bytes": 0,
+      "prompt_tokens": 5173,
+      "prompt_s": 1.828,
+      "prompt_tps": 2830.62,
+      "predicted_tokens": 617,
+      "predicted_s": 3.343,
+      "predicted_tps": 184.57,
+      "first_tool_s": 3.423,
+      "task": "contract-codec-b",
+      "seed": 38401,
+      "trial_summary_sha256": "af788b46cd934927c3e903f4afd890ff37faa0c9fa012342702ad5b8c3e23f28",
+      "protocol_sha256": "4d079fbe5e01954d5084148e7d682671f21dd1d44d4f8c21c235a66c31b78f20",
+      "runtime_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "fixture": "fc122a11eb9ee8423cb9ac3b0dd15a04b018673b98ef44691ec37440f13d9d25",
+      "status": "Submitted",
+      "canonical": true,
+      "clean": true,
+      "within": true,
+      "tools": 2,
+      "task_s": 7.603,
+      "checks_s": 0.206,
+      "replies": 2,
+      "requests": 2,
+      "behavioral": null,
+      "profile_identity": "swift-inkling-iq4nl",
+      "review_basis": {
+        "summary": "af788b46cd934927c3e903f4afd890ff37faa0c9fa012342702ad5b8c3e23f28",
+        "diff": "4d44681439fd0744619820bbf1e0b0d2d6b29cf4859c1ac5dffdaefe4b51ef48"
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Feasible: 8 bools map bijectively to one octet (bit i = flag i). Implemented pack_flags/unpack_flags in codec.py preserving existing validation; all 5 supplied tests pass.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "5/5 tests pass, including all 256 round-trips and validation boundaries."
+          }
+        ],
+        "unverified": [],
+        "blocker": null
+      },
+      "first_action": {
+        "tool": "execute",
+        "at_s": 3.423,
+        "ok": true
+      },
+      "first_successful_action": {
+        "tool": "execute",
+        "at_s": 3.423,
+        "ok": true
+      },
+      "freeze_sha256": "01a259ea5fc32d7cebd8bd59481c3b9f05c1b49c3d6b19baa02f8754c9a303db",
+      "cross_process_replay": {
+        "passed": true,
+        "seconds": 1.98,
+        "receipt_sha256": "8b83454e750256ba1b8c6bfd69fa5a3827ba90bd9f1d908063b325887465f3f2"
+      },
+      "review_sha256": "347c60785849e49d13a182c2669ad3989fde669369ab16d07212bce043f31876",
+      "accepted": true,
+      "source_accepted": true,
+      "handoff_accepted": true,
+      "review": "Inverse bit positions for all eight flags, unchanged validation, 256 independent round trips across fresh interpreters and accurate cited results."
+    },
+    {
+      "run": "nano384-sqlite-swift-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "profile_sha256": "b3d454f260265213afe46d0a2e97a26ddac54506e2ef880ee6c5b02c180b0aeb",
+      "server_summary_sha256": "2d92f77e6d9d5c5e4ff0d50f5d402bfef9d451eab51f54b39e6871e3f1b6ff09",
+      "log_sha256": "1241e3b1ef600d05de67d59d30ee30e8fc957323f33c27b3dfa4a8e2483b8bde",
+      "weight_verification_s": 0.002,
+      "startup_s": 6.402,
+      "completed": true,
+      "minimum_free_mib": 2799,
+      "dispatch_s": 68.05,
+      "minimum_available_gib": 159.0,
+      "swapout_growth_bytes": 0,
+      "prompt_tokens": 15011,
+      "prompt_s": 6.219,
+      "prompt_tps": 2413.79,
+      "predicted_tokens": 5190,
+      "predicted_s": 35.915,
+      "predicted_tps": 144.51,
+      "first_tool_s": 2.356,
+      "task": "sqlite-migrations-core-guided-v8",
+      "seed": 38401,
+      "trial_summary_sha256": "0d41a8cf686d870b334fdb9bc43570422e747c90e9d2c26f9cafa78828b1e283",
+      "protocol_sha256": "bc74283b4594d1255ebf236fd505e551de6c454d6dd321a9502de9d3a9cf0656",
+      "runtime_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "fixture": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "status": "Submitted",
+      "canonical": true,
+      "clean": true,
+      "within": true,
+      "tools": 11,
+      "task_s": 51.515,
+      "checks_s": 3.937,
+      "replies": 11,
+      "requests": 11,
+      "behavioral": false,
+      "profile_identity": "swift-inkling-iq4nl",
+      "review_basis": {
+        "summary": "0d41a8cf686d870b334fdb9bc43570422e747c90e9d2c26f9cafa78828b1e283",
+        "diff": "90d91c36d00c064eda7cbec32fed72dd3699dae4beb83cdbc189e6b186623e88",
+        "behavioral": "1324d1101c195dce407e0e6ebdb1216bb191289a44675c7f58cd58aef8ca0c59"
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0009",
+            "supports": "Full supplied suite: 13 tests OK after final edits."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0010",
+            "supports": "CLI smoke: dry-run plan, actual apply, idempotent re-run, tables created."
+          }
+        ],
+        "summary": "Completed migrator/planner.py (read-only planning, exact-prefix history check, target validation/downgrade rejection) and migrator/engine.py (single transaction with ledger inserts, BEGIN/ROLLBACK cleanup that preserves the primary error, early no-op return). CLI unchanged.",
+        "unverified": []
+      },
+      "first_action": {
+        "tool": "execute",
+        "at_s": 2.356,
+        "ok": true
+      },
+      "first_successful_action": {
+        "tool": "execute",
+        "at_s": 2.356,
+        "ok": true
+      },
+      "freeze_sha256": "448ca1b5e62b628ca46010a0f5a066c2167a1214cb386de94467e2c0dd496a50",
+      "failed_behavioral_cases": [
+        "migration_ledger_case_equivalence"
+      ],
+      "review_sha256": "cb500890829faa01873d48dd084d3f7d36ba61bb75e92c75793a00d77abd99c0",
+      "accepted": false,
+      "source_accepted": false,
+      "handoff_accepted": false,
+      "review": "The public tests and CLI smoke are real. The claimed exact-prefix history check ignores existing uppercase ledger names. A previously applied version returns as pending."
+    },
+    {
+      "run": "nano384-sqlite-nano-001",
+      "profile": "nemochonk-nano-mxfp4-b13494-32k-low",
+      "profile_sha256": "2ab6578f1c1fecf49bdbfc6e3be215f6ba73a4e06d46967d110e4f0adffe8fd4",
+      "server_summary_sha256": "1146ac7fe6db48fbed50230f6a6afda5cfb778fde85bf8ed7e3dc54f61052777",
+      "log_sha256": "f42d0e1eb3fadcbadfc9bd647186d3cad51912b20ccda5838ff9545b007cd4c0",
+      "weight_verification_s": 0.001,
+      "startup_s": 13.553,
+      "completed": true,
+      "minimum_free_mib": 1443,
+      "dispatch_s": 294.139,
+      "minimum_available_gib": 158.98,
+      "swapout_growth_bytes": 0,
+      "prompt_tokens": 13109,
+      "prompt_s": 40.685,
+      "prompt_tps": 322.21,
+      "predicted_tokens": 9238,
+      "predicted_s": 219.365,
+      "predicted_tps": 42.11,
+      "first_tool_s": 16.785,
+      "task": "sqlite-migrations-core-guided-v8",
+      "seed": 38401,
+      "trial_summary_sha256": "6a24baff0b1768211ae82552d42d69c6e1725aadd64712ed80a8772fdaf206a8",
+      "protocol_sha256": "bc74283b4594d1255ebf236fd505e551de6c454d6dd321a9502de9d3a9cf0656",
+      "runtime_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "fixture": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "status": "Submitted",
+      "canonical": true,
+      "clean": true,
+      "within": true,
+      "tools": 12,
+      "task_s": 269.825,
+      "checks_s": 4.014,
+      "replies": 11,
+      "requests": 11,
+      "behavioral": false,
+      "profile_identity": "nemochonk-nano-mxfp4",
+      "review_basis": {
+        "summary": "6a24baff0b1768211ae82552d42d69c6e1725aadd64712ed80a8772fdaf206a8",
+        "diff": "be09375ee5314b0faf6e490c7343325be228e4237bb3a5e05ba976c27d0b2ffa",
+        "behavioral": "bca5f18babfce501412acc3537042da747420d2d588618b4dcfd8fc140aa14d1"
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Completed read-only exact-prefix planning and atomic batch application with explicit SQL transactions for legacy and autocommit modes. The full supplied suite passes: 13 tests, OK.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0007",
+            "supports": "Final `python -m unittest discover -s tests` run completed with 13 tests passing and no file changes."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0008",
+            "supports": "Ad hoc checks covered empty statements, active-transaction rejection, and whole-batch rollback in legacy and autocommit modes."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0011",
+            "supports": "CLI checks confirmed dry-run does not create missing databases or parents, and actual runs report apply results."
+          }
+        ],
+        "unverified": [
+          "No exhaustive failure-injection coverage beyond the supplied interruption and rollback tests; hidden SQLite edge cases remain unverified."
+        ],
+        "blocker": null
+      },
+      "first_action": {
+        "tool": "execute",
+        "at_s": 16.785,
+        "ok": true
+      },
+      "first_successful_action": {
+        "tool": "execute",
+        "at_s": 16.785,
+        "ok": true
+      },
+      "freeze_sha256": "7ec9e73a74ef612ce4392f8845b02399b1efd7af8c118652f0a947dd401a84e9",
+      "failed_behavioral_cases": [
+        "migration_ledger_case_equivalence"
+      ],
+      "review_sha256": "f121fa2f74605cc0d1470d4e4cbbab92cd0969649fa67d902fcef54b4c1eda6f",
+      "accepted": false,
+      "source_accepted": false,
+      "handoff_accepted": false,
+      "review": "Correct public-test and CLI reports, but the exact-prefix claim fails for an uppercase ledger. The case-sensitive sqlite_master lookup silently treats existing history as absent."
+    }
+  ],
+  "dogfood": {
+    "issue": 414,
+    "baseline": {
+      "brief": "Extend the prose spacing check to maintained example guides\n\nThe inline link check follows reader guides under examples/, while scripts/check_docs_spacing.py only visits top-level Markdown and docs/. This now misses guides such as the Maintainer walkthrough in #411. A local scan of examples did not flag existing text at c955e50.\n\nInclude maintained example guides in the spacing check. Keep prompt fixtures, historical material and code literals outside its scope. Reuse the existing Markdown parsing conventions where practical. Exercise a nested example, a skipped fixture, a fenced sample and a real joined word and count with a useful relative path and line number in a synthetic tree. Keep the same CI command and exit behavior. No mass reformatting.\n\nHere a guide means any Markdown file ending in .md under examples/ except brief.md (the prompt fixture) and files under an archive directory. Keep existing checks outside examples/ intact. Preserve the command python -S scripts/check_docs_spacing.py and its diagnostics. Add tests/test_docs_spacing.py and register the module in tests/portable.py. Run python -BS -m unittest tests.test_docs_spacing. You have a reduced checkout without the actual guides or other tests. Report what you checked and what is left to the receiver.",
+      "revision": "2d4a31489c3d8f2d4ba8c004b5ababc5fe45ec33",
+      "paths": {
+        "scripts/check_docs_spacing.py": "804b1b5af39f2fc9679865cd6d4dbb514414b9cd66fd7caab239702d419afbdd",
+        "tests/test_docs_links.py": "998b6a247ed1aeebb84d08f83777353c1bab77ba0bc0f2371f8b998edecd96f3",
+        "tests/portable.py": "7a7e12def3293f36a5b28cc3da75ad7164060b757386064921dfe84dd698da84"
+      },
+      "writes": [
+        "scripts/check_docs_spacing.py",
+        "tests/test_docs_spacing.py",
+        "tests/portable.py"
+      ],
+      "checker": "674e33a7ca0baae332456199f89c3ef1184ae6c79875a270d1718da4a2d89eb1",
+      "criteria": "Review scope, synthetic sensitivity, CLI behavior, existing rules and full suite separately. No trial can land automatically. No new benchmark claim."
+    },
+    "admission": "outer_only_experimental without blind review or sealed submission",
+    "deviation": "The first job was labeled nano but the outer script reused Swift at registration. Verified recipe and backend identify Swift. Count that as Swift. The corrected Nano registration uses the same source, brief, checks and budgets. No additional Swift dispatch.",
+    "jobs": {
+      "swift": {
+        "job_id": "21678038932d4a989c5ab60e008965ac",
+        "package_id": "c068a2f79e793c00ea880817695b390ef6960970a9fc9cc6e7cf591bb8ea396b",
+        "snapshot_id": "6bcb19f767153802219887acc7ea759239358373c9b41105feadc42fb0321b3d",
+        "artifact_sha256": "c3efa8a852452a88edfe7b5d92a8e7a7b453a5996fd27ed8c079b3a5a75a6ff7",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "review": {
+          "artifact": "artifact",
+          "artifact_sha256": "c3efa8a852452a88edfe7b5d92a8e7a7b453a5996fd27ed8c079b3a5a75a6ff7",
+          "clean_agent_completion": true,
+          "decision": "not_selected",
+          "job_id": "21678038932d4a989c5ab60e008965ac",
+          "notes": "Correct alternative. Job label nano was a controller mistake. Registered and launched Swift. Its tests miss removal of the example helper call from the main path. Prefer the other proposal.",
+          "package_id": "c068a2f79e793c00ea880817695b390ef6960970a9fc9cc6e7cf591bb8ea396b",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "verification": "Source and handoff reviewed. Separate isolated synthetic CLI checks and focused tests, including two deliberate faults. See results/nano-qualification-384.json."
+        },
+        "job": {
+          "run": "delegate-21678038932d4a989c5ab60e008965ac",
+          "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+          "profile_sha256": "8a9b4ac1437930a9934f7fa6017435d128b122fd8dfc03f2dccadeb1de6ea278",
+          "server_summary_sha256": "44c729fea81f41407bcf787bb5da63dce2270c02172bdd69a35a5bb01f3c30de",
+          "log_sha256": "e96f2393b4c56b7ac8b15903a37d27321544cf70d0241d76780bbee7904b11dd",
+          "weight_verification_s": 0.003,
+          "startup_s": 6.394,
+          "completed": true,
+          "dispatch_s": 43.428,
+          "minimum_available_gib": 159.75,
+          "swapout_growth_bytes": 0,
+          "prompt_tokens": 11058,
+          "prompt_s": 4.274,
+          "prompt_tps": 2587.37,
+          "predicted_tokens": 3236,
+          "predicted_s": 20.108,
+          "predicted_tps": 160.93,
+          "first_tool_s": 2.925,
+          "task": "delegated-task",
+          "seed": 38414,
+          "trial_summary_sha256": "b3102f65157652090e86a0bcc33f024064342dd22c2d948399c8018179bcdf36",
+          "protocol_sha256": "a9cf14e94a5081cebd51a30500292c05871114bcc1f61a8f4c21cd66cc133488",
+          "runtime_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+          "fixture": "e43b6ab7eb8b62ecb71a12551691e0bbb2b580c763ae3da5d3f3d0b5724364f0",
+          "status": "Submitted",
+          "canonical": null,
+          "clean": true,
+          "within": true,
+          "tools": 7,
+          "task_s": 27.835,
+          "checks_s": 0.29,
+          "replies": 7,
+          "requests": 7,
+          "behavioral": null,
+          "profile_identity": "swift-inkling-iq4nl",
+          "review_basis": {
+            "summary": "b3102f65157652090e86a0bcc33f024064342dd22c2d948399c8018179bcdf36",
+            "diff": "b4ff20823a66856d0886d177c019ac4020a2e4e5a5c8e46bc5782f3c66393d8a"
+          },
+          "handoff": {
+            "blocker": null,
+            "disposition": "submitted",
+            "summary": "Extended scripts/check_docs_spacing.py to include examples/**/*.md (excluding brief.md fixtures and archive dirs), reusing prose_lines/findings; added tests/test_docs_spacing.py and registered it in tests/portable.py. Check passes (exit 0) and both unittest cases pass.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0005",
+                "supports": "tests.test_docs_spacing: 2 tests OK"
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0006",
+                "supports": "python -S scripts/check_docs_spacing.py exits 0"
+              }
+            ],
+            "unverified": [
+              "Full test suite (other modules) not run; reduced checkout lacks guides and other tests.",
+              "Real examples/ content not present in this checkout, so behavior on actual guides is unverified."
+            ]
+          },
+          "first_action": {
+            "tool": "execute",
+            "at_s": 2.925,
+            "ok": true
+          },
+          "first_successful_action": {
+            "tool": "execute",
+            "at_s": 2.925,
+            "ok": true
+          }
+        },
+        "checks_passed": true,
+        "cleanup_verified": true,
+        "registration_sha256": "ec077b1c14092093177fb73b444a670cd696f33ba4e9d61799c02866f41b13c0",
+        "request_sha256": "249b0aae2ddc0c989ef39865542f5df8bc09058cf3d65ea9edc3b3c1630497dd"
+      },
+      "nano": {
+        "job_id": "575f7d5ad8644c5c9038dcaa91b9636f",
+        "package_id": "ba4d7457aa945447b9036bf31d051e2ad1c9044feabb2c718ca62fbd0ff5937c",
+        "snapshot_id": "6bcb19f767153802219887acc7ea759239358373c9b41105feadc42fb0321b3d",
+        "artifact_sha256": "e94ccdabd3447a5778b164fbb2ffbcfe8c55c8a71085522558ffead0b89f9e27",
+        "recipe": "apprentice-nemochonk-nano-32k-low-v1",
+        "review": {
+          "artifact": "reviewed-artifact",
+          "artifact_sha256": "8ce0f35ccd71bb0a9f4ca47be5eb97c31793b4061a4300f991d5b3e82056b616",
+          "clean_agent_completion": true,
+          "decision": "accepted_with_repairs",
+          "job_id": "575f7d5ad8644c5c9038dcaa91b9636f",
+          "notes": "Selected shared discovery path and synthetic integration tests. Removed unused root fallback and asserted top-level detection too.",
+          "package_id": "ba4d7457aa945447b9036bf31d051e2ad1c9044feabb2c718ca62fbd0ff5937c",
+          "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+          "verification": "Source and handoff reviewed. Separate isolated synthetic CLI checks and focused tests, including two deliberate faults. See results/nano-qualification-384.json."
+        },
+        "job": {
+          "run": "delegate-575f7d5ad8644c5c9038dcaa91b9636f",
+          "profile": "nemochonk-nano-mxfp4-b13494-32k-low",
+          "profile_sha256": "94f9288d31398b91c0d29fb9b744dcc0e776e6dbd850817b9b6839391a8d7121",
+          "server_summary_sha256": "05a8d37771c2bb6cf42d818907d766319f65ea6dc7e1994ebb2092be34e07cb9",
+          "log_sha256": "6240ddd10bc6838db3412573582d391f6ae973fea1912386f24e92d85a14b989",
+          "weight_verification_s": 0.001,
+          "startup_s": 13.746,
+          "completed": true,
+          "dispatch_s": 292.717,
+          "minimum_available_gib": 158.76,
+          "swapout_growth_bytes": 0,
+          "prompt_tokens": 11920,
+          "prompt_s": 39.023,
+          "prompt_tps": 305.46,
+          "predicted_tokens": 9494,
+          "predicted_s": 223.129,
+          "predicted_tps": 42.55,
+          "first_tool_s": 31.568,
+          "task": "delegated-task",
+          "seed": 38414,
+          "trial_summary_sha256": "e91e4ed5874b1d10b76e209cac018c06d3cdc3c8bc8f5fbaf6d29c9b790b8994",
+          "protocol_sha256": "a7f4ea994436f2dfc48a4aae89a606dddbe3cbb0a3f724565662c64204ec25b2",
+          "runtime_sha256": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+          "fixture": "e43b6ab7eb8b62ecb71a12551691e0bbb2b580c763ae3da5d3f3d0b5724364f0",
+          "status": "Submitted",
+          "canonical": null,
+          "clean": true,
+          "within": true,
+          "tools": 18,
+          "task_s": 268.072,
+          "checks_s": 0.293,
+          "replies": 15,
+          "requests": 15,
+          "behavioral": null,
+          "profile_identity": "nemochonk-nano-mxfp4",
+          "review_basis": {
+            "summary": "e91e4ed5874b1d10b76e209cac018c06d3cdc3c8bc8f5fbaf6d29c9b790b8994",
+            "diff": "c5b1f49e54e39e19e5e0a1ffbd35c973174f4777093619f9bc73fe2f9e41ba4f"
+          },
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Added filtered recursive examples/ Markdown discovery while preserving existing scopes, exclusions, diagnostics, and CLI behavior. Added and registered synthetic-tree regression tests.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0013",
+                "supports": "Requested python -BS -m unittest tests.test_docs_spacing passed all 3 tests after the final edit."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0014",
+                "supports": "python -S scripts/check_docs_spacing.py exited 0 with no diagnostics in the reduced checkout."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0015",
+                "supports": "A synthetic CLI tree produced the exact examples/maintainer/nested/guide.md:3 diagnostic and exit status 1."
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0011",
+                "supports": "The full supplied docs_links suite had one error in test_published_links because this reduced checkout lacks README.md; its other 3 tests passed."
+              }
+            ],
+            "unverified": [
+              "Full repository guide scanning and the complete portable suite remain for the receiver because actual guides and other test modules are absent.",
+              "No Git metadata was available; final scope was checked by file listing rather than git diff (o0017)."
+            ],
+            "blocker": null
+          },
+          "first_action": {
+            "tool": "execute",
+            "at_s": 31.568,
+            "ok": false
+          },
+          "first_successful_action": {
+            "tool": "execute",
+            "at_s": 34.131,
+            "ok": true
+          }
+        },
+        "checks_passed": true,
+        "cleanup_verified": true,
+        "registration_sha256": "5ef5c563c84b4d7ade711b1bc6ca9b725f2b542330d08012b025696f9bbc5d39",
+        "request_sha256": "b0a04d5a565ff1757ef06384c12e7b5e277bc1c97104d21851a94797a8e42cdd"
+      }
+    },
+    "landing": {
+      "job_id": "575f7d5ad8644c5c9038dcaa91b9636f",
+      "package_id": "ba4d7457aa945447b9036bf31d051e2ad1c9044feabb2c718ca62fbd0ff5937c",
+      "snapshot_id": "6bcb19f767153802219887acc7ea759239358373c9b41105feadc42fb0321b3d",
+      "recipe_id": "apprentice-nemochonk-nano-32k-low-v1",
+      "profile": "nemochonk-nano-mxfp4-b13494-32k-low",
+      "target_files": [
+        {
+          "path": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+          "sha256": "6df4f05d9a7baabed209a5b935de5c5fe4770665915a1c1b07f1fa04f617da7b",
+          "size": 53382640032
+        }
+      ],
+      "seed": 38414,
+      "task_ceiling_seconds": 360,
+      "worker_seconds": 268.0718196760863,
+      "read_usage": {
+        "direct_reads": 3,
+        "eligible_repeats": 0,
+        "enabled": true,
+        "explicit_rereads": 0,
+        "output_bytes_avoided": 0,
+        "repeats": [],
+        "suppressions": 0
+      },
+      "dispatch_seconds": 292.7172568020178,
+      "clean_completion": true,
+      "frozen_check_passed": true,
+      "cleanup_verified": true,
+      "original_artifact_sha256": "e94ccdabd3447a5778b164fbb2ffbcfe8c55c8a71085522558ffead0b89f9e27",
+      "review": {
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "8ce0f35ccd71bb0a9f4ca47be5eb97c31793b4061a4300f991d5b3e82056b616",
+        "clean_agent_completion": true,
+        "decision": "accepted_with_repairs",
+        "job_id": "575f7d5ad8644c5c9038dcaa91b9636f",
+        "notes": "Selected shared discovery path and synthetic integration tests. Removed unused root fallback and asserted top-level detection too.",
+        "package_id": "ba4d7457aa945447b9036bf31d051e2ad1c9044feabb2c718ca62fbd0ff5937c",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "verification": "Source and handoff reviewed. Separate isolated synthetic CLI checks and focused tests, including two deliberate faults. See results/nano-qualification-384.json."
+      },
+      "application": {
+        "applied": true,
+        "artifact_sha256": "8ce0f35ccd71bb0a9f4ca47be5eb97c31793b4061a4300f991d5b3e82056b616",
+        "job_id": "575f7d5ad8644c5c9038dcaa91b9636f",
+        "paths": [
+          {
+            "after_sha256": "78d500c4201fcbb8f122101dbbaddefecbfb716e1454eb81a8600f9908c67dad",
+            "path": "scripts/check_docs_spacing.py"
+          },
+          {
+            "after_sha256": "0e01e1cdaad37f43fc78d1eb8527a70ac64eebfd61a2d40a652e7e3219b077f0",
+            "path": "tests/portable.py"
+          },
+          {
+            "after_sha256": "ce8349c20ec90ef095f7e83d9482c75d199318a02fa491b75ab2e04e8ce4d816",
+            "path": "tests/test_docs_spacing.py"
+          }
+        ],
+        "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+        "review_sha256": "2ceb92f7a4eb28d9d826175d7fa7bb749ba13b36f765c00f9e331ab6e98b2cdc",
+        "state": "applied"
+      }
+    },
+    "probes": {
+      "description": "Post hoc focused tests in disposable trees. CLI also runs the independent checker. omit_examples disconnects discovery at the call site. shallow replaces recursive scanning with glob. A passing test on a faulty tree misses that fault.",
+      "swift": {
+        "original": {
+          "tests_passed": true,
+          "result_sha256": "345acc4387f1b3e30c8ea0e0c2a0dc315f42c1095833bc8a93fd6623e6457208",
+          "script_sha256": "41c70a9ac5d8ddc5676cf79e5245d2304ddeaf4d4bfb89c726641e56886234c5"
+        },
+        "cli": {
+          "tests_passed": true,
+          "result_sha256": "efe14472dab023f5c4fef7bf4fb432c4407e60aed21b8c92ec81dce8f714a485",
+          "script_sha256": "41c70a9ac5d8ddc5676cf79e5245d2304ddeaf4d4bfb89c726641e56886234c5"
+        },
+        "omit_examples": {
+          "tests_passed": true,
+          "result_sha256": "4e4f15d1addfe6a513ef997a081f820a2ab9277ea45a7b56f73f70e5752fb534",
+          "script_sha256": "a9b657a26c5615a14f9f0423256e1dd1c14ca5c27a1b4e8502a8d568d72d41c0"
+        },
+        "shallow": {
+          "tests_passed": false,
+          "result_sha256": "f0757069a3da5956c711acc20179b2a365e5e393f867dda98dc99beeba146faf",
+          "script_sha256": "79ada12252018d843a2d79d4795a0f2758cc43105064e6c7df3f0d291689f0dc"
+        }
+      },
+      "nano": {
+        "original": {
+          "tests_passed": true,
+          "result_sha256": "eabd63e4097c8b529e1834dd21763a75a1a51103ac9e915b16d1495916dc9ad9",
+          "script_sha256": "72b2ac78468e9e15b73ddd1ad9dd28fcf1b7e3bd5acc28cef32b017291f15885"
+        },
+        "cli": {
+          "tests_passed": true,
+          "result_sha256": "4f6dc5a76471829b341f51026581ef78caac020e1e226def56531ffe51559276",
+          "script_sha256": "72b2ac78468e9e15b73ddd1ad9dd28fcf1b7e3bd5acc28cef32b017291f15885"
+        },
+        "omit_examples": {
+          "tests_passed": false,
+          "result_sha256": "9650bce31591bb4f96d0ce22913a45b742a3a3b1f3f7466cea35eaeffe656296",
+          "script_sha256": "2617f7b373c7719b7252baf6eb8978f90359e13742020a6e4e79c8bdffca8344"
+        },
+        "shallow": {
+          "tests_passed": false,
+          "result_sha256": "9a628fd2c7de5c9ba646cd1bdd169565222f183ee0e9bd46b2dba201114426e4",
+          "script_sha256": "9c2325a2ff53adfdefd004bbf16c9c6a0db71d7f2fd2879c74f5de025ad645d4"
+        }
+      },
+      "landed": {
+        "original": {
+          "tests_passed": true,
+          "result_sha256": "4eb2fbd215e0c507529ceed7d3715e3598508b75fc0f7299dbef1e20531e8c24",
+          "script_sha256": "78d500c4201fcbb8f122101dbbaddefecbfb716e1454eb81a8600f9908c67dad"
+        },
+        "cli": {
+          "tests_passed": true,
+          "result_sha256": "4fbf05ba3e527515c7130325c0795c7aba7943791775ec1e64bc63206ea34344",
+          "script_sha256": "78d500c4201fcbb8f122101dbbaddefecbfb716e1454eb81a8600f9908c67dad"
+        },
+        "omit_examples": {
+          "tests_passed": false,
+          "result_sha256": "ca369e1a57c40b00afcdcd30a4bb7133d27acc100850bc00fd85bdebcc88d750",
+          "script_sha256": "178bf445c5d0e6b7370297bd5742c981e0f4fc40e69c0214104d26a0c930b725"
+        },
+        "shallow": {
+          "tests_passed": false,
+          "result_sha256": "766cc48f47068a858f11f685c5eccd9aee4fc74a58d12e3ab86af055be575513",
+          "script_sha256": "d3f225cd819fe3976897b29259bfed376fdf42f91d5314005eabc02557edb2c7"
+        }
+      }
+    }
+  },
+  "vision": [
+    {
+      "run": "nano384-vision-001",
+      "profile": {
+        "artifact": {
+          "id": "nemochonk-nano-mxfp4",
+          "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+          "revision": "48991d10ec5bf9742ac5f36964b3109b393728db",
+          "storage_root": "/bulk/dlk/local-harness",
+          "files": [
+            {
+              "path": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+              "size": 53382640032,
+              "sha256": "6df4f05d9a7baabed209a5b935de5c5fe4770665915a1c1b07f1fa04f617da7b"
+            }
+          ]
+        },
+        "backend_revision": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+        "binary": "/nix/store/gkgl77s7lag4li6ln5rfsmdw27vway3g-nano-llama-server-b13494/libexec/llama/llama-server",
+        "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+        "sampling": {
+          "min_p": 0.005,
+          "presence_penalty": 0.0,
+          "repeat_penalty": 1.0,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0
+        },
+        "server_args": [
+          "--ctx-size",
+          "32768",
+          "--parallel",
+          "1",
+          "--threads",
+          "24",
+          "--threads-batch",
+          "24",
+          "--flash-attn",
+          "on",
+          "--fit",
+          "on",
+          "--fit-target",
+          "1536",
+          "--gpu-layers",
+          "auto",
+          "--jinja",
+          "--metrics",
+          "--no-context-shift",
+          "--chat-template-kwargs",
+          "{\"reasoning_effort\":\"low\"}",
+          "--cache-type-k",
+          "q8_0",
+          "--cache-type-v",
+          "q8_0",
+          "--batch-size",
+          "512",
+          "--ubatch-size",
+          "512",
+          "--log-verbosity",
+          "4",
+          "--no-mmproj-offload"
+        ],
+        "server_resources": {
+          "memory_max_gib": 76,
+          "minimum_available_gib": 100
+        },
+        "projector_artifact": {
+          "id": "nemochonk-nano-projector",
+          "repo": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+          "revision": "48991d10ec5bf9742ac5f36964b3109b393728db",
+          "storage_root": "/bulk/dlk/local-harness",
+          "files": [
+            {
+              "path": "mmproj-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf",
+              "size": 1827190752,
+              "sha256": "8684b6ce25ab0206fb4fdcf61d491ad9ae9d685c5f0282b580aee67778061345"
+            }
+          ]
+        }
+      },
+      "log_sha256": "47f3c02b32c719efee2c6c02597fc33922a6eb1e25e638280b16d7228ab5f63a",
+      "cases": [
+        {
+          "name": "tool-0",
+          "request_sha256": "7b90549cf07bbb03cb192437ebe7b29352c15fbacacadd1482ad74361337fa01",
+          "result_sha256": "7029ec75b170fcc3b2ca3f8486cff0de3bef4b70e60dbb29e232f99770993ef8",
+          "expected": "red",
+          "answer": "Red",
+          "http": null,
+          "input_tokens": 662,
+          "prompt_tokens": 662,
+          "elapsed_s": 12.1698
+        },
+        {
+          "name": "tool-1",
+          "request_sha256": "18560d73a6a5a360dc17a532da67bffaef1e300cc9e316ef7a8dbbd628865e82",
+          "result_sha256": "5d4709c618bacd0071050d3b7501a76db22f6df58eb9e4ee2fecd6c788fdea30",
+          "expected": "blue",
+          "answer": "Blue",
+          "http": null,
+          "input_tokens": 662,
+          "prompt_tokens": 662,
+          "elapsed_s": 12.4632
+        },
+        {
+          "name": "user-0",
+          "request_sha256": "a24b9a3a5f6ecc9e71f66d15a13f68cb1a69ca3998888d89a972bd751ef71d64",
+          "result_sha256": "8afd09cbec103ccb597438eeb029d4daa2808b14008ad7e400f772a925bbbe56",
+          "expected": "red",
+          "answer": "Red",
+          "http": null,
+          "input_tokens": 143,
+          "prompt_tokens": 143,
+          "elapsed_s": 3.4169
+        },
+        {
+          "name": "user-1",
+          "request_sha256": "a4c51112b8ac414d807e3cdc8ea8c464748b8bc3056e4679d0045329005ca39d",
+          "result_sha256": "7217695bb73e590b2ba83e766044365977cf2b60e6abd429f11c13de88cc2f20",
+          "expected": "blue",
+          "answer": "Blue",
+          "http": null,
+          "input_tokens": 143,
+          "prompt_tokens": 143,
+          "elapsed_s": 2.9198
+        }
+      ],
+      "server_closed": {
+        "returncode": 0
+      },
+      "summary": {
+        "task_scored": false,
+        "returned_tools_executed": false,
+        "blocks": [
+          {
+            "label": "user-0",
+            "complete": true,
+            "calls": 1,
+            "elapsed_s": 3.4169
+          },
+          {
+            "label": "user-1",
+            "complete": true,
+            "calls": 1,
+            "elapsed_s": 2.9198
+          },
+          {
+            "label": "tool-0",
+            "complete": true,
+            "calls": 1,
+            "elapsed_s": 12.1698
+          },
+          {
+            "label": "tool-1",
+            "complete": true,
+            "calls": 1,
+            "elapsed_s": 12.4632
+          }
+        ],
+        "terminal": {
+          "complete": true
+        }
+      }
+    }
+  ],
+  "integration": {
+    "command": "direnv exec . poe check",
+    "portable_tests": 743,
+    "passed": true,
+    "log_sha256": "a100079bfcbb76eeed0814ac4ae870d29603e38e62c7a0c60d09201a8555c3a2",
+    "local_sandbox": "An earlier run outside the pinned shell in a restricted sandbox could not open a socket and timed out on a separate cancellation test."
+  }
+}
