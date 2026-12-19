@@ -323,7 +323,7 @@ class CheckpointTests(unittest.TestCase):
             self.env,
             system_template="SYSTEM",
             instance_template="TASK {{task}}",
-            step_limit=8,
+            step_limit=self.limits["step_limit"],
             wall_time_limit_seconds=10000,
             output_path=self.root / "trajectory.json",
         )
@@ -801,6 +801,26 @@ class CheckpointTests(unittest.TestCase):
             (self.root / "context-checkpoint-repair-request-001.json").exists()
         )
         self.assertEqual(self.env.agent_deadline, deadline)
+
+    def test_tenth_reset_preserves_history_deadline_and_cumulative_usage(self):
+        self.limits["step_limit"] = self.env.tool_call_limit = 24
+        self.use_headroom(max_resets=10)
+        deadline = self.env.agent_deadline
+        plan = []
+        for i in range(10):
+            plan.append(call("bash", {"command": "echo diagnostic"}, f"work-{i}"))
+            plan.append(call("checkpoint_context", {"summary": SUMMARY}, f"save-{i}"))
+        self.run_sequence(prompt_tokens=26000, response_plan=[*plan, self.terminal_call()])
+        self.assertEqual(self.controller.reset_count, 10)
+        self.assertEqual(self.env.agent_deadline, deadline)
+        self.assertEqual((self.model.calls, self.model.completion_tokens), (21, 105))
+        prefix = self.root / "tool-021"
+        validate_history_archive(self.root / "history-010", prefix)
+        for name in ("history-001", "history-011", "history-10"):
+            with self.assertRaisesRegex(ValueError, "must belong"):
+                validate_history_archive(self.root / name, prefix)
+        audit = verify_checkpoint_evidence(self.root, self.limits)
+        self.assertEqual(audit["checkpoint_requests"], list(range(2, 21, 2)))
 
     def test_each_context_reset_gets_one_repair_with_separate_receipts(self):
         policy = {

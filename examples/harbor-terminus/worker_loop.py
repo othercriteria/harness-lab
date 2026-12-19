@@ -23,7 +23,6 @@ from maintainer import active_attempt
 from prepare import CONTROL_FILE, WORKDIR
 from starter_bash import Starter, tools
 from worker_profile import (
-    DEFAULT_WORKER_TOTAL_TOKENS,
     FLASH_NEXT_PROFILE,
     QWEN_PROFILE,
     VISION_PROFILES,
@@ -34,6 +33,7 @@ from worker_profile import (
     loop_policy,
     model_name,
     starter_flags,
+    worker_generation_budget,
     worker_inference,
     worker_sampling_policy,
 )
@@ -522,9 +522,7 @@ def main():
     # the task image; there is no Lab starter-file preload.
     limits["initial_repository"] = None
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "token_limit", type=int, nargs="?", default=DEFAULT_WORKER_TOTAL_TOKENS
-    )
+    parser.add_argument("token_limit", type=int, nargs="?")
     add_loop_arguments(parser)
     add_call_limits(parser)
     parser.set_defaults(
@@ -550,9 +548,11 @@ def main():
         options.worker_paragraph_copies,
     )
     limits.update(loop_limits(profile, policy))
-    if options.token_limit < 1:
+    tokens, resets = worker_generation_budget(budget, options.token_limit)
+    if tokens < 1:
         parser.error("The cumulative Worker generation allowance must be positive")
-    limits["total_completion_token_limit"] = options.token_limit
+    limits["total_completion_token_limit"] = tokens
+    limits["fresh_context"]["max_resets"] = resets
     if profile in VISION_PROFILES:
         if task not in VISION_TASKS:
             parser.error("Vision requires a qualified task image")

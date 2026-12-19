@@ -292,6 +292,31 @@ source $HOME/.local/bin/env
             self.assertIn(f"rm /protected/{archive}", stage)
             self.assertIn("r-base-core", stage)
 
+    def test_regex_chess_transfers_only_the_table_and_pins_the_verifier(self):
+        build = self.prepare_overlay("regex-chess")
+        agent, deps = (build / "Dockerfile").read_text().split(" AS deps\n")
+        self.assertNotIn("COPY tests", agent)
+        self.assertIn("chess==1.11.2", deps)
+        self.assertIn("COPY tests /tests", deps.split(" AS verifier\n")[1])
+        self.assertEqual(
+            json.loads((build / "overlay.json").read_text())["trial_artifacts"],
+            ["/app/re.json"],
+        )
+
+    def test_chess_audit_counts_moves_instead_of_distinct_fen_spellings(self):
+        audit = import_module("examples.harbor-terminus.audit_regex_chess")
+        lookup = {"a b - -": "e2e4", "a b - e3": "e2e4", "b b - -": "e2e3"}
+        compare = audit.compare_rows
+        self.assertEqual(
+            compare("a b - - 0 1\na b - e3 0 1", lookup),
+            dict(expected=2, missing=["e2e3"], invalid=0, duplicates=1),
+        )
+        self.assertEqual(
+            compare("b b - - 8 9\na b - e3 0 1", lookup),
+            dict(expected=2, missing=[], invalid=0, duplicates=0),
+        )
+        self.assertEqual(compare("a b - h3 0 1", lookup)["invalid"], 1)
+
     def test_document_verifier_observes_the_transferred_source_directory(self):
         task = "financial-document-processor"
         build = self.prepare_overlay(
@@ -944,6 +969,25 @@ class HarborBudgetTests(unittest.TestCase):
                     ["--metrics", "--parallel", "1", "--parallel=2"],
                 ):
                     self.assertFalse(qualified(name, config | {"server_args": args}))
+
+    def test_hour_worker_budget_and_recovery_bounds(self):
+        from harness_lab.context.recovery import validate_policy
+
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        budget = profile.worker_generation_budget
+        self.assertEqual(budget(3599), (131072, 8))
+        self.assertEqual(budget(3600), (163840, 10))
+        self.assertEqual(budget(7200, 12345), (12345, 10))
+        self.assertEqual(budget(900, 163840), (163840, 8))
+        self.assertEqual(budget(3600, 0), (0, 10))  # leave invalid overrides for argparse
+        limits = json.loads(
+            (profile.LAB / "configs/recipe-inputs/166f69c7c3ef2da7-protocol.json").read_bytes()
+        )
+        limits["fresh_context"]["max_resets"] = budget(3600)[1]
+        validate_policy(limits)
+        limits["fresh_context"]["max_resets"] += 1
+        with self.assertRaisesRegex(ValueError, "resets"):
+            validate_policy(limits)
 
     def test_runner_specific_overrides(self):
         profile = import_module("examples.harbor-terminus.worker_profile")

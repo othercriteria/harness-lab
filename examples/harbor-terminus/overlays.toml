@@ -229,3 +229,8 @@ artifacts = ["/app/documents", "/app/invoices", "/app/other"]
 control_file = "documents/control.txt"
 apt = ["tesseract-ocr", "poppler-utils", "libgl1", "libglib2.0-0"]
 verifier_extra = ["pandas==2.3.2"]
+
+[regex-chess]
+digest = "e3b6d61d2d3930fbbdc5f7bf091a7f8b7f6125e1951ef8a7dbe165b1ef62942c"
+artifacts = ["/app/re.json"]
+verifier_extra = ["chess==1.11.2"]

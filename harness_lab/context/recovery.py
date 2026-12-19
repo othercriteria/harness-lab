@@ -22,6 +22,11 @@ from harness_lab.runtime.protocol import remaining_completion_tokens
 MAX_ENTRIES = 4 * MAX_CALLS + 1
 MAX_TOTAL_BYTES = 32 * 1024 * 1024
 MAX_RECORD_BYTES = 4 * 1024 * 1024
+MAX_HEADROOM_RESETS = 10
+HISTORY_DIRECTORIES = tuple(
+    "history" if index == 1 else f"history-{index:03d}"
+    for index in range(1, MAX_HEADROOM_RESETS + 1)
+)
 FIELDS = ("role", "content", "reasoning_content", "tool_calls", "tool_call_id")
 # Archive execution calls and provisional review handoffs as inert data. Accepted
 # terminal handoffs still end the attempt and cannot be a reset boundary.
@@ -201,12 +206,13 @@ def validate_policy(limits):
         if (
             not summarize
             or type(policy["max_resets"]) is not int
-            or not 1 <= policy["max_resets"] <= 8
+            or not 1 <= policy["max_resets"] <= MAX_HEADROOM_RESETS
             or type(policy["headroom_tokens"]) is not int
             or policy["headroom_tokens"] < 4096
         ):
             raise ValueError(
-                "Headroom recovery requires summaries, 1..8 resets and >=4096 headroom tokens"
+                f"Headroom recovery requires summaries, 1..{MAX_HEADROOM_RESETS} resets "
+                "and >=4096 headroom tokens"
             )
         capacity = limits.get("context_capacity_tokens")
         if capacity is not None and policy["headroom_tokens"] >= capacity:
@@ -237,8 +243,9 @@ def validate_history_archive(history, prefix):
     if (
         archive.is_symlink()
         or archive.parent.resolve() != expected.resolve()
-        or not re.fullmatch(
-            r"history(?:-00[2-8])?|scope-history-[0-9]{4}", archive.name
+        or (
+            archive.name not in HISTORY_DIRECTORIES
+            and not re.fullmatch(r"scope-history-[0-9]{4}", archive.name)
         )
     ):
         raise ValueError("History archive must belong to this attempt")
@@ -907,9 +914,7 @@ class FreshContext:
                 or sum(map(len, blobs.values())) > MAX_TOTAL_BYTES
             ):
                 raise ValueError("History archive byte bound")
-            archive = self.output / (
-                "history" if self.sequence == 1 else f"history-{self.sequence:03d}"
-            )
+            archive = self.output / HISTORY_DIRECTORIES[self.sequence - 1]
             if archive.exists() or archive.is_symlink():
                 raise ValueError("History destination already exists")
             pending.mkdir()
