@@ -29,6 +29,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 - [Pairing examples](compare-first.md#pairing-examples) asks what a nearby case that must remain quiet adds to a diagnostic test. Two local implementations passed all ten examples and made different mistakes.
 - [Recovering a looping reviewer](swift-recovery.md) follows the same Swift reviewer from interrupted reasoning to repeated tool calls and eventual submission.
 - [What did the tests rule out?](repeat-total.md) compares a local planner’s examples, Worker tests and independent checks against eight mistakes in a new trace counter.
+- [Choosing Worker files](scope-selection.md) compares a local scope proposal with the files and checks the receiver admitted.
 - [Challenging a claim](review-challenge.md) follows a reviewer that spotted a defect, predicted the wrong result, then corrected its own example.
 - [Review by comparison](contrast-review.md) asks whether a reviewer who sees both implementations can find and explain the mistakes that the examples missed.
 - [Terminal-Bench studies](../../examples/harbor-terminus/README.md#experiments-by-question) separate the upstream verifier, transfer conditions and independent checks. [Worker controls](../../examples/worker-default-comparison/README.md) explore changes to the harness.

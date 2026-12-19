@@ -72,6 +72,7 @@ CASES = (
     "tests.test_doctor",
     "tests.test_repeated_actions",
     "tests.test_reasoning_repetition",
+    "tests.test_reasoning_deadline",
     "tests.test_inline_repetition",
     "tests.test_preloop_recovery",
     "tests.test_reasoning_stream",

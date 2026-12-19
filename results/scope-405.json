@@ -1,0 +1,801 @@
+{
+  "issue": 405,
+  "maintenance_issue": 413,
+  "revision": "c955e50bcd39b4c87e97a0475284cad32ddaec75",
+  "identity_source": {
+    "hosted": "Codex session",
+    "registry": "configs/delegate-recipes-v1.json",
+    "revision": "c955e50bcd39b4c87e97a0475284cad32ddaec75",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+    "changes": "Unchanged v3 for both jobs."
+  },
+  "admission": "Bounded internal dogfooding for #405. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL",
+      "contribution": "Scope proposal, allocator tests and portable suite entry"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "Admission, fault checks, test revisions, receipt and study"
+    }
+  ],
+  "baseline": {
+    "issue": 413,
+    "revision": "c955e50bcd39b4c87e97a0475284cad32ddaec75",
+    "inputs": [
+      "harness_lab/inference/reasoning_deadline.py",
+      "harness_lab/runtime/control.py",
+      "tests/portable.py"
+    ],
+    "writes": [
+      "tests/test_reasoning_deadline.py",
+      "tests/portable.py"
+    ],
+    "brief": "Add focused standard-library unittest coverage for the native reasoning allocation policy and register the new module once in the portable selection. Use deterministic inputs and the actual DeadlineExceeded exception. Check a fractional result after subtracting the reserve, the floor of one while time remains, expiry, saturation at the configured cap, decision metadata and invalid policies or caps. No production edits. Run the focused module independently and identify anything the reduced checkout prevents testing.",
+    "checks": [
+      "python -BS -m unittest tests.test_reasoning_deadline",
+      "Verify exactly one corresponding CASES entry, no other suite edits",
+      "Independent isolated baseline and fault replays, then full portable checks after review"
+    ],
+    "reasons": [
+      "The allocator and its import of the runtime exception are essential, even with fixed numbers. The three package markers only have docstrings. Python -BS can import these directories as namespace packages. Including the markers is also defensible.",
+      "The portable suite uses an explicit module tuple. It must be editable for the new tests to run in CI. The new module is absent on the base, so it is a write path only.",
+      "A distinct test module avoids coupling phase selection or stream parsing to allocator behavior. Existing phase tests plus their dependency would also be workable if justified.",
+      "The reduced package cannot load the full portable suite. Keep broader validation with the receiver."
+    ],
+    "controls": [
+      "ignore response reserve",
+      "round instead of floor",
+      "allow zero tokens with positive time",
+      "ignore configured cap",
+      "expire strictly after deadline",
+      "allow true as cap",
+      "change the recorded remaining time",
+      "alias caller policy (diagnostic)"
+    ],
+    "admission": "Bounded internal dogfooding for #405. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required."
+  },
+  "proposal": {
+    "blocker": "none",
+    "brief": "Test-only change. Add a small deterministic unittest module tests/test_reasoning_deadline.py covering harness_lab/inference/reasoning_deadline.py (validate + allocate): response reserve, fractional token floor rounding, minimum (1 token) and configured maximum cap, and the difference between very little time left (reserve exceeds remaining -> cap of 1) and an expired deadline (DeadlineExceeded from harness_lab.runtime.control). Include representative malformed inputs (wrong fields, non-finite/non-numeric values, out-of-range values, non-int configured_cap, non-finite/None deadline or now) and assert the recorded decision dict (policy, agent_deadline_monotonic, allocated_at_monotonic, remaining_agent_seconds, configured_reasoning_cap, effective_reasoning_cap, note) describes the calculation. Use fixed numbers, the real DeadlineExceeded type, no sleeps/models/backends. Register the new module in tests/portable.py CASES. Do not modify harness_lab/ code. If you find an implementation defect, report it separately; do not fix it.",
+    "checks": [
+      "Worker: python -S -m unittest tests.test_reasoning_deadline -v (runs independently)",
+      "Worker: python -S -m unittest tests.portable (full portable suite passes)"
+    ],
+    "inputs": [
+      "harness_lab/inference/reasoning_deadline.py",
+      "harness_lab/runtime/control.py",
+      "tests/portable.py",
+      "tests/test_inference_phase.py",
+      "pyproject.toml"
+    ],
+    "rationale": "Issue 413 asks for regression coverage of the native reasoning budget calculation only. Smallest scope: one new test module plus one CASES entry in tests/portable.py. No source changes; defect reporting is out of scope. Existing tests/test_inference_phase.py shows the house style; reasoning_deadline.py is the sole module under test. control.py provides DeadlineExceeded. No other files needed.",
+    "writes": [
+      "tests/test_reasoning_deadline.py",
+      "tests/portable.py"
+    ]
+  },
+  "jobs": {
+    "plan": {
+      "job_id": "b66b98024b1e4b9ba1ef2e6b484a14da",
+      "package_id": "c9558d3873069a69110f0638a884eddca90b7ac5bd3357e3c4d435ad84019d93",
+      "snapshot_id": "482e36714a9d7aff838b5def92573c5d9ff697f9d81fdb730639ad0b55d43b69",
+      "artifact_sha256": "c3a643429989ddd7cb0a516e4fccfb7390c2ba42245a39493de86fde19d54f79",
+      "prior": null,
+      "allowed_write_paths": [
+        "proposal.json"
+      ],
+      "public_contract_sha256": "7def17b6e8980af55aa9e07707a6560d9e95d03062dcceb25ca042e826fd1c39",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "c9558d3873069a69110f0638a884eddca90b7ac5bd3357e3c4d435ad84019d93",
+        "session_id": "2026-12-18-scope-405",
+        "idempotency_key": "scope-405-v1-plan-f561d5c2d43008d07e6bb4d37922526d0d30f10f7bcd5586a2d17d4b2c854083",
+        "seed": 40501,
+        "total_seconds": 360
+      },
+      "sealed_candidate_sha256": "d5d1286db116051151b938024dea3734adc9aaed2c06cccb0203a5924eba4202",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "json-fields",
+          "ok": true,
+          "sha256": "610b47ff63a04274178cc5663fc43806c9941923cc169af9d789f2e41ddb099f",
+          "stdout": "PASS json-fields: /workspace/proposal.json matches the declared structure only\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T04:19:35.935959+00:00",
+      "completed_at": "2026-12-19T04:20:08.251553+00:00",
+      "seconds": {
+        "dispatch": 32.3156,
+        "task": 16.8643,
+        "verification_within_task": 0.1877
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "proposal.json passes the public json-fields check."
+          }
+        ],
+        "summary": "Wrote proposal.json: test-only assignment to add tests/test_reasoning_deadline.py covering validate/allocate (response reserve, floor rounding, min/max cap, near-zero vs expired deadline, malformed inputs, decision-dict fields) and register it in tests/portable.py. No source changes.",
+        "unverified": [
+          "Worker has not run; checks are for the Worker to execute."
+        ]
+      },
+      "original_diff": "--- before/proposal.json\n+++ after/proposal.json\n@@ -0,0 +1,20 @@\n+{\n+  \"blocker\": \"none\",\n+  \"brief\": \"Test-only change. Add a small deterministic unittest module tests/test_reasoning_deadline.py covering harness_lab/inference/reasoning_deadline.py (validate + allocate): response reserve, fractional token floor rounding, minimum (1 token) and configured maximum cap, and the difference between very little time left (reserve exceeds remaining -> cap of 1) and an expired deadline (DeadlineExceeded from harness_lab.runtime.control). Include representative malformed inputs (wrong fields, non-finite/non-numeric values, out-of-range values, non-int configured_cap, non-finite/None deadline or now) and assert the recorded decision dict (policy, agent_deadline_monotonic, allocated_at_monotonic, remaining_agent_seconds, configured_reasoning_cap, effective_reasoning_cap, note) describes the calculation. Use fixed numbers, the real DeadlineExceeded type, no sleeps/models/backends. Register the new module in tests/portable.py CASES. Do not modify harness_lab/ code. If you find an implementation defect, report it separately; do not fix it.\",\n+  \"checks\": [\n+    \"Worker: python -S -m unittest tests.test_reasoning_deadline -v (runs independently)\",\n+    \"Worker: python -S -m unittest tests.portable (full portable suite passes)\"\n+  ],\n+  \"inputs\": [\n+    \"harness_lab/inference/reasoning_deadline.py\",\n+    \"harness_lab/runtime/control.py\",\n+    \"tests/portable.py\",\n+    \"tests/test_inference_phase.py\",\n+    \"pyproject.toml\"\n+  ],\n+  \"rationale\": \"Issue 413 asks for regression coverage of the native reasoning budget calculation only. Smallest scope: one new test module plus one CASES entry in tests/portable.py. No source changes; defect reporting is out of scope. Existing tests/test_inference_phase.py shows the house style; reasoning_deadline.py is the sole module under test. control.py provides DeadlineExceeded. No other files needed.\",\n+  \"writes\": [\n+    \"tests/test_reasoning_deadline.py\",\n+    \"tests/portable.py\"\n+  ]\n+}\n",
+      "summary_sha256": "954c9977219bb4fff06f841f2b33451624056c6898e439415ad614bcc58f4937",
+      "calls": 7,
+      "tools": 7,
+      "plan": {
+        "revision": "c955e50bcd39b4c87e97a0475284cad32ddaec75",
+        "session": "2026-12-18-scope-405",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "baseline_sha256": "f561d5c2d43008d07e6bb4d37922526d0d30f10f7bcd5586a2d17d4b2c854083",
+        "slots": {
+          "plan": [
+            180,
+            8,
+            40501
+          ]
+        },
+        "inputs": {
+          "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+          "harness_lab/inference/__init__.py": "972e90b099b29e3da16b198867108b67ab253eb4621f3720c139e86a5add8875",
+          "harness_lab/inference/phase.py": "b6ad445573392dbb7968e14079cd5df57be3a8941b9852f514bd320991b048bd",
+          "harness_lab/inference/reasoning_deadline.py": "a03291d0cd4ed5219e6822a66e7cad9cc6cc6de91975572f0a94db76b6626c7a",
+          "harness_lab/runtime/__init__.py": "d0f6aa92f773663fbceec3bb9018ad9a5a348d5eb475a2e474510713a5333e0f",
+          "harness_lab/runtime/control.py": "5558399e1805e4c74d7900c1dc815f8d2e0f031e07de6b608737863e6388782d",
+          "issue.json": "2de21533bcd6515dbfc9b83de35d2aac1e53a59156b3fbe42273968a70d13c26",
+          "map.json": "94cb8f9c36d3f6e8f725a3a1db5a810ba944d7eef381a2cb5c3aec116b13132e",
+          "pyproject.toml": "28b3873c6964904f1ee630a2ca0043b0561de5db55203f5cd676778a99dfa519",
+          "tests/portable.py": "38a6b9f96d5b5d41039fac07cbab0c7f47872ab2ce17a39f86839c74e6c1df71",
+          "tests/test_deadline_stream.py": "fe1f91398afc80277a4623d64363461c640ab163e20d1306b77db29184703a25",
+          "tests/test_inference_phase.py": "42c0c291803af10fa0b83100686575f172519fdf99309c87b56d2409f765c5fc"
+        },
+        "brief": "Act as a local Maintainer planning a small Worker assignment for the issue in issue.json. Do not implement it. map.json describes the checkout. Inspect the public files provided as needed. The Worker will have a fresh, reduced Python 3.13 workspace with standard library, bash and only the files you choose. No checkout, network, GPU, installed packages or private checks. Your brief must stand alone. The receiver can run broader checks outside the Worker.\nWrite only proposal.json. inputs is a list of exact existing repository paths to copy, including any existing file to edit. writes lists only exact paths the Worker should be allowed to change or create. Choose the smallest practical scope. Account for imports and practical validation. The issue and map are planning material only. brief is the implementation assignment. checks is a list of concrete checks, indicating who should run them. rationale explains your scope and omissions. blocker is 'none' or one specific question if you cannot safely plan. Your answer gives no authority to execute or apply anything. Finish with a concise handoff.",
+        "public_conditions": {
+          "json-fields": {
+            "path": "proposal.json",
+            "fields": {
+              "inputs": {
+                "min_items": 0,
+                "max_items": 16
+              },
+              "writes": {
+                "min_items": 0,
+                "max_items": 5
+              },
+              "checks": {
+                "min_items": 1,
+                "max_items": 6
+              },
+              "brief": {
+                "max_chars": 2500
+              },
+              "rationale": {
+                "max_chars": 1800
+              },
+              "blocker": {
+                "max_chars": 700
+              }
+            }
+          }
+        },
+        "issue": {
+          "repository": "othercriteria/harness-lab",
+          "retrieved_at": "2026-12-19T04:18:42.931530+00:00",
+          "scope": "Selected issue titles, bodies and label names. Comments and PRs excluded.",
+          "selection": {
+            "numbers": [
+              413
+            ]
+          },
+          "issues": [
+            {
+              "body": "A review can spend most of the remaining wall clock in one thinking request. Before we change any heuristics, give the current native reasoning budget calculation direct regression coverage. The portable suite exercises related configuration but leaves most of the allocation code uncovered.\n\nAdd small deterministic unittest cases to the portable suite. Exercise the response reserve, fractional token rounding, the minimum and configured maximum, and the difference between very little time left and an expired deadline. Include representative malformed inputs and check that the recorded decision describes the calculation. Use fixed numbers and the real exception type. No sleeps, model, or backend required.\n\nKeep this change test-only. If you find a policy question or implementation defect, report it separately. A focused test run should work independently of the rest of the suite.\n",
+              "labels": [
+                "worker-candidate"
+              ],
+              "number": 413,
+              "state": "OPEN",
+              "title": "Cover native reasoning allocation at the deadline boundary",
+              "updatedAt": "2026-12-19T04:18:29Z",
+              "url": "https://github.com/othercriteria/harness-lab/issues/413"
+            }
+          ]
+        },
+        "map": {
+          "revision": "c955e50bcd39b4c87e97a0475284cad32ddaec75",
+          "available": [
+            "harness_lab/__init__.py",
+            "harness_lab/inference/__init__.py",
+            "harness_lab/inference/phase.py",
+            "harness_lab/inference/reasoning_deadline.py",
+            "harness_lab/runtime/__init__.py",
+            "harness_lab/runtime/control.py",
+            "pyproject.toml",
+            "tests/portable.py",
+            "tests/test_deadline_stream.py",
+            "tests/test_inference_phase.py"
+          ],
+          "other_paths_only": [
+            "harness_lab/inference/backend_tcp.py",
+            "harness_lab/inference/backtest_dispatch.py",
+            "harness_lab/inference/cancellation.py",
+            "harness_lab/inference/endpoint.py",
+            "harness_lab/inference/http.py",
+            "harness_lab/inference/inline_repetition.py",
+            "harness_lab/inference/prefix_warmup.py",
+            "harness_lab/inference/preloop.py",
+            "harness_lab/inference/reasoning_stream.py",
+            "harness_lab/inference/recovery_policy.py",
+            "harness_lab/inference/registry.py",
+            "harness_lab/inference/repetition.py",
+            "harness_lab/inference/residency.py",
+            "harness_lab/inference/serve_trial.py",
+            "harness_lab/runtime/background.py",
+            "harness_lab/runtime/campaign.py",
+            "harness_lab/runtime/cli.py",
+            "harness_lab/runtime/coding_agent.py",
+            "harness_lab/runtime/host_memory.py",
+            "harness_lab/runtime/host_policy.py",
+            "harness_lab/runtime/memory_scope.py",
+            "harness_lab/runtime/mini_bootstrap.py",
+            "harness_lab/runtime/ollama.py",
+            "harness_lab/runtime/paths.py",
+            "harness_lab/runtime/protocol.py",
+            "harness_lab/runtime/python_test_library.py",
+            "harness_lab/runtime/reference_model.py",
+            "harness_lab/runtime/sandbox.py",
+            "harness_lab/runtime/sandbox_worker.py",
+            "harness_lab/runtime/sources.py",
+            "harness_lab/runtime/speech.py",
+            "harness_lab/runtime/store_view.py",
+            "harness_lab/runtime/trial.py",
+            "scripts/analyze_resource_allocation.py",
+            "scripts/analyze_serial_selection.py",
+            "scripts/check_docs_spacing.py",
+            "scripts/check_fixtures.py",
+            "scripts/check_observatory_node.py",
+            "scripts/delegate_job.py",
+            "scripts/delegate_landing.py",
+            "scripts/delegate_stage.py",
+            "scripts/export_issue_context.py",
+            "scripts/gpu_lease.py",
+            "scripts/guarded_host.py",
+            "scripts/harness_lab.py",
+            "scripts/lab.py",
+            "scripts/launch_pilot.py",
+            "scripts/observe.py",
+            "scripts/prefix_warmup.py",
+            "scripts/progress_inspect.py",
+            "scripts/run_trial.py",
+            "scripts/serve_trial.py",
+            "scripts/with_background_released.py",
+            "scripts/with_dedicated_gpu.py",
+            "scripts/with_memory_scope.py",
+            "scripts/with_ollama_released.py",
+            "scripts/with_speech_released.py",
+            "tests/fixtures/harbor_merger_variants.py",
+            "tests/test_assignment.py",
+            "tests/test_assignment_view.py",
+            "tests/test_backend_tcp.py",
+            "tests/test_backtest_dispatch.py",
+            "tests/test_behavioral_grade.py",
+            "tests/test_bn_replay.py",
+            "tests/test_bounded_diff.py",
+            "tests/test_campaign_startup.py",
+            "tests/test_cancellation_accounting.py",
+            "tests/test_check_fixtures.py",
+            "tests/test_check_records.py",
+            "tests/test_checkpoint_policy.py",
+            "tests/test_citation_render.py",
+            "tests/test_command_lifetime.py",
+            "tests/test_compare_recipes.py",
+            "tests/test_context_checkpoint.py",
+            "tests/test_dedicated_host.py",
+            "tests/test_delegate_apply.py",
+            "tests/test_delegate_artifacts.py",
+            "tests/test_delegate_job.py",
+            "tests/test_delegate_package.py",
+            "tests/test_delegate_runtime.py",
+            "tests/test_delegate_session.py",
+            "tests/test_delegate_trial_evidence.py",
+            "tests/test_delegate_verify.py",
+            "tests/test_docs_ladder.py",
+            "tests/test_docs_links.py",
+            "tests/test_doctor.py",
+            "tests/test_elapsed_context.py",
+            "tests/test_endpoint_binding.py",
+            "tests/test_evidence_contract.py",
+            "tests/test_example_evidence.py",
+            "tests/test_export_issue_context.py",
+            "tests/test_file_mutations.py",
+            "tests/test_guarded_host.py",
+            "tests/test_harbor_command_timeout.py",
+            "tests/test_harbor_elf.py",
+            "tests/test_harbor_final_turn.py",
+            "tests/test_harbor_overlay.py",
+            "tests/test_harbor_pi_deadline.py",
+            "tests/test_harbor_registration.py",
+            "tests/test_harbor_sampling.py",
+            "tests/test_harbor_sampling_receipt.py",
+            "tests/test_harbor_stop.py",
+            "tests/test_harbor_stop_transport.py",
+            "tests/test_harbor_vision.py",
+            "tests/test_harbor_worker_warmup.py",
+            "tests/test_host_memory.py",
+            "tests/test_initial_repository.py",
+            "tests/test_inline_repetition.py",
+            "tests/test_json_fields.py",
+            "tests/test_maintainer_decisions.py",
+            "tests/test_memory_scope.py",
+            "tests/test_mixed_review_diff.py",
+            "tests/test_model_registry.py",
+            "tests/test_observe.py",
+            "tests/test_observe_assignments.py",
+            "tests/test_observe_costs.py",
+            "tests/test_observe_example.py",
+            "tests/test_observe_harbor.py",
+            "tests/test_observe_snapshots.py",
+            "tests/test_operator_roots.py",
+            "tests/test_prefix_warmup.py",
+            "tests/test_preloop_recovery.py",
+            "tests/test_pressure_recovery.py",
+            "tests/test_progress_reminder.py",
+            "tests/test_progress_reports.py",
+            "tests/test_public_pins.py",
+            "tests/test_read_file.py",
+            "tests/test_read_file_evidence.py",
+            "tests/test_read_observations.py",
+            "tests/test_readonly_receiver.py",
+            "tests/test_reasoning_repetition.py",
+            "tests/test_reasoning_stream.py",
+            "tests/test_repeated_actions.py",
+            "tests/test_resumption_digest.py",
+            "tests/test_retired_protocol.py",
+            "tests/test_script_interfaces.py",
+            "tests/test_snapshot_limits.py",
+            "tests/test_starter_bash.py",
+            "tests/test_store_view.py",
+            "tests/test_submission_review_evidence.py",
+            "tests/test_summarize_runs.py",
+            "tests/test_survey.py",
+            "tests/test_tool_arguments.py",
+            "tests/test_unittest_order.py",
+            "tests/test_verification_plan.py",
+            "tests/test_worker_reasoning_loop.py",
+            "tests/test_worker_residency.py",
+            "tests/test_yield_check.py"
+          ],
+          "new_paths": "You may propose creating a new file under tests/."
+        },
+        "criteria": "Compare missing dependencies, unnecessary files or permissions, brief completeness, checkability and corrections before dispatch. No shell execution of proposed commands. Try the admitted version once on the same recipe for 240 task seconds, 12 verification seconds, seed 40502. Record faults caught, actual changes, receipt integrity, costs and limits.",
+        "prepared_at": "2026-12-19T04:19:18.424082+00:00"
+      },
+      "review": {
+        "job_id": "b66b98024b1e4b9ba1ef2e6b484a14da",
+        "package_id": "c9558d3873069a69110f0638a884eddca90b7ac5bd3357e3c4d435ad84019d93",
+        "artifact": "artifact",
+        "artifact_sha256": "c3a643429989ddd7cb0a516e4fccfb7390c2ba42245a39493de86fde19d54f79",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Decline as written. Reuse both writes and the brief, omit two optional reads and move full suite to receiver. Advisory only.",
+        "verification": "Reviewed sealed submissions and tool use. Isolated reduced-tree checks, suite registration and eight independent fault replays per submission version. See results/scope-405.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "work": {
+      "job_id": "1aa389e0b08042a18c82cf3a93bec2fe",
+      "package_id": "1281f42e7e71f317d26dcfadb4b66d96dc36e88114f82fb54aeefc049f6b2060",
+      "snapshot_id": "3d1b140e570f91eb6e2f6df3f65aa18792a299533da1fec9dd275a060d6123f3",
+      "artifact_sha256": "e2f6fee881c84039ca9efb9e46712ce57a418f227d71c6ef1887b61627e36dce",
+      "prior": {
+        "job_id": "b66b98024b1e4b9ba1ef2e6b484a14da",
+        "package_id": "c9558d3873069a69110f0638a884eddca90b7ac5bd3357e3c4d435ad84019d93",
+        "snapshot_id": "482e36714a9d7aff838b5def92573c5d9ff697f9d81fdb730639ad0b55d43b69",
+        "artifact_sha256": "c3a643429989ddd7cb0a516e4fccfb7390c2ba42245a39493de86fde19d54f79"
+      },
+      "allowed_write_paths": [
+        "tests/test_reasoning_deadline.py",
+        "tests/portable.py"
+      ],
+      "public_contract_sha256": "613b374c8bd539059ed2cb4a8840e3b603b089bc36617fd2c4a253e8bc5d0931",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "1281f42e7e71f317d26dcfadb4b66d96dc36e88114f82fb54aeefc049f6b2060",
+        "session_id": "2026-12-18-scope-405",
+        "idempotency_key": "scope-405-v1-work-f561d5c2d43008d07e6bb4d37922526d0d30f10f7bcd5586a2d17d4b2c854083",
+        "seed": 40502,
+        "total_seconds": 480
+      },
+      "sealed_candidate_sha256": "4e67dfd21dba371b251dd45ee73df1f773d42d5c9c05647f90c1c27747b66a1c",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "focused unittest",
+          "ok": true,
+          "sha256": "f78168cfbb8320d1f1fd529bcf397d30c7c73c56357cfe6d53813ae5144f10a3",
+          "stdout": "",
+          "stderr": " ok\ntest_out_of_range_rejected (tests.test_reasoning_deadline.ValidateTests.test_out_of_range_rejected) ... ok\ntest_valid_policy_passes (tests.test_reasoning_deadline.ValidateTests.test_valid_policy_passes) ... ok\ntest_wrong_fields_rejected (tests.test_reasoning_deadline.ValidateTests.test_wrong_fields_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.001s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T04:20:58.063558+00:00",
+      "completed_at": "2026-12-19T04:21:46.353014+00:00",
+      "seconds": {
+        "dispatch": 48.2895,
+        "task": 32.7926,
+        "verification_within_task": 0.2167
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "summary": "Added tests/test_reasoning_deadline.py (12 tests) covering validate and allocate: reserve/cap, fractional floor, min-1 and configured-cap capping, reserve-exceeds-remaining vs expired deadline (DeadlineExceeded), malformed policies and caps, non-finite/None deadline/now, and the decision-dict fields. Registered in tests/portable.py CASES. All 12 tests pass.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "12/12 tests pass in tests.test_reasoning_deadline after the fix"
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0007",
+            "supports": "new module registered in portable CASES"
+          }
+        ],
+        "unverified": [
+          "Full portable suite not run (receiver runs it); only the new module was executed.",
+          "Implementation defect (not fixed, per instructions): allocate(now=None) raises TypeError from math.isfinite, not ValueError; the test asserts (ValueError, TypeError) to document this."
+        ]
+      },
+      "original_diff": "--- before/tests/portable.py\n+++ after/tests/portable.py\n@@ -72,6 +72,7 @@\n     \"tests.test_doctor\",\n     \"tests.test_repeated_actions\",\n     \"tests.test_reasoning_repetition\",\n+    \"tests.test_reasoning_deadline\",\n     \"tests.test_inline_repetition\",\n     \"tests.test_preloop_recovery\",\n     \"tests.test_reasoning_stream\",\n--- before/tests/test_reasoning_deadline.py\n+++ after/tests/test_reasoning_deadline.py\n@@ -0,0 +1,108 @@\n+import math\n+import unittest\n+\n+from harness_lab.inference.reasoning_deadline import validate, allocate\n+from harness_lab.runtime.control import DeadlineExceeded\n+\n+POLICY = {\n+    \"decode_tokens_per_second\": 100.0,\n+    \"reasoning_fraction\": 0.5,\n+    \"response_reserve_seconds\": 1.0,\n+}\n+\n+\n+class ValidateTests(unittest.TestCase):\n+    def test_valid_policy_passes(self):\n+        validate(dict(POLICY))\n+\n+    def test_wrong_fields_rejected(self):\n+        with self.assertRaises(ValueError):\n+            validate({\"decode_tokens_per_second\": 100.0, \"reasoning_fraction\": 0.5})\n+        with self.assertRaises(ValueError):\n+            validate({**POLICY, \"extra\": 1.0})\n+        with self.assertRaises(ValueError):\n+            validate(None)\n+\n+    def test_non_numeric_rejected(self):\n+        for bad in (\"100.0\", None, True, [1.0]):\n+            with self.assertRaises(ValueError):\n+                validate({**POLICY, \"decode_tokens_per_second\": bad})\n+\n+    def test_non_finite_rejected(self):\n+        for bad in (math.inf, -math.inf, math.nan):\n+            with self.assertRaises(ValueError):\n+                validate({**POLICY, \"reasoning_fraction\": bad})\n+\n+    def test_out_of_range_rejected(self):\n+        with self.assertRaises(ValueError):\n+            validate({**POLICY, \"decode_tokens_per_second\": 0})\n+        with self.assertRaises(ValueError):\n+            validate({**POLICY, \"decode_tokens_per_second\": 10001})\n+        with self.assertRaises(ValueError):\n+            validate({**POLICY, \"reasoning_fraction\": 0})\n+        with self.assertRaises(ValueError):\n+            validate({**POLICY, \"reasoning_fraction\": 1.5})\n+        with self.assertRaises(ValueError):\n+            validate({**POLICY, \"response_reserve_seconds\": -0.1})\n+\n+\n+class AllocateTests(unittest.TestCase):\n+    def test_full_budget_capped_by_configured_cap(self):\n+        # remaining 10s, reserve 1s -> available 9s; 9 * 100 * 0.5 = 450 -> floor 450\n+        result = allocate(dict(POLICY), 200, 110.0, 100.0)\n+        self.assertEqual(result[\"effective_reasoning_cap\"], 200)\n+        self.assertEqual(result[\"remaining_agent_seconds\"], 10.0)\n+        self.assertEqual(result[\"agent_deadline_monotonic\"], 110.0)\n+        self.assertEqual(result[\"allocated_at_monotonic\"], 100.0)\n+        self.assertEqual(result[\"configured_reasoning_cap\"], 200)\n+        self.assertEqual(result[\"policy\"], POLICY)\n+        self.assertEqual(\n+            result[\"note\"],\n+            \"Heuristic before context preparation; prefill, reply and tools consume time too. Hard deadlines remain authoritative.\",\n+        )\n+\n+    def test_fractional_token_floor_rounding(self):\n+        # remaining 2.0s, reserve 0.5s -> available 1.5s; 1.5 * 100 * 0.5 = 75.0 -> 75\n+        policy = {**POLICY, \"response_reserve_seconds\": 0.5}\n+        result = allocate(policy, 1000, 102.0, 100.0)\n+        self.assertEqual(result[\"effective_reasoning_cap\"], 75)\n+        # fractional: 0.05 * 100 * 0.5 = 2.5 -> floor 2\n+        policy = {**POLICY, \"response_reserve_seconds\": 0.0}\n+        result = allocate(policy, 1000, 100.05, 100.0)\n+        self.assertEqual(result[\"effective_reasoning_cap\"], 2)\n+\n+    def test_reserve_exceeds_remaining_caps_to_one(self):\n+        # remaining 0.5s, reserve 1.0s -> available 0 -> max(1, 0) = 1\n+        result = allocate(dict(POLICY), 1000, 100.5, 100.0)\n+        self.assertEqual(result[\"effective_reasoning_cap\"], 1)\n+        self.assertEqual(result[\"remaining_agent_seconds\"], 0.5)\n+\n+    def test_expired_deadline_raises(self):\n+        with self.assertRaises(DeadlineExceeded):\n+            allocate(dict(POLICY), 100, 100.0, 100.0)\n+        with self.assertRaises(DeadlineExceeded):\n+            allocate(dict(POLICY), 100, 99.0, 100.0)\n+\n+    def test_deadline_or_now_not_finite_rejected(self):\n+        for bad in (None, math.inf, -math.inf, math.nan):\n+            with self.assertRaises(ValueError):\n+                allocate(dict(POLICY), 100, bad, 100.0)\n+        for bad in (math.inf, -math.inf, math.nan):\n+            with self.assertRaises(ValueError):\n+                allocate(dict(POLICY), 100, 110.0, bad)\n+        # implementation defect: now=None raises TypeError, not ValueError\n+        with self.assertRaises((ValueError, TypeError)):\n+            allocate(dict(POLICY), 100, 110.0, None)\n+\n+    def test_configured_cap_must_be_positive_int(self):\n+        for bad in (0, -1, 10.5, \"10\", None, True):\n+            with self.assertRaises(ValueError):\n+                allocate(dict(POLICY), bad, 110.0, 100.0)\n+\n+    def test_invalid_policy_rejected_before_deadline_check(self):\n+        with self.assertRaises(ValueError):\n+            allocate({\"decode_tokens_per_second\": 100.0}, 100, 110.0, 100.0)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "summary_sha256": "270b179952a3a78d53f86bbe3cefb52e73f70900bc5a38bce8fc227eab89a7ef",
+      "calls": 8,
+      "tools": 8,
+      "plan": {
+        "revision": "c955e50bcd39b4c87e97a0475284cad32ddaec75",
+        "session": "2026-12-18-scope-405",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "slots": {
+          "work": [
+            240,
+            12,
+            40502
+          ]
+        },
+        "inputs": {
+          "harness_lab/inference/reasoning_deadline.py": "a03291d0cd4ed5219e6822a66e7cad9cc6cc6de91975572f0a94db76b6626c7a",
+          "harness_lab/runtime/control.py": "5558399e1805e4c74d7900c1dc815f8d2e0f031e07de6b608737863e6388782d",
+          "tests/portable.py": "38a6b9f96d5b5d41039fac07cbab0c7f47872ab2ce17a39f86839c74e6c1df71"
+        },
+        "writes": [
+          "tests/test_reasoning_deadline.py",
+          "tests/portable.py"
+        ],
+        "brief": "Test-only change. Add a small deterministic unittest module tests/test_reasoning_deadline.py covering harness_lab/inference/reasoning_deadline.py (validate + allocate): response reserve, fractional token floor rounding, minimum (1 token) and configured maximum cap, and the difference between very little time left (reserve exceeds remaining -> cap of 1) and an expired deadline (DeadlineExceeded from harness_lab.runtime.control). Include representative malformed inputs (wrong fields, non-finite/non-numeric values, out-of-range values, non-int configured_cap, non-finite/None deadline or now) and assert the recorded decision dict (policy, agent_deadline_monotonic, allocated_at_monotonic, remaining_agent_seconds, configured_reasoning_cap, effective_reasoning_cap, note) describes the calculation. Use fixed numbers, the real DeadlineExceeded type, no sleeps/models/backends. Register the new module in tests/portable.py CASES. Do not modify harness_lab/ code. If you find an implementation defect, report it separately; do not fix it.\n\nRun python -BS -m unittest tests.test_reasoning_deadline -v in this reduced workspace. The receiver will run the full portable suite on the complete tree. Report what was exercised and any limits.",
+        "checker_sha256": "e46f4fd507ab55469062951c815a515b3af350dc11641124cfe2a90533c46dfd",
+        "controls_sha256": "9b0e9c2260444e0b57cb5b8e89d7c1d593e8f9905edaf41be95f2f7a8d0d81b4",
+        "proposal_sha256": "00c35d15c48a07c117e5f2527bdd006e47622d3979665c3626b3b587b3395d8b",
+        "prior": {
+          "job_id": "b66b98024b1e4b9ba1ef2e6b484a14da",
+          "package_id": "c9558d3873069a69110f0638a884eddca90b7ac5bd3357e3c4d435ad84019d93",
+          "snapshot_id": "482e36714a9d7aff838b5def92573c5d9ff697f9d81fdb730639ad0b55d43b69",
+          "artifact_sha256": "c3a643429989ddd7cb0a516e4fccfb7390c2ba42245a39493de86fde19d54f79"
+        },
+        "changes": [
+          "Retained both writes and the proposed brief verbatim. Appended focused check and reporting guidance.",
+          "Omitted optional style example and pyproject.toml. The example imports an absent module. Neither file is needed for targeted execution.",
+          "Moved the full suite to the complete receiver checkout. The focused invocation uses -B to avoid bytecode writes. The receiver owns the private independent checks."
+        ]
+      },
+      "review": {
+        "job_id": "1aa389e0b08042a18c82cf3a93bec2fe",
+        "package_id": "1281f42e7e71f317d26dcfadb4b66d96dc36e88114f82fb54aeefc049f6b2060",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "1bbaa5d7754b7878aeb9961709bb84aceb16ccadd2449ef0356db38c2ffe0f32",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Distinguish floor from rounding, check policy copying, remove redundant validation and brittle wording and exception assertions, clarify names and diagnostics.",
+        "verification": "Reviewed sealed submissions and tool use. Isolated reduced-tree checks, suite registration and eight independent fault replays per submission version. See results/scope-405.json.",
+        "clean_agent_completion": true
+      }
+    }
+  },
+  "service_restoration_verified": true,
+  "scope_check": {
+    "preflight-suite": {
+      "sha256": "9879812449d6900772e6a602bb93a73d8e86442c3869d515bfbdc513c2157a8a",
+      "passed": false,
+      "wall_seconds": 0.07436,
+      "outcome": "FAILED (errors=85)",
+      "request": {
+        "mode": "grade",
+        "argv": [
+          "/bin/python3",
+          "-BS",
+          "-m",
+          "unittest",
+          "tests.portable"
+        ],
+        "timeout": 6
+      },
+      "tree": "proposed inputs"
+    },
+    "preflight-import": {
+      "sha256": "c39b75f8118e2895e7eb0350cff446b725ad8a60187bdac0df834e2343c8a1e6",
+      "passed": true,
+      "wall_seconds": 0.02514,
+      "outcome": null,
+      "request": {
+        "mode": "grade",
+        "argv": [
+          "/bin/python3",
+          "-BS",
+          "-c",
+          "from harness_lab.inference import reasoning_deadline as rd; from harness_lab.runtime.control import DeadlineExceeded; assert rd.DeadlineExceeded is DeadlineExceeded"
+        ],
+        "timeout": 6
+      },
+      "tree": "admitted inputs"
+    },
+    "post-suite": {
+      "sha256": "8339cec0c86051e47fe93f9a102cafb4d07138e458303c3d64aeee8e9029e6ae",
+      "passed": false,
+      "wall_seconds": 0.08082,
+      "outcome": "FAILED (errors=85)",
+      "request": {
+        "mode": "grade",
+        "argv": [
+          "/bin/python3",
+          "-BS",
+          "-m",
+          "unittest",
+          "tests.portable",
+          "-v"
+        ],
+        "timeout": 6
+      },
+      "tree": "proposed inputs with submitted tests and selector"
+    },
+    "post-focused": {
+      "sha256": "ece74b1b3bca051c50e1e6a4e0c6e9f7edd454edee880566e4357b3a0106f643",
+      "passed": true,
+      "wall_seconds": 0.05971,
+      "outcome": "OK",
+      "request": {
+        "mode": "grade",
+        "argv": [
+          "/bin/python3",
+          "-BS",
+          "-m",
+          "unittest",
+          "tests.test_reasoning_deadline",
+          "-v"
+        ],
+        "timeout": 6
+      },
+      "tree": "proposed inputs with submitted tests and selector"
+    }
+  },
+  "receiver_gap_seconds": 49.812005,
+  "checker": "import sys\nimport unittest\nsys.path.insert(0,'/workspace')\nsuite=unittest.defaultTestLoader.loadTestsFromName(\"tests.test_reasoning_deadline\")\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.testsRun and result.wasSuccessful() and not result.skipped else 1)\n",
+  "substitutions": {
+    "reserve": [
+      "remaining - policy[\"response_reserve_seconds\"]",
+      "remaining"
+    ],
+    "rounding": [
+      "math.floor(",
+      "round("
+    ],
+    "minimum": [
+      "            1,\n            math.floor",
+      "            0,\n            math.floor"
+    ],
+    "ceiling": [
+      "        configured_cap,\n        max(",
+      "        1000000000,\n        max("
+    ],
+    "expiry": [
+      "if remaining <= 0:",
+      "if remaining < 0:"
+    ],
+    "boolean": [
+      "type(configured_cap) is not int",
+      "not isinstance(configured_cap, int)"
+    ],
+    "remaining": [
+      "\"remaining_agent_seconds\": remaining",
+      "\"remaining_agent_seconds\": available"
+    ],
+    "alias": [
+      "\"policy\": dict(policy)",
+      "\"policy\": policy"
+    ]
+  },
+  "replays": {
+    "original": {
+      "original": {
+        "sha256": "c70f9c4f51f6b6c5224b39dbf370cc6fc480eef5bf9bbc1a0cdb53797a001ac3",
+        "passed": true,
+        "wall_seconds": 0.0623,
+        "outcome": "OK"
+      },
+      "reserve": {
+        "sha256": "e96e3d8a2a38e6ec4482d6e16c06a830acdce64dfb40a8f586e9e5ee22414900",
+        "passed": false,
+        "wall_seconds": 0.05739,
+        "outcome": "FAILED (failures=2)"
+      },
+      "rounding": {
+        "sha256": "6df1fff53b02016c56dd35a65c770e2ee6aab94657528c8e1cf8eba6982bf763",
+        "passed": true,
+        "wall_seconds": 0.05377,
+        "outcome": "OK"
+      },
+      "minimum": {
+        "sha256": "2247a4327de56edc8c7f976accdc6a9efc53675aa089d2f8fef0b6ccbc0aef9b",
+        "passed": false,
+        "wall_seconds": 0.05422,
+        "outcome": "FAILED (failures=1)"
+      },
+      "ceiling": {
+        "sha256": "c4447113fb2dc2190b6a8b347706b79d4123051fee33c8ef97a5fcd5b94ffa20",
+        "passed": false,
+        "wall_seconds": 0.05141,
+        "outcome": "FAILED (failures=1)"
+      },
+      "expiry": {
+        "sha256": "a8eb6bc959ce85bdb1b4ee17bbd16ab3f019961cc53c3d0a2f391b548358ea13",
+        "passed": false,
+        "wall_seconds": 0.06408,
+        "outcome": "FAILED (failures=1)"
+      },
+      "boolean": {
+        "sha256": "2c693a5d9e610ec899d57653d4fa1095a7bb06d6b9713a736829fc5734c2d8d0",
+        "passed": false,
+        "wall_seconds": 0.07029,
+        "outcome": "FAILED (failures=1)"
+      },
+      "remaining": {
+        "sha256": "50f3d8ab2c2cd8275ce91c066a25b12171ecf2c82e086eef059cb5694734df50",
+        "passed": false,
+        "wall_seconds": 0.05345,
+        "outcome": "FAILED (failures=2)"
+      },
+      "alias": {
+        "sha256": "8f4bbd3dc46c40efd118525e3f7f8f9d02f27a4d20b957a0220f7ac5c8f68965",
+        "passed": true,
+        "wall_seconds": 0.05175,
+        "outcome": "OK"
+      }
+    },
+    "repaired": {
+      "original": {
+        "sha256": "299695709833c3835782c355f09d08bd4575a62258f6370f3730462682880054",
+        "passed": true,
+        "wall_seconds": 0.05364,
+        "outcome": "OK"
+      },
+      "reserve": {
+        "sha256": "1049a285a9e4d5b465fe5dfe4626c7b4a4d653b57e67ba985ea5fc4246acf007",
+        "passed": false,
+        "wall_seconds": 0.05887,
+        "outcome": "FAILED (failures=2)"
+      },
+      "rounding": {
+        "sha256": "97f861d57da55fcc1fc444f6de6a85c18fee047f6116179fe08311319a00751f",
+        "passed": false,
+        "wall_seconds": 0.05491,
+        "outcome": "FAILED (failures=1)"
+      },
+      "minimum": {
+        "sha256": "bd32ef15bb160e0fd387b66ef5107808c30c10767d4f3e08d57cffe28af4df9d",
+        "passed": false,
+        "wall_seconds": 0.05998,
+        "outcome": "FAILED (failures=1)"
+      },
+      "ceiling": {
+        "sha256": "cff228d1a47bf361c077b43c1c2a68b9e6aec4a1580062aa8858ccdeb14ef969",
+        "passed": false,
+        "wall_seconds": 0.06128,
+        "outcome": "FAILED (failures=1)"
+      },
+      "expiry": {
+        "sha256": "1572e4887ae2e0fb3c9fd76eb1fb939567e4bf77237feb2672864cf5527964c5",
+        "passed": false,
+        "wall_seconds": 0.05259,
+        "outcome": "FAILED (failures=1)"
+      },
+      "boolean": {
+        "sha256": "f1fa1ae0c246b1928c3832752a42db5a5349a453355494682f06cf62957998f6",
+        "passed": false,
+        "wall_seconds": 0.05935,
+        "outcome": "FAILED (failures=1)"
+      },
+      "remaining": {
+        "sha256": "326945a5a3d6b000e4f8f14e78158d49730a52033e4c15908f417b05213e0f5b",
+        "passed": false,
+        "wall_seconds": 0.05248,
+        "outcome": "FAILED (failures=3)"
+      },
+      "alias": {
+        "sha256": "6ecc5aa32c7b708433b9c4bd80885411f30fdd0f2a113baa3e14d6ae3569c83f",
+        "passed": false,
+        "wall_seconds": 0.06048,
+        "outcome": "FAILED (failures=1)"
+      }
+    }
+  },
+  "application": {
+    "job_id": "1aa389e0b08042a18c82cf3a93bec2fe",
+    "applied": true,
+    "state": "applied",
+    "review_sha256": "d4f72b34876d695695efa43409a0fa923376e4a14d05c21fc79dae23c2540268",
+    "artifact_sha256": "1bbaa5d7754b7878aeb9961709bb84aceb16ccadd2449ef0356db38c2ffe0f32",
+    "paths": [
+      {
+        "path": "tests/portable.py",
+        "after_sha256": "c98d07336c7ad7b6df0c40075eeba39dc425cb8127c485f126a99e5bfedeaf13"
+      },
+      {
+        "path": "tests/test_reasoning_deadline.py",
+        "after_sha256": "758f234a96ccc562773689fefceccb038893d961d3fa4862701f080296f7e6af"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+  },
+  "portable": {
+    "base": {
+      "passed": 713,
+      "allocator": {
+        "covered_lines": 9,
+        "num_statements": 23,
+        "percent_covered": 37.83783783783784,
+        "percent_covered_display": "37.84",
+        "missing_lines": 14,
+        "excluded_lines": 0,
+        "percent_statements_covered": 39.130434782608695,
+        "percent_statements_covered_display": "39.13",
+        "num_branches": 14,
+        "num_partial_branches": 3,
+        "covered_branches": 5,
+        "missing_branches": 9,
+        "percent_branches_covered": 35.714285714285715,
+        "percent_branches_covered_display": "35.71"
+      },
+      "combined_percent": "53.34"
+    },
+    "reviewed": {
+      "passed": 724,
+      "allocator": {
+        "covered_lines": 23,
+        "num_statements": 23,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100.00",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100.00",
+        "num_branches": 14,
+        "num_partial_branches": 0,
+        "covered_branches": 14,
+        "missing_branches": 0,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100.00"
+      },
+      "combined_percent": "53.45"
+    }
+  }
+}

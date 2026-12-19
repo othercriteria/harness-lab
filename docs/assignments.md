@@ -80,6 +80,10 @@ Each child has one caller that commissioned and pays for it. Several children ca
 
 For a planned split, two Workers may write disjoint files yet invalidate each other's assumptions. Compare each child's read dependencies with the integrated change. Rerun required checks on the final revision. If the receiving base moves, revalidate the proposal against the new base before application. Count delivery once, even if several jobs and several successful checks contributed.
 
+### Choosing a Worker’s scope
+
+[Compare a local proposal with the admitted assignment](studies/scope-selection.md). The planner found both edit paths and the necessary imports. The receiver still had to decide which checks the reduced workspace could run.
+
 ### Replay an assignment offline
 
 [Follow four assignments from the public clone](../examples/maintainer-decisions/README.md#follow-an-assignment-across-jobs). A small JSON record selects jobs from a pinned receipt. In one repair the receiver accepted the patch and rejected the local advice to take it. In another the receiver rejected the patch and accepted the advice to repair it again. The split example shows why the receiver needs separate evidence for the submitted files, the integrated tests and the version eventually applied.
