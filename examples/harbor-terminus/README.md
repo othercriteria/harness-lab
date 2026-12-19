@@ -69,7 +69,15 @@ A named task in `pair.py` uses its declared agent timeout. Direct `trial.py` use
 
 Worker’s warmup sends its tools, system prompt and public task and discards a one-token generation. The agent uses an unprivileged account. Files in the workspace and `/tmp` persist between calls in this container. The supervisor reaps descendants after each shell command. Check `agent/worker/effective-config.json` for the resolved limits.
 
-Worker gets 128 requests and 128 tool calls below 900 s of agent time, or 256 of each at 900 s and above. A response can request several tools. The cumulative generation allowance is 131,072 tokens. Record any overrides to `--worker-request-limit`, `--worker-tool-limit` or `--worker-total-tokens`.
+Worker’s defaults depend on the agent phase ceiling. A response can request several tools. Checkpoints count toward the cumulative generation allowance and preserve the original deadline.
+
+| Agent ceiling | Requests | Tool calls | Generated tokens | Context resets |
+| --- | ---: | ---: | ---: | ---: |
+| Below 900 s | 128 | 128 | 131,072 | 8 |
+| 900 s to under 3,600 s | 256 | 256 | 131,072 | 8 |
+| 3,600 s or more | 256 | 256 | 163,840 | 10 |
+
+The longer allowance follows [a late repair on regex chess](regex-chess.md#which-budget-got-tight). The model’s per-request context capacity stays the same. Record any overrides to `--worker-request-limit`, `--worker-tool-limit` or `--worker-total-tokens`. A token override changes only the cumulative allowance. To reproduce the earlier eight-reset defaults for an hour-long task, use [the earlier adapter](https://github.com/othercriteria/harness-lab/tree/830df2e828b3ede1c4160f5c42a3d77552834362/examples/harbor-terminus).
 
 On [qualified Inkling profiles](worker_profile.py), Worker streams replies and interrupts repeated reasoning. It retries with a warning and keeps the prefix through one copy when it fits. Use `--no-worker-reasoning-loop` for a blocking control. [Detection and recovery](reasoning-repetition.md#running-the-online-detector)
 
