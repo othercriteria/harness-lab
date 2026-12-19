@@ -24,6 +24,7 @@ from harness_lab.runtime.paths import (
     DEFAULT_LAB_ROOT,
     DEFAULT_MODELS_ROOT,
     MODELS_ROOT,
+    gpu_lease_identity,
     relocated_dependency,
 )
 from harness_lab.runtime.protocol import (
@@ -305,7 +306,7 @@ def main():
             if record.get("endpoint_ownership") and not listener:
                 raise RuntimeError("Owned server listener disappeared")
 
-    with lifecycle.gpu_experiment_lock(), cancellation():
+    with lifecycle.gpu_experiment_lock() as lease, cancellation():
         try:
             guard()
             verification_started = time.monotonic()
@@ -353,6 +354,8 @@ def main():
                 output / "launch.json",
                 {
                     "argv": argv,
+                    "gpu_lease": gpu_lease_identity(lease.fileno()),
+                    "historical_protocol_gpu_lock": limits.get("gpu_lock"),
                     "backend_socket_filter": (
                         "server-only-cuda-seqpacket" if profile_name == "dedicated" else None
                     ),
