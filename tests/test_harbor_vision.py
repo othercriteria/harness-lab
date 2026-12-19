@@ -280,6 +280,7 @@ class VisionTests(unittest.TestCase):
                     "extract-moves-from-video",
                     "video-processing",
                     "path-tracing",
+                    "financial-document-processor",
                 ):
                     profiles.validate_runner(name, runner, task=task)
                 with self.assertRaisesRegex(ValueError, "qualified task image"):

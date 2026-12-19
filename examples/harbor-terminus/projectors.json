@@ -50,5 +50,18 @@
         "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
       }
     ]
+  },
+  "muse-glimmer-15-int4-b13494-32k-high-dflash7": {
+    "id": "muse-glimmer-15-int4",
+    "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+    "storage_root": "/bulk/dlk/local-harness",
+    "files": [
+      {
+        "path": "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf",
+        "size": 1664293760,
+        "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827"
+      }
+    ]
   }
 }

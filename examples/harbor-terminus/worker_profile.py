@@ -35,17 +35,24 @@ VISION_TASKS = {
     "extract-moves-from-video",
     "video-processing",
     "path-tracing",
+    "financial-document-processor",
 }
 DAISYROSE_MTP = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
 QWEN4_MTP = "qwen4-35b-iq4xs-32k-low-mtp2"
 QWEN4_VISION = QWEN4_MTP + "-cpu6-vision"
+GLIMMER_DFLASH = "muse-glimmer-15-int4-b13494-32k-high-dflash7"
 VISION_PROFILES = {
+    GLIMMER_DFLASH + "-vision": GLIMMER_DFLASH,
     **INKLING_VISION,
     DAISYROSE_MTP + "-vision": DAISYROSE_MTP,
     QWEN4_VISION: QWEN4_MTP,
 }
 PI_REGISTRY_PROFILES = {*VISION_PROFILES, *VISION_PROFILES.values()}
 REGISTRY_SAMPLED_WORKER_PROFILES = (
+    "nemotron-labs-cascade3-q4km-b13494-32k-instruct",
+    "nemotron-labs-cascade3-q4km-b13494-32k",
+    "nemochonk-nano-mxfp4-b13494-32k-low-cache",
+    GLIMMER_DFLASH,
     *VISION_PROFILES,
     GPT_OSS_LOW_PROFILE,
     FLASH_NEXT_PROFILE,

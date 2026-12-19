@@ -208,3 +208,24 @@ verifier_extra = ["pillow==11.2.1", "numpy==2.3.1"]
 [extract-elf]
 digest = "6932e4cb318464307eacd497ef8dc617eaf551b6a90231f815ec0b911895cfed"
 artifacts = ["/app/extract.js"]
+
+[headless-terminal]
+digest = "eb7e209672bf6cef2785fafd9e13509b10626c327bcc2b37f5bf40ca83eaf3aa"
+artifacts = ["/app/headless_terminal.py"]
+apt = ["vim"]
+verifier_extra = ["requests==2.32.5"]
+
+[adaptive-rejection-sampler]
+numerical_threads = 1
+digest = "985bed39e8448bc95f138b5f766b59003a95c4be171c96af8e76448338f3dd8f"
+artifacts = ["/app/ars.R", "/app/normal_samples.txt", "/app/exponential_samples.txt"]
+apt = ["r-base-core", "openssl"]
+verifier_extra = ["numpy==2.3.3", "scipy==1.16.2"]
+
+[financial-document-processor]
+numerical_threads = 1
+digest = "ef6c9cfaaf14cdd200163008a188d5baa9f626f3bfb8d3e7d6f30c08518e6251"
+artifacts = ["/app/documents", "/app/invoices", "/app/other"]
+control_file = "documents/control.txt"
+apt = ["tesseract-ocr", "poppler-utils", "libgl1", "libglib2.0-0"]
+verifier_extra = ["pandas==2.3.2"]
