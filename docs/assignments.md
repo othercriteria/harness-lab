@@ -1,5 +1,7 @@
 # Composing maintenance assignments on one GPU
 
+**[What we would use again](studies/receiver-effort.md#what-changed-over-the-campaign).** Start a small assignment with one Worker. Ask a local Maintainer for a specific observation when it could change a decision. In the final comparison, a reviewer found a test gap that survived the receiver’s own edits. Neither of the original, shorter review jobs finished.
+
 **Design proposal for [#216](https://github.com/othercriteria/harness-lab/issues/216), [#217](https://github.com/othercriteria/harness-lab/issues/217) and [#284](https://github.com/othercriteria/harness-lab/issues/284).** For today's operating procedure see [Receive a patch](receiving-repository.md). You can already [ask a local model for advice](../examples/maintainer-decisions/README.md). The [first nine decisions](studies/maintainer-decisions.md) and [two-stage follow-up](studies/maintainer-first-read.md) illustrate where it needs help. The [live example](../examples/maintainer-decisions/README.md#yield-for-one-live-verifier-check) implements one yield to Verifier and a fresh return. Deeper nesting remains a proposal.
 
 A receiving Maintainer wants a change it can defend. Can local models deliver more of that change if they can commission smaller pieces of work and decide what to do with the results? A useful test is an assignment a single Worker struggles with, under the same total resources and the same independent review.

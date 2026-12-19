@@ -15,6 +15,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 
 ## Where can a score mislead me?
 
+- [When to ask a local Maintainer for help](receiver-effort.md) brings the assignment studies together and compares direct delivery with review on two fresh changes.
 - [Event ownership](event-importer-v13.md) and [its verifier](../../examples/checking-event-verifier/README.md) show how cleanup failures can escape a passing suite.
 - [Release selection](../../examples/checking-release-verifier/README.md) and [Git backport](../../examples/checking-backport-verifier/README.md) replay stronger checks against earlier submissions.
 - [Handoff decisions](worker-handoff-decisions.md) compare what a reviewer would do near the deadline with what Worker did. [Replay reviewer objections](../../examples/replaying-review-objections/README.md) or [inspect a landed change](../../examples/reviewing-worker-output/README.md).

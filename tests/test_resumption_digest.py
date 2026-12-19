@@ -209,6 +209,48 @@ class BuildTests(unittest.TestCase):
         # Observable output stays within the size bound.
         self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)
 
+    def digest_with_path(self, name):
+        write(os.path.join(self.current, name), b"x")
+        digest = self.digest()
+        self.assertEqual(len(digest["changed_files"]), 1)
+        return digest["changed_files"][0]
+
+    def test_quote_boundary_clips_and_flags(self):
+        # 127 quotes encode to exactly 256 bytes (127*2 + 2 quotes); one more
+        # would overflow, so the prefix is 127 quotes and the flag is set.
+        entry = self.digest_with_path('"' * 128)
+        self.assertEqual(entry["path"], '"' * 127)
+        self.assertIs(entry["path_clipped"], True)
+
+    def test_check_previews_keep_their_own_clipping_flags(self):
+        item = self.history.records["o0001"]
+        # 127 quotes fill 256 encoded bytes. One ASCII character needs byte 257.
+        item["command"] = '"' * 127 + "x"
+        item["check_record"]["exception_info"] = "é" * 42 + "ab"
+        entry = self.check_entry(self.digest())
+        self.assertEqual(entry["command"], '"' * 127)
+        self.assertIs(entry["command_clipped"], True)
+        self.assertEqual(entry["exception_info"], "é" * 42 + "ab")
+        self.assertIs(entry["exception_info_clipped"], False)
+        self.assertEqual(entry["cwd"], "checked")
+        self.assertIs(entry["cwd_clipped"], False)
+
+    def test_clipped_cwd_still_checks_the_full_directory(self):
+        # The name fits on disk, but only 42 of the 43 JSON escapes fit.
+        cwd = "é" * 43
+        os.mkdir(os.path.join(self.current, cwd))
+        after = snapshot(self.current, cwd)
+        self.history.records["o0001"] = record("o0001", "c0001", cwd, after)
+        entry = self.check_entry(self.digest())
+        self.assertEqual(entry["cwd"], "é" * 42)
+        self.assertIs(entry["cwd_clipped"], True)
+        self.assertIs(entry["current_files_match_after_check"], True)
+
+    def test_unclipped_multibyte_and_quote_path_keeps_flag_false(self):
+        entry = self.digest_with_path('quotes "and" é')
+        self.assertEqual(entry["path"], 'quotes "and" é')
+        self.assertIs(entry["path_clipped"], False)
+
 
 if __name__ == "__main__":
     unittest.main()

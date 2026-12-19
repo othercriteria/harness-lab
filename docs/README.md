@@ -17,7 +17,7 @@
 
 ## Develop the Lab
 
-[Design for composing maintenance assignments](assignments.md) describes how a local Maintainer could commission work, yield the GPU and resume from evidence.
+[Design for composing maintenance assignments](assignments.md) describes how a local Maintainer could commission work, yield the GPU and resume from evidence. [When to add a second job](studies/receiver-effort.md) summarizes what worked in practice.
 
 [Development and PR workflow](development.md) · [Grader boundaries](ladder.md#where-grading-code-belongs) · [Third-party sources](third-party-attribution.md) · [Public history](../SNAPSHOT.md)
 
