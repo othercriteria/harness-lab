@@ -86,7 +86,12 @@ The campaign records each selected fixture once in `inputs/tasks/`, including pr
 
 **Retiring a generation.** Check the registry, launchers, protocol and grader dispatch, CI, public examples and historical replays before removing a fixture. Keep a Git pin for inactive versions. A parallel archive would leave duplicate trees in every checkout, and hiding names in the CLI alone would still leave them in other directory scans. Never remap a retired ID to a successor. When only private observations change, keep the public task ID, increment the fixture and evaluator revisions and record a fresh verdict separately.
 
-The original `event-import`, `event-import-guided` and guided v2 through v11 are available at [the last full Event tree](https://github.com/othercriteria/harness-lab/tree/948e11085c1eb41c301559179d3e5e4664c4d2b4/tasks). To inspect v10 in a full clone or preview the old catalog in a separate directory, run
+| Family | Keep live | Recover from Git |
+| --- | --- | --- |
+| [Event audit](../results/campaign-fixtures-438.json) | Guided v12 for the ladder and v13 for diagnostics | [Original, guided and guided v2–v11](https://github.com/othercriteria/harness-lab/tree/948e11085c1eb41c301559179d3e5e4664c4d2b4/tasks) |
+| [SQLite audit](../results/sqlite-fixture-retirement.json) | The reserved original and core-guided v8 for the ladder | [v2–v5, v5-guided, core-guided and core-guided v2–v7](https://github.com/othercriteria/harness-lab/tree/82a33d816527a219f362fbaee45dd018451473d5/tasks) |
+
+Use the family’s pin to resolve historical ancestry fields in task metadata. To inspect Event v10 in a full clone or preview the old catalog in a separate directory, run
 
 ```sh
 pin=948e11085c1eb41c301559179d3e5e4664c4d2b4
@@ -95,7 +100,7 @@ git worktree add --detach ../lab-event-history "$pin"
 (cd ../lab-event-history && python3 -BS scripts/lab.py pilot --list-tasks)
 ```
 
-This recovers source and historical IDs. For an exact past evaluation, use the run’s frozen inputs, grader, protocol and submitted workspace, and verify the recorded digests. A source checkout alone cannot recover an unshared submission. See the [fixture audit](../results/campaign-fixtures-438.json).
+For an exact evaluation, verify the digests of the run’s frozen inputs, grader, protocol and submission. A task ID can span several evaluator revisions. For example, the [Tinfield trials](../results/tinfield-role-001.json) on SQLite v4 used revision 2 with 19 private tests. The Git pin contains revision 3 with an additional rollback test. The public inputs match.
 
 ## Where grading code belongs
 
@@ -103,6 +108,6 @@ A task grader defines what a correct answer looks like for a particular task or 
 
 Shared verification code handles how to obtain and record evidence. The delegated verifier can seal a submission and run a supplied check plan without knowing the task's domain. The behavioral dispatcher selects the checks for each task variant and records their results. [Delegated verifier](../harness_lab/verification/delegated.py) · [Behavioral dispatcher](../harness_lab/verification/behavioral.py)
 
-Trace the task dispatcher and imports before retiring a versioned grader. In the [SQLite grader](../harness_lab/task_graders/sqlite_migrations.py), v2 through v4 use `check_cli`. The v5 and core-guided variants use `check_cli_and_container_validation`, which runs the same CLI checks and then observes how `apply()` handles invalid containers.
+Trace the task dispatcher and imports before retiring a versioned grader. For example, the [SQLite grader](../harness_lab/task_graders/sqlite_migrations.py) still needs the CLI checks shared with earlier tasks. Its single entry point runs those checks and then observes how `apply()` handles invalid containers. The v8 ladder protocol adds the [ledger spelling check](../harness_lab/task_graders/sqlite_ledger_case.py).
 
 The trusted runner selects the grader. Include packaged modules in [the runtime list](../harness_lab/runtime-files.txt). Delegated jobs omit ladder graders. [Development guide](development.md#importing-shared-python-code)

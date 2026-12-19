@@ -1,1 +1,0 @@
-"""Small SQLite migration runner."""

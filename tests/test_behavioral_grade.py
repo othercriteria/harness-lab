@@ -107,6 +107,15 @@ class BehavioralGradeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             require_task_protocol({"id": "sqlite-migrations-core-guided-v7"}, limits)
 
+    def test_retired_sqlite_ids_rejected_before_any_probe(self):
+        for task in ("sqlite-migrations-core-guided-v7", "sqlite-migrations-v2"):
+            output = self.root / task
+            with self.subTest(task=task), patch.object(grade, "perform_tool") as dispatch:
+                with self.assertRaisesRegex(ValueError, "No external behavioral gate"):
+                    grade.verify_behavior(self.runtime, self.source, task, output)
+                dispatch.assert_not_called()
+                self.assertFalse(output.exists())
+
     def test_ledger_extension_preserves_prior_checks_and_observes_both_plans(self):
         task = "sqlite-migrations-core-guided-v8"
         good = {"applied": [1], "pending": [], "target": 1}
@@ -116,7 +125,7 @@ class BehavioralGradeTests(unittest.TestCase):
             gate.record("prior", True, {})
 
         with patch(
-            "harness_lab.task_graders.sqlite_migrations.check_cli_and_container_validation",
+            "harness_lab.task_graders.sqlite_migrations.check",
             legacy,
         ):
             with patch.object(grade.Gate, "case") as run_probe:

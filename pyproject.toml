@@ -11,8 +11,6 @@ package = false
 [tool.ruff]
 target-version = "py313"
 line-length = 88
-# Preserve the reviewed SQLite fixture bytes.
-extend-exclude = ["tasks/sqlite-migrations-v5"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP"]

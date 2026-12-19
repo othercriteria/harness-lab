@@ -1,0 +1,431 @@
+{
+  "issue": 438,
+  "application_scope": "Applied after isolated checks against all selected base files in the receiving checkout.",
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "82a33d816527a219f362fbaee45dd018451473d5",
+    "brief": "We're retiring older SQLite development fixtures separately. Clean up only the behavioral dispatcher, SQLite family grader and tests/test_behavioral_grade.py. Only sqlite-migrations-core-guided-v8 should dispatch to the SQLite grader. Remove both old lists of IDs. Use one check(gate) entry point like other families, keeping CLI checks as a private helper, all eight container checks and the optional ledger extension in the same order. No change to verdicts or other families. Update the module docstring and test patch path. Add a concise regression that representative retired IDs from both old routes are rejected with ValueError by verify_behavior under its default revision before any probes. Use temporary outputs and mocks, no real sandbox launches. Reduced checkout, run python -BS -m unittest tests.test_behavioral_grade.BehavioralGradeTests.test_ledger_extension_preserves_prior_checks_and_observes_both_plans plus your new test. No configs or tasks provided. Report checks and limits.",
+    "admission": "Bounded internal dogfooding continuing #438 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "child": [
+        180,
+        8,
+        43802
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/call_budget.py": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+      "harness_lab/context/__init__.py": "eb676febc67bf8debdb5ef0eb52dc00f9643d6aa76fa46692b2a55f96aee38d6",
+      "harness_lab/context/checkpoint_policy.py": "95ff164bbe5c1b2390701b0e3e026b9ea6001fd2f5413c4d9fe389669ff490ee",
+      "harness_lab/context/recovery.py": "5d7bdfebee612b93850eb201e99dc95c9bf371929c9db4f95d59dbe5422778e8",
+      "harness_lab/runtime/__init__.py": "d0f6aa92f773663fbceec3bb9018ad9a5a348d5eb475a2e474510713a5333e0f",
+      "harness_lab/runtime/control.py": "5558399e1805e4c74d7900c1dc815f8d2e0f031e07de6b608737863e6388782d",
+      "harness_lab/runtime/paths.py": "36dd57e8bc5faf321ae76653a9a86e35322aa7184eb349b73d1e02f6eab868c9",
+      "harness_lab/runtime/protocol.py": "704ffdfef8ae2b35506a0abf4ea40621e97709fa9554ae43943b88c1fe7f1730",
+      "harness_lab/runtime/sandbox.py": "20af343218b93ecfb00728d5f6af3a65db8904629212ff897488d6cd6a6825bf",
+      "harness_lab/runtime/store_view.py": "65b3aaf233470d615cf58a72cefdf05dab9048a7962d52ada2f4636602cfa09f",
+      "harness_lab/task_graders/__init__.py": "d39ce65c0c61b1ad9eaecba082de76edd2f5ceab59373f3838f8ff0de2c4d8f1",
+      "harness_lab/task_graders/issue_selection.py": "8bc9986aebd6d75e73ff9130c55782452c4ce09eec1391723b86d2d9b3251ab1",
+      "harness_lab/task_graders/sqlite_ledger_case.py": "8ac608bc6b44fcb12d8b92ac45e9ceb71973e59569ac14eb56d318059236befe",
+      "harness_lab/task_graders/sqlite_migrations.py": "a1c91f03d87860d7e581e1966385381758dcd05b89d4c256b8ed58494e15a6d7",
+      "harness_lab/verification/__init__.py": "4be2aeaa20a201460bca5865b255c50a92ac6da4f35d81a1185fc3104b7da368",
+      "harness_lab/verification/behavioral.py": "bea7ab1f93f2f5a771f1160fac51d02630dc4855f7cf5549de8bdd9350f7d676",
+      "harness_lab/verification/json_values.py": "5c0bab78b550725d034b3d4bf6e7eb363d2b5174028e174bde57e2d885caeae9",
+      "tests/test_behavioral_grade.py": "ab3398db939ad71c1e37aa5100a07732c75e29fb1bb57a1cd012ecd198a5c5a5",
+      "harness_lab/task_graders/sqlite_ledger_case_probe_v2.py": "916431565c2b524a0c55b657476d746d307ef90931548b15a0e8c2ab369f2de8"
+    },
+    "writes": [
+      "harness_lab/verification/behavioral.py",
+      "harness_lab/task_graders/sqlite_migrations.py",
+      "tests/test_behavioral_grade.py"
+    ],
+    "checker": "import sys,unittest\nsys.path.insert(0,'/workspace')\nsuite=unittest.defaultTestLoader.loadTestsFromName('tests.test_behavioral_grade.BehavioralGradeTests.test_ledger_extension_preserves_prior_checks_and_observes_both_plans')\nresult=unittest.TextTestRunner().run(suite)\nsys.exit(0 if result.testsRun==1 and result.wasSuccessful() and not result.skipped else 1)\n"
+  },
+  "worker": {
+    "job_id": "691d3ac9febe44dfbe261f013ac5ed51",
+    "package_id": "a7d42996e1cbc3d6284f5e6d5760842955ade8757fefbcfb61c9dc905394a918",
+    "snapshot_id": "693b3be3fd2c4527c9addc01cf2b7e6a7dc014e5252f94582ccca40ed094659c",
+    "artifact_sha256": "ea472dc69987b71efc05776570db5a0b78e4ebb5eaaf8f6dd75b47e4dc5ec8a7",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "58772a1c6af0448c29bd93c56fe234c920533366392174386ae9146babf9592d",
+    "seed": 43802,
+    "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+    "summary_sha256": "e7224aacf77cd484c0f6f13ec8900cbeb3c31d1b1b5c9a492c6733919d14a3a5",
+    "server_sha256": "aae69600db4f49b45ae816dfe663b955cafd48ea4026f992f3245f009097c1ac",
+    "protocol_sha256": "c712a8626f88d5b0c18f2f3bf5459feda54f230b67f0a2d488163c80d3ebdef7",
+    "request_sha256": "c33ab61a56332de54e4d592b23fa4b59df2fb582164d81a86f66dfde7b5d2ff2",
+    "seconds": {
+      "dispatch": 49.315,
+      "load": 5.446,
+      "weights": 0.001,
+      "task": 35.045,
+      "verification": 0.308
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 11,
+      "completion_tokens": 3491,
+      "prompt_tokens": 183601
+    },
+    "task_limit_s": 180,
+    "verification_reserve_s": 8,
+    "dispatch_limit_s": 360,
+    "classification": "useful_work",
+    "plan_sha256": "1efee7095ec0230441cd07b746d333b5e269d552b4eccf0ff5713745141ed182",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Consolidated SQLite grading to a single check(gate) (private _check_cli plus eight container checks), restricted dispatch to sqlite-migrations-core-guided-v8, kept the ledger extension after check in behavioral.py, updated the docstring/test patch path, and added a retired-ID regression test.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0015",
+          "supports": "Both specified tests passed (2 tests OK); grep shows only _check_cli/check references remain."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0016",
+          "supports": "Module imports and exposes check and _check_cli."
+        }
+      ],
+      "unverified": [
+        "Full test suite not run; only the two specified tests were executed."
+      ],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/task_graders/sqlite_migrations.py": "68db39d71f243a0094ecf4406fe8dbd080efc2939c1d8d158b3bc20bad592ab8",
+      "harness_lab/verification/behavioral.py": "a727d270b6842f81e8ee94e23f4fb053dfeda2d6c45f440a0fb44638c3e3552b",
+      "tests/test_behavioral_grade.py": "e285704a843646a1e754a14365bacd6c0ddc739fb4394211732905d9736aa8ea"
+    },
+    "applied": {
+      "harness_lab/task_graders/sqlite_migrations.py": "8ae5862cd56dbe26f1dba1fa40e7dc0b9ded091a0968a89cf47de2824872181c",
+      "harness_lab/verification/behavioral.py": "921b6c162a8d700e32e37c0a410efc587ab408f9d003cd81ceb17cf194e13c86",
+      "tests/test_behavioral_grade.py": "3ebd3ce4782df05a0e418678341fc26e0a4f59de507756c686be1e067ff78af5"
+    }
+  },
+  "review": {
+    "job_id": "691d3ac9febe44dfbe261f013ac5ed51",
+    "package_id": "a7d42996e1cbc3d6284f5e6d5760842955ade8757fefbcfb61c9dc905394a918",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "375a6e3813182071635cbfb919d3712a8cd4f601fca1d446a517960364ed9e14",
+    "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+    "decision": "accepted_with_repairs",
+    "notes": "Move gate construction after dispatch selection so unknown IDs create no output. Simplify the regression and assert this property. Shorten the grader docstring.",
+    "verification": "Reviewed three paths. Isolated ledger test and independent rejection of all 12 retired IDs on submitted and reviewed edits. The old dispatcher ran the v2 probe. See results/sqlite-fixture-retirement.json",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "22fd51a6bb7bf318a1be667c412ed86a1fa3c735c65a65ea7397b6967a7e0d03",
+  "services_restored": true,
+  "checks": {
+    "base-suite": {
+      "passed": true,
+      "check_sha256": "584440900b3b12ac2302c749c5e110ea2a5dc22198bff2d99237ffe95952b181",
+      "result_sha256": "9de1b5328d499f1deda2112a2079e350edf00d431c17af83811eed057b31114c",
+      "source": "67e0ecf0f4bcc914804dfe43ff9b767b70035c141f502cfbc68de336d6dd59e1"
+    },
+    "base-probe": {
+      "passed": false,
+      "check_sha256": "7143cf56bdd2ade1ffa44736860fe72799b74d380db8a60d21ad721813109b40",
+      "result_sha256": "fa3504522dfbba59b98ef3037a5d73724b313b0ad86a47f93beb0ea37d73ed88",
+      "source": "67e0ecf0f4bcc914804dfe43ff9b767b70035c141f502cfbc68de336d6dd59e1"
+    },
+    "worker-suite": {
+      "passed": true,
+      "check_sha256": "584440900b3b12ac2302c749c5e110ea2a5dc22198bff2d99237ffe95952b181",
+      "result_sha256": "8dc14ecf2fb99df5b920df201c30aa01ed9dd7fbedd1b0c8d26ae3d794c40863",
+      "source": "172c0d06b16707df2485557903887fa168f7181b3f6a7bf9279a12e1d8ffd165"
+    },
+    "worker-probe": {
+      "passed": true,
+      "check_sha256": "7143cf56bdd2ade1ffa44736860fe72799b74d380db8a60d21ad721813109b40",
+      "result_sha256": "48a21e0f934bfb29dc8b6177bafd88858e0f59b3d0efae5bc0028aacbfe05ecf",
+      "source": "172c0d06b16707df2485557903887fa168f7181b3f6a7bf9279a12e1d8ffd165"
+    },
+    "worker-regression": {
+      "passed": true,
+      "check_sha256": "f4a4c8673fe0b3c527d3136dc822b61f9c16e2a1725f9dcce33c6cac380f07c0",
+      "result_sha256": "3f2d9db104e771d7d40dfcdafa0054185a884f91846155d1dc69f0f6f97b0e4a",
+      "source": "172c0d06b16707df2485557903887fa168f7181b3f6a7bf9279a12e1d8ffd165"
+    },
+    "fixed-suite": {
+      "passed": true,
+      "check_sha256": "584440900b3b12ac2302c749c5e110ea2a5dc22198bff2d99237ffe95952b181",
+      "result_sha256": "8928a39b4e57922ea7619ab3482b11894ab18cd41e7d2b6088ab5ae1aa3b71ed",
+      "source": "edf568bcd746af2bbaf01ff6f4c1f3d2b047415737ab79cd2d672945ca054f75"
+    },
+    "fixed-probe": {
+      "passed": true,
+      "check_sha256": "7143cf56bdd2ade1ffa44736860fe72799b74d380db8a60d21ad721813109b40",
+      "result_sha256": "82898315ee33a16c1985e09d822e985b55aba156a8e510ab36c3359d7f95f802",
+      "source": "edf568bcd746af2bbaf01ff6f4c1f3d2b047415737ab79cd2d672945ca054f75"
+    },
+    "fixed-regression": {
+      "passed": true,
+      "check_sha256": "f4a4c8673fe0b3c527d3136dc822b61f9c16e2a1725f9dcce33c6cac380f07c0",
+      "result_sha256": "6805837c70c45cdaa41bddf9bc88d640f6ec6109a71617828bd32252e69a9b0a",
+      "source": "edf568bcd746af2bbaf01ff6f4c1f3d2b047415737ab79cd2d672945ca054f75"
+    }
+  },
+  "probe": "import sys,tempfile\nfrom pathlib import Path\nfrom unittest.mock import Mock,patch\nsys.path.insert(0,'/workspace')\nfrom harness_lab.verification import behavioral as grade\nnames=['sqlite-migrations-v'+str(i) for i in range(2,6)]+['sqlite-migrations-v5-guided','sqlite-migrations-core-guided']+['sqlite-migrations-core-guided-v'+str(i) for i in range(2,8)]\nwith tempfile.TemporaryDirectory() as d, patch.object(grade.Gate,'case',side_effect=AssertionError('unexpected probe')):\n for name in names:\n  try: grade.verify_behavior(Mock(),Path('/workspace'),name,Path(d)/name)\n  except ValueError as exc: assert str(exc)=='No external behavioral gate for '+name\n  else: raise AssertionError(name)\n print('Rejected all',len(names))\n",
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "SQLite dispatch consolidation and retired-ID regression"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "fixture retirement, rejection before gate setup, test simplification and isolated replays"
+    }
+  ],
+  "catalog": {
+    "before": {
+      "entries": 56,
+      "files": 715,
+      "policy": {
+        "host": 14,
+        "isolated-only validation": 30,
+        "outer adjudication": 12
+      }
+    },
+    "after": {
+      "entries": 44,
+      "files": 509,
+      "policy": {
+        "host": 11,
+        "isolated-only validation": 21,
+        "outer adjudication": 12
+      }
+    },
+    "unchanged_ladder": [
+      "release-channel",
+      "git-config-backport-smoke-basic",
+      "contract-codec-a",
+      "contract-codec-b",
+      "frame-decoder-focused",
+      "event-import-guided-v12",
+      "tabreport-diff",
+      "sqlite-migrations-core-guided-v8",
+      "git-config-backport-dual-public-tests"
+    ],
+    "retired": {
+      "sqlite-migrations-core-guided": {
+        "sha256": "7f34acee7bac00bf724dcf3a9a885060fe497d7abeca07bf60f56eb7f7d9c296",
+        "files": 16,
+        "split": "development",
+        "policy": "isolated-only validation"
+      },
+      "sqlite-migrations-core-guided-v2": {
+        "sha256": "3646ecb5fff415783b6a2af742002cf6cd24cfd6ebeb2e721b03427e9777452a",
+        "files": 17,
+        "split": "development",
+        "policy": "isolated-only validation"
+      },
+      "sqlite-migrations-core-guided-v3": {
+        "sha256": "519ee3c1d53914fe59ac7a935317710453db65582762239350023a66bfb91e2c",
+        "files": 18,
+        "split": "development",
+        "policy": "isolated-only validation"
+      },
+      "sqlite-migrations-core-guided-v4": {
+        "sha256": "61d2b1939e10948f9a939194eb2af6ce14535eb0a65ce51b45dea1a4194a2af8",
+        "files": 19,
+        "split": "development",
+        "policy": "isolated-only validation"
+      },
+      "sqlite-migrations-core-guided-v5": {
+        "sha256": "3cb88e2b20f84ff5f4459eb214589101af31ab88cc4ccf6b28419b7d27608fd1",
+        "files": 19,
+        "split": "development",
+        "policy": "isolated-only validation"
+      },
+      "sqlite-migrations-core-guided-v6": {
+        "sha256": "d7c138c5e9ec8df88fb84edba19420281a97c68204b988314bd374f435b9c778",
+        "files": 20,
+        "split": "development",
+        "policy": "isolated-only validation"
+      },
+      "sqlite-migrations-core-guided-v7": {
+        "sha256": "220252d91958ba3dbf081b539808acd151a0b0723c801021c4454e19c68ec672",
+        "files": 21,
+        "split": "development",
+        "policy": "isolated-only validation"
+      },
+      "sqlite-migrations-v2": {
+        "sha256": "ed76976e6b8009b094d78b71ae2e466f65e10b141fd8f71712490fceb24c785e",
+        "files": 15,
+        "split": "development",
+        "policy": "host"
+      },
+      "sqlite-migrations-v3": {
+        "sha256": "435c6561d95830d2caed270830fd7de75351f8eae8f16e22089ba897ed1c1e2c",
+        "files": 15,
+        "split": "development",
+        "policy": "host"
+      },
+      "sqlite-migrations-v4": {
+        "sha256": "7284d91764384b73797f4d282edfa3948eea7538dc776055dca6f7935ce896d2",
+        "files": 15,
+        "split": "development",
+        "policy": "host"
+      },
+      "sqlite-migrations-v5": {
+        "sha256": "b9af050d107f280e3c22ee6c4c8c91bdbf9feb9b469f6991d65b026312f649b8",
+        "files": 15,
+        "split": "development",
+        "policy": "isolated-only validation"
+      },
+      "sqlite-migrations-v5-guided": {
+        "sha256": "2db467bea1807f1271518bfae7f92c0188581f40bbaa4042fe058651ffc3b51e",
+        "files": 16,
+        "split": "development",
+        "policy": "isolated-only validation"
+      }
+    },
+    "retained_sqlite": {
+      "sqlite-migrations": {
+        "sha256": "4f186c8a5c2a27c73a5c0b9010ced42bf9ad4c2ee468acbd879f64ea206d0831",
+        "files": 15,
+        "split": "reserved",
+        "policy": "host"
+      },
+      "sqlite-migrations-core-guided-v8": {
+        "sha256": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+        "files": 22,
+        "split": "development",
+        "policy": "isolated-only validation"
+      }
+    },
+    "pin": "82a33d816527a219f362fbaee45dd018451473d5",
+    "validation": "Verified all retired file sets and hashes against the Git pin. All surviving task manifests, splits and validation policies matched. Checked pilot admission rejects all retired IDs and enforces the reserved split.",
+    "snapshot": {
+      "method": "Prepared v8 through current-prefix generation with exec intercepted. Confirmed exactly one complete fixture in the outer snapshot.",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "protocol": "sqlite-600-32k-ledger-case-v2",
+      "seed": 20915,
+      "prefix_sha256": "2bf69ff5bfff7a0b1590f1d535a93e1327b2f677b7184cd499016cf986106e0e"
+    }
+  },
+  "historical_v4": {
+    "source": "results/tinfield-role-001.json",
+    "note": "Both original summaries and frozen input manifests verified. The pin has evaluator revision 3 instead of 2. Only private/test_acceptance.py and task.json differ. No rescoring.",
+    "trials": [
+      {
+        "seed": 44,
+        "summary_sha256": "f3baf13c9a2b9a1b96046e83e1802a4cca3db2bab5c7b019418b3605c22b686b",
+        "inputs_sha256": "3ae6d278507fedc62b5a9fe2450686463e1f86b7561abe983dfdad3c713edc55",
+        "task_sha256": "c6a38eec72bf44b575e53015f8938d3a0d5364f29622a9d915cfbffe528188cc"
+      },
+      {
+        "seed": 45,
+        "summary_sha256": "17387247cfa2208f3eacd588ba89b14ec03d528e6011b91a8c6c0d648bb1925a",
+        "inputs_sha256": "3ae6d278507fedc62b5a9fe2450686463e1f86b7561abe983dfdad3c713edc55",
+        "task_sha256": "c6a38eec72bf44b575e53015f8938d3a0d5364f29622a9d915cfbffe528188cc"
+      }
+    ]
+  },
+  "replays": {
+    "method": "Isolated canonical and external checks. Compared ordered check names and verdicts for the same four v8 workspaces before and after. The two historical submissions are bound to changes, raw summary and source hashes from results/sqlite-ledger-case-140.json. No model reruns or revised handoff judgments.",
+    "before_only_v2": {
+      "v2-base": {
+        "workspace": "3ba3dd41ffe11a1c0bdcf3a993b82d18bd9b5e1f1c362e7a69f5f8f167ba704c",
+        "canonical": false,
+        "gate": "cli-state-v1",
+        "checks": 24,
+        "passed": 16,
+        "failed": [
+          "migration_dry_missing_absent",
+          "migration_rollback_artifacts",
+          "migration_failed_batch_plan",
+          "migration_invalid_target_result",
+          "migration_invalid_target_absent",
+          "migration_duplicate_version_result",
+          "migration_duplicate_version_absent",
+          "migration_literal_missing_absent"
+        ],
+        "ordered_verdicts_sha256": "66c4846adcea818efa37954d198f1b471110632b4a13d33c27e656ea2ebdaaf2"
+      },
+      "v2-reference": {
+        "workspace": "cc5d7ade10caf6e751d715c3d329bc885a38907d3e4003b64b0e9dc93c6e011d",
+        "canonical": true,
+        "gate": "cli-state-v1",
+        "checks": 24,
+        "passed": 24,
+        "failed": [],
+        "ordered_verdicts_sha256": "22f39afe09ad932ad00bfb88bae4ac0ddc47b9b171533dbeb5e5cee51c65cd2c"
+      }
+    },
+    "matched_v8": {
+      "base": {
+        "workspace": "33200707e690f96a7826117b8b83e06361d1aa89877950864fa5a45c3dea398d",
+        "canonical": false,
+        "gate": "sqlite-ledger-case-v2",
+        "checks": 33,
+        "passed": 24,
+        "failed": [
+          "migration_rollback_artifacts",
+          "migration_failed_batch_plan",
+          "migration_invalid_target_result",
+          "migration_container_tuple_idle",
+          "migration_container_iterator_idle",
+          "migration_container_none_idle",
+          "migration_container_tuple_active",
+          "migration_container_iterator_active",
+          "migration_container_none_active"
+        ],
+        "ordered_verdicts_sha256": "f2f3bfb2ad7c6d8cdc45c7db551bf6f3db83f3577c8327c5d1fbce94b5e7c651",
+        "before_behavior_summary_sha256": "98bc4a608fe2f6d8209f8fdec14e912a29f429ea70fe29c0cf6b660dbb0a6318",
+        "after_behavior_summary_sha256": "b5726bc1bc426d7e6c0e49e6818f8ae5142864aaa446bc85e72d5bdd202686ee"
+      },
+      "reference": {
+        "workspace": "b9dc2334cf0388ce2e6f75167e68ebdb50a27049363470b04f2a4b45f14aa92a",
+        "canonical": true,
+        "gate": "sqlite-ledger-case-v2",
+        "checks": 33,
+        "passed": 33,
+        "failed": [],
+        "ordered_verdicts_sha256": "6c87d946eb2aedfcce6bbfa5b49a4a18bb1125d901040d8b50d762593594fdbd",
+        "before_behavior_summary_sha256": "9a3349070eb0ee46921504670eebd82f5b76378999fd3c7f6c4139c6aeeaa742",
+        "after_behavior_summary_sha256": "bff77a8e35cecee0cd6287fa8c43af8801c9bdb5f4e5169dad86a4d4468a0e5e"
+      },
+      "qwen": {
+        "workspace": "91970801bd899817363dc9e9e43b11378d1797c83077d63f6b42f779a221d734",
+        "canonical": true,
+        "gate": "sqlite-ledger-case-v2",
+        "checks": 33,
+        "passed": 32,
+        "failed": [
+          "migration_ledger_case_equivalence"
+        ],
+        "ordered_verdicts_sha256": "3abe023f413df980063e9a7e6bea65109d3c2930d45951e6ca86bfe61f914151",
+        "before_behavior_summary_sha256": "6170107da90643a6f8fa7ad4a838d13206757ea961b5c4d395b50dd1b7fbdf59",
+        "after_behavior_summary_sha256": "50ca9bd371a995c10ac50167ba54dac3607d02c4ced1b08c0c25e9dccdb5abea"
+      },
+      "inkling": {
+        "workspace": "982aae65cc5618c980fb7c351f8f7bbf862c9a558cf34e93f1a41a4ae2a5c951",
+        "canonical": true,
+        "gate": "sqlite-ledger-case-v2",
+        "checks": 33,
+        "passed": 32,
+        "failed": [
+          "migration_ledger_case_equivalence"
+        ],
+        "ordered_verdicts_sha256": "3abe023f413df980063e9a7e6bea65109d3c2930d45951e6ca86bfe61f914151",
+        "before_behavior_summary_sha256": "27b6c34facf9566de01ae2f23a4a4b0d82daa4b5e0148a9c5eb11b8828217bc7",
+        "after_behavior_summary_sha256": "0dd3098166782d95f4647dae6231fe2822dcf9803e04375875be6b40cc0d2bbd"
+      }
+    }
+  }
+}
