@@ -3,6 +3,7 @@
 import unittest
 
 CASES = (
+    "tests.test_unittest_order",
     "tests.test_behavioral_grade",
     "tests.test_backend_tcp",
     "tests.test_readonly_receiver",

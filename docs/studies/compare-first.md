@@ -71,3 +71,27 @@ Both implementations gave identical displays on 16 complete archived delegated p
 The receiver avoided writing a second compactor. Reviewing the six predictions still took judgment, and the receiver supplied six further checks. A useful next request would ask for one near miss for each proposed change, such as a valid notice with one field damaged. There is no evidence yet of a net saving in review time.
 
 [Original examples, receiver additions, reviewed application and replay totals](../../results/mixed-preview-216.json) · [Inspect a review diff](../delegation-artifacts.md#reviewing-separated-edits-in-observatory)
+
+## Pairing examples
+
+Three Worker submissions appended test classes below `unittest.main()`. Discovery found the new tests. Running the file as a script missed them. We asked a local Maintainer to design up to five pairs for a [static check](../../tests/test_unittest_order.py). Each pair needed a source file that should trigger a diagnostic and a nearby one that should stay quiet.
+
+We sealed the examples before dispatching the Worker. The receiver reviewed the patch and recorded a repair decision before seeing the pairs or their author's handoff. Both jobs used Swift-Inkling under the same experimental admission as the Observatory exercise. The author took 52.8 s and the implementer 45.8 s from dispatch through cleanup.
+
+**The quiet cases helped, but the decision stayed the same.** The positive halves detected three of eight preselected faulty behaviors. Adding the quiet halves raised that to six. They caught an ignored custom suite, a helper mistaken for a test and an overly broad inheritance check. The pairs still missed a checker that reports only the first late class and one that treats calls with arguments such as `exit=False` as conventional exits. The receiver's 21 cases caught all eight by design. We did not compare the pairs with ten independently chosen examples.
+
+The Worker passed its six tests and all ten local examples. Its mistake was narrower than our planted inheritance fault. The local author had contrasted `class C(unittest.TestCase)` with `class C(Base)`. The Worker correctly ignored `Base` but flagged anything named `TestCase`. The receiver's `class C(TestCase)` exposed that error. Three later checks confirmed it for differently qualified names, including `u.TestCase` despite the Worker's claim about aliases.
+
+The author had also tried its examples against a temporary checker in the sandbox. After the decision, we extracted that function and replayed it in isolation. **Each implementation understood a distinction the other missed.** For a late test class, only the literal pair in the first row should trigger our diagnostic.
+
+| Guard call | Class base | Author's scratch check | Worker | Reviewed |
+| --- | --- | --- | --- | --- |
+| `unittest.main()` | `unittest.TestCase` | Flag | Flag | Flag |
+| `unittest.main()` | `TestCase` | Quiet | Flag | Quiet |
+| `other.main()` | `unittest.TestCase` | Flag | Quiet | Quiet |
+
+Neither local function could stand in for the receiver. A next experiment could give a local reviewer two implementations and ask for a small input that makes them disagree. The receiver would still decide the expected result from the contract.
+
+We added the check to the Lab's portable suite. The initial audit found 25 conventional guards in 88 test files and no violations, so the suite scans the whole flat `tests/test_*.py` set without needing Git history. The check found all three original omissions when supplied their source. It only parses the files. It skips custom `load_tests` suites and makes no attempt to resolve imports or establish that arbitrary script and discovery runs agree.
+
+[Paired examples, original submissions, scratch replay, fault controls and receiving decision](../../results/paired-order-216.json) · [Issue #394](https://github.com/othercriteria/harness-lab/issues/394)
