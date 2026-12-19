@@ -67,7 +67,14 @@ def add_pilot_arguments(parser, *, allow_preview=True):
         parser, "--tasks", "task", cache(tasks), nargs="+", default=["config-overlay"]
     )
     add_selection(parser, "--protocol", "protocol", protocols, default="mvp")
-    parser.add_argument("--prefix-warmup-request", type=Path, metavar="FILE")
+    warmup = parser.add_mutually_exclusive_group()
+    warmup.add_argument("--prefix-warmup-request", type=Path, metavar="FILE")
+    if allow_preview:  # The outer launcher passes a concrete file to serve_trial.
+        warmup.add_argument(
+            "--warm-current-prefix",
+            action="store_true",
+            help="Generate and warm the current public Worker prompt before scoring.",
+        )
     parser.add_argument(
         "--split", choices=["development", "reserved"], default="development"
     )

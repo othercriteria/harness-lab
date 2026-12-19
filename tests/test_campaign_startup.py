@@ -126,6 +126,19 @@ class CampaignStartupTests(unittest.TestCase):
             ["--seeds", "7", "8", "--prefix-warmup-request", str(request)],
         )
 
+    def test_current_warmup_reserves_the_same_time_and_is_mutually_exclusive(self):
+        warm = self.plan(["--warm-current-prefix"])
+        self.assertEqual(
+            warm["serve_trial"][-2:],
+            ["--prefix-warmup-request", str(self.campaign / "current-prefix.json")],
+        )
+        cold = self.plan([])
+        for wrapper in list(warm)[:-1]:
+            i = warm[wrapper].index("--command-timeout") + 1
+            self.assertEqual(int(warm[wrapper][i]) - int(cold[wrapper][i]), 150)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            self.plan(["--warm-current-prefix", "--prefix-warmup-request", "stale.json"])
+
     def test_launch_manifest_binds_packaged_sources(self):
         project = self.root / "checkout"
         for name in ("scripts", "configs", "tasks/config-overlay", "harness_lab"):

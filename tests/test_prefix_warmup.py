@@ -175,6 +175,28 @@ class PrefixWarmupTests(unittest.TestCase):
 
 
 class ScoredRequestTests(unittest.TestCase):
+    def test_current_ladder_prefixes_include_live_tools_and_public_brief(self):
+        from harness_lab.inference.prefix_warmup import current_request
+        from harness_lab.runtime.coding_agent import bash_tool
+        from harness_lab.runtime.protocol import load_protocol
+        from harness_lab.tools.write_file import TOOL
+
+        root = Path(__file__).resolve().parents[1]
+        rows = json.loads((root / "configs/ladder-recipes-v2.json").read_bytes())["tasks"]
+        for task, row in rows.items():
+            with self.subTest(task=task):
+                request = current_request(root, task, row["protocol"], row["profile"], 73)
+                self.assertEqual(request["seed"], 73)
+                self.assertEqual(request["tools"][0], bash_tool(load_protocol(row["protocol"])))
+                self.assertIn(TOOL, request["tools"])
+                brief = (root / "tasks" / task / "public/task.md").read_text().strip()
+                self.assertIn(brief, request["messages"][1]["content"])
+                self.assertEqual(
+                    "Node.js is available" in request["messages"][0]["content"],
+                    task == "release-channel",
+                )
+
+
     def test_missing_optional_telemetry_allows_scored_request_to_finish(self):
         # This integration check runs in the locked mini-SWE-agent environment.
         from harness_lab.runtime.coding_agent import LocalModel

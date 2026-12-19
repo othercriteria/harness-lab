@@ -73,6 +73,51 @@ def initial_request(value):
     return value
 
 
+def current_request(inputs, task, protocol, profile, seed):
+    """Build a public first turn from the campaign snapshot, without inference."""
+    from jinja2 import StrictUndefined, Template
+
+    from harness_lab.context.initial_repository import build_task
+    from harness_lab.context.recovery import FreshContext
+    from harness_lab.runtime.coding_agent import LocalModel
+    from harness_lab.runtime.protocol import load_protocol
+    from harness_lab.runtime.trial import configure_agent
+
+    fixture = inputs / "tasks" / task
+    metadata = json.loads((fixture / "task.json").read_bytes())
+    config = inputs / "configs"
+    server = json.loads((config / "servers.json").read_bytes())[profile]
+    limits = load_protocol(protocol, inputs)
+    limits["seed"] = seed
+    agent = configure_agent(
+        json.loads((config / "agent.json").read_bytes()),
+        limits,
+        protocol,
+        node=metadata.get("kind") == "javascript-release-selection",
+    )
+    brief, _ = build_task(fixture, limits.get("initial_repository"))
+    messages = [
+        {
+            "role": role,
+            "content": Template(agent[key], undefined=StrictUndefined).render(task=brief),
+        }
+        for role, key in (("system", "system_template"), ("user", "instance_template"))
+    ]
+    model = LocalModel(
+        "http://127.0.0.1:1", server["artifact"]["id"], server["sampling"], limits, inputs
+    )
+    if limits.get("fresh_context") is not None:
+        from types import SimpleNamespace
+
+        model.fresh_context = FreshContext(
+            inputs, limits["fresh_context"],
+            SimpleNamespace(structured_finalization=limits.get("structured_finalization", False)),
+            model=model,
+        )
+    payload, _ = model.request_payload(messages, limits["total_completion_token_limit"])
+    return initial_request(payload)
+
+
 def warm(request, post, *, max_generated_tokens=0):
     """Render once, then verify reuse; generated stub text is never executed."""
     if type(max_generated_tokens) is not int or max_generated_tokens not in (0, 1):

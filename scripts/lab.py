@@ -287,7 +287,7 @@ def main():
             "--split", split,
             "--weight-verification", args.weight_verification,
             "--seeds", *map(str, args.seeds),
-            "--prefix-warmup-request", str(PROJECT / selected["warm_request"]),
+            "--warm-current-prefix",
         ]
     elif args.action == "pilot":
         pilot_args = sys.argv[2:]

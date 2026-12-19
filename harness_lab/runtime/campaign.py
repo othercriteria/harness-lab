@@ -25,14 +25,18 @@ PROJECT = Path(__file__).resolve().parents[2]
 def launch_plan(args):
     """Validate the selections and construct the exact command without side effects."""
     host = host_policy.gpu_profile()
+    output = args.output.resolve()
     warmup = args.prefix_warmup_request
-    if warmup:
+    if (args.warm_current_prefix or warmup) and len(args.tasks) != 1:
+        raise ValueError("Prefix warm-up requires one task per campaign")
+    if args.warm_current_prefix:
+        warmup = output / "current-prefix.json"
+    elif warmup:
         from harness_lab.inference.prefix_warmup import initial_request
 
-        if len(args.tasks) != 1:
-            raise ValueError("Prefix warm-up requires one task per campaign")
         warmup = warmup.resolve(strict=True)
         initial_request(json.loads(warmup.read_text()))
+
     admit_tasks(args.tasks, args.split)
     limits = load_protocol(args.protocol)
     for task in args.tasks:
@@ -49,7 +53,6 @@ def launch_plan(args):
         from harness_lab.inference.prefix_warmup import TIMEOUT_SECONDS
 
         budget += TIMEOUT_SECONDS + 30
-    output = args.output.resolve()
     if not output.is_relative_to(RUNS_ROOT) or output.exists():
         raise ValueError(f"Use a fresh output directory under {RUNS_ROOT}")
     python = str(PROJECT / ".venv/bin/python")
@@ -142,6 +145,13 @@ def run(parser, args):
     for name in ("uv.lock", "flake.lock", "pyproject.toml"):
         shutil.copyfile(PROJECT / name, inputs / name)
     copy_package(PROJECT, inputs)
+    if args.warm_current_prefix:
+        from harness_lab.inference.prefix_warmup import current_request
+
+        request = current_request(
+            inputs, args.tasks[0], args.protocol, args.profile, args.seeds[0]
+        )
+        write_json(output / "current-prefix.json", request)
     write_json(output / "inputs.json", manifest(inputs))
     write_json(output / "command.json", command)
     os.execv(command[0], command)

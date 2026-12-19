@@ -300,35 +300,8 @@ class LocalModel:
             effective_completion_tokens=payload["max_tokens"],
         )
 
-    def query(self, messages):
-        if self.scope_runtime is not None:
-            self.scope_runtime.before_query(messages)
-        scoped_child = bool(self.scope_runtime and self.scope_runtime.active)
-        remaining = remaining_completion_tokens(self)
-        if remaining <= 0:
-            raise DeadlineExceeded("Completion-token budget exhausted")
-        if self.fresh_context is not None and self.history is None:
-            raise ValueError("Fresh context requires measured observation history")
-        reset_applied = (
-            self.fresh_context.before_query(messages, self)
-            if self.fresh_context is not None and not scoped_child
-            else False
-        )
-        if self.scope_runtime is not None:
-            self.scope_runtime.after_reset(messages)
-        reset_applied = reset_applied or bool(
-            self.fresh_context and self.fresh_context.measurement_pending
-        )
-        checkpoint_request = bool(
-            self.fresh_context and self.fresh_context.checkpoint_pending
-        )
-        if self.progress_reminder is not None:
-            self.progress_reminder.before_query(
-                messages,
-                self,
-                reset_applied=reset_applied,
-                checkpoint_pending=checkpoint_request,
-            )
+    def request_payload(self, messages, remaining, *, checkpoint_request=False):
+        """Build template inputs before per-call deadline and context adjustments."""
         wire_messages = [
             {k: v for k, v in message.items() if k != "extra"}
             for message in self.request_messages(messages)
@@ -410,6 +383,41 @@ class LocalModel:
             from harness_lab.context.scoped_runtime import tool as scope_return_tool
 
             payload["tools"].append(scope_return_tool())
+        return payload, inference_phase
+
+    def query(self, messages):
+        if self.scope_runtime is not None:
+            self.scope_runtime.before_query(messages)
+        scoped_child = bool(self.scope_runtime and self.scope_runtime.active)
+        remaining = remaining_completion_tokens(self)
+        if remaining <= 0:
+            raise DeadlineExceeded("Completion-token budget exhausted")
+        if self.fresh_context is not None and self.history is None:
+            raise ValueError("Fresh context requires measured observation history")
+        reset_applied = (
+            self.fresh_context.before_query(messages, self)
+            if self.fresh_context is not None and not scoped_child
+            else False
+        )
+        if self.scope_runtime is not None:
+            self.scope_runtime.after_reset(messages)
+        reset_applied = reset_applied or bool(
+            self.fresh_context and self.fresh_context.measurement_pending
+        )
+        checkpoint_request = bool(
+            self.fresh_context and self.fresh_context.checkpoint_pending
+        )
+        if self.progress_reminder is not None:
+            self.progress_reminder.before_query(
+                messages,
+                self,
+                reset_applied=reset_applied,
+                checkpoint_pending=checkpoint_request,
+            )
+        payload, inference_phase = self.request_payload(
+            messages, remaining, checkpoint_request=checkpoint_request
+        )
+        thinking_enabled = inference_phase is None or inference_phase["enable_thinking"]
         if thinking_enabled and "reasoning_deadline" in self.limits:
             from harness_lab.inference.reasoning_deadline import allocate
 
