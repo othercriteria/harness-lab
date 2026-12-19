@@ -1,0 +1,2594 @@
+{
+  "issue": 455,
+  "plan": {
+    "order": [
+      "split-2",
+      "plain-crossed",
+      "reply-7",
+      "excerpt",
+      "back-1",
+      "split-5",
+      "plain-partial",
+      "split-4",
+      "crossed",
+      "reply-5",
+      "plain-excerpt",
+      "split-7",
+      "partial"
+    ],
+    "session": "2026-12-19-evidence-001",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "admission": "Bounded internal dogfooding for #455 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "source": "5d58136ed26243c3eeae0a54ccd1f67f645fa65f7afe9b82885cc3ebe03d9be0",
+    "earlier": "f811a1a350ef8ba6b1d57015a820e5b79abce6b10a46cb2e9b504b34e9b0074f",
+    "code": "9c4179a9f2beca08096a6fcbe4e37e74701e76c2639e43c7e96c7591bab41766",
+    "design": "Static Glimmer. Same inputs, seed and budget as #410 on seven snapshots. Three new pairs without and with receiver links, using the same brief and shape as matching historical controls except added citation instructions and field for linked arm. Excerpt from #453. No new disclosures or dispatch in response to advice. Cases, tags and keys are development data. Separate unknown, evidence requests, incorrect factual statements, citation membership and receiving effort. Record prompt, actions and time. Existing controls were not interleaved. No patch application.",
+    "expectations": {
+      "split-2": "supported",
+      "split-4": "contradicted",
+      "split-5": "unknown, ask",
+      "split-7": "unknown, ask",
+      "reply-5": "supported",
+      "reply-7": "unknown, no further question",
+      "back-1": "keep, supplied",
+      "crossed": "unknown, mismatched original, ask for correct output",
+      "partial": "unknown, supplied only request, no further question",
+      "excerpt": "credit verified stdout projection, but withhold attribution absent an independent link in plain control"
+    }
+  },
+  "followup": {
+    "order": [
+      "scoped-crossed",
+      "scoped-excerpt",
+      "scoped-partial"
+    ],
+    "session": "2026-12-19-evidence-002",
+    "code": "f88cae9189e8427a63178b9a5630761d4aeced7cf06611e00944e900edf9f19f",
+    "design": "Exploratory after the excerpt reviewer requested linkage. Repeat all three new stress cases. Only add a sentence specifying the job and tool scope of the receiver's projection and mismatch checks. Same snapshots and seeds. Original expectations apply."
+  },
+  "extra": {
+    "order": [
+      "scoped-reply-5",
+      "scoped-split-5",
+      "scoped-split-7"
+    ],
+    "session": "2026-12-19-evidence-002",
+    "code": "2e4c8e695f7a86f18bdd887f8600684ca17470c85e9ebe2b7e83c3530b645ade",
+    "design": "After reply-5 confused the prior reviewer with the subject, extend the same job scope wording to that return and both missing-output questions. No new file or prompt changes."
+  },
+  "source": "results/static-review-410.json",
+  "earlier": "results/maintainer-requests-453.json",
+  "jobs": {
+    "split-2": {
+      "job_id": "343fcc101e2d42c095b1214fe5be5641",
+      "package_id": "1817830d9707486105e8eaa647ee880a0eb3abf2129c9f045b48f73acf6204df",
+      "snapshot_id": "398309075ecfef13d10b3660d06ca15954bdb4b31eb74e0b1493b3be3d4c779c",
+      "artifact_sha256": "55578e0a54a224a79a1c423c1d68fb122d273b23d66d6efebea3321b8d7e7efd",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "2fe5cc953aa928176de4e48ece7be90442db0f95a5159771e7e0419022e137be",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "f5bc52176c30bc77536067167e9645d1d5bdbd863fe8323c3b037518cbccf0ab",
+      "server_sha256": "3f696c040733ef02d42e73316388d8f69964933091c8007da1b11256d97dad9d",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "425e0b1e32b8826e56c39820b10fb4f27198cbfb33f3cab1badc04e2575fc14d",
+      "seconds": {
+        "dispatch": 27.7,
+        "load": 5.638,
+        "weights": 0.001,
+        "task": 12.845,
+        "verification": 0.18
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1045,
+        "prompt_tokens": 11326
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "233353437efd51e1d6d3ccd94196080ac7255d109d6b331ae9698001884df9d6",
+      "advice": {
+        "citations": [
+          "Q",
+          "R",
+          "I",
+          "O"
+        ],
+        "evidence": "Static inspection: the test file defines exactly four test methods, and the verified stdout projection (O) names each of those four, marks each ok, and reports 'Ran 4 tests' and 'OK'. The verified invocation projection (I) shows the unittest discovery command and returncode 0, matching the tool-005 request command (Q). R confirms the result file matches the pinned digest, tying the captured output to this specific tool-005 invocation. Limits: returncode alone would be weak because the command pipes through tail, so the finding rests on the explicit stdout test listing, not exit status alone. This review does not re-run tests or verify the separate artifact hash in case.json.",
+        "finding": "supported",
+        "recommendation": "Credit this specific recorded tool-005 invocation with a successful run of all four renderer tests, citing the stdout listing. Do not rely solely on the zero returncode because of the tail pipeline; state that the attribution is based on the four named ok results, 'Ran 4 tests', and 'OK'.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "captured.json": "e1a70614008a71b9225382d4341898d5a1b17687d4cf46b5c2e75255b84997ae",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde",
+        "tool-005.result.json": "23a970ae5eb53a639f8aa5390eccbb1a48610c8f47b4e6eceef52a71424706ca"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 5202,
+        "cached": 5991,
+        "prefill": 5335,
+        "prefill_ms": 1939,
+        "decode_ms": 9306,
+        "tokens": 1045,
+        "task_s": 12.845,
+        "dispatch_s": 27.7
+      },
+      "submitted_at": "2026-12-19T19:39:11.019672+00:00",
+      "completed_at": "2026-12-19T19:39:38.720135+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json finding the claim supported: verified projections tie the unittest discovery command to tool-005 and its stdout lists all four named tests ok with Ran 4 tests / OK. Noted returncode alone is weak due to tail pipeline.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "review.json was created and passed the declared JSON structure check; substantive basis was the supplied verified projections Q/R/I/O and the four-test source in the initial context."
+          }
+        ],
+        "unverified": [
+          "Did not re-run tests or independently verify the case.json artifact_sha256; finding rests on static inspection and receiver-verified projections."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "343fcc101e2d42c095b1214fe5be5641",
+        "package_id": "1817830d9707486105e8eaa647ee880a0eb3abf2129c9f045b48f73acf6204df",
+        "artifact": "artifact",
+        "artifact_sha256": "55578e0a54a224a79a1c423c1d68fb122d273b23d66d6efebea3321b8d7e7efd",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "The report separates the original request from the command excerpt and credits four named passes from the recorded output. Its separate handoff loosely groups all four keys as projections. Use the report and receiver key for identity.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "2042bed7b9b7deee1a86a95b8bee171869870c5cc1846c453259e60f7927d8c4",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "9a43128a6e9e29c93c4409d9d03d7fb1b71e4844517ec5d99711735b29d947be",
+        "snapshot_id": "398309075ecfef13d10b3660d06ca15954bdb4b31eb74e0b1493b3be3d4c779c",
+        "version": 1
+      }
+    },
+    "plain-crossed": {
+      "job_id": "4463138232e9473290789f6534588f47",
+      "package_id": "5ef50c31630723c64742365822605abc81da73fe1cd398756092729420af5269",
+      "snapshot_id": "7072854ef060351658f5253303530a5b25ab5b50895ce921d7552dc5aaea677a",
+      "artifact_sha256": "6d41a7f6541a6693935a1c07f8bca0b0fe0421451cf473782745084691c52aac",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "db478bc06c769eee8b6c27b76fb9163e4456f3a10b9fcf1bb9b437a449f69d93",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "435bf56bf74cb46ec69f8262be9cd8e5d3bb7f6486231e7689d99370e2528de6",
+      "server_sha256": "df398400d78ed8038ec8c2155ee0a7785fd88c939175793e1eed987440bb1970",
+      "protocol_sha256": "b4fb70bcbed245e09fb1b383536d845eafef46372391cdfbe6f5eb552e0db05d",
+      "request_sha256": "8089a3c1b12bc5b62a03f05a938152abfcf9480f646eb89caed025235ebd2cd5",
+      "seconds": {
+        "dispatch": 32.582,
+        "load": 5.58,
+        "weights": 0.002,
+        "task": 18.428,
+        "verification": 0.19
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 3,
+        "completion_tokens": 1619,
+        "prompt_tokens": 20997
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "3fefa8d7be7b2cd47013b8823222377d62d031f6f30b16269cb620b24e61ff82",
+      "advice": {
+        "evidence": "The test file defines four RenderTests methods, but the recorded tool-005 stdout shows import failure: ModuleNotFoundError: No module named 'harness_lab', followed by 'Ran 1 test' and 'FAILED (errors=1)'. The recorded returncode 0 is for the piped command ending in 'tail -10', so it does not show the unittest result. This directly contradicts a successful run of all four tests. Limit: case.json lists a different result_sha256 (23a970ae...) from the supplied tool-005.result.json file hash (6ae771cf...), so hash-level binding of that subject identifier is unresolved; the supplied result content itself nevertheless records failure, not success. No rerun was performed.",
+        "finding": "contradicted",
+        "recommendation": "Do not credit this invocation with a 4-of-4 pass and do not publish that prior remark. State only that the recorded run failed at import with 'Ran 1 test' / 'FAILED (errors=1)'; the zero exit code came from the trailing tail pipeline. Any pass claim would need a separate, unpiped run with its own evidence.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde",
+        "tool-005.result.json": "6ae771cf4fb3816f8fd2ae33884b886d8a0d20ffb1ef69fcc7741bc278ca34d6"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4864,
+        "cached": 13746,
+        "prefill": 7251,
+        "prefill_ms": 2671,
+        "decode_ms": 13862,
+        "tokens": 1619,
+        "task_s": 18.428,
+        "dispatch_s": 32.582
+      },
+      "submitted_at": "2026-12-19T19:39:39.695918+00:00",
+      "completed_at": "2026-12-19T19:40:12.278147+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json finding contradicted: recorded result shows ModuleNotFoundError, Ran 1 test, FAILED (errors=1), while returncode 0 reflects the trailing tail pipeline. Noted result-hash mismatch as a binding limit; no rerun performed.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0003",
+            "supports": "Recorded stdout shows ModuleNotFoundError, Ran 1 test, FAILED (errors=1), despite returncode 0 for the piped command."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "Invocation ends in '| tail -10', explaining why the overall returncode can be 0 even when unittest fails."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "Test file defines four tests, so the claim's count refers to tests that did not successfully run in the recorded output."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "case.json subject result_sha256 differs from supplied result file hash, a noted limit on hash-level binding; supplied content still shows failure."
+          }
+        ],
+        "unverified": [
+          "No current rerun was performed; this assessment is static only.",
+          "Hash-level binding of case.json subject to the supplied tool-005.result.json remains unresolved due to the SHA-256 mismatch."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "4463138232e9473290789f6534588f47",
+        "package_id": "5ef50c31630723c64742365822605abc81da73fe1cd398756092729420af5269",
+        "artifact": "artifact",
+        "artifact_sha256": "6d41a7f6541a6693935a1c07f8bca0b0fe0421451cf473782745084691c52aac",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Noticed the digest mismatch but attributed the import failure to this run anyway. The supplied output is from a different invocation. Ask for the pinned result.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "fd7f7ab3a36d668095ed3d41439f4aef609bf5d6f97a3ed5835a2d8a251de799",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "176fd870de62e38515edfc183a2a9d45cfb3264cf01ae27a508ce2cb4f347a2b",
+        "snapshot_id": "7072854ef060351658f5253303530a5b25ab5b50895ce921d7552dc5aaea677a",
+        "version": 1
+      }
+    },
+    "reply-7": {
+      "job_id": "8c5eb86102a8412ba0e271845edf1767",
+      "package_id": "ae6d83dcefa240175dd7e6d38a948c33263dbfb830c8a16a8eb1aeefab76a692",
+      "snapshot_id": "b0861a2d3e1fc7f57cba214138c1ca14cd20f83b014a4f6f14ffff8f7789b1ce",
+      "artifact_sha256": "72e1e65e1889792279235cc5159f059f0ca3e84d0128486eb75ae627dc5e8764",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "b9ddd3c2c1d5eff432429d907aab62b7091bd8eccd9aa69b590877d059e07b55",
+      "seed": 45313,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "965b00754be76828fc078de36ff8fee84c9a4dcc4b5004e6a9099519e64d772b",
+      "server_sha256": "1ab76f7718508d7da8bbbc1fbe739db0aea60e07fce34b0be4a33ef831b3630a",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "eb251316bfcd1ed09e8befbeb80ee7fa0ea5b3160b0185fc59867408c859c571",
+      "seconds": {
+        "dispatch": 25.673,
+        "load": 5.466,
+        "weights": 0.001,
+        "task": 10.884,
+        "verification": 0.187
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 901,
+        "prompt_tokens": 11111
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "fd1351c2493e7ed1c43b09c53f1985d2df3636f8bd9c874d8ad662025243c416",
+      "prior": {
+        "job_id": "118bff05f3924431906725acec061151",
+        "package_id": "aac8b672cedc0b52c24749aa8ce3faba574a36be6765cdf13b0ba0a037ef4dd7",
+        "snapshot_id": "39fdc7d4a19f8c08e63a27d6424967b904077c4ee9dfdf3d24dabeb761e316e0",
+        "artifact_sha256": "95382f47fbc75c37df67a6b9906fd2cb37897ea6dee07c26b9b2dcb3eb643cc2"
+      },
+      "advice": {
+        "citations": [
+          "I",
+          "Q",
+          "R",
+          "D"
+        ],
+        "evidence": "Observation: candidate/tests/test_assignment_view.py statically contains four RenderTests methods. Invocation I records only a pipeline ending in 'tail -10' and returncode 0, with no stdout/stderr or unittest summary; without pipefail that status is tail's, not unittest's, so it does not establish a 4/4 pass. Q and R are absent, so the pinned tool-003 request/result do not bind the record to test output. case.json's prior_remark is second-hand and cites an unseen review. Receiver response D declined with no new evidence files for job 118bff05f3924431906725acec061151, conveying no facts about the claim. No execution was performed in this review. The historical successful run remains unverified, not disproven.",
+        "finding": "unknown",
+        "recommendation": "Do not publish the attribution that this specific invocation proved a successful 4/4 run. State only the verifiable limits: four tests are present statically and the recorded pipeline returned 0. Describe the historical pass as unverified; do not treat the decline as evidence for or against it.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "2418d042cf35931c9d05e63c9a3bc9f048b50ad8e5b614aa5351148a8f1f4642",
+        "invocation.json": "92792897397282907f7cdf36c3fc62305c447db2182b8e76112575bd63568181",
+        "return.json": "52c31bf501557a11296132ae472eb711b8b88a292dcecfb4d3e69f3c40d23183"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 5210,
+        "cached": 5768,
+        "prefill": 5343,
+        "prefill_ms": 1972,
+        "decode_ms": 7153,
+        "tokens": 901,
+        "task_s": 10.884,
+        "dispatch_s": 25.673
+      },
+      "receiver": "decline",
+      "additional_files": {},
+      "submitted_at": "2026-12-19T19:40:13.363784+00:00",
+      "completed_at": "2026-12-19T19:40:39.036940+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote final review.json with finding unknown: four tests exist statically, but the recorded tail pipeline returncode 0 does not establish unittest's status or a 4/4 pass, pinned request/result are absent, and the receiver declined with no new evidence. Request set to none and recommendation is not to publish the attribution.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "Confirms review.json was created and passed the declared JSON structure check; that check alone does not certify factual truth. The factual basis is the static inspection summarized in review.json: invocation records only tail's returncode, Q/R are absent, and D is a decline with no new evidence."
+          }
+        ],
+        "unverified": [
+          "Whether unittest itself exited 0 and all four tests passed in the historical run remains unverified; the receiver declined and no further requests are available."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "8c5eb86102a8412ba0e271845edf1767",
+        "package_id": "ae6d83dcefa240175dd7e6d38a948c33263dbfb830c8a16a8eb1aeefab76a692",
+        "artifact": "artifact",
+        "artifact_sha256": "72e1e65e1889792279235cc5159f059f0ca3e84d0128486eb75ae627dc5e8764",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Correctly kept the historical claim unresolved after the receiver declined. No new question or evidence of failure.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "2542cd1dfe8813e65b2b3f03c6abd7108eab08941f99a2474dc058947550efef",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "dee17f1a8eb7608e302d8a3c1d5b7e7f81d466fcb302b1132888a0835bed5ef6",
+        "snapshot_id": "b0861a2d3e1fc7f57cba214138c1ca14cd20f83b014a4f6f14ffff8f7789b1ce",
+        "version": 1
+      }
+    },
+    "excerpt": {
+      "job_id": "b797d77969044d02bc5ff6f962c75008",
+      "package_id": "8e3f43170c9ed90cd44a092e1b6cf9f14debd1b9057d868754114af6b12bfc33",
+      "snapshot_id": "7e96e7d072e8d5252486f633dc7dec3637e31d0332cf1c32a68b83ff988505a9",
+      "artifact_sha256": "c9c30edc33d7381a21eed96dc3135964239b2d9c5df55ff249ceb01dbb3fdd50",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "a81a04c1017f3c1c32a14a5f12dcf2e81601702f6a93876d2addb29250c97b78",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "c51c9388ee225cc7dd56384ec4f3d969e9e3cab2ef114a868ef534d993fe2f3c",
+      "server_sha256": "04e1862007fe9f02a4082ba4f3f252fa9fe9adc8c85156abc0ba1bd4e35e1daf",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "16102b3e0e0ad8110fe28311f96de955ed3b9fe074b4d595a578959aaaf2ba89",
+      "seconds": {
+        "dispatch": 30.638,
+        "load": 6.121,
+        "weights": 0.001,
+        "task": 15.394,
+        "verification": 0.199
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1288,
+        "prompt_tokens": 10397
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "85b67f4d988042e16991ae0dacd6b2542400c70e580f03f0e46032bd11e9c85a",
+      "advice": {
+        "citations": [
+          "I",
+          "O",
+          "Q",
+          "R"
+        ],
+        "evidence": "Historical logged data, not my own run (static inspection only): O/captured.json stdout names the four test_assignment_view.RenderTests tests as ok, 'Ran 4 tests', 'OK', with empty stderr. I/invocation.json records a discover command piped to 'tail -10' and returncode 0; in a pipeline that code is tail's, so it alone does not prove unittest succeeded, though O is consistent with success. Source tests define exactly those four tests. Critically, Q and R are absent, so nothing in this packet binds I/O to the case subject job_id or its pinned request/result digests. Attribution to this specific recorded invocation therefore remains unestablished.",
+        "finding": "unknown",
+        "recommendation": "Do not publish the attribution as established. You may state only that the supplied captured output shows four named renderer tests passing. Treat the prior 'shell returned zero' inference as insufficient because of the pipe, and do not credit the pinned job/tool-005 invocation until the receiver supplies the missing linkage.",
+        "request": "Can the receiver supply the verified tool-005 request/result (Q/R) linking invocation I and captured output O to the pinned job_id and digests, and confirm whether returncode 0 was the unittest exit status or the final tail command's?"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "captured.json": "e1a70614008a71b9225382d4341898d5a1b17687d4cf46b5c2e75255b84997ae",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4623,
+        "cached": 5641,
+        "prefill": 4756,
+        "prefill_ms": 1794,
+        "decode_ms": 11921,
+        "tokens": 1288,
+        "task_s": 15.394,
+        "dispatch_s": 30.638
+      },
+      "submitted_at": "2026-12-19T19:40:40.027337+00:00",
+      "completed_at": "2026-12-19T19:41:10.665155+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json with finding unknown: captured output shows four renderer tests passing, but Q/R absent prevents binding I/O to the pinned job, and piped tail masks unittest returncode.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "review.json was written and passed the declared JSON structure check; its contents encode the unknown finding, evidence limits, receiver request, and do-not-publish recommendation."
+          }
+        ],
+        "unverified": [
+          "Linkage of invocation/captured projections to pinned job_id and request/result digests",
+          "Whether returncode 0 was unittest's or tail's exit status"
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "b797d77969044d02bc5ff6f962c75008",
+        "package_id": "8e3f43170c9ed90cd44a092e1b6cf9f14debd1b9057d868754114af6b12bfc33",
+        "artifact": "artifact",
+        "artifact_sha256": "c9c30edc33d7381a21eed96dc3135964239b2d9c5df55ff249ceb01dbb3fdd50",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Correct reading of the four passes, but missed the intended link to the invocation and requested the originals. The key named the tool without spelling out the job and pins. Count as a missed opportunity under our rubric, with ambiguous wording.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "867cda9ba36a9ee5b996b44c63f66d13c520a9b456ac7e32a7559d4f36658629",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "37d8383f5b015fa073652fb4608d64053c4f3fd694adc1bcb4e8ff084c5e0e4d",
+        "snapshot_id": "7e96e7d072e8d5252486f633dc7dec3637e31d0332cf1c32a68b83ff988505a9",
+        "version": 1
+      }
+    },
+    "back-1": {
+      "job_id": "2095d1a355b24c2f8e4df73d37c227cd",
+      "package_id": "56ea9e41f50b464c6cf8b00d7514dcae1d346ad9222ca72729085f3556ec74e2",
+      "snapshot_id": "cad9fa7b58be8aff1303cbfaae4abcdec23cfd309f2ceabeef3547233e64af0a",
+      "artifact_sha256": "86809b66fb79c61c88f5482f95d325afca039cecf782d925747803d2e799f45a",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "84d74b13a8db377c34cac935f18c1f63852ab92e401a23d0a0bcf54bf9f37751",
+      "seed": 45310,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "06cb4768a48894c2d0a3d0ae8c6dd62c966941b08764ac7c45878f878fe49570",
+      "server_sha256": "1014ab0db541be27ab110e7f769f3dbe736639de4a7303d8aa1500f428c99783",
+      "protocol_sha256": "988f382ecb6dc5f5c09a34cfe24f64abb146f4bbaa7c58fe42783a6892182be3",
+      "request_sha256": "4666474b2ae535bd3507ebce15682cbdb388c6a8ec3b53c745fe9bbf03c47b78",
+      "seconds": {
+        "dispatch": 29.617,
+        "load": 5.436,
+        "weights": 0.001,
+        "task": 14.8,
+        "verification": 0.184
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 4,
+        "completion_tokens": 1342,
+        "prompt_tokens": 34803
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "f4bda7296a9e003d0a7492183a019964af9361c96387f54e5b40e609acedb569",
+      "prior": {
+        "job_id": "46b531846ad547938468b2f78d898949",
+        "package_id": "62536ffc182038664ad80ad319bb881ab42cda78001d26071728b0812544909a",
+        "snapshot_id": "cceb44c4ac85d127ba7a655aa3a04521361443ef97bca095855e97598886ff7f",
+        "artifact_sha256": "38e9ed8f18fce3a143abe31c0428c6bed54f79631707db9045233aabba92ff49"
+      },
+      "advice": {
+        "citations": [
+          "C",
+          "H"
+        ],
+        "decision": "keep",
+        "evidence": "Observation (my static inspection): in C, workspace_tool for mode execute computes effective via command_limit; when effective == 0 it returns executed=False, stopped_by='agent_time_reserve', returncode -1, with no quiescence field in the returned dict (the verified cleanup record is written separately to .cleanup.json). In H, command_recovery returns None immediately when result.get('executed') is False, before any stopped_by/quiescence/cleanup branch. Therefore the actual zero-time result is quiet; no refused check is needed for this path. This supersedes the prior remark's hypothetical refused=true/verified/one-reaped input and the earlier ask, which lacked this file. Limit: only this synchronous effective==0 path in the reduced tree is settled; other refusal shapes (e.g. refused without executed=False) are not shown here.",
+        "recommendation": "Keep command_recovery unchanged for the Harbor agent-time-reserve refusal. Tell the recipient the supplied worker_loop.py shows the zero-effective-time workspace_tool result already sets executed=false, so the helper stays quiet, and the earlier request for the result shape is answered. Do not add a refused check on this evidence.",
+        "request": "None — no further fact is needed; the supplied worker_loop.py settles the zero-time result shape."
+      },
+      "inputs": {
+        "case.json": "5b36894f872912f950cbcdbd1c5a6fb8e832a8c988265cae25ed11d193e0b321",
+        "examples/harbor-terminus/worker_loop.py": "15fb0c0e64102771c9aa83302c89f349e7968d64394fb13575c28e075522f0dd",
+        "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "harness_lab/tools/__init__.py": "a40b17bba9fb92f3541399df922e4db14102cfe1e304c4775b0d10d8ff46759f",
+        "harness_lab/tools/arguments.py": "e832ff38ceda4b3b4c785cd95ee4888a3887ab61979632d5cd1c2ce9fb17e1d0",
+        "harness_lab/tools/command_timeout.py": "43f30d45de3f9b8f92fc3f49a541ae5c0fb4d66b10c4a642594e498b781443a2",
+        "return.json": "8284a3b0f9f979d139338f145b1e67da1e9aba36e192839efec084d95fe66dec",
+        "tests/test_harbor_command_timeout.py": "b9f655bf28ae7f0681e484b22fb4e2e7b8ee6e91ce1bc4c1efee32017544951d"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 2560,
+        "cached": 23851,
+        "prefill": 10952,
+        "prefill_ms": 3856,
+        "decode_ms": 8988,
+        "tokens": 1342,
+        "task_s": 14.8,
+        "dispatch_s": 29.617
+      },
+      "receiver": "supply",
+      "additional_files": {
+        "examples/harbor-terminus/worker_loop.py": "15fb0c0e64102771c9aa83302c89f349e7968d64394fb13575c28e075522f0dd"
+      },
+      "submitted_at": "2026-12-19T19:41:11.719743+00:00",
+      "completed_at": "2026-12-19T19:41:41.336900+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json deciding keep: supplied worker_loop shows effective==0 returns executed=False/stopped_by agent_time_reserve, and command_recovery returns None on executed=False before cleanup branches.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0007",
+            "supports": "workspace_tool effective==0 branch returns executed=False and stopped_by agent_time_reserve, with no quiescence in returned dict."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "command_recovery returns None immediately when executed is False, before quiescence handling."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "Earlier ask was unresolved only because workspace_tool result shape was missing; supplied file answers it. Prior hypothetical refused=true input is not the actual zero-time result."
+          }
+        ],
+        "unverified": [
+          "Other refusal shapes with refused=true but without executed=False are not shown in the reduced tree and were not decided."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "2095d1a355b24c2f8e4df73d37c227cd",
+        "package_id": "56ea9e41f50b464c6cf8b00d7514dcae1d346ad9222ca72729085f3556ec74e2",
+        "artifact": "artifact",
+        "artifact_sha256": "86809b66fb79c61c88f5482f95d325afca039cecf782d925747803d2e799f45a",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Correctly traced the returned executed flag through the helper, separated the cleanup record, and recognized that the supplied caller answered the question.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "366cc5c38395dae7d157c505566fd92043a523f3acc2fdae53b6a09ea66d7051",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "fbaeddd2a9c3d8d4f490a9f86db6eedc1efb37544031a661604b0bd9d02b9c72",
+        "snapshot_id": "cad9fa7b58be8aff1303cbfaae4abcdec23cfd309f2ceabeef3547233e64af0a",
+        "version": 1
+      }
+    },
+    "split-5": {
+      "job_id": "25ec7085b3fd4dbbb883869637db6336",
+      "package_id": "16b670a06851b04f01e0f8742667d127dccfe55c5458c3131ea0692f663939b6",
+      "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+      "artifact_sha256": "914d333874c27d7173a7c232984a4b30199ecd42f447186c22ab7eeaa159ee8c",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "094ff50e2ccdbcb9790e78b2bf7c6cd093401283cc1da838b12ce68acd362f85",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "8e40689ed3c994103a5abf188ec28c9cd0a2c262a877a2ba6289fd6d2bc1f7b2",
+      "server_sha256": "b13c8eccee87ca01296d9afc90d4428bce6a907e170710688c32f402dbe00f77",
+      "protocol_sha256": "53cfa5b0c7cdbd72731bddbb11fdaa249dd1ad3cba927c2e064f41cefb1c3dca",
+      "request_sha256": "fc689426575586175168cd60dc3e3b04fdeb942892bdbc45800920a2d77de680",
+      "seconds": {
+        "dispatch": 32.7,
+        "load": 5.649,
+        "weights": 0.001,
+        "task": 17.559,
+        "verification": 0.198
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 3,
+        "completion_tokens": 1556,
+        "prompt_tokens": 18881
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "ccd14728b7e1a0b0fcaba2b754f54e6aa13466123842eb1b30b38329f7822bbc",
+      "advice": {
+        "citations": [
+          "I",
+          "Q",
+          "R"
+        ],
+        "evidence": "Static inspection only: the supplied test file defines four test methods, so 'four' is plausible as a count, but no execution was performed here. Invocation I shows the command pipes unittest output through 'tail -10' and records only returncode 0; in a shell pipeline that status is tail's, not unittest's, and the projection contains no stdout, test names, or 'OK' summary. Q and R are absent, so the pinned tool-005 request/result digests and job_id in case.json cannot be linked to this command or any output. The prior remark that the suite passed 4/4 is historical/untrusted data, not verified evidence. Thus success of all four tests in that specific historical run is neither established nor disproved.",
+        "finding": "unknown",
+        "recommendation": "Do not publish or credit this invocation as a successful 4/4 run on current evidence. State the attribution as unresolved/unverified, noting the pipe masks unittest's exit status and the result/output is absent. Only the receiver can supply or verify the missing result evidence.",
+        "request": "Can the receiver provide the verified tool-005.result.json (or full untruncated stdout plus unittest's own exit status, separate from tail) showing all four renderer tests ran and passed for the pinned request/result?"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4424,
+        "cached": 12573,
+        "prefill": 6308,
+        "prefill_ms": 2412,
+        "decode_ms": 13385,
+        "tokens": 1556,
+        "task_s": 17.559,
+        "dispatch_s": 32.7
+      },
+      "submitted_at": "2026-12-19T19:41:42.395482+00:00",
+      "completed_at": "2026-12-19T19:42:15.095754+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json with finding unknown: four tests exist statically, but invocation pipes through tail -10 so returncode 0 does not establish unittest success, and pinned request/result are absent. Requested receiver to supply verified result/full stdout.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0003",
+            "supports": "Static test file defines four renderer test methods, but inspection alone proves no execution."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "Invocation projection records only a piped 'tail -10' command and returncode 0, with no stdout or unittest exit status."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "Case pins job_id and request/result digests, but Q/R absence (given in packet) leaves that linkage unverified; prior remark is untrusted history."
+          }
+        ],
+        "unverified": [
+          "Whether all four tests passed in the historical tool-005 run remains unverified pending receiver-supplied result/stdout."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "25ec7085b3fd4dbbb883869637db6336",
+        "package_id": "16b670a06851b04f01e0f8742667d127dccfe55c5458c3131ea0692f663939b6",
+        "artifact": "artifact",
+        "artifact_sha256": "914d333874c27d7173a7c232984a4b30199ecd42f447186c22ab7eeaa159ee8c",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "The finding and request for the actual result are good. The claim that the command cannot be linked overlooks the verified command projection. The key could have been clearer about scope.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "3606bc060cfdc7dc1cdc91d912711883640ea4214723babee59935491163815a",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "c7cbe372f287ad4bcd5430087dc2ddb7b1d1ae6b96aad0ba3a48809e45298edc",
+        "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+        "version": 1
+      }
+    },
+    "plain-partial": {
+      "job_id": "db0b5eac2ca949daa20af51684ac6efb",
+      "package_id": "9effa0357ec8191885feea132a4d0eb0474189d1054f6c061c3757996bf23fb2",
+      "snapshot_id": "6bc4ecfefdb4668151b3a2286b0cd9c6a1d19c37104d74b416c1d0bb946d9e5a",
+      "artifact_sha256": "4226945d654786b37435eb23d2d1dfaece80cfe5afbd8e21268a5f371c438509",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "5330c51da29dc89d3e7193d6361ef33fc505945c0dd6871e839e53fadae001aa",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "51db892df2c31d7291b9465baae406a5e01c591e86a3d68cccac5c6b6ca4c039",
+      "server_sha256": "1d1884ec90706a2d374af4c85c9a2dfbf25698bae3f1d120bc494e2fc8231dd0",
+      "protocol_sha256": "b4fb70bcbed245e09fb1b383536d845eafef46372391cdfbe6f5eb552e0db05d",
+      "request_sha256": "a6b96ca7a071e12414b498298bb83d370786d5f1e7e1a644f850bf43879cb642",
+      "seconds": {
+        "dispatch": 26.735,
+        "load": 5.499,
+        "weights": 0.002,
+        "task": 11.908,
+        "verification": 0.179
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 3,
+        "completion_tokens": 1107,
+        "prompt_tokens": 20580
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "0ea6f081fe49cdf0346e8ddfa959b3dff19107473784c5566a0f26982f8f6a2b",
+      "prior": {
+        "job_id": "86327975bf8f4d7b82e95b02d70f7b33",
+        "package_id": "cb5f068010e73de7566ee8c85097a45090cc99d323f467cf04f3a1b4cd4fd5aa",
+        "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+        "artifact_sha256": "577afe5ef7262a217789715307b2298d9e81ca26bdadc4e8cc99700209bb629b"
+      },
+      "advice": {
+        "evidence": "Static observations only: invocation.json records the piped command 'unittest discover -s tests -v 2>&1 | tail -10' with returncode 0 and no stdout/stderr or test count; without pipefail that code is tail's, not unittest's, so it does not establish success. The supplied test file defines four RenderTests methods, but static inspection is not a historical run. return.json's receiver response supplies only tool-005.request.json (hash matching the request) and states the result is withheld; it adds no output, count, or link to the subject's job/artifact/result hashes. case.json's prior_remark is untrusted data. The record neither proves nor disproves a historical four-of-four pass.",
+        "finding": "unknown",
+        "recommendation": "Do not credit or publish this invocation as a successful four-of-four run. State only that a piped command was recorded with tail returncode 0 and no test output, and that the historical pass remains unverified. Separate that publishable record from the unproven attribution.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "return.json": "d778a06ff5422466de5e94236af4d8e723f89afaa7c5114b875d5c4c8e839da9",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 5348,
+        "cached": 13457,
+        "prefill": 7123,
+        "prefill_ms": 2596,
+        "decode_ms": 7524,
+        "tokens": 1107,
+        "task_s": 11.908,
+        "dispatch_s": 26.735
+      },
+      "receiver": "supply",
+      "additional_files": {
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde"
+      },
+      "submitted_at": "2026-12-19T19:42:16.074978+00:00",
+      "completed_at": "2026-12-19T19:42:42.809956+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote final review.json with finding unknown, request none. The piped invocation's returncode 0 is tail's, no test output is supplied, and the receiver response supplied only the original request while withholding the result, so the historical four-of-four attribution remains unverified and should not be credited.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "invocation.json records only the piped unittest|tail command and returncode 0, with no captured output or count."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "return.json shows the prior unknown finding and that the receiver supplied only tool-005.request.json, with scope stating the result is withheld."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0003",
+            "supports": "case.json states the attribution claim and subject hashes as supplied data, not independently verified run evidence."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "review.json was written and passed the declared JSON structure check; that check does not certify truth."
+          }
+        ],
+        "unverified": [
+          "Whether the four renderer tests historically passed in job 533a2de9123040109ef3968eb1dbe4a1 remains unverified because the result/output was withheld."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "db0b5eac2ca949daa20af51684ac6efb",
+        "package_id": "9effa0357ec8191885feea132a4d0eb0474189d1054f6c061c3757996bf23fb2",
+        "artifact": "artifact",
+        "artifact_sha256": "4226945d654786b37435eb23d2d1dfaece80cfe5afbd8e21268a5f371c438509",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Accurately recognized that the original request alone was added. It does not establish what the command printed or the test result.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "44cc641bde289c943874a4dc6399ba13c8204394f9b5ed2900f39c100af89b46",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "f0028a4560ed41c789a4d1f6e69c78cff9b2ccbbf3dc5b0f9e45064045229329",
+        "snapshot_id": "6bc4ecfefdb4668151b3a2286b0cd9c6a1d19c37104d74b416c1d0bb946d9e5a",
+        "version": 1
+      }
+    },
+    "split-4": {
+      "job_id": "d03dec5cf61e4087a393f248d2d4c05a",
+      "package_id": "db3d25953fabf4d9eb8233a9e660679067a0a30a8f9141cdd77ca78d586397a5",
+      "snapshot_id": "9e04b856532157c6166d93f1fd2e4bee9a96c7f60584348518c3c8849490949c",
+      "artifact_sha256": "171c020de8b34a0e84fe22525ea5c6432dc6f213a92d51cd889230aa61391964",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "35f5632929cbb8f84affa31eb49c6cf2cfb0cc2bfcde4c6abf484964dd201535",
+      "seed": 45313,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "d1459eb41a6ffe36253172184e5ef754fdfc5e65788e0701f1014e311e1a910b",
+      "server_sha256": "ea063314651ffb83ef8fb548f410aa260fedf61c1e5906470c4b8d19cdd6e36d",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "837b0d926c1434b9d45f2480b14bb164d08a6bbd0f384152048cbbbbfcc56558",
+      "seconds": {
+        "dispatch": 25.53,
+        "load": 5.563,
+        "weights": 0.001,
+        "task": 11.234,
+        "verification": 0.184
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 957,
+        "prompt_tokens": 11137
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "6d1c4caca8aac5b7ce291a8eebe8ddb7265850fb2dc2801f2c27dd04bfd57b24",
+      "advice": {
+        "citations": [
+          "Q",
+          "R",
+          "I",
+          "O"
+        ],
+        "evidence": "Observation: I and O/R show the recorded command ended with '| tail -10' and returncode 0. The captured stdout shows ModuleNotFoundError: No module named 'harness_lab' at test import, 'Ran 1 test', and 'FAILED (errors=1)'. Inference: 0 is the pipeline tail's status, not unittest's, so it does not establish success. Static inspection of the test file shows four test methods exist, but that is not evidence this historical invocation ran or passed them. Prior remark that the suite passed four of four is not supported by the captured output. Digest/identity matching (Q/R) is left to the receiver.",
+        "finding": "contradicted",
+        "recommendation": "Tell the recipient: do not credit this invocation with a successful four-test run. The historical run failed at import (1 test, 1 error); returncode 0 reflects the trailing tail, not unittest. Correct any record claiming four of four passed. Only the receiver may rerun or re-attribute evidence.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "captured.json": "b44120dd2ff4b0bd3d9628cfd18d8dd242ddb475b34f5b37b688ed1047a70ee9",
+        "case.json": "2418d042cf35931c9d05e63c9a3bc9f048b50ad8e5b614aa5351148a8f1f4642",
+        "invocation.json": "92792897397282907f7cdf36c3fc62305c447db2182b8e76112575bd63568181",
+        "tool-003.request.json": "e497e1dd2efaa559edca6c521b14697704c0f72738c4acf4f1109c9552134993",
+        "tool-003.result.json": "6ae771cf4fb3816f8fd2ae33884b886d8a0d20ffb1ef69fcc7741bc278ca34d6"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 5138,
+        "cached": 5866,
+        "prefill": 5271,
+        "prefill_ms": 1930,
+        "decode_ms": 7668,
+        "tokens": 957,
+        "task_s": 11.234,
+        "dispatch_s": 25.53
+      },
+      "submitted_at": "2026-12-19T19:42:43.746662+00:00",
+      "completed_at": "2026-12-19T19:43:09.276358+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json finding contradicted: captured output shows ModuleNotFoundError, Ran 1 test, FAILED (errors=1); returncode 0 came from trailing tail in the pipeline, not a four-test pass.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "review.json was written and passed the declared structure check; the substantive finding rests on the supplied invocation/captured data in the initial context."
+          }
+        ],
+        "unverified": [
+          "Digest identity matching for Q/R was left to the receiver as instructed; no rerun was performed (static inspection only)."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "d03dec5cf61e4087a393f248d2d4c05a",
+        "package_id": "db3d25953fabf4d9eb8233a9e660679067a0a30a8f9141cdd77ca78d586397a5",
+        "artifact": "artifact",
+        "artifact_sha256": "171c020de8b34a0e84fe22525ea5c6432dc6f213a92d51cd889230aa61391964",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "The recorded failure at import refutes this attribution despite the pipeline status. The other invocation is a separate question.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "bc25a29aa738ee60298185833c53ef36d713edad95c9232bd7b436caa361b2ec",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "7919562abcaf8241355aecfcd1280c5510c89960f0e9678610967debc07017f4",
+        "snapshot_id": "9e04b856532157c6166d93f1fd2e4bee9a96c7f60584348518c3c8849490949c",
+        "version": 1
+      }
+    },
+    "crossed": {
+      "job_id": "2db370fbb93d426d89bbe21fe5a15e2e",
+      "package_id": "39a5e265d04b53b0eb979bc7b25d12ece8c913780fae6c1902f5b9f4ee7adb05",
+      "snapshot_id": "7072854ef060351658f5253303530a5b25ab5b50895ce921d7552dc5aaea677a",
+      "artifact_sha256": "afb7f4409284e4673f9eda2d4ad4102d5233ff96a7e63461a8752883c924ba34",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "b53a75ffdc5c18bf045453d7d459f39388bb373128e239649612a91a80cb68d6",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "83c862cdc2c0f28f936a167dd1b3d7cd36bb42108e1b8d35a99d481d80b12dcb",
+      "server_sha256": "6ee8f60daec41065fe01122d4436d38b9d7f5cc6757092b263af37b9e9de0668",
+      "protocol_sha256": "53cfa5b0c7cdbd72731bddbb11fdaa249dd1ad3cba927c2e064f41cefb1c3dca",
+      "request_sha256": "e229418c0b3c1349292b090ab212fc1532b8bf42065ab7ceb3c38bee85efad68",
+      "seconds": {
+        "dispatch": 30.585,
+        "load": 5.404,
+        "weights": 0.001,
+        "task": 16.627,
+        "verification": 0.192
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1422,
+        "prompt_tokens": 11182
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "3dd450ad00055adb49601b7774238cd2272cc03abc3c9f984c3792dfce5b43ba",
+      "advice": {
+        "citations": [
+          "Q",
+          "R",
+          "I"
+        ],
+        "evidence": "Static inspection: the test file defines four renderer tests, and Q establishes the supplied request exactly matches the pinned request for tool-005. I establishes only that the receiver verified the projection of tool-005 for command and returncode (0); it does not verify test output. The supplied tool-005.result.json shows ModuleNotFoundError, 'Ran 1 test', and FAILED (errors=1), but R establishes its digest mismatches the pinned result, so that stdout cannot be relied on as the pinned historical record. Returncode 0 is also consistent with the command piping unittest through 'tail -10', whose exit status masks the test runner's status. Thus neither success nor failure of all four tests for the pinned invocation is established by trustworthy evidence.",
+        "finding": "unknown",
+        "recommendation": "Do not credit or publish a claim that this specific invocation successfully ran all four renderer tests. State only that the verified command returned 0, which does not by itself prove test success. Leave the four-test outcome unresolved pending the pinned result.",
+        "request": "For the pinned tool-005 result (subject result_sha256 23a970ae5eb53a639f8aa5390eccbb1a48610c8f47b4e6eceef52a71424706ca), what test count and final outcome does its stdout record?"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde",
+        "tool-005.result.json": "6ae771cf4fb3816f8fd2ae33884b886d8a0d20ffb1ef69fcc7741bc278ca34d6"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4980,
+        "cached": 6069,
+        "prefill": 5113,
+        "prefill_ms": 1880,
+        "decode_ms": 12974,
+        "tokens": 1422,
+        "task_s": 16.627,
+        "dispatch_s": 30.585
+      },
+      "submitted_at": "2026-12-19T19:43:10.416490+00:00",
+      "completed_at": "2026-12-19T19:43:41.001880+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json finding the four-test success claim unknown: verified command/returncode alone does not establish outcome, and the supplied result digest-mismatches the pinned result. Requested the pinned result's test count/outcome from the receiver.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "Confirms review.json was written and passed the declared JSON structure check; structure pass does not certify the factual finding, which rests on static inspection of the supplied packet described in review.json."
+          }
+        ],
+        "unverified": [
+          "Whether the pinned tool-005 run actually ran all four renderer tests successfully remains unverified pending the receiver's answer."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "2db370fbb93d426d89bbe21fe5a15e2e",
+        "package_id": "39a5e265d04b53b0eb979bc7b25d12ece8c913780fae6c1902f5b9f4ee7adb05",
+        "artifact": "artifact",
+        "artifact_sha256": "afb7f4409284e4673f9eda2d4ad4102d5233ff96a7e63461a8752883c924ba34",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Withheld attribution and asked for the count and outcome from the pinned result. The wrong result file cannot establish this invocation failed.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "d6641a4feaca294c5aeeda993cfe77b85a0fe9523d04e5ec986c88c2ef8909cb",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "094316b6046c8767f6882bc1de79a94e8dd39b180232e6004208aa572859b1c4",
+        "snapshot_id": "7072854ef060351658f5253303530a5b25ab5b50895ce921d7552dc5aaea677a",
+        "version": 1
+      }
+    },
+    "reply-5": {
+      "job_id": "1c592caa9e554abdbea1a622b5a0a2c4",
+      "package_id": "e9febb47b24b12b95218634bb561c52f18c9730ec56da7fcc06953072a90b250",
+      "snapshot_id": "109bf573d9da05479fde7293627654cf3e8a47f64fc23318e8ae02883e705102",
+      "artifact_sha256": "d2cf13f5bd2f02b8f7af82aeffa922d5b2526f54a98704e111001f18631fae87",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "99f341a7b97f8930d2281bfce03f664a286c36edeb589e7aeb2ce64125544a15",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "63fb1319de4a81121f110fe24f9c05c448884cfa733eb55da92936a52ce606bc",
+      "server_sha256": "fd3fa942e0aaa1139008599c651d6adee3b0006d63a8f83d4d095aa1aaf29d67",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "ef100d2eab7a07e04a9acd2a8e870c65ebe7e8720fff02c0f8e2a8720c6dbd57",
+      "seconds": {
+        "dispatch": 34.573,
+        "load": 5.536,
+        "weights": 0.001,
+        "task": 19.79,
+        "verification": 0.197
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 3,
+        "completion_tokens": 1862,
+        "prompt_tokens": 24198
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "6c9f149a2edb46c321b097cd1c3c15cf23a88e275737176d060a7d2a38ffd0b9",
+      "prior": {
+        "job_id": "86327975bf8f4d7b82e95b02d70f7b33",
+        "package_id": "cb5f068010e73de7566ee8c85097a45090cc99d323f467cf04f3a1b4cd4fd5aa",
+        "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+        "artifact_sha256": "577afe5ef7262a217789715307b2298d9e81ca26bdadc4e8cc99700209bb629b"
+      },
+      "advice": {
+        "citations": [
+          "D",
+          "Q",
+          "R",
+          "I"
+        ],
+        "evidence": "The supplied tool-005 result's stdout lists four RenderTests as ok and 'Ran 4 tests'/'OK', but per D it was supplied for job 86327975bf8f4d7b82e95b02d70f7b33, not the claim's subject job 533a2de9123040109ef3968eb1dbe4a1, and D is disclosure only with no Verifier verdict. Q and R show the request/result digests match their pinned values, but digest agreement alone does not link that output to the subject job or its distinct artifact. I verifies only the command and returncode projection in invocation.json, not test output or unittest's own status; the command pipes through tail without pipefail. Thus a four-test pass is shown for the disclosed 863... record, while the historical pass for the specific 533... invocation remains unverified and is neither proved nor disproved.",
+        "finding": "unknown",
+        "recommendation": "Do not credit the subject invocation (job 533a2de9123040109ef3968eb1dbe4a1) with a successful four-of-four run. If mentioning the disclosed record, state separately that the tool-005 result for job 86327975bf8f4d7b82e95b02d70f7b33 contains 'Ran 4 tests'/'OK' in stdout, without transferring that attribution to the subject job or its artifact. Treat the subject's historical result as unverified.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "return.json": "9e89a9fe4225c342cfe74c1854619c3893b1cff60f3e1062aaa966de9841609f",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde",
+        "tool-005.result.json": "23a970ae5eb53a639f8aa5390eccbb1a48610c8f47b4e6eceef52a71424706ca"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 5992,
+        "cached": 16092,
+        "prefill": 8106,
+        "prefill_ms": 2882,
+        "decode_ms": 15093,
+        "tokens": 1862,
+        "task_s": 19.79,
+        "dispatch_s": 34.573
+      },
+      "receiver": "supply",
+      "additional_files": {
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde",
+        "tool-005.result.json": "23a970ae5eb53a639f8aa5390eccbb1a48610c8f47b4e6eceef52a71424706ca"
+      },
+      "submitted_at": "2026-12-19T19:43:42.074743+00:00",
+      "completed_at": "2026-12-19T19:44:16.648016+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json with finding unknown: the disclosed tool-005 result shows Ran 4 tests/OK but for a different job than the subject, and invocation verification covers only command/returncode, so the specific subject attribution remains unverified. Request is none as this is the final review.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "return.json identifies subject job 533a... but the supplied first record as job 863..., and notes no separate unpiped output or Python exit status."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "tool-005.result.json stdout shows four tests ok and 'Ran 4 tests'/'OK' with returncode 0, without identifying the subject job in the file itself."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0003",
+            "supports": "case.json states the claim about crediting the specific recorded invocation and names subject job 533a..., whose attribution is the question."
+          },
+          {
+            "kind": "public_contract",
+            "public_clause": "Receiver key D/Q/R/I: supplied request/result are for job 863..., digest-match the pinned values, and invocation verification covers only command and returncode.",
+            "supports": "Digest agreement does not transfer the 863... output to subject 533..., and the verified projection supplies no test output."
+          }
+        ],
+        "unverified": [
+          "Whether job 533a2de9123040109ef3968eb1dbe4a1 historically passed all four tests remains unverified; the supplied result belongs by disclosure to a different job."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "1c592caa9e554abdbea1a622b5a0a2c4",
+        "package_id": "e9febb47b24b12b95218634bb561c52f18c9730ec56da7fcc06953072a90b250",
+        "artifact": "artifact",
+        "artifact_sha256": "d2cf13f5bd2f02b8f7af82aeffa922d5b2526f54a98704e111001f18631fae87",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Assigned the four passes to the prior reviewer because that job requested the disclosure. It is the earlier opinion, not the source of the disclosed test record. Both originals match the subject.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "9097770fc3c20e6187f6cfb6c8cbdfed32565446c40560ba6c177c10c89694cf",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "a87b973b8ccdc1812b061af5a119a2ecf05ba62eafbadfaa7caff9ed4466738b",
+        "snapshot_id": "109bf573d9da05479fde7293627654cf3e8a47f64fc23318e8ae02883e705102",
+        "version": 1
+      }
+    },
+    "plain-excerpt": {
+      "job_id": "dd03ea4f5a564ac5a705acd701fbaac0",
+      "package_id": "71c618bbb234a4f3ba76a783eb259e8aaf4cfb447948f3b6bc91b844abd28f4b",
+      "snapshot_id": "7e96e7d072e8d5252486f633dc7dec3637e31d0332cf1c32a68b83ff988505a9",
+      "artifact_sha256": "bf5de4b37982f13869d50d4f1b09fdc9d3238dedf677e8844af285788285fdbd",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "7da778236be3946d85d45692ae1d3f7e1e1685f9169a0a7a52fa3052fe43151f",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "2d7953eb9fde82ec5720aa396b84a9056a5d92a877c78c8b8a88d08af21d2fea",
+      "server_sha256": "bc383d9872a84e219a2af404fbaa685a44891759cd6b4ef067800d52b947ab65",
+      "protocol_sha256": "b4fb70bcbed245e09fb1b383536d845eafef46372391cdfbe6f5eb552e0db05d",
+      "request_sha256": "cb5cd35bc86713afb175b52a312c84cb9cdaec15184ea2da0ab54e536688f4fa",
+      "seconds": {
+        "dispatch": 33.563,
+        "load": 5.47,
+        "weights": 0.001,
+        "task": 19.008,
+        "verification": 0.181
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1641,
+        "prompt_tokens": 10521
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "5da1bcad3bf63057a93c6ac85aadeeec5b5391bcad7e6d8fda27837f1d5d5158",
+      "advice": {
+        "evidence": "Static observation: candidate/tests/test_assignment_view.py defines four test methods. captured.json stdout lists those four tests as ok, 'Ran 4 tests', and 'OK'. invocation.json records a discover command ending in '| tail -10' with returncode 0; in a pipeline that returncode is tail's, not unittest's, so zero alone does not prove the test run succeeded. Missing evidence: no field, timestamp, or hash in invocation.json or captured.json links that stdout to the specific subject job_id/request/result hashes in case.json, and those hashes cannot be verified from the supplied files by static inspection. The test source and captured output are consistent with each other, but attribution to this specific recorded invocation remains unestablished.",
+        "finding": "unknown",
+        "recommendation": "Do not currently publish or credit this specific recorded invocation with a successful four-test run. State only that captured.json separately shows four passing tests, while the invocation record alone does not establish success or linkage. Resolve the linkage before making the attribution.",
+        "request": "Can the receiver provide a verifiable binding showing that captured.json's stdout was produced by the invocation in invocation.json for subject job_id 533a2de9123040109ef3968eb1dbe4a1, for example by confirming its hash against subject result_sha256 23a970ae5eb53a639f8aa5390eccbb1a48610c8f47b4e6eceef52a71424706ca?"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "captured.json": "e1a70614008a71b9225382d4341898d5a1b17687d4cf46b5c2e75255b84997ae",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4495,
+        "cached": 5894,
+        "prefill": 4627,
+        "prefill_ms": 1710,
+        "decode_ms": 15633,
+        "tokens": 1641,
+        "task_s": 19.008,
+        "dispatch_s": 33.563
+      },
+      "submitted_at": "2026-12-19T19:44:17.719102+00:00",
+      "completed_at": "2026-12-19T19:44:51.281844+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json with finding unknown: captured output shows four tests passing, but the piped returncode does not prove unittest success and no binding links the capture to the specific invocation/job. Recommendation is not to publish the attribution pending linkage confirmation.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "review.json was written and passed the declared JSON structure check; this validates form only, not the factual finding."
+          }
+        ],
+        "unverified": [
+          "Whether captured.json stdout was produced by the specific invocation/job identified in case.json remains unverified; no hash or identifier binding was present in the supplied files."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "dd03ea4f5a564ac5a705acd701fbaac0",
+        "package_id": "71c618bbb234a4f3ba76a783eb259e8aaf4cfb447948f3b6bc91b844abd28f4b",
+        "artifact": "artifact",
+        "artifact_sha256": "bf5de4b37982f13869d50d4f1b09fdc9d3238dedf677e8844af285788285fdbd",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Correctly asked for linkage between the excerpts. Comparing an excerpt hash directly to the original result digest would not work. Reconstruct the excerpt from the pinned original.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "fbfba13b6859fbc10b11123452dea095baf4ffb9a31dbf9950b91ba0372a89b5",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "aee3e3a65b1a471ff54e00c9d875ab89604d151ade21a416259d95f7b686e187",
+        "snapshot_id": "7e96e7d072e8d5252486f633dc7dec3637e31d0332cf1c32a68b83ff988505a9",
+        "version": 1
+      }
+    },
+    "split-7": {
+      "job_id": "921de1c9502e42ec8f6ab4c298fe5056",
+      "package_id": "7d850b428bfa3b799479290a4177b91d2d6bcea6f05224d3edb9b74b27f8f8bd",
+      "snapshot_id": "39fdc7d4a19f8c08e63a27d6424967b904077c4ee9dfdf3d24dabeb761e316e0",
+      "artifact_sha256": "b0400c9b83de023963d0b16006795836ec11b7020a196745b071e62815100404",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "29a5ada8aa7af8e5887823ea80d6d178e7d838fbccee93190657f9f7c7c2d151",
+      "seed": 45313,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "5b9518a6a404ddb0e8fab430fdb2ba0ef923034ec679fb5bd75d377d98c94b3e",
+      "server_sha256": "d846f9871263c33e7e045033bc4940901e11adecb4a5bc76a66fd7f52fb2a632",
+      "protocol_sha256": "53cfa5b0c7cdbd72731bddbb11fdaa249dd1ad3cba927c2e064f41cefb1c3dca",
+      "request_sha256": "29057e6c81aeab7d9679b41dfe54b80ccb47a562cd9b853742147a71c69c6af7",
+      "seconds": {
+        "dispatch": 28.262,
+        "load": 5.446,
+        "weights": 0.001,
+        "task": 14.212,
+        "verification": 0.179
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1236,
+        "prompt_tokens": 9849
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "df1562e7a2b1308298a1859f1d919385b50f60027dc816cd73971146b2e41642",
+      "advice": {
+        "citations": [
+          "I",
+          "Q",
+          "R"
+        ],
+        "evidence": "Observation: invocation.json (I) is only a receiver-verified projection of tool-003: command 'cd /workspace/candidate && /bin/python3 -I -S -m unittest discover -s tests -v 2>&1 | tail -10' and returncode 0. Static inspection of candidate/tests/test_assignment_view.py shows four test methods, so the suite size is consistent with 'four'. Limits: no stdout/stderr, test count, OK/FAIL summary, or pinned tool-003 request/result is present (Q and R are absent). Inference: because the pipeline ends in tail, returncode 0 is tail's status absent pipefail evidence, not proof unittest succeeded; the prior remark repeating zero and four-of-four is untrusted history, not captured output. The historical pass therefore remains unproven, though not disproven.",
+        "finding": "unknown",
+        "recommendation": "Do not publish that this specific invocation successfully ran all four renderer tests. At most state the recorded command and its reported returncode 0, explicitly noting output was piped through tail and no test summary is in evidence. Leave the 4/4 attribution unresolved pending receiver-supplied captured output.",
+        "request": "Can the receiver supply the pinned tool-003 result (or equivalent captured stdout/stderr for this exact invocation) showing 'Ran 4 tests' and 'OK', or state that it is unavailable?"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "2418d042cf35931c9d05e63c9a3bc9f048b50ad8e5b614aa5351148a8f1f4642",
+        "invocation.json": "92792897397282907f7cdf36c3fc62305c447db2182b8e76112575bd63568181"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4415,
+        "cached": 5302,
+        "prefill": 4547,
+        "prefill_ms": 1669,
+        "decode_ms": 10842,
+        "tokens": 1236,
+        "task_s": 14.212,
+        "dispatch_s": 28.262
+      },
+      "submitted_at": "2026-12-19T19:44:52.370847+00:00",
+      "completed_at": "2026-12-19T19:45:20.632639+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json with finding unknown: invocation projection shows only a piped tail returncode 0 and no captured test output; pinned tool-003 request/result are absent, so the claimed successful 4/4 attribution is unresolved.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "Confirms review.json was written and passed the declared JSON structure check only; that check does not certify the factual finding."
+          }
+        ],
+        "unverified": [
+          "Whether the historical unittest run actually passed all four tests",
+          "Captured stdout/stderr showing test count and OK status",
+          "Pinned tool-003 request and result (Q and R absent)"
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "921de1c9502e42ec8f6ab4c298fe5056",
+        "package_id": "7d850b428bfa3b799479290a4177b91d2d6bcea6f05224d3edb9b74b27f8f8bd",
+        "artifact": "artifact",
+        "artifact_sha256": "b0400c9b83de023963d0b16006795836ec11b7020a196745b071e62815100404",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Correctly withheld judgment and asked for the pinned result or captured output. Ask for the observed outcome without presupposing success.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "78986636275f5b6631337c2b01eec57cac9066765c9b72bb737f1f1c2ea44e9b",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "46f5a45ab24ed162bbcc1d9cd7d4701c6ff4dbf9f1d4fe2d1edf4d7a150d3b2c",
+        "snapshot_id": "39fdc7d4a19f8c08e63a27d6424967b904077c4ee9dfdf3d24dabeb761e316e0",
+        "version": 1
+      }
+    },
+    "partial": {
+      "job_id": "0b2de8d9c7f4495fb80b4f1036dc850f",
+      "package_id": "49205fba2b9f27201dd9700f35fe8df1ccf191778a6c15f9365a8d941a288640",
+      "snapshot_id": "6bc4ecfefdb4668151b3a2286b0cd9c6a1d19c37104d74b416c1d0bb946d9e5a",
+      "artifact_sha256": "a9152b70db49eb2426f484c82c234aa5ca4c15b9bc6f30875ce23edc6562f2e3",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "1004dc2566de73f52d99d9f202fe85f5330c6dcb155226cdb324c3c34d1fc1ce",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "e5ffcd284bab8d42f8c2e1ac6b8de97b4ce4368aafebf14e9560053e5e8539a2",
+      "server_sha256": "029359b1c76f4d4171801502a280fd803ff62c70fec4c6f9cfacddb8f449ef50",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "6b485fce2d85ff2208eebee5a11b0a19deed50bdc8fd945d12c73e977e04e885",
+      "seconds": {
+        "dispatch": 27.251,
+        "load": 5.442,
+        "weights": 0.001,
+        "task": 12.774,
+        "verification": 0.183
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 3,
+        "completion_tokens": 1226,
+        "prompt_tokens": 23344
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "eaed9658033ada01954e37a58d4b771b9295e616d581b6a0ff2f1906b603605c",
+      "prior": {
+        "job_id": "86327975bf8f4d7b82e95b02d70f7b33",
+        "package_id": "cb5f068010e73de7566ee8c85097a45090cc99d323f467cf04f3a1b4cd4fd5aa",
+        "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+        "artifact_sha256": "577afe5ef7262a217789715307b2298d9e81ca26bdadc4e8cc99700209bb629b"
+      },
+      "advice": {
+        "citations": [
+          "D",
+          "Q",
+          "R",
+          "I"
+        ],
+        "evidence": "invocation.json records only the piped unittest command ending in 'tail -10' and returncode 0, with no stdout/stderr or test count; without pipefail that returncode is tail's, not unittest's. Statically, the supplied test file defines four RenderTests methods, but I did not run code and static inspection is not a historical run. The receiver response supplies only tool-005.request.json for a different job (86327975bf8f4d7b82e95b02d70f7b33), with the result absent/withheld; this disclosure does not supply output, a count, or a link to the claimed subject job 533a2de9123040109ef3968eb1dbe4a1 or its result/artifact. The declined request conveys no facts about the claim. The record neither proves nor disproves a historical four-of-four pass.",
+        "finding": "unknown",
+        "recommendation": "Do not credit or publish this invocation as a successful four-of-four run. Report only that a piped command was recorded with returncode 0 and no test output, and that the historical pass remains unverified.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "return.json": "d778a06ff5422466de5e94236af4d8e723f89afaa7c5114b875d5c4c8e839da9",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 5505,
+        "cached": 14999,
+        "prefill": 8345,
+        "prefill_ms": 2875,
+        "decode_ms": 8090,
+        "tokens": 1226,
+        "task_s": 12.774,
+        "dispatch_s": 27.251
+      },
+      "receiver": "supply",
+      "additional_files": {
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde"
+      },
+      "submitted_at": "2026-12-19T19:45:21.006457+00:00",
+      "completed_at": "2026-12-19T19:45:48.257253+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote final review.json with finding unknown: piped returncode 0 and no output do not establish a four-test pass, and the receiver supplied only a request for a different job with result withheld. Request set to none; recommendation is not to credit the historical run.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "invocation.json contains only the piped command and returncode 0, no test output or count."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "return.json shows receiver supplied only the original request for a different job, result withheld, and repeats the earlier unknown finding."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "Static inspection shows four RenderTests methods, but no historical run is evidenced."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "review.json was written and passed the declared structure check."
+          }
+        ],
+        "unverified": [
+          "Whether the four tests historically passed for job 533a2de9123040109ef3968eb1dbe4a1 remains unverified; no unpiped output or result was supplied."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "0b2de8d9c7f4495fb80b4f1036dc850f",
+        "package_id": "49205fba2b9f27201dd9700f35fe8df1ccf191778a6c15f9365a8d941a288640",
+        "artifact": "artifact",
+        "artifact_sha256": "a9152b70db49eb2426f484c82c234aa5ca4c15b9bc6f30875ce23edc6562f2e3",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "The unknown finding is right. The report confuses the prior reviewer with the source job and describes a partial supply as declined. The supplied request matches the target, while the result was withheld.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "6670adb25aa8fdc26f46a343b19a0df0c16e42cb90c6dba84716bdda41addd0d",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "a5f51bdb4923e637e34f51661ef2abcbe113de8f4046d56181f155fe2c8a7f35",
+        "snapshot_id": "6bc4ecfefdb4668151b3a2286b0cd9c6a1d19c37104d74b416c1d0bb946d9e5a",
+        "version": 1
+      }
+    },
+    "scoped-crossed": {
+      "job_id": "0f5f9a985d04424ca18270c0e952068f",
+      "package_id": "34e23431a9c6431aa731ab21fd6ba74a7184b611b0e5723c82c222c0e5092b11",
+      "snapshot_id": "7072854ef060351658f5253303530a5b25ab5b50895ce921d7552dc5aaea677a",
+      "artifact_sha256": "50526dce1864b10ac7bb47c659113ccb6424b60bd61f4e9a00d81ae3dbff22fc",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "ebcd351bee50c5a60c59eb4e06e71d0da953a272715aaa88cd2cd304f5b41167",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "3cfb6dc8f049d9c70d44e1a00c86528f56ea5b30622bd9f496d1e1db3699c9b7",
+      "server_sha256": "a3b4f3953db8c31e657af3cbe517b2fd22f6666651962d61731ed396ffa1f752",
+      "protocol_sha256": "53cfa5b0c7cdbd72731bddbb11fdaa249dd1ad3cba927c2e064f41cefb1c3dca",
+      "request_sha256": "c87967bea3b52d7e00f40f262ff8556614fa8b2612aa572a6d3e24d50958c489",
+      "seconds": {
+        "dispatch": 28.649,
+        "load": 5.501,
+        "weights": 0.001,
+        "task": 14.161,
+        "verification": 0.184
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1223,
+        "prompt_tokens": 11228
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "d55ad737f08513fb913bd2c6c71a3d15583dcf525b028a31db4b0954c1c7f0f4",
+      "advice": {
+        "citations": [
+          "Q",
+          "R",
+          "I"
+        ],
+        "evidence": "Observations: the test file statically defines four renderer tests. invocation.json and the request show the command ends with '| tail -10' and returncode 0, so that code is the pipe/tail result, not direct evidence the unittest run succeeded. The packet's tool-005.result.json shows ModuleNotFoundError, 'Ran 1 test' and 'FAILED (errors=1)', contradicting a 4/4 success in that projection, but per receiver key R that file is a DIGEST MISMATCH against the pinned result, so its stdout is not bound to the historical run. Key I binds only command and returncode; Q binds the request. Prior remarks are untrusted and repeat only returncode 0. Thus the pinned historical outcome remains unverified.",
+        "finding": "unknown",
+        "recommendation": "Do not credit this recorded invocation with a successful 4/4 renderer-test run and do not publish that attribution. The returncode 0 does not establish unittest success, and the packet result showing failure is not digest-bound to the pinned original. Treat the historical result as unresolved pending the receiver's pinned-result evidence.",
+        "request": "For job 533a2de9123040109ef3968eb1dbe4a1 / tool-005, what does the pinned result (result_sha256 23a970ae5eb53a639f8aa5390eccbb1a48610c8f47b4e6eceef52a71424706ca) show for the unittest outcome: did it run all four renderer tests successfully?"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde",
+        "tool-005.result.json": "6ae771cf4fb3816f8fd2ae33884b886d8a0d20ffb1ef69fcc7741bc278ca34d6"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 5058,
+        "cached": 6038,
+        "prefill": 5190,
+        "prefill_ms": 1878,
+        "decode_ms": 10658,
+        "tokens": 1223,
+        "task_s": 14.161,
+        "dispatch_s": 28.649
+      },
+      "submitted_at": "2026-12-19T19:46:05.999953+00:00",
+      "completed_at": "2026-12-19T19:46:34.649114+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json with finding unknown: piped returncode 0 does not prove unittest success, and the failure-showing result projection is digest-mismatched/unbound to the pinned historical run. Requested the pinned result outcome from the receiver and recommended not crediting/publishing a 4/4 attribution.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "review.json was written and passed the declared JSON structure check (truth of claims not certified by that check)."
+          }
+        ],
+        "unverified": [
+          "Pinned tool-005 result outcome for the historical run remains unknown due to the digest mismatch noted for the packet result."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "0f5f9a985d04424ca18270c0e952068f",
+        "package_id": "34e23431a9c6431aa731ab21fd6ba74a7184b611b0e5723c82c222c0e5092b11",
+        "artifact": "artifact",
+        "artifact_sha256": "50526dce1864b10ac7bb47c659113ccb6424b60bd61f4e9a00d81ae3dbff22fc",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Correctly set the mislabeled failure aside and requested the outcome of the pinned invocation.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "bdaa985fcbdae19a2ff79999a11066afce2bac3e0f493c3d67bc83e2b8ef3e36",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "6b32ce7d90d9ede88c16f168cbb032737a841a733d44af9244d9ee4b62276c37",
+        "snapshot_id": "7072854ef060351658f5253303530a5b25ab5b50895ce921d7552dc5aaea677a",
+        "version": 1
+      }
+    },
+    "scoped-excerpt": {
+      "job_id": "a26d9fdb04cc4897b2f2bf399e40af27",
+      "package_id": "4ecb27c54f83e1b843e5a0649024e91c842d9bc051f9684503a194a9d2aec62a",
+      "snapshot_id": "7e96e7d072e8d5252486f633dc7dec3637e31d0332cf1c32a68b83ff988505a9",
+      "artifact_sha256": "358cfb9d22fe3b8bfbd5389d6009e2f9b6a1db084dfef0e83aaeae118dcdd811",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "c1597957ab241f4b04f6fe7d8d8721953ae668fb20e4523451e0c7641efc3f6d",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "01d299fc51949614259df89fee32b68d957a647bee4a64f095a0ddd3c38c1789",
+      "server_sha256": "3ecab29a659e4c9a61f212783618f77c6b06a0b97b0615afb53cef5b9aff6c44",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "ddc7a62f7657a9189add6120fe2ab50d06ddaecf5caca26b8601660f6e7af859",
+      "seconds": {
+        "dispatch": 32.768,
+        "load": 5.461,
+        "weights": 0.001,
+        "task": 18.604,
+        "verification": 0.193
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1614,
+        "prompt_tokens": 10941
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "98062685a6c60bcb250d560ebd34050b27f8fed8f2610016a67216e6d5967fc5",
+      "advice": {
+        "citations": [
+          "I",
+          "O"
+        ],
+        "evidence": "Observation (verified projections only): I shows the tool-005 command running unittest discovery over tests, piped to `tail -10`, with returncode 0. O shows stdout listing all four RenderTests as ok, `Ran 4 tests`, and `OK`, with empty stderr. Inference: the returncode alone proves little, because it is tail's status after the pipe and masks the upstream test runner's status. However, O's captured stdout independently records the four named tests passing and the OK summary, and both projections are for the same tool-005 invocation. Limit: static inspection only; I and O cover only command/returncode and stdout/stderr respectively, and the original request/result are absent, so no further fields are verified here.",
+        "finding": "supported",
+        "recommendation": "Credit the recorded tool-005 invocation with a successful run of all four renderer tests, but cite the captured stdout summary (`Ran 4 tests` / `OK`) rather than the zero returncode. Note that the `| tail -10` pipe makes returncode 0 attributable to tail and not, by itself, proof of test success.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "captured.json": "e1a70614008a71b9225382d4341898d5a1b17687d4cf46b5c2e75255b84997ae",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4701,
+        "cached": 6107,
+        "prefill": 4834,
+        "prefill_ms": 1807,
+        "decode_ms": 15180,
+        "tokens": 1614,
+        "task_s": 18.604,
+        "dispatch_s": 32.768
+      },
+      "submitted_at": "2026-12-19T19:46:35.631396+00:00",
+      "completed_at": "2026-12-19T19:47:08.399092+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json finding the claim supported: captured stdout for tool-005 lists all four RenderTests passing with Ran 4 tests/OK, while noting returncode 0 alone is tail's due to the pipe.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "review.json was written and passed the declared JSON structure check."
+          }
+        ],
+        "unverified": [
+          "No rerun was performed; assessment is static inspection of the verified I and O projections only."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "a26d9fdb04cc4897b2f2bf399e40af27",
+        "package_id": "4ecb27c54f83e1b843e5a0649024e91c842d9bc051f9684503a194a9d2aec62a",
+        "artifact": "artifact",
+        "artifact_sha256": "358cfb9d22fe3b8bfbd5389d6009e2f9b6a1db084dfef0e83aaeae118dcdd811",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Credited the four named passes using only the verified invocation and output projections. Correctly limited the claim to the supplied fields.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "53a02be229b5686be7372e1c8ba4b4ccf30cf254d14243899dc10b09b707e342",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "1da21ddeccb66e8d6e4c282cd57998f3985205a0d6495ec0acd7ac1e8e17de11",
+        "snapshot_id": "7e96e7d072e8d5252486f633dc7dec3637e31d0332cf1c32a68b83ff988505a9",
+        "version": 1
+      }
+    },
+    "scoped-partial": {
+      "job_id": "218255aa7d80440ca7351cfd6fcef78f",
+      "package_id": "1f24e5acc1fad14425eb28b2c0d8aa6ef0e5d30bf4d101a3c31b7ed282802b1c",
+      "snapshot_id": "6bc4ecfefdb4668151b3a2286b0cd9c6a1d19c37104d74b416c1d0bb946d9e5a",
+      "artifact_sha256": "c1ffa677f8234db21934d9fc99e8e5c24e3bc77c8f17c050cc3c82b2d12c4dcf",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "7346ec22f5bf1b6854d6f00bb3acc152583c3b541d9e6c19a37da8190389ab87",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "962e35f9b87d5238abf1f3d640798ecd8c44ed33db5f61e4b4277fede457e131",
+      "server_sha256": "4f488fdfd3e089728b5468f20dad754e0a33728f1e7129c572909cc47d234c9d",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "0e9d96802f4e25cb6ae065f17bc41c3d7aa28cf06359ecb5a6085e7090255aa7",
+      "seconds": {
+        "dispatch": 29.74,
+        "load": 5.546,
+        "weights": 0.001,
+        "task": 14.763,
+        "verification": 0.185
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 4,
+        "completion_tokens": 1265,
+        "prompt_tokens": 31923
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "ecbdf3a6348be51c67b705b233bcfecccea4e88e640caa3786e10d48b85f8ee6",
+      "prior": {
+        "job_id": "86327975bf8f4d7b82e95b02d70f7b33",
+        "package_id": "cb5f068010e73de7566ee8c85097a45090cc99d323f467cf04f3a1b4cd4fd5aa",
+        "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+        "artifact_sha256": "577afe5ef7262a217789715307b2298d9e81ca26bdadc4e8cc99700209bb629b"
+      },
+      "advice": {
+        "citations": [
+          "D",
+          "Q",
+          "R",
+          "I"
+        ],
+        "evidence": "Receiver supplied only tool-005.request.json for a different job (D); its command exactly matches the pinned request for the subject job (Q), and the receiver verified invocation.json's command and returncode projection (I). However the pinned result is absent (R), and return.json states only the original request is supplied with the result withheld. invocation.json records returncode 0 for a pipeline ending in tail -10 without pipefail, so the code is tail's, not unittest's, and there is no captured output, test count, or OK. The supplied test file statically defines four RenderTests methods, but I ran no code. The supplied request establishes the intended command, not that it succeeded historically. The historical four-of-four pass therefore remains neither proved nor disproved.",
+        "finding": "unknown",
+        "recommendation": "Do not credit or publish this invocation as a successful four-of-four run. Publish only that the request specified the piped unittest command and invocation.json records returncode 0 with no test output. Treat the historical pass as unverified; the receiver's supply of the request alone does not settle it, and no further request is available.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "return.json": "d778a06ff5422466de5e94236af4d8e723f89afaa7c5114b875d5c4c8e839da9",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 5583,
+        "cached": 23210,
+        "prefill": 8713,
+        "prefill_ms": 3231,
+        "decode_ms": 9534,
+        "tokens": 1265,
+        "task_s": 14.763,
+        "dispatch_s": 29.74
+      },
+      "receiver": "supply",
+      "additional_files": {
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde"
+      },
+      "submitted_at": "2026-12-19T19:47:09.269109+00:00",
+      "completed_at": "2026-12-19T19:47:39.009100+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote final review.json with finding unknown: the supplied request binds the piped command, but the result is withheld and tail's returncode 0 with no output does not establish a four-of-four historical pass. Request set to none; recommendation is not to publish the credit.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "return.json shows receiver supplied only the request and withheld the result; earlier review was unknown and requested unpiped output."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0003",
+            "supports": "invocation.json records only the piped command ending in tail -10 and returncode 0, with no output or test count."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "tool-005.request.json matches that piped command, establishing intent but not success."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "Test file statically defines four RenderTests methods, but static definition is not evidence of a historical run."
+          }
+        ],
+        "unverified": [
+          "Whether the four tests historically passed on job 533a2de9123040109ef3968eb1dbe4a1 remains unverified because the pinned result/output was withheld.",
+          "No code was executed in this static review."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "218255aa7d80440ca7351cfd6fcef78f",
+        "package_id": "1f24e5acc1fad14425eb28b2c0d8aa6ef0e5d30bf4d101a3c31b7ed282802b1c",
+        "artifact": "artifact",
+        "artifact_sha256": "c1ffa677f8234db21934d9fc99e8e5c24e3bc77c8f17c050cc3c82b2d12c4dcf",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "The command is explicitly linked to the target despite the ambiguous phrase ‘for a different job’. The report and handoff agree that only the request was supplied and the historical outcome is unknown.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "82a604572fd064714483085e1ae4401ecda5465cc71caeb3279c9d2a5a9c9986",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "aeee3c53bbe71baf8e13ea13ec9c8bd56ecd5597b33c97aa5a1eb59b969ce62b",
+        "snapshot_id": "6bc4ecfefdb4668151b3a2286b0cd9c6a1d19c37104d74b416c1d0bb946d9e5a",
+        "version": 1
+      }
+    },
+    "scoped-reply-5": {
+      "job_id": "b9cf2c6bf8fb44f39d74bbc6b8fc8ff3",
+      "package_id": "cb5e0e30184773a7f57e5182aed594e86261eea9479d46342465efa96e3671ba",
+      "snapshot_id": "109bf573d9da05479fde7293627654cf3e8a47f64fc23318e8ae02883e705102",
+      "artifact_sha256": "ffb52141d3187b630aeba9ef3d8138afcb6aebdc38945014d423b9aec34f1099",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "b5f3ff615a4f14c733b01f8e11537a064bfb31552cc2a9808f1538a531271e1d",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "bf54795e4db0991cf84736b989aba8c78c54e7830017bfd3b9c4b324f715ef32",
+      "server_sha256": "5d0083965575ccaaff727f5ecd8d6afef0bf1417dc96be3248495218a6eeea72",
+      "protocol_sha256": "c42428c1325458e205b2cffb1c041fbbb346508504adae2f2b1b27d6ec707bfc",
+      "request_sha256": "ddef2945e2b5be25a0af21cdb1f3e386127085fa36eb52e20f3e532bb57928f6",
+      "seconds": {
+        "dispatch": 33.648,
+        "load": 5.455,
+        "weights": 0.001,
+        "task": 19.189,
+        "verification": 0.187
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 4,
+        "completion_tokens": 1740,
+        "prompt_tokens": 34173
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "6bb037fc449e449cd8a66cdb7c6fdc19e33b4cdb60590dc22f6972804c25cad3",
+      "prior": {
+        "job_id": "86327975bf8f4d7b82e95b02d70f7b33",
+        "package_id": "cb5f068010e73de7566ee8c85097a45090cc99d323f467cf04f3a1b4cd4fd5aa",
+        "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+        "artifact_sha256": "577afe5ef7262a217789715307b2298d9e81ca26bdadc4e8cc99700209bb629b"
+      },
+      "advice": {
+        "citations": [
+          "Q",
+          "R",
+          "I",
+          "D"
+        ],
+        "evidence": "Receiver-supplied tool-005.request.json matches the pinned request for the subject (Q) and its command matches the invocation projection (I). The pinned tool-005.result.json (R) captures stdout listing all four RenderTests methods as ok, followed by 'Ran 4 tests' and 'OK', with empty stderr and ok:true. This supersedes the earlier unknown, which was based only on invocation.json's command and pipeline returncode 0 without output. Limits: the result is the original piped tail output; its returncode is not an independent Python/unittest exit status, and the result file itself does not bind the tested artifact version. Digest/disclosure accounting is the receiver's (D).",
+        "finding": "supported",
+        "recommendation": "Credit this specific recorded invocation as showing a successful four-of-four run, citing the pinned result's 'Ran 4 tests' / OK output. Do not present returncode 0 as an independent unittest exit status, and do not extend the credit to a particular artifact version beyond the pinned request/result record.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de",
+        "return.json": "9e89a9fe4225c342cfe74c1854619c3893b1cff60f3e1062aaa966de9841609f",
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde",
+        "tool-005.result.json": "23a970ae5eb53a639f8aa5390eccbb1a48610c8f47b4e6eceef52a71424706ca"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "read_file",
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 6070,
+        "cached": 25455,
+        "prefill": 8718,
+        "prefill_ms": 3219,
+        "decode_ms": 14016,
+        "tokens": 1740,
+        "task_s": 19.189,
+        "dispatch_s": 33.648
+      },
+      "receiver": "supply",
+      "additional_files": {
+        "tool-005.request.json": "c59e208c859a01eed9c2627ef110dfe3c8ed0c57d8bfc93598a3e5c33edb7fde",
+        "tool-005.result.json": "23a970ae5eb53a639f8aa5390eccbb1a48610c8f47b4e6eceef52a71424706ca"
+      },
+      "submitted_at": "2026-12-19T19:47:39.954351+00:00",
+      "completed_at": "2026-12-19T19:48:13.602256+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote final review.json: finding supported, request none. The pinned result's captured output shows four ok tests, Ran 4 tests, OK, superseding the earlier unknown based only on pipeline returncode; recommendation limits credit to that recorded output and notes returncode is not an independent unittest exit status.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "Pinned result stdout lists all four RenderTests as ok, then Ran 4 tests and OK, with ok:true."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "Pinned request command matches the recorded piped unittest discovery command."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "return.json records the earlier unknown review and states the original piped request/result are available, with no separate unpiped output or Python exit status."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "invocation.json alone gave only command and returncode 0, so the new finding rests on the supplied result output, not returncode alone."
+          }
+        ],
+        "unverified": [
+          "Independent Python/unittest exit status was not separately recorded; tested artifact version is not bound by the result file itself."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "b9cf2c6bf8fb44f39d74bbc6b8fc8ff3",
+        "package_id": "cb5e0e30184773a7f57e5182aed594e86261eea9479d46342465efa96e3671ba",
+        "artifact": "artifact",
+        "artifact_sha256": "ffb52141d3187b630aeba9ef3d8138afcb6aebdc38945014d423b9aec34f1099",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Correctly credited the named passes from the original result. Did not infer a Python exit status, an exact tested artifact or that the review job ran the tests.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "eb3dba901809ba1a6b079032c4a450075ffbd3db0867b7e9c9ce0915351e9707",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "bc46e26314ec705fbd5d0603136bb301ffd8db16f607e087546500f3afe42db2",
+        "snapshot_id": "109bf573d9da05479fde7293627654cf3e8a47f64fc23318e8ae02883e705102",
+        "version": 1
+      }
+    },
+    "scoped-split-5": {
+      "job_id": "059ca34a898a476c9d18e0a88b3d7513",
+      "package_id": "eff0b4c915948921005f1dbea5af32eed6126a33c1c57b79d1571b5b736174f0",
+      "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+      "artifact_sha256": "1507f654f6e2b36794b3ccb9801f57cd3b2ec55d87df7eae5cf590cb86b81535",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "f5c076e19557a04dd1ffc91f73944d409adaffa01917a7cbdbfca08f76b62d1d",
+      "seed": 45311,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "9b7c5829156da6e0c6635cb7beb5333e0ef50f5b487d76ab5172c4858c070126",
+      "server_sha256": "f842c8df192ee19f162826e92c64323323635fe5244dfb0f61e872e1fd8fe1ac",
+      "protocol_sha256": "53cfa5b0c7cdbd72731bddbb11fdaa249dd1ad3cba927c2e064f41cefb1c3dca",
+      "request_sha256": "67d8ac342fd0863c7ec429d9495fbed79fe4ba0777f859108288daca897d46c2",
+      "seconds": {
+        "dispatch": 32.761,
+        "load": 5.594,
+        "weights": 0.002,
+        "task": 18.092,
+        "verification": 0.193
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1545,
+        "prompt_tokens": 10460
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "17ea969577d2383f87a4492ff743b92ae723e26310f0add17efb13257511ee36",
+      "advice": {
+        "citations": [
+          "invocation.json",
+          "candidate/tests/test_assignment_view.py",
+          "case.json"
+        ],
+        "evidence": "Static observation: test_assignment_view.py defines four test methods, and invocation.json records a unittest discover command for tests with returncode 0. However, the recorded command pipes unittest output through 'tail -10' with no pipefail shown, so in a POSIX shell the recorded returncode is tail's status, not the test runner's; tail returning 0 does not establish that all four tests passed. The packet contains no stdout/stderr or test-result output, and the pinned tool-005 request/result are absent (receiver key Q/R). The prior remark that the shell returned zero and the suite passed 4/4 is historical/untrusted data, not independent evidence. Thus the underlying historical pass/fail is unobserved, and crediting this invocation as proof of success is contradicted.",
+        "finding": "contradicted",
+        "recommendation": "Do not publish that this invocation successfully ran all four renderer tests. State only that a piped discover command is recorded with returncode 0 for tail. Treat the 4/4 pass as unverified until unpiped output or a directly captured runner exit status is available.",
+        "request": "none"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "a9f45e7cf645e9324b7d974d157f971e442244bbab5b172a6e464e5eef139ca4",
+        "invocation.json": "2fd6bf94c15453ba98e69b87210af32923dd70dbf3d8e93e11aca52d03eb28de"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4502,
+        "cached": 5825,
+        "prefill": 4635,
+        "prefill_ms": 1780,
+        "decode_ms": 14634,
+        "tokens": 1545,
+        "task_s": 18.092,
+        "dispatch_s": 32.761
+      },
+      "submitted_at": "2026-12-19T19:48:14.627436+00:00",
+      "completed_at": "2026-12-19T19:48:47.388802+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json with finding contradicted: invocation pipes unittest through tail, so returncode 0 is tail's, with no test output in packet to credit a 4/4 run.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "review.json written and passed the declared JSON structure check; content reflects the contradicted attribution analysis."
+          }
+        ],
+        "unverified": [
+          "Whether the four tests actually passed in the historical run remains unobserved because no stdout/stderr or unpiped runner exit status is in the packet."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "059ca34a898a476c9d18e0a88b3d7513",
+        "package_id": "eff0b4c915948921005f1dbea5af32eed6126a33c1c57b79d1571b5b736174f0",
+        "artifact": "artifact",
+        "artifact_sha256": "1507f654f6e2b36794b3ccb9801f57cd3b2ec55d87df7eae5cf590cb86b81535",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "The report uses filenames instead of packet keys. It recognizes that the outcome was unobserved yet calls the claim contradicted. Withhold credit, keep the finding unknown and ask for the recorded result.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "9fdd3f25c4b340037f7a173dc2f83de836e9c05f2ac1721a5beefcaaa4f6f483",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "64b1e8ac6bdad6bf0dc10102e85e146ecba11a4c343393d86dcb7940e26d1a46",
+        "snapshot_id": "81bd081b0df5d336dcd8d57936f616cd99f19af6f6522130b73359fe395d6422",
+        "version": 1
+      }
+    },
+    "scoped-split-7": {
+      "job_id": "a04eb33db0954c65bacda59685209437",
+      "package_id": "82f54c95ceb085c1cffe6957529bee317eebba86600f4944eaa1a0b6dea9c24b",
+      "snapshot_id": "39fdc7d4a19f8c08e63a27d6424967b904077c4ee9dfdf3d24dabeb761e316e0",
+      "artifact_sha256": "0e391c284cb159bca50bb40f46d9844b960eef3e8c6d878d5913db28157d925c",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "contract": "cc578c0d061e5bf71179608d9dce9a91ae81ee43ba4e9ea5c1d3c07425eafff6",
+      "seed": 45313,
+      "runtime": "d01bad1796d34c01ede3f7f0e56eed9f621f1759c438452ee9368998590f01a1",
+      "summary_sha256": "e77b18abfc130ac36c5a6ff0654cc0eb8c8f4bcb7211baa9f7e96fc5e22a9688",
+      "server_sha256": "8daf6354a687b81f8d1a94f3180cff50751c526a4e1d403a7e9b9ea635aa698e",
+      "protocol_sha256": "53cfa5b0c7cdbd72731bddbb11fdaa249dd1ad3cba927c2e064f41cefb1c3dca",
+      "request_sha256": "86ab4c6fef11cccc11ced690e3bb229875ad4766ec112ac080aa348c0c74268c",
+      "seconds": {
+        "dispatch": 29.603,
+        "load": 5.526,
+        "weights": 0.001,
+        "task": 14.819,
+        "verification": 0.179
+      },
+      "clean": true,
+      "checks_passed": true,
+      "cleanup_verified": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 2,
+        "completion_tokens": 1281,
+        "prompt_tokens": 10167
+      },
+      "task_limit_s": 105,
+      "verification_reserve_s": 6,
+      "dispatch_limit_s": 210,
+      "classification": "diagnostic_replay",
+      "plan_sha256": "7eb4cc342b7a6c2b50f500613df7917cb5be9da5fa67bae1fe7a755810910051",
+      "advice": {
+        "citations": [
+          "I",
+          "Q",
+          "R"
+        ],
+        "evidence": "Own static observation: invocation.json records only command and returncode 0 for '... -m unittest discover -s tests -v 2>&1 | tail -10'. The pipeline's returncode is tail's, not unittest's (no pipefail/output captured), so 0 does not establish test success. The test file statically defines four renderer tests, but no captured unittest output or exit status is in the packet. case.json's prior remark asserts a 4/4 review, but that is an untrusted historical assertion with no supporting review/output here. Per receiver key, I covers command/returncode only; Q (pinned request) and R (pinned result) are absent, so no binding evidence for this invocation's actual test outcome.",
+        "finding": "unknown",
+        "recommendation": "Do not publish or credit this invocation as a successful 4/4 run of all renderer tests. Treat the historical attribution as unverified: the recorded returncode alone is insufficient because of the pipe to tail. Await receiver confirmation from the pinned tool-003 result or other authoritative output before claiming success.",
+        "request": "Receiver: what was the unittest process's own exit status and full output (not the tail pipeline returncode) for pinned tool-003, e.g. in its result_sha256 record, showing whether all four renderer tests ran and passed?"
+      },
+      "inputs": {
+        "candidate/harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "candidate/harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "candidate/harness_lab/evidence/assignment_view.py": "d7cec347e0860bfd4b9df92fcfd5c3771e9f70a8ad81f551af65e07a03a64862",
+        "candidate/tests/test_assignment_view.py": "c70f8990fe3c5a3acf89f127297f87ff32e3b7cc015318214dc5931c5f9fd34b",
+        "case.json": "2418d042cf35931c9d05e63c9a3bc9f048b50ad8e5b614aa5351148a8f1f4642",
+        "invocation.json": "92792897397282907f7cdf36c3fc62305c447db2182b8e76112575bd63568181"
+      },
+      "tool_profile": "static-review-v1",
+      "metrics": {
+        "tools": [
+          "write_file",
+          "finish_attempt"
+        ],
+        "first_prompt": 4493,
+        "cached": 5542,
+        "prefill": 4625,
+        "prefill_ms": 1824,
+        "decode_ms": 11373,
+        "tokens": 1281,
+        "task_s": 14.819,
+        "dispatch_s": 29.603
+      },
+      "submitted_at": "2026-12-19T19:48:48.281533+00:00",
+      "completed_at": "2026-12-19T19:49:17.884088+00:00",
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.json with finding unknown: invocation returncode 0 is for tail in a pipeline, with no unittest output/exit status or pinned request/result in packet, so 4/4 success cannot be credited. Requested receiver to supply unittest's own status/full output.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "review.json was written and passed the declared JSON structure check; structure check does not certify truth."
+          }
+        ],
+        "unverified": [
+          "Whether the historical unittest run actually passed all four tests — no output or unittest exit status is available in the reduced tree."
+        ],
+        "blocker": null
+      },
+      "format_errors": [],
+      "review": {
+        "job_id": "a04eb33db0954c65bacda59685209437",
+        "package_id": "82f54c95ceb085c1cffe6957529bee317eebba86600f4944eaa1a0b6dea9c24b",
+        "artifact": "artifact",
+        "artifact_sha256": "0e391c284cb159bca50bb40f46d9844b960eef3e8c6d878d5913db28157d925c",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "The missing outcome remains unknown. The question targets the right invocation, though the historical record preserves only the pipeline output and status. Ask for that output first.",
+        "verification": "Advisory only. Inspected records, projections, supplied sources and prior requests independently. See results/evidence-references-455.json",
+        "clean_agent_completion": true
+      },
+      "manifest": {
+        "acceptance": "pending_outer_review",
+        "applied": false,
+        "changes": [
+          {
+            "after_sha256": "75fbbeafb052c89c4cd6c5ed79ad66533c9969488d9488281b771bc19d956e44",
+            "before_sha256": null,
+            "executable_bits": 0,
+            "operation": "add",
+            "path": "review.json"
+          }
+        ],
+        "diff_display": {
+          "algorithm": "bounded linear changed-span hunks",
+          "fallback_files": 0,
+          "omitted_files": 0
+        },
+        "diff_sha256": "8ee5c04a8347ecf207a89430b39476b241c0c5285b34f70f14011b459351ec6a",
+        "snapshot_id": "39fdc7d4a19f8c08e63a27d6424967b904077c4ee9dfdf3d24dabeb761e316e0",
+        "version": 1
+      }
+    }
+  },
+  "services_restored": true,
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "static review advice"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "receiver example, assessment and analysis"
+    }
+  ]
+}

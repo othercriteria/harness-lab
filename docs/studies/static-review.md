@@ -25,7 +25,7 @@ We repeated eight first reads from [the escalation study](maintainer-requests.md
 
 In the earlier sandbox reviews Glimmer asked for both missing source files. With the early log missing, it reproduced a failure and called the historical claim contradicted. This time it suspended judgment on **both** absent logs. Both requests asked for stronger evidence than the pipeline actually preserved.
 
-We answered three questions in fresh jobs. Glimmer kept the early outcome unknown after denial. It credited the later four passes from the recorded output while acknowledging that the pipeline hid the Python exit status. It used the supplied Harbor caller correctly, yet described the request as declined. That last mistake and the three in the table account for all four rejections. We would [let the receiver report mechanical facts](https://github.com/othercriteria/harness-lab/issues/455) and ask the reviewer to explain their significance.
+We answered three questions in fresh jobs. Glimmer kept the early outcome unknown after denial. It credited the later four passes from the recorded output while acknowledging that the pipeline hid the Python exit status. It used the supplied Harbor caller correctly, yet described the request as declined. That last mistake and the three in the table account for all four rejections. We [tried having the receiver report these facts](evidence-references.md) and asking the reviewer to explain their significance.
 
 ## Does a smaller interface save time?
 
