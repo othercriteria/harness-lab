@@ -127,6 +127,8 @@ def validate_runner(profile, runner, *, task=None):
         raise ValueError(
             f"{profile} requires a qualified task image: {sorted(VISION_TASKS)}"
         )
+    if runner == "terminus-2" and profile == GLIMMER_DFLASH:
+        return
     if runner == "pi" and profile in PI_REGISTRY_PROFILES:
         return
     if profile in (
@@ -137,7 +139,18 @@ def validate_runner(profile, runner, *, task=None):
         "worker-control",
     }:
         supported = "Worker or pi" if profile in PI_REGISTRY_PROFILES else "Worker"
+        if profile == GLIMMER_DFLASH:
+            supported = "Worker, pi or Terminus-2"
         raise ValueError(f"{profile} requires an explicit {supported} runner")
+
+
+def terminus_sampling(profile):
+    """Keep historical Terminus settings and split Glimmer options for LiteLLM."""
+    validate_runner(profile, "terminus-2")
+    if profile != GLIMMER_DFLASH:
+        return {"temperature": 0.6}, {}
+    sampling = registered_profile(profile)["sampling"]
+    return sampling, {k: v for k, v in sampling.items() if k != "temperature"}
 
 
 def worker_inference(profile, limits):

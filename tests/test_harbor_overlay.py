@@ -852,6 +852,9 @@ class HarborBudgetTests(unittest.TestCase):
                 )
                 profile.validate_runner(recipe, "worker")
                 for runner in (None, "terminus-2", "pi"):
+                    if runner == "terminus-2" and recipe == profile.GLIMMER_DFLASH:
+                        profile.validate_runner(recipe, runner)
+                        continue
                     if runner == "pi" and recipe in (
                         profile.INKLING_DSPARK7_PROFILES[0],
                         profile.SWIFT_DSPARK7_PROFILES[0],
@@ -873,6 +876,18 @@ class HarborBudgetTests(unittest.TestCase):
                     registry[recipe]["sampling"],
                 )
                 self.assertEqual(limits, {"context_capacity_tokens": 32768})
+
+    def test_terminus_sampling_matches_glimmer_and_preserves_historical_defaults(self):
+        profile = import_module("examples.harbor-terminus.worker_profile")
+        recipe = profile.GLIMMER_DFLASH
+        warm, extra = profile.terminus_sampling(recipe)
+        self.assertNotIn("temperature", extra)
+        self.assertEqual({"temperature": warm["temperature"], **extra}, warm)
+        self.assertEqual(warm, profile.registered_profile(recipe)["sampling"])
+        for old in (profile.QWEN_PROFILE, profile.INKLING_PROFILE):
+            self.assertEqual(profile.terminus_sampling(old), ({"temperature": 0.6}, {}))
+        with self.assertRaises(ValueError):
+            profile.terminus_sampling(recipe + "-vision")
 
     def test_larger_context_keeps_the_smaller_worker_recipe(self):
         profile = import_module("examples.harbor-terminus.worker_profile")

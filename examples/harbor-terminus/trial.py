@@ -38,6 +38,7 @@ from worker_profile import (
     loop_policy,
     model_name,
     starter_flags,
+    terminus_sampling,
     validate_runner,
 )
 
@@ -45,7 +46,7 @@ SMOKE_SECONDS = 600
 NATIVE_LAYOUT_SMOKE_SECONDS = 240
 
 
-def warm(origin, instruction, model, seed, reasoning):
+def warm(origin, instruction, model, seed, reasoning, sampling):
     template = (
         files("harbor.agents.terminus_2")
         .joinpath("templates/terminus-json-plain.txt")
@@ -59,7 +60,7 @@ def warm(origin, instruction, model, seed, reasoning):
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": 1,
         "seed": seed,
-        "temperature": 0.6,
+        **sampling,
         "cache_prompt": True,
         **reasoning,
     }
@@ -75,7 +76,7 @@ def warm(origin, instruction, model, seed, reasoning):
         "model": model,
         "seed": seed,
         "reasoning": reasoning,
-        "sampling": {"temperature": payload["temperature"]},
+        "sampling": sampling,
         "wall_seconds": time.monotonic() - started,
         "usage": result["usage"],
         "timings": result.get("timings"),
@@ -200,12 +201,14 @@ async def run_trial(root, args, parser):
             if args.worker_profile == QWEN_PROFILE
             else {}
         )
+        sampling, extra = terminus_sampling(args.worker_profile)
         warmup = warm(
             origin,
             root / "prepared" / task / "instruction.md",
             model,
             args.seed,
             reasoning,
+            sampling,
         )
         if args.worker_profile == QWEN_PROFILE:
             agent_config = {"import_path": "terminus_recovery:BoundedTerminus2"}
@@ -213,13 +216,15 @@ async def run_trial(root, args, parser):
             agent_config = {"import_path": "terminus_pacing:PacedTerminus2"}
         llm_options = {"seed": args.seed}
         if reasoning:
-            llm_options["extra_body"] = {**reasoning, "reasoning_budget_message": ""}
+            extra.update(reasoning, reasoning_budget_message="")
+        if extra:
+            llm_options["extra_body"] = extra
         agent_config.update(
             exclude_logs=["*"],
             model_name="openai/" + model,
             kwargs={
                 "api_base": origin + "/v1",
-                "temperature": 0.6,
+                "temperature": sampling["temperature"],
                 "record_terminal_session": False,
                 "model_info": {
                     "max_tokens": 32768,
