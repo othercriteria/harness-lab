@@ -24,6 +24,7 @@ class RepetitionControls(unittest.TestCase):
         code=0,
         timeout=10,
         interface=None,
+        wall_seconds=None,
     ):
         prefix = f"tool-{number:03}"
         request = {
@@ -36,7 +37,13 @@ class RepetitionControls(unittest.TestCase):
         result = self.root / f"{prefix}.result.json"
         result.write_text(
             json.dumps(
-                {"stdout": stdout, "stderr": "", "returncode": code, "stopped_by": None}
+                {
+                    "stdout": stdout,
+                    "stderr": "",
+                    "returncode": code,
+                    "stopped_by": None,
+                    "wall_seconds": wall_seconds,
+                }
             )
         )
         os.utime(result, (1000 + number, 1000 + number))
@@ -324,6 +331,7 @@ class RepetitionControls(unittest.TestCase):
             for j, c in enumerate("ABAB", 1):
                 self.exchange(4 * i + j, f"{c}{i}")
         report = analyze(self.root)
+        self.assertEqual(report["exact_repeats"]["revisit"], 42)
         for key in ("cycles", "recurrences"):
             self.assertEqual(len(report[key]), 20)
             self.assertTrue(report[key + "_truncated"])
@@ -335,3 +343,38 @@ class RepetitionControls(unittest.TestCase):
         self.trajectory([(3, "read"), (1, "read"), (1, "read")])
         [recur] = analyze(self.root)["recurrences"]
         self.assertIsNone(recur["repeat_seconds"])
+
+    def test_exact_repeats_partition_and_time(self):
+        self.exchange(1, "cmd", wall_seconds=12)
+        self.exchange(2, "cmd", wall_seconds=0.1)
+        self.exchange(4, "cmd", wall_seconds=0.2)
+        self.exchange(5, "cmd", "changed")
+        self.exchange(6, "cmd", wall_seconds=0.3)
+        self.exchange(7, "edit", mode="edit_file")
+        self.exchange(8, "cmd", wall_seconds=True)
+        self.exchange(10, "edit", mode="edit_file")
+        self.exchange(11, "cmd")
+        report = analyze(self.root)["exact_repeats"]
+        self.assertEqual(
+            report,
+            {
+                "total": 5,
+                "adjacent": 1,
+                "gap_only": 1,
+                "revisit": 3,
+                "timed": 3,
+                "known_wall_seconds": 0.6,
+            },
+        )
+        self.assertEqual(
+            analyze(self.root, include_commands=True)["exact_repeats"], report
+        )
+
+    def test_repeat_clock_counts_zero_and_rounds_only_the_sum(self):
+        timings = [9, 0, -1, "1", float("inf"), float("nan"), 0.0004, 0.0004]
+        for i, seconds in enumerate(timings, 1):
+            self.exchange(i, "poll", wall_seconds=seconds)
+        counts = analyze(self.root)["exact_repeats"]
+        self.assertEqual(counts["total"], 7)
+        self.assertEqual(counts["timed"], 3)
+        self.assertEqual(counts["known_wall_seconds"], 0.001)
