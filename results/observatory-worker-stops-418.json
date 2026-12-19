@@ -1,0 +1,99 @@
+{
+  "job_id": "ac3731d196364bd58a1fa5c34ae5fd02",
+  "package_id": "5086c07a6e6846cae9e5a3677cbd453bfa23f5fb18f13d56f09b3bc8b7efd645",
+  "snapshot_id": "14735c9b41c323498bdc3e723fa4c408d4e9f50758739307ce9941bf150d0c89",
+  "recipe_id": "apprentice-glimmer15-32k-medium-dflash7-v1",
+  "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+  "target_files": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "seed": 41801,
+  "task_ceiling_seconds": 210,
+  "worker_seconds": 32.31267657293938,
+  "read_usage": {
+    "direct_reads": 0,
+    "eligible_repeats": 0,
+    "enabled": true,
+    "explicit_rereads": 0,
+    "output_bytes_avoided": 0,
+    "repeats": [],
+    "suppressions": 0
+  },
+  "dispatch_seconds": 46.57336290599778,
+  "clean_completion": true,
+  "frozen_check_passed": true,
+  "cleanup_verified": true,
+  "original_artifact_sha256": "0111a22f96d21f6367b847abc8854170ef12097608d007f4b3092a6d286700f6",
+  "review": {
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "9207d90993bc2527c01d1d6d8cbab42e2a66bac4786702c9a64a7cae0770711d",
+    "clean_agent_completion": true,
+    "decision": "accepted_with_repairs",
+    "job_id": "ac3731d196364bd58a1fa5c34ae5fd02",
+    "notes": "Kept Glimmer test fixtures and negative controls. Added conflicting and stale receipt tests, asserted bounded reader access, clarified length-stop case and formatted.",
+    "package_id": "5086c07a6e6846cae9e5a3677cbd453bfa23f5fb18f13d56f09b3bc8b7efd645",
+    "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+    "verification": "Timed checks passed. Independent isolated replay passed eleven revised tests. See results/observatory-worker-stops-418.json."
+  },
+  "application": {
+    "applied": true,
+    "artifact_sha256": "9207d90993bc2527c01d1d6d8cbab42e2a66bac4786702c9a64a7cae0770711d",
+    "job_id": "ac3731d196364bd58a1fa5c34ae5fd02",
+    "paths": [
+      {
+        "after_sha256": "0a3990b99280da92a61c08c405c43628d38000c9e4849226ea946443b9c660b1",
+        "path": "tests/test_worker_stops.py"
+      }
+    ],
+    "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits.",
+    "review_sha256": "1492444494306f8173a50ba0aa5f568e0db8de082ecc3b12fd8938752f7a1220",
+    "state": "applied"
+  },
+  "base_commit": "4b98dcd8fe0110c27e946c02cc56f22709bf2ce4",
+  "issue": 418,
+  "admission": "outer_only_experimental",
+  "verification": "The Worker received the base package markers, call budget and a read-only draft of stops.py. Its tests passed the isolated checker. The Maintainer replayed 11 revised tests in isolation, hardened non-regular receipt handling, and checked the final projection against three historical jobs and a paginated fixture. Exit labels are separate from acceptance and cleanup.",
+  "draft_stops_sha256": "b53c785a08f4eb6337a9b97e38ee399393cbfa969febe95ada11eabc59f71565",
+  "historical_replay": [
+    {
+      "job": "716b951754904aa29472f1d4a06ff9cd",
+      "stop": {
+        "status": "RepeatedFormatError",
+        "reason": "reasoning loop interruptions exhausted retries"
+      },
+      "elapsed": 122.38458731002174
+    },
+    {
+      "job": "67ffa7fb54644d56820502a6d42fcaf8",
+      "stop": {
+        "status": "DeadlineExceeded",
+        "reason": "agent deadline reached"
+      },
+      "elapsed": 94.19383393705357
+    },
+    {
+      "job": "e93c34124d6e4a5fa15e864f8b325816",
+      "stop": {
+        "status": "Submitted",
+        "reason": null
+      },
+      "elapsed": 22.61240473599173
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "delegated stop fixtures and classification tests",
+      "identity_source": "Frozen Worker profile and target file above"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "shared stop classification, delegated metrics, test refinements, integration tests and docs",
+      "identity_source": "Codex session"
+    }
+  ]
+}

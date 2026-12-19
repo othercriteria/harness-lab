@@ -36,6 +36,7 @@ CASES = (
     "tests.test_check_fixtures",
     "tests.test_observe",
     "tests.test_reply_preview",
+    "tests.test_worker_stops",
     "tests.test_workload",
     "tests.test_mixed_review_diff",
     "tests.test_observe_assignments",

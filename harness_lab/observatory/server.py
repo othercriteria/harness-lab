@@ -17,6 +17,7 @@ from harness_lab.observatory.jobs import review_label as job_review_label
 from harness_lab.observatory.memory_guard import setup_memory_guard
 from harness_lab.observatory.replies import reply_preview
 from harness_lab.observatory.review import rejected_trial_label
+from harness_lab.observatory.stops import context_limited_reply, delegated_stop
 from harness_lab.observatory.workload import project as workload_projection
 from harness_lab.runtime.paths import RUNS_ROOT
 
@@ -70,42 +71,6 @@ STANDARD_WORKER_ARTIFACT = re.compile(
     r"|tool-\d+\.(?:request\.json|result\.json|cleanup\.json|stdout\.bin|stderr\.bin)"
     r"|native\.(?:stdout\.bin|stderr\.bin|cleanup\.json)|result\.json))\Z"
 )
-
-
-def context_limited_reply(report, limit, usage):
-    """Require a strict cut below the already budgeted request, not a tie."""
-    if not isinstance(report, dict) or not isinstance(usage, dict):
-        return False
-    # Worker applies the remaining total, per-call and optional checkpoint
-    # ceilings before recording requested_completion_tokens.
-    requested = report.get("requested_completion_tokens")
-    capacity = report.get("capacity_tokens")
-    safety = report.get("safety_tokens")
-    prompt = report.get("input_tokens_after")
-    if any(
-        type(n) is not int or n < 0
-        for n in (
-            requested,
-            capacity,
-            safety,
-            prompt,
-            limit,
-            report.get("effective_completion_tokens"),
-            report.get("available_completion_tokens"),
-            usage.get("prompt_tokens"),
-            usage.get("completion_tokens"),
-        )
-    ):
-        return False
-    return (
-        0 < limit < requested
-        and capacity - safety - prompt == limit
-        and report["effective_completion_tokens"]
-        == report["available_completion_tokens"]
-        == limit
-        and usage["prompt_tokens"] == prompt
-        and usage["completion_tokens"] == limit
-    )
 
 
 class RunCatalog:
@@ -1161,7 +1126,8 @@ class Evidence(RunCatalog):
             records.append(record)
         diff, clipped = self.text(root / "changes.diff", 65536)
         diff_format = "recorded_truncated" if clipped else "recorded"
-        if re.fullmatch(r"delegate-[a-f0-9]{32}", run):
+        delegated = assignments.DELEGATE.fullmatch(run)
+        if delegated:
             diff, diff_format = review_diff(diff, clipped)
         return {
             "events": records,
@@ -1181,6 +1147,7 @@ class Evidence(RunCatalog):
                 "unreadable_events": len(files) - len(records),
             },
             "summary": summary or None,
+            "worker_stop": delegated_stop(root, summary, self.read) if delegated else None,
             "continuation": summary.get("continuation")
             or self.read(root / "continuation.json"),
             "outer_adjudication": self.outer_adjudication(root, summary),

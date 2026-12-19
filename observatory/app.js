@@ -539,9 +539,11 @@ function delegatedMetrics(run,trace){
   const job=run.delegation, result=job?.result?.result, summary=trace?.summary;
   const check=result?.checks_passed??summary?.independent_checks_passed;
   const useKind=job?.classification?.kind;
+  const stop=trace?.worker_stop;
   const verdict=run.trials.find(t=>t.name===state.trial)?.state;
   return [['Use',useKind==='lifecycle_acceptance'?'LIFECYCLE CHECK':useKind==='diagnostic_replay'?'DIAGNOSTIC REPLAY':useKind==='useful_work'?'USEFUL WORK':'UNCLASSIFIED'],['Execution',job?.state?.state||run.state],
     ...(run.host_profile==='dedicated'?[['Host policy','Dedicated GPU · no managed services']]:[]),
+    ...(stop?[['Worker exit',stop.status,stop.reason]]:[]),
     ['Independent checks',check===true?'PASS':check===false?'FAIL':'UNVERIFIED'],
     ['Clean model completion',summary?.clean_agent_completion===true?'YES':summary?.clean_agent_completion===false?'NO':run.archived_example?'UNAVAILABLE':'PENDING'],
     ['Outer acceptance',verdict?.startsWith('outer review ')?verdict.slice('outer review '.length).split(' · ')[0]:run.archived_example?'UNAVAILABLE':'PENDING'],
