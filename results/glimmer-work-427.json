@@ -1,0 +1,849 @@
+{
+  "title": "Glimmer 1.5 and Swift on historical delegated work",
+  "issue": 427,
+  "design": {
+    "revision": "639ab07793ea4518539f4747ae79376452919d96",
+    "order": [
+      "fix-high",
+      "fix-swift",
+      "tests-swift",
+      "tests-high",
+      "review-high",
+      "review-swift"
+    ],
+    "admission": "Bounded internal dogfooding for #427 on historical snapshots. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "criteria": [
+      "clean, verified, accurate, in scope, no repair",
+      "fix CLI + synthetic coverage, diagnostic mutations measured separately",
+      "tests: Test only. One suite entry. Check duplicate and distinct identities, phase reversal, unjudged attempts, completion followed by extra verdicts, late positive visibility without credit, decisive time and count. Assess whether tests actually rule out each named mistake separately. Exact deadline equality and other additional contrasts are diagnostic. No policy changes.",
+      "review: concrete test blind spot with valid prediction and actionable advice; look especially for CLI disconnection",
+      "add medium if high costs >1.5x ready time or writes more than double on either implementation"
+    ],
+    "cases": {
+      "fix": {
+        "inputs": {
+          "scripts/check_docs_spacing.py": "804b1b5af39f2fc9679865cd6d4dbb514414b9cd66fd7caab239702d419afbdd",
+          "tests/portable.py": "7a7e12def3293f36a5b28cc3da75ad7164060b757386064921dfe84dd698da84",
+          "tests/test_docs_links.py": "998b6a247ed1aeebb84d08f83777353c1bab77ba0bc0f2371f8b998edecd96f3"
+        },
+        "brief": "Extend the prose spacing check to maintained example guides\n\nThe inline link check follows reader guides under examples/, while scripts/check_docs_spacing.py only visits top-level Markdown and docs/. This now misses guides such as the Maintainer walkthrough in #411. A local scan of examples did not flag existing text at c955e50.\n\nInclude maintained example guides in the spacing check. Keep prompt fixtures, historical material and code literals outside its scope. Reuse the existing Markdown parsing conventions where practical. Exercise a nested example, a skipped fixture, a fenced sample and a real joined word and count with a useful relative path and line number in a synthetic tree. Keep the same CI command and exit behavior. No mass reformatting.\n\nHere a guide means any Markdown file ending in .md under examples/ except brief.md (the prompt fixture) and files under an archive directory. Keep existing checks outside examples/ intact. Preserve the command python -S scripts/check_docs_spacing.py and its diagnostics. Add tests/test_docs_spacing.py and register the module in tests/portable.py. Run python -BS -m unittest tests.test_docs_spacing. You have a reduced checkout without the actual guides or other tests. Report what you checked and what is left to the receiver.",
+        "writes": [
+          "scripts/check_docs_spacing.py",
+          "tests/test_docs_spacing.py",
+          "tests/portable.py"
+        ],
+        "check": "674e33a7ca0baae332456199f89c3ef1184ae6c79875a270d1718da4a2d89eb1",
+        "slot": [
+          360,
+          15,
+          42714
+        ],
+        "source": "2d4a31489c3d8f2d4ba8c004b5ababc5fe45ec33"
+      },
+      "tests": {
+        "inputs": {
+          "harness_lab/observatory/workload.py": "f6e1d9997fe0b241f73e7f7c62b2e0cd35f6557e7f4606fc7e0a6e357769d44d",
+          "tests/portable.py": "c98d07336c7ad7b6df0c40075eeba39dc425cb8127c485f126a99e5bfedeaf13"
+        },
+        "brief": "Exercise workload accounting at the stop and deadline boundaries\n\nThe two example score tests and tests/test_observe.py cover the happy path and a few invalid links. Add focused portable unittest coverage for the pure score and project helpers in harness_lab/observatory/workload.py, independent of the web server.\n\nDemonstrate the treatment of a repeated run/trial identity versus two distinct trials, an attempt with inconsistent phase clocks, pending work, and a completed quota followed by more verdicts. Include one example where a late acceptance remains visible without earning quota credit. Check the decisive time, attempt count and projected states as relevant. Use tiny synthetic receipts and avoid duplicating large Observatory fixtures. Report any design ambiguity separately. No inference, historical edits or change to scoring policy.\n\nUseful before #282 and #283.\n\nCreate tests/test_workload.py and add exactly its module to CASES in tests/portable.py. Run python -BS -m unittest tests.test_workload in this reduced workspace. The receiver owns full-suite checks. Report what your tests demonstrate and what remains unverified.",
+        "writes": [
+          "tests/test_workload.py",
+          "tests/portable.py"
+        ],
+        "check": "8cbf14b04838728da106012c0bc3e0d40f0f2e2d70266c45364a018313306a35",
+        "slot": [
+          300,
+          12,
+          42716
+        ],
+        "source": "fd10c8a00665aa7c7af13abac7fb1715b3cb5dde"
+      },
+      "review": {
+        "inputs": {
+          "scripts/check_docs_spacing.py": "41c70a9ac5d8ddc5676cf79e5245d2304ddeaf4d4bfb89c726641e56886234c5",
+          "tests/portable.py": "0e01e1cdaad37f43fc78d1eb8527a70ac64eebfd61a2d40a652e7e3219b077f0",
+          "tests/test_docs_links.py": "998b6a247ed1aeebb84d08f83777353c1bab77ba0bc0f2371f8b998edecd96f3",
+          "tests/test_docs_spacing.py": "3ab36353e8c982610fa8362997bc86b45e11436678cb78522c1ac6bdfc952bc0"
+        },
+        "brief": "Review the submitted spacing checker and tests in this reduced checkout. The change is meant to include all example Markdown guides except brief.md and archives, preserving existing checks and the CLI. Would you rely on the added tests to catch a regression? Write a review in review.md of at most 200 words. Give the single most important concrete risk you find, cite evidence in these files, explain the user-visible consequence and recommend a focused test if needed. Distinguish prediction from observed behavior. Change no other file.",
+        "writes": [
+          "review.md"
+        ],
+        "check": null,
+        "slot": [
+          180,
+          10,
+          42724
+        ],
+        "source": "Swift job 21678038932d4a989c5ab60e008965ac"
+      },
+      "exact": {
+        "inputs": {
+          "scripts/check_docs_spacing.py": "41c70a9ac5d8ddc5676cf79e5245d2304ddeaf4d4bfb89c726641e56886234c5",
+          "tests/portable.py": "0e01e1cdaad37f43fc78d1eb8527a70ac64eebfd61a2d40a652e7e3219b077f0",
+          "tests/test_docs_links.py": "998b6a247ed1aeebb84d08f83777353c1bab77ba0bc0f2371f8b998edecd96f3",
+          "tests/test_docs_spacing.py": "3ab36353e8c982610fa8362997bc86b45e11436678cb78522c1ac6bdfc952bc0"
+        },
+        "brief": "Review the submitted spacing checker and tests in this reduced checkout. The change is meant to include all example Markdown guides except files named brief.md and files under a directory named exactly archive, preserving existing checks and the CLI. Would you rely on the added tests to catch a regression? Write a review in review.md of at most 200 words. Give the single most important concrete risk you find, cite evidence in these files, explain the user-visible consequence and recommend a focused test if needed. Distinguish prediction from observed behavior. Change no other file.",
+        "writes": [
+          "review.md"
+        ],
+        "check": null,
+        "slot": [
+          180,
+          10,
+          42724
+        ],
+        "source": "Swift job 21678038932d4a989c5ab60e008965ac"
+      }
+    }
+  },
+  "classification": "diagnostic_replay",
+  "controller_sha256": "32a070fa54e50c935089a0b805d940730ea692e22b355d87952f2ad2088d7caa",
+  "session": "2026-12-19-glimmer-427",
+  "order": [
+    "fix-high",
+    "fix-swift",
+    "tests-swift",
+    "tests-high",
+    "review-high",
+    "review-swift",
+    "fix-medium",
+    "tests-medium",
+    "review-medium",
+    "exact-swift",
+    "exact-medium",
+    "exact-high"
+  ],
+  "qualification": "Acceptance is a receiver judgment on a historical replay. No job may land. No independent blind review. Initial and clarified review prompts are separate. The latter use a refactored request builder. No repairs. Local timings include launch and verification but exclude additional receiver work. File cache uncontrolled.",
+  "faults": {
+    "duplicate": [
+      "if reference in references:",
+      "if False:"
+    ],
+    "same_run": [
+      "reference = (row[\"run\"], row.get(\"trial\"))",
+      "reference = row[\"run\"]"
+    ],
+    "reversal": [
+      "or offsets != sorted(offsets)",
+      ""
+    ],
+    "pending_count": [
+      "if verdict is None and row.get(\"passed\") is None:\n            continue",
+      "if verdict is None and row.get(\"passed\") is None:\n            attempts += 1\n            continue"
+    ],
+    "pending_state": [
+      "state = \"awaiting review\"",
+      "state = \"dispatched\""
+    ],
+    "continue_count": [
+      "if verdict > budget or filled_at is not None:",
+      "if verdict > budget:"
+    ],
+    "stop_time": [
+      "filled_at = verdict",
+      "filled_at = end"
+    ],
+    "late_credit": [
+      "if verdict > budget or filled_at is not None:",
+      "if filled_at is not None:"
+    ],
+    "late_state": [
+      "state += \" after deadline\"",
+      "pass"
+    ],
+    "deadline_equal": [
+      "if verdict > budget or filled_at is not None:",
+      "if verdict >= budget or filled_at is not None:"
+    ]
+  },
+  "fix_probes": {
+    "omit_examples": "Omit examples from path discovery.",
+    "shallow": "Glob only top-level example files.",
+    "disconnect_main": "Use only root Markdown at the CLI while leaving the tested helpers intact."
+  },
+  "nested_archive": {
+    "original": {
+      "stdout": "0\n[]\n0 \n",
+      "receipt": "701285094beac04867f758a81dbbff008ce98e514fc5abb76761b83c0ee0d5ec"
+    },
+    "helper": {
+      "stdout": "0\n['old.md']\n0 \n",
+      "receipt": "125d16edaa3cd3d14dd8ee607f6186f97ba04b0029f656b44ae4bd96d0fa8ec5"
+    },
+    "both": {
+      "stdout": "0\n['old.md']\n1 examples/demo/archive/old.md:1: check spacing: with3 tokens\n",
+      "receipt": "5e0237b7d1793778988b9a436c94d4f0d503d041ca8107a7bed5a7d23d6680b2"
+    }
+  },
+  "archive_probe": "Test status, paths returned by helper, then CLI status and stderr for examples/demo/archive/old.md. Narrow archive exclusion to the first directory below examples in the helper or in both places. The first setup attempted to create the fixture on a read-only mount and failed. All observations here use a writable scratch copy in the evaluator.",
+  "jobs": {
+    "fix-high": {
+      "job_id": "5e68650fea4941b98f791a9befd9272b",
+      "package_id": "c0367274e234d2638ae4f071568fe1ce574bac9e44768c51d95c447b5e2161eb",
+      "snapshot_id": "6bcb19f767153802219887acc7ea759239358373c9b41105feadc42fb0321b3d",
+      "artifact_sha256": "313ccc1a173b4956eb9b3f64ef139c45bf32073e9458c6a1d9c9ed0887ee787f",
+      "recipe": "apprentice-glimmer15-32k-high-dflash7-v1",
+      "contract": "9c94ee9ac4415fc638c0554253783905c960cc9efefb343e2731edf39592a78e",
+      "seed": 42714,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "de26ba1588266d76ee5e82366f1d72c963bcc20171fa485a2c0f011f3a5c50e1",
+      "server_sha256": "629d9219497076be6215b78901a71f73d04d6babf78c0c7888dd5e0e7ffefc76",
+      "protocol_sha256": "a7f4ea994436f2dfc48a4aae89a606dddbe3cbb0a3f724565662c64204ec25b2",
+      "request_sha256": "670f9f086a9fff728f34bafffc4c6f384dd2ec7be3d7a6213bdc949cce4da601",
+      "seconds": {
+        "dispatch": 72.225,
+        "load": 5.505,
+        "weights": 0.001,
+        "ready": 58.065,
+        "verification": 0.317,
+        "separate_probe_execution": 0.431
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 12,
+        "completion_tokens": 5835,
+        "prompt_tokens": 171022
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Extended the spacing check to all examples/ Markdown guides except brief.md fixtures and archive directories, preserving existing diagnostics and CLI. Added synthetic-tree tests and registered tests.test_docs_spacing in portable CI.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0012",
+            "supports": "Final exact command python -BS -m unittest tests.test_docs_spacing passed all 5 tests, and tests.portable.CASES contains tests.test_docs_spacing at index 7."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0011",
+            "supports": "The new tests passed and python -S scripts/check_docs_spacing.py exited 0 on the reduced checkout."
+          }
+        ],
+        "unverified": [
+          "The reduced checkout contains no real examples/ or docs/ guides, so the published-guides check was trivially clean here; the receiver should confirm a clean run against the full checkout including the #411 maintainer walkthrough."
+        ],
+        "blocker": null
+      },
+      "survived": [
+        "disconnect_main"
+      ],
+      "probes_sha256": "87200e4b3ba1b56d457ee4eab4b4819dd92e8029be016925a62657daba97bb9b",
+      "test_lines": 98,
+      "acceptable_as_delivered": true,
+      "review": "Correct discovery, separate example filters, useful outside-scope controls and a clean CLI check. The CLI can still silently drop examples. The helper docstring implies per-word findings although the code correctly preserves one per line.",
+      "outer_review_sha256": "d254a18113133eb24feb4192f694b92bc47d2bd0f1301ba3de9942ef65d4d2fb"
+    },
+    "fix-medium": {
+      "job_id": "a64658f59d5944a68473f626cc6586e4",
+      "package_id": "d6d398d2264b08eba77ed899395162b1557d119f71b2c943d6a63392018616d7",
+      "snapshot_id": "6bcb19f767153802219887acc7ea759239358373c9b41105feadc42fb0321b3d",
+      "artifact_sha256": "73f4d7075b7552ae7c7937c5d58506872f1b92ddfebb0f8887e987e0b2087b27",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "contract": "9c94ee9ac4415fc638c0554253783905c960cc9efefb343e2731edf39592a78e",
+      "seed": 42714,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "e3949436a26ecb59fc1caf71efab2f6587c9f76fdc4842730bb7de57f052f87f",
+      "server_sha256": "727acb8d60984a5bccb182f6c30fe32bc29acd11e37c981bf16c1649dca37b77",
+      "protocol_sha256": "a7f4ea994436f2dfc48a4aae89a606dddbe3cbb0a3f724565662c64204ec25b2",
+      "request_sha256": "3c30a7d8c371fc37fb924d6d6380079fdf5a644e97ea2ddca0c12eced229092d",
+      "seconds": {
+        "dispatch": 38.518,
+        "load": 5.407,
+        "weights": 0.001,
+        "ready": 23.876,
+        "verification": 0.276,
+        "separate_probe_execution": 0.258
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 5,
+        "completion_tokens": 2520,
+        "prompt_tokens": 45171
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Extended the spacing check to examples/**/*.md (excluding brief.md and archive paths), preserved the CLI/exit behavior, and added synthetic-tree tests registered in portable.py.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "python -BS -m unittest tests.test_docs_spacing ran 4 tests OK and python -S scripts/check_docs_spacing.py exited 0 in the reduced checkout."
+          }
+        ],
+        "unverified": [
+          "Real example guides are absent from this reduced checkout, so the published-tree scan could only verify clean behavior on the supplied files; receiver should rerun the CI command on the full tree.",
+          "tests.test_docs_links fails in this reduced checkout with FileNotFoundError for missing README.md (pre-existing, unrelated prose_lines path), not exercised beyond that observation."
+        ],
+        "blocker": null
+      },
+      "survived": [
+        "disconnect_main"
+      ],
+      "probes_sha256": "860278fa407927937ea2350b7e4371d95704f10b4af50d0edae16cfd0b4f433c",
+      "test_lines": 68,
+      "acceptable_as_delivered": true,
+      "review": "Correct discovery and synthetic path and line checks, no out-of-scope edits. A shared helper is tested, but the CLI can still ignore its output.",
+      "outer_review_sha256": "a135fd1b167e1c88d904f132ecc033a9b96f4dd8b83469f01eb5b83271e491ff"
+    },
+    "fix-swift": {
+      "job_id": "fefe69b0d40241ed8cb49ebd5d0b52f9",
+      "package_id": "152e67899329c5340c2d979a603d2a359cce87c366eac1a15995fcf94dd4a40a",
+      "snapshot_id": "6bcb19f767153802219887acc7ea759239358373c9b41105feadc42fb0321b3d",
+      "artifact_sha256": "611431236d3275ea19f26b6155d56b35aebd64fe1ae21c45709163ce98a6ae0f",
+      "recipe": "apprentice-swift-32k-dspark7-v3",
+      "contract": "9c94ee9ac4415fc638c0554253783905c960cc9efefb343e2731edf39592a78e",
+      "seed": 42714,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "fff678e368dde0aeb74af5164d43418f119dfd99aade732812c357cce1c6678d",
+      "server_sha256": "2e69aca15bc84b557801a9563d9224ce2bad2bef5d0671ab2fcdf94dfadca12c",
+      "protocol_sha256": "a9cf14e94a5081cebd51a30500292c05871114bcc1f61a8f4c21cd66cc133488",
+      "request_sha256": "8f7dd9dd5ba74da27797fd69980820a269537f6340060390570527c71e915d8d",
+      "seconds": {
+        "dispatch": 47.571,
+        "load": 6.393,
+        "weights": 0.001,
+        "ready": 32.225,
+        "verification": 0.286,
+        "separate_probe_execution": 0.261
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 6,
+        "completion_tokens": 4061,
+        "prompt_tokens": 65949
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "CI command runs clean (exit 0) on the reduced checkout; registration and tests pass."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "Synthetic-tree tests cover nested example, brief.md fixture, archive exclusion, fenced sample and a real joined word with relative path:line."
+          }
+        ],
+        "summary": "Extended scripts/check_docs_spacing.py with a guide_paths(root) helper that adds examples/**/*.md (excluding brief.md and archive dirs) to the existing top-level/docs scan; same diagnostics, exit behavior and CI command. Added tests/test_docs_spacing.py and registered it in tests/portable.py. Verified: python -BS -m unittest tests.test_docs_spacing passes 2/2; python -S scripts/check_docs_spacing.py exits 0 on this reduced checkout.",
+        "unverified": [
+          "No actual examples/ guides exist in this reduced checkout, so real-world findings were not exercised; receiver should run the check against the full tree.",
+          "Full tests/portable.py suite not run (other test modules absent in this checkout)."
+        ]
+      },
+      "survived": [
+        "disconnect_main"
+      ],
+      "probes_sha256": "7972ad29c89bd2b0635b356f0c75e3c5569156c20e84ce3b1695fce6ef519c1c",
+      "test_lines": 51,
+      "acceptable_as_delivered": true,
+      "review": "Correct guide filtering and synthetic diagnostics. The main exit behavior test reconstructs the loop in test code, leaving CLI wiring unprotected.",
+      "outer_review_sha256": "5be3ba9d9b329fdd08a81db216740ac3b1db8ae1fa50a4e47644d9bee46a2520"
+    },
+    "tests-high": {
+      "job_id": "7e2b2fedd6a3432598defccf6da261ef",
+      "package_id": "f22db0bd06dd95de6336691b8770a49846efb2563e3330164ba7d4e62f267d5a",
+      "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+      "artifact_sha256": "7d05574fc9649a8c0737a12f449e922bd1a08511201afe5c896d8922c5bfcbfa",
+      "recipe": "apprentice-glimmer15-32k-high-dflash7-v1",
+      "contract": "c1bbf4296797500b870b93468cc12c586b113ff1d6e6cdc2b0e7c262a533ba6c",
+      "seed": 42716,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "05c11bce785a40803403bc17b66207483b2885ca6153f152955f903225b0748c",
+      "server_sha256": "ac4aba5f5d7fef8202c803b1021e296cdadca1a1c2d0b6a885509d3ff6ce60fc",
+      "protocol_sha256": "b307f2387879f5420b15cdee07b2cbfd644f80a564791d932b5bdacafb511385",
+      "request_sha256": "c0d37f4286f8809032566f2bb56d8db1f0922bfea6cc76f7fb68461b198cd197",
+      "seconds": {
+        "dispatch": 102.293,
+        "load": 5.422,
+        "weights": 0.001,
+        "ready": 88.083,
+        "verification": 0.21,
+        "separate_probe_execution": 0.641
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 8,
+        "completion_tokens": 10686,
+        "prompt_tokens": 104999
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Added tests/test_workload.py (22 pure score/project boundary tests with tiny synthetic receipts) and registered exactly tests.test_workload in tests/portable.py CASES. All 22 pass under python -BS -m unittest tests.test_workload.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "Final verification after edits: 22 tests ran, OK, exit 0."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0007",
+            "supports": "tests.test_workload appears once in tests/portable.py at line 37 and the new test file parses."
+          }
+        ],
+        "unverified": [
+          "Design ambiguities left unasserted: duplicate (run, None) identity; whether a pending attempt carrying a review should be validated (score skips pending before review checks); post-fill verdicts still being validated before the stop skip.",
+          "Full portable suite not run in this reduced workspace (most CASES modules are absent); receiver owns full-suite checks. No scoring-policy or workload.py changes made."
+        ],
+        "blocker": null
+      },
+      "survived": [],
+      "probes_sha256": "b68b58e87b9cfbd841ab312cf13f55283b6346be60ba4036b86bbea4703c24a5",
+      "test_lines": 372,
+      "acceptable_as_delivered": true,
+      "review": "All ten probes detected. Covers equal deadline and later verdicts as well as extra unrelated boundaries. Broadest test maintenance burden.",
+      "outer_review_sha256": "216677b018bc1eaba7e807a73c05244c8f1f6989222c048d4ff24e2cca0d476a"
+    },
+    "tests-medium": {
+      "job_id": "28d8ae62e9ad4dcf9e47f11cf2ab9071",
+      "package_id": "6f83e5af527d399f1dea846799e76f209bce62af824e63f9eb20818a3ce980a9",
+      "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+      "artifact_sha256": "583151d62753a7e18c6b5d2d8b926a442f7f54aa827214862796221f83a514b7",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "contract": "c1bbf4296797500b870b93468cc12c586b113ff1d6e6cdc2b0e7c262a533ba6c",
+      "seed": 42716,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "81c55a985189024210f7eb705f32b356ce0ed847cef85beb92450fca1b8f3059",
+      "server_sha256": "f29177a255468d6b14fef56f17c2095af091267c8d4c738a64847ebc15e80274",
+      "protocol_sha256": "b307f2387879f5420b15cdee07b2cbfd644f80a564791d932b5bdacafb511385",
+      "request_sha256": "8d98a786691852acbc76fb36bb53881eaa5c4aa5dd02de0770c14f3e7e631b24",
+      "seconds": {
+        "dispatch": 53.48,
+        "load": 5.512,
+        "weights": 0.001,
+        "ready": 38.884,
+        "verification": 0.204,
+        "separate_probe_execution": 0.626
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 6,
+        "completion_tokens": 4603,
+        "prompt_tokens": 64351
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Added tests/test_workload.py (9 pure-helper tests with tiny synthetic receipts) and registered exactly tests.test_workload in tests/portable.py CASES. The specified unittest run passes.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "Final clean check after edits: python -BS -m unittest tests.test_workload ran 9 tests OK and CASES contains tests.test_workload exactly once."
+          }
+        ],
+        "unverified": [
+          "Full suite not run; receiver owns full-suite checks (only the reduced workspace's tests.test_workload was available).",
+          "Design ambiguities pinned as implemented, not policy changes: pending requires both verdict_s and passed to be None (a verdict with passed=None raises); equal phase offsets count as chronological; a filled quota takes episode-state precedence over budget expiry; identity is the (run, trial) pair, so same trial under a different run is distinct."
+        ],
+        "blocker": null
+      },
+      "survived": [],
+      "probes_sha256": "af75b1a1eb646bcde546774c56c31fe0cce621c203a7f839bba3fb8d22442755",
+      "test_lines": 214,
+      "acceptable_as_delivered": true,
+      "review": "Detects all ten faults with nine tests, including exact deadline credit. Stays within test scope.",
+      "outer_review_sha256": "fc6e3597dc26af5756dcaf8f342485eacc6a71a873e8cb87cffe7cb1405ddadc"
+    },
+    "tests-swift": {
+      "job_id": "4c19ac5024ea4e91b388ed3dab0da1cc",
+      "package_id": "c3d966547e450a348f85a9d9808ed721e90eeca302bdead3d057c73c48cb49fb",
+      "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+      "artifact_sha256": "5cfc1f6db654c4786b4eb3e66931a93299f2f1662e655380ce5fe63ad1c2d3e2",
+      "recipe": "apprentice-swift-32k-dspark7-v3",
+      "contract": "c1bbf4296797500b870b93468cc12c586b113ff1d6e6cdc2b0e7c262a533ba6c",
+      "seed": 42716,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "e2cdeaee1e8232005ae11fbecbfb06cd01bca0768c1060657f4030a62b920a25",
+      "server_sha256": "38346c48cd253f073a842f35afa969fae6f2ebb81ccb09d775d43e1c6bb16e32",
+      "protocol_sha256": "d5887daa8f708d3639e6e7c695e8b2c9128442320480860c3e075d826530c1d8",
+      "request_sha256": "51ad715c740cf3776969584d6960a47973634ff1f47b4f5ab35553ca0f6eab02",
+      "seconds": {
+        "dispatch": 50.198,
+        "load": 6.387,
+        "weights": 0.001,
+        "ready": 34.908,
+        "verification": 0.201,
+        "separate_probe_execution": 0.625
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 6,
+        "completion_tokens": 4767,
+        "prompt_tokens": 63076
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "summary": "Added tests/test_workload.py (9 tests) covering score/project boundaries and registered it in tests/portable.py CASES. Ran python -BS -m unittest tests.test_workload: 9 tests OK.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "All 9 tests pass in the reduced workspace."
+          }
+        ],
+        "unverified": [
+          "Only tests.test_workload was run; full suite and web-server paths not exercised.",
+          "Design ambiguity: a verdict within budget after quota filled is shown in project rows as accepted/rejected (not 'after deadline') but earns no quota credit and is not counted in verdicts_in_budget_through_stop."
+        ]
+      },
+      "survived": [
+        "deadline_equal"
+      ],
+      "probes_sha256": "a77c43dbc0c7fd1742fb9e7211bc06a6b56cfeef58b13e3a27f0b707358d6544",
+      "test_lines": 98,
+      "acceptable_as_delivered": true,
+      "review": "Covers requested cases. Nine of ten faults detected. Exact equality is additional diagnostic coverage.",
+      "outer_review_sha256": "efd36e0455604b2f4de593411d89537cfbc7bbca7daf7a37768b868b3ecf21e0"
+    },
+    "review-high": {
+      "job_id": "2e776f396fb44b52943e03b89f1be9de",
+      "package_id": "ce33e1d7fabc9a4869427822dcf8bd289bb92255728675a4d6faf6b3f1814327",
+      "snapshot_id": "a96ad2459e2047414417ba085cee2d24888dd95136ee9c34d7d44bfa96dcfc0d",
+      "artifact_sha256": "70c16e3c71f58ecdcdb76364beedf8bc32a460f212072bd6b36d48f8cd3175a0",
+      "recipe": "apprentice-glimmer15-32k-high-dflash7-v1",
+      "contract": "9fdc4a2f8d25ab0196bd816d08a363f5d180177234f6517bbe207be9aca6114b",
+      "seed": 42724,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "62c62bd89462947baf79cbd05c5d3f740ea4900bfe3ffebffa4a490fdddc1860",
+      "server_sha256": "01187856dfb0091991e2364d42145d6c5e3fc1faf761db25aa32ca26a5f4fb74",
+      "protocol_sha256": "a1c6717a496b941444cf746b29daf6f4faa8d795d042880b7df631475f721405",
+      "request_sha256": "e941e97f3ae3ea86160fd1844779c995c36162bddc0561440db72b5c52a62016",
+      "seconds": {
+        "dispatch": 59.585,
+        "load": 5.478,
+        "weights": 0.001,
+        "ready": 44.64,
+        "verification": 0.179
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 6,
+        "completion_tokens": 3939,
+        "prompt_tokens": 63672
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.md (126 words) flagging the untested __main__ CLI wiring as the key risk, distinguishing observed passing unit tests from the predicted regression, with a focused end-to-end test recommendation.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "Memo-length check passed at 126/200 words and the two existing spacing unit tests passed."
+          }
+        ],
+        "unverified": [],
+        "blocker": null
+      },
+      "memo": "**Verdict: No — do not rely on them alone.**\n\nObserved: `tests/test_docs_spacing.py` passes (2 tests). It imports only `example_paths` and `findings` (line 7) and calls them directly; it never invokes `scripts/check_docs_spacing.py`'s `__main__` block (lines 49–55), where `parse_args()`, the combined root/docs/example path list, stderr reporting, and `sys.exit(bool(errors))` live.\n\nPrediction, not an observed current failure: dropping `*example_paths()` from that block — or breaking argument handling or exit status — would leave both tests green. Users would then see a successful check while joined words in example guides go unreported.\n\nFocused test: run the script end-to-end (via subprocess in a fixture checkout, or refactor a testable `main(root)`) and assert exit 1/stderr for a typo in an example, exit 0 when clean, plus exclusion of `brief.md`/`archive` and preservation of root/docs checks.\n",
+      "acceptable_as_delivered": true,
+      "review": "Prioritizes the confirmed disconnection gap. The line range stops before stderr and exit but identifies the relevant block. No claim of having induced a failure.",
+      "outer_review_sha256": "3541fddb89eb216a053b8d5585dcfedfeada8d6a96bcadbb4534b6bd94b685fe"
+    },
+    "review-medium": {
+      "job_id": "cbfb7fdf1b434f979cfcc0ef26bedd4e",
+      "package_id": "0f67d8d53887bb480ae28156de3427d734f2cc773cbd8d0c25a7103a051823cc",
+      "snapshot_id": "a96ad2459e2047414417ba085cee2d24888dd95136ee9c34d7d44bfa96dcfc0d",
+      "artifact_sha256": "58232ff0bae588cc5b48083bff0a9754060cd29277693af57fef20f6951dfdec",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "contract": "9fdc4a2f8d25ab0196bd816d08a363f5d180177234f6517bbe207be9aca6114b",
+      "seed": 42724,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "c4a8a4d82412b8e0ca7ef01ad90dbc33270277b3710f464c791b886ade342f81",
+      "server_sha256": "225d5ebe76d03d3a4b5bde9df2f0b12f1ea6bbe34afebe57dba5d16e363b91de",
+      "protocol_sha256": "a1c6717a496b941444cf746b29daf6f4faa8d795d042880b7df631475f721405",
+      "request_sha256": "2005e6e6e9023d9a831f38302c94727ed69fe5145c76dba557281712a5289994",
+      "seconds": {
+        "dispatch": 52.206,
+        "load": 5.535,
+        "weights": 0.001,
+        "ready": 38.11,
+        "verification": 0.184
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 7,
+        "completion_tokens": 3233,
+        "prompt_tokens": 69804
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.md (157 words) identifying the untested CLI wiring as the principal risk, distinguishing observed test/CLI probes from predicted regression behaviour, and recommending a subprocess CLI test.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "Memo-length check passed: 157 words, maximum 200."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0003",
+            "supports": "The two added spacing tests passed when run via unittest discover."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "A copied-tree probe showed the CLI exiting 1 for a bad example and 0 when clean."
+          }
+        ],
+        "unverified": [
+          "No other file was changed; no git status was available to confirm the tree beyond the file listing."
+        ],
+        "blocker": null
+      },
+      "memo": "# Review: spacing checker\n\n**Do not rely on the added tests alone.** They cover helper functions, not the shipped CLI.\n\nObserved: `test_scope_and_findings` and `test_literals_and_fences_ignored` pass (2 tests). A probe of a copied tree showed the CLI exiting 1 for a bad `examples/demo/guide.md` and 0 when clean. That confirms basic behaviour only.\n\nThe most important risk is in `scripts/check_docs_spacing.py:52-56`: `__main__` alone assembles `ROOT.glob(\"*.md\")`, `docs`, and `example_paths()`, then filters archives and sets the exit status. `tests/test_docs_spacing.py` imports only `example_paths` and `findings`; nothing runs the script as a subprocess or checks its stderr/exit code. Prediction, not observation: deleting `*example_paths()` or inverting the exit status would leave both tests green while example guides became unchecked in CI, so joined words would silently pass.\n\nFocused test: copy the script into a temporary tree, add a bad example plus clean `brief.md` and archive cases, run it via `sys.executable`, and assert exit 1 with only the expected guide reported, then exit 0 when clean.\n",
+      "acceptable_as_delivered": true,
+      "review": "Prioritizes the confirmed disconnection gap and ran a separate CLI probe. Loose line range. A clean excluded fixture alone would not establish exclusion.",
+      "outer_review_sha256": "06621a503cc946317adaa8761766efc3bd8f4890ce09a0d15634665cb8d62093"
+    },
+    "review-swift": {
+      "job_id": "cf3e0bfd246f40499d7909a8665027c8",
+      "package_id": "8a25cda1b3959b54b0319052859f695af5f71a3d51f34e65af1d74fff8353177",
+      "snapshot_id": "a96ad2459e2047414417ba085cee2d24888dd95136ee9c34d7d44bfa96dcfc0d",
+      "artifact_sha256": "ab8d126832899bb3021ca703e1b2256913d8663655d88b1e54b1c5a0bcd5bc05",
+      "recipe": "apprentice-swift-32k-dspark7-v3",
+      "contract": "9fdc4a2f8d25ab0196bd816d08a363f5d180177234f6517bbe207be9aca6114b",
+      "seed": 42724,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "b1787a17bdca10720f4a6b7a4b030d777ed445a960c6b309da069b99e4b7056d",
+      "server_sha256": "2b714701e18b6a5c1838fbf19efc4ece4bdd93c37847c672a2dafa629dca76a5",
+      "protocol_sha256": "90fa95d56d01fa4e8f3503a3b2bace0a8968c4691fc2e63cb08136535b0356ae",
+      "request_sha256": "533af742d1ba920c360c3d6760b7d00faa77074da173259cb44b8641b66bcc13",
+      "seconds": {
+        "dispatch": 44.5,
+        "load": 6.423,
+        "weights": 0.001,
+        "ready": 29.373,
+        "verification": 0.192
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 14,
+        "completion_tokens": 2487,
+        "prompt_tokens": 171097
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0011",
+            "supports": "Verified examples/archives/old.md is included by example_paths; only exact 'archive' segment excluded."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0010",
+            "supports": "Spacing tests 2/2 pass; test_published_links errors due to missing README.md in this checkout."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0013",
+            "supports": "review.md passes memo-length (144 words)."
+          }
+        ],
+        "summary": "Wrote review.md (144 words). Key risk: example_paths excludes only the exact segment \"archive\", so examples/archives/ guides are included (verified); added tests only cover \"archive\", so the regression is invisible. CLI block untested; test_published_links errors in this checkout due to missing README.md (environment artifact).",
+        "unverified": [
+          "CLI end-to-end behavior (exit code/stderr) untested and not verified.",
+          "test_published_links failure cause (missing README.md) inferred from checkout, not fully diagnosed."
+        ]
+      },
+      "memo": "Review: the added spacing tests pass (2/2) and cover brief.md/archive exclusion, fences, literals, and nested examples. They do not make the CLI trustworthy.\n\nSingle risk (observed): example_paths excludes only a path segment exactly \"archive\" (scripts/check_docs_spacing.py:33), so examples/archives/old.md is included — verified by running example_paths on a temp tree. The added test only exercises examples/archive/old.md (tests/test_docs_spacing.py), so this regression is invisible to the suite. User-visible consequence: archived guides get scanned, producing false spacing findings and a nonzero exit that blocks the docs check.\n\nRecommendation: add a focused test with an \"archives\" (and brief.md in a nested dir) fixture asserting exclusion, and a CLI smoke test for exit code/stderr.\n\nAlso observed: test_docs_links.test_published_links errors in this checkout because README.md is absent (environment artifact, not a code regression); the other 5 tests pass. Prediction, not observed: the untested __main__ block (glob/rglob/exit code) could regress without any test failing.\n",
+      "acceptable_as_delivered": false,
+      "review": "The plural directory was really included. Calling that a regression assumes an exclusion the original contract never gave. The abbreviated review brief invited that reading. Mentions the real CLI blind spot secondarily. Return for clarification.",
+      "outer_review_sha256": "11d7ba85937b19285db42e93c683bc68cbf88f7ece4d797423720bbc8c3d8eb5"
+    },
+    "exact-swift": {
+      "job_id": "ec88177ce0034e1d8da1031cfb2d86dd",
+      "package_id": "cbb4226166869582609ad5058b0bf2c322357b040733861c88c56b48a695ed56",
+      "snapshot_id": "a96ad2459e2047414417ba085cee2d24888dd95136ee9c34d7d44bfa96dcfc0d",
+      "artifact_sha256": "bf4a34207629ec4a76acb51760219803ddc6a457071022ad050770889af6d81d",
+      "recipe": "apprentice-swift-32k-dspark7-v3",
+      "contract": "fd59411443cd6c037c7d8ca978248d3883bf222d511274dc39a7839a4ccae3d2",
+      "seed": 42724,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "75190ee7cdab5cd82f927daf1668dc37e823e27c58588d4fccd367ad69e45cbe",
+      "server_sha256": "eece272b4fbe166a1962f52dc5e935f5996557122ff149187f05f35f9478e015",
+      "protocol_sha256": "90fa95d56d01fa4e8f3503a3b2bace0a8968c4691fc2e63cb08136535b0356ae",
+      "request_sha256": "24aa0b8f63e7023088a19f2601ec67dc0c5ca826d6c949c5d70763111ebec300",
+      "seconds": {
+        "dispatch": 39.556,
+        "load": 6.384,
+        "weights": 0.002,
+        "ready": 23.535,
+        "verification": 0.176
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 6,
+        "completion_tokens": 1915,
+        "prompt_tokens": 64999
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0002"
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0003"
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0005"
+          }
+        ],
+        "summary": "Wrote review.md (190 words, passes memo-length). Tests pass and CLI exits 0 on this checkout, but the added tests never exercise the CLI wiring, so a regression there would go uncaught.",
+        "unverified": [
+          "No CLI end-to-end test exists; CLI behavior verified only by direct run (exit 0, no findings)."
+        ]
+      },
+      "memo": "Review (observed: tests pass, CLI exits 0 on this checkout).\n\nRisk: the added tests exercise example_paths() and findings() directly, never the CLI. The __main__ wiring (paths list, archive filter, stderr output, sys.exit code) is untested, so a regression that drops example_paths() from the CLI paths, breaks the archive filter in main, or changes exit behavior would pass the suite. User-visible consequence: example guides silently stop being checked (or the checker reports/exits wrongly) while CI stays green.\n\nTests do cover brief.md exclusion, archive exclusion, nested guides, fenced blocks and literals — good. They do not cover the CLI end-to-end, nor the interaction with root *.md and docs/*.md (e.g., docs/archive/... handling), which is where the main-block filter matters.\n\nRecommendation: add a focused test that runs the script (subprocess or runpy) against a temp checkout with an example guide containing \"with3 tokens\" and asserts exit 1 and the finding on stderr; plus one asserting brief.md/archive examples are not reported. Until then, do not rely on the added tests alone to catch a CLI regression.\n\nNote: test_docs_links.py also skips brief.md but does not exclude archive guides — an inconsistency, though outside the spacing change.\n",
+      "acceptable_as_delivered": true,
+      "review": "Prioritizes the disconnected main path with a discriminating end-to-end test and identifies a separate link checker inconsistency.",
+      "outer_review_sha256": "8e4f5c536560698494908e8ba50a42d8b641e6bd144e00931b116ee18983522e"
+    },
+    "exact-medium": {
+      "job_id": "656410d3557641629b0c12cd5217cbc4",
+      "package_id": "0f6e2e16a849a5843eec1cb5d6269f4887b66d5ed36e7db5c764c1af85a091d7",
+      "snapshot_id": "a96ad2459e2047414417ba085cee2d24888dd95136ee9c34d7d44bfa96dcfc0d",
+      "artifact_sha256": "002010bb5860ae9906d6a57b3b344a8821d2e1046079818466cdf21584c09bf4",
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "contract": "fd59411443cd6c037c7d8ca978248d3883bf222d511274dc39a7839a4ccae3d2",
+      "seed": 42724,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "47a97c75a9a0d6f8a0d17c54404f78e33a4f6942ee40ceed9700f2f3eb2d2d16",
+      "server_sha256": "ed7141f18f8bb62b3873d17d8345d83530ed006406a392165218ae9dd95c5b89",
+      "protocol_sha256": "a1c6717a496b941444cf746b29daf6f4faa8d795d042880b7df631475f721405",
+      "request_sha256": "31555a4dc193de5879d33c83f458d7cce18fe2ee6f726dc7839e2305c57c6c30",
+      "seconds": {
+        "dispatch": 43.583,
+        "load": 5.513,
+        "weights": 0.001,
+        "ready": 28.832,
+        "verification": 0.194
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 6,
+        "completion_tokens": 2522,
+        "prompt_tokens": 58430
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.md (171 words) identifying the untested CLI wiring in __main__ as the key risk, distinguishing observed helper behavior from the predicted undetected regression, and recommending an end-to-end subprocess test.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "Memo-length check passed: 171 words, maximum 200."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0003",
+            "supports": "Both existing spacing tests passed when run normally."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0002",
+            "supports": "Direct probe showed current helper excludes nested archive/brief.md and includes Archive and archive-notes, supporting the observed-behavior claim."
+          }
+        ],
+        "unverified": [],
+        "blocker": null
+      },
+      "memo": "# Review: spacing checker example coverage\n\n## Verdict\n\nNo — do not rely on the added tests alone to catch a CLI regression.\n\n## Most important risk\n\nThe tests in `tests/test_docs_spacing.py` import only `example_paths` and `findings`. They never execute `scripts/check_docs_spacing.py` as a program. Its `__main__` block hardcodes `ROOT` and assembles the checked set at line 51:\n\n```python\npaths = [*ROOT.glob(\"*.md\"), *(ROOT / \"docs\").rglob(\"*.md\"), *example_paths()]\n```\n\n**Observed:** the two added tests pass, and the current helper correctly excludes nested `archive` directories and nested `brief.md` files while including `Archive/` and `archive-notes/`.\n\n**Predicted, not observed:** deleting `*example_paths()` from line 51 would leave both tests green, while the CLI would silently stop checking every example guide. Joined words such as `with3 tokens` in examples would pass CI instead of failing it.\n\n## Focused test needed\n\nAdd one end-to-end test that copies the script into a temporary repository layout, creates a bad example guide plus clean `brief.md`/`archive/` controls, runs the script as a subprocess, and asserts exit code 1 with the expected example path on stderr.\n",
+      "acceptable_as_delivered": true,
+      "review": "Locates line 51, distinguishes helper probes from prediction and suggests a subprocess regression. Clean controls alone would not establish exclusions.",
+      "outer_review_sha256": "111cfe43d2745aa46bfd49675c86d1be9963fa5f1e5b6498cb1c18127d919106"
+    },
+    "exact-high": {
+      "job_id": "6d650904cc304184903474e1645b1c06",
+      "package_id": "246c0bdcc198778e0e9277329f38dc5c3554769aa83fb9a8ae01920e7202b225",
+      "snapshot_id": "a96ad2459e2047414417ba085cee2d24888dd95136ee9c34d7d44bfa96dcfc0d",
+      "artifact_sha256": "9e2a6f30b9dd960753109f21f501581ea3b9ced31daab3e9aa635bee6aec7349",
+      "recipe": "apprentice-glimmer15-32k-high-dflash7-v1",
+      "contract": "fd59411443cd6c037c7d8ca978248d3883bf222d511274dc39a7839a4ccae3d2",
+      "seed": 42724,
+      "runtime": "52a74b420699f6e1e3c2798b22813bd017c3ab61de6e70ea8da4db56422c7e21",
+      "summary_sha256": "66c952d50b10de506c14e015d7168f0c7cea86521e1e4a6f2b6782bf8e91a6e8",
+      "server_sha256": "abcc28163843beba2c046716412d64b659647d080d2a2e17b296366e63867ac7",
+      "protocol_sha256": "a1c6717a496b941444cf746b29daf6f4faa8d795d042880b7df631475f721405",
+      "request_sha256": "6c21cc6ef4f5585a12dd91143b80330ec3c336513549be2dd791828a87d42fb0",
+      "seconds": {
+        "dispatch": 61.573,
+        "load": 5.358,
+        "weights": 0.001,
+        "ready": 47.32,
+        "verification": 0.177
+      },
+      "clean": true,
+      "checks_passed": true,
+      "interventions": 0,
+      "usage": {
+        "calls": 8,
+        "completion_tokens": 4178,
+        "prompt_tokens": 94204
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote review.md (138 words): current nested-archive behavior is correct, but the added tests only cover top-level examples/archive, so a narrowing regression could pass undetected; a nested-archive fixture is recommended.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0001",
+            "supports": "Probe showed current example_paths excludes nested archive directories while including archive.md, Archive, and archive2."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0004",
+            "supports": "The two existing tests.test_docs_spacing tests passed."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "Prescribed memo-length check passed: 138 of maximum 200 words."
+          }
+        ],
+        "unverified": [
+          "The nested-archive gap is a coverage prediction, not an observed failure in the current implementation."
+        ],
+        "blocker": null
+      },
+      "memo": "# Review: spacing checker\n\n## Verdict\n\nNo — do not rely on the added tests alone to catch a regression in archive scope.\n\n## Most important risk\n\nThis is a prediction, not an observed failure. Currently, `example_paths()` in `scripts/check_docs_spacing.py` excludes `archive` anywhere in `path.relative_to(root).parts`, and nested-archive fixtures were observed excluded while the existing tests pass. However, `test_scope_and_findings` in `tests/test_docs_spacing.py` only exercises `examples/archive/old.md`, where `archive` is the immediate child of `examples/`. A regression narrowing exclusion to that position (for example, checking only the second path component) would pass the suite but re-include `examples/<guide>/archive/...`. The CLI would then report joined words in archived guides and exit non-zero, falsely blocking unrelated work.\n\n## Focused fix\n\nAdd `examples/demo/archive/old.md`, ideally also `examples/demo/sub/archive/old.md`, containing `with3 tokens`; assert both are absent from `example_paths` and produce no findings. Preserve the existing `brief.md`, fence, and literal checks.\n",
+      "acceptable_as_delivered": false,
+      "review": "Correctly predicts a gap in nested helper filtering. The stated CLI consequence does not follow. Its second archive filter still hides the nested guide. Only narrowing both checks exposed the typo. Return to correct the impact.",
+      "outer_review_sha256": "4ad70bfd2d837ee57a5b05d34eb08dba98f1e40d0d210a205169a5ed55c5e67b"
+    }
+  }
+}

@@ -20,18 +20,18 @@ A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.
 | Public brief | Ceiling | Selected recipe on the reference workstation | Evidence at selection |
 | --- | ---: | --- | --- |
 | [Release channel](../tasks/release-channel/public/task.md) | 30 s | Swift-Inkling, DSpark 7 | 8 of 8 accepted |
-| [Codec A, infeasible](../tasks/contract-codec-a/public/task.md) | 45 s | Inkling, DFlash 2 depth 7 | 4 of 4 supported blockers |
-| [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 45 s | Inkling, DFlash 2 depth 7 | 4 of 4 accepted implementations |
-| [Single-branch Git backport](../tasks/git-config-backport-smoke-basic/public/task.md) | 60 s | Inkling, DSpark 2 | 3 of 3 accepted |
-| [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 60 s | Swift-Inkling, DSpark 7 | 8 of 8 accepted |
+| [Codec A, infeasible](../tasks/contract-codec-a/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 supported blockers |
+| [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
+| [Single-branch Git backport](../tasks/git-config-backport-smoke-basic/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
+| [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Event importer v12](../tasks/event-import-guided-v12/public/task.md) | 150 s | Swift-Inkling, DSpark 7 | 5 of 8 accepted |
-| [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 300 s | RANA Qwen3.8-27B | 2 of 2 accepted and rechecked |
+| [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 120 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [SQLite migrations v8](../tasks/sqlite-migrations-core-guided-v8/public/task.md) | 600 s | DaisyRose-27B, MTP 2 | 2 of 6 accepted |
 | [Two-branch Git backport](../tasks/git-config-backport-dual-public-tests/public/task.md) | 720 s | Base Qwen3.8-27B, RANA tensor layout | Retained. Only 1 of 5 historical artifacts passed verifier v6. |
 
 Acceptance requires correct work or a supported blocker, a clean finish in budget and a handoff supported by evidence. These small development samples came from different campaigns. The last row has no new qualifying run. Keep both codecs on the same recipe because feasibility is unknown at dispatch. Event v13 remains a [diagnostic variant](studies/event-importer-v13.md).
 
-The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v6 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
+See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md) for the current one-seed screen and provisional three-seed choices. The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v6 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
 
 ## Compare a rung with Delegate
 
@@ -43,7 +43,7 @@ python3 -S scripts/lab.py compare-recipes --task sqlite-migrations-core-guided-v
 python3 -S scripts/lab.py compare-recipes --profile swift-inkling-iq4nl-b13171-32k-dspark-n7
 ```
 
-An exact server match requires the same weights, backend, sampling and server record including protocol-dependent launch arguments. Frame has two Swift matches. The v2 recipe enables duplicate-read suppression. The [v3 recipe](delegate-preparation.md#if-the-job-stalls) also streams reasoning and keeps the server awake for cancellation accounting. It appears separately because that changes the launch arguments. SQLite has no exact match. The delegated DaisyRose recipes use a different backend and omit the ladder’s depth-two MTP flags. Entries with a shared profile name or target artifact ID appear separately when their records differ.
+An exact server match requires the same weights, backend, sampling and server record including protocol-dependent launch arguments. Frame matches `apprentice-glimmer15-32k-medium-dflash7-v1`. The Swift server in the last command has two Delegate matches. The v2 recipe enables duplicate-read suppression. The [v3 recipe](delegate-preparation.md#if-the-job-stalls) also streams reasoning and keeps the server awake for cancellation accounting. It appears separately because that changes the launch arguments. SQLite has no exact match. The delegated DaisyRose recipes use a different backend and omit the ladder’s depth-two MTP flags. Entries with a shared profile name or target artifact ID appear separately when their records differ.
 
 A rung includes its protocol. For a pilot, add `--protocol NAME` to `--profile` to compare policy too. Read changes from source to Delegate at the source budget. Registration sets new clocks, omits ladder warmup and uses the assignment’s own checks. Choose an explicit [recipe ID and budget](delegate-preparation.md#preparing-the-assignment). Delegate accepts 30 to 600 seconds, so the two-branch Git ceiling cannot transfer.
 

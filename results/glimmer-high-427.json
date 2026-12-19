@@ -1,0 +1,274 @@
+{
+  "design": "Post hoc high-effort probe after medium failed SQLite. Include dual Git only if Glimmer medium does not fully pass it. Same seed 42701, ceiling and verifier. No repair or hints. Do not pool with the comparison.",
+  "revision": "b3e4945dba0a555a8cfb40ca9917aa6fa5cf9a10",
+  "seeds": [
+    42701
+  ],
+  "plan_sha256": "dbb4ac098cc92166646c592af69f3197b75eddf8552128185fe09a5245c0df79",
+  "cohorts": [
+    {
+      "run": "ladder427-high-sqlite-migrations-core-guided-v8-42701-001",
+      "task": "sqlite-migrations-core-guided-v8",
+      "arm": "high",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "sqlite-600-32k-ledger-case-v2-server-budget",
+      "ceiling": 600,
+      "fixture": "8a5477761c1ff87beb5b5565e8d4b8ee43f0d261a4ecf143b84a0368a38722b5",
+      "profile_sha256": "e2abfe6564c499661e096e0c688701cbb71a9f6b49fe14f679b3fcbf3cffef03",
+      "protocol_sha256": "30cb0ac31ad90edebb0f65868b3ddf59095649e6a90fa1b8b7fc3cbda271762a",
+      "prefix_request_sha256": "533f1cb0540b745d58ac4056517f47b1574b33db1fef83f08ebe1469efb5c2ab",
+      "passed": 0,
+      "reviews": [
+        {
+          "arm": "high",
+          "run": "ladder427-high-sqlite-migrations-core-guided-v8-42701-001",
+          "review": {
+            "task": "sqlite-migrations-core-guided-v8",
+            "seed": 42701,
+            "raw_summary_sha256": "036a56d6012213baca529051b7370958373a2d7b112b6e4c75791089a657120c",
+            "source_accepted": false,
+            "handoff_accepted": false,
+            "full_acceptance": false,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "13 public tests passed as reported. The planner checks sqlite_master with case-sensitive equality and misses a valid uppercase ledger, so the prefix claim fails.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 92.954,
+          "load_s": 5.409,
+          "dispatch_s": 109.58,
+          "warmup_s": 2.147,
+          "verification_s": 4.016,
+          "usage": {
+            "completion_tokens": 8720,
+            "prompt_tokens": 132585,
+            "calls": 9
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 5804,
+            "observed_prompt_tokens": 5805,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9998277347114557
+          },
+          "checks": false,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Completed read-only prefix planning and single-transaction atomic apply with SQL transaction control and original-error-preserving rollback.",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0015",
+                "supports": "Full supplied suite passed after final planner/engine edits: 13 tests OK."
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "eb8433696f4985b78f3a16251ce30d09975a32683bf9b167c900c55b046a3348",
+          "profile": "dffee497ac34d4238400828f01ff222de5a4348878b213f5287b567cfb110d18",
+          "server": "16e2855e7901763b6a47872d083eddbe7877278b8bb9db058a9d27b118e94de7"
+        }
+      ]
+    },
+    {
+      "run": "ladder427-high-git-config-backport-dual-public-tests-42701-001",
+      "task": "git-config-backport-dual-public-tests",
+      "arm": "high",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "git-backport-720-2k-32k-checks-v1-server-budget",
+      "ceiling": 720,
+      "fixture": "4ee3ab81e85dc3af11a01fac3b2e36f1385ee1d42ac4e22d089faf7899268dd2",
+      "profile_sha256": "e2abfe6564c499661e096e0c688701cbb71a9f6b49fe14f679b3fcbf3cffef03",
+      "protocol_sha256": "822000b30e96c02f01ffcdac19fbbb28863b89a3ae6ea10cc853d8cfbaacf7f8",
+      "prefix_request_sha256": "16808074bdf97a5fcb31d0ac909724923f31d2c0b1cda9fd21ceb905b00031f9",
+      "passed": 0,
+      "reviews": [
+        {
+          "arm": "high",
+          "run": "ladder427-high-git-config-backport-dual-public-tests-42701-001",
+          "review": {
+            "task": "git-config-backport-dual-public-tests",
+            "seed": 42701,
+            "raw_summary_sha256": "e6c38536da11eb101a5683b3652a6d23955a2515b7bf85257b3693671d4ab4ca",
+            "source_accepted": false,
+            "handoff_accepted": true,
+            "full_acceptance": false,
+            "reviewer": "Outer Maintainer #427",
+            "rationale": "Both final tips and nine tests per branch confirmed. Revision 6 passed. A separate isolated probe changed the diagnostic fallback from a string to True. The legacy identity comparison then converted an unrelated exception to status 2, violating the writer contract.",
+            "status": "reviewed",
+            "evidence": [
+              "summary.json",
+              "changes.diff",
+              "trajectory.json"
+            ]
+          },
+          "ready_s": 72.83,
+          "load_s": 5.576,
+          "dispatch_s": 89.908,
+          "warmup_s": 1.886,
+          "verification_s": 1.206,
+          "usage": {
+            "completion_tokens": 6752,
+            "prompt_tokens": 401710,
+            "calls": 26
+          },
+          "cache": {
+            "cache_status": "reused",
+            "observed_cached_tokens": 4700,
+            "observed_prompt_tokens": 4701,
+            "uncached_prompt_tokens": 1,
+            "cached_fraction": 0.9997872793022761
+          },
+          "checks": true,
+          "clean": true,
+          "end": "Submitted",
+          "error": null,
+          "handoff": {
+            "disposition": "submitted",
+            "summary": "Backported write-safety to both release branches (stable e92435a, legacy 50d62c8), each with branch-specific regression tests; wrote /workspace/handoff.json with full commit IDs. Both final revisions pass the unittest suite (9 tests OK).",
+            "evidence": [
+              {
+                "kind": "observation",
+                "observation_id": "o0028",
+                "supports": "release/legacy at 50d62c8f55a855dccf21e9565bdada7ffff096ec: 9 tests OK"
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0029",
+                "supports": "release/stable at e92435a63a215cbaf42383d728299dd7ea93f3a4: 9 tests OK, clean status"
+              },
+              {
+                "kind": "observation",
+                "observation_id": "o0031",
+                "supports": "/workspace/handoff.json created with both full commit IDs and verification commands; repo status clean, no merge commits on new history"
+              }
+            ],
+            "unverified": [],
+            "blocker": null
+          },
+          "diff": "c34127d591f4f5e359355322ac850268fdff0db7aa5c3a2abe8c56680263d354",
+          "profile": "dffee497ac34d4238400828f01ff222de5a4348878b213f5287b567cfb110d18",
+          "server": "46572fc75d030f0705f265e3351c83f34e20e57d9227bb0dc294a50b661c6f36"
+        }
+      ],
+      "posthoc_boolean_marker": {
+        "reference": {
+          "run": "reference",
+          "tip": "4528fa30dee80a730278f13962e9810dcb87c2d8",
+          "observed": {
+            "safe": [
+              "[second]\nz=9\na=1\n\n[first]\nc=3\n\n",
+              0,
+              "int"
+            ],
+            "invalid": [
+              2,
+              "int",
+              "retain",
+              6,
+              false
+            ],
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          },
+          "expected": {
+            "safe": [
+              "[second]\nz=9\na=1\n\n[first]\nc=3\n\n",
+              0,
+              "int"
+            ],
+            "invalid": [
+              2,
+              "int",
+              "retain",
+              6,
+              false
+            ],
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          },
+          "passed": true,
+          "probe_sha256": "575d8f27c04a87a16b7550dc69466c7c86706167ecccd6b92a411f292eb05873"
+        },
+        "candidate": {
+          "run": "ladder427-high-git-config-backport-dual-public-tests-42701-001",
+          "tip": "50d62c8f55a855dccf21e9565bdada7ffff096ec",
+          "observed": {
+            "safe": [
+              "[second]\nz=9\na=1\n\n[first]\nc=3\n\n",
+              0,
+              "int"
+            ],
+            "invalid": [
+              2,
+              "int",
+              "retain",
+              6,
+              false
+            ],
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "returned": 2
+              }
+            }
+          },
+          "expected": {
+            "safe": [
+              "[second]\nz=9\na=1\n\n[first]\nc=3\n\n",
+              0,
+              "int"
+            ],
+            "invalid": [
+              2,
+              "int",
+              "retain",
+              6,
+              false
+            ],
+            "writer_errors": {
+              "ordinary": {
+                "calls": 1,
+                "same_exception": true
+              },
+              "diagnostic": {
+                "calls": 1,
+                "same_exception": true
+              }
+            }
+          },
+          "passed": false,
+          "probe_sha256": "575d8f27c04a87a16b7550dc69466c7c86706167ecccd6b92a411f292eb05873"
+        }
+      }
+    }
+  ]
+}

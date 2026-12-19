@@ -62,7 +62,10 @@ class ScriptInterfaceTests(unittest.TestCase):
         def compare(*args):
             return self.invoke("lab.py", "compare-recipes", *args)
 
-        frame = compare("--task", "frame-decoder-focused")
+        frame = compare(
+            "--profile", "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+            "--protocol", "ceiling-frame-ink-60-v1",
+        )
         self.assertEqual(frame.returncode, 0, frame.stderr)
         self.assertIn("Exact server matches (2)", frame.stdout)
         self.assertIn("recipe_id=apprentice-swift-32k-dspark7-v2", frame.stdout)
