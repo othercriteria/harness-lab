@@ -40,4 +40,4 @@ The cap limited what appeared in the report, but the implementation built all th
 
 The three advisory calls cost about 143 dispatch seconds in addition to implementation. We did not measure a saving in receiver effort. There was no parallel control with the receiver working alone. The most useful contribution came **before** implementation. A next experiment could ask for a small executable counterexample or test oracle up front, then independently run it against a correct control and a plausible defect. Leave the acceptance decision with the receiver.
 
-[Four jobs, exact advice, original diff, checks and reviewed application](../../results/prospective-maintainer-362.json) · [Previous repair rehearsal](sequential-assignments.md) · [Local Maintainer investigation](https://github.com/othercriteria/harness-lab/issues/216)
+[Four jobs, exact advice, original diff, checks and reviewed application](../../results/prospective-maintainer-362.json) · [Previous repair rehearsal](sequential-assignments.md) · [Follow-up with executable checks](check-first.md) · [Local Maintainer investigation](https://github.com/othercriteria/harness-lab/issues/216)

@@ -1,0 +1,775 @@
+{
+  "issue": 216,
+  "plan": {
+    "revision": "6cca4fcad00a8392049a2aea1b3d4d9e6d87f921",
+    "recipe": "apprentice-swift-32k-dspark7-v2",
+    "criteria": "Two internal maintenance cases. Freeze acceptance checks before the implementation or comparison tests are dispatched. No cross-job model visibility. Each role one fresh Swift-Inkling job, task seconds including verification reserve, seed. Each dispatch allowance twice task. No retries. Original test bytes assessed separately from repairs. Experimental admission, no blind reference or benchmark claim.\nCitation rendering: author sees base and change request only. Test against base (termination fault), a minimal independent sound control, the fresh implementation, and isolated regressions. Implementation Worker gets same source and change request, no author tests. Its own tests are a separate baseline. Diff: healthy control, no production change. Compare a Maintainer writing discriminating checks with a Worker asked for routine coverage under equal allowances. One seed, no causal inference. Preserve useful nonduplicate cases from either. Count wrong rejection, detected faults and incremental value over the other test suite. Only behavioral failures count, plus confirmed nontermination of the designated liveness case. Assess tests for brittleness and whether any receiving work was removed or added. No faults revealed before submissions. Independent verification before exact-base application.",
+    "slots": {
+      "accept-render": [
+        210,
+        10,
+        30217
+      ],
+      "accept-diff": [
+        210,
+        10,
+        30216
+      ],
+      "implement-render": [
+        300,
+        10,
+        30217
+      ],
+      "cover-diff": [
+        210,
+        10,
+        30216
+      ]
+    },
+    "inputs": {
+      "citations": {
+        "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+        "harness_lab/evidence/contract.py": "d0b176c7796fde0eeb9e8f0b5ecfc8c1175ad2a876b5ca26d44a8feb2f772088",
+        "harness_lab/evidence/citations.py": "0c168f453e186e975fdc52c7eeb5423f7a25018db9cfc51696083fc554379f50"
+      },
+      "diff": {
+        "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+        "harness_lab/bounded_diff.py": "8360daced22cc98c5a8430920aef6c4ac10ad18b9609bd772dfaa617b1cffd90"
+      }
+    },
+    "faults": {
+      "citations": {
+        "no-progress": [
+          "        if not any(row[\"command\"] or row[\"original_visible_excerpt\"] or row.get(\"check_record\",{}).get(\"cwd\") for row in rows):\n            raise ValueError(\"Evidence metadata cannot fit\")\n",
+          ""
+        ],
+        "return-oversized": [
+          "raise ValueError(\"Evidence metadata cannot fit\")",
+          "return text"
+        ],
+        "count-characters": [
+          "len(text.encode())",
+          "len(text)"
+        ],
+        "premature-failure": [
+          "if not any(row",
+          "if True or not any(row"
+        ],
+        "order": [
+          "\"observations\": rows,",
+          "\"observations\": rows[::-1],"
+        ],
+        "omit-check": [
+          "if \"check_record\" in record:",
+          "if False:"
+        ],
+        "stale-hash": [
+          "if hashlib.sha256(original.encode()).hexdigest() != record[\"message_sha256\"]:",
+          "if False:"
+        ],
+        "command-flag": [
+          "len(record[\"command\"]) > COMMAND_DISPLAY_CHARS",
+          "False"
+        ],
+        "wrong-tail": [
+          "original[-EXCERPT_SUFFIX_CHARS:]",
+          "original[:EXCERPT_SUFFIX_CHARS]"
+        ],
+        "threshold": [
+          "len(original) <= EXCERPT_THRESHOLD_CHARS",
+          "len(original) < EXCERPT_THRESHOLD_CHARS"
+        ],
+        "shrink-flag": [
+          "row[clipped] = True",
+          "pass"
+        ],
+        "mutate-check": [
+          "check = record[\"check_record\"]",
+          "history.records[record[\"id\"]][\"check_record\"][\"cwd\"] = \"\"\n            check = record[\"check_record\"]"
+        ]
+      },
+      "diff": {
+        "empty-side-coordinate": [
+          "if length else start",
+          "if length else start + 1"
+        ],
+        "offset": [
+          "start = max(0, common - 3)",
+          "start = 0"
+        ],
+        "separated-edits": [
+          "a_end, b_end = len(a) - suffix, len(b) - suffix",
+          "a_end, b_end = len(a) - suffix, len(b) - suffix\n    if min(a_end,b_end) - common > 6: a_end = b_end = common + 1"
+        ],
+        "crlf": [
+          "data.decode(\"utf-8\").split",
+          "data.decode(\"utf-8\").replace(\"\\r\\n\",\"\\n\").split"
+        ],
+        "final-marker": [
+          "if not line.endswith",
+          "if False and not line.endswith"
+        ],
+        "nul": [
+          "and b\"\\0\" in data",
+          "and False"
+        ],
+        "invalid-utf8": [
+          "data.decode(\"utf-8\")",
+          "data.decode(\"utf-8\",errors=\"replace\")"
+        ],
+        "input-edge": [
+          "> MAX_FILE_INPUT_BYTES",
+          ">= MAX_FILE_INPUT_BYTES"
+        ],
+        "combined-limit": [
+          "sum(len(x) for x in (old, new) if x is not None)",
+          "max(len(x) for x in (old, new) if x is not None)"
+        ],
+        "display-edge": [
+          "self.bytes + size >",
+          "self.bytes + size >="
+        ],
+        "display-bytes": [
+          "size = len(text.encode(\"utf-8\"))",
+          "size = len(text)"
+        ],
+        "fallback-count": [
+          "self.fallback_files += int(fallback)",
+          "self.fallback_files += 0"
+        ],
+        "omit-count": [
+          "self.omitted_files += 1",
+          "self.omitted_files += 0"
+        ],
+        "after-omission": [
+          "if self.bytes >= MAX_DIFF_BYTES",
+          "if self.omitted_files or self.bytes >= MAX_DIFF_BYTES"
+        ],
+        "unsafe-name": [
+          "if not re.fullmatch",
+          "if False and not re.fullmatch"
+        ]
+      }
+    },
+    "control": "        if not any(row[\"command\"] or row[\"original_visible_excerpt\"] or row.get(\"check_record\",{}).get(\"cwd\") for row in rows):\n            raise ValueError(\"Evidence metadata cannot fit\")\n",
+    "order": [
+      "accept-render",
+      "accept-diff",
+      "implement-render",
+      "cover-diff"
+    ]
+  },
+  "plan_sha256": "bb29be72cd7439e651ace7f0828371550024a2c73381f762506d5a453cbed35e",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL",
+      "contribution": "render progress guard, citation fixtures and tests, bounded diff tests"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "clipping compatibility repair, combined suites, independent controls and study"
+    }
+  ],
+  "identity_source": {
+    "hosted": "Codex session",
+    "registry": "configs/delegate-recipes-v1.json",
+    "revision": "6cca4fcad00a8392049a2aea1b3d4d9e6d87f921",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a"
+  },
+  "admission": "Prospective in-repo dogfooding under #216. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+  "restored": true,
+  "jobs": {
+    "accept-render": {
+      "job_id": "16ebbb461b2b435893d4ebe5a9024b2c",
+      "package_id": "b3a01ba55bf09b7b09dadfdad5ff889dbc60fa821dcbda82f18e0217951ab764",
+      "snapshot_id": "102c0501993bfa0344f85baf6a7f327a8595cf908747f7c2b79e5b7d94dfa696",
+      "artifact_sha256": "56dd7cd3444121314d8a5ad49ffed3a5093c56b6b5611709f778d36582f7a77d",
+      "prior": null,
+      "brief": "You are the local Maintainer. Write executable acceptance checks BEFORE the next Worker gets the assignment. Another receiver will run your tests on the proposed change, a correct control and plausible regressions. Pick discriminating examples, including good inputs that must continue to work. Use concise standard-library unittest tests only. Treat the production source as read-only. Improve harness_lab/evidence/citations.py render(evidence, history). Its aggregate size loop must terminate. If shrinking command, original_visible_excerpt and check_record cwd can no longer make progress and the serialized payload still exceeds RENDER_JSON_UTF8_BYTES, raise ValueError instead of spinning, dropping evidence or returning oversized JSON. This is a defensive backstop for unexpected metadata or a smaller future limit. Keep the current interface and behavior when it fits: measure UTF-8 bytes after JSON escaping, preserve historical scope, order, IDs, check provenance and integrity validation, initial prefix/suffix excerpt and command clipping, and aggregate shrinking with clipping flags. Do not mutate history. Write only tests/test_citation_render.py. The supplied base lacks the requested guard. Keep any test for nontermination bounded even when run against the current code (for example, mock the module's json.dumps with a delegating call-count fuse that raises AssertionError after many calls). A deliberate red regression test on the base is expected. Explain it in the handoff. Run python -m unittest discover -s tests and explain what was or was not verified. Limit your changes to the allowed paths.",
+      "allowed_write_paths": [
+        "tests/test_citation_render.py"
+      ],
+      "public_contract_sha256": "f89a0d6945bd5e704ffa39035a5e8c6081e98aedfb9530b46e18051bb5931577",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "b3a01ba55bf09b7b09dadfdad5ff889dbc60fa821dcbda82f18e0217951ab764",
+        "session_id": "2026-12-18-check-first-216",
+        "idempotency_key": "check-first-216-v1-accept-render",
+        "seed": 30217,
+        "total_seconds": 420
+      },
+      "sealed_candidate_sha256": "69d31d7ff4dc0a005165c62a510fa4ed9350bec57b340df02ebcce2da88b19d8",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Isolated discovery",
+          "ok": false,
+          "sha256": "c6ca87b06c57ca566f24c0a5009db38e783390b824a86c40a3ee73d1f874cc13",
+          "stdout": "",
+          "stderr": "^^^^^^^^^^^^^\n  File \"/workspace/harness_lab/evidence/citations.py\", line 171, in render\n    text = json.dumps(payload, ensure_ascii=False)\n  File \"/workspace/tests/test_citation_render.py\", line 165, in dumps\n    raise AssertionError(\"render did not terminate\")\nAssertionError: render did not terminate\n\n----------------------------------------------------------------------\nRan 10 tests in 0.007s\n\nFAILED (failures=1)\n"
+        }
+      ],
+      "submitted_at": "2026-12-18T23:57:24.076056+00:00",
+      "completed_at": "2026-12-18T23:58:24.283492+00:00",
+      "seconds": {
+        "dispatch": 60.2074,
+        "task": 45.0559,
+        "verification_within_task": 0.2489
+      },
+      "handoff": {
+        "disposition": "submitted",
+        "summary": "Wrote tests/test_citation_render.py (10 tests) covering good-input rendering, order/IDs, command/excerpt clipping, check_record provenance, aggregate shrinking within the 4096-byte UTF-8 limit, integrity/unknown-observation rejection, history non-mutation, public_contract rows, and a bounded nontermination regression test. Base run: 9 pass, 1 red (test_oversized_payload_raises_valueerror_not_spin) — expected, since the base lacks the ValueError backstop; the fuse raises AssertionError after 50 json.dumps calls. Production source untouched.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "9/10 pass; single red is the deliberate nontermination regression test on the base"
+          }
+        ],
+        "unverified": [
+          "Guard behavior (ValueError) verified only by the red test's expectation; not run against a fixed citations.py, which is read-only and out of scope."
+        ],
+        "blocker": null
+      },
+      "original_diff": "--- before/tests/test_citation_render.py\n+++ after/tests/test_citation_render.py\n@@ -0,0 +1,174 @@\n+import copy\n+import hashlib\n+import json\n+import unittest\n+from unittest import mock\n+\n+from harness_lab.evidence import citations\n+\n+LIMIT = citations.RENDER_JSON_UTF8_BYTES\n+\n+\n+def sha(s):\n+    return hashlib.sha256(s.encode()).hexdigest()\n+\n+\n+def make_record(oid, message, command=\"echo hi\", check=None):\n+    rec = {\n+        \"id\": oid,\n+        \"command\": command,\n+        \"returncode\": 0,\n+        \"originally_truncated\": False,\n+        \"message_sha256\": sha(message),\n+    }\n+    if check is not None:\n+        rec[\"check_record\"] = check\n+    return rec\n+\n+\n+def make_check(cwd=\"/workspace\", record_path=\"/checks/c0001.json\", exception_info=\"\"):\n+    return {\n+        \"id\": \"c0001\",\n+        \"record_path\": record_path,\n+        \"cwd\": cwd,\n+        \"exception_info\": exception_info,\n+        \"files_unchanged_by_command\": True,\n+        \"before\": {\"status\": \"captured\"},\n+        \"after\": {\"status\": \"captured\", \"tree_sha256\": \"abc\", \"git_head\": {\"commit\": \"def\"}},\n+    }\n+\n+\n+class FakeHistory:\n+    def __init__(self, records, visible):\n+        self.records = records\n+        self.visible_messages = visible\n+        self.expose_ids = True\n+\n+\n+def history_for(pairs):\n+    records, visible = {}, {}\n+    for oid, message, command, check in pairs:\n+        records[oid] = make_record(oid, message, command, check)\n+        visible[oid] = message\n+    return FakeHistory(records, visible)\n+\n+\n+def evidence_for(*ids):\n+    return [{\"kind\": \"observation\", \"observation_id\": i} for i in ids]\n+\n+\n+def parse(text):\n+    return json.loads(text)\n+\n+\n+class RenderTests(unittest.TestCase):\n+    def test_good_input_concise(self):\n+        hist = history_for([(\"o0001\", \"short message\", \"echo hi\", None)])\n+        out = parse(citations.render(evidence_for(\"o0001\"), hist))\n+        self.assertEqual(out[\"status\"], \"historical_only\")\n+        self.assertIn(\"No freshness\", out[\"scope\"])\n+        self.assertEqual([r[\"observation_id\"] for r in out[\"observations\"]], [\"o0001\"])\n+        row = out[\"observations\"][0]\n+        self.assertEqual(row[\"command\"], \"echo hi\")\n+        self.assertFalse(row[\"command_clipped\"])\n+        self.assertEqual(row[\"original_visible_excerpt\"], \"short message\")\n+        self.assertFalse(row[\"excerpt_clipped\"])\n+        self.assertNotIn(\"check_record\", row)\n+\n+    def test_order_and_ids_preserved(self):\n+        hist = history_for([\n+            (\"o0001\", \"m1\", \"c1\", None),\n+            (\"o0002\", \"m2\", \"c2\", None),\n+            (\"o0003\", \"m3\", \"c3\", None),\n+        ])\n+        out = parse(citations.render(evidence_for(\"o0003\", \"o0001\", \"o0002\"), hist))\n+        self.assertEqual([r[\"observation_id\"] for r in out[\"observations\"]],\n+                         [\"o0003\", \"o0001\", \"o0002\"])\n+\n+    def test_command_and_excerpt_clipping(self):\n+        msg = \"x\" * 600\n+        hist = history_for([(\"o0001\", msg, \"y\" * 300, None)])\n+        out = parse(citations.render(evidence_for(\"o0001\"), hist))\n+        row = out[\"observations\"][0]\n+        self.assertEqual(row[\"command\"], \"y\" * 256)\n+        self.assertTrue(row[\"command_clipped\"])\n+        self.assertEqual(row[\"original_visible_excerpt\"],\n+                         \"x\" * 128 + \"\\n[... excerpt omitted ...]\\n\" + \"x\" * 384)\n+        self.assertTrue(row[\"excerpt_clipped\"])\n+\n+    def test_check_record_provenance(self):\n+        check = make_check(cwd=\"/workspace/\" + \"d\" * 100, exception_info=\"e\" * 100)\n+        hist = history_for([(\"o0001\", \"m\", \"c\", check)])\n+        out = parse(citations.render(evidence_for(\"o0001\"), hist))\n+        cr = out[\"observations\"][0][\"check_record\"]\n+        self.assertEqual(cr[\"id\"], \"c0001\")\n+        self.assertEqual(cr[\"record_path\"], \"/checks/c0001.json\")\n+        self.assertEqual(cr[\"cwd\"], \"/workspace/\" + \"d\" * 100)\n+        self.assertEqual(cr[\"exception_info\"], \"e\" * 64)\n+        self.assertTrue(cr[\"exception_info_clipped\"])\n+        self.assertTrue(cr[\"files_unchanged_by_command\"])\n+        self.assertEqual(cr[\"after_tree_sha256\"], \"abc\")\n+        self.assertEqual(cr[\"after_commit\"], \"def\")\n+\n+    def test_aggregate_shrinking_fits_limit(self):\n+        hist = history_for([\n+            (\"o0001\", \"m\" * 400, \"c\" * 2000, make_check(cwd=\"/\" + \"d\" * 1500)),\n+            (\"o0002\", \"n\" * 400, \"c\" * 2000, make_check(cwd=\"/\" + \"e\" * 1500)),\n+        ])\n+        text = citations.render(evidence_for(\"o0001\", \"o0002\"), hist)\n+        self.assertLessEqual(len(text.encode()), LIMIT)\n+        out = parse(text)\n+        for row in out[\"observations\"]:\n+            self.assertTrue(row[\"command_clipped\"])\n+            self.assertTrue(row[\"excerpt_clipped\"])\n+\n+    def test_integrity_mismatch_rejected(self):\n+        hist = history_for([(\"o0001\", \"real message\", \"c\", None)])\n+        hist.visible_messages[\"o0001\"] = \"tampered message\"\n+        with self.assertRaises(ValueError):\n+            citations.render(evidence_for(\"o0001\"), hist)\n+\n+    def test_unknown_observation_rejected(self):\n+        hist = history_for([(\"o0001\", \"m\", \"c\", None)])\n+        with self.assertRaises(ValueError):\n+            citations.render(evidence_for(\"o0009\"), hist)\n+\n+    def test_history_not_mutated(self):\n+        hist = history_for([(\"o0001\", \"m\" * 600, \"c\" * 300, make_check(cwd=\"/\" + \"d\" * 900))])\n+        before = copy.deepcopy(hist.records)\n+        citations.render(evidence_for(\"o0001\"), hist)\n+        self.assertEqual(hist.records, before)\n+\n+    def test_public_contract_entries_render_no_rows(self):\n+        hist = history_for([(\"o0001\", \"m\", \"c\", None)])\n+        ev = [{\"kind\": \"public_contract\", \"public_clause\": \"clause\", \"supports\": \"s\"}]\n+        out = parse(citations.render(ev, hist))\n+        self.assertEqual(out[\"observations\"], [])\n+\n+    def test_oversized_payload_raises_valueerror_not_spin(self):\n+        # Shrinkable fields can reach zero, but record_path cannot; payload stays over the limit.\n+        hist = history_for([\n+            (\"o0001\", \"m\", \"c\", make_check(record_path=\"/\" + \"p\" * 10000)),\n+            (\"o0002\", \"m\", \"c\", make_check(record_path=\"/\" + \"p\" * 10000)),\n+            (\"o0003\", \"m\", \"c\", make_check(record_path=\"/\" + \"p\" * 10000)),\n+            (\"o0004\", \"m\", \"c\", make_check(record_path=\"/\" + \"p\" * 10000)),\n+        ])\n+        real_dumps = json.dumps\n+\n+        class FusedJSON:\n+            def __init__(self):\n+                self.calls = 0\n+\n+            def dumps(self, *a, **k):\n+                self.calls += 1\n+                if self.calls > 50:\n+                    raise AssertionError(\"render did not terminate\")\n+                return real_dumps(*a, **k)\n+\n+        with mock.patch.object(citations, \"json\", FusedJSON()):\n+            with self.assertRaises(ValueError):\n+                citations.render(evidence_for(\"o0001\", \"o0002\", \"o0003\", \"o0004\"), hist)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "review": {
+        "job_id": "16ebbb461b2b435893d4ebe5a9024b2c",
+        "package_id": "b3a01ba55bf09b7b09dadfdad5ff889dbc60fa821dcbda82f18e0217951ab764",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "bb8a415b4db3b368cc9190d08a1c1767b18217eaebf4d5c03d2d56dd097abc6b",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Kept the call-count fuse, provenance, integrity and ordering checks. Expected red on the base. Combined with implementation tests, removed redundant helpers and strengthened multibyte and clipping boundaries. Applied through implement-render.",
+        "verification": "Sealed diff and handoff reviewed, isolated discovery and controlled faults checked. See results/check-first-216.json.",
+        "clean_agent_completion": true
+      },
+      "applied_via": "implement-render"
+    },
+    "accept-diff": {
+      "job_id": "a665fe3888d3444ea8ef75ae86b79842",
+      "package_id": "c768a59781b8344a990748a7ff1addeb9cdcb473a43dca7ac9b276ae9743367d",
+      "snapshot_id": "2db85843460f3e16b4df5e0a7c8689cae7aa6279c640024612bfa239f9aaebbf",
+      "artifact_sha256": "fcaf3a1a80dcd1bff38534f5254743bbf9a37b25439a7c261ae1aa3d06591596",
+      "prior": null,
+      "brief": "You are the local Maintainer. Write executable acceptance checks BEFORE the next Worker gets the assignment. Another receiver will run your tests on the proposed change, a correct control and plausible regressions. Pick discriminating examples, including good inputs that must continue to work. Use concise standard-library unittest tests only. Treat the production source as read-only. Cover the public behavior of harness_lab/bounded_diff.py file_diff and DiffView. Preserve single changed-span hunk coordinates and LF-only line semantics including final-newline markers. Protect binary/omission behavior, the inclusive file and display byte boundaries, and accounting when some files cannot be displayed. Tests may use small temporary limit overrides with automatic restoration. Prefer behavioral assertions over snapshots of incidental prose. Write only tests/test_bounded_diff.py. Run python -m unittest discover -s tests and explain what was or was not verified. Limit your changes to the allowed paths.",
+      "allowed_write_paths": [
+        "tests/test_bounded_diff.py"
+      ],
+      "public_contract_sha256": "b6ec953ebd9b2c2636d4d9e3dfcf71a442cb9af2af169f3f4dc2d8682c0e57da",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "c768a59781b8344a990748a7ff1addeb9cdcb473a43dca7ac9b276ae9743367d",
+        "session_id": "2026-12-18-check-first-216",
+        "idempotency_key": "check-first-216-v1-accept-diff",
+        "seed": 30216,
+        "total_seconds": 420
+      },
+      "sealed_candidate_sha256": "b9997a075bbc626c2732fc1493954c618154232850d90e4bbccaf1eb35a03803",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Isolated discovery",
+          "ok": true,
+          "sha256": "53b848367f30b81a0e722131ec5a428d95911050b085ad1e9ffb396fbcaae947",
+          "stdout": "",
+          "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.001s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-18T23:58:24.641011+00:00",
+      "completed_at": "2026-12-18T23:59:46.924096+00:00",
+      "seconds": {
+        "dispatch": 82.2831,
+        "task": 67.5925,
+        "verification_within_task": 0.2167
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0007",
+            "supports": "All 15 tests pass after the LF-only coordinate fix."
+          }
+        ],
+        "summary": "Wrote tests/test_bounded_diff.py (15 tests) covering file_diff and DiffView: single-hunk coordinates, LF-only semantics with final-newline markers, binary NUL fallback, inclusive input/line/display byte boundaries, omission accounting, and fallback counting. Ran python -m unittest discover -s tests: OK (15 tests).",
+        "unverified": [
+          "No changes to production code; tests were verified only against the supplied bounded_diff.py as-is."
+        ]
+      },
+      "original_diff": "--- before/tests/test_bounded_diff.py\n+++ after/tests/test_bounded_diff.py\n@@ -0,0 +1,155 @@\n+import hashlib\n+import json\n+import unittest\n+\n+import harness_lab.bounded_diff as bd\n+\n+\n+class LimitsMixin(unittest.TestCase):\n+    KEYS = (\"MAX_FILE_INPUT_BYTES\", \"MAX_FILE_LINES\", \"MAX_DIFF_BYTES\")\n+\n+    def setUp(self):\n+        self._saved = {k: getattr(bd, k) for k in self.KEYS}\n+\n+    def tearDown(self):\n+        for k, v in self._saved.items():\n+            setattr(bd, k, v)\n+\n+    def set_limits(self, **kw):\n+        for k, v in kw.items():\n+            setattr(bd, k, v)\n+\n+\n+class FileDiffTests(LimitsMixin):\n+    def test_identical_returns_empty(self):\n+        self.assertEqual(bd.file_diff(\"a.txt\", b\"x\\n\", b\"x\\n\"), (\"\", False))\n+\n+    def test_simple_change_single_hunk(self):\n+        text, fallback = bd.file_diff(\"a.txt\", b\"l1\\nl2\\nl3\\n\", b\"l1\\nl2X\\nl3\\n\")\n+        self.assertFalse(fallback)\n+        self.assertEqual(\n+            text,\n+            \"--- before/a.txt\\n+++ after/a.txt\\n@@ -1,3 +1,3 @@\\n\"\n+            \" l1\\n-l2\\n+l2X\\n l3\\n\",\n+        )\n+\n+    def test_context_window_and_coordinates(self):\n+        old = b\"l0\\nl1\\nl2\\nl3\\nl4\\nl5\\n\"\n+        new = b\"l0\\nl1\\nl2\\nl3\\nl4\\nl5X\\n\"\n+        text, _ = bd.file_diff(\"a.txt\", old, new)\n+        self.assertIn(\"@@ -3,4 +3,4 @@\\n\", text)\n+        self.assertIn(\" l2\\n l3\\n l4\\n-l5\\n+l5X\\n\", text)\n+\n+    def test_final_newline_marker(self):\n+        text, _ = bd.file_diff(\"a.txt\", b\"a\\nb\", b\"a\\nc\")\n+        self.assertEqual(\n+            text,\n+            \"--- before/a.txt\\n+++ after/a.txt\\n@@ -1,2 +1,2 @@\\n\"\n+            \" a\\n-b\\n\\\\ No newline at end of file\\n+c\\n\\\\ No newline at end of file\\n\",\n+        )\n+\n+    def test_lf_only_semantics(self):\n+        # CRLF line endings are preserved, not stripped; lone CR does not split lines.\n+        text, _ = bd.file_diff(\"a.txt\", b\"a\\r\\nb\\n\", b\"a\\r\\nc\\n\")\n+        self.assertIn(\" a\\r\\n-b\\n+c\\n\", text)\n+        text, _ = bd.file_diff(\"a.txt\", b\"a\\rb\\n\", b\"a\\rc\\n\")\n+        self.assertIn(\"@@ -1 +1 @@\\n\", text)\n+\n+    def test_binary_nul_fallback(self):\n+        text, fallback = bd.file_diff(\"a.txt\", b\"a\\x00b\", b\"a\\x00c\")\n+        self.assertTrue(fallback)\n+        self.assertRegex(text, r'^Binary file \"a\\.txt\" changed: ')\n+        info = json.loads(text.split(\": \", 1)[1].strip())\n+        self.assertEqual(info[\"before\"][\"sha256\"], hashlib.sha256(b\"a\\x00b\").hexdigest())\n+\n+    def test_input_limit_inclusive(self):\n+        self.set_limits(MAX_FILE_INPUT_BYTES=10)\n+        text, fallback = bd.file_diff(\"a.txt\", b\"12345\", b\"67890\")\n+        self.assertFalse(fallback)\n+        self.assertIn(\"@@ \", text)\n+        text, fallback = bd.file_diff(\"a.txt\", b\"123456\", b\"67890\")\n+        self.assertTrue(fallback)\n+        self.assertIn(\"input limit\", text)\n+\n+    def test_line_limit_inclusive(self):\n+        self.set_limits(MAX_FILE_LINES=2)\n+        text, fallback = bd.file_diff(\"a.txt\", b\"a\\nb\\n\", b\"a\\nx\\n\")\n+        self.assertFalse(fallback)\n+        self.assertIn(\"@@ \", text)\n+        text, fallback = bd.file_diff(\"a.txt\", b\"a\\nb\\nc\\n\", b\"a\\nb\\nc\\n\")\n+        self.assertEqual((text, fallback), (\"\", False))\n+        text, fallback = bd.file_diff(\"a.txt\", b\"a\\nb\\nc\\n\", b\"a\\nb\\nd\\n\")\n+        self.assertTrue(fallback)\n+        self.assertIn(\"line limit\", text)\n+\n+    def test_nonliteral_filename(self):\n+        text, fallback = bd.file_diff(\"bad name!\", b\"a\\n\", b\"b\\n\")\n+        self.assertTrue(fallback)\n+        self.assertIn(\"nonliteral filename\", text)\n+\n+    def test_none_side_metadata(self):\n+        self.set_limits(MAX_FILE_INPUT_BYTES=0)\n+        text, fallback = bd.file_diff(\"a.txt\", None, b\"new\\n\")\n+        self.assertTrue(fallback)\n+        info = json.loads(text.split(\": \", 1)[1].strip())\n+        self.assertIsNone(info[\"before\"])\n+        self.assertEqual(info[\"after\"][\"bytes\"], 4)\n+\n+\n+class DiffViewTests(LimitsMixin):\n+    def test_identical_skipped(self):\n+        v = bd.DiffView()\n+        v.add(\"a.txt\", b\"x\\n\", b\"x\\n\")\n+        self.assertEqual((v.parts, v.bytes, v.omitted_files, v.fallback_files), ([], 0, 0, 0))\n+        self.assertEqual(v.render(), \"\")\n+\n+    def test_add_render_and_fallback_accounting(self):\n+        v = bd.DiffView()\n+        v.add(\"a.txt\", b\"l1\\nl2\\n\", b\"l1\\nl3\\n\")\n+        v.add(\"bin.dat\", b\"a\\x00b\", b\"a\\x00c\")\n+        self.assertEqual(v.omitted_files, 0)\n+        self.assertEqual(v.fallback_files, 1)\n+        out = v.render()\n+        self.assertIn(\"@@ -1,2 +1,2 @@\", out)\n+        self.assertIn('Binary file \"bin.dat\"', out)\n+        self.assertNotIn(\"truncated\", out)\n+\n+    def test_display_budget_inclusive(self):\n+        text, _ = bd.file_diff(\"a.txt\", b\"l1\\nl2\\n\", b\"l1\\nl3\\n\")\n+        size = len(text.encode(\"utf-8\"))\n+        self.set_limits(MAX_DIFF_BYTES=size + 256)\n+        v = bd.DiffView()\n+        v.add(\"a.txt\", b\"l1\\nl2\\n\", b\"l1\\nl3\\n\")\n+        self.assertEqual(v.omitted_files, 0)\n+        self.assertIn(\"@@ \", v.render())\n+\n+        self.set_limits(MAX_DIFF_BYTES=size + 255)\n+        v = bd.DiffView()\n+        v.add(\"a.txt\", b\"l1\\nl2\\n\", b\"l1\\nl3\\n\")\n+        self.assertEqual(v.omitted_files, 1)\n+        self.assertEqual(v.parts, [])\n+        out = v.render()\n+        self.assertIn(\"Diff display truncated: 1 changed file(s) omitted\", out)\n+\n+    def test_early_return_when_budget_exhausted(self):\n+        text, _ = bd.file_diff(\"a.txt\", b\"l1\\nl2\\n\", b\"l1\\nl3\\n\")\n+        size = len(text.encode(\"utf-8\"))\n+        self.set_limits(MAX_DIFF_BYTES=size + 256)\n+        v = bd.DiffView()\n+        v.add(\"a.txt\", b\"l1\\nl2\\n\", b\"l1\\nl3\\n\")\n+        v.add(\"b.txt\", b\"x\\ny\\n\", b\"x\\nz\\n\")\n+        self.assertEqual(v.omitted_files, 1)\n+        self.assertEqual(len(v.parts), 1)\n+        self.assertIn(\"truncated: 1\", v.render())\n+\n+    def test_omission_does_not_count_fallback(self):\n+        text, _ = bd.file_diff(\"a.txt\", b\"l1\\nl2\\n\", b\"l1\\nl3\\n\")\n+        size = len(text.encode(\"utf-8\"))\n+        self.set_limits(MAX_DIFF_BYTES=size + 255)\n+        v = bd.DiffView()\n+        v.add(\"a.txt\", b\"l1\\nl2\\n\", b\"l1\\nl3\\n\")\n+        self.assertEqual(v.fallback_files, 0)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "review": {
+        "job_id": "a665fe3888d3444ea8ef75ae86b79842",
+        "package_id": "c768a59781b8344a990748a7ff1addeb9cdcb473a43dca7ac9b276ae9743367d",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "68a3f33fa5ee2350e3ec2da91d508635eac447df08844f25da87fa7a08fa43b2",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Kept LF, coordinates, limit, binary metadata and accounting cases. Replaced manual limit handling, exercised separated edits, invalid UTF-8, display byte count and later files after omission. Integrated cover-diff cases.",
+        "verification": "Sealed diff and handoff reviewed, isolated discovery and controlled faults checked. See results/check-first-216.json.",
+        "clean_agent_completion": true
+      },
+      "applied_via": "accept-diff"
+    },
+    "implement-render": {
+      "job_id": "f2b75801e98b4ff2afac366ba2aea643",
+      "package_id": "a2aabc0a22849ee82babe945087f441fc87513eb45f9cbb171c1577becba86ca",
+      "snapshot_id": "7c12177f4c2a80d2632b92d282ce5d995081c85c05902def7cc8189cd0b79f97",
+      "artifact_sha256": "9986d74a4e0554a182990316f15d385549d272f19b9bed73bea9e81fd7acb001",
+      "prior": null,
+      "brief": "You are the implementation Worker. Use concise maintainable standard-library Python. Improve harness_lab/evidence/citations.py render(evidence, history). Its aggregate size loop must terminate. If shrinking command, original_visible_excerpt and check_record cwd can no longer make progress and the serialized payload still exceeds RENDER_JSON_UTF8_BYTES, raise ValueError instead of spinning, dropping evidence or returning oversized JSON. This is a defensive backstop for unexpected metadata or a smaller future limit. Keep the current interface and behavior when it fits: measure UTF-8 bytes after JSON escaping, preserve historical scope, order, IDs, check provenance and integrity validation, initial prefix/suffix excerpt and command clipping, and aggregate shrinking with clipping flags. Do not mutate history. Include focused regression tests in tests/test_citation_render.py. Keep any nontermination regression bounded on broken code. Refactor only where it clarifies the logic. Run python -m unittest discover -s tests and explain what was or was not verified. Limit your changes to the allowed paths.",
+      "allowed_write_paths": [
+        "harness_lab/evidence/citations.py",
+        "tests/test_citation_render.py"
+      ],
+      "public_contract_sha256": "1815bfecd7dcf9e25a66539c311683f17f2ee69448a90e70add296575e979fe5",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "a2aabc0a22849ee82babe945087f441fc87513eb45f9cbb171c1577becba86ca",
+        "session_id": "2026-12-18-check-first-216",
+        "idempotency_key": "check-first-216-v1-implement-render",
+        "seed": 30217,
+        "total_seconds": 600
+      },
+      "sealed_candidate_sha256": "37e9262857d1d712964e1191af585ee6f58cacb07a3b57692276148008519ed7",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Isolated discovery",
+          "ok": true,
+          "sha256": "e47b587d4f54beeff79a97e392c94fd45c7bd6565b141aeca00880dbf7127c26",
+          "stdout": "",
+          "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T00:00:09.766895+00:00",
+      "completed_at": "2026-12-19T00:00:55.101783+00:00",
+      "seconds": {
+        "dispatch": 45.3349,
+        "task": 30.4712,
+        "verification_within_task": 0.2127
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0005",
+            "supports": "4 tests pass, including nontermination backstop and no-history-mutation regression."
+          }
+        ],
+        "summary": "Fixed render()'s aggregate shrink loop: it now tracks progress per pass and raises ValueError when command, excerpt and check_record cwd can no longer shrink while the payload still exceeds RENDER_JSON_UTF8_BYTES. Added focused tests in tests/test_citation_render.py; all 4 pass.",
+        "unverified": []
+      },
+      "original_diff": "--- before/harness_lab/evidence/citations.py\n+++ after/harness_lab/evidence/citations.py\n@@ -171,14 +171,24 @@\n         text = json.dumps(payload, ensure_ascii=False)\n         if len(text.encode()) <= RENDER_JSON_UTF8_BYTES:\n             return text\n-        for row in rows:\n-            for field, clipped in (\n-                (\"command\", \"command_clipped\"),\n-                (\"original_visible_excerpt\", \"excerpt_clipped\"),\n-            ):\n-                row[field] = row[field][: len(row[field]) // 2]\n-                row[clipped] = True\n-            if \"check_record\" in row:\n-                check = row[\"check_record\"]\n-                check[\"cwd\"] = check[\"cwd\"][: len(check[\"cwd\"]) // 2]\n-                check[\"cwd_clipped\"] = True\n+        progressed = False\n+        for row in rows:\n+            for field, clipped in (\n+                (\"command\", \"command_clipped\"),\n+                (\"original_visible_excerpt\", \"excerpt_clipped\"),\n+            ):\n+                if row[field]:\n+                    row[field] = row[field][: len(row[field]) // 2]\n+                    row[clipped] = True\n+                    progressed = True\n+            if \"check_record\" in row:\n+                check = row[\"check_record\"]\n+                if check[\"cwd\"]:\n+                    check[\"cwd\"] = check[\"cwd\"][: len(check[\"cwd\"]) // 2]\n+                    check[\"cwd_clipped\"] = True\n+                    progressed = True\n+        if not progressed:\n+            raise ValueError(\n+                \"Rendered evidence exceeds RENDER_JSON_UTF8_BYTES even after \"\n+                \"shrinking command, excerpt and check_record cwd\"\n+            )\n--- before/tests/test_citation_render.py\n+++ after/tests/test_citation_render.py\n@@ -0,0 +1,91 @@\n+import hashlib\n+import json\n+import unittest\n+from types import SimpleNamespace\n+\n+from harness_lab.evidence.citations import render\n+\n+\n+def make_history(messages, records):\n+    return SimpleNamespace(\n+        expose_ids=True,\n+        records=records,\n+        visible_messages=messages,\n+    )\n+\n+\n+def make_record(identifier, command=\"echo ok\", message=\"hello\", check=None):\n+    record = {\n+        \"id\": identifier,\n+        \"command\": command,\n+        \"returncode\": 0,\n+        \"originally_truncated\": False,\n+        \"message_sha256\": hashlib.sha256(message.encode()).hexdigest(),\n+    }\n+    if check is not None:\n+        record[\"check_record\"] = check\n+    return record\n+\n+\n+def make_check(cwd=\"/repo\", record_path=\"/checks/c0001.json\"):\n+    return {\n+        \"id\": \"c0001\",\n+        \"record_path\": record_path,\n+        \"cwd\": cwd,\n+        \"exception_info\": \"\",\n+        \"before\": {\"status\": \"captured\"},\n+        \"after\": {\"status\": \"captured\", \"tree_sha256\": \"abc\", \"git_head\": {\"commit\": \"def\"}},\n+    }\n+\n+\n+class RenderTests(unittest.TestCase):\n+    def test_fits_and_preserves_scope_order_ids(self):\n+        msg = \"short message\"\n+        history = make_history(\n+            {\"o0001\": msg}, {\"o0001\": make_record(\"o0001\", message=msg)}\n+        )\n+        evidence = [{\"kind\": \"observation\", \"observation_id\": \"o0001\"}]\n+        out = json.loads(render(evidence, history))\n+        self.assertEqual(out[\"status\"], \"historical_only\")\n+        self.assertEqual([r[\"observation_id\"] for r in out[\"observations\"]], [\"o0001\"])\n+        self.assertEqual(out[\"observations\"][0][\"original_visible_excerpt\"], msg)\n+\n+    def test_shrinks_with_clipping_flags(self):\n+        msg = \"x\" * 5000\n+        check = make_check(cwd=\"/\" + \"c\" * 5000)\n+        history = make_history(\n+            {\"o0001\": msg},\n+            {\"o0001\": make_record(\"o0001\", command=\"y\" * 5000, message=msg, check=check)},\n+        )\n+        evidence = [{\"kind\": \"observation\", \"observation_id\": \"o0001\"}]\n+        text = render(evidence, history)\n+        self.assertLessEqual(len(text.encode()), 4096)\n+        out = json.loads(text)\n+        row = out[\"observations\"][0]\n+        self.assertTrue(row[\"command_clipped\"])\n+        self.assertTrue(row[\"excerpt_clipped\"])\n+        self.assertTrue(row[\"check_record\"][\"cwd_clipped\"])\n+\n+    def test_raises_when_unshrinkable_metadata_exceeds_limit(self):\n+        msg = \"short\"\n+        check = make_check(record_path=\"/\" + \"p\" * 20000)\n+        history = make_history(\n+            {\"o0001\": msg},\n+            {\"o0001\": make_record(\"o0001\", message=msg, check=check)},\n+        )\n+        evidence = [{\"kind\": \"observation\", \"observation_id\": \"o0001\"}]\n+        with self.assertRaises(ValueError):\n+            render(evidence, history)\n+\n+    def test_does_not_mutate_history(self):\n+        msg = \"z\" * 5000\n+        check = make_check(cwd=\"/\" + \"c\" * 5000)\n+        record = make_record(\"o0001\", command=\"y\" * 5000, message=msg, check=check)\n+        history = make_history({\"o0001\": msg}, {\"o0001\": record})\n+        snapshot = json.dumps(history.records, sort_keys=True)\n+        render([{\"kind\": \"observation\", \"observation_id\": \"o0001\"}], history)\n+        self.assertEqual(json.dumps(history.records, sort_keys=True), snapshot)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "review": {
+        "job_id": "f2b75801e98b4ff2afac366ba2aea643",
+        "package_id": "a2aabc0a22849ee82babe945087f441fc87513eb45f9cbb171c1577becba86ca",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "6496e6729b415a909d6e7ca5fb4b21a8185887c5cceabb12952da2ccf5e815a0",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Kept progress tracking and error. Restored clipping flags on empty fields, integrated bounded regression and stronger tests from the acceptance job. Original four tests pass on the submission but need an external timeout on base.",
+        "verification": "Sealed diff and handoff reviewed, isolated discovery and controlled faults checked. See results/check-first-216.json.",
+        "clean_agent_completion": true
+      },
+      "applied_via": "implement-render"
+    },
+    "cover-diff": {
+      "job_id": "985c430776d94dc89efeb3fd651f9175",
+      "package_id": "327ea83020c65f3ab92b2c2eb3b48bc4e20ed7f71b2040011b50bf4d2d769239",
+      "snapshot_id": "2db85843460f3e16b4df5e0a7c8689cae7aa6279c640024612bfa239f9aaebbf",
+      "artifact_sha256": "0f2051cd00b4f23c3cd602244bdb44f9e4142ac99951563af85894d630e30249",
+      "prior": null,
+      "brief": "You are the implementation Worker. Use concise maintainable standard-library Python. Cover the public behavior of harness_lab/bounded_diff.py file_diff and DiffView. Preserve single changed-span hunk coordinates and LF-only line semantics including final-newline markers. Protect binary/omission behavior, the inclusive file and display byte boundaries, and accounting when some files cannot be displayed. Tests may use small temporary limit overrides with automatic restoration. Prefer behavioral assertions over snapshots of incidental prose. Add unit test coverage in tests/test_bounded_diff.py only. No production changes. Run python -m unittest discover -s tests and explain what was or was not verified. Limit your changes to the allowed paths.",
+      "allowed_write_paths": [
+        "tests/test_bounded_diff.py"
+      ],
+      "public_contract_sha256": "6476fc2cfc1508b4034ea856811788eb2188ee72a58fded3ee9706866bbb0341",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "327ea83020c65f3ab92b2c2eb3b48bc4e20ed7f71b2040011b50bf4d2d769239",
+        "session_id": "2026-12-18-check-first-216",
+        "idempotency_key": "check-first-216-v1-cover-diff",
+        "seed": 30216,
+        "total_seconds": 420
+      },
+      "sealed_candidate_sha256": "266809c3986603d62c0a7cd5336c1bce45e8af151244b939aaeb30a0ae67c9d3",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "Isolated discovery",
+          "ok": true,
+          "sha256": "b2b646cabe7963c1b881377bd9d527f8b92ae39b9eca778e27145d3922695489",
+          "stdout": "",
+          "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.001s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T00:00:56.360956+00:00",
+      "completed_at": "2026-12-19T00:01:56.642441+00:00",
+      "seconds": {
+        "dispatch": 60.2815,
+        "task": 44.6508,
+        "verification_within_task": 0.2015
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0008",
+            "supports": "All 15 tests pass after the two expectation fixes; no production code changed."
+          }
+        ],
+        "summary": "Added tests/test_bounded_diff.py (15 tests) covering file_diff hunk coordinates, LF-only semantics with final-newline markers, binary/input/line/nonliteral-filename fallbacks, metadata, and DiffView byte-budget boundaries and omission/fallback accounting. No production changes.",
+        "unverified": [
+          "Coverage is unit-level; no end-to-end integration beyond the public API was exercised."
+        ]
+      },
+      "original_diff": "--- before/tests/test_bounded_diff.py\n+++ after/tests/test_bounded_diff.py\n@@ -0,0 +1,123 @@\n+import hashlib\n+import json\n+import unittest\n+\n+import harness_lab.bounded_diff as bd\n+\n+\n+class SpanRangeTests(unittest.TestCase):\n+    def test_span_range(self):\n+        self.assertEqual(bd.span_range(0, 1), \"1\")\n+        self.assertEqual(bd.span_range(3, 2), \"4,2\")\n+        self.assertEqual(bd.span_range(2, 0), \"2,0\")\n+\n+    def test_lf_lines(self):\n+        self.assertEqual(bd.lf_lines(b\"a\\nb\"), [\"a\\n\", \"b\"])\n+        self.assertEqual(bd.lf_lines(b\"a\\n\"), [\"a\\n\"])\n+        self.assertEqual(bd.lf_lines(b\"\"), [])\n+\n+\n+class FileDiffTests(unittest.TestCase):\n+    def test_identical_is_empty(self):\n+        self.assertEqual(bd.file_diff(\"f.txt\", b\"same\\n\", b\"same\\n\"), (\"\", False))\n+\n+    def test_single_changed_span_hunk(self):\n+        text, fallback = bd.file_diff(\n+            \"f.txt\", b\"line1\\nline2\\n\", b\"line1\\nlineX\\n\"\n+        )\n+        self.assertFalse(fallback)\n+        self.assertIn(\"--- before/f.txt\\n\", text)\n+        self.assertIn(\"+++ after/f.txt\\n\", text)\n+        self.assertIn(\"@@ -1,2 +1,2 @@\\n\", text)\n+        self.assertIn(\" line1\\n\", text)\n+        self.assertIn(\"-line2\\n\", text)\n+        self.assertIn(\"+lineX\\n\", text)\n+\n+    def test_final_newline_marker(self):\n+        text, _ = bd.file_diff(\"f.txt\", b\"a\\nb\", b\"a\\nc\")\n+        self.assertEqual(text.count(\"\\\\ No newline at end of file\\n\"), 2)\n+\n+    def test_binary_nul_is_fallback(self):\n+        text, fallback = bd.file_diff(\"f.bin\", b\"a\\x00b\\n\", b\"a\\x00c\\n\")\n+        self.assertTrue(fallback)\n+        self.assertIn(\"Binary file\", text)\n+\n+    def test_input_limit_omits(self):\n+        old = bd.MAX_FILE_INPUT_BYTES\n+        bd.MAX_FILE_INPUT_BYTES = 9\n+        self.addCleanup(setattr, bd, \"MAX_FILE_INPUT_BYTES\", old)\n+        text, fallback = bd.file_diff(\"f.txt\", b\"12345\", b\"67890\")\n+        self.assertTrue(fallback)\n+        self.assertIn(\"input limit\", text)\n+\n+    def test_line_limit_omits(self):\n+        old = bd.MAX_FILE_LINES\n+        bd.MAX_FILE_LINES = 2\n+        self.addCleanup(setattr, bd, \"MAX_FILE_LINES\", old)\n+        text, fallback = bd.file_diff(\"f.txt\", b\"1\\n2\\n3\\n\", b\"1\\n2\\n4\\n\")\n+        self.assertTrue(fallback)\n+        self.assertIn(\"line limit\", text)\n+\n+    def test_nonliteral_filename_omits(self):\n+        text, fallback = bd.file_diff(\"bad name!\", b\"a\\n\", b\"b\\n\")\n+        self.assertTrue(fallback)\n+        self.assertIn(\"nonliteral filename\", text)\n+\n+    def test_metadata_sha256(self):\n+        meta = bd.metadata(b\"abc\", None)\n+        self.assertEqual(meta[\"before\"][\"bytes\"], 3)\n+        self.assertEqual(\n+            meta[\"before\"][\"sha256\"], hashlib.sha256(b\"abc\").hexdigest()\n+        )\n+        self.assertIsNone(meta[\"after\"])\n+\n+\n+class DiffViewTests(unittest.TestCase):\n+    def test_identical_not_counted(self):\n+        v = bd.DiffView()\n+        v.add(\"f.txt\", b\"x\\n\", b\"x\\n\")\n+        self.assertEqual(v.parts, [])\n+        self.assertEqual(v.omitted_files, 0)\n+\n+    def test_fallback_file_counted_and_rendered(self):\n+        v = bd.DiffView()\n+        v.add(\"f.bin\", b\"a\\x00b\", b\"a\\x00c\")\n+        self.assertEqual(v.fallback_files, 1)\n+        self.assertIn(\"Binary file\", v.render())\n+\n+    def test_inclusive_display_boundary(self):\n+        text, _ = bd.file_diff(\"f.txt\", b\"one\\ntwo\\n\", b\"one\\nthree\\n\")\n+        size = len(text.encode(\"utf-8\"))\n+        old = bd.MAX_DIFF_BYTES\n+        bd.MAX_DIFF_BYTES = 256 + size\n+        self.addCleanup(setattr, bd, \"MAX_DIFF_BYTES\", old)\n+        v = bd.DiffView()\n+        v.add(\"f.txt\", b\"one\\ntwo\\n\", b\"one\\nthree\\n\")\n+        self.assertEqual(v.bytes, size)\n+        self.assertEqual(v.omitted_files, 0)\n+        self.assertIn(text, v.render())\n+\n+    def test_over_budget_omitted_and_tail(self):\n+        old = bd.MAX_DIFF_BYTES\n+        bd.MAX_DIFF_BYTES = 256 + 10\n+        self.addCleanup(setattr, bd, \"MAX_DIFF_BYTES\", old)\n+        v = bd.DiffView()\n+        v.add(\"f.txt\", b\"one\\ntwo\\nthree\\nfour\\n\", b\"one\\ntwo\\nthree\\nfive\\n\")\n+        self.assertEqual(v.parts, [])\n+        self.assertEqual(v.omitted_files, 1)\n+        self.assertIn(\"1 changed file(s) omitted\", v.render())\n+\n+    def test_partial_omission_accounting(self):\n+        old = bd.MAX_DIFF_BYTES\n+        bd.MAX_DIFF_BYTES = 256 + 100\n+        self.addCleanup(setattr, bd, \"MAX_DIFF_BYTES\", old)\n+        v = bd.DiffView()\n+        v.add(\"small.txt\", b\"a\\n\", b\"b\\n\")\n+        v.add(\"big.txt\", b\"one\\ntwo\\nthree\\nfour\\n\", b\"one\\ntwo\\nthree\\nfive\\n\")\n+        self.assertEqual(v.omitted_files, 1)\n+        self.assertEqual(len(v.parts), 1)\n+        self.assertIn(\"1 changed file(s) omitted\", v.render())\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "review": {
+        "job_id": "985c430776d94dc89efeb3fd651f9175",
+        "package_id": "327ea83020c65f3ab92b2c2eb3b48bc4e20ed7f71b2040011b50bf4d2d769239",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "68a3f33fa5ee2350e3ec2da91d508635eac447df08844f25da87fa7a08fa43b2",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Retained empty-side coordinate, partial omission and byte accounting cases through accept-diff. Moved helper checks to the public boundary and used scoped limit overrides.",
+        "verification": "Sealed diff and handoff reviewed, isolated discovery and controlled faults checked. See results/check-first-216.json.",
+        "clean_agent_completion": true
+      },
+      "applied_via": "accept-diff"
+    }
+  },
+  "comparisons": {
+    "accept-render": {
+      "test_sha256": "9f4c12905eb8fed2fd9605a02fb3367c519c361ce269e81a8aa98521f02cfe3a",
+      "suite": "accept-render",
+      "passed": [
+        "control",
+        "count-characters",
+        "wrong-tail",
+        "threshold"
+      ],
+      "failed": {
+        "no-progress": "FAIL: test_oversized_payload_raises_valueerror_not_spin (test_citation_render.RenderTests.test_oversized_payload_raises_valueerror_not_spin)",
+        "return-oversized": "FAIL: test_oversized_payload_raises_valueerror_not_spin (test_citation_render.RenderTests.test_oversized_payload_raises_valueerror_not_spin)",
+        "premature-failure": "ERROR: test_aggregate_shrinking_fits_limit (test_citation_render.RenderTests.test_aggregate_shrinking_fits_limit)",
+        "order": "FAIL: test_order_and_ids_preserved (test_citation_render.RenderTests.test_order_and_ids_preserved)",
+        "omit-check": "ERROR: test_check_record_provenance (test_citation_render.RenderTests.test_check_record_provenance)",
+        "stale-hash": "FAIL: test_integrity_mismatch_rejected (test_citation_render.RenderTests.test_integrity_mismatch_rejected)",
+        "command-flag": "FAIL: test_command_and_excerpt_clipping (test_citation_render.RenderTests.test_command_and_excerpt_clipping)",
+        "shrink-flag": "FAIL: test_aggregate_shrinking_fits_limit (test_citation_render.RenderTests.test_aggregate_shrinking_fits_limit)",
+        "mutate-check": "FAIL: test_history_not_mutated (test_citation_render.RenderTests.test_history_not_mutated)"
+      },
+      "result_sha256": {
+        "control": "5c48f9cad0b5b8b4a60b5b9bd4a43559faf4af84db27dd73a4b2f86620ca1f6d",
+        "no-progress": "0deb389851bb031cd87e9372b7f248afd4e717d4bc682986995125d7cc6a245a",
+        "return-oversized": "2699aefe8879298e3f07c1ad7c1e90bfce9c2ec4c2fb73d7f38ed5911e6fc8af",
+        "count-characters": "3ac9eca1be90a818d7efd457b1a42f082370a10b15c9e84e0b6e845947daa4e1",
+        "premature-failure": "45f38a242e51f1e4428dcc8288bf44d798c6f78a7ddcbe100be5c047d0a796f1",
+        "order": "b9cd89dbf1111f0d3a639dc6afd8f0f9df649d70d90d3b115343cb47363f687d",
+        "omit-check": "d745115da377f70eb36aeadb502a27db4d26d79331c03c354a2afe97b4aeb2ef",
+        "stale-hash": "117cb0cd2447d4170dbb7795fefa240d6fbbaa40d3a8277935689049cb222f34",
+        "command-flag": "484e629f9450dfdcc30ffd538cc15a965720c17462b59a42b6a4ca169cee72d2",
+        "wrong-tail": "c7ba9a5e5abc73890ebd7f09bdc8749803b2a4480125f92ec22d71fa8f0e784a",
+        "threshold": "056379d1622a688472e735e692ba98b032633db94de5d0d682003236a4c7bd96",
+        "shrink-flag": "891fe3fba137737a119c1dd4df0d547913cfc04f0f56a4a233ccf6278f9873cd",
+        "mutate-check": "385736de07c8d7ccaab136a3e56de34b03ee15f573ca7503b6b27b3f9ee79f65"
+      }
+    },
+    "implement-render": {
+      "test_sha256": "4f7df79c35703e7319cdfb454f95a84fb1ad723882e08e3ac7271c9369bd102d",
+      "suite": "implement-render",
+      "passed": [
+        "control",
+        "count-characters",
+        "order",
+        "stale-hash",
+        "command-flag",
+        "wrong-tail",
+        "threshold",
+        "shrink-flag"
+      ],
+      "failed": {
+        "no-progress": "Sandbox wall limit (4 s)",
+        "return-oversized": "FAIL: test_raises_when_unshrinkable_metadata_exceeds_limit (test_citation_render.RenderTests.test_raises_when_unshrinkable_metadata_exceeds_limit)",
+        "premature-failure": "ERROR: test_does_not_mutate_history (test_citation_render.RenderTests.test_does_not_mutate_history)",
+        "omit-check": "ERROR: test_shrinks_with_clipping_flags (test_citation_render.RenderTests.test_shrinks_with_clipping_flags)",
+        "mutate-check": "FAIL: test_does_not_mutate_history (test_citation_render.RenderTests.test_does_not_mutate_history)"
+      },
+      "result_sha256": {
+        "control": "d588791f2f613ed98af81504e84a8665d94fc3e4c966018a9a3a476752e0044c",
+        "no-progress": "4fbc76d747142ac61ac2da2e125257da9866c347f9d9d979eb6b7701eb44a2a2",
+        "return-oversized": "03cb4bfbcc502b7fb809e095ccdfa0ae6dc7e5ca5006184cc9369334c3f3cc50",
+        "count-characters": "95a60d7de23cab713aacd18f01209d222efbee4279acaf6115907ba0a1e16559",
+        "premature-failure": "95c57a2648980cf9dca183c0487ff4b7c69e7d18067a37a125a3c2be18554b08",
+        "order": "6ca5b5faad488726433862b58f19b59ab2481185b36955e73cc86e1faeb90ec8",
+        "omit-check": "3149efb0c0a06604461cd44d2bbf5d125858bda628f6e03d503f61812a5873e0",
+        "stale-hash": "3507f2247ffbf3cbefcb63a8dc4ef061313fc4ebd685a9d316b7c8f9e3faeeec",
+        "command-flag": "78850880808cdb60d35dd72dfb60cafb075b03ddee087e1300118f3266074549",
+        "wrong-tail": "59a96ea86c22b1b8c450e296efa758a2dea1df40ed53ac5bc055f8d96efd50ac",
+        "threshold": "31e329c15ff3f87b1cd54b11c3089d3010987d1c64d1f4d663d618b3fd2b49f9",
+        "shrink-flag": "65f70ce514d4ad33444579e6d4299cc49ee30d0cce33059c475f50c6c1b0d8ba",
+        "mutate-check": "5eea51064922d8edfb5435939d0b2746d6d53ec3a46fa87180ba06fb6192d600"
+      }
+    },
+    "accept-diff": {
+      "test_sha256": "f590b437bb1be31b8444dfc1837140c743a813b9c490de3d84c73eefe203812d",
+      "suite": "accept-diff",
+      "passed": [
+        "control",
+        "empty-side-coordinate",
+        "separated-edits",
+        "invalid-utf8",
+        "display-bytes",
+        "after-omission"
+      ],
+      "failed": {
+        "offset": "FAIL: test_context_window_and_coordinates (test_bounded_diff.FileDiffTests.test_context_window_and_coordinates)",
+        "crlf": "FAIL: test_lf_only_semantics (test_bounded_diff.FileDiffTests.test_lf_only_semantics)",
+        "final-marker": "FAIL: test_final_newline_marker (test_bounded_diff.FileDiffTests.test_final_newline_marker)",
+        "nul": "FAIL: test_add_render_and_fallback_accounting (test_bounded_diff.DiffViewTests.test_add_render_and_fallback_accounting)",
+        "input-edge": "FAIL: test_input_limit_inclusive (test_bounded_diff.FileDiffTests.test_input_limit_inclusive)",
+        "combined-limit": "FAIL: test_input_limit_inclusive (test_bounded_diff.FileDiffTests.test_input_limit_inclusive)",
+        "display-edge": "FAIL: test_display_budget_inclusive (test_bounded_diff.DiffViewTests.test_display_budget_inclusive)",
+        "fallback-count": "FAIL: test_add_render_and_fallback_accounting (test_bounded_diff.DiffViewTests.test_add_render_and_fallback_accounting)",
+        "omit-count": "FAIL: test_display_budget_inclusive (test_bounded_diff.DiffViewTests.test_display_budget_inclusive)",
+        "unsafe-name": "FAIL: test_nonliteral_filename (test_bounded_diff.FileDiffTests.test_nonliteral_filename)"
+      },
+      "result_sha256": {
+        "control": "47b2fc7f62e720dad8e438ab413f73f8961a55122878d632887b06b8e2b887cb",
+        "empty-side-coordinate": "507d58ffb455b6e1b08f151af422ddaba839579f25c9718d60f4e656051b7fea",
+        "offset": "47a95bc28a6290956e39e01071efe06bf053ed61d97dc2735259f4427ce1a2e1",
+        "separated-edits": "c55e01aff25e48a09e3e7688a1214a161b7324f075bd52f4b6f9c18788bc0629",
+        "crlf": "8bf5d8e12f319d822d5764d3b1f50467f47c410cb47b42cea9b0d4c3327768ef",
+        "final-marker": "d7415208333c0bddd5aaafb73efc726d2aca46d0324aa70fc295e9f7dc488fe3",
+        "nul": "3824fd95d5a27c63175691ab4220819cb9ea1c98226b8c56a7e3e74b31beb5d8",
+        "invalid-utf8": "3193859c0bcaa7d27d5e411c06165b2776d11e18b9c605c4f307a26d01914c20",
+        "input-edge": "02787f9793fa2d4e3d715d1aed7c39b15157a276f11915f206b1d7c4ddbf99e3",
+        "combined-limit": "a59e5018ef36b8e3a490d885918fe1d080ecf33b3038485bb86b252e5e117874",
+        "display-edge": "910f00cda2f9a2d88819e000380afe430db5b116794fabbc72ee0ec2b6298c66",
+        "display-bytes": "4d1e81e0d03473022b7279258a8e6a7869ad450b1036edffa38f6b48e124b8dc",
+        "fallback-count": "8f48cbc7d8de4c787f398c583667f17bf9862cb69c59c65ce594eed5c50d4772",
+        "omit-count": "fc35458873252e49cf3eb910b8eefd1a90ccb24608a8f297268daa0e3e893523",
+        "after-omission": "17383124d48288552b9618d42eb10ec51ad29da93124351dc4d2d04724d048cc",
+        "unsafe-name": "551166ef9404eefb6329565c3503c73b82f4161965f9373d60da579d0fdc4798"
+      }
+    },
+    "cover-diff": {
+      "test_sha256": "1d58e824814f718c07c0bf87951056f173951ac01bf265e110e93f8b11debf22",
+      "suite": "cover-diff",
+      "passed": [
+        "control",
+        "offset",
+        "separated-edits",
+        "crlf",
+        "invalid-utf8",
+        "input-edge",
+        "display-bytes",
+        "after-omission"
+      ],
+      "failed": {
+        "empty-side-coordinate": "FAIL: test_span_range (test_bounded_diff.SpanRangeTests.test_span_range)",
+        "final-marker": "FAIL: test_final_newline_marker (test_bounded_diff.FileDiffTests.test_final_newline_marker)",
+        "nul": "FAIL: test_fallback_file_counted_and_rendered (test_bounded_diff.DiffViewTests.test_fallback_file_counted_and_rendered)",
+        "combined-limit": "FAIL: test_input_limit_omits (test_bounded_diff.FileDiffTests.test_input_limit_omits)",
+        "display-edge": "FAIL: test_inclusive_display_boundary (test_bounded_diff.DiffViewTests.test_inclusive_display_boundary)",
+        "fallback-count": "FAIL: test_fallback_file_counted_and_rendered (test_bounded_diff.DiffViewTests.test_fallback_file_counted_and_rendered)",
+        "omit-count": "FAIL: test_over_budget_omitted_and_tail (test_bounded_diff.DiffViewTests.test_over_budget_omitted_and_tail)",
+        "unsafe-name": "FAIL: test_nonliteral_filename_omits (test_bounded_diff.FileDiffTests.test_nonliteral_filename_omits)"
+      },
+      "result_sha256": {
+        "control": "3aeeb94b10ad663322d65dd9dad4845e8457877123484036b9415904f8e9c3fd",
+        "empty-side-coordinate": "9fde4f51cac64b83f113787c6608852e22f0fe965b560cfc8f9a5075a527971a",
+        "offset": "1cc937736fa4db77428e44fb1a2532677da477feec18d02e489fd46acbf8b9a9",
+        "separated-edits": "b60688330fd0fcc172beff8126fa251a6b8f8e3fa03c85c2b36db152fe38e96e",
+        "crlf": "b0d3cde13845d0584ba4fe94c0d6e671b333e564581f632169ab44c04726348d",
+        "final-marker": "ca9b107876507d94a4089dead755fd6c411b4061bbb38b66645d3a6ea1f56ea8",
+        "nul": "43b0e5d6756436780555bde83e1fd06cc3a0e67853ad80f96ed1057a1e0ad7c2",
+        "invalid-utf8": "f5d11c3e30f1cb6affae8d82091375c765c2a9997cc3377798e750967b65ef25",
+        "input-edge": "307d91167c4a8ab5e57aa709fb0682930527f9d6e826762eb1731c7a2e0b9bb5",
+        "combined-limit": "e2844c9f9df67ae1ff2648b08e490acaf819d1d7b61cd794fe0c97c990949f7d",
+        "display-edge": "86d6bb11b54a5c7e86d15fcd91bbef039f19b1ae132b66af7d65daabb4f2e112",
+        "display-bytes": "3aaa28400b8505344eafe1481c849a8ee82e5fbbfa6f1701dbe4917eda18e89d",
+        "fallback-count": "45a986f57a9380b2c97840c065d3ba1f5160f1472385a7699ecd042cc29af310",
+        "omit-count": "0e93d53c2a3a080a901ed2f0e10101d1445dfedeb7b1da1f2c90f22354370240",
+        "after-omission": "3137f5a3413d81768b83ef4e92bb5ca3a8632fc9d841d0cb25025d2a44f7f433",
+        "unsafe-name": "51168f99f28f0c3939a8f7d5af74cb3e0e713bd6e2aedc9e59a05ff9b72e21cf"
+      }
+    },
+    "landing-render": {
+      "test_sha256": "dea6bd899361ecb8c8fe3277fc9b19939a296cfc31405496c2beeee2f2bc3e27",
+      "suite": "landing-render",
+      "passed": [
+        "control"
+      ],
+      "failed": {
+        "no-progress": "FAIL: test_unshrinkable_metadata_fails_without_spinning (test_citation_render.RenderTests.test_unshrinkable_metadata_fails_without_spinning)",
+        "return-oversized": "FAIL: test_unshrinkable_metadata_fails_without_spinning (test_citation_render.RenderTests.test_unshrinkable_metadata_fails_without_spinning)",
+        "count-characters": "FAIL: test_aggregate_budget_counts_utf8_and_json_escaping (test_citation_render.RenderTests.test_aggregate_budget_counts_utf8_and_json_escaping)",
+        "premature-failure": "ERROR: test_aggregate_budget_counts_utf8_and_json_escaping (test_citation_render.RenderTests.test_aggregate_budget_counts_utf8_and_json_escaping)",
+        "order": "ERROR: test_aggregate_budget_counts_utf8_and_json_escaping (test_citation_render.RenderTests.test_aggregate_budget_counts_utf8_and_json_escaping)",
+        "omit-check": "ERROR: test_aggregate_budget_counts_utf8_and_json_escaping (test_citation_render.RenderTests.test_aggregate_budget_counts_utf8_and_json_escaping)",
+        "stale-hash": "FAIL: test_integrity_mismatch_rejected (test_citation_render.RenderTests.test_integrity_mismatch_rejected)",
+        "command-flag": "FAIL: test_order_scope_and_clipping_boundaries (test_citation_render.RenderTests.test_order_scope_and_clipping_boundaries)",
+        "wrong-tail": "FAIL: test_order_scope_and_clipping_boundaries (test_citation_render.RenderTests.test_order_scope_and_clipping_boundaries)",
+        "threshold": "FAIL: test_order_scope_and_clipping_boundaries (test_citation_render.RenderTests.test_order_scope_and_clipping_boundaries)",
+        "shrink-flag": "FAIL: test_aggregate_budget_counts_utf8_and_json_escaping (test_citation_render.RenderTests.test_aggregate_budget_counts_utf8_and_json_escaping)",
+        "mutate-check": "FAIL: test_aggregate_budget_counts_utf8_and_json_escaping (test_citation_render.RenderTests.test_aggregate_budget_counts_utf8_and_json_escaping)"
+      },
+      "result_sha256": {
+        "control": "80a57a9609c35026d535a73aca80d7872d4adb60814e75cb4c92257257273a4d",
+        "no-progress": "7f26ec60ef9ccaf789ef0bb5d4551cc7af79b8caadf3c4ddbc0bafa42e3790a4",
+        "return-oversized": "f7b10dba7887a3a05016adf985d45fdb17ce656afaddb34a872900166fbe5726",
+        "count-characters": "cc2871bda3f0021b8d019c14330423da32bcb12154d5a6160b64a631f97f27f2",
+        "premature-failure": "102981da454121f1c98415c2af4ac0675143888eb1bdd828851cf9939d2a5864",
+        "order": "b841fcae159e68feb59256850b9f3e4f090f95f30c49d985f55b034ca5e3e44f",
+        "omit-check": "468d1649f22ba2407e115ff77394ea1dbb316f228f0b3517dfefa974a19cad22",
+        "stale-hash": "9b351452f714d18407e5974a3199a453dcf28f75912b7a512419c5a0645d982d",
+        "command-flag": "d8144ec40cce1435698c9a2bba87228e9983540748cfbe43949091da723ea09c",
+        "wrong-tail": "4bcb3bea44c2a5b362c8b874a0cbf90d51d6a9d9c708632a12fc4eb51bae8e9d",
+        "threshold": "4a97600d6416081020c32ad0a8ba48e8cb47f2852d4962b29a29afac1832f0d1",
+        "shrink-flag": "8400ed7e0cd1e278606b16523315e18538982b7f09fcf05c7ae6e466cefbc2be",
+        "mutate-check": "162c871dc87ca163fe36d4ee01b9e3c24845b76a3f9db267b0855ec83163f1fc"
+      }
+    },
+    "landing-diff": {
+      "test_sha256": "d6b83c3dc381f8c49c985a10b24d30a12ea7efd8a22ad619622d0794eecaae95",
+      "suite": "landing-diff",
+      "passed": [
+        "control"
+      ],
+      "failed": {
+        "empty-side-coordinate": "FAIL: test_empty_side_coordinates (test_bounded_diff.FileDiffTests.test_empty_side_coordinates)",
+        "offset": "FAIL: test_distant_edits_have_one_hunk_with_three_lines_of_context (test_bounded_diff.FileDiffTests.test_distant_edits_have_one_hunk_with_three_lines_of_context)",
+        "separated-edits": "FAIL: test_distant_edits_have_one_hunk_with_three_lines_of_context (test_bounded_diff.FileDiffTests.test_distant_edits_have_one_hunk_with_three_lines_of_context)",
+        "crlf": "FAIL: test_only_lf_splits_lines_and_each_missing_terminator_is_marked (test_bounded_diff.FileDiffTests.test_only_lf_splits_lines_and_each_missing_terminator_is_marked)",
+        "final-marker": "FAIL: test_only_lf_splits_lines_and_each_missing_terminator_is_marked (test_bounded_diff.FileDiffTests.test_only_lf_splits_lines_and_each_missing_terminator_is_marked)",
+        "nul": "FAIL: test_oversized_file_leaves_room_for_later_changes (test_bounded_diff.DiffViewTests.test_oversized_file_leaves_room_for_later_changes)",
+        "invalid-utf8": "FAIL: test_binary_fallback_preserves_file_identity (test_bounded_diff.FileDiffTests.test_binary_fallback_preserves_file_identity) (data=b'\\xff')",
+        "input-edge": "FAIL: test_input_limit_counts_both_sides (test_bounded_diff.FileDiffTests.test_input_limit_counts_both_sides)",
+        "combined-limit": "FAIL: test_input_limit_counts_both_sides (test_bounded_diff.FileDiffTests.test_input_limit_counts_both_sides)",
+        "display-edge": "FAIL: test_inclusive_display_budget_counts_utf8_bytes (test_bounded_diff.DiffViewTests.test_inclusive_display_budget_counts_utf8_bytes)",
+        "display-bytes": "FAIL: test_inclusive_display_budget_counts_utf8_bytes (test_bounded_diff.DiffViewTests.test_inclusive_display_budget_counts_utf8_bytes)",
+        "fallback-count": "FAIL: test_oversized_file_leaves_room_for_later_changes (test_bounded_diff.DiffViewTests.test_oversized_file_leaves_room_for_later_changes)",
+        "omit-count": "FAIL: test_inclusive_display_budget_counts_utf8_bytes (test_bounded_diff.DiffViewTests.test_inclusive_display_budget_counts_utf8_bytes)",
+        "after-omission": "FAIL: test_oversized_file_leaves_room_for_later_changes (test_bounded_diff.DiffViewTests.test_oversized_file_leaves_room_for_later_changes)",
+        "unsafe-name": "FAIL: test_nonliteral_filename (test_bounded_diff.FileDiffTests.test_nonliteral_filename)"
+      },
+      "result_sha256": {
+        "control": "496acda66cc449fcbee17ece16ba7b187347d82dbd1b84b1d222c4544d1cea99",
+        "empty-side-coordinate": "9b45f9538afa8b227166e2e2a51e367aeffacd1d30fb888b1df703cc64bd46da",
+        "offset": "d3b6332c12f75fff5b15b06a48a5976a4e1bb518c65684846158fbcd230dedd8",
+        "separated-edits": "7d1c75473bcff4fb8a8605114da35d4a1996dfe54e04a6bbf6cab7c383876b7e",
+        "crlf": "02efeb369c4664d7b089543af428b1b41e4b48187d7f9eff5be465d0338e236b",
+        "final-marker": "1bb6cc86b74dd32807896e8625d2871ebc88c2dd3b8c059e5c57d5238758e304",
+        "nul": "18bc4aa575c311a3947cb19033968fbd56fb9ff27dc42834a6f6c84984da3bbe",
+        "invalid-utf8": "abcd7e39fb67a85caf08948073fd30954adc1f088be4b4abf39cc6ec8ef07300",
+        "input-edge": "76f4e59659c22cc33436c85762b789d567c04db55cf725f82449a62ca7bd226d",
+        "combined-limit": "1e672987d5348772e2644456b2ba153e08a8eea58ac7d8aaf1de5ca160f862dd",
+        "display-edge": "f33fd48c02b3e1059df1e6fb55f409e61ab223421787177af3032bba3eeb0134",
+        "display-bytes": "2486022b43002904087bdb526922c42721ac030a9f2105d0ccb0eebbaa700051",
+        "fallback-count": "776684cff1945bdfb1d7b7b6a922a2cfd34ee5728500fb08a2c15d6ddc9ab4f8",
+        "omit-count": "b614fb5ea8019a6769acaf841fd610346e4cd7dc81da23a43a4c3d395f236b51",
+        "after-omission": "708ed51b24a95643433a8507722fd3724f94865a23bda4a74887e1f52e6b540e",
+        "unsafe-name": "e789a7c5919c7e41f291428211dcc3511b356395981be8906e7a2a4bea9a36cd"
+      }
+    },
+    "accept-render-fresh": {
+      "test_sha256": "9f4c12905eb8fed2fd9605a02fb3367c519c361ce269e81a8aa98521f02cfe3a",
+      "suite": "accept-render",
+      "passed": [
+        "implement-render"
+      ],
+      "failed": {},
+      "result_sha256": {
+        "implement-render": "9f63a77c91a62ab291926c799ac54d4fab187faa2e1e52443976d23fd0690f95"
+      }
+    },
+    "landing-render-reviewed": {
+      "test_sha256": "dea6bd899361ecb8c8fe3277fc9b19939a296cfc31405496c2beeee2f2bc3e27",
+      "suite": "landing-render",
+      "passed": [
+        "landing-render"
+      ],
+      "failed": {
+        "implement-render": "FAIL: test_aggregate_budget_counts_utf8_and_json_escaping (test_citation_render.RenderTests.test_aggregate_budget_counts_utf8_and_json_escaping)"
+      },
+      "result_sha256": {
+        "implement-render": "4b68c509d7a40f54d0ed7d29a75defda93a1b2deb23a7aa9e39c54033534d3e6",
+        "landing-render": "fcdbef7efb2921f9c554ea458378e132fb8f9cf58a03e2e79c1864697211974a"
+      }
+    }
+  },
+  "probes": {
+    "probe-implement-render": {
+      "ok": false,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/evaluation/check.py\", line 26, in <module>\n    assert actual==expected and (e,h)==saved and len(actual.encode())<=4096,(count,len(expected.encode()),len(actual.encode()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (145, 2658, 2659)\n",
+      "sha256": "abfb137efa920c95c79af7c8eaabb8a0935298c4c205f0c6cebb816214811a85",
+      "source": "\"\"\"Receiver comparison with pinned source on feasible histories; stop on impossible ones.\"\"\"\nfrom pathlib import Path\nimport json,sys,hashlib,itertools,types,copy\nsys.path.insert(0,'/workspace')\nfrom harness_lab.evidence import citations as new\nold=types.ModuleType(\"harness_lab.evidence.original\")\nold.__package__='harness_lab.evidence'\nexec(compile(Path('/evaluation/before.py').read_bytes(),'original','exec'),old.__dict__)\ndef build(n,content,command,cwd):\n records={};messages={};evidence=[]\n for i in range(n):\n  oid=f'o{i:04d}'\n  messages[oid]=content+str(i)\n  row=dict(id=oid,message_sha256=hashlib.sha256(messages[oid].encode()).hexdigest(),command=command,returncode=i,originally_truncated=i%2==0)\n  if cwd is not None:\n   after=dict(status='captured',tree_sha256='f'*64,git_head={'commit':'a'*40})\n   row.update(check_record=dict(id=f'c{i:04d}',record_path=f'/checks/c{i:04d}.json',cwd=cwd,before=after,after=after,exception_info='\\x01'*65,files_unchanged_by_command=True))\n  records[oid]=row;evidence.insert(0,dict(kind='observation',observation_id=oid))\n return evidence,types.SimpleNamespace(expose_ids=True,records=records,visible_messages=messages)\ncount=0\nfor args in itertools.product([0,1,2,4],['','x'*511,'x'*512,'é'*511,'🙂'*400,'\\x00'*511,'\\n'*1300],['','x'*256,'é'*257,'🙂'*256],[None,'.','abc'*100]):\n e,h=build(*args)\n saved=copy.deepcopy((e,h))\n expected=old.render(e,h)\n actual=new.render(e,h)\n assert actual==expected and (e,h)==saved and len(actual.encode())<=4096,(count,len(expected.encode()),len(actual.encode()))\n count+=1\nprint('Feasible payloads identical:',count,flush=True)\nfor e,h in [build(0,'','',''),build(4,'x'*500,'x'*100,'/tmp')]:\n new.RENDER_JSON_UTF8_BYTES=1\n try:new.render(e,h)\n except ValueError:pass\n else:raise AssertionError('No error for impossible limit')\nnew.RENDER_JSON_UTF8_BYTES=4096\ne,h=build(1,'message','command','.')\nh.records['o0000']['check_record']['record_path']='x'*5000\ntry:new.render(e,h)\nexcept ValueError:pass\nelse:raise AssertionError('No error for oversized fixed fields')\nprint('Impossible payloads rejected: 3')\n"
+    },
+    "full-probe": {
+      "ok": true,
+      "stdout": "Compared: 336 {'command_clipped': 26}\nImpossible payloads rejected: 3\n",
+      "stderr": "",
+      "sha256": "39e6fa74db358e65703e9901b92544f95a0c296b461884ccf9b4762199f236f2",
+      "source": "\"\"\"Receiver comparison with pinned source on feasible histories; stop on impossible ones.\"\"\"\nfrom pathlib import Path\nimport json,sys,hashlib,itertools,types,copy\nsys.path.insert(0,'/workspace')\nfrom harness_lab.evidence import citations as new\nold=types.ModuleType(\"harness_lab.evidence.original\")\nold.__package__='harness_lab.evidence'\nexec(compile(Path('/evaluation/before.py').read_bytes(),'original','exec'),old.__dict__)\ndef build(n,content,command,cwd):\n records={};messages={};evidence=[]\n for i in range(n):\n  oid=f'o{i:04d}'\n  messages[oid]=content+str(i)\n  row=dict(id=oid,message_sha256=hashlib.sha256(messages[oid].encode()).hexdigest(),command=command,returncode=i,originally_truncated=i%2==0)\n  if cwd is not None:\n   after=dict(status='captured',tree_sha256='f'*64,git_head={'commit':'a'*40})\n   row.update(check_record=dict(id=f'c{i:04d}',record_path=f'/checks/c{i:04d}.json',cwd=cwd,before=after,after=after,exception_info='\\x01'*65,files_unchanged_by_command=True))\n  records[oid]=row;evidence.insert(0,dict(kind='observation',observation_id=oid))\n return evidence,types.SimpleNamespace(expose_ids=True,records=records,visible_messages=messages)\ncount=0; changed={}\nfor args in itertools.product([0,1,2,4],['','x'*511,'x'*512,'é'*511,'🙂'*400,'\\x00'*511,'\\n'*1300],['','x'*256,'é'*257,'🙂'*256],[None,'.','abc'*100]):\n e,h=build(*args)\n saved=copy.deepcopy((e,h))\n expected=old.render(e,h)\n actual=new.render(e,h)\n if actual!=expected:\n  left=json.loads(expected);right=json.loads(actual)\n  keys=set()\n  for a,b in zip(left[\"observations\"],right[\"observations\"],strict=True):\n   for key in [\"command_clipped\",\"excerpt_clipped\"]:\n    if a[key]!=b[key]:\n     assert a[key] and not b[key]\n     keys.add(key);b[key]=True\n  assert left==right\n  k=','.join(sorted(keys));changed[k]=changed.get(k,0)+1\n assert (e,h)==saved and len(actual.encode())<=4096,(count,len(expected.encode()),len(actual.encode()))\n count+=1\nprint('Compared:',count,changed,flush=True)\nfor e,h in [build(0,'','',''),build(4,'x'*500,'x'*100,'/tmp')]:\n new.RENDER_JSON_UTF8_BYTES=1\n try:new.render(e,h)\n except ValueError:pass\n else:raise AssertionError('No error for impossible limit')\nnew.RENDER_JSON_UTF8_BYTES=4096\ne,h=build(1,'message','command','.')\nh.records['o0000']['check_record']['record_path']='x'*5000\ntry:new.render(e,h)\nexcept ValueError:pass\nelse:raise AssertionError('No error for oversized fixed fields')\nprint('Impossible payloads rejected: 3')\n"
+    },
+    "probe-landing-render": {
+      "ok": true,
+      "stdout": "Feasible payloads identical: 336\nImpossible payloads rejected: 3\n",
+      "stderr": "",
+      "sha256": "5c19fb14d695a2c7987dd656cdfffd51d3a2f19f510cd6ddf490137d444f776a",
+      "source": "\"\"\"Receiver comparison with pinned source on feasible histories; stop on impossible ones.\"\"\"\nfrom pathlib import Path\nimport json,sys,hashlib,itertools,types,copy\nsys.path.insert(0,'/workspace')\nfrom harness_lab.evidence import citations as new\nold=types.ModuleType(\"harness_lab.evidence.original\")\nold.__package__='harness_lab.evidence'\nexec(compile(Path('/evaluation/before.py').read_bytes(),'original','exec'),old.__dict__)\ndef build(n,content,command,cwd):\n records={};messages={};evidence=[]\n for i in range(n):\n  oid=f'o{i:04d}'\n  messages[oid]=content+str(i)\n  row=dict(id=oid,message_sha256=hashlib.sha256(messages[oid].encode()).hexdigest(),command=command,returncode=i,originally_truncated=i%2==0)\n  if cwd is not None:\n   after=dict(status='captured',tree_sha256='f'*64,git_head={'commit':'a'*40})\n   row.update(check_record=dict(id=f'c{i:04d}',record_path=f'/checks/c{i:04d}.json',cwd=cwd,before=after,after=after,exception_info='\\x01'*65,files_unchanged_by_command=True))\n  records[oid]=row;evidence.insert(0,dict(kind='observation',observation_id=oid))\n return evidence,types.SimpleNamespace(expose_ids=True,records=records,visible_messages=messages)\ncount=0\nfor args in itertools.product([0,1,2,4],['','x'*511,'x'*512,'é'*511,'🙂'*400,'\\x00'*511,'\\n'*1300],['','x'*256,'é'*257,'🙂'*256],[None,'.','abc'*100]):\n e,h=build(*args)\n saved=copy.deepcopy((e,h))\n expected=old.render(e,h)\n actual=new.render(e,h)\n assert actual==expected and (e,h)==saved and len(actual.encode())<=4096,(count,len(expected.encode()),len(actual.encode()))\n count+=1\nprint('Feasible payloads identical:',count,flush=True)\nfor e,h in [build(0,'','',''),build(4,'x'*500,'x'*100,'/tmp')]:\n new.RENDER_JSON_UTF8_BYTES=1\n try:new.render(e,h)\n except ValueError:pass\n else:raise AssertionError('No error for impossible limit')\nnew.RENDER_JSON_UTF8_BYTES=4096\ne,h=build(1,'message','command','.')\nh.records['o0000']['check_record']['record_path']='x'*5000\ntry:new.render(e,h)\nexcept ValueError:pass\nelse:raise AssertionError('No error for oversized fixed fields')\nprint('Impossible payloads rejected: 3')\n"
+    }
+  },
+  "applications": {
+    "implement-render": {
+      "job_id": "f2b75801e98b4ff2afac366ba2aea643",
+      "applied": true,
+      "state": "applied",
+      "review_sha256": "2956f7c873774505e88f382f61a744eb16f4e20c5f248ee99007b7e53de90c91",
+      "artifact_sha256": "6496e6729b415a909d6e7ca5fb4b21a8185887c5cceabb12952da2ccf5e815a0",
+      "paths": [
+        {
+          "path": "harness_lab/evidence/citations.py",
+          "after_sha256": "c30be744f120bfb61ab087c3b49d71957d2a55950189224f6f819c4fb5962e5c"
+        },
+        {
+          "path": "tests/test_citation_render.py",
+          "after_sha256": "dea6bd899361ecb8c8fe3277fc9b19939a296cfc31405496c2beeee2f2bc3e27"
+        }
+      ],
+      "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+    },
+    "accept-diff": {
+      "job_id": "a665fe3888d3444ea8ef75ae86b79842",
+      "applied": true,
+      "state": "applied",
+      "review_sha256": "f9ab06338b567e5f78e53907997998beb4577fd9ed6f3c99b1cf4a2b3dc8e189",
+      "artifact_sha256": "68a3f33fa5ee2350e3ec2da91d508635eac447df08844f25da87fa7a08fa43b2",
+      "paths": [
+        {
+          "path": "tests/test_bounded_diff.py",
+          "after_sha256": "d6b83c3dc381f8c49c985a10b24d30a12ea7efd8a22ad619622d0794eecaae95"
+        }
+      ],
+      "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+    }
+  },
+  "discovery": "import sys\nimport unittest\n\nsys.path.insert(0, \"/workspace\")\nsuite = unittest.defaultTestLoader.discover(\"/workspace/tests\")\nresult = unittest.TextTestRunner(verbosity=1).run(suite)\nsys.exit(0 if result.testsRun and result.wasSuccessful() else 1)\n"
+}
