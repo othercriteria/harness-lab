@@ -108,6 +108,8 @@ For a narrow post-application receipt, add `--disclosure-preview` to the landing
 
 The Maintainer can give Worker a frozen diff, the relevant callers and the public contract as a normal delegated assignment. Include the consuming code when the change affects a value another component reads. Record the source revision and the exact files in the packet so the Maintainer can reproduce a finding against the same revision.
 
+Tell the reviewer where the diff lives and whether the snapshot includes Git history. If public tests are in scope, carry over the focused command that worked in the implementation workspace. Check its imports against the files in the review packet. For example, `python -BS -m unittest tests.test_resumption_digest` can import the supplied packages from the workspace root. Adding `-I` removes that import path and ignores `PYTHONPATH`.
+
 Allow one new file, `review.json`. Ask for a source location, triggering input, expected and observed behavior, and a check that would distinguish them. An empty findings list is valid. Keep the maximum number of findings small so each one can be checked. Worker needs only its ordinary isolated workspace. The Maintainer owns the GitHub review and merge decision.
 
 The package verifier can check the file shape. Before acting on a finding, follow the cited path through the code or reproduce the behavior in an isolated check. Record confirmed findings, false alarms and known misses independently of the job's clean finish. Report anytime a limited packet leaves the question unresolved.

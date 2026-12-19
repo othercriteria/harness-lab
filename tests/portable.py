@@ -34,6 +34,7 @@ CASES = (
     "tests.test_submission_review_evidence",
     "tests.test_check_fixtures",
     "tests.test_observe",
+    "tests.test_workload",
     "tests.test_mixed_review_diff",
     "tests.test_observe_assignments",
     "tests.test_observe_example",

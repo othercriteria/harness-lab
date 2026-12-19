@@ -15,6 +15,11 @@ MAX_FILES = 24
 MAX_CHECKS = 3
 
 
+def _bounded(text):
+    prefix = text_field(text)
+    return prefix, prefix != text
+
+
 def build(initial_workspace, workspace, history):
     start = (
         snapshot(initial_workspace, ".")
@@ -41,10 +46,11 @@ def from_snapshots(start, current, history, current_identity):
         for path in sorted(old.keys() | new.keys()):
             if old.get(path) == new.get(path):
                 continue
+            path_prefix, path_clipped = _bounded(path)
             changes.append(
                 {
-                    "path": text_field(path),
-                    "path_clipped": text_field(path) != path,
+                    "path": path_prefix,
+                    "path_clipped": path_clipped,
                     "change": "added_since_start"
                     if path not in old
                     else "removed_since_start"
@@ -66,18 +72,21 @@ def from_snapshots(start, current, history, current_identity):
             states[cwd] = current_identity(cwd)
         now, after = states[cwd], check["after"]
         comparable = now.get("status") == after.get("status") == "captured"
+        cwd_prefix, cwd_clipped = _bounded(cwd)
+        command_prefix, command_clipped = _bounded(record["command"])
+        exception_text = check.get("exception_info", "")
+        exception_prefix, exception_clipped = _bounded(exception_text)
         result["recent_checks"].append(
             {
                 "observation_id": record["id"],
                 "check_id": check["id"],
-                "cwd": text_field(cwd),
-                "cwd_clipped": text_field(cwd) != cwd,
-                "command": text_field(record["command"]),
-                "command_clipped": text_field(record["command"]) != record["command"],
+                "cwd": cwd_prefix,
+                "cwd_clipped": cwd_clipped,
+                "command": command_prefix,
+                "command_clipped": command_clipped,
                 "returncode": record["returncode"],
-                "exception_info": text_field(check.get("exception_info", "")),
-                "exception_info_clipped": text_field(check.get("exception_info", ""))
-                != check.get("exception_info", ""),
+                "exception_info": exception_prefix,
+                "exception_info_clipped": exception_clipped,
                 "output_truncated": record["originally_truncated"],
                 "current_files_match_after_check": now["tree_sha256"]
                 == after["tree_sha256"]

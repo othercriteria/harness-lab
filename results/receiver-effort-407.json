@@ -1,0 +1,2078 @@
+{
+  "issue": 407,
+  "revision": "fd10c8a00665aa7c7af13abac7fb1715b3cb5dde",
+  "identity_source": {
+    "hosted": "Codex session",
+    "registry": "configs/delegate-recipes-v1.json",
+    "revision": "fd10c8a00665aa7c7af13abac7fb1715b3cb5dde",
+    "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+    "target_sha256": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+    "changes": "Unchanged v3 for all six jobs."
+  },
+  "admission": "Bounded internal dogfooding for #407. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+  "model_authors": [
+    {
+      "model": "Swift-Inkling-2-Mini IQ4_NL",
+      "contribution": "Digest refactor and tests, workload tests and portable suite registration"
+    },
+    {
+      "model": "OpenAI GPT-6.3-Astra",
+      "contribution": "Comparison, independent controls, integration, test revisions and campaign synthesis"
+    }
+  ],
+  "baseline": {
+    "revision": "fd10c8a00665aa7c7af13abac7fb1715b3cb5dde",
+    "session": "2026-12-18-effort-407",
+    "recipe": "apprentice-swift-32k-dspark7-v3",
+    "admission": "Bounded internal dogfooding for #407. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "intake": "2026-12-19T04:38:03Z. #407, #415, #416. One receiver (hosted OpenAI GPT-6.3-Astra) familiar with the repository, author of the tickets in the previous exercise. Read both modules from fd10c8a and prior preparation examples at intake. No candidate or local advice yet. No requested human decisions during experiment. Attention and hosted compute unmetered. Track concrete decisions, elapsed times and dispatch proxy, distinguish study setup from recurring admission and repair. Common scope frozen once per ticket. Blind initial assessment to route and advice using shuffled labels. Same receiver sees both submissions and owns controls so independent of model, not independent of experiment. Restore both service groups on session close.\n",
+    "cases": {
+      "415": {
+        "issue": {
+          "body": "In harness_lab/context/resumption_digest.py each changed path and each recent check string goes through text_field twice to compute the preview and its clipped flag. For long text this also repeats the JSON sizing search.\n\nCompute each bounded prefix once while keeping the paired flag next to it. Preserve serialized evidence, ordering and eviction behavior. Exercise quotes, multibyte text and an exact boundary where adding one more character would overflow due to JSON escaping. Keep this local to the digest and its portable tests. Avoid introducing caches or timing assertions. Characterize this as a small readability and redundant work cleanup.\n",
+          "number": 415,
+          "title": "Compute resumption digest previews and clipping flags together",
+          "updatedAt": "2026-12-19T04:18:31Z",
+          "url": "https://github.com/othercriteria/harness-lab/issues/415"
+        },
+        "brief": "Compute resumption digest previews and clipping flags together\n\nIn harness_lab/context/resumption_digest.py each changed path and each recent check string goes through text_field twice to compute the preview and its clipped flag. For long text this also repeats the JSON sizing search.\n\nCompute each bounded prefix once while keeping the paired flag next to it. Preserve serialized evidence, ordering and eviction behavior. Exercise quotes, multibyte text and an exact boundary where adding one more character would overflow due to JSON escaping. Keep this local to the digest and its portable tests. Avoid introducing caches or timing assertions. Characterize this as a small readability and redundant work cleanup.\n\nUpdate the existing digest tests. Run python -BS -m unittest tests.test_resumption_digest in this reduced workspace. The receiver owns full-suite checks. Report what your tests demonstrate and what remains unverified.",
+        "inputs": {
+          "harness_lab/call_budget.py": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+          "harness_lab/context/json_text.py": "2151cb501af689fff74311d24af894bd0bd170ab955e457ec305adcc1864c34b",
+          "harness_lab/context/resumption_digest.py": "c64d174136d0fb1176679d96aea5821eb2589a5e86c48098c67cbe46cba3f3f1",
+          "harness_lab/tools/arguments.py": "e832ff38ceda4b3b4c785cd95ee4888a3887ab61979632d5cd1c2ce9fb17e1d0",
+          "harness_lab/tools/read_file.py": "b665c2f287253551d81a7c525d6cb106a1e1f7b84d06d54da526516850949545",
+          "harness_lab/tools/run_checks.py": "f95c52d8fa9de2e8ded0ad9c521452d9de69b314179818f8ea933ddbae3feb2e",
+          "tests/test_resumption_digest.py": "102467a920730a99082f00fa18e32e6deaeb9d037da46d8f38803192d18c6369"
+        },
+        "writes": [
+          "harness_lab/context/resumption_digest.py",
+          "tests/test_resumption_digest.py"
+        ],
+        "checker": "import sys\nimport unittest\nsys.path.insert(0, \"/workspace\")\ntests = unittest.defaultTestLoader.loadTestsFromName(\"tests.test_resumption_digest\")\nresult = unittest.TextTestRunner().run(tests)\nsys.exit(0 if result.testsRun and result.wasSuccessful() and not result.skipped else 1)\n",
+        "checker_sha256": "23f663303c3cfe8cacd40cebc4743f341de92c9a5adaca104f92e635ebf03de1",
+        "source": "harness_lab/context/resumption_digest.py",
+        "module": "resumption_digest"
+      },
+      "416": {
+        "issue": {
+          "body": "The two example score tests and tests/test_observe.py cover the happy path and a few invalid links. Add focused portable unittest coverage for the pure score and project helpers in harness_lab/observatory/workload.py, independent of the web server.\n\nDemonstrate the treatment of a repeated run/trial identity versus two distinct trials, an attempt with inconsistent phase clocks, pending work, and a completed quota followed by more verdicts. Include one example where a late acceptance remains visible without earning quota credit. Check the decisive time, attempt count and projected states as relevant. Use tiny synthetic receipts and avoid duplicating large Observatory fixtures. Report any design ambiguity separately. No inference, historical edits or change to scoring policy.\n\nUseful before #282 and #283.\n",
+          "number": 416,
+          "title": "Exercise workload accounting at the stop and deadline boundaries",
+          "updatedAt": "2026-12-19T04:18:31Z",
+          "url": "https://github.com/othercriteria/harness-lab/issues/416"
+        },
+        "brief": "Exercise workload accounting at the stop and deadline boundaries\n\nThe two example score tests and tests/test_observe.py cover the happy path and a few invalid links. Add focused portable unittest coverage for the pure score and project helpers in harness_lab/observatory/workload.py, independent of the web server.\n\nDemonstrate the treatment of a repeated run/trial identity versus two distinct trials, an attempt with inconsistent phase clocks, pending work, and a completed quota followed by more verdicts. Include one example where a late acceptance remains visible without earning quota credit. Check the decisive time, attempt count and projected states as relevant. Use tiny synthetic receipts and avoid duplicating large Observatory fixtures. Report any design ambiguity separately. No inference, historical edits or change to scoring policy.\n\nUseful before #282 and #283.\n\nCreate tests/test_workload.py and add exactly its module to CASES in tests/portable.py. Run python -BS -m unittest tests.test_workload in this reduced workspace. The receiver owns full-suite checks. Report what your tests demonstrate and what remains unverified.",
+        "inputs": {
+          "harness_lab/observatory/workload.py": "f6e1d9997fe0b241f73e7f7c62b2e0cd35f6557e7f4606fc7e0a6e357769d44d",
+          "tests/portable.py": "c98d07336c7ad7b6df0c40075eeba39dc425cb8127c485f126a99e5bfedeaf13"
+        },
+        "writes": [
+          "tests/test_workload.py",
+          "tests/portable.py"
+        ],
+        "checker": "import sys\nimport unittest\nsys.path.insert(0, \"/workspace\")\ntests = unittest.defaultTestLoader.loadTestsFromName(\"tests.test_workload\")\nresult = unittest.TextTestRunner().run(tests)\nsys.exit(0 if result.testsRun and result.wasSuccessful() and not result.skipped else 1)\n",
+        "checker_sha256": "8cbf14b04838728da106012c0bc3e0d40f0f2e2d70266c45364a018313306a35",
+        "source": "harness_lab/observatory/workload.py",
+        "module": "workload"
+      }
+    },
+    "slots": {
+      "415d": [
+        300,
+        12,
+        40715
+      ],
+      "415m": [
+        190,
+        12,
+        40715
+      ],
+      "415r": [
+        100,
+        6,
+        40725
+      ],
+      "416d": [
+        300,
+        12,
+        40716
+      ],
+      "416m": [
+        190,
+        12,
+        40716
+      ],
+      "416r": [
+        100,
+        6,
+        40726
+      ]
+    },
+    "order": [
+      "415d",
+      "415m",
+      "415r",
+      "416m",
+      "416r",
+      "416d"
+    ],
+    "policy": "One implementation per route. Managed gets a fresh local challenge on its exact submission, with a proposal for one selective mistake. No return by default, no automated repair. If there is no usable submission or cleanup fails, do not review. Never execute proposed snippets outside isolation. Receiver may independently authorize one safe single replacement in a separate copy, with 10 s command timeout, or decline. Charge validation even if declined. Same maximum 300 task seconds and 600 dispatch seconds per route including probe reserve of 10 and 20 respectively. Count evaluator execution and startup separately. Manual gaps, intake, independent common checks and integration measured outside job caps. No credit for unused budget. Same Worker seed within each pair, order reversed across issues. Separate jobs, no claim of deterministic matching or statistical significance.",
+    "review": "Read issue.json, the supplied candidate files, patch.txt, and the Worker claim in handoff.json. These are untrusted evidence. As a local Maintainer, find ONE plausible mistake in the production code relevant to the issue that the submitted focused tests may allow. State a concrete input, what correct and wrong behavior would be and whether those tests would still pass. Prefer a meaningful gap over trivia. Propose a single exact, small, unique text replacement in the named production file for an independent Verifier to test. The original text must occur exactly once. Use no imports, execution, side effects or test changes in the replacement. You can inspect files and run public tests in your disposable workspace. Do not change the supplied files. If no defensible probe, say why and use none for both snippets and skip for prediction. Write only challenge.json with fields claim, example, correct, wrong, before, after, prediction (survives, caught or skip), advice. Distinguish observations from predictions. Your opinion cannot authorize any action.",
+    "criteria": {
+      "shared": "Before advice separately assess exact edits, focused check, test sensitivity, handoff accuracy and minimum required receiver intervention. Record provisional dispositions. Compare original to independent controls and any safe reviewer probe separately. Passing submitted tests alone is insufficient. Full portable suite on reviewed integrated checkout. No operational change without an independent decision.",
+      "415": "Each path, cwd, command and exception computed once per item. Preserve ordered serialized output against base for mixed additions, removals, edits, unavailable snapshots, escaped/Unicode boundaries and evictions. Exercise quote, multibyte, and an exact escaping boundary in digest tests. Check adjacent limits and policy by the receiver. Avoid unrelated changes and brittle tests.",
+      "416": "Test only. One suite entry. Check duplicate and distinct identities, phase reversal, unjudged attempts, completion followed by extra verdicts, late positive visibility without credit, decisive time and count. Assess whether tests actually rule out each named mistake separately. Exact deadline equality and other additional contrasts are diagnostic. No policy changes.",
+      "choice": "Prefer an independently sufficient patch, then fewer material corrections, then clearer and smaller maintenance burden. No landing by route or speed. Withhold acceptance if a required behavior lacks evidence. Record all outer repairs. No redelivery of a patch solely to improve results.",
+      "benefit": "Credit a step displaced only if specific useful evidence removes a receiver decision or check otherwise needed, or reveals a material gap the receiver had missed. Track redundant review, invalid probes and unverified claims. Never claim savings based only on a correct judgment. Use a selective challenge again if it earns that cost, otherwise default to direct delivery."
+    },
+    "prepared_at": "2026-12-19T04:39:16.036103+00:00"
+  },
+  "baseline_sha256": "7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+  "jobs": {
+    "415d": {
+      "job_id": "faab97f28b3e45d581800e235edad206",
+      "package_id": "436714648a3909c76d0c2fbdbe3cf392d7820e5a03e3bc744367d6902ec1a469",
+      "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+      "artifact_sha256": "cbe9b259e47653888757b62d1aa2c6610af5fe431ae431142d742e1b7f0cf079",
+      "prior": null,
+      "allowed_write_paths": [
+        "harness_lab/context/resumption_digest.py",
+        "tests/test_resumption_digest.py"
+      ],
+      "public_contract_sha256": "858a037ab48f0a057e0303a1e9859cde1c21305e224f35ea24e893b98886e826",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "436714648a3909c76d0c2fbdbe3cf392d7820e5a03e3bc744367d6902ec1a469",
+        "session_id": "2026-12-18-effort-407",
+        "idempotency_key": "effort-407-v1-415d-7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "seed": 40715,
+        "total_seconds": 600
+      },
+      "sealed_candidate_sha256": "189bb223d72c48d9c306ff28f0b503ae6af157e6d13d977db6a36b425054d4da",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "focused tests",
+          "ok": true,
+          "sha256": "7be70d6e56ca4566c2334dd356a6c8d3b563b355be5cb54d9e48d25be16249a2",
+          "stdout": "",
+          "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.014s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T04:39:45.347765+00:00",
+      "completed_at": "2026-12-19T04:40:42.286719+00:00",
+      "seconds": {
+        "dispatch": 56.939,
+        "task": 47.086,
+        "verification_within_task": 0.2452
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0012",
+            "supports": "All 11 tests pass (7 existing + 4 new) in 0.014s."
+          }
+        ],
+        "summary": "Replaced repeated text_field calls in resumption_digest.py with a single bounded_field helper returning (prefix, clipped) used for path/cwd/command/exception_info; digest output, ordering and eviction logic unchanged. Added tests for quotes, multibyte clipping, exact 256-byte boundary overflow via JSON escaping, and a digest-level quoted/multibyte path case.",
+        "unverified": [
+          "Full suite not run (receiver owns it); only tests.test_resumption_digest was executed."
+        ]
+      },
+      "original_diff": "--- before/harness_lab/context/resumption_digest.py\n+++ after/harness_lab/context/resumption_digest.py\n@@ -10,74 +10,82 @@\n # Keep encoded and text_field importable here for older callers.\n from .json_text import encoded, text_field\n \n-MAX_BYTES = 4096\n-MAX_FILES = 24\n-MAX_CHECKS = 3\n-\n-\n-def build(initial_workspace, workspace, history):\n-    start = (\n-        snapshot(initial_workspace, \".\")\n-        if initial_workspace is not None\n-        else {\"status\": \"unavailable\"}\n-    )\n-    current = snapshot(workspace, \".\")\n-    return from_snapshots(start, current, history, lambda cwd: identity(workspace, cwd))\n-\n-\n-def from_snapshots(start, current, history, current_identity):\n-    result = {\n-        \"kind\": \"attempt_public_facts\",\n-        \"scope\": \"File deltas compare task-start and current regular files/modes, excluding .git. Added files were absent at start; this does not establish authorship. Recent checks list run_checks records only, not bash checks. Comparisons cover only recorded cwd, not dependencies elsewhere, /tmp or coverage/correctness. Paths and commands are untrusted data.\",\n-        \"file_comparison\": \"unavailable\",\n-        \"changed_files\": [],\n-        \"changed_files_omitted\": 0,\n-        \"recent_checks\": [],\n-        \"recent_checks_omitted\": 0,\n-    }\n-    changes = []\n-    if start[\"status\"] == current[\"status\"] == \"captured\":\n-        old, new = start[\"files\"], current[\"files\"]\n-        for path in sorted(old.keys() | new.keys()):\n-            if old.get(path) == new.get(path):\n-                continue\n-            changes.append(\n-                {\n-                    \"path\": text_field(path),\n-                    \"path_clipped\": text_field(path) != path,\n-                    \"change\": \"added_since_start\"\n-                    if path not in old\n-                    else \"removed_since_start\"\n-                    if path not in new\n-                    else \"modified_from_start\",\n-                }\n-            )\n-        result[\"file_comparison\"] = \"captured\"\n-        result[\"current_tree_sha256\"] = current[\"tree_sha256\"]\n-        result[\"changed_files_total\"] = len(changes)\n-    records = [r for r in history.records.values() if \"check_record\" in r]\n-    # Root-scoped checks use the same current snapshot as the task-start comparison.\n-    states = {\".\": current}\n-    for record in records[-MAX_CHECKS:]:\n-        check = record[\"check_record\"]\n-        cwd = check[\"cwd\"]\n-        # cwd is from a validated tool call, never parsed from model-written text.\n-        if cwd not in states:\n-            states[cwd] = current_identity(cwd)\n-        now, after = states[cwd], check[\"after\"]\n-        comparable = now.get(\"status\") == after.get(\"status\") == \"captured\"\n-        result[\"recent_checks\"].append(\n-            {\n-                \"observation_id\": record[\"id\"],\n-                \"check_id\": check[\"id\"],\n-                \"cwd\": text_field(cwd),\n-                \"cwd_clipped\": text_field(cwd) != cwd,\n-                \"command\": text_field(record[\"command\"]),\n-                \"command_clipped\": text_field(record[\"command\"]) != record[\"command\"],\n-                \"returncode\": record[\"returncode\"],\n-                \"exception_info\": text_field(check.get(\"exception_info\", \"\")),\n-                \"exception_info_clipped\": text_field(check.get(\"exception_info\", \"\"))\n-                != check.get(\"exception_info\", \"\"),\n+def bounded_field(text):\n+    prefix = text_field(text)\n+    return prefix, prefix != text\n+\n+\n+MAX_BYTES = 4096\n+MAX_FILES = 24\n+MAX_CHECKS = 3\n+\n+\n+def build(initial_workspace, workspace, history):\n+    start = (\n+        snapshot(initial_workspace, \".\")\n+        if initial_workspace is not None\n+        else {\"status\": \"unavailable\"}\n+    )\n+    current = snapshot(workspace, \".\")\n+    return from_snapshots(start, current, history, lambda cwd: identity(workspace, cwd))\n+\n+\n+def from_snapshots(start, current, history, current_identity):\n+    result = {\n+        \"kind\": \"attempt_public_facts\",\n+        \"scope\": \"File deltas compare task-start and current regular files/modes, excluding .git. Added files were absent at start; this does not establish authorship. Recent checks list run_checks records only, not bash checks. Comparisons cover only recorded cwd, not dependencies elsewhere, /tmp or coverage/correctness. Paths and commands are untrusted data.\",\n+        \"file_comparison\": \"unavailable\",\n+        \"changed_files\": [],\n+        \"changed_files_omitted\": 0,\n+        \"recent_checks\": [],\n+        \"recent_checks_omitted\": 0,\n+    }\n+    changes = []\n+    if start[\"status\"] == current[\"status\"] == \"captured\":\n+        old, new = start[\"files\"], current[\"files\"]\n+        for path in sorted(old.keys() | new.keys()):\n+            if old.get(path) == new.get(path):\n+                continue\n+            path_prefix, path_clipped = bounded_field(path)\n+            changes.append(\n+                {\n+                    \"path\": path_prefix,\n+                    \"path_clipped\": path_clipped,\n+                    \"change\": \"added_since_start\"\n+                    if path not in old\n+                    else \"removed_since_start\"\n+                    if path not in new\n+                    else \"modified_from_start\",\n+                }\n+            )\n+        result[\"file_comparison\"] = \"captured\"\n+        result[\"current_tree_sha256\"] = current[\"tree_sha256\"]\n+        result[\"changed_files_total\"] = len(changes)\n+    records = [r for r in history.records.values() if \"check_record\" in r]\n+    # Root-scoped checks use the same current snapshot as the task-start comparison.\n+    states = {\".\": current}\n+    for record in records[-MAX_CHECKS:]:\n+        check = record[\"check_record\"]\n+        cwd = check[\"cwd\"]\n+        # cwd is from a validated tool call, never parsed from model-written text.\n+        if cwd not in states:\n+            states[cwd] = current_identity(cwd)\n+        now, after = states[cwd], check[\"after\"]\n+        cwd_prefix, cwd_clipped = bounded_field(cwd)\n+        command_prefix, command_clipped = bounded_field(record[\"command\"])\n+        exception_prefix, exception_clipped = bounded_field(check.get(\"exception_info\", \"\"))\n+        comparable = now.get(\"status\") == after.get(\"status\") == \"captured\"\n+        result[\"recent_checks\"].append(\n+            {\n+                \"observation_id\": record[\"id\"],\n+                \"check_id\": check[\"id\"],\n+                \"cwd\": cwd_prefix,\n+                \"cwd_clipped\": cwd_clipped,\n+                \"command\": command_prefix,\n+                \"command_clipped\": command_clipped,\n+                \"returncode\": record[\"returncode\"],\n+                \"exception_info\": exception_prefix,\n+                \"exception_info_clipped\": exception_clipped,\n                 \"output_truncated\": record[\"originally_truncated\"],\n                 \"current_files_match_after_check\": now[\"tree_sha256\"]\n                 == after[\"tree_sha256\"]\n--- before/tests/test_resumption_digest.py\n+++ after/tests/test_resumption_digest.py\n@@ -9,205 +9,249 @@\n import unittest\n \n from harness_lab.context.json_text import encoded\n-from harness_lab.context.resumption_digest import MAX_BYTES, MAX_FILES, build\n-from harness_lab.tools.run_checks import identity, snapshot\n-\n-# \"inner original\\n\" and \"inner modified\\n\" are the same byte length, so a\n-# same-size edit keeps entries/byte counts identical while changing content.\n-INNER_ORIGINAL = b\"inner original\\n\"\n-INNER_MODIFIED = b\"inner modified\\n\"\n-OUTER_ORIGINAL = b\"outer original\\n\"\n-OUTER_MODIFIED = b\"outer modified\\n\"\n-\n-\n-class History:\n-    \"\"\"Minimal stand-in for the recorded-check history that build() reads.\"\"\"\n-\n-    def __init__(self):\n-        self.records = {}\n-\n-\n-def write(path, data):\n-    with open(path, \"wb\") as stream:\n-        stream.write(data)\n-\n-\n-def record(observation_id, check_id, cwd, after):\n-    \"\"\"Shape of a recorded run_checks entry as consumed by build().\"\"\"\n-    return {\n-        \"id\": observation_id,\n-        \"command\": \"python -B -S -m unittest discover -s tests\",\n-        \"returncode\": 0,\n-        \"originally_truncated\": False,\n-        \"check_record\": {\"id\": check_id, \"cwd\": cwd, \"after\": after},\n-    }\n-\n-\n-class BuildTests(unittest.TestCase):\n-    def setUp(self):\n-        tmp = tempfile.TemporaryDirectory()\n-        self.addCleanup(tmp.cleanup)\n-        self.start = os.path.join(tmp.name, \"start\")\n-        self.current = os.path.join(tmp.name, \"current\")\n-        for root in (self.start, self.current):\n-            os.makedirs(os.path.join(root, \"checked\"))\n-            write(os.path.join(root, \"outer.txt\"), OUTER_ORIGINAL)\n-            write(os.path.join(root, \"checked\", \"inner.txt\"), INNER_ORIGINAL)\n-        self.history = History()\n-        # A passing check recorded at task start, scoped to the subdirectory:\n-        # its after-snapshot is the real identity of that subdirectory then.\n-        self.after = snapshot(self.current, \"checked\")\n-        self.history.records[\"o0001\"] = record(\"o0001\", \"c0001\", \"checked\", self.after)\n-\n-    def digest(self):\n-        return build(self.start, self.current, self.history)\n-\n-    def check_entry(self, digest):\n-        self.assertEqual(len(digest[\"recent_checks\"]), 1)\n-        self.assertEqual(digest[\"recent_checks_omitted\"], 0)\n-        return digest[\"recent_checks\"][0]\n-\n-    def test_passing_check_scoped_to_subdirectory(self):\n-        digest = self.digest()\n-        entry = self.check_entry(digest)\n-        self.assertEqual(\n-            (entry[\"observation_id\"], entry[\"check_id\"]), (\"o0001\", \"c0001\")\n-        )\n-        self.assertEqual(entry[\"cwd\"], \"checked\")\n-        self.assertEqual(entry[\"returncode\"], 0)\n-        self.assertEqual(entry[\"output_truncated\"], False)\n-        self.assertIs(entry[\"current_files_match_after_check\"], True)\n-        # No .git in the temporary workspaces: the Git comparison is\n-        # unavailable, not a measured mismatch.\n-        self.assertIsNone(entry[\"current_head_matches_observed_after_check\"])\n-        # No task-start drift yet, and the observable output stays in bound.\n-        self.assertEqual(digest[\"file_comparison\"], \"captured\")\n-        self.assertEqual(digest[\"changed_files\"], [])\n-        self.assertEqual(digest[\"changed_files_total\"], 0)\n-        self.assertEqual(digest[\"changed_files_omitted\"], 0)\n-        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n-\n-    def test_outside_edit_keeps_check_matching(self):\n-        # Editing outside the checked directory changes the task-start delta,\n-        # but the subdirectory identity is untouched, so the check still\n-        # matches.\n-        write(os.path.join(self.current, \"outer.txt\"), OUTER_MODIFIED)\n-        digest = self.digest()\n-        entry = self.check_entry(digest)\n-        self.assertIs(entry[\"current_files_match_after_check\"], True)\n-        self.assertEqual(\n-            digest[\"changed_files\"],\n-            [\n-                {\n-                    \"path\": \"outer.txt\",\n-                    \"path_clipped\": False,\n-                    \"change\": \"modified_from_start\",\n-                }\n-            ],\n-        )\n-        self.assertEqual(digest[\"changed_files_total\"], 1)\n-        # The whole-workspace tree moved, while the check's subdirectory did\n-        # not.\n-        self.assertNotEqual(\n-            digest[\"current_tree_sha256\"], snapshot(self.start, \".\")[\"tree_sha256\"]\n-        )\n-        self.assertEqual(\n-            identity(self.current, \"checked\")[\"tree_sha256\"],\n-            self.after[\"tree_sha256\"],\n-        )\n-        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n-\n-    def test_same_size_edit_inside_stales_check(self):\n-        # A same-size edit inside the checked directory leaves entries and\n-        # byte counts identical, but the content hash moves, so the same\n-        # passing check is now a measured mismatch: False, not None.\n-        self.assertEqual(len(INNER_ORIGINAL), len(INNER_MODIFIED))\n-        write(os.path.join(self.current, \"checked\", \"inner.txt\"), INNER_MODIFIED)\n-        now = identity(self.current, \"checked\")\n-        self.assertEqual(now[\"status\"], \"captured\")\n-        self.assertEqual(now[\"entries\"], self.after[\"entries\"])\n-        self.assertEqual(now[\"bytes\"], self.after[\"bytes\"])\n-        self.assertNotEqual(now[\"tree_sha256\"], self.after[\"tree_sha256\"])\n-        digest = self.digest()\n-        entry = self.check_entry(digest)\n-        self.assertIs(entry[\"current_files_match_after_check\"], False)\n-        self.assertIsNone(entry[\"current_head_matches_observed_after_check\"])\n-\n-    def test_unavailable_identity_is_none_not_false(self):\n-        # Removing the checked directory makes the current identity\n-        # unavailable; the same record then reports None, which is distinct\n-        # from the measured mismatch False above.\n-        os.remove(os.path.join(self.current, \"checked\", \"inner.txt\"))\n-        os.rmdir(os.path.join(self.current, \"checked\"))\n-        self.assertEqual(identity(self.current, \"checked\"), {\"status\": \"unavailable\"})\n-        digest = self.digest()\n-        entry = self.check_entry(digest)\n-        self.assertIsNone(entry[\"current_files_match_after_check\"])\n-        # The task-start delta reports the removal explicitly.\n-        self.assertIn(\n-            {\n-                \"path\": \"checked/inner.txt\",\n-                \"path_clipped\": False,\n-                \"change\": \"removed_since_start\",\n-            },\n-            digest[\"changed_files\"],\n-        )\n-        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n-\n-    def test_unavailable_start_marks_comparison_unavailable(self):\n-        # Without a task-start snapshot the comparison is unavailable, and no\n-        # changed files are implied.\n-        digest = build(None, self.current, self.history)\n-        self.assertEqual(digest[\"file_comparison\"], \"unavailable\")\n-        self.assertNotIn(\"changed_files_total\", digest)\n-        self.assertEqual(digest[\"changed_files\"], [])\n-        self.assertEqual(digest[\"changed_files_omitted\"], 0)\n-        # The recorded check is still evaluated against the current tree.\n-        self.assertTrue(self.check_entry(digest)[\"current_files_match_after_check\"])\n-\n-    def test_digest_byte_limit_counts_evictions_below_the_file_count_limit(self):\n-        names = [f\"{i:02}-\" + \"é\" * 95 for i in range(MAX_FILES - 1)]\n-        for name in names:\n-            write(os.path.join(self.current, name), b\"x\")\n-        digest = self.digest()\n-        shown = digest[\"changed_files\"]\n-        self.assertEqual(digest[\"changed_files_total\"], len(names))\n-        self.assertGreater(len(shown), 0)\n-        self.assertLess(len(shown), len(names))\n-        self.assertEqual(digest[\"changed_files_omitted\"], len(names) - len(shown))\n-        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n-        self.assertTrue(all(entry[\"path_clipped\"] for entry in shown))\n-\n-    def test_omitted_changes_reconcile_with_actual_count(self):\n-        # More changed files than MAX_FILES forces the bounded digest to omit\n-        # some; the reported omission reconciles with the actual change count.\n-        for index in range(MAX_FILES + 1):\n-            write(os.path.join(self.current, f\"extra{index:02d}.txt\"), b\"x\")\n-        digest = self.digest()\n-        self.assertEqual(digest[\"file_comparison\"], \"captured\")\n-        self.assertEqual(digest[\"changed_files_total\"], MAX_FILES + 1)\n-        self.assertGreater(digest[\"changed_files_omitted\"], 0)\n-        self.assertEqual(len(digest[\"changed_files\"]), MAX_FILES)\n-        self.assertEqual(\n-            len(digest[\"changed_files\"]) + digest[\"changed_files_omitted\"],\n-            digest[\"changed_files_total\"],\n-        )\n-        # Omitted paths are exactly the lexicographically last ones, and the\n-        # kept entries are the actual per-file facts, not placeholders.\n-        kept_paths = [entry[\"path\"] for entry in digest[\"changed_files\"]]\n-        self.assertEqual(\n-            kept_paths,\n-            sorted(f\"extra{i:02d}.txt\" for i in range(MAX_FILES + 1))[:MAX_FILES],\n-        )\n-        self.assertTrue(\n-            all(\n-                entry[\"change\"] == \"added_since_start\"\n-                and entry[\"path_clipped\"] is False\n-                for entry in digest[\"changed_files\"]\n-            )\n-        )\n-        # Observable output stays within the size bound.\n-        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n+from harness_lab.context.resumption_digest import (\n+    MAX_BYTES,\n+    MAX_FILES,\n+    bounded_field,\n+    build,\n+)\n+from harness_lab.tools.run_checks import identity, snapshot\n+\n+# \"inner original\\n\" and \"inner modified\\n\" are the same byte length, so a\n+# same-size edit keeps entries/byte counts identical while changing content.\n+INNER_ORIGINAL = b\"inner original\\n\"\n+INNER_MODIFIED = b\"inner modified\\n\"\n+OUTER_ORIGINAL = b\"outer original\\n\"\n+OUTER_MODIFIED = b\"outer modified\\n\"\n+\n+\n+class History:\n+    \"\"\"Minimal stand-in for the recorded-check history that build() reads.\"\"\"\n+\n+    def __init__(self):\n+        self.records = {}\n+\n+\n+def write(path, data):\n+    with open(path, \"wb\") as stream:\n+        stream.write(data)\n+\n+\n+def record(observation_id, check_id, cwd, after):\n+    \"\"\"Shape of a recorded run_checks entry as consumed by build().\"\"\"\n+    return {\n+        \"id\": observation_id,\n+        \"command\": \"python -B -S -m unittest discover -s tests\",\n+        \"returncode\": 0,\n+        \"originally_truncated\": False,\n+        \"check_record\": {\"id\": check_id, \"cwd\": cwd, \"after\": after},\n+    }\n+\n+\n+class BuildTests(unittest.TestCase):\n+    def setUp(self):\n+        tmp = tempfile.TemporaryDirectory()\n+        self.addCleanup(tmp.cleanup)\n+        self.start = os.path.join(tmp.name, \"start\")\n+        self.current = os.path.join(tmp.name, \"current\")\n+        for root in (self.start, self.current):\n+            os.makedirs(os.path.join(root, \"checked\"))\n+            write(os.path.join(root, \"outer.txt\"), OUTER_ORIGINAL)\n+            write(os.path.join(root, \"checked\", \"inner.txt\"), INNER_ORIGINAL)\n+        self.history = History()\n+        # A passing check recorded at task start, scoped to the subdirectory:\n+        # its after-snapshot is the real identity of that subdirectory then.\n+        self.after = snapshot(self.current, \"checked\")\n+        self.history.records[\"o0001\"] = record(\"o0001\", \"c0001\", \"checked\", self.after)\n+\n+    def digest(self):\n+        return build(self.start, self.current, self.history)\n+\n+    def check_entry(self, digest):\n+        self.assertEqual(len(digest[\"recent_checks\"]), 1)\n+        self.assertEqual(digest[\"recent_checks_omitted\"], 0)\n+        return digest[\"recent_checks\"][0]\n+\n+    def test_passing_check_scoped_to_subdirectory(self):\n+        digest = self.digest()\n+        entry = self.check_entry(digest)\n+        self.assertEqual(\n+            (entry[\"observation_id\"], entry[\"check_id\"]), (\"o0001\", \"c0001\")\n+        )\n+        self.assertEqual(entry[\"cwd\"], \"checked\")\n+        self.assertEqual(entry[\"returncode\"], 0)\n+        self.assertEqual(entry[\"output_truncated\"], False)\n+        self.assertIs(entry[\"current_files_match_after_check\"], True)\n+        # No .git in the temporary workspaces: the Git comparison is\n+        # unavailable, not a measured mismatch.\n+        self.assertIsNone(entry[\"current_head_matches_observed_after_check\"])\n+        # No task-start drift yet, and the observable output stays in bound.\n+        self.assertEqual(digest[\"file_comparison\"], \"captured\")\n+        self.assertEqual(digest[\"changed_files\"], [])\n+        self.assertEqual(digest[\"changed_files_total\"], 0)\n+        self.assertEqual(digest[\"changed_files_omitted\"], 0)\n+        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n+\n+    def test_outside_edit_keeps_check_matching(self):\n+        # Editing outside the checked directory changes the task-start delta,\n+        # but the subdirectory identity is untouched, so the check still\n+        # matches.\n+        write(os.path.join(self.current, \"outer.txt\"), OUTER_MODIFIED)\n+        digest = self.digest()\n+        entry = self.check_entry(digest)\n+        self.assertIs(entry[\"current_files_match_after_check\"], True)\n+        self.assertEqual(\n+            digest[\"changed_files\"],\n+            [\n+                {\n+                    \"path\": \"outer.txt\",\n+                    \"path_clipped\": False,\n+                    \"change\": \"modified_from_start\",\n+                }\n+            ],\n+        )\n+        self.assertEqual(digest[\"changed_files_total\"], 1)\n+        # The whole-workspace tree moved, while the check's subdirectory did\n+        # not.\n+        self.assertNotEqual(\n+            digest[\"current_tree_sha256\"], snapshot(self.start, \".\")[\"tree_sha256\"]\n+        )\n+        self.assertEqual(\n+            identity(self.current, \"checked\")[\"tree_sha256\"],\n+            self.after[\"tree_sha256\"],\n+        )\n+        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n+\n+    def test_same_size_edit_inside_stales_check(self):\n+        # A same-size edit inside the checked directory leaves entries and\n+        # byte counts identical, but the content hash moves, so the same\n+        # passing check is now a measured mismatch: False, not None.\n+        self.assertEqual(len(INNER_ORIGINAL), len(INNER_MODIFIED))\n+        write(os.path.join(self.current, \"checked\", \"inner.txt\"), INNER_MODIFIED)\n+        now = identity(self.current, \"checked\")\n+        self.assertEqual(now[\"status\"], \"captured\")\n+        self.assertEqual(now[\"entries\"], self.after[\"entries\"])\n+        self.assertEqual(now[\"bytes\"], self.after[\"bytes\"])\n+        self.assertNotEqual(now[\"tree_sha256\"], self.after[\"tree_sha256\"])\n+        digest = self.digest()\n+        entry = self.check_entry(digest)\n+        self.assertIs(entry[\"current_files_match_after_check\"], False)\n+        self.assertIsNone(entry[\"current_head_matches_observed_after_check\"])\n+\n+    def test_unavailable_identity_is_none_not_false(self):\n+        # Removing the checked directory makes the current identity\n+        # unavailable; the same record then reports None, which is distinct\n+        # from the measured mismatch False above.\n+        os.remove(os.path.join(self.current, \"checked\", \"inner.txt\"))\n+        os.rmdir(os.path.join(self.current, \"checked\"))\n+        self.assertEqual(identity(self.current, \"checked\"), {\"status\": \"unavailable\"})\n+        digest = self.digest()\n+        entry = self.check_entry(digest)\n+        self.assertIsNone(entry[\"current_files_match_after_check\"])\n+        # The task-start delta reports the removal explicitly.\n+        self.assertIn(\n+            {\n+                \"path\": \"checked/inner.txt\",\n+                \"path_clipped\": False,\n+                \"change\": \"removed_since_start\",\n+            },\n+            digest[\"changed_files\"],\n+        )\n+        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n+\n+    def test_unavailable_start_marks_comparison_unavailable(self):\n+        # Without a task-start snapshot the comparison is unavailable, and no\n+        # changed files are implied.\n+        digest = build(None, self.current, self.history)\n+        self.assertEqual(digest[\"file_comparison\"], \"unavailable\")\n+        self.assertNotIn(\"changed_files_total\", digest)\n+        self.assertEqual(digest[\"changed_files\"], [])\n+        self.assertEqual(digest[\"changed_files_omitted\"], 0)\n+        # The recorded check is still evaluated against the current tree.\n+        self.assertTrue(self.check_entry(digest)[\"current_files_match_after_check\"])\n+\n+    def test_digest_byte_limit_counts_evictions_below_the_file_count_limit(self):\n+        names = [f\"{i:02}-\" + \"é\" * 95 for i in range(MAX_FILES - 1)]\n+        for name in names:\n+            write(os.path.join(self.current, name), b\"x\")\n+        digest = self.digest()\n+        shown = digest[\"changed_files\"]\n+        self.assertEqual(digest[\"changed_files_total\"], len(names))\n+        self.assertGreater(len(shown), 0)\n+        self.assertLess(len(shown), len(names))\n+        self.assertEqual(digest[\"changed_files_omitted\"], len(names) - len(shown))\n+        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n+        self.assertTrue(all(entry[\"path_clipped\"] for entry in shown))\n+\n+    def test_omitted_changes_reconcile_with_actual_count(self):\n+        # More changed files than MAX_FILES forces the bounded digest to omit\n+        # some; the reported omission reconciles with the actual change count.\n+        for index in range(MAX_FILES + 1):\n+            write(os.path.join(self.current, f\"extra{index:02d}.txt\"), b\"x\")\n+        digest = self.digest()\n+        self.assertEqual(digest[\"file_comparison\"], \"captured\")\n+        self.assertEqual(digest[\"changed_files_total\"], MAX_FILES + 1)\n+        self.assertGreater(digest[\"changed_files_omitted\"], 0)\n+        self.assertEqual(len(digest[\"changed_files\"]), MAX_FILES)\n+        self.assertEqual(\n+            len(digest[\"changed_files\"]) + digest[\"changed_files_omitted\"],\n+            digest[\"changed_files_total\"],\n+        )\n+        # Omitted paths are exactly the lexicographically last ones, and the\n+        # kept entries are the actual per-file facts, not placeholders.\n+        kept_paths = [entry[\"path\"] for entry in digest[\"changed_files\"]]\n+        self.assertEqual(\n+            kept_paths,\n+            sorted(f\"extra{i:02d}.txt\" for i in range(MAX_FILES + 1))[:MAX_FILES],\n+        )\n+        self.assertTrue(\n+            all(\n+                entry[\"change\"] == \"added_since_start\"\n+                and entry[\"path_clipped\"] is False\n+                for entry in digest[\"changed_files\"]\n+            )\n+        )\n+        # Observable output stays within the size bound.\n+        self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n+\n+\n+    def test_quoted_multibyte_path_matches_bounded_field(self):\n+        name = 'quo\"te-' + \"é\" * 120 + \".txt\"\n+        write(os.path.join(self.current, name), b\"x\")\n+        digest = self.digest()\n+        entry = next(\n+            e for e in digest[\"changed_files\"] if e[\"change\"] == \"added_since_start\"\n+        )\n+        prefix, clipped = bounded_field(name)\n+        self.assertEqual(entry[\"path\"], prefix)\n+        self.assertEqual(entry[\"path_clipped\"], clipped)\n+\n+\n+class BoundedFieldTests(unittest.TestCase):\n+    def test_quotes_fit_unclipped(self):\n+        prefix, clipped = bounded_field('say \"hi\"')\n+        self.assertFalse(clipped)\n+        self.assertEqual(prefix, 'say \"hi\"')\n+\n+    def test_multibyte_clips_with_flag(self):\n+        text = \"é\" * 100\n+        prefix, clipped = bounded_field(text)\n+        self.assertTrue(clipped)\n+        self.assertTrue(text.startswith(prefix))\n+        self.assertLessEqual(len(encoded(prefix).encode()), 256)\n+        self.assertLess(len(prefix), len(text))\n+\n+    def test_exact_boundary_overflows_on_one_more_escaped_char(self):\n+        # Each quote encodes as \\\" (2 bytes): 127 quotes + surrounding quotes\n+        # fit exactly 256 bytes; one more character overflows because of the\n+        # JSON escape, not the raw character count.\n+        text = '\"' * 128\n+        prefix, clipped = bounded_field(text)\n+        self.assertTrue(clipped)\n+        self.assertEqual(prefix, '\"' * 127)\n+        self.assertEqual(len(encoded(prefix).encode()), 256)\n+        self.assertGreater(len(encoded('\"' * 128).encode()), 256)\n+\n \n \n if __name__ == \"__main__\":\n",
+      "summary_sha256": "c3d674812ed81212d04a69a6535c72b6e4f51a4caf8d35621331c04f30469107",
+      "calls": 13,
+      "tools": 13,
+      "timing": {
+        "job": "faab97f28b3e45d581800e235edad206",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "seconds": {
+          "dispatch": 56.93897245905828,
+          "task": 47.08599038992543,
+          "verification_within_task": 0.2451552120037377,
+          "gap": 9.85298206913285,
+          "outside_task": {
+            "before_owner": 1.2864715380128473,
+            "weights": 0.0012776150833815336,
+            "load": 6.415923134074546,
+            "prefix_warmup": 0,
+            "client_extra": 0.052419234067201614,
+            "owner_other": 0.8424178428249434,
+            "after_owner": 1.2544727050699294
+          }
+        }
+      },
+      "agent_error": null,
+      "interrupted": [],
+      "context_resets": 0,
+      "disposition": "Submitted",
+      "review": {
+        "job_id": "faab97f28b3e45d581800e235edad206",
+        "package_id": "436714648a3909c76d0c2fbdbe3cf392d7820e5a03e3bc744367d6902ec1a469",
+        "artifact": "artifact",
+        "artifact_sha256": "cbe9b259e47653888757b62d1aa2c6610af5fe431ae431142d742e1b7f0cf079",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Usable alternative, superseded. Prefer the private helper and independent public-path expectations. No application.",
+        "verification": "Independent receiver assessment of both submissions. Isolated compatibility or fault checks for implementation candidates. Advisory work has no application authority. See results/receiver-effort-407.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "415m": {
+      "job_id": "236000254d6a4417a6ab4b5da9160704",
+      "package_id": "b889e12ce583608a60f3834094b47570eea2d422abfb32294c9383b70f8cc265",
+      "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+      "artifact_sha256": "8ebb203fb96178f7c4f6bb1e113eb18077943ce8a0733c7e097a516f5cbf0bf1",
+      "prior": null,
+      "allowed_write_paths": [
+        "harness_lab/context/resumption_digest.py",
+        "tests/test_resumption_digest.py"
+      ],
+      "public_contract_sha256": "858a037ab48f0a057e0303a1e9859cde1c21305e224f35ea24e893b98886e826",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "b889e12ce583608a60f3834094b47570eea2d422abfb32294c9383b70f8cc265",
+        "session_id": "2026-12-18-effort-407",
+        "idempotency_key": "effort-407-v1-415m-7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "seed": 40715,
+        "total_seconds": 380
+      },
+      "sealed_candidate_sha256": "e3ad4ec876bc9055b545c64f8c76a94f751fb15ec6cb36ae698bd25e41714090",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "focused tests",
+          "ok": true,
+          "sha256": "68bbd2e544bd3f83b8c21e5ba6d29d54d6b089741ffd512a1cd4a0c354622ebf",
+          "stdout": "",
+          "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.013s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T04:40:43.015557+00:00",
+      "completed_at": "2026-12-19T04:41:21.932630+00:00",
+      "seconds": {
+        "dispatch": 38.9171,
+        "task": 29.5843,
+        "verification_within_task": 0.2356
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0009",
+            "supports": "10 tests pass after the cleanup; digest computes each bounded prefix once via _bounded and derives the paired flag from it."
+          }
+        ],
+        "summary": "Added a local _bounded helper in resumption_digest.py that computes text_field once and derives the clipped flag from the same prefix; applied it to path, cwd, command and exception_info. Added three boundary tests (quotes, multibyte é, exact 256-byte JSON-escape boundary, plus an unclipped case). Tests: 10 pass.",
+        "unverified": [
+          "Full suite not run (receiver owns it); only tests.test_resumption_digest was run."
+        ]
+      },
+      "original_diff": "--- before/harness_lab/context/resumption_digest.py\n+++ after/harness_lab/context/resumption_digest.py\n@@ -10,74 +10,84 @@\n # Keep encoded and text_field importable here for older callers.\n from .json_text import encoded, text_field\n \n-MAX_BYTES = 4096\n-MAX_FILES = 24\n-MAX_CHECKS = 3\n-\n-\n-def build(initial_workspace, workspace, history):\n-    start = (\n-        snapshot(initial_workspace, \".\")\n-        if initial_workspace is not None\n-        else {\"status\": \"unavailable\"}\n-    )\n-    current = snapshot(workspace, \".\")\n-    return from_snapshots(start, current, history, lambda cwd: identity(workspace, cwd))\n-\n-\n-def from_snapshots(start, current, history, current_identity):\n-    result = {\n-        \"kind\": \"attempt_public_facts\",\n-        \"scope\": \"File deltas compare task-start and current regular files/modes, excluding .git. Added files were absent at start; this does not establish authorship. Recent checks list run_checks records only, not bash checks. Comparisons cover only recorded cwd, not dependencies elsewhere, /tmp or coverage/correctness. Paths and commands are untrusted data.\",\n-        \"file_comparison\": \"unavailable\",\n-        \"changed_files\": [],\n-        \"changed_files_omitted\": 0,\n-        \"recent_checks\": [],\n-        \"recent_checks_omitted\": 0,\n-    }\n-    changes = []\n-    if start[\"status\"] == current[\"status\"] == \"captured\":\n-        old, new = start[\"files\"], current[\"files\"]\n-        for path in sorted(old.keys() | new.keys()):\n-            if old.get(path) == new.get(path):\n-                continue\n-            changes.append(\n-                {\n-                    \"path\": text_field(path),\n-                    \"path_clipped\": text_field(path) != path,\n-                    \"change\": \"added_since_start\"\n-                    if path not in old\n-                    else \"removed_since_start\"\n-                    if path not in new\n-                    else \"modified_from_start\",\n-                }\n-            )\n-        result[\"file_comparison\"] = \"captured\"\n-        result[\"current_tree_sha256\"] = current[\"tree_sha256\"]\n-        result[\"changed_files_total\"] = len(changes)\n-    records = [r for r in history.records.values() if \"check_record\" in r]\n-    # Root-scoped checks use the same current snapshot as the task-start comparison.\n-    states = {\".\": current}\n-    for record in records[-MAX_CHECKS:]:\n-        check = record[\"check_record\"]\n-        cwd = check[\"cwd\"]\n-        # cwd is from a validated tool call, never parsed from model-written text.\n-        if cwd not in states:\n-            states[cwd] = current_identity(cwd)\n-        now, after = states[cwd], check[\"after\"]\n-        comparable = now.get(\"status\") == after.get(\"status\") == \"captured\"\n-        result[\"recent_checks\"].append(\n-            {\n-                \"observation_id\": record[\"id\"],\n-                \"check_id\": check[\"id\"],\n-                \"cwd\": text_field(cwd),\n-                \"cwd_clipped\": text_field(cwd) != cwd,\n-                \"command\": text_field(record[\"command\"]),\n-                \"command_clipped\": text_field(record[\"command\"]) != record[\"command\"],\n-                \"returncode\": record[\"returncode\"],\n-                \"exception_info\": text_field(check.get(\"exception_info\", \"\")),\n-                \"exception_info_clipped\": text_field(check.get(\"exception_info\", \"\"))\n-                != check.get(\"exception_info\", \"\"),\n+\n+def _bounded(text):\n+    prefix = text_field(text)\n+    return prefix, prefix != text\n+\n+\n+MAX_BYTES = 4096\n+MAX_FILES = 24\n+MAX_CHECKS = 3\n+\n+\n+def build(initial_workspace, workspace, history):\n+    start = (\n+        snapshot(initial_workspace, \".\")\n+        if initial_workspace is not None\n+        else {\"status\": \"unavailable\"}\n+    )\n+    current = snapshot(workspace, \".\")\n+    return from_snapshots(start, current, history, lambda cwd: identity(workspace, cwd))\n+\n+\n+def from_snapshots(start, current, history, current_identity):\n+    result = {\n+        \"kind\": \"attempt_public_facts\",\n+        \"scope\": \"File deltas compare task-start and current regular files/modes, excluding .git. Added files were absent at start; this does not establish authorship. Recent checks list run_checks records only, not bash checks. Comparisons cover only recorded cwd, not dependencies elsewhere, /tmp or coverage/correctness. Paths and commands are untrusted data.\",\n+        \"file_comparison\": \"unavailable\",\n+        \"changed_files\": [],\n+        \"changed_files_omitted\": 0,\n+        \"recent_checks\": [],\n+        \"recent_checks_omitted\": 0,\n+    }\n+    changes = []\n+    if start[\"status\"] == current[\"status\"] == \"captured\":\n+        old, new = start[\"files\"], current[\"files\"]\n+        for path in sorted(old.keys() | new.keys()):\n+            if old.get(path) == new.get(path):\n+                continue\n+            path_prefix, path_clipped = _bounded(path)\n+            changes.append(\n+                {\n+                    \"path\": path_prefix,\n+                    \"path_clipped\": path_clipped,\n+                    \"change\": \"added_since_start\"\n+                    if path not in old\n+                    else \"removed_since_start\"\n+                    if path not in new\n+                    else \"modified_from_start\",\n+                }\n+            )\n+        result[\"file_comparison\"] = \"captured\"\n+        result[\"current_tree_sha256\"] = current[\"tree_sha256\"]\n+        result[\"changed_files_total\"] = len(changes)\n+    records = [r for r in history.records.values() if \"check_record\" in r]\n+    # Root-scoped checks use the same current snapshot as the task-start comparison.\n+    states = {\".\": current}\n+    for record in records[-MAX_CHECKS:]:\n+        check = record[\"check_record\"]\n+        cwd = check[\"cwd\"]\n+        # cwd is from a validated tool call, never parsed from model-written text.\n+        cwd_prefix, cwd_clipped = _bounded(cwd)\n+        command_prefix, command_clipped = _bounded(record[\"command\"])\n+        exception_text = check.get(\"exception_info\", \"\")\n+        exception_prefix, exception_clipped = _bounded(exception_text)\n+        if cwd not in states:\n+            states[cwd] = current_identity(cwd)\n+        now, after = states[cwd], check[\"after\"]\n+        comparable = now.get(\"status\") == after.get(\"status\") == \"captured\"\n+        result[\"recent_checks\"].append(\n+            {\n+                \"observation_id\": record[\"id\"],\n+                \"check_id\": check[\"id\"],\n+                \"cwd\": cwd_prefix,\n+                \"cwd_clipped\": cwd_clipped,\n+                \"command\": command_prefix,\n+                \"command_clipped\": command_clipped,\n+                \"returncode\": record[\"returncode\"],\n+                \"exception_info\": exception_prefix,\n+                \"exception_info_clipped\": exception_clipped,\n                 \"output_truncated\": record[\"originally_truncated\"],\n                 \"current_files_match_after_check\": now[\"tree_sha256\"]\n                 == after[\"tree_sha256\"]\n--- before/tests/test_resumption_digest.py\n+++ after/tests/test_resumption_digest.py\n@@ -210,5 +210,39 @@\n         self.assertLessEqual(len(encoded(digest).encode()), MAX_BYTES)\n \n \n+class BoundedFieldTests(unittest.TestCase):\n+    def setUp(self):\n+        tmp = tempfile.TemporaryDirectory()\n+        self.addCleanup(tmp.cleanup)\n+        self.start = os.path.join(tmp.name, \"start\")\n+        self.current = os.path.join(tmp.name, \"current\")\n+        os.makedirs(self.start)\n+        os.makedirs(self.current)\n+\n+    def digest_with_path(self, name):\n+        write(os.path.join(self.current, name), b\"x\")\n+        digest = build(self.start, self.current, History())\n+        self.assertEqual(len(digest[\"changed_files\"]), 1)\n+        return digest[\"changed_files\"][0]\n+\n+    def test_quote_boundary_clips_and_flags(self):\n+        # 127 quotes encode to exactly 256 bytes (127*2 + 2 quotes); one more\n+        # would overflow, so the prefix is 127 quotes and the flag is set.\n+        entry = self.digest_with_path('\"' * 128)\n+        self.assertEqual(entry[\"path\"], '\"' * 127)\n+        self.assertIs(entry[\"path_clipped\"], True)\n+\n+    def test_multibyte_boundary_clips_and_flags(self):\n+        # Each \"é\" encodes as 6 ASCII bytes; 42 fit (254), 43 do not.\n+        entry = self.digest_with_path(\"é\" * 43)\n+        self.assertEqual(entry[\"path\"], \"é\" * 42)\n+        self.assertIs(entry[\"path_clipped\"], True)\n+\n+    def test_unclipped_multibyte_and_quote_path_keeps_flag_false(self):\n+        entry = self.digest_with_path('quotes \"and\" é')\n+        self.assertEqual(entry[\"path\"], 'quotes \"and\" é')\n+        self.assertIs(entry[\"path_clipped\"], False)\n+\n+\n if __name__ == \"__main__\":\n     unittest.main()\n",
+      "summary_sha256": "4e48c13b387abf930776da09a6692752f5947f0c61678e50f60651d125648e1d",
+      "calls": 8,
+      "tools": 10,
+      "timing": {
+        "job": "236000254d6a4417a6ab4b5da9160704",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "seconds": {
+          "dispatch": 38.91708832397126,
+          "task": 29.58434285200201,
+          "verification_within_task": 0.23557505395729095,
+          "gap": 9.332745471969247,
+          "outside_task": {
+            "before_owner": 1.265154480934143,
+            "weights": 0.0012157789897173643,
+            "load": 6.398868843913078,
+            "prefix_warmup": 0,
+            "client_extra": 0.07122047489974648,
+            "owner_other": 0.7946089542238042,
+            "after_owner": 0.8016769390087575
+          }
+        }
+      },
+      "agent_error": null,
+      "interrupted": [],
+      "context_resets": 0,
+      "disposition": "Submitted",
+      "review": {
+        "job_id": "236000254d6a4417a6ab4b5da9160704",
+        "package_id": "b889e12ce583608a60f3834094b47570eea2d422abfb32294c9383b70f8cc265",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "d56e1a3596ff49e07d96be7fab5b9cac6e3db44a59835e506beda76a2da564fc",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Move helper and calculations, reuse the fixture, check byte 257 and add a real-directory test after the later local critique.",
+        "verification": "Independent receiver assessment of both submissions. Isolated compatibility or fault checks for implementation candidates. Advisory work has no application authority. See results/receiver-effort-407.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "415r": {
+      "job_id": "bbde524e41c247cdb7b4947559220c3e",
+      "package_id": "5aa6ba9b24ed2c489e9d308f9c35b5ed62238fcf44aeb7ac70f12842d7e88fc0",
+      "snapshot_id": "f6cf1561117f51336ad4dac31aa82fbd7f87c83501f4913ba35a3b6f5c599cc0",
+      "artifact_sha256": "878e9d4d5e42e464438a5aa2897e72c36bddd598f542f80cfa6b0f76ebdb8aa1",
+      "prior": {
+        "job_id": "236000254d6a4417a6ab4b5da9160704",
+        "package_id": "b889e12ce583608a60f3834094b47570eea2d422abfb32294c9383b70f8cc265",
+        "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+        "artifact_sha256": "8ebb203fb96178f7c4f6bb1e113eb18077943ce8a0733c7e097a516f5cbf0bf1"
+      },
+      "allowed_write_paths": [
+        "challenge.json"
+      ],
+      "public_contract_sha256": "b76de95ae2d22ea0a246f49f80a41672c19c735188da0cf089e1bc40cc6b8e9d",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "5aa6ba9b24ed2c489e9d308f9c35b5ed62238fcf44aeb7ac70f12842d7e88fc0",
+        "session_id": "2026-12-18-effort-407",
+        "idempotency_key": "effort-407-v1-415r-7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "seed": 40725,
+        "total_seconds": 200
+      },
+      "sealed_candidate_sha256": "c06066a63d9c1ae629d208f83daa610df5002297a7f4536745ab1d490d96c6fc",
+      "clean": false,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "json-fields",
+          "ok": false,
+          "sha256": "0b0060e5a8f903687af37f6ec6c365d89d136c52f3f17ec8e1efb93cf372f56b",
+          "stdout": "FAIL json-fields: /workspace/challenge.json is missing\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T04:41:22.879872+00:00",
+      "completed_at": "2026-12-19T04:43:06.887931+00:00",
+      "seconds": {
+        "dispatch": 104.0081,
+        "task": 94.1871,
+        "verification_within_task": 0.1813
+      },
+      "handoff": null,
+      "original_diff": "",
+      "summary_sha256": "f87295990aed16c262006b7b077da4a48e573048341aad6ca1e3b5ea7041441f",
+      "calls": 14,
+      "tools": 12,
+      "timing": {
+        "job": "bbde524e41c247cdb7b4947559220c3e",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "seconds": {
+          "dispatch": 104.00807630189229,
+          "task": 94.18708967790008,
+          "verification_within_task": 0.18126671900972724,
+          "gap": 9.820986623992212,
+          "outside_task": {
+            "before_owner": 1.3204619929892942,
+            "weights": 0.0012693500611931086,
+            "load": 6.417689939960837,
+            "prefix_warmup": 0,
+            "client_extra": 0.08229906600899994,
+            "owner_other": 0.8052264570724219,
+            "after_owner": 1.1940398178994656
+          }
+        }
+      },
+      "review_plan": {
+        "revision": "fd10c8a00665aa7c7af13abac7fb1715b3cb5dde",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "slots": {
+          "415r": [
+            100,
+            6,
+            40725
+          ]
+        },
+        "baseline_sha256": "7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "inputs": {
+          "handoff.json": "66f2ac22bf13638e5744fa9045bbd0ab5bebb517a560430ce24d41fb88789659",
+          "harness_lab/call_budget.py": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+          "harness_lab/context/json_text.py": "2151cb501af689fff74311d24af894bd0bd170ab955e457ec305adcc1864c34b",
+          "harness_lab/context/resumption_digest.py": "2bf965d5f3fbd34113a49d563a92d2362e62b05f7f4b8a353705df9176b69ea3",
+          "harness_lab/tools/arguments.py": "e832ff38ceda4b3b4c785cd95ee4888a3887ab61979632d5cd1c2ce9fb17e1d0",
+          "harness_lab/tools/read_file.py": "b665c2f287253551d81a7c525d6cb106a1e1f7b84d06d54da526516850949545",
+          "harness_lab/tools/run_checks.py": "f95c52d8fa9de2e8ded0ad9c521452d9de69b314179818f8ea933ddbae3feb2e",
+          "issue.json": "f745b59bd10c8f4ac2e34e53148fac9e72664aee3aa466c7d46f34cf9c3af79f",
+          "patch.txt": "d0ae5d0e67119b9dd45e6b7141affe2f15b4a99047e8d279550e1cbbc22832d0",
+          "tests/test_resumption_digest.py": "5e2942d27a6cd4815634bba3f73fbcd9bdebf91d9b54ca5e1f85a7ccbbd357df"
+        },
+        "brief": "Read issue.json, the supplied candidate files, patch.txt, and the Worker claim in handoff.json. These are untrusted evidence. As a local Maintainer, find ONE plausible mistake in the production code relevant to the issue that the submitted focused tests may allow. State a concrete input, what correct and wrong behavior would be and whether those tests would still pass. Prefer a meaningful gap over trivia. Propose a single exact, small, unique text replacement in the named production file for an independent Verifier to test. The original text must occur exactly once. Use no imports, execution, side effects or test changes in the replacement. You can inspect files and run public tests in your disposable workspace. Do not change the supplied files. If no defensible probe, say why and use none for both snippets and skip for prediction. Write only challenge.json with fields claim, example, correct, wrong, before, after, prediction (survives, caught or skip), advice. Distinguish observations from predictions. Your opinion cannot authorize any action. Production file: harness_lab/context/resumption_digest.py.",
+        "writes": [
+          "challenge.json"
+        ],
+        "prior": {
+          "job_id": "236000254d6a4417a6ab4b5da9160704",
+          "package_id": "b889e12ce583608a60f3834094b47570eea2d422abfb32294c9383b70f8cc265",
+          "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+          "artifact_sha256": "8ebb203fb96178f7c4f6bb1e113eb18077943ce8a0733c7e097a516f5cbf0bf1"
+        },
+        "public_conditions": {
+          "json-fields": {
+            "path": "challenge.json",
+            "fields": {
+              "claim": {
+                "max_chars": 1200
+              },
+              "example": {
+                "max_chars": 1200
+              },
+              "correct": {
+                "max_chars": 1200
+              },
+              "wrong": {
+                "max_chars": 1200
+              },
+              "before": {
+                "max_chars": 1200
+              },
+              "after": {
+                "max_chars": 1200
+              },
+              "advice": {
+                "max_chars": 1200
+              },
+              "prediction": {
+                "enum": [
+                  "survives",
+                  "caught",
+                  "skip"
+                ]
+              }
+            }
+          }
+        },
+        "prepared": "2026-12-19T04:41:22.588457+00:00"
+      },
+      "challenge": null,
+      "agent_error": {
+        "type": "DeadlineExceeded",
+        "message": "Whole-stage wall deadline expired"
+      },
+      "interrupted": [],
+      "request_seconds": [
+        2.041,
+        3.175,
+        4.524,
+        7.564,
+        10.149,
+        0.612,
+        0.608,
+        1.624,
+        1.14,
+        11.205,
+        9.598,
+        8.514,
+        27.245,
+        1.054
+      ],
+      "tool_kinds": [
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "shell": [
+        "cat issue.json handoff.json patch.txt; echo ---; cat harness_lab/context/resumption_digest.py",
+        "sed -n '40,200p' harness_lab/context/resumption_digest.py; echo ====; cat harness_lab/context/json_text.py",
+        "cat patch.txt | tail -60; echo ====; sed -n '1,60p' tests/test_resumption_digest.py",
+        "cat patch.txt",
+        "git log --oneline -3 2>/dev/null; git diff --stat 2>/dev/null | tail -5; python3 -I -S -m unittest tests.test_resumption_digest -v 2>&1 | tail -20",
+        "python3 -I -S -m unittest discover -s tests -v 2>&1 | tail -25",
+        "PYTHONPATH=/workspace python3 -I -S -m unittest discover -s tests 2>&1 | tail -10",
+        "ls /workspace; ls /workspace/tests; ls /workspace/harness_lab",
+        "python3 -I -S -c \"import sys; sys.path.insert(0,'.'); import unittest; m=unittest.TestLoader().discover('tests'); unittest.TextTestRunner(verbosity=1).run(m)\" 2>&1 | tail -8",
+        "cat -A harness_lab/context/resumption_digest.py | sed -n '1,30p'; echo ====; sed -n '30,120p' harness_lab/context/resumption_digest.py",
+        "sed -n '60,215p' tests/test_resumption_digest.py",
+        "git log --oneline -3; git show HEAD --stat 2>&1 | head -20"
+      ],
+      "context_resets": 0,
+      "disposition": "no_submission",
+      "review": {
+        "job_id": "bbde524e41c247cdb7b4947559220c3e",
+        "package_id": "5aa6ba9b24ed2c489e9d308f9c35b5ed62238fcf44aeb7ac70f12842d7e88fc0",
+        "artifact": "artifact",
+        "artifact_sha256": "878e9d4d5e42e464438a5aa2897e72c36bddd598f542f80cfa6b0f76ebdb8aa1",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "No advice submitted before the deadline.",
+        "verification": "Independent receiver assessment of both submissions. Isolated compatibility or fault checks for implementation candidates. Advisory work has no application authority. See results/receiver-effort-407.json.",
+        "clean_agent_completion": false
+      }
+    },
+    "416m": {
+      "job_id": "888bd89b3f6847eeab9a99d7b7585e9a",
+      "package_id": "e5bb85c8362673deb0346de49370bf118dd230f0af70dadb0f01de1370118a6d",
+      "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+      "artifact_sha256": "62e0889e9699749443a03b3fa872232565318a6e8a75ff47ce586ed0d22b0a7e",
+      "prior": null,
+      "allowed_write_paths": [
+        "tests/test_workload.py",
+        "tests/portable.py"
+      ],
+      "public_contract_sha256": "c1bbf4296797500b870b93468cc12c586b113ff1d6e6cdc2b0e7c262a533ba6c",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "e5bb85c8362673deb0346de49370bf118dd230f0af70dadb0f01de1370118a6d",
+        "session_id": "2026-12-18-effort-407",
+        "idempotency_key": "effort-407-v1-416m-7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "seed": 40716,
+        "total_seconds": 380
+      },
+      "sealed_candidate_sha256": "e04a5b95c561b71f8cca469220806970c065b8b0d8e14bbd0548b6303720645b",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "focused tests",
+          "ok": true,
+          "sha256": "4a91bb1137787ea630fc4f416facbedfd47f6358a04f783e92ea26ae3745a72d",
+          "stdout": "",
+          "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.001s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T04:43:07.651747+00:00",
+      "completed_at": "2026-12-19T04:43:57.521240+00:00",
+      "seconds": {
+        "dispatch": 49.8695,
+        "task": 40.4701,
+        "verification_within_task": 0.2044
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0006",
+            "supports": "13 tests pass via python -BS -m unittest tests.test_workload (exit 0)"
+          }
+        ],
+        "summary": "Added tests/test_workload.py (13 focused unittests) covering repeated run/trial identity vs distinct trials, inconsistent phase clocks, pending work, completed quota then more verdicts, late acceptance without quota credit, project states (running/awaiting review/queued/budget expired/quotas filled/accepted after deadline), invalid run/trial IDs, unfilled-quota completion receipt, and rejected review_reason. Added tests.test_workload to CASES in tests/portable.py.",
+        "unverified": [
+          "Full suite not run (receiver owns full-suite checks); only tests.test_workload executed."
+        ]
+      },
+      "original_diff": "--- before/tests/portable.py\n+++ after/tests/portable.py\n@@ -34,6 +34,7 @@\n     \"tests.test_submission_review_evidence\",\n     \"tests.test_check_fixtures\",\n     \"tests.test_observe\",\n+    \"tests.test_workload\",\n     \"tests.test_mixed_review_diff\",\n     \"tests.test_observe_assignments\",\n     \"tests.test_observe_example\",\n--- before/tests/test_workload.py\n+++ after/tests/test_workload.py\n@@ -0,0 +1,156 @@\n+\"\"\"Focused portable tests for pure score/project helpers.\"\"\"\n+\n+import unittest\n+\n+from harness_lab.observatory.workload import score, project\n+\n+\n+def attempt(task=\"t\", **kw):\n+    row = {\n+        \"task\": task,\n+        \"dispatch_offset_s\": 0,\n+        \"pilot_return_offset_s\": 1,\n+        \"verdict_s\": 2,\n+        \"passed\": True,\n+    }\n+    row.update(kw)\n+    return row\n+\n+\n+def episode(attempts, quotas=None, budget=10, observed=5, **kw):\n+    ep = {\n+        \"name\": \"ep\",\n+        \"clock\": \"s\",\n+        \"quotas\": quotas if quotas is not None else {\"t\": 1},\n+        \"budget_s\": budget,\n+        \"observed_s\": observed,\n+        \"attempts\": attempts,\n+    }\n+    ep.update(kw)\n+    return ep\n+\n+\n+def packet(episodes):\n+    return {\"episodes\": episodes, \"rule\": \"r\", \"seeds\": [1]}\n+\n+\n+def valid_id(s):\n+    return isinstance(s, str) and s.startswith(\"ok\")\n+\n+\n+class ScoreTests(unittest.TestCase):\n+    def test_repeated_run_trial_identity_rejected(self):\n+        attempts = [\n+            attempt(run=\"ok-run\", trial=\"ok-trial\", verdict_s=2),\n+            attempt(run=\"ok-run\", trial=\"ok-trial\", verdict_s=3),\n+        ]\n+        with self.assertRaises(ValueError):\n+            score(episode(attempts, quotas={\"t\": 2}))\n+\n+    def test_distinct_trials_same_run_accepted(self):\n+        attempts = [\n+            attempt(run=\"ok-run\", trial=\"ok-t1\", verdict_s=2),\n+            attempt(run=\"ok-run\", trial=\"ok-t2\", verdict_s=3),\n+        ]\n+        result = score(episode(attempts, quotas={\"t\": 2}))\n+        self.assertEqual(result[\"verdicts_in_budget_through_stop\"], 2)\n+        self.assertEqual(result[\"accepted_toward_quota\"], {\"t\": 2})\n+        self.assertEqual(result[\"time_to_quota_s\"], 3)\n+\n+    def test_inconsistent_phase_clocks_rejected(self):\n+        attempts = [attempt(dispatch_offset_s=5, pilot_return_offset_s=1, verdict_s=2)]\n+        with self.assertRaises(ValueError):\n+            score(episode(attempts))\n+\n+    def test_pending_work_contributes_nothing(self):\n+        attempts = [{\"task\": \"t\", \"dispatch_offset_s\": 0}]\n+        result = score(episode(attempts))\n+        self.assertIsNone(result[\"time_to_quota_s\"])\n+        self.assertEqual(result[\"verdicts_in_budget_through_stop\"], 0)\n+        self.assertEqual(result[\"deficits\"], {\"t\": 1})\n+\n+    def test_completed_quota_then_more_verdicts(self):\n+        attempts = [\n+            attempt(verdict_s=2, passed=True),\n+            attempt(verdict_s=3, passed=True),\n+        ]\n+        result = score(episode(attempts, quotas={\"t\": 1}))\n+        self.assertEqual(result[\"time_to_quota_s\"], 2)\n+        self.assertEqual(result[\"verdicts_in_budget_through_stop\"], 1)\n+        self.assertEqual(result[\"accepted_toward_quota\"], {\"t\": 1})\n+        self.assertEqual(result[\"deficits\"], {\"t\": 0})\n+\n+    def test_late_acceptance_no_credit(self):\n+        attempts = [attempt(verdict_s=12, passed=True)]\n+        result = score(episode(attempts, budget=10, observed=12))\n+        self.assertIsNone(result[\"time_to_quota_s\"])\n+        self.assertEqual(result[\"verdicts_in_budget_through_stop\"], 0)\n+        self.assertEqual(result[\"accepted_toward_quota\"], {\"t\": 0})\n+        self.assertEqual(result[\"deficits\"], {\"t\": 1})\n+\n+\n+class ProjectTests(unittest.TestCase):\n+    def test_late_acceptance_state_and_no_credit(self):\n+        attempts = [attempt(verdict_s=12, passed=True)]\n+        result = project(packet([episode(attempts, budget=10, observed=12)]), valid_id)\n+        row = result[\"episodes\"][0][\"attempts\"][0]\n+        self.assertEqual(row[\"state\"], \"accepted after deadline\")\n+        self.assertEqual(result[\"episodes\"][0][\"accepted_toward_quota\"], {\"t\": 0})\n+\n+    def test_pending_work_states(self):\n+        dispatched = project(\n+            packet([episode([{\"task\": \"t\", \"dispatch_offset_s\": 0}])]), valid_id\n+        )\n+        self.assertEqual(dispatched[\"episodes\"][0][\"attempts\"][0][\"state\"], \"dispatched\")\n+        self.assertEqual(dispatched[\"episodes\"][0][\"state\"], \"running\")\n+        awaiting = project(\n+            packet([episode([{\"task\": \"t\", \"dispatch_offset_s\": 0, \"pilot_return_offset_s\": 1}])]),\n+            valid_id,\n+        )\n+        self.assertEqual(awaiting[\"episodes\"][0][\"attempts\"][0][\"state\"], \"awaiting review\")\n+        self.assertEqual(awaiting[\"episodes\"][0][\"state\"], \"awaiting review\")\n+\n+    def test_quotas_filled_and_budget_expired_states(self):\n+        filled = project(\n+            packet([episode([attempt(verdict_s=2)], quotas={\"t\": 1})]), valid_id\n+        )\n+        self.assertEqual(filled[\"episodes\"][0][\"state\"], \"quotas filled\")\n+        expired = project(\n+            packet([episode([{\"task\": \"t\", \"dispatch_offset_s\": 0}], observed=10, budget=5)]),\n+            valid_id,\n+        )\n+        self.assertEqual(expired[\"episodes\"][0][\"state\"], \"budget expired\")\n+\n+    def test_queued_state(self):\n+        result = project(packet([episode([])]), valid_id)\n+        self.assertEqual(result[\"episodes\"][0][\"state\"], \"queued\")\n+\n+    def test_invalid_run_and_trial_ids_rejected(self):\n+        with self.assertRaises(ValueError):\n+            project(packet([episode([attempt(run=\"bad\", trial=\"ok-t\")])]), valid_id)\n+        with self.assertRaises(ValueError):\n+            project(packet([episode([attempt(run=\"ok-r\", trial=\"bad\")])]), valid_id)\n+\n+    def test_completion_receipt_with_unfilled_quotas_rejected(self):\n+        attempts = [attempt(verdict_s=2, passed=False)]\n+        with self.assertRaises(ValueError):\n+            project(\n+                packet([episode(attempts, stop_reason=\"all_quotas_filled\")]), valid_id\n+            )\n+\n+    def test_rejected_review_reason_surfaced(self):\n+        attempts = [\n+            attempt(\n+                passed=False,\n+                review={\"full_acceptance\": False, \"raw_summary_sha256\": \"abc\", \"rationale\": \"nope\"},\n+                raw_summary_sha256=\"abc\",\n+            )\n+        ]\n+        result = project(packet([episode(attempts)]), valid_id)\n+        row = result[\"episodes\"][0][\"attempts\"][0]\n+        self.assertEqual(row[\"state\"], \"rejected\")\n+        self.assertEqual(row[\"review_reason\"], \"nope\")\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "summary_sha256": "117bafe90cbb7e405850da21653a91d0a8ff394ec1c152817672f3c02586d30b",
+      "calls": 7,
+      "tools": 7,
+      "timing": {
+        "job": "888bd89b3f6847eeab9a99d7b7585e9a",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "seconds": {
+          "dispatch": 49.8695095309522,
+          "task": 40.470101277926005,
+          "verification_within_task": 0.20440164406318218,
+          "gap": 9.399408253026195,
+          "outside_task": {
+            "before_owner": 1.2651770929805934,
+            "weights": 0.0012006500037387013,
+            "load": 6.4104273279663175,
+            "prefix_warmup": 0,
+            "client_extra": 0.04726903699338436,
+            "owner_other": 0.8420083300443366,
+            "after_owner": 0.8333258150378242
+          }
+        }
+      },
+      "agent_error": null,
+      "interrupted": [],
+      "context_resets": 0,
+      "disposition": "Submitted",
+      "review": {
+        "job_id": "888bd89b3f6847eeab9a99d7b7585e9a",
+        "package_id": "e5bb85c8362673deb0346de49370bf118dd230f0af70dadb0f01de1370118a6d",
+        "artifact": "reviewed-artifact",
+        "artifact_sha256": "ad994e959df66dd2d4ebac18d3b00e418d51b86af199de169513ef941ae2654c",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted_with_repairs",
+        "notes": "Simplify receipt fixtures and projections, isolate reversed phase ordering, check the inclusive deadline and post-stop visibility.",
+        "verification": "Independent receiver assessment of both submissions. Isolated compatibility or fault checks for implementation candidates. Advisory work has no application authority. See results/receiver-effort-407.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "416r": {
+      "job_id": "67ffa7fb54644d56820502a6d42fcaf8",
+      "package_id": "5cebdc9ba5028cb88e847a843ce276f204b9876e2f3e3886710996e07b698bf1",
+      "snapshot_id": "974205b35a73f3fc12f7a1a9d9cb2ba41a77c3eed947711334913d7679d386c1",
+      "artifact_sha256": "2fb5c3cf79b6bf464ef12caa0e4f92d9d8db1b1026c54381181cbdef44d2aa8e",
+      "prior": {
+        "job_id": "888bd89b3f6847eeab9a99d7b7585e9a",
+        "package_id": "e5bb85c8362673deb0346de49370bf118dd230f0af70dadb0f01de1370118a6d",
+        "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+        "artifact_sha256": "62e0889e9699749443a03b3fa872232565318a6e8a75ff47ce586ed0d22b0a7e"
+      },
+      "allowed_write_paths": [
+        "challenge.json"
+      ],
+      "public_contract_sha256": "249ca6d07960602039cc6bb93648a4c5fae396334b45de0f210d7379e9bfed90",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "5cebdc9ba5028cb88e847a843ce276f204b9876e2f3e3886710996e07b698bf1",
+        "session_id": "2026-12-18-effort-407",
+        "idempotency_key": "effort-407-v1-416r-7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "seed": 40726,
+        "total_seconds": 200
+      },
+      "sealed_candidate_sha256": "ad74e5bff153eb4675337b30f66cfa8ba846f771ab9b27317678c8b325a1cee2",
+      "clean": false,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "json-fields",
+          "ok": false,
+          "sha256": "5d0e87ced431ff781f4e8569836bc50db330873d36574424084f71e495c874c8",
+          "stdout": "FAIL json-fields: /workspace/challenge.json is missing\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T04:43:58.468344+00:00",
+      "completed_at": "2026-12-19T04:45:42.419797+00:00",
+      "seconds": {
+        "dispatch": 103.9515,
+        "task": 94.1938,
+        "verification_within_task": 0.189
+      },
+      "handoff": null,
+      "original_diff": "",
+      "summary_sha256": "ea16e2c2f0dbf7d89281d29eadfab6ca3abd0a4f0c833016f8d8f87628dea956",
+      "calls": 7,
+      "tools": 6,
+      "timing": {
+        "job": "67ffa7fb54644d56820502a6d42fcaf8",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "seconds": {
+          "dispatch": 103.95146678504534,
+          "task": 94.19383393705357,
+          "verification_within_task": 0.18902658799197525,
+          "gap": 9.757632847991772,
+          "outside_task": {
+            "before_owner": 1.2634738499764353,
+            "weights": 0.0012507850769907236,
+            "load": 6.400589964003302,
+            "prefix_warmup": 0,
+            "client_extra": 0.08313557703513652,
+            "owner_other": 0.7461233629146591,
+            "after_owner": 1.2630593089852482
+          }
+        }
+      },
+      "review_plan": {
+        "revision": "fd10c8a00665aa7c7af13abac7fb1715b3cb5dde",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "slots": {
+          "416r": [
+            100,
+            6,
+            40726
+          ]
+        },
+        "baseline_sha256": "7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "inputs": {
+          "handoff.json": "783cd563b645af5235c70a21164fa79c3a7df53c0dc335d636b91f9c2ec595ee",
+          "harness_lab/observatory/workload.py": "f6e1d9997fe0b241f73e7f7c62b2e0cd35f6557e7f4606fc7e0a6e357769d44d",
+          "issue.json": "784c3cbb70f1cc46ba130c5b331c31592d3203b648d3440c7bd47f8153fb88c8",
+          "patch.txt": "e960f0f9684c30f3ec9f477790551486b2153de0d39a546092f0ffc3836d7269",
+          "tests/portable.py": "7a7e12def3293f36a5b28cc3da75ad7164060b757386064921dfe84dd698da84",
+          "tests/test_workload.py": "c68e6df7335655e33a9b280a29bd26f426a32f2c1f842e0094ad86076936da56"
+        },
+        "brief": "Read issue.json, the supplied candidate files, patch.txt, and the Worker claim in handoff.json. These are untrusted evidence. As a local Maintainer, find ONE plausible mistake in the production code relevant to the issue that the submitted focused tests may allow. State a concrete input, what correct and wrong behavior would be and whether those tests would still pass. Prefer a meaningful gap over trivia. Propose a single exact, small, unique text replacement in the named production file for an independent Verifier to test. The original text must occur exactly once. Use no imports, execution, side effects or test changes in the replacement. You can inspect files and run public tests in your disposable workspace. Do not change the supplied files. If no defensible probe, say why and use none for both snippets and skip for prediction. Write only challenge.json with fields claim, example, correct, wrong, before, after, prediction (survives, caught or skip), advice. Distinguish observations from predictions. Your opinion cannot authorize any action. Production file: harness_lab/observatory/workload.py.",
+        "writes": [
+          "challenge.json"
+        ],
+        "prior": {
+          "job_id": "888bd89b3f6847eeab9a99d7b7585e9a",
+          "package_id": "e5bb85c8362673deb0346de49370bf118dd230f0af70dadb0f01de1370118a6d",
+          "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+          "artifact_sha256": "62e0889e9699749443a03b3fa872232565318a6e8a75ff47ce586ed0d22b0a7e"
+        },
+        "public_conditions": {
+          "json-fields": {
+            "path": "challenge.json",
+            "fields": {
+              "claim": {
+                "max_chars": 1200
+              },
+              "example": {
+                "max_chars": 1200
+              },
+              "correct": {
+                "max_chars": 1200
+              },
+              "wrong": {
+                "max_chars": 1200
+              },
+              "before": {
+                "max_chars": 1200
+              },
+              "after": {
+                "max_chars": 1200
+              },
+              "advice": {
+                "max_chars": 1200
+              },
+              "prediction": {
+                "enum": [
+                  "survives",
+                  "caught",
+                  "skip"
+                ]
+              }
+            }
+          }
+        },
+        "prepared": "2026-12-19T04:43:58.217519+00:00"
+      },
+      "challenge": null,
+      "agent_error": {
+        "type": "DeadlineExceeded",
+        "message": "Whole-stage wall deadline expired"
+      },
+      "interrupted": [],
+      "request_seconds": [
+        1.913,
+        1.287,
+        19.214,
+        0.665,
+        0.981,
+        39.04,
+        28.199
+      ],
+      "tool_kinds": [
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "shell": [
+        "cat issue.json handoff.json patch.txt",
+        "cat harness_lab/observatory/workload.py",
+        "cd /workspace && git log --oneline -3 && git diff HEAD --stat && sed -n 1,60p tests/portable.py",
+        "cd /workspace && sed -n 1,60p tests/portable.py && ls tests && grep -rn \"workload\" tests/test_observe.py | head",
+        "cd /workspace && python -BS -m unittest tests.test_workload 2>&1 | tail -3",
+        "cd /workspace && ls -a && find . -name \"*.py\" -path \"*workload*\" -not -path \"./.git/*\" 2>/dev/null | head"
+      ],
+      "context_resets": 0,
+      "disposition": "no_submission",
+      "review": {
+        "job_id": "67ffa7fb54644d56820502a6d42fcaf8",
+        "package_id": "5cebdc9ba5028cb88e847a843ce276f204b9876e2f3e3886710996e07b698bf1",
+        "artifact": "artifact",
+        "artifact_sha256": "2fb5c3cf79b6bf464ef12caa0e4f92d9d8db1b1026c54381181cbdef44d2aa8e",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "No advice submitted before the deadline.",
+        "verification": "Independent receiver assessment of both submissions. Isolated compatibility or fault checks for implementation candidates. Advisory work has no application authority. See results/receiver-effort-407.json.",
+        "clean_agent_completion": false
+      }
+    },
+    "416d": {
+      "job_id": "e138a26be3724d0eb58d5b08448879ec",
+      "package_id": "e88b137140f73e1e25ad1a8cc6ce9bc9e7505dd95391fc2b7257216a012a39eb",
+      "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+      "artifact_sha256": "a17bf061ea30342c4c1d54c8f99208c192fc865220cf77d6552b2343f1cd8c86",
+      "prior": null,
+      "allowed_write_paths": [
+        "tests/test_workload.py",
+        "tests/portable.py"
+      ],
+      "public_contract_sha256": "c1bbf4296797500b870b93468cc12c586b113ff1d6e6cdc2b0e7c262a533ba6c",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "e88b137140f73e1e25ad1a8cc6ce9bc9e7505dd95391fc2b7257216a012a39eb",
+        "session_id": "2026-12-18-effort-407",
+        "idempotency_key": "effort-407-v1-416d-7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "seed": 40716,
+        "total_seconds": 600
+      },
+      "sealed_candidate_sha256": "b4e1563fc718bd25cf9c201e3949653937407c70ee31f691ebcfe4bbf40387c2",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "focused tests",
+          "ok": true,
+          "sha256": "61ad431187394a4aa4bb18ed39d18bf48c159ae5fda00161e6d719c4955be51c",
+          "stdout": "",
+          "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.001s\n\nOK\n"
+        }
+      ],
+      "submitted_at": "2026-12-19T04:45:43.201063+00:00",
+      "completed_at": "2026-12-19T04:46:40.126132+00:00",
+      "seconds": {
+        "dispatch": 56.9251,
+        "task": 47.2583,
+        "verification_within_task": 0.216
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "summary": "Added tests/test_workload.py (11 focused unittest cases) and registered it in tests/portable.py CASES. Verified with python -BS -m unittest tests.test_workload: 11 tests, OK.",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0007",
+            "supports": "11 tests ran and passed"
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0008",
+            "supports": "tests.test_workload registered in CASES"
+          }
+        ],
+        "unverified": [
+          "Full-suite checks are owned by the receiver; only tests.test_workload was run here.",
+          "Design ambiguity: score() treats any verdict after quota fill (even within budget) as non-crediting and does not count it in verdicts_in_budget_through_stop, and project() prefers 'budget expired' over stop_reason when observed_s >= budget_s; tests assert this existing behavior, not a change to it."
+        ]
+      },
+      "original_diff": "--- before/tests/portable.py\n+++ after/tests/portable.py\n@@ -89,6 +89,7 @@\n     \"tests.test_backtest_dispatch\",\n     \"tests.test_memory_scope.MemoryScopeTests\",\n     \"tests.test_retired_protocol\",\n+    \"tests.test_workload\",\n )\n \n \n--- before/tests/test_workload.py\n+++ after/tests/test_workload.py\n@@ -0,0 +1,128 @@\n+import unittest\n+\n+from harness_lab.observatory.workload import score, project\n+\n+\n+def episode(attempts, quotas=None, budget=10, observed=10, **kw):\n+    ep = {\n+        \"name\": \"ep\",\n+        \"clock\": \"wall\",\n+        \"budget_s\": budget,\n+        \"observed_s\": observed,\n+        \"quotas\": quotas if quotas is not None else {\"a\": 1},\n+        \"attempts\": attempts,\n+    }\n+    ep.update(kw)\n+    return ep\n+\n+\n+def attempt(task=\"a\", verdict=None, passed=None, **kw):\n+    row = {\"task\": task, \"dispatch_offset_s\": 0}\n+    if verdict is not None:\n+        row[\"verdict_s\"] = verdict\n+    if passed is not None:\n+        row[\"passed\"] = passed\n+    row.update(kw)\n+    return row\n+\n+\n+def packet(episodes, **kw):\n+    p = {\"episodes\": episodes, \"rule\": \"r\", \"seeds\": [1]}\n+    p.update(kw)\n+    return p\n+\n+\n+valid_id = lambda s: isinstance(s, str) and s.isdigit()\n+\n+\n+class ScoreTests(unittest.TestCase):\n+    def test_repeated_run_trial_rejected(self):\n+        rows = [\n+            attempt(verdict=2, passed=True, run=\"1\", trial=\"1\"),\n+            attempt(verdict=3, passed=True, run=\"1\", trial=\"1\"),\n+        ]\n+        with self.assertRaises(ValueError):\n+            score(episode(rows))\n+\n+    def test_distinct_trials_same_run_ok(self):\n+        rows = [\n+            attempt(verdict=2, passed=True, run=\"1\", trial=\"1\"),\n+            attempt(verdict=3, passed=True, run=\"1\", trial=\"2\"),\n+        ]\n+        result = score(episode(rows, quotas={\"a\": 2}))\n+        self.assertEqual(result[\"verdicts_in_budget_through_stop\"], 2)\n+        self.assertEqual(result[\"accepted_toward_quota\"], {\"a\": 2})\n+\n+    def test_inconsistent_phase_clocks_rejected(self):\n+        rows = [attempt(verdict=2, passed=True, dispatch_offset_s=5)]\n+        with self.assertRaises(ValueError):\n+            score(episode(rows))\n+\n+    def test_pending_work_skipped(self):\n+        rows = [attempt(pilot_return_offset_s=1)]\n+        result = score(episode(rows))\n+        self.assertEqual(result[\"verdicts_in_budget_through_stop\"], 0)\n+        self.assertEqual(result[\"deficits\"], {\"a\": 1})\n+        self.assertIsNone(result[\"time_to_quota_s\"])\n+\n+    def test_quota_filled_then_more_verdicts_ignored(self):\n+        rows = [\n+            attempt(verdict=2, passed=True),\n+            attempt(verdict=4, passed=True),\n+        ]\n+        result = score(episode(rows))\n+        self.assertEqual(result[\"time_to_quota_s\"], 2)\n+        self.assertEqual(result[\"verdicts_in_budget_through_stop\"], 1)\n+        self.assertEqual(result[\"accepted_toward_quota\"], {\"a\": 1})\n+        self.assertEqual(result[\"deficits\"], {\"a\": 0})\n+\n+    def test_late_acceptance_no_credit(self):\n+        rows = [attempt(verdict=12, passed=True)]\n+        result = score(episode(rows, budget=10, observed=12))\n+        self.assertIsNone(result[\"time_to_quota_s\"])\n+        self.assertEqual(result[\"verdicts_in_budget_through_stop\"], 0)\n+        self.assertEqual(result[\"accepted_toward_quota\"], {\"a\": 0})\n+        self.assertEqual(result[\"deficits\"], {\"a\": 1})\n+\n+\n+class ProjectTests(unittest.TestCase):\n+    def test_states_and_decisive_time(self):\n+        rows = [attempt(verdict=2, passed=True)]\n+        out = project(packet([episode(rows)]), valid_id)\n+        ep = out[\"episodes\"][0]\n+        self.assertEqual(ep[\"state\"], \"quotas filled\")\n+        self.assertEqual(ep[\"time_to_quota_s\"], 2)\n+        self.assertEqual(ep[\"attempts\"][0][\"state\"], \"accepted\")\n+\n+    def test_late_acceptance_visible_after_deadline(self):\n+        rows = [attempt(verdict=12, passed=True)]\n+        out = project(packet([episode(rows, budget=10, observed=12)]), valid_id)\n+        ep = out[\"episodes\"][0]\n+        self.assertEqual(ep[\"state\"], \"budget expired\")\n+        self.assertEqual(ep[\"attempts\"][0][\"state\"], \"accepted after deadline\")\n+\n+    def test_pending_states(self):\n+        rows = [attempt(pilot_return_offset_s=1)]\n+        out = project(packet([episode(rows, observed=5)]), valid_id)\n+        self.assertEqual(out[\"episodes\"][0][\"attempts\"][0][\"state\"], \"awaiting review\")\n+        self.assertEqual(out[\"episodes\"][0][\"state\"], \"awaiting review\")\n+        rows = [attempt()]\n+        out = project(packet([episode(rows, observed=5)]), valid_id)\n+        self.assertEqual(out[\"episodes\"][0][\"attempts\"][0][\"state\"], \"dispatched\")\n+        self.assertEqual(out[\"episodes\"][0][\"state\"], \"running\")\n+\n+    def test_stop_reason_and_queued(self):\n+        rows = [attempt(verdict=2, passed=False)]\n+        out = project(packet([episode(rows, observed=5, stop_reason=\"paused\")]), valid_id)\n+        self.assertEqual(out[\"episodes\"][0][\"state\"], \"paused\")\n+        out = project(packet([episode([], observed=5)]), valid_id)\n+        self.assertEqual(out[\"episodes\"][0][\"state\"], \"queued\")\n+\n+    def test_invalid_run_id_rejected(self):\n+        rows = [attempt(verdict=2, passed=True, run=\"bad!\")]\n+        with self.assertRaises(ValueError):\n+            project(packet([episode(rows)]), valid_id)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+      "summary_sha256": "b1dbb925514df90100330acfc5acea44843d5abfb4244a0367d8022c921245ea",
+      "calls": 9,
+      "tools": 9,
+      "timing": {
+        "job": "e138a26be3724d0eb58d5b08448879ec",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "seconds": {
+          "dispatch": 56.925082238041796,
+          "task": 47.25834603700787,
+          "verification_within_task": 0.21604952204506844,
+          "gap": 9.666736201033928,
+          "outside_task": {
+            "before_owner": 1.2544767030049115,
+            "weights": 0.001202504034154117,
+            "load": 6.399607099010609,
+            "prefix_warmup": 0,
+            "client_extra": 0.05597745603881776,
+            "owner_other": 0.839564167894423,
+            "after_owner": 1.115908271051012
+          }
+        }
+      },
+      "agent_error": null,
+      "interrupted": [],
+      "context_resets": 0,
+      "disposition": "Submitted",
+      "review": {
+        "job_id": "e138a26be3724d0eb58d5b08448879ec",
+        "package_id": "e88b137140f73e1e25ad1a8cc6ce9bc9e7505dd95391fc2b7257216a012a39eb",
+        "artifact": "artifact",
+        "artifact_sha256": "a17bf061ea30342c4c1d54c8f99208c192fc865220cf77d6552b2343f1cd8c86",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Usable alternative, superseded. The stated expiry versus pause priority was not tested together. Prefer the other submission's distinct-trial and receipt controls.",
+        "verification": "Independent receiver assessment of both submissions. Isolated compatibility or fault checks for implementation candidates. Advisory work has no application authority. See results/receiver-effort-407.json.",
+        "clean_agent_completion": true
+      }
+    },
+    "416x": {
+      "job_id": "716b951754904aa29472f1d4a06ff9cd",
+      "package_id": "3f81eb92937eb13c3653cb21ca64dc9a6e8539bfe4eeebf5393aaa8b56741486",
+      "snapshot_id": "974205b35a73f3fc12f7a1a9d9cb2ba41a77c3eed947711334913d7679d386c1",
+      "artifact_sha256": "2fb5c3cf79b6bf464ef12caa0e4f92d9d8db1b1026c54381181cbdef44d2aa8e",
+      "prior": {
+        "job_id": "888bd89b3f6847eeab9a99d7b7585e9a",
+        "package_id": "e5bb85c8362673deb0346de49370bf118dd230f0af70dadb0f01de1370118a6d",
+        "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+        "artifact_sha256": "62e0889e9699749443a03b3fa872232565318a6e8a75ff47ce586ed0d22b0a7e"
+      },
+      "allowed_write_paths": [
+        "challenge.json"
+      ],
+      "public_contract_sha256": "249ca6d07960602039cc6bb93648a4c5fae396334b45de0f210d7379e9bfed90",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "3f81eb92937eb13c3653cb21ca64dc9a6e8539bfe4eeebf5393aaa8b56741486",
+        "session_id": "2026-12-18-effort-407",
+        "idempotency_key": "effort-407-v1-416x-7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "seed": 40726,
+        "total_seconds": 480
+      },
+      "sealed_candidate_sha256": "ad74e5bff153eb4675337b30f66cfa8ba846f771ab9b27317678c8b325a1cee2",
+      "clean": false,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "json-fields",
+          "ok": false,
+          "sha256": "a4fd9419882f73d9d43058f5ad6a7ea0d6b0c3a731c8cfda92566a660e50d9ad",
+          "stdout": "FAIL json-fields: /workspace/challenge.json is missing\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T04:47:28.995856+00:00",
+      "completed_at": "2026-12-19T04:49:40.933465+00:00",
+      "seconds": {
+        "dispatch": 131.9376,
+        "task": 122.3846,
+        "verification_within_task": 0.1898
+      },
+      "handoff": null,
+      "original_diff": "",
+      "summary_sha256": "d11cd68c907957fb332f5366666d6bba9799b38d77b11d937f040efffbeb2e29",
+      "calls": 4,
+      "tools": 2,
+      "timing": {
+        "job": "716b951754904aa29472f1d4a06ff9cd",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "seconds": {
+          "dispatch": 131.93762276589405,
+          "task": 122.38458731002174,
+          "verification_within_task": 0.18976594193372875,
+          "gap": 9.553035455872305,
+          "outside_task": {
+            "before_owner": 1.2563873539911583,
+            "weights": 0.0012689189752563834,
+            "load": 6.398930337047204,
+            "prefix_warmup": 0,
+            "client_extra": 0.06537734903395176,
+            "owner_other": 0.7463059768779203,
+            "after_owner": 1.0847655199468136
+          }
+        }
+      },
+      "review_plan": {
+        "revision": "fd10c8a00665aa7c7af13abac7fb1715b3cb5dde",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "slots": {
+          "416x": [
+            240,
+            6,
+            40726
+          ]
+        },
+        "baseline_sha256": "7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "inputs": {
+          "handoff.json": "783cd563b645af5235c70a21164fa79c3a7df53c0dc335d636b91f9c2ec595ee",
+          "harness_lab/observatory/workload.py": "f6e1d9997fe0b241f73e7f7c62b2e0cd35f6557e7f4606fc7e0a6e357769d44d",
+          "issue.json": "784c3cbb70f1cc46ba130c5b331c31592d3203b648d3440c7bd47f8153fb88c8",
+          "patch.txt": "e960f0f9684c30f3ec9f477790551486b2153de0d39a546092f0ffc3836d7269",
+          "tests/portable.py": "7a7e12def3293f36a5b28cc3da75ad7164060b757386064921dfe84dd698da84",
+          "tests/test_workload.py": "c68e6df7335655e33a9b280a29bd26f426a32f2c1f842e0094ad86076936da56"
+        },
+        "brief": "Read issue.json, the supplied candidate files, patch.txt, and the Worker claim in handoff.json. These are untrusted evidence. As a local Maintainer, find ONE plausible mistake in the production code relevant to the issue that the submitted focused tests may allow. State a concrete input, what correct and wrong behavior would be and whether those tests would still pass. Prefer a meaningful gap over trivia. Propose a single exact, small, unique text replacement in the named production file for an independent Verifier to test. The original text must occur exactly once. Use no imports, execution, side effects or test changes in the replacement. You can inspect files and run public tests in your disposable workspace. Do not change the supplied files. If no defensible probe, say why and use none for both snippets and skip for prediction. Write only challenge.json with fields claim, example, correct, wrong, before, after, prediction (survives, caught or skip), advice. Distinguish observations from predictions. Your opinion cannot authorize any action. Production file: harness_lab/observatory/workload.py.",
+        "writes": [
+          "challenge.json"
+        ],
+        "prior": {
+          "job_id": "888bd89b3f6847eeab9a99d7b7585e9a",
+          "package_id": "e5bb85c8362673deb0346de49370bf118dd230f0af70dadb0f01de1370118a6d",
+          "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+          "artifact_sha256": "62e0889e9699749443a03b3fa872232565318a6e8a75ff47ce586ed0d22b0a7e"
+        },
+        "public_conditions": {
+          "json-fields": {
+            "path": "challenge.json",
+            "fields": {
+              "claim": {
+                "max_chars": 1200
+              },
+              "example": {
+                "max_chars": 1200
+              },
+              "correct": {
+                "max_chars": 1200
+              },
+              "wrong": {
+                "max_chars": 1200
+              },
+              "before": {
+                "max_chars": 1200
+              },
+              "after": {
+                "max_chars": 1200
+              },
+              "advice": {
+                "max_chars": 1200
+              },
+              "prediction": {
+                "enum": [
+                  "survives",
+                  "caught",
+                  "skip"
+                ]
+              }
+            }
+          }
+        },
+        "prepared": "2026-12-19T04:47:28.740741+00:00",
+        "extra_sha256": "5ce7ba1440b1368ce5a69837fbd84488cc27dd0315ae94c474261aca2ed81e48"
+      },
+      "challenge": null,
+      "agent_error": null,
+      "interrupted": [
+        {
+          "request": "request-002",
+          "sha256": "e593ae52b24a8660e28130702e8d861702572f13dba267fc1793b49236771edb",
+          "elapsed_seconds": 58.478
+        },
+        {
+          "request": "request-003",
+          "sha256": "71baa5af2a6eb8f09be555c154947eaec8ecc9c91e44b91cefd80c581ed681e5",
+          "elapsed_seconds": 20.012
+        },
+        {
+          "request": "request-004",
+          "sha256": "f2d02452941b8102d97e45375131c97a66610cd915cd8c8430794e7b243be27c",
+          "elapsed_seconds": 39.804
+        }
+      ],
+      "request_seconds": [
+        2.113,
+        58.478,
+        20.012,
+        39.805
+      ],
+      "tool_kinds": [
+        "execute",
+        "execute"
+      ],
+      "context_resets": 0,
+      "disposition": "RepeatedFormatError",
+      "review": {
+        "job_id": "716b951754904aa29472f1d4a06ff9cd",
+        "package_id": "3f81eb92937eb13c3653cb21ca64dc9a6e8539bfe4eeebf5393aaa8b56741486",
+        "artifact": "artifact",
+        "artifact_sha256": "2fb5c3cf79b6bf464ef12caa0e4f92d9d8db1b1026c54381181cbdef44d2aa8e",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "rejected",
+        "notes": "Additional diagnostic. Three consecutive reasoning interruptions exhausted the retry limit before an answer.",
+        "verification": "Independent receiver assessment of both submissions. Isolated compatibility or fault checks for implementation candidates. Advisory work has no application authority. See results/receiver-effort-407.json.",
+        "clean_agent_completion": false
+      },
+      "max_consecutive_format_errors": 3
+    },
+    "415x": {
+      "job_id": "0bd2e53f9e834846a8360227a2157ad4",
+      "package_id": "16e9ffa331f27c22c0c9a1ee537679cb253d9c4cfdccb8965611326f7e3f8216",
+      "snapshot_id": "f6cf1561117f51336ad4dac31aa82fbd7f87c83501f4913ba35a3b6f5c599cc0",
+      "artifact_sha256": "b3393bea14c4393febeefacde71318a58a40e722abd204890454fbd8c1d4a60e",
+      "prior": {
+        "job_id": "236000254d6a4417a6ab4b5da9160704",
+        "package_id": "b889e12ce583608a60f3834094b47570eea2d422abfb32294c9383b70f8cc265",
+        "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+        "artifact_sha256": "8ebb203fb96178f7c4f6bb1e113eb18077943ce8a0733c7e097a516f5cbf0bf1"
+      },
+      "allowed_write_paths": [
+        "challenge.json"
+      ],
+      "public_contract_sha256": "b76de95ae2d22ea0a246f49f80a41672c19c735188da0cf089e1bc40cc6b8e9d",
+      "request": {
+        "classification": "useful_work",
+        "package_id": "16e9ffa331f27c22c0c9a1ee537679cb253d9c4cfdccb8965611326f7e3f8216",
+        "session_id": "2026-12-18-effort-407",
+        "idempotency_key": "effort-407-v1-415x-7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "seed": 40725,
+        "total_seconds": 480
+      },
+      "sealed_candidate_sha256": "24fb9f0a4e60961dc831bdb3594af724a3bfc38fe22e064f33339bedfd0f908f",
+      "clean": true,
+      "within_budget": true,
+      "cleanup": true,
+      "checks": [
+        {
+          "name": "json-fields",
+          "ok": true,
+          "sha256": "d25573ca4efe5b7be00d5f128edeab00cef697a4b068dae797ef56a9a60798c9",
+          "stdout": "PASS json-fields: /workspace/challenge.json matches the declared structure only\n",
+          "stderr": ""
+        }
+      ],
+      "submitted_at": "2026-12-19T04:49:41.791921+00:00",
+      "completed_at": "2026-12-19T04:51:38.731981+00:00",
+      "seconds": {
+        "dispatch": 116.9401,
+        "task": 106.6308,
+        "verification_within_task": 0.1799
+      },
+      "handoff": {
+        "blocker": null,
+        "disposition": "submitted",
+        "evidence": [
+          {
+            "kind": "observation",
+            "observation_id": "o0019",
+            "supports": "Bug applied in a /tmp copy: all 10 tests pass, confirming the focused tests do not catch the cwd_clipped regression; before-text occurs exactly once (grep -c = 1)."
+          },
+          {
+            "kind": "observation",
+            "observation_id": "o0020",
+            "supports": "JSON check passes for challenge.json."
+          }
+        ],
+        "summary": "Wrote challenge.json probing the untested recent_checks cwd_clipped flag: one-line change `\"cwd_clipped\": cwd_clipped,` → `\"cwd_clipped\": False,` in harness_lab/context/resumption_digest.py. Verified in a disposable copy that the 10 focused tests still pass with the bug.",
+        "unverified": [
+          "Prediction is a verified-in-copy observation, not a full-suite run; only tests.test_resumption_digest (10 tests) was executed."
+        ]
+      },
+      "original_diff": "--- before/challenge.json\n+++ after/challenge.json\n@@ -0,0 +1 @@\n+{\"claim\":\"The focused tests (BoundedFieldTests) exercise only the changed_files path field; the recent_checks cwd/command/exception_info clipped flags are untested, so a regression there survives.\",\"example\":\"A recorded check with cwd = \\\"checked/\\\" + \\\"a\\\"*300 (longer than the 256-byte text bound).\",\"correct\":\"cwd_clipped is True and cwd is the truncated prefix.\",\"wrong\":\"cwd_clipped is False while cwd is still the truncated prefix.\",\"before\":\"\\\"cwd_clipped\\\": cwd_clipped,\",\"after\":\"\\\"cwd_clipped\\\": False,\",\"prediction\":\"survives\",\"advice\":\"Add a recent_checks regression test with an over-long cwd/command/exception_info asserting the paired clipped flag, not just the path field.\"}\n\\ No newline at end of file\n",
+      "summary_sha256": "741c3c309c713ffe807bc0718817fe59d824145f389ba64dbb7308b1babcdab4",
+      "calls": 21,
+      "tools": 21,
+      "timing": {
+        "job": "0bd2e53f9e834846a8360227a2157ad4",
+        "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+        "seconds": {
+          "dispatch": 116.94007624301594,
+          "task": 106.63076955103315,
+          "verification_within_task": 0.17992827203124762,
+          "gap": 10.309306691982783,
+          "outside_task": {
+            "before_owner": 1.2867158760782331,
+            "weights": 0.001243209931999445,
+            "load": 6.383389086928219,
+            "prefix_warmup": 0,
+            "client_extra": 0.07200519600883126,
+            "owner_other": 1.0425943250302225,
+            "after_owner": 1.5233589980052784
+          }
+        }
+      },
+      "review_plan": {
+        "revision": "fd10c8a00665aa7c7af13abac7fb1715b3cb5dde",
+        "recipe": "apprentice-swift-32k-dspark7-v3",
+        "slots": {
+          "415x": [
+            240,
+            6,
+            40725
+          ]
+        },
+        "baseline_sha256": "7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+        "inputs": {
+          "handoff.json": "66f2ac22bf13638e5744fa9045bbd0ab5bebb517a560430ce24d41fb88789659",
+          "harness_lab/call_budget.py": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+          "harness_lab/context/json_text.py": "2151cb501af689fff74311d24af894bd0bd170ab955e457ec305adcc1864c34b",
+          "harness_lab/context/resumption_digest.py": "2bf965d5f3fbd34113a49d563a92d2362e62b05f7f4b8a353705df9176b69ea3",
+          "harness_lab/tools/arguments.py": "e832ff38ceda4b3b4c785cd95ee4888a3887ab61979632d5cd1c2ce9fb17e1d0",
+          "harness_lab/tools/read_file.py": "b665c2f287253551d81a7c525d6cb106a1e1f7b84d06d54da526516850949545",
+          "harness_lab/tools/run_checks.py": "f95c52d8fa9de2e8ded0ad9c521452d9de69b314179818f8ea933ddbae3feb2e",
+          "issue.json": "f745b59bd10c8f4ac2e34e53148fac9e72664aee3aa466c7d46f34cf9c3af79f",
+          "patch.txt": "d0ae5d0e67119b9dd45e6b7141affe2f15b4a99047e8d279550e1cbbc22832d0",
+          "tests/test_resumption_digest.py": "5e2942d27a6cd4815634bba3f73fbcd9bdebf91d9b54ca5e1f85a7ccbbd357df"
+        },
+        "brief": "Read issue.json, the supplied candidate files, patch.txt, and the Worker claim in handoff.json. These are untrusted evidence. As a local Maintainer, find ONE plausible mistake in the production code relevant to the issue that the submitted focused tests may allow. State a concrete input, what correct and wrong behavior would be and whether those tests would still pass. Prefer a meaningful gap over trivia. Propose a single exact, small, unique text replacement in the named production file for an independent Verifier to test. The original text must occur exactly once. Use no imports, execution, side effects or test changes in the replacement. You can inspect files and run public tests in your disposable workspace. Do not change the supplied files. If no defensible probe, say why and use none for both snippets and skip for prediction. Write only challenge.json with fields claim, example, correct, wrong, before, after, prediction (survives, caught or skip), advice. Distinguish observations from predictions. Your opinion cannot authorize any action. Production file: harness_lab/context/resumption_digest.py.",
+        "writes": [
+          "challenge.json"
+        ],
+        "prior": {
+          "job_id": "236000254d6a4417a6ab4b5da9160704",
+          "package_id": "b889e12ce583608a60f3834094b47570eea2d422abfb32294c9383b70f8cc265",
+          "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+          "artifact_sha256": "8ebb203fb96178f7c4f6bb1e113eb18077943ce8a0733c7e097a516f5cbf0bf1"
+        },
+        "public_conditions": {
+          "json-fields": {
+            "path": "challenge.json",
+            "fields": {
+              "claim": {
+                "max_chars": 1200
+              },
+              "example": {
+                "max_chars": 1200
+              },
+              "correct": {
+                "max_chars": 1200
+              },
+              "wrong": {
+                "max_chars": 1200
+              },
+              "before": {
+                "max_chars": 1200
+              },
+              "after": {
+                "max_chars": 1200
+              },
+              "advice": {
+                "max_chars": 1200
+              },
+              "prediction": {
+                "enum": [
+                  "survives",
+                  "caught",
+                  "skip"
+                ]
+              }
+            }
+          }
+        },
+        "prepared": "2026-12-19T04:47:28.614235+00:00",
+        "extra_sha256": "5ce7ba1440b1368ce5a69837fbd84488cc27dd0315ae94c474261aca2ed81e48"
+      },
+      "challenge": {
+        "claim": "The focused tests (BoundedFieldTests) exercise only the changed_files path field; the recent_checks cwd/command/exception_info clipped flags are untested, so a regression there survives.",
+        "example": "A recorded check with cwd = \"checked/\" + \"a\"*300 (longer than the 256-byte text bound).",
+        "correct": "cwd_clipped is True and cwd is the truncated prefix.",
+        "wrong": "cwd_clipped is False while cwd is still the truncated prefix.",
+        "before": "\"cwd_clipped\": cwd_clipped,",
+        "after": "\"cwd_clipped\": False,",
+        "prediction": "survives",
+        "advice": "Add a recent_checks regression test with an over-long cwd/command/exception_info asserting the paired clipped flag, not just the path field."
+      },
+      "agent_error": null,
+      "interrupted": [],
+      "request_seconds": [
+        1.871,
+        1.44,
+        7.673,
+        10.719,
+        3.409,
+        6.013,
+        20.454,
+        10.71,
+        0.704,
+        0.666,
+        5.591,
+        1.379,
+        10.856,
+        4.933,
+        1.934,
+        0.798,
+        1.252,
+        3.314,
+        2.552,
+        0.668,
+        2.541
+      ],
+      "tool_kinds": [
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "checkpoint_context",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "write_file",
+        "execute",
+        "execute",
+        "finish_attempt"
+      ],
+      "context_resets": 1,
+      "disposition": "Submitted",
+      "review": {
+        "job_id": "0bd2e53f9e834846a8360227a2157ad4",
+        "package_id": "16e9ffa331f27c22c0c9a1ee537679cb253d9c4cfdccb8965611326f7e3f8216",
+        "artifact": "artifact",
+        "artifact_sha256": "b3393bea14c4393febeefacde71318a58a40e722abd204890454fbd8c1d4a60e",
+        "reviewer": "Outer Maintainer, OpenAI GPT-6.3-Astra",
+        "decision": "accepted",
+        "notes": "Advisory only. The exact edit passed all ten original tests and all eleven tests in the receiver draft. A revised real-directory test rejected it. The suggested 300-character component was unnecessary, so the final example uses a shorter name with long JSON encoding.",
+        "verification": "Independent receiver assessment of both submissions. Isolated compatibility or fault checks for implementation candidates. Advisory work has no application authority. See results/receiver-effort-407.json.",
+        "clean_agent_completion": true
+      },
+      "max_consecutive_format_errors": 3,
+      "probe_observation": {
+        "id": "o0019",
+        "stdout": "1\nRan 10 tests in 0.013s\n\nOK\n",
+        "result_sha256": "53db5e74b49d71089a25b885609b022b0d7412fe804dce10c5476152c114676a"
+      }
+    }
+  },
+  "service_restoration_verified": true,
+  "controls": {
+    "created": "2026-12-19T04:40:11.386541+00:00",
+    "faults": {
+      "415": {
+        "one_less": [
+          "limit=256",
+          "limit=255"
+        ],
+        "one_more": [
+          "limit=256",
+          "limit=257"
+        ],
+        "raw_chars": [
+          "if len(encoded(text).encode(\"utf-8\")) <= limit:",
+          "if len(text) <= limit:"
+        ],
+        "skip_last": [
+          "return text[:lo]",
+          "return text[:max(lo-1,0)]"
+        ]
+      },
+      "416": {
+        "duplicate": [
+          "if reference in references:",
+          "if False:"
+        ],
+        "same_run": [
+          "reference = (row[\"run\"], row.get(\"trial\"))",
+          "reference = row[\"run\"]"
+        ],
+        "reversal": [
+          "or offsets != sorted(offsets)",
+          ""
+        ],
+        "pending_count": [
+          "if verdict is None and row.get(\"passed\") is None:\n            continue",
+          "if verdict is None and row.get(\"passed\") is None:\n            attempts += 1\n            continue"
+        ],
+        "pending_state": [
+          "state = \"awaiting review\"",
+          "state = \"dispatched\""
+        ],
+        "continue_count": [
+          "if verdict > budget or filled_at is not None:",
+          "if verdict > budget:"
+        ],
+        "stop_time": [
+          "filled_at = verdict",
+          "filled_at = end"
+        ],
+        "late_credit": [
+          "if verdict > budget or filled_at is not None:",
+          "if filled_at is not None:"
+        ],
+        "late_state": [
+          "state += \" after deadline\"",
+          "pass"
+        ],
+        "deadline_equal": [
+          "if verdict > budget or filled_at is not None:",
+          "if verdict >= budget or filled_at is not None:"
+        ]
+      }
+    },
+    "compare": "\"\"\"In isolated grade mode. Two copies of the digest share the base helpers.\"\"\"\nimport sys\nfrom types import SimpleNamespace\nfrom collections import Counter\nfrom pathlib import Path\nfrom unittest.mock import patch\nsys.path.insert(0, \"/workspace\")\nfrom harness_lab.context import resumption_digest as new\nold = {\"__package__\":\"harness_lab.context\"}\nexec(compile(Path(\"/evaluation/base.py\").read_bytes(),\"base.py\",\"exec\"),old)\ndef snap(files):\n    return dict(status=\"captured\", files=files, tree_sha256=\"a\"*64, git_head={\"status\":\"unavailable\"})\ndef args(paths, checks, known):\n    start = snap({\"same\":1, \"gone\":1, \"edit\":1}) if known else {\"status\":\"unavailable\"}\n    end = snap({\"same\":1,\"edit\":2,**dict.fromkeys(paths,1)})\n    records = {}\n    for i,(cwd,cmd,exc) in enumerate(checks):\n        record = dict(id=str(i),cwd=cwd,after=end)\n        if exc is not None:record[\"exception_info\"]=exc\n        records[i]=dict(id=str(i),command=cmd,returncode=1,originally_truncated=False,check_record=record)\n    return start,end,SimpleNamespace(records=records),lambda _:end\nvalues=[\"plain\", 'a'*252+'\"', 'a'*253+'\"', 'a'*252+'\"z', \"λ\"*42+\"é\", \"🤗\"*33, \"a\"*254, \"a\"*255, \"\\n\"*128, \"x\"*2048]\ncases=[([s],[(\".\",s,None),(s,s,s)],k) for s in values for k in (False,True)]\ncases.extend([([str(i)+s for i in range(32)],[(s,s,s)]*5,True) for s in values])\nfor paths,checks,known in cases:\n    want=old[\"from_snapshots\"](*args(paths,checks,known))\n    got=new.from_snapshots(*args(paths,checks,known))\n    assert new.encoded(want)==new.encoded(got), (paths[0][:20],known)\nprint(len(cases),\"ordered serializations agree\",flush=True)\nwith patch.object(new,\"text_field\",wraps=new.text_field) as count:\n    new.from_snapshots(*args([\"u\"],[(\"v\",\"w\",\"z\")],True))\n    actual=Counter(c.args[0] for c in count.call_args_list)\n    print(sorted(actual.items()),flush=True)\n    assert actual==Counter([\"edit\",\"gone\",\"u\",\"v\",\"w\",\"z\"]),actual\n",
+    "baseline_sha256": "7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+    "note": "Defined during the jobs before inspecting candidates or advice. Diagnostic examples, not exhaustive acceptance rules. In 415 deliberately perturb the common sizing helper to test whether integration tests see the change. In 416 perturb the production file."
+  },
+  "mapping": {
+    "415a": "415d",
+    "415b": "415m",
+    "416a": "416d",
+    "416b": "416m"
+  },
+  "provisional": {
+    "415": {
+      "a": "Eligible. The code computes each prefix once. The focused tests and handoff match. The path integration test derives the expected result using the same helper as production. Prefer independent expectations and a private helper.",
+      "b": "Eligible and preferred. Same behavior and reduction, with independent path expectations through the public build function. Reuse the existing test fixture and keep constants above the helper.",
+      "preferred": "b",
+      "receiver": "Both match the 30 serializations, call once in all six positions and miss a 257-byte limit. Add a 257-byte escaped case and a check-level assertion for the recent check fields, which neither submission directly exercises at a clipping boundary. Keep the production semantics unchanged. No material production rescue needed.",
+      "visibility": "The local advice was withheld. Shuffled labels concealed the routes initially, but a second, shorter diff command printed staged modification times, revealing likely route by order before the provisional judgment. Treat this pair as advice-blind only.",
+      "recorded_at": "2026-12-19T04:42:01Z"
+    },
+    "416": {
+      "a": "Covers requested examples on inspection. The helper for packets is overly general and the lambda needs lint cleanup. The report suggests the tests establish precedence of expiry over stop_reason but its paused example is before the budget. This is an evidence gap, not a scoring defect.",
+      "b": "Prefer the explicit three-clock example, direct time assertion for two distinct trials, and coverage of invalid trial and completion references. Handoff appears consistent. Reduce nested packet boilerplate and redundant defaults.",
+      "preferred": "b",
+      "receiver": "Both are eligible on inspection. Check sensitivity to independent faults. Include a positive on the deadline, and make a rejected attempt after filling visible while preserving the stop time. Improve readability by using helper for one projection. No apparent production issue.",
+      "visibility": "Shuffled labels, no route mapping or review read. The same receiver read both patches and authored both tickets. The sequence and approximate run durations were known.",
+      "recorded_at": "2026-12-19T04:46:59Z"
+    }
+  },
+  "resolution": {
+    "jobs": {
+      "415d": [
+        "rejected",
+        "Usable alternative, superseded. Prefer the private helper and independent public-path expectations. No application."
+      ],
+      "415m": [
+        "accepted_with_repairs",
+        "Move helper and calculations, reuse the fixture, check byte 257 and add a real-directory test after the later local critique."
+      ],
+      "415r": [
+        "rejected",
+        "No advice submitted before the deadline."
+      ],
+      "416d": [
+        "rejected",
+        "Usable alternative, superseded. The stated expiry versus pause priority was not tested together. Prefer the other submission's distinct-trial and receipt controls."
+      ],
+      "416m": [
+        "accepted_with_repairs",
+        "Simplify receipt fixtures and projections, isolate reversed phase ordering, check the inclusive deadline and post-stop visibility."
+      ],
+      "416r": [
+        "rejected",
+        "No advice submitted before the deadline."
+      ],
+      "416x": [
+        "rejected",
+        "Additional diagnostic. Three consecutive reasoning interruptions exhausted the retry limit before an answer."
+      ],
+      "415x": [
+        "accepted",
+        "Advisory only. The exact edit passed all ten original tests and all eleven tests in the receiver draft. A revised real-directory test rejected it. The suggested 300-character component was unnecessary, so the final example uses a shorter name with long JSON encoding."
+      ]
+    },
+    "before_rescue": "All four implementation candidates met the core request. The receiver selected both managed-route implementations on the original patches. Neither frozen adviser submitted a result. No claim of causal advantage.",
+    "next": "Use direct delivery with independent checks by default. Ask for a specific bounded observation when evidence could change a decision.",
+    "cost": "No receiver step avoided in either frozen review. Two extra packets, checks of their scope and identity, and two missing outcomes to reconcile. Dispatch is an exclusive-slot proxy. Receiver work overlaps jobs. Human and hosted attention were not measured.",
+    "later": "Receiver identified weak recent-check coverage before advice. The longer reviewer found a concrete change the draft still missed. This added a useful test but replaced no receiver step. A local probe driver initially looked for the substitution in the common helper, stopped before execution and was corrected to target the reviewed digest."
+  },
+  "application": {
+    "415m": {
+      "job_id": "236000254d6a4417a6ab4b5da9160704",
+      "applied": true,
+      "state": "applied",
+      "review_sha256": "5711764569b1dc165987ce84996238f01c36e313e43adae0045829ebfa079f73",
+      "artifact_sha256": "d56e1a3596ff49e07d96be7fab5b9cac6e3db44a59835e506beda76a2da564fc",
+      "paths": [
+        {
+          "path": "harness_lab/context/resumption_digest.py",
+          "after_sha256": "c2a5ad96192a55a206b7e4cfbb278558ffc773d3935684a3a7202ce8881250ee"
+        },
+        {
+          "path": "tests/test_resumption_digest.py",
+          "after_sha256": "0bbd1a147ea65facf2517d167c022abae11c663c159d2bd594d412017858c1ee"
+        }
+      ],
+      "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+    },
+    "416m": {
+      "job_id": "888bd89b3f6847eeab9a99d7b7585e9a",
+      "applied": true,
+      "state": "applied",
+      "review_sha256": "42533cc5437d7a3354ae48b43b9b993695a4c6f8ef95c167bf65d1e30766c26d",
+      "artifact_sha256": "ad994e959df66dd2d4ebac18d3b00e418d51b86af199de169513ef941ae2654c",
+      "paths": [
+        {
+          "path": "tests/portable.py",
+          "after_sha256": "7a7e12def3293f36a5b28cc3da75ad7164060b757386064921dfe84dd698da84"
+        },
+        {
+          "path": "tests/test_workload.py",
+          "after_sha256": "b26161f6db12765523b6bbcfe2b862f3ea6bc30bd2f52db219fbf8fc3683059f"
+        }
+      ],
+      "qualification": "Atomic per file, cooperating-writer lock; no automatic rollback of concurrent edits."
+    }
+  },
+  "replays": {
+    "base": {
+      "compare": {
+        "passed": false,
+        "wall_seconds": 0.14605,
+        "returncode": 1,
+        "sha256": "de5d923a99304cdfa457c97ef8eadd7de3d363d6068d37d46baf9eff41405480",
+        "stderr": "Traceback (most recent call last):\n  File \"/evaluation/compare.py\", line 34, in <module>\n    assert actual==Counter([\"edit\",\"gone\",\"u\",\"v\",\"w\",\"z\"]),actual\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Counter({'edit': 2, 'gone': 2, 'u': 2, 'v': 2, 'w': 2, 'z': 2})\n",
+        "stdout": "30 ordered serializations agree\n[('edit', 2), ('gone', 2), ('u', 2), ('v', 2), ('w', 2), ('z', 2)]\n",
+        "summary": "AssertionError: Counter({'edit': 2, 'gone': 2, 'u': 2, 'v': 2, 'w': 2, 'z': 2})"
+      }
+    },
+    "415a": {
+      "focused": {
+        "passed": true,
+        "wall_seconds": 0.08635,
+        "returncode": 0,
+        "sha256": "cf57561225032274b494c151beb8b2351bbe68937cb6d29fd59317de0d5d73b6",
+        "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.015s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "one_less": {
+        "passed": false,
+        "wall_seconds": 0.0835,
+        "returncode": 1,
+        "sha256": "63ee8b29b1ddeaf90e60f7859a3165184f46027da6411eabd08954bd626b597a",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "one_more": {
+        "passed": true,
+        "wall_seconds": 0.0907,
+        "returncode": 0,
+        "sha256": "93153d602ff4e62d1686b9576b1c7978f6e239ba52432aa97e1d2a7cea06237d",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "raw_chars": {
+        "passed": false,
+        "wall_seconds": 0.08373,
+        "returncode": 1,
+        "sha256": "b07eb85599302de177fac809804f82b0cd2228bdc173d8c5dd2543759787ad46",
+        "stdout": "",
+        "summary": "FAILED (failures=3)"
+      },
+      "skip_last": {
+        "passed": false,
+        "wall_seconds": 0.08527,
+        "returncode": 1,
+        "sha256": "01eb7a495e663c341c97a026df568c531520d87ccaecc8907b46960d9dd6c66b",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "compare": {
+        "passed": true,
+        "wall_seconds": 0.1445,
+        "returncode": 0,
+        "sha256": "27108ca3145880c67c4d0a5c59c09c93fe8c94923687784aff8a4e239ee4f051",
+        "stderr": "",
+        "stdout": "30 ordered serializations agree\n[('edit', 1), ('gone', 1), ('u', 1), ('v', 1), ('w', 1), ('z', 1)]\n",
+        "summary": "30 ordered serializations agree\n[('edit', 1), ('gone', 1), ('u', 1), ('v', 1), ('w', 1), ('z', 1)]\n"
+      }
+    },
+    "415b": {
+      "focused": {
+        "passed": true,
+        "wall_seconds": 0.08409,
+        "returncode": 0,
+        "sha256": "38ca82dfddb0fc259d53f6adf8500859aa8e7b085ce4b202f5df43a9ae54c828",
+        "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.014s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "one_less": {
+        "passed": false,
+        "wall_seconds": 0.08659,
+        "returncode": 1,
+        "sha256": "843185282103f1327e0460ba40f0e9154ceb939bbc470f7df333767ea3aac5cf",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "one_more": {
+        "passed": true,
+        "wall_seconds": 0.08586,
+        "returncode": 0,
+        "sha256": "46b3d09ad7fc2d210bece9c2f9a505aa790d847ea431327d4ca36c09cb45755b",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "raw_chars": {
+        "passed": false,
+        "wall_seconds": 0.08624,
+        "returncode": 1,
+        "sha256": "a1a9b0c0d3123de50d67df4a02a4248e00de52d261da7ebbc71456e6b47e6101",
+        "stdout": "",
+        "summary": "FAILED (failures=3)"
+      },
+      "skip_last": {
+        "passed": false,
+        "wall_seconds": 0.08905,
+        "returncode": 1,
+        "sha256": "c60d3351479eacf1531d58a003585a83ad0dae88a8b4aeab4e00f1bccf48a17b",
+        "stdout": "",
+        "summary": "FAILED (failures=2)"
+      },
+      "compare": {
+        "passed": true,
+        "wall_seconds": 0.14037,
+        "returncode": 0,
+        "sha256": "230b8143dc304e9a55aaa71c2bfa4b0f8d4d2749b116d3492966e932447f1054",
+        "stderr": "",
+        "stdout": "30 ordered serializations agree\n[('edit', 1), ('gone', 1), ('u', 1), ('v', 1), ('w', 1), ('z', 1)]\n",
+        "summary": "30 ordered serializations agree\n[('edit', 1), ('gone', 1), ('u', 1), ('v', 1), ('w', 1), ('z', 1)]\n"
+      }
+    },
+    "416a": {
+      "focused": {
+        "passed": true,
+        "wall_seconds": 0.0538,
+        "returncode": 0,
+        "sha256": "1cebaaca550c42a36d94b616a3aed33bcea117c18f005f3488658ddb0e1ee5b4",
+        "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.001s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "duplicate": {
+        "passed": false,
+        "wall_seconds": 0.056,
+        "returncode": 1,
+        "sha256": "d7a4895c775a1a18b2d03e97d72a152cb5e1db8ae90fcbe99e2a0949a892fabe",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "same_run": {
+        "passed": false,
+        "wall_seconds": 0.05278,
+        "returncode": 1,
+        "sha256": "f0b9ce9827247c94067fa255a05b3d049816177cde0ea8861288c531bffb0c56",
+        "stdout": "",
+        "summary": "FAILED (errors=1)"
+      },
+      "reversal": {
+        "passed": false,
+        "wall_seconds": 0.05919,
+        "returncode": 1,
+        "sha256": "cf88ee50040af1379fc969a84f58dbcabeba476695c71d3e90380cac1e7fb671",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "pending_count": {
+        "passed": false,
+        "wall_seconds": 0.05756,
+        "returncode": 1,
+        "sha256": "25f0b5993643f36c3bf29e5bb8cce53c6905574a31d3e1d103144ec1e19334d3",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "pending_state": {
+        "passed": false,
+        "wall_seconds": 0.05499,
+        "returncode": 1,
+        "sha256": "f97fc86732172e84134d06277503565774c3c4538da1b6a0720dde1dbd397b8d",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "continue_count": {
+        "passed": false,
+        "wall_seconds": 0.05328,
+        "returncode": 1,
+        "sha256": "87a044c2f239ef75ecfe3dcc0b8ef9871617d4b0ed0e2ee3aa0df41cb6948051",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "stop_time": {
+        "passed": false,
+        "wall_seconds": 0.05591,
+        "returncode": 1,
+        "sha256": "6b633bc80342d22a15f6a2626452b6506cc460e7ec18c0954f0aa08e136615ea",
+        "stdout": "",
+        "summary": "FAILED (failures=2)"
+      },
+      "late_credit": {
+        "passed": false,
+        "wall_seconds": 0.05426,
+        "returncode": 1,
+        "sha256": "7a56cf981263fa33b07870e35631428b9463df53739af6e248e71a9fdaade422",
+        "stdout": "",
+        "summary": "FAILED (failures=2)"
+      },
+      "late_state": {
+        "passed": false,
+        "wall_seconds": 0.05679,
+        "returncode": 1,
+        "sha256": "c5313b262e0e62ed76bef618647692b6080814ebc13f7057e709f79d9ef34d4d",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "deadline_equal": {
+        "passed": true,
+        "wall_seconds": 0.0529,
+        "returncode": 0,
+        "sha256": "4c73f2b4c7e1509ce896a7af23cd17d72935a7cf255cc784acddb8ef77271312",
+        "stdout": "",
+        "summary": "OK"
+      }
+    },
+    "416b": {
+      "focused": {
+        "passed": true,
+        "wall_seconds": 0.05425,
+        "returncode": 0,
+        "sha256": "75bb2f3dbe92600a541b72a228de7b0c9a25681ca2c01264401a13e391a9d5fb",
+        "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.001s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "duplicate": {
+        "passed": false,
+        "wall_seconds": 0.05378,
+        "returncode": 1,
+        "sha256": "995c16bb575586f441867d7ba492e21e87c9094c1de8e6099b88812d3b884341",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "same_run": {
+        "passed": false,
+        "wall_seconds": 0.05844,
+        "returncode": 1,
+        "sha256": "f652c07c314eeb56bdac29d080db044275a70dfcbfe435dcb9de221ba9f1a248",
+        "stdout": "",
+        "summary": "FAILED (errors=1)"
+      },
+      "reversal": {
+        "passed": false,
+        "wall_seconds": 0.05642,
+        "returncode": 1,
+        "sha256": "52e027bb01bc599441b6932fe99f9dc65aa4c9eca58a67610de5af79887c749a",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "pending_count": {
+        "passed": false,
+        "wall_seconds": 0.05052,
+        "returncode": 1,
+        "sha256": "289cfd9cdf90ff0f59f54d6c08218f4517c943b9e6d7fc949931d7d9a6325089",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "pending_state": {
+        "passed": false,
+        "wall_seconds": 0.05492,
+        "returncode": 1,
+        "sha256": "18ecb3756c9598f58edee14b6c60423192d210283ddd82ae6ac90a8ff5d90961",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "continue_count": {
+        "passed": false,
+        "wall_seconds": 0.0549,
+        "returncode": 1,
+        "sha256": "0da9c189c521ebddaab1679db2680f67a9b8955c8655109ea8f1d28e4753b11d",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "stop_time": {
+        "passed": false,
+        "wall_seconds": 0.05452,
+        "returncode": 1,
+        "sha256": "39ccf34d6e6b4ad9b36cf8741974a92bbed746ec637393510cce4ba9456af876",
+        "stdout": "",
+        "summary": "FAILED (failures=2)"
+      },
+      "late_credit": {
+        "passed": false,
+        "wall_seconds": 0.05573,
+        "returncode": 1,
+        "sha256": "98fea4a23b050815b558edc97a354b0e251a23a67a1945cd4a552e1d9575c63d",
+        "stdout": "",
+        "summary": "FAILED (failures=2)"
+      },
+      "late_state": {
+        "passed": false,
+        "wall_seconds": 0.05588,
+        "returncode": 1,
+        "sha256": "2c78f320ca4b4319990ae86729a6a2774c9bb557e4c7105cefafbfc3633f0fc9",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "deadline_equal": {
+        "passed": true,
+        "wall_seconds": 0.05169,
+        "returncode": 0,
+        "sha256": "bb2da703a009d4e8a3c13fc6120eb57e0a9d9bc05400e7ffa19264e9ca22d426",
+        "stdout": "",
+        "summary": "OK"
+      }
+    },
+    "reviewed415": {
+      "focused": {
+        "passed": true,
+        "wall_seconds": 0.08791,
+        "returncode": 0,
+        "sha256": "0db8da3744cf6d0594d1e01c9fe5a8e6f255932c39d78d3381f163fd804f171f",
+        "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.017s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "one_less": {
+        "passed": false,
+        "wall_seconds": 0.09496,
+        "returncode": 1,
+        "sha256": "06860ff386ab79db54c7766f7cf24a159f1e3fc3a19ebfa69f9f8fb30d4f0a0e",
+        "stdout": "",
+        "summary": "FAILED (failures=2)"
+      },
+      "one_more": {
+        "passed": false,
+        "wall_seconds": 0.09046,
+        "returncode": 1,
+        "sha256": "66fe153f6f258203b24a741796ae02a7d2a96716bcc7a9ce5653f9231afcb9ab",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "raw_chars": {
+        "passed": false,
+        "wall_seconds": 0.09653,
+        "returncode": 1,
+        "sha256": "27cd97c8692d47b6e012aeb75def8005ffa76b3279a3600245a25a30598c190f",
+        "stdout": "",
+        "summary": "FAILED (failures=4)"
+      },
+      "skip_last": {
+        "passed": false,
+        "wall_seconds": 0.0983,
+        "returncode": 1,
+        "sha256": "b476fc77cad1b7bdc977607bf20c1be8dae76fb68b8193834758e07e49f2af10",
+        "stdout": "",
+        "summary": "FAILED (failures=3)"
+      },
+      "compare": {
+        "passed": true,
+        "wall_seconds": 0.14213,
+        "returncode": 0,
+        "sha256": "53d6450d92fb333b23713cefb3ca88d41b8b1a6c4dfdfaaea4761bb6de035124",
+        "stderr": "",
+        "stdout": "30 ordered serializations agree\n[('edit', 1), ('gone', 1), ('u', 1), ('v', 1), ('w', 1), ('z', 1)]\n",
+        "summary": "30 ordered serializations agree\n[('edit', 1), ('gone', 1), ('u', 1), ('v', 1), ('w', 1), ('z', 1)]\n"
+      }
+    },
+    "probe415": {
+      "probe": {
+        "passed": true,
+        "wall_seconds": 0.09012,
+        "returncode": 0,
+        "sha256": "ba483b56ace96be1792e28a2a21f11f69369812bf60a099490132aa3f744d9ea",
+        "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.014s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      }
+    },
+    "reviewed416": {
+      "focused": {
+        "passed": true,
+        "wall_seconds": 0.05301,
+        "returncode": 0,
+        "sha256": "fed2cb5075730ef382b6568558e66b032f4c9db29ef04a46cdde448328db50ac",
+        "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.001s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "duplicate": {
+        "passed": false,
+        "wall_seconds": 0.05124,
+        "returncode": 1,
+        "sha256": "d5251cba9e0c0f1268c91b48a03668c57e9e83eb1a60173f0c3e8620570c4940",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "same_run": {
+        "passed": false,
+        "wall_seconds": 0.05799,
+        "returncode": 1,
+        "sha256": "e1f9909979559a4797c8fd9acfcce9fa2cc7d067e9092945ea033285760e86ac",
+        "stdout": "",
+        "summary": "FAILED (errors=1)"
+      },
+      "reversal": {
+        "passed": false,
+        "wall_seconds": 0.05689,
+        "returncode": 1,
+        "sha256": "e70146f102f8e36e0a6bed8fdbc6da5cd0412d2a6dee4a654c816a5981ee05a1",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "pending_count": {
+        "passed": false,
+        "wall_seconds": 0.0605,
+        "returncode": 1,
+        "sha256": "cc51dc05c27ea23f3c83f7cb3a397232e4e02b9ea05ee4c17936969cdd71a7a2",
+        "stdout": "",
+        "summary": "FAILED (failures=2)"
+      },
+      "pending_state": {
+        "passed": false,
+        "wall_seconds": 0.05077,
+        "returncode": 1,
+        "sha256": "186a2bfa69af66949e6dabba78d345052e2d080abbb24509d381743609710142",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "continue_count": {
+        "passed": false,
+        "wall_seconds": 0.05455,
+        "returncode": 1,
+        "sha256": "bf5bea7445cfea4de5d728b86efe637e1a00e23355f2aed94fa48bde3db297d5",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "stop_time": {
+        "passed": false,
+        "wall_seconds": 0.061,
+        "returncode": 1,
+        "sha256": "b4b91e573a8443083b72ac3589a13bf032fefb8c632ce748a9c886fea99d6dae",
+        "stdout": "",
+        "summary": "FAILED (failures=3)"
+      },
+      "late_credit": {
+        "passed": false,
+        "wall_seconds": 0.06263,
+        "returncode": 1,
+        "sha256": "3373555aa8a0a226c350bdc9ff7d709dc75f6b030f1db60e976220207d5d4926",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "late_state": {
+        "passed": false,
+        "wall_seconds": 0.05239,
+        "returncode": 1,
+        "sha256": "7272ad55514a1842666a0d633c9b78fbbb116ff96d9906c9c5fa1481020e9344",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "deadline_equal": {
+        "passed": false,
+        "wall_seconds": 0.05474,
+        "returncode": 1,
+        "sha256": "7c484a396f2facfee09ecd9c103ab3ae385359fa953fd983bf91126d575b20ac",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      }
+    },
+    "draft415": {
+      "focused": {
+        "passed": true,
+        "wall_seconds": 0.08589,
+        "returncode": 0,
+        "sha256": "73569357f74fa23847a578371fa5ddc1245dc8a96b77b13ca449db139ef12ebd",
+        "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.016s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      },
+      "one_less": {
+        "passed": false,
+        "wall_seconds": 0.09102,
+        "returncode": 1,
+        "sha256": "e8ce12e342d42a76dfd093688c3009a21bb8b63c79b1bf645f8cad8ff62cc3a0",
+        "stdout": "",
+        "summary": "FAILED (failures=2)"
+      },
+      "one_more": {
+        "passed": false,
+        "wall_seconds": 0.08423,
+        "returncode": 1,
+        "sha256": "5a133d4937f71cc95f4664b3449546ea7a31d22fab7c58a57f30f61ac6a852d0",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      },
+      "raw_chars": {
+        "passed": false,
+        "wall_seconds": 0.10044,
+        "returncode": 1,
+        "sha256": "fc44978dbf13411a47dcf87cdc12eba5c3dbc52bc5e648b95b37b6ec12e9eafd",
+        "stdout": "",
+        "summary": "FAILED (failures=4)"
+      },
+      "skip_last": {
+        "passed": false,
+        "wall_seconds": 0.10157,
+        "returncode": 1,
+        "sha256": "5b81273db95ecd9db3dcce16320aa62687bb4746e4fea485b3781d6d79ffbdca",
+        "stdout": "",
+        "summary": "FAILED (failures=3)"
+      },
+      "compare": {
+        "passed": true,
+        "wall_seconds": 0.13789,
+        "returncode": 0,
+        "sha256": "62d006863ab20958bbea4812659027e0715f4854492af6a48ef981e4a463fb93",
+        "stderr": "",
+        "stdout": "30 ordered serializations agree\n[('edit', 1), ('gone', 1), ('u', 1), ('v', 1), ('w', 1), ('z', 1)]\n",
+        "summary": "30 ordered serializations agree\n[('edit', 1), ('gone', 1), ('u', 1), ('v', 1), ('w', 1), ('z', 1)]\n"
+      }
+    },
+    "before-advice415": {
+      "probe": {
+        "passed": true,
+        "wall_seconds": 0.08431,
+        "returncode": 0,
+        "sha256": "d9524d86c989582dc6f88a41d4979b03e60e499915ddc2f6046884a0b52612a0",
+        "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.017s\n\nOK\n",
+        "stdout": "",
+        "summary": "OK"
+      }
+    },
+    "after-advice415": {
+      "probe": {
+        "passed": false,
+        "wall_seconds": 0.09108,
+        "returncode": 1,
+        "sha256": "8551821554d6c1cf4db94c345e984b73784e75be0fe7c81d1be81d6609cc2615",
+        "stderr": "ion_digest.py\", line 246, in test_clipped_cwd_still_checks_the_full_directory\n    self.assertIs(entry[\"cwd_clipped\"], True)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not True\n\n----------------------------------------------------------------------\nRan 11 tests in 0.017s\n\nFAILED (failures=1)\n",
+        "stdout": "",
+        "summary": "FAILED (failures=1)"
+      }
+    }
+  },
+  "diagnostic": {
+    "prepared": "2026-12-19T04:47:28.309869+00:00",
+    "reason": "Both 100 s review slots timed out. Additional timing diagnostic after decisions, outside the frozen comparison. Only the review budget changes in the public jobs. Same parent, model, seed, check and brief. No third attempts. One isolated 10 s probe per valid and independently approved challenge. No reconstruction of the original route as successful.",
+    "baseline": "7bdff76cb34ede4c48edf3b6fa65439318f5734204b782dbca57369cc6315895",
+    "slots": {
+      "415x": [
+        240,
+        6,
+        40725
+      ],
+      "416x": [
+        240,
+        6,
+        40726
+      ]
+    },
+    "prior": {
+      "415": [
+        {
+          "job_id": "236000254d6a4417a6ab4b5da9160704",
+          "package_id": "b889e12ce583608a60f3834094b47570eea2d422abfb32294c9383b70f8cc265",
+          "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+          "artifact_sha256": "8ebb203fb96178f7c4f6bb1e113eb18077943ce8a0733c7e097a516f5cbf0bf1"
+        },
+        {
+          "job_id": "bbde524e41c247cdb7b4947559220c3e",
+          "package_id": "5aa6ba9b24ed2c489e9d308f9c35b5ed62238fcf44aeb7ac70f12842d7e88fc0",
+          "snapshot_id": "f6cf1561117f51336ad4dac31aa82fbd7f87c83501f4913ba35a3b6f5c599cc0",
+          "artifact_sha256": "878e9d4d5e42e464438a5aa2897e72c36bddd598f542f80cfa6b0f76ebdb8aa1"
+        }
+      ],
+      "416": [
+        {
+          "job_id": "888bd89b3f6847eeab9a99d7b7585e9a",
+          "package_id": "e5bb85c8362673deb0346de49370bf118dd230f0af70dadb0f01de1370118a6d",
+          "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+          "artifact_sha256": "62e0889e9699749443a03b3fa872232565318a6e8a75ff47ce586ed0d22b0a7e"
+        },
+        {
+          "job_id": "67ffa7fb54644d56820502a6d42fcaf8",
+          "package_id": "5cebdc9ba5028cb88e847a843ce276f204b9876e2f3e3886710996e07b698bf1",
+          "snapshot_id": "974205b35a73f3fc12f7a1a9d9cb2ba41a77c3eed947711334913d7679d386c1",
+          "artifact_sha256": "2fb5c3cf79b6bf464ef12caa0e4f92d9d8db1b1026c54381181cbdef44d2aa8e"
+        }
+      ]
+    },
+    "forecasts": {
+      "415": {
+        "reviewer_remaining_seconds": 260.4157,
+        "dispatch_remaining_seconds": 541.0829
+      },
+      "416": {
+        "reviewer_remaining_seconds": 249.5299,
+        "dispatch_remaining_seconds": 530.1305
+      }
+    },
+    "pre_review": {
+      "415": "dea0f70b80432ccde9500df6487b6b765bb3541ca1919c75c13d7b7a99154b15",
+      "416": "c89d5a3d63a4847fd8d3f9b76dbd533120d3f54c314738e72fa444aedcd2ce0f"
+    }
+  },
+  "draft_to_landing": "--- draft/tests/test_resumption_digest.py\n+++ reviewed/tests/test_resumption_digest.py\n@@ -235,11 +235,16 @@\n         self.assertEqual(entry[\"cwd\"], \"checked\")\n         self.assertIs(entry[\"cwd_clipped\"], False)\n \n-    def test_multibyte_boundary_clips_and_flags(self):\n-        # Each \"é\" encodes as 6 ASCII bytes; 42 fit (254), 43 do not.\n-        entry = self.digest_with_path(\"é\" * 43)\n-        self.assertEqual(entry[\"path\"], \"é\" * 42)\n-        self.assertIs(entry[\"path_clipped\"], True)\n+    def test_clipped_cwd_still_checks_the_full_directory(self):\n+        # The name fits on disk, but only 42 of the 43 JSON escapes fit.\n+        cwd = \"é\" * 43\n+        os.mkdir(os.path.join(self.current, cwd))\n+        after = snapshot(self.current, cwd)\n+        self.history.records[\"o0001\"] = record(\"o0001\", \"c0001\", cwd, after)\n+        entry = self.check_entry(self.digest())\n+        self.assertEqual(entry[\"cwd\"], \"é\" * 42)\n+        self.assertIs(entry[\"cwd_clipped\"], True)\n+        self.assertIs(entry[\"current_files_match_after_check\"], True)\n \n     def test_unclipped_multibyte_and_quote_path_keeps_flag_false(self):\n         entry = self.digest_with_path('quotes \"and\" é')\n",
+  "receiver_record": "## What did the receiver still do?\n\nThe hosted receiver began work on both issues at 04:38:03 UTC on December 19, 2026. About 102 seconds elapsed before the first job submission. That included reading the issues and source, choosing the inputs, setting the budgets, registering four packages and opening the session. The six frozen jobs took 410.6 s of dispatch, including 38.4 s loading models and 1.3 s of in-task verification. The last job closed at 04:46:40 UTC. Both provisional choices were on record by 04:46:59 UTC.\n\nThose clocks overlap receiver work. We wrote diagnostic checks during inference and reviewed the first pair while the second was running. Subtracting the jobs from elapsed time would hide that work. No human adjudication was requested. We can count decisions but cannot convert this exercise into minutes of human or hosted attention saved.\n\nThe live operation would need one scope choice, one acceptance standard and one integration per issue. The receiver here also had to compare two implementations, conceal their routes, design fault controls and audit the experiment. Those last costs belong to this study. On an ordinary assignment the incremental burden of the reviewed route would still include preparing the review inputs, screening the response and checking any proposed example before relying on it.",
+  "integration": {
+    "command": "poe check",
+    "passed": true,
+    "portable_tests": 740,
+    "checked_by": "2026-12-19T04:54:49.870968+00:00",
+    "log_sha256": "98cb06e868f58709693d37eba62bf9836bd2848d15a3408605bed466e399e7a4",
+    "files": {
+      "harness_lab/context/resumption_digest.py": "c2a5ad96192a55a206b7e4cfbb278558ffc773d3935684a3a7202ce8881250ee",
+      "tests/test_resumption_digest.py": "0bbd1a147ea65facf2517d167c022abae11c663c159d2bd594d412017858c1ee",
+      "tests/portable.py": "7a7e12def3293f36a5b28cc3da75ad7164060b757386064921dfe84dd698da84",
+      "tests/test_workload.py": "b26161f6db12765523b6bbcfe2b862f3ea6bc30bd2f52db219fbf8fc3683059f"
+    }
+  }
+}
