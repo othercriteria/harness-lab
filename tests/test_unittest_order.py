@@ -118,6 +118,7 @@ class ScanRepoTest(unittest.TestCase):
             "test_offline_prompt",
             "test_pressure_recovery",
             "test_static_review",
+            "test_tool_definitions",
             "test_worker_reasoning_loop",
         }
         separate = installed | {"test_public_pins"}  # CI runs this from a full clone.
