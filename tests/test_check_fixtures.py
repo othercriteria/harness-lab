@@ -9,10 +9,29 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
+from harness_lab.runtime.protocol import admit_tasks, tasks
 from harness_lab.verification import fixtures as check_fixtures
 
 
 class FixtureScopeTests(unittest.TestCase):
+    def test_admit_from_the_selected_tree_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for folder, name in (("tasks", "live"), ("archive", "retired")):
+                target = root / folder / name
+                target.mkdir(parents=True)
+                (target / "task.json").write_text('{"split":"reserved"}')
+            self.assertEqual(tasks(root), ["live"])
+            admit_tasks(["live"], "reserved", root)
+            with self.assertRaisesRegex(ValueError, "is reserved"):
+                admit_tasks(["live"], "development", root)
+            for name in ("retired", "config-overlay", "../archive/retired"):
+                with (
+                    self.subTest(name=name),
+                    self.assertRaisesRegex(ValueError, "Unknown task"),
+                ):
+                    admit_tasks([name], "reserved", root)
+
     def test_unknown_policy_is_an_error(self):
         for metadata in (
             {"origin": "unknown"},

@@ -138,9 +138,16 @@ def run(parser, args):
     output.mkdir(parents=True)
     inputs = output / "inputs"
     inputs.mkdir()
-    for name in ("scripts", "configs", "tasks"):
+    for name in ("scripts", "configs"):
         shutil.copytree(
             PROJECT / name, inputs / name, ignore=shutil.ignore_patterns("__pycache__")
+        )
+    (inputs / "tasks").mkdir()
+    for task in dict.fromkeys(args.tasks):
+        shutil.copytree(
+            PROJECT / "tasks" / task,
+            inputs / "tasks" / task,
+            ignore=shutil.ignore_patterns("__pycache__"),
         )
     for name in ("uv.lock", "flake.lock", "pyproject.toml"):
         shutil.copyfile(PROJECT / name, inputs / name)
