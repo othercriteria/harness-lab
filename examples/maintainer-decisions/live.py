@@ -5,6 +5,7 @@ import fcntl
 import json
 import os
 import re
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -165,7 +166,7 @@ def review(root, plan, phase, files, deadline):
         return saved
     request = record["request"]
     identifier = job.submit(request, latest_start=cutoff)["job_id"]
-    print(phase, identifier, flush=True)
+    print(phase, identifier, file=sys.stderr, flush=True)
     while True:
         pending = job.wait(identifier, 30)
         if pending["wait_reason"] != "wait_timeout":
@@ -279,10 +280,9 @@ def advance(root, plan, checks, resume):
         back = review(
             root, plan, "back", files | {"prior.json": encoded(prior)}, deadline
         )
+        report["remaining_seconds"] = max(0, deadline - time.monotonic())
         return dict(
-            state="returned" if back["report"] else "unresolved",
-            back=back,
-            **(report | dict(remaining_seconds=max(0, deadline - time.monotonic()))),
+            state="returned" if back["report"] else "unresolved", back=back, **report
         )
 
 
@@ -307,7 +307,28 @@ def main():
     parser.add_argument("plan", type=Path)
     parser.add_argument("--return-on", metavar="OBSERVATION_SHA256")
     args = parser.parse_args()
-    plan = job.read(args.plan)
+    plan = json.loads(
+        read_file(args.plan.parent, args.plan.name, limit=1024 * 1024),
+        object_pairs_hook=json_fields.unique,
+    )
+    require_fields(
+        plan,
+        (
+            "assignment",
+            "session_id",
+            "seed",
+            "recipe_id",
+            "files",
+            "task_seconds",
+            "seconds",
+            "subject",
+            "checks",
+            "objective",
+            "worker_claim",
+            "admission",
+        ),
+        "assignment",
+    )
     if os.environ.get("BIG_MODELS_GPU_LOCK_FD"):
         raise RuntimeError("Run outside a GPU lease")
     if not re.fullmatch("[a-z0-9][a-z0-9-]{0,63}", plan["assignment"]):
@@ -322,6 +343,9 @@ def main():
     with (root / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         report = advance(root, plan, args.plan.parent, args.return_on)
+        report["review_dispatch_seconds"] = sum(
+            report[key]["seconds"] for key in ("ask", "back") if key in report
+        )
         job.atomic(root / "receipt.json", report)
         print(json.dumps(report, indent=2))
 

@@ -252,3 +252,54 @@ class YieldTests(unittest.TestCase):
                 )
                 self.assertEqual(report["outcome"], expected)
         self.sandbox.assert_not_called()
+
+    def test_public_rehearsal_pins_subject_returns_and_unique_charges(self):
+        repo = Path(__file__).resolve().parents[1]
+        source = read(repo / "results/assignment-404.json")["jobs"]["view"]
+        data = read(repo / "results/yield-406.json")
+        jobs = set()
+        for run in data["assignments"]:
+            plan = run["plan"]
+            record = run["receipt"]
+            for k, v in plan["subject"].items():
+                self.assertEqual(v, source[k])
+            first = record["ask"]
+            self.assertEqual(first["job_id"], run["lease_probe_after"])
+            obs = record["observation"]
+            self.assertEqual(digest(encoded(obs)), record["observation_sha256"])
+            self.assertEqual(first["report"], run["returned"]["maintainer"])
+            self.assertEqual(
+                digest(encoded(run["returned"])), record["back"]["inputs"]["prior.json"]
+            )
+            self.assertEqual(
+                obs["binding"],
+                digest(
+                    encoded(
+                        dict(
+                            subject=plan["subject"],
+                            files=plan["files"],
+                            first=first,
+                            check=plan["checks"][obs["check"]],
+                        )
+                    )
+                ),
+            )
+            if obs["outcome"] == "passed":
+                self.assertEqual(
+                    obs["checker_sha256"],
+                    digest(
+                        (repo / "examples/maintainer-decisions/display.py").read_bytes()
+                    ),
+                )
+                self.assertEqual(run["lost_ack_job"], record["back"]["job_id"])
+            else:
+                self.assertEqual(obs["outcome"], "denied")
+                self.assertEqual(obs["seconds"], 0)
+                self.assertNotIn("result_sha256", obs)
+            for phase in ("ask", "back"):
+                row = record[phase]
+                self.assertTrue(row["cleanup_verified"])
+                self.assertNotIn(row["job_id"], jobs)
+                jobs.add(row["job_id"])
+                self.assertLessEqual(row["seconds"], run["slots"][phase])
+        self.assertEqual(len(jobs), 6)
