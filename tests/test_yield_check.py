@@ -178,7 +178,7 @@ class YieldTests(unittest.TestCase):
                 json.loads(args[3]["prior.json"]),
                 dict(
                     maintainer=self.ask["report"],
-                    verifier=dict(check="display", outcome="failed"),
+                    verifier=dict(check="display", result="failed"),
                 ),
             )
             self.assertNotIn(b"secret", encoded(last))
@@ -220,3 +220,35 @@ class YieldTests(unittest.TestCase):
         with patch.object(live, "prepare") as prepare, self.assertRaises(TimeoutError):
             live.review(self.root, self.plan, "ask", {}, 0)
         prepare.assert_not_called()
+
+    def test_archive_substitution_blocks_return(self):
+        self.observe()
+        path = self.root / "check.result.json"
+        atomic(path, read(path) | dict(returncode=0, ok=True))
+        with self.assertRaisesRegex(ValueError, "archived"):
+            self.observe()
+        self.sandbox.assert_called_once()
+
+    def test_transport_error_discloses_no_target_result(self):
+        def failed(*args, **kwargs):
+            self.check(*args, **kwargs)
+            raise RuntimeError("secret")
+
+        self.sandbox.side_effect = failed
+        outcome = self.observe()
+        self.assertEqual(outcome["outcome"], "checker_error")
+        for reason in ("denied", "missing", "checker_error", "insufficient_time"):
+            public = live.disclose(outcome | dict(outcome=reason))
+            self.assertIsNone(public["result"])
+            self.assertTrue(public["unavailable"])
+            self.assertNotIn(b"secret", encoded(public))
+
+    def test_decline_or_unrecognized_operation_runs_nothing(self):
+        for check, expected in (("none", "declined"), ("../bad", "denied")):
+            with tempfile.TemporaryDirectory() as tmp:
+                self.ask["report"]["check"] = check
+                report = checks.observe(
+                    Path(tmp), self.plan, self.ask, self.tree, self.root, float("inf")
+                )
+                self.assertEqual(report["outcome"], expected)
+        self.sandbox.assert_not_called()

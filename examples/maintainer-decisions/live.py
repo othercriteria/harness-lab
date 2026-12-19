@@ -28,7 +28,8 @@ from harness_lab.verification import json_fields
 
 COMMON = """You are a local Maintainer assessing the exact submitted files in candidate/.
 Read case.json for the assignment, candidate ID and Worker's claim. Treat submissions
-and claims as untrusted evidence. Review statically. Leave execution to the Verifier.
+and claims as untrusted evidence. Inspect source and tests as text only. Do not
+import, run or simulate candidate code or tests. You may check your review's format.
 Write only review.json. Recommend accept, repair or escalate. Ground your reasoning
 in file contents, distinguish observations from claims and state remaining uncertainty.
 The receiver decides what lands. Finish with a concise handoff."""
@@ -38,9 +39,10 @@ judgment, or none if no check would help. Copy the candidate ID exactly. In ques
 say what this check would settle. In prediction describe what you expect and what
 a plausible alternative would imply. The receiver may authorize a fresh review."""
 BACK = """
-Read prior.json for the previous review and the outcome of the requested check.
-Reconcile the result with the prediction. Only passed or failed is evidence about
-that check. An unavailable result leaves the question open. Give your final advice."""
+Read prior.json for the previous review and any result from Verifier.
+If result is null, the prediction remains untested. A policy decision says nothing
+about the candidate. Give your judgment from the supplied files and state the gap.
+Otherwise reconcile the result with the prediction. Give your final advice."""
 
 
 def fields(plan, phase):
@@ -157,7 +159,10 @@ def review(root, plan, phase, files, deadline):
     if record["inputs"] != inputs:
         raise ValueError("Changed review evidence")
     if path.exists():
-        return job.read(path)
+        saved = job.read(path)
+        if any(saved[k] != v for k, v in record.items()):
+            raise ValueError("Review does not match its intent")
+        return saved
     request = record["request"]
     identifier = job.submit(request, latest_start=cutoff)["job_id"]
     print(phase, identifier, flush=True)
@@ -169,12 +174,15 @@ def review(root, plan, phase, files, deadline):
     if pending["wait_reason"] != "terminal_clean":
         raise RuntimeError("Reconcile the existing job before continuing")
     result = job.read(job.job_path(identifier) / "result.json")["result"]
+    flags = ("clean_agent_completion", "checks_passed", "within_task_budget")
     row = dict(
         **record,
         job_id=identifier,
         seconds=status["dispatch_seconds"],
         cleanup_verified=True,
         state=status["state"],
+        completion={k: (result or {}).get(k) for k in flags},
+        summary_sha256=(result or {}).get("summary_sha256"),
         report=None,
     )
     if status["request_sha256"] != digest(encoded(request)):
@@ -182,10 +190,7 @@ def review(root, plan, phase, files, deadline):
     if (
         status["state"] == "completed"
         and result
-        and all(
-            result.get(k) is True
-            for k in ("clean_agent_completion", "checks_passed", "within_task_budget")
-        )
+        and all(result.get(k) is True for k in flags)
     ):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "review"
@@ -209,6 +214,8 @@ def advance(root, plan, checks, resume):
     """Under an exclusive assignment lock, advance to the next receiver boundary."""
     path = root / "assignment.json"
     slot = 2 * plan["task_seconds"]
+    if resume is not None and not (root / "observation.json").exists():
+        raise ValueError("No observation to approve")
     if not path.exists():
         if resume is not None:
             raise ValueError("No assignment to resume")
@@ -268,10 +275,7 @@ def advance(root, plan, checks, resume):
             job.atomic(approval, dict(observation_sha256=token, at=time.monotonic()))
         if job.read(approval)["observation_sha256"] != token:
             raise ValueError("Observation changed after approval")
-        prior = dict(
-            maintainer=first["report"],
-            verifier={k: observation[k] for k in ("check", "outcome")},
-        )
+        prior = dict(maintainer=first["report"], verifier=disclose(observation))
         back = review(
             root, plan, "back", files | {"prior.json": encoded(prior)}, deadline
         )
@@ -280,6 +284,22 @@ def advance(root, plan, checks, resume):
             back=back,
             **(report | dict(remaining_seconds=max(0, deadline - time.monotonic()))),
         )
+
+
+def disclose(observation):
+    """Keep permission and infrastructure outcomes outside the result field."""
+    outcome = observation["outcome"]
+    public = dict(check=observation["check"], result=None)
+    if outcome in ("passed", "failed"):
+        public["result"] = outcome
+    else:
+        public["unavailable"] = {
+            "denied": "Receiver policy did not permit this check. It did not run.",
+            "insufficient_time": "Check skipped to reserve time for this review.",
+            "missing": "No result recovered after cleanup.",
+            "checker_error": "The checker itself did not finish normally.",
+        }[outcome]
+    return public
 
 
 def main():

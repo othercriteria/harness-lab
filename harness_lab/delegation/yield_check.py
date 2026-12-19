@@ -65,18 +65,19 @@ def observe(root, plan, first, tree, check_dir, latest_start):
         )
     )
     path = root / "observation.json"
-    if path.exists():
-        receipt = read(path)
-        if receipt["binding"] != binding:
-            raise ValueError("Stale observation")
-        return receipt
-
+    saved = read(path) if path.exists() else None
+    if saved and (saved["binding"] != binding or saved["check"] != key):
+        raise ValueError("Stale observation")
     intent = root / "check-intent.json"
     prefix = root / "check"
     if intent.exists():
         if read(intent)["binding"] != binding:
             raise ValueError("Stale check intent")
     else:
+        if saved:
+            if saved["outcome"] not in ("declined", "denied", "insufficient_time"):
+                raise ValueError("Observation without dispatch")
+            return saved
         if key == "none":
             reason = "declined"
         elif not check or check["audience"] != "return":
@@ -105,16 +106,21 @@ def observe(root, plan, first, tree, check_dir, latest_start):
         atomic(
             intent, dict(binding=binding, started=start, reserved_seconds=CHECK_SLOT)
         )
-        runtime.sandbox(
-            tree,
-            dict(
-                mode="grade",
-                argv=["/bin/python3", "-IBS", "/evaluation/check.py"],
-                timeout=CHECK_TIMEOUT,
-            ),
-            prefix,
-            evaluation=(private, "/evaluation"),
-        )
+        try:
+            runtime.sandbox(
+                tree,
+                dict(
+                    mode="grade",
+                    argv=["/bin/python3", "-IBS", "/evaluation/check.py"],
+                    timeout=CHECK_TIMEOUT,
+                ),
+                prefix,
+                evaluation=(private, "/evaluation"),
+            )
+        except (RuntimeError, OSError, ValueError) as exc:
+            # Transport failure is independent of the candidate. Require
+            # verified cleanup below before returning even this coarse status.
+            atomic(root / "transport.json", dict(error=type(exc).__name__))
         atomic(root / "elapsed.json", time.monotonic() - start)
 
     # Runtime finalizes the scope before it writes the optional process result.
@@ -138,11 +144,17 @@ def observe(root, plan, first, tree, check_dir, latest_start):
     receipt = dict(
         binding=binding,
         check=key,
-        outcome=outcome(result),
+        outcome="checker_error"
+        if (root / "transport.json").exists()
+        else outcome(result),
         seconds=read(elapsed) if elapsed.exists() else None,
         result_sha256=digest(result_path.read_bytes()) if result is not None else None,
         cleanup_sha256=digest(encoded(cleanup)),
         checker_sha256=check["sha256"],
     )
+    if saved is not None:
+        if saved != receipt:
+            raise ValueError("Observation differs from archived check")
+        return saved
     atomic(path, receipt)
     return receipt
