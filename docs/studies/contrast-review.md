@@ -41,7 +41,7 @@ We added a separate control after seeing the first seed. The same merged impleme
 - **Merged and Worker.** The reviewer accepted the merged version, requested repair of the Worker and supplied an exact bare-name example in 46.2 s. It did not mention the qualifier variant.
 - **Merged and corrected scratch.** No verdict. The first response hit its 26,580 token limit after 119.8 s. The reviewer then observed agreement on 12 probes but reached the agent deadline during its fourth request without submitting a report. Dispatch took 215.3 s including setup and cleanup. We cannot infer an acceptance decision from the probes.
 
-Both slow controls ran the blocking Delegate recipe. We replayed the [Harbor detector](../../examples/harbor-terminus/worker-recovery.md) offline. It flagged repetition at byte 19,361 of 80,791 in the solo review and at byte 20,089 of 86,176 in the two-correct-versions review. Those offsets do not tell us how much time an interruption would save or whether a retry would recover. [Follow-up #399](https://github.com/othercriteria/harness-lab/issues/399) tracks this separately.
+Both slow controls ran the blocking Delegate recipe. We replayed the [Harbor detector](../../examples/harbor-terminus/worker-recovery.md) offline. It flagged repetition at byte 19,361 of 80,791 in the solo review and at byte 20,089 of 86,176 in the two-correct-versions review. Those offsets do not tell us how much time an interruption would save or whether a retry would recover. [Six follow-up jobs](swift-recovery.md) tested live interruption on the same three controls.
 
 ## When to try this
 

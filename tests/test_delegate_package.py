@@ -31,6 +31,39 @@ def json_bytes(value):
 
 
 class ReadRecipeTests(unittest.TestCase):
+    def test_swift_streaming_matches_harbor_without_changing_existing_pins(self):
+        from harness_lab.inference import recovery_policy as recovery
+        from harness_lab.runtime.protocol import validate_protocol
+
+        recipes = {row["id"]: row for row in packages.catalog(ROOT)}
+        swift = "apprentice-swift-32k-dspark7-"
+        entry = recipes[swift + "v3"]
+        name = entry["profile"]
+        server, current, freeze = packages.pinned_inputs(ROOT, entry)
+        previous, old, pins = packages.pinned_inputs(ROOT, recipes[swift + "v2"])
+        self.assertEqual((previous, pins), (server, freeze))
+        policy = recovery.loop_limits(name, recovery.loop_policy("worker", name))
+        self.assertTrue(policy["preloop_recovery"])
+        self.assertTrue(policy["inline_reasoning_repetition"])
+        self.assertEqual(policy["paragraph_repetition_min_copies"], 3)
+        for limits in (current, old):
+            limits.pop("protocol")
+            limits.pop("status")
+        self.assertEqual(current, old | policy)
+        self.assertFalse(set(old) & policy.keys())
+        validate_protocol(dict(current))
+        for bad in (dict(preloop_recovery=1), dict(paragraph_repetition_min_copies=2),
+                    dict(interrupt_repeated_reasoning=False)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validate_protocol(current | bad)
+
+        self.assertEqual(recovery.accounting_args(name, server, True), ["--sleep-idle-seconds", "-1"])
+        self.assertEqual(recovery.accounting_args(name, server, False), [])
+        unsafe = server | {"server_args": [*server["server_args"], "--parallel=2"]}
+        with patch.object(packages, "read_pinned", side_effect=[{name: unsafe}, current, freeze]):
+            with self.assertRaisesRegex(ValueError, "single-slot"):
+                packages.pinned_inputs(ROOT, entry)
+
     def test_read_reuse_variants_only_change_read_policy(self):
         registry = json.loads((ROOT / "configs/delegate-recipes-v1.json").read_bytes())
         recipes = {entry["id"]: entry for entry in registry["recipes"]}

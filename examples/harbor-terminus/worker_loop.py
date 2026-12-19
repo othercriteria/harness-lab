@@ -6,7 +6,6 @@ import argparse
 import hashlib
 import http.client
 import json
-import os
 import subprocess
 import sys
 import time
@@ -27,7 +26,6 @@ from worker_profile import (
     DEFAULT_WORKER_TOTAL_TOKENS,
     FLASH_NEXT_PROFILE,
     QWEN_PROFILE,
-    RECOVERY_PROFILES,
     VISION_PROFILES,
     VISION_TASKS,
     add_call_limits,
@@ -45,7 +43,7 @@ from harness_lab.context.observations import ObservationHistory
 from harness_lab.context.recovery import FreshContext
 from harness_lab.context.resumption_digest import from_snapshots
 from harness_lab.inference.http import NoRedirect
-from harness_lab.inference.preloop import REPLY_FLOOR
+from harness_lab.inference.recovery_policy import loop_limits
 from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop, deadline
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
@@ -297,25 +295,6 @@ class CompletionHandler(urllib.request.HTTPHandler):
 
 
 class HarborModel(LocalModel):
-    def context_notice(self, report, remaining):
-        fresh = self.fresh_context
-        room = report["available_completion_tokens"]
-        if (
-            fresh is not None
-            and fresh.trigger == "context_headroom"
-            and fresh.reset_count == fresh.max_resets
-            and REPLY_FLOOR <= room <= fresh.headroom_tokens
-            and remaining >= REPLY_FLOOR
-        ):
-            return (
-                f"Last context window. No resets remain. Before this notice, {room} "
-                f"context tokens remained for ALL replies and tool results, with "
-                f"{remaining} generation tokens left. Save your best deliverable now "
-                "in the requested location. Keep any final check and its output short. "
-                "Reserve room for finish_attempt and report any gaps honestly."
-            )
-        return super().context_notice(report, remaining)
-
     def query(self, messages):
         self.control.check()
         with ExitStack() as stack:
@@ -561,15 +540,10 @@ def main():
         options.worker_preloop_recovery,
         options.worker_paragraph_copies,
     )
-    limits["interrupt_repeated_reasoning"] = policy.get("reasoning_loop", False)
-    limits["preloop_recovery"] = policy.get("preloop_recovery", False)
+    limits.update(loop_limits(profile, policy))
     if options.token_limit < 1:
         parser.error("The cumulative Worker generation allowance must be positive")
     limits["total_completion_token_limit"] = options.token_limit
-    if limits["interrupt_repeated_reasoning"]:
-        limits["paragraph_repetition_min_copies"] = policy["paragraph_copies"]
-        if profile in RECOVERY_PROFILES:
-            limits["inline_reasoning_repetition"] = True
     if profile in VISION_PROFILES:
         if task not in VISION_TASKS:
             parser.error("Vision requires a qualified task image")
@@ -611,10 +585,6 @@ def main():
     if mode == "model" and limits.get("view_image"):
         cls = VisionModel
     model = cls(origin, model_name(profile), sampling, limits, output)
-    if model.interrupt_repeated_reasoning:
-        owner = os.environ.get("HARNESS_LAB_CANCELLATION_OWNER")
-        if owner:
-            model.cancellation_owner = json.loads(owner)
     model.tool_environment = env
     history = vision.ImageHistory if limits.get("view_image") else ObservationHistory
     model.history = env.history = history(

@@ -104,9 +104,21 @@ def validate_protocol(data):
         "read_file",
         "deduplicate_file_reads",
         "run_checks",
+        "interrupt_repeated_reasoning",
+        "inline_reasoning_repetition",
+        "preloop_recovery",
     ):
         if type(data.get(flag, False)) is not bool:
             raise ValueError(f"Invalid {flag}")
+    copies = data.get("paragraph_repetition_min_copies", 6)
+    if type(copies) is not int or copies not in (3, 6):
+        raise ValueError("Expected 3 or 6 repeated paragraphs")
+    if not data.get("interrupt_repeated_reasoning") and (
+        data.get("inline_reasoning_repetition")
+        or data.get("preloop_recovery")
+        or "paragraph_repetition_min_copies" in data
+    ):
+        raise ValueError("Reasoning recovery requires streaming detection")
     if data.get("read_file", False) and not data.get("structured_finalization", False):
         raise ValueError("read_file requires structured_finalization")
     if data.get("run_checks", False) and not (

@@ -41,7 +41,7 @@ python3 -S scripts/lab.py compare-recipes --task sqlite-migrations-core-guided-v
 python3 -S scripts/lab.py compare-recipes --profile swift-inkling-iq4nl-b13171-32k-dspark-n7
 ```
 
-An exact server match means the entire selected server record agrees with the recipe’s pinned copy, including the weights, backend, ordered arguments and sampling. Frame has two Swift matches. The v2 recipe enables duplicate-read suppression. SQLite has no exact match. The delegated DaisyRose recipes use a different backend and omit the ladder’s depth-two MTP flags. Entries with a shared profile name or target artifact ID appear separately when their records differ.
+An exact server match requires the same weights, backend, sampling and server record including protocol-dependent launch arguments. Frame has two Swift matches. The v2 recipe enables duplicate-read suppression. The [v3 recipe](delegate-preparation.md#if-the-job-stalls) also streams reasoning and keeps the server awake for cancellation accounting. It appears separately because that changes the launch arguments. SQLite has no exact match. The delegated DaisyRose recipes use a different backend and omit the ladder’s depth-two MTP flags. Entries with a shared profile name or target artifact ID appear separately when their records differ.
 
 A rung includes its protocol. For a pilot, add `--protocol NAME` to `--profile` to compare policy too. Read changes from source to Delegate at the source budget. Registration sets new clocks, omits ladder warmup and uses the assignment’s own checks. Choose an explicit [recipe ID and budget](delegate-preparation.md#preparing-the-assignment). Delegate accepts 30 to 600 seconds, so the two-branch Git ceiling cannot transfer.
 

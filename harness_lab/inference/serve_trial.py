@@ -13,6 +13,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from harness_lab.inference.recovery_policy import accounting_args, client_environment
 from harness_lab.inference.registry import record_campaign, verify_weight
 from harness_lab.runtime import host_policy
 from harness_lab.runtime import ollama as lifecycle
@@ -312,6 +313,10 @@ def main():
                 artifact["id"],
                 *resolved_server_args(profile),
             ]
+            accounting = accounting_args(
+                args.profile, profile, limits.get("interrupt_repeated_reasoning")
+            )
+            argv.extend(accounting)
             launch_argv = argv
             if profile_name == "dedicated":
                 launcher = Path(__file__).with_name("backend_tcp.py")
@@ -452,7 +457,7 @@ def main():
                     with defer_launch_signals():
                         client = subprocess.Popen(
                             command,
-                            env=os.environ
+                            env=client_environment(os.environ, accounting, confirmed)
                             | {"HARNESS_DISPATCH_MONOTONIC": str(trial_started)},
                             stdout=client_log,
                             stderr=subprocess.STDOUT,

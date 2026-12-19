@@ -2,30 +2,32 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parents[2]
+# Harbor invokes these examples as scripts in a separate environment.
+if str(LAB) not in sys.path:
+    sys.path.insert(0, str(LAB))
+
+# Keep the Harbor profile and policy selectors available to the CLI and probes.
+from harness_lab.inference.recovery_policy import (  # noqa: E402, F401
+    ACCELERATED_INKLING,
+    INKLING_64K_PROFILES,
+    INKLING_DSPARK7_PROFILES,
+    INKLING_DSPARK_PROFILE,
+    INKLING_LOW_PROFILE,
+    INKLING_VISION,
+    RECOVERY_PROFILES,
+    SWIFT_DSPARK7_PROFILES,
+    loop_policy,
+    supports_cancellation_accounting,
+)
+
 FLASH_NEXT_PROFILE = "flash-next-mapped-32k"
 GPT_OSS_LOW_PROFILE = "gpt-oss120b-low-24k-cpu28-ub512-fit3072"
 QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
 INKLING_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536"
-INKLING_DSPARK_PROFILE = "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512"
-INKLING_LOW_PROFILE = INKLING_DSPARK_PROFILE + "-effort-low"
-INKLING_64K_PROFILE = "inkling2-mini-b12966-64k-q8kv-fit1536-dspark2-ub512"
-INKLING_64K_PROFILES = (INKLING_64K_PROFILE, INKLING_64K_PROFILE + "-effort-low")
-ACCELERATED_INKLING = (
-    INKLING_DSPARK_PROFILE,
-    INKLING_LOW_PROFILE,
-    *INKLING_64K_PROFILES,
-)
-INKLING_DSPARK7_PROFILES = (
-    "inkling-iq4nl-b13171-32k-dspark-n7",
-    "inkling-iq4nl-b13171-64k-dspark-n7",
-)
-SWIFT_DSPARK7_PROFILES = (
-    "swift-inkling-iq4nl-b13171-32k-dspark-n7",
-    "swift-inkling-iq4nl-b13171-64k-dspark-n7",
-)
 VISION_TASKS = {
     "chess-best-move",
     "gcode-to-text",
@@ -37,23 +39,12 @@ VISION_TASKS = {
 DAISYROSE_MTP = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
 QWEN4_MTP = "qwen4-35b-iq4xs-32k-low-mtp2"
 QWEN4_VISION = QWEN4_MTP + "-cpu6-vision"
-INKLING_VISION = {
-    base + "-vision": base
-    for base in (INKLING_DSPARK7_PROFILES[0], SWIFT_DSPARK7_PROFILES[0])
-}
 VISION_PROFILES = {
     **INKLING_VISION,
     DAISYROSE_MTP + "-vision": DAISYROSE_MTP,
     QWEN4_VISION: QWEN4_MTP,
 }
 PI_REGISTRY_PROFILES = {*VISION_PROFILES, *VISION_PROFILES.values()}
-# Recovery eligibility is independent of how sampling is selected.
-RECOVERY_PROFILES = (
-    *INKLING_VISION,
-    *ACCELERATED_INKLING,
-    *INKLING_DSPARK7_PROFILES,
-    *SWIFT_DSPARK7_PROFILES,
-)
 REGISTRY_SAMPLED_WORKER_PROFILES = (
     *VISION_PROFILES,
     GPT_OSS_LOW_PROFILE,
@@ -170,31 +161,6 @@ def worker_inference(profile, limits):
     return server["sampling"] if policy == "registry-v1" else {"temperature": 0.6}
 
 
-def supports_cancellation_accounting(profile_name, profile):
-    """The aggregate counter and idle snapshot were verified on this build."""
-    profile_name = VISION_PROFILES.get(profile_name, profile_name)
-    if profile_name in (*INKLING_DSPARK7_PROFILES, *SWIFT_DSPARK7_PROFILES):
-        revision = "88405c1afe4557e6e90e078650d94d61a3a568aa"
-        digest = "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b"
-        binary = "/nix/store/hx56ra9jmdfi0dx83nngqvnv6i3jzx0l-qwen4-llama-server-b13171/libexec/llama/llama-server"
-    elif profile_name in ACCELERATED_INKLING:
-        revision = "9a811bab3c4242226acfcdff4b75e64d590a1e0f"
-        digest = "7659154fa9ce7d79bedf7d3469ff304df8d5a763a3715afe39777826c0d6c356"
-        binary = "/nix/store/12przbpg2jbzbpxv6vfdsn9z5js3j6zq-inkling-llama-server-b12966/libexec/llama/llama-server"
-    else:
-        return False
-    args = profile["server_args"]
-    return (
-        profile["backend_revision"] == revision
-        and profile["binary_sha256"] == digest
-        and profile["binary"] == binary
-        and "--metrics" in args
-        and [a for a in args if a.partition("=")[0] in ("-np", "--parallel")]
-        == ["--parallel"]
-        and ("--parallel", "1") in zip(args, args[1:], strict=False)
-    )
-
-
 def add_loop_arguments(parser):
     parser.add_argument(
         "--worker-reasoning-loop",
@@ -214,32 +180,6 @@ def add_loop_arguments(parser):
         choices=(3, 6),
         help="Minimum exact copies (3 on qualified Inkling, otherwise 6; repeated-byte floor 8192)",
     )
-
-
-def loop_policy(
-    runner, profile, reasoning_loop=None, preloop_recovery=None, paragraph_copies=None
-):
-    if runner != "worker":
-        if any(
-            v is not None for v in (reasoning_loop, preloop_recovery, paragraph_copies)
-        ):
-            raise ValueError("Worker loop options require the worker runner")
-        return {}
-    qualified = profile in RECOVERY_PROFILES
-    enabled = qualified if reasoning_loop is None else reasoning_loop
-    retain = (enabled and qualified) if preloop_recovery is None else preloop_recovery
-    if retain and not (enabled and qualified):
-        raise ValueError(
-            "Prefix recovery requires loop detection on a qualified Inkling profile"
-        )
-    if paragraph_copies is not None and (not enabled or paragraph_copies not in (3, 6)):
-        raise ValueError(
-            "--worker-paragraph-copies requires loop detection and 3 or 6 copies"
-        )
-    policy = {"reasoning_loop": enabled, "preloop_recovery": retain}
-    if enabled:
-        policy["paragraph_copies"] = paragraph_copies or (3 if qualified else 6)
-    return policy
 
 
 def loop_flags(reasoning_loop=None, preloop_recovery=None, paragraph_copies=None):

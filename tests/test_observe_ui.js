@@ -38,11 +38,15 @@ context.costSample={status:'recorded trial',task_seconds:120,model_request_secon
   note:'Subsets overlap. <script>text remains inert</script>'};
 vm.runInContext('costBreakdown(costSample)',context);
 assert.equal(elements.get('cost-breakdown').hidden,false);
-assert.match(text(elements.get('cost-metrics')),/12\.0s Recovery requests · within model time/);
+assert.match(text(elements.get('cost-metrics')),/12\.0s Checkpoint requests · within model time/);
 assert.match(text(elements.get('cost-metrics')),/15\.0s Backend prefill · overlaps model time/);
 assert.match(text(elements.get('cost-metrics')),/32\.0s First structured edit attempt/);
 assert.match(elements.get('cost-coverage').textContent,/17\/18 request timings/);
 assert.match(elements.get('cost-note').textContent,/<script>text remains inert<\/script>/);
+vm.runInContext('costBreakdown({...costSample,reasoning_interruptions:7,interrupted_request_seconds:125,interrupted_completion_debit:25001})',context);
+assert.match(text(elements.get('cost-metrics')),/7 Reasoning interruptions/);
+assert.match(text(elements.get('cost-metrics')),/125\.0s Interrupted requests/);
+assert.match(text(elements.get('cost-metrics')),/25001 Interrupted token debit · upper bound/);
 vm.runInContext('costBreakdown(null)',context);
 assert.equal(elements.get('cost-breakdown').hidden,true);
 console.log('Whole-trial cost labels, partial coverage and inert rendering passed.');
@@ -785,7 +789,7 @@ async function paginationRefreshChecks(){
     return {ok:true,json:async()=>({text:'<script>archive</script>',frames:2,last_frame_created:123,
       incomplete_tail:true,agent_finished_at:'2026-12-05T13:54:06Z'})};
   };
-  assert.match(text(partial),/Recorded reasoning before Harbor deadline/);
+  assert.match(text(partial),/Recorded reasoning before deadline/);
   partial.open=true; await partial.toggle();
   for (const phrase of ['2 intact data frames','1970-01-01T00:02:03.000Z','2026-12-05T13:54:06Z',
       'Incomplete trailing frame omitted','Exact token usage unknown','<script>archive</script>']) {

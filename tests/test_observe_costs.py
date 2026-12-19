@@ -8,6 +8,30 @@ from harness_lab.observatory.server import Evidence
 
 
 class CostTests(unittest.TestCase):
+    def test_interrupted_time_and_upper_bounds_require_matching_receipts(self):
+        self.request(1, 2, "bash")
+        self.request(2, 5)
+        self.request(3, 7)
+        self.request(4)
+        cut = dict(event="reasoning_repetition_interrupted", reserved_completion_tokens=77)
+
+        def costs():
+            return self.data.costs.get(self.data, self.trial)
+
+        self.save("request-001.repetition.json", cut)  # complete response wins
+        self.assertEqual(costs()["reasoning_interruptions"], 0)
+        self.save("request-002.repetition.json", cut)
+        self.save("request-003.repetition.json", cut)
+        cost = costs()
+        self.assertEqual(cost["reasoning_interruptions"], 2)
+        self.assertEqual(cost["interrupted_request_seconds"], 12)
+        self.assertEqual(cost["model_request_seconds"], 14)
+        self.assertEqual(cost["interrupted_completion_debit"], 154)
+        self.assertEqual(cost["coverage"]["responses"], 1)
+        self.save("request-004.repetition.json", dict(cut, reserved_completion_tokens=True))
+        self.assertIsNone(costs()["interrupted_request_seconds"])
+        self.assertIsNone(costs()["interrupted_completion_debit"])
+
     def test_checkpoint_repair_time_counts_as_checkpoint_work(self):
         self.request(1, 2, "bash")
         self.request(2, 3, "checkpoint_context")

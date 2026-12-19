@@ -32,6 +32,7 @@ inference/prefix_warmup.py
 inference/preloop.py
 inference/reasoning_deadline.py
 inference/reasoning_stream.py
+inference/recovery_policy.py
 inference/registry.py
 inference/repetition.py
 inference/serve_trial.py

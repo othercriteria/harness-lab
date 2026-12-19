@@ -27,6 +27,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 - [Comparing two decoders](compare-first.md) follows a local comparison that caught a real regression through diagnosis, repair and a second failure at the edge of the checker's own capabilities.
 - [Six examples for Observatory](compare-first.md#six-examples-for-observatory) tests whether a local Maintainer can turn a short change request into reviewable expectations.
 - [Pairing examples](compare-first.md#pairing-examples) asks what a nearby case that must remain quiet adds to a diagnostic test. Two local implementations passed all ten examples and made different mistakes.
+- [Recovering a looping reviewer](swift-recovery.md) follows the same Swift reviewer from interrupted reasoning to repeated tool calls and eventual submission.
 - [Review by comparison](contrast-review.md) asks whether a reviewer who sees both implementations can find and explain the mistakes that the examples missed.
 - [Terminal-Bench studies](../../examples/harbor-terminus/README.md#experiments-by-question) separate the upstream verifier, transfer conditions and independent checks. [Worker controls](../../examples/worker-default-comparison/README.md) explore changes to the harness.
 

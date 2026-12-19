@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import json
+import os
 import time
 import urllib.error
 import urllib.parse
@@ -17,6 +18,7 @@ from harness_lab.inference.preloop import (
     MissingHistoricalThinking,
     PreloopRecovery,
 )
+from harness_lab.inference.recovery_policy import OWNER_VARIABLE
 from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop
 from harness_lab.runtime.mini_bootstrap import (
     BASH_TOOL,
@@ -97,7 +99,10 @@ class LocalModel:
             "interrupt_repeated_reasoning", False
         )
         self.interrupted_token_reserve = 0
-        self.cancellation_owner = None
+        owner = (
+            os.environ.get(OWNER_VARIABLE) if self.interrupt_repeated_reasoning else None
+        )
+        self.cancellation_owner = json.loads(owner) if owner else None
         self.watch_socket = None
         self.preloop = None
         self.completion_tokens = 0
@@ -216,16 +221,32 @@ class LocalModel:
         return self.preloop.project(base) if self.preloop else base
 
     def context_notice(self, report, remaining):
-        available = report["available_completion_tokens"]
+        fresh = self.fresh_context
+        room = report["available_completion_tokens"]
+        if (
+            fresh is not None
+            and self.limits.get("structured_finalization", False)
+            and fresh.trigger == "context_headroom"
+            and fresh.reset_count == fresh.max_resets
+            and REPLY_FLOOR <= room <= fresh.headroom_tokens
+            and remaining >= REPLY_FLOOR
+        ):
+            return (
+                f"Last context window. No resets remain. Before this notice, {room} "
+                f"context tokens remained for ALL replies and tool results, with "
+                f"{remaining} generation tokens left. Save your best deliverable now "
+                "in the requested location. Keep any final check and its output short. "
+                "Reserve room for finish_attempt and report any gaps honestly."
+            )
         if (
             not self.limits.get("context_budget_feedback", False)
-            or min(available, remaining) > 8192
+            or min(room, remaining) > 8192
         ):
             return None
         measured = report["input_tokens_after"]
         return (
             "Harness budget notice (one-time): before this notice, the"
-            f" rendered prompt used {measured} tokens, leaving {available}"
+            f" rendered prompt used {measured} tokens, leaving {room}"
             " tokens of context after the safety reserve. The remaining"
             f" total completion allowance was {remaining} tokens. This"
             " notice and subsequent messages consume additional context."
@@ -979,6 +1000,7 @@ class LocalModel:
                     "model": self.model,
                     "sampling": self.sampling,
                     "calls": self.calls,
+                    **(self.token_usage() if self.interrupt_repeated_reasoning else {}),
                     "completion_tokens": self.completion_tokens,
                     "prompt_tokens": self.prompt_tokens,
                     **(
