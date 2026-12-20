@@ -14,6 +14,7 @@ from harness_lab.runtime.protocol import (
     RUNS_ROOT,
     admit_tasks,
     campaign_timeout,
+    ladder_profile,
     load_protocol,
     require_task_protocol,
     server_resources,
@@ -41,7 +42,7 @@ def launch_plan(args, output, source):
     for task in args.tasks:
         metadata = json.loads((source / "tasks" / task / "task.json").read_text())
         require_task_protocol(metadata, limits)
-    profile = json.loads((source / "configs/servers.json").read_text())[args.profile]
+    profile = ladder_profile(args.profile, limits, source)
     resources = server_resources(profile)
     budget = campaign_timeout(
         limits,
@@ -129,7 +130,11 @@ def capture_configs(args, output):
     target = output / "inputs/configs"
     # Only this path has been qualified with a reduced catalog. In particular,
     # mvp uses pilot.json and mixed batches may have other dependencies.
-    if set(args.tasks) == {"release-channel"} and args.protocol != "mvp":
+    if (
+        set(args.tasks) == {"release-channel"}
+        and args.protocol != "mvp"
+        and not load_protocol(args.protocol, PROJECT).get("view_image")
+    ):
         provenance = copy_selected(source, target, args.profile, args.protocol)
         write_json(output / "config-source.json", provenance)
     else:

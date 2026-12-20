@@ -3,7 +3,6 @@
 import hashlib
 import json
 import re
-import struct
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -12,6 +11,7 @@ from harness_lab.observatory.server import (
     NAME,
     Evidence,
     RunCatalog,
+    preview_metadata,
 )
 from harness_lab.observatory.stops import format_stop, limit_reason
 from harness_lab.observatory.terminus import terminus_cost
@@ -139,25 +139,6 @@ def campaign_state(trials):
     return " · ".join(parts)
 
 
-def preview_metadata(event, result):
-    if not isinstance(result, dict) or result.get("ok") is not True:
-        return None
-    visible = result.get("visible")
-    image = visible.get("image") if isinstance(visible, dict) else None
-    if not isinstance(image, dict):
-        return None
-    digest, size = image.get("png_sha256"), image.get("size")
-    if (
-        not isinstance(digest, str)
-        or not re.fullmatch("[0-9a-f]{64}", digest)
-        or not isinstance(size, list)
-        or len(size) != 2
-        or not all(type(n) is int and 0 < n <= 768 for n in size)
-    ):
-        return None
-    return {"event": event, "digest": digest, "size": size}
-
-
 class HarborSource(Evidence):
     def trial_stop(self, root, runner, error, outcome):
         """Classify a terminal receipt without inferring a limit from elapsed time."""
@@ -277,36 +258,7 @@ class HarborSource(Evidence):
             prefix = "tool"
         else:
             raise ValueError("Runner has no image receipts")
-        if not re.fullmatch(prefix + r"-[0-9]{3,4}", event):
-            raise ValueError("Invalid image event")
-        request = self.read(self.child(root, event + ".request.json"))
-        result = self.read(self.child(root, event + ".result.json"))
-        meta = preview_metadata(event, result)
-        if (
-            not isinstance(request, dict)
-            or request.get("name") != "view_image"
-            or request.get("mode") != "adapter-read"
-            or not meta
-            or meta["digest"] != digest
-        ):
-            raise ValueError("No matching image receipt")
-        path = self.child(self.child(root, "images"), digest + ".png")
-        if not path.is_file():
-            raise ValueError("Image unavailable")
-        with path.open("rb") as stream:
-            data = stream.read(2 * 1024 * 1024 + 1)
-        # The adapter emits noninterlaced RGB, with one IDAT and no metadata.
-        header = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + struct.pack(">II5B", *meta["size"], 8, 2, 0, 0, 0)
-        if (
-            len(data) > 2 * 1024 * 1024
-            or not data.startswith(header)
-            or data[37:41] != b"IDAT"
-            or int.from_bytes(data[33:37], "big") + 57 != len(data)
-            or not data.endswith(b"\0\0\0\0IEND\xaeB`\x82")
-            or hashlib.sha256(data).hexdigest() != digest
-        ):
-            raise ValueError("Invalid recorded snapshot")
-        return data
+        return self.read_snapshot(root, prefix, event, digest)
 
     def pi_previews(self, agent, events):
         root = self.child(agent, "pi")
@@ -528,10 +480,6 @@ class HarborSource(Evidence):
             trace["summary"]["starter_terminal"] = terminal["job"]
         for event in trace["events"]:
             if event["kind"] == "tool":
-                if event.get("tool_name") == "view_image":
-                    meta = preview_metadata(event["id"], event.get("result"))
-                    if meta:
-                        event["snapshots"] = [meta]
                 # The event records only what the Worker could see at that turn.
                 # Cancellation during teardown belongs to the trial summary.
                 job = (event.get("result") or {}).get("starter_job") or self.read(

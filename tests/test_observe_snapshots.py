@@ -17,7 +17,7 @@ class SnapshotTests(unittest.TestCase):
         self.trial = panel / "trials" / "trial"
         self.trial.mkdir(parents=True)
         self.catalog = HarborCatalog([panel])
-        self.meta, self.png = import_module("examples.harbor-terminus.vision").encode(
+        self.meta, self.png = import_module("harness_lab.tools.vision").encode(
             dict(
                 size=[1, 1],
                 rgb="AQID",

@@ -17,6 +17,7 @@ from harness_lab.delegation.package import (
 from harness_lab.delegation.receipt import read
 from harness_lab.inference.recovery_policy import accounting_args
 from harness_lab.runtime.protocol import (
+    ladder_profile,
     load_protocol,
     require_server_context,
     server_resources,
@@ -94,6 +95,8 @@ def report(project, *, task=None, profile=None, protocol=None):
     target = servers[profile]
     artifact = target["artifact"]["id"]
     limits = load_protocol(protocol, project) if protocol is not None else None
+    if limits and limits.get("view_image"):
+        target = ladder_profile(profile, limits, project)
     server_resources(target)
     if limits:
         require_server_context(target, limits)

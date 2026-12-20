@@ -352,6 +352,10 @@ class LocalModel:
 
             payload["tools"].append(FINISH_TOOL)
             payload["tools"].extend(getattr(self.tool_environment, "extra_tools", ()))
+            if self.limits.get("view_image"):
+                from harness_lab.tools.vision import TOOL as IMAGE_TOOL
+
+                payload["tools"].append(IMAGE_TOOL)
             if self.limits.get("read_file", False):
                 from harness_lab.tools.read_file import TOOL as READ_TOOL
 
@@ -1093,6 +1097,7 @@ class IsolatedEnvironment:
         ):
             raise ValueError("Invalid read_file policy")
         self.read_file = read_file
+        self.image_decoder = None
         if type(run_checks) is not bool or (run_checks and not structured_finalization):
             raise ValueError("run_checks requires structured finalization")
         self.checks = output / "checks" if run_checks else None
@@ -1266,6 +1271,19 @@ class IsolatedEnvironment:
                         0.0, round(self.agent_deadline - time.monotonic(), 1)
                     ),
                 }
+            if action.get("tool") == "view_image":
+                if self.image_decoder is None:
+                    raise ValueError("Image tool disabled")
+                from harness_lab.tools import vision
+
+                # Reserve five seconds to return the observation, as in Harbor.
+                available = self.agent_deadline - time.monotonic() - 5
+                result = vision.inspect(
+                    self, action, self.output / f"tool-{self.calls:03d}", available,
+                    decoder=self.image_decoder,
+                )
+                self.read_tools[self.calls] = vision.NAME
+                return result
             if action.get("tool") == "read_file" and self.read_file:
                 from harness_lab.tools.read_file import validate as validate_read
 

@@ -136,6 +136,7 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
             "tools/__init__.py",
             "tools/arguments.py",
             "tools/read_file.py",
+            "tools/png_decoder.py",
             "tools/run_checks.py",
         ):
             await environment.upload_file(

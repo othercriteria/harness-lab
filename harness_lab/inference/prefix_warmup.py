@@ -90,6 +90,7 @@ def current_request(inputs, task, protocol, profile, seed):
     from harness_lab.context.recovery import FreshContext
     from harness_lab.runtime.coding_agent import LocalModel
     from harness_lab.runtime.protocol import (
+        ladder_profile,
         load_protocol,
         require_server_context,
         require_task_protocol,
@@ -99,8 +100,8 @@ def current_request(inputs, task, protocol, profile, seed):
     fixture = inputs / "tasks" / task
     metadata = json.loads((fixture / "task.json").read_bytes())
     config = inputs / "configs"
-    server = json.loads((config / "servers.json").read_bytes())[profile]
     limits = load_protocol(protocol, inputs)
+    server = ladder_profile(profile, limits, inputs)
     require_server_context(server, limits)
     require_task_protocol(metadata, limits)
     if "seed" in server["sampling"]:

@@ -76,6 +76,10 @@ class GraderFreezeTests(unittest.TestCase):
         self.assertEqual(snapshot("diff2", DIFF), before[0])
         self.assertNotEqual(snapshot("maintenance2", MAINTENANCE), before[1])
 
+    def test_status_board_pair_shares_only_the_required_grader_modules(self):
+        copy_package(ROOT, self.root, task_names=["status-board-text", "status-board-visual"])
+        self.assert_graders(self.root, "status_board.py", "_observations.py")
+
     def test_selected_copy_rejects_an_unavailable_grader(self):
         copy_package(ROOT, self.root, task_names=["release-channel"])
         self.assert_graders(self.root, "release_channel.py")

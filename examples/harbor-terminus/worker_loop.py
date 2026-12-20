@@ -18,7 +18,6 @@ EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB))
 
-import vision
 from maintainer import active_attempt
 from prepare import CONTROL_FILE, WORKDIR
 from starter_bash import Starter, tools
@@ -49,6 +48,7 @@ from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop, deadli
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from harness_lab.runtime.sandbox import write_json
 from harness_lab.runtime.trial import configure_agent
+from harness_lab.tools import vision
 from harness_lab.tools.command_timeout import effective_timeout
 
 MAX_COMMAND_SECONDS = 120
@@ -85,7 +85,6 @@ class ContainerEnvironment(IsolatedEnvironment):
             t["function"]["name"]: self.starter.action for t in self.extra_tools
         }
         if limits.get("view_image"):
-            self.extra_tools.append(vision.TOOL)
             self.extra_actions[vision.NAME] = partial(vision.action, workdir=workdir)
         self.published_history = None
         self.published_checks = set()
@@ -573,10 +572,7 @@ def main():
             "the original inputs use starter_bash alone. It shares your time and CPU budget."
         )
     if limits.get("view_image"):
-        config["system_template"] += (
-            " Use view_image alone to see a workspace PNG, including one you create. "
-            "Only the latest successful view remains attached until masking or context reset."
-        )
+        config["system_template"] += vision.INSTRUCTION
     task_text = sys.stdin.read()
     write_json(
         output / "effective-config.json",
