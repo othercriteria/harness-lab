@@ -4,6 +4,7 @@ import json
 
 from harness_lab.runtime.sandbox_worker import validate_write_arguments
 from harness_lab.tools.arguments import load_arguments
+from harness_lab.tools.definition import FunctionTool
 
 NAME = "write_file"
 INSTRUCTION = (
@@ -12,7 +13,7 @@ INSTRUCTION = (
     " Missing parent directories are created. Symlink paths are rejected."
     " Content <=32768 UTF-8 bytes; existing file <=262144 bytes."
 )
-TOOL = {
+TOOL: FunctionTool = {
     "type": "function",
     "function": {
         "name": NAME,

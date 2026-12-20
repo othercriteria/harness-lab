@@ -200,14 +200,9 @@ def inherited_lock(root=None):
     if raw is None:
         return None
     original = int(raw)
-    actual = os.fstat(original)
-    if root is None:
-        from harness_lab.runtime.paths import MODELS_ROOT
+    from harness_lab.runtime.paths import gpu_lease_identity
 
-        root = MODELS_ROOT
-    expected = (root / "gpu-experiment.lock").stat()
-    if (actual.st_dev, actual.st_ino) != (expected.st_dev, expected.st_ino):
-        raise RuntimeError("Inherited GPU lock is not the canonical project lock")
+    gpu_lease_identity(original, root)
     duplicate = os.dup(original)
     try:
         fcntl.flock(duplicate, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -667,6 +662,9 @@ def supervise(
     whole_command_global_guard=False,
 ):
     """Called only with a fresh output and, optionally, an already validated FD."""
+    from harness_lab.runtime.paths import gpu_lease_identity
+
+    lease = None if gpu_lock_fd is None else gpu_lease_identity(gpu_lock_fd)
     unit = "big-model-memory-" + uuid.uuid4().hex + ".scope"
     available = available_bytes()
     if available < minimum_available_bytes:
@@ -714,6 +712,7 @@ def supervise(
             "whole_command_global_guard": bool(whole_command_global_guard),
             "runtime_max_seconds": lifetime,
             "inherited_gpu_lock_fd": gpu_lock_fd,
+            "gpu_lease": lease,
             "source_sha256": hashlib.sha256(SOURCE).hexdigest(),
             "caller_process_group": os.getpgrp(),
             "recovery_commands": [

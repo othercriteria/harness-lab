@@ -6,6 +6,7 @@ from types import SimpleNamespace
 from harness_lab.evidence.contract import bounded_text, require_fields
 from harness_lab.runtime.mini_bootstrap import FormatError, parse_toolcall_actions
 from harness_lab.tools.arguments import load_arguments
+from harness_lab.tools.definition import FunctionTool
 from harness_lab.tools.spec_blocker import CATEGORIES
 
 NAME = "finish_attempt"
@@ -65,7 +66,7 @@ CONCISE_INSTRUCTION = (
     " Avoid repeating the task or implementation."
 )
 TEXT = {"type": "string", "minLength": 1, "maxLength": 1000}
-TOOL = {
+TOOL: FunctionTool = {
     "type": "function",
     "function": {
         "name": NAME,

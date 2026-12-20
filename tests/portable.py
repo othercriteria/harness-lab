@@ -75,6 +75,7 @@ CASES = (
     "tests.test_script_interfaces",
     "tests.test_model_registry",
     "tests.test_operator_roots",
+    "tests.test_pin_review",
     "tests.test_dedicated_host",
     "tests.test_doctor",
     "tests.test_repeated_actions",

@@ -11,6 +11,7 @@ repository root. The flake checks its five tool versions against the CI pins.
 
 | Command | What it runs |
 | --- | --- |
+| `poe pins` | [Review selected active pins](#review-active-pins) against public releases. Use `--offline` to avoid network access. |
 | `poe lint` | Ruff on `harness_lab/`, `scripts/`, all of `tests/` and the ATIF replay example. Also check `examples/` and `tasks/` for likely execution errors without rewriting pinned files. |
 | `poe typecheck` | Run ty on the operator, evidence and progress packages, selected campaign and checkpoint code, the test runner and focused tests. The exact list lives in [pyproject.toml](../pyproject.toml) in the Poe `typecheck` task. |
 | `poe test` | Run the portable Python selection in [tests/portable.py](../tests/portable.py) in parallel with the standard library. |
@@ -49,6 +50,46 @@ unstaged tracked changes, so it checks the indexed versions. Untracked files
 remain visible. Both checks are read-only. Use `pre-commit run --all-files` for
 a manual check and `pre-commit uninstall` to remove the hook. Tests, coverage,
 historical examples, prose checks and Node rendering run separately in CI.
+
+### Review active pins
+
+Run `poe pins` before freezing a new comparison series or refreshing the
+Worker runtime. This is an on-demand developer check. It sends unauthenticated
+release queries to PyPI, npm and GitHub. It reads no experiment inputs and
+installs nothing. Use `poe pins --offline` to see the checkout and the
+[previous decisions](pin-review.toml) without contacting those services.
+
+The report covers Harbor, mini-SWE-agent, the pi CLI and the
+`nano-llama-server` flake output used by Glimmer. It reads each current pin from
+the displayed source. The second line shows the last reviewed pair and the
+reason to wait. A new pair shows `review`. A matching deferral shows
+`deferred` until its stated trigger, and identical versions show `same`.
+These are string comparisons. Release channels can change naming and the
+latest release may lack suitable binaries. A lookup or pin failure reports
+`unavailable` and exits nonzero after checking the other rows.
+
+1. Read the release notes and check the affected boundary. For Harbor,
+   resolve the whole controller environment in a scratch directory. For pi,
+   inspect session events and replay tool calls. For mini-SWE-agent, exercise
+   bootstrap and `tests.test_tool_definitions` in a candidate environment.
+   For llama.cpp, check the archive layout, CUDA libraries, template, sampler
+   and speculative decoding with a new recipe.
+2. Adopt on a separate branch, defer with a concrete revisit trigger, or
+   retire the active entry. Update the reviewed pair and date. Keep historical
+   receipts intact and finish a frozen comparison on its original versions.
+3. Handle security advisories immediately through the affected project's
+   security channel. This check covers direct release metadata only. It
+   cannot clear a release, its transitive dependencies or archived pins
+   for safe use.
+
+On 2026-12-19, a Python 3.13 `uv pip install --dry-run --only-binary :all:`
+against a temporary copy of [the Harbor lock](../examples/harbor-terminus/requirements.txt)
+with only Harbor changed from 0.27.0 to 0.30.0 failed resolution.
+[Harbor 0.30.0](https://pypi.org/project/harbor/0.30.0/) requires
+`harbor-framework-client[tus]>=0.11.0,<0.12.0` and ATIF. The lock has client
+0.3.0. Defer until a fresh lock passes the oracle, unchanged-workspace and
+scripted-transfer controls, then compare trajectory and timing fields on a
+short scored task before starting the next series.
 
 ### Check a documentation change offline
 

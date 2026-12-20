@@ -63,6 +63,7 @@ runtime/trial.py
 tools/__init__.py
 tools/arguments.py
 tools/command_timeout.py
+tools/definition.py
 tools/edit_file.py
 tools/finish_attempt.py
 tools/read_file.py
