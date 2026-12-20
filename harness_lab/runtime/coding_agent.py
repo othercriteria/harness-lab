@@ -1051,6 +1051,7 @@ class IsolatedEnvironment:
         self.agent_deadline = None
         self.observations = None
         self.history_archive = None
+        self.drafts = []
         self.fresh_context = None
         self.scope_runtime = None
 
@@ -1073,6 +1074,9 @@ class IsolatedEnvironment:
         """Native tools have fixed deadlines and no timeout argument."""
         return None
 
+    def publish_draft(self, draft):
+        self.drafts.append(draft)
+
     def workspace_tool(self, mode, arguments, prefix, **options):
         if self.review_fields is not None:
             from harness_lab.tools.static_review import check_write
@@ -1080,6 +1084,8 @@ class IsolatedEnvironment:
             if mode != "write_file":
                 raise ValueError("Static review forbids command execution and editing")
             check_write(arguments, self.review_fields)
+        if mode == "execute" and self.drafts:
+            options["drafts"] = self.drafts
         result, self.workspace = perform_tool(
             self.runtime,
             self.workspace,
@@ -1475,6 +1481,18 @@ class IsolatedEnvironment:
             "truncated": len(text) > TOOL_OUTPUT_CHARS,
             "exception_info": result.get("stopped_by") or result.get("error") or "",
         }
+        if (
+            writing
+            and output["returncode"] == 1
+            and self.review_fields is None
+            and self.calls < self.tool_call_limit
+        ):
+            from harness_lab.tools.write_file import rejected_draft
+
+            draft = rejected_draft(self.output, self.calls, action["arguments"], result)
+            if draft is not None:
+                self.publish_draft(draft)
+                output["rejected_draft"] = draft.notice()
         if self.review_fields is not None and output["returncode"] == 0:
             output["output"] += "\nPASS json-fields: review.json matches the declared structure only"
         cleanup = result.get("quiescence") or {}

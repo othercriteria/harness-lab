@@ -24,6 +24,28 @@ class HarborFinalTurnTests(unittest.TestCase):
             workdir="/app",
         )
 
+    def test_draft_bytes_only_on_stdin_after_a_rejected_write(self):
+        args = {"path": "/tmp/test $(exit 3)", "content": "quoted '$(exit 2)'\r\n"}
+        write = dict(command="write_file", tool="write_file", arguments=args)
+        refusal = dict(returncode=1, stderr=json.dumps({"code": "PATH_NOT_ALLOWED"}))
+        with (
+            patch.object(self.env, "remote", return_value=refusal),
+            patch.object(self.worker.subprocess, "run") as send,
+        ):
+            result = self.env.execute(write)
+            self.assertEqual(result["returncode"], 1)
+            self.assertIn("/drafts/d0001", result["rejected_draft"])
+            send.assert_called_once()
+            argv = send.call_args.args[0]
+            self.assertEqual(argv[-1], "/drafts/d0001")
+            self.assertNotIn(args["path"], str(argv))
+            self.assertNotIn(args["content"], str(argv))
+            self.assertEqual(send.call_args.kwargs["input"], args["content"].encode())
+            self.assertTrue(send.call_args.kwargs["check"])
+            self.env.tool_call_limit = 2
+            self.assertNotIn("rejected_draft", self.env.execute(write))
+            send.assert_called_once()
+
     def test_recheck_at_dispatch_after_killed_command_and_at_refusal(self):
         self.env.agent_deadline = 100
         now = Mock(return_value=65.3)

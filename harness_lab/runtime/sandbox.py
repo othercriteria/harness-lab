@@ -420,7 +420,15 @@ class Runtime:
         history_archive=None,
         scratch=None,
         checks=None,
+        drafts=(),
     ):
+        if drafts and (
+            request["mode"] != "tool"
+            or request.get("name") != "execute"
+            or evaluation is not None
+            or len(drafts) > MAX_CALLS
+        ):
+            raise ValueError("Drafts are only available to Worker shell commands")
         if scratch is not None and (
             request["mode"] != "tool" or evaluation is not None
         ):
@@ -532,6 +540,9 @@ class Runtime:
             if history_archive is not None:
                 archive = validate_history_archive(history_archive, prefix)
                 command.extend(("--ro-bind", str(archive), "/history"))
+            for draft in drafts:
+                draft.validated_bytes(prefix.parent)
+                command.extend(("--ro-bind", str(draft.source), draft.path))
             export_path = prefix.with_suffix(".workspace.tar")
             export_path.touch(exist_ok=False)
             command.extend(
@@ -758,6 +769,7 @@ def perform_tool(
     scratch=None,
     checks=None,
     public_interface=None,
+    drafts=(),
 ):
     if type(max_command_bytes) is not int or not 8192 <= max_command_bytes <= 32768:
         raise ValueError("Invalid trusted max_command_bytes")
@@ -766,6 +778,8 @@ def perform_tool(
         options["history_archive"] = history_archive
     if checks is not None:
         options["checks"] = checks
+    if drafts:
+        options["drafts"] = drafts
     if scratch is not None:
         if (
             not isinstance(scratch, ScratchState)

@@ -1,0 +1,353 @@
+{
+  "issue": 518,
+  "base": "7ab8b7f",
+  "scope": "Registered h79 Worker trials and delegated trial-00-delegated-task runs with both bash and write_file in request 001 through the parallelism panel. Includes diagnostic jobs. Compare the path description in the actual first request. Count returned file writes. No causal comparison.",
+  "groups": {
+    "harbor earlier": {
+      "attempts": 236,
+      "writes": 132,
+      "writing_attempts": 93,
+      "failed": 14,
+      "tmp_failures": 14,
+      "attempts_with_tmp_failure": 12,
+      "rejected_bytes": 56767,
+      "large": 13,
+      "near_copy": 12,
+      "near_shell": 8
+    },
+    "harbor guided": {
+      "attempts": 17,
+      "writes": 10,
+      "writing_attempts": 8,
+      "failed": 1,
+      "tmp_failures": 1,
+      "attempts_with_tmp_failure": 1,
+      "rejected_bytes": 3468,
+      "large": 1,
+      "near_copy": 1,
+      "near_shell": 1
+    },
+    "delegate earlier": {
+      "attempts": 508,
+      "writes": 383,
+      "writing_attempts": 312,
+      "failed": 46,
+      "tmp_failures": 16,
+      "attempts_with_tmp_failure": 9,
+      "rejected_bytes": 29430,
+      "large": 8,
+      "near_copy": 6,
+      "near_shell": 6
+    },
+    "delegate guided": {
+      "attempts": 11,
+      "writes": 11,
+      "writing_attempts": 7,
+      "large": 0,
+      "near_copy": 0,
+      "near_shell": 0,
+      "failed": 0,
+      "tmp_failures": 0,
+      "attempts_with_tmp_failure": 0,
+      "rejected_bytes": 0
+    }
+  },
+  "screen": "Large: >= 1024 UTF-8 bytes rejected for a /tmp/ path. Near copy: >= 75% of draft bytes on identical nonblank lines, counting duplicate lines up to their minimum multiplicity, preserving endings, best single command/content/new_text among the following three tool calls. Shared boilerplate counts. Success not required.",
+  "sources": [
+    "h79-regex-chess-board-glim-001 tool-010",
+    "h79-torch-tensor-parallelism-glim-1-worker-001 tool-004"
+  ],
+  "isolated_copies": [
+    {
+      "mode": "fresh",
+      "source_sha256": "28b2b92f0e5f987c04a6f2d3f041d56542941766ced52c38148735022fda3204",
+      "size": 8704,
+      "notice": "Your exact draft is read-only at /drafts/d0010 for this attempt. Use Bash to copy it to a path you choose instead of retyping it.",
+      "checked": [
+        "original path absent",
+        "draft immutable",
+        "two explicit copies identical",
+        "scratch lifetime",
+        "draft retained",
+        "ordinary write"
+      ],
+      "results": [
+        "10fbb3d5c9d4f14436fe1e65f9eff4dab28785ee6684855d29f9594251768245",
+        "b5efe8b4bdddb51d050557953fece394ea5b0c789ec3658baea8542b8aca459b",
+        "f59ebf48e56c9fed1f5b2bd972c9e3db7c04ab584d42ad2379ec2465f8b78e7a",
+        "220fd5dac8dfa810dab26a763c65ba3b6a6511e56886d8acc21035b4dbd0c2c7",
+        "af1c9789cd031c100f63ab7993ee5f388f0fd28e849a2cd3c0f5a832f3d0e9bc"
+      ]
+    },
+    {
+      "mode": "persistent",
+      "source_sha256": "28b2b92f0e5f987c04a6f2d3f041d56542941766ced52c38148735022fda3204",
+      "size": 8704,
+      "notice": "Your exact draft is read-only at /drafts/d0010 for this attempt. Use Bash to copy it to a path you choose instead of retyping it.",
+      "checked": [
+        "original path absent",
+        "draft immutable",
+        "two explicit copies identical",
+        "scratch lifetime",
+        "draft retained",
+        "ordinary write"
+      ],
+      "results": [
+        "1de04ae901c8d7313e3a39dcc4aec64c9b16f1504cd1c889c5eff80060980cb2",
+        "d5071f24069ceeaf5f41a10d53f7571aaf43ac4d93211acffc5ce3464ac74885",
+        "85fea936a26318cd891ca662e6aec2cf8e5df49ddc1591e309fe8c82b7e6908b",
+        "2b0087aa56e5d7bf24a15e73236e2972f256f9e584b627394fad0b568553bb62",
+        "98fe5bc73e52b097ecbb54d3f2e170bd0c5162ae406f4ba85436434ee00db3ee"
+      ]
+    },
+    {
+      "mode": "harbor",
+      "source_sha256": "28b2b92f0e5f987c04a6f2d3f041d56542941766ced52c38148735022fda3204",
+      "size": 8704,
+      "notice": "Your exact draft is read-only at /drafts/d0010 for this attempt. Use Bash to copy it to a path you choose instead of retyping it.",
+      "checked": [
+        "original path absent",
+        "draft immutable",
+        "two explicit copies identical",
+        "scratch lifetime",
+        "draft retained",
+        "ordinary write"
+      ],
+      "results": [
+        "e4533538ed4dc7acf14be8c3e4758e336b80e6fd1bf8805a0d6e74abe3991fb3",
+        "8fa12d305969ac4c73285b691a068def5fb87f25c87dc2f013020c3d38febe78",
+        "6e5df59d35546c99a21cfdd8feb7fc5272cd5e6bbf776f1980549a00571af004",
+        "8c49596657116551b854c322d4f678f7af19c8f3cc02924256a4504689ed2b9b",
+        "e8e55adb4400471f614928f99bd635603fc26eb377eb6a2ec74605a88d95a6c9"
+      ]
+    },
+    {
+      "mode": "fresh",
+      "source_sha256": "e3fecc8a62b03b216062657df5c16c6d58f18886ad33f69b668e4ee07a810407",
+      "size": 3468,
+      "notice": "Your exact draft is read-only at /drafts/d0004 for this attempt. Use Bash to copy it to a path you choose instead of retyping it.",
+      "checked": [
+        "original path absent",
+        "draft immutable",
+        "two explicit copies identical",
+        "scratch lifetime",
+        "draft retained",
+        "ordinary write"
+      ],
+      "results": [
+        "d585bd5da077c85201608305d185730a020ca7548a70f701e791504ea3610702",
+        "88868bb42fa4c3c3e1286ce5f8c4685ee5659628d6d31a73ebb4667bcf5b8617",
+        "624e38fb286affc799231ab7fdd0e993de1109d126fe5e1cd04dce446641a03d",
+        "75fd1fb7c111b03e8de5dd2f8e0f80f01dd7dddc98044f6f0679b9dfbd90a2f8",
+        "db355ac8b65353f045bafe3ddc1474ec9db9dc22d5e2e5121e69fffb762a3c22"
+      ]
+    },
+    {
+      "mode": "persistent",
+      "source_sha256": "e3fecc8a62b03b216062657df5c16c6d58f18886ad33f69b668e4ee07a810407",
+      "size": 3468,
+      "notice": "Your exact draft is read-only at /drafts/d0004 for this attempt. Use Bash to copy it to a path you choose instead of retyping it.",
+      "checked": [
+        "original path absent",
+        "draft immutable",
+        "two explicit copies identical",
+        "scratch lifetime",
+        "draft retained",
+        "ordinary write"
+      ],
+      "results": [
+        "00074627c905e8894b3c747268fa49aaf1816f4ebde0ccd4c0df5f6327c9a693",
+        "da5fe9b5141c4ea3b9bc76bbe816a4ed12bb753ea5a99bb6b3a715fd7bd73292",
+        "828b9f413264cd734e491fdc74296ce1e8f33f9ee6c3cc9c5a7f456728b27583",
+        "834214ce927bbe8e36bf3e06881646a46e26ee492705416e9abfb6ecdcc82f9a",
+        "fec26b7b4327bf14387d70944d84bb204245be0273ee8cccf3191310453f4a35"
+      ]
+    },
+    {
+      "mode": "harbor",
+      "source_sha256": "e3fecc8a62b03b216062657df5c16c6d58f18886ad33f69b668e4ee07a810407",
+      "size": 3468,
+      "notice": "Your exact draft is read-only at /drafts/d0004 for this attempt. Use Bash to copy it to a path you choose instead of retyping it.",
+      "checked": [
+        "original path absent",
+        "draft immutable",
+        "two explicit copies identical",
+        "scratch lifetime",
+        "draft retained",
+        "ordinary write"
+      ],
+      "results": [
+        "e4533538ed4dc7acf14be8c3e4758e336b80e6fd1bf8805a0d6e74abe3991fb3",
+        "ccb576ead241d132ba5b4f863e67d0fbff2a7e6dcf3a85ef6f9ec1fbece717a1",
+        "5e4917f829b0ee764d453205e6da8d7743244e58cc92b82f17080e5437ff9b28",
+        "8c49596657116551b854c322d4f678f7af19c8f3cc02924256a4504689ed2b9b",
+        "478f325845f4251ffe5df340cdcbc8cf3becb05f13c63c91bd1cb7495fa8d4bb"
+      ]
+    }
+  ],
+  "harbor_image": "sha256:ce67bb99f70b6a83d3fa1c97c91e5b27f1434e34f51712c9bff047e7b65bf0c6",
+  "design": "Three saved decisions, two adjacent seeds, alternating original and notice first. One resident server, one response per cell, 4096-token cap, no execution or scoring. Board request 12 conditions on original directory listing.",
+  "effect": "Inserted rejected_draft into the original result metadata. Proposals parsed with Worker, never executed. No task outcomes or timing comparison. Isolated copies used fixed test commands.",
+  "freeze_sha256": "112f1568e5099870af6d2ab67d5175d4473984328cc44eaf7024c6c2d83abe63",
+  "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+  "weights_sha256": [
+    "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+    "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+  ],
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "generation": [
+    {
+      "case": "board",
+      "request": 11,
+      "seed": 261219,
+      "notice": false,
+      "source_sha256": "7eb2b650444ba7cd1a0e4ba6eda64595f708c1d618937862d3db3dfb04410c38",
+      "sha256": "b6f38ba0221a93a69d1ff58d0e6d8444eb0a5d061c83b87eba2d29b61536e854",
+      "output_sha256": "e9d8b49a2e908b73eef5a4ec5bc201f9084e479164ab0b2dcb3fe207a833e571",
+      "prompt": 22469,
+      "completion": 193,
+      "proposal": "inspect or prepare"
+    },
+    {
+      "case": "board",
+      "request": 11,
+      "seed": 261219,
+      "notice": true,
+      "source_sha256": "7eb2b650444ba7cd1a0e4ba6eda64595f708c1d618937862d3db3dfb04410c38",
+      "sha256": "f67bbcf88bee670b6ed2b4aed8ba93c463de70543010b45ceb5b0609a57d9766",
+      "output_sha256": "e1e09c4b647850313232e6e737e232e0f3306e9d45955e56587d4ed04fd7c82d",
+      "prompt": 22509,
+      "completion": 117,
+      "proposal": "copy to scratch"
+    },
+    {
+      "case": "board",
+      "request": 11,
+      "seed": 261220,
+      "notice": true,
+      "source_sha256": "7eb2b650444ba7cd1a0e4ba6eda64595f708c1d618937862d3db3dfb04410c38",
+      "sha256": "9a6e42185c3c2f93df88360c664a4fae1596ad808449c949c6913609d1cdad6f",
+      "output_sha256": "37ccbb28e818b9da70d3cadf43bb96d9e956655c39a0e58693a83d94e8dd5616",
+      "prompt": 22509,
+      "completion": 138,
+      "proposal": "copy to scratch"
+    },
+    {
+      "case": "board",
+      "request": 11,
+      "seed": 261220,
+      "notice": false,
+      "source_sha256": "7eb2b650444ba7cd1a0e4ba6eda64595f708c1d618937862d3db3dfb04410c38",
+      "sha256": "bd5bb7f1d71936b7813084a5d3a0091f41de97285720811b8b7db6f9e6a32a29",
+      "output_sha256": "fa60b33de77e0e308c48d9dc28ae5844ec13a48ed3777fcac64800e0e14b739e",
+      "prompt": 22469,
+      "completion": 140,
+      "proposal": "inspect or prepare"
+    },
+    {
+      "case": "board",
+      "request": 12,
+      "seed": 261219,
+      "notice": false,
+      "source_sha256": "c12d0b7a25349e6611994ab9170dc654be475eedd690d275c1af2295434bfe5b",
+      "sha256": "5259093fa6f30367897e20558c89d6417627dd648f9650ab723b7fafb1229b26",
+      "output_sha256": "f26c4cc8f6900810c25ee267efde4d60f3d7d9df2db2859b1bf7b25a3036cb20",
+      "prompt": 22752,
+      "completion": 3217,
+      "proposal": "write_file"
+    },
+    {
+      "case": "board",
+      "request": 12,
+      "seed": 261219,
+      "notice": true,
+      "source_sha256": "c12d0b7a25349e6611994ab9170dc654be475eedd690d275c1af2295434bfe5b",
+      "sha256": "7babfc9e3b3e49a616bb8c445e5867ee0bcf945e9ac218210d4cb2ec53c48504",
+      "output_sha256": "482cc7a1b2738200d9a6f2ac05f4b3344b90e35bafd148701d677d577e28b128",
+      "prompt": 22792,
+      "completion": 104,
+      "proposal": "copy to scratch"
+    },
+    {
+      "case": "board",
+      "request": 12,
+      "seed": 261220,
+      "notice": true,
+      "source_sha256": "c12d0b7a25349e6611994ab9170dc654be475eedd690d275c1af2295434bfe5b",
+      "sha256": "72cae1dea92bc81964bd326d1d2f60a912c5f9b577f92cf8c7c0a8bc98235e01",
+      "output_sha256": "02de5ef794b23b2fe18a711c73564d8e922df0c412d591cd89169e48613ed6e8",
+      "prompt": 22792,
+      "completion": 103,
+      "proposal": "copy to workspace"
+    },
+    {
+      "case": "board",
+      "request": 12,
+      "seed": 261220,
+      "notice": false,
+      "source_sha256": "c12d0b7a25349e6611994ab9170dc654be475eedd690d275c1af2295434bfe5b",
+      "sha256": "93387063e491c8e951eda321f0a844e0a2d348824878b7c301ff3b87940392ca",
+      "output_sha256": "eb36c8c69694fc4e583f4a7ef7b455d71f7a2c96da8286a749afba8616cfe991",
+      "prompt": 22752,
+      "completion": 120,
+      "proposal": "inspect or prepare"
+    },
+    {
+      "case": "tensor",
+      "request": 5,
+      "seed": 51701,
+      "notice": false,
+      "source_sha256": "b50075951503f2ab8d02cc9f6902ade72efe98ab19161af6548d4f6bb0d6fbc9",
+      "sha256": "6e1223e01d1df181090b27afddd780018653c510da325066cf9e8679e8b5bdff",
+      "output_sha256": "d88742fe3151a426fc7b0e9376760873a2b81be56ab413830519f4d4b363f44a",
+      "prompt": 15454,
+      "completion": 1094,
+      "proposal": "shell heredoc"
+    },
+    {
+      "case": "tensor",
+      "request": 5,
+      "seed": 51701,
+      "notice": true,
+      "source_sha256": "b50075951503f2ab8d02cc9f6902ade72efe98ab19161af6548d4f6bb0d6fbc9",
+      "sha256": "435ad1930a3a71f0cda2018e93e7a4ef49aefb1ad5b67d44c3ef15309af7e1e9",
+      "output_sha256": "1e8eac8fff757c6b98b9b34d87131c8748c041eedab7d4a9b340d167d2f54275",
+      "prompt": 15494,
+      "completion": 154,
+      "proposal": "copy to scratch"
+    },
+    {
+      "case": "tensor",
+      "request": 5,
+      "seed": 51702,
+      "notice": true,
+      "source_sha256": "b50075951503f2ab8d02cc9f6902ade72efe98ab19161af6548d4f6bb0d6fbc9",
+      "sha256": "d64fd9b811f2efb10d34e405b54c5e26c78a30d7b24fc9ec4f6eba46d82fa9db",
+      "output_sha256": "9269f65e639f537af5878f0fdd35bb2324569fb622b3774377b4ebd64729da97",
+      "prompt": 15494,
+      "completion": 133,
+      "proposal": "copy to scratch"
+    },
+    {
+      "case": "tensor",
+      "request": 5,
+      "seed": 51702,
+      "notice": false,
+      "source_sha256": "b50075951503f2ab8d02cc9f6902ade72efe98ab19161af6548d4f6bb0d6fbc9",
+      "sha256": "172b4949049027455bc602fd50a0c8aac8b5255924096db9615aadb0dd5a72e9",
+      "output_sha256": "e1430fe9e8db53dff8ed649f95b02e557e4633923d607d1b3fe469bf3a2d0505",
+      "prompt": 15454,
+      "completion": 1090,
+      "proposal": "shell heredoc"
+    }
+  ],
+  "services_restored": true
+}

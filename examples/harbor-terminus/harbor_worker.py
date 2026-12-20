@@ -105,6 +105,7 @@ test ! -e /solution
 test "$(pwd -P)" = "{cwd}"
 command -v setpriv >/dev/null
 mkdir -p {tool_dir}/harness_lab/tools /checks /tmp/worker-home
+mkdir -m 755 /drafts
 if test "{cwd}" != /workspace; then
     test ! -e /workspace
     test ! -L /workspace
