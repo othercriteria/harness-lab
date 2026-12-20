@@ -115,6 +115,7 @@ def offline_verifier(script, extra=(), *, task=None):
     packages, comment = {
         "merge-diff-arc-agi-task": ("curl git", "curl and git"),
         "extract-elf": ("curl gcc", "curl and gcc (gcc needed for compiling new.c in tests)"),
+        "make-mips-interpreter": ("curl python3-pillow", "curl"),
     }.get(task, ("curl", "curl"))
     bootstrap = (
         f"# Install {comment}\napt-get update\n"
@@ -455,6 +456,20 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
     if task == "tune-mjcf":
         # The integrity test must see deletions as well as edits.
         verifier_setup = "RUN rm /app/model_ref.xml\n"
+    if task == "pytorch-model-recovery":
+        # Grade the submitted weights against the private reference. Keep the
+        # original dataset, independent of the working copy used for training.
+        verifier_setup = "RUN rm /app/weights.pt\n"
+    if task == "make-mips-interpreter":
+        # The upstream solution loads a generated companion file. Make the
+        # separate verifier's transfer boundary explicit for all runners.
+        entry, companion = overlay["artifacts"]
+        with (dest / "instruction.md").open("a") as brief:
+            brief.write(
+                f"\nThe offline verifier runs node vm.js in a fresh copy of /app. "
+                f"It receives {entry} and, if present, {companion}. "
+                "Keep all required changes in those files.\n"
+            )
     if task == "merge-diff-arc-agi-task":
         # Harbor copies the submitted repository across container UIDs.
         verifier_setup = (
@@ -512,13 +527,14 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
             "python-dateutil==2.9.0.post0 pytz==2025.2 six==1.17.0 tzdata==2025.2\n"
             + dockerfile
         )
-    if task == "video-processing":
-        # Retain the public example and the image's OpenCV system libraries.
-        # Grade with the upstream test.sh pins, separate from the agent's OpenCV.
+    if task in ("video-processing", "pytorch-model-recovery"):
+        # Keep the base image's native dependencies (OpenCV libraries or CPU
+        # torch). Installing in a blank stage would pull a separate CUDA stack.
         pins = " ".join(overlay["verifier_extra"])
         dockerfile = (
             f"{agent_stage}"
             f"FROM {base} AS verifier\n"
+            f"{verifier_setup}"
             "RUN python -m pip install --no-cache-dir --only-binary=:all: "
             f"pytest==8.4.1 pytest-json-ctrf==0.3.5 {pins}\n"
             "COPY tests /tests\n"

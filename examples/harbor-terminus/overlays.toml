@@ -212,6 +212,18 @@ artifacts = ["/app/mystery.c"]
 apt = ["python3", "python3-pil", "python3-numpy"]
 verifier_extra = ["pillow==11.2.1", "numpy==2.3.1"]
 
+[pytorch-model-recovery]
+numerical_threads = 1
+digest = "7c2bb52851cef25bdc3939e473496d25fbf11fd0cb7ab58bcf3cefcb751cdc0e"
+artifacts = ["/app/model.pt", "/app/weights.pt"]
+verifier_extra = ["torch==2.7.1"]
+
+[make-mips-interpreter]
+numerical_threads = 1
+digest = "082fc8821b317f30fdfbf8d08d528874ce331c03e8083aef0406d48cdd7132a2"
+artifacts = ["/app/vm.js", "/app/memory.js"]
+verifier_extra = ["numpy==2.3.1", "pillow==11.2.1"]
+
 [winning-avg-corewars]
 digest = "ad7a6b1c53aed59e10916c692aa7e2ae00042a4283187430aee1e3e79f72d5c6"
 artifacts = ["/app/my_warrior.red", "/app/warriors"]

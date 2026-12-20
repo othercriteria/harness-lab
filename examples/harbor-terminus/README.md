@@ -271,6 +271,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 
 | Question | Examples and measurements |
 | --- | --- |
+| When would an earlier reset interrupt useful work? | [Two long writes and a short finish](torch-mips.md) |
 | What survives a skipped summary or several resets? | [Replaying four Worker checkpoints](checkpoint-replay.md) |
 | What can repeated output tell us that repeated commands miss? | [Reconstructing a renderer and testing Core War programs](renderer-corewars.md) |
 | How much work does a successful run hide? | [Glimmer with Worker, pi and Terminus-2 on three earlier tasks](glimmer-replay.md) |
