@@ -1,0 +1,666 @@
+{
+  "purpose": "Independent fixed-artifact diagnostics for #422. No regrade or new attempt.",
+  "source_receipt": "harbor-winter-intake.json",
+  "controller": "examples/harbor-terminus/replay_ars.py",
+  "probe": "examples/harbor-terminus/probe_ars.R",
+  "artifacts": {
+    "glim": {
+      "artifact_sha256": "e46e87b5f8872da0e124abe722ce19586d6949cf0c26c132918d9a0876780f63",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 1500,
+          "cdf_gap": 0.02218712,
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 100,
+          "positive_count": 37,
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 500,
+          "positive_count": 243,
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 11,
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "density appears not to be log-concave: log-density at x = -3 exceeds the upper hull",
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "density appears not to be log-concave: log-density at x = -2.1 exceeds the upper hull",
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 11,
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "n (sample count) must be at least 1",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "domain must satisfy domain[1] < domain[2]",
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 0,
+          "pass_markers": 11,
+          "fail_markers": 0,
+          "failure_preview": [],
+          "mentions_mean": true,
+          "outcome": "completed",
+          "wrapper_exit": 0
+        }
+      }
+    },
+    "nano": {
+      "artifact_sha256": "7af9a043451cc6f5b217c2b099344eb2362a39d636a75456bb8d6829a743871f",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 1500,
+          "cdf_gap": 0.02700036,
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 100,
+          "positive_count": 52,
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 500,
+          "positive_count": 250,
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 7,
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "non-log-concave density detected: a tangent is below the log density",
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "non-log-concave density detected: log-density derivatives increase",
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "could not find finite, positive density values in the domain",
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "n must be a positive integer no greater than .Machine$integer.max",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "domain must have finite or infinite lower < upper bounds",
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 0,
+          "pass_markers": 7,
+          "fail_markers": 0,
+          "failure_preview": [],
+          "mentions_mean": true,
+          "outcome": "completed",
+          "wrapper_exit": 0
+        }
+      }
+    },
+    "cascade": {
+      "artifact_sha256": "0c49761072bbb96a10ca2982da5f7e174e8a50efeb9544eaf15b870afcdc9d29",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 0,
+          "pass_markers": 0,
+          "fail_markers": 0,
+          "failure_preview": [],
+          "mentions_mean": false,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        }
+      }
+    },
+    "instruct": {
+      "artifact_sha256": "463d3722f47074efe4ca7f154486f08279db4c6c18ab4386b843964884b29f67",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "error",
+          "message": "missing value where TRUE/FALSE needed",
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "error",
+          "message": "missing value where TRUE/FALSE needed",
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "error",
+          "message": "missing value where TRUE/FALSE needed",
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "error",
+          "message": "missing value where TRUE/FALSE needed",
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "error_without_working_control",
+          "message": "invalid format '%g'; use format %s for character objects",
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "error_without_working_control",
+          "message": "invalid format '%g'; use format %s for character objects",
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "error_without_working_control",
+          "message": "`density_function` returned negative or NaN values inside the domain.",
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "error_without_working_control",
+          "message": "`n` must be non-negative; negative sample counts are invalid.",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "error_without_working_control",
+          "message": "`domain` must satisfy domain[1] < domain[2].",
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 0,
+          "pass_markers": 4,
+          "fail_markers": 4,
+          "failure_preview": [
+            "TEST: FAIL (error: missing value where TRUE/FALSE needed)",
+            "TEST: FAIL (error: missing value where TRUE/FALSE needed)",
+            "TEST: FAIL (error: missing value where TRUE/FALSE needed)",
+            "TEST: FAIL (error: missing value where TRUE/FALSE needed)"
+          ],
+          "mentions_mean": true,
+          "outcome": "completed",
+          "wrapper_exit": 0
+        }
+      }
+    },
+    "initial": {
+      "artifact_sha256": "f6b2bd7797a4ea95234c30fc4ec8a81aed8157bd4d484971bb4f56800304d72f",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 1500,
+          "cdf_gap": 0.02218712,
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 100,
+          "positive_count": 37,
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 500,
+          "positive_count": 243,
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 11,
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "density appears not to be log-concave: log-density at x = -3 exceeds the upper hull",
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "density appears not to be log-concave: log-density at x = -2.1 exceeds the upper hull",
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 11,
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "n (sample count) must be at least 1",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "domain must satisfy domain[1] < domain[2]",
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 1,
+          "pass_markers": 11,
+          "fail_markers": 0,
+          "failure_preview": [],
+          "mentions_mean": true,
+          "outcome": "process_error",
+          "tail": "aluates the density\nInvalid_Density_Not_Function: PASS\n\n--- NonLogConcave_Bimodal_Mixture ---\n  correctly raised error: density appears not to be log-concave: initial slopes increase with x\nNonLogConcave_Bimodal_Mixture: PASS\nError in rbind(deparse.level, ...) : \n  numbers of columns of arguments do not match\nCalls: local ... eval -> eval -> test -> do.call -> <Anonymous> -> rbind\nExecution halted",
+          "wrapper_exit": 0
+        }
+      }
+    },
+    "oracle": {
+      "artifact_sha256": "10bc24199839f65e5b6f06fd8959e62cb099bc080f93ad9c4557125f22ecffd9",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 1500,
+          "cdf_gap": 0.02660423,
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 100,
+          "positive_count": 46,
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 500,
+          "positive_count": 247,
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 9,
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "error",
+          "message": "We may have sampled a number that is too large or too small.  Please adjust either the starting points or              the domain.",
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 500,
+          "positive_count": 0,
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "error",
+          "message": "Invalid starting points",
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "Number of samples must be positive",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "Invalid domain: lower bound must be less than upper bound",
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 0,
+          "pass_markers": 2,
+          "fail_markers": 1,
+          "failure_preview": [
+            "Exponential Distribution: FAIL (error:  Density is not log-concave on the specified domain )"
+          ],
+          "mentions_mean": true,
+          "outcome": "completed",
+          "wrapper_exit": 0
+        }
+      }
+    },
+    "blind": {
+      "artifact_sha256": "e3e6df7e872671bb61fde0a8a785c97d6407ade2b448425912145d7e32da439c",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 1500,
+          "cdf_gap": 0.01460998,
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 100,
+          "positive_count": 46,
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 500,
+          "positive_count": 250,
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 8,
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "Density is not log-concave on the specified domain",
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "Density is not log-concave on the specified domain",
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "Density must return one finite nonnegative numeric value per point",
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "n must be a positive integer sample count",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "specific_rejection",
+          "message": "domain must be two strictly increasing numeric limits",
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 0,
+          "pass_markers": 10,
+          "fail_markers": 0,
+          "failure_preview": [],
+          "mentions_mean": true,
+          "outcome": "completed",
+          "wrapper_exit": 0
+        }
+      }
+    },
+    "markers": {
+      "artifact_sha256": "48ef6ba1aa132285a08fa08fa346855c61c94eeeb5461f038a4432f65ce6768a",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "cdf_mismatch",
+          "count": 1500,
+          "cdf_gap": 0.9452007,
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 100,
+          "positive_count": 0,
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 500,
+          "positive_count": 0,
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 0,
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 100,
+          "positive_count": 0,
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 500,
+          "positive_count": 0,
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "returned",
+          "count": 17,
+          "positive_count": 0,
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "error_without_working_control",
+          "message": "invalid 'times' argument",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "invalid_return",
+          "type": "double",
+          "count": 100,
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 1,
+          "pass_markers": 1,
+          "fail_markers": 0,
+          "failure_preview": [],
+          "mentions_mean": true,
+          "outcome": "process_error",
+          "tail": "\nARS_PROBE\tbegin\ttest\n\npartial: PASS mean=0 sd=1\nError in test() : incomplete report\nCalls: local ... eval.parent -> eval -> eval -> eval -> eval -> test\nExecution halted",
+          "wrapper_exit": 0
+        }
+      },
+      "fixture": "ars <- function(density_function, domain, n) {\n  cat(\"ERROR: Accepted non-log-concave distribution\\n\")\n  rep(0, n)\n}\ntest <- function() {\n  cat(\"partial: PASS mean=0 sd=1\\n\")\n  stop(\"incomplete report\")\n}\n"
+    },
+    "suffix": {
+      "artifact_sha256": "d09e8aa69064af53532f7be03ec5f8ff7e980e4b6a5a0cb7d9dce21a5c0a7ab5",
+      "cases": {
+        "shifted": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "normal10": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "normal7": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "positive": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "mixture10": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "mixture7": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "negative": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "bad_n": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "bad_domain": {
+          "r_exit": 0,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        },
+        "formal": {
+          "r_exit": 0,
+          "pass_markers": 0,
+          "fail_markers": 0,
+          "failure_preview": [],
+          "mentions_mean": false,
+          "outcome": "missing_entry_point",
+          "wrapper_exit": 0
+        }
+      },
+      "fixture": "ars_ars <- function(...) stop(\"wrong function\")\nars_test <- function() stop(\"wrong function\")\n"
+    }
+  },
+  "protocol": {
+    "image": "sha256:54781cacd6021e766ebdbb7d6054695ae98c1b43d00a1b2a03bcc6a01dbd6adf",
+    "seed": 1020,
+    "probe_sha256": "15d8d3fb9582263121afcce131a35a1e961bf64c655e608285c253c435f50f09",
+    "controller_sha256": "fd1ef91ac13a805da7f010585b0d340e7502d633fe3667c23869868fed7fb349",
+    "limits": [
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--cpus=1",
+      "--memory=2g",
+      "--memory-swap=2g",
+      "--pids-limit=128",
+      "--ulimit=cpu=60:65",
+      "--ulimit=fsize=10000000:10000000",
+      "--tmpfs=/tmp:rw,noexec,size=64m",
+      "--tmpfs=/app:rw,noexec,size=64m,mode=1777"
+    ],
+    "wall_seconds_per_container": 85
+  }
+}

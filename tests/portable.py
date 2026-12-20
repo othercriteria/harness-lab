@@ -51,6 +51,7 @@ CASES = (
     "tests.test_harbor_overlay",
     "tests.test_harbor_elf",
     "tests.test_bn_replay",
+    "tests.test_ars_replay",
     "tests.test_harbor_stop",
     "tests.test_harbor_sampling",
     "tests.test_harbor_vision",
