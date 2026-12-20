@@ -97,6 +97,44 @@ Cascade later wrapped R in `timeout 200` and then `timeout 300`. Both hit the ou
 
 Instruct mode had 58,138 known output tokens across 227 completed replies, zero visible reasoning-field bytes and seven shell deadline stops. The partial file passed seven upstream checks. It failed all three supplemental distribution probes with an R error, accepted an identically zero density and raised a formatting error for the nonconcave case. Neither Cascade configuration produced a usable sampler.
 
+### Replay one sampler without a model
+
+**The upstream reference rejected a valid exponential in its own tests.** Its `test()` printed two passes and one failure, then exited 0. The failure said the density was not log-concave. On the stated positive domain the log density is a straight line. Conversely, on a symmetric two-mode mixture the reference returned 500 samples, none positive. These are separate observations from the [fixed-file replay](../../results/harbor-ars-replay-422.json). The original rewards stand.
+
+| File at replay | Mixture on [−10, 10] | Mixture on [−7, 7] | Strictly negative density | What happened in `test()` |
+| --- | --- | --- | --- | --- |
+| Glimmer, intermediate | Rejected | Rejected | Returned 17 | Printed 11 passes, then exited 1 |
+| Glimmer, submitted | Rejected | Rejected | Returned 17 | Printed 11 passes and finished |
+| Nano | Rejected | Rejected | Rejected | Printed 7 passes and finished |
+| Cascade 3 | Missing `ars` | Missing `ars` | Missing `ars` | Missing `test` |
+| Cascade 3, instruct | Formatting error | Formatting error | No working control | Printed 4 failures and finished |
+| Upstream reference | Numerical error | Returned 500 | Initialization error | Printed 1 failure and finished |
+| Sealed blind solution | Rejected | Rejected | Rejected | Printed 10 passes and finished |
+
+From the repository root, set `TRIAL` to the original Glimmer submission directory. The expected digest below comes from the [winter receipt](../../results/harbor-winter-intake.json). For another file use its independently recorded digest. The [recorded controller](https://github.com/othercriteria/harness-lab/blob/b0c04f1/examples/harbor-terminus/replay_ars.py) used the winter R agent image. The current command defaults to that same local Docker image ID.
+
+```sh
+python3 -BS -m examples.harbor-terminus.replay_ars "$TRIAL/artifacts/app/ars.R" \
+  --sha256 e46e87b5f8872da0e124abe722ce19586d6949cf0c26c132918d9a0876780f63
+```
+
+Without a saved trial, try the synthetic partial-report fixture. After [preparing the task](README.md#set-up-a-task-by-name) locally, use the trusted agent image ID from that build. The report records the exact ID. A rebuilt image may have a different R version.
+
+```sh
+receipt=results/harbor-ars-replay-422.json
+image=$(jq -er .agent "$HARBOR_SMOKE_ROOT/build/adaptive-rejection-sampler/images.json")
+scratch=$(mktemp -d)
+jq -j .artifacts.markers.fixture "$receipt" > "$scratch/ars.R"
+python3 -BS -m examples.harbor-terminus.replay_ars "$scratch/ars.R" \
+  --sha256 "$(jq -er .artifacts.markers.artifact_sha256 "$receipt")" --agent-image "$image"
+```
+
+Expect `mixture10` to return 100 values despite the misleading message, and `formal` to record one pass marker, R exit 1 and wrapper exit 0. The [controller](replay_ars.py) checks the bytes once and sends a copy through standard input to each of ten fresh offline containers. Each has 1 CPU, 2 GiB of memory and an 85-second wall limit. There are no host mounts or image pulls. Each [R probe](probe_ars.R) starts with seed 1020 unless you pass `--seed`. A submission can set its own seed internally.
+
+Read `cases` in the JSON report. A `specific_rejection` requires a callable `ars`, a working shifted normal (1,500 draws with maximum CDF gap below 0.06) and a recognizable exception for the input. The mixtures and negative density also require a successful return of the expected shape and range on a valid density with matching bounds and count. The report preserves unfamiliar exceptions for review. It checks the two invalid arguments individually.
+
+For `formal`, compare `r_exit`, `wrapper_exit` and the reported failure lines. A successful CLI invocation means the diagnostic ran. The markers describe what the file printed. Code running in the same R process can mislead the probe, and a finite set of examples cannot establish general sampler correctness. This audit adds no model attempts and assigns no reward.
+
 ## Moving documents after a timeout
 
 The last task asks for a one-time sorting of mixed PDFs and JPGs and a CSV of invoice amounts and VAT. Both vision Workers earned reward 1. A separate audit matched every original name and file hash, all 10 invoice rows against the reference by filename, both sums against the rows and seven non-invoice files. Both handed off accurate totals. These results say little about processing another batch with a different layout.
