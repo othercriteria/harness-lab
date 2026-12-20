@@ -70,6 +70,7 @@ tools/definition.py
 tools/edit_file.py
 tools/finish_attempt.py
 tools/menu.py
+tools/observation.py
 tools/read_file.py
 tools/repair.py
 tools/run_checks.py

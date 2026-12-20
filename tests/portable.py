@@ -80,6 +80,7 @@ CASES = (
     "tests.test_store_view",
     "tests.test_read_observations",
     "tests.test_check_records",
+    "tests.test_workspace_observation",
     "tests.test_host_memory",
     "tests.test_guarded_host.GuardValidationTests",
     "tests.test_script_interfaces",
