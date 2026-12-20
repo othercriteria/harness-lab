@@ -20,6 +20,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 
 ## Where can a score mislead me?
 
+- [Can a local Maintainer catch an extra file write?](receiving-side-effects.md) compares selected command output, source and a disposable probe.
 - [Which job actually ran the tests?](evidence-references.md) compares local reviews with and without receiver-checked evidence links.
 - [What can a reviewer decide without a shell?](static-review.md) compares restricted reviews with sandbox observations and measures cache reuse.
 - [When does a local Maintainer ask for help?](maintainer-requests.md) follows missing source, misleading shell statuses and five returns to a local reviewer.
