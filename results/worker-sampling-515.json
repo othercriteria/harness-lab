@@ -1,0 +1,123 @@
+{
+  "issue": 515,
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "e03e3cf2a9411019900d0f70d738bbfd0bcd371b",
+    "brief": "Add a compact, portable unittest regression suite in tests/test_worker_sampling.py only. Test validate_sampling via its public interface, independent of private constants: every Worker-owned key including conditional fields and alternate controls in the supplied module must fail separately with ValueError naming the key even when the value is falsey. Cover simultaneous conflicts without leaking values, malformed shapes, empty sampling, and preservation of valid sampler extensions (including nested options) and order. No external dependencies or file/network access in the tests. Keep it short, idiomatic and maintainable. I handle integration tests and portable selection separately. Run python -BS -m unittest tests.test_worker_sampling and report limits.",
+    "admission": "Bounded internal dogfooding for #515 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "sampling-515": [
+        180,
+        10,
+        51501
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/inference/__init__.py": "972e90b099b29e3da16b198867108b67ab253eb4621f3720c139e86a5add8875",
+      "harness_lab/inference/sampling.py": "0d7aecd5d150ab200d2dc9fc3e32be051362f9e57569bfc0c0be14bd16bbdea4",
+      "tests/test_worker_menu.py": "cf19740d9a94df2f9d8c483ed3c59f200ce43f38bb0a9111f1ef03a195e8ab19"
+    },
+    "writes": [
+      "tests/test_worker_sampling.py"
+    ],
+    "checker_sha256": "126b44286c36b7619f9fd53dd5e138e7c0910a0528027778a4330564dd63559b"
+  },
+  "worker": {
+    "job_id": "bd9fddcf54c34a428f6897d454223e6f",
+    "package_id": "71f863106988c8940bbe27d6099e366a2bac4be48731011cd8141f804713da29",
+    "snapshot_id": "1ba50341926ec1ad6ccca604306f4b486fdc656875f2feec18a0b0aef314639d",
+    "artifact_sha256": "35c7f4792d5cb9a818800990ef3c5f1df8c400a4803f21af95131c0a04cdf7e0",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "d5f734b3ef760d05bd51bf82f47f02abcce46cfd0cc535739fd9a66573fb6df0",
+    "seed": 51501,
+    "runtime": "9f6115f815a7085e2e10b0f0c350be4253b70f69708b2eacac7cc2513c249870",
+    "summary_sha256": "731ba5a23f8928d210abfac69cfcbac1a32ec30242838907e9de4a67752c9731",
+    "server_sha256": "969a9151ce64980048e79e00d00b8cce0010a215f154dcfb0fc5fe321bc5409d",
+    "protocol_sha256": "a1c6717a496b941444cf746b29daf6f4faa8d795d042880b7df631475f721405",
+    "request_sha256": "3a63e798d6b86a34075205c58cdad7279c9e1c831c090a2c7955f3d5f0af9815",
+    "seconds": {
+      "dispatch": 42.744,
+      "load": 5.511,
+      "weights": 0.001,
+      "task": 27.762,
+      "verification": 0.269
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 7,
+      "completion_tokens": 2765,
+      "prompt_tokens": 57257
+    },
+    "task_limit_s": 180,
+    "verification_reserve_s": 10,
+    "dispatch_limit_s": 360,
+    "classification": "useful_work",
+    "plan_sha256": "4c4e6e63b5e633b987ffcb43a1117415cfdc8d771bed2c39a53d35b8c9bc3dae",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Added tests/test_worker_sampling.py (5 unittest tests, stdlib only, no file/network access) covering all 19 reserved keys separately with falsey values, simultaneous conflicts without value leakage, malformed shapes, empty sampling, and preservation/order of valid nested extensions.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0006",
+          "supports": "Final verification after edit: python -BS -m unittest tests.test_worker_sampling -v ran 5 tests, OK, exit 0."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0001",
+          "supports": "Reserved-key list and validate_sampling behavior were taken from the supplied harness_lab/inference/sampling.py, re-listed in the test without importing private constants."
+        }
+      ],
+      "unverified": [
+        "Portable selection/integration tests are handled separately per the brief and were not run; the supplied test_worker_menu suite was not run (it needs modules outside the supplied context)."
+      ],
+      "blocker": null
+    },
+    "submitted": {
+      "tests/test_worker_sampling.py": "75110eb86c4d6fda20cce30369cd4ab8a75d9281e54899246a202d7bfd3d09c5"
+    },
+    "applied": {
+      "tests/test_worker_sampling.py": "4c2debd405147a07aedd680b69a72eb289d81604e02714d0d9a35094e6996d23"
+    }
+  },
+  "review": {
+    "job_id": "bd9fddcf54c34a428f6897d454223e6f",
+    "package_id": "71f863106988c8940bbe27d6099e366a2bac4be48731011cd8141f804713da29",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "3e678667ee0a5f857d8ffdf4a9e2e2a64c17ceffc80a4fd0bbf05ac1aaac5a32",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Shortened the examples, removed punctuation and object identity assumptions, and checked nested preservation with serialized JSON.",
+    "verification": "Reviewed the proposed tests and handoff. The isolated evaluator ran the suite and verified it caught all 19 individual omissions and a disallowed temperature mutation, both before and after edits.",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "01607cd26beb2ce15c08705721c496cc51682a235ac61c5cab152427beb3ba0c",
+  "isolated_recheck": {
+    "source": "f8e339c7811c1c69727d6e38ace6bbe4670348781d25ecb1d8800e849f55523f",
+    "check": "126b44286c36b7619f9fd53dd5e138e7c0910a0528027778a4330564dd63559b",
+    "grade": "e8a8673dc8c15e50ab551034ff6a5a78bd6c76a0aeab401c304bb5bc251c559a"
+  },
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "portable sampling validator regression suite and independent key matrix"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "request policy, integration and parity checks, test simplification and independent review"
+    }
+  ]
+}

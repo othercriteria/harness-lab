@@ -410,7 +410,7 @@ def registered_server(name, *, vision=False, root=PROJECT):
 def ladder_profile(name, limits, root=PROJECT):
     vision = limits.get("view_image", False)
     profile = registered_server(name, vision=vision, root=root)
-    validate_sampling(profile["sampling"])
+    validate_sampling(profile.get("sampling"))
     if vision:
         require_server_context(profile, limits)
     return profile

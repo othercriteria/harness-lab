@@ -37,6 +37,7 @@ from harness_lab.delegation.receipt import (
     verify_package,
 )
 from harness_lab.inference.recovery_policy import supports_cancellation_accounting
+from harness_lab.inference.sampling import validate_sampling
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT
 from harness_lab.runtime.protocol import load_protocol, require_task_protocol
 from harness_lab.runtime.sources import copy_package, regular_source
@@ -95,6 +96,7 @@ def pinned_inputs(project, recipe):
     freeze = read_pinned(project / recipe["runtime_freeze"], recipe["runtime_freeze_sha256"])
     name = recipe["profile"]
     server = profiles[name]
+    validate_sampling(server.get("sampling"))
     if limits.get("interrupt_repeated_reasoning") and not supports_cancellation_accounting(
         name, server
     ):

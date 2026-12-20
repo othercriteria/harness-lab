@@ -58,6 +58,7 @@ CASES = (
     "tests.test_timing_replay",
     "tests.test_harbor_stop",
     "tests.test_harbor_sampling",
+    "tests.test_worker_sampling",
     "tests.test_harbor_vision",
     "tests.test_ladder_images",
     "tests.test_switchyard",

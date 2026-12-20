@@ -31,6 +31,15 @@ def json_bytes(value):
 
 
 class ReadRecipeTests(unittest.TestCase):
+    def test_delegate_recipe_cannot_supply_request_controls(self):
+        entry = packages.catalog(ROOT)[0]
+        for sampling in (None, {"messages": []}, {"seed": 7}):
+            server = {entry["profile"]: {"sampling": sampling}}
+            with self.subTest(sampling=sampling), patch.object(
+                packages, "read_pinned", side_effect=[server, {}, {}]
+            ), self.assertRaisesRegex(ValueError, "Sampling"):
+                packages.pinned_inputs(ROOT, entry)
+
     def test_swift_streaming_matches_harbor_without_changing_existing_pins(self):
         from harness_lab.inference import recovery_policy as recovery
         from harness_lab.runtime.protocol import validate_protocol
@@ -128,7 +137,7 @@ class PackageRegistrationTests(unittest.TestCase):
             "runtime_freeze": "freeze.json",
             "server_config_sha256": put(
                 self.project / "profiles.json",
-                json_bytes({"chosen": {"model": "local"}, "other": {}}),
+                json_bytes({"chosen": {"model": "local", "sampling": {}}, "other": {}}),
             ),
             "protocol_sha256": put(self.project / "limits.json", json_bytes(protocol)),
             "runtime_freeze_sha256": put(
@@ -478,7 +487,7 @@ class PackageRegistrationTests(unittest.TestCase):
         )
         self.assertEqual(
             json.loads((package / "runtime/configs/servers.json").read_bytes()),
-            {"chosen": {"model": "local"}},
+            {"chosen": {"model": "local", "sampling": {}}},
         )
         limits = json.loads(
             (package / "runtime/configs/protocols/delegated-v1.json").read_bytes()

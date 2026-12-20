@@ -5,6 +5,7 @@ import unittest
 from importlib import import_module
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 from harness_lab.context.checkpoint import REPLY_TOKENS, THINK_TOKENS
 from harness_lab.runtime.coding_agent import LocalModel
@@ -69,7 +70,33 @@ class WorkerMenuTests(unittest.TestCase):
                     self.assertNotIn("timeout_seconds", fields)
         self.assertEqual(json.dumps(BASH_TOOL), before)
 
-    def test_sampling_cannot_supply_a_tool_menu(self):
-        model = LocalModel("http://127.0.0.1:1", "test", {"tools": []}, {}, Path.cwd())
-        with self.assertRaisesRegex(ValueError, "tools"):
-            model.request_payload([], 512)
+    def test_sampler_extensions_cannot_replace_any_emitted_control(self):
+        limits = dict(
+            max_completion_tokens_per_request=64,
+            seed=73,
+            require_tool_call=True,
+            interrupt_repeated_reasoning=True,
+            reasoning_budget_tokens=16,
+        )
+        model = LocalModel("http://127.0.0.1:1", "test", {}, limits, Path.cwd())
+        messages = [{"role": "user", "content": "hello"}]
+        base, _ = model.request_payload(messages, 32)
+        self.assertEqual(base["max_tokens"], 32)
+        sampler = {"temperature": 0.2, "dry_multiplier": 0.5}
+        model.sampling = sampler
+        payload, _ = model.request_payload(messages, 32)
+        self.assertEqual(payload, base | sampler)
+        self.assertEqual([k for k in payload if k in sampler], list(sampler))
+        for key in base:
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, key):
+                model.sampling = sampler | {key: None}
+                model.request_payload(messages, 32)
+
+    def test_conflict_fails_before_transport(self):
+        limits = dict(max_completion_tokens_per_request=64, total_completion_token_limit=32)
+        sampler = dict(max_tokens=500, model="wrong", messages=[])
+        model = LocalModel("http://127.0.0.1:1", "test", sampler, limits, Path.cwd())
+        model.opener = Mock()
+        with self.assertRaisesRegex(ValueError, "max_tokens"):
+            model.query([{"role": "user", "content": "hello"}])
+        model.opener.open.assert_not_called()
