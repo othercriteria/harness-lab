@@ -72,6 +72,10 @@ class StaticReviewTests(unittest.TestCase):
             ["finish_attempt", "read_file", "write_file"],
         )
         self.assertNotIn("bash", json.dumps(payload).lower())
+        for field in ("tools", "tool_choice", "chat_template_kwargs"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                model.sampling = {field: None}
+                model.request_payload([], 512)
         (self.root / "data.py").write_text("raise AssertionError")
         read, write = parse(("read_file", {"path": "data.py"}), ("write_file", ANSWER))
         self.assertIn("raise AssertionError", self.env.execute(read)["output"])

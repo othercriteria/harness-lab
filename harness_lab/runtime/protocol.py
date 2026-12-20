@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from harness_lab.call_budget import MAX_CALLS
+from harness_lab.inference.sampling import validate_sampling
 from harness_lab.runtime.paths import RUNS_ROOT as RUNS_ROOT
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -409,6 +410,7 @@ def registered_server(name, *, vision=False, root=PROJECT):
 def ladder_profile(name, limits, root=PROJECT):
     vision = limits.get("view_image", False)
     profile = registered_server(name, vision=vision, root=root)
+    validate_sampling(profile.get("sampling"))
     if vision:
         require_server_context(profile, limits)
     return profile

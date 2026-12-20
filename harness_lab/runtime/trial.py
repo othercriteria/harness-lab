@@ -11,6 +11,7 @@ from pathlib import Path
 
 from harness_lab.bounded_diff import DiffView
 from harness_lab.context.observations import ObservationHistory
+from harness_lab.inference.sampling import validate_sampling
 from harness_lab.runtime import sandbox
 from harness_lab.runtime.cli import add_selection
 from harness_lab.runtime.control import (
@@ -488,8 +489,7 @@ def run(args):
         config["instance_template"] = "{{task}}"
     policy = limits.get("context_policy")
     sampling = json.loads(args.sampling.read_text()) if args.sampling else {}
-    if "seed" in sampling:
-        raise ValueError("Seed must be declared separately from sampling")
+    validate_sampling(sampling)
     write_json(output / "agent-config.json", config)
     write_json(output / "sampling.json", sampling)
     sandbox.WORKER = inputs / "harness_lab/runtime/sandbox_worker.py"

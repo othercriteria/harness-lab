@@ -37,6 +37,7 @@ inference/reasoning_stream.py
 inference/recovery_policy.py
 inference/registry.py
 inference/repetition.py
+inference/sampling.py
 inference/serve_trial.py
 progress/__init__.py
 progress/reminder.py

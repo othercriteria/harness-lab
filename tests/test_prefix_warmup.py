@@ -175,6 +175,23 @@ class PrefixWarmupTests(unittest.TestCase):
 
 
 class ScoredRequestTests(unittest.TestCase):
+    def test_warmup_rejects_profile_request_overrides(self):
+        from unittest.mock import patch
+
+        from harness_lab.inference.prefix_warmup import current_request
+        from harness_lab.runtime.protocol import registered_server
+
+        root = Path(__file__).resolve().parents[1]
+        task = "contract-codec-b"
+        row = json.loads((root / "configs/ladder-recipes-v2.json").read_bytes())["tasks"][task]
+        profile = registered_server(row["profile"])
+        for key in ("seed", "stream_options", "max_completion_tokens"):
+            profile["sampling"] = {key: 1}
+            with self.subTest(key=key), patch(
+                "harness_lab.runtime.protocol.registered_server", return_value=profile
+            ), self.assertRaisesRegex(ValueError, key):
+                current_request(root, task, row["protocol"], row["profile"], 73)
+
     def test_public_warmup_and_profile_agree(self):
         from harness_lab.inference.prefix_warmup import current_request
         from harness_lab.tools import vision
