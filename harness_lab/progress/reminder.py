@@ -4,7 +4,7 @@ import json
 import math
 import time
 
-from harness_lab.context.recovery import completed_history
+from harness_lab.context.history import completed_history
 from harness_lab.runtime.control import DeadlineExceeded
 
 INSTRUCTION = (

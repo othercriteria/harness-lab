@@ -11,10 +11,10 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from harness_lab.context.checkpoint import action, validate
+from harness_lab.context.history import validate_history_archive
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.context.recovery import (
     FreshContext,
-    validate_history_archive,
     validate_policy,
 )
 from harness_lab.evidence.checkpoint import verify_checkpoint_evidence

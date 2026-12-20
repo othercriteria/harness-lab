@@ -7,10 +7,12 @@ inference/endpoint.py
 inference/http.py
 observatory/__init__.py
 observatory/assignments.py
+observatory/context_events.py
 observatory/harbor_registry.py
 observatory/memory_guard.py
 observatory/replies.py
 observatory/stops.py
+observatory/terminus.py
 observatory/workload.py
 observatory/costs.py
 observatory/diff.py
@@ -33,6 +35,7 @@ evidence/citations.py
 evidence/contract.py
 evidence/reads.py
 context/__init__.py
+context/history.py
 context/initial_repository.py
 context/json_text.py
 context/resumption_digest.py
@@ -98,6 +101,7 @@ evidence/checkpoint.py
 evidence/pressure_recovery.py
 context/continuation.py
 context/recovery.py
+context/reset_notice.py
 context/scoped_context.py
 context/scoped_runtime.py
 context/observations.py

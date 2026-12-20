@@ -8,11 +8,11 @@ output or treating a failed attempt as successful. Frozen audit output is unchan
 import hashlib
 import json
 
-from harness_lab.context.recovery import (
-    REVIEW_INSTRUCTION,
+from harness_lab.context.history import (
     validate_history_archive,
     visible_message,
 )
+from harness_lab.context.reset_notice import REVIEW_INSTRUCTION
 
 
 def read(path):

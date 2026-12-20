@@ -1,20 +1,14 @@
 """Opt-in experiment adapter for serial scopes; no changes to default recipes."""
 
 import copy
-import hashlib
 import json
 import os
-import re
 import time
 
-from harness_lab.context.recovery import (
-    MAX_ENTRIES,
-    MAX_RECORD_BYTES,
-    MAX_TOTAL_BYTES,
-    completed_history,
+from harness_lab.context.history import (
     encoded,
+    publish_scope_history,
     validate_history_archive,
-    visible_message,
 )
 from harness_lab.context.scoped_context import (
     ScopedContext,
@@ -92,63 +86,6 @@ def verify_return_receipt(prefix):
         and "terminal_control" not in result
     ):
         raise ValueError("Invalid non-executing scope return")
-
-
-def publish_history(output, scope_id, messages):
-    """Publish only visible fields as a bounded current-attempt read-only archive."""
-    if not isinstance(scope_id, str) or not re.fullmatch(r"s[0-9]{4}", scope_id):
-        raise ValueError("Invalid controller scope identity")
-    name = "scope-history-" + scope_id[1:]
-    archive = output / name
-    visible = [visible_message(m) for m in messages]
-    completed_history(visible)
-    if len(visible) + 1 > MAX_ENTRIES:
-        raise ValueError("Scope archive entry limit")
-    blobs, records = {}, []
-    for n, message in enumerate(visible, 1):
-        filename = f"m{n:04d}.json"
-        raw = encoded(message)
-        if len(raw) > MAX_RECORD_BYTES:
-            raise ValueError("Scope archive record limit")
-        blobs[filename] = raw
-        records.append(
-            {
-                "id": f"m{n:04d}",
-                "file": filename,
-                "role": message["role"],
-                "bytes": len(raw),
-                "sha256": hashlib.sha256(raw).hexdigest(),
-            }
-        )
-    blobs["manifest.json"] = encoded(
-        {
-            "kind": "Current-attempt historical model-visible conversation",
-            "warning": "Historical observations and claims are not current workspace state.",
-            "messages": records,
-        }
-    )
-    if (
-        len(blobs["manifest.json"]) > MAX_RECORD_BYTES
-        or sum(map(len, blobs.values())) > MAX_TOTAL_BYTES
-    ):
-        raise ValueError("Scope archive byte limit")
-    if archive.exists():
-        validate_history_archive(archive, output / "tool-boundary")
-        if {p.name: p.read_bytes() for p in archive.iterdir()} != blobs:
-            raise ValueError("Existing scope archive differs")
-        return archive
-    pending = output / (name + ".pending")
-    pending.mkdir()
-    try:
-        for filename, raw in blobs.items():
-            (pending / filename).write_bytes(raw)
-        os.rename(pending, archive)
-    finally:
-        if pending.exists():
-            for p in pending.iterdir():
-                p.unlink()
-            pending.rmdir()
-    return validate_history_archive(archive, output / "tool-boundary")
 
 
 class ScopeRuntime:
@@ -438,7 +375,7 @@ class ScopeRuntime:
 
     def _return(self, messages, value, *, forced):
         frame = self.controller.state["frame"]
-        archive = publish_history(self.model.output, frame["id"], messages)
+        archive = publish_scope_history(self.model.output, frame["id"], messages)
         current = ledger(self.model, self.env)
         self.controller.leave(
             messages, current, self.world(), value, self.model.history, forced=forced

@@ -1,0 +1,126 @@
+{
+  "issue": 506,
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "10274134fc206423c89d17c567410209be6cc843",
+    "brief": "Extract only the reset notice renderer from harness_lab/context/recovery.py into a new harness_lab/context/reset_notice.py. I'll wire callers separately. Write only that new module and tests/test_reset_notice.py. Move REVIEW_INSTRUCTION (not SUBMISSION_REVIEW_INSTRUCTION), CHECKPOINT_HINT_PREFIX and checkpoint_hint verbatim. Expose build_notice(*, sequence, max_resets, message_count, remaining, facts, review, checkpoint, evidence_suffix, reference) returning the same role/content dict byte-for-byte as before_query. message_count is len(visible), review a bool, facts a dict or None (use context.json_text.encoded), checkpoint a dict or None. evidence_suffix is already rendered including leading newline if any, append it only with a checkpoint. reference is None or a validated pointer. No controller imports, file operations, clocks, mutation or validation needed. Keep exact whitespace, JSON escaping and ordering, omit empty optional text as today. Add small focused portable unittest coverage for ordinary, review, cited and fallback cases, avoiding full copies of the prompt. Run python -BS -m unittest tests.test_reset_notice. The checkout includes recovery.py only as source to read, its runtime dependencies are intentionally absent.",
+    "admission": "Bounded internal dogfooding for #506 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "notice": [
+        240,
+        10,
+        50601
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/context/__init__.py": "eb676febc67bf8debdb5ef0eb52dc00f9643d6aa76fa46692b2a55f96aee38d6",
+      "harness_lab/context/json_text.py": "2151cb501af689fff74311d24af894bd0bd170ab955e457ec305adcc1864c34b",
+      "harness_lab/context/recovery.py": "b402a63a6cf6deb93fccc70dd8508ae237c0779fda135baabc04db885159b3ed"
+    },
+    "writes": [
+      "harness_lab/context/reset_notice.py",
+      "tests/test_reset_notice.py"
+    ],
+    "checker_sha256": "0ba9b656c751e45f1fc09e30de67ef69d3a171cb7b8ac0d492c6b72efbd55284"
+  },
+  "worker": {
+    "job_id": "e9dee9817cdc4a639709c0e039467c13",
+    "package_id": "c74b1b3629fd9ac237c61711cd4820c7edf83b1ec5db9dd3208254d75c404e22",
+    "snapshot_id": "73af472d3480fb3d2b2037c12a75bff40e4f11371606a27e2dff7d0ed87a3f6d",
+    "artifact_sha256": "88735893f24a88fdc69ae2d9e20e1bc981840f014f42045e1c86fabe9e2d4ae6",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "3cd3e0eb6ba2fd6ccc341e15fc0a07613deccb6d2deb15f948125817e8c3fa4e",
+    "seed": 50601,
+    "runtime": "e7665a90d7773baddbc3873289cb1916f5b3cb9432135ace0fb3f6a5ed9a8a0f",
+    "summary_sha256": "460da8efdd46991792dbe74b3dd0c219e261dd9519737428bbab202adb6c98e3",
+    "server_sha256": "dbf1c66cb7ebf5d3355b6a8690be359cfb40e24f829b3e9a44c8dcc307293f24",
+    "protocol_sha256": "90c0de5127d2bc331f9d6eb6fad425465f0f9afd958d8a03a2e6ccb2018d3aa1",
+    "request_sha256": "e1c446d061ec2c1f68388a12c647b84834615160ac272f0939dc828c0859c51f",
+    "seconds": {
+      "dispatch": 51.409,
+      "load": 5.431,
+      "weights": 0.001,
+      "task": 36.654,
+      "verification": 0.222
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 13,
+      "completion_tokens": 4384,
+      "prompt_tokens": 162954
+    },
+    "task_limit_s": 240,
+    "verification_reserve_s": 10,
+    "dispatch_limit_s": 480,
+    "classification": "useful_work",
+    "plan_sha256": "46058617bf8dc7d1d4ed92d207486bbb5374b221bc9532fe34b419e8d95b7a8f",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Extracted pure reset-notice renderer into harness_lab/context/reset_notice.py with verbatim REVIEW_INSTRUCTION, CHECKPOINT_HINT_PREFIX and checkpoint_hint, plus 8 focused unittest cases in tests/test_reset_notice.py.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0011",
+          "supports": "python -BS -m unittest tests.test_reset_notice -v ran 8 tests, OK, exit 0."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0013",
+          "supports": "Parsed constants REVIEW_INSTRUCTION and CHECKPOINT_HINT_PREFIX match recovery.py exactly and checkpoint_hint AST matches; SUBMISSION instruction absent."
+        }
+      ],
+      "unverified": [
+        "Byte-for-byte equivalence against before_query itself was not run, since recovery.py runtime dependencies are intentionally absent; verified by source transcription and constant/function AST comparison."
+      ],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/context/reset_notice.py": "5d9bfe6ba367f5a4e57b1394707cfcd5bfecc84363fcc185add102dc197d9bb3",
+      "tests/test_reset_notice.py": "0a14d86d3da6f1b2eb3a576baf4e00ce9ccc75d29e24eb86a00df438167399d2"
+    },
+    "applied": {
+      "harness_lab/context/reset_notice.py": "a4f4ca45ceae3ea9f99e2c46a34375d9416ec92883fa87693e802a2b90bd66d8",
+      "tests/test_reset_notice.py": "4ac602e24d8d8e3cf262d02f9bd3a80a20bad136d7068b95c511d2e044dc4cd7"
+    }
+  },
+  "review": {
+    "job_id": "e9dee9817cdc4a639709c0e039467c13",
+    "package_id": "c74b1b3629fd9ac237c61711cd4820c7edf83b1ec5db9dd3208254d75c404e22",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "5bd180d9101863709b9d011742dd91efcced5b13328ca8fb965b50e646d2a7e5",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Simplified suffix handling, formatted code and tested cited and fallback notices as separate reachable states.",
+    "verification": "Read both files. Compared 48 notices to the pre-extraction implementation in isolation and ran the focused suite on the submitted and reviewed versions.",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "b9a586c141010c02a4f40ef890358c285b1e010937cc57787dddf10d3e6cb2a6",
+  "isolated_recheck": {
+    "source": "8ddd1c9f965472cdbd19817235db8d283e7822a42b338ea90805b7cd40829e5f",
+    "check": "0ba9b656c751e45f1fc09e30de67ef69d3a171cb7b8ac0d492c6b72efbd55284",
+    "grade": "a7bca69df58403336c1ddb354bb7c27aa4f80ce0859b4bf606577e85c4df1ca3"
+  },
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "reset notice renderer and focused tests"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "controller integration, test revisions and independent checks"
+    }
+  ]
+}

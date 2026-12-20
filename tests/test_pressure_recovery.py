@@ -7,7 +7,8 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from harness_lab.context.recovery import FreshContext, validate_history_archive
+from harness_lab.context.history import validate_history_archive
+from harness_lab.context.recovery import FreshContext
 from harness_lab.evidence.checkpoint import verify_checkpoint_evidence
 from harness_lab.evidence.pressure_recovery import verify_pressure_recovery
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
