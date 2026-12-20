@@ -25,6 +25,7 @@ tools/__init__.py
 tools/arguments.py
 tools/command_timeout.py
 tools/definition.py
+tools/menu.py
 tools/read_file.py
 tools/vision.py
 tools/png_decoder.py

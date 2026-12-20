@@ -38,6 +38,7 @@ class DelegatedModuleTests(unittest.TestCase):
             "runtime/sandbox.py": {"runtime.python_test_library"},
             # Image observations are currently admitted only for ladder and Harbor.
             "runtime/coding_agent.py": {"tools.vision"},
+            "tools/menu.py": {"tools.vision"},
             "runtime/trial.py": {
                 "runtime.ladder_images",
                 "tools.vision",

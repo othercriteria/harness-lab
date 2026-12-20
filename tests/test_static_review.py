@@ -64,6 +64,8 @@ class StaticReviewTests(unittest.TestCase):
         )
         static_review.restrict(limits, FIELDS)
         model = LocalModel("http://127.0.0.1:9001", "mock", {}, limits, self.root)
+        self.env.extra_tools = [{"type": "function", "function": {"name": "probe"}}]
+        model.tool_environment = self.env
         payload, _ = model.request_payload([], 512)
         self.assertEqual(
             [t["function"]["name"] for t in payload["tools"]],
