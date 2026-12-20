@@ -26,7 +26,10 @@ def with_timeout(tool, maximum):
         "type": "integer",
         "minimum": 1,
         "maximum": maximum,
-        "description": "Shell time limit for this call. Ends earlier if agent time runs low.",
+        "description": (
+            "Set this for longer commands. A shell timeout cannot extend the tool limit. "
+            "The whole call may end earlier if agent time runs low."
+        ),
     }
     return tool
 

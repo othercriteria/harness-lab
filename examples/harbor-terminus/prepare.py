@@ -356,6 +356,41 @@ def install_policies(dest):
         (dest / path).write_text(policy)
 
 
+def parallelism_images(task, build, base, agent_stage):
+    """Supply the upstream CPU APIs to both empty Ubuntu environments."""
+    packages = ["torch"]
+    if task == "torch-pipeline-parallelism":
+        packages.append("transformers")
+    stages = [f"FROM {PYTHON_IMAGE} AS deps\n"]
+    for name in packages:
+        lock = Path(__file__).with_name(f"{name}-parallel-linux-amd64.txt")
+        shutil.copyfile(lock, build / lock.name)
+        stages.append(
+            f"COPY {lock.name} /tmp/runtime.lock\n"
+            "RUN python -m pip install --only-binary=:all: --require-hashes "
+            "--no-deps --no-cache-dir -r /tmp/runtime.lock && python -m pip check\n"
+        )
+    # No GPU or external network is needed for the local Gloo process groups.
+    stages.append(
+        f"FROM {base} AS runtime\n"
+        "COPY --from=deps /usr/local /usr/local\n"
+        "RUN apt-get update && apt-get install -y --no-install-recommends "
+        "libexpat1 libsqlite3-0 libgomp1 libffi8 libbz2-1.0 libssl3t64 "
+        "&& rm -rf /var/lib/apt/lists/* && ldconfig\n"
+        "RUN --network=none python -c 'import torch; assert torch.distributed.is_gloo_available()'\n"
+    )
+    if "transformers" in packages:
+        stages.append("RUN --network=none python -c 'from transformers import LlamaForCausalLM'\n")
+    stages.append(agent_stage.replace(f"FROM {base} AS agent", "FROM runtime AS agent"))
+    stages.append(
+        "FROM runtime AS verifier\n"
+        "RUN python -m pip install --only-binary=:all: --no-cache-dir "
+        "pytest==8.4.1 pytest-json-ctrf==0.3.5\n"
+        "COPY tests /tests\n"
+    )
+    return "".join(stages)
+
+
 def prepare_terminal_task(root, task, source, *, stage_wheels):
     started = time.monotonic()
     overlay = TASKS[task]
@@ -537,6 +572,8 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
             "python-dateutil==2.9.0.post0 pytz==2025.2 six==1.17.0 tzdata==2025.2\n"
             + dockerfile
         )
+    if task in ("torch-tensor-parallelism", "torch-pipeline-parallelism"):
+        dockerfile = parallelism_images(task, build, base, agent_stage)
     if task in ("video-processing", "pytorch-model-recovery"):
         # Keep the base image's native dependencies (OpenCV libraries or CPU
         # torch). Installing in a blank stage would pull a separate CUDA stack.

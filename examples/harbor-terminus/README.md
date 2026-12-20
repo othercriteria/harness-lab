@@ -270,6 +270,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 
 | Question | Examples and measurements |
 | --- | --- |
+| Can Worker test multi-process training on a single GPU workstation? | [CPU ranks and gradient checks](torch-parallelism.md) |
 | When would an earlier reset interrupt useful work? | [Two long writes and a short finish](torch-mips.md) |
 | What survives a skipped summary or several resets? | [Replaying four Worker checkpoints](checkpoint-replay.md) |
 | What can repeated output tell us that repeated commands miss? | [Reconstructing a renderer and testing Core War programs](renderer-corewars.md) |

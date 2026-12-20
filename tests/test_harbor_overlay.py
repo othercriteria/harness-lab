@@ -97,6 +97,8 @@ PIP_NO_INDEX = "0"
             "path-tracing",
             "path-tracing-reverse",
             "pytorch-model-recovery",
+            "torch-tensor-parallelism",
+            "torch-pipeline-parallelism",
             "make-mips-interpreter",
             "adaptive-rejection-sampler",
             "financial-document-processor",
@@ -413,6 +415,28 @@ source $HOME/.local/bin/env
         for stage in (build / "Dockerfile").read_text().split(" AS verifier\n"):
             self.assertIn(f"rm /protected/{archive}", stage)
             self.assertIn("r-base-core", stage)
+
+    def test_parallelism_images_share_cpu_runtime_but_keep_tests_private(self):
+        for task, module, pipeline in (
+            ("torch-tensor-parallelism", "parallel_linear.py", False),
+            ("torch-pipeline-parallelism", "pipeline_parallel.py", True),
+        ):
+            with self.subTest(task=task):
+                build = self.prepare_overlay(task)
+                runtime, rest = (build / "Dockerfile").read_text().split("FROM runtime AS agent")
+                agent, verifier = rest.split("FROM runtime AS verifier")
+                self.assertIn("torch.distributed.is_gloo_available()", runtime)
+                self.assertIn("--require-hashes", runtime)
+                self.assertEqual("LlamaForCausalLM" in runtime, pipeline)
+                self.assertNotIn("/tests", runtime + agent)
+                self.assertIn("COPY tests /tests", verifier)
+                lock = (build / "torch-parallel-linux-amd64.txt").read_text()
+                self.assertIn("torch-2.7.0%2Bcpu-", lock)
+                if pipeline:
+                    lock = (build / "transformers-parallel-linux-amd64.txt").read_text()
+                    self.assertIn("transformers==4.55.0 ", lock)
+                receipt = json.loads((build / "overlay.json").read_text())
+                self.assertEqual(receipt["trial_artifacts"], [f"/app/{module}"])
 
     def test_torch_uses_cpu_base_and_grades_only_transferred_weights(self):
         task = "pytorch-model-recovery"
