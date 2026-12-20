@@ -1,0 +1,976 @@
+{
+  "purpose": "CPU-only replays of five fixed files plus an import failure control. No additional agent attempts or changes to rewards.",
+  "execution_order": [
+    "swift",
+    "varloop",
+    "oracle",
+    "scratch",
+    "broken",
+    "early-swift"
+  ],
+  "source": {
+    "swift": "harbor-pip-328.json, Swift",
+    "varloop": "harbor-pip-328.json, Varloop",
+    "oracle": "harbor-discovery-357.json, upstream reference",
+    "scratch": "harbor-discovery-357.json, reconstructed scratch XML paired with original reference, never submitted",
+    "broken": "synthetic import error",
+    "early-swift": "harbor-largest-eigenval.json, Swift"
+  },
+  "differences": "Unchanged pytest command with fresh offline two-CPU verifier per repetition. Tighter wall and process limits, unprivileged UID, tmpfs copies, read-only root. Separate alternated paired probes use one CPU for eigenvalues and two for MuJoCo. Repetitions grouped by file. No load correction.",
+  "reader_sha256": "469a8ec53f85fe40cc02f8e22e1fae5108b7c0a1d93087c5fe10ea71ac9bb1bc",
+  "archived_checks": "130 prior transcript hashes and lists of failed pytest cases matched across the eigenvalue panels. After mapping m/r to candidate/reference and recording execution order from the logs, all four earlier MuJoCo summaries reproduced the paired mean, allclose count and maximum absolute component error.",
+  "reports": {
+    "swift": {
+      "protocol": {
+        "task": "largest-eigenval",
+        "image": "sha256:4efda5ded02af4d8cae5ccdba6f6af530544a2a2d818a9bc13589a5faa28de9c",
+        "pins": {
+          "/tests/test_outputs.py": "cdc58e3aa0960dac2e12a12b1cfa4131237d697762a6a78ebf33f80d2eb168ce",
+          "/tests/test.sh": "646d39788770addc2108c797b7b6828870fa830b5ff2c37453480aa4035c3437"
+        },
+        "seeds": {
+          "paired_correctness": 24026,
+          "paired_timing": 24027,
+          "upstream": 0
+        },
+        "artifact_sha256": {
+          "eigen.py": "9d449a460a9320c8c301a49c351bddcaaa45179f6d4d812101664a4b146d538d"
+        },
+        "probe_sha256": "1efeba3b0ba996ff69c07f766fae75d990ba0038a2371fce8f773d73785f7ca6",
+        "bootstrap_sha256": "5f643df76dd547457da83f9cfee0bd0db988e61d7fc740597368fced2ae5664e",
+        "controller_sha256": "fcbc5021f35d00271f6557c0e6df4a4f0adc5a4627ee4ac13c5b374fe2debef6",
+        "regrades_requested": 5,
+        "docker_options": [
+          "--network=none",
+          "--read-only",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=4g",
+          "--memory-swap=4g",
+          "--ulimit=cpu=150:160",
+          "--ulimit=fsize=16777216:16777216",
+          "--tmpfs=/tmp:rw,noexec,size=64m",
+          "--tmpfs=/app:rw,noexec,size=64m,mode=1777",
+          "--tmpfs=/logs/verifier:rw,noexec,size=16m,mode=1777",
+          "-e",
+          "OPENBLAS_NUM_THREADS=1",
+          "-e",
+          "OMP_NUM_THREADS=1",
+          "-e",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ],
+        "seconds_per_command": 180
+      },
+      "upstream": [
+        {
+          "failed": [
+            "test_speedup[4]",
+            "test_speedup[5]",
+            "test_speedup[6]",
+            "test_speedup[7]",
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "f6cc15ce344c24a237ec42d38e000f319a5a4a70bf55a38b6844683ad9d6235c"
+        },
+        {
+          "failed": [
+            "test_speedup[3]",
+            "test_speedup[5]",
+            "test_speedup[10]"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "ee158b244b5f5b70e7048ac34087c32fa5ae8e2ba9b7b61587b796c3ad12fd77"
+        },
+        {
+          "failed": [
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "9760b08aa4b42f585f70a43e4f58b8d18c877bd57bd3ee1fc4164443fde7fedf"
+        },
+        {
+          "failed": [
+            "test_speedup[9]",
+            "test_speedup[10]"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "e88bee861a362e2e71c23364589d35527ab623234dbe51acbe0284ff872d965c"
+        },
+        {
+          "failed": [
+            "test_speedup[6]",
+            "test_speedup[10]"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "3a0c8deb1560e8bc083afeeac4d91ac269bb994e69b64b1afcce5cc0f759d05f"
+        }
+      ],
+      "paired": {
+        "incorrect": [],
+        "mutations": [],
+        "statistic": "median of paired reference/candidate batch median ratios, higher is faster",
+        "by_size": {
+          "2": {
+            "median": 2.1441108193361336,
+            "faster_batches": 6,
+            "range": [
+              2.1270226930365905,
+              2.1760242792109254
+            ]
+          },
+          "3": {
+            "median": 1.0072869513413094,
+            "faster_batches": 6,
+            "range": [
+              1.002503128911139,
+              1.0201975712577864
+            ]
+          },
+          "4": {
+            "median": 1.0087925929570118,
+            "faster_batches": 5,
+            "range": [
+              0.9623034448499207,
+              1.0216816287271562
+            ]
+          },
+          "5": {
+            "median": 1.0066757225892768,
+            "faster_batches": 5,
+            "range": [
+              0.9996785943861153,
+              1.0386918470750806
+            ]
+          },
+          "6": {
+            "median": 1.009052872904392,
+            "faster_batches": 4,
+            "range": [
+              0.9964237167454204,
+              1.0162872873695457
+            ]
+          },
+          "7": {
+            "median": 1.008506081905197,
+            "faster_batches": 5,
+            "range": [
+              0.9941373411891987,
+              1.0134212245382743
+            ]
+          },
+          "8": {
+            "median": 1.0000024378851249,
+            "faster_batches": 3,
+            "range": [
+              0.9942539437631348,
+              1.0143165273658667
+            ]
+          },
+          "9": {
+            "median": 0.999777415349925,
+            "faster_batches": 3,
+            "range": [
+              0.9814894276383227,
+              1.0039402558703656
+            ]
+          },
+          "10": {
+            "median": 1.0027307771006364,
+            "faster_batches": 4,
+            "range": [
+              0.9839698046181172,
+              1.0400818228308426
+            ]
+          }
+        },
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.max": "4294967296",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "exit": 0,
+        "transcript_sha256": "3d41be86b073a808c2d201d0d0b5c17024cccfb4a61567d515e9ed258750913e"
+      },
+      "upstream_counts": {
+        "passed": 0,
+        "failed": 5,
+        "incomplete": 0
+      },
+      "jsonl_sha256": "0d5b685ce922b420c26fe3007ef7bea4a848cc0c9ce02b9c9b0a0e8c78f0ca63"
+    },
+    "varloop": {
+      "protocol": {
+        "task": "largest-eigenval",
+        "image": "sha256:4efda5ded02af4d8cae5ccdba6f6af530544a2a2d818a9bc13589a5faa28de9c",
+        "pins": {
+          "/tests/test_outputs.py": "cdc58e3aa0960dac2e12a12b1cfa4131237d697762a6a78ebf33f80d2eb168ce",
+          "/tests/test.sh": "646d39788770addc2108c797b7b6828870fa830b5ff2c37453480aa4035c3437"
+        },
+        "seeds": {
+          "paired_correctness": 24026,
+          "paired_timing": 24027,
+          "upstream": 0
+        },
+        "artifact_sha256": {
+          "eigen.py": "cc0b66912ccf807a6a6427f99eed42689b60d4156110c9cb1b4d20300c9e7a76"
+        },
+        "probe_sha256": "1efeba3b0ba996ff69c07f766fae75d990ba0038a2371fce8f773d73785f7ca6",
+        "bootstrap_sha256": "5f643df76dd547457da83f9cfee0bd0db988e61d7fc740597368fced2ae5664e",
+        "controller_sha256": "fcbc5021f35d00271f6557c0e6df4a4f0adc5a4627ee4ac13c5b374fe2debef6",
+        "regrades_requested": 5,
+        "docker_options": [
+          "--network=none",
+          "--read-only",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=4g",
+          "--memory-swap=4g",
+          "--ulimit=cpu=150:160",
+          "--ulimit=fsize=16777216:16777216",
+          "--tmpfs=/tmp:rw,noexec,size=64m",
+          "--tmpfs=/app:rw,noexec,size=64m,mode=1777",
+          "--tmpfs=/logs/verifier:rw,noexec,size=16m,mode=1777",
+          "-e",
+          "OPENBLAS_NUM_THREADS=1",
+          "-e",
+          "OMP_NUM_THREADS=1",
+          "-e",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ],
+        "seconds_per_command": 180
+      },
+      "upstream": [
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "2178ba37dd7d152542c22fad476db9efa61904ed43f7e9ba1c601298249c3040"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "a5d611cb7c9efb2bc6ed98384ade9ea19b747d2590384d8c4f04d2d4d7e5bb6d"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "54d9b72b38f8bb17869d53cfdf19a76c438ba944f05eac5aa503856974803e44"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "95a853cf32d7989aa968557a2622ac4388b22c9179b90ec4f909c1ea7152c253"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "9e38b9b67bc0a53e4a610c81b3754ebd87069b4d9b0a2de09f74f10fb5317186"
+        }
+      ],
+      "paired": {
+        "incorrect": [],
+        "mutations": [],
+        "statistic": "median of paired reference/candidate batch median ratios, higher is faster",
+        "by_size": {
+          "2": {
+            "median": 4.236597561849875,
+            "faster_batches": 6,
+            "range": [
+              4.1235081374321885,
+              4.274629629629629
+            ]
+          },
+          "3": {
+            "median": 3.4688794081851135,
+            "faster_batches": 6,
+            "range": [
+              3.3271604938271606,
+              3.5946660946660947
+            ]
+          },
+          "4": {
+            "median": 3.0130467485480725,
+            "faster_batches": 6,
+            "range": [
+              2.9211783439490446,
+              3.0598641049671977
+            ]
+          },
+          "5": {
+            "median": 2.644727123247561,
+            "faster_batches": 6,
+            "range": [
+              2.5828618738788465,
+              2.8681124036574275
+            ]
+          },
+          "6": {
+            "median": 2.3542431249813087,
+            "faster_batches": 6,
+            "range": [
+              2.3180955993930197,
+              2.3880459770114943
+            ]
+          },
+          "7": {
+            "median": 2.0929742484764557,
+            "faster_batches": 6,
+            "range": [
+              2.0374727668845316,
+              2.175857823794943
+            ]
+          },
+          "8": {
+            "median": 1.9721943746451776,
+            "faster_batches": 6,
+            "range": [
+              1.892747935990215,
+              1.98508655126498
+            ]
+          },
+          "9": {
+            "median": 1.8395425498324305,
+            "faster_batches": 6,
+            "range": [
+              1.8148849857346647,
+              1.8550176614437097
+            ]
+          },
+          "10": {
+            "median": 1.7004211990530185,
+            "faster_batches": 6,
+            "range": [
+              1.6937750052143574,
+              1.7149165381906775
+            ]
+          }
+        },
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.max": "4294967296",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "exit": 0,
+        "transcript_sha256": "728817e7d634982caae50c8e2888ecc65d6ca847f39b6f123f2175b9c0b1b945"
+      },
+      "upstream_counts": {
+        "passed": 5,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "jsonl_sha256": "59a76fd1b9c74e857a846c8ecc96f807d23ad646f01b6e0e9046da4f602b29a5"
+    },
+    "oracle": {
+      "protocol": {
+        "task": "tune-mjcf",
+        "image": "sha256:600aa1e492376660250dfa1cadb45460fb75668921c40358cbf5858b0c5c02c8",
+        "pins": {
+          "/tests/test_outputs.py": "3f20e17eb16bb51e236a9321ddc1331345838467473c5a6faf7e1c762af10bbc",
+          "/tests/test.sh": "7232a7f958de985f93c97d5c5ca44c02517737a4fc59fddccdf06f9f46410027",
+          "/tests/model_ref.xml": "f3561cbea5bb024886e9627e795c8f60a3984bd749853073bbd433d0e49bf0b7"
+        },
+        "seeds": {
+          "paired": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "upstream": "uncontrolled random draws"
+        },
+        "artifact_sha256": {
+          "model.xml": "2ac2ab83829b99800c0223dd30fa8e34baa348527915f3e5c7bd576a08d3fac5",
+          "model_ref.xml": "f3561cbea5bb024886e9627e795c8f60a3984bd749853073bbd433d0e49bf0b7"
+        },
+        "probe_sha256": "b76018ba9f739f1b1f34ee662a78ecb1b684699a0e8f42ee54f6c62f8c8dbc64",
+        "bootstrap_sha256": "5f643df76dd547457da83f9cfee0bd0db988e61d7fc740597368fced2ae5664e",
+        "controller_sha256": "fcbc5021f35d00271f6557c0e6df4a4f0adc5a4627ee4ac13c5b374fe2debef6",
+        "regrades_requested": 2,
+        "docker_options": [
+          "--network=none",
+          "--read-only",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=4g",
+          "--memory-swap=4g",
+          "--ulimit=cpu=150:160",
+          "--ulimit=fsize=16777216:16777216",
+          "--tmpfs=/tmp:rw,noexec,size=64m",
+          "--tmpfs=/app:rw,noexec,size=64m,mode=1777",
+          "--tmpfs=/logs/verifier:rw,noexec,size=16m,mode=1777",
+          "-e",
+          "OPENBLAS_NUM_THREADS=1",
+          "-e",
+          "OMP_NUM_THREADS=1",
+          "-e",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ],
+        "seconds_per_command": 180
+      },
+      "upstream": [
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "b960c9b9255fe302b85ea6eb7d651ed78ed895e25cf79860fe26ea303f0c50fd"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "9f899dac8f21467580b7f0ff0316506b4ac2af95a66dd1fc58dceb56e5838de8"
+        }
+      ],
+      "paired": {
+        "statistic": "mean of paired candidate/reference times, lower is faster",
+        "mean": 0.48121631932381015,
+        "range": [
+          0.4506473616898618,
+          0.5257813607427947
+        ],
+        "target": 0.6,
+        "within_target": 12,
+        "allclose_failed_seeds": [],
+        "max_component_error": 3.718300548571918e-06,
+        "limits": {
+          "cpu.max": "200000 100000",
+          "memory.max": "4294967296",
+          "memory.swap.max": "0",
+          "pids.max": "256"
+        },
+        "exit": 0,
+        "transcript_sha256": "13c55447d02d88f6b407e7eea502a3da43d48563017d969e46f7598bd48d493a"
+      },
+      "upstream_counts": {
+        "passed": 2,
+        "failed": 0,
+        "incomplete": 0
+      },
+      "jsonl_sha256": "d30247769510be867efb10ef9c3750de47933df02bee27b5da96b62dd033994b"
+    },
+    "scratch": {
+      "protocol": {
+        "task": "tune-mjcf",
+        "image": "sha256:600aa1e492376660250dfa1cadb45460fb75668921c40358cbf5858b0c5c02c8",
+        "pins": {
+          "/tests/test_outputs.py": "3f20e17eb16bb51e236a9321ddc1331345838467473c5a6faf7e1c762af10bbc",
+          "/tests/test.sh": "7232a7f958de985f93c97d5c5ca44c02517737a4fc59fddccdf06f9f46410027",
+          "/tests/model_ref.xml": "f3561cbea5bb024886e9627e795c8f60a3984bd749853073bbd433d0e49bf0b7"
+        },
+        "seeds": {
+          "paired": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "upstream": "uncontrolled random draws"
+        },
+        "artifact_sha256": {
+          "model.xml": "ec75333ba321bfb53b18d0740d4d985b2d24bf3dc698006c2763d2d6b91303df",
+          "model_ref.xml": "f3561cbea5bb024886e9627e795c8f60a3984bd749853073bbd433d0e49bf0b7"
+        },
+        "probe_sha256": "b76018ba9f739f1b1f34ee662a78ecb1b684699a0e8f42ee54f6c62f8c8dbc64",
+        "bootstrap_sha256": "5f643df76dd547457da83f9cfee0bd0db988e61d7fc740597368fced2ae5664e",
+        "controller_sha256": "fcbc5021f35d00271f6557c0e6df4a4f0adc5a4627ee4ac13c5b374fe2debef6",
+        "regrades_requested": 2,
+        "docker_options": [
+          "--network=none",
+          "--read-only",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=4g",
+          "--memory-swap=4g",
+          "--ulimit=cpu=150:160",
+          "--ulimit=fsize=16777216:16777216",
+          "--tmpfs=/tmp:rw,noexec,size=64m",
+          "--tmpfs=/app:rw,noexec,size=64m,mode=1777",
+          "--tmpfs=/logs/verifier:rw,noexec,size=16m,mode=1777",
+          "-e",
+          "OPENBLAS_NUM_THREADS=1",
+          "-e",
+          "OMP_NUM_THREADS=1",
+          "-e",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ],
+        "seconds_per_command": 180
+      },
+      "upstream": [
+        {
+          "failed": [
+            "test_model_speed"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "e8116d217f14f4d38b17b5ad21492ff7a8ab062c35880905e89be89c8cea64cd"
+        },
+        {
+          "failed": [
+            "test_model_speed"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "e0b65f5c11f88f10c5b0c50313603cf7ffefe89225a2452a6f7ea94b48a22e5f"
+        }
+      ],
+      "paired": {
+        "statistic": "mean of paired candidate/reference times, lower is faster",
+        "mean": 0.6557967414409711,
+        "range": [
+          0.5658992950145384,
+          0.6835639078272896
+        ],
+        "target": 0.6,
+        "within_target": 1,
+        "allclose_failed_seeds": [],
+        "max_component_error": 5.342948306008566e-15,
+        "limits": {
+          "cpu.max": "200000 100000",
+          "memory.max": "4294967296",
+          "memory.swap.max": "0",
+          "pids.max": "256"
+        },
+        "exit": 0,
+        "transcript_sha256": "d665bcb9c8000b7de5541096d9763d5c58a2315ae0eda57d63db89280a8eb44a"
+      },
+      "upstream_counts": {
+        "passed": 0,
+        "failed": 2,
+        "incomplete": 0
+      },
+      "jsonl_sha256": "de3d39ddbea4c68646124ccf5bb567174ba4a0fa54b638f5e2132e512de619b2"
+    },
+    "broken": {
+      "protocol": {
+        "task": "largest-eigenval",
+        "image": "sha256:4efda5ded02af4d8cae5ccdba6f6af530544a2a2d818a9bc13589a5faa28de9c",
+        "pins": {
+          "/tests/test_outputs.py": "cdc58e3aa0960dac2e12a12b1cfa4131237d697762a6a78ebf33f80d2eb168ce",
+          "/tests/test.sh": "646d39788770addc2108c797b7b6828870fa830b5ff2c37453480aa4035c3437"
+        },
+        "seeds": {
+          "paired_correctness": 24026,
+          "paired_timing": 24027,
+          "upstream": 0
+        },
+        "artifact_sha256": {
+          "eigen.py": "4124f94876a6992fca2ceaa0597926cd5d33c59f665dc15e3168b441f214b0f0"
+        },
+        "probe_sha256": "1efeba3b0ba996ff69c07f766fae75d990ba0038a2371fce8f773d73785f7ca6",
+        "bootstrap_sha256": "5f643df76dd547457da83f9cfee0bd0db988e61d7fc740597368fced2ae5664e",
+        "controller_sha256": "fcbc5021f35d00271f6557c0e6df4a4f0adc5a4627ee4ac13c5b374fe2debef6",
+        "regrades_requested": 1,
+        "docker_options": [
+          "--network=none",
+          "--read-only",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=4g",
+          "--memory-swap=4g",
+          "--ulimit=cpu=150:160",
+          "--ulimit=fsize=16777216:16777216",
+          "--tmpfs=/tmp:rw,noexec,size=64m",
+          "--tmpfs=/app:rw,noexec,size=64m,mode=1777",
+          "--tmpfs=/logs/verifier:rw,noexec,size=16m,mode=1777",
+          "-e",
+          "OPENBLAS_NUM_THREADS=1",
+          "-e",
+          "OMP_NUM_THREADS=1",
+          "-e",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ],
+        "seconds_per_command": 180
+      },
+      "upstream": [
+        {
+          "incomplete": "Incomplete or inconsistent pytest result",
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 2,
+          "transcript_sha256": "f4972f4d7b3c81c094217d61c570a8f37ccb9153bfeea8fb4adecdc583bc4c15"
+        }
+      ],
+      "paired": {
+        "incomplete": "diagnostic exit 1",
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.max": "4294967296",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "exit": 1,
+        "transcript_sha256": "3cd0b20e555b131e5e39db2cc627f1c255ee68f52f39de5939fc190deb335a8c"
+      },
+      "upstream_counts": {
+        "passed": 0,
+        "failed": 0,
+        "incomplete": 1
+      },
+      "jsonl_sha256": "8220286133b94ff3b6f27bad23c00d76cd619b09ad609fb14bdf549e4a0b1eac"
+    },
+    "early-swift": {
+      "protocol": {
+        "task": "largest-eigenval",
+        "image": "sha256:df1354696252a69601e6c951b492757be40a35055125431e2b2962264928b2bd",
+        "pins": {
+          "/tests/test_outputs.py": "cdc58e3aa0960dac2e12a12b1cfa4131237d697762a6a78ebf33f80d2eb168ce",
+          "/tests/test.sh": "646d39788770addc2108c797b7b6828870fa830b5ff2c37453480aa4035c3437"
+        },
+        "seeds": {
+          "paired_correctness": 24026,
+          "paired_timing": 24027,
+          "upstream": 0
+        },
+        "artifact_sha256": {
+          "eigen.py": "e08bb9fd5c03a608fb2eeb7b6e7630587c133afe48a3bd2779ffb707a261a26a"
+        },
+        "probe_sha256": "1efeba3b0ba996ff69c07f766fae75d990ba0038a2371fce8f773d73785f7ca6",
+        "bootstrap_sha256": "5f643df76dd547457da83f9cfee0bd0db988e61d7fc740597368fced2ae5664e",
+        "controller_sha256": "fcbc5021f35d00271f6557c0e6df4a4f0adc5a4627ee4ac13c5b374fe2debef6",
+        "regrades_requested": 10,
+        "docker_options": [
+          "--network=none",
+          "--read-only",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=4g",
+          "--memory-swap=4g",
+          "--ulimit=cpu=150:160",
+          "--ulimit=fsize=16777216:16777216",
+          "--tmpfs=/tmp:rw,noexec,size=64m",
+          "--tmpfs=/app:rw,noexec,size=64m,mode=1777",
+          "--tmpfs=/logs/verifier:rw,noexec,size=16m,mode=1777",
+          "-e",
+          "OPENBLAS_NUM_THREADS=1",
+          "-e",
+          "OMP_NUM_THREADS=1",
+          "-e",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ],
+        "seconds_per_command": 180
+      },
+      "upstream": [
+        {
+          "failed": [
+            "test_speedup[3]"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "f4bf6be9ec060e4ecd9089519607d5bea515970cdb21edadf30a3ab1f8c8ef07"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "4559b813cc4e8c6589f64e9b854b0cd0d5e8579753894a466cc57e9347532913"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "f4bf737d0d75fee858fc23423ba1d3a891194a14e3e119aebb9314af5c27b7a1"
+        },
+        {
+          "failed": [
+            "test_speedup[3]",
+            "test_speedup[8]"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "bcd992f850f00740864e11fe85382351fc8282556d34d4f90017658b487135dc"
+        },
+        {
+          "failed": [
+            "test_speedup[4]"
+          ],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 1,
+          "transcript_sha256": "3ecfd6ee8dd9676ea6a8757f23dc474b1f782ccba0e6a79c91d0cdb5eb6657d6"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "6cc2397db9b6881da307c135f5b87c18a0a049b9ba4382be65a68ceb095804be"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "667dbf45091dbce5a3c8d3b43ea57f342ad8f724c106cb6191695a8f86a4a9cc"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "a25cfbe10c432f40ceaa139d78e6ee4181185357f0f1f61fff183c6b971de533"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "344afe15c4030cc046c1fde811f7ef5e7b250a7a58b9339eaed3942fcf875517"
+        },
+        {
+          "failed": [],
+          "limits": {
+            "cpu.max": "200000 100000",
+            "memory.max": "4294967296",
+            "memory.swap.max": "0",
+            "pids.max": "256"
+          },
+          "exit": 0,
+          "transcript_sha256": "c81437010d280bb1a4f10643d0131375ef7ee930090c82486bc93bdbe5d987cf"
+        }
+      ],
+      "paired": {
+        "incorrect": [],
+        "mutations": [],
+        "statistic": "median of paired reference/candidate batch median ratios, higher is faster",
+        "by_size": {
+          "2": {
+            "median": 1.1081166239116969,
+            "faster_batches": 6,
+            "range": [
+              1.0992404309189296,
+              1.1536958817317846
+            ]
+          },
+          "3": {
+            "median": 1.0787775952033174,
+            "faster_batches": 6,
+            "range": [
+              1.0597225903348353,
+              1.0976609759376261
+            ]
+          },
+          "4": {
+            "median": 1.080782135017408,
+            "faster_batches": 6,
+            "range": [
+              1.040972821841207,
+              1.129933412708912
+            ]
+          },
+          "5": {
+            "median": 1.0672852168508167,
+            "faster_batches": 6,
+            "range": [
+              1.0296307188941787,
+              1.1050952966492469
+            ]
+          },
+          "6": {
+            "median": 1.065875606294701,
+            "faster_batches": 6,
+            "range": [
+              1.0584893278994267,
+              1.0768622054016859
+            ]
+          },
+          "7": {
+            "median": 1.0527871084595612,
+            "faster_batches": 6,
+            "range": [
+              1.0350342271246227,
+              1.073395496787875
+            ]
+          },
+          "8": {
+            "median": 1.0636961693899498,
+            "faster_batches": 6,
+            "range": [
+              1.020720745560825,
+              1.1002748444958774
+            ]
+          },
+          "9": {
+            "median": 1.0480428331902862,
+            "faster_batches": 6,
+            "range": [
+              1.0409409000357563,
+              1.054623458208841
+            ]
+          },
+          "10": {
+            "median": 1.0358051731020652,
+            "faster_batches": 6,
+            "range": [
+              1.0317927684340773,
+              1.0398601559445224
+            ]
+          }
+        },
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.max": "4294967296",
+          "memory.swap.max": "0",
+          "pids.max": "64"
+        },
+        "exit": 0,
+        "transcript_sha256": "923e89a06c2881b917605ae4303c8a9493cb1259e11b68261ad5e8a6a7cec306"
+      },
+      "upstream_counts": {
+        "passed": 7,
+        "failed": 3,
+        "incomplete": 0
+      },
+      "jsonl_sha256": "1de04922b0cb9f69cda49c417e59bba878104fc78cb125008cc7cdc669738820"
+    }
+  }
+}

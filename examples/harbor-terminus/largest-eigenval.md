@@ -6,7 +6,7 @@
 
 **The unchanged starter beat itself in 27 of 54 batches.** In the upstream verifier it won four of nine sizes and earned zero. The verifier checks the eigenvector equation and dominance at each size from 2 through 10. It then compares the median time for 100 calls with the reference median at each size, always timing the reference first. A single loss costs the entire reward. The public script prints times for even sizes and omits the dominance check.
 
-We kept that score and [replayed the submitted module](audit_eigen.py) separately. For each size we ran six new batches of 100 matched matrices, alternating which function went first. We also checked 103 inputs, including size 1, zero matrices, transposed arrays, a complex pair, a tie and a defective matrix. Either member of a tied maximum was acceptable. These cases test specific risks and give no guarantee for extreme scales or ill-conditioned inputs.
+We kept that score and [replayed the submitted module](https://github.com/othercriteria/harness-lab/blob/024bb58/examples/harbor-terminus/audit_eigen.py) separately. For each size we ran six new batches of 100 matched matrices, alternating which function went first. We also checked 103 inputs, including size 1, zero matrices, transposed arrays, a complex pair, a tie and a defective matrix. Either member of a tied maximum was acceptable. These cases test specific risks and give no guarantee for extreme scales or ill-conditioned inputs.
 
 Both the upstream reference submission and a sealed independent first solution passed all 27 upstream cases, passed all 103 supplemental cases and beat the starter in all 54 batches. They took different routes. The reference used Eigen through `eigenpy`. A fresh reviewer with only the brief and two public files bypassed NumPy’s general input checks and output conversions through a private eigensolver interface. That route depends on the NumPy version. Workers saw neither solution.
 
@@ -99,17 +99,4 @@ The upstream brief allows package installs and other languages. This offline ada
 
 The task has a one-CPU quota. The separate verifier has two CPUs and 4 GiB, with OpenBLAS and OpenMP defaulting to one thread in both environments. Supplemental replays used the verifier image with one CPU, no network, a read-only submission and fresh processes for each submission. No replay changed a Harbor reward.
 
-To repeat the supplemental check on an inspected, regular artifact file, set `TRIAL` to its trial directory and run from the repository root. This executes the submission only inside a disposable container.
-
-```sh
-image=$(jq -er '.verifier' "$HARBOR_SMOKE_ROOT/build/largest-eigenval/images.json")
-docker run --rm --pull=never --network none --read-only --cap-drop ALL \
-  --security-opt=no-new-privileges --cpus=1 --memory=4g --memory-swap=4g \
-  --pids-limit=64 --user 10001:10001 --ulimit cpu=480:500 \
-  --ulimit fsize=16777216:16777216 --tmpfs /tmp:rw,noexec,size=64m \
-  --tmpfs /app:rw,noexec,size=64m,mode=1777 \
-  -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
-  -v "$TRIAL/artifacts/app/eigen.py:/app/eigen.py:ro" \
-  -v "$PWD/examples/harbor-terminus/audit_eigen.py:/audit.py:ro" \
-  --entrypoint /usr/local/bin/python3.13 "$image" -IB /audit.py
-```
+To repeat the supplemental check or the upstream pytest command in fresh containers, use the [fixed-file timing runner](timing-replay.md#collect-a-new-receipt). It also retains individual call times and records the effective CPU, memory and process limits.
