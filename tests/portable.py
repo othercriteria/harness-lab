@@ -32,6 +32,7 @@ CASES = (
     "tests.test_checkpoint_policy",
     "tests.test_elapsed_context",
     "tests.test_reset_notice",
+    "tests.test_context_history",
     "tests.test_resumption_digest",
     "tests.test_survey",
     "tests.test_progress_reminder",
