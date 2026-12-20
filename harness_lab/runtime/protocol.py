@@ -105,6 +105,7 @@ def validate_protocol(data):
         "persistent_scratch",
         "shared_evidence",
         "read_file",
+        "view_image",
         "deduplicate_file_reads",
         "run_checks",
         "interrupt_repeated_reasoning",
@@ -122,6 +123,12 @@ def validate_protocol(data):
         or "paragraph_repetition_min_copies" in data
     ):
         raise ValueError("Reasoning recovery requires streaming detection")
+    if data.get("view_image") and (
+        not data.get("read_file")
+        or not data.get("context_policy")
+        or "tool_profile" in data
+    ):
+        raise ValueError("view_image requires read_file and measured Worker context")
     if data.get("read_file", False) and not data.get("structured_finalization", False):
         raise ValueError("read_file requires structured_finalization")
     if data.get("run_checks", False) and not (
@@ -314,6 +321,8 @@ def require_task_protocol(metadata, limits):
     ):
         raise ValueError("Ledger casing verification is admitted only for sqlite-migrations-core-guided-v8")
     if metadata.get("kind") == "delegated-repository":
+        if limits.get("view_image"):
+            raise ValueError("view_image is unavailable in delegated packages")
         if metadata.get("admission_status") != "admitted":
             raise ValueError("Delegated public-contract review is not complete")
         if metadata.get("requires_outer_review") is not True:
@@ -322,6 +331,8 @@ def require_task_protocol(metadata, limits):
             raise ValueError(
                 "Delegated work requires structured handoff and its own checks"
             )
+    if metadata.get("kind") == "status-board" and limits.get("behavioral_gate") != "cli-state-v1":
+        raise ValueError("Status board requires independent behavioral verification")
     if metadata.get("kind") == "inert-data-integrity":
         if metadata.get("admission_status") != "admitted":
             raise ValueError("Inert-data task blind admission is not complete")
@@ -361,6 +372,25 @@ def admit_tasks(names, split, root=PROJECT):
         meta = json.loads((root / "tasks" / name / "task.json").read_text())
         if meta["split"] != split:
             raise ValueError(f"{name} is {meta['split']}, not requested {split}")
+
+
+def ladder_profile(name, limits, root=PROJECT):
+    profile = json.loads((root / "configs/servers.json").read_bytes())[name]
+    if limits.get("view_image"):
+        # Other Harbor profiles can require placement changes (e.g. Qwen4).
+        if name != "muse-glimmer-15-int4-b13494-32k-high-dflash7":
+            raise ValueError("No qualified ladder image projector for this profile")
+        projectors = json.loads((root / "configs/projectors.json").read_bytes())
+        projector = projectors.get(name)
+        if not projector or any(
+            projector[key] != profile["artifact"][key] for key in ("repo", "revision", "id")
+        ):
+            raise ValueError("view_image requires a matching pinned projector")
+        if "--no-mmproj" in profile["server_args"]:
+            raise ValueError("Profile disables the image projector")
+        profile["projector_artifact"] = projector
+        require_server_context(profile, limits)
+    return profile
 
 
 def require_server_context(profile, limits):

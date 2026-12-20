@@ -76,10 +76,13 @@ class CheckpointTests(unittest.TestCase):
             },
             "fresh_context": dict(POLICY),
         }
-        self.model = LocalModel(
+        CheckpointTests.configure_model(self)
+
+    def configure_model(self, model_type=LocalModel, history_type=ObservationHistory):
+        self.model = model_type(
             "http://127.0.0.1:18080", "fake", {}, self.limits, self.root
         )
-        self.model.history = ObservationHistory(
+        self.model.history = history_type(
             self.root,
             self.limits["context_policy"],
             expose_ids=True,
@@ -619,6 +622,43 @@ class CheckpointTests(unittest.TestCase):
         self.assertEqual(repeat["source_tool"], "tool-001")
         self.assertTrue(repeat["next_read"]["reread"])
         self.assertNotIn("read_decision", self.requests[2]["messages"][-1]["content"])
+
+    def test_checkpoint_discards_pixels_and_preserves_read_receipt(self):
+        from harness_lab.tools import vision
+
+        class VisionModel(vision.ImageRequests, LocalModel):
+            pass
+
+        # Start the image attempt with a fresh observation archive.
+        self.root = self.root / "vision"
+        self.root.mkdir()
+        self.env.output = self.root
+        self.limits.update(view_image=True, read_file=True)
+        self.configure_model(VisionModel, vision.ImageHistory)
+        self.model.tool_environment = self.env
+        self.env.read_file = True
+        self.env.extra_actions = {vision.NAME: vision.action}
+        self.env.image_decoder = lambda *_: dict(
+            size=[1, 1], source_size=[1, 1], source_bytes=100, rgb="AQID",
+            source_sha256="a" * 64,
+        )
+        self.run_sequence(response_plan=[
+            call("view_image", {"path": "sample.png"}),
+            call("checkpoint_context", {"summary": SUMMARY}, "call-2"),
+            call("bash", {"command": "true"}, "call-3"),
+            call("finish_attempt", dict(
+                disposition="submitted", summary="Done.", evidence=[],
+                unverified=["Verification pending."], blocker=None,
+            ), "call-4"),
+        ])
+        self.assertEqual(self.env.read_tools, {1: "view_image"})
+        self.assertIn("data:image/png", json.dumps(self.requests[1]))
+        self.assertNotIn("data:image/png", json.dumps(self.requests[2:]))
+        self.assertIn("image_ref", self.read("request-002.request.json")["messages"][-2])
+        self.assertNotIn("image_ref", json.dumps(self.read("request-003.request.json")))
+        self.assertIn("png_sha256", (self.root / "observations/o0001.message.txt").read_text())
+        self.assertNotIn("data:image", (self.root / "trajectory.json").read_text())
+        self.assertEqual(len(list((self.root / "images").glob("*.png"))), 1)
 
     def test_read_file_checkpoint_boundary_and_real_context_reset_force_contents(self):
         self.env.workspace = self.root / "workspace"

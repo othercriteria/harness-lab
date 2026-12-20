@@ -90,6 +90,26 @@
       "warm_request_sha256": "10df634e9ff5bd192e64072d4ea5e7849c8c804a54dd2ab651a5b8809a3ffd7a",
       "status": "retained",
       "selection_run": null
+    },
+    "status-board-visual": {
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "board-visual-60-v1",
+      "ceiling_seconds": 60,
+      "warm_request": "configs/ladder-prefixes/board-visual-60-v1-status-board-visual.json",
+      "warm_request_sha256": "e4e9cd25bfdc2e3ce97bb92a3942d50cd5c932904bc841b97694764056929108",
+      "status": "provisional",
+      "selection_run": "board-431-visual-glimmer-001",
+      "selection_evidence": "results/status-board-431.json"
+    },
+    "status-board-text": {
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "board-text-60-v1",
+      "ceiling_seconds": 60,
+      "warm_request": "configs/ladder-prefixes/board-text-60-v1-status-board-text.json",
+      "warm_request_sha256": "f1118f19b1156d248288c3d2d90d25b1496fb9f557b34d728f2c848f23a1d0ee",
+      "status": "provisional",
+      "selection_run": "board-431-text-glimmer-001",
+      "selection_evidence": "results/status-board-431.json"
     }
   }
 }

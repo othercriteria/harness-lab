@@ -1,4 +1,4 @@
-"""Bounded PNG observations for local Harbor Worker. Only the container decodes."""
+"""Bounded PNG observations for Worker and pi. Only isolated processes decode."""
 
 import base64
 import hashlib
@@ -39,7 +39,7 @@ TOOL = {
 
 def action(call, *, workdir="/workspace"):
     raw = call["function"]["arguments"]
-    if len(raw.encode()) > 8192:
+    if not isinstance(raw, str) or len(raw.encode()) > 8192:
         raise ValueError("view_image arguments exceed 8192 bytes")
     value = load_arguments(raw)
     if not isinstance(value, dict) or value.keys() != {"path"}:
@@ -106,6 +106,12 @@ def encode(result):
     return meta, png
 
 
+INSTRUCTION = (
+    " Use view_image alone to see a workspace PNG, including one you create. "
+    "Only the latest successful view remains attached until masking or context reset."
+)
+
+
 class ImageHistory(ObservationHistory):
     latest = None
 
@@ -132,7 +138,7 @@ class ImageHistory(ObservationHistory):
         return items
 
 
-def inspect(env, call, prefix, available):
+def inspect(env, call, prefix, available, *, decoder=None):
     started = time.monotonic()
     args = call["arguments"]
     write_json(
@@ -149,7 +155,10 @@ def inspect(env, call, prefix, available):
     if available < 5:
         result = {"error": "Insufficient time for image view"}
     else:
-        result = env.remote(NAME, args, timeout=5)
+        if decoder is None:
+            result = env.remote(NAME, args, timeout=5)
+        else:
+            result = decoder(env.workspace, args)
     visible = dict(
         returncode=1,
         truncated=False,

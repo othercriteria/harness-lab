@@ -393,6 +393,10 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
         from harness_lab.tools.write_file import INSTRUCTION as WRITE_INSTRUCTION
 
         config["system_template"] += WRITE_INSTRUCTION
+    if limits.get("view_image") and harbor_workspace is None:
+        from harness_lab.tools.vision import INSTRUCTION as IMAGE_INSTRUCTION
+
+        config["system_template"] += IMAGE_INSTRUCTION
     if limits.get("read_file", False):
         from harness_lab.tools.read_file import INSTRUCTION as READ_INSTRUCTION
 
@@ -555,12 +559,32 @@ def run(args):
         run_checks=limits.get("run_checks", False),
         review_fields=limits.get("review_fields"),
     )
+    history = ObservationHistory
+    model_type = LocalModel
+    if limits.get("view_image") and args.mode == "model":
+        from harness_lab.runtime.ladder_images import Decoder
+        from harness_lab.runtime.protocol import ladder_profile
+        from harness_lab.tools import vision
+
+        if not args.vision_profile or continuation:
+            raise ValueError("Image trials require a configured ladder vision profile")
+        profile = ladder_profile(args.vision_profile, limits, inputs)
+        if profile["artifact"]["id"] != args.model:
+            raise ValueError("Vision model differs from configured profile")
+
+        class VisionModel(vision.ImageRequests, LocalModel):
+            pass
+
+        model_type = VisionModel
+        history = vision.ImageHistory
+        env.image_decoder = Decoder(runtime, output)
+        env.extra_actions = {vision.NAME: vision.action}
     if args.mode == "reference":
         from harness_lab.runtime.reference_model import ReferenceModel
 
         model = ReferenceModel(task, args.origin, args.model, sampling, limits, output)
     else:
-        model = LocalModel(args.origin, args.model, sampling, limits, output)
+        model = model_type(args.origin, args.model, sampling, limits, output)
     model.tool_environment = env
     if getattr(args, "prefix_warmup_receipt", None):
         if args.mode != "model":
@@ -574,7 +598,7 @@ def run(args):
             "cache_evidence": "prefix-warmup-usage.json when first response completed",
         }
     if policy is not None:
-        model.history = ObservationHistory(
+        model.history = history(
             output,
             policy,
             expose_ids=limits.get("structured_finalization", False),
@@ -825,6 +849,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--mode", choices=["model", "reference"], default="model")
     parser.add_argument("--origin", default="http://127.0.0.1:18080")
+    parser.add_argument("--vision-profile")
     parser.add_argument("--model", default="local-pilot")
     parser.add_argument("--sampling", type=Path)
     parser.add_argument("--prefix-warmup-receipt", type=Path)

@@ -23,6 +23,13 @@ class RecipeComparisonTests(unittest.TestCase):
             code = compare.report(PROJECT, **kwargs)
         return code, output.getvalue()
 
+    def test_visual_rung_does_not_match_text_only_server(self):
+        code, text = self.report(task="status-board-visual")
+        self.assertEqual(code, 0)
+        self.assertIn("Exact server matches (0)", text)
+        self.assertIn("server.projector_artifact", text)
+        self.assertIn("protocol.view_image true -> <unset>", text)
+
     def test_all_migration_rows_preserve_registered_settings(self):
         doc = (PROJECT / "docs/delegate-preparation.md").read_text()
         table = dict(re.findall(r"^\| `([\w-]+)` \| `([\w-]+)` \|$", doc, re.M))

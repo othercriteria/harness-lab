@@ -24,6 +24,8 @@ A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.
 | [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Single-branch Git backport](../tasks/git-config-backport-smoke-basic/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
+| [Status board, PNG](../tasks/status-board-visual/public/task.md) | 60 s | Glimmer 1.5, high, DFlash 2, [vision setup](#read-a-status-board) | 3 of 3 accepted |
+| [Status board, text](../tasks/status-board-text/public/task.md) | 60 s | Glimmer 1.5, high, DFlash 2 | 3 of 3 accepted |
 | [Event importer v12](../tasks/event-import-guided-v12/public/task.md) | 150 s | Swift-Inkling, DSpark 7 | 5 of 8 accepted |
 | [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 120 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [SQLite migrations v8](../tasks/sqlite-migrations-core-guided-v8/public/task.md) | 600 s | DaisyRose-27B, MTP 2 | 2 of 6 accepted |
@@ -32,6 +34,34 @@ A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.
 Acceptance requires correct work or a supported blocker, a clean finish in budget and a handoff supported by evidence. These small development samples came from different campaigns. The last row has no new qualifying run. Keep both codecs on the same recipe because feasibility is unknown at dispatch. Event v13 remains a [diagnostic variant](studies/event-importer-v13.md).
 
 See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md) for the current one-seed screen and provisional three-seed choices. The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v7 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
+
+## Read a status board
+
+The two tasks ask Worker to repair the same Python renderer. The visual task supplies this board. The top row associates five named states with glyphs. The lower row determines display order. The [text control](../tasks/status-board-text/public/board.txt) gives the same rows in words. Both start with identical code and tests.
+
+![Two rows of five dark geometric symbols, with the same symbols in a different order on the lower row](../tasks/status-board-visual/public/board.png)
+
+Use the usual [host preparation](operations.md#select-a-host-profile) and the `muse-glimmer-15-int4-b13494-32k-high-dflash7` target and draft. For the visual task, place the [pinned Glimmer projector](../configs/projectors.json) alongside the target weights. In the Lab dev shell, build the isolated reader and run each arm with a fresh output directory.
+
+```sh
+mkdir -p .cache
+nix build .#ladder-image-decoder --out-link .cache/ladder-image-decoder
+python scripts/lab.py ladder status-board-visual --seeds 43101 43102 43103 \
+  --output "$LOCAL_HARNESS_ROOT/runs/board-visual-example"
+python scripts/lab.py ladder status-board-text --seeds 43101 43102 43103 \
+  --output "$LOCAL_HARNESS_ROOT/runs/board-text-example"
+```
+
+The text arm needs neither the reader nor the projector. Only the visual protocol enables `view_image`. Its warmup includes the tool definition and public brief. Worker must request the image. The reader passes file bytes to a separate networkless Bubblewrap process with a read-only Python and Pillow closure, no workspace mount, a 512 MiB address-space cap and a five-second timeout. The [same PNG rules as Harbor](../examples/harbor-terminus/vision.md#what-reaches-the-model) apply. In Observatory, expand an **IMAGE** card for the historical preview. Check the following **MODEL** card for the actual attachment. Keep the snapshot directory and raw traces private.
+
+Two independent blind readers derived the same order. Both sealed solutions passed. The unchanged starter and a solution tailored to the public tests failed both graders. The external grader checks six selections with opaque labels, including repeated entries, and compares results outside the candidate process.
+
+| Glimmer 1.5 | Accepted | Median ready-to-verified | Successful views | Requests carrying pixels |
+| --- | ---: | ---: | ---: | ---: |
+| PNG | 3 of 3 | 13.65 s | 3 | 11 of 17 |
+| Text | 3 of 3 | 9.93 s | 0 | 0 of 14 |
+
+The ladder and Harbor readers produced byte-identical normalized PNGs for this board. The [receipts](../results/status-board-431.json) cover one design, three paired seeds and separate servers for the two arms. A red/blue reversal control passed before scoring. All first requests reused all but one to three prompt tokens. All 31 measured prompt counts agreed with backend usage. The server logged one 198-token image decode per visual trial, even though each view stayed attached for several turns. The arms generated different code and checks, so the time gap includes differences in work. Treat the 60 s ceilings as development allowances. These observations establish a working path on this example. They do not measure general visual reasoning or isolate the cost of vision.
 
 ## Compare a rung with Delegate
 
@@ -126,6 +156,6 @@ The trusted runner selects the grader. Include packaged modules in [the runtime 
 
 ### Task graders
 
-For `release-channel`, `tabreport-maintenance` and `tabreport-diff`, the [operator mapping](../harness_lab/runtime/sources.py) selects one grader module per task. The two Tabreport tasks share the behavioral runner and the grader package initializer. Each has its own CLI checks and private acceptance suite. Release-channel uses its own Node probe and private cases. The campaign takes the union of selected modules. A trial only needs its own selection. Any selection containing an unmapped task keeps the full grader inventory.
+For `release-channel`, `tabreport-maintenance` and `tabreport-diff`, the [operator mapping](../harness_lab/runtime/sources.py) selects one grader module per task. The two Tabreport tasks share the behavioral runner and the grader package initializer. Each has its own CLI checks and private acceptance suite. Release-channel uses its own Node probe and private cases. The two status boards share one grader and its observation comparator. The campaign takes the union of selected modules. A trial only needs its own selection. Any selection containing an unmapped task keeps the full grader inventory.
 
 The [pilot replays](../results/grader-freezes-112.json) matched both successful and failing submissions. Single-task snapshots went from 20 grader files to 2, saving about 2% of total bytes. The main benefit is that editing an unrelated grader leaves the snapshot digest alone. Before extending the mapping, check dependencies loaded by filename, run `python3 -BS -m unittest tests.test_grader_freeze` and replay passing and failing work from the copied runtime.

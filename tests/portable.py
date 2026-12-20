@@ -54,6 +54,7 @@ CASES = (
     "tests.test_harbor_stop",
     "tests.test_harbor_sampling",
     "tests.test_harbor_vision",
+    "tests.test_ladder_images",
     "tests.test_harbor_sampling_receipt",
     "tests.test_harbor_pi_deadline",
     "tests.test_harbor_command_timeout",

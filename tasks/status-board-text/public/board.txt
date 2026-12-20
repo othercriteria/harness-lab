@@ -1,0 +1,2 @@
+Top row     triangle  plus      circle  diamond  square
+Bottom row  diamond   triangle  square  plus     circle

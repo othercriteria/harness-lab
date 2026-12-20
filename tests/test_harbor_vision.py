@@ -18,8 +18,8 @@ from harness_lab.inference.serve_trial import (
     verify_profile_weights,
 )
 from harness_lab.observatory.harbor import HarborCatalog
+from harness_lab.tools import vision
 
-vision = import_module("examples.harbor-terminus.vision")
 profiles = import_module("examples.harbor-terminus.worker_profile")
 pi = import_module("examples.harbor-terminus.pi_runner")
 
@@ -201,16 +201,15 @@ class VisionTests(unittest.TestCase):
     def test_pi_reads_bounded_snapshots_and_archives_only_references(self):
         tool = Mock(side_effect=[image_result(), {"error": "Missing file"}])
         images = pi.PiImages(self.output, "/app", tool)
-        with patch.dict(sys.modules, vision=vision):
-            for path in ("/tmp/other.png", "../other.png", "/app/../other.png"):
-                self.assertIn("error", images.read(path, "bad", 60, turn=1))
-            tool.assert_not_called()
-            reply = images.read("/app/sample.png", "a", 60, turn=1)
-            same_turn = images.read("second.png", "second", 60, turn=1)
-            self.assertIn("next turn", same_turn["error"])
-            self.assertEqual(images.image_attempts, 1)
-            tool.assert_called_once_with({"path": "sample.png"}, 5, image=True)
-            self.assertIn("error", images.read("missing.png", "b", 60, turn=2))
+        for path in ("/tmp/other.png", "../other.png", "/app/../other.png"):
+            self.assertIn("error", images.read(path, "bad", 60, turn=1))
+        tool.assert_not_called()
+        reply = images.read("/app/sample.png", "a", 60, turn=1)
+        same_turn = images.read("second.png", "second", 60, turn=1)
+        self.assertIn("next turn", same_turn["error"])
+        self.assertEqual(images.image_attempts, 1)
+        tool.assert_called_once_with({"path": "sample.png"}, 5, image=True)
+        self.assertIn("error", images.read("missing.png", "b", 60, turn=2))
         part = {
             "type": "image_url",
             "image_url": {"url": "data:image/png;base64," + reply["data"]},

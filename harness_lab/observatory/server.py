@@ -5,6 +5,7 @@ import errno
 import hashlib
 import json
 import re
+import struct
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -71,6 +72,25 @@ STANDARD_WORKER_ARTIFACT = re.compile(
     r"|tool-\d+\.(?:request\.json|result\.json|cleanup\.json|stdout\.bin|stderr\.bin)"
     r"|native\.(?:stdout\.bin|stderr\.bin|cleanup\.json)|result\.json))\Z"
 )
+
+
+def preview_metadata(event, result):
+    if not isinstance(result, dict) or result.get("ok") is not True:
+        return None
+    visible = result.get("visible")
+    image = visible.get("image") if isinstance(visible, dict) else None
+    if not isinstance(image, dict):
+        return None
+    digest, size = image.get("png_sha256"), image.get("size")
+    if (
+        not isinstance(digest, str)
+        or not re.fullmatch("[0-9a-f]{64}", digest)
+        or not isinstance(size, list)
+        or len(size) != 2
+        or not all(type(n) is int and 0 < n <= 768 for n in size)
+    ):
+        return None
+    return {"event": event, "digest": digest, "size": size}
 
 
 class RunCatalog:
@@ -736,6 +756,41 @@ class Evidence(RunCatalog):
     def trial(self, run, trial):
         return self.child(self.child(self.child(self.root, run), "experiment"), trial)
 
+    def snapshot(self, run, trial, event, digest):
+        return self.read_snapshot(self.trial(run, trial), "tool", event, digest)
+
+    def read_snapshot(self, root, prefix, event, digest):
+        if not re.fullmatch(prefix + r"-[0-9]{3,4}", event):
+            raise ValueError("Invalid image event")
+        request = self.read(self.child(root, event + ".request.json"))
+        result = self.read(self.child(root, event + ".result.json"))
+        meta = preview_metadata(event, result)
+        if (
+            not isinstance(request, dict)
+            or request.get("name") != "view_image"
+            or request.get("mode") != "adapter-read"
+            or not meta
+            or meta["digest"] != digest
+        ):
+            raise ValueError("No matching image receipt")
+        path = self.child(self.child(root, "images"), digest + ".png")
+        if not path.is_file():
+            raise ValueError("Image unavailable")
+        with path.open("rb") as stream:
+            data = stream.read(2 * 1024 * 1024 + 1)
+        # The adapter emits noninterlaced RGB, with one IDAT and no metadata.
+        header = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + struct.pack(">II5B", *meta["size"], 8, 2, 0, 0, 0)
+        if (
+            len(data) > 2 * 1024 * 1024
+            or not data.startswith(header)
+            or data[37:41] != b"IDAT"
+            or int.from_bytes(data[33:37], "big") + 57 != len(data)
+            or not data.endswith(b"\0\0\0\0IEND\xaeB`\x82")
+            or hashlib.sha256(data).hexdigest() != digest
+        ):
+            raise ValueError("Invalid recorded snapshot")
+        return data
+
     @staticmethod
     def partial_stream(root, event, summary):
         if not re.fullmatch(r"request-[0-9]+", event):
@@ -1052,6 +1107,10 @@ class Evidence(RunCatalog):
                         result["visible"]["output"] = (
                             output[:24000] + "\n[Display truncated; see raw artifact.]"
                         )
+                if read_only and req["name"] == "view_image":
+                    meta = preview_metadata(record["id"], result)
+                    if meta:
+                        record["snapshots"] = [meta]
                 interface = req.get("public_interface") or req.get("interface") or {}
                 fallback_tool = req.get("mode") if req.get("mode") in ("edit_file", "write_file") else "bash"
                 record.update(

@@ -108,7 +108,7 @@ class PiImages:
     def read(self, path, call_id, remaining, *, turn):
         import base64
 
-        import vision
+        from harness_lab.tools import vision
 
         if not isinstance(path, str) or not isinstance(call_id, str):
             raise ValueError("Expected pi path and tool call id")

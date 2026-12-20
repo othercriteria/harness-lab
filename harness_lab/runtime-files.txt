@@ -24,6 +24,9 @@ tools/arguments.py
 tools/command_timeout.py
 tools/definition.py
 tools/read_file.py
+tools/vision.py
+tools/png_decoder.py
+runtime/ladder_images.py
 tools/run_checks.py
 evidence/__init__.py
 evidence/citations.py
@@ -75,6 +78,7 @@ task_graders/build_flow/output_paths.py
 task_graders/build_flow/preflight.py
 task_graders/build_flow/step_fingerprints.py
 task_graders/_observations.py
+task_graders/status_board.py
 task_graders/frame_decoder.py
 task_graders/lease_pool.py
 task_graders/pagination.py

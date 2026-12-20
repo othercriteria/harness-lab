@@ -10,6 +10,8 @@ PROJECT = Path(__file__).resolve().parents[2]
 # Trusted module paths, relative to task_graders/. Never infer a filename
 # from a task, submission, or import discovered inside a candidate workspace.
 GRADER_MODULES = {
+    "status-board-visual": ("status_board.py", "_observations.py"),
+    "status-board-text": ("status_board.py", "_observations.py"),
     "release-channel": ("release_channel.py",),
     "tabreport-maintenance": ("tabreport.py",),
     "tabreport-diff": ("tabreport_diff.py",),

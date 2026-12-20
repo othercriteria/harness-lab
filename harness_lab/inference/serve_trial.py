@@ -30,6 +30,7 @@ from harness_lab.runtime.paths import (
 from harness_lab.runtime.protocol import (
     RUNS_ROOT,
     admit_tasks,
+    ladder_profile,
     load_protocol,
     require_server_context,
     server_resources,
@@ -245,7 +246,7 @@ def main():
         parser.error("Output must be in project bulk")
     inputs_sha256 = campaign_inputs(output, args.prefix_warmup_request)
     output.mkdir(parents=True, exist_ok=False)
-    profile = json.loads((PROJECT / "configs/servers.json").read_text())[args.profile]
+    profile = ladder_profile(args.profile, limits, PROJECT)
     allowances = server_resources(profile)
     write_json(output / "server-resources.json", allowances)
     require_server_context(profile, limits)
@@ -315,6 +316,8 @@ def main():
                 profile, mode=args.weight_verification, guard=guard
             )
             write_json(output / "verified-weights.json", weights["target"])
+            if "projector" in weights:
+                write_json(output / "verified-projector-weights.json", weights["projector"])
             if "draft" in weights:
                 write_json(output / "verified-draft-weights.json", weights["draft"])
             record["weight_verification_mode"] = args.weight_verification
@@ -475,6 +478,8 @@ def main():
                     "--split",
                     args.split,
                 ]
+                if limits.get("view_image"):
+                    command.extend(["--vision-profile", args.profile])
                 if args.prefix_warmup_request:
                     command.extend(
                         [

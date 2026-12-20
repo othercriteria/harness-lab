@@ -23,6 +23,7 @@
         pipPins = pkgs.lib.mapAttrsToList (name: tool: "${name}==${tool.version}") devTools;
       in {
         packages.worker-runtime-store = workerRuntimeStore;
+        packages.ladder-image-decoder = pkgs.python313Packages.pillow;
         packages.worker-hypothesis-store = workerTestStore;
         packages.inkling-llama-server = cudaPkgs.callPackage ./nix/inkling-llama-server.nix { };
         packages.qwen4-llama-server = cudaPkgs.callPackage ./nix/inkling-llama-server.nix {

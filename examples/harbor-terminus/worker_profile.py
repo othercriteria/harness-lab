@@ -103,7 +103,7 @@ def registered_profile(profile):
     server = json.loads((LAB / "configs/servers.json").read_bytes())[base]
     if profile in VISION_PROFILES:
         projectors = json.loads(
-            Path(__file__).with_name("projectors.json").read_bytes()
+            (LAB / "configs/projectors.json").read_bytes()
         )
         projector = projectors[base]
         if any(

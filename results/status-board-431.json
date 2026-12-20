@@ -1,0 +1,318 @@
+{
+  "scope": "Exposed status board development pair. Visual first, then text. Three common seeds, one ready server per arm, no retries. One PNG fixture, no generalization or causal speed claim.",
+  "plan_sha256": "8a9f135b76f9ead5023b82660431726c53153ee312d383a8a65ef19d386d3c8f",
+  "controls": {
+    "red": {
+      "left_color": "red",
+      "correct": true,
+      "measured_and_observed_tokens": 942,
+      "source_sha256": "167562c2543f625d3999a13944ed1f3805272f6831b52029bdd2029dd1c7974d"
+    },
+    "blue": {
+      "left_color": "blue",
+      "correct": true,
+      "measured_and_observed_tokens": 942,
+      "source_sha256": "a03da8d993c61ad3089da490a18971141350271cc53f76c0350167b1bffb74ae"
+    },
+    "invalid_input_rejected": true,
+    "transparent_composited_white": true,
+    "scaled_1536x512_to_768x256": true,
+    "rejected_9_megapixels": true,
+    "session_restored": true,
+    "harbor_decoder_image": "sha256:eb288f6b0e70dfc307bde6edff918bce5c6412e0fe777b97d7fc0934aa718a22",
+    "harbor_and_ladder_snapshot_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285",
+    "live_observatory_snapshot_matched": true
+  },
+  "cohorts": [
+    {
+      "task": "status-board-visual",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "board-visual-60-v1",
+      "protocol_sha256": "b5a1cd2b4a5b1196c7be62c2b0c9a9baeabb62b5b000ec376614d6bbc9c65f99",
+      "run": "board-431-visual-glimmer-001",
+      "campaign_inputs_sha256": "e8a589c7c72526d5e0b28b460364db8b4df95030fa9979edd1e1051718caab81",
+      "fixture_sha256": "1b69e487bee6f7f42c0168bb1c599875082843f10fbc840b4951387e42faa469",
+      "prefix_request_sha256": "e4e9cd25bfdc2e3ce97bb92a3942d50cd5c932904bc841b97694764056929108",
+      "blind_review": {
+        "interpretation": "Paused, busy, ready, idle, offline. No blocking ambiguity. Public tests leave stability, duplicates and input preservation open to private checks.",
+        "review_sha256": "8b042516a3543883ad61c7ba4729a14555156e9a054635c69470fc9c33743722",
+        "first_solution_sha256": "3cb5b9c8cb601cb772f463529eb5f1e968033b151da61f4f0e64f34e424be512",
+        "isolated_reference_pass": true,
+        "unchanged_and_public_only_rejected": true
+      },
+      "model_load_s": 6.641,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 17.082,
+          "agent_s": 15.375,
+          "verification_s": 0.405,
+          "clean": true,
+          "canonical_pass": true,
+          "behavioral_pass": true,
+          "handoff_review": "accepted",
+          "interventions": 0,
+          "model_calls": 6,
+          "completion_tokens": 1891,
+          "first_prompt_tokens": 3871,
+          "first_cached_tokens": 3870,
+          "max_absolute_count_delta": 0,
+          "views": [
+            {
+              "event": "tool-002",
+              "source_sha256": "265484f4769ec4948201abf3b060b3de583fa9ef1480a90c5c714773d7463f8b",
+              "png_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285",
+              "size": [
+                600,
+                240
+              ],
+              "read_ms": 319.2
+            }
+          ],
+          "attached": [
+            {
+              "request": 3,
+              "observation": "o0002",
+              "cached_tokens": 4617,
+              "prompt_tokens": 5062,
+              "preparation_ms": 44.4,
+              "prompt_ms": 472.493
+            },
+            {
+              "request": 4,
+              "observation": "o0002",
+              "cached_tokens": 5932,
+              "prompt_tokens": 6052,
+              "preparation_ms": 47.5,
+              "prompt_ms": 171.07
+            },
+            {
+              "request": 5,
+              "observation": "o0002",
+              "cached_tokens": 6336,
+              "prompt_tokens": 6784,
+              "preparation_ms": 52.0,
+              "prompt_ms": 248.67
+            },
+            {
+              "request": 6,
+              "observation": "o0002",
+              "cached_tokens": 6889,
+              "prompt_tokens": 7353,
+              "preparation_ms": 61.3,
+              "prompt_ms": 259.256
+            }
+          ],
+          "patch_sha256": "bfd74cc83b5a0a5cf12a43463e221acb559efdbe73099d94226fd21f38a9bab2",
+          "handoff_sha256": "8e51c28cda6675b548a3b067dc191a4d88942dbeee0bc1337c8307fcfcde85fe"
+        },
+        {
+          "seed": 43102,
+          "ready_s": 10.782,
+          "agent_s": 9.058,
+          "verification_s": 0.4,
+          "clean": true,
+          "canonical_pass": true,
+          "behavioral_pass": true,
+          "handoff_review": "accepted",
+          "interventions": 0,
+          "model_calls": 5,
+          "completion_tokens": 1200,
+          "first_prompt_tokens": 3871,
+          "first_cached_tokens": 3869,
+          "max_absolute_count_delta": 0,
+          "views": [
+            {
+              "event": "tool-002",
+              "source_sha256": "265484f4769ec4948201abf3b060b3de583fa9ef1480a90c5c714773d7463f8b",
+              "png_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285",
+              "size": [
+                600,
+                240
+              ],
+              "read_ms": 317.3
+            }
+          ],
+          "attached": [
+            {
+              "request": 3,
+              "observation": "o0002",
+              "cached_tokens": 4383,
+              "prompt_tokens": 4828,
+              "preparation_ms": 43.4,
+              "prompt_ms": 344.408
+            },
+            {
+              "request": 4,
+              "observation": "o0002",
+              "cached_tokens": 5293,
+              "prompt_tokens": 5413,
+              "preparation_ms": 44.8,
+              "prompt_ms": 162.018
+            },
+            {
+              "request": 5,
+              "observation": "o0002",
+              "cached_tokens": 5673,
+              "prompt_tokens": 6131,
+              "preparation_ms": 53.4,
+              "prompt_ms": 261.122
+            }
+          ],
+          "patch_sha256": "77352be160d6380bc33a2febd78a1a8ca65266f637a6d47892cd3da983d3d466",
+          "handoff_sha256": "97c637430714fd0291f8202b8db556326947b440d1965dacbe8d07951a211c7c"
+        },
+        {
+          "seed": 43103,
+          "ready_s": 13.648,
+          "agent_s": 11.915,
+          "verification_s": 0.394,
+          "clean": true,
+          "canonical_pass": true,
+          "behavioral_pass": true,
+          "handoff_review": "accepted",
+          "interventions": 0,
+          "model_calls": 6,
+          "completion_tokens": 1483,
+          "first_prompt_tokens": 3871,
+          "first_cached_tokens": 3868,
+          "max_absolute_count_delta": 0,
+          "views": [
+            {
+              "event": "tool-002",
+              "source_sha256": "265484f4769ec4948201abf3b060b3de583fa9ef1480a90c5c714773d7463f8b",
+              "png_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285",
+              "size": [
+                600,
+                240
+              ],
+              "read_ms": 318.2
+            }
+          ],
+          "attached": [
+            {
+              "request": 3,
+              "observation": "o0002",
+              "cached_tokens": 4622,
+              "prompt_tokens": 5067,
+              "preparation_ms": 49.2,
+              "prompt_ms": 340.279
+            },
+            {
+              "request": 4,
+              "observation": "o0002",
+              "cached_tokens": 5374,
+              "prompt_tokens": 5682,
+              "preparation_ms": 47.7,
+              "prompt_ms": 223.631
+            },
+            {
+              "request": 5,
+              "observation": "o0002",
+              "cached_tokens": 5918,
+              "prompt_tokens": 6037,
+              "preparation_ms": 54.1,
+              "prompt_ms": 166.71
+            },
+            {
+              "request": 6,
+              "observation": "o0002",
+              "cached_tokens": 6358,
+              "prompt_tokens": 6750,
+              "preparation_ms": 61.3,
+              "prompt_ms": 239.908
+            }
+          ],
+          "patch_sha256": "bc720b40ba47b9b5bfe6d7e0711ad70f7d127a866c68ea59e321962480c0fd09",
+          "handoff_sha256": "3334ac30c4dddeecd8840e8b479d03cd1bfed88d20b6221fc68d67cd81f32e60"
+        }
+      ],
+      "projector_sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
+      "backend_image_decode_ms": [
+        83,
+        79,
+        76
+      ]
+    },
+    {
+      "task": "status-board-text",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "board-text-60-v1",
+      "protocol_sha256": "8f4eed8db48f0a5af9ae431c7463d320906753196b98396260fe28d0a711b647",
+      "run": "board-431-text-glimmer-001",
+      "campaign_inputs_sha256": "21f5384e0b7a267d7b7554fc14376ee6780d7919c0b7787108c699549bdbb01a",
+      "fixture_sha256": "8cbab83e8d39784e6d0eb318d950b04edd8e8b59e79ab076a1120573ef5bb638",
+      "prefix_request_sha256": "f1118f19b1156d248288c3d2d90d25b1496fb9f557b34d728f2c848f23a1d0ee",
+      "blind_review": {
+        "interpretation": "Paused, busy, ready, idle, offline. No blocking ambiguity. Public tests leave stability, duplicates and input preservation open to private checks.",
+        "review_sha256": "c9ea460aca44f1b52c0f2a9c5f91a78c44e4dc406a79dbe10519fb5000d02c8d",
+        "first_solution_sha256": "de450c4f66ee3b072a51ea44ee0c3581c7194f9a5ae6aba0ff029cce4d32e806",
+        "isolated_reference_pass": true,
+        "unchanged_and_public_only_rejected": true
+      },
+      "model_load_s": 5.665,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 9.556,
+          "agent_s": 7.871,
+          "verification_s": 0.372,
+          "clean": true,
+          "canonical_pass": true,
+          "behavioral_pass": true,
+          "handoff_review": "accepted",
+          "interventions": 0,
+          "model_calls": 4,
+          "completion_tokens": 1106,
+          "first_prompt_tokens": 3740,
+          "first_cached_tokens": 3739,
+          "max_absolute_count_delta": 0,
+          "views": [],
+          "attached": [],
+          "patch_sha256": "db9891778185d8750077c704c4a3586ed4f9c116aeaa99a698aff49d0cf6a198",
+          "handoff_sha256": "9f708b1209ff7040721798a52ffbcfa5038214f9a2a52fc78d2a9875a06b7f5c"
+        },
+        {
+          "seed": 43102,
+          "ready_s": 12.859,
+          "agent_s": 11.26,
+          "verification_s": 0.38,
+          "clean": true,
+          "canonical_pass": true,
+          "behavioral_pass": true,
+          "handoff_review": "accepted",
+          "interventions": 0,
+          "model_calls": 6,
+          "completion_tokens": 1496,
+          "first_prompt_tokens": 3740,
+          "first_cached_tokens": 3738,
+          "max_absolute_count_delta": 0,
+          "views": [],
+          "attached": [],
+          "patch_sha256": "5c7552bf5306e9fa24b6509173f059ea1ac6419f3f4ceda330b23297889af88d",
+          "handoff_sha256": "557a4b773c9eb900ac8d03d69bc15a315ed592669668a0046daecc2350075395"
+        },
+        {
+          "seed": 43103,
+          "ready_s": 9.929,
+          "agent_s": 8.136,
+          "verification_s": 0.4,
+          "clean": true,
+          "canonical_pass": true,
+          "behavioral_pass": true,
+          "handoff_review": "accepted",
+          "interventions": 0,
+          "model_calls": 4,
+          "completion_tokens": 1095,
+          "first_prompt_tokens": 3740,
+          "first_cached_tokens": 3737,
+          "max_absolute_count_delta": 0,
+          "views": [],
+          "attached": [],
+          "patch_sha256": "aac9841dab6bbe1a2e7095823afa00d6a2c912b4c29e5fcb0bc003a21495397b",
+          "handoff_sha256": "fb8007d037fe5fd7bebdfee3d1c2acf34bf8def62ec7d7c30fa60be5dc5afbc5"
+        }
+      ]
+    }
+  ]
+}

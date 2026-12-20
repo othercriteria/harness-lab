@@ -175,6 +175,23 @@ class PrefixWarmupTests(unittest.TestCase):
 
 
 class ScoredRequestTests(unittest.TestCase):
+    def test_public_warmup_and_profile_agree(self):
+        from harness_lab.inference.prefix_warmup import current_request
+        from harness_lab.tools import vision
+
+        root = Path(__file__).resolve().parents[1]
+        profile = "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+        for arm in ("visual", "text"):
+            protocol = f"board-{arm}-60-v1"
+            enabled = arm == "visual"
+            request = current_request(
+                root, f"status-board-{arm}", protocol, profile, 43101
+            )
+            self.assertEqual(request["tools"].count(vision.TOOL), int(enabled))
+            self.assertEqual("view_image" in request["messages"][0]["content"], enabled)
+            self.assertNotIn("image_ref", json.dumps(request))
+            self.assertNotIn("data:image", json.dumps(request))
+
     def test_current_ladder_prefixes_include_live_tools_and_public_brief(self):
         from harness_lab.inference.prefix_warmup import current_request
         from harness_lab.runtime.coding_agent import bash_tool

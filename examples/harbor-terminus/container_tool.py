@@ -75,39 +75,16 @@ def starter_command(command, timeout, runner):
     return result
 
 
-def decode_png(data):
-    import base64
-    import hashlib
-    import io
-    import site
-
-    # -IS excludes the workspace, user site, site hooks and .pth execution.
-    sys.path.extend(site.getsitepackages())
-    from PIL import Image
-
-    with Image.open(io.BytesIO(data), formats=["PNG"]) as image:
-        if image.width * image.height > 8_000_000 or getattr(
-            image, "is_animated", False
-        ):
-            raise ValueError("Expected one PNG frame of at most 8 megapixels")
-        original = image.size
-        rgba = image.convert("RGBA")
-        view = Image.new("RGB", original, "white")
-        view.paste(rgba, mask=rgba.getchannel("A"))
-        view.thumbnail((768, 768), Image.Resampling.LANCZOS)
-        return dict(
-            source_sha256=hashlib.sha256(data).hexdigest(),
-            source_size=original,
-            source_bytes=len(data),
-            size=view.size,
-            rgb=base64.b64encode(view.tobytes()).decode("ascii"),
-        )
-
-
 def bounded_decode(data):
     # The decoder runs after dropping privileges. Contain native failures and
     # bound its output before forwarding anything through docker exec.
+    import site
     import tempfile
+
+    from harness_lab.tools.png_decoder import decode_png
+
+    # -IS excludes the workspace, user site, site hooks and .pth execution.
+    sys.path.extend(site.getsitepackages())
 
     if ctypes.CDLL(None).prctl(38, 1, 0, 0, 0) != 0:  # PR_SET_NO_NEW_PRIVS
         raise RuntimeError("Cannot restrict image decoder")
