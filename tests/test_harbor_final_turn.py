@@ -24,6 +24,55 @@ class HarborFinalTurnTests(unittest.TestCase):
             workdir="/app",
         )
 
+    def test_remote_read_records_time_after_dispatch_without_a_local_generation(self):
+        from harness_lab.tools.read_file import read, verify_receipt
+
+        (self.output / "notes").write_text("first\nsecond\n")
+        self.env.agent_deadline = 100
+        now = Mock(return_value=90)
+
+        def remote(mode, args):
+            self.assertEqual(mode, "read_file")
+            self.assertEqual(
+                args, dict(path="notes", start_line=2, max_lines=200, reread=False)
+            )
+            now.return_value = 93.5
+            return read(self.output, args)
+
+        action = dict(
+            tool="read_file", arguments=dict(path="/workspace/notes", start_line=2)
+        )
+        with (
+            patch.object(self.env, "remote", side_effect=remote),
+            patch.object(self.worker.time, "monotonic", now),
+        ):
+            visible = self.env.execute(action)
+        self.assertEqual(visible["output"], "second\n")
+        self.assertEqual(visible["remaining_agent_seconds"], 6.5)
+        prefix = self.output / action["read_receipt"]
+        verify_receipt(prefix)
+        request = json.loads(prefix.with_suffix(".request.json").read_text())
+        result = json.loads(prefix.with_suffix(".result.json").read_text())
+        self.assertIsNone(request["workspace_generation"])
+        self.assertEqual(result["wall_seconds"], 3.5)
+        self.assertEqual(result["visible"], visible)
+
+    def test_failed_read_receipt_cannot_publish_a_citation_or_count_a_read(self):
+        action = dict(tool="read_file", arguments=dict(path="notes"))
+        usage = self.output / "read-usage.json"
+        before = usage.read_bytes()
+        (self.output / "tool-001.result.json").touch()
+        with (
+            patch.object(self.env, "remote", return_value=dict(returncode=1, output="missing")),
+            self.assertRaises(FileExistsError),
+        ):
+            self.env.execute(action)
+        self.assertTrue((self.output / "tool-001.request.json").exists())
+        self.assertNotIn("read_receipt", action)
+        self.assertEqual(self.env.read_tools, {})
+        self.assertEqual(self.env.read_usage.direct_reads, 0)
+        self.assertEqual(usage.read_bytes(), before)
+
     def test_draft_bytes_only_on_stdin_after_a_rejected_write(self):
         args = {"path": "/tmp/test $(exit 3)", "content": "quoted '$(exit 2)'\r\n"}
         write = dict(command="write_file", tool="write_file", arguments=args)

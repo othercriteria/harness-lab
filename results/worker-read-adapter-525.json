@@ -1,0 +1,151 @@
+{
+  "application_scope": "Direct application refused on synthetic mini_bootstrap input. Applied to exact reduced tree, checked all receiving dependencies against the pinned Git base and transferred only the reviewed new test by digest and exclusive creation.",
+  "receiving_snapshot": "089f6eaef28d54385ca2bfac66827a4d2a85fb4f85b58c97b951f15ee8055858",
+  "issue": 525,
+  "plan": {
+    "reduced_tree": "Import-only mini_bootstrap shim replaces the optional mini-SWE-agent dependency for isolated tests.",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "4a1facce0e7c40c26f03b1965638345f061a71eb",
+    "brief": "Add focused standard unittest characterization of native IsolatedEnvironment.execute for read_file, writing only tests/test_read_adapter.py. Use a temporary workspace with a long enough file and inert history controlling prior_file_read and read_sources. Exercise first read, visible duplicate with suppression on and off, explicit reread, no longer visible or changed range, and missing file. Verify visible payload and selected observation ID, request/result pairing and cumulative counters on disk. Keep tests concise, assert observable behavior, no shell or model calls. Do not test history internals or mock the adapter. The reduced tree supplies a mini_bootstrap import shim only, never rely on it in the test. Run python -BS -m unittest tests.test_read_adapter and report scope.",
+    "admission": "Bounded internal dogfooding for #525 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "read-adapter-525": [
+        240,
+        10,
+        52501
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/call_budget.py": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+      "harness_lab/context/__init__.py": "eb676febc67bf8debdb5ef0eb52dc00f9643d6aa76fa46692b2a55f96aee38d6",
+      "harness_lab/context/history.py": "6c3dc6f2e1dee4f329a5552b7a939cd2006a006fc2d67f5d9b5b5dbf37ca07a2",
+      "harness_lab/evidence/__init__.py": "7c07d0a81567b844121118124b5830908498e5ce18d3d2bd1c991437de929b3d",
+      "harness_lab/evidence/citations.py": "a649b7369dee40deac142a47b91afcc552e1dc2a6c0b2998c0822a94e78005b4",
+      "harness_lab/evidence/contract.py": "d0b176c7796fde0eeb9e8f0b5ecfc8c1175ad2a876b5ca26d44a8feb2f772088",
+      "harness_lab/evidence/reads.py": "751490437d20f28b434359f4de77450a57f01d4724b1dfdc0cbe6360030e7bd7",
+      "harness_lab/inference/__init__.py": "972e90b099b29e3da16b198867108b67ab253eb4621f3720c139e86a5add8875",
+      "harness_lab/inference/http.py": "ee821dbdee80375edc17abd7b38df06acc483f0500a8a55d46ada20d1ae63b44",
+      "harness_lab/inference/preloop.py": "fc97cf0f3a050e56101c114e966ba581182707e8d8cd7d5c09f0bee59e2d24c9",
+      "harness_lab/inference/recovery_policy.py": "331d12d1d0b7aefd34ee1109d388e860b6a4bab481f5dcb3912250ef10eeb9fc",
+      "harness_lab/inference/sampling.py": "0d7aecd5d150ab200d2dc9fc3e32be051362f9e57569bfc0c0be14bd16bbdea4",
+      "harness_lab/runtime/__init__.py": "d0f6aa92f773663fbceec3bb9018ad9a5a348d5eb475a2e474510713a5333e0f",
+      "harness_lab/runtime/coding_agent.py": "d53d2f3babf9a049dabfad06987277428b7880c65a5b9b2d8b7e39d8f44f2589",
+      "harness_lab/runtime/control.py": "5558399e1805e4c74d7900c1dc815f8d2e0f031e07de6b608737863e6388782d",
+      "harness_lab/runtime/mini_bootstrap.py": "e35563ccadf83740457cd72601861ffb1b0f91a33106cd762d8a87a84579bcf3",
+      "harness_lab/runtime/paths.py": "b819c0d8819a2acafc0dca0791d2aa2b50eea3218f39702907f7eb98ddeeb9a5",
+      "harness_lab/runtime/protocol.py": "cc1ecf13bfeec710b6fb55e44f23f76f6b17f1dd2e522055bf672ce0f4dbcf34",
+      "harness_lab/runtime/sandbox.py": "4b4310d8b3704cb9384fa39d3f6fdf3884224dd2ecf3fc2fb9c59e526ee6f960",
+      "harness_lab/runtime/store_view.py": "65b3aaf233470d615cf58a72cefdf05dab9048a7962d52ada2f4636602cfa09f",
+      "harness_lab/strict_json.py": "b118f9710f32a51e8fedf3c2483899796b9105d5ee9351ad5c7436d2d1bf8b34",
+      "harness_lab/tools/__init__.py": "a40b17bba9fb92f3541399df922e4db14102cfe1e304c4775b0d10d8ff46759f",
+      "harness_lab/tools/command_timeout.py": "0ed12089a94e435a710daa788b2c9f3c3eb717f1a4573b00faefb819102f2cb4",
+      "harness_lab/tools/definition.py": "4db6582f7f1b462ed7bc79ddf506ece940cc0e2ae312c8fb5e8e2e655f09e047",
+      "harness_lab/tools/finish_attempt.py": "c2b39f1ffd61c4287ab1c756f0b390877ce02fd9a9377e6e5fb1361e51e2ff07",
+      "harness_lab/tools/menu.py": "67b571842659c260c010faf491319b2818f9f18af17494e0ee449bf629b656a6",
+      "harness_lab/tools/observation.py": "108131977cff76d79e3a24028c3c4afbf0bf0d07c7a8112d56d507ae09ac30fb",
+      "harness_lab/tools/read_file.py": "67ef76de6a55430e124bbe873093f2aa57edbf83622c6bc5f7b80368276053d8",
+      "harness_lab/tools/run_checks.py": "af7462ec7851ec36bb1b2f2e522674471584ecdab6e0c866b4457ea2d550673c",
+      "harness_lab/tools/spec_blocker.py": "e230df89b2dc671b9988e78ca6306508d11d053e4e2bec61cf537b4f087396e9"
+    },
+    "writes": [
+      "tests/test_read_adapter.py"
+    ],
+    "checker_sha256": "1a13e346b5424b5fbf4ac2c536821bce15de47b864e2906d9b86f5bd4fb10011"
+  },
+  "worker": {
+    "job_id": "7b4b3c77a1a14cb7b6f70e15f733a790",
+    "package_id": "0be936a6c93a7c6026fc848eaf9d1f4ca0cfcc0a418b8e5b843532f2df81945f",
+    "snapshot_id": "5ccee3e10c9c248c7a5badcb0810284102d71d65b8bc5ac32ad45c1f5ab5c678",
+    "artifact_sha256": "d0382d1830bdbeca23b7e5743740de2d3eaca446e541842b896407aa1415e102",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "6f0b2e344a6412e1d39a10e360910f87607d832830bd8654496ceddc9d4e155d",
+    "seed": 52501,
+    "runtime": "9f6115f815a7085e2e10b0f0c350be4253b70f69708b2eacac7cc2513c249870",
+    "summary_sha256": "ce03c2aa22aa8746519106b828b502ff0b287d001ea5cea38659ecfd2c0a4290",
+    "server_sha256": "f5a1347ba9a3941f0c98a3a0a20777b0f3124e43afad93aed5b2f7d1ea56054f",
+    "protocol_sha256": "90c0de5127d2bc331f9d6eb6fad425465f0f9afd958d8a03a2e6ccb2018d3aa1",
+    "request_sha256": "28634e83813107549ff536b91eab59eda79c2e7fb7e2491d43874d656ef52da1",
+    "seconds": {
+      "dispatch": 85.972,
+      "load": 5.42,
+      "weights": 0.001,
+      "task": 77.298,
+      "verification": 0.348
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 20,
+      "completion_tokens": 7925,
+      "prompt_tokens": 293521
+    },
+    "task_limit_s": 240,
+    "verification_reserve_s": 10,
+    "dispatch_limit_s": 480,
+    "classification": "useful_work",
+    "plan_sha256": "450af5f34397e301cba7c87f8515b7ed8d9c6fd68ccc13938734416103314cf1",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Added tests/test_read_adapter.py (7 standard-unittest cases) characterizing native IsolatedEnvironment.execute read_file: first read, visible duplicate with deduplication on/off, explicit reread, no-longer-visible and changed range/file, and missing file; asserts visible payload, observation ID, paired receipts, and on-disk cumulative counters. All 7 pass.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0023",
+          "supports": "Final run after the fixture fix: python -BS -m unittest tests.test_read_adapter -v, 7 tests OK, exit 0."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0024",
+          "supports": "No mini_bootstrap/shell/model/mock usage found in the test (only a docstring mention); tests/ contains only test_read_adapter.py."
+        }
+      ],
+      "unverified": [],
+      "blocker": null
+    },
+    "submitted": {
+      "tests/test_read_adapter.py": "8428507f11990902fae9ea0f53bd83bffc24f2d5a48a49ee0cc95e18e76d75b3"
+    },
+    "applied": {
+      "tests/test_read_adapter.py": "2194c64ecd74c432ce0a644ae9da8273ed85af2785cfdc7d00a89c2e37847c73"
+    }
+  },
+  "review": {
+    "job_id": "7b4b3c77a1a14cb7b6f70e15f733a790",
+    "package_id": "0be936a6c93a7c6026fc848eaf9d1f4ca0cfcc0a418b8e5b843532f2df81945f",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "952b9f063f06bcbf0d91b383b8d0e8abfb0d09ce91b871c5621ffd8d466f93b2",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Condensed seven cases into five tests, reused receipt and range helpers, distinguished request, tool and observation IDs, tested the actual default and added multibyte accounting and reread linkage.",
+    "verification": "Reviewed the test source and both cited observations. All seven proposed tests passed in isolation. Rechecked the consolidated suite in isolation before application. Both isolated runs used an import-only mini_bootstrap replacement. The full checkout uses the pinned dependency.",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "0f6cb91bb49186f87f08154367821ab32f071dd6c8da08cfc7f08ebc7e20b544",
+  "isolated_recheck": {
+    "source": "a0e57e2ffb2a5e6a9f9fe2a6bc414ca47d791baec246e30ea0ae1e6b836401bd",
+    "check": "1a13e346b5424b5fbf4ac2c536821bce15de47b864e2906d9b86f5bd4fb10011",
+    "grade": "fec70208dc87f516de873ceb398e0cde08cae88f130ce241b2cf6cbf4b978032"
+  },
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "native read adapter test cases, inert history, paired receipts and usage assertions"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "consolidated the native tests, added Harbor clock coverage, extracted the shared read operation and checked replay parity"
+    }
+  ]
+}

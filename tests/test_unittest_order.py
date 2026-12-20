@@ -117,6 +117,7 @@ class ScanRepoTest(unittest.TestCase):
             "test_harbor_worker_warmup",
             "test_offline_prompt",
             "test_pressure_recovery",
+            "test_read_adapter",
             "test_static_review",
             "test_worker_menu",
             "test_tool_definitions",
