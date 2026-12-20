@@ -14,6 +14,7 @@ from harness_lab.observatory.server import (
     RunCatalog,
 )
 from harness_lab.observatory.stops import format_stop, limit_reason
+from harness_lab.observatory.terminus import terminus_cost
 
 # Recorded aliases of the four local artifacts admitted to the Harbor panel.
 # A LiteLLM provider prefix selects a client transport in these trials.
@@ -438,11 +439,14 @@ class HarborSource(Evidence):
         raw, clipped = self.text(root / "trajectory.json", 16 * 1024 * 1024)
         note = None
         steps = []
+        totals = None
         if clipped:
             note = "Native trajectory exceeds the 16 MiB viewer limit."
         elif raw:
             try:
-                candidates = json.loads(raw)["steps"]
+                trajectory = json.loads(raw)
+                candidates = trajectory["steps"]
+                totals = trajectory.get("final_metrics")
                 if not isinstance(candidates, list) or not all(
                     isinstance(step, dict) for step in candidates
                 ):
@@ -453,6 +457,8 @@ class HarborSource(Evidence):
         else:
             note = None
         summary = self.trace_summary(root)
+        if runner == "Terminus-2" and summary.get("result_recorded"):
+            summary["terminus_cost"] = terminus_cost(root.parent, steps, totals)
         if not note and not steps:
             note = (
                 f"No {runner} trajectory steps were recorded."

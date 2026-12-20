@@ -45,6 +45,7 @@ CASES = (
     "tests.test_observe_assignments",
     "tests.test_observe_example",
     "tests.test_observe_harbor",
+    "tests.test_terminus_cost",
     "tests.test_observe_snapshots",
     "tests.test_harbor_registration",
     "tests.test_harbor_overlay",

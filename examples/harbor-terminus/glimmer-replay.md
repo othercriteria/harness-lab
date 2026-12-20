@@ -24,7 +24,11 @@ We compiled each transferred source with both compilers in a fresh offline conta
 
 ## A successful retry can hide substantial cost
 
-The async Terminus trajectory reports 21 episodes, 21 request times and 36,676 output tokens. The single-slot server recorded **22 scored generations and 65,727 tokens**. The difference exactly matches a 268-second generation that used the entire remaining context (3,717 input plus 29,051 output tokens). Harbor logged an output-length error and recovered. The model metadata’s 8,192 output figure did not impose a wire limit here. The wall clock includes the work. Adding up trajectory tokens misses 44% of it. [Accounting follow-up](https://github.com/othercriteria/harness-lab/issues/483)
+The async Terminus trajectory reports 21 episodes, 21 request times and 36,676 output tokens. The single-slot server recorded **22 scored generations and 65,727 tokens**. The difference exactly matches a 268-second generation that used the entire remaining context (3,717 input plus 29,051 output tokens). Harbor logged an output-length error and recovered. The model metadata’s 8,192 output figure did not impose a wire limit here. The wall clock includes the work. Adding up trajectory tokens misses 44% of it. [Compare the counts in Observatory](README.md#compare-terminus-2-output-counts)
+
+Replaying the three recorded intervals through the [accounting check](../../harness_lab/observatory/terminus.py) reproduced this gap and matched all 9 Coq and 7 Rust/C generations. The 268.024 seconds measure decoding alone. To exercise the same distinction with small synthetic receipts, run `python3 -BS -m unittest tests.test_terminus_cost` from the checkout root.
+
+The [0.27.0](https://pypi.org/project/harbor/0.27.0/) and [0.30.0](https://pypi.org/project/harbor/0.30.0/) wheels contain identical `harbor/agents/terminus_2/terminus_2.py` files. The controller appends a request duration after the chat call returns. When that call raises an output-length error, recovery can issue another query before an episode is recorded. This source check leaves the end-to-end behavior of the newer dependencies for [the controller rehearsal](https://github.com/othercriteria/harness-lab/issues/481).
 
 ## Repeat the comparison
 
