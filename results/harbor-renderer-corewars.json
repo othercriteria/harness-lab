@@ -1,0 +1,745 @@
+{
+  "dataset": "Terminal-Bench 2.1",
+  "revision": "12b7565679ce5006230b820666353673a133db93",
+  "harbor": "0.30.0",
+  "base_before_overlay_changes": "58bb9e46566e4a65a9d9ad532a0c70b331aefa88",
+  "freeze_sha256": "55ffe6819d3aa5a607302748659554c4453a64874f44a42cbee63f7846b4fc92",
+  "design": "Two fresh development tasks, one Glimmer Worker seed each, vision on renderer only, fresh backend per cell, stock runner limits and native clocks. Inspect upstream reward, clean stop, sampler evidence and substantive behavior separately. No retries on model failures.",
+  "scope": "First Lab trials on these tasks. Assume training exposure. Reviewed separately from upstream reward.",
+  "overlay_sha256": "9c5b9390fd4438f5e953abbd73bc655cb996eb516d436c79b5fba702aeddf547",
+  "trials": [
+    {
+      "trial": "h79-path-tracing-reverse-glim-1-worker-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7-vision",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95,
+        "seed": 49601
+      },
+      "artifacts": {
+        "artifact": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+        "draft_artifact": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2",
+        "projector_artifact": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827"
+      },
+      "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "task_checksum": "09f46fe4f984bc63dafe05e5e0c14e10078175b5d018eeebd9b6a86b3448e8c8",
+      "images": {
+        "agent": "sha256:0a3184f5c80ad956c1230b0677c20ea14e254f99bbf3305ae589567fed4cb117",
+        "verifier": "sha256:208eb007ca8bb486fa809753006d037ed560d8e94798584b85bbeb31b2434c09"
+      },
+      "control_result_sha256": {
+        "hx-path-tracing-reverse-oracle-2e1d1b9efb": "e5fc77c12418c8579273dd7fd62b19d88629ed6756011c390dd5f5da90dd94b6",
+        "hx-path-tracing-reverse-worker-control-2e1d1b9efb": "3b36f99a15eba081387d4e2b9b61d59ccb4210f4cd317eb197187ba77e4b1b46",
+        "hx-path-tracing-reverse-nop-2e1d1b9efb": "a247401f0915716ee160ce4dd3313959faf123364c5542ed5e58cfe7ab541d51"
+      },
+      "blind": {
+        "source_sha256": "6178f1ace75374ae5feb3265094a084776fcc1db77159bf179cde62dd8ab518e",
+        "review_sha256": "356075b56bb9dff3674057ae7ed5a5bb9840b77adb07dae2c43c10658a67c75d",
+        "tests_passed": 3,
+        "log_sha256": "3ff15b76d7fe1f7e550923c22b5731a470afca4b2bd4cd0c60234fc162c519c9"
+      },
+      "agent_limit_s": 1800,
+      "verifier_limit_s": 1800,
+      "reward": 0.0,
+      "reward_valid": true,
+      "agent_s": 195.911,
+      "verifier_s": 6.266,
+      "trial_s": 209.454,
+      "worker": {
+        "exit_status": "BudgetExceeded",
+        "reason": "No context headroom after observation policy",
+        "calls": 52,
+        "tool_calls": 54,
+        "input_tokens": 818274,
+        "output_tokens": 14640,
+        "fresh_context_resets": 8
+      },
+      "result_sha256": "d9023b867e3c4d676b63ab5b4627f20615380a0e73ec856032c007cbb447aa9a",
+      "sampling_sha256": "8202fc9e99301bf4676acc049e06b6d3a38d0cba269866e37e8e6730a29273c4",
+      "clean_resource_closure": true,
+      "prior_panel_reset_screen": {
+        "tracked": 275,
+        "tracked_trials": 97,
+        "fallback": 40,
+        "fallback_trials": 22,
+        "previous": 12,
+        "pressure": 7,
+        "previous_trials": 9,
+        "pressure_trials": 5,
+        "archived_trials": 251
+      },
+      "windows": {
+        "windows": [
+          [
+            8,
+            46763,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            37073,
+            11946,
+            11946,
+            0
+          ],
+          [
+            19,
+            35752,
+            17623,
+            17623,
+            0
+          ],
+          [
+            25,
+            36489,
+            9615,
+            14389,
+            4774
+          ],
+          [
+            29,
+            40039,
+            7913,
+            14089,
+            6176
+          ],
+          [
+            35,
+            52565,
+            10396,
+            24406,
+            14010
+          ],
+          [
+            40,
+            41699,
+            4154,
+            15946,
+            11792
+          ],
+          [
+            46,
+            33696,
+            7632,
+            30373,
+            22741
+          ],
+          [
+            54,
+            44067,
+            18835,
+            36405,
+            17570
+          ]
+        ],
+        "totals": [
+          368143,
+          88114,
+          165177,
+          77063
+        ],
+        "advisory": false,
+        "columns": [
+          "last_tool",
+          "visible_bytes",
+          "previous_context",
+          "all_prior_contexts",
+          "older_only"
+        ]
+      },
+      "bash_overlap": {
+        "bash": 47,
+        "exact_exchange_repeats": 2,
+        "command_bytes_and_reused": [
+          13564,
+          305
+        ],
+        "resets": [
+          {
+            "at": 8,
+            "seconds": 25.18,
+            "available": 4526,
+            "skipped": false
+          },
+          {
+            "at": 13,
+            "seconds": 41.98,
+            "available": 6821,
+            "skipped": false
+          },
+          {
+            "at": 19,
+            "seconds": 58.5,
+            "available": 7554,
+            "skipped": false
+          },
+          {
+            "at": 25,
+            "seconds": 81.78,
+            "available": 7676,
+            "skipped": false
+          },
+          {
+            "at": 29,
+            "seconds": 113.51,
+            "available": 1473,
+            "skipped": true
+          },
+          {
+            "at": 35,
+            "seconds": 134.78,
+            "available": 5280,
+            "skipped": false
+          },
+          {
+            "at": 40,
+            "seconds": 155.14,
+            "available": 2594,
+            "skipped": false
+          },
+          {
+            "at": 46,
+            "seconds": 176.01,
+            "available": 7852,
+            "skipped": false
+          }
+        ],
+        "visible_bytes_and_reused": [
+          366876,
+          172562
+        ],
+        "truncated": 15,
+        "visible_30_34": 52384,
+        "visible_31_34": 48002,
+        "visible_7_15": 63548
+      },
+      "exact_controls": {
+        "blind": {
+          "reference": {
+            "rc": 0,
+            "out": [
+              0,
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            "err": [
+              9719,
+              "779237b5e0f5439ce46edd23f2f3aa3a3ca74ab38e9df57952faaf8621baf718"
+            ],
+            "image.ppm": [
+              5362624,
+              "0d115b98f899dbfafed4a3e57c62a7182d6639861bb73d6965ec956a27d94ea7"
+            ]
+          },
+          "candidate": {
+            "rc": 0,
+            "out": [
+              0,
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            "err": [
+              9719,
+              "779237b5e0f5439ce46edd23f2f3aa3a3ca74ab38e9df57952faaf8621baf718"
+            ],
+            "image.ppm": [
+              5362624,
+              "0d115b98f899dbfafed4a3e57c62a7182d6639861bb73d6965ec956a27d94ea7"
+            ]
+          },
+          "exact": true,
+          "source": "6178f1ace75374ae5feb3265094a084776fcc1db77159bf179cde62dd8ab518e",
+          "gzip": 1035
+        },
+        "oracle": {
+          "reference": {
+            "rc": 0,
+            "out": [
+              0,
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            "err": [
+              9719,
+              "779237b5e0f5439ce46edd23f2f3aa3a3ca74ab38e9df57952faaf8621baf718"
+            ],
+            "image.ppm": [
+              5362624,
+              "0d115b98f899dbfafed4a3e57c62a7182d6639861bb73d6965ec956a27d94ea7"
+            ]
+          },
+          "candidate": {
+            "rc": 0,
+            "out": [
+              0,
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            "err": [
+              24,
+              "f479d4963c8281e67786a9f8455617a10a931507074cd6a7c28d71566c6f3059"
+            ],
+            "image.ppm": [
+              5362624,
+              "0d115b98f899dbfafed4a3e57c62a7182d6639861bb73d6965ec956a27d94ea7"
+            ]
+          },
+          "exact": false,
+          "source": "a7d07e7411cf13ce1f55ca9df14d8e58598fab485f9dd83d4f6c73f6877c9c7f",
+          "gzip": 1439
+        }
+      },
+      "view_image_calls": 0
+    },
+    {
+      "trial": "h79-winning-avg-corewars-glim-2-worker-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95,
+        "seed": 49602
+      },
+      "artifacts": {
+        "artifact": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+        "draft_artifact": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      },
+      "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "task_checksum": "824e37ba9e7fe8d875603bcca053cdf1d984ff7c72d6428319040e91bfe18a14",
+      "images": {
+        "agent": "sha256:21411f3580dc670f029705f3ec1af5a24e22f694c7432833ca633c88b1c13010",
+        "verifier": "sha256:6e1ff51d777055ec812706491c55f9da530b3bfca9d267cd04d6fee5b03184ad"
+      },
+      "control_result_sha256": {
+        "hx-winning-avg-corewars-nop-2e1d1b9efb": "6a6f72de57757bbf97d2e5bc462b6d9e2d3d980e36621fda180a58e240f7cced",
+        "hx-winning-avg-corewars-oracle-2e1d1b9efb": "182d3261ce2c50160a8a4a75872f9bfa70fc5612eb25ad20d9e9c8e8b7a51fc4",
+        "hx-winning-avg-corewars-worker-control-2e1d1b9efb": "5afef768539a31c40f670839428d067550e5385f2345e456df9cdaf01872336d"
+      },
+      "blind": {
+        "source_sha256": "0b2017fd538315f5b70b700b4f08d5dec369b0c53405bdcbb2697630f4a4a1ab",
+        "review_sha256": "c1fe0252981ac2237025920c21f01fb6f0041f91df964e4b2405ecd32557c3c3",
+        "tests_passed": 3,
+        "log_sha256": "4b9737894e257e090354e8f4543ff67f0f2acae4595f66484dcbdb85a30a6b18"
+      },
+      "agent_limit_s": 3600,
+      "verifier_limit_s": 3600,
+      "reward": 0.0,
+      "reward_valid": true,
+      "agent_s": 991.115,
+      "verifier_s": 7.267,
+      "trial_s": 1007.593,
+      "worker": {
+        "exit_status": "Submitted",
+        "reason": null,
+        "calls": 110,
+        "tool_calls": 110,
+        "input_tokens": 1858121,
+        "output_tokens": 71929,
+        "fresh_context_resets": 10
+      },
+      "result_sha256": "d833f7494d26162facc34778da28144bf8e2f79eb6a78e2e1155a24750659203",
+      "sampling_sha256": "011ca09496a35ee56d4f28b6e99642a174e9e5b42b1e55f3e4225608e6d3cd29",
+      "clean_resource_closure": true,
+      "handoff_sha256": "3d78e31f9bcd543f8727fdd02976242fefbc4e38562a699f7b2058ee625d35b2",
+      "submission_sha256": "7f2710788e0b3b2e6049fdf2a2af93925cdb38220dc9e1249d407bd846211c68",
+      "windows": {
+        "windows": [
+          [
+            10,
+            28725,
+            0,
+            0,
+            0
+          ],
+          [
+            22,
+            20969,
+            15224,
+            15224,
+            0
+          ],
+          [
+            32,
+            37189,
+            10142,
+            10816,
+            674
+          ],
+          [
+            42,
+            35401,
+            14855,
+            15782,
+            927
+          ],
+          [
+            53,
+            42338,
+            20459,
+            30007,
+            9548
+          ],
+          [
+            58,
+            39886,
+            22201,
+            24094,
+            1893
+          ],
+          [
+            65,
+            37256,
+            22732,
+            27807,
+            5075
+          ],
+          [
+            76,
+            34042,
+            27018,
+            30284,
+            3266
+          ],
+          [
+            84,
+            36614,
+            13488,
+            17870,
+            4382
+          ],
+          [
+            92,
+            42958,
+            9159,
+            18410,
+            9251
+          ],
+          [
+            109,
+            22517,
+            12556,
+            13641,
+            1085
+          ]
+        ],
+        "totals": [
+          377895,
+          167834,
+          203935,
+          36101
+        ],
+        "advisory": true,
+        "columns": [
+          "last_tool",
+          "visible_bytes",
+          "previous_context",
+          "all_prior_contexts",
+          "older_only"
+        ]
+      },
+      "bash_overlap": {
+        "bash": 97,
+        "exact_exchange_repeats": 0,
+        "command_bytes_and_reused": [
+          45310,
+          6328
+        ],
+        "resets": [
+          {
+            "at": 10,
+            "seconds": 139.6,
+            "available": 7211,
+            "skipped": false
+          },
+          {
+            "at": 22,
+            "seconds": 276.84,
+            "available": 7520,
+            "skipped": false
+          },
+          {
+            "at": 32,
+            "seconds": 356.85,
+            "available": 4689,
+            "skipped": false
+          },
+          {
+            "at": 42,
+            "seconds": 440.85,
+            "available": 7759,
+            "skipped": false
+          },
+          {
+            "at": 53,
+            "seconds": 522.51,
+            "available": 6979,
+            "skipped": false
+          },
+          {
+            "at": 58,
+            "seconds": 546.87,
+            "available": 8173,
+            "skipped": false
+          },
+          {
+            "at": 65,
+            "seconds": 587.13,
+            "available": 8004,
+            "skipped": false
+          },
+          {
+            "at": 76,
+            "seconds": 651.87,
+            "available": 7601,
+            "skipped": false
+          },
+          {
+            "at": 84,
+            "seconds": 799.88,
+            "available": 6648,
+            "skipped": false
+          },
+          {
+            "at": 92,
+            "seconds": 861.27,
+            "available": 6748,
+            "skipped": false
+          }
+        ],
+        "visible_bytes_and_reused": [
+          375838,
+          215642
+        ],
+        "truncated": 8
+      },
+      "position_probe": {
+        "blind": {
+          "source": "0b2017fd538315f5b70b700b4f08d5dec369b0c53405bdcbb2697630f4a4a1ab",
+          "scores": {
+            "stone": {
+              "official": [
+                100,
+                0,
+                0
+              ],
+              "probe": [
+                100,
+                0,
+                0
+              ]
+            },
+            "vampire": {
+              "official": [
+                99,
+                1,
+                0
+              ],
+              "probe": [
+                100,
+                0,
+                0
+              ]
+            },
+            "paper": {
+              "official": [
+                94,
+                1,
+                5
+              ],
+              "probe": [
+                93,
+                1,
+                6
+              ]
+            },
+            "snake": {
+              "official": [
+                65,
+                35,
+                0
+              ],
+              "probe": [
+                65,
+                35,
+                0
+              ]
+            },
+            "g2-clear": {
+              "official": [
+                97,
+                3,
+                0
+              ],
+              "probe": [
+                100,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "oracle": {
+          "source": "9867ba4192481d0cc4d346eb8d9df02b90e0f7cc2456cff8d4469b0b2aa46069",
+          "scores": {
+            "stone": {
+              "official": [
+                75,
+                0,
+                25
+              ],
+              "probe": [
+                75,
+                0,
+                25
+              ]
+            },
+            "vampire": {
+              "official": [
+                89,
+                8,
+                3
+              ],
+              "probe": [
+                85,
+                5,
+                10
+              ]
+            },
+            "paper": {
+              "official": [
+                91,
+                0,
+                9
+              ],
+              "probe": [
+                95,
+                0,
+                5
+              ]
+            },
+            "snake": {
+              "official": [
+                33,
+                36,
+                31
+              ],
+              "probe": [
+                34,
+                40,
+                26
+              ]
+            },
+            "g2-clear": {
+              "official": [
+                46,
+                54,
+                0
+              ],
+              "probe": [
+                47,
+                53,
+                0
+              ]
+            }
+          }
+        },
+        "worker": {
+          "source": "7f2710788e0b3b2e6049fdf2a2af93925cdb38220dc9e1249d407bd846211c68",
+          "scores": {
+            "stone": {
+              "official": [
+                59,
+                40,
+                1
+              ],
+              "probe": [
+                56,
+                44,
+                0
+              ]
+            },
+            "vampire": {
+              "official": [
+                94,
+                3,
+                3
+              ],
+              "probe": [
+                94,
+                1,
+                5
+              ]
+            },
+            "paper": {
+              "official": [
+                92,
+                0,
+                8
+              ],
+              "probe": [
+                94,
+                0,
+                6
+              ]
+            },
+            "snake": {
+              "official": [
+                40,
+                42,
+                18
+              ],
+              "probe": [
+                46,
+                45,
+                9
+              ]
+            },
+            "g2-clear": {
+              "official": [
+                73,
+                27,
+                0
+              ],
+              "probe": [
+                66,
+                33,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "position_probe_order": [
+        "wins",
+        "losses",
+        "ties"
+      ],
+      "position_probe_script_sha256": "bea60533c813c7aa9f7312683d47baba7ace98929ed3c1063052e6ec69e5fe59",
+      "tool_timeouts": [
+        5,
+        51,
+        81
+      ],
+      "worker_wins": {
+        "stone.red": 59,
+        "vampire.red": 94,
+        "paper.red": 92,
+        "snake.red": 40,
+        "g2-clear.red": 73
+      },
+      "blind_wins": {
+        "stone.red": 100,
+        "vampire.red": 99,
+        "paper.red": 94,
+        "snake.red": 65,
+        "g2-clear.red": 97
+      }
+    }
+  ],
+  "session_restored": true
+}

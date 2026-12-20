@@ -271,6 +271,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 
 | Question | Examples and measurements |
 | --- | --- |
+| What can repeated output tell us that repeated commands miss? | [Reconstructing a renderer and testing Core War programs](renderer-corewars.md) |
 | How much work does a successful run hide? | [Glimmer with Worker, pi and Terminus-2 on three earlier tasks](glimmer-replay.md) |
 | What survives artifact transfer? | [Native layout](native-layout.md), [certificates](verifier-modes.md), [Git merge](arc-merge.md), [branch and handoff audit](arc-sweep.md) |
 | What can a numerical score miss? | [Simulation speed, a Bayesian intervention and image reconstruction](scientific-tasks.md) · [Replay two undetected errors](scientific-tasks.md#replay-the-bayesian-controls) |

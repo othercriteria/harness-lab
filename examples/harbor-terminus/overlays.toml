@@ -205,6 +205,17 @@ artifacts = ["/app/image.c"]
 apt = ["python3", "python3-pil", "python3-numpy"]
 verifier_extra = ["pillow==11.2.1", "numpy==2.3.1"]
 
+[path-tracing-reverse]
+numerical_threads = 1
+digest = "7911e42479d8f6d8af1248bc52442a0efbc5a33e3ecf535fdc20d252a2c64142"
+artifacts = ["/app/mystery.c"]
+apt = ["python3", "python3-pil", "python3-numpy"]
+verifier_extra = ["pillow==11.2.1", "numpy==2.3.1"]
+
+[winning-avg-corewars]
+digest = "ad7a6b1c53aed59e10916c692aa7e2ae00042a4283187430aee1e3e79f72d5c6"
+artifacts = ["/app/my_warrior.red", "/app/warriors"]
+
 [extract-elf]
 digest = "6932e4cb318464307eacd497ef8dc617eaf551b6a90231f815ec0b911895cfed"
 artifacts = ["/app/extract.js"]

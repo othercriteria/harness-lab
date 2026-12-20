@@ -78,6 +78,7 @@ PIP_NO_INDEX = "0"
             "video-processing",
             "tune-mjcf",
             "path-tracing",
+            "path-tracing-reverse",
             "adaptive-rejection-sampler",
             "financial-document-processor",
             "bn-fit-modify",
@@ -353,6 +354,16 @@ source $HOME/.local/bin/env
             self.assertIn(f"rm /protected/{archive}", stage)
             self.assertIn("r-base-core", stage)
 
+    def test_corewars_grades_transferred_opponents_without_fallback(self):
+        build = self.prepare_overlay("winning-avg-corewars")
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertNotIn("rm -r /app/warriors", agent)
+        self.assertIn("RUN rm -r /app/warriors", verifier)
+        self.assertEqual(
+            json.loads((build / "overlay.json").read_text())["trial_artifacts"],
+            ["/app/my_warrior.red", "/app/warriors"],
+        )
+
     def test_regex_chess_transfers_only_the_table_and_pins_the_verifier(self):
         build = self.prepare_overlay("regex-chess")
         agent, deps = (build / "Dockerfile").read_text().split(" AS deps\n")
@@ -399,7 +410,7 @@ source $HOME/.local/bin/env
             """remotes::install_version("remotes", version = "2.5.0"); """
             """remotes::install_version("bnlearn", version = "4.9")'"""
         )
-        for task in ("tune-mjcf", "path-tracing", "bn-fit-modify"):
+        for task in ("tune-mjcf", "path-tracing", "path-tracing-reverse", "bn-fit-modify"):
             with self.subTest(task=task):
                 build = self.prepare_overlay(task, oracle=install + "\nRscript fit.R")
                 agent, private = (build / "Dockerfile").read_text().split(" AS deps\n")
