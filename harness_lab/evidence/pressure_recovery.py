@@ -7,7 +7,15 @@ from harness_lab.context.checkpoint_policy import (
     MIN_CHECKPOINT_HEADROOM_TOKENS,
     reset_time_floor,
 )
-from harness_lab.context.recovery import validate_history_archive, visible_message
+from harness_lab.context.recovery import (
+    CHECKPOINT_HINT_PREFIX,
+    SavedNotice,
+    checkpoint_hint,
+    digest,
+    encoded,
+    validate_history_archive,
+    visible_message,
+)
 from harness_lab.evidence.checkpoint import read, require, verify_checkpoint_evidence
 
 
@@ -28,6 +36,7 @@ def verify_pressure_recovery(directory, limits, raw):
     previous_boundary = 2
     previous_calls = -1
     archive_names = set()
+    last_saved_notice = None
     rows = []
     for sequence, path in enumerate(events, 1):
         require(
@@ -106,6 +115,24 @@ def verify_pressure_recovery(directory, limits, raw):
             require(
                 read(archive / f"m{i:04d}.json") == visible_message(message),
                 "Archive leaked or changed history",
+            )
+        # Older traces have neither the reference nor its notice suffix.
+        retained = event["summary_checkpoint"]["status"] == "retained"
+        content = event["notice"]["content"]
+        if "prior_checkpoint" in event or (
+            not retained and CHECKPOINT_HINT_PREFIX in content
+        ):
+            if retained or last_saved_notice is None:
+                raise ValueError("No prior checkpoint")
+            expected = last_saved_notice.reference(manifest["messages"])
+            require(
+                event.get("prior_checkpoint") == expected
+                and content.endswith(checkpoint_hint(expected)),
+                "Prior checkpoint pointer differs from archive",
+            )
+        if retained:
+            last_saved_notice = SavedNotice(
+                sequence, boundary, digest(encoded(event["notice"]))
             )
         pressure = event["context_pressure"]
         require(

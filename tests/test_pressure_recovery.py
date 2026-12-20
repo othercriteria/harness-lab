@@ -42,8 +42,11 @@ class PressureRecoveryTests(unittest.TestCase):
         finish_at=5,
         reasoning=False,
         after_checkpoint=None,
+        skip_after=(),
+        reject_second=False,
+        edit_after_first=False,
     ):
-        self.pressure()
+        self.pressure(max_resets=3 if skip_after else 2)
         if reasoning:
             self.limits["reasoning_deadline"] = dict(
                 decode_tokens_per_second=80,
@@ -61,6 +64,11 @@ class PressureRecoveryTests(unittest.TestCase):
             else:
                 pressured = self.model.calls in (1, 3, 5) or phase == "reset-before"
             value = pressure_input_tokens if pressured else 100
+            if self.model.calls in skip_after and (
+                phase == "reset-before"
+                or self.controller.last_reset_cycle != self.controller.cycles
+            ):
+                value = self.input_tokens_for_headroom(2559)
 
             path = (
                 self.root
@@ -88,7 +96,9 @@ class PressureRecoveryTests(unittest.TestCase):
                     ),
                     f"c{n}",
                 )
-            elif n in (2, 4):
+            elif reject_second and n in (4, 5):
+                message = call("checkpoint_context", {"summary": ""}, f"c{n}")
+            elif n == 2 or (n == 4 and 3 not in skip_after):
                 message = call(
                     "checkpoint_context",
                     {"summary": f"Memory {n}; unfinished check."},
@@ -114,6 +124,8 @@ class PressureRecoveryTests(unittest.TestCase):
 
         def perform(runtime, workspace, name, arguments, timeout, prefix, **options):
             self.perform_options.append(options)
+            if edit_after_first and len(self.perform_options) == 2:
+                (workspace / "after.txt").write_text("changed since checkpoint")
             prefix.with_suffix(".cleanup.json").write_text(
                 json.dumps({"verified": True})
             )
@@ -237,6 +249,7 @@ class PressureRecoveryTests(unittest.TestCase):
         reset = self.read("fresh-context-reset-001.json")
         self.assertEqual(reset["context_pressure"]["available_completion_tokens"], 2559)
         self.assertTrue(reset["summary_skipped_insufficient_headroom"])
+        self.assertNotIn("prior_checkpoint", reset)
         evidence = verify_pressure_recovery(
             self.root,
             self.limits,
@@ -248,6 +261,77 @@ class PressureRecoveryTests(unittest.TestCase):
         )
         self.assertFalse(list(self.root.glob("context-checkpoint-request-*.json")))
         self.assertTrue((self.root / "fresh-context-measurement-001.json").exists())
+
+    def test_consecutive_skips_refer_to_last_saved_notice_in_current_archive(self):
+        self.limits["shared_evidence"] = True
+        self.env.initial_workspace = self.root / "initial"
+        self.env.initial_workspace.mkdir()
+        self.env.workspace = self.root / "current"
+        self.env.workspace.mkdir()
+        self.sequence(skip_after=(3, 4), edit_after_first=True)
+        first = self.read("fresh-context-reset-001.json")
+        self.assertNotIn("prior_checkpoint", first)
+        for n in (2, 3):
+            event = self.read(f"fresh-context-reset-{n:03d}.json")
+            ref = event["prior_checkpoint"]
+            self.assertEqual(ref["reset"], 1)
+            self.assertEqual(ref["later_tool_results"], n - 1)
+            self.assertEqual(
+                event["summary_checkpoint"]["status"], "fallback_without_summary"
+            )
+            path = ref["message"] + ".json"
+            self.assertEqual(
+                self.read(event["archive_directory"] + "/" + path), first["notice"]
+            )
+            text = self.requests[n + 1]["messages"][2]["content"]
+            self.assertIn("/history/" + path, text)
+            self.assertIn("potentially stale", text)
+            self.assertLess(
+                text.index("/history/" + path), text.index("/history/manifest.json")
+            )
+            self.assertNotIn("Memory 2", text)
+            self.assertIn("after.txt", text)
+            self.assertEqual(event["resumption_digest"]["changed_files_total"], 1)
+        raw = {"usage": self.model.serialize()["info"]["local_model"]}
+        verify_pressure_recovery(self.root, self.limits, raw)
+        event.pop("prior_checkpoint")
+        path = self.root / "fresh-context-reset-003.json"
+        path.write_text(json.dumps(event))
+        with self.assertRaisesRegex(ValueError, "Prior checkpoint pointer"):
+            verify_pressure_recovery(self.root, self.limits, raw)
+        event["prior_checkpoint"] = ref
+        ref["message"] = "m0001"
+        path.write_text(json.dumps(event))
+        with self.assertRaisesRegex(ValueError, "Prior checkpoint pointer"):
+            verify_pressure_recovery(self.root, self.limits, raw)
+
+    def test_later_summary_supersedes_first_and_archive_must_match(self):
+        self.sequence(skip_after=(5,), finish_at=6)
+        event = self.read("fresh-context-reset-003.json")
+        ref = event["prior_checkpoint"]
+        self.assertEqual(ref["reset"], 2)
+        saved = self.controller.last_saved_notice
+        records = self.read("history-003/manifest.json")["messages"]
+        records[saved.index]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Saved checkpoint notice changed"):
+            saved.reference(records)
+        with self.assertRaisesRegex(ValueError, "Saved checkpoint notice changed"):
+            saved.reference(records[: saved.index])
+
+    def test_rejected_repair_preserves_pointer_without_promoting_old_memory(self):
+        self.sequence(reject_second=True, finish_at=6)
+        event = self.read("fresh-context-reset-002.json")
+        self.assertEqual(event["prior_checkpoint"]["reset"], 1)
+        self.assertIsNone(event["summary_checkpoint"]["summary_sha256"])
+        self.assertFalse(event["summary_skipped_insufficient_headroom"])
+        self.assertTrue(
+            (self.root / "context-checkpoint-repair-request-002.json").exists()
+        )
+        verify_pressure_recovery(
+            self.root,
+            self.limits,
+            {"usage": self.model.serialize()["info"]["local_model"]},
+        )
 
     def test_reset_limit_does_not_replenish_or_loop(self):
         self.sequence(finish_at=7)

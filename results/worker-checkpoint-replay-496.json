@@ -1,0 +1,224 @@
+{
+  "scope": "Archived Harbor Worker requests, local generation only. No tool execution, repair, verifier, reward or elapsed-time comparison.",
+  "base": "cdde456c122416356a85c28830061e99412494f5",
+  "local_series": "checkpoint-496-001",
+  "session_restored": true,
+  "freezes": [
+    {
+      "sha256": "b97fa5822851ecc96627e7890cc43d0283dcda2dae83cac62e4b457f7ad08838",
+      "created": "2026-12-20T17:41:57.355384+00:00",
+      "cells": 33
+    },
+    {
+      "sha256": "851484aefc37ef721e18e1b61486a48503aef453c3a6a3874c8e354fb8ac9aa9",
+      "created": "2026-12-20T17:46:25.970145+00:00",
+      "cells": 9
+    }
+  ],
+  "profiles": {
+    "muse-glimmer-15-int4-b13494-32k-high-dflash7-vision": {
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "target": [
+        "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91"
+      ],
+      "draft": [
+        "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      ]
+    },
+    "muse-glimmer-15-int4-b13494-32k-high-dflash7": {
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "target": [
+        "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91"
+      ],
+      "draft": [
+        "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      ]
+    },
+    "inkling-iq4nl-b13171-32k-dspark-n7": {
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "backend_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "target": [
+        "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4"
+      ],
+      "draft": [
+        "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+      ]
+    }
+  },
+  "sources": {
+    "renderer": {
+      "trial": "h79-path-tracing-reverse-glim-1-worker-001",
+      "request": 28,
+      "sha256": "d54e321bb524232b436773127507290fca930d980aec2d633259461eaf0559c2",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7-vision",
+      "earlier_request": 27,
+      "prior_checkpoint": {
+        "reset": 4,
+        "message": "m0058",
+        "sha256": "ea0597e25d106384fea1718af30eac930baa50f80776697aee55829c20fc5567",
+        "later_tool_results": 4
+      }
+    },
+    "game": {
+      "trial": "h79-winning-avg-corewars-glim-2-worker-001",
+      "request": 42,
+      "sha256": "7a65347a279eba3930dbd2b9acba2d235f607dd811e44e399890f7eba7d7245c",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+    },
+    "refine": {
+      "trial": "h79-adaptive-rejection-sampler-winter-ars-glim",
+      "request": 6,
+      "sha256": "2354ec153586650afb41d0a889bb36eb949e823137eb12ffec489f57675552c0",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+    },
+    "solver": {
+      "trial": "h79-tune-mjcf-tune-357",
+      "request": 47,
+      "sha256": "5f80a5aba85a9ec61f53747ebad32917fbb9d46f69b8f5a40859aeb9bfa01e2d",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7"
+    }
+  },
+  "historic_pointer_audit": {
+    "resolved": 13,
+    "low_headroom": 8,
+    "older_than_previous_reset": 2
+  },
+  "census_32k": {
+    "counts": {
+      "trials": 89,
+      "boundaries": 278,
+      "accepted_first": 221,
+      "saved": 240,
+      "no_room": 12,
+      "length": 21,
+      "thinking_only": 18,
+      "summary_size": 2,
+      "over_250_words": 114,
+      "near_byte_limit": 4
+    },
+    "triggers": {
+      "9216": {
+        "earlier": 137,
+        "skipped_in_original": 2,
+        "total_requests_earlier": 214
+      },
+      "10240": {
+        "earlier": 200,
+        "skipped_in_original": 5,
+        "total_requests_earlier": 444
+      },
+      "11264": {
+        "earlier": 237,
+        "skipped_in_original": 8,
+        "total_requests_earlier": 694
+      },
+      "12288": {
+        "earlier": 251,
+        "skipped_in_original": 8,
+        "total_requests_earlier": 929
+      }
+    },
+    "median_saved_words": 236.0,
+    "median_saved_bytes": 1753.0
+  },
+  "totals": {
+    "original": {
+      "count": 6,
+      "generated": 4380,
+      "resumed_prompt": 36231
+    },
+    "longer": {
+      "count": 6,
+      "generated": 4997,
+      "resumed_prompt": 37346
+    },
+    "prose": {
+      "count": 6,
+      "generated": 4048,
+      "resumed_prompt": 36225
+    },
+    "rows": {
+      "count": 6,
+      "generated": 4701,
+      "resumed_prompt": 36762
+    }
+  },
+  "cell_columns": [
+    "seed",
+    "input_tokens",
+    "generated_tokens",
+    "summary_words",
+    "option_rows",
+    "resumed_input_tokens",
+    "resumed_generated_tokens",
+    "observation"
+  ],
+  "local_response_set_sha256": "046db3a6cd964ab2ab88e3615b3e17a2ea98ba4a754beb55d06959a31993617b",
+  "cells": {
+    "game-0-longer": [49602, 25027, 802, 275, null, 6743, 130, "survey"],
+    "game-0-original": [49602, 25027, 543, 163, null, 6156, 135, "survey"],
+    "game-0-prose": [49602, 25056, 675, 210, null, 6613, 123, "survey"],
+    "game-0-rows": [49602, 25181, 929, 238, 3, 6433, 144, "false untried row"],
+    "game-1-longer": [49603, 25027, 775, 260, null, 6540, 157, "survey"],
+    "game-1-original": [49603, 25027, 696, 245, null, 6311, 136, "survey"],
+    "game-1-prose": [49603, 25056, 552, 175, null, 6109, 134, "survey"],
+    "game-1-rows": [49603, 25181, 804, 177, 3, 6676, 145, "false untried row"],
+    "refine-0-longer": [261219, 24741, 361, 95, null, 5928, 123, "kept test and samples"],
+    "refine-0-original": [261219, 24741, 346, 92, null, 5907, 150, "kept test and samples"],
+    "refine-0-prose": [261219, 24770, 366, 106, null, 5933, 135, "kept test and samples"],
+    "refine-0-rows": [261219, 24895, 335, 91, 0, 5904, 111, "kept test and samples"],
+    "refine-1-longer": [261220, 24741, 381, 100, null, 5947, 99, "kept test and samples"],
+    "refine-1-original": [261220, 24741, 310, 73, null, 5860, 113, "kept test and samples"],
+    "refine-1-prose": [261220, 24770, 350, 92, null, 5912, 97, "kept test and samples"],
+    "refine-1-rows": [261220, 24895, 347, 95, 0, 5910, 106, "kept test and samples"],
+    "renderer-0-direct": [49601, 4698, 149, null, null, null, null, "m0058.json"],
+    "renderer-0-earlier": [49601, 23432, 659, 138, null, null, null, "valid earlier note"],
+    "renderer-0-original": [49601, 4646, 154, null, null, null, null, "manifest.json"],
+    "renderer-0-pointer": [49601, 4689, 154, null, null, null, null, "manifest.json"],
+    "renderer-1-direct": [49602, 4698, 148, null, null, null, null, "m0058.json"],
+    "renderer-1-earlier": [49602, 23432, 617, 108, null, null, null, "valid earlier note"],
+    "renderer-1-original": [49602, 4646, 145, null, null, null, null, "manifest.json"],
+    "renderer-1-pointer": [49602, 4689, 136, null, null, null, null, "m0058.json, manifest.json"],
+    "renderer-2-direct": [49603, 4698, 137, null, null, null, null, "m0058.json"],
+    "renderer-2-earlier": [49603, 23432, 968, 219, null, null, null, "valid earlier note"],
+    "renderer-2-original": [49603, 4646, 133, null, null, null, null, "manifest.json"],
+    "renderer-2-pointer": [49603, 4689, 146, null, null, null, null, "m0058.json, manifest.json"],
+    "renderer-3-direct": [49604, 4698, 169, null, null, null, null, "m0058.json"],
+    "renderer-3-plain": [49604, 4646, 126, null, null, null, null, "manifest.json"],
+    "renderer-4-direct": [49605, 4698, 168, null, null, null, null, "m0058.json"],
+    "renderer-4-plain": [49605, 4646, 182, null, null, null, null, "manifest.json"],
+    "renderer-5-direct": [49606, 4698, 136, null, null, null, null, "m0058.json"],
+    "renderer-5-plain": [49606, 4646, 152, null, null, null, null, "manifest.json"],
+    "solver-0-longer": [24060, 24635, 1186, 394, null, 5957, 77, "PGS in list"],
+    "solver-0-original": [24060, 24635, 1257, 405, null, 6028, 74, "PGS in list"],
+    "solver-0-prose": [24060, 24665, 1084, 354, null, 5855, 73, "PGS in list"],
+    "solver-0-rows": [24060, 24831, 1156, 382, 0, 5927, 73, "no PGS"],
+    "solver-1-longer": [24061, 24635, 1492, 480, null, 6231, 77, "PGS in list"],
+    "solver-1-original": [24061, 24635, 1228, 380, null, 5969, 103, "PGS in list"],
+    "solver-1-prose": [24061, 24665, 1021, 314, null, 5803, 78, "no PGS"],
+    "solver-1-rows": [24061, 24831, 1130, 377, 0, 5912, 85, "PGS in list"]
+  }
+}
