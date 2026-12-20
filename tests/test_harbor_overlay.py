@@ -79,6 +79,8 @@ PIP_NO_INDEX = "0"
             "tune-mjcf",
             "path-tracing",
             "path-tracing-reverse",
+            "pytorch-model-recovery",
+            "make-mips-interpreter",
             "adaptive-rejection-sampler",
             "financial-document-processor",
             "bn-fit-modify",
@@ -189,6 +191,47 @@ source $HOME/.local/bin/env
             prepare.offline_verifier(git_installer)
         with self.assertRaises(ValueError):
             prepare.offline_verifier(original.replace("8.4.1", "9.0.0"))
+
+    def test_mips_removes_only_the_reviewed_installer(self):
+        task = "make-mips-interpreter"
+        pins = prepare.TASKS[task]["verifier_extra"]
+        self.assertEqual(pins, ["numpy==2.3.1", "pillow==11.2.1"])
+        bootstrap = (
+            "# Install curl\napt-get update\napt-get install -y curl python3-pillow\n\n"
+            "# Install uv\ncurl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh\n\n"
+            "source $HOME/.local/bin/env\n"
+        )
+        launcher = " \\\n  ".join(
+            [
+                "uvx",
+                "-p 3.13",
+                "-w pytest==8.4.1",
+                *(f"-w {p}" for p in pins),
+                "-w pytest-json-ctrf==0.3.5",
+                "pytest",
+            ]
+        )
+        script = bootstrap + launcher + " /tests/test_outputs.py -rA\n"
+        self.assertEqual(
+            prepare.offline_verifier(script, pins, task=task),
+            "/usr/local/bin/python3.13 -m pytest /tests/test_outputs.py -rA\n",
+        )
+        for changed in (
+            script.replace(" python3-pillow", ""),
+            script.replace("2.3.1", "2.3.2"),
+        ):
+            with self.assertRaises(ValueError):
+                prepare.offline_verifier(changed, pins, task=task)
+
+    def test_mips_declares_both_runtime_files_in_the_public_brief(self):
+        task = "make-mips-interpreter"
+        build = self.prepare_overlay(task, instruction="Implement vm.js.\n")
+        paths = json.loads((build / "overlay.json").read_text())["trial_artifacts"]
+        self.assertEqual(paths, ["/app/vm.js", "/app/memory.js"])
+        brief = (build.parents[1] / "prepared" / task / "instruction.md").read_text()
+        self.assertTrue(brief.startswith("Implement vm.js.\n"))
+        for path in paths:
+            self.assertIn(path, brief)
 
     def test_merger_verifier_recognizes_only_its_declared_installer(self):
         extra = prepare.TASKS["multi-source-data-merger"]["verifier_extra"]
@@ -353,6 +396,19 @@ source $HOME/.local/bin/env
         for stage in (build / "Dockerfile").read_text().split(" AS verifier\n"):
             self.assertIn(f"rm /protected/{archive}", stage)
             self.assertIn("r-base-core", stage)
+
+    def test_torch_uses_cpu_base_and_grades_only_transferred_weights(self):
+        task = "pytorch-model-recovery"
+        build = self.prepare_overlay(task)
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertNotIn("rm /app/weights.pt", agent)
+        self.assertNotIn("COPY --from=deps", verifier)
+        self.assertIn("torch==2.7.1", verifier)
+        self.assertIn("RUN rm /app/weights.pt\n", verifier)
+        self.assertEqual(
+            json.loads((build / "overlay.json").read_text())["trial_artifacts"],
+            ["/app/model.pt", "/app/weights.pt"],
+        )
 
     def test_corewars_grades_transferred_opponents_without_fallback(self):
         build = self.prepare_overlay("winning-avg-corewars")
