@@ -9,6 +9,11 @@ from unittest.mock import patch
 from harness_lab.operator import PROJECT, pins
 
 
+def release(tag, *, prefix="", draft=False, state="uploaded"):
+    name = f"{prefix}llama-{tag}-bin-ubuntu-cuda-12.8-x64.tar.gz"
+    return {"tag_name": tag, "draft": draft, "assets": [{"name": name, "state": state}]}
+
+
 class PinReviewTests(unittest.TestCase):
     def test_current_checkout_is_readable_without_network(self):
         output = io.StringIO()
@@ -63,6 +68,24 @@ class PinReviewTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pins.pinned(name, bad)
 
+    def test_compare_cuda_build_numbers_with_the_exact_published_archive(self):
+        irrelevant = [
+            {
+                "tag_name": "v1.2.0",
+                "draft": False,
+                "assets": [{"name": "nightly-tag.txt"}],
+            },
+            release("b104", prefix="cudart-"),
+            release("b103", draft=True),
+            release("b102", state="starter"),
+            {**release("b100"), "tag_name": "b101"},
+        ]
+        self.assertEqual(
+            pins.cuda_build([*irrelevant, release("b100"), release("b99")]), "b100"
+        )
+        with self.assertRaisesRegex(ValueError, "no recent"):
+            pins.cuda_build(irrelevant)
+
     def test_unavailable_is_local_to_one_row_and_a_new_pair_needs_review(self):
         output = io.StringIO()
         replies = [
@@ -71,7 +94,7 @@ class PinReviewTests(unittest.TestCase):
                 {"info": {"version": "9.9.9"}},
                 {},
                 {"version": "1.0\nunsafe"},
-                {"tag_name": "b123"},
+                [release("b123")],
             )
         ]
         with (

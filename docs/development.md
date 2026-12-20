@@ -64,8 +64,11 @@ The report covers Harbor, mini-SWE-agent, the pi CLI and the
 the displayed source. The second line shows the last reviewed pair and the
 reason to wait. A new pair shows `review`. A matching deferral shows
 `deferred` until its stated trigger, and identical versions show `same`.
-These are string comparisons. Release channels can change naming and the
-latest release may lack suitable binaries. A lookup or pin failure reports
+For llama.cpp, the report looks through the ten most recent GitHub releases
+and selects the highest numbered `b` build with the exact Ubuntu CUDA 12.8 x64
+archive the flake uses. A stable tag can point to an older nightly. The
+presence of a matching archive says nothing about runtime compatibility.
+A lookup or pin failure reports
 `unavailable` and exits nonzero after checking the other rows.
 
 1. Read the release notes and check the affected boundary. For Harbor,
@@ -88,6 +91,22 @@ this pin. Updating Harbor alone conflicted with the old framework client.
 Run the [pi bridge check](../examples/harbor-terminus/pi.md#prepare-the-controller)
 separately when changing the CLI. Keep an earlier comparison’s environment
 and output directory intact.
+
+The December 2026 review kept two runtime pins unchanged.
+
+- [mini-SWE-agent 3.1.0](https://github.com/SWE-agent/mini-swe-agent/releases/tag/v3.1.0)
+  passed the tool schema tests and parsed a Bash call. Its default compactor
+  accessed `LocalModel.context_window` before the first query and failed.
+  Explicit `context={"context_class": "full"}` let a stub query through.
+  Before upgrading, exercise both agent constructors with the Lab managing
+  context, verify continuation and checkpoint behavior and refresh delegated
+  runtime identities. The stub alone does not qualify a new Worker.
+- [llama.cpp v1.2.0](https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0)
+  points to `b13368`, older than the Lab’s `b13494`. Through `b13526` the
+  Glimmer changes cover [video sampling](https://github.com/ggml-org/llama.cpp/pull/35170)
+  and [vision accumulation](https://github.com/ggml-org/llama.cpp/pull/35195).
+  The latter addresses an observed Vulkan failure. Recheck with the real
+  projector on CUDA before changing a working Glimmer recipe.
 
 ### Check a documentation change offline
 
