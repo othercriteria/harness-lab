@@ -82,14 +82,12 @@ latest release may lack suitable binaries. A lookup or pin failure reports
    cannot clear a release, its transitive dependencies or archived pins
    for safe use.
 
-On 2026-12-19, a Python 3.13 `uv pip install --dry-run --only-binary :all:`
-against a temporary copy of [the Harbor lock](../examples/harbor-terminus/requirements.txt)
-with only Harbor changed from 0.27.0 to 0.30.0 failed resolution.
-[Harbor 0.30.0](https://pypi.org/project/harbor/0.30.0/) requires
-`harbor-framework-client[tus]>=0.11.0,<0.12.0` and ATIF. The lock has client
-0.3.0. Defer until a fresh lock passes the oracle, unchanged-workspace and
-scripted-transfer controls, then compare trajectory and timing fields on a
-short scored task before starting the next series.
+The [Harbor 0.30.0 rehearsal](../examples/harbor-terminus/glimmer-replay.md#controller-upgrade)
+used a fresh Python 3.13 environment. Resolve the whole controller when moving
+this pin. Updating Harbor alone conflicted with the old framework client.
+Run the [pi bridge check](../examples/harbor-terminus/pi.md#prepare-the-controller)
+separately when changing the CLI. Keep an earlier comparison’s environment
+and output directory intact.
 
 ### Check a documentation change offline
 

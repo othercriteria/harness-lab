@@ -23,7 +23,13 @@ export HARBOR_SMOKE_ROOT="$LOCAL_HARNESS_ROOT/research/my-coq-smoke"
 poe harbor-setup "$HARBOR_SMOKE_ROOT" prove-plus-comm
 ```
 
-The command installs the pinned Harbor controller in the experiment directory, resolves names through the pinned Terminal-Bench 2.1 manifest or the QuixBugs package pins, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
+The command installs [Harbor 0.30.0](requirements.txt) in the experiment directory, resolves names through the pinned Terminal-Bench 2.1 manifest or the QuixBugs package pins, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
+
+Use a fresh experiment directory when changing controller versions. The
+[controller rehearsal](glimmer-replay.md#controller-upgrade) covers both
+versions on one retained overlay and links to the previous lock. A
+`--controls-only` invocation uses the interpreter already staged in the
+selected directory.
 
 New Lab overlays use [Docker init](timing.md#agent-shutdown-on-the-reference-workstation), a [128-slot agent process limit](timing.md#agent-processes-and-threads) and a [bounded separate verifier](timing.md#verifier-resources) on local Linux Docker with a readable cgroup v2 hierarchy. Before freezing a new panel, [upgrade a retained preparation](timing.md#upgrade-an-existing-preparation) if it lacks any of these settings. The upgrade reuses the original images and changes the task digest. Use the same derived preparation for every arm. Historical reproduction and the native-layout pilot are separate paths.
 

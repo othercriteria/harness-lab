@@ -1,4 +1,4 @@
-"""Run reference and negative controls with Harbor 0.27.0 and its Docker backend."""
+"""Run reference and negative controls with the pinned Harbor release and its Docker backend."""
 
 import argparse
 import asyncio

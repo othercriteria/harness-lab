@@ -28,13 +28,47 @@ The async Terminus trajectory reports 21 episodes, 21 request times and 36,676 o
 
 Replaying the three recorded intervals through the [accounting check](../../harness_lab/observatory/terminus.py) reproduced this gap and matched all 9 Coq and 7 Rust/C generations. The 268.024 seconds measure decoding alone. To exercise the same distinction with small synthetic receipts, run `python3 -BS -m unittest tests.test_terminus_cost` from the checkout root.
 
-The [0.27.0](https://pypi.org/project/harbor/0.27.0/) and [0.30.0](https://pypi.org/project/harbor/0.30.0/) wheels contain identical `harbor/agents/terminus_2/terminus_2.py` files. The controller appends a request duration after the chat call returns. When that call raises an output-length error, recovery can issue another query before an episode is recorded. This source check leaves the end-to-end behavior of the newer dependencies for [the controller rehearsal](https://github.com/othercriteria/harness-lab/issues/481).
+The [0.27.0](https://pypi.org/project/harbor/0.27.0/) and [0.30.0](https://pypi.org/project/harbor/0.30.0/) wheels contain identical `harbor/agents/terminus_2/terminus_2.py` files. The controller appends a request duration after the chat call returns. When that call raises an output-length error, recovery can issue another query before an episode is recorded. The controller rehearsal below reproduced that omission on both versions.
+
+## Controller upgrade
+
+We adopted pi 1.10.0 first and Harbor 0.30.0 second. The [original checkout](https://github.com/othercriteria/harness-lab/tree/1ccb394/examples/harbor-terminus) retains both earlier locks. The [intermediate checkout](https://github.com/othercriteria/harness-lab/tree/e498a63/examples/harbor-terminus) pairs the new pi with Harbor 0.27.0.
+
+These four additional trials reused the exposed Coq task, its two images,
+Glimmer high, seed 47801, a fresh backend per attempt and the same 900 s
+agent and verifier limits. All earned reward 1. The [independent audit](check_proof.sh)
+checked the theorem type, kernel and assumptions for every submitted object
+and again from rebuilt source. [Trial identities and checksums](../../results/harbor-controller-030.json)
+
+| Harbor | Runner | Agent (s) | Verifier (s) | Whole trial (s) | Reported output tokens |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0.27.0 | pi 1.10.0 | 13.591 | 6.660 | 27.027 | 1,401 |
+| 0.30.0 | pi 1.10.0 | 18.686 | 6.637 | 32.165 | 1,939 |
+| 0.30.0 | Terminus-2 | 31.169 | 6.641 | 44.160 | 2,535 |
+| 0.30.0 | Worker | 16.823 | 6.704 | 30.434 | 1,791 |
+
+The single observations establish compatibility on this overlay. Differences in
+the generated work preclude a speed ranking. Both controllers fetched the same
+pinned package and reported the same prepared task checksum. On both, the
+reference passed, the unchanged workspace failed and the scripted transfer
+delivered its edit while failing the proof. The agent and verifier ran in
+distinct containers with their original images and process limits. The
+[release-channel controls](../harbor-release-channel/README.md) also reproduced
+their case outcomes.
+
+The new lock includes ATIF 2.0.0. Pi still exported ATIF v1.7 and Terminus-2
+v1.8. Worker kept its native trajectory. Pi’s session usage agreed with
+Harbor and the final assistant text survived export. All six Terminus-2
+generations matched the server after warmup. In a separate CPU probe, the
+stock Terminus-2 chat client received a scripted output-length error followed
+by success. Both versions recorded one duration for two calls. Keep the
+[independent accounting check](README.md#compare-terminus-2-output-counts).
 
 ## Repeat the comparison
 
 These are exposed development tasks. Assume training exposure. We made one attempt per cell, with no task-specific prompt changes or outcome-based retries. The three harnesses have different prompts, tools, output controls and recovery behavior. A common seed cannot align their actions. These observations do not establish reliability or a general ranking.
 
-Use [Harbor setup and the warm launch](README.md) with [pi installed](pi.md). The task order was `prove-plus-comm` (47801), `cancel-async-tasks` (47802), then `polyglot-rust-c` (47803). Each task used its 900-second ceiling. For each, run `terminus-2`, `worker`, then `pi` with a fresh label and backend per attempt. For example, the first guarded command ends with
+For the original versions, start from the [original checkout](https://github.com/othercriteria/harness-lab/tree/1ccb394). Use [Harbor setup and the warm launch](README.md) with [pi installed](pi.md). The task order was `prove-plus-comm` (47801), `cancel-async-tasks` (47802), then `polyglot-rust-c` (47803). Each task used its 900-second ceiling. For each, run `terminus-2`, `worker`, then `pi` with a fresh label and backend per attempt. For example, the first guarded command ends with
 
 ```sh
 "$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" "$label" prove-plus-comm terminus-2 \
