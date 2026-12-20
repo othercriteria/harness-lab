@@ -100,7 +100,9 @@ def interpret(case, rc, output):
     return dict(record, outcome="incomplete_probe")
 
 
-def run_case(data, probe, case, seed):
+def run_case(data, probe, case, seed, image=IMAGE):
+    if not re.fullmatch(r"sha256:[a-f0-9]{64}", image):
+        raise ValueError("Expected a trusted local sha256: image ID")
     argv = [
         "docker",
         "run",
@@ -112,7 +114,7 @@ def run_case(data, probe, case, seed):
         "--workdir=/app",
         "--entrypoint=/usr/bin/timeout",
         "-i",
-        IMAGE,
+        image,
         "-k",
         "3",
         str(WALL_SECONDS),
@@ -148,16 +150,16 @@ def classify(cases):
             row["outcome"] = "specific_rejection"
 
 
-def replay(path, expected, seed=SEED):
+def replay(path, expected, seed=SEED, image=IMAGE):
     data = read_file(path.parent, path.name, limit=1_000_000)
     if digest(data) != expected:
         raise ValueError("Input differs from the expected SHA-256")
     probe = (HERE / "probe_ars.R").read_bytes()
-    cases = {key: run_case(data, probe.decode(), key, seed) for key in CASES}
+    cases = {key: run_case(data, probe.decode(), key, seed, image) for key in CASES}
     classify(cases)
     return {
         "artifact_sha256": expected,
-        "image": IMAGE,
+        "image": image,
         "seed": seed,
         "probe_sha256": digest(probe),
         "controller_sha256": digest(Path(__file__).read_bytes()),
@@ -174,13 +176,20 @@ def main():
         "--sha256", required=True, help="Expected digest from a trusted receipt"
     )
     parser.add_argument("--seed", type=int, default=SEED)
+    parser.add_argument(
+        "--agent-image",
+        default=IMAGE,
+        help="Trusted local R agent image ID (default: winter intake image)",
+    )
     args = parser.parse_args()
     if not 0 <= args.seed <= 2147483647:
         parser.error("Expected a nonnegative R integer seed")
     try:
         print(
             json.dumps(
-                replay(args.artifact, args.sha256, args.seed), indent=2, allow_nan=False
+                replay(args.artifact, args.sha256, args.seed, args.agent_image),
+                indent=2,
+                allow_nan=False,
             )
         )
     except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:

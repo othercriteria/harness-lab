@@ -108,6 +108,10 @@ class SamplerReplay(unittest.TestCase):
             artifacts["initial"]["artifact_sha256"],
             winter["intermediate_replay"]["file_sha256"],
         )
+        self.assertEqual(
+            {artifacts[k]["artifact_sha256"] for k in ("blind", "oracle")},
+            {r["artifact"] for r in winter["independent_replays"]["named-probes"]},
+        )
         for name in ("markers", "suffix"):
             self.assertEqual(
                 ars.digest(artifacts[name]["fixture"].encode()),
@@ -135,6 +139,23 @@ class SamplerReplay(unittest.TestCase):
         self.assertEqual(
             ars.interpret("shifted", 0, b"x" * 32769)["outcome"], "output_limit"
         )
+
+    @patch.object(ars.subprocess, "run")
+    def test_rebuilt_image_requires_an_explicit_id_and_is_recorded(self, run):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ars.R"
+            path.write_bytes(b"fixture")
+            for invalid in ("r:latest", "--privileged", "sha256:abcd"):
+                with self.assertRaisesRegex(ValueError, "image ID"):
+                    ars.replay(path, ars.digest(b"fixture"), image=invalid)
+            run.assert_not_called()
+            image = "sha256:" + "b" * 64
+            run.return_value = subprocess.CompletedProcess([], 0, b"0\n")
+            report = ars.replay(path, ars.digest(b"fixture"), image=image)
+            self.assertEqual(report["image"], image)
+            for call in run.call_args_list:
+                self.assertIn(image, call.args[0])
+                self.assertNotIn(ars.IMAGE, call.args[0])
 
     @patch.object(ars.subprocess, "run")
     def test_pin_before_launch_and_fresh_offline_processes(self, run):
