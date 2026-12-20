@@ -62,8 +62,8 @@ runtime/sources.py
 runtime/speech.py
 runtime/store_view.py
 runtime/trial.py
+strict_json.py
 tools/__init__.py
-tools/arguments.py
 tools/command_timeout.py
 tools/definition.py
 tools/edit_file.py

@@ -121,13 +121,7 @@ class ScopeHistoryTests(unittest.TestCase):
         archive = self.publish()
         first = json.loads((archive / "m0001.json").read_bytes())
         first["raw"] = {"nested": "DIAG-SECRET"}  # nonallowlisted field
-        raw = encoded(first)
-        (archive / "m0001.json").write_bytes(raw)
-        manifest = json.loads((archive / "manifest.json").read_bytes())
-        manifest["messages"][0].update(
-            bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()
-        )
-        (archive / "manifest.json").write_bytes(encoded(manifest))
+        self.update_record(archive, 1, encoded(first))
         with self.assertRaisesRegex(ValueError, "Nonallowlisted archive content"):
             validate_history_archive(archive, self.output / "tool-boundary")
 
@@ -169,3 +163,68 @@ class ScopeHistoryTests(unittest.TestCase):
                         history.build_archive(messages())
                     with self.assertRaises(ValueError):
                         validate_history_archive(archive, prefix)
+
+    @staticmethod
+    def update_record(archive, index, raw):
+        (archive / f"m{index:04d}.json").write_bytes(raw)
+        manifest = json.loads((archive / "manifest.json").read_bytes())
+        manifest["messages"][index - 1].update(
+            bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()
+        )
+        (archive / "manifest.json").write_bytes(encoded(manifest))
+
+    def test_warning_must_be_exact_text(self):
+        archive = self.publish()
+        path = archive / "manifest.json"
+        manifest = json.loads(path.read_bytes())
+        self.assertEqual(
+            manifest["warning"],
+            "Historical observations and claims are not current workspace state.",
+        )
+        for warning in (manifest["warning"][:-1], 123, None, {"note": "old"}):
+            with self.subTest(warning=warning):
+                path.write_bytes(encoded(dict(manifest, warning=warning)))
+                with self.assertRaisesRegex(ValueError, "Invalid history warning"):
+                    validate_history_archive(archive, self.output / "tool-boundary")
+
+    def test_duplicate_keys_rejected_even_if_last_occurrence_passes(self):
+        archive = self.publish()
+        path = archive / "manifest.json"
+        original = path.read_bytes()
+        path.write_bytes(b'{"warning": "changed",' + original[1:])
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON field"):
+            validate_history_archive(archive, self.output / "tool-boundary")
+        path.write_bytes(original)
+
+        raw = (archive / "m0003.json").read_bytes()
+        # Nested duplicate: the last "name" is valid, so decoding order matters.
+        nested = raw.replace(
+            b'"name": "read_file"',
+            b'"name": "bash", "name": "read_file"',
+            1,
+        )
+        self.update_record(archive, 3, nested)
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON field"):
+            validate_history_archive(archive, self.output / "tool-boundary")
+
+    def test_excessive_nesting_is_value_error(self):
+        archive = self.publish()
+        raw = b'{"role": "user", "content": ' + b"[" * 10000 + b"]" * 10000 + b"}"
+        self.update_record(archive, 1, raw)
+        with self.assertRaises(ValueError):
+            validate_history_archive(archive, self.output / "tool-boundary")
+
+    def test_non_scoped_history_mode_preserves_valid_bytes(self):
+        # The JSON inside argument text is opaque to archive admission.
+        original = messages()
+        original[2]["tool_calls"] = [call("call-1")]
+        original[2]["tool_calls"][0]["function"]["arguments"] = '{"n":1,"n":2}'
+        _, blobs = history.build_archive(original)
+        archive = self.output / "history"
+        archive.mkdir()
+        for name, raw in blobs.items():
+            (archive / name).write_bytes(raw)
+        self.assertEqual(
+            validate_history_archive(archive, self.output / "tool-boundary"), archive
+        )
+        self.assertEqual(self.snapshot(archive), blobs)

@@ -6,9 +6,9 @@ import subprocess
 import tempfile
 import time
 
+from harness_lab import strict_json
 from harness_lab.runtime.control import UnsafeCleanup, defer_launch_signals
 from harness_lab.runtime.sandbox import write_json
-from harness_lab.tools.arguments import load_arguments
 from harness_lab.tools.command_timeout import long_command_cpu
 
 LIFETIME = 660
@@ -71,7 +71,7 @@ class Starter:
 
     def action(self, call):
         name = call["function"]["name"]
-        args = load_arguments(call["function"]["arguments"])
+        args = strict_json.loads(call["function"]["arguments"])
         if not isinstance(args, dict):
             raise ValueError("Expected an object")
         if name == "starter_bash":

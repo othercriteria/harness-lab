@@ -8,7 +8,7 @@ import stat
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
-from .arguments import load_arguments
+from harness_lab import strict_json
 
 if TYPE_CHECKING:
     from .definition import FunctionTool
@@ -111,7 +111,7 @@ def action(call):
     raw = call["function"]["arguments"]
     if not isinstance(raw, str) or len(raw.encode()) > 8192:
         raise ValueError("read_file arguments exceed 8192 bytes")
-    arguments = validate(load_arguments(raw))
+    arguments = validate(strict_json.loads(raw))
     return {
         "tool": NAME,
         "arguments": arguments,

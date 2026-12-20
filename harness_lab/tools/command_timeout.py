@@ -3,7 +3,7 @@
 import copy
 import json
 
-from harness_lab.tools.arguments import load_arguments
+from harness_lab import strict_json
 
 LONG_COMMAND_SECONDS = 5
 
@@ -38,7 +38,7 @@ def command_timeouts(calls, maximum):
     for call in calls:
         function = call["function"]
         if function["name"] in ("bash", "run_checks"):
-            args = load_arguments(function["arguments"])
+            args = strict_json.loads(function["arguments"])
             if isinstance(args, dict) and "timeout_seconds" in args:
                 seconds = args.pop("timeout_seconds")
                 if type(seconds) is not int or not 1 <= seconds <= maximum:

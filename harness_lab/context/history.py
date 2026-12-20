@@ -8,6 +8,7 @@ import re
 import stat
 from pathlib import Path
 
+from harness_lab import strict_json
 from harness_lab.call_budget import MAX_CALLS
 
 MAX_ENTRIES = 4 * MAX_CALLS + 1
@@ -39,6 +40,16 @@ HISTORICAL_EXECUTION_TOOLS = frozenset(
     }
 )
 MAX_HISTORY_TOOL_CALLS = 8
+HISTORICAL_WARNING = (
+    "Historical observations and claims are not current workspace state."
+)
+
+
+def _parse_archive_json(raw):
+    try:
+        return strict_json.loads(raw)
+    except RecursionError as exc:
+        raise ValueError("History archive JSON is nested too deeply") from exc
 
 
 def encoded(value):
@@ -151,7 +162,7 @@ def build_archive(messages, *, scoped=False):
     blobs["manifest.json"] = encoded(
         {
             "kind": "Current-attempt historical model-visible conversation",
-            "warning": "Historical observations and claims are not current workspace state.",
+            "warning": HISTORICAL_WARNING,
             "messages": records,
         }
     )
@@ -211,7 +222,7 @@ def validate_history_archive(history, prefix):
         if len(raw) != info.st_size:
             raise ValueError("History archive changed while reading")
         contents[entry.name] = raw
-    manifest = json.loads(contents.get("manifest.json", b"null"))
+    manifest = _parse_archive_json(contents.get("manifest.json", b"null"))
     if not isinstance(manifest, dict) or set(manifest) != {
         "kind",
         "warning",
@@ -220,6 +231,8 @@ def validate_history_archive(history, prefix):
         raise ValueError("Invalid history manifest")
     if manifest["kind"] != "Current-attempt historical model-visible conversation":
         raise ValueError("Invalid history origin")
+    if manifest["warning"] != HISTORICAL_WARNING:
+        raise ValueError("Invalid history warning")
     records = manifest["messages"]
     if not isinstance(records, list) or len(records) + 1 != len(contents):
         raise ValueError("History manifest entry mismatch")
@@ -244,7 +257,7 @@ def validate_history_archive(history, prefix):
             or record["sha256"] != digest(raw)
         ):
             raise ValueError("History record integrity mismatch")
-        message = json.loads(raw)
+        message = _parse_archive_json(raw)
         if not isinstance(message, dict) or visible_message(message) != message:
             raise ValueError("Nonallowlisted archive content")
         if record["role"] != message["role"]:

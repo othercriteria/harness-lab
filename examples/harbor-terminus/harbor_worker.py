@@ -18,6 +18,7 @@ from prepare import (
     AGENT_PIDS,
     BOUNDED_AGENT,
     BOUNDED_VERIFIER,
+    CONTAINER_TOOL_MODULES,
     CONTROL_FILE,
     SERVICE_INIT,
     VERIFIER_CPUS,
@@ -130,15 +131,7 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
             f"{tool_dir}/sandbox_worker.py",
         )
         # Ship only the package sources used by the container-side tools.
-        for name in (
-            "__init__.py",
-            "call_budget.py",
-            "tools/__init__.py",
-            "tools/arguments.py",
-            "tools/read_file.py",
-            "tools/png_decoder.py",
-            "tools/run_checks.py",
-        ):
+        for name in CONTAINER_TOOL_MODULES:
             await environment.upload_file(
                 LAB / "harness_lab" / name, f"{tool_dir}/harness_lab/{name}"
             )

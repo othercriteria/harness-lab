@@ -2,8 +2,8 @@
 
 import json
 
+from harness_lab import strict_json
 from harness_lab.runtime.sandbox_worker import validate_write_arguments
-from harness_lab.tools.arguments import load_arguments
 from harness_lab.tools.definition import FunctionTool
 
 NAME = "write_file"
@@ -43,7 +43,7 @@ TOOL: FunctionTool = {
 def parse(raw):
     if not isinstance(raw, str) or len(raw.encode("utf-8")) > 262144:
         raise ValueError("Serialized write arguments exceed 262144 UTF-8 bytes")
-    return validate_write_arguments(load_arguments(raw))
+    return validate_write_arguments(strict_json.loads(raw))
 
 
 def action(call):

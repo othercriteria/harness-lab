@@ -1,4 +1,4 @@
-"""Decode JSON tool arguments with unique keys and finite numbers."""
+"""Decode JSON with unique keys and finite numbers."""
 
 import json
 import math
@@ -17,7 +17,7 @@ def _constant(value):
     raise ValueError("Nonfinite JSON constant")
 
 
-def load_arguments(raw):
+def loads(raw):
     overflow = False
 
     def parse_float(token):

@@ -1,0 +1,126 @@
+{
+  "issue": 510,
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "4533731d476931fa8e64d5a87098c260d5884789",
+    "brief": "Fix conversation archive admission in harness_lab/context/history.py and add concise stdlib regression tests in tests/test_context_history.py. Write only these two files. Require the exact producer warning 'Historical observations and claims are not current workspace state.' (including the final period), sharing one constant. Use harness_lab.strict_json.loads for the manifest and every message so duplicate keys at any depth are rejected even when the last occurrence would pass. Convert excessive JSON nesting to ValueError at this boundary. Don't recursively parse strings such as tool arguments. Preserve all valid archive bytes and the existing independent digest, scope reuse and path checks. Cover altered/non-text warnings, duplicate keys on disk with otherwise valid records (including an updated manifest size and digest when changing a message) and valid data in the two archive modes. Keep tests focused. Run python -BS -m unittest tests.test_context_history.",
+    "admission": "Bounded internal dogfooding for #510 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "warning-510": [
+        240,
+        10,
+        51001
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/call_budget.py": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+      "harness_lab/strict_json.py": "b118f9710f32a51e8fedf3c2483899796b9105d5ee9351ad5c7436d2d1bf8b34",
+      "harness_lab/context/__init__.py": "eb676febc67bf8debdb5ef0eb52dc00f9643d6aa76fa46692b2a55f96aee38d6",
+      "harness_lab/context/history.py": "77af4dd6e7dce12c5b357bf8879b49c9e9e8bd6be085e1aa522b6e8260188a1c",
+      "tests/test_context_history.py": "66f9357259cf564cbb26e6266ada3a1fa143444431896418067f4067c9186bde"
+    },
+    "writes": [
+      "harness_lab/context/history.py",
+      "tests/test_context_history.py"
+    ],
+    "checker_sha256": "370ea1fef952e404151d3d50109e92efd5c820b3d7af04d15d0f5f507de97b68"
+  },
+  "worker": {
+    "job_id": "b7abc606b8694b3abedf51d294c55f79",
+    "package_id": "d9a7a52c70c46bf2d61810e8b44bdf5339e7225c628263509dc936563e8d6c4d",
+    "snapshot_id": "27111b16fed8b061b6463a8ca87d761eb3dd245081abc79f4ca07da808f039eb",
+    "artifact_sha256": "c3c0df68f1de4c1767196e1db6c12c02d7ee1a00fa8dc0e7a797cd6284c45db7",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "a2c772c1e678922caca135c2cb2ac621fd98c56e7f4f7b7efc88db93c86eba98",
+    "seed": 51001,
+    "runtime": "e7665a90d7773baddbc3873289cb1916f5b3cb9432135ace0fb3f6a5ed9a8a0f",
+    "summary_sha256": "5b22ed52f9d06b890d34e66fce22d60e27fe7d43532ad0a2b03d967047f470d1",
+    "server_sha256": "a73de6c6afae8b4f1e9055b919e32f11a9e2538c84aa3b209b505f6174d943bb",
+    "protocol_sha256": "90c0de5127d2bc331f9d6eb6fad425465f0f9afd958d8a03a2e6ccb2018d3aa1",
+    "request_sha256": "cced388304127463f551b03457d75d944e544d47af5c7b53cf03b54c05f02765",
+    "seconds": {
+      "dispatch": 58.501,
+      "load": 5.513,
+      "weights": 0.001,
+      "task": 43.642,
+      "verification": 0.271
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 13,
+      "completion_tokens": 4617,
+      "prompt_tokens": 154186
+    },
+    "task_limit_s": 240,
+    "verification_reserve_s": 10,
+    "dispatch_limit_s": 480,
+    "classification": "useful_work",
+    "plan_sha256": "f2371c301af3c9dc71425d4366b1aa61eecb416b69fa07c4e7d68f3e6e830513",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Added shared HISTORICAL_WARNING constant enforced in validation, strict JSON parsing for manifest/messages with RecursionError converted to ValueError, and regression tests for warnings, duplicate keys, nesting, and both archive modes.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0016",
+          "supports": "Final verification after edits: python -BS -m unittest tests.test_context_history -v ran 11 tests, all OK."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0017",
+          "supports": "Inspected history.py: strict_json used via _parse_archive_json for manifest and messages, HISTORICAL_WARNING shared in build and validate; no other file changes shown in listing."
+        }
+      ],
+      "unverified": [],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/context/history.py": "28c246511f5ef192ab4dc8428fb5a81062e7cdb42c22dabc9a8faa3363b68fca",
+      "tests/test_context_history.py": "9590cbd0968e2708645abcd966fbf7c1d2cc6be845fc5e78fb82355d0aecb023"
+    },
+    "applied": {
+      "harness_lab/context/history.py": "6c3dc6f2e1dee4f329a5552b7a939cd2006a006fc2d67f5d9b5b5dbf37ca07a2",
+      "tests/test_context_history.py": "7f8b108769804dd89e5552e2a0ded983f1b6731554382f5d399e320fe0909da7"
+    }
+  },
+  "review": {
+    "job_id": "b7abc606b8694b3abedf51d294c55f79",
+    "package_id": "d9a7a52c70c46bf2d61810e8b44bdf5339e7225c628263509dc936563e8d6c4d",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "f40a1313e0419eb480878f678776b07185b8758c5ea2e4a2fcf088b79047f584",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Consolidated manifest mutation fixtures, removed duplicate cases, pinned the expected warning independently and tested opaque argument text.",
+    "verification": "Reviewed the diff and handoff. Checked the original producer and 42 stored manifests for the warning. Independently exercised two valid controls and twenty malformed cases plus the regression suite in an isolated evaluator before and after review.",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "9287607672b7e7b1f7b17808a54aceb4cd2c3a4430bfe25c386d933c6e53fd89",
+  "isolated_recheck": {
+    "source": "b64272688f8dd1997ed67006b0cf40f8b95b958809c705b9e3f269c9a38ff900",
+    "check": "370ea1fef952e404151d3d50109e92efd5c820b3d7af04d15d0f5f507de97b68",
+    "grade": "fa1fa3b3ffb92469ea2c3b15bb4efcc8a2f739becd0d08a77352949d2546fb59"
+  },
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "archive warning and strict JSON admission, focused archive tests"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "shared strict decoder, fixture consolidation, opaque argument test and historical replay"
+    }
+  ]
+}
