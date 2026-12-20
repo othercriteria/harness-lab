@@ -1,0 +1,389 @@
+{
+  "scope": "Terminal-Bench 2.1 development inventory through the two PyTorch parallelism trials. Count distinct names in the pinned release. Earliest means earliest retained valid result by trial start, not a prospective first-attempt experiment. Best spans harnesses, recipes, seeds and harness revisions. Examples identify one result.json for each observed maximum. No claim of equal task coverage, equal budgets, clean completion or generalization.",
+  "manifest_sha256": "d90b4389992d07ed6f4ab8de963a70241eaa4b60072eeaec4c3b261b6c4a6dd8",
+  "total": 89,
+  "before": {
+    "all": {
+      "attempted": 42,
+      "ever_one": 30,
+      "earliest_graded_one": 25
+    },
+    "pi": {
+      "attempted": 14,
+      "ever_one": 9,
+      "earliest_graded_one": 7
+    },
+    "terminus-2": {
+      "attempted": 18,
+      "ever_one": 14,
+      "earliest_graded_one": 12
+    },
+    "worker": {
+      "attempted": 42,
+      "ever_one": 29,
+      "earliest_graded_one": 23
+    },
+    "worker inkling2-mini-iq4nl": {
+      "attempted": 35,
+      "ever_one": 22,
+      "earliest_graded_one": 19
+    },
+    "worker muse-glimmer-15-int4": {
+      "attempted": 11,
+      "ever_one": 7,
+      "earliest_graded_one": 7
+    }
+  },
+  "after": {
+    "all": {
+      "attempted": 44,
+      "ever_one": 31,
+      "earliest_graded_one": 26
+    },
+    "pi": {
+      "attempted": 14,
+      "ever_one": 9,
+      "earliest_graded_one": 7
+    },
+    "terminus-2": {
+      "attempted": 18,
+      "ever_one": 14,
+      "earliest_graded_one": 12
+    },
+    "worker": {
+      "attempted": 44,
+      "ever_one": 30,
+      "earliest_graded_one": 24
+    },
+    "worker inkling2-mini-iq4nl": {
+      "attempted": 35,
+      "ever_one": 22,
+      "earliest_graded_one": 19
+    },
+    "worker muse-glimmer-15-int4": {
+      "attempted": 13,
+      "ever_one": 8,
+      "earliest_graded_one": 8
+    }
+  },
+  "tasks": [
+    {
+      "task": "adaptive-rejection-sampler",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-adaptive-rejection-sampler-winter-ars-glim",
+      "sha256": "75f1a905166d0b6a10b65eb9613e4a8e1d9ad27da620a1901845433494eea0e9"
+    },
+    {
+      "task": "bn-fit-modify",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-bn-fit-modify-bn-357",
+      "sha256": "c3155f48e6cee037eb536ab06440f08408f5fdf746d891bea8a9714f05148b37"
+    },
+    {
+      "task": "cancel-async-tasks",
+      "earliest_reward": 0,
+      "best_reward": 1,
+      "example": "h79-cancel-async-tasks-s20732-inkling-cancel-async-tasks",
+      "sha256": "e47dbfb7b2601fa9eac4ef3c9e198d071740139607ae817be0d246d38753b819",
+      "earliest_example": "h78-cancel-async-tasks-quartet-001",
+      "earliest_sha256": "bbb5c50068db1637c3710dd763da2ccbbafe090323c0ec8f01012813d44f013c"
+    },
+    {
+      "task": "chess-best-move",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-chess-best-move-swift-worker-001",
+      "sha256": "8f6adf551be71f3e689fb396a976b182ba3ca1514684cd7dfb70b439e0f7a4a5"
+    },
+    {
+      "task": "circuit-fibsqrt",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-circuit-fibsqrt-swift-worker-001",
+      "sha256": "f0e07f2bb1723a67ce32f3fd827179866fbdd490ff8c9a04a6ede8504c2dc3b6"
+    },
+    {
+      "task": "cobol-modernization",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-cobol-modernization-cobol-ink-low-001",
+      "sha256": "a53e798a0b4d14231a2f4778194367b226f35af8a5f3af1b8e8b4d24d1f88839"
+    },
+    {
+      "task": "code-from-image",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-code-from-image-stock-code-001",
+      "sha256": "af1dea16fdd819f12c3d5eb69271148a148107e1cd8f700b24180d1da4393bf1"
+    },
+    {
+      "task": "constraints-scheduling",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h121-constraints-scheduling-fresh-inkling-pi-001",
+      "sha256": "a29debc04b9fa23f281fa7cc306b475e3f6e5655ad084a9915250b2808440bd4"
+    },
+    {
+      "task": "distribution-search",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-distribution-search-swift-worker-001",
+      "sha256": "7bc42375e40a8608dfe322748de923b406e6dc6c98168f0de3644a183dd46988"
+    },
+    {
+      "task": "extract-elf",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-extract-elf-elf-ink-381",
+      "sha256": "d890d34e131f2e186d783ec066004ade69ee84c2ae3b705e905ac10bd9bde12f"
+    },
+    {
+      "task": "extract-moves-from-video",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-extract-moves-from-video-stock-video-001",
+      "sha256": "2f666d1e16fa583d789e2fe430c6a8a3a04285aaf580ed034cee1ef09707ad16"
+    },
+    {
+      "task": "financial-document-processor",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-financial-document-processor-winter-docs-gvision",
+      "sha256": "8b120753d95e1cc05882c710816f561c06d9992059c55726d312227444d937e8"
+    },
+    {
+      "task": "fix-git",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h78-fix-git-terminus-001",
+      "sha256": "21372de5ab256aa3cd48e2a395cbb6a0343b71493c58ee0f23f4abdf64131995"
+    },
+    {
+      "task": "gcode-to-text",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-gcode-to-text-gcode-worker-low",
+      "sha256": "1586e8d741652bd94fcdc476b813870fc806213c2fdbca579262cfaf7770b1d9"
+    },
+    {
+      "task": "headless-terminal",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-headless-terminal-winter-term-nano",
+      "sha256": "80196205be9796bee0b226ec790fcc8a97324e2f9b83d25023bbcd337186494e"
+    },
+    {
+      "task": "large-scale-text-editing",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h78-large-scale-text-editing-vim-stock-001",
+      "sha256": "72d17ac2565d0d0fac1d1854dacb9c88c70052128cee83374b0a50b6321e605c"
+    },
+    {
+      "task": "largest-eigenval",
+      "earliest_reward": 0,
+      "best_reward": 1,
+      "example": "h79-largest-eigenval-stock-worker-001",
+      "sha256": "a1ce9d2bf3fcf491fb766a836461179909d3ea9f107dde0af4e2316ce9f5f142",
+      "earliest_example": "h79-largest-eigenval-swift-worker-001",
+      "earliest_sha256": "6770b89d67d7d6c129408afb46992d78a92dadcc9a373aedfac49fce3f291221"
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-llm-inference-batching-scheduler-stock-worker-001",
+      "sha256": "b7ea56d51eac477760581aac5ff9b4e80b376c0829bce3b489523c550c2ac9ec"
+    },
+    {
+      "task": "log-summary-date-ranges",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-log-summary-date-ranges-quartet-001",
+      "sha256": "8db3a3d1198e1ebad89f2a98ee63523dcbd8cb2c6a3bda12fc5015d3f0df1d1a"
+    },
+    {
+      "task": "make-mips-interpreter",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-make-mips-interpreter-glim-2-worker-001",
+      "sha256": "d7dd6617144affd4059fd111ae812f865ea9bbfebcc344f1dc2fc11660c611cc"
+    },
+    {
+      "task": "merge-diff-arc-agi-task",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-merge-diff-arc-agi-task-q4-worker-001",
+      "sha256": "9b2f2fd599667cc54347ae05e89f2e5ed65e21cb327487569632dcde85298cd5"
+    },
+    {
+      "task": "multi-source-data-merger",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-multi-source-data-merger-m1-medium",
+      "sha256": "890216a40567e176729d922fb4581d2b14f4bb4d46f042c51b19162bbd8cc483"
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-openssl-selfsigned-cert-qwen-001",
+      "sha256": "890b0d1f02bdf0a1b30c03add67d216c2362de9dca86e6134f8a36b768da2457"
+    },
+    {
+      "task": "overfull-hbox",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-overfull-hbox-qwen-001",
+      "sha256": "04f638593e37eeb95f33d145d3c328a0dcaa814f78b4d892cf6d0f46df4be976"
+    },
+    {
+      "task": "path-tracing",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-path-tracing-path-357",
+      "sha256": "01eb37d403192fb6509f39ba3a59bd01ff874d6c9f7fd15e6a809e563a50fd47"
+    },
+    {
+      "task": "path-tracing-reverse",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-path-tracing-reverse-glim-1-worker-001",
+      "sha256": "d9023b867e3c4d676b63ab5b4627f20615380a0e73ec856032c007cbb447aa9a"
+    },
+    {
+      "task": "polyglot-c-py",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h78-polyglot-c-py-terminus-001",
+      "sha256": "3f554179f305a62034026f7b1def0c92edd281171e631d63966899e193b445ec"
+    },
+    {
+      "task": "polyglot-rust-c",
+      "earliest_reward": 0,
+      "best_reward": 1,
+      "example": "h79-polyglot-rust-c-diag-qwen-worker-001",
+      "sha256": "b32a95543f68c51d1a57139429add9216fe45ba4f28a75a951646a5a4d5a3299",
+      "earliest_example": "h79-polyglot-rust-c-qwen-001",
+      "earliest_sha256": "afeda2e1c5b9a146a92e8ccf06875b16e77ff719c4cbc871d6e43a90badb0947"
+    },
+    {
+      "task": "portfolio-optimization",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-portfolio-optimization-swift-worker-001",
+      "sha256": "d8f09208ece05cc9b425814342b42ceff2e9dc86669eb19e7987caa372e4fc73"
+    },
+    {
+      "task": "prove-plus-comm",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-prove-plus-comm-coq-001",
+      "sha256": "c9bdec3fec59b6d66df7de0024d04d2bf2ac79779a8ef4597658fcf8319ce44a"
+    },
+    {
+      "task": "pytorch-model-recovery",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-pytorch-model-recovery-glim-1-worker-001",
+      "sha256": "e336105e3142e66dd54db32ca24a70b77ba42304ad25b1f1d74ab8a30a635416"
+    },
+    {
+      "task": "query-optimize",
+      "earliest_reward": 0,
+      "best_reward": 1,
+      "example": "h79-query-optimize-stock7-worker-001",
+      "sha256": "ac97fea26953fb65da695c7d61f3d6a93880fd52211a2e60824ecda14b7c6e9b",
+      "earliest_example": "h79-query-optimize-swift-worker-001",
+      "earliest_sha256": "f44f38ee9c7787411bc3a6f2512feceb603cfee626efa46aaea9fae86c74a6c3"
+    },
+    {
+      "task": "raman-fitting",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-raman-fitting-raman-001",
+      "sha256": "5af8a693f878e132afc69babfc8362c0f275b9d06886aaddaff08735496fa618"
+    },
+    {
+      "task": "regex-chess",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-regex-chess-board-glim-001",
+      "sha256": "b3b199fa15bac8a204075f8b4f1315842dde7b599de96af150cd866f6cbaf57b"
+    },
+    {
+      "task": "regex-log",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-regex-log-qwen-001",
+      "sha256": "e4b5cfec4ef1358a2db763815d9eb247cb8578d54ac1a494f80bf318bc6ff112"
+    },
+    {
+      "task": "schemelike-metacircular-eval",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-schemelike-metacircular-eval-swift-worker-001",
+      "sha256": "8d1b32d055c9acfaf9bb9bd0a1b921853862dd8a60008a225768ede7f66fdad6"
+    },
+    {
+      "task": "sparql-university",
+      "earliest_reward": 0,
+      "best_reward": 1,
+      "example": "h78-sparql-university-sparql-terminus-low",
+      "sha256": "bb3a7f4175f9528004bc5c6a796c6af625e30d0f848b12693c78246dfb4fe572",
+      "earliest_example": "h79-sparql-university-sparql-worker-low",
+      "earliest_sha256": "aad4d4c25e7ffe37e10dc30064dfb3b9c62d9fb896009dd2fd8116a578c4bcfb"
+    },
+    {
+      "task": "sqlite-db-truncate",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-sqlite-db-truncate-q4-worker-001",
+      "sha256": "6929a7767ad05fc341e8c3505bbada32ca60171c50aebcb60a0f83351b08c1df"
+    },
+    {
+      "task": "torch-pipeline-parallelism",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-torch-pipeline-parallelism-glim-2-worker-001",
+      "sha256": "c1deab511814d735c587d056f1a24bf89fe3d0bf9a82b9d88c29371ea7bca3a9"
+    },
+    {
+      "task": "torch-tensor-parallelism",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-torch-tensor-parallelism-glim-1-worker-001",
+      "sha256": "412591adff6d7ff5d9b22e240242237febbe20c6ef200069a6dd37ac9bd8e453"
+    },
+    {
+      "task": "tune-mjcf",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-tune-mjcf-tune-357",
+      "sha256": "3bb91225ea2ba466e7d14e5f15b0b6fe987631c65e16651849f28279fd3d0b13"
+    },
+    {
+      "task": "video-processing",
+      "earliest_reward": 1,
+      "best_reward": 1,
+      "example": "h79-video-processing-jump-worker-258",
+      "sha256": "0659f542e56684febdc450faf84e1af85adcb314b27766f85b078efa6a0de179"
+    },
+    {
+      "task": "winning-avg-corewars",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-winning-avg-corewars-glim-2-worker-001",
+      "sha256": "d833f7494d26162facc34778da28144bf8e2f79eb6a78e2e1155a24750659203"
+    },
+    {
+      "task": "write-compressor",
+      "earliest_reward": 0,
+      "best_reward": 0,
+      "example": "h79-write-compressor-q4-worker-001",
+      "sha256": "f83d9ba9a063980fc8acd5682ead8a83fa4c727a9e9a44a23ff447895a74f7af"
+    }
+  ]
+}

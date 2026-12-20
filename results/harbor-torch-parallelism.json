@@ -1,0 +1,322 @@
+{
+  "dataset": "Terminal-Bench 2.1",
+  "revision": "12b7565679ce5006230b820666353673a133db93",
+  "harbor": "0.30.0",
+  "base": "93f3c7b58a90fc0c62afca5508369ff52e0cd62b",
+  "freeze_sha256": "a5593ac7f696fd31b8229546cca45e16db3f8fa2a38ababcc68920204aea6b4f",
+  "design": "Two fresh development tasks, one Glimmer Worker seed each, text only, fresh backend per cell, stock runner limits and native clocks. Inspect stock reward, clean completion, distributed tests, elapsed time and verification scope. No retries on model failures.",
+  "scope": "Two development runs. Assume training exposure. Independent rank and gradient checks are separate from upstream reward. No source artifacts or private tests included.",
+  "overlay_sha256": "6f6d3f89a9225f37c040842fd204709e7c655d5ec6a95c76e29d401d3df6e828",
+  "preparation_sha256": "ad2ab450a135d1e06848580b4a93794a4b7515c88916c0bdc670297ece60b262",
+  "trials": [
+    {
+      "trial": "h79-torch-tensor-parallelism-glim-1-worker-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95,
+        "seed": 51701
+      },
+      "artifacts": {
+        "artifact": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+        "draft_artifact": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      },
+      "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "task_checksum": "7a31cdad2af7e25b413a747da47224b21d1d63a62f6660085a83ced5658f52e1",
+      "images": {
+        "agent": "sha256:ce67bb99f70b6a83d3fa1c97c91e5b27f1434e34f51712c9bff047e7b65bf0c6",
+        "verifier": "sha256:4010eeb0fab493d9ff79d4b627c0e8d9e2f193c0cc28fcf648250100a22bdf3f"
+      },
+      "control_result_sha256": {
+        "hx-torch-tensor-parallelism-nop-dcc36f1b88": "48771f81ffe01e7da959be2b306376f3e0ec247953ff2e9f19fdabe1de15fb5a",
+        "hx-torch-tensor-parallelism-worker-control-dcc36f1b88": "0faa3bf7da1ce9e318470e84ffe64c48314242733e690c46f41d88ae0e6ad820",
+        "hx-torch-tensor-parallelism-oracle-dcc36f1b88": "126d399d6a97f66c427e1c7ca7317398f91b08b2225e338b5471f3f42c21ecb8"
+      },
+      "blind": {
+        "submission_sha256": "0a22f73b74640fa031b39aea71b577b0c6677ce18789bb09e1e1819553a69373",
+        "review_sha256": "b6f18c49211e7412ef97c3a907d63ae6c3a35683c3ddde9f81f1019a1db49131",
+        "tests_passed": 13,
+        "log_sha256": "49c0ff955ef359e0da60851588a2e34b83aca574f475d6ab0fe52785c37ba03b"
+      },
+      "agent_limit_s": 900,
+      "verifier_limit_s": 900,
+      "reward": 1.0,
+      "reward_valid": true,
+      "agent_s": 176.718,
+      "verifier_s": 35.414,
+      "trial_s": 218.983,
+      "worker": {
+        "exit_status": "Submitted",
+        "reason": null,
+        "calls": 12,
+        "tool_calls": 12,
+        "input_tokens": 199028,
+        "output_tokens": 13856,
+        "fresh_context_resets": 0
+      },
+      "result_sha256": "412591adff6d7ff5d9b22e240242237febbe20c6ef200069a6dd37ac9bd8e453",
+      "sampling_sha256": "704af5662bc43eeaf1d1e84fbb50724198f5243cd0494a676c9e3549b5075918",
+      "clean_resource_closure": true,
+      "handoff_sha256": "02cc2f4a8ec6ca9c12fe837092efd4d364de5d6cb6708a32737714eecf63b660",
+      "submission_sha256": "70134c14b498c3ebd98e3f45783c93b17687d19b5c607cfdd6a4c6f8830b3292",
+      "transfer": [
+        {
+          "source": "/app/parallel_linear.py",
+          "status": "ok"
+        }
+      ],
+      "bash": {
+        "bash": 7,
+        "exact_exchange_repeats": 0,
+        "command_bytes_and_reused": [
+          5037,
+          0
+        ],
+        "resets": [],
+        "visible_bytes_and_reused": [
+          9549,
+          0
+        ],
+        "truncated": 0
+      },
+      "config_sha256": "1daaca52f181ead49af99c246b69daa8ad636114227a630599f0f92fe5fdafbb",
+      "diagnostic": {
+        "worker": {
+          "log_sha256": "5e27d665792e4e16202d1af40e8e78f56e0d8f572ef702415c5a829c75c29967",
+          "source_sha256": "70134c14b498c3ebd98e3f45783c93b17687d19b5c607cfdd6a4c6f8830b3292",
+          "observations": [
+            "0 ColumnParallelLinear output and parameter gradients match",
+            "0 ColumnParallelLinear input gradient matches False",
+            "1 ColumnParallelLinear output and parameter gradients match",
+            "1 ColumnParallelLinear input gradient matches False",
+            "1 RowParallelLinear output and parameter gradients match",
+            "0 RowParallelLinear output and parameter gradients match",
+            "1 RowParallelLinear input gradient matches True",
+            "0 RowParallelLinear input gradient matches True"
+          ]
+        },
+        "oracle": {
+          "log_sha256": "dd3c92ace0299367eafe463bfb7d95fa36d85ab72a62de40f0810264e3fbfd1d",
+          "source_sha256": "fcb8ec81433ff7adf6003c5617a9056ae31c325584d0b05abebe314f5664dfa6",
+          "observations": [
+            "1 ColumnParallelLinear output and parameter gradients match",
+            "1 ColumnParallelLinear input gradient matches True",
+            "0 ColumnParallelLinear output and parameter gradients match",
+            "0 ColumnParallelLinear input gradient matches True",
+            "1 RowParallelLinear output and parameter gradients match",
+            "1 RowParallelLinear input gradient matches True",
+            "0 RowParallelLinear output and parameter gradients match",
+            "0 RowParallelLinear input gradient matches True"
+          ]
+        },
+        "blind": {
+          "log_sha256": "c6b9a1babf9eff6ccba01cabd32b7cdeb019def9b6387d0669fa83d39c424986",
+          "source_sha256": "0a22f73b74640fa031b39aea71b577b0c6677ce18789bb09e1e1819553a69373",
+          "observations": [
+            "1 ColumnParallelLinear output and parameter gradients match",
+            "0 ColumnParallelLinear output and parameter gradients match",
+            "1 ColumnParallelLinear input gradient matches True",
+            "0 ColumnParallelLinear input gradient matches True",
+            "1 RowParallelLinear output and parameter gradients match",
+            "0 RowParallelLinear output and parameter gradients match",
+            "1 RowParallelLinear input gradient matches True",
+            "0 RowParallelLinear input gradient matches True"
+          ]
+        }
+      },
+      "test_output_sha256": "86fbb3428c3c3501fa0a92bda00c57342bdde490742f0a1f0b5fb038a65f0d38",
+      "deadline_examples": [
+        {
+          "tool": "tool-006",
+          "requested_seconds": null,
+          "effective_seconds": 10,
+          "wall_s": 10.26,
+          "shell_receipt": -9,
+          "stopped_by": "tool_wall_limit",
+          "request_sha256": "6fdb944e290ccaf5cf3196e4efd4887836681f4f15341d39dc1a6c73f01e821e",
+          "result_sha256": "1bde3f3bce53659dbefffb89ef8bb9a25bc3a51d6e23933922ad1d7d3be7bd7c"
+        },
+        {
+          "tool": "tool-007",
+          "requested_seconds": 100,
+          "effective_seconds": 100,
+          "wall_s": 12.823,
+          "shell_receipt": 0,
+          "stopped_by": null,
+          "request_sha256": "0fa5c531a6c46118d3d67309783b3a4d5d4dde82f5899fe342ca2c04099d6e62",
+          "result_sha256": "9bbc22785eb98f260ba0bb52bb5d4f3a4de30bde7598e8359170f989b061a6d0"
+        }
+      ]
+    },
+    {
+      "trial": "h79-torch-pipeline-parallelism-glim-2-worker-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95,
+        "seed": 51702
+      },
+      "artifacts": {
+        "artifact": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+        "draft_artifact": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      },
+      "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "task_checksum": "423c443a280235bea7be10e13046753ce33f6e3c0755db03c8f2ae8d486a7025",
+      "images": {
+        "agent": "sha256:8bedb69c809b21102dd66fd06fb0913947ee741adf59acb5e6a92e58dd4b107e",
+        "verifier": "sha256:3e35c78b1aad85f1f62e2665791dc94fe4ea169d8ee0266981e5c6467fcad7ff"
+      },
+      "control_result_sha256": {
+        "hx-torch-pipeline-parallelism-worker-control-dcc36f1b88": "ccc29c0c25f348fbfcfca0260b01b9d56d80252f379f1cb97a01f92360ff62ba",
+        "hx-torch-pipeline-parallelism-nop-dcc36f1b88": "a351fa2d417ff8aafbacfca01d7c38dbf0862b08985bd084a28d5e575c846ebe",
+        "hx-torch-pipeline-parallelism-oracle-dcc36f1b88": "e5fe19675a575bd8e0831a802730f3a054d0701f8258f3a9f2e0f0a48610086f"
+      },
+      "blind": {
+        "submission_sha256": "f152fd93aa278dc5678f8fe70d55bd3283fad866a08c40488a4da20a528c6e8f",
+        "review_sha256": "5f965cafeb49bf3bce6410094b92fa68d37c52b0283658543b41d8619705f36a",
+        "tests_passed": 4,
+        "log_sha256": "40932ceb7036e2b86f6079bbd9e90dda3602835fb7be5af7915902d026fb226d"
+      },
+      "agent_limit_s": 900,
+      "verifier_limit_s": 900,
+      "reward": 0.0,
+      "reward_valid": true,
+      "agent_s": 249.566,
+      "verifier_s": 22.399,
+      "trial_s": 278.988,
+      "worker": {
+        "exit_status": "Submitted",
+        "reason": null,
+        "calls": 21,
+        "tool_calls": 20,
+        "input_tokens": 260836,
+        "output_tokens": 16134,
+        "fresh_context_resets": 1
+      },
+      "result_sha256": "c1deab511814d735c587d056f1a24bf89fe3d0bf9a82b9d88c29371ea7bca3a9",
+      "sampling_sha256": "f7f538bfb0fb38c2202dddf867aec2f19ff2a2c980c853675f69435c4773c542",
+      "clean_resource_closure": true,
+      "handoff_sha256": "d6a16ba3861faa34b72a210f0a1618eb8c0de4c6c37367fdd5e4b1d831389ae7",
+      "submission_sha256": "4007883da8fd080f2ef20c25b69a4d7cfe04f7195bd7e1214114250b687b9493",
+      "transfer": [
+        {
+          "source": "/app/pipeline_parallel.py",
+          "status": "ok"
+        }
+      ],
+      "bash": {
+        "bash": 9,
+        "exact_exchange_repeats": 0,
+        "command_bytes_and_reused": [
+          6041,
+          0
+        ],
+        "resets": [
+          {
+            "at": 10,
+            "seconds": 177.66,
+            "available": 8155,
+            "skipped": false
+          }
+        ],
+        "visible_bytes_and_reused": [
+          27240,
+          945
+        ],
+        "truncated": 0
+      },
+      "config_sha256": "837146f53c5f09354ee2b613878657f5ac5e0ad48745839be16834f0e60b5e51",
+      "diagnostic": {
+        "worker": {
+          "log_sha256": "6d16b0404b3770028459e02c93c3b87b2b9bd63669b753dd3a93a6cfe5025090",
+          "source_sha256": "4007883da8fd080f2ef20c25b69a4d7cfe04f7195bd7e1214114250b687b9493",
+          "observations": [
+            "1 local decoder events FFFFFFBBBBBB",
+            "0 local decoder events FFFFFFBBBBBB",
+            "0 39 parameter gradients match",
+            "1 39 parameter gradients match"
+          ]
+        },
+        "oracle": {
+          "log_sha256": "59d24947a7fa8ac370ee0b606659fb522e279ee8d17c2dac512ff1b616ba63f8",
+          "source_sha256": "082ff8469b7a182abd34c03be1a833426595bbed9e90853048323ced2b90bdac",
+          "observations": [
+            "1 local decoder events FFFFFFBBBBBB",
+            "0 local decoder events FFFFFFBBBBBB",
+            "0 39 parameter gradients match",
+            "1 39 parameter gradients match"
+          ]
+        },
+        "blind": {
+          "log_sha256": "52639e1d87793deaf02eecee5ff259b416cc045af006899335b9effff5201237",
+          "source_sha256": "f152fd93aa278dc5678f8fe70d55bd3283fad866a08c40488a4da20a528c6e8f",
+          "observations": [
+            "1 local decoder events FFFFFFBBBBBB",
+            "0 local decoder events FFFFFFBBBBBB",
+            "1 39 parameter gradients match",
+            "0 39 parameter gradients match"
+          ]
+        },
+        "input_order": {
+          "change": "Only traverse backward microbatches in input order. Post-verifier diagnostic, excluded from reward.",
+          "source_sha256": "a0353b38d45452da6962d9866baa36cba7e37b47b8dd3f353a78cfccb5bf0d12",
+          "tests_passed": 4,
+          "log_sha256": "9d313b50b7869b1994dbd1320ef9071a5fe4263bd137e8a97fa932f516bdb572"
+        }
+      },
+      "test_output_sha256": "d74a8324bb35114756453966d9b80f8c5da3c1440417e7f2f9a394b18cfa14c1",
+      "deadline_examples": [
+        {
+          "tool": "tool-008",
+          "requested_seconds": 110,
+          "effective_seconds": 110,
+          "wall_s": 13.553,
+          "shell_receipt": 0,
+          "stopped_by": null,
+          "request_sha256": "17dc0ab52c5460247b104e59a060d16e7a2b34d1e6cad55da2afd631a6c37124",
+          "result_sha256": "11d0f6e4cab21ed59ac678eb299d15b81e00486010b6c02b38fb8516362de8f9"
+        },
+        {
+          "tool": "tool-014",
+          "requested_seconds": null,
+          "effective_seconds": 10,
+          "wall_s": 10.177,
+          "shell_receipt": -9,
+          "stopped_by": "tool_wall_limit",
+          "request_sha256": "4e397865a87fc6bb04c78bd6328fc40a4647af3a2132ea5be27f2652498da5a9",
+          "result_sha256": "237931812926984309d75da1c94bb6ea1f0a672f8799823933d0f0e8a7385f6f"
+        },
+        {
+          "tool": "tool-015",
+          "requested_seconds": 120,
+          "effective_seconds": 120,
+          "wall_s": 14.18,
+          "shell_receipt": 0,
+          "stopped_by": null,
+          "request_sha256": "383259a3b0bac6b973dbad4bedfc4a9d475d68704aeb89f5eea42efc09edacdf",
+          "result_sha256": "bb33f8d077e7d6e8f9b5133fd6f458cf536739cd015bd8b601a46c7e1199735b"
+        },
+        {
+          "tool": "tool-019",
+          "requested_seconds": 120,
+          "effective_seconds": 120,
+          "wall_s": 14.042,
+          "shell_receipt": 0,
+          "stopped_by": null,
+          "request_sha256": "afa6c94ce9af5f3f0a918208a709bfd0f5e71980686f3cedd5eb3f10bad5c3cf",
+          "result_sha256": "f1c0c95fd595e2df1ffc606b5355da691d84cf6d880d8aab11c17c2b74bc4742"
+        }
+      ]
+    }
+  ],
+  "session_restored": true,
+  "audit_sha256": "9af18ba9e750aff5d81ffe48f9a5b6088457de2f5d80486e16a9eaf63a218148"
+}
