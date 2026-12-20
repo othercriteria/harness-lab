@@ -3,7 +3,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from harness_lab.context import history
 from harness_lab.context.history import (
     encoded,
     publish_scope_history,
@@ -128,3 +130,42 @@ class ScopeHistoryTests(unittest.TestCase):
         (archive / "manifest.json").write_bytes(encoded(manifest))
         with self.assertRaisesRegex(ValueError, "Nonallowlisted archive content"):
             validate_history_archive(archive, self.output / "tool-boundary")
+
+    def test_scope_publication_cleans_up_after_rename_failure(self):
+        with patch.object(history.os, "rename", side_effect=OSError("publish failed")):
+            with self.assertRaisesRegex(OSError, "publish failed"):
+                self.publish()
+        self.assertEqual(list(self.output.iterdir()), [])
+        self.assertTrue(self.publish().is_dir())
+
+    def test_archive_belongs_to_one_attempt_and_may_not_contain_links(self):
+        archive = self.publish()
+        with self.assertRaisesRegex(ValueError, "this attempt"):
+            validate_history_archive(archive, self.output / "other" / "tool")
+        message = archive / "m0001.json"
+        alias = self.output / "outside"
+        alias.hardlink_to(message)
+        with self.assertRaisesRegex(ValueError, "archive entry"):
+            self.publish()
+        message.unlink()
+        message.symlink_to(alias)
+        with self.assertRaisesRegex(ValueError, "archive entry"):
+            self.publish()
+
+    def test_build_and_mount_enforce_the_same_inclusive_limits(self):
+        archive = self.publish()
+        sizes = [len(raw) for raw in self.snapshot(archive).values()]
+        prefix = self.output / "tool"
+        for limit, needed in (
+            ("MAX_ENTRIES", len(sizes)),
+            ("MAX_RECORD_BYTES", max(sizes)),
+            ("MAX_TOTAL_BYTES", sum(sizes)),
+        ):
+            with self.subTest(limit=limit):
+                with patch.object(history, limit, needed):
+                    self.assertEqual(self.publish(), archive)
+                with patch.object(history, limit, needed - 1):
+                    with self.assertRaises(ValueError):
+                        history.build_archive(messages())
+                    with self.assertRaises(ValueError):
+                        validate_history_archive(archive, prefix)

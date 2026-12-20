@@ -7,10 +7,12 @@ inference/endpoint.py
 inference/http.py
 observatory/__init__.py
 observatory/assignments.py
+observatory/context_events.py
 observatory/harbor_registry.py
 observatory/memory_guard.py
 observatory/replies.py
 observatory/stops.py
+observatory/terminus.py
 observatory/workload.py
 observatory/costs.py
 observatory/diff.py

@@ -67,6 +67,12 @@ class ScriptInterfaceTests(unittest.TestCase):
         scripts = frozen / "scripts"
         scripts.mkdir(parents=True)
         copy_package(SCRIPTS.parent, frozen)
+        # Harbor shares this reader but has no launcher in scripts/.
+        harbor = subprocess.run(
+            [sys.executable, "-EBS", "-c", "import harness_lab.observatory.harbor"],
+            cwd=frozen, capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(harbor.returncode, 0, harbor.stderr)
         # Only run known commands. Local scratch files may also live in scripts/.
         shutil.copyfile(SCRIPTS / "harness_lab.py", scripts / "harness_lab.py")
         for name in (
