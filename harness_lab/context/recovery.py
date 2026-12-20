@@ -9,6 +9,7 @@ import re
 import shutil
 import stat
 import time
+from dataclasses import dataclass
 from pathlib import Path
 
 from harness_lab.call_budget import MAX_CALLS
@@ -82,6 +83,44 @@ def encoded(value):
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+@dataclass(frozen=True)
+class SavedNotice:
+    """Location of an applied reset with a summary in this controller's history."""
+
+    sequence: int
+    index: int
+    sha256: str
+
+    def reference(self, records):
+        # Rebind to this archive, never to a path supplied by the model or an
+        # earlier mount. The saved notice is the first message past its boundary.
+        record = records[self.index] if self.index < len(records) else None
+        if not record or record["role"] != "user" or record["sha256"] != self.sha256:
+            raise ValueError("Saved checkpoint notice changed in history")
+        return {
+            "reset": self.sequence,
+            "message": record["id"],
+            "sha256": self.sha256,
+            "later_tool_results": sum(
+                r["role"] == "tool" for r in records[self.index + 1 :]
+            ),
+        }
+
+
+CHECKPOINT_HINT_PREFIX = "\nNo new summary. Last saved checkpoint from reset "
+
+
+def checkpoint_hint(reference):
+    return (
+        f"{CHECKPOINT_HINT_PREFIX}{reference['reset']}"
+        f" is in /history/{reference['message']}.json"
+        f" ({reference['later_tool_results']} later tool results)."
+        " Treat this old notice as potentially stale, unverified memory."
+        " Use current files and budgets. You can read it directly with bash."
+        " /history/manifest.json indexes other records if needed."
+    )
 
 
 def visible_message(message):
@@ -370,6 +409,7 @@ class FreshContext:
         self.checkpoint_tools = set()
         self.pressure = None
         self.pre_reset_messages = None
+        self.last_saved_notice = None
 
     def artifact(self, stem):
         return self.output / f"{stem}-{self.sequence:03d}.json"
@@ -902,6 +942,9 @@ class FreshContext:
                         "sha256": digest(raw),
                     }
                 )
+            reference = None
+            if self.checkpoint is None and self.last_saved_notice is not None:
+                reference = self.last_saved_notice.reference(records)
             blobs["manifest.json"] = encoded(
                 {
                     "kind": "Current-attempt historical model-visible conversation",
@@ -972,17 +1015,23 @@ class FreshContext:
             "model_calls": max(0, model.limits["step_limit"] - model.calls),
             "tool_calls": max(0, env.tool_call_limit - env.calls),
         }
+        archive_location = "at /history/manifest.json"
+        retrieval = "using bash to read the manifest and referenced files."
+        if reference is not None:
+            # The pointer below is sufficient. Don't first send Worker to the index.
+            archive_location = "under /history/"
+            retrieval = "using bash."
         notice = {
             "role": "user",
             "content": (
                 f"Context reset {self.sequence} of {self.max_resets}. Continue the same task with the remaining budgets"
                 " listed below. /workspace contains your current files."
-                f" Prior conversation records through m{len(visible):04d} are read-only at"
-                " /history/manifest.json. Those records describe historical state, not current"
+                f" Prior conversation records through m{len(visible):04d} are read-only {archive_location}."
+                " Those records describe historical state, not current"
                 f" files. Allowances at notice creation: {json.dumps(remaining, sort_keys=True)}."
                 " Archive/retrieval and later work consume those allowances. Inspect current"
-                " files and retrieve historical records only as needed, using bash to read"
-                " the manifest and referenced files. Original observation IDs remain valid"
+                f" files and retrieve historical records only as needed, {retrieval}"
+                " Original observation IDs remain valid"
                 " for historical results; check whether later edits made them stale. Continue the task"
                 " and make an explicit final handoff when finished."
             ),
@@ -1009,6 +1058,8 @@ class FreshContext:
                 notice["content"] += "\nHistorical evidence:\n" + render(
                     citations(self.checkpoint), model.history
                 )
+        if reference is not None:
+            notice["content"] += checkpoint_hint(reference)
         event = {
             "status": "applied",
             "trigger": "predeclared elapsed-agent fraction at a completed tool-cycle boundary",
@@ -1024,6 +1075,8 @@ class FreshContext:
             "tool_calls": env.calls,
             "notice": notice,
         }
+        if reference is not None:
+            event["prior_checkpoint"] = reference
         if facts is not None:
             event["resumption_digest"] = facts
         if self.pressure is not None:
@@ -1058,6 +1111,10 @@ class FreshContext:
         self.pre_reset_messages = copy.deepcopy(self.project(messages))
         self.last_reset_cycle = self.cycles
         self.boundary = len(messages)
+        if self.checkpoint is not None:
+            self.last_saved_notice = SavedNotice(
+                self.sequence, self.boundary, digest(encoded(notice))
+            )
         messages.append(notice)
         env.history_archive = archive
         self.measurement_pending = True
