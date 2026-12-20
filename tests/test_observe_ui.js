@@ -1127,6 +1127,20 @@ const pendingShell=vm.runInContext('eventCard(pendingBash,true)',context);
 assert.match(text(pendingShell.firstChild),/90.0s limit/);
 assert.match(text(pendingShell),/requested_seconds/);
 assert.ok(!pendingShell.firstChild.children.some(child=>child.title==='Recorded tool wall time'));
+assert.ok(pendingShell.firstChild.children.some(child=>child.title?.includes('Requested 120.0s')));
+context.timedBash={kind:'tool',id:'tool-007',tool_name:'bash',state:'returned',
+  command:'timeout 90 python3 test.py',result:{wall_seconds:14,returncode:0,
+    command_budget:{requested_seconds:100,effective_seconds:100}}};
+const timedTitle=()=>text(vm.runInContext('eventCard(timedBash,true).firstChild',context));
+assert.match(timedTitle(),/timeout 90 python3 test.py.*14.0s.*Tool 100.0s limit.*exit 0/);
+context.timedBash.result={returncode:-9,stopped_by:'tool_wall_limit',wall_seconds:10.26,
+  command_budget:{requested_seconds:null,effective_seconds:10}};
+assert.match(timedTitle(),/Tool time limit.*10.3s.*Tool 10.0s limit/);
+context.timedBash.result={returncode:0,wall_seconds:1,command_budget:{requested_seconds:null,effective_seconds:10}};
+assert.doesNotMatch(timedTitle(),/Tool 10.0s limit/);
+context.timedBash.result={executed:false,stopped_by:'agent_time_reserve',
+  command_budget:{requested_seconds:100,effective_seconds:0}};
+assert.doesNotMatch(timedTitle(),/Tool 0.0s limit/);
 
 context.rejectedStart={kind:'tool',id:'tool-011',tool_name:'starter_bash',state:'returned',command:'echo try',
   result:{wall_seconds:0,returncode:-1,exception_info:'The single starter command has already been used.',

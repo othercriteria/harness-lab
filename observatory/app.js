@@ -380,8 +380,17 @@ function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);cons
     }
   }
   const budget=e.result?.command_budget??e.command_budget;
-  if(!e.result&&e.state==='executing'&&Number.isFinite(budget?.effective_seconds)){
-    title.append(node('span',secs(budget.effective_seconds)+' limit'));
+  const showBudget=e.result
+    ? e.result.executed!==false&&(Number.isFinite(budget?.requested_seconds)||e.result.stopped_by==='tool_wall_limit')
+    : e.state==='executing';
+  if(showBudget&&Number.isFinite(budget?.effective_seconds)){
+    const limit=node('span','Tool '+secs(budget.effective_seconds)+' limit');
+    const requested=budget.requested_seconds;
+    limit.title='Effective time limit for the whole tool call, including any shell timeout.';
+    if(Number.isFinite(requested)&&requested!==budget.effective_seconds){
+      limit.title+=' Requested '+secs(requested)+'.';
+    }
+    title.append(limit);
   }
   const shellExit = kind === 'BASH' && e.state === 'returned' &&
     e.result?.executed !== false && !e.result?.stopped_by &&
