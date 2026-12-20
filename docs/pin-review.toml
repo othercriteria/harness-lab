@@ -13,9 +13,9 @@ reason = "Major version. Exercise the Worker bootstrap and tool parsing in a sep
 
 [pi]
 date = 2026-12-19
-pin = "0.83.0"
+pin = "1.10.0"
 candidate = "1.10.0"
-reason = "Keep the current CLI for the frozen panel. Compare session events and tool routing before the next pi panel."
+reason = "Adopted after the isolated bridge control and a graded Coq trial on Harbor 0.27.0. Repeat check_pi_bridge.py on upgrades."
 
 [nano-llama-server]
 date = 2026-12-19
