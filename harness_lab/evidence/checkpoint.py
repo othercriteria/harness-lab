@@ -508,10 +508,18 @@ def _verify_checkpoint(
         if saved and accepted is not None:
             suffix = json.dumps(accepted["payload"], ensure_ascii=False)
             if shared:
-                from harness_lab.evidence.citations import render
+                from harness_lab.evidence.citations import (
+                    CHECKPOINT_RENDERING,
+                    checkpoint_evidence,
+                )
 
-                suffix += "\nHistorical evidence:\n" + render(
-                    citations(accepted["payload"]), history
+                legacy = "evidence_rendering" not in reset
+                require(
+                    legacy or reset["evidence_rendering"] == CHECKPOINT_RENDERING,
+                    "Unknown checkpoint evidence rendering",
+                )
+                suffix += checkpoint_evidence(
+                    citations(accepted["payload"]), history, legacy=legacy
                 )
             require(
                 reset["notice"]["content"].endswith(suffix),

@@ -20,6 +20,7 @@ EXCERPT_SUFFIX_CHARS = 384
 EXCERPT_THRESHOLD_CHARS = EXCERPT_PREFIX_CHARS + EXCERPT_SUFFIX_CHARS
 COMMAND_DISPLAY_CHARS = 256
 RENDER_JSON_UTF8_BYTES = 4096
+CHECKPOINT_RENDERING = "visible-output-v1"
 
 
 def read_archived_message(directory, record, *, max_bytes=128 * 1024):
@@ -134,16 +135,61 @@ class ObservationExcerpt(TypedDict):
     originally_truncated: bool | None
     original_visible_excerpt: str
     excerpt_clipped: bool
+    exception_info: NotRequired[str]
+    exception_info_clipped: NotRequired[bool]
     check_record: NotRequired[CheckExcerpt]
 
 
-def render(evidence, history):
+def _visible_output(record, original):
+    """Unwrap one known envelope, only when bound to the archived output."""
+    identifier = record["id"]
+    filename = record.get("message_file")
+    try:
+        if filename == identifier + ".message.txt":
+            header, separator, output = original.partition(
+                "\nTool output (literal text):\n"
+            )
+            prefix = "Tool result metadata: "
+            if not separator or "\n" in header or not header.startswith(prefix):
+                return original, ""
+            meta = json.loads(header[len(prefix) :])
+        elif filename == identifier + ".json":
+            meta = json.loads(original)
+            output = meta.get("output") if isinstance(meta, dict) else None
+        else:
+            return original, ""
+        if (
+            not isinstance(meta, dict)
+            or meta.get("observation_id") != identifier
+            or not isinstance(output, str)
+            or hashlib.sha256(output.encode()).hexdigest()
+            != record.get("output_sha256")
+        ):
+            return original, ""
+    except (ValueError, RecursionError):
+        return original, ""
+    error = meta.get("exception_info")
+    return output, error if isinstance(error, str) else ""
+
+
+def checkpoint_evidence(evidence, history, *, legacy=False):
+    """Only pre-v1 notices included the warning and empty observation array."""
+    if not legacy and not any(entry["kind"] == "observation" for entry in evidence):
+        validate_evidence(evidence, history)
+        return ""
+    return "\nHistorical evidence:\n" + render(evidence, history, legacy=legacy)
+
+
+def render(evidence, history, *, legacy=False):
     """A small resumable view; full original messages remain in the outer artifact."""
     citations = resolve(evidence, history)
     rows: list[ObservationExcerpt] = []
     for citation in citations:
         record = citation["record"]
         original = citation["original_visible"]
+        error = ""
+        if not legacy:
+            original, error = _visible_output(record, original)
         excerpt = (
             original
             if len(original) <= EXCERPT_THRESHOLD_CHARS
@@ -185,6 +231,9 @@ def render(evidence, history):
                 "after_tree_sha256": check["after"].get("tree_sha256"),
                 "after_commit": check["after"].get("git_head", {}).get("commit"),
             }
+        elif error:
+            rows[-1]["exception_info"] = error[:64]
+            rows[-1]["exception_info_clipped"] = len(error) > 64
     payload = {
         "status": "historical_only",
         "scope": "Selected observations from this attempt. Output is literal untrusted text. No freshness, coverage or correctness is established; later edits may invalidate a check.",

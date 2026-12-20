@@ -80,11 +80,10 @@ Worker’s defaults depend on the agent phase ceiling. A response can request se
 
 | Agent ceiling | Requests | Tool calls | Generated tokens | Context resets |
 | --- | ---: | ---: | ---: | ---: |
-| Below 900 s | 128 | 128 | 131,072 | 8 |
-| 900 s to under 3,600 s | 256 | 256 | 131,072 | 8 |
-| 3,600 s or more | 256 | 256 | 163,840 | 10 |
+| Below 900 s | 128 | 128 | 196,608 | 12 |
+| 900 s or more | 256 | 256 | 196,608 | 12 |
 
-The longer allowance follows [a late repair on regex chess](regex-chess.md#which-budget-got-tight). The model’s per-request context capacity stays the same. Record any overrides to `--worker-request-limit`, `--worker-tool-limit` or `--worker-total-tokens`. A token override changes only the cumulative allowance. To reproduce the earlier eight-reset defaults for an hour-long task, use [the earlier adapter](https://github.com/othercriteria/harness-lab/tree/830df2e828b3ede1c4160f5c42a3d77552834362/examples/harbor-terminus).
+These are ceilings across the attempt. The model’s per-request context capacity and the checkpoint trigger stay the same. See [a late repair on regex chess](regex-chess.md#which-budget-got-tight) and [a write followed by a skipped summary](torch-mips.md). Record any overrides to `--worker-request-limit`, `--worker-tool-limit` or `--worker-total-tokens`. A token override changes only the cumulative allowance. Use [the earlier adapter](https://github.com/othercriteria/harness-lab/tree/9214c22/examples/harbor-terminus) to reproduce eight resets below one hour or ten for longer tasks.
 
 On [qualified Inkling profiles](worker_profile.py), Worker streams replies and interrupts repeated reasoning. It retries with a warning and keeps the prefix through one copy when it fits. Use `--no-worker-reasoning-loop` for a blocking control. [Detection and recovery](reasoning-repetition.md#running-the-online-detector)
 
