@@ -1,0 +1,119 @@
+{
+  "issue": 508,
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "ce783545cd046aa9a1854ee4149871c80f6cbf71",
+    "brief": "Add a small pure function reset_counts(measurement, context) to harness_lab/observatory/context_events.py plus focused tests in tests/test_context_events.py. I'll wire disk access and UI separately. Accept two decoded JSON objects. measurement has integer input_tokens_before_reset, input_tokens_after_reset_and_notices, rendered_tokens_reclaimed (=before minus after, can be negative), wire_sha256. context has integer input_tokens_after and wire_sha256. Both digests must match and be exactly 64 lowercase hex characters, both after counts must agree. Require exact JSON integers (not booleans), counts nonnegative and at most 2**53 - 1. Return only dict(before=..., after=..., reclaimed=...) for a valid pair. Extra metadata is fine. Return None for any missing, malformed or inconsistent input; no mutation or I/O. Do not change project() or other behavior. Cover positive, zero, negative and representative malformed cases concisely. Run python -BS -m unittest tests.test_context_events.",
+    "admission": "Bounded internal dogfooding for #508 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "counts-508": [
+        240,
+        10,
+        50801
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/observatory/__init__.py": "f9ee6198487d9f63ef8591d6abfd588531b71bee0d2a40f1fb5217c33bf9d9fe",
+      "harness_lab/observatory/context_events.py": "3926c888f1dc8c512163de07c11536fb0443217f05a669269310e9d047c21db8",
+      "tests/test_context_events.py": "a242e0eeeef415c2e3aaecc1ff9dab70032c4541dc82ab6bf09b32583a49f2fa"
+    },
+    "writes": [
+      "harness_lab/observatory/context_events.py",
+      "tests/test_context_events.py"
+    ],
+    "checker_sha256": "a2198b15e7ae449a774d6c9ecf0b1bdc6fc007acee71c07971ebaed3da4571ef"
+  },
+  "worker": {
+    "job_id": "319bf53e5a484f1b85d533bcad0ffbce",
+    "package_id": "ecd8d5184421345ea8aabc2a69846febbddf4e5fdeb215c8334a8c0673130d86",
+    "snapshot_id": "3850e279c8773202a7433d17676081288be29193439f66e3263a67c26e772253",
+    "artifact_sha256": "8c614033b0d9eac217bced3bf548194b946d3e95fa08472f39569d698b50bb0d",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "5f5cfccbf6a9e09891f794dfceb5cdb8d613584f0657823f4ba56ddef12c821f",
+    "seed": 50801,
+    "runtime": "e7665a90d7773baddbc3873289cb1916f5b3cb9432135ace0fb3f6a5ed9a8a0f",
+    "summary_sha256": "10630160b34f581b25258497f14dd55a84348a05aaa37ba7dc1342f41d557511",
+    "server_sha256": "40f2c9010c54cfae7a2baa80663f064cee62ad2260ccf49905e4f8ff4c833319",
+    "protocol_sha256": "90c0de5127d2bc331f9d6eb6fad425465f0f9afd958d8a03a2e6ccb2018d3aa1",
+    "request_sha256": "e5cb08fcb8f57239fc50f2fd836bcb1697194b65b9abb30fa981bde7fda52b37",
+    "seconds": {
+      "dispatch": 31.892,
+      "load": 5.478,
+      "weights": 0.001,
+      "task": 22.82,
+      "verification": 0.22
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 6,
+      "completion_tokens": 2772,
+      "prompt_tokens": 50371
+    },
+    "task_limit_s": 240,
+    "verification_reserve_s": 10,
+    "dispatch_limit_s": 480,
+    "classification": "useful_work",
+    "plan_sha256": "fa0fe2b62518d416b542c248b0fb9b16efb22a68bb9f763c117ea74d0d4eb177",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Added pure, non-mutating reset_counts() with strict integer/digest/cross-check validation and 4 focused tests covering positive, zero, negative, boundary, inconsistency, malformed, missing, and non-mutation cases.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0005",
+          "supports": "python -BS -m unittest tests.test_context_events -v ran 13 tests (9 pre-existing ProjectTests + 4 new ResetCountsTests) and passed (OK). Git diff portion failed only because /workspace is not a git repository, not a test failure."
+        }
+      ],
+      "unverified": [],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/observatory/context_events.py": "afe9d97c1c759412daacff3e28a5f32bc731bc3fd449cc67114a09eec41c6f0c",
+      "tests/test_context_events.py": "b0e79098cf5200f3eaab4bf26de07a74140d67a17cd8773ce2c1745f46fcb2a2"
+    },
+    "applied": {
+      "harness_lab/observatory/context_events.py": "0734978091b997a45f63a211280a4febc781615b95d8591e45f0d66e95e2aa54",
+      "tests/test_context_events.py": "8752bab1f74408da12c7bafe902836f27b654ed943faa88e75e5de60fb5d47fe"
+    }
+  },
+  "review": {
+    "job_id": "319bf53e5a484f1b85d533bcad0ffbce",
+    "package_id": "ecd8d5184421345ea8aabc2a69846febbddf4e5fdeb215c8334a8c0673130d86",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "ac2617acc84c5273101fe2218363434f5c7be3e6cad0bfffa5b74f0c21233931",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Consolidated integer and digest checks, simplified fixtures and tested invalid count types even when arithmetic would otherwise match.",
+    "verification": "Read the proposed code and handoff. Compared valid counts and malformed controls in the isolated evaluator and reran the suite before and after review.",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "e8aae7a30204be1722c19c6f1b9c4ef62cb2e6bcaf09b134c153100e42801a5f",
+  "isolated_recheck": {
+    "source": "c6feaf4797db0bb28e6059c8bf6f63f5d26fce928e900ad16ff9be70f4a487d6",
+    "check": "a2198b15e7ae449a774d6c9ecf0b1bdc6fc007acee71c07971ebaed3da4571ef",
+    "grade": "07372da9ef1f251ddaca54cf7f9cdfc5aac0f5dd6a51e0a3960d08786b116b39"
+  },
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "reset measurement projection and receipt consistency tests"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "receipt loading, timeline and display integration, fixture refinement and independent checks"
+    }
+  ]
+}

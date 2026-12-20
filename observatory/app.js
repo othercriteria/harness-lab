@@ -337,7 +337,17 @@ function readRepeats(usage){
   }
 }
 
+function resetInputLabel(counts){
+  if(!counts)return 'Input measurement unavailable';
+  const count=n=>n.toLocaleString('en-US');
+  const delta=-counts.reclaimed;
+  const change=delta===0?'no change':(delta>0?'+':'−')+count(Math.abs(delta));
+  return `Input ${count(counts.before)} → ${count(counts.after)} tokens (${change})`;
+}
+
 function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);const d=node('details',undefined,`event ${e.kind}`);d.dataset.event=e.id;d.open=open;const title=node('summary');const kind=e.kind==='context'?(e.phase==='reset'?'RESET':e.phase==='scope'?'SCOPE':e.phase==='continuation'?'CONTINUATION':'CHECKPOINT'):e.kind==='model'?'MODEL':e.tool_name==='checkpoint_context'?'CHECKPOINT':e.tool_name==='return_scope'?'RETURN':e.review_control?'REVIEW':e.adapter_control?'FINALIZE':e.tool_name==='edit_file'?'EDIT':e.tool_name==='write_file'?'WRITE':e.tool_name==='view_image'?'IMAGE':e.tool_name==='read_file'?'READ':e.tool_name==='run_checks'?'CHECK':e.tool_name==='starter_bash'?'STARTER':e.tool_name==='starter_job'?'JOB':!e.tool_name||['bash','execute'].includes(e.tool_name)?'BASH':'TOOL';let desc;if(e.kind==='context'){desc=e.reason||e.state;}else if(e.kind==='model'){desc=`${e.finish||e.state} · ${e.usage?.completion_tokens??(e.request_end?'unknown':'…')} output tokens · ${secs(e.seconds)}`;}else{desc=e.adapter_control?`${e.tool_name} · ${e.tool_name==='checkpoint_context'?(e.checkpoint_control?'unverified memory saved':e.state):e.tool_name==='return_scope'?'return recorded; not submitted':e.review_control?'review requested; not submitted':e.terminal_control||'pending'} · no command execution`:['edit_file','write_file','read_file','view_image'].includes(e.tool_name)?`${e.tool_name} · ${e.arguments?.path||'pending'}${e.tool_name==='read_file'?` · from line ${e.arguments?.start_line??1}, up to ${e.arguments?.max_lines??200} lines`:''}`:(e.command||'').split('\n')[0].slice(0,120)||e.state;}
+  const reset=e.kind==='context' && e.phase==='reset' && 'reset_counts' in e;
+  if(reset)desc=resetInputLabel(e.reset_counts)+(e.reason?' · '+e.reason:'');
   if(e.display_omissions)desc+=' · shortened display';
   if(e.context?.budget_notice)desc='Budget notice · '+desc;
   if(e.context_limited_reply)desc=`Context cap ${e.limit} · ${desc}`;
@@ -382,6 +392,12 @@ function eventCard(e,open){if(e.kind==='atif')return trajectoryCard(e,open);cons
   if (shellExit) {
     const note = hasStderr ? ' Inspect stderr for diagnostics or routine messages.' : '';
     body.append(node('p', shellStatusHint + note, 'hint'));
+  }
+  if(reset){
+    block(body,'Rendered input',resetInputLabel(e.reset_counts));
+    body.append(node('p',e.reset_counts
+      ?'The second count includes reset notices. The change measures prompt size only. Cache reuse and generated tokens are separate.'
+      :'The reset measurement and the next request’s context record are missing, incomplete or inconsistent.','hint'));
   }
   if(job)block(body,'Starter job at this turn',job);
   if(budget)block(body,'Command budget',budget);

@@ -373,6 +373,74 @@ class ObservatoryTests(unittest.TestCase):
         self.assertEqual(reset["state"], "context reset / summary status unknown")
         self.assertEqual(reset["lifecycle"], bad)
 
+    def test_reset_measures_the_following_request_without_an_extra_event(self):
+        def trace():
+            return self.data.trace("campaign", self.trial.name)
+
+        def write(name, **fields):
+            (self.trial / name).write_text(json.dumps(fields))
+
+        for sequence, calls in ((1, 6), (2, 12)):
+            write(f"fresh-context-reset-{sequence:03d}.json", status="applied", model_calls=calls)
+        pending = trace()
+        self.assertEqual(len(pending["events"]), 2)
+        self.assertTrue(all(event["reset_counts"] is None for event in pending["events"]))
+
+        for sequence, calls, after in ((1, 6, 50), (2, 12, 103)):
+            wire = str(sequence) * 64
+            write(
+                f"fresh-context-measurement-{sequence:03d}.json",
+                input_tokens_before_reset=100,
+                input_tokens_after_reset_and_notices=after,
+                rendered_tokens_reclaimed=100 - after,
+                wire_sha256=wire,
+            )
+            write(f"context-{calls + 1:03d}.json", input_tokens_after=after, wire_sha256=wire)
+        measured = trace()
+        self.assertEqual(pending["event_window"], measured["event_window"])
+        counts = {e["id"]: e["reset_counts"] for e in measured["events"]}
+        self.assertEqual(counts["fresh-context-reset-001"], dict(before=100, after=50, reclaimed=50))
+        self.assertEqual(counts["fresh-context-reset-002"], dict(before=100, after=103, reclaimed=-3))
+        self.assertFalse(any("measurement" in name for name in measured["artifacts"]))
+
+        write("context-007.json", input_tokens_after=50, wire_sha256="f" * 64)
+        events = {e["id"]: e for e in trace()["events"]}
+        self.assertIsNone(events["fresh-context-reset-001"]["reset_counts"])
+        self.assertEqual(events["fresh-context-reset-002"]["reset_counts"]["reclaimed"], -3)
+
+    def test_unreadable_measurement_preserves_the_timeline(self):
+        (self.trial / "fresh-context-reset-001.json").write_text(
+            '{"status":"applied","model_calls":5}'
+        )
+        (self.trial / "request-006.request.json").write_text("{}")
+        measurement = self.trial / "fresh-context-measurement-001.json"
+        context = self.trial / "context-006.json"
+        paths = {
+            measurement: json.dumps(dict(
+                input_tokens_before_reset=50, input_tokens_after_reset_and_notices=40,
+                rendered_tokens_reclaimed=10, wire_sha256="a" * 64,
+            )),
+            context: json.dumps(dict(input_tokens_after=40, wire_sha256="a" * 64)),
+        }
+        for path, data in paths.items():
+            path.write_text(data)
+        for path, data in paths.items():
+            for bad in ("{", "[" * 5000, '{"wire_sha256":0,' + data[1:], None):
+                with self.subTest(path=path.name, linked=bad is None):
+                    if bad is None:
+                        target = self.root / path.name
+                        path.rename(target)
+                        target.write_text(data)
+                        path.symlink_to(target)
+                    else:
+                        path.write_text(bad)
+                    events = self.data.trace("campaign", self.trial.name)["events"]
+                    self.assertEqual(len(events), 2)
+                    reset, = (e for e in events if e["kind"] == "context")
+                    self.assertIsNone(reset["reset_counts"])
+                    path.unlink()
+                    path.write_text(data)
+
     def test_context_lifecycle_is_paginated_and_distinguishes_retained_summary(self):
         for index in range(85):
             path = self.trial / f"context-checkpoint-request-{index:03}.json"
