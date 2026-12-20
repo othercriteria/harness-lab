@@ -56,6 +56,7 @@ CASES = (
     "tests.test_harbor_vision",
     "tests.test_ladder_images",
     "tests.test_switchyard",
+    "tests.test_write_scope",
     "tests.test_harbor_sampling_receipt",
     "tests.test_harbor_pi_deadline",
     "tests.test_harbor_command_timeout",

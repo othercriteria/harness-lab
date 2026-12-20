@@ -58,6 +58,8 @@ def summarize(root):
                 "tool_calls",
             )
         }
+        if "write_scope" in data:
+            row["write_scope"] = data["write_scope"]
         row["path"] = str(path.parent)
         row["protocol"] = data.get("limits", {}).get("protocol")
         trajectory = read(str(path.with_name("trajectory.json").relative_to(root)))
@@ -130,11 +132,19 @@ def main(argv=None, *, prog=None):
             task = trial["task"] or Path(trial["path"]).name
             seconds = trial["task_wall_seconds"]
             elapsed = "unrecorded" if seconds is None else f"{seconds:.2f}s"
+            scope = trial.get("write_scope")
+            detail = ""
+            if scope:
+                detail = f" file_scope={scope['passed']}"
+                if scope.get("violations"):
+                    detail += " " + json.dumps(scope["violations"])
+                elif scope.get("error"):
+                    detail += " " + scope["error"]
             print(
                 f"  {task:16} success={str(trial['success']):5} "
                 f"correct={str(trial['canonical_correctness']):5} "
                 f"clean={str(trial['clean_agent_completion']):5} "
-                f"task={elapsed}"
+                f"task={elapsed}{detail}"
             )
 
 

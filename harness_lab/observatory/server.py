@@ -556,6 +556,14 @@ class Evidence(RunCatalog):
                 and summary.get("delivery_correctness") is False
             ):
                 trial_state = "correct code / delivery failed"
+            scope = summary.get("write_scope")
+            if isinstance(scope, dict) and scope.get("passed") is not True:
+                trial_state = (
+                    "file scope unavailable" if scope.get("passed") is None
+                    else "correct code / file scope failed"
+                    if summary.get("verified_correctness") is True
+                    else "file scope failed"
+                )
             if pending:
                 passed = None
                 terminal = summary.get("agent_outcome", {}).get("exit_status")
