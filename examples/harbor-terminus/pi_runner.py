@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 PACKAGE = "@earendil-works/pi-coding-agent"
-VERSION = "0.83.0"
+VERSION = json.loads((HERE / "pi/package.json").read_bytes())["dependencies"][PACKAGE]
 NODE = "v24.19.0"
 TOOLS = {"read", "write", "edit", "bash"}
 

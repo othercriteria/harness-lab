@@ -1,6 +1,6 @@
 # Run pi on a prepared Harbor task
 
-The Lab runs pi 0.83.0 with its own system prompt, conversation loop, tool schemas, file editing and final response. Each of its four tools operates inside the offline task container. The verifier receives the same submitted files as it does from Worker and Terminus-2.
+The Lab runs pi 1.10.0 with its own system prompt, conversation loop, tool schemas, file editing and final response. Each of its four tools operates inside the offline task container. The verifier receives the same submitted files as it does from Worker and Terminus-2.
 
 ## Prepare the controller
 
@@ -14,6 +14,30 @@ cp "$example/pi/package.json" "$example/pi/package-lock.json" "$HARBOR_SMOKE_ROO
 npm ci --prefix "$HARBOR_SMOKE_ROOT/pi" --cache "$HARBOR_SMOKE_ROOT/npm-cache" \
   --ignore-scripts --no-audit --no-fund
 ```
+
+Before a new pi series, exercise the staged CLI with a scripted loopback model.
+Run from the Lab checkout with its Worker environment. Choose a fresh output
+directory for each check.
+
+```sh
+PYTHONPATH=. .venv/bin/python -B "$example/check_pi_bridge.py" \
+  "$HARBOR_SMOKE_ROOT" "$HARBOR_SMOKE_ROOT/pi-control-001"
+```
+
+This CPU control starts the real CLI in its isolated network namespace. The
+controller relays model requests to the script. A stub records tool commands
+without running them. It checks a write, read, edit, timed Bash call and PNG
+attachment, then asks for the disabled built-in `ls`. Only the four registered
+tools should appear on the wire. The control also checks the rejected call,
+session usage, stop reasons, image references and final text. A scored trial
+still needs the real task container and verifier.
+
+Both 0.83.0 and 1.10.0 passed the control. On the exposed `prove-plus-comm`
+task with Harbor 0.27.0, both earned reward 1 with Glimmer high and seed
+47801. The archived 0.83.0 trial took 17.049 agent seconds and the 1.10.0
+trial took 13.591. This single pair
+checks compatibility. Use the [earlier lock](https://github.com/othercriteria/harness-lab/tree/1ccb394/examples/harbor-terminus/pi)
+with its matching checkout to reproduce the older setup.
 
 Under the restoring GPU transaction described in the [Harbor guide](README.md), use this as the client command. Each invocation needs a fresh label. The default profile loads Qwen. The Inkling invocation selects its 32k profile explicitly.
 
