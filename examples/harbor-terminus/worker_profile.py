@@ -35,6 +35,7 @@ VISION_TASKS = {
     "extract-moves-from-video",
     "video-processing",
     "path-tracing",
+    "path-tracing-reverse",
     "financial-document-processor",
 }
 DAISYROSE_MTP = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"

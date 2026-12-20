@@ -279,6 +279,7 @@ class VisionTests(unittest.TestCase):
                     "extract-moves-from-video",
                     "video-processing",
                     "path-tracing",
+                    "path-tracing-reverse",
                     "financial-document-processor",
                 ):
                     profiles.validate_runner(name, runner, task=task)

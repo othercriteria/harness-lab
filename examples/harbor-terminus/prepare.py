@@ -479,6 +479,9 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
             "RUN rm /app/task_file/input_data/requests_bucket_1.jsonl "
             "/app/task_file/input_data/requests_bucket_2.jsonl\n"
         )
+    if task == "winning-avg-corewars":
+        # The integrity check must see missing opponents as well as changed ones.
+        verifier_setup = "RUN rm -r /app/warriors\n"
     if task == "constraints-scheduling":
         # A missing or changed calendar must be graded as the agent left it.
         verifier_setup = "RUN rm /app/alice_calendar.ics /app/bob_calendar.ics /app/carol_calendar.ics\n"
