@@ -1058,6 +1058,75 @@ class IsolatedEnvironment:
 
         return read(self.workspace, arguments)
 
+    def _execute_read_file(self, action):
+        """Read current bytes, consult visible history and publish the decision."""
+        from harness_lab.tools.read_file import reference, validate
+
+        arguments = validate(action["arguments"])
+        prefix = self.output / f"tool-{self.calls:03d}"
+        started = time.monotonic()
+        output = self.read_workspace(arguments)
+        metadata = output.get("file_read")
+
+        identifier = (
+            self.history.prior_file_read(metadata)
+            if metadata and self.history
+            else None
+        )
+        decision = read_decision(
+            output,
+            identifier,
+            self.history.read_sources.get(identifier) if identifier else None,
+            arguments["reread"],
+            self.deduplicate_file_reads,
+        )
+        if decision["suppressed"]:
+            output["output"] = reference(identifier)
+            output["file_read"] = {
+                **metadata,
+                "contents_returned": False,
+                "context_observation_id": identifier,
+            }
+        if self.agent_deadline is not None:
+            output["remaining_agent_seconds"] = max(
+                0.0, round(self.agent_deadline - time.monotonic(), 1)
+            )
+        write_json(
+            prefix.with_suffix(".request.json"),
+            {
+                "mode": "adapter-read",
+                "name": "read_file",
+                "executed": False,
+                "arguments": arguments,
+                "workspace_generation": self.workspace.name
+                if self.workspace is not None
+                else None,
+                "model_request": action.get("model_request"),
+                "tool_call_id": action.get("tool_call_id"),
+            },
+        )
+        write_json(
+            prefix.with_suffix(".result.json"),
+            {
+                "ok": output["returncode"] == 0,
+                "executed": False,
+                "read_only": True,
+                "read_decision": decision,
+                "cleanup_required": False,
+                "wall_seconds": time.monotonic() - started,
+                "visible": output,
+            },
+        )
+
+        # Link the later formatted observation only after both receipts exist.
+        action["read_receipt"] = prefix.name
+        self.read_usage.record(
+            prefix.name, action.get("model_request"), metadata, decision
+        )
+        self.read_usage.publish(self.output)
+        self.read_tools[self.calls] = "read_file"
+        return output
+
     def check_identity(self, cwd):
         from harness_lab.tools.run_checks import identity
 
@@ -1213,71 +1282,7 @@ class IsolatedEnvironment:
                 self.read_tools[self.calls] = vision.NAME
                 return result
             if action.get("tool") == "read_file" and self.read_file:
-                from harness_lab.tools.read_file import validate as validate_read
-
-                arguments = validate_read(action["arguments"])
-                prefix = self.output / f"tool-{self.calls:03d}"
-                started = time.monotonic()
-                output = self.read_workspace(arguments)
-                metadata = output.get("file_read")
-                from harness_lab.tools.read_file import reference
-
-                identifier = (
-                    self.history.prior_file_read(metadata)
-                    if metadata and self.history
-                    else None
-                )
-                decision = read_decision(
-                    output,
-                    identifier,
-                    self.history.read_sources.get(identifier) if identifier else None,
-                    arguments["reread"],
-                    self.deduplicate_file_reads,
-                )
-                if decision["suppressed"]:
-                    output["output"] = reference(identifier)
-                    output["file_read"] = {
-                        **metadata,
-                        "contents_returned": False,
-                        "context_observation_id": identifier,
-                    }
-                if self.agent_deadline is not None:
-                    output["remaining_agent_seconds"] = max(
-                        0.0, round(self.agent_deadline - time.monotonic(), 1)
-                    )
-                write_json(
-                    prefix.with_suffix(".request.json"),
-                    {
-                        "mode": "adapter-read",
-                        "name": "read_file",
-                        "executed": False,
-                        "arguments": arguments,
-                        "workspace_generation": self.workspace.name
-                        if self.workspace is not None
-                        else None,
-                        "model_request": action.get("model_request"),
-                        "tool_call_id": action.get("tool_call_id"),
-                    },
-                )
-                write_json(
-                    prefix.with_suffix(".result.json"),
-                    {
-                        "ok": output["returncode"] == 0,
-                        "executed": False,
-                        "read_only": True,
-                        "read_decision": decision,
-                        "cleanup_required": False,
-                        "wall_seconds": time.monotonic() - started,
-                        "visible": output,
-                    },
-                )
-                action["read_receipt"] = prefix.name
-                self.read_usage.record(
-                    prefix.name, action.get("model_request"), metadata, decision
-                )
-                self.read_usage.publish(self.output)
-                self.read_tools[self.calls] = "read_file"
-                return output
+                return self._execute_read_file(action)
             if action.get("tool") == NAME:
                 try:
                     value = validate(action["payload"], self.history)
