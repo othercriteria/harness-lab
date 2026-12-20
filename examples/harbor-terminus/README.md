@@ -126,6 +126,28 @@ Open the loopback address it prints. **Follow newest** selects the latest scored
 
 When Harbor records an agent deadline and the final Worker request left a stream, expand **Recorded reasoning before Harbor deadline**. Observatory reads the archive on demand and shows reasoning from intact frames. The detail reports a trailing partial frame if present, the backend timestamp on the last intact frame when available, and Harbor’s separate agent phase end. Exact completion-token usage remains unknown. Detector interruptions continue to show reasoning through their recorded trigger.
 
+### Compare Terminus-2 output counts
+
+On a completed trial, **Harbor output tokens** preserves the controller’s count.
+**Server output tokens** covers the scored generations in the byte range recorded
+in `sampling.json`, excluding the verified one-token warmup. The two counts
+overlap. Never add them. If one generation filled the context window and
+Terminus retried, **Output tokens missing from Harbor** shows the difference
+and that generation’s decode time. Agent time already includes this work.
+[See the Glimmer replay](glimmer-replay.md#a-successful-retry-can-hide-substantial-cost)
+
+The comparison is an inference from an owned single-slot server. There are no
+shared request IDs. Observatory checks the ordered prompt and output lengths
+against every native agent step. It also checks usage totals and counts the
+episodes and request timings.
+Attribution also requires a server truncation marker, a controller length
+warning and a subsequent matched turn. **Unknown** means the evidence was
+insufficient. Examples include interrupted trials, summaries, ambiguous extra
+calls, older log formats and missing receipts. Only the selected trial reads
+server diagnostics, capped at 4 MiB and 512 calls including warmup. The trial
+log and individual JSON receipts each have a 256 KiB limit. The native
+trajectory has a separate 16 MiB limit.
+
 ### Stop one Worker and let Harbor grade it
 
 A Maintainer can stop a scored Worker when the trace has answered the question being investigated. Use the **trial directory** ending at `trials/NAME`. Drop the trailing `/agent/worker` from the source path in Observatory. The command takes a local path. A Maintainer can be a person or an authorized outer agent. The Worker container has no access to the control files.

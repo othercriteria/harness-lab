@@ -593,6 +593,17 @@ assert.match(text(elements.get('events')),/Overfull hbox/);
 assert.doesNotMatch(text(elements.get('metrics')),/Worker exit/);
 assert.equal(elements.get('source').textContent,'/evidence/trials/trial-b/agent/trajectory.json');
 
+context.terminusTrace.summary={terminus_cost:{status:'unrepresented',harbor_tokens:36676,
+  harbor_episodes:21,server_tokens:65727,server_generations:22,extra_tokens:29051,extra_decode_seconds:268.02356}};
+vm.runInContext('render(harborRun,terminusTrace)',context);
+assert.match(text(elements.get('metrics')),/36,676 Harbor output tokens 21 reported episodes/);
+assert.match(text(elements.get('metrics')),/65,727 Server output tokens 22 generations excluding warmup/);
+assert.match(text(elements.get('metrics')),/29,051 Output tokens missing from Harbor 268.0s of decoding already included/);
+context.terminusTrace.summary.terminus_cost={status:'unknown',harbor_tokens:36676,reason:'Incomplete log.'};
+vm.runInContext('render(harborRun,terminusTrace)',context);
+assert.match(text(elements.get('metrics')),/36,676 Harbor output tokens +Unknown Server comparison Incomplete log/);
+assert.doesNotMatch(text(elements.get('metrics')),/Server output tokens|missing from Harbor/);
+
 context.harborRun.state='3 attempts · 1 with reward 0 · 1 awaiting result · 1 with invalid reward · 1 limit stop';
 Object.assign(context.harborRun.trials[0],{runner:'Worker',error_type:'VerifierTimeoutError',reward_status:'valid'});
 context.harborRun.trials.push({...context.harborRun.trials[0],name:'invalid-repeat',state:'invalid upstream reward',stop_kind:null,error_type:null,reward:1,reward_valid:false,reward_status:'invalid'});
