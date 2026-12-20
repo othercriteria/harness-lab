@@ -10,6 +10,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+from harness_lab import strict_json
+from harness_lab.call_budget import MAX_CALLS
 from harness_lab.observatory import assignments, context_events
 from harness_lab.observatory.costs import CostProjection
 from harness_lab.observatory.diff import review_diff
@@ -879,6 +881,28 @@ class Evidence(RunCatalog):
     def trace_summary(self, root, *, include_evidence=True):
         return self.read(root / "summary.json") or {}
 
+    def context_receipt(self, path):
+        """An incomplete or unsafe sidecar must not hide the rest of the timeline."""
+        try:
+            if path.is_symlink() or not path.is_file():
+                return None
+            raw, truncated = self.text(path)
+            value = None if truncated else strict_json.loads(raw)
+        except (OSError, ValueError, RecursionError):
+            return None
+        return value if isinstance(value, dict) else None
+
+    def reset_counts(self, path, receipt):
+        # Reset filenames count resets. The post-reset context counts requests.
+        calls = receipt.get("model_calls")
+        if type(calls) is not int or not 0 <= calls < MAX_CALLS:
+            return None
+        measurement = path.with_name(path.name.replace("-reset-", "-measurement-"))
+        return context_events.reset_counts(
+            self.context_receipt(measurement),
+            self.context_receipt(path.with_name(f"context-{calls + 1:03d}.json")),
+        )
+
     def trace(self, run, trial, start=None):
         """Read at most 80 events; an absolute start stays fixed as events append."""
         if start is not None and (type(start) is not int or not 0 <= start <= 10**9):
@@ -926,7 +950,10 @@ class Evidence(RunCatalog):
                 unreadable_requests += bool(REQUEST.fullmatch(path.name))
                 continue
             if CONTEXT_EVENT.fullmatch(path.name) or SCOPE_EVENT.fullmatch(path.name):
-                records.append(context_events.project(path.name, path.stat().st_mtime, req))
+                event = context_events.project(path.name, path.stat().st_mtime, req)
+                if path.name.startswith("fresh-context-reset-") and req.get("status") == "applied":
+                    event["reset_counts"] = self.reset_counts(path, req)
+                records.append(event)
                 continue
             prefix = path.name.removesuffix(".request.json")
             directory = path.parent
@@ -997,7 +1024,7 @@ class Evidence(RunCatalog):
                     request_end=request_end,
                     finish=choice.get("finish_reason"),
                     usage=response.get("usage"),
-                    context=self.read(
+                    context=self.context_receipt(
                         directory / (prefix.replace("request-", "context-") + ".json")
                     ),
                     context_usage=self.read(

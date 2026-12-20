@@ -992,6 +992,19 @@ for (const [phase,state] of [['checkpoint','checkpoint rejected'],['reset','cont
   assert.match(text(card),/fallback_without_summary/);
   assert.doesNotMatch(text(card),/BASH|FINALIZE/);
 }
+for (const [counts,expected] of [
+  [{before:27034,after:6663,reclaimed:20371},'Input 27,034 → 6,663 tokens (−20,371)'],
+  [{before:101,after:152,reclaimed:-51},'Input 101 → 152 tokens (+51)'],
+  [{before:120,after:120,reclaimed:0},'Input 120 → 120 tokens (no change)'],
+  [null,'Input measurement unavailable'],
+]){
+  context.lifecycleEvent.reset_counts=counts;
+  const card=vm.runInContext('eventCard(lifecycleEvent,false)',context);
+  assert.ok(text(card.firstChild).includes(expected));
+  assert.ok(text(card.children[1]).includes(expected));
+  assert.match(text(card.firstChild),/context reset \/ no summary/);
+  assert.match(text(card),counts?/includes reset notices/:/incomplete or inconsistent/);
+}
 console.log('Checkpoint rejection and context reset lifecycle rendering checks passed.');
 
 context.progressSample={change:'uncertain',implemented:['<script>literal claim</script>'],checks:[{result:'stale',summary:'Before later edits'}],remaining:['Verify behavior'],obstacle:'',next_action:'Run focused test',evidence:[]};

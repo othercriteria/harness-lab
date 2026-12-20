@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from harness_lab.observatory.context_events import project
+from harness_lab.observatory.context_events import project, reset_counts
 
 
 class ProjectTests(unittest.TestCase):
@@ -102,3 +102,84 @@ class ProjectTests(unittest.TestCase):
         snapshot = copy.deepcopy(receipt)
         project("fresh-context-reset-1.json", 1, receipt)
         self.assertEqual(receipt, snapshot)
+
+
+def _pair(before=100, after=30, digest="a" * 64):
+    measurement = {
+        "input_tokens_before_reset": before,
+        "input_tokens_after_reset_and_notices": after,
+        "rendered_tokens_reclaimed": before - after,
+        "wire_sha256": digest,
+    }
+    return measurement, {"input_tokens_after": after, "wire_sha256": digest}
+
+
+class ResetCountsTests(unittest.TestCase):
+    def test_positive_zero_and_negative_reclaimed(self):
+        cases = [
+            ((100, 30), {"before": 100, "after": 30, "reclaimed": 70}),
+            ((50, 50), {"before": 50, "after": 50, "reclaimed": 0}),
+            ((30, 100), {"before": 30, "after": 100, "reclaimed": -70}),
+            ((0, 0), {"before": 0, "after": 0, "reclaimed": 0}),
+            ((2**53 - 1, 0), {"before": 2**53 - 1, "after": 0, "reclaimed": 2**53 - 1}),
+        ]
+        for (before, after), expected in cases:
+            with self.subTest(before=before, after=after):
+                measurement, context = _pair(before, after)
+                self.assertEqual(reset_counts(measurement, context), expected)
+
+    def test_extra_metadata_is_ignored_and_inputs_not_mutated(self):
+        measurement, context = _pair(10, 4)
+        measurement["extra"] = {"nested": [1]}
+        context["extra"] = "ignored"
+        snapshot = copy.deepcopy((measurement, context))
+        self.assertEqual(
+            reset_counts(measurement, context),
+            {"before": 10, "after": 4, "reclaimed": 6},
+        )
+        self.assertEqual((measurement, context), snapshot)
+
+    def test_inconsistent_after_digest_or_reclaimed(self):
+        measurement, context = _pair(100, 30)
+        context["input_tokens_after"] = 31
+        self.assertIsNone(reset_counts(measurement, context))
+        measurement, context = _pair(100, 30)
+        context["wire_sha256"] = "b" * 64
+        self.assertIsNone(reset_counts(measurement, context))
+        measurement, context = _pair()
+        measurement["rendered_tokens_reclaimed"] = 69
+        self.assertIsNone(reset_counts(measurement, context))
+
+    def test_malformed_counts_and_digests(self):
+        for bad in (True, 1.0, "1", None, -1, 2**53, [1]):
+            with self.subTest(value=bad):
+                measurement, context = _pair(1, 0)
+                for field in ("input_tokens_before_reset", "rendered_tokens_reclaimed"):
+                    self.assertIsNone(
+                        reset_counts(dict(measurement, **{field: bad}), context)
+                    )
+                measurement, context = _pair(2, 1)
+                self.assertIsNone(
+                    reset_counts(measurement, dict(context, input_tokens_after=bad))
+                )
+                self.assertIsNone(
+                    reset_counts(
+                        dict(measurement, input_tokens_after_reset_and_notices=bad),
+                        context,
+                    )
+                )
+        self.assertIsNone(reset_counts(*_pair(-1, 0)))
+        self.assertIsNone(reset_counts(*_pair(2**53, 0)))
+        for bad_digest in ("A" * 64, "g" * 64, "a" * 63, "a" * 65, "", 123, None, True):
+            with self.subTest(digest=bad_digest):
+                self.assertIsNone(reset_counts(*_pair(digest=bad_digest)))
+        # Non-dict inputs and missing keys.
+        self.assertIsNone(reset_counts(None, {}))
+        self.assertIsNone(reset_counts({}, None))
+        self.assertIsNone(reset_counts([], {}))
+        measurement, context = _pair()
+        del measurement["wire_sha256"]
+        self.assertIsNone(reset_counts(measurement, context))
+        measurement, context = _pair()
+        del context["input_tokens_after"]
+        self.assertIsNone(reset_counts(measurement, context))

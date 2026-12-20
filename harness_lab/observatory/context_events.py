@@ -4,6 +4,36 @@ Assumes the caller has already admitted ``name`` as a ``SCOPE_EVENT`` or
 ``CONTEXT_EVENT`` filename. Performs no I/O and does not mutate ``receipt``.
 """
 
+import re
+
+
+def reset_counts(measurement, context):
+    """Project rendered input counts only when the post-reset request agrees."""
+    if not isinstance(measurement, dict) or not isinstance(context, dict):
+        return None
+
+    before = measurement.get("input_tokens_before_reset")
+    after = measurement.get("input_tokens_after_reset_and_notices")
+    reclaimed = measurement.get("rendered_tokens_reclaimed")
+    measurement_digest = measurement.get("wire_sha256")
+
+    context_after = context.get("input_tokens_after")
+    context_digest = context.get("wire_sha256")
+
+    if not all(
+        type(n) is int and 0 <= n < 2**53 for n in (before, after, context_after)
+    ):
+        return None
+    if type(reclaimed) is not int or reclaimed != before - after:
+        return None
+    if not isinstance(measurement_digest, str) or not re.fullmatch(
+        "[0-9a-f]{64}", measurement_digest
+    ):
+        return None
+    if measurement_digest != context_digest or after != context_after:
+        return None
+    return dict(before=before, after=after, reclaimed=reclaimed)
+
 
 def _reset_state(receipt):
     checkpoint = receipt.get("summary_checkpoint")
