@@ -65,3 +65,30 @@ In a real Harbor trial, tool 10 attempted an 8,704-byte draft in `/tmp`. Tool 12
 The first checkpoint containing the original arguments came **after tool 13**. An isolated replay recovered all 8,704 bytes from that archive with a 372-byte script. A reference to the original call could avoid resending the contents immediately. Existing history arrived too late for this retry.
 
 We replayed the original draft as inert data using both native scratch policies and the Harbor container helper in a disposable networkless Python container. All three refused the scratch path, accepted an explicit workspace retry with identical bytes and allowed an ordinary write. The receiver also checked both patch versions in isolation. We did not run a new benchmark or measure how often models heed the new description. We would measure recurrence before adding a retry tool.
+
+## Can Worker recover a rejected draft immediately?
+
+The [tensor parallelism run](../../examples/harbor-terminus/torch-parallelism.md#tensor-parallelism) supplied a second example. Despite the new guidance, Worker tried to write a 3,468-byte script in `/tmp`. It never checkpointed. Retyping the script in Bash introduced an unconditional placeholder in its tests. The original bytes would have avoided that change while retaining a separate multiprocessing bug.
+
+We grouped attempts by the path description actually sent with the first request. The [trace inventory](../../results/rejected-drafts-518.json) includes registered Harbor Worker trials and delegated runs, including diagnostics, with both Bash and whole-file writes available. Task and model mixes differ, and the newer sample is small.
+
+| Setting | Attempts | Attempts using write_file | Writes | Refused scratch writes |
+| --- | ---: | ---: | ---: | ---: |
+| Harbor, earlier wording | 236 | 93 | 132 | 14 |
+| Harbor, explicit Bash guidance | 17 | 8 | 10 | 1 |
+| Delegate, earlier wording | 508 | 312 | 383 | 16 |
+| Delegate, explicit Bash guidance | 11 | 7 | 11 | 0 |
+
+Of 22 refusals with at least 1 KiB of content, 19 shared at least 75% of their bytes with a single action in the next three tool calls. We matched identical nonblank lines as above, including shell commands, whole files and replacement text. We counted 15 matches in shell calls and four in file writes. This motivated a [read-only copy accessible from Bash](../isolation.md#when-worker-tries-to-write-a-scratch-file) on rejection. Successful writes need no schema or prompt changes.
+
+We replayed three saved decisions with Glimmer high, each with the original seed and the next seed. Both arms used a 4,096-token reply limit. The only difference within each pair was a 40-token notice in the tool result naming the copy. All 12 proposals parsed. We did not execute model proposals.
+
+| Saved decision | Original completion tokens | With notice | What changed |
+| --- | ---: | ---: | --- |
+| Board, immediately after refusal | 193, 140 | 117, 138 | Both proposed copying to scratch instead of inspecting the workspace |
+| Board, given the original directory listing | 3,217, 120 | 104, 103 | One rewrite and one inspection became two copies |
+| Tensor, immediately after refusal | 1,094, 1,090 | 154, 133 | Both replaced heredocs with copies to scratch |
+
+The board decisions share a history. The later replay fixes the intervening action even though the notice changed the first decision. These observations establish that Worker can use the reference. They cannot be added up as time or tokens saved on completed tasks.
+
+Separately, fixed commands in disposable sandboxes copied both historical drafts to scratch and workspace byte-for-byte. Both drafts resisted writes and remained readable on the next call. The scratch copies survived in Harbor and persistent native mode and disappeared in per-call native mode. No historical code ran.

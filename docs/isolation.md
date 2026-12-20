@@ -12,6 +12,12 @@ For a live job, follow the operator from registration through reviewed applicati
 
 For first-run commands, consult the [command-access inventory](command-access.md). For completed jobs, follow the [measured disclosure path](review-disclosure.md) through the evidence store, loopback Observatory and receiving agent.
 
+## When Worker tries to write a scratch file
+
+`write_file` only writes workspace files. If it refuses a `/tmp/` destination and Worker still has a shell call available, the rejection names a read-only copy of the submitted content, such as `/drafts/d0004`. Worker can use Bash to inspect it or copy it to a destination it chooses. The failed write leaves the requested path alone. A copy follows normal shell permissions, scratch lifetime and submission rules.
+
+Each reference is limited to one attempt and one file of at most 32,768 UTF-8 bytes. The outer trace retains the rejected request. Native commands get individual read-only mounts after identity and digest checks. Harbor receives the bytes on stdin in a root-owned directory. No draft mount goes to static review or the separate evaluator. If Worker copies a draft into a submitted file, the usual verification and write policy apply. [Recovery experiment](studies/maintainer-requests.md#can-worker-recover-a-rejected-draft-immediately)
+
 ## When Worker reads an image
 
 On the [board](ladder.md#read-a-status-board) and [switchyard](ladder.md#trace-the-switchyard) rungs, `view_image` is an adapter read. The outer runner walks directory descriptors without following symlinks, reads a bounded regular file and sends the bytes to a [separate Bubblewrap decoder](../harness_lab/runtime/ladder_images.py). The helper runs inside the campaign memory scope with its own resource limits. It mounts its script and the pinned Python and Pillow closure read-only. It has no access to the workspace, evaluator or inference endpoint. A read receipt means no Worker command ran. The trusted adapter still launched the decoder.

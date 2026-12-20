@@ -191,6 +191,18 @@ class ContainerEnvironment(IsolatedEnvironment):
         # A suggestion only. Recompute at dispatch after generation and setup.
         return self.command_limit(MAX_COMMAND_SECONDS)
 
+    def publish_draft(self, draft):
+        # Root owns /drafts. Never interpolate draft bytes into a shell command.
+        subprocess.run(
+            [
+                "docker", "exec", "-i", self.cid, "/bin/sh", "-ec",
+                'umask 022; set -C; /bin/cat > "$1"', "publish", draft.path,
+            ],
+            input=draft.validated_bytes(self.output),
+            check=True,
+            timeout=10,
+        )
+
     def workspace_tool(self, mode, arguments, prefix, **options):
         if (
             self.history_archive is not None

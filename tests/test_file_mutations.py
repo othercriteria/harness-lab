@@ -7,8 +7,81 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from harness_lab.call_budget import MAX_CALLS
+from harness_lab.runtime import sandbox
 from harness_lab.runtime import sandbox_worker as worker
 from harness_lab.tools import edit_file, write_file
+
+
+class RejectedDraftTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.args = {"path": "/tmp/user-chosen", "content": "café\r\n\0$(exit 2)"}
+        self.error = {"code": "PATH_NOT_ALLOWED"}
+        self.native = {"returncode": 1, "stdout": json.dumps({"error": self.error})}
+        self.harbor = {"returncode": 1, "stderr": json.dumps(self.error)}
+
+    def test_only_refused_scratch_writes_create_a_reference(self):
+        for path, result in (
+            ("notes", self.native),
+            ("/outside", self.harbor),
+            ("/tmp/notes", {**self.harbor, "returncode": 0}),
+            ("/tmp/notes", {"returncode": 1, "stderr": "PATH_NOT_ALLOWED"}),
+            ("/tmp/notes", {"returncode": 1, "stdout": '{"code":"IO_ERROR"}'}),
+        ):
+            self.assertIsNone(write_file.rejected_draft(
+                self.root, 1, dict(self.args, path=path), result
+            ))
+        self.assertEqual(list(self.root.iterdir()), [])
+        for number, result in ((1, self.native), (MAX_CALLS, self.harbor)):
+            draft = write_file.rejected_draft(self.root, number, self.args, result)
+            self.assertEqual(draft.path, f"/drafts/d{number:04d}")
+            self.assertIn(draft.path, draft.notice())
+            self.assertNotIn(self.args["content"], draft.notice())
+            self.assertEqual(draft.validated_bytes(self.root), self.args["content"].encode())
+            with self.assertRaises(FileExistsError):
+                write_file.rejected_draft(self.root, number, self.args, result)
+
+    def test_invalid_number_or_oversize_cannot_stage_a_file(self):
+        with self.assertRaises(ValueError):
+            write_file.rejected_draft(self.root, MAX_CALLS + 1, self.args, self.native)
+        with self.assertRaises(worker.EditError):
+            write_file.rejected_draft(
+                self.root, 1, dict(self.args, content="é" * 16385), self.native
+            )
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_reject_another_attempt_tamper_symlink_and_hardlink(self):
+        draft = write_file.rejected_draft(self.root, 4, self.args, self.native)
+        with self.assertRaisesRegex(ValueError, "identity"):
+            draft.validated_bytes(self.root / "other")
+        actual = draft.source.read_bytes()
+        draft.source.write_bytes(b"x" * len(actual))
+        with self.assertRaisesRegex(ValueError, "content"):
+            draft.validated_bytes(self.root)
+        other = self.root / "other"
+        other.write_bytes(actual)
+        for link in (draft.source.symlink_to, draft.source.hardlink_to):
+            draft.source.unlink()
+            link(other)
+            with self.assertRaisesRegex(ValueError, "file"):
+                draft.validated_bytes(self.root)
+
+    def test_no_evaluation_or_file_tool_mount(self):
+        draft = write_file.rejected_draft(self.root, 4, self.args, self.native)
+        runtime = object.__new__(sandbox.Runtime)
+        for mode, name, evaluation in (
+            ("evaluate", "execute", None),
+            ("tool", "execute", (self.root, "/evaluation")),
+            ("tool", "write_file", None),
+        ):
+            with self.assertRaisesRegex(ValueError, "only available"):
+                runtime.sandbox(
+                    self.root, dict(mode=mode, name=name), self.root / "tool-005",
+                    drafts=[draft], evaluation=evaluation,
+                )
 
 
 class FileMutationTests(unittest.TestCase):
