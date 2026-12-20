@@ -9,10 +9,10 @@ import hashlib
 import json
 
 from harness_lab.context.recovery import (
-    REVIEW_INSTRUCTION,
     validate_history_archive,
     visible_message,
 )
+from harness_lab.context.reset_notice import REVIEW_INSTRUCTION
 
 
 def read(path):

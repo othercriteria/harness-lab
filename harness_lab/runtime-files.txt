@@ -98,6 +98,7 @@ evidence/checkpoint.py
 evidence/pressure_recovery.py
 context/continuation.py
 context/recovery.py
+context/reset_notice.py
 context/scoped_context.py
 context/scoped_runtime.py
 context/observations.py

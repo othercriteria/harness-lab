@@ -8,6 +8,7 @@ context/initial_repository.py
 context/json_text.py
 context/observations.py
 context/recovery.py
+context/reset_notice.py
 context/resumption_digest.py
 context/scoped_context.py
 context/scoped_runtime.py
