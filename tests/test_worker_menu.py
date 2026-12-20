@@ -71,5 +71,5 @@ class WorkerMenuTests(unittest.TestCase):
 
     def test_sampling_cannot_supply_a_tool_menu(self):
         model = LocalModel("http://127.0.0.1:1", "test", {"tools": []}, {}, Path.cwd())
-        with self.assertRaisesRegex(ValueError, "tool menu"):
+        with self.assertRaisesRegex(ValueError, "tools"):
             model.request_payload([], 512)

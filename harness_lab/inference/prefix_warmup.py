@@ -104,8 +104,6 @@ def current_request(inputs, task, protocol, profile, seed):
     server = ladder_profile(profile, limits, inputs)
     require_server_context(server, limits)
     require_task_protocol(metadata, limits)
-    if "seed" in server["sampling"]:
-        raise ValueError("Seed must be declared separately from sampling")
     limits["seed"] = seed
     agent = configure_agent(
         json.loads((config / "agent.json").read_bytes()),

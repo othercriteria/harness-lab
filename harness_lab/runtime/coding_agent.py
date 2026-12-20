@@ -18,6 +18,7 @@ from harness_lab.inference.preloop import (
     PreloopRecovery,
 )
 from harness_lab.inference.recovery_policy import OWNER_VARIABLE
+from harness_lab.inference.sampling import validate_sampling
 from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop
 from harness_lab.runtime.mini_bootstrap import (
     FormatError,
@@ -270,8 +271,7 @@ class LocalModel:
 
     def request_payload(self, messages, remaining, *, checkpoint_request=False):
         """Build template inputs before per-call deadline and context adjustments."""
-        if "tools" in self.sampling:
-            raise ValueError("Sampling cannot override the Worker tool menu")
+        validate_sampling(self.sampling)
         summary_enabled = bool(self.fresh_context and self.fresh_context.summary_enabled)
         wire_messages = [
             {k: v for k, v in message.items() if k != "extra"}
