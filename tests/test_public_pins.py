@@ -322,7 +322,13 @@ class PublicPinTests(unittest.TestCase):
         self.assertEqual(
             set(ladder),
             {r["task"] for r in historical["recipes"]}
-            | {"release-channel", "status-board-text", "status-board-visual"},
+            | {
+                "release-channel",
+                "status-board-text",
+                "status-board-visual",
+                "switchyard-text",
+                "switchyard-visual",
+            },
         )
         profiles = json.loads((ROOT / "configs/servers.json").read_bytes())
         for task, row in ladder.items():

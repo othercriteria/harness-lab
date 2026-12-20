@@ -79,6 +79,7 @@ task_graders/build_flow/preflight.py
 task_graders/build_flow/step_fingerprints.py
 task_graders/_observations.py
 task_graders/status_board.py
+task_graders/switchyard.py
 task_graders/frame_decoder.py
 task_graders/lease_pool.py
 task_graders/pagination.py

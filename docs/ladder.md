@@ -26,6 +26,8 @@ A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.
 | [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Status board, PNG](../tasks/status-board-visual/public/task.md) | 60 s | Glimmer 1.5, high, DFlash 2, [vision setup](#read-a-status-board) | 3 of 3 accepted |
 | [Status board, text](../tasks/status-board-text/public/task.md) | 60 s | Glimmer 1.5, high, DFlash 2 | 3 of 3 accepted |
+| [Switchyard, PNG](../tasks/switchyard-visual/public/task.md) | 120 s | Glimmer 1.5, high, DFlash 2, [vision setup](#trace-the-switchyard) | 3 of 3 accepted |
+| [Switchyard, text](../tasks/switchyard-text/public/task.md) | 120 s | Glimmer 1.5, high, DFlash 2 | 3 of 3 accepted |
 | [Event importer v12](../tasks/event-import-guided-v12/public/task.md) | 150 s | Swift-Inkling, DSpark 7 | 5 of 8 accepted |
 | [Tabreport diff](../tasks/tabreport-diff/public/task.md) | 120 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [SQLite migrations v8](../tasks/sqlite-migrations-core-guided-v8/public/task.md) | 600 s | DaisyRose-27B, MTP 2 | 2 of 6 accepted |
@@ -62,6 +64,25 @@ Two independent blind readers derived the same order. Both sealed solutions pass
 | Text | 3 of 3 | 9.93 s | 0 | 0 of 14 |
 
 The ladder and Harbor readers produced byte-identical normalized PNGs for this board. The [receipts](../results/status-board-431.json) cover one design, three paired seeds and separate servers for the two arms. A red/blue reversal control passed before scoring. All first requests reused all but one to three prompt tokens. All 31 measured prompt counts agreed with backend usage. The server logged one 198-token image decode per visual trial, even though each view stayed attached for several turns. The arms generated different code and checks, so the time gap includes differences in work. Treat the 60 s ceilings as development allowances. These observations establish a working path on this example. They do not measure general visual reasoning or isolate the cost of vision.
+
+## Trace the switchyard
+
+A route starts at one of six stations. Red and blue commands each follow one outgoing arrow. A traveler can undo a move or discard the route history. Since several arrows lead to the same station, finding an incoming arrow is insufficient to undo a move. Worker must remember which way it came.
+
+[![Two directed graphs on six stations. The red and blue panels each define one outgoing arrow per station.](../tasks/switchyard-visual/public/routes.png)](../tasks/switchyard-visual/public/task.md)
+
+The [text control](../tasks/switchyard-text/public/routes.txt) replaces the diagram with a table. The public cases reveal only the two moves from A. The [external grader](../harness_lab/task_graders/switchyard.py) checks all 12 one-step traces separately, then runs six history cases and six longer mixed routes. Check the one-step results before interpreting failures on long routes. A single wrong destination can spoil several traces.
+
+After the [same reader and model setup](#read-a-status-board), run either arm with a new output directory.
+
+```sh
+python scripts/lab.py ladder switchyard-visual --seeds 43111 43112 43113 \
+  --output "$LOCAL_HARNESS_ROOT/runs/switchyard-visual-example"
+python scripts/lab.py ladder switchyard-text --seeds 43111 43112 43113 \
+  --output "$LOCAL_HARNESS_ROOT/runs/switchyard-text-example"
+```
+
+[Compare the five local recipes](studies/switchyard.md) · [Trial receipts](../results/switchyard-vision.json)
 
 ## Compare a rung with Delegate
 
@@ -156,6 +177,6 @@ The trusted runner selects the grader. Include packaged modules in [the runtime 
 
 ### Task graders
 
-For `release-channel`, `tabreport-maintenance` and `tabreport-diff`, the [operator mapping](../harness_lab/runtime/sources.py) selects one grader module per task. The two Tabreport tasks share the behavioral runner and the grader package initializer. Each has its own CLI checks and private acceptance suite. Release-channel uses its own Node probe and private cases. The two status boards share one grader and its observation comparator. The campaign takes the union of selected modules. A trial only needs its own selection. Any selection containing an unmapped task keeps the full grader inventory.
+For `release-channel`, `tabreport-maintenance` and `tabreport-diff`, the [operator mapping](../harness_lab/runtime/sources.py) selects one grader module per task. The two Tabreport tasks share the behavioral runner and the grader package initializer. Each has its own CLI checks and private acceptance suite. Release-channel uses its own Node probe and private cases. Each visual pair shares a grader across its PNG and text arms. The board and switchyard graders use the same observation comparator. The campaign takes the union of selected modules. A trial only needs its own selection. Any selection containing an unmapped task keeps the full grader inventory.
 
 The [pilot replays](../results/grader-freezes-112.json) matched both successful and failing submissions. Single-task snapshots went from 20 grader files to 2, saving about 2% of total bytes. The main benefit is that editing an unrelated grader leaves the snapshot digest alone. Before extending the mapping, check dependencies loaded by filename, run `python3 -BS -m unittest tests.test_grader_freeze` and replay passing and failing work from the copied runtime.

@@ -29,6 +29,7 @@ Choose a profile from this table. The 32K vision profiles add a projector and PN
 
 | Model | Vision profile | Text profile |
 | --- | --- | --- |
+| Muse Glimmer 1.5 | `muse-glimmer-15-int4-b13494-32k-high-dflash7-vision` | `muse-glimmer-15-int4-b13494-32k-high-dflash7` |
 | Inkling 2 Mini | `inkling-iq4nl-b13171-32k-dspark-n7-vision` | `inkling-iq4nl-b13171-32k-dspark-n7` |
 | Swift Inkling | `swift-inkling-iq4nl-b13171-32k-dspark-n7-vision` | `swift-inkling-iq4nl-b13171-32k-dspark-n7` |
 | DaisyRose | `daisyrose-27b-q4kxl-32k-medium-b13171-mtp2-vision` | `daisyrose-27b-q4kxl-32k-medium-b13171-mtp2` |
@@ -36,7 +37,7 @@ Choose a profile from this table. The 32K vision profiles add a projector and PN
 
 Qwen4 also changes placement. The text recipe left too little VRAM to load the 861 MiB projector on our 24 GiB card. Its explicit tensor placement prevented automatic fitting. The vision recipe puts the first six layers’ expert weights on CPU. Account for this when comparing speeds. Worker’s reasoning loop recovery stays specific to the qualified Inkling recipes.
 
-Use the [projector manifest](../../configs/projectors.json) to find the exact repository, revision, filename, size and SHA-256. Place the projector next to its matching target in the operator's model store. The Harbor launcher verifies it separately before passing `--mmproj` to the pinned backend. As for the target and draft, the first metadata check without a matching full-scan receipt hashes the file. The vision names are Harbor-specific variants of the base [server profiles](../../configs/servers.json).
+Use the [projector manifest](../../configs/projectors.json) to find the exact repository, revision, filename, size and SHA-256. Place the projector next to its matching target in the operator's model store. The Harbor launcher verifies it separately before passing `--mmproj` to the pinned backend. As for the target and draft, the first metadata check without a matching full-scan receipt hashes the file. The vision names are Harbor-specific variants of the base [server profiles](../../configs/servers.json). On the [public ladder](../../docs/ladder.md#trace-the-switchyard), select a base profile and an image-enabled protocol instead. Both launchers resolve the same pinned projector for that base.
 
 Select an explicit `worker` or [`pi`](pi.md#let-pi-see-a-workspace-png) runner. Pi uses its existing `read` tool. These profiles leave Terminus-2, other tasks and ordinary delegation unchanged. For Worker, a separately managed endpoint must provide the matching vision backend and image-aware `/v1/chat/completions/input_tokens` endpoint. A text endpoint can answer warmup successfully and reject the first image.
 

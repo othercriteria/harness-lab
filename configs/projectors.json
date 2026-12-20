@@ -63,5 +63,31 @@
         "sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827"
       }
     ]
+  },
+  "qwen4-35b-iq4xs-32k-low-mtp2-cpu8": {
+    "id": "qwen4-35b-ud-iq4xs",
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "storage_root": "/bulk/dlk/local-harness",
+    "files": [
+      {
+        "path": "mmproj-BF16.gguf",
+        "size": 902822144,
+        "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+      }
+    ]
+  },
+  "inkling-iq4nl-b13171-32k-dspark-n7-fit3072": {
+    "id": "inkling2-mini-iq4nl",
+    "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+    "storage_root": "/bulk/dlk/local-harness",
+    "repo": "ggml-org/Inkling-2-Mini-GGUF",
+    "files": [
+      {
+        "path": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+        "size": 345910944,
+        "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+    ]
   }
 }

@@ -52,6 +52,39 @@ class LadderImageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "projector"):
                 ladder_profile(PROFILE, limits, self.root)
 
+    def test_projectors_and_placement_match_harbor(self):
+        from importlib import import_module
+
+        harbor = import_module("examples.harbor-terminus.worker_profile")
+        limits = load_protocol("switchyard-visual-120-v1")
+        for alias, name in harbor.VISION_PROFILES.items():
+            with self.subTest(alias=alias):
+                self.assertEqual(ladder_profile(name, limits), harbor.registered_profile(alias))
+        for name, flag, value in (
+            ("qwen4-35b-iq4xs-32k-low-mtp2-cpu8", "--n-cpu-moe", "8"),
+            ("inkling-iq4nl-b13171-32k-dspark-n7-fit3072", "--fit-target", "3072"),
+        ):
+            text = ladder_profile(name, {})
+            visual = ladder_profile(name, limits)
+            projector = visual.pop("projector_artifact")
+            self.assertEqual(text, visual)
+            self.assertEqual(projector["revision"], text["artifact"]["revision"])
+            args = text["server_args"]
+            self.assertEqual(args.count(flag), 1)
+            self.assertEqual(args[args.index(flag) + 1], value)
+
+    def test_matched_tasks_require_their_own_modality_and_external_checks(self):
+        for family in ("status-board", "switchyard"):
+            for arm in ("visual", "text"):
+                name = f"{family}-{arm}"
+                metadata = json.loads((ROOT / "tasks" / name / "task.json").read_bytes())
+                limits = load_protocol(f"switchyard-{arm}-120-v1")
+                require_task_protocol(metadata, limits)
+                with self.assertRaisesRegex(ValueError, "modality"):
+                    require_task_protocol(metadata, limits | {"view_image": arm == "text"})
+                with self.assertRaisesRegex(ValueError, "behavioral"):
+                    require_task_protocol(metadata, limits | {"behavioral_gate": None})
+
     def test_reject_indirect_missing_oversized_before_decode(self):
         decoder = Decoder.__new__(Decoder)
         (self.root / "link").symlink_to(ROOT / "tasks/status-board-visual/public")

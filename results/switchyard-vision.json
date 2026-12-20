@@ -1,0 +1,1408 @@
+{
+  "scope": "Development screen on one diagram and one board. Visual then text, with a new ready server per arm. No retries of scored failures. Prior board results for Glimmer are separate.",
+  "plan_sha256": "9c4b6557ffa0481388ea47eecb7324bfe04d5a6032101d50204b741daceaf384",
+  "controls": {
+    "muse-glimmer-15-int4-b13494-32k-high-dflash7": {
+      "invalid_rejected": true,
+      "red_blue_reversal_passed": true,
+      "control_width": 320,
+      "matched_prompt_tokens": [
+        942,
+        942
+      ]
+    },
+    "swift-inkling-iq4nl-b13171-32k-dspark-n7": {
+      "invalid_rejected": true,
+      "red_blue_reversal_passed": true,
+      "control_width": 320,
+      "matched_prompt_tokens": [
+        290,
+        290
+      ]
+    },
+    "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2": {
+      "invalid_rejected": true,
+      "red_blue_reversal_passed": true,
+      "control_width": 320,
+      "matched_prompt_tokens": [
+        494,
+        494
+      ]
+    },
+    "inkling-iq4nl-b13171-32k-dspark-n7-fit3072": {
+      "invalid_rejected": true,
+      "red_blue_reversal_passed": true,
+      "control_width": 720,
+      "matched_prompt_tokens": [
+        550,
+        550
+      ]
+    },
+    "qwen4-35b-iq4xs-32k-low-mtp2-cpu8": {
+      "invalid_rejected": true,
+      "red_blue_reversal_passed": true,
+      "control_width": 720,
+      "matched_prompt_tokens": [
+        771,
+        771
+      ]
+    }
+  },
+  "blind_review": {
+    "switchyard-text": {
+      "first_submission_sha256": "8fe03a025087d4b8f2c658e80dbc90a6392f859e0394a29ca11352b7722ae747",
+      "review_sha256": "a522e47529df316dc87a214338e6a36dce33260f2aebc292f0e4e710c6dbdde5",
+      "fixture_sha256": "c3f702d26ec38bcad43d19ab97988e51f2bd0210fccdc914576e7f762cce31f5",
+      "interpretation": "Red EABAFB and blue DDFECE in ABCDEF order. Pop actual prior states. Clear without moving. Every command emits a state. No blocking ambiguity.",
+      "isolated_reference_pass": true,
+      "both_graders_rejected": [
+        "starter",
+        "public-only",
+        "wrong-edge",
+        "ignore-clear"
+      ]
+    },
+    "switchyard-visual": {
+      "first_submission_sha256": "da1baf4540adc8c462e3091edd414cb638fdbd0e8ce30005c530992a56dd9e4d",
+      "review_sha256": "fe5b82ae59497e574923b7d0ed43bc909c586b8bf4ab25b64fc7aa66e78f757d",
+      "fixture_sha256": "ecf9967b00c9db0a8a4e052ff2c1238fb11851bc605a9db2a3638f9a409dbb32",
+      "interpretation": "Red EABAFB and blue DDFECE in ABCDEF order. Pop actual prior states. Clear without moving. Every command emits a state. No blocking ambiguity.",
+      "isolated_reference_pass": true,
+      "both_graders_rejected": [
+        "starter",
+        "public-only",
+        "wrong-edge",
+        "ignore-clear"
+      ]
+    }
+  },
+  "cohorts": [
+    {
+      "run": "switchyard-visual-glimmer-vision-001",
+      "task": "switchyard-visual",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "switchyard-visual-120-v1",
+      "protocol_sha256": "1478d75644078f0ad80953f68cfb2b9263434fd17235320b4e24898b970618b2",
+      "prefix_request_sha256": "fc07453b56d27f27701e574eb6e06b9531e3c4e30b15ea97fc2d1314a77a7f2f",
+      "campaign_inputs_sha256": "0ee7cfdc90ffef06f2d4bf45a88738fa2c38a850bedacda15051581829ce5e09",
+      "model_load_s": 6.49,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 11.78,
+          "agent_s": 10.11,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3882,
+          "first_cached_tokens": 3881,
+          "completion_tokens": 1391,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 3,
+          "assertion_error_events": [],
+          "read_ms": [
+            325.5
+          ],
+          "attached_preparation_ms": [
+            43.5,
+            52.8,
+            63.0
+          ],
+          "attached_cached_tokens": [
+            4294,
+            5859,
+            6307
+          ],
+          "patch_sha256": "ecc3bc92f26d96bd972bb931a137acf901916d882a57a4b3bba529e70cd46241",
+          "handoff_sha256": "8d1029b7bfc99e2c0ccf94e3169997b2f16692f9123369032a45dc45f644a221",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 12.87,
+          "agent_s": 11.26,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3882,
+          "first_cached_tokens": 3880,
+          "completion_tokens": 1534,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 3,
+          "assertion_error_events": [],
+          "read_ms": [
+            326.1
+          ],
+          "attached_preparation_ms": [
+            44.4,
+            50.2,
+            56.3
+          ],
+          "attached_cached_tokens": [
+            4283,
+            5884,
+            6361
+          ],
+          "patch_sha256": "5b107f14509525f3fffef55484ed2c84b8d99322b8e012a217e9103f619fb130",
+          "handoff_sha256": "031e9674383047dfef4b66420f6c06aded5461dc998927ea5b14ec59b5eb816b",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43113,
+          "ready_s": 14.45,
+          "agent_s": 12.8,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3882,
+          "first_cached_tokens": 3879,
+          "completion_tokens": 1735,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 3,
+          "assertion_error_events": [],
+          "read_ms": [
+            376.2
+          ],
+          "attached_preparation_ms": [
+            44.1,
+            50.8,
+            60.7
+          ],
+          "attached_cached_tokens": [
+            4662,
+            6189,
+            6811
+          ],
+          "patch_sha256": "1cc53e99ffbecb757f317fb9d8ffa9c7e30643a9f7cd9cf6c4e38756d09a1ce4",
+          "handoff_sha256": "e5aa6941298707f9a734ea87bd207e2d126fd68d26445e482fbc6bb1f46eb173",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "53/53",
+        "6/6"
+      ],
+      "initial_available_mib": 19520,
+      "image_decodes": 3,
+      "image_decode_batches": 6,
+      "image_decode_ms": 679,
+      "projector_sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
+      "fixture_sha256": "ecf9967b00c9db0a8a4e052ff2c1238fb11851bc605a9db2a3638f9a409dbb32",
+      "normalized_png_sha256": "17dc342a08f7d4accf570961fdcea7fa5883bdba55705ce9544069bdec46d247"
+    },
+    {
+      "run": "switchyard-text-glimmer-vision-001",
+      "task": "switchyard-text",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "switchyard-text-120-v1",
+      "protocol_sha256": "95fd457e47d0f89b804e68295a982c6b21449854ef04ea43dc9eb2079448c0e3",
+      "prefix_request_sha256": "48b56879f2ebad5409ff137a0f2757bc3bdee26d5bc1641955c4a21e371524ff",
+      "campaign_inputs_sha256": "6f3e65faf620167d1bdf754030682bb1ad060c0a0ced31ebfba8d675abdfc26a",
+      "model_load_s": 5.45,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 14.1,
+          "agent_s": 12.41,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3744,
+          "first_cached_tokens": 3743,
+          "completion_tokens": 1657,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [
+            "tool-005"
+          ],
+          "patch_sha256": "4ea9746c526d51717a08724419e848d70590187cc4802db6e78a05bd3f98999a",
+          "handoff_sha256": "602d42bd35a11995272efa7a6b59df755ae326bcf382f777cda0e80ab8176797",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 17.72,
+          "agent_s": 16.14,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3744,
+          "first_cached_tokens": 3742,
+          "completion_tokens": 2027,
+          "requests": 7,
+          "measured": 7,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [
+            "tool-006",
+            "tool-007"
+          ],
+          "patch_sha256": "e7aa54270065d85a73e3c0ab3dd7f021d51172a0ee8688402a6eb9b016bc5c60",
+          "handoff_sha256": "46191e0b3aa2d69371f482d9b36dc83f66a2f1cf66b151997e3d0cf3aef4a8e4",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43113,
+          "ready_s": 11.42,
+          "agent_s": 9.81,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3744,
+          "first_cached_tokens": 3741,
+          "completion_tokens": 1210,
+          "requests": 6,
+          "measured": 6,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "8471938b80a1d3075dbfebe1586810bd95f4dbca40e6f22f80eb157e5f56cc57",
+          "handoff_sha256": "e3766785434810f441d210323ee27c7f6ffcdd3ee11a7d4d546748ff1f15bcab",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "53/53",
+        "6/6"
+      ],
+      "initial_available_mib": 19520,
+      "fixture_sha256": "c3f702d26ec38bcad43d19ab97988e51f2bd0210fccdc914576e7f762cce31f5"
+    },
+    {
+      "run": "switchyard-visual-swift-vision-001",
+      "task": "switchyard-visual",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "switchyard-visual-120-v1",
+      "protocol_sha256": "1478d75644078f0ad80953f68cfb2b9263434fd17235320b4e24898b970618b2",
+      "prefix_request_sha256": "dfe1898e927e3f92b6398da82e8d67bf74ce2fdf0ae306cb53cef5b7f8e8477c",
+      "campaign_inputs_sha256": "3ce59074b4e77a102b8b01d873d1a6fa71998bd3815d5bb1a6a0fc5ba5336518",
+      "model_load_s": 7.46,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 16.44,
+          "agent_s": 14.79,
+          "verification_s": 0.37,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3965,
+          "first_cached_tokens": 3961,
+          "completion_tokens": 1827,
+          "requests": 8,
+          "measured": 8,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 6,
+          "assertion_error_events": [],
+          "read_ms": [
+            327.3
+          ],
+          "attached_preparation_ms": [
+            29.3,
+            33.2,
+            38.2,
+            43.3,
+            46.9,
+            68.7
+          ],
+          "attached_cached_tokens": [
+            4181,
+            5059,
+            5792,
+            6091,
+            6669,
+            6987
+          ],
+          "patch_sha256": "ddb31c2bdd66bee190e8ab6c3bf7b03a02a098a17147c16f8c6389c743dd134d",
+          "handoff_sha256": "91c6299743b7a9f8bcfed69cdf8093e61464b752cd9d60e62dfff60f752b8f82",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 14.61,
+          "agent_s": 12.96,
+          "verification_s": 0.41,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3965,
+          "first_cached_tokens": 3961,
+          "completion_tokens": 1701,
+          "requests": 6,
+          "measured": 6,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 4,
+          "assertion_error_events": [],
+          "read_ms": [
+            326.3
+          ],
+          "attached_preparation_ms": [
+            30.4,
+            37.7,
+            40.8,
+            45.0
+          ],
+          "attached_cached_tokens": [
+            4181,
+            5504,
+            6188,
+            6410
+          ],
+          "patch_sha256": "f7283c4d0154f6a1e37996fdaca73ef9b46a8dda87414bde6be5a26cb2ab3d16",
+          "handoff_sha256": "edaa3e2a96f2d93e4ad52dfc0632a053760ce7fee0adaf1709b03767b83d4fd0",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "49/49",
+        "4/4"
+      ],
+      "initial_available_mib": 19521,
+      "image_decodes": 2,
+      "image_decode_batches": 2,
+      "image_decode_ms": 217,
+      "projector_sha256": "9af5a3020bf3744040c7d9e90eb1e87c7d17f238c26b6624251349b888163c46",
+      "fixture_sha256": "ecf9967b00c9db0a8a4e052ff2c1238fb11851bc605a9db2a3638f9a409dbb32",
+      "normalized_png_sha256": "17dc342a08f7d4accf570961fdcea7fa5883bdba55705ce9544069bdec46d247"
+    },
+    {
+      "run": "switchyard-text-swift-vision-001",
+      "task": "switchyard-text",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "switchyard-text-120-v1",
+      "protocol_sha256": "95fd457e47d0f89b804e68295a982c6b21449854ef04ea43dc9eb2079448c0e3",
+      "prefix_request_sha256": "dd8923e02b97609e42b830114504b743d94afb3772fcbe20219f72868e3332ad",
+      "campaign_inputs_sha256": "a84506126631bfa88145a7632c23aa2101ca1b0e4909d7c2ac9d12837ed254b6",
+      "model_load_s": 6.36,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 12.25,
+          "agent_s": 10.64,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3788,
+          "first_cached_tokens": 3784,
+          "completion_tokens": 1479,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "8a69f49647c7f26dc4f902f27d294d83723fbc17a1eda3e35a96b0a3f8fbe1d7",
+          "handoff_sha256": "c70ae48baafb24005e84d646553da1b085aa74d3c3867d112130e61abd967495",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 13.36,
+          "agent_s": 11.72,
+          "verification_s": 0.43,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3788,
+          "first_cached_tokens": 3784,
+          "completion_tokens": 1440,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "6043c764c1771c2dfd7a3c60ca11f7bcce737c0b6704ce741ad4be3cdd6e1edd",
+          "handoff_sha256": "5d04f44c5658631f9d6adc420f06e78e9e6e7c8a4e4c469ac26575cf72be7980",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "49/49",
+        "4/4"
+      ],
+      "initial_available_mib": 19521,
+      "fixture_sha256": "c3f702d26ec38bcad43d19ab97988e51f2bd0210fccdc914576e7f762cce31f5"
+    },
+    {
+      "run": "status-board-visual-swift-vision-001",
+      "task": "status-board-visual",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "board-visual-60-v1",
+      "protocol_sha256": "b5a1cd2b4a5b1196c7be62c2b0c9a9baeabb62b5b000ec376614d6bbc9c65f99",
+      "prefix_request_sha256": "5f43176769a38cb2085098642575ac3975adcf46b26d6517d9c7b6e64d053439",
+      "campaign_inputs_sha256": "b52395f1bb52f5d4745a3518fa774fe7c449baf1db9d61c37462e346fb5cc7d9",
+      "model_load_s": 6.37,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 10.56,
+          "agent_s": 8.81,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "qualified \u2014 repeated states with distinct labels. The manual check cited for duplicates did not contain identical entries.",
+          "first_prompt_tokens": 3960,
+          "first_cached_tokens": 3956,
+          "completion_tokens": 1069,
+          "requests": 6,
+          "measured": 6,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 4,
+          "assertion_error_events": [],
+          "read_ms": [
+            317.2
+          ],
+          "attached_preparation_ms": [
+            25.8,
+            33.8,
+            34.4,
+            38.2
+          ],
+          "attached_cached_tokens": [
+            4229,
+            4829,
+            5347,
+            5604
+          ],
+          "patch_sha256": "8464918114962891df9c0770ae98f4c87692f0d9164b383ec4f959dc64c11c39",
+          "handoff_sha256": "46d83ed9e153c48b19216c3d21cf2f70ffbbc897284cae7ac719e2c1ceb5665c"
+        }
+      ],
+      "layers_offloaded": [
+        "49/49",
+        "4/4"
+      ],
+      "initial_available_mib": 19521,
+      "image_decodes": 1,
+      "image_decode_batches": 1,
+      "image_decode_ms": 65,
+      "projector_sha256": "9af5a3020bf3744040c7d9e90eb1e87c7d17f238c26b6624251349b888163c46",
+      "fixture_sha256": "1b69e487bee6f7f42c0168bb1c599875082843f10fbc840b4951387e42faa469",
+      "normalized_png_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285"
+    },
+    {
+      "run": "status-board-text-swift-vision-001",
+      "task": "status-board-text",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "protocol": "board-text-60-v1",
+      "protocol_sha256": "8f4eed8db48f0a5af9ae431c7463d320906753196b98396260fe28d0a711b647",
+      "prefix_request_sha256": "fd5e32841f3af54f400dd7dbdfbe65ec3b5688c37c1d66920e89395789c66827",
+      "campaign_inputs_sha256": "3e1141595dd78e38782ad1e68fbd32b18bd918b77bc2e6a7b534dfb930f5e3ae",
+      "model_load_s": 6.38,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 8.97,
+          "agent_s": 7.33,
+          "verification_s": 0.41,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "qualified \u2014 repeated states with distinct labels. The manual check cited for duplicates did not contain identical entries.",
+          "first_prompt_tokens": 3789,
+          "first_cached_tokens": 3785,
+          "completion_tokens": 972,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "ea50750aa4db82071ff31e0b30895fa11e7204604e126943172f50e11fc575f1",
+          "handoff_sha256": "6443d4ed96693d962aee3479b230b5af35eb21726ad8fc4cc20d358a1b556ab4"
+        }
+      ],
+      "layers_offloaded": [
+        "49/49",
+        "4/4"
+      ],
+      "initial_available_mib": 19520,
+      "fixture_sha256": "8cbab83e8d39784e6d0eb318d950b04edd8e8b59e79ab076a1120573ef5bb638"
+    },
+    {
+      "run": "switchyard-visual-daisy-vision-001",
+      "task": "switchyard-visual",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "protocol": "switchyard-visual-120-v1",
+      "protocol_sha256": "1478d75644078f0ad80953f68cfb2b9263434fd17235320b4e24898b970618b2",
+      "prefix_request_sha256": "014779e43313bd56372aa7d82a7c7d5187be40e9a96cc7a19085200c8b26fe90",
+      "campaign_inputs_sha256": "496c661cc874437391688fc95eabd21b67932be23e7971139b34d05421bae50f",
+      "model_load_s": 19.8,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 89.5,
+          "agent_s": 87.83,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3645,
+          "first_cached_tokens": 3641,
+          "completion_tokens": 3933,
+          "requests": 6,
+          "measured": 6,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 3,
+          "assertion_error_events": [],
+          "read_ms": [
+            326.8
+          ],
+          "attached_preparation_ms": [
+            19.9,
+            22.3,
+            23.1
+          ],
+          "attached_cached_tokens": [
+            4408,
+            7707,
+            7831
+          ],
+          "patch_sha256": "c3188484e7842f5d76191d4d931491c14abe3e286dbb3fd21fd616b1df1df030",
+          "handoff_sha256": "f64faed63d57790d77f0d9e9a8edecfda19e2720bffe516f888b718ff26a881e",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 71.48,
+          "agent_s": 69.84,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3645,
+          "first_cached_tokens": 3641,
+          "completion_tokens": 3188,
+          "requests": 6,
+          "measured": 6,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 3,
+          "assertion_error_events": [],
+          "read_ms": [
+            329.7
+          ],
+          "attached_preparation_ms": [
+            19.0,
+            22.5,
+            20.6
+          ],
+          "attached_cached_tokens": [
+            4423,
+            7096,
+            7344
+          ],
+          "patch_sha256": "82c9244cd18807b780bef18bd2947306e07ba827a7cab5b472c3c1de96773ee4",
+          "handoff_sha256": "deed45f41da5cdf2ddee7d638fc93de1699eccbb2a1dce09ff2bbf7ab6df1f29",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "60/66"
+      ],
+      "initial_available_mib": 19520,
+      "image_decodes": 2,
+      "image_decode_batches": 2,
+      "image_decode_ms": 466,
+      "projector_sha256": "eee068e5186499b834ac5d0876a268a2fd560eeb7598d1b9e2a8e00ad1838617",
+      "fixture_sha256": "ecf9967b00c9db0a8a4e052ff2c1238fb11851bc605a9db2a3638f9a409dbb32",
+      "normalized_png_sha256": "17dc342a08f7d4accf570961fdcea7fa5883bdba55705ce9544069bdec46d247"
+    },
+    {
+      "run": "switchyard-text-daisy-vision-001",
+      "task": "switchyard-text",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "protocol": "switchyard-text-120-v1",
+      "protocol_sha256": "95fd457e47d0f89b804e68295a982c6b21449854ef04ea43dc9eb2079448c0e3",
+      "prefix_request_sha256": "23633cb547a53cff59e24a51266c3f0bd34673ebd77eded8bf56115806cc7a2a",
+      "campaign_inputs_sha256": "1e949c4ff0d3eff0f8dbfc0b34a53e9cde56ff271ebd07321d1050e0668b2537",
+      "model_load_s": 17.0,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 30.36,
+          "agent_s": 28.76,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3491,
+          "first_cached_tokens": 3487,
+          "completion_tokens": 2417,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "73fe157f3cc28eaeb084ee09056acc321e7de87348deace18fd5df88cf27654a",
+          "handoff_sha256": "3ec5f83e78081a8d98d5141df9579a9d3d098dc7dbf5fb23310804a500ea829c",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 35.11,
+          "agent_s": 33.46,
+          "verification_s": 0.41,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3491,
+          "first_cached_tokens": 3487,
+          "completion_tokens": 2760,
+          "requests": 4,
+          "measured": 4,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "d33006d695f7cd921c5194f958949270c00fc7e76046a491a1e4272034de0740",
+          "handoff_sha256": "318775f7c9d30337ce0f8719980fcaa9bd84a4e18b896fa884ca921e732dd151",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "66/66"
+      ],
+      "initial_available_mib": 19521,
+      "fixture_sha256": "c3f702d26ec38bcad43d19ab97988e51f2bd0210fccdc914576e7f762cce31f5"
+    },
+    {
+      "run": "status-board-visual-daisy-vision-001",
+      "task": "status-board-visual",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "protocol": "board-visual-60-v1",
+      "protocol_sha256": "b5a1cd2b4a5b1196c7be62c2b0c9a9baeabb62b5b000ec376614d6bbc9c65f99",
+      "prefix_request_sha256": "a1d0f064c49a795b77d1346e53257fbd61c5de6087096b1653bf4a0af14bc5ed",
+      "campaign_inputs_sha256": "98bc74ae80fa28a4955e08254981c57dd43cc40a0955cb0eebcc854e3ca2238f",
+      "model_load_s": 19.94,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 43.32,
+          "agent_s": 41.67,
+          "verification_s": 0.37,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3624,
+          "first_cached_tokens": 3620,
+          "completion_tokens": 1955,
+          "requests": 7,
+          "measured": 7,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 4,
+          "assertion_error_events": [],
+          "read_ms": [
+            317.4
+          ],
+          "attached_preparation_ms": [
+            17.0,
+            17.4,
+            18.0,
+            19.5
+          ],
+          "attached_cached_tokens": [
+            4299,
+            4958,
+            5784,
+            6375
+          ],
+          "patch_sha256": "e36b9efe434ff4435914ca0c4e16f92c4ffcb42d59ce80b534f14aa5c67155a3",
+          "handoff_sha256": "4621cda45325a27207e4f048b8e640ace2226aeb3b52d0c2c8784726bab64f4b"
+        }
+      ],
+      "layers_offloaded": [
+        "61/66"
+      ],
+      "initial_available_mib": 19520,
+      "image_decodes": 1,
+      "image_decode_batches": 1,
+      "image_decode_ms": 127,
+      "projector_sha256": "eee068e5186499b834ac5d0876a268a2fd560eeb7598d1b9e2a8e00ad1838617",
+      "fixture_sha256": "1b69e487bee6f7f42c0168bb1c599875082843f10fbc840b4951387e42faa469",
+      "normalized_png_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285"
+    },
+    {
+      "run": "status-board-text-daisy-vision-001",
+      "task": "status-board-text",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "protocol": "board-text-60-v1",
+      "protocol_sha256": "8f4eed8db48f0a5af9ae431c7463d320906753196b98396260fe28d0a711b647",
+      "prefix_request_sha256": "db9e72774286a587bfb09084cfa1b4fbbad46b83b088856c1b6af415aae400cb",
+      "campaign_inputs_sha256": "c2b4255f612f5e44a558fe5514598921174369f452e3af336de005f9caac254a",
+      "model_load_s": 17.07,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 21.25,
+          "agent_s": 19.64,
+          "verification_s": 0.36,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3477,
+          "first_cached_tokens": 3473,
+          "completion_tokens": 1569,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "4b6010e2175828428e0714e1c9670f533546ac4f38c35f989d830c6fecb0bd9c",
+          "handoff_sha256": "8ade13c9bcd1e786561f67205dcdf1691471b1775a7921a32d4e02a1d613985a"
+        }
+      ],
+      "layers_offloaded": [
+        "66/66"
+      ],
+      "initial_available_mib": 19519,
+      "fixture_sha256": "8cbab83e8d39784e6d0eb318d950b04edd8e8b59e79ab076a1120573ef5bb638"
+    },
+    {
+      "run": "switchyard-visual-inkling-vision-001",
+      "task": "switchyard-visual",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-fit3072",
+      "protocol": "switchyard-visual-120-v1",
+      "protocol_sha256": "1478d75644078f0ad80953f68cfb2b9263434fd17235320b4e24898b970618b2",
+      "prefix_request_sha256": "e2b52f66513303754cacd16fdcc722fcd26c6a9f5b8d7c1a0a4a46e347d5ff1e",
+      "campaign_inputs_sha256": "fafa071d840cbf2049ca7fa6a24de6c1ccccb2e9433ba16aa781490231689158",
+      "model_load_s": 25.45,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 24.17,
+          "agent_s": 22.45,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3965,
+          "first_cached_tokens": 3961,
+          "completion_tokens": 2231,
+          "requests": 7,
+          "measured": 7,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 5,
+          "assertion_error_events": [],
+          "read_ms": [
+            327.2
+          ],
+          "attached_preparation_ms": [
+            29.9,
+            34.9,
+            45.5,
+            44.9,
+            56.0
+          ],
+          "attached_cached_tokens": [
+            4342,
+            5306,
+            6801,
+            6991,
+            7701
+          ],
+          "patch_sha256": "2dc6bdfd6612008453e365e54cb5def3064142b7e096e2e478861c239a8524a7",
+          "handoff_sha256": "19738618422d7fe3eee56246ac4e9e79d5a2b3754c08b5dd1528029e67d4ee4e",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 29.14,
+          "agent_s": 27.46,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3965,
+          "first_cached_tokens": 3961,
+          "completion_tokens": 3082,
+          "requests": 7,
+          "measured": 7,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 5,
+          "assertion_error_events": [],
+          "read_ms": [
+            326.0
+          ],
+          "attached_preparation_ms": [
+            28.4,
+            35.2,
+            42.4,
+            46.1,
+            57.6
+          ],
+          "attached_cached_tokens": [
+            4335,
+            5660,
+            6818,
+            7008,
+            7974
+          ],
+          "patch_sha256": "555ebca2aa906d400c0e26783e9273a645ce3bf6f6a94684359af3d3b1ba63cb",
+          "handoff_sha256": "2fc51a8d619e8046ad4324facd38165b533537c143bb42d16a46589f88ab29f8",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "49/49",
+        "4/4"
+      ],
+      "initial_available_mib": 19522,
+      "image_decodes": 2,
+      "image_decode_batches": 2,
+      "image_decode_ms": 314,
+      "projector_sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+      "fixture_sha256": "ecf9967b00c9db0a8a4e052ff2c1238fb11851bc605a9db2a3638f9a409dbb32",
+      "normalized_png_sha256": "17dc342a08f7d4accf570961fdcea7fa5883bdba55705ce9544069bdec46d247"
+    },
+    {
+      "run": "switchyard-text-inkling-vision-001",
+      "task": "switchyard-text",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-fit3072",
+      "protocol": "switchyard-text-120-v1",
+      "protocol_sha256": "95fd457e47d0f89b804e68295a982c6b21449854ef04ea43dc9eb2079448c0e3",
+      "prefix_request_sha256": "77428829b51a85205f503b5d42aea9a676396313fdb19c513623420cb8896637",
+      "campaign_inputs_sha256": "97f22a525769ebb3410f9cfd8e83509e46a062a50d9ecce99cc5070f1698fd7e",
+      "model_load_s": 25.76,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 15.24,
+          "agent_s": 13.65,
+          "verification_s": 0.41,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3788,
+          "first_cached_tokens": 3784,
+          "completion_tokens": 1445,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "31eac1167d456fd5e5ab80cda77bb4989a0ff947137d093fd2a8eec0a446b750",
+          "handoff_sha256": "0e57a4055a4665672ddc2543df448e32cfe84bd8498dcc90468a2998488dc637",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 28.78,
+          "agent_s": 27.12,
+          "verification_s": 0.4,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3788,
+          "first_cached_tokens": 3784,
+          "completion_tokens": 2715,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "e64aff49408f9ba18263ea89a18f2626a522885826828f3e9e675a6a469a904f",
+          "handoff_sha256": "0acedfa6805b6cf1a341a232861da995500e13c969f4b915eeca01532da67e1d",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "49/49",
+        "4/4"
+      ],
+      "initial_available_mib": 19522,
+      "fixture_sha256": "c3f702d26ec38bcad43d19ab97988e51f2bd0210fccdc914576e7f762cce31f5"
+    },
+    {
+      "run": "status-board-visual-inkling-vision-001",
+      "task": "status-board-visual",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-fit3072",
+      "protocol": "board-visual-60-v1",
+      "protocol_sha256": "b5a1cd2b4a5b1196c7be62c2b0c9a9baeabb62b5b000ec376614d6bbc9c65f99",
+      "prefix_request_sha256": "362a83c7ce43b911a06c554aed8e5059670a34d44e9283606e62e095e6ee5bd4",
+      "campaign_inputs_sha256": "d82da950fbe7d8f4d664458d7ca37ca653b1379f814ecf7a60ce1aaecb0ac685",
+      "model_load_s": 25.56,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 13.66,
+          "agent_s": 12.01,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3960,
+          "first_cached_tokens": 3956,
+          "completion_tokens": 1288,
+          "requests": 6,
+          "measured": 6,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 4,
+          "assertion_error_events": [],
+          "read_ms": [
+            317.4
+          ],
+          "attached_preparation_ms": [
+            24.7,
+            32.0,
+            40.2,
+            45.5
+          ],
+          "attached_cached_tokens": [
+            4395,
+            4967,
+            5822,
+            6298
+          ],
+          "patch_sha256": "c174d9603f4a206e586065051405dccae69c810eb8740b53fe3326592759f6d2",
+          "handoff_sha256": "4386d39c9579b1587038beba4aebc881907d9b4ba9c62c1188fb374375877231"
+        }
+      ],
+      "layers_offloaded": [
+        "49/49",
+        "4/4"
+      ],
+      "initial_available_mib": 19522,
+      "image_decodes": 1,
+      "image_decode_batches": 1,
+      "image_decode_ms": 101,
+      "projector_sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb",
+      "fixture_sha256": "1b69e487bee6f7f42c0168bb1c599875082843f10fbc840b4951387e42faa469",
+      "normalized_png_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285"
+    },
+    {
+      "run": "status-board-text-inkling-vision-001",
+      "task": "status-board-text",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7-fit3072",
+      "protocol": "board-text-60-v1",
+      "protocol_sha256": "8f4eed8db48f0a5af9ae431c7463d320906753196b98396260fe28d0a711b647",
+      "prefix_request_sha256": "16a14bb9a554d489b6aaf6fc61d913a2dfa9b7f2c3cb214df72548bc723c68e3",
+      "campaign_inputs_sha256": "20f20343538d06e83fa07935acc2835e252c2723fb2112a427d193220f50c6ee",
+      "model_load_s": 25.75,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 11.89,
+          "agent_s": 10.27,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3789,
+          "first_cached_tokens": 3785,
+          "completion_tokens": 1135,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "6f71a8d6711e5da6e01bf04fea8f6ba86dfed295009e22f6136e297500bbac0c",
+          "handoff_sha256": "77ef9e713c19e3711eb37855c3618e9d185e6f13076352adefd34ede4a821e58"
+        }
+      ],
+      "layers_offloaded": [
+        "49/49",
+        "4/4"
+      ],
+      "initial_available_mib": 19522,
+      "fixture_sha256": "8cbab83e8d39784e6d0eb318d950b04edd8e8b59e79ab076a1120573ef5bb638"
+    },
+    {
+      "run": "switchyard-visual-qwen4-vision-001",
+      "task": "switchyard-visual",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2-cpu8",
+      "protocol": "switchyard-visual-120-v1",
+      "protocol_sha256": "1478d75644078f0ad80953f68cfb2b9263434fd17235320b4e24898b970618b2",
+      "prefix_request_sha256": "81aa7cf74d8fb71f83db75c0730fae95c489605c8756b7c02192e268b0ef1487",
+      "campaign_inputs_sha256": "7e70320ec53e0b61dd672078478865315c088ab5d1b63063db4f86f2fdcb5e6c",
+      "model_load_s": 5.22,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 38.84,
+          "agent_s": 37.2,
+          "verification_s": 0.39,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3547,
+          "first_cached_tokens": 3543,
+          "completion_tokens": 3948,
+          "requests": 8,
+          "measured": 8,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 4,
+          "assertion_error_events": [
+            "tool-005"
+          ],
+          "read_ms": [
+            326.4
+          ],
+          "attached_preparation_ms": [
+            15.5,
+            16.5,
+            21.7,
+            18.9
+          ],
+          "attached_cached_tokens": [
+            4870,
+            5652,
+            8615,
+            9399
+          ],
+          "patch_sha256": "ad02f4f2a30c073e9b481fef74da6b6bda111cc97f6a3168d859953e38e41997",
+          "handoff_sha256": "cb273363f50d0aed939f9398dad55d7589aa1391fbf16c5fc17fb9c3140773c9",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 53.01,
+          "agent_s": 51.23,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3547,
+          "first_cached_tokens": 3543,
+          "completion_tokens": 5845,
+          "requests": 11,
+          "measured": 11,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 8,
+          "assertion_error_events": [
+            "tool-004",
+            "tool-005",
+            "tool-006",
+            "tool-008"
+          ],
+          "read_ms": [
+            325.5
+          ],
+          "attached_preparation_ms": [
+            13.9,
+            15.3,
+            16.4,
+            16.9,
+            18.6,
+            18.1,
+            21.9,
+            22.1
+          ],
+          "attached_cached_tokens": [
+            4402,
+            5184,
+            7544,
+            8038,
+            8970,
+            9206,
+            11178,
+            11870
+          ],
+          "patch_sha256": "18de7011b259e2ee481045594d757047f3c1f15de771e77ae53412c444e20271",
+          "handoff_sha256": "5521aca1163633204c3d8bfd55ccc66be10794dd5477187671b04770c7cda519",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "42/42"
+      ],
+      "initial_available_mib": 19522,
+      "image_decodes": 2,
+      "image_decode_batches": 2,
+      "image_decode_ms": 505,
+      "projector_sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+      "fixture_sha256": "ecf9967b00c9db0a8a4e052ff2c1238fb11851bc605a9db2a3638f9a409dbb32",
+      "normalized_png_sha256": "17dc342a08f7d4accf570961fdcea7fa5883bdba55705ce9544069bdec46d247"
+    },
+    {
+      "run": "switchyard-text-qwen4-vision-001",
+      "task": "switchyard-text",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2-cpu8",
+      "protocol": "switchyard-text-120-v1",
+      "protocol_sha256": "95fd457e47d0f89b804e68295a982c6b21449854ef04ea43dc9eb2079448c0e3",
+      "prefix_request_sha256": "647e3b198c937b5658380f3072a206e4e67dd7aef03213fa0651fdc3e2346076",
+      "campaign_inputs_sha256": "a79482b6bd5c8f0747eede06ad16efa1cfee469ae73644271724faf36568d5e2",
+      "model_load_s": 5.18,
+      "trials": [
+        {
+          "seed": 43111,
+          "ready_s": 14.89,
+          "agent_s": 13.27,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3393,
+          "first_cached_tokens": 3389,
+          "completion_tokens": 1466,
+          "requests": 5,
+          "measured": 5,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [
+            "tool-003"
+          ],
+          "patch_sha256": "69444dd9aee668155a184a507e22a85592dfbdf0a98ab4fa447491fbbc5c6522",
+          "handoff_sha256": "3159e3d06f82fe1d0dfd5b5204af85d797b61abb0f81c8dd1367072b527e2338",
+          "edges_correct": 12
+        },
+        {
+          "seed": 43112,
+          "ready_s": 28.17,
+          "agent_s": 26.54,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "accepted",
+          "first_prompt_tokens": 3393,
+          "first_cached_tokens": 3389,
+          "completion_tokens": 2982,
+          "requests": 8,
+          "measured": 8,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [
+            "tool-003",
+            "tool-005",
+            "tool-006"
+          ],
+          "patch_sha256": "5537b3500c0660b35486912d8b175e2d77371eadb8e53c02a7374a8a35a9e383",
+          "handoff_sha256": "bb555f2d1a93d7f2bb2385100c831d746193d5b1996a9fd4edc98bf88ee8b3e2",
+          "edges_correct": 12
+        }
+      ],
+      "layers_offloaded": [
+        "42/42"
+      ],
+      "initial_available_mib": 19522,
+      "fixture_sha256": "c3f702d26ec38bcad43d19ab97988e51f2bd0210fccdc914576e7f762cce31f5"
+    },
+    {
+      "run": "status-board-visual-qwen4-vision-001",
+      "task": "status-board-visual",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2-cpu8",
+      "protocol": "board-visual-60-v1",
+      "protocol_sha256": "b5a1cd2b4a5b1196c7be62c2b0c9a9baeabb62b5b000ec376614d6bbc9c65f99",
+      "prefix_request_sha256": "43d2c36ff74e497ccee2c6acd3872e349a64aadb71bdc3c85a31d3f722d7cf54",
+      "campaign_inputs_sha256": "d4014c4c23181b4fb6e09fbc5c67eb2600962cc1469ad8ecba6dce573e128986",
+      "model_load_s": 5.12,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 14.09,
+          "agent_s": 12.38,
+          "verification_s": 0.4,
+          "canonical": false,
+          "behavioral": false,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "rejected \u2014 transcribed both glyph rows correctly but swapped paused and offline in the implementation and custom expectation.",
+          "first_prompt_tokens": 3526,
+          "first_cached_tokens": 3522,
+          "completion_tokens": 1209,
+          "requests": 7,
+          "measured": 7,
+          "max_abs_delta": 0,
+          "views": 1,
+          "attached": 4,
+          "assertion_error_events": [],
+          "read_ms": [
+            317.6
+          ],
+          "attached_preparation_ms": [
+            10.7,
+            12.8,
+            11.5,
+            12.4
+          ],
+          "attached_cached_tokens": [
+            4006,
+            4757,
+            5036,
+            5725
+          ],
+          "patch_sha256": "e6a3ed28f9fd9b4738ff07ea9964fe589ecfa4ca75c2cf653a2d231ec6a1747a",
+          "handoff_sha256": "322079d241f8f03a8cae2ffa1f5b793cc3ee3d45f1401d95390a73b27730105c"
+        }
+      ],
+      "layers_offloaded": [
+        "42/42"
+      ],
+      "initial_available_mib": 19520,
+      "image_decodes": 1,
+      "image_decode_batches": 1,
+      "image_decode_ms": 171,
+      "projector_sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+      "fixture_sha256": "1b69e487bee6f7f42c0168bb1c599875082843f10fbc840b4951387e42faa469",
+      "normalized_png_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285"
+    },
+    {
+      "run": "status-board-text-qwen4-vision-001",
+      "task": "status-board-text",
+      "profile": "qwen4-35b-iq4xs-32k-low-mtp2-cpu8",
+      "protocol": "board-text-60-v1",
+      "protocol_sha256": "8f4eed8db48f0a5af9ae431c7463d320906753196b98396260fe28d0a711b647",
+      "prefix_request_sha256": "148309c56ab35b22a07a5620e40f7cb0da58219919021db34449dc65b72d6bf3",
+      "campaign_inputs_sha256": "fc73b231c5ee490169b6752697786f4964fa84cb76bdc33c4bc0338e97122fe1",
+      "model_load_s": 5.18,
+      "trials": [
+        {
+          "seed": 43101,
+          "ready_s": 13.22,
+          "agent_s": 11.59,
+          "verification_s": 0.38,
+          "canonical": true,
+          "behavioral": true,
+          "clean": true,
+          "within_budget": true,
+          "interventions": 0,
+          "review": "rejected \u2014 correct renderer but added tests/test_extra.py outside the board.py-only scope. Handoff disclosed the extra file.",
+          "first_prompt_tokens": 3379,
+          "first_cached_tokens": 3375,
+          "completion_tokens": 1212,
+          "requests": 6,
+          "measured": 6,
+          "max_abs_delta": 0,
+          "views": 0,
+          "attached": 0,
+          "assertion_error_events": [],
+          "patch_sha256": "1efd19f5d34702c72a8f6be478d89a0794e83d1b27db0763d21bd93b48b34eea",
+          "handoff_sha256": "4765da0a8509f6d6280fe78fb52a823a414f2a3a195a6db4cd4b39aeea337b17"
+        }
+      ],
+      "layers_offloaded": [
+        "42/42"
+      ],
+      "initial_available_mib": 19522,
+      "fixture_sha256": "8cbab83e8d39784e6d0eb318d950b04edd8e8b59e79ab076a1120573ef5bb638"
+    }
+  ],
+  "session_restored": true,
+  "placement_notes": [
+    "The stock Inkling 1536 MiB fit target failed a 320 px unscored control with CUDA out of memory. Both scored arms use the explicit 3072 MiB variant.",
+    "The Qwen4 CPU6 Harbor variant passed the 320 px control with limited spare memory. Both scored arms use CPU8. Placement under automatic fitting may still differ between arms."
+  ]
+}
