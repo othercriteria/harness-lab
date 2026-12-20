@@ -1,0 +1,443 @@
+{
+  "dataset": "Terminal-Bench 2.1",
+  "revision": "12b7565679ce5006230b820666353673a133db93",
+  "harbor": "0.27.0",
+  "pi": "0.83.0",
+  "adapter_commit": "b2d630d5cfb6cf4c3c86e2045c783511ec429ce2",
+  "design": "Three exposed tasks, one fresh seed each shared across three explicit text runners, fresh backend per cell, stock runner limits and native clocks. Inspect upstream reward, clean stop, sampler evidence and substantive behavior separately. No retries on model failures.",
+  "scope": "Exposed development cases. One attempt per cell. Training exposure assumed. No claims about unseen tasks or causal runner effects.",
+  "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "model_revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "freeze_sha256": "c0e59195f7ccce365a780f7e007911319967338a81ba575a2d907068f62bc522",
+  "agent_limit_s": 900,
+  "verifier_limit_s": 900,
+  "tasks": {
+    "prove-plus-comm": {
+      "task_checksum": "e8f517b161a50706fbb656ddb30977e92fa7ee819c848ba101f4e5e728ed483b",
+      "controls": {
+        "hx-prove-plus-comm-nop-ba9a60f132": "3385414fb987bacc15cb9bdbace6a666c477c65342669ff534037fb8369e1c2a",
+        "hx-prove-plus-comm-oracle-ba9a60f132": "d3ce04c03d8e3fcdf679bb403ff957fbcd37f7cb2fdda162e8e13ef5b4228059",
+        "hx-prove-plus-comm-worker-control-ba9a60f132": "00e4e8e950fa7a45e322f2ded823497a5fb466d212a3153312441297c5fd4125"
+      },
+      "images": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "derivation_sha256": "ebff5858ed519426e5640a7acf30cd78ae5ba860ad172f0fa611b2be787701a1"
+    },
+    "cancel-async-tasks": {
+      "task_checksum": "38c47cdb941acddb9918624bbb9443fff7f01a12333e28c1160be6fcee4255df",
+      "controls": {
+        "hx-cancel-async-tasks-worker-control-ba9a60f132": "f6bcdcbb28b6e339d39e7f402dd3a55bf93dbb5da53df2edff2fcecd18bc399b",
+        "hx-cancel-async-tasks-nop-ba9a60f132": "029b3763f144b82698bc5d95d3e176253caaaa9228383c973573dcd3cf1dddfc",
+        "hx-cancel-async-tasks-oracle-ba9a60f132": "d85ee86595449cc7ab520fed87de72c28b5b320c7bc166b159bdbbe60c3c804a"
+      },
+      "images": {
+        "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+        "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+      },
+      "derivation_sha256": "3c7a49215bfb8b13d46060a81b4678de33a6a473768565f6f3332d94e510a7a1"
+    },
+    "polyglot-rust-c": {
+      "task_checksum": "906ad4f814ae726353a0a802449d6b888a61d7860ff327effa2950cf079392b9",
+      "controls": {
+        "hx-polyglot-rust-c-nop-ba9a60f132": "c1934e2f8b38be1a2d405ed19227ab45dc0cf497169fd740b8115d7c6ffd4d4a",
+        "hx-polyglot-rust-c-oracle-ba9a60f132": "96662a4f8c6b84c4ee6b09527121f59924fad6133173efd0f57accefc09aa1e5",
+        "hx-polyglot-rust-c-worker-control-ba9a60f132": "555c8df78e011c49229cf65cd4eb7087069575c885697ade88d7b6596b54302b"
+      },
+      "images": {
+        "agent": "sha256:b60bfdf234e7be688ab63c4f8806b650f5cd3e390334b9661db5a056744305f9",
+        "verifier": "sha256:b7719bb153f28396ab8220d4639e72d8213fce73e2537c10c02432a423269a56"
+      },
+      "derivation_sha256": "ad186917cbc1d4fa51cd6e01a7844bf2862518030a4b2b62b022c5847e51c0c2"
+    }
+  },
+  "attempts": [
+    {
+      "trial": "h78-prove-plus-comm-glim-1-terminus-2-001",
+      "task": "prove-plus-comm",
+      "runner": "terminus-2",
+      "seed": 47801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "agent_s": 39.314,
+      "verifier_s": 6.702,
+      "trial_s": 52.401,
+      "agent_output_tokens": 3193,
+      "backend_scored_sampler_blocks": 9,
+      "logged_eval_counts_excluding_warmup": [
+        174,
+        564,
+        975,
+        668,
+        292,
+        289,
+        131,
+        63,
+        37
+      ],
+      "result_sha256": "c756fe233b471f104e3517182c26c00796c521d34fbb7fbc0ddd1e029c3e6fc3",
+      "sampling_sha256": "b895affe6a700e80343d96fe8dc20f2d3adca25f5ac0ac1f8a8def13caf4678d",
+      "source_sha256": "30dd2edd7a31b73113f09cb979673abb82caa840b8c6a54c7dbd96d6595e83b3",
+      "independent_exit": 0,
+      "trajectory_sha256": "7188553bb4368e0967882eaf12bc732c1c5a557eef803d64527cbbc5bab963bb",
+      "submitted_object_sha256": "0faaa33b4f85c834f26677ff8014c3fc8a0ef9b6184977aacc3644291b620977",
+      "kernel_check": "submitted object and rebuilt source passed at 120 s after 45 s audit timeout"
+    },
+    {
+      "trial": "h79-prove-plus-comm-glim-1-worker-001",
+      "task": "prove-plus-comm",
+      "runner": "worker",
+      "seed": 47801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "Submitted",
+      "agent_s": 14.282,
+      "verifier_s": 6.63,
+      "trial_s": 27.755,
+      "agent_output_tokens": 1551,
+      "backend_scored_sampler_blocks": 7,
+      "logged_eval_counts_excluding_warmup": [
+        147,
+        454,
+        85,
+        201,
+        281,
+        117,
+        266
+      ],
+      "result_sha256": "486f900999790433348e5369f7e710074850555eeee7b452c2169bc7482acdd2",
+      "sampling_sha256": "1dbc0646e268b83bd638cb6d05203bfbfd09790d360df581867ddd847c154277",
+      "handoff_sha256": "9d288700d1efcab6cd9cb74372a247a97884e92d594d6bc7bd420486a7679b7c",
+      "source_sha256": "6d4a70f5edb81be54fb963f4779ca148a95983611622c2209e60dcf15c06529d",
+      "independent_exit": 0,
+      "submitted_object_sha256": "0faaa33b4f85c834f26677ff8014c3fc8a0ef9b6184977aacc3644291b620977",
+      "kernel_check": "submitted object and rebuilt source passed at 120 s after 45 s audit timeout"
+    },
+    {
+      "trial": "h121-prove-plus-comm-glim-1-pi-001",
+      "task": "prove-plus-comm",
+      "runner": "pi",
+      "seed": 47801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "agent_s": 17.049,
+      "verifier_s": 6.73,
+      "trial_s": 30.679,
+      "agent_output_tokens": 1483,
+      "backend_scored_sampler_blocks": 6,
+      "logged_eval_counts_excluding_warmup": [
+        141,
+        334,
+        688,
+        64,
+        86,
+        170
+      ],
+      "result_sha256": "c13dbdf20a18cb19e5652a0f7c1c6af5e3935037fd126a4f16ca8634d84cff28",
+      "sampling_sha256": "1184732b016517c004ea4e27b44cef1821747ad43fdfb2156f47949f1f74bb43",
+      "source_sha256": "81bfef3263ff1c661142424b3df4f017605aef1607934a03b9bf61fec485d613",
+      "independent_exit": 0,
+      "trajectory_sha256": "96abc359425180b8dda03c1921dec91d09e30f0d0a9521036d3f0633e90c2d31",
+      "submitted_object_sha256": "bd2c64dc263d750d514f33f903217ff0ed7c8d9b6f58cfc7955ac71d0db17581",
+      "kernel_check": "submitted object and rebuilt source passed at 120 s after 45 s audit timeout"
+    },
+    {
+      "trial": "h78-cancel-async-tasks-glim-2-terminus-2-001",
+      "task": "cancel-async-tasks",
+      "runner": "terminus-2",
+      "seed": 47802,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "agent_s": 719.538,
+      "verifier_s": 19.942,
+      "trial_s": 745.605,
+      "agent_output_tokens": 36676,
+      "backend_scored_sampler_blocks": 22,
+      "logged_eval_counts_excluding_warmup": [
+        326,
+        2364,
+        1365,
+        29051,
+        183,
+        672,
+        2352,
+        3130,
+        84,
+        2025,
+        74,
+        1881,
+        393,
+        2136,
+        4136,
+        3458,
+        2742,
+        498,
+        6045,
+        1077,
+        1700,
+        35
+      ],
+      "result_sha256": "3e380b50d7d20f00d4247e6e0637ce1631c579039f280d7b0bd235b667cbbbde",
+      "sampling_sha256": "7833c2f2b2ac5a8f2ed0d387072000f77b24a63c4bdd5dc958748e83ae70cf63",
+      "source_sha256": "9a3f895114f6a3f1b45bd11c99cf5bbc077e49d8a7371dacb4368f58bd527dce",
+      "independent_exit": 0,
+      "trajectory_sha256": "9329fac8543585d307ba160907e73dd93abd89336722c478c393ea2cddeef0a7",
+      "future_probe": {
+        "factories_invoked": 3
+      },
+      "cancel_probe": {
+        "caller_observed": "cancelled",
+        "started": [
+          0,
+          1
+        ],
+        "cleaned_by_caller_resumption": [
+          0,
+          1
+        ],
+        "interrupted_cleanup_and_cancel_counts": [],
+        "other_pending_tasks": 0
+      },
+      "repeated_cancellation": "cleanup completed before propagation",
+      "queued_factory_started_after_failure": false,
+      "exception_type": "ExceptionGroup"
+    },
+    {
+      "trial": "h79-cancel-async-tasks-glim-2-worker-001",
+      "task": "cancel-async-tasks",
+      "runner": "worker",
+      "seed": 47802,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "Submitted",
+      "agent_s": 180.767,
+      "verifier_s": 19.914,
+      "trial_s": 207.3,
+      "agent_output_tokens": 15408,
+      "backend_scored_sampler_blocks": 14,
+      "logged_eval_counts_excluding_warmup": [
+        870,
+        746,
+        854,
+        337,
+        808,
+        7262,
+        1016,
+        124,
+        456,
+        215,
+        755,
+        1366,
+        190,
+        409
+      ],
+      "result_sha256": "1369c96d15e2fb35a668a28546289df9dc46c66bcc3ff605b7114141b91f9489",
+      "sampling_sha256": "9d9acccf39b1b090f2f4715ef2deb5a448330e55001194da69536869d6411f56",
+      "handoff_sha256": "aaea04e5686fa5e729d13421e8debd12b19966d86be6241d5610b7e591c0fc52",
+      "source_sha256": "9d3f8ded38c4f42c463ad9e4dc6be97296440e20c45280eb597d8f5a72a5a5dd",
+      "independent_exit": 0,
+      "future_probe": {
+        "factories_invoked": 3
+      },
+      "cancel_probe": {
+        "caller_observed": "cancelled",
+        "started": [
+          0,
+          1
+        ],
+        "cleaned_by_caller_resumption": [
+          0,
+          1
+        ],
+        "interrupted_cleanup_and_cancel_counts": [],
+        "other_pending_tasks": 0
+      },
+      "repeated_cancellation": "cleanup completed before propagation",
+      "queued_factory_started_after_failure": true,
+      "exception_type": "ValueError"
+    },
+    {
+      "trial": "h121-cancel-async-tasks-glim-2-pi-001",
+      "task": "cancel-async-tasks",
+      "runner": "pi",
+      "seed": 47802,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "agent_s": 248.035,
+      "verifier_s": 19.911,
+      "trial_s": 274.511,
+      "agent_output_tokens": 17674,
+      "backend_scored_sampler_blocks": 20,
+      "logged_eval_counts_excluding_warmup": [
+        689,
+        2300,
+        882,
+        618,
+        324,
+        664,
+        461,
+        3127,
+        1396,
+        475,
+        220,
+        382,
+        720,
+        384,
+        470,
+        545,
+        2143,
+        860,
+        245,
+        769
+      ],
+      "result_sha256": "31e0263ed91575b4c6d6c9460cd6d237278c93d7fe47cc43b4509ffa78e36105",
+      "sampling_sha256": "8b8bcf66cc7ec8e90d3da305bb79d6d375007ca6a20056239eb844ee18f686b4",
+      "source_sha256": "74042eca64345f18b2fe063d926d2f8e5feb2521e101647381039097035f8166",
+      "independent_exit": 0,
+      "trajectory_sha256": "ca243bf8b42ea7567d1c0e6f8b88ef58d53405c7034e31ffc86ec16d95d0eeef",
+      "future_probe": {
+        "factories_invoked": 3
+      },
+      "cancel_probe": {
+        "caller_observed": "cancelled",
+        "started": [
+          0,
+          1
+        ],
+        "cleaned_by_caller_resumption": [
+          0,
+          1
+        ],
+        "interrupted_cleanup_and_cancel_counts": [],
+        "other_pending_tasks": 0
+      },
+      "repeated_cancellation": "cleanup completed before propagation",
+      "queued_factory_started_after_failure": true,
+      "exception_type": "ValueError"
+    },
+    {
+      "trial": "h78-polyglot-rust-c-glim-3-terminus-2-001",
+      "task": "polyglot-rust-c",
+      "runner": "terminus-2",
+      "seed": 47803,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "agent_s": 197.373,
+      "verifier_s": 6.895,
+      "trial_s": 210.56,
+      "agent_output_tokens": 18047,
+      "backend_scored_sampler_blocks": 7,
+      "logged_eval_counts_excluding_warmup": [
+        317,
+        12152,
+        451,
+        4031,
+        817,
+        234,
+        45
+      ],
+      "result_sha256": "e71768557fc4ebb0853a608d1d0ae927485ced8d27a506d7f36e04c2024cd4a1",
+      "sampling_sha256": "2cd13ccaf209b12d96c7819e54c03017733cb4aca7961adb1d543697e564fb40",
+      "source_sha256": "33224f4a2fffe0122dccefe6c91932dafdc81fe8848d36b8c74e439347ab89a9",
+      "independent_exit": 0,
+      "trajectory_sha256": "af42c87f39f431db9909b0237a88898f5c8aaf76d9092603fdb5fb092d5bdc88",
+      "matched_inputs_per_compiler": 52
+    },
+    {
+      "trial": "h79-polyglot-rust-c-glim-3-worker-001",
+      "task": "polyglot-rust-c",
+      "runner": "worker",
+      "seed": 47803,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "Submitted",
+      "agent_s": 167.62,
+      "verifier_s": 6.852,
+      "trial_s": 181.102,
+      "agent_output_tokens": 15980,
+      "backend_scored_sampler_blocks": 12,
+      "logged_eval_counts_excluding_warmup": [
+        258,
+        12539,
+        856,
+        226,
+        143,
+        346,
+        271,
+        174,
+        314,
+        354,
+        200,
+        299
+      ],
+      "result_sha256": "c81e8350cb472c1c2194c1bef9815465802afdd4cabd89f1db92cebd29c4ef74",
+      "sampling_sha256": "07015c1335afdef9db401462c0c2a92914b631a8fca4e8c0503ed75f33ce9be8",
+      "handoff_sha256": "26f57d6cd7a22a7218716026f992a543e7ed300149e631eebc574d926bcbb17c",
+      "source_sha256": "3df45442002b413171565b759246ac0453181f0244fefedad248a17580106b69",
+      "independent_exit": 0,
+      "matched_inputs_per_compiler": 52
+    },
+    {
+      "trial": "h121-polyglot-rust-c-glim-3-pi-001",
+      "task": "polyglot-rust-c",
+      "runner": "pi",
+      "seed": 47803,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "agent_s": 148.416,
+      "verifier_s": 6.846,
+      "trial_s": 161.935,
+      "agent_output_tokens": 14248,
+      "backend_scored_sampler_blocks": 8,
+      "logged_eval_counts_excluding_warmup": [
+        7405,
+        2753,
+        2286,
+        164,
+        645,
+        415,
+        330,
+        250
+      ],
+      "result_sha256": "f8eff6b4c50cfa61200de415bdf2b2a004d69dee8633be4e62262255bc5ebdfe",
+      "sampling_sha256": "06bd91985c0e119b6773695789a82d846c83fe38749dffbc1d067fa121bc851e",
+      "source_sha256": "29e9892cbf779a3fc9004dd35823662d5dffea1311fe66b39f29d260bce1e750",
+      "independent_exit": 0,
+      "trajectory_sha256": "687747d529a3cfd5ef804bc9549dfbdac60069fcfb601e7254da05fd0b619e56",
+      "matched_inputs_per_compiler": 52
+    }
+  ],
+  "gpu_transaction_s": 2019.712,
+  "cleanup": "Nine scoped servers closed. No remaining agent or verifier containers reported. Memory scope cleanup, Ollama restoration and session entry states verified.",
+  "accounting": "Logged eval counts are completed backend evaluations in order, excluding the separate one-token warmup. Only the Terminus-2 cancellation cell differs from Harbor. A length stop filled the remaining 29,051 context positions. The trajectory omits that generation.",
+  "sampling_evidence": "All registered sampler values matched common slot log values for every trial. No scored wire captures for Terminus-2. Seeds are configured values.",
+  "extra_checks": "Outside the upstream score, using separate networkless containers. Task-specific checks described in the accompanying study.",
+  "polyglot_extra_inputs": [
+    46,
+    91,
+    92,
+    93,
+    100,
+    500
+  ],
+  "reference_diagnostic": "For N=0 through 45 the reference C++ build matched 46 outputs. Rust matched 45 and panicked on overflow at 45."
+}

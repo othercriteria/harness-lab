@@ -50,6 +50,7 @@ The final arguments to `pair.py` choose what runs.
 
 - `prove-plus-comm worker` runs one Worker. Substitute `terminus-2` or, after [pi setup](pi.md), `pi`. Omit only the runner to run Worker then Terminus-2 on one resident backend. Omitting the task selects a different historical schedule.
 - Use `--profile` and `--seed` to select a model and seed. The defaults are the Qwen3.8-27B RANA-layout profile and seed 19550. Check [runner compatibility](worker_profile.py) first. Some profiles require an explicit `worker`.
+- For text Glimmer, choose `--profile muse-glimmer-15-int4-b13494-32k-high-dflash7` and specify one of the three runners explicitly. All request the registry sampling settings. Terminus-2 routes them through LiteLLM. Inspect `sampling.json` for backend observations. Scored Terminus requests have no direct wire capture.
 - To change tasks, prepare the new name first and pass that name in place of `prove-plus-comm`. Keep the same preparation across arms. If a pair stops early, rerun only the outstanding runner with a fresh label. Record the reload.
 
 On another host with an **operator-owned compatible endpoint**, the controller can run a single trial directly. Set `endpoint` to its loopback URL, match the server to the chosen profile and use a new trial name. The operator owns device reservation, backend lifecycle, resource limits and restoration on this path.
@@ -242,6 +243,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 
 | Question | Examples and measurements |
 | --- | --- |
+| How much work does a successful run hide? | [Glimmer with Worker, pi and Terminus-2 on three earlier tasks](glimmer-replay.md) |
 | What survives artifact transfer? | [Native layout](native-layout.md), [certificates](verifier-modes.md), [Git merge](arc-merge.md), [branch and handoff audit](arc-sweep.md) |
 | What can a numerical score miss? | [Simulation speed, a Bayesian intervention and image reconstruction](scientific-tasks.md) · [Replay two undetected errors](scientific-tasks.md#replay-the-bayesian-controls) |
 | Can a local model use images? | [Reading a chessboard and rendering G-code with Worker and pi](vision.md#what-changed-on-chess) |
