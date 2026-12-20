@@ -110,6 +110,26 @@
       "status": "provisional",
       "selection_run": "board-431-text-glimmer-001",
       "selection_evidence": "results/status-board-431.json"
+    },
+    "switchyard-visual": {
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "switchyard-visual-120-v1",
+      "ceiling_seconds": 120,
+      "warm_request": "configs/ladder-prefixes/switchyard-visual-120-v1-switchyard-visual.json",
+      "warm_request_sha256": "fc07453b56d27f27701e574eb6e06b9531e3c4e30b15ea97fc2d1314a77a7f2f",
+      "status": "provisional",
+      "selection_run": "switchyard-visual-glimmer-vision-001",
+      "selection_evidence": "results/switchyard-vision.json"
+    },
+    "switchyard-text": {
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "protocol": "switchyard-text-120-v1",
+      "ceiling_seconds": 120,
+      "warm_request": "configs/ladder-prefixes/switchyard-text-120-v1-switchyard-text.json",
+      "warm_request_sha256": "48b56879f2ebad5409ff137a0f2757bc3bdee26d5bc1641955c4a21e371524ff",
+      "status": "provisional",
+      "selection_run": "switchyard-text-glimmer-vision-001",
+      "selection_evidence": "results/switchyard-vision.json"
     }
   }
 }

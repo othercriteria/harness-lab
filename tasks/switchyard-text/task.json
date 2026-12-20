@@ -1,0 +1,14 @@
+{
+  "id": "switchyard-text",
+  "version": 1,
+  "kind": "switchyard",
+  "origin": "authored",
+  "split": "development",
+  "entrypoint": "public/task.md",
+  "test_counts": {
+    "public": 2,
+    "acceptance": 3
+  },
+  "fixture_validation": "isolated-only",
+  "reference_provenance": "Independent sealed public-only solution, see results/switchyard-vision.json."
+}

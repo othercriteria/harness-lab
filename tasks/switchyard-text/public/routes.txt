@@ -1,0 +1,7 @@
+source  red  blue
+A       E    D
+B       A    D
+C       B    F
+D       A    E
+E       F    C
+F       B    E

@@ -80,6 +80,10 @@ class GraderFreezeTests(unittest.TestCase):
         copy_package(ROOT, self.root, task_names=["status-board-text", "status-board-visual"])
         self.assert_graders(self.root, "status_board.py", "_observations.py")
 
+    def test_switchyard_pair_shares_only_the_required_grader_modules(self):
+        copy_package(ROOT, self.root, task_names=["switchyard-text", "switchyard-visual"])
+        self.assert_graders(self.root, "switchyard.py", "_observations.py")
+
     def test_selected_copy_rejects_an_unavailable_grader(self):
         copy_package(ROOT, self.root, task_names=["release-channel"])
         self.assert_graders(self.root, "release_channel.py")

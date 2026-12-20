@@ -331,8 +331,11 @@ def require_task_protocol(metadata, limits):
             raise ValueError(
                 "Delegated work requires structured handoff and its own checks"
             )
-    if metadata.get("kind") == "status-board" and limits.get("behavioral_gate") != "cli-state-v1":
-        raise ValueError("Status board requires independent behavioral verification")
+    if metadata.get("kind") in {"status-board", "switchyard"}:
+        if limits.get("behavioral_gate") != "cli-state-v1":
+            raise ValueError("Paired vision tasks require independent behavioral verification")
+        if metadata["id"].endswith("-visual") != bool(limits.get("view_image")):
+            raise ValueError("The view_image tool must match the fixture modality")
     if metadata.get("kind") == "inert-data-integrity":
         if metadata.get("admission_status") != "admitted":
             raise ValueError("Inert-data task blind admission is not complete")
@@ -374,12 +377,10 @@ def admit_tasks(names, split, root=PROJECT):
             raise ValueError(f"{name} is {meta['split']}, not requested {split}")
 
 
-def ladder_profile(name, limits, root=PROJECT):
+def registered_server(name, *, vision=False, root=PROJECT):
+    """Resolve the same pinned vision setup for Harbor and the ladder."""
     profile = json.loads((root / "configs/servers.json").read_bytes())[name]
-    if limits.get("view_image"):
-        # Other Harbor profiles can require placement changes (e.g. Qwen4).
-        if name != "muse-glimmer-15-int4-b13494-32k-high-dflash7":
-            raise ValueError("No qualified ladder image projector for this profile")
+    if vision:
         projectors = json.loads((root / "configs/projectors.json").read_bytes())
         projector = projectors.get(name)
         if not projector or any(
@@ -389,6 +390,17 @@ def ladder_profile(name, limits, root=PROJECT):
         if "--no-mmproj" in profile["server_args"]:
             raise ValueError("Profile disables the image projector")
         profile["projector_artifact"] = projector
+        if name == "qwen4-35b-iq4xs-32k-low-mtp2":
+            # With explicit tensor placement, auto-fit cannot make room for
+            # the BF16 projector and image evaluation on a 24 GiB GPU.
+            profile["server_args"].extend(["--n-cpu-moe", "6"])
+    return profile
+
+
+def ladder_profile(name, limits, root=PROJECT):
+    vision = limits.get("view_image", False)
+    profile = registered_server(name, vision=vision, root=root)
+    if vision:
         require_server_context(profile, limits)
     return profile
 

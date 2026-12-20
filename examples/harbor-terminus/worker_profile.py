@@ -100,21 +100,9 @@ SAMPLING_KEYS = frozenset(
 
 def registered_profile(profile):
     base = VISION_PROFILES.get(profile, profile)
-    server = json.loads((LAB / "configs/servers.json").read_bytes())[base]
-    if profile in VISION_PROFILES:
-        projectors = json.loads(
-            (LAB / "configs/projectors.json").read_bytes()
-        )
-        projector = projectors[base]
-        if any(
-            projector[k] != server["artifact"][k] for k in ("repo", "revision", "id")
-        ):
-            raise ValueError("Vision projector and target must share a pinned release")
-        server["projector_artifact"] = projector
-        if profile == QWEN4_VISION:
-            # Automatic fitting cannot adjust the existing tensor placement.
-            # Make room for the BF16 projector and image evaluation on 24 GiB.
-            server["server_args"].extend(["--n-cpu-moe", "6"])
+    from harness_lab.runtime.protocol import registered_server
+
+    server = registered_server(base, vision=profile in VISION_PROFILES, root=LAB)
     # LocalModel merges this mapping over seed, messages and output limits.
     extra = server["sampling"].keys() - SAMPLING_KEYS
     if extra:

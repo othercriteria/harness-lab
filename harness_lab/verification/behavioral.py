@@ -249,6 +249,8 @@ def verify_behavior(runtime, submission, task, output, *, revision="cli-state-v1
         from harness_lab.task_graders.tabreport_diff import check
     elif task in {"lease-pool", "lease-pool-guided", "lease-pool-focused"}:
         from harness_lab.task_graders.lease_pool import check
+    elif task in {"switchyard-visual", "switchyard-text"}:
+        from harness_lab.task_graders.switchyard import check
     elif task in {"status-board-visual", "status-board-text"}:
         from harness_lab.task_graders.status_board import check
     elif task in {"frame-decoder", "frame-decoder-focused"}:

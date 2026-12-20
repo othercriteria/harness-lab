@@ -14,7 +14,7 @@ For first-run commands, consult the [command-access inventory](command-access.md
 
 ## When Worker reads an image
 
-On the [visual ladder rung](ladder.md#read-a-status-board), `view_image` is an adapter read. The outer runner walks directory descriptors without following symlinks, reads a bounded regular file and sends the bytes to a [separate Bubblewrap decoder](../harness_lab/runtime/ladder_images.py). The helper runs inside the campaign memory scope with its own resource limits. It mounts its script and the pinned Python and Pillow closure read-only. It has no access to the workspace, evaluator or inference endpoint. A read receipt means no Worker command ran. The trusted adapter still launched the decoder.
+On the [board](ladder.md#read-a-status-board) and [switchyard](ladder.md#trace-the-switchyard) rungs, `view_image` is an adapter read. The outer runner walks directory descriptors without following symlinks, reads a bounded regular file and sends the bytes to a [separate Bubblewrap decoder](../harness_lab/runtime/ladder_images.py). The helper runs inside the campaign memory scope with its own resource limits. It mounts its script and the pinned Python and Pillow closure read-only. It has no access to the workspace, evaluator or inference endpoint. A read receipt means no Worker command ran. The trusted adapter still launched the decoder.
 
 The host checks the source hash, byte count, dimensions and RGB length, then encodes a new PNG without source metadata. The local backend and the browser may decode that normalized image. Treat snapshots, shell output and model descriptions as private. A reset drops the attachment from the live conversation and leaves historical evidence in the attempt directory. Delegated jobs have no image tool.
 
