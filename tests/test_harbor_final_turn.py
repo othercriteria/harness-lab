@@ -162,6 +162,24 @@ class HarborFinalTurnTests(unittest.TestCase):
         self.assertNotIn("timeout_seconds", first["command_recovery"])
         self.assertNotIn("command_recovery", last)
 
+    def test_native_completion_depends_on_the_full_capture(self):
+        from harness_lab.runtime.mini_bootstrap import Submitted
+        from harness_lab.tools.finish_attempt import ECHO
+        from harness_lab.tools.menu import TOOL_OUTPUT_CHARS
+
+        env = self.worker.IsolatedEnvironment(None, None, self.output, 10)
+        marker = ECHO.removeprefix("echo ")
+        stdout = marker.ljust(TOOL_OUTPUT_CHARS)
+        with patch.object(
+            env, "workspace_tool", return_value=dict(ok=True, stdout=stdout, stderr="extra")
+        ) as tool:
+            visible = env.execute(dict(command=ECHO))
+            self.assertTrue(visible["truncated"])
+            self.assertEqual(visible["output"].strip(), marker)
+            tool.return_value = dict(ok=True, stdout=marker + "\n")
+            with self.assertRaises(Submitted):
+                env.execute(dict(command=ECHO))
+
     def model(self):
         model = self.worker.HarborModel(
             "http://127.0.0.1:1",

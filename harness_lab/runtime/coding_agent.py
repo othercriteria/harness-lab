@@ -28,11 +28,9 @@ from harness_lab.runtime.mini_bootstrap import (
 )
 from harness_lab.runtime.protocol import remaining_completion_tokens
 from harness_lab.runtime.sandbox import ScratchState, perform_tool, write_json
-from harness_lab.tools.command_timeout import (
-    command_recovery,
-    long_command_cpu,
-)
-from harness_lab.tools.menu import TOOL_OUTPUT_CHARS, build_tools
+from harness_lab.tools.command_timeout import command_recovery
+from harness_lab.tools.menu import build_tools
+from harness_lab.tools.observation import captured_text, workspace_observation
 
 
 class LocalModel:
@@ -1443,7 +1441,7 @@ class IsolatedEnvironment:
         writing = self.whole_file_write and action.get("tool") == "write_file"
         checking = self.checks is not None and action.get("tool") == "run_checks"
         if checking:
-            from harness_lab.tools.run_checks import bounded_output, save, shell_command
+            from harness_lab.tools.run_checks import save, shell_command
             from harness_lab.tools.run_checks import validate as validate_check
 
             check_arguments = validate_check(action["arguments"])
@@ -1474,13 +1472,10 @@ class IsolatedEnvironment:
             self.output / f"tool-{self.calls:03d}",
             **options,
         )
-        text = result.get("stdout", "") + result.get("stderr", "")
-        output = {
-            "returncode": result.get("returncode", -1),
-            "output": text[:TOOL_OUTPUT_CHARS],
-            "truncated": len(text) > TOOL_OUTPUT_CHARS,
-            "exception_info": result.get("stopped_by") or result.get("error") or "",
-        }
+        record_check = checking and result.get("executed", True)
+        output = workspace_observation(
+            result, record_check=record_check, review=self.review_fields is not None
+        )
         if (
             writing
             and output["returncode"] == 1
@@ -1493,29 +1488,11 @@ class IsolatedEnvironment:
             if draft is not None:
                 self.publish_draft(draft)
                 output["rejected_draft"] = draft.notice()
-        if self.review_fields is not None and output["returncode"] == 0:
-            output["output"] += "\nPASS json-fields: review.json matches the declared structure only"
-        cleanup = result.get("quiescence") or {}
-        if cleanup.get("verified") is True and cleanup.get("reaped_descendants", 0) > 0:
-            output["process_cleanup"] = {
-                "reaped_descendants": cleanup["reaped_descendants"],
-                "detail": "Background processes from this command have ended.",
-            }
         if self.agent_deadline is not None:
             output["remaining_agent_seconds"] = max(
                 0.0, round(self.agent_deadline - time.monotonic(), 1)
             )
-        cpu = long_command_cpu(result)
-        if cpu or "command_budget" in result:
-            if "wall_seconds" in result:
-                output["wall_seconds"] = round(result["wall_seconds"], 3)
-            output.update(cpu)
-        if "command_budget" in result:
-            output["command_budget"] = result["command_budget"]
-        if checking and result.get("executed", True):
-            output["output"], output["output_window"] = bounded_output(
-                text, TOOL_OUTPUT_CHARS
-            )
+        if record_check:
             after_check = self.check_identity(check_arguments["cwd"])
             output["check_record"] = save(
                 self.checks,
@@ -1539,7 +1516,7 @@ class IsolatedEnvironment:
             and action["command"].strip()
             == "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
             and result.get("ok")
-            and text.strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+            and captured_text(result).strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
         ):
             raise Submitted(
                 {
