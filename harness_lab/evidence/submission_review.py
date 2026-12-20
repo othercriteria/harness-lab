@@ -8,7 +8,7 @@ output or treating a failed attempt as successful. Frozen audit output is unchan
 import hashlib
 import json
 
-from harness_lab.context.recovery import (
+from harness_lab.context.history import (
     validate_history_archive,
     visible_message,
 )

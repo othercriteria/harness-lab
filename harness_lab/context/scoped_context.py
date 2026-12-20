@@ -17,7 +17,7 @@ import re
 import time
 from pathlib import Path
 
-from harness_lab.context.recovery import (
+from harness_lab.context.history import (
     MAX_ENTRIES,
     MAX_TOTAL_BYTES,
     completed_history,

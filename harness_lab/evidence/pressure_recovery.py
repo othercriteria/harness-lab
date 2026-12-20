@@ -7,13 +7,13 @@ from harness_lab.context.checkpoint_policy import (
     MIN_CHECKPOINT_HEADROOM_TOKENS,
     reset_time_floor,
 )
-from harness_lab.context.recovery import (
-    SavedNotice,
+from harness_lab.context.history import (
     digest,
     encoded,
     validate_history_archive,
     visible_message,
 )
+from harness_lab.context.recovery import SavedNotice
 from harness_lab.context.reset_notice import CHECKPOINT_HINT_PREFIX, checkpoint_hint
 from harness_lab.evidence.checkpoint import read, require, verify_checkpoint_evidence
 

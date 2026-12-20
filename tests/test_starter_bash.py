@@ -9,7 +9,8 @@ from importlib import import_module
 from pathlib import Path
 from types import SimpleNamespace
 
-from harness_lab.context.recovery import FreshContext, visible_message
+from harness_lab.context.history import visible_message
+from harness_lab.context.recovery import FreshContext
 from harness_lab.runtime.control import UnsafeCleanup
 
 starter = import_module("examples.harbor-terminus.starter_bash")

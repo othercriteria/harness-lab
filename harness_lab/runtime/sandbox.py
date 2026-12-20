@@ -23,7 +23,7 @@ from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
 from harness_lab.call_budget import MAX_CALLS, MAX_OBSERVATION_BYTES
-from harness_lab.context.recovery import validate_history_archive
+from harness_lab.context.history import validate_history_archive
 from harness_lab.runtime.control import UnsafeCleanup, defer_launch_signals
 from harness_lab.runtime.store_view import verified_store_view
 
