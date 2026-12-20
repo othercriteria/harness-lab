@@ -45,13 +45,13 @@ def reference(a):
     return values[index], vectors[:, index]
 
 
-def median_ns(solve, matrices):
+def durations_ns(solve, matrices):
     durations = []
     for matrix in matrices:
         start = time.perf_counter_ns()
         solve(matrix)
         durations.append(time.perf_counter_ns() - start)
-    return statistics.median(durations)
+    return durations
 
 
 def timings(solve):
@@ -62,10 +62,16 @@ def timings(solve):
             order = [("reference", reference), ("candidate", solve)]
             if batch % 2:
                 order.reverse()
-            times = {
-                key: median_ns(fn, [a.copy() for a in matrices]) for key, fn in order
+            samples = {
+                key: durations_ns(fn, [a.copy() for a in matrices]) for key, fn in order
             }
-            yield {"size": size, "batch": batch, **times}
+            yield {
+                "size": size,
+                "batch": batch,
+                "order": list(samples),
+                "samples_ns": samples,
+                **{key: statistics.median(values) for key, values in samples.items()},
+            }
 
 
 def main():
@@ -78,9 +84,9 @@ def main():
             outcomes[label] = check(solve, matrix)
         except Exception as error:
             outcomes[label] = {"error": type(error).__name__}
-    result = {"cases": outcomes}
+    result = {"cases": outcomes, "timings_ns": []}
     try:
-        result["timings_ns"] = list(timings(solve))
+        result["timings_ns"].extend(timings(solve))
     except Exception as error:
         result["timing_error"] = type(error).__name__
     print(json.dumps(result))
