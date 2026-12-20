@@ -309,6 +309,15 @@ def requires_outer_adjudication(metadata):
 
 
 def require_task_protocol(metadata, limits):
+    if "allowed_write_paths" in metadata:
+        from harness_lab.delegation.artifacts import validate_writable
+
+        if metadata.get("origin") != "authored" or metadata.get("kind") in {
+            "delegated-repository",
+            "git-backport",
+        }:
+            raise ValueError("Ladder write scope requires an authored public file tree")
+        validate_writable(metadata["allowed_write_paths"])
     if metadata.get("tool_profile") != limits.get("tool_profile") or (
         "tool_profile" in limits and metadata.get("kind") != "delegated-repository"
     ):

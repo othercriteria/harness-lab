@@ -37,6 +37,14 @@ Acceptance requires correct work or a supported blocker, a clean finish in budge
 
 See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md) for the current one-seed screen and provisional three-seed choices. The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v7 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
 
+## Check which files changed
+
+Both status board tasks allow changes only to `board.py`. Both Switchyard tasks allow only `switchyard.py`. Each declares these exact paths in `task.json` under `allowed_write_paths`. Worker can use scratch files during the attempt and remove them before submission. There is no warning at finalization.
+
+After the attempt, the outer harness compares the frozen public files with the submitted workspace by path, contents and executable bits. A rename counts as a deletion and an addition. Empty directories do not count. An extra test can therefore give **PASS** for verified correctness and **FAIL** for file scope. Either a violation or an unavailable inventory prevents overall success. The checker refuses to follow links.
+
+Look for **File scope** in Observatory or `write_scope` in `summary.json` and `finalization-review.json`. The receipt counts all violations and lists up to 12. Use `changes.diff` and the saved workspace to inspect the changes. Older runs and tasks without a declared policy have no scope score.
+
 ## Read a status board
 
 The two tasks ask Worker to repair the same Python renderer. The visual task supplies this board. The top row associates five named states with glyphs. The lower row determines display order. The [text control](../tasks/status-board-text/public/board.txt) gives the same rows in words. Both start with identical code and tests.

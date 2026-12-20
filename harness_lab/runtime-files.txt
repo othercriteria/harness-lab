@@ -110,6 +110,7 @@ runtime/sandbox_worker.py
 tools/edit_file.py
 tools/write_file.py
 verification/behavioral.py
+verification/write_scope.py
 verification/fixtures.py
 verification/git.py
 verification/git_export.py

@@ -230,6 +230,15 @@ def tree_files(root, *, with_modes=False, ignore_python_cache=False):
     )
 
 
+def file_changes(before, after):
+    """Compare exact paths using either file bytes or captured file identities."""
+    return {
+        name: "delete" if name not in after else "add" if name not in before else "modify"
+        for name in sorted(before.keys() | after.keys())
+        if before.get(name) != after.get(name)
+    }
+
+
 def export_candidate(snapshot, workspace, destination, *, brief=None):
     """Normalize permitted file edits; no code execution or acceptance decision."""
     record, before = load_snapshot(snapshot)
@@ -241,9 +250,7 @@ def export_candidate(snapshot, workspace, destination, *, brief=None):
         if mode != record["contract"]["executable_bits"].get(name, 0):
             raise ValueError(f"Executable-mode changes are not allowed: {name}")
     allowed = set(record["contract"]["allowed_write_paths"])
-    changed = sorted(
-        n for n in before.keys() | after.keys() if before.get(n) != after.get(n)
-    )
+    changed = file_changes(before, after)
     forbidden = set(changed) - allowed
     if forbidden:
         raise ValueError(f"Candidate changed unapproved paths: {sorted(forbidden)}")
@@ -263,11 +270,7 @@ def export_candidate(snapshot, workspace, destination, *, brief=None):
                 "before_sha256": digest(left) if left is not None else None,
                 "after_sha256": digest(right) if right is not None else None,
                 "executable_bits": modes.get(name),
-                "operation": "delete"
-                if right is None
-                else "add"
-                if left is None
-                else "modify",
+                "operation": changed[name],
             }
         )
         diff.add(name, left, right)

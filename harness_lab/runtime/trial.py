@@ -429,6 +429,19 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
     return config
 
 
+def coding_success(report):
+    """Combine independent coding gates before adjudication or export."""
+    return (
+        report["verified_correctness"]
+        and report.get("delivery_correctness") is not False
+        and ("write_scope" not in report or report["write_scope"]["passed"] is True)
+        and report["clean_agent_completion"]
+        and report["within_budget"]
+        and "cancelled" not in report
+        and "unsafe_cleanup" not in report
+    )
+
+
 def run(args):
     from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
     from harness_lab.runtime.mini_bootstrap import DefaultAgent
@@ -509,6 +522,12 @@ def run(args):
             "Verifier is host-isolated but not an adversarial anti-cheating evaluator",
         ],
     }
+    if "allowed_write_paths" in metadata:
+        report["write_scope"] = {
+            "allowed_write_paths": metadata["allowed_write_paths"],
+            "passed": None,
+            "error": "File scope check did not complete",
+        }
     started = ENTRY_STARTED
     end = started + limits["task_wall_seconds"]
     workspace = output / "workspaces/0000"
@@ -694,6 +713,14 @@ def run(args):
             report["agent_wall_seconds"] = time.monotonic() - agent_started
             verify_started = time.monotonic()
             try:
+                if "allowed_write_paths" in metadata:
+                    from harness_lab.verification.write_scope import check
+
+                    report["write_scope"] = check(
+                        task / "public", env.workspace, metadata["allowed_write_paths"]
+                    )
+                    if report["write_scope"]["passed"] is None:
+                        raise ValueError(report["write_scope"]["error"])
                 report["verification"] = verify(
                     runtime, env.workspace, task, output, end - time.monotonic()
                 )
@@ -741,14 +768,7 @@ def run(args):
             not limits.get("behavioral_gate")
             or report["behavioral_correctness"] is True
         )
-        report["success"] = (
-            report["verified_correctness"]
-            and report.get("delivery_correctness") is not False
-            and report["clean_agent_completion"]
-            and report["within_budget"]
-            and "cancelled" not in report
-            and "unsafe_cleanup" not in report
-        )
+        report["success"] = coding_success(report)
         if limits.get("spec_blocker_exit", False):
             from harness_lab.tools.spec_blocker import finalize_report
 
@@ -797,7 +817,12 @@ def run(args):
             Path(__file__).read_bytes()
         ).hexdigest()
         agent.save(output / "trajectory.json")
+        unsafe_inventory = (
+            "write_scope" in report and report["write_scope"]["passed"] is None
+        )
         try:
+            if unsafe_inventory:
+                raise ValueError("No safe submission inventory for patch review")
             save_diff(task / "public", env.workspace, output / "changes.diff")
         except Exception as error:
             # Display packaging must not withhold the terminal/cleanup evidence.
@@ -817,7 +842,14 @@ def run(args):
                     else hashlib.sha256(
                         (output / "changes.diff").read_bytes()
                     ).hexdigest(),
-                    "final_workspace_manifest": manifest(env.workspace),
+                    "final_workspace_manifest": None
+                    if unsafe_inventory
+                    else manifest(env.workspace),
+                    **(
+                        {"write_scope": report["write_scope"]}
+                        if "write_scope" in report
+                        else {}
+                    ),
                     "canonical_correctness": report["canonical_correctness"],
                     "behavioral_correctness": report["behavioral_correctness"],
                     "verified_correctness": report["verified_correctness"],

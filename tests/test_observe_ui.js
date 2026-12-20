@@ -75,6 +75,22 @@ trace.summary={success:false,canonical_correctness:true,clean_agent_completion:f
 vm.runInContext('render(input.run,input.trace)',context);
 assert.match(text(elements.get('metrics')),/PASS Verified correctness/);
 assert.match(text(elements.get('metrics')),/NO Clean completion/);
+assert.doesNotMatch(text(elements.get('metrics')),/File scope/);
+trace.summary.write_scope={passed:false,violation_count:4,violations:[
+  {operation:'add',path:'tests/test_extra.py'},{operation:'delete',path:'board.png'},
+  {operation:'modify',path:'<test>'},{operation:'add',path:'fourth'},
+]};
+vm.runInContext('render(input.run,input.trace)',context);
+assert.match(text(elements.get('metrics')),/PASS Verified correctness/);
+assert.match(text(elements.get('metrics')),/FAIL File scope.*add "tests\/test_extra.py".*delete "board.png".*and 1 more/);
+assert.equal(JSON.parse(elements.get('outcome').textContent).write_scope.violations.length,4);
+trace.summary.write_scope={passed:null,error:'Inventory unavailable'};
+vm.runInContext('render(input.run,input.trace)',context);
+assert.match(text(elements.get('metrics')),/UNAVAILABLE File scope Inventory unavailable/);
+trace.summary.write_scope={passed:true};
+vm.runInContext('render(input.run,input.trace)',context);
+assert.match(text(elements.get('metrics')),/PASS File scope/);
+delete trace.summary.write_scope;
 console.log('Observatory control and coding render checks passed.');
 
 // A reader of the archived excerpt can distinguish the passing check from the

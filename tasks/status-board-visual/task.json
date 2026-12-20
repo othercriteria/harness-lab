@@ -4,6 +4,7 @@
   "kind": "status-board",
   "origin": "authored",
   "split": "development",
+  "allowed_write_paths": ["board.py"],
   "entrypoint": "public/task.md",
   "test_counts": {
     "public": 2,

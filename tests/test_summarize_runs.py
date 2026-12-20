@@ -64,6 +64,24 @@ class SummarizeRunsTest(unittest.TestCase):
         # summarize must leave the input bytes intact.
         self.assertEqual(receipt.read_bytes(), raw)
 
+    def test_scope_receipt_and_failure_reason_survive_summary(self):
+        campaign = self.campaign("scope")
+        directory = campaign / "experiment" / "trial-001"
+        scope = {
+            "passed": False,
+            "violations": [{"operation": "add", "path": "tests/test_extra.py"}],
+        }
+        write_json(directory / "summary.json", {"success": False, "write_scope": scope})
+        write_json(directory.parent / "trial-002/summary.json", {"success": True})
+        first, second = summarize_runs.summarize(campaign)["trials"]
+        self.assertEqual(first["write_scope"], scope)
+        self.assertNotIn("write_scope", second)
+        with unittest.mock.patch("builtins.print") as output:
+            summarize_runs.main([str(campaign)])
+        self.assertIn("file_scope=False", output.call_args_list[1].args[0])
+        self.assertIn("tests/test_extra.py", output.call_args_list[1].args[0])
+        self.assertNotIn("file_scope", output.call_args_list[2].args[0])
+
     def test_trial_row_uses_trajectory_and_parent_timing(self):
         campaign = self.campaign("campaign-trial")
         trial_dir = campaign / "experiment" / "trial-001"
