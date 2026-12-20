@@ -205,18 +205,8 @@ def loop_flags(reasoning_loop=None, preloop_recovery=None, paragraph_copies=None
 
 
 DEFAULT_WORKER_REQUEST_LIMIT = 128
-DEFAULT_WORKER_TOTAL_TOKENS = 131072
-HOUR_WORKER_TOTAL_TOKENS = 163840
-
-
-def worker_generation_budget(agent_seconds, token_override=None):
-    """One cumulative allowance across all context windows, including checkpoints."""
-    tokens, resets = (
-        (HOUR_WORKER_TOTAL_TOKENS, 10)
-        if agent_seconds >= 3600
-        else (DEFAULT_WORKER_TOTAL_TOKENS, 8)
-    )
-    return (tokens if token_override is None else token_override), resets
+DEFAULT_WORKER_TOTAL_TOKENS = 196608
+DEFAULT_WORKER_RESETS = 12
 
 
 def default_call_limit(agent_seconds):
@@ -261,10 +251,7 @@ def add_budget_arguments(parser):
     parser.add_argument(
         "--worker-total-tokens",
         type=int,
-        help=(
-            f"Cumulative Worker generation allowance (default {DEFAULT_WORKER_TOTAL_TOKENS}, "
-            f"or {HOUR_WORKER_TOTAL_TOKENS} for 3600 s and longer)"
-        ),
+        help=f"Cumulative Worker generation allowance (default {DEFAULT_WORKER_TOTAL_TOKENS})",
     )
     parser.add_argument(
         "--pi-image-hint",

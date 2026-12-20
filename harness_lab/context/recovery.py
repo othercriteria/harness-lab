@@ -23,7 +23,7 @@ from harness_lab.runtime.protocol import remaining_completion_tokens
 MAX_ENTRIES = 4 * MAX_CALLS + 1
 MAX_TOTAL_BYTES = 32 * 1024 * 1024
 MAX_RECORD_BYTES = 4 * 1024 * 1024
-MAX_HEADROOM_RESETS = 10
+MAX_HEADROOM_RESETS = 12
 HISTORY_DIRECTORIES = tuple(
     "history" if index == 1 else f"history-{index:03d}"
     for index in range(1, MAX_HEADROOM_RESETS + 1)

@@ -1113,20 +1113,15 @@ class HarborBudgetTests(unittest.TestCase):
                 ):
                     self.assertFalse(qualified(name, config | {"server_args": args}))
 
-    def test_hour_worker_budget_and_recovery_bounds(self):
+    def test_worker_budget_and_recovery_bounds(self):
         from harness_lab.context.recovery import validate_policy
 
         profile = import_module("examples.harbor-terminus.worker_profile")
-        budget = profile.worker_generation_budget
-        self.assertEqual(budget(3599), (131072, 8))
-        self.assertEqual(budget(3600), (163840, 10))
-        self.assertEqual(budget(7200, 12345), (12345, 10))
-        self.assertEqual(budget(900, 163840), (163840, 8))
-        self.assertEqual(budget(3600, 0), (0, 10))  # leave invalid overrides for argparse
+        self.assertEqual(profile.DEFAULT_WORKER_RESETS, 12)
         limits = json.loads(
             (profile.LAB / "configs/recipe-inputs/166f69c7c3ef2da7-protocol.json").read_bytes()
         )
-        limits["fresh_context"]["max_resets"] = budget(3600)[1]
+        limits["fresh_context"]["max_resets"] = profile.DEFAULT_WORKER_RESETS
         validate_policy(limits)
         limits["fresh_context"]["max_resets"] += 1
         with self.assertRaisesRegex(ValueError, "resets"):
@@ -1158,7 +1153,7 @@ class HarborBudgetTests(unittest.TestCase):
             profile.budget_arguments("worker", None, None, 64, 128),
             ["--worker-request-limit", "64", "--worker-tool-limit", "128"],
         )
-        self.assertEqual(profile.DEFAULT_WORKER_TOTAL_TOKENS, 131072)
+        self.assertEqual(profile.DEFAULT_WORKER_TOTAL_TOKENS, 196608)
         self.assertEqual(
             profile.budget_arguments("worker", None, None, 64),
             ["--worker-request-limit", "64"],

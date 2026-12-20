@@ -865,25 +865,25 @@ class CheckpointTests(unittest.TestCase):
         )
         self.assertEqual(self.env.agent_deadline, deadline)
 
-    def test_tenth_reset_preserves_history_deadline_and_cumulative_usage(self):
-        self.limits["step_limit"] = self.env.tool_call_limit = 24
-        self.use_headroom(max_resets=10)
+    def test_twelfth_reset_preserves_history_deadline_and_cumulative_usage(self):
+        self.limits["step_limit"] = self.env.tool_call_limit = 26
+        self.use_headroom(max_resets=12)
         deadline = self.env.agent_deadline
         plan = []
-        for i in range(10):
+        for i in range(12):
             plan.append(call("bash", {"command": "echo diagnostic"}, f"work-{i}"))
             plan.append(call("checkpoint_context", {"summary": SUMMARY}, f"save-{i}"))
         self.run_sequence(prompt_tokens=26000, response_plan=[*plan, self.terminal_call()])
-        self.assertEqual(self.controller.reset_count, 10)
+        self.assertEqual(self.controller.reset_count, 12)
         self.assertEqual(self.env.agent_deadline, deadline)
-        self.assertEqual((self.model.calls, self.model.completion_tokens), (21, 105))
-        prefix = self.root / "tool-021"
-        validate_history_archive(self.root / "history-010", prefix)
-        for name in ("history-001", "history-011", "history-10"):
+        self.assertEqual((self.model.calls, self.model.completion_tokens), (25, 125))
+        prefix = self.root / "tool-025"
+        validate_history_archive(self.root / "history-012", prefix)
+        for name in ("history-001", "history-013", "history-12"):
             with self.assertRaisesRegex(ValueError, "must belong"):
                 validate_history_archive(self.root / name, prefix)
         audit = verify_checkpoint_evidence(self.root, self.limits)
-        self.assertEqual(audit["checkpoint_requests"], list(range(2, 21, 2)))
+        self.assertEqual(audit["checkpoint_requests"], list(range(2, 25, 2)))
 
     def test_each_context_reset_gets_one_repair_with_separate_receipts(self):
         policy = {
