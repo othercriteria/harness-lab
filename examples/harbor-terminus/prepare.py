@@ -126,6 +126,7 @@ def offline_verifier(script, extra=(), *, task=None):
         "merge-diff-arc-agi-task": ("curl git", "curl and git"),
         "extract-elf": ("curl gcc", "curl and gcc (gcc needed for compiling new.c in tests)"),
         "make-mips-interpreter": ("curl python3-pillow", "curl"),
+        "modernize-scientific-stack": ("curl", "curl if not already available"),
         "pytorch-model-cli": ("curl ffmpeg libsm6 libxext6", "curl"),
     }.get(task, ("curl", "curl"))
     bootstrap = (
@@ -590,6 +591,17 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
         f"{verifier_setup}"
         "RUN ldconfig\nCOPY tests /tests\n"
     )
+    if task == "modernize-scientific-stack":
+        # Keep the verifier's scientific stack separate from the older agent
+        # libraries. Neither alternative dependency file exists in the starter.
+        dockerfile = (
+            agent_stage
+            + f"FROM {PYTHON_IMAGE} AS verifier\n"
+            f"RUN python -m pip install --only-binary=:all: --no-cache-dir {pytest_deps}\n"
+            "WORKDIR /app\n"
+            "COPY --from=agent /app/climate_analyzer /app/climate_analyzer\n"
+            "COPY tests /tests\n"
+        )
     if task == "financial-document-processor":
         dockerfile = (
             f"FROM {PYTHON_IMAGE} AS ocr\n"

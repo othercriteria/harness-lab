@@ -265,6 +265,16 @@ artifacts = ["/app/ars.R", "/app/normal_samples.txt", "/app/exponential_samples.
 apt = ["r-base-core", "openssl"]
 verifier_extra = ["numpy==2.3.3", "scipy==1.16.2"]
 
+[gpt2-codegolf]
+digest = "537e7bd26b02db5c761230515fa09dc05f89403c6737fbdae4b5793ebc2c7066"
+artifacts = ["/app/gpt2.c"]
+
+[modernize-scientific-stack]
+numerical_threads = 1
+digest = "64e69cee13bf6b0b9016e735b51891bce996a60f1e2d1a005bf12c949e221d71"
+artifacts = ["/app/analyze_climate_modern.py", "/app/requirements.txt", "/app/pyproject.toml"]
+verifier_extra = ["numpy==2.3.4", "pandas==2.3.3", "matplotlib==3.10.7", "scipy==1.16.3"]
+
 [financial-document-processor]
 numerical_threads = 1
 digest = "ef6c9cfaaf14cdd200163008a188d5baa9f626f3bfb8d3e7d6f30c08518e6251"
