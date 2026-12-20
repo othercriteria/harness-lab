@@ -35,10 +35,11 @@ INSTRUCTION = (
     " exit statuses and literal output excerpts; it also records up to three recent"
     " run_checks results with available current-directory comparisons. These facts"
     " do not establish test coverage or correctness. For coding submissions, cite"
-    " the final relevant check after edits. Recorded commands, exit statuses and"
-    " test counts need not be repeated. If no check completed after the final edit,"
-    " disclose that in unverified rather"
-    " than implying an earlier check validates the current files."
+    " the final relevant check after edits. Report what you checked and the outcome."
+    " Give test counts only when useful and cite evidence for each count."
+    " A suite total alone cannot show how many tests you added."
+    " If no check completed after the final edit, disclose that in unverified."
+    " Earlier checks may be stale."
     " A passing suite is not proof of the entire contract. Mark unchecked claims"
     " unverified and explain empty evidence. In addition to schema character limits,"
     " each text field is limited to the same number of UTF-8 bytes; the serialized"
@@ -99,7 +100,7 @@ TOOL: FunctionTool = {
                                     },
                                     "supports": {
                                         "type": "string",
-                                        "description": "Optional interpretation: explain relevance or limitations when useful. The harness attaches recorded execution facts; no need to repeat commands, exit statuses or test counts. Any claims you make remain model claims, not harness-certified facts, and must match the observed output.",
+                                        "description": "Optional interpretation or limitation. The harness attaches recorded commands and exit statuses. Match claims to this observation. Distinguish test methods added, cases run in a module and suite totals. A write receipt alone gives no test count.",
                                         "minLength": 1,
                                         "maxLength": 500,
                                     },

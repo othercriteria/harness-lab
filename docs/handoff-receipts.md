@@ -42,6 +42,22 @@ the original disputed command and the historical decision. The [audit](../result
 includes cases where inspection supported the conclusion despite an imprecise
 citation, and cases where the conclusion itself failed.
 
+### When a handoff gives a test count
+
+“Added regression tests and the full suite passed” can be enough. If the
+handoff gives numbers, check what each one counts. In a
+[Tabreport handoff](../results/glimmer-ladder-427.json), `o0031` confirmed
+that Worker wrote a file. Worker said it added 19 tests. The verbose run
+in `o0032` named 22 cases from that file among 43 overall. Each matched a
+distinct method in the new file. The suite total was accurate even though
+the breakdown was wrong.
+
+Use the diff to check which methods were added and the runner’s report to
+check which cases ran. One parameterized method can produce several cases.
+Check for skips before calling every case a pass. If a log is partial,
+leave any missing breakdown open. A difference between those counts alone
+is no reason to reject a handoff.
+
 ## Read the receipt
 
 In `final-handoff.json`, `handoff` contains the model’s claims. The enclosing receipt has status `unverified_model_handoff`. The `observations` array preserves the original **model-visible** messages for cited observations. Tool limits may already have truncated the underlying command output. The compact summary points to the full file. It also includes the bounded `execution_receipt` when available.
