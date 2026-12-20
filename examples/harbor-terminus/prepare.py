@@ -24,6 +24,16 @@ FOLLOWUP = ("log-summary-date-ranges", "cancel-async-tasks")
 WORKDIR = {name: overlay.get("workdir", "/app") for name, overlay in TASKS.items()}
 NATIVE_LAYOUT = "layout-config-recreation2"
 WORKDIR[NATIVE_LAYOUT] = "/app"
+# Explicitly limited to the Lab modules needed inside the task container.
+CONTAINER_TOOL_MODULES = (
+    "__init__.py",
+    "call_budget.py",
+    "strict_json.py",
+    "tools/__init__.py",
+    "tools/read_file.py",
+    "tools/png_decoder.py",
+    "tools/run_checks.py",
+)
 CONTROL_FILE = {
     name: overlay.get("control_file", Path(overlay["artifacts"][0]).name)
     for name, overlay in TASKS.items()

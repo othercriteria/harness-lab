@@ -2,6 +2,9 @@
 
 import hashlib
 import json
+import shutil
+import subprocess
+import sys
 import tempfile
 import tomllib
 import unittest
@@ -14,6 +17,20 @@ resources = import_module("examples.harbor-terminus.container_resources")
 
 
 class HarborOverlayTests(unittest.TestCase):
+    def test_container_tool_modules_import_without_the_checkout(self):
+        source = Path(__file__).resolve().parents[1] / "harness_lab"
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in prepare.CONTAINER_TOOL_MODULES:
+                target = Path(tmp) / "harness_lab" / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source / name, target)
+            result = subprocess.run(
+                [sys.executable, "-EBS", "-c",
+                 "from harness_lab.tools import read_file, run_checks, png_decoder"],
+                cwd=tmp, capture_output=True, text=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_only_environment_changes_in_legacy_task(self):
         manifest = """artifacts = []
 [agent]
