@@ -54,3 +54,17 @@ The PyTorch task asks for a reconstructed Transformer and a lower mean squared e
 Worker left the input weights file intact and changed only the output projection and bias. Its handoff accurately reported the first comparison but omitted the input convention. Neither number estimates performance on unseen data.
 
 **Both the Worker and blind graphs also passed all five checks with all 59 original tensors restored.** The verifier compares against a different graph with loss 1.555176. Both eight-head, batch-first graphs already beat that four-head, sequence-first baseline before fitting. The equal batch and sequence dimensions allow either layout. [Paired verification follow-up](https://github.com/othercriteria/harness-lab/issues/502)
+
+## Follow-up with twelve resets and output excerpts
+
+We [replayed the old evidence and retried MIPS once](../../results/harbor-mips-checkpoints-503.json). The renderer now takes its excerpt from the original bounded output when the observation ID and output hash match. It leaves the full message in the archive. Across 293 older excerpts, clipping fell from 229 to 168, and 145 empty blocks disappeared. The six nonempty blocks in the first MIPS attempt saved only 119 bytes in total. All 24 excerpts still needed clipping, but now they opened with actual output.
+
+Harbor Worker also moved to twelve resets and 196,608 generated tokens for new trials. That extends the previous allowance by 16,384 tokens per additional reset. The token cap has bound on [other tasks](scheme.md). Neither MIPS run came close. The 8,192-token trigger, summary allowance, task clock, backend, seed and task preparation stayed fixed. The first model requests were identical, but tool arguments diverged at tool three, before either intervention. This is a combined operational check.
+
+Glimmer used all twelve resets and 57,196 generated tokens. It wrote the interpreter in the last window, fixed an ELF offset error and ran a 110-second boot test that timed out. A final diagnostic filled the context. Worker stopped after 769.1 seconds without a handoff. The verifier took 36.3 seconds and awarded 0. A separate 30-second probe saw neither the boot marker nor a completed frame.
+
+- All 33 resumed excerpts started without the metadata header. At reset eleven the 574-word summary and its accompanying information occupied 10,178 bytes. The next three calls inspected files, headers and source.
+- At resets seven and nine a 12,000-byte result left 2,447 and 2,457 tokens free respectively. Neither result appeared as a tool message in any outgoing model request. Both remained archived. Worker immediately read the previous checkpoint in each case.
+- On eight other resumptions the first command read the same 2,000 bytes of the oldest entries in the history manifest. Of 595,936 Bash output bytes matched to outgoing tool messages, 367,504 repeated earlier spans. Excluded from this count were the two results above and the final diagnostic.
+
+The extra windows saw real implementation work. We cannot tell whether the shorter limit would have prompted an earlier write or how much investigation was necessary. Revisit this task after changes to recovery or implementation strategy.
