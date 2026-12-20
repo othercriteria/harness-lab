@@ -1,4 +1,4 @@
-"""Bound action recovery for the local Qwen / Harbor 0.27.0 comparison."""
+"""Bound action recovery for the local Qwen / Harbor comparison."""
 
 import json
 import time

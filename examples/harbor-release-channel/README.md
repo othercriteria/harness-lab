@@ -4,7 +4,7 @@ This package takes an authored task from the Lab’s ladder to a stock Harbor ru
 
 ## Run the CPU controls
 
-Use Harbor 0.27.0 and Docker with Compose on Linux. Initial setup requires access to the Python packages and the digest-pinned official Node image. Both task containers run with networking disabled. Oracle installs the sealed reference, while Nop leaves the starter untouched. Neither requires a model or credentials.
+Use Harbor 0.30.0 and Docker with Compose on Linux. Initial setup requires access to the Python packages and the digest-pinned official Node image. Both task containers run with networking disabled. Oracle installs the sealed reference, while Nop leaves the starter untouched. Neither requires a model or credentials.
 
 From the repository root, choose a new output directory. If Harbor is already installed at the pinned version, use that interpreter and CLI in place of the virtual environment below.
 
@@ -34,6 +34,10 @@ Read the trial’s `verifier/reward.txt` and `verifier/checks.json` under `$out/
 | Reference plus an extra file | Probe skipped | Fail | 0 |
 
 The mutation control passed the public examples and the old v1 verifier. Harbor reproduced the same eleven named failures as the Lab’s v2 verifier. The extra-file control has the same implementation digest as the passing reference. Its case results are `null` because the scope check stopped evaluation before executing submitted code. [Control receipts](../../results/harbor-release-channel-044.json) · [Lab sensitivity panel](../../results/release-channel-sensitivity-001.json)
+
+The original receipts used Harbor 0.27.0. On 0.30.0 the stock CLI oracle
+earned 1 and all four controls reproduced the original case and scope
+decisions. [Controller upgrade](../harbor-terminus/glimmer-replay.md#controller-upgrade)
 
 Harbor stops the agent and transfers its `/workspace` tree into a fresh verifier container. The scorer checks the received files, executable bits and read-only fixture contents. It runs the frozen probe on mutable and frozen inputs as an unprivileged user. Only the trusted parent reads the answer key and writes the reward. The control runner observed distinct containers, disabled networking and zero host mounts in both roles. The result describes the final tree after Harbor’s artifact transport and archive filtering. Temporary edits and writes outside that tree fall outside the scope check.
 

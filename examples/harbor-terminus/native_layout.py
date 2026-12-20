@@ -1,4 +1,4 @@
-"""Pinned original-image layout smoke on Harbor 0.27.0."""
+"""Pinned original-image layout smoke on the pinned Harbor controller."""
 
 import hashlib
 import json

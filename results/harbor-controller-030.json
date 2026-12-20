@@ -1,0 +1,95 @@
+{
+  "task": "prove-plus-comm",
+  "task_checksum": "e8f517b161a50706fbb656ddb30977e92fa7ee819c848ba101f4e5e728ed483b",
+  "images": {
+    "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+    "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+  },
+  "model_profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "seed": 47801,
+  "preparation": "container-init-v3",
+  "upstream_package": "terminal-bench/prove-plus-comm@sha256:d5ae25720df1f7cd619ed8408cda4b87b79a3d8b0ff4f1919e2c96e9547339c2",
+  "controller_lock_sha256": {
+    "0.27.0": "fc4e4f9093360cecbed0c78cd90209f266496170b827f02c7a58059e7edbb43b",
+    "0.30.0": "6d1a79a2e468f5827e083a2a2c74737764aae55771eee77388fec04db188eb73"
+  },
+  "pi_lock_sha256": "80d7de5eae4498fe02aa1b658b7be38ce5a47f2e0f6af7a23b7c31bedcc071a2",
+  "runs": [
+    {
+      "trial": "h121-prove-plus-comm-pi110-h027",
+      "runner": "pi",
+      "harbor": "0.27.0",
+      "runner_version": "1.10.0",
+      "format": "ATIF-v1.7",
+      "reward": 1,
+      "completion_tokens": 1401,
+      "agent_seconds": 13.591,
+      "verifier_seconds": 6.66,
+      "whole_trial_seconds": 27.027,
+      "result_sha256": "09806023f33bf069cb8083923aad9e9309cd851c44b4e523fa4c08dcbcc998a7",
+      "trajectory_sha256": "02e0fd12a43e1025533b615d3995190952a4574b0d2716477b0d63702ed4f975",
+      "proof_source_sha256": "95f0ad91615257e51fc25e0181528e2c60310ea42cf2b202e13bac93370305c8",
+      "type_kernel_and_assumptions": [
+        "submitted_object",
+        "rebuilt_source"
+      ]
+    },
+    {
+      "trial": "h121-prove-plus-comm-pi110-h030",
+      "runner": "pi",
+      "harbor": "0.30.0",
+      "runner_version": "1.10.0",
+      "format": "ATIF-v1.7",
+      "reward": 1,
+      "completion_tokens": 1939,
+      "agent_seconds": 18.686,
+      "verifier_seconds": 6.637,
+      "whole_trial_seconds": 32.165,
+      "result_sha256": "60c0593c62f752b21874b0f1a8bbbcbc45c005ec536641119552bae1cd902b1a",
+      "trajectory_sha256": "caf466bd30f4d4ed75893aeb941a0bc4b0a8784f3e69d3c4288d5059bd457243",
+      "proof_source_sha256": "7ceb2a252bb66329edf41cf89331bcc41cafec1f55cff5323c440aee2af6de54",
+      "type_kernel_and_assumptions": [
+        "submitted_object",
+        "rebuilt_source"
+      ]
+    },
+    {
+      "trial": "h78-prove-plus-comm-terminus-h030",
+      "runner": "terminus-2",
+      "harbor": "0.30.0",
+      "runner_version": "2.0.0",
+      "format": "ATIF-v1.8",
+      "reward": 1,
+      "completion_tokens": 2535,
+      "agent_seconds": 31.169,
+      "verifier_seconds": 6.641,
+      "whole_trial_seconds": 44.16,
+      "result_sha256": "561649f71d42b45e55f279492e2498e54c1d1c42a63994854222888b2367a92b",
+      "trajectory_sha256": "2be18bf920d9aec90c2c3fa12a8aaf91704ce47c0a2f9fa6df349311e81119c5",
+      "proof_source_sha256": "bf206ea5b8828321bb732c8efd621969a9d8e31bc368a15443fe73886d4c01b0",
+      "type_kernel_and_assumptions": [
+        "submitted_object",
+        "rebuilt_source"
+      ]
+    },
+    {
+      "trial": "h79-prove-plus-comm-worker-h030",
+      "runner": "worker",
+      "harbor": "0.30.0",
+      "runner_version": "1",
+      "format": "mini-swe-agent-1.1",
+      "reward": 1,
+      "completion_tokens": 1791,
+      "agent_seconds": 16.823,
+      "verifier_seconds": 6.704,
+      "whole_trial_seconds": 30.434,
+      "result_sha256": "d9d0db019420795fc11d3b9d7974141b1d7a1a270f245daedf90dbcec675afef",
+      "trajectory_sha256": "8a7285d56b8e1f356eda543de09a00501dea2ad9cb2a5bf9036ea886044d71f7",
+      "proof_source_sha256": "a0b022623013069140b8e6725fcbbee18c9303ee7bc14c3133f7b69a39c73ea2",
+      "type_kernel_and_assumptions": [
+        "submitted_object",
+        "rebuilt_source"
+      ]
+    }
+  ]
+}

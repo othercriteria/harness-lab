@@ -1,9 +1,9 @@
 # Last reviewed pairs. The current pins come from their actual declarations.
 [harbor]
 date = 2026-12-19
-pin = "0.27.0"
+pin = "0.30.0"
 candidate = "0.30.0"
-reason = "Requires a new client lock and ATIF dependency. Revisit before the next Harbor series."
+reason = "Adopted with framework client 0.11.0 and ATIF 2.0.0 after Coq and release-channel controls. Keep independent retry accounting."
 
 [mini-swe-agent]
 date = 2026-12-19
