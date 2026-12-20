@@ -1,0 +1,374 @@
+{
+  "dataset": "Terminal-Bench 2.1",
+  "task": "gpt2-codegolf",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "package_digest": "fe42af8e9c5aa927c3b680acd08e43032c84088fa9d770b03ce63dbc66fea4e7",
+  "harbor": "0.30.0",
+  "base_before_overlay": "e327f6d8c7479fb782d9dc714f3b3bc92ec33aa6",
+  "freeze_sha256": "b22c44e2598c23e43b974d4b755dcbfce7125561661605123b7ddbff3c03de11",
+  "design": "One fresh development task, one Glimmer Worker seed, text only, fresh backend per cell, stock runner limits and native clocks. Inspect stock reward, clean completion, file size, compilation and four extra greedy continuations, elapsed time and verification scope. No retries on model failures.",
+  "scope": "Exposed development task. Assume training exposure. One Worker trial. Diagnostic copies, blind solutions and upstream controls do not count as model results.",
+  "sources": {
+    "prepare.py": "b5b4fab3adb95e97ebc37cdf53e5f119aceddcf1b690ed7b7fa46e3060037c5d",
+    "overlays.toml": "55a70552b1e5b57b88d9880a044c9d4a27bf33bc95bcc8fd5bd400ee39b532b0",
+    "gpt2_reference.py": "9097d4de957681d5825a8f599fc1d7098e1c8f0ee16f7683b3dbd0ea21c0dd6d",
+    "audit_gpt2.py": "97298161c95c9db244806d7acff4de1205ea3e88277d4ea415624984eeadef8b",
+    "pair.py": "b1f2e0d7875860c0200c27fff373c8752badfb7ceff51f31dda4b4e2a78336c8",
+    "trial.py": "fb4d47303e1f20402328ace3560d02702040f7ce696297243bcb31e12636be7f",
+    "worker_loop.py": "7f6b5613184f8f16a8cd5179451e01ae489b2c7359a823a6a327dcecd50c8eb9"
+  },
+  "task_checksum": "746275c4bf28f62ab1245ef1a8e086b5a7bffd7d240e320e75c6a60a900f5c7c",
+  "images": {
+    "agent": "sha256:6dea98fd798fc2b579def72130ed4d77d54bc7f3083cb7c3775bf5973ca6b0f2",
+    "verifier": "sha256:7714f46df926a1616e07ef18dab5183351310c78b4251712afbc8e6123d17b4d"
+  },
+  "agent_limit_s": 900,
+  "verifier_limit_s": 900,
+  "controls": {
+    "hx-gpt2-codegolf-oracle-f51bcb2cc2": "bd730db1a2d0bb55ff32d7f4dd8ce58f19497b5ef18471c476a6f0adbadbbe1f",
+    "hx-gpt2-codegolf-nop-f51bcb2cc2": "bf8e5e5edd4f1e0f3dad4ab0e0f2675c8499eb6183b72637350b10deaded2d32",
+    "hx-gpt2-codegolf-worker-control-f51bcb2cc2": "442465e51e9999c51dd0917dc9f5002a62b8434800a8ef760d0841f91b1202a8"
+  },
+  "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+  "artifacts": {
+    "artifact": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+    "draft_artifact": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+  },
+  "reference_import_spacing_replay": {
+    "published_sha256": "7b1a29ccfa031b760c079b518b222d1993f34ff848f8f7d2244de7588c656db6",
+    "identical_output": true
+  },
+  "independent_reference": {
+    "image": "sha256:8bedb69c809b21102dd66fd06fb0913947ee741adf59acb5e6a92e58dd4b107e",
+    "torch": "2.7.0+cpu",
+    "transformers": "4.55.0",
+    "public_input_sha256": {
+      "gpt2-124M.ckpt": "2060c885360cc0cf41d7a6dbc4d24b5127aae20260c8b5ae521b5a6578407118",
+      "instruction.md": "1c8de5f0365407d57fbec968bbeb76cba2648a02fbb2045d323d2798ff5dbccc",
+      "vocab.bpe": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    },
+    "reference_sha256": "4aefd984b7bbcf64d86a102c13fb69ee4e91a1dd9d656789585c7fbf80968a67"
+  },
+  "prompt_order": [
+    "The capital of France is",
+    "Hello, world!",
+    "On a cold winter morning",
+    "Testing 1, 2, 3"
+  ],
+  "blind": {
+    "interpretation_sha256": "563f8977ac9c8e2b2d4cf756f6338404cebe3f48b5360bba4c482ac9fd101671",
+    "grade_sha256": "3e0a58a876ff5608344d93cbe1884ca436a902cabffe68a6200cca290a50dcf0",
+    "tests_passed": 1,
+    "source_sha256": "43204791cfe877edfe62d0728c407bad13314e5f2493c2e3ceeb93cf56b06b1c",
+    "source_bytes": 3666,
+    "replay_sha256": "22d407eda694dddec7d48d129c6ee71aa8336fcba576d737a626f4773eb50412",
+    "matches": [
+      "continuation",
+      "continuation",
+      "continuation",
+      "continuation"
+    ],
+    "probe_exit": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "oracle": {
+    "reward": 1,
+    "source_sha256": "707b34cab0fc594717de7eff30101f9a64a53f6e7b45af17345a5bcb0d279cd8",
+    "source_bytes": 3271,
+    "replay_sha256": "2e2cfb3f411e1e18e9e7be3a4799b872921d930b232153c04b562049c42d944e",
+    "matches": [
+      null,
+      null,
+      null,
+      "continuation"
+    ],
+    "probe_exit": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "posthoc_oracle_diagnostics": {
+    "input_ids_agree": true,
+    "token_ids_with_newline_stop_removed": {
+      "unchanged_index": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "layer-order": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "layer-order-population": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "population": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "uncached": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "stdout_exact": {
+      "newline": {
+        "source_bytes": 3247,
+        "pytest_exit": 0,
+        "matches": [
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "order": {
+        "source_bytes": 3273,
+        "pytest_exit": 0,
+        "matches": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      "both": {
+        "source_bytes": 3249,
+        "pytest_exit": 0,
+        "matches": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "capture_sha256": {
+      "traced": "640d10c4c41b68ddaf7bb23df571797c6b43ae7ff26c54593880be8c3904e8ec",
+      "layers": "0e67adaeaf4cb2c1c47ed0f5db06720c6b8887ca3e4b5f12e73d39e2f718ab83",
+      "variants": "5cbe0c9e34cb277eac4997f4c5d3c76ab7db10c7ee3a6159628a1a6ed6022c27",
+      "corrections": "2091af7f1cd5513fda744dec942ebeec597fa3d05af52063669f68326d98ed0e"
+    }
+  },
+  "enumeration": {
+    "request": 33,
+    "response_sha256": "13aa8743f4a64a03fcd1519dbcf450fa437c3e7f9fbd2a54960c7ad26f64bec7",
+    "completion_tokens": 19037,
+    "seconds": 79.464,
+    "command_chars": 36015,
+    "stderr_chars": 47230,
+    "syntax_error_offset": 47186,
+    "prior_attempts_scan": {
+      "counts": {
+        "attempts": 250,
+        "bash": 6899,
+        "over_12000": 1
+      },
+      "hits": []
+    },
+    "prior_results_scan": {
+      "counts": {
+        "attempts": 250,
+        "bash": 6898,
+        "nonzero": 542,
+        "long_nonzero": 5,
+        "exact_prefix": 5
+      },
+      "hits": []
+    }
+  },
+  "trial": {
+    "trial": "h79-gpt2-codegolf-glim-1-worker-001",
+    "runner": "worker",
+    "seed": 52802,
+    "reward": 0.0,
+    "valid": true,
+    "error": "AgentTimeoutError",
+    "agent_s": 900.013,
+    "verifier_s": 6.205,
+    "trial_s": 913.883,
+    "client_s": 920.249,
+    "agent_output_tokens": null,
+    "sampler_blocks_including_warmup": 95,
+    "counts_match": true,
+    "result_sha256": "f278b068732cc96a9ceba139304ccfe9ee3b2b7ad04d5a76f49e8ae62bbbdedf",
+    "sampling_sha256": "6b3e191b969a32eaf8b9da8dea4b1e23a4126c979557b6f3cc9ae8d75874ace3",
+    "cleanup_verified": true,
+    "requests": 94,
+    "tools": 93,
+    "bash": 82,
+    "exact_exchange_repeats": 0,
+    "command_bytes_and_reused": [
+      70602,
+      1965
+    ],
+    "resets": [
+      {
+        "at": 11,
+        "seconds": 109.66,
+        "available": 7350,
+        "skipped": false
+      },
+      {
+        "at": 17,
+        "seconds": 149.23,
+        "available": 4442,
+        "skipped": false
+      },
+      {
+        "at": 22,
+        "seconds": 201.64,
+        "available": 7687,
+        "skipped": false
+      },
+      {
+        "at": 30,
+        "seconds": 269.14,
+        "available": 121,
+        "skipped": true
+      },
+      {
+        "at": 33,
+        "seconds": 354.86,
+        "available": -603,
+        "skipped": true
+      },
+      {
+        "at": 42,
+        "seconds": 415.57,
+        "available": 7832,
+        "skipped": false
+      },
+      {
+        "at": 53,
+        "seconds": 496.99,
+        "available": 7189,
+        "skipped": false
+      },
+      {
+        "at": 63,
+        "seconds": 645.39,
+        "available": 5979,
+        "skipped": false
+      },
+      {
+        "at": 76,
+        "seconds": 713.17,
+        "available": 6715,
+        "skipped": false
+      },
+      {
+        "at": 84,
+        "seconds": 781.8,
+        "available": 7668,
+        "skipped": false
+      }
+    ],
+    "visible_bytes_and_reused": [
+      287595,
+      31309
+    ],
+    "truncated": 8,
+    "source_sha256": "5819cb20bfb08f99298d6bbb8337fbbe6561ecfec7632ba7b3e0f69dd238829c",
+    "source_bytes": 5101,
+    "replay_sha256": "92433d5ab3c982da5c82447806069efd7635ded6ee8e793e90c7c59feb438e41",
+    "matches": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "probe_exit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clean_handoff": false,
+    "completed_responses": 93,
+    "completed_response_tokens": 91245,
+    "token_note": "Only responses with usage. Request 94 was in flight at timeout."
+  },
+  "development_inventory": {
+    "attempted": 47,
+    "ever_reward_one": 33,
+    "earliest_retained_reward_one": 28,
+    "total_tasks": 89
+  },
+  "trace_checks": {
+    "missing_numpy_visible_calls": [
+      6,
+      12,
+      24,
+      32,
+      37,
+      44,
+      56
+    ],
+    "numpy_mentioned_in_summary_calls": [],
+    "reset4": {
+      "before": [
+        18042,
+        12941,
+        9416,
+        8225
+      ],
+      "after": 121,
+      "visible_characters": 12000
+    },
+    "scanner": [
+      {
+        "returncode": -9,
+        "stopped_by": "tool_wall_limit",
+        "wall_seconds": 10.182590374955907,
+        "reaped_cpu_seconds": 9.984657
+      },
+      {
+        "returncode": 0,
+        "stopped_by": null,
+        "wall_seconds": 25.241792180924676,
+        "reaped_cpu_seconds": 24.797442
+      }
+    ],
+    "read_file_65": {
+      "returncode": 0,
+      "truncated": false,
+      "visible_chars": 5099
+    }
+  },
+  "match_key": "Per prompt in prompt_order. A null match means neither continuation alone nor prompt echo agreed, allowing one final newline. Diagnostic variants use exact comparisons.",
+  "reuse_note": "Bash command and visible output pairs report total bytes then disjoint bytes shared with previous three-line spans of at least 32 bytes.",
+  "model_authors": [
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "prepared both Harbor overlays, wrote the independent probes and tests, and analyzed the trials"
+    }
+  ],
+  "identity_source": "Hosted runner family. The evaluated models and blind reviewers supplied no landed solution code."
+}

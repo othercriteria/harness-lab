@@ -102,6 +102,7 @@ PIP_NO_INDEX = "0"
             "torch-pipeline-parallelism",
             "make-mips-interpreter",
             "adaptive-rejection-sampler",
+            "modernize-scientific-stack",
             "financial-document-processor",
             "bn-fit-modify",
             "fix-git",
@@ -242,6 +243,52 @@ source $HOME/.local/bin/env
         ):
             with self.assertRaises(ValueError):
                 prepare.offline_verifier(changed, pins, task=task)
+
+    def test_climate_keeps_both_dependency_options_and_fresh_verifier_stack(self):
+        task = "modernize-scientific-stack"
+        build = self.prepare_overlay(task)
+        self.assertEqual(
+            json.loads((build / "overlay.json").read_text())["trial_artifacts"],
+            ["/app/analyze_climate_modern.py", "/app/requirements.txt", "/app/pyproject.toml"],
+        )
+        agent, verifier = (build / "Dockerfile").read_text().split(
+            f"FROM {prepare.PYTHON_IMAGE} AS verifier"
+        )
+        self.assertNotIn("COPY tests", agent)
+        self.assertIn("COPY --from=agent /app/climate_analyzer /app/climate_analyzer", verifier)
+        self.assertNotIn("COPY --from=agent /usr/local", verifier)
+        for pin in prepare.TASKS[task]["verifier_extra"]:
+            self.assertIn(pin, verifier)
+            self.assertNotIn(pin, agent)
+
+    def test_climate_accepts_only_the_reviewed_dependency_launcher(self):
+        task = "modernize-scientific-stack"
+        pins = prepare.TASKS[task]["verifier_extra"]
+        bootstrap = (
+            "# Install curl if not already available\napt-get update\n"
+            "apt-get install -y curl\n\n# Install uv\n"
+            "curl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh\n\n"
+            "source $HOME/.local/bin/env\n"
+        )
+        launcher = " \\\n  ".join([
+            "uvx", "-p 3.13", "-w pytest==8.4.1", *(f"-w {pin}" for pin in pins),
+            "-w pytest-json-ctrf==0.3.5", "pytest",
+        ])
+        tail = " /tests/test_outputs.py -rA\n"
+        original = bootstrap + launcher + tail
+        self.assertEqual(
+            prepare.offline_verifier(original, pins, task=task),
+            "/usr/local/bin/python3.13 -m pytest" + tail,
+        )
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(original.replace("pandas==", "pandas>="), pins, task=task)
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(original, pins)
+
+    def test_gpt2_only_transfers_the_c_source(self):
+        build = self.prepare_overlay("gpt2-codegolf")
+        overlay = json.loads((build / "overlay.json").read_text())
+        self.assertEqual(overlay["trial_artifacts"], ["/app/gpt2.c"])
 
     def test_mips_declares_both_runtime_files_in_the_public_brief(self):
         task = "make-mips-interpreter"

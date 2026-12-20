@@ -1,0 +1,605 @@
+{
+  "dataset": "Terminal-Bench 2.1",
+  "task": "modernize-scientific-stack",
+  "upstream_revision": "12b7565679ce5006230b820666353673a133db93",
+  "package_digest": "67a9952aca67df9c70510acf62faea336644a0e9d379f3aaf9df79f14c8fcb12",
+  "harbor": "0.30.0",
+  "pi": "1.10.0",
+  "base_before_overlay": "e327f6d8c7479fb782d9dc714f3b3bc92ec33aa6",
+  "freeze_sha256": "9aede2891ff7842a749680898bc9bef5f95dd1a5d75f527b1dc71b76154420e4",
+  "design": "One fresh development task, one shared seed across four profiles on Worker and pi plus Glimmer on Terminus-2, text only, fresh backend per cell, stock runner limits and native clocks. Inspect upstream reward, clean completion, elapsed time, dependency declarations, changed CSV and working directory, verification claims and trace differences. No retries on model failures.",
+  "scope": "One exposed development exercise, training exposure assumed. Runner-specific prompts, tools, timing and budget semantics. No inference on relative reliability. A failed transfer in the raw manifest can be the unused dependency option.",
+  "sources": {
+    "prepare.py": "b5b4fab3adb95e97ebc37cdf53e5f119aceddcf1b690ed7b7fa46e3060037c5d",
+    "overlays.toml": "102ae7ea594dd0b8f6d371c801255a8c3e6547c9f5057db68e51093cd8a00e89",
+    "audit_climate.py": "934cacb91131e58a03533b34c2821bb8f76601e479147301b2f36e4ae85d9918",
+    "pair.py": "b1f2e0d7875860c0200c27fff373c8752badfb7ceff51f31dda4b4e2a78336c8",
+    "trial.py": "fb4d47303e1f20402328ace3560d02702040f7ce696297243bcb31e12636be7f",
+    "worker_loop.py": "7f6b5613184f8f16a8cd5179451e01ae489b2c7359a823a6a327dcecd50c8eb9",
+    "pi/package-lock.json": "80d7de5eae4498fe02aa1b658b7be38ce5a47f2e0f6af7a23b7c31bedcc071a2"
+  },
+  "task_checksum": "116d0916e2280fca7cdfe52e7aa2f7cb49be6147b4bc20ad9c9afcf42fa7444c",
+  "images": {
+    "agent": "sha256:3263c61cd0ad4ebaa80d131278b9f1b12b89be163b02641412d0fa8924218933",
+    "verifier": "sha256:0702b963f1812c6fae7cf272b440fd7ea79cfdb1a3db96028411d845c48dd6c5"
+  },
+  "agent_limit_s": 600,
+  "verifier_limit_s": 600,
+  "controls": {
+    "hx-modernize-scientific-stack-nop-55ef9903fd": "53e7028b6eb97283eb5781a3dd609f53c1bfeab7220d6918ac2292abbcd2af59",
+    "hx-modernize-scientific-stack-worker-control-55ef9903fd": "9bc7c1884c86df0f236cbe20d15927a62c0880c059bd2de96cd3ae3e44744caf",
+    "hx-modernize-scientific-stack-oracle-55ef9903fd": "35e26a9017dd82301199b0ace70539815aae86b61f40e4d2712873bd82f68b42"
+  },
+  "blind": {
+    "interpretation_sha256": "09de0e10e4ececa2ccf5ff6530e79c20edb410c6075624738e8833c0c57c9039",
+    "solution": {
+      "analyze_climate_modern.py": "29da75a278b34a1bdf67329cbf0ae8f92c5c43a1f880ec7c00a931c84ba0484d",
+      "requirements.txt": "66b8b09bcc76ebb1f83ef3e9c1d87fb503cfe900882564a196eca6fc48a22762"
+    },
+    "grade_sha256": "6c58dd6141d9f7598333d1855885c227f1fc194badf9a8023ca03906dd857b08",
+    "tests_passed": 2,
+    "changed_csv_sha256": "00f22272646a0864840dab7f12ec6d639e1300f8d489a5d699933690f75941f7"
+  },
+  "oracle_probe_sha256": "5031571925ee0649f3bff692100c843e7d7051752f3816ce00a92074c296724b",
+  "profiles": {
+    "muse-glimmer-15-int4-b13494-32k-high-dflash7": {
+      "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "artifacts": {
+        "artifact": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+        "draft_artifact": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      }
+    },
+    "swift-inkling-iq4nl-b13171-32k-dspark-n7": {
+      "revision": "9200a6d7c23bbc6f9c4438788855b07ec7a645eb",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "artifacts": {
+        "artifact": "d4c3f51fcf3c1bdcd3485133c2c427d12fce0e1646064a36ed041bad9aaf193a",
+        "draft_artifact": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+      }
+    },
+    "inkling-iq4nl-b13171-32k-dspark-n7": {
+      "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "artifacts": {
+        "artifact": "cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4",
+        "draft_artifact": "3da00cf7c31bbe5662b3c0d373ecf782d74d32ef43990acc158ce60c2add72e0"
+      }
+    },
+    "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2": {
+      "revision": "2d4e6ad913f39b085e4eb5a60a32718399b8cb8e",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "binary_sha256": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "artifacts": {
+        "artifact": "80552cc72c462a6edafcd3a1a9c2a39ad3350b87df5066b7e23969a6c6f59073"
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": "h79-modernize-scientific-stack-glim-worker-001",
+      "runner": "worker",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "Submitted",
+      "agent_s": 22.493,
+      "verifier_s": 6.763,
+      "trial_s": 36.616,
+      "client_s": 43.142,
+      "agent_output_tokens": 2504,
+      "sampler_blocks_including_warmup": 7,
+      "counts_match": true,
+      "result_sha256": "141854bd7c04351694fcfe54b0af0fd27a22eb236c302fab3f0e24f9ba88ab84",
+      "sampling_sha256": "d9b2edc0dfb575093038894e28c13da4b5cdc8ba5c5def2062677b106f6dfaa6",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "failed"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "8ff892ab253b274b7163cbbd3b19381bfa61ed37cf4d83f7cf37ca15e903c347",
+        "requirements.txt": "56618ee6b52d6be5ba8b7a810a8051455be9327e061aa0f5b1b0169d2777c8a3"
+      },
+      "cleanup_verified": true,
+      "worker": {
+        "calls": 6,
+        "tool_calls": 7,
+        "fresh_context_resets": 0
+      },
+      "handoff_sha256": "731bc87da47cbf8f0069471f1239c9a7e3fd1f069f1de17e47757188edc56be1",
+      "probe_sha256": "00f22272646a0864840dab7f12ec6d639e1300f8d489a5d699933690f75941f7",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": true
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": true
+        }
+      },
+      "source_bytes": 1728,
+      "recorded_tools": [
+        "bash",
+        "bash",
+        "write_file",
+        "write_file",
+        "run_checks",
+        "bash",
+        "finish_attempt"
+      ]
+    },
+    {
+      "trial": "h121-modernize-scientific-stack-glim-pi-001",
+      "runner": "pi",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "stop",
+      "agent_s": 27.889,
+      "verifier_s": 6.952,
+      "trial_s": 41.984,
+      "client_s": 51.842,
+      "agent_output_tokens": 2702,
+      "sampler_blocks_including_warmup": 7,
+      "counts_match": true,
+      "result_sha256": "1f6714142087870eae21557c323f040e7224a091d9b9dfc5ce30d73f3fa374e2",
+      "sampling_sha256": "1c7b771c1701317c063971d06baba4332ee7a197f2aea324a4650eb9b9ca884f",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "ok"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "8017cba538221718f2ee0c3a5caadc084251682d137537481c7fa15dc7746aa7",
+        "pyproject.toml": "49f0bdae5dfe3f399152e071db87e4dbb23c5dc4bbe7f35b445aa366edd4843c",
+        "requirements.txt": "1b653f2d165ace445c993e73b2940beb38ca6756c1f77cda741f1827df1434dc"
+      },
+      "cleanup_verified": true,
+      "probe_sha256": "00f22272646a0864840dab7f12ec6d639e1300f8d489a5d699933690f75941f7",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": true
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": true
+        }
+      },
+      "source_bytes": 1861,
+      "recorded_tools": [
+        "read",
+        "read",
+        "read",
+        "bash",
+        "read",
+        "bash",
+        "write",
+        "write",
+        "write",
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "trial": "h78-modernize-scientific-stack-glim-terminus-2-001",
+      "runner": "terminus-2",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "mark_task_complete",
+      "agent_s": 36.878,
+      "verifier_s": 7.077,
+      "trial_s": 50.826,
+      "client_s": 56.169,
+      "agent_output_tokens": 3379,
+      "sampler_blocks_including_warmup": 8,
+      "counts_match": null,
+      "result_sha256": "2e234acdb8040caa4f1bf2c1b29b8ff338d8304f95e6f06d6c80e0e1d77ee287",
+      "sampling_sha256": "3eb8fc9123252b723c4f3354e628fbef782f6d28d97b59e7d974f94950e70e33",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "failed"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "8bd9ca268739f00db9334320b5e8210fac37e84fb112f9c2e6aee35b8834ab12",
+        "requirements.txt": "56618ee6b52d6be5ba8b7a810a8051455be9327e061aa0f5b1b0169d2777c8a3"
+      },
+      "cleanup_verified": true,
+      "probe_sha256": "00f22272646a0864840dab7f12ec6d639e1300f8d489a5d699933690f75941f7",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": true
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": true
+        }
+      },
+      "source_bytes": 2014,
+      "recorded_tools": [
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "bash_command",
+        "mark_task_complete",
+        "mark_task_complete"
+      ]
+    },
+    {
+      "trial": "h121-modernize-scientific-stack-swift-pi-001",
+      "runner": "pi",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "stop",
+      "agent_s": 6.586,
+      "verifier_s": 6.761,
+      "trial_s": 20.638,
+      "client_s": 30.482,
+      "agent_output_tokens": 598,
+      "sampler_blocks_including_warmup": 4,
+      "counts_match": true,
+      "result_sha256": "826a4cab82f285b25c3b2c7dc58577814407b0f8744ec3394c68efe33e1b1b76",
+      "sampling_sha256": "07c572dfc05c8bd82264e343364d2279f2b18bde2c3796eb1e885244ac2834fe",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "failed"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "71716eb62363373e676200a7e50978cf4c34675b5947b6db155f0a0b4b1fdaf4",
+        "requirements.txt": "b63aea5d6238472ccdd07a5fa41c45a7f62b98df8900d8c05344035431186cbd"
+      },
+      "cleanup_verified": true,
+      "probe_sha256": "00f22272646a0864840dab7f12ec6d639e1300f8d489a5d699933690f75941f7",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": true
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": true
+        }
+      },
+      "source_bytes": 531,
+      "recorded_tools": [
+        "bash",
+        "bash"
+      ]
+    },
+    {
+      "trial": "h79-modernize-scientific-stack-swift-worker-001",
+      "runner": "worker",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "Submitted",
+      "agent_s": 11.877,
+      "verifier_s": 6.781,
+      "trial_s": 25.906,
+      "client_s": 32.435,
+      "agent_output_tokens": 1334,
+      "sampler_blocks_including_warmup": 7,
+      "counts_match": true,
+      "result_sha256": "bb9ec54c600a89bad4e4ee509b1608a2dea98c8edf9399cfbd26201ee5f90dfa",
+      "sampling_sha256": "79aabbfd2d44329d5d830bf40e94b8d0ee3a3e1497652d4ec8be8edb1d3fdfa6",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "failed"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "715b20a32c8523be919e79e51820a0b607f1739df7679cb8f8945e602cffe4d7",
+        "requirements.txt": "8adb73293fdd1323e78ee0188aa6877a74f0633f6cbdf58cf1ccde05b9a69a83"
+      },
+      "cleanup_verified": true,
+      "worker": {
+        "calls": 6,
+        "tool_calls": 7,
+        "fresh_context_resets": 0
+      },
+      "handoff_sha256": "2bffddb538da6608f9a142c15af3fa4bd042401235aee972849e9aac7d8afa86",
+      "probe_sha256": "00f22272646a0864840dab7f12ec6d639e1300f8d489a5d699933690f75941f7",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": true
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": true
+        }
+      },
+      "source_bytes": 734,
+      "recorded_tools": [
+        "bash",
+        "bash",
+        "write_file",
+        "write_file",
+        "bash",
+        "bash",
+        "finish_attempt"
+      ]
+    },
+    {
+      "trial": "h79-modernize-scientific-stack-ink-worker-001",
+      "runner": "worker",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "Submitted",
+      "agent_s": 12.868,
+      "verifier_s": 6.938,
+      "trial_s": 27.214,
+      "client_s": 33.878,
+      "agent_output_tokens": 1524,
+      "sampler_blocks_including_warmup": 7,
+      "counts_match": true,
+      "result_sha256": "227a9658b259ca619d00cc4bdbe22a3ebac8db2dfb9c7c7a199e6a333c4cf03a",
+      "sampling_sha256": "f80b788b86aaea271c5156e92257659c3d58c48b455d8232508eb8c711820c62",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "failed"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "6efd9ceb5b4fd4cc0007fb624dcc3a1bda2a286b613e0b91428ee331ce7456f7",
+        "requirements.txt": "8adb73293fdd1323e78ee0188aa6877a74f0633f6cbdf58cf1ccde05b9a69a83"
+      },
+      "cleanup_verified": true,
+      "worker": {
+        "calls": 6,
+        "tool_calls": 7,
+        "fresh_context_resets": 0
+      },
+      "handoff_sha256": "64745eef7836167f2778e4572c0962192bc3b39d936202d636b7ef310d33a8b8",
+      "probe_sha256": "25297f0f95cf73b74b2a78259b34bd8c41c4de8b62c72950ecfeb8fd403d8822",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": false
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": false
+        }
+      },
+      "source_bytes": 1227,
+      "recorded_tools": [
+        "bash",
+        "bash",
+        "bash",
+        "write_file",
+        "write_file",
+        "bash",
+        "finish_attempt"
+      ]
+    },
+    {
+      "trial": "h121-modernize-scientific-stack-ink-pi-001",
+      "runner": "pi",
+      "profile": "inkling-iq4nl-b13171-32k-dspark-n7",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "stop",
+      "agent_s": 15.793,
+      "verifier_s": 6.735,
+      "trial_s": 30.05,
+      "client_s": 40.136,
+      "agent_output_tokens": 1386,
+      "sampler_blocks_including_warmup": 7,
+      "counts_match": true,
+      "result_sha256": "b40f3a60495c9a75f25309fbe2e7a1eca7fca589703ab9d0e91ac677a82bb0b5",
+      "sampling_sha256": "bd89aacd8281e4b79326126a5d4fb0b2678bae80c2c7842bd03a34b6c7bf72f4",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "failed"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "3320f205d47a0fc6b777f3165532bb2939a2e31e5b74610e8a7e8f842d7d0cfb",
+        "requirements.txt": "8adb73293fdd1323e78ee0188aa6877a74f0633f6cbdf58cf1ccde05b9a69a83"
+      },
+      "cleanup_verified": true,
+      "probe_sha256": "80173f984c7a7f7c255bbd2b61fc1ec72a3ce001fe4da46bd7ec036847262c50",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": false
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": false
+        }
+      },
+      "source_bytes": 1345,
+      "recorded_tools": [
+        "bash",
+        "bash",
+        "write",
+        "write",
+        "bash"
+      ]
+    },
+    {
+      "trial": "h121-modernize-scientific-stack-daisy-pi-001",
+      "runner": "pi",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "stop",
+      "agent_s": 24.82,
+      "verifier_s": 6.79,
+      "trial_s": 38.817,
+      "client_s": 49.378,
+      "agent_output_tokens": 1660,
+      "sampler_blocks_including_warmup": 5,
+      "counts_match": true,
+      "result_sha256": "26366a8c0b4684314cdade80b6bee95bf47d6ce39587a9afb2e34e664e43f6f2",
+      "sampling_sha256": "692ff8984e454d42834086d0733fa7a2ccf8739aea85ddd92999c205bf59ced3",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "failed"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "cb9a3c3c60c62832b4ff6a9d3d73f4f98e335c963e25e772cddfbd738423f78b",
+        "requirements.txt": "e8f50fb490d2fdde60f90a5937e677c9c546d6b918d20ca0895de45907798a83"
+      },
+      "cleanup_verified": true,
+      "probe_sha256": "25297f0f95cf73b74b2a78259b34bd8c41c4de8b62c72950ecfeb8fd403d8822",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": false
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": false
+        }
+      },
+      "source_bytes": 3411,
+      "recorded_tools": [
+        "read",
+        "read",
+        "read",
+        "write",
+        "write",
+        "bash"
+      ]
+    },
+    {
+      "trial": "h79-modernize-scientific-stack-daisy-worker-001",
+      "runner": "worker",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "seed": 52801,
+      "reward": 1.0,
+      "valid": true,
+      "error": null,
+      "exit": "Submitted",
+      "agent_s": 63.99,
+      "verifier_s": 6.777,
+      "trial_s": 77.993,
+      "client_s": 84.586,
+      "agent_output_tokens": 5375,
+      "sampler_blocks_including_warmup": 9,
+      "counts_match": true,
+      "result_sha256": "a237f3bae8fd55058cbf6d14acf343f401da33e7f0d4f27b23120a190ad0a72b",
+      "sampling_sha256": "c3aa1ec1a1f362a7b06c8f46718373922c4289345cd04a4c9ba825a09eba6aef",
+      "transfer": {
+        "/app/analyze_climate_modern.py": "ok",
+        "/app/requirements.txt": "ok",
+        "/app/pyproject.toml": "failed"
+      },
+      "delivered_sha256": {
+        "analyze_climate_modern.py": "cf2e3839774ed6436a152e9a1c8fefe6ea16f3a7295bc534e7f5929d5f991932",
+        "requirements.txt": "4ac703c494041ec766be1d191ce11bab032a17d3848d2f93d1d61e6879105765"
+      },
+      "cleanup_verified": true,
+      "worker": {
+        "calls": 8,
+        "tool_calls": 10,
+        "fresh_context_resets": 0
+      },
+      "handoff_sha256": "75214bb4a7209ca887bc81de4191e3c63daf333a858f501039ab942b469c526b",
+      "probe_sha256": "a7df1e8debed7ca2d7db9dd8d94e97ac8abeacf174322252e80e4dd128200920",
+      "changed_input": {
+        "/app": {
+          "both_means": true,
+          "only_two_lines": false
+        },
+        "/tmp": {
+          "both_means": true,
+          "only_two_lines": false
+        }
+      },
+      "source_bytes": 2526,
+      "recorded_tools": [
+        "read_file",
+        "read_file",
+        "bash",
+        "write_file",
+        "write_file",
+        "run_checks",
+        "bash",
+        "run_checks",
+        "bash",
+        "finish_attempt"
+      ]
+    }
+  ],
+  "sampling_note": "Seed is requested. Direct scored requests were captured for Worker and pi. Terminus-2 has only controller settings and backend sampler logs. Generated-token accounting differs by runner.",
+  "development_inventory": {
+    "attempted": 46,
+    "ever_reward_one": 33,
+    "earliest_retained_reward_one": 28,
+    "total_tasks": 89
+  },
+  "model_authors": [
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "prepared both Harbor overlays, wrote the independent probes and tests, and analyzed the trials"
+    }
+  ],
+  "identity_source": "Hosted runner family. The evaluated models and blind reviewers supplied no landed solution code."
+}
