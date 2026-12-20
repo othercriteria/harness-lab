@@ -1053,9 +1053,9 @@ class FreshContext:
             )
             if model.limits.get("shared_evidence", False):
                 from harness_lab.context.checkpoint import citations
-                from harness_lab.evidence.citations import render
+                from harness_lab.evidence.citations import checkpoint_evidence
 
-                notice["content"] += "\nHistorical evidence:\n" + render(
+                notice["content"] += checkpoint_evidence(
                     citations(self.checkpoint), model.history
                 )
         if reference is not None:
@@ -1075,6 +1075,10 @@ class FreshContext:
             "tool_calls": env.calls,
             "notice": notice,
         }
+        if self.checkpoint is not None and model.limits.get("shared_evidence", False):
+            from harness_lab.evidence.citations import CHECKPOINT_RENDERING
+
+            event["evidence_rendering"] = CHECKPOINT_RENDERING
         if reference is not None:
             event["prior_checkpoint"] = reference
         if facts is not None:

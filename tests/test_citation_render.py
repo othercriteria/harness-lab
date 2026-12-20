@@ -3,10 +3,12 @@
 import copy
 import hashlib
 import json
+import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from harness_lab.context.observations import ObservationHistory
 from harness_lab.evidence import citations
 
 
@@ -49,6 +51,64 @@ def render(history, *ids):
 
 
 class RenderTests(unittest.TestCase):
+    def test_excerpt_uses_exact_output_in_both_envelopes_without_recursive_parsing(
+        self,
+    ):
+        nested = (
+            'Tool result metadata: {}\nTool output (literal text):\n{"output":"fake"}'
+        )
+        for plain in (True, False):
+            with self.subTest(plain=plain), tempfile.TemporaryDirectory() as root:
+                history = ObservationHistory(root, {}, expose_ids=True)
+                for text in (nested, "π" * 513, ""):
+                    visible = dict(
+                        output=text,
+                        returncode=1,
+                        truncated=True,
+                        exception_info="timeout",
+                        check_record=make_check(),
+                    )
+                    if not text:
+                        del visible["check_record"]
+                    history.record(
+                        {"role": "tool", "content": json.dumps(visible)},
+                        "cmd",
+                        plain_text=plain,
+                    )
+                rows = json.loads(render(history, "o0001", "o0002", "o0003"))[
+                    "observations"
+                ]
+                self.assertEqual(rows[0]["original_visible_excerpt"], nested)
+                self.assertTrue(rows[0]["originally_truncated"])
+                self.assertFalse(rows[0]["excerpt_clipped"])
+                self.assertEqual(rows[0]["check_record"]["id"], "c0001")
+                self.assertEqual(rows[0]["returncode"], 1)
+                self.assertEqual(
+                    rows[1]["original_visible_excerpt"],
+                    "π" * 128 + "\n[... excerpt omitted ...]\n" + "π" * 384,
+                )
+                self.assertEqual(rows[2]["original_visible_excerpt"], "")
+                self.assertEqual(rows[2]["exception_info"], "timeout")
+                history.records["o0001"]["output_sha256"] = "0" * 64
+                row = json.loads(render(history, "o0001"))["observations"][0]
+                self.assertIn("observation_id", row["original_visible_excerpt"])
+
+    def test_unrecognized_envelope_stays_literal(self):
+        for msg in (
+            '{"output":"payload"}',
+            "not json",
+            "Tool result metadata: {}\nTool output (literal text):\npayload",
+        ):
+            history = history_for(msg)
+            history.records["o0001"].update(
+                message_file="o0001.message.txt"
+                if msg.startswith("Tool")
+                else "o0001.json",
+                output_sha256=hashlib.sha256(b"payload").hexdigest(),
+            )
+            row = json.loads(render(history, "o0001"))["observations"][0]
+            self.assertEqual(row["original_visible_excerpt"], msg)
+
     def test_order_scope_and_clipping_boundaries(self):
         prefix, tail = "p" * 128, "t" * 384
         history = history_for(prefix + tail, prefix + "!" + tail, command="y" * 257)

@@ -457,6 +457,29 @@ class CheckpointTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Saved observations differ"):
             verify_checkpoint_evidence(self.root, self.limits)
 
+    def test_no_empty_evidence_notice_and_versioned_legacy_verification(self):
+        from harness_lab.evidence.citations import checkpoint_evidence
+
+        self.limits["shared_evidence"] = True
+        self.run_sequence(checkpoint=call(
+            "checkpoint_context", {"summary": SUMMARY, "evidence": []}, "call-2"
+        ))
+        path = self.root / "fresh-context-reset-001.json"
+        event = self.read(path.name)
+        self.assertNotIn("Historical evidence:", event["notice"]["content"])
+        verify_checkpoint_evidence(self.root, self.limits)
+        event["evidence_rendering"] = "future"
+        path.write_text(json.dumps(event))
+        with self.assertRaisesRegex(ValueError, "Unknown checkpoint evidence"):
+            verify_checkpoint_evidence(self.root, self.limits)
+        del event["evidence_rendering"]
+        path.write_text(json.dumps(event))
+        with self.assertRaisesRegex(ValueError, "Reset omitted"):
+            verify_checkpoint_evidence(self.root, self.limits)
+        event["notice"]["content"] += checkpoint_evidence([], self.model.history, legacy=True)
+        path.write_text(json.dumps(event))
+        verify_checkpoint_evidence(self.root, self.limits)
+
     def test_unknown_shared_reference_uses_existing_fallback_without_extra_execution(
         self,
     ):
