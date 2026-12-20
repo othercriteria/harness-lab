@@ -212,6 +212,18 @@ artifacts = ["/app/mystery.c"]
 apt = ["python3", "python3-pil", "python3-numpy"]
 verifier_extra = ["pillow==11.2.1", "numpy==2.3.1"]
 
+[torch-tensor-parallelism]
+numerical_threads = 1
+digest = "c50ac169e11465f41b49749fe87e4487f24d31a0c39c0906cd3242cc5499c690"
+artifacts = ["/app/parallel_linear.py"]
+verifier_extra = ["torch==2.7.0"]
+
+[torch-pipeline-parallelism]
+numerical_threads = 1
+digest = "3cb7b39d86f1704b20e668851da0b08b34b3270c01d583f136d65190984a8d1b"
+artifacts = ["/app/pipeline_parallel.py"]
+verifier_extra = ["torch==2.7.0", "transformers==4.55.0"]
+
 [pytorch-model-recovery]
 numerical_threads = 1
 digest = "7c2bb52851cef25bdc3939e473496d25fbf11fd0cb7ab58bcf3cefcb751cdc0e"
