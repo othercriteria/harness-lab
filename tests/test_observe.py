@@ -360,6 +360,19 @@ class ObservatoryTests(unittest.TestCase):
             )
             self.assertEqual(json.loads(artifact["text"]), event["lifecycle"])
 
+    def test_malformed_context_receipts_keep_the_rest_of_the_trace_readable(self):
+        bad = {"status": "applied", "summary_checkpoint": ["retained"]}
+        (self.trial / "fresh-context-reset-001.json").write_text(json.dumps(bad))
+        (self.trial / "context-checkpoint-request-001.json").write_text('{"status":[]}')
+        (self.trial / "request-001.request.json").write_text("{}")
+        trace = self.data.trace("campaign", self.trial.name)
+        events = {event["id"]: event for event in trace["events"]}
+        self.assertEqual(events["request-001"]["kind"], "model")
+        self.assertEqual(events["context-checkpoint-request-001"]["state"], "unknown")
+        reset = events["fresh-context-reset-001"]
+        self.assertEqual(reset["state"], "context reset / summary status unknown")
+        self.assertEqual(reset["lifecycle"], bad)
+
     def test_context_lifecycle_is_paginated_and_distinguishes_retained_summary(self):
         for index in range(85):
             path = self.trial / f"context-checkpoint-request-{index:03}.json"

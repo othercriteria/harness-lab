@@ -40,6 +40,7 @@ CASES = (
     "tests.test_check_fixtures",
     "tests.test_grader_freeze",
     "tests.test_observe",
+    "tests.test_context_events",
     "tests.test_reply_preview",
     "tests.test_worker_stops",
     "tests.test_workload",

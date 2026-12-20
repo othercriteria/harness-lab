@@ -1,0 +1,123 @@
+{
+  "issue": 506,
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "eed71bfb402756a0377186716a54ca05f0daf92f",
+    "brief": "Extract the scope and context event projection in Evidence.trace from harness_lab/observatory/server.py into a new pure module harness_lab/observatory/context_events.py. I will wire callers. Write only that new module and tests/test_context_events.py. Use project(name, at, receipt) returning the existing event dict given a pre-admitted JSON filename string, numeric mtime and a dict. Assume this is only called on SCOPE_EVENT or CONTEXT_EVENT filenames. No I/O, no server imports, no mutation or changes to discovery. Preserve existing states and fields, except for two fixes. For scope-return-sNNNN.json say 'scope returned / return remains unverified' since the parent may not have been restored. With malformed status (non-string) report 'unknown', and for an applied reset with malformed summary_checkpoint or a missing/invalid status within it use 'context reset / summary status unknown'. An absent or null summary_checkpoint still indicates no summary. Keep it small, avoid deeply nested conditionals and add focused unittest coverage of the fixes, including unhashable status, plus at least one normal checkpoint or repair. Run python -BS -m unittest tests.test_context_events. server.py is provided only for reading.",
+    "admission": "Bounded internal dogfooding for #506 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "timeline": [
+        240,
+        10,
+        50603
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/observatory/__init__.py": "f9ee6198487d9f63ef8591d6abfd588531b71bee0d2a40f1fb5217c33bf9d9fe",
+      "harness_lab/observatory/server.py": "46000415ec11509d9ac006e412bcead619287d8c7495e24ad78162abff055843"
+    },
+    "writes": [
+      "harness_lab/observatory/context_events.py",
+      "tests/test_context_events.py"
+    ],
+    "checker_sha256": "cfa4313f78cd11cc7ece143ffd3fd092e05053fc67976150b2aa98f8e4adc5f6"
+  },
+  "worker": {
+    "job_id": "46e0f1e8f688444cbfbc6dcd7770a28e",
+    "package_id": "d8f638b044a7c565db84e66104900eefe64021ed813e28d348bc58f90a928a09",
+    "snapshot_id": "4f08e94332e030743b2385d7bc89a99f3276967abdb1d606544a1b0f4f09b22e",
+    "artifact_sha256": "a397f88d1be05cbfb475ffb8f96936a6223e9cc25ec54bd6eec0d172afb825bc",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "2a7c4ad8e18c6fbdccfad7ddd590541fa7f3681dd2e4697ffb80dd132a0bbf6d",
+    "seed": 50603,
+    "runtime": "e7665a90d7773baddbc3873289cb1916f5b3cb9432135ace0fb3f6a5ed9a8a0f",
+    "summary_sha256": "9828d20c6539a3ab646cddcfed1feb5319564f065fd098715f8284edb7427245",
+    "server_sha256": "1685c2c203fee3fcb4119b880459c24af1a56eff2a0c497d9e243ced2f675fc8",
+    "protocol_sha256": "90c0de5127d2bc331f9d6eb6fad425465f0f9afd958d8a03a2e6ccb2018d3aa1",
+    "request_sha256": "662320577d6693c939704f66d23216eb12ff118c08327c286fd0e5eb1c1c97b5",
+    "seconds": {
+      "dispatch": 47.927,
+      "load": 5.527,
+      "weights": 0.001,
+      "task": 33.355,
+      "verification": 0.207
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 7,
+      "completion_tokens": 4280,
+      "prompt_tokens": 66312
+    },
+    "task_limit_s": 240,
+    "verification_reserve_s": 10,
+    "dispatch_limit_s": 480,
+    "classification": "useful_work",
+    "plan_sha256": "3da96bae4d84b9656c3506310031cd4fe39225af93cf386ec164b1e8418a2617",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Extracted scope/context projection into pure harness_lab/observatory/context_events.py with the scope-return and malformed-status/summary fixes, plus 9 unittest cases.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0006",
+          "supports": "python -BS -m unittest tests.test_context_events -v passed: 9 tests OK, exit 0; module has no imports/server I/O."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0007",
+          "supports": "Only context_events.py and tests/test_context_events.py added; other supplied files untouched in listing."
+        }
+      ],
+      "unverified": [],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/observatory/context_events.py": "71716167d1c31bd196bade1d5b6495acd1fead757f69fc5295dd830aea50403c",
+      "tests/test_context_events.py": "c337306febb212dc14a1892994acfd55c1cf41807a26f85d7ffa7ce45b9a30fe"
+    },
+    "applied": {
+      "harness_lab/observatory/context_events.py": "3926c888f1dc8c512163de07c11536fb0443217f05a669269310e9d047c21db8",
+      "tests/test_context_events.py": "a242e0eeeef415c2e3aaecc1ff9dab70032c4541dc82ab6bf09b32583a49f2fa"
+    }
+  },
+  "review": {
+    "job_id": "46e0f1e8f688444cbfbc6dcd7770a28e",
+    "package_id": "d8f638b044a7c565db84e66104900eefe64021ed813e28d348bc58f90a928a09",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "7058469662ca3ce4f03629a1f41159126bfc9c93bff2bccd19a6e6f7cd7a6b38",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Consolidated the common event fields and simplified malformed-summary handling and fixtures.",
+    "verification": "Inspected the patch and handoff. Independently compared 297 lifecycle projections with the previous renderer allowing the corrected scope-return label, checked malformed receipts and ran the tests in isolation before and after review.",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "8e3159266a9d2aa8366894eacef3f188ac1f7b737fa34fbab656bdac75cec811",
+  "isolated_recheck": {
+    "source": "6ce16821655604284f431861e612239aefb05c55d6f5aa979df97317d1236a07",
+    "check": "cfa4313f78cd11cc7ece143ffd3fd092e05053fc67976150b2aa98f8e4adc5f6",
+    "grade": "a0e990298716b2b50ce950057e52d73be406387177b60bcd0db99514c5913cc4"
+  },
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "Observatory context-event projection, malformed-receipt fixes and tests"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "shared event construction, timeline integration, fixture simplification and independent checks"
+    }
+  ]
+}

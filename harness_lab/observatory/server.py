@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from harness_lab.observatory import assignments
+from harness_lab.observatory import assignments, context_events
 from harness_lab.observatory.costs import CostProjection
 from harness_lab.observatory.diff import review_diff
 from harness_lab.observatory.jobs import projection as job_projection
@@ -925,67 +925,8 @@ class Evidence(RunCatalog):
             if not isinstance(req, dict):
                 unreadable_requests += bool(REQUEST.fullmatch(path.name))
                 continue
-            if SCOPE_EVENT.fullmatch(path.name):
-                continuation = path.name == "continuation.json"
-                rejected = path.name.startswith("scope-entry-rejected-")
-                records.append(
-                    {
-                        "id": path.stem,
-                        "at": path.stat().st_mtime,
-                        "kind": "context",
-                        "phase": "continuation" if continuation else "scope",
-                        "state": "sealed continuation / retained workspace"
-                        if continuation
-                        else "scope entry rejected"
-                        if rejected
-                        else "parent restored / return remains unverified",
-                        "reason": f"{req.get('case')} · {req.get('arm')} view"
-                        if continuation
-                        else req.get("reason"),
-                        "lifecycle": req,
-                        "artifact": path.name,
-                    }
-                )
-                continue
-            if CONTEXT_EVENT.fullmatch(path.name):
-                status = req.get("status", "unknown")
-                reset = path.name.startswith("fresh-context-")
-                summary_status = (req.get("summary_checkpoint") or {}).get("status")
-                state = {
-                    "requested": "checkpoint requested",
-                    "valid_response": "checkpoint accepted / unverified memory",
-                    "rejected_response": "checkpoint rejected",
-                    "offered": "checkpoint repair offered",
-                    "skipped": "checkpoint repair skipped",
-                    "bypassed": "context reset bypassed",
-                    "refused": "context reset refused",
-                }.get(status, str(status))
-                if status == "valid_response" and req.get("accepted_tool") == "finish_attempt":
-                    state = "final handoff accepted for dispatch / unverified"
-                if "-repair-" in path.name and status == "requested":
-                    state = "checkpoint repair requested"
-                if reset and status == "applied":
-                    state = (
-                        "context reset / summary retained (unverified)"
-                        if summary_status == "retained"
-                        else "context reset / no summary"
-                        if summary_status in (None, "fallback_without_summary")
-                        else "context reset / summary status unknown"
-                    )
-                records.append(
-                    {
-                        "id": path.stem,
-                        "at": path.stat().st_mtime,
-                        "kind": "context",
-                        "phase": "reset" if reset else "checkpoint",
-                        "state": state,
-                        "reason": req.get("error")
-                        or req.get("reason")
-                        or req.get("trigger"),
-                        "lifecycle": req,
-                        "artifact": path.name,
-                    }
-                )
+            if CONTEXT_EVENT.fullmatch(path.name) or SCOPE_EVENT.fullmatch(path.name):
+                records.append(context_events.project(path.name, path.stat().st_mtime, req))
                 continue
             prefix = path.name.removesuffix(".request.json")
             directory = path.parent
