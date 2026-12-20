@@ -1,0 +1,126 @@
+{
+  "issue": 509,
+  "plan": {
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "base": "975f49c561248a933c12162dc371131cf63fd3c4",
+    "brief": "Extract the ordered tool menu in harness_lab/runtime/coding_agent.py into harness_lab/tools/menu.py. Write only this new file. I will wire callers, package and test it separately. Move TOOL_OUTPUT_CHARS and bash_tool(limits) keeping all text and schema bytes unchanged. Provide build_tools(limits, *, extra_tools=(), summary_enabled=False, scoped=False) returning the ordered list from LocalModel.request_payload. Preserve the static review early return and validation, existing conditional imports (vision is absent on some hosts), extra tool order, timeout options, checkpoint and scope availability. Summary tool presence stays stable on ordinary and checkpoint turns. Token caps, sampling, dispatch, model state and authorization remain outside this module. Prefer direct Python with no registry. coding_agent.py is provided as source only. Mini-SWE-agent and most tool dependencies are absent from this snapshot. Syntax-check with python -BS and use small stubs if useful. Report what remains unverified.",
+    "admission": "Bounded internal dogfooding for #509 for in-repo maintenance. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+    "slots": {
+      "menu-509": [
+        240,
+        10,
+        50901
+      ]
+    },
+    "inputs": {
+      "harness_lab/__init__.py": "a7aae2039976490b4bdf8328b65040031524c4edd32c97fa680e94d6fa585a9e",
+      "harness_lab/tools/__init__.py": "a40b17bba9fb92f3541399df922e4db14102cfe1e304c4775b0d10d8ff46759f",
+      "harness_lab/context/__init__.py": "eb676febc67bf8debdb5ef0eb52dc00f9643d6aa76fa46692b2a55f96aee38d6",
+      "harness_lab/runtime/__init__.py": "d0f6aa92f773663fbceec3bb9018ad9a5a348d5eb475a2e474510713a5333e0f",
+      "harness_lab/tools/command_timeout.py": "43f30d45de3f9b8f92fc3f49a541ae5c0fb4d66b10c4a642594e498b781443a2",
+      "harness_lab/tools/arguments.py": "e832ff38ceda4b3b4c785cd95ee4888a3887ab61979632d5cd1c2ce9fb17e1d0",
+      "harness_lab/runtime/coding_agent.py": "43596d073f7bb7e07833b770b3fbc3409cffd0a396853f37e22f71560e7babc4"
+    },
+    "writes": [
+      "harness_lab/tools/menu.py"
+    ],
+    "checker_sha256": "075700b7de66146a50e9542df1cf67dd4adf5603e211e5e930bde74757782b59"
+  },
+  "worker": {
+    "job_id": "cb9e2ca7a29440508bb55d0143aacb90",
+    "package_id": "265d5152ea80e7f15568d0d911df66758595a7f8509c3666b0e371809a9e1e62",
+    "snapshot_id": "8f3f1fea19765d82fae9b9f6078f6b87e6dedbccdfcbfeb035d55125e32a509b",
+    "artifact_sha256": "cc2551302352489661ea6a8430600bf95aef039432fdf1683de53acd3ab6830b",
+    "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+    "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "contract": "23845088662dd8873214c47aa47badc3b4dbc56bdefbb23f6a5cee486cc7b604",
+    "seed": 50901,
+    "runtime": "e7665a90d7773baddbc3873289cb1916f5b3cb9432135ace0fb3f6a5ed9a8a0f",
+    "summary_sha256": "766a64d90f76e3354e4368af870b56c904640fb93cf5210bb31e8f09bacaa235",
+    "server_sha256": "0cbf24088dcdfa92280d0ba9643f3d19ff3e18b81d821b71bd904bc14fec824f",
+    "protocol_sha256": "90c0de5127d2bc331f9d6eb6fad425465f0f9afd958d8a03a2e6ccb2018d3aa1",
+    "request_sha256": "62502df302d2f35734b3448758c547e01a84461ab28c0d24d74f7d5f8d68facb",
+    "seconds": {
+      "dispatch": 50.685,
+      "load": 5.379,
+      "weights": 0.001,
+      "task": 36.014,
+      "verification": 0.219
+    },
+    "clean": true,
+    "checks_passed": true,
+    "cleanup_verified": true,
+    "interventions": 0,
+    "usage": {
+      "calls": 9,
+      "completion_tokens": 4241,
+      "prompt_tokens": 113813
+    },
+    "task_limit_s": 240,
+    "verification_reserve_s": 10,
+    "dispatch_limit_s": 480,
+    "classification": "useful_work",
+    "plan_sha256": "5df154790703ff848dbea323b79d570cdb3d2975cf5f7f6f2b35aa956e79b3df",
+    "handoff": {
+      "disposition": "submitted",
+      "summary": "Created harness_lab/tools/menu.py only, moving TOOL_OUTPUT_CHARS and bash_tool verbatim and adding build_tools with the original request_payload ordering, static-review early return, lazy conditional imports, timeout handling, and stable summary/scope tools.",
+      "evidence": [
+        {
+          "kind": "observation",
+          "observation_id": "o0008",
+          "supports": "Stubbed check verified order bash/finish/extra/read/run_checks/checkpoint/scope, run_checks timeout, summary without structured_finalization, absent-vision ImportError, static-review validation/early return, and bash description; syntax check passed."
+        },
+        {
+          "kind": "observation",
+          "observation_id": "o0010",
+          "supports": "Final file listing shows only harness_lab/tools/menu.py added and __pycache__ removed."
+        }
+      ],
+      "unverified": [
+        "Real (non-stubbed) tool modules, mini-SWE-agent BASH_TOOL, static_review, checkpoint/scoped_runtime, and caller wiring were not tested because those dependencies are absent from this snapshot."
+      ],
+      "blocker": null
+    },
+    "submitted": {
+      "harness_lab/tools/menu.py": "d6a34fce2917b35623642ec16a72295d439d0a72bcb25495cd6f1ff04efc627c"
+    },
+    "applied": {
+      "harness_lab/tools/menu.py": "67b571842659c260c010faf491319b2818f9f18af17494e0ee449bf629b656a6"
+    }
+  },
+  "review": {
+    "job_id": "cb9e2ca7a29440508bb55d0143aacb90",
+    "package_id": "265d5152ea80e7f15568d0d911df66758595a7f8509c3666b0e371809a9e1e62",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "70167bab0d8556f7208b8ce9f19e3e2efb5acc08fefb51f559dce34427b1a78d",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Removed an unnecessary export list, simplified the docstring and formatted the module.",
+    "verification": "Inspected the module and handoff. Independently compared 256 menus with the original request builder using stub schemas in the isolated evaluator and checked review profile selection and refusal, before and after edits.",
+    "clean_agent_completion": true
+  },
+  "application_sha256": "a6a057f65ecc9d30e567eecb4e2e084f1f245eae90a0476c98a3e48722b3ae99",
+  "isolated_recheck": {
+    "source": "84761b44fd4c1d1e69fe352572374a6d63230b758ff6777b75ed8a8ddbdb40b1",
+    "check": "075700b7de66146a50e9542df1cf67dd4adf5603e211e5e930bde74757782b59",
+    "grade": "6938ea90ca9497e03027db3ce8b8f08d5650fbe12c7b27883e5b87b381aa9948"
+  },
+  "identity_source": "Frozen Worker profile and outer session identity",
+  "target": [
+    {
+      "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+      "size": 15686273440
+    }
+  ],
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "ordered Worker tool menu and Bash schema extraction"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "review, request integration, package selection, parity checks and regression tests"
+    }
+  ]
+}

@@ -194,8 +194,8 @@ class ScoredRequestTests(unittest.TestCase):
 
     def test_current_ladder_prefixes_include_live_tools_and_public_brief(self):
         from harness_lab.inference.prefix_warmup import current_request
-        from harness_lab.runtime.coding_agent import bash_tool
         from harness_lab.runtime.protocol import load_protocol
+        from harness_lab.tools.menu import bash_tool
         from harness_lab.tools.write_file import TOOL
 
         root = Path(__file__).resolve().parents[1]

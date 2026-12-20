@@ -1,6 +1,5 @@
 """mini-SWE-agent adapters: local HTTP model and isolated execution only."""
 
-import copy
 import hashlib
 import json
 import os
@@ -21,7 +20,6 @@ from harness_lab.inference.preloop import (
 from harness_lab.inference.recovery_policy import OWNER_VARIABLE
 from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop
 from harness_lab.runtime.mini_bootstrap import (
-    BASH_TOOL,
     FormatError,
     Submitted,
     format_toolcall_observation_messages,
@@ -32,42 +30,8 @@ from harness_lab.runtime.sandbox import ScratchState, perform_tool, write_json
 from harness_lab.tools.command_timeout import (
     command_recovery,
     long_command_cpu,
-    with_timeout,
 )
-
-TOOL_OUTPUT_CHARS = 12000
-
-
-def bash_tool(limits):
-    """Describe this runtime without mutating the upstream tool schema."""
-    tool = copy.deepcopy(BASH_TOOL)
-    maximum = limits.get("max_command_timeout_seconds")
-    duration = "Default" if maximum is not None else "At most"
-    tool["function"]["description"] = (
-        "Run bash in a fresh shell in /workspace. "
-        f"{duration} {limits.get('tool_timeout_seconds', 10)} seconds per call, "
-        "within remaining agent time. "
-        f"Output is stdout then stderr, limited to {TOOL_OUTPUT_CHARS} characters "
-        "(truncated=true omits the tail). Save long output under /workspace and read "
-        "selected lines. Check output as well as returncode; pipelines can hide failures."
-        " The command time limit reports exception_info=tool_wall_limit and stops the command and"
-        " descendants; it cannot continue in a later call."
-    )
-    tool["function"]["parameters"]["properties"]["command"]["description"] = (
-        "Bash source, including any quoting needed by the shell; at most "
-        f"{limits.get('max_command_bytes', 8192)} UTF-8 bytes."
-    )
-    if limits.get("persistent_scratch", False):
-        tool["function"]["description"] += (
-            " Files in /tmp persist between calls within this attempt;"
-            " scratch files are not part of the submitted workspace."
-        )
-    if limits.get("run_checks", False):
-        tool["function"]["description"] += (
-            " Use run_checks for verification commands; it displays bounded beginning/end"
-            " output and records command/file evidence."
-        )
-    return with_timeout(tool, maximum)
+from harness_lab.tools.menu import TOOL_OUTPUT_CHARS, build_tools
 
 
 class LocalModel:
@@ -306,6 +270,9 @@ class LocalModel:
 
     def request_payload(self, messages, remaining, *, checkpoint_request=False):
         """Build template inputs before per-call deadline and context adjustments."""
+        if "tools" in self.sampling:
+            raise ValueError("Sampling cannot override the Worker tool menu")
+        summary_enabled = bool(self.fresh_context and self.fresh_context.summary_enabled)
         wire_messages = [
             {k: v for k, v in message.items() if k != "extra"}
             for message in self.request_messages(messages)
@@ -313,7 +280,12 @@ class LocalModel:
         payload = {
             "model": self.model,
             "messages": wire_messages,
-            "tools": [bash_tool(self.limits)],
+            "tools": build_tools(
+                self.limits,
+                extra_tools=getattr(self.tool_environment, "extra_tools", ()),
+                summary_enabled=summary_enabled,
+                scoped=self.scope_runtime is not None,
+            ),
             "stream": False,
             "cache_prompt": True,
             "seed": self.limits.get("seed", 42),
@@ -341,62 +313,14 @@ class LocalModel:
             # caps remain independent. Admit model/template support separately.
             payload["reasoning_budget_tokens"] = self.limits["reasoning_budget_tokens"]
             payload["reasoning_budget_message"] = ""
-        if "tool_profile" in self.limits:
-            from harness_lab.tools import static_review
-
-            static_review.validate_protocol(self.limits)
-            payload["tools"] = static_review.tools()
-            return payload, inference_phase
-        if self.limits.get("structured_finalization", False):
-            from harness_lab.tools.finish_attempt import TOOL as FINISH_TOOL
-
-            payload["tools"].append(FINISH_TOOL)
-            payload["tools"].extend(getattr(self.tool_environment, "extra_tools", ()))
-            if self.limits.get("view_image"):
-                from harness_lab.tools.vision import TOOL as IMAGE_TOOL
-
-                payload["tools"].append(IMAGE_TOOL)
-            if self.limits.get("read_file", False):
-                from harness_lab.tools.read_file import TOOL as READ_TOOL
-
-                payload["tools"].append(READ_TOOL)
-            if self.limits.get("exact_text_edit", False):
-                from harness_lab.tools.edit_file import TOOL as EDIT_TOOL
-
-                payload["tools"].append(EDIT_TOOL)
-            if self.limits.get("whole_file_write", False):
-                from harness_lab.tools.write_file import TOOL as WRITE_TOOL
-
-                payload["tools"].append(WRITE_TOOL)
-            if self.limits.get("run_checks", False):
-                from harness_lab.tools.run_checks import TOOL as CHECK_TOOL
-
-                payload["tools"].append(
-                    with_timeout(
-                        CHECK_TOOL, self.limits.get("max_command_timeout_seconds")
-                    )
-                )
-        if self.fresh_context and self.fresh_context.summary_enabled:
+        if checkpoint_request and summary_enabled and "tool_profile" not in self.limits:
             from harness_lab.context.checkpoint import REPLY_TOKENS, THINK_TOKENS
-            from harness_lab.context.checkpoint import tool as checkpoint_tool
 
-            # Keep the tool prefix stable on every request in this treatment.
-            payload["tools"].append(
-                checkpoint_tool(
-                    self.limits.get("shared_evidence", False),
-                    progress=self.limits.get("checkpoint_progress", False),
+            payload["max_tokens"] = min(payload["max_tokens"], REPLY_TOKENS)
+            if "reasoning_budget_tokens" in payload:
+                payload["reasoning_budget_tokens"] = min(
+                    payload["reasoning_budget_tokens"], THINK_TOKENS
                 )
-            )
-            if checkpoint_request:
-                payload["max_tokens"] = min(payload["max_tokens"], REPLY_TOKENS)
-                if "reasoning_budget_tokens" in payload:
-                    payload["reasoning_budget_tokens"] = min(
-                        payload["reasoning_budget_tokens"], THINK_TOKENS
-                    )
-        if self.scope_runtime is not None:
-            from harness_lab.context.scoped_runtime import tool as scope_return_tool
-
-            payload["tools"].append(scope_return_tool())
         return payload, inference_phase
 
     def query(self, messages):
