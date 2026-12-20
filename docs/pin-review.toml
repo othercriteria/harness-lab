@@ -9,7 +9,7 @@ reason = "Adopted with framework client 0.11.0 and ATIF 2.0.0 after Coq and rele
 date = 2026-12-19
 pin = "2.4.6"
 candidate = "3.1.0"
-reason = "Major version. Exercise the Worker bootstrap and tool parsing in a separate runtime before the next runtime refresh."
+reason = "3.1.0 defaults to compaction and fails before Worker inference. Revisit with explicit full context and new runtime receipts when a needed fix warrants migration."
 
 [pi]
 date = 2026-12-19
@@ -20,5 +20,5 @@ reason = "Adopted after the isolated bridge control and a graded Coq trial on Ha
 [nano-llama-server]
 date = 2026-12-19
 pin = "b13494"
-candidate = "v1.2.0"
-reason = "Different tag and asset layout. Check CUDA packaging and DFlash support when qualifying the next backend."
+candidate = "b13526"
+reason = "No current text blocker. Recheck the Glimmer projector changes for the next vision campaign or on nonfinite embeddings."

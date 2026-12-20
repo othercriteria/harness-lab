@@ -20,7 +20,7 @@ SOURCES = {
     ),
     "nano-llama-server": (
         "flake.nix",
-        "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10",
     ),
 }
 
@@ -46,6 +46,31 @@ def pinned(name: str, text: str) -> str:
     return version
 
 
+def cuda_build(releases: object) -> str:
+    """Compare the b-number used by Nix against recent builds of that archive."""
+    if not isinstance(releases, list):
+        raise ValueError("expected a GitHub releases list")
+    builds = []
+    for release in releases:
+        if not isinstance(release, dict) or release.get("draft") is not False:
+            continue
+        tag = release.get("tag_name")
+        if not isinstance(tag, str) or not re.fullmatch(r"b[0-9]{1,10}", tag):
+            continue
+        archive = f"llama-{tag}-bin-ubuntu-cuda-12.8-x64.tar.gz"
+        assets = release.get("assets")
+        if isinstance(assets, list) and any(
+            isinstance(asset, dict)
+            and asset.get("name") == archive
+            and asset.get("state") == "uploaded"
+            for asset in assets
+        ):
+            builds.append(tag)
+    if not builds:
+        raise ValueError("no recent llama.cpp Ubuntu CUDA 12.8 x64 archive")
+    return max(builds, key=lambda tag: int(tag[1:]))
+
+
 def latest(name: str, url: str) -> str:
     limit = 4 * 1024 * 1024
     with urllib.request.urlopen(url, timeout=10) as response:
@@ -54,7 +79,7 @@ def latest(name: str, url: str) -> str:
         raise ValueError("release metadata exceeds 4 MiB")
     doc = json.loads(data)
     if name == "nano-llama-server":
-        return doc["tag_name"]
+        return cuda_build(doc)
     if name == "pi":
         return doc["version"]
     return doc["info"]["version"]
