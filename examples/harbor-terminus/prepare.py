@@ -126,6 +126,7 @@ def offline_verifier(script, extra=(), *, task=None):
         "merge-diff-arc-agi-task": ("curl git", "curl and git"),
         "extract-elf": ("curl gcc", "curl and gcc (gcc needed for compiling new.c in tests)"),
         "make-mips-interpreter": ("curl python3-pillow", "curl"),
+        "pytorch-model-cli": ("curl ffmpeg libsm6 libxext6", "curl"),
     }.get(task, ("curl", "curl"))
     bootstrap = (
         f"# Install {comment}\napt-get update\n"
@@ -134,12 +135,20 @@ def offline_verifier(script, extra=(), *, task=None):
     )
     installer = re.escape(bootstrap) + r"\n?source \$HOME/\.local/bin/env\n"
     script, removed = re.subn(installer, "", script)
+    options = []
+    pins = ["pytest==8.4.1", *extra]
+    if task == "pytorch-model-cli":
+        options = [
+            "--index https://download.pytorch.org/whl/cpu",
+            "--index-strategy unsafe-best-match",
+        ]
+        pins = [*extra, "pytest==8.4.1"]
     uvx = " \\\n  ".join(
         [
             "uvx",
+            *options,
             "-p 3.13",
-            "-w pytest==8.4.1",
-            *(f"-w {pin}" for pin in extra),
+            *(f"-w {pin}" for pin in pins),
             "-w pytest-json-ctrf==0.3.5",
             "pytest",
         ]
@@ -501,6 +510,24 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
     if task == "tune-mjcf":
         # The integrity test must see deletions as well as edits.
         verifier_setup = "RUN rm /app/model_ref.xml\n"
+    if task == "pytorch-model-cli":
+        oracle = dest / "solution/solve.sh"
+        script = oracle.read_text()
+        for install in (
+            "pip install torch==2.7.0 --index-url https://download.pytorch.org/whl/cpu\npip install numpy\n",
+            "apt-get update\napt-get install -y build-essential\n",
+        ):
+            if script.count(install) != 1:
+                raise ValueError("Unexpected MNIST oracle setup")
+            script = script.replace(install, "")
+        oracle.write_text(script)
+        lock = "torch-parallel-linux-amd64.txt"
+        shutil.copyfile(Path(__file__).with_name(lock), build / lock)
+        agent_dependencies = (
+            f"COPY {lock} /tmp/runtime.lock\n"
+            "RUN python -m pip install --only-binary=:all: --require-hashes "
+            "--no-deps --no-cache-dir -r /tmp/runtime.lock && python -m pip check\n"
+        )
     if task == "pytorch-model-recovery":
         # Grade the submitted weights against the private reference. Keep the
         # original dataset, independent of the working copy used for training.
@@ -574,6 +601,17 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
         )
     if task in ("torch-tensor-parallelism", "torch-pipeline-parallelism"):
         dockerfile = parallelism_images(task, build, base, agent_stage)
+    if task == "pytorch-model-cli":
+        # The oracle and verifier pin different CPU torch versions. Only the
+        # verifier gets the dataset, staged before networking is disabled.
+        dockerfile = (
+            agent_stage + f"FROM {base} AS verifier\n"
+            + Path(__file__).with_name("mnist-verifier.Dockerfile").read_text()
+            + f"RUN python -m pip install --only-binary=:all: --no-cache-dir {pytest_deps} && python -m pip check\n"
+            "RUN --network=none python -c 'import cv2, torchvision; "
+            "torchvision.datasets.MNIST(\"./data\", train=False, download=True)'\n"
+            "COPY tests /tests\n"
+        )
     if task in ("video-processing", "pytorch-model-recovery"):
         # Keep the base image's native dependencies (OpenCV libraries or CPU
         # torch). Installing in a blank stage would pull a separate CUDA stack.

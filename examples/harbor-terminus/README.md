@@ -270,6 +270,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 
 | Question | Examples and measurements |
 | --- | --- |
+| Does a submitted program read the supplied model weights? | [MNIST CLI and changed weights](pytorch-model-cli.md) |
 | Can Worker test multi-process training on a single GPU workstation? | [CPU ranks and gradient checks](torch-parallelism.md) |
 | When would an earlier reset interrupt useful work? | [Two long writes and a short finish](torch-mips.md) |
 | What survives a skipped summary or several resets? | [Replaying four Worker checkpoints](checkpoint-replay.md) |

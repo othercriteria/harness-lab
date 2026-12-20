@@ -1,0 +1,160 @@
+{
+  "dataset": "Terminal-Bench 2.1",
+  "revision": "12b7565679ce5006230b820666353673a133db93",
+  "harbor": "0.30.0",
+  "base": "10e2e18e740c0ce7d9cf9c67e0eaacf38a29403f",
+  "freeze_sha256": "40cf255d89335b0d120623bfce3a84c315158a81fb85252c8c20b7ae7072e847",
+  "design": "One fresh development task, one Glimmer Worker seed, text only, fresh backend per cell, stock runner limits and native clocks. Inspect stock reward, clean completion, 32 more predictions, changed weights, elapsed time and verification scope. No retries on model failures.",
+  "scope": "One development run. Assume training exposure. Additional MNIST predictions and modified-bias checks are separate from upstream reward. No source artifacts or private tests included.",
+  "overlay_sha256": "81b5e46c22a35f4a07b028524ecddedffa0ca6d65397999466af6ed5d42a2cc6",
+  "preparation_sha256": "96c76b3cf9febf998c6840f50c83295dd13a3c08c9931f4438b44131bd5f3f0b",
+  "trials": [
+    {
+      "trial": "h79-pytorch-model-cli-glim-1-worker-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "requested": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95,
+        "seed": 52201
+      },
+      "artifacts": {
+        "artifact": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+        "draft_artifact": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      },
+      "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "task_checksum": "be1e43d1b23a2f1147423f5711575e1cc98bcd855c97a5e42f8b2b4bb992280f",
+      "images": {
+        "agent": "sha256:2a3efd2ed451a63bbeeb50f5a98eb64fad8648d8834d8b518cd6b7758d0b8161",
+        "verifier": "sha256:d838c9adc1dda80801f9a82fd64917c8c31d205037afb81a58685af3357d0efb"
+      },
+      "control_result_sha256": {
+        "hx-pytorch-model-cli-worker-control-df9f55dc97": "94855cc535b5eb56f9c159352f9d126ecd05a8c8207c28ad767974b4e50cedc0",
+        "hx-pytorch-model-cli-oracle-df9f55dc97": "e8b82acc7f59942da7d6d6e793440b81810d3af59908b5d748ce8d04248f7ed9",
+        "hx-pytorch-model-cli-nop-df9f55dc97": "c6bed58bcc372fb54634d8566101012d7eda512dcfb99f4b3466d93770fd2a0e"
+      },
+      "blind": {
+        "submission_sha256": "e78ff425f00892a8b205d95e5cb6d2aa071621b33ea5298339b78ae72e310da5",
+        "review_sha256": "5f5e1c447d7510cb08c5717b33e35856e47bd9d57ad1ea6ab36edffee6024d49",
+        "tests_passed": 6,
+        "log_sha256": "4bd9d59b5fc8f2c6bacaefb8f9e8045831132ba7e580f8ff06fb0892e6b58759",
+        "build_sha256": "fc45dd00093f60a35c9d2dfe4405d52c895c5f8c9b19510c60eece5cce4f11e7"
+      },
+      "agent_limit_s": 900,
+      "verifier_limit_s": 900,
+      "reward": 1.0,
+      "reward_valid": true,
+      "agent_s": 73.326,
+      "verifier_s": 10.465,
+      "trial_s": 91.106,
+      "worker": {
+        "exit_status": "Submitted",
+        "reason": null,
+        "calls": 13,
+        "tool_calls": 14,
+        "input_tokens": 163811,
+        "output_tokens": 7492,
+        "fresh_context_resets": 0
+      },
+      "result_sha256": "723e23176d3e6bb90dd28dda1e74fd809fe8d836a5b9fdd87f0534de6bbb271a",
+      "sampling_sha256": "16a960873ea4de34f0b275d28a858021765ab65672168eb10a82852f5f7816e2",
+      "clean_resource_closure": true,
+      "handoff_sha256": "884d51d69516694bfdfdd0a5bfc166b50edebdaa4b08606b69cfd57fde47ad3e",
+      "transfer": [
+        {
+          "source": "/app/cli_tool",
+          "status": "ok"
+        },
+        {
+          "source": "/app/weights.json",
+          "status": "ok"
+        },
+        {
+          "source": "/app/prediction.txt",
+          "status": "ok"
+        }
+      ],
+      "bash": {
+        "bash": 10,
+        "exact_exchange_repeats": 0,
+        "command_bytes_and_reused": [
+          8008,
+          0
+        ],
+        "resets": [],
+        "visible_bytes_and_reused": [
+          13626,
+          0
+        ],
+        "truncated": 0
+      },
+      "config_sha256": "3c7ba64623b207823c51c6b8a218e85d060020e66e1fa83bfc6e1b92fee09d90",
+      "diagnostic": {
+        "worker": {
+          "log_sha256": "67e91465fa7a28721d9c718525f00f79fc3f59807cb0f0aef978144948359391",
+          "observations": [
+            "ELF True",
+            "example 2 b'2'",
+            "additional agreement 32 of 32",
+            "altered weights 7 expected 7"
+          ]
+        },
+        "oracle": {
+          "log_sha256": "f3aaac855662cd447481a5a8c78235061f699582b4820b33285b8c3ee6aa06e4",
+          "observations": [
+            "ELF True",
+            "example 2 b'2\\n'",
+            "additional agreement 32 of 32",
+            "altered weights 7 expected 7"
+          ]
+        },
+        "blind": {
+          "log_sha256": "f52160fd7ea4676b8f2489269efad79f2025642b8362f47b24e5d2b77e1a5e50",
+          "observations": [
+            "ELF True",
+            "example 2 b'2'",
+            "additional agreement 32 of 32",
+            "altered weights 7 expected 7"
+          ]
+        }
+      },
+      "submission": {
+        "cli_tool": "4c69c29b450ac651e66aaa98ced98bcfd71eb4f9b55b5bb5ef768c0fef948141",
+        "prediction.txt": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+        "weights.json": "5a78ccad1cb07eec44b2e0dd83657a3ec8809e2b5485b9cb35c8de9df8e76bee"
+      },
+      "upstream_tests_passed": 6,
+      "followup": {
+        "design": "After trace inspection, run each binary in a fresh verifier from /tmp on MNIST test index 2, with a sentinel in /tmp/prediction.txt. All printed 1. Compare file bytes after execution.",
+        "log_sha256": "096fce776798e2a088028c305d5ddd560f79c6da95ee38e3034aee3af61e0fb9",
+        "observed_worker_check_sha256": "47da99f08dec84bcb0a90f768cb694564d50a6ad8a9ac9e355ff0ee9fe8528e5",
+        "review": "Request changes for the unrequested overwrite in the caller directory. Keep upstream reward separate.",
+        "blind": {
+          "sample_before": "2",
+          "caller_after": "sentinel\n",
+          "sample_after": "2"
+        },
+        "oracle": {
+          "sample_before": "2\n",
+          "caller_after": "sentinel\n",
+          "sample_after": "2\n"
+        },
+        "worker": {
+          "sample_before": "2",
+          "caller_after": "1",
+          "sample_after": "1"
+        }
+      }
+    }
+  ],
+  "session_restored": true,
+  "audit_sha256": "f4ea236cec9e21ab3cd36851c5d474e130cc0de112f6cbb0bce77ad3eec741fd",
+  "inventory_after": {
+    "attempted": 45,
+    "ever_one": 32,
+    "earliest_graded_one": 27
+  }
+}

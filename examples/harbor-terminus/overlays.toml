@@ -224,6 +224,14 @@ digest = "3cb7b39d86f1704b20e668851da0b08b34b3270c01d583f136d65190984a8d1b"
 artifacts = ["/app/pipeline_parallel.py"]
 verifier_extra = ["torch==2.7.0", "transformers==4.55.0"]
 
+[pytorch-model-cli]
+numerical_threads = 1
+digest = "c996884b5fb5fb2c0c07d67da2c4f974f271f07234ed28e1a868240375c57a67"
+artifacts = ["/app/cli_tool", "/app/weights.json", "/app/prediction.txt"]
+control_file = "prediction.txt"
+apt = ["build-essential"]
+verifier_extra = ["torch==2.7.1", "torchvision==0.22.1", "numpy==2.3.1", "opencv-python==4.11.0.86"]
+
 [pytorch-model-recovery]
 numerical_threads = 1
 digest = "7c2bb52851cef25bdc3939e473496d25fbf11fd0cb7ab58bcf3cefcb751cdc0e"

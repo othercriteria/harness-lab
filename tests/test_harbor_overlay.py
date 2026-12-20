@@ -97,6 +97,7 @@ PIP_NO_INDEX = "0"
             "path-tracing",
             "path-tracing-reverse",
             "pytorch-model-recovery",
+            "pytorch-model-cli",
             "torch-tensor-parallelism",
             "torch-pipeline-parallelism",
             "make-mips-interpreter",
@@ -437,6 +438,56 @@ source $HOME/.local/bin/env
                     self.assertIn("transformers==4.55.0 ", lock)
                 receipt = json.loads((build / "overlay.json").read_text())
                 self.assertEqual(receipt["trial_artifacts"], [f"/app/{module}"])
+
+    def test_mnist_keeps_the_corpus_private_and_transfers_the_binary(self):
+        task = "pytorch-model-cli"
+        oracle = (
+            "pip install torch==2.7.0 --index-url https://download.pytorch.org/whl/cpu\n"
+            "pip install numpy\nexport_weights\napt-get update\n"
+            "apt-get install -y build-essential\nbuild\n"
+        )
+        build = self.prepare_overlay(task, oracle=oracle)
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertIn("build-essential", agent)
+        self.assertIn("torch-2.7.0%2Bcpu", (build / "torch-parallel-linux-amd64.txt").read_text())
+        self.assertNotIn("MNIST", agent)
+        self.assertNotIn("/tests", agent)
+        self.assertIn("torch-2.7.1%2Bcpu", verifier)
+        self.assertIn("torchvision-0.22.1%2Bcpu", verifier)
+        self.assertEqual(verifier.count("ADD --checksum=sha256:"), 4)
+        self.assertIn("RUN --network=none", verifier)
+        self.assertIn("COPY tests /tests", verifier)
+        self.assertEqual(
+            json.loads((build / "overlay.json").read_text())["trial_artifacts"],
+            ["/app/cli_tool", "/app/weights.json", "/app/prediction.txt"],
+        )
+        solution = build.parents[1] / "prepared" / task / "solution/solve.sh"
+        self.assertEqual(solution.read_text(), "export_weights\nbuild\n")
+        with self.assertRaisesRegex(ValueError, "oracle setup"):
+            self.prepare_overlay(task, oracle=oracle.replace("2.7.0", "2.7.1"))
+
+    def test_mnist_preserves_grading_and_checks_the_cpu_index(self):
+        task = "pytorch-model-cli"
+        pins = prepare.TASKS[task]["verifier_extra"]
+        bootstrap = (
+            "# Install curl\napt-get update\napt-get install -y curl ffmpeg libsm6 libxext6\n\n"
+            "# Install uv\ncurl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh\n"
+            "source $HOME/.local/bin/env\n"
+        )
+        args = [
+            "uvx", "--index https://download.pytorch.org/whl/cpu",
+            "--index-strategy unsafe-best-match", "-p 3.13",
+            *(f"-w {pin}" for pin in pins), "-w pytest==8.4.1",
+            "-w pytest-json-ctrf==0.3.5", "pytest",
+        ]
+        script = bootstrap + "pwd\n" + " \\\n  ".join(args) + " -v -rA\necho $?\n"
+        self.assertEqual(
+            prepare.offline_verifier(script, pins, task=task),
+            "pwd\n/usr/local/bin/python3.13 -m pytest -v -rA\necho $?\n",
+        )
+        for changed in ("cpu", "2.7.1", "libsm6"):
+            with self.assertRaises(ValueError):
+                prepare.offline_verifier(script.replace(changed, "other"), pins, task=task)
 
     def test_torch_uses_cpu_base_and_grades_only_transferred_weights(self):
         task = "pytorch-model-recovery"
