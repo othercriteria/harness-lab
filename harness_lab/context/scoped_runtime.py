@@ -5,6 +5,7 @@ import json
 import os
 import time
 
+from harness_lab import strict_json
 from harness_lab.context.history import (
     encoded,
     publish_scope_history,
@@ -17,7 +18,6 @@ from harness_lab.context.scoped_context import (
     validate_return,
 )
 from harness_lab.evidence.citations import render
-from harness_lab.tools.arguments import load_arguments
 from harness_lab.tools.repair import failure
 
 NAME = "return_scope"
@@ -317,7 +317,7 @@ class ScopeRuntime:
                 ):
                     raise ValueError("Invalid return call identity")
                 value = validate_return(
-                    load_arguments(raw),
+                    strict_json.loads(raw),
                     self.model.history,
                 )
                 return [

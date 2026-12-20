@@ -1,7 +1,7 @@
 """Opt-in data-only blocked claim; no model-controlled paths or executable fields."""
 
+from harness_lab import strict_json
 from harness_lab.runtime.mini_bootstrap import FormatError, exceptions
-from harness_lab.tools.arguments import load_arguments
 
 COMMAND = "REPORT_SPEC_BLOCKER"
 MAX_BYTES = 8192
@@ -73,7 +73,7 @@ def parse(command):
         return None
     if len(command.encode("utf-8")) > MAX_BYTES:
         raise ValueError("Blocker command exceeds 8192 bytes")
-    claim = load_arguments(command.strip()[len(COMMAND) :].strip())
+    claim = strict_json.loads(command.strip()[len(COMMAND) :].strip())
     if not isinstance(claim, dict) or set(claim) != {
         "version",
         "category",

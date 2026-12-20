@@ -3,9 +3,9 @@
 import json
 from types import SimpleNamespace
 
+from harness_lab import strict_json
 from harness_lab.evidence.contract import bounded_text, require_fields
 from harness_lab.runtime.mini_bootstrap import FormatError, parse_toolcall_actions
-from harness_lab.tools.arguments import load_arguments
 from harness_lab.tools.definition import FunctionTool
 from harness_lab.tools.spec_blocker import CATEGORIES
 
@@ -229,7 +229,7 @@ def validate(value, history):
 def parse(raw, history):
     if not isinstance(raw, str) or len(raw.encode()) > MAX_BYTES:
         raise ValueError("Expected at most8192 argument bytes")
-    return validate(load_arguments(raw), history)
+    return validate(strict_json.loads(raw), history)
 
 
 def actions(

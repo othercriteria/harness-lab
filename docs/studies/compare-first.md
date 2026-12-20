@@ -4,7 +4,7 @@
 
 ## One input with two problems
 
-The [tool argument decoder](../../harness_lab/tools/arguments.py) already rejected literal `Infinity`. It accepted `1e999` because Python's JSON decoder converted it to an infinite float. We wanted to reject newly detected overflow while preserving the exact class and message of every existing error. This was a decoder contract change. We did not establish that any particular tool would have executed with an infinite argument.
+The [tool argument decoder](../../harness_lab/strict_json.py) already rejected literal `Infinity`. It accepted `1e999` because Python's JSON decoder converted it to an infinite float. We wanted to reject newly detected overflow while preserving the exact class and message of every existing error. This was a decoder contract change. We did not establish that any particular tool would have executed with an infinite argument.
 
 | Input | Original decoder | Worker proposal | Reviewed change |
 | --- | --- | --- | --- |

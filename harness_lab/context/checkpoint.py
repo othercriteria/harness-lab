@@ -3,7 +3,7 @@
 import copy
 import json
 
-from harness_lab.tools.arguments import load_arguments
+from harness_lab import strict_json
 from harness_lab.tools.definition import FunctionTool
 
 NAME = "checkpoint_context"
@@ -268,7 +268,7 @@ def action(
         if not isinstance(raw, str) or len(raw.encode()) > MAX_BYTES:
             raise ValueError("Checkpoint arguments exceed 8192 bytes or are not text")
         value = validate(
-            load_arguments(raw),
+            strict_json.loads(raw),
             shared=shared,
             history=history,
             progress=progress,

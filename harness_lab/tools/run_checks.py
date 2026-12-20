@@ -8,8 +8,8 @@ import shlex
 import stat
 from pathlib import Path
 
+from harness_lab import strict_json
 from harness_lab.call_budget import MAX_CALLS
-from harness_lab.tools.arguments import load_arguments
 from harness_lab.tools.read_file import read_bytes
 
 NAME = "run_checks"
@@ -110,7 +110,7 @@ def action(call, *, workspace_alias=None):
     raw = call["function"]["arguments"]
     if not isinstance(raw, str) or len(raw.encode()) > 65536:
         raise ValueError("Oversized run_checks arguments")
-    arguments = validate(load_arguments(raw), workspace_alias=workspace_alias)
+    arguments = validate(strict_json.loads(raw), workspace_alias=workspace_alias)
     return {
         "tool": NAME,
         "arguments": arguments,

@@ -134,7 +134,7 @@ chown -R 10001:10001 "{cwd}" /tmp/worker-home
             "__init__.py",
             "call_budget.py",
             "tools/__init__.py",
-            "tools/arguments.py",
+            "strict_json.py",
             "tools/read_file.py",
             "tools/png_decoder.py",
             "tools/run_checks.py",

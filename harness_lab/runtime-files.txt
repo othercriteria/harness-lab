@@ -22,7 +22,7 @@ progress/report.py
 progress/summary.py
 progress/values.py
 tools/__init__.py
-tools/arguments.py
+strict_json.py
 tools/command_timeout.py
 tools/definition.py
 tools/menu.py

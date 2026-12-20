@@ -4,7 +4,7 @@ import json
 import math
 import unittest
 
-from harness_lab.tools.arguments import load_arguments
+from harness_lab import strict_json
 
 
 class LoadArgumentsTests(unittest.TestCase):
@@ -14,12 +14,12 @@ class LoadArgumentsTests(unittest.TestCase):
                 self.subTest(raw=raw),
                 self.assertRaisesRegex(ValueError, "^Nonfinite JSON number$") as error,
             ):
-                load_arguments(raw)
+                strict_json.loads(raw)
             self.assertIs(type(error.exception), ValueError)
 
     def test_finite_values_keep_types_order_and_signed_zero(self):
         raw = b'{"z": [1, 1.0, -0.0, -1e-999], "a": 1.7976931348623157e308}'
-        obj = load_arguments(raw)
+        obj = strict_json.loads(raw)
         self.assertEqual(list(obj), ["z", "a"])
         integer, real, zero, underflow = obj["z"]
         self.assertIs(type(integer), int)
@@ -29,8 +29,8 @@ class LoadArgumentsTests(unittest.TestCase):
             self.assertEqual(value, 0.0)
             self.assertEqual(math.copysign(1, value), -1)
         self.assertEqual(obj["a"], 1.7976931348623157e308)
-        self.assertEqual(load_arguments('["1e400"]'), ["1e400"])
-        self.assertEqual(load_arguments(bytearray(b"[1, 2]")), [1, 2])
+        self.assertEqual(strict_json.loads('["1e400"]'), ["1e400"])
+        self.assertEqual(strict_json.loads(bytearray(b"[1, 2]")), [1, 2])
 
     def test_no_extra_recursion_limit_on_decoded_arrays(self):
         # The native decoder can go deeper than a recursive Python walk.
@@ -41,9 +41,9 @@ class LoadArgumentsTests(unittest.TestCase):
         except RecursionError:
             # Preserve a lower limit on runtimes that already reject this.
             with self.assertRaises(RecursionError):
-                load_arguments(raw)
+                strict_json.loads(raw)
         else:
-            value = load_arguments(raw)
+            value = strict_json.loads(raw)
             for _ in range(depth):
                 (value,) = value
             self.assertEqual(value, 1.0)
@@ -56,7 +56,7 @@ class LoadArgumentsTests(unittest.TestCase):
             ("-Infinity", "Nonfinite JSON constant"),
         ):
             with self.subTest(raw=raw), self.assertRaises(ValueError) as error:
-                load_arguments(raw)
+                strict_json.loads(raw)
             self.assertIs(type(error.exception), ValueError)
             self.assertEqual(str(error.exception), message)
 
@@ -65,7 +65,7 @@ class LoadArgumentsTests(unittest.TestCase):
         with self.assertRaises(json.JSONDecodeError) as expected:
             json.loads(raw)
         with self.assertRaises(json.JSONDecodeError) as actual:
-            load_arguments(raw)
+            strict_json.loads(raw)
         self.assertEqual(str(actual.exception), str(expected.exception))
 
 

@@ -8,11 +8,11 @@ import struct
 import time
 import zlib
 
+from harness_lab import strict_json
 from harness_lab.context.observations import ObservationHistory
 from harness_lab.inference.preloop import MissingHistoricalThinking
 from harness_lab.runtime.sandbox import write_json
 from harness_lab.tools import read_file
-from harness_lab.tools.arguments import load_arguments
 
 EDGE = 768
 NAME = "view_image"
@@ -41,7 +41,7 @@ def action(call, *, workdir="/workspace"):
     raw = call["function"]["arguments"]
     if not isinstance(raw, str) or len(raw.encode()) > 8192:
         raise ValueError("view_image arguments exceed 8192 bytes")
-    value = load_arguments(raw)
+    value = strict_json.loads(raw)
     if not isinstance(value, dict) or value.keys() != {"path"}:
         raise ValueError("view_image requires only path")
     # A Harbor brief may name the physical working directory. Translate
