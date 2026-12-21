@@ -637,6 +637,19 @@ assert.match(text(elements.get('metrics')),/step-24 Visible pi answer/);
 assert.match(text(elements.get('metrics')),/1,895 Output tokens after answer 1 trailing compaction · 9,202 total/);
 assert.match(text(elements.get('events')),/ANSWER Actual answer/);
 assert.match(text(elements.get('events')),/COMPACT Summary only.*Session summary/);
+context.harborRun.trials[1].configuration={pi_keep_recent_tokens:8192,pi_bash_preview:true,
+  pi_skip_final_compaction:true,pi_continue_on_length:true,pi_image_hint:true};
+vm.runInContext('render(harborRun,piTrace)',context);
+assert.match(text(elements.get('trials').children[1]),/Keep 8,192 tokens · 8 KiB Bash preview · Skip final compaction · Reopen on length · Image hint/);
+assert.match(elements.get('subtitle').textContent,/Keep 8,192 tokens · 8 KiB Bash preview/);
+for(const [adapter,label] of [['terminus-2',''],['terminus_recovery:BoundedTerminus2','Bounded recovery'],['terminus_pacing:PacedTerminus2','Completion-aware pacing']]){
+  context.variantInput={runner:'Terminus-2',configuration:{adapter}};
+  assert.equal(vm.runInContext('harborVariant(variantInput)',context),label);
+}
+context.harborRun.trials[1].configuration={pi_keep_recent_tokens:null,pi_bash_preview:false};
+vm.runInContext('render(harborRun,piTrace)',context);
+assert.doesNotMatch(text(elements.get('trials').children[1]),/Keep |Bash preview/);
+delete context.harborRun.trials[1].configuration;
 context.piTrace.summary.pi_ending.kind='length';
 context.piTrace.summary.pi_ending.trailing_output_tokens=null;
 vm.runInContext('render(harborRun,piTrace)',context);

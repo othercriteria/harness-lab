@@ -94,3 +94,135 @@ no prior counters in a fresh offline container. Both returned the expected
 SQL result and produced nonzero coverage for the shell and SQLite core.
 The [replay and trial receipts](../../results/pi-bash-preview-355.json)
 include both estimator versions and the independent check results.
+
+## Why did pi keep summarizing?
+
+Pi 1.10.0 uses two different numbers for this decision. At 32,768 tokens
+it checks whether the projected conversation exceeds 16,384 tokens. It then
+looks for a legal place to cut that keeps about 20,000 recent tokens.
+It can find nothing to summarize at the first threshold crossing. Once a
+cut becomes possible, the retained messages alone can put it back over
+the threshold. Each new summary also costs a model call and displaces the
+cached prompt on this backend.
+
+We replayed five recorded cuts from two Glimmer SQLite sessions through
+the pinned pi implementation. It reproduced all five boundaries and the
+reported usage before each cut. After each cut we estimated the prompt
+with the recorded summary held fixed, changing only where raw history
+began. The alternative would have needed a different summary in practice.
+
+| Recent token target | Estimated tokens after cut | Tool results kept | Actual next input |
+| --- | ---: | ---: | ---: |
+| 20,000 | 21,181–21,467 | 11–20 | 25,353–26,686 |
+| 8,192 | 9,045–10,095 | 4–7 | Unknown in replay |
+
+Four cuts had a subsequent action request. All four reported zero cached
+input tokens. In the three-cut run the first two summaries advanced past
+only one tool result each. The second summary added the archive layout
+and environment details. The third added permission checks. Much of the
+build evidence stayed in the raw tail.
+
+In a separate CPU control the real CLI received ten scripted Bash results
+of 12,000 characters each. A stub reported 1,200 prompt tokens plus 3,000
+per retained result and supplied a short fixed summary. The first six
+requests matched. Stock pi then summarized after calls 7, 8, 9 and 10.
+With the [8,192-token setting](pi.md#choose-how-much-history-survives-a-summary)
+it summarized after calls 6 and 10. A smaller target can make the first
+summary happen **earlier**.
+
+## Two settings on two development tasks
+
+We ran all four combinations on each task with Glimmer 1.5 at high effort,
+pi 1.10.0 and 900 seconds per agent. Each cell started with a fresh backend
+and a separate one-token warmup. We paired seeds within tasks and reversed
+the order for the second task. The retention setting left each first
+request byte-identical to its control. Enabling the Bash preview changed
+the tool description immediately.
+
+**SQLite with gcov, seed 54200.** Summary counts include completed calls
+after a visible answer. The time columns are in seconds.
+
+| Recent tokens | Bash | Summaries | Summary output tokens | Agent | Verifier | Reward | Answer |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 8,192 | Stock | 12 | 50,359 | 900.0 | 10.4 | 1 | Timed out |
+| 20,000 | Stock | 2 | 3,457 | 125.3 | 11.4 | 1 | Yes |
+| 8,192 | Preview | 1 | 2,026 | 133.7 | 10.5 | 1 | Yes |
+| 20,000 | Preview | 0 | 0 | 244.5 | 10.5 | 1 | Yes |
+
+All four transferred shells returned the expected SQL result and produced
+nonzero coverage for both the CLI and SQLite core in fresh offline containers
+with no prior counters. The stock run’s second summary came after its answer.
+Both previews fired once, on 9,171 and 10,634 bytes respectively. Neither
+run named the saved file later. No arm repeated an identical tool call.
+
+The timeout is the most informative case. The smaller target initially
+worked. The next action used 10,542 input tokens. But the summaries grew
+from 1,899 to 18,528 characters. The last action used 18,913 input tokens,
+already above the trigger. The 12 completed summaries used 353.6 seconds
+of backend time. Prompt processing on the actions immediately after them
+used another 57.6 seconds. A thirteenth summary was in flight at timeout.
+
+The model kept checking build status and trying different ways to compile
+within the shell deadline. Summary six still said to wait for an already
+terminated background build. By summary twelve the raw tail contained the
+installed shell and coverage checks, while the summary still listed
+installation as pending. A summary describes the older prefix. Reading it
+without the retained messages would give a misleading account of progress.
+Both the timeout and the preview-only run spent time waiting for background
+jobs before the Lab [explained the shell lifetime](pi.md#shell-and-reply-limits).
+The different build strategies prevent attributing the timing gap to either
+setting alone.
+
+**Cancel async tasks, seed 54201.** The same settings produced four
+answers and four upstream passes. We also checked each transferred file
+in a fresh offline container. Five jobs ran with a peak of two. With two
+jobs running and three queued, a single SIGINT let both started jobs
+finish asynchronous cleanup. The previous signal handler was restored.
+This check says nothing about repeated interrupts.
+
+| Recent tokens | Bash | Summaries | Summary output tokens | Agent | Verifier | Reward | Answer |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 20,000 | Preview | 3 | 4,960 | 339.8 | 24.8 | 1 | Yes |
+| 8,192 | Preview | 2 | 2,607 | 186.9 | 20.1 | 1 | Yes |
+| 20,000 | Stock | 4 | 6,345 | 397.1 | 20.2 | 1 | Yes |
+| 8,192 | Stock | 1 | 1,449 | 144.4 | 20.0 | 1 | Yes |
+
+No Bash result triggered the preview. With stock Bash the next inputs
+after the four stock cuts ranged from 19,808 to 21,763 tokens. The one
+smaller cut left 11,431. Every one of those requests reported zero cached
+input tokens. Across the four runs the only exact duplicate tool call
+reran a test after an edit. We found no clear case of rereading a file
+because a cut had removed it.
+
+**Keep both changes opt-in.** With both enabled, the two tasks took
+321 agent seconds in total, down from 522 with both off. But only one
+of those two runs clipped output, and the 8,192-token target by itself
+had the only timeout. The [earlier preview pair](#does-a-smaller-bash-preview-help)
+also took a different path before clipping. A useful next comparison
+would hold shell feedback constant, use more seeds and include tasks
+with repeated large results.
+
+The [receipts](../../results/pi-retention-542.json) separate the replay,
+the eight trials and the follow-up below. They include the cut points,
+cache reads, timing, task and source digests and independent checks.
+
+## Does pi still wait for a background build?
+
+The Lab now tells pi that files survive between calls and processes do
+not. In a scripted offline check, a shell started a background sleep,
+printed enough to trigger a preview and exited 7. Pi saw the exit status,
+the saved file path and the supervisor’s count of two reaped descendants.
+The next foreground call found the saved output and no running job.
+It received no cleanup notice.
+
+We repeated the SQLite timeout configuration with the updated extension.
+Glimmer chose a foreground build with `-O0`, made 23 Bash calls, never
+polled a background job and returned an answer after 122.3 seconds.
+Two summaries used 3,972 output tokens. The verifier took 11.6 seconds
+and returned 1. The fresh coverage check also passed.
+
+One notice followed a tar listing piped through `head`. A positive count
+does not imply the agent meant to leave a job running. The new description
+also changed the first prompt, and the build strategy differed. This run
+shows the feedback works in a real session. It cannot establish how much
+time the feedback saves.

@@ -66,6 +66,40 @@ sequenceDiagram
 
 [Execution boundaries](docs/isolation.md) · [Review a handoff](docs/handoff-receipts.md) · [Credit a contribution](docs/model-credit.md)
 
+## Where does the code run?
+
+The Lab keeps the model connection and the run record outside the workspace
+where the agent runs commands. The native path uses Bubblewrap for repository
+jobs and ladder tasks. The Harbor comparisons use offline Docker containers.
+In both paths, a separate environment checks the submitted files.
+
+```mermaid
+---
+config:
+  flowchart:
+    rankSpacing: 28
+    nodeSpacing: 28
+    padding: 9
+---
+flowchart TB
+    accTitle: Where the model, commands and checks run
+    accDescr: A controller talks to a local model server and routes tools to an isolated workspace. The Lab transfers selected files to a separate checker. Observatory reads the recorded trace and verdict.
+    loop["Controller<br/>Coding harness and Lab adapter"]
+    loop -.->|trace| records[("Run records")]
+    loop <-->|tool calls| task["Disposable workspace<br/>Agent commands"]
+    loop <-->|inference| model["Local model server"]
+    task -->|selected files| checks["Separate evaluator<br/>Private checks"]
+    checks -.->|verdict| records
+    records --> ui["Observatory"]
+```
+
+**What does a harness name mean here?** Worker is our coding harness.
+For [Harbor comparisons](examples/harbor-terminus/README.md#which-harness-ran),
+we also run upstream pi with a Lab extension and Harbor’s Terminus-2 with
+either its usual terminal loop or an explicit Lab variant. Tool access,
+context settings and recovery can change the outcome. Compare the recorded
+configurations before attributing a difference to the model.
+
 ## What have we learned?
 
 - **Check the contract beyond the score.** In an issue-export comparison, 32 of 32 artifacts passed the frozen checks. Only one handled a valid issue number with 4,500 leading zeroes. [Compare Worker, Aider, OpenCode and mini-SWE-agent](docs/studies/standard-worker-comparison.md)

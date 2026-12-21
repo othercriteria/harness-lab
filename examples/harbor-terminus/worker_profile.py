@@ -258,6 +258,11 @@ def add_budget_arguments(parser):
         help=f"Cumulative Worker generation allowance (default {DEFAULT_WORKER_TOTAL_TOKENS})",
     )
     parser.add_argument(
+        "--pi-keep-recent-tokens",
+        type=int,
+        help="Target tokens of recent history left after pi compaction (upstream 20000)",
+    )
+    parser.add_argument(
         "--pi-bash-preview",
         action="store_true",
         help="Preview 8 KiB of Bash output and keep large captures inside the task",
@@ -295,6 +300,7 @@ def budget_arguments(
     pi_image_hint=False,
     pi_skip_final_compaction=False,
     pi_bash_preview=False,
+    pi_keep_recent_tokens=None,
     profile=None,
 ):
     args = []
@@ -317,6 +323,7 @@ def budget_arguments(
     for flag, value, allowed, minimum in (
         ("--worker-total-tokens", worker_total_tokens, "worker", 1),
         ("--pi-reasoning-tokens", pi_reasoning_tokens, "pi", 0),
+        ("--pi-keep-recent-tokens", pi_keep_recent_tokens, "pi", 1),
         ("--worker-request-limit", worker_request_limit, "worker", 1),
         ("--worker-tool-limit", worker_tool_limit, "worker", 1),
     ):

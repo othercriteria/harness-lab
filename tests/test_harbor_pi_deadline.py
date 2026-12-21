@@ -183,7 +183,8 @@ class ContinuationTests(unittest.TestCase):
             }
             path.write_text(json.dumps(record) + "\n")
             settings = root / "settings.json"
-            settings.write_text("{}")
+            initial = pi.pi_settings(8192)
+            settings.write_text(json.dumps(initial))
             bridge = Mock(output=root, calls=5, max_requests=5, images=None)
             bridge.remaining.return_value = 7
             with patch.object(pi, "invoke_pi") as invoke:
@@ -207,11 +208,32 @@ class ContinuationTests(unittest.TestCase):
                 invoke.side_effect = append
                 pi.resume_once([str(settings)], sessions, bridge)
                 invoke.assert_called_once()
-                self.assertEqual(settings.read_text(), "{}")
+                self.assertEqual(json.loads(settings.read_bytes()), initial)
                 receipt = json.loads((root / "continuation.json").read_text())
                 self.assertEqual(
                     (receipt["prior_calls"], receipt["seconds_remaining"]), (5, 7)
                 )
+
+    def test_recent_history_only_changes_pi_retention(self):
+        profiles = import_module("examples.harbor-terminus.worker_profile")
+        stock = pi.pi_settings(None)
+        self.assertNotIn("compaction", stock)
+        self.assertEqual(
+            pi.pi_settings(8192),
+            stock | {"compaction": {"keepRecentTokens": 8192}},
+        )
+        self.assertEqual(
+            profiles.budget_arguments(
+                "pi", None, None, pi_keep_recent_tokens=8192, pi_bash_preview=True
+            ),
+            ["--pi-bash-preview", "--pi-keep-recent-tokens", "8192"],
+        )
+        for runner, keep in (("pi", 0), ("pi", -1), ("worker", 8192), (None, 8192)):
+            with self.subTest(runner=runner, keep=keep):
+                with self.assertRaisesRegex(ValueError, "pi-keep-recent-tokens"):
+                    profiles.budget_arguments(
+                        runner, None, None, pi_keep_recent_tokens=keep
+                    )
 
     def test_only_pi_can_opt_in(self):
         profiles = import_module("examples.harbor-terminus.worker_profile")

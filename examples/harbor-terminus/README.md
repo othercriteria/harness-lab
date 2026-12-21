@@ -12,6 +12,27 @@ Start with Terminal-Bench 2.1 below or [try five small QuixBugs repairs](quixbug
 
 [Run a prepared task](#run-one-warm-attempt-per-task) · [Watch a trial](#follow-a-harbor-trial-in-observatory) · [Stop one Worker](#stop-one-worker-and-let-harbor-grade-it) · [Browse the findings](#experiments-by-question)
 
+## Which harness ran?
+
+The comparison uses a common local endpoint, task preparation and grading
+path. Each harness still decides what to send the model and how to act on
+its replies. Even the control runs use the Lab’s limits and offline task
+environment. Check `agent` in the trial’s `config.json` before pooling results.
+
+| Recorded name or import path | Who runs the loop | What the Lab changes |
+| --- | --- | --- |
+| `harbor_worker:Worker` | The Lab’s Worker, built on mini-SWE-agent | The Harbor adapter routes Worker tools to the task container and exports the selected files. |
+| `harbor_pi:ExternalPi` | The pinned upstream pi CLI | A Lab extension exposes four remote tools. The adapter handles timeouts and optional images. [Bash previews, retention and recovery](pi.md#what-counts-as-a-pi-control) can vary by run. |
+| `terminus-2` | Harbor’s built-in Terminus-2 | We configure the model, sampling and budgets. Commands run in a persistent terminal. |
+| `terminus_recovery:BoundedTerminus2` | A Lab subclass of Terminus-2 | The original Qwen profile uses [bounded recovery after length errors](terminus_recovery.py). |
+| `terminus_pacing:PacedTerminus2` | A Lab subclass of Terminus-2 | [Completion-aware pacing](terminus_pacing.py) can return early when a command finishes. |
+
+A setting can affect a trial even if the feature never fires. For example,
+advertising a shorter Bash preview changes pi’s first model request.
+A change to the amount of history kept after compaction can leave that
+request identical. Check the [sampling receipts](#which-sampler-ran)
+and compare actual tool calls as well as scores.
+
 ## Set up a task by name
 
 From the Lab dev shell on Linux with Docker Compose, prepare the locked Worker environment once, then give the setup command a bulk directory and one or more task names.
@@ -92,6 +113,7 @@ On **Skaia only**, use the Lab dev shell with its configured storage roots, mode
 label=coq-worker-001
 receipts="$LOCAL_HARNESS_ROOT/runs/h78-$label"
 py="$PWD/.venv/bin/python"
+"$example/supervise" "$label" -- \
 "$py" scripts/with_background_released.py --output "$receipts/background" --command-timeout 2800 -- \
   "$py" scripts/with_speech_released.py --output "$receipts/voice" --command-timeout 2500 -- \
   "$py" scripts/with_ollama_released.py --output "$receipts/ollama" --command-timeout 2220 -- \
@@ -101,12 +123,52 @@ py="$PWD/.venv/bin/python"
   "$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" "$label" prove-plus-comm worker
 ```
 
+[`supervise`](supervise) starts a transient systemd user service. The command
+returns once the outer wrapper starts. **Launch success says nothing about
+trial success or restoration.** Keep the checkout and inputs fixed until the
+service finishes. To run in the foreground instead, omit the `supervise` line.
+
 The final arguments to `pair.py` choose what runs.
 
 - `prove-plus-comm worker` runs one Worker. Substitute `terminus-2` or, after [pi setup](pi.md), `pi`. Omit only the runner to run Worker then Terminus-2 on one resident backend. Omitting the task selects a different historical schedule.
 - Use `--profile` and `--seed` to select a model and seed. The defaults are the Qwen3.8-27B RANA-layout profile and seed 19550. Check [runner compatibility](worker_profile.py) first. Some profiles require an explicit `worker`.
 - For text Glimmer, choose `--profile muse-glimmer-15-int4-b13494-32k-high-dflash7` and specify one of the three runners explicitly. All request the registry sampling settings. Terminus-2 routes them through LiteLLM. Inspect `sampling.json` for backend observations. Scored Terminus requests have no direct wire capture.
 - To change tasks, prepare the new name first and pass that name in place of `prove-plus-comm`. Keep the same preparation across arms. If a pair stops early, rerun only the outstanding runner with a fresh label. Record the reload.
+
+### Follow a detached panel
+
+Start outside any existing GPU lease. Put the **entire** restoring command
+under the service, including service gating and memory supervision. For a
+panel, replace the last command with one trusted driver that runs the trials
+serially. Use a fresh label and output tree. Register that tree with
+Observatory before launch. A lost terminal need not interrupt the service,
+but this requires a running user manager. It does not protect against a
+reboot or loss of the manager. The service inherits the manager’s environment
+and selected dev shell paths. Keep credentials out of the command line.
+
+```sh
+unit="harness-lab-panel-$label.service"
+systemctl --user status "$unit"
+journalctl --user -u "$unit" -f
+```
+
+Leaving the journal stops only the viewer. To cancel the whole transaction,
+use `systemctl --user stop "$unit"` and allow the outer wrapper to unwind.
+For a single Worker trial, prefer the [Maintainer stop request](#stop-one-worker-and-let-harbor-grade-it).
+The same unit name cannot start twice while active. Once a successful unit
+disappears, check its journal and receipts before considering another launch.
+
+Inspect the trial’s `result.json` separately from the following records
+under `$receipts`. Check memory cleanup (`memory/result.json`,
+`cleanup.verified`), Ollama residency if changed (`ollama/result.json`,
+`restoration_verified`), speech (`voice/result.json`, `states_verified`)
+and background clients (`background/summary.json`, `restored`). If any expected
+receipt is missing or inconclusive, first establish live ownership, verify
+cleanup and check for active clients. Follow the recorded `recovery-plan.json`
+for each affected wrapper. Never launch a second panel or restore over a
+surviving job.
+
+### Use an existing endpoint
 
 On another host with an **operator-owned compatible endpoint**, the controller can run a single trial directly. Set `endpoint` to its loopback URL, match the server to the chosen profile and use a new trial name. The operator owns device reservation, backend lifecycle, resource limits and restoration on this path.
 

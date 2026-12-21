@@ -98,13 +98,16 @@ export default function remoteTools(pi) {
   const cap = Number(process.env.LAB_PI_TOOL_SECONDS);
   if (!Number.isFinite(cap) || cap <= 0) throw new Error("Invalid shell time limit");
   const preview = process.env.LAB_PI_BASH_PREVIEW === "1";
-  const makeBash = capture => createBashToolDefinition(cwd, {
+  const makeBash = receipt => createBashToolDefinition(cwd, {
     exposeSessionEnvironment: false,
     operations: {
       exec: async (command, dir, {onData, timeout}) => {
         if (timeout !== undefined && (!Number.isFinite(timeout) || timeout <= 0))
           throw new Error("Use a positive timeout in seconds.");
         const result = await send({command: "cd " + quote(dir) + " && " + command, timeout, preview}, true);
+        const count = result.quiescence?.reaped_descendants;
+        if (result.quiescence?.verified === true && Number.isSafeInteger(count) && count > 0)
+          receipt.reaped = count;
         if (result.stopped_by) {
           const elapsed = result.wall_seconds.toFixed(2);
           const limit = result.effective_seconds;
@@ -113,7 +116,7 @@ export default function remoteTools(pi) {
           throw new Error(`${result.stopped_by} after ${elapsed} s (effective timeout ${limit} s). Command stopped and descendants cleaned up.` +
             (tail ? "\nPartial output (tail):\n" + tail : ""));
         }
-        if (result.preview !== undefined) capture(result.capture_path);
+        if (result.preview !== undefined) receipt.path = result.capture_path;
         onData(Buffer.from(result.preview ?? (result.stdout + result.stderr)));
         return {exitCode: result.returncode};
       },
@@ -121,18 +124,24 @@ export default function remoteTools(pi) {
   });
   // pi's local temporary output files and session environment are outside the task.
   const budget = `Positive seconds. Default and maximum ${cap} s, shortened by the remaining trial time.`;
-  const bash = makeBash();
+  const bash = makeBash({});
   const properties = bash.parameters.properties;
   const output = preview
     ? "At most 8 KiB or 2000 lines. Large results show the start and end. Use grep, sed or cut on the reported task file for omitted text without rerunning the command."
     : "Returns the last 2000 lines or 50 KiB of combined output at most. Redirect large output to a workspace file.";
   pi.registerTool({
     ...bash,
-    description: `Run Bash in the task. ${output} Timeout: ${budget}`,
+    description: `Run Bash in the task. Each call starts a fresh shell. Files persist, but background processes cannot continue after the call. ${output} Timeout: ${budget}`,
     async execute(...args) {
-      if (!preview) return bash.execute(...args);
-      let path;
-      const result = await makeBash(saved => { path = saved; }).execute(...args);
+      // Each call gets independent metadata even when pi batches tools.
+      const receipt = {};
+      const result = await makeBash(receipt).execute(...args);
+      const {path, reaped} = receipt;
+      if (reaped) {
+        // Keep supervisor feedback outside the output capture and pi's own exit status.
+        result.content.push({type: "text", text: `[Lab reaped ${reaped} descendant process${reaped === 1 ? "" : "es"}. No background job from this call is running.]`});
+        result.details = {...result.details, reaped_descendants: reaped};
+      }
       if (path !== undefined) {
         const saved = path ? {full_output_path: path} : {full_output_error: "Task capture unavailable"};
         Object.assign(result.structuredContent, {truncated: true}, saved);

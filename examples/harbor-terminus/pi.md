@@ -2,6 +2,24 @@
 
 The Lab runs pi 1.10.0 with its own system prompt, conversation loop, tool schemas, file editing and final response. Each of its four tools operates inside the offline task container. The verifier receives the same submitted files as it does from Worker and Terminus-2.
 
+## What counts as a pi control?
+
+We install the [upstream release](pi/package.json) from its npm lockfile.
+Pi builds the prompt, selects the conversation history, computes edits,
+summarizes and produces the answer. The [Lab extension](pi/remote-tools.mjs)
+uses pi’s remote operations interface to run Bash, read, write and edit in
+the task. A [controller](pi_runner.py) relays the requests, bounds time and
+records evidence. Only those four tools are exposed. Task-local extensions,
+skills and context file discovery are disabled.
+
+Here **stock** refers to the specific behavior under test, such as pi’s
+Bash output limit or its retention target. Every arm uses the bridge.
+A default interactive installation or Harbor’s installed pi agent can
+behave differently. To identify a run, check `agent.kwargs` in `config.json`
+for overrides, `agent/pi/settings.json` for the actual CLI settings and
+`agent/pi/request-001.json` for the tools the model saw. A reopened
+session has its own `resume-settings.json`.
+
 ## Prepare the controller
 
 Use the Lab dev shell with Node 24.19.0. Set `HARBOR_SMOKE_ROOT` to a new bulk directory. Stage the controller while network access is available.
@@ -51,11 +69,35 @@ The task declares a 900-second agent phase. Model loading, a one-token warm-up u
 
 ## Shell and reply limits
 
+Pi’s Bash tool starts a new shell for every call. Files persist in the
+task. Background jobs cannot outlive the call, even with `nohup`. If
+the supervisor reaps descendants on an ordinary exit, the extension adds
+a notice after the command output and records the count in the session’s
+`details.reaped_descendants`. That count includes any adopted descendants.
+One shell job can create several processes. The notice leaves the exit
+status and any saved output intact.
+
 The Bash description and timeout parameter advertise the configured command ceiling. Omitting the parameter uses that ceiling. A positive timeout can shorten it. The remaining trial time can shorten either value. When the controller stops a command, pi sees the reason, elapsed time, effective limit and up to 2,048 trailing characters of captured output. It omits output containing NUL. A program that exits with status 124 still reports an ordinary nonzero exit. The Lab keeps the 60-second default to bound synchronous calls. Split longer work into batches and save intermediate results in the workspace.
 
 For a recovery experiment, append `--pi-continue-on-length` to a scored pi invocation. The default is off. If pi exits normally but the final assistant message ends in `length` with only thinking, whitespace or no content, the controller can reopen the same session **once**. A visible partial answer or tool call is ineligible. The controller never replays a partial call. The reopened CLI keeps the workspace and uses pi's native compaction with a smaller recent-history target of 4,096 tokens. It asks for a concrete next step or final handoff. Read a PNG again to reattach it.
 
 The original deadline and request count include summaries and the second invocation. A second incomplete ending still fails the clean-finish check. Inspect `agent/pi/continuation.json` for the original session prefix length and hash, prompt, prior call count and remaining time. The session log preserves both attempts. [What recovered in the trials](pi-recovery.md)
+
+### Choose how much history survives a summary
+
+Use `--pi-keep-recent-tokens 8192` on a single pi run to ask pi to keep
+about 8,192 recent tokens verbatim. Leaving the flag off uses the pinned
+release’s 20,000-token target. The value is an estimate. Pi keeps tool
+calls with their results. The system prompt, tool definitions and summary
+also need room.
+
+This uses pi’s `compaction.keepRecentTokens` setting. It leaves the
+32,768-token window, 16,384-token compaction reserve, 8,192-token response
+limit and overflow handling alone. If you enable the separate length-stop
+recovery, its second invocation still uses 4,096. You can combine the
+retention setting with `--pi-bash-preview`. The preview changes what
+reaches the model on a new tool call. Retention controls how long the
+result stays in the conversation. [See the retention experiment](pi-recovery.md#why-did-pi-keep-summarizing)
 
 ### Preview large Bash observations
 

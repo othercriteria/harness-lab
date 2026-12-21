@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Give the entire trusted operator transaction to the user manager, including
+# setup and restoration. The existing wrappers still own all GPU mutations.
+set -euo pipefail
+
+if [[ $# -lt 3 || ! $1 =~ ^[a-z0-9][a-z0-9-]{0,63}$ || $2 != -- ]]; then
+  echo 'Usage: supervise LABEL -- RESTORING_COMMAND [ARG ...]' >&2
+  exit 2
+fi
+if [[ -n ${BIG_MODELS_GPU_LOCK_FD-} ]]; then
+  echo 'Start outside the GPU lease. The service must acquire its own lock.' >&2
+  exit 2
+fi
+unit="harness-lab-panel-$1.service"
+shift 2
+# Forward the dev shell's paths, not its complete environment. The service
+# inherits the user manager's own environment. Never put secrets in argv.
+env_args=()
+for name in PATH LD_LIBRARY_PATH BIG_MODELS_ROOT LOCAL_HARNESS_ROOT LOCAL_HARNESS_HOST_PROFILE HARBOR_SMOKE_ROOT; do
+  if [[ -v $name ]]; then
+    env_args+=("--setenv=$name")
+  fi
+done
+# On an explicit stop only the outer wrapper receives TERM. It needs time
+# to reap children and restore services before systemd's final escalation.
+printf 'Owner: %s\n' "$unit" >&2
+exec systemd-run --user --unit="$unit" --service-type=exec --same-dir \
+  --expand-environment=no --property=KillMode=mixed --property=TimeoutStopSec=900 \
+  --property=UnsetEnvironment=BIG_MODELS_GPU_LOCK_FD \
+  "${env_args[@]}" -- "$@"

@@ -612,8 +612,6 @@ class HarborSource(Evidence):
                     "seed": seed,
                     "agent_wall_seconds": kwargs.get("budget_seconds"),
                     "context_capacity_tokens": 32768,
-                    "pi_skip_final_compaction": kwargs.get("pi_skip_final_compaction", False),
-                    "pi_bash_preview": kwargs.get("pi_bash_preview", False),
                     "reasoning_budget_tokens": kwargs.get(
                         "pi_reasoning_tokens",
                         2048
@@ -635,6 +633,16 @@ class HarborSource(Evidence):
                         "adapter": agent.get("import_path") or agent.get("name"),
                         "profile": config.get("profile", kwargs.get("worker_profile")),
                         "sampling": self.read(path / "sampling.json"),
+                        **(
+                            {
+                                "pi_keep_recent_tokens": kwargs.get("pi_keep_recent_tokens"),
+                                "pi_bash_preview": kwargs.get("pi_bash_preview", False),
+                                "pi_skip_final_compaction": kwargs.get("pi_skip_final_compaction", False),
+                                "pi_continue_on_length": kwargs.get("pi_continue_on_length", False),
+                                "pi_image_hint": kwargs.get("pi_image_hint", False),
+                            }
+                            if agent["runner"] == "pi" else {}
+                        ),
                         **({"starter_bash": kwargs["starter_bash"]} if "starter_bash" in kwargs else {}),
                         **{
                             key: limits.get(key)

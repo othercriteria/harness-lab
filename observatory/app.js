@@ -865,6 +865,23 @@ function exportMetrics(summary){
   return rows;
 }
 
+function harborVariant(trial){
+  const config=trial.configuration;
+  if(!config)return '';
+  if(trial.runner==='Terminus-2'){
+    if(config.adapter==='terminus_recovery:BoundedTerminus2')return 'Bounded recovery';
+    if(config.adapter==='terminus_pacing:PacedTerminus2')return 'Completion-aware pacing';
+    return '';
+  }
+  if(trial.runner!=='pi')return '';
+  return [
+    config.pi_keep_recent_tokens!=null?`Keep ${config.pi_keep_recent_tokens.toLocaleString('en-US')} tokens`:null,
+    config.pi_bash_preview?'8 KiB Bash preview':null,
+    config.pi_skip_final_compaction?'Skip final compaction':null,
+    config.pi_continue_on_length?'Reopen on length':null,
+    config.pi_image_hint?'Image hint':null,
+  ].filter(Boolean).join(' · ');
+}
 function render(run,trace){
   renderMemoryGuard($('memory-guard'),run.memory_guard);
   const replay=run.kind==='replay';
@@ -877,7 +894,7 @@ function render(run,trace){
   const scope=json([run.name,state.trial]);if(scope!==state.artifactScope){resetArtifact();state.artifactScope=scope;}if(scope===state.eventScope){for(const row of document.querySelectorAll('details.event'))state.eventOpen.set(row.dataset.event,row.open);for(const d of document.querySelectorAll('details.event details'))state.eventNested.set(json([d.closest('.event').dataset.event,d.querySelector('summary').textContent]),d.open);}else{state.eventOpen.clear();state.eventNested.clear();state.eventScope=scope;}const beforeOpen=new Set([...state.eventOpen].filter(([,open])=>open).map(([id])=>id));const nestedOpen=[...state.eventNested].filter(([,open])=>open).map(([key])=>JSON.parse(key));eventNavigation(trace,run.archived_example);handoffEvidence(trace?.summary?.final_handoff);costBreakdown(trace?.cost_breakdown);jobDetails(run,trace);const closeToBottom=state.signature&&window.innerHeight+window.scrollY>=document.body.scrollHeight-160;const scroll=window.scrollY;$('title').textContent=run.delegation?.label||run.name;const current=run.trials.find(t=>t.name===state.trial);
 const headerModel=run.kind==='harbor'&&current?current.model:run.model;
 if(run.kind==='harbor'&&current)$('title').textContent=current.task;
-const trialIdentity=run.kind==='harbor'&&current?[current.runner,current.seed!=null?`seed ${current.seed}`:null,run.name]:[];
+const trialIdentity=run.kind==='harbor'&&current?[current.runner,harborVariant(current),current.seed!=null?`seed ${current.seed}`:null,run.name]:[];
 $('subtitle').textContent=[headerModel||(run.kind==='control'?'':'Model not recorded'),...trialIdentity,run.protocol||(run.kind==='control'?'Parser-only control':'Original MVP protocol'),run.kind==='harbor'&&current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s agent ceiling`:run.kind==='continuation'?'Controlled fixed-world continuations; original budgets retained':run.budget?`${run.budget}s task ceiling`:''].filter(Boolean).join(' · ');const displayState=run.kind==='harbor'&&current?current.state:run.state;$('run-state').textContent=displayState;$('run-state').className=`badge ${statusClass(displayState,current?.stop_kind)}`;
 const summary=trace?.summary;const control=current?.kind==='control';const adjudication=current?.adjudication??trace?.outer_adjudication??summary?.task_adjudication;const pending=['pending_outer_rubric','pending_outer_review'].includes(adjudication?.status);const reviewed=adjudication?.status==='adjudicated';const blocker=reviewed&&adjudication?.disposition==='supported_blocker';const rejectedBlocker=reviewed&&adjudication?.disposition==='unsupported_blocker';const nonconforming=reviewed&&adjudication?.disposition==='nonconforming_run';const metrics=run.kind==='harbor'&&!current?[]:run.kind==='harbor'?[
   ...(current?.prefix_warmup?[['Prefix warmup',current.prefix_warmup.state==='complete'?secs(current.prefix_warmup.seconds):'Requested',current.prefix_warmup.state==='complete'?`${current.prefix_warmup.prompt_tokens??'Unknown'} prompt tokens · before trial start`:'Completion has not been recorded.']]:[]),
@@ -900,6 +917,8 @@ $('trials').replaceChildren(...run.trials.map(t=>{
     button.title=t.name;
     identity.className='trial-identity';
     identity.append(node('strong',[t.runner,t.model].filter(Boolean).join(' · ')));
+    const variant=harborVariant(t);
+    if(variant)identity.append(node('small',variant,'meta'));
     if(run.trials.some(other=>other!==t&&other.task===t.task&&other.seed===t.seed&&other.model===t.model&&other.runner===t.runner)){
       identity.append(node('small',t.name,'meta'));
     }

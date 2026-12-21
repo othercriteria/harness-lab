@@ -9,6 +9,13 @@
 3. **Inspect the result.** [Wait for a job and interpret its result](delegation-artifacts.md). Compare [checkpoint reports](progress-reports.md) and [the final handoff](handoff-receipts.md) with what actually ran.
 4. **Decide and record.** [Review and apply](receiving-repository.md#decide-what-to-take), [credit the work](model-credit.md) and [track what the recipient used](delegation-artifacts.md#follow-a-delivery-into-the-receiving-repository).
 
+## Compare coding harnesses
+
+Start with the [architecture diagram](../README.md#where-does-the-code-run)
+and [identify the runner and adapter](../examples/harbor-terminus/README.md#which-harness-ran).
+For examples of how tool access and verification affect the result, see the
+[repository comparisons](studies/standard-worker-comparison.md).
+
 ## Operate a workstation
 
 - Before granting access, review [first-run commands](command-access.md), [execution boundaries](isolation.md), [dedicated GPU permissions](dedicated-worker-authority.md) and [trace disclosure](review-disclosure.md).

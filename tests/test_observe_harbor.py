@@ -665,6 +665,16 @@ class HarborObservatoryTests(unittest.TestCase):
             self.assertEqual(row["configuration"]["reasoning_budget_tokens"], 2048)
             config_path = trial / "config.json"
             config = json.loads(config_path.read_bytes())
+            self.assertIsNone(row["configuration"]["pi_keep_recent_tokens"])
+            self.assertFalse(row["configuration"]["pi_bash_preview"])
+            variants = dict(
+                pi_keep_recent_tokens=8192,
+                pi_bash_preview=True,
+                pi_skip_final_compaction=True,
+                pi_continue_on_length=True,
+                pi_image_hint=True,
+            )
+            config["agent"]["kwargs"].update(variants)
             for override in (0, 1024):
                 with self.subTest(pi_reasoning_tokens=override):
                     config["agent"]["kwargs"].update(
@@ -672,6 +682,8 @@ class HarborObservatoryTests(unittest.TestCase):
                     )
                     config_path.write_text(json.dumps(config))
                     (updated,) = catalog.run("grid")["trials"]
+                    for key, value in variants.items():
+                        self.assertEqual(updated["configuration"][key], value)
                     self.assertEqual(
                         updated["configuration"]["reasoning_budget_tokens"], override
                     )
