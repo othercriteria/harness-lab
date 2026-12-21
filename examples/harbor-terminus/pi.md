@@ -69,6 +69,14 @@ The task declares a 900-second agent phase. Model loading, a one-token warm-up u
 
 ## Shell and reply limits
 
+Pi’s Bash tool starts a new shell for every call. Files persist in the
+task. Background jobs cannot outlive the call, even with `nohup`. If
+the supervisor reaps descendants on an ordinary exit, the extension adds
+a notice after the command output and records the count in the session’s
+`details.reaped_descendants`. That count includes any adopted descendants.
+One shell job can create several processes. The notice leaves the exit
+status and any saved output intact.
+
 The Bash description and timeout parameter advertise the configured command ceiling. Omitting the parameter uses that ceiling. A positive timeout can shorten it. The remaining trial time can shorten either value. When the controller stops a command, pi sees the reason, elapsed time, effective limit and up to 2,048 trailing characters of captured output. It omits output containing NUL. A program that exits with status 124 still reports an ordinary nonzero exit. The Lab keeps the 60-second default to bound synchronous calls. Split longer work into batches and save intermediate results in the workspace.
 
 For a recovery experiment, append `--pi-continue-on-length` to a scored pi invocation. The default is off. If pi exits normally but the final assistant message ends in `length` with only thinking, whitespace or no content, the controller can reopen the same session **once**. A visible partial answer or tool call is ineligible. The controller never replays a partial call. The reopened CLI keeps the workspace and uses pi's native compaction with a smaller recent-history target of 4,096 tokens. It asks for a concrete next step or final handoff. Read a PNG again to reattach it.

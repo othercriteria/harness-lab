@@ -81,6 +81,7 @@ def check(root, output, *, bash_preview=False):
                 stdout="omitted" * 2000,
                 stderr="",
                 returncode=7,
+                quiescence={"verified": True, "reaped_descendants": 1},
                 preview="marked preview",
                 capture_path="/tmp/pi-output-example.txt",
             )
@@ -130,6 +131,7 @@ def check(root, output, *, bash_preview=False):
         bash = next(
             t["function"] for t in request["tools"] if t["function"]["name"] == "bash"
         )
+        assert "background processes cannot continue" in bash["description"]
         assert ("8 KiB" in bash["description"]) == bash_preview
         assert request["model"] == MODEL and request["stream"]
         assert {t["function"]["name"] for t in request["tools"]} == TOOLS
@@ -145,6 +147,8 @@ def check(root, output, *, bash_preview=False):
     assert results[-1]["isError"] and "not found" in results[-1]["content"][0]["text"]
     assert results[1]["content"][0]["text"].strip() == "one"
     if bash_preview:
+        assert results[3]["details"]["reaped_descendants"] == 1
+        assert "Lab reaped 1 descendant process." in requests[4]["messages"][-1]["content"]
         assert "marked preview" in results[3]["content"][0]["text"]
         assert "Command exited with code 7" in results[3]["content"][0]["text"]
         assert (
