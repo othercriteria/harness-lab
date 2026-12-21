@@ -642,6 +642,15 @@ context.harborRun.trials[1].configuration={pi_keep_recent_tokens:8192,pi_bash_pr
 vm.runInContext('render(harborRun,piTrace)',context);
 assert.match(text(elements.get('trials').children[1]),/Keep 8,192 tokens · 8 KiB Bash preview · Skip final compaction · Reopen on length · Image hint/);
 assert.match(elements.get('subtitle').textContent,/Keep 8,192 tokens · 8 KiB Bash preview/);
+assert.doesNotMatch(text(elements.get('metrics')),/Pi reopened/);
+context.piTrace.summary.pi_continuation={cutoff_step:20,prompt_step:22,calls_left:107,seconds_left:32.5};
+context.piTrace.events.unshift({kind:'atif',pi_kind:'reopen',id:'step-22',step:{source:'user',message:'Continue.'}});
+vm.runInContext('render(harborRun,piTrace)',context);
+assert.match(text(elements.get('metrics')),/step-20 → step-22 Pi reopened after length stop 107 requests and 32.5s left at reopen/);
+assert.match(text(elements.get('events')),/REOPEN Continue\./);
+assert.match(text(elements.get('metrics')),/step-24 Visible pi answer/);
+delete context.piTrace.summary.pi_continuation;
+context.piTrace.events.shift();
 for(const [adapter,label] of [['terminus-2',''],['terminus_recovery:BoundedTerminus2','Bounded recovery'],['terminus_pacing:PacedTerminus2','Completion-aware pacing']]){
   context.variantInput={runner:'Terminus-2',configuration:{adapter}};
   assert.equal(vm.runInContext('harborVariant(variantInput)',context),label);

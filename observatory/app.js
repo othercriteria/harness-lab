@@ -227,7 +227,7 @@ function trajectoryCard(event,open){
   const actions=(step.tool_calls||[]).map(call=>call.function_name).filter(Boolean);
   const label=String(step.message||'').trim() || actions.join(', ') ||
     (step.reasoning_content?'Reasoning only':step.observation?'Recorded observation':'Recorded step');
-  const kind = {answer:'ANSWER',length:'LENGTH',compaction:'COMPACT'}[event.pi_kind];
+  const kind = {answer:'ANSWER',length:'LENGTH',compaction:'COMPACT',reopen:'REOPEN'}[event.pi_kind];
   title.append(node('span',event.id,'sequence'),node('span',kind||step.source,'event-kind'),
     node('span',label.split('\n')[0].slice(0,120),'event-title'));
   const body=node('div',undefined,'event-body');
@@ -779,11 +779,14 @@ function renderMemoryGuard(container, evidence) {
   container.append(node('p', 'Each monitor measures from its own baseline. Swap writes cover the entire host.', 'hint'));
 }
 
-function piMetrics(ending){
-  if(!ending)return [];
+function piMetrics(ending, resume){
+  const rows=[];
+  if(resume)rows.push(['Pi reopened after length stop',`step-${resume.cutoff_step} → step-${resume.prompt_step}`,
+    `${resume.calls_left} request${resume.calls_left===1?'':'s'} and ${secs(resume.seconds_left)} left at reopen`]);
+  if(!ending)return rows;
   const answer=ending.kind==='answer';
-  const rows=[[answer?'Visible pi answer':'Pi length stop',`step-${ending.step}`,
-    answer?'Check the trial outcome separately.':'No clean final answer.']];
+  rows.push([answer?'Visible pi answer':'Pi length stop',`step-${ending.step}`,
+    answer?'Check the trial outcome separately.':'No clean final answer.']);
   if(ending.trailing_compactions){
     const total=ending.total_output_tokens;
     rows.push([answer?'Output tokens after answer':'Output tokens after length stop',
@@ -906,7 +909,7 @@ const summary=trace?.summary;const control=current?.kind==='control';const adjud
   ...exportMetrics(summary),
   ...harborCheckMetrics(summary),
   ...terminusMetrics(summary?.terminus_cost),
-  ...piMetrics(summary?.pi_ending),
+  ...piMetrics(summary?.pi_ending,summary?.pi_continuation),
   ...(['Terminus-2','pi'].includes(current?.runner)?[]:[['Worker exit',current?.outcome??'—']]),['Agent time',secs(current?.seconds),current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s execution limit`:undefined],['Verifier phase',secs(current?.verifier_seconds),current?.verifier_limit_seconds!=null?`${current.verifier_limit_seconds}s verification limit`:undefined],['Whole Harbor trial',secs(current?.whole_trial_seconds),'Includes setup, transfer, grading and teardown. Model loading and prompt warming precede the trial.']
 ]:run.kind==='delegated'?delegatedMetrics(run,trace):current?.kind==='diagnostic'?diagnosticMetrics(current,adjudication):control?[['Control result',current?.passed===true?'PASS':current?.passed===false?'FAIL':'PENDING'],['Commands executed',current?.commands_executed??'PENDING'],['Control time',secs(current?.seconds)],['Service restoration',run.host_profile==='dedicated'?'NO MANAGED SERVICES':run.restored===true?'VERIFIED':run.restored===false?'FAILED':'PENDING']]:[[(blocker||rejectedBlocker)?'Blocker review':'Verified correctness',blocker?'SUPPORTED':rejectedBlocker?'UNSUPPORTED':nonconforming?'UNQUALIFIED':pending?'PENDING OUTER REVIEW':current?.correct===true?'PASS':current?.correct===false?'FAIL':'PENDING'],...fileScopeMetric(summary?.write_scope),...(nonconforming?[['Runtime conformance','FAIL']]:[]),...(blocker?[['Canonical checks (diagnostic)',summary?.canonical_correctness===true?'SATISFIED':summary?.canonical_correctness===false?'NOT SATISFIED':'UNAVAILABLE','Coding checks are diagnostic for a supported blocker; a coding pass is not required.']]:((pending||reviewed)&&summary?.canonical_correctness!=null?[['Canonical checks'+(summary?.agent_outcome?.exit_status==='Blocked'?' (diagnostic)':''),summary?.canonical_correctness===true?'PASS':summary?.canonical_correctness===false?'FAIL':'PENDING']]:[])),[(pending||reviewed)&&summary?.agent_outcome?.exit_status==='Blocked'?'Clean halt':'Clean completion',(pending||reviewed)&&summary?.agent_outcome?.exit_status==='Blocked'?(summary?.clean_agent_halt===true?'YES':'NO'):current?.clean===true?'YES':current?.clean===false?'NO':'PENDING'],[current?.continuation?'Continuation time':'Task time',secs(current?.seconds),current?.continuation?'From sealed historical boundary; excludes prior work and inert cache priming. Not whole-task timing.':undefined],['Service restoration',run.host_profile==='dedicated'?'NO MANAGED SERVICES':run.restored===true?'VERIFIED':run.restored===false?'FAILED':'PENDING']];if(current?.comparison_review){const status=current.comparison_review.status;metrics.unshift(['Full-result review',status==='accepted'?'ACCEPTED':status==='rejected'?'REJECTED':status==='operationally_invalid'?'OPERATIONALLY INVALID':'PENDING',status==='operationally_invalid'?'Test scores below are preserved diagnostics; this attempt is excluded from model-quality comparisons.':'Source and handoff review is separate from canonical checks.']);}$('metrics').replaceChildren(...metrics.map(([label,value,note])=>{const m=node('div',undefined,'metric');m.append(node('strong',value),node('span',label));if(note)m.append(node('small',note));return m;}));
 $('trials').replaceChildren(...run.trials.map(t=>{

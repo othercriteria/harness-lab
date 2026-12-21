@@ -1,6 +1,7 @@
 # Can pi make progress after hitting a limit?
 
-For the current default decision, see the [broader Glimmer panel](#broader-glimmer-panel).
+For Bash previews and initial retention, see the [broader Glimmer panel](#broader-glimmer-panel).
+For follow-up after an empty cutoff, see [one bounded reopen](#when-can-a-single-reopen-help).
 
 A shell timeout and a reply cutoff look similar in a timeline. They leave pi in different states. After an interrupted command pi can use the next observation. After an empty length stop the CLI can exit successfully without leaving an answer. We changed the shell feedback for every run and made [one continuation](pi.md#shell-and-reply-limits) optional.
 
@@ -374,3 +375,152 @@ These are two selected failures with working artifacts. The result
 supports trying recovery when an answer matters, with little evidence
 about unfinished implementations or the frequency of these cutoffs.
 [Trial, replay and restoration records](../../results/pi-sqlite-recovery.json)
+
+## When can a single reopen help?
+
+**The history target matters when pi makes a summary.** If the session
+has just been compacted, changing the target can leave the next request
+as cramped as the last one. And even a full reply allowance can lead
+to another cutoff.
+
+### What the archive tells us
+
+Before the new panel we found 89 scored pi directories under 101 registered
+Harbor roots. Twenty sessions ended on an empty length stop. One more
+length stop had visible text and was ineligible. These counts mix deliberately
+selected failures, protocol changes and repeat attempts, including two
+reconstructed continuations. They are poor estimates of the frequency
+of a cutoff on new work.
+
+* Fourteen of the 20 had no recorded reopen in that trial. Both Glimmer
+  cases were the working SQLite builds above. The other 12, on earlier
+  models, all received reward 0.
+* Five were Inkling runs that already used the empty-stop intervention.
+  They spent about 568 more agent seconds and 83 more requests in total
+  after reopening. All five hit another empty length stop and scored 0.
+  A sixth used an earlier intervention after a thinking-only ordinary stop.
+  We exclude it from the cost comparison.
+
+We copied each of the 14 terminal sessions and reopened it under pi 1.10.0
+with a scripted provider. No command from a session ran. We measured the
+first request that could use tools, including when pi chose to summarize
+before sending it.
+
+| Allowance for the next action | Retain 20,000 | Retain 4,096 |
+| --- | ---: | ---: |
+| One token | 8 | 0 |
+| Between 2 and 8,191 tokens | 4 | 1 |
+| Full 8,192 tokens | 2 | 13 |
+
+With shorter retention, pi summarized first in 11 cases. All 11 gained
+space. In the other three it sent an action immediately at the same
+allowance. Adding 5,500 copies of a filler word to the scripted summaries
+left those first allowances unchanged. This probes request construction
+only. It says nothing about the usefulness of the new summary.
+
+### A live cutoff just after compaction
+
+On `write-compressor` the first six action requests ended with tool calls.
+Request 7 summarized the session. Request 8 exhausted its remaining
+1,567 tokens without a visible answer. With 641 seconds left, the Lab
+reopened once with a 4,096-token target. Request 9 got only 1,514 tokens
+and hit the limit again. Pi then summarized and retried within the same
+invocation. Request 11 got 8,192 tokens and read the decompressor.
+
+We replayed two prefixes of this session against a scripted provider.
+Both received the same follow-up prompt. The earlier boundary adds a
+user turn to a run that originally continued uninterrupted. The numbers
+are first action allowances in tokens.
+
+| Where the prompt was added | Retain 20,000 | Retain 8,192 | Retain 4,096 |
+| --- | ---: | ---: | ---: |
+| Before request 7, short synthetic summary | 2,060 | 8,192 | 8,192 |
+| Before request 7, padded synthetic summary | 1 | 728 | 8,192 |
+| After request 8, no new summary before action | 1,514 | 1,514 | 1,514 |
+
+The cutoff had been removed from pi's active context by a recorded
+`context_edit`. The retained assistant turn predated the latest summary.
+Pi skips the pre-prompt compaction check for such a turn to avoid acting
+again on stale usage. Lowering the target on reopen could only help here
+once a new turn caused pi to summarize again.
+
+### Did the extra work produce a solution?
+
+**Yes for the compressor.** Before the cutoff there was a scratch
+experiment and no compressed file. After reopening, a directory listing
+still showed no submission. Glimmer wrote a temporary encoder, corrected
+a missing flag bit and delivered a 2,474-byte stream under the 2,500-byte
+limit. The original executable in a fresh offline container decoded all
+4,868 bytes exactly. The upstream verifier also passed its separate
+recompiled decoder check. The task asked for the stream. We did not
+retain the temporary encoder as a general compressor.
+
+The controller used the original 900 seconds and 128 requests throughout.
+The reopen came after eight requests and about 259 agent seconds. The
+remaining 25 requests took about 334 seconds. Without reopening, this
+specific trajectory ended before the deliverable existed. The
+[earlier ten attempts](write-compressor.md#frozen-model-and-harness-panel)
+used other setups and seeds, so they cannot isolate a Glimmer effect.
+
+### Does the Bash preview change the decision?
+
+**Keep the reference configuration unchanged.** For a difficult Glimmer
+task where a complete answer is worth the remainder of the budget, try
+one reopen. The compressor is the clearest reason to do this. For a
+queue where another attempt could use the time, the cost is substantial.
+
+We kept the broader panel's Glimmer profile, initial retention and
+900-second ceiling. We enabled a single reopen on every trial. Two
+initial runs failed before inference on a later request. The server
+counted 33,810 prompt tokens for COBOL and 33,273 for G-code against
+a 32,768-token limit. These HTTP 400 responses are **input overflows**.
+They cannot trigger recovery for an empty output at a length limit.
+COBOL had already been summarized. G-code had received a single
+43,697-character Bash result.
+
+We then froze six more trials. Two tested the 8 KiB preview on the
+selected failures. Two fresh seeds each saw both Bash settings, with
+the order reversed between tasks. Preview changes the advertised tool
+description, so even commands issued before the first large output
+may differ. There is no separate no-reopen arm.
+
+| Task and seed | Bash | Clips | Agent | After reopen | Verifier | Result |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Compressor 54910 | Stock | — | 593 s | 334 s | 6.4 s | Reward 1, handoff accepted |
+| COBOL 54911 | Stock | — | 182 s | — | 6.1 s | Input overflow |
+| COBOL 54911 | Preview | 4 | 900 s | 809 s | 6.1 s | Timeout |
+| G-code 54912 | Stock | — | 25 s | — | 6.0 s | Input overflow |
+| G-code 54912 | Preview | 7 | 900 s | 835 s | 6.1 s | Timeout |
+| COBOL 54913 | Preview | 1 | 551 s | 424 s | 6.4 s | Reward 1, handoff disputed |
+| COBOL 54913 | Stock | — | 846 s | 634 s | 6.3 s | Length stop |
+| G-code 54914 | Stock | — | 900 s | 834 s | 6.0 s | Timeout |
+| G-code 54914 | Preview | 9 | 442 s | 61 s | 6.0 s | Length stop |
+
+Clips count Lab preview receipts. After-reopen seconds are included
+in agent time, estimated from Harbor's clock and the controller's
+remaining budget. Both input overflows and all five unsuccessful
+reopens scored 0 and left no submission. The seven reopens cost about
+3,932 agent seconds, including 3,174 on those five misses. This panel
+deliberately sought hard cases. It cannot say how often a typical
+workload will pay that cost.
+
+The COBOL port matched GnuCOBOL on all three output files in each of
+[six independent cases](cobol-modernization.md). The model claimed that
+all 31 named checks and 120 randomized trials passed. The trace shows
+30 of 31, an edit to match the empty-input warning and then a separate
+120-trial randomized check with zero reported mismatches. It never
+reran the named suite after the edit. Both scripts compared abbreviated
+digests. A good artifact can still arrive with a misleading test report.
+
+Preview got both selected tasks past the original rejection, at a cost
+of nearly 1,600 additional agent seconds for the pair. On the fresh
+pairs it delivered one more working artifact and no more accepted
+handoffs. Keep it available when long observations are expected.
+The 32-run comparison above still gives the better picture for general
+use. A useful next test would target the exact prompt size *before*
+dispatch, particularly after compaction. Simply reopening the rejected
+COBOL session against a scripted provider, with three retention settings,
+always sent an action first and requested 2,490 output tokens. That
+client estimate cannot establish that the backend would accept the input.
+
+[Archive, scripted replays, live trials and restoration receipts](../../results/pi-length-followup.json)

@@ -1,0 +1,1299 @@
+{
+  "scope": "Selected development tasks under Lab pi. No stock rerolls. No trial or trigger is an independent estimate of incidence. Two restored SQLite sessions belong to separate earlier diagnostics.",
+  "archive": {
+    "roots": 101,
+    "pi_trials": 89,
+    "collection_sha256": "0e55b1d2e25ac8b6046715b1ae9a0d916690642e8ed0acb49f4d78c843dbd8f7",
+    "terminal_length": 21,
+    "terminal_empty": 20,
+    "previously_reopened": 6,
+    "glimmer_excluding_restored": 52,
+    "method": "Last assistant in each single pi session. The table below contains only terminal empty length stops. For previously reopened trials, limit and output refer to the first trigger. One older trigger followed a different, invisible stop. Approximate extra seconds use agent duration minus original budget plus time remaining when reopening.",
+    "replay": "Preserve pre-reopen session bytes. Use pi 1.10.0, no tools executed, loopback scripted summary and answer. Plain, short and padded give the first tool-enabled request allowance at 20000, 4096 and 4096 retained tokens. Padded adds 5500 repetitions of a filler word to a requested summary. Original model identifiers and modalities. No weights used.",
+    "records": [
+      {
+        "trial": "h121-polyglot-rust-c-pi-inkling-002",
+        "source": "harbor-pi-121",
+        "session": "db11575f72c800b6466dbec12ef6295e9a0a37d691fec7b628cf5389d2f2f179",
+        "reward": 0.0,
+        "limit": 8192,
+        "output": 8192,
+        "prior_calls": 1,
+        "tail": "message",
+        "plain": 8192,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": false,
+        "padded": 8192,
+        "padded_pre_summary": false
+      },
+      {
+        "trial": "h121-polyglot-rust-c-pi-qwen-002",
+        "source": "harbor-pi-121",
+        "session": "630f28364ee964c0533aa5a3732ed22132b0fc5979b6e319cca648f417bfedf8",
+        "reward": 0.0,
+        "limit": 644,
+        "output": 644,
+        "prior_calls": 16,
+        "tail": "compaction",
+        "plain": 1889,
+        "plain_pre_summary": false,
+        "short": 1889,
+        "short_pre_summary": false,
+        "padded": 1889,
+        "padded_pre_summary": false
+      },
+      {
+        "trial": "h121-polyglot-rust-c-resume-inkling-pi-001",
+        "source": "harbor-budget-124",
+        "session": "9d0f41892c7c8c7b57b3a7eb8207aa825dfc47258ac7d10a759cc8057a2ea663",
+        "reward": 0.0,
+        "remaining_s": 854.1,
+        "extra_calls": 14,
+        "after": "length",
+        "limit": 8192,
+        "output": 2052,
+        "prior_calls": 2,
+        "tail": "message",
+        "approx_extra_s": 260.0,
+        "trigger": "reasoning_only_stop"
+      },
+      {
+        "trial": "h121-gcode-to-text-gcode-pi-low",
+        "source": "harbor-gcode-084",
+        "session": "4e5df008b503fd6a94f368083ae145ed964e80d893cf731c6506b4e5f45511b0",
+        "reward": 0.0,
+        "limit": 1,
+        "output": 1,
+        "prior_calls": 23,
+        "tail": "message",
+        "plain": 1,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-cobol-modernization-cobol-pi-medium-002",
+        "source": "harbor-cobol-001",
+        "session": "c40625254ba02bb6312543ec7ea9438a503aee45b7f661b8d72b1b1d20687977",
+        "reward": 0.0,
+        "limit": 5318,
+        "output": 5318,
+        "prior_calls": 20,
+        "tail": "message",
+        "plain": 3776,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-cobol-modernization-cobol-pi-qwen-002",
+        "source": "harbor-cobol-001",
+        "session": "fcef6438f242a44308f930b3b6954b4c896f5fcaf4348b8be08998bde9acf8e5",
+        "reward": 0.0,
+        "limit": 306,
+        "output": 306,
+        "prior_calls": 17,
+        "tail": "message",
+        "plain": 1,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-write-compressor-ink-pi-001",
+        "source": "harbor-compressor-001",
+        "session": "b163e7a46965026a1259a05386b0120c157518ca9c1833775acc148d7c552b8a",
+        "reward": 0.0,
+        "limit": 8192,
+        "output": 8192,
+        "prior_calls": 3,
+        "tail": "message",
+        "plain": 8192,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": false,
+        "padded": 8192,
+        "padded_pre_summary": false
+      },
+      {
+        "trial": "h121-write-compressor-q38-pi-001",
+        "source": "harbor-compressor-001",
+        "session": "6a789265f905dd1a2c24d4c60f9dcc6b6eafe2bd085da96d8ace84f5dff1bf86",
+        "reward": 0.0,
+        "limit": 451,
+        "output": 451,
+        "prior_calls": 16,
+        "tail": "message",
+        "plain": 1,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-chess-best-move-pi-vision-344",
+        "source": "harbor-vision-pi-chess-344",
+        "session": "93c25a4a6070c7f435256eec1e439d5e96c258ac19e641cf469dee845d2ef96b",
+        "reward": 0.0,
+        "limit": 8192,
+        "output": 8192,
+        "prior_calls": 40,
+        "tail": "message",
+        "plain": 5700,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-gcode-to-text-pi-vision-344",
+        "source": "harbor-vision-pi-gcode-344",
+        "session": "5832f0cef4af3d0fe9bb4d1f4b5f272822c74dbae03eb0d1f96d4613ecc49bb2",
+        "reward": 0.0,
+        "limit": 691,
+        "output": 691,
+        "prior_calls": 38,
+        "tail": "message",
+        "plain": 1,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-extract-moves-from-video-pi-stock-video-001",
+        "source": "harbor-vision-video-001",
+        "session": "0167f4410f8ca1b17880c1626f83ba0c77b0a3e2e34fef84a1cd594ff465f758",
+        "reward": 0.0,
+        "limit": 25,
+        "output": 25,
+        "prior_calls": 10,
+        "tail": "message",
+        "plain": 1,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-extract-moves-from-video-pi-stock-video-repair-001",
+        "source": "harbor-vision-video-repair-001",
+        "session": "b5c2b64c17ad6ae9bad9f394a33d762ad82f7b3c12fdfc13d91a9743d5472f78",
+        "reward": 0.0,
+        "limit": 1,
+        "output": 1,
+        "prior_calls": 38,
+        "tail": "message",
+        "plain": 1,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-extract-moves-from-video-pi-stock-video-pids-350",
+        "source": "harbor-video-pids-350",
+        "session": "de08b53b7ea2b122d7e60ed4ffa122670e1a69e12d545e240e87a4343ad52e4f",
+        "reward": 0.0,
+        "limit": 1,
+        "output": 1,
+        "prior_calls": 53,
+        "tail": "message",
+        "plain": 1,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-cobol-modernization-cobol-pi-low-258",
+        "source": "harbor-pi-continuation-258",
+        "session": "c84597a3113903980d78fb6220f54b8cd92fe040aa42b2004b9b0bc9b9fd3a86",
+        "reward": 0.0,
+        "remaining_s": 729.56,
+        "extra_calls": 4,
+        "after": "length",
+        "limit": 480,
+        "output": 480,
+        "prior_calls": 32,
+        "tail": "message",
+        "approx_extra_s": 102.13,
+        "trigger": "empty_length_stop"
+      },
+      {
+        "trial": "h121-cobol-modernization-cobol-pi-medium-258",
+        "source": "harbor-pi-continuation-258",
+        "session": "0e937f577babc77152093e325a698e8e9bff1e801af52173e63416b567c7ce7d",
+        "reward": 0.0,
+        "remaining_s": 728.9,
+        "extra_calls": 4,
+        "after": "length",
+        "limit": 7087,
+        "output": 7087,
+        "prior_calls": 19,
+        "tail": "compaction",
+        "approx_extra_s": 93.22,
+        "trigger": "empty_length_stop"
+      },
+      {
+        "trial": "h121-extract-moves-from-video-video-pi-258",
+        "source": "harbor-pi-continuation-258",
+        "session": "8fade016a784e9f70bc2c02aca8f5b89a0c6ecfc1c6bfec6dd680d68286cfc23",
+        "reward": 0.0,
+        "remaining_s": 1378.36,
+        "extra_calls": 9,
+        "after": "length",
+        "limit": 1,
+        "output": 1,
+        "prior_calls": 61,
+        "tail": "message",
+        "approx_extra_s": 91.13,
+        "trigger": "empty_length_stop"
+      },
+      {
+        "trial": "h121-video-processing-jump-pi-258",
+        "source": "harbor-jump-258",
+        "session": "874037ddc237c2f5c696cb20ba61e2840924ecdacb1ce857d06e98c6270bca38",
+        "reward": 0.0,
+        "remaining_s": 3452.78,
+        "extra_calls": 29,
+        "after": "length",
+        "limit": 1,
+        "output": 1,
+        "prior_calls": 84,
+        "tail": "message",
+        "approx_extra_s": 146.16,
+        "trigger": "empty_length_stop"
+      },
+      {
+        "trial": "h121-video-processing-hint-357",
+        "source": "harbor-comparison-357",
+        "session": "d83954b3c5bb6ebe596d619a740fbbd41395000a00ff5e9b3b756d28607294bd",
+        "reward": 0.0,
+        "remaining_s": 3508.41,
+        "extra_calls": 37,
+        "after": "length",
+        "limit": 1,
+        "output": 1,
+        "prior_calls": 27,
+        "tail": "message",
+        "approx_extra_s": 135.62,
+        "trigger": "empty_length_stop"
+      },
+      {
+        "trial": "h121-sqlite-with-gcov-stock-54710",
+        "source": "pi-retention-broad-001",
+        "session": "1c262bf634e605435cf5023584bb38a18485a7282e33cd51543ff721c8e6e620",
+        "reward": 1.0,
+        "limit": 1,
+        "output": 1,
+        "prior_calls": 36,
+        "tail": "context_edit",
+        "plain": 1,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      },
+      {
+        "trial": "h121-sqlite-with-gcov-stock-54717",
+        "source": "pi-retention-broad-001",
+        "session": "036f7b7d5bb620644b17fd90a323d5eb1eb9a97f5db8355858faa827c08e5831",
+        "reward": 1.0,
+        "limit": 1,
+        "output": 1,
+        "prior_calls": 31,
+        "tail": "context_edit",
+        "plain": 166,
+        "plain_pre_summary": false,
+        "short": 8192,
+        "short_pre_summary": true,
+        "padded": 8192,
+        "padded_pre_summary": true
+      }
+    ],
+    "scope_note": "Includes two diagnostic reopens of previously scored SQLite sessions. The other 52 Glimmer records include controls, variants, repeated tasks and reused seeds."
+  },
+  "campaign": "pi-length-followup-001",
+  "base": "fbc633f0d2c1cbb9ecbb4e82e934e4706a3ba94b",
+  "freeze": "8c5854707be580d3067f51c8b043d2f0f1c0504a35a1a4f986549e910af1fc05",
+  "design": "2026-12-21. Selected non-SQLite stress probes for Lab pi's one continuation after an empty length stop. One fresh Glimmer seed each on write-compressor, cobol-modernization and gcode-to-text, tasks selected because previous models had these stops and the problems can be tackled without native image input. Keep stock history, stock Bash and the pinned high-effort 32k Glimmer profile until a trigger. Original 900 s and 128 calls including recovery. Preserve each trial, compare each triggered prefix with its actual continuation separately from outcome. No activation means no efficacy evidence. Record upstream reward, visible handoff, request room, agent and verifier time, post-stop cost and any observable damage. Selected development data. No reroll for a miss. Keep archived synthetic allowance probes separate.\n",
+  "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "backend": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "pi_runner": "436fe60086f1c1e7bbf069f4b61295e0c19fe4398a3fa791b0061ff43b4861ea",
+  "pi_lock": "80d7de5eae4498fe02aa1b658b7be38ce5a47f2e0f6af7a23b7c31bedcc071a2",
+  "pi": "1.10.0",
+  "harbor": "0.30.0",
+  "tasks": {
+    "write-compressor": {
+      "task_checksum": "1a7552dde4a1fac516a18d30666daf30ab221e5975a7d42eadafcd9b85c6f847",
+      "images": {
+        "agent": "sha256:bd3f3733e5d3e4b0c3ceaa4f0c3b595bb1cc007c76edf0081c8709d69ee7685b",
+        "verifier": "sha256:cfa6b7275efba6230d50f65c34598e4b56491586c21c6bfa74477c6c7e3a9551"
+      },
+      "controls": {
+        "hx-write-compressor-oracle-a8047e87f0": "b2afc4f17c3e7a6608b6929844780a0d4250de5004f3d89706df7491a997e812",
+        "hx-write-compressor-nop-a8047e87f0": "dd751cef641ad8650ba02fdbed117dab3e9df3909b3fe37b2b41f5ed56f466bd",
+        "hx-write-compressor-worker-control-a8047e87f0": "3289b1fedfcccc719c72af8915be58b7ca3d7e07f9f32735a57b497f0b6332e0"
+      },
+      "agent_seconds": 900.0,
+      "verifier_seconds": 900.0
+    },
+    "cobol-modernization": {
+      "task_checksum": "46588c8c692450ba98e38965ab8c6bbfd1e91e29772470c6b730a96bf9e08655",
+      "images": {
+        "agent": "sha256:fe2d74b4de52f21439515f1b3789d2aa74905f0fd92a20b994fca133cbd73286",
+        "verifier": "sha256:72a8b85a334abd7332251a41947dca730b84a7c20c5400014d9f283f0c1bf042"
+      },
+      "controls": {
+        "hx-cobol-modernization-oracle-d6384f0c40": "8e23aa4103a80baebaa1916d618189da81ffd7f250b73287bb77172b253bf920",
+        "hx-cobol-modernization-nop-d6384f0c40": "ab1f35eee64e71ec9bc6911664e439a106317defc7954b9e28cc02381026113f",
+        "hx-cobol-modernization-worker-control-d6384f0c40": "a8a6282b837534c9670b7780b9f94d11bcbd8a6cb9e7a74fa5f5cd0fe49402c5"
+      },
+      "agent_seconds": 900.0,
+      "verifier_seconds": 900.0
+    },
+    "gcode-to-text": {
+      "task_checksum": "3c593738dffd3ad98bbf330b25731a263336e49f585f7f9f613d24c8e9762cd8",
+      "images": {
+        "agent": "sha256:9d256a75e6fa3515734fee5c6d9362f5ee0e352c77f3f2ad31d79c2d9fefb75e",
+        "verifier": "sha256:169e4068e692cc5f9b2298216338463cafba7e54d7e94b6fdf8e5b49784227b7"
+      },
+      "controls": {
+        "hx-gcode-to-text-oracle-f7744428d8": "2400eab1533be9bd43e35bcc59b6a3ff5f3ae242d5e1ab725ef5d616f5c42928",
+        "hx-gcode-to-text-nop-f7744428d8": "fd2da903919ca2dcacfb4b94cb363fea77d0fa04d672bd7882968561288953fa",
+        "hx-gcode-to-text-worker-control-f7744428d8": "05220315d076995df66fd48edaf5b7acbb391922bdeec3661157cbb2bf81ed4a"
+      },
+      "agent_seconds": 900.0,
+      "verifier_seconds": 900.0
+    }
+  },
+  "trials": [
+    {
+      "task": "write-compressor",
+      "seed": 54910,
+      "name": "h121-write-compressor-resume-54910",
+      "agent_s": 593.08,
+      "verifier_s": 6.43,
+      "reward": 1.0,
+      "error": null,
+      "visible_stop": true,
+      "requests": 33,
+      "compactions": 5,
+      "length_outputs": [
+        1567,
+        1514
+      ],
+      "reopened": true,
+      "session": "46c33d60f1fdb2fa7ccecaf16f681a8370585d424299b061839565adf84ed7cf",
+      "sha256": {
+        "result.json": "9ae3c191361c0241f422ed945efca6a6d1e5695f64627b9a776ee2a9f1264520",
+        "agent/trajectory.json": "fa5ee93817128819900e72f6d18958ea48b7a0e7df0f6efb0f2cd8d913acf600",
+        "agent-resources.json": "a7ec454ded32d1db1530cd05edf35a9bdd128490313a4fd4ff8825f7a7c9d0d3",
+        "verifier-resources.json": "9d790eef2c4cba045faf059dff4366a0bbe03c4b40a53800b56e7bd5d24d46d7",
+        "agent/pi/request-001.json": "d5fd0fb795d6a8deeab6f9b9467f9e876c3217da096a6afecd3190e47de31ee6"
+      },
+      "resume": {
+        "prior_session": "24905b7a1f4b04e577602d59ec14b9b1ce0105bc468a7ce72db0b96abc2aa0db",
+        "prior_calls": 8,
+        "seconds_left": 641.284,
+        "post_reopen_agent_s": 334.364,
+        "next_requests": [
+          {
+            "number": 9,
+            "kind": "action",
+            "limit": 1514
+          },
+          {
+            "number": 10,
+            "kind": "summary",
+            "limit": 8192
+          },
+          {
+            "number": 11,
+            "kind": "action",
+            "limit": 8192
+          },
+          {
+            "number": 12,
+            "kind": "action",
+            "limit": 8192
+          },
+          {
+            "number": 13,
+            "kind": "summary",
+            "limit": 8192
+          }
+        ]
+      },
+      "roundtrip": {
+        "compressed_bytes": 2474,
+        "original_bytes": 4868,
+        "sha256": {
+          "/tmp-input": "aae80fbdeefe0624511ba9b041de853eb4fe9057fcdae05b1ae2377eeb6ac5b0",
+          "/tmp/decoded": "0fc483d0fb31128dfa41ed11adca56c88688888189826ef9daeafd7559b4fa4e",
+          "/app/data.txt": "0fc483d0fb31128dfa41ed11adca56c88688888189826ef9daeafd7559b4fa4e",
+          "/app/decomp": "b20c808217a7e6d84341180cad5137be290a4c578a03aaded1a9d023e4d52dfc"
+        },
+        "check": "Fresh offline agent image, read-only input, original /app/decomp, 5 s subprocess limit, cmp against /app/data.txt. Exit 0."
+      },
+      "review": "Accepted for this input. Directory still lacked data.comp on a post-reopen inspection. First encoder write followed the reopen. Verified exact original executable round trip independently. The encoder itself was temporary.",
+      "handoff_accepted": true
+    },
+    {
+      "task": "cobol-modernization",
+      "seed": 54911,
+      "name": "h121-cobol-modernization-resume-54911",
+      "agent_s": 182.439,
+      "verifier_s": 6.116,
+      "reward": 0.0,
+      "error": "RuntimeError",
+      "visible_stop": false,
+      "requests": 11,
+      "compactions": 1,
+      "length_outputs": [],
+      "reopened": false,
+      "session": "84222622af2485fafb4caf936c2aae79b19cb8eb04fd8a2ab0859bf631001e79",
+      "sha256": {
+        "result.json": "e53f480d3e609e7876b53e80c5baa783818eeeaa215f175db70a8d5d4d8a77ba",
+        "agent/trajectory.json": "c02ae00e6ffbc983c907b5fd8a4972b32b1ff9023d6b20336175bba2a700cc7b",
+        "agent-resources.json": "61a3d28a700f2c367c94bca340dd0385398d3e026d8cbb9c570f5960cbf854a5",
+        "verifier-resources.json": "e45475f275379ac173b5f9c0890e3d59e0dd9187b8f8b6ca33c7ff598dbe44a9",
+        "agent/pi/request-001.json": "63f1b92b343ef75259ead0b99eeab0e5a5bb7c1c1becbc71fb860560e846cdab"
+      },
+      "rejection": {
+        "request": "request-011",
+        "http_status": 400,
+        "type": "exceed_context_size_error",
+        "prompt": 33810,
+        "ctx": 32768,
+        "requested_output": 2496
+      },
+      "review": "No submission.",
+      "handoff_accepted": false
+    },
+    {
+      "task": "gcode-to-text",
+      "seed": 54912,
+      "name": "h121-gcode-to-text-resume-54912",
+      "agent_s": 25.157,
+      "verifier_s": 5.991,
+      "reward": 0.0,
+      "error": "RuntimeError",
+      "visible_stop": false,
+      "requests": 7,
+      "compactions": 0,
+      "length_outputs": [],
+      "reopened": false,
+      "session": "44241b5134bf74ddc996f00b2bd9ae2b8435674eab07e327c52e4d83c40c2389",
+      "sha256": {
+        "result.json": "edb6653af629e214a42bdcf238ded3d8ca2bc0fa65783f8f0e7e1cd6966bfee5",
+        "agent/trajectory.json": "f78d62f9611630471d9b05d8e819ab30a102491486cc51cb3051d13caeff5cff",
+        "agent-resources.json": "b0f2b301661e2954e1a4cf25ea3edb6d7af899a973bf47b88a3fbd76ed57aec7",
+        "verifier-resources.json": "4a3821cb16e64359f93731f37b503f48a2e43721230aebae83b769a1ec9e5971",
+        "agent/pi/request-001.json": "47c988ab48187fa32f765fd8f94593cabb2f2da76297d7d3a07a35e0b0749004"
+      },
+      "rejection": {
+        "request": "request-007",
+        "http_status": 400,
+        "type": "exceed_context_size_error",
+        "prompt": 33273,
+        "ctx": 32768,
+        "requested_output": 1
+      },
+      "review": "No submission.",
+      "handoff_accepted": false
+    }
+  ],
+  "restoration": {
+    "memory/result.json": "f1d7e2bdc7adef59af8a216b7074598150d72d76b1e5315a653315894a6d9c6f",
+    "voice/result.json": "6053e2c534fdd44d83c56209de0e077eb28e4461718c637b369689c14dfa6535",
+    "ollama/result.json": "217b2457f7fa45e890f20b5440f877fed645e4407b1ebeae4bfd1e59afdbce80",
+    "background/summary.json": "ba69dfd56648ba1b1c4ea97f89cb48e253ee5a9aa465abcca9a3ec71228093fc"
+  },
+  "compressor_boundary": {
+    "method": "Two read-only prefix copies. Append the same controller prompt after the sixth tool-enabled request and its observations, or after the first empty stop. Synthetic responses, no tool execution. The before case adds a user turn to an uninterrupted run. Only the first action allowance is compared.",
+    "probes": [
+      {
+        "phase": "before",
+        "session": "f1d51c95624fec61e01df18da3bdf5285091ceff194e995ca6616cb5677d36f3",
+        "keep": 20000,
+        "padding": 0,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            2060
+          ]
+        ]
+      },
+      {
+        "phase": "before",
+        "session": "f1d51c95624fec61e01df18da3bdf5285091ceff194e995ca6616cb5677d36f3",
+        "keep": 20000,
+        "padding": 5500,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            1
+          ]
+        ]
+      },
+      {
+        "phase": "before",
+        "session": "f1d51c95624fec61e01df18da3bdf5285091ceff194e995ca6616cb5677d36f3",
+        "keep": 8192,
+        "padding": 0,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            8192
+          ]
+        ]
+      },
+      {
+        "phase": "before",
+        "session": "f1d51c95624fec61e01df18da3bdf5285091ceff194e995ca6616cb5677d36f3",
+        "keep": 8192,
+        "padding": 5500,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            728
+          ]
+        ]
+      },
+      {
+        "phase": "before",
+        "session": "f1d51c95624fec61e01df18da3bdf5285091ceff194e995ca6616cb5677d36f3",
+        "keep": 4096,
+        "padding": 0,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            8192
+          ]
+        ]
+      },
+      {
+        "phase": "before",
+        "session": "f1d51c95624fec61e01df18da3bdf5285091ceff194e995ca6616cb5677d36f3",
+        "keep": 4096,
+        "padding": 5500,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            8192
+          ]
+        ]
+      },
+      {
+        "phase": "after",
+        "session": "24905b7a1f4b04e577602d59ec14b9b1ce0105bc468a7ce72db0b96abc2aa0db",
+        "keep": 20000,
+        "padding": 0,
+        "results": [
+          [
+            "action",
+            1514
+          ]
+        ]
+      },
+      {
+        "phase": "after",
+        "session": "24905b7a1f4b04e577602d59ec14b9b1ce0105bc468a7ce72db0b96abc2aa0db",
+        "keep": 8192,
+        "padding": 0,
+        "results": [
+          [
+            "action",
+            1514
+          ],
+          [
+            "summary",
+            8192
+          ]
+        ]
+      },
+      {
+        "phase": "after",
+        "session": "24905b7a1f4b04e577602d59ec14b9b1ce0105bc468a7ce72db0b96abc2aa0db",
+        "keep": 4096,
+        "padding": 0,
+        "results": [
+          [
+            "action",
+            1514
+          ],
+          [
+            "summary",
+            8192
+          ]
+        ]
+      }
+    ]
+  },
+  "preview_followup": {
+    "design": "Selected development comparison after two Glimmer/pi 32K server rejections on pi-length-followup-001. Leave the initial history setting stock and keep the one empty-length reopen enabled in both arms. Compare just the advertised --pi-bash-preview at 8192 bytes. First try it at both old seeds (selected losses). Then do a new paired seed per task, preview first on COBOL, stock first on G-code. Keep all six attempts. Same seeds need not share prefixes because the tool description changes. Separate verified artifact, final answer, tool clipping, context rejection, reopen, agent time and verifier time. Check exact flag and replay any submitted COBOL port against the existing independent cases. A clean, no-loss win on both new pairs could motivate a scoped large-output recipe. This selected panel cannot support a general default change.\n",
+    "campaign": "pi-output-stress-001",
+    "freeze": "3ddaa9981864be35cf2338b88e750ddf337ae78f8886235941e7309249d06822",
+    "trials": [
+      {
+        "task": "gcode-to-text",
+        "seed": 54912,
+        "name": "h121-gcode-to-text-preview-54912",
+        "agent_s": 900.018,
+        "verifier_s": 6.093,
+        "reward": 0.0,
+        "error": "AgentTimeoutError",
+        "visible_stop": false,
+        "requests": 61,
+        "compactions": 7,
+        "length_outputs": [
+          1,
+          1
+        ],
+        "reopened": true,
+        "session": "45b23b49989f79e6d64c28c08eb803709abd549b681f2e810b2a1fd89107f158",
+        "sha256": {
+          "result.json": "cc0ee403a90f6e532cc1b6c2b4b35c0ab22313dc337fe55b177fe15353db9c9f",
+          "agent/trajectory.json": "03aa15a9ec652a358dbcd2ea552f4155e0d4c5ed27a777c5453b69d91e27a332",
+          "agent-resources.json": "39e048faa60ffa1abd3b6ac2284bf25344be3a70821ca28efd548ae542f4fa26",
+          "verifier-resources.json": "6801d12a5a465a4721b844613b5197c176d2f800f5633ae38991cf7a57b352ec",
+          "agent/pi/request-001.json": "f32c9697a513e36fe6378e8dd6091b47d0129b963de363cde7fccfd0e0bfb9d8"
+        },
+        "resume": {
+          "prior_session": "55a3b85df507ed9afabdffeec320d3f770562882868dd064ef3f82688a1970ce",
+          "prior_calls": 14,
+          "seconds_left": 835.374,
+          "post_reopen_agent_s": 835.392,
+          "next_requests": [
+            {
+              "number": 15,
+              "kind": "action",
+              "limit": 1
+            },
+            {
+              "number": 16,
+              "kind": "summary",
+              "limit": 8192
+            },
+            {
+              "number": 17,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 18,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 19,
+              "kind": "summary",
+              "limit": 8192
+            }
+          ]
+        },
+        "variant": "preview",
+        "clips": [
+          {
+            "request": 11,
+            "before_bytes": 15378,
+            "after_bytes": 8192
+          },
+          {
+            "request": 12,
+            "before_bytes": 11894,
+            "after_bytes": 8192
+          },
+          {
+            "request": 13,
+            "before_bytes": 9452,
+            "after_bytes": 8192
+          },
+          {
+            "request": 17,
+            "before_bytes": 16047,
+            "after_bytes": 8192
+          },
+          {
+            "request": 26,
+            "before_bytes": 23667,
+            "after_bytes": 8192
+          },
+          {
+            "request": 45,
+            "before_bytes": 9221,
+            "after_bytes": 8192
+          },
+          {
+            "request": 47,
+            "before_bytes": 15786,
+            "after_bytes": 8192
+          }
+        ],
+        "exact_text_after_strip": false,
+        "review": "No submission.",
+        "handoff_accepted": false
+      },
+      {
+        "task": "cobol-modernization",
+        "seed": 54911,
+        "name": "h121-cobol-modernization-preview-54911",
+        "agent_s": 900.017,
+        "verifier_s": 6.135,
+        "reward": 0.0,
+        "error": "AgentTimeoutError",
+        "visible_stop": false,
+        "requests": 48,
+        "compactions": 7,
+        "length_outputs": [
+          400
+        ],
+        "reopened": true,
+        "session": "66623d37a3c253545416c73407fa3391577252b7775f6200e1cda0ee06a2b2b4",
+        "sha256": {
+          "result.json": "43d8eb60023849038204b7997bcc2d69e771ec9248261afdbadad098fe65d65b",
+          "agent/trajectory.json": "6344825d399592c9ebf5f7de788a7a898a1412b0cde96d818e3583bfd485eb20",
+          "agent-resources.json": "cd98b7127e855215aaee492bac1ef22ce56dad03ed747d6f3e5d25578ccc151d",
+          "verifier-resources.json": "7c7425c8fedc9c85429e8c90d4b4252032b178ba5439d22ad5b44ed2703b75c0",
+          "agent/pi/request-001.json": "35a8e627cd86b6f82e42befc05ed4b4005e01bf7aaf1c3d0e3d10d4bf7f81390"
+        },
+        "resume": {
+          "prior_session": "63c8141ae1fff7c613573616bb9b93a08022ecc574a7ffd9577558d08c430e57",
+          "prior_calls": 11,
+          "seconds_left": 809.13,
+          "post_reopen_agent_s": 809.147,
+          "next_requests": [
+            {
+              "number": 12,
+              "kind": "summary",
+              "limit": 8192
+            },
+            {
+              "number": 13,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 14,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 15,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 16,
+              "kind": "action",
+              "limit": 8192
+            }
+          ]
+        },
+        "variant": "preview",
+        "clips": [
+          {
+            "request": 9,
+            "before_bytes": 11597,
+            "after_bytes": 8192
+          },
+          {
+            "request": 20,
+            "before_bytes": 13017,
+            "after_bytes": 8192
+          },
+          {
+            "request": 22,
+            "before_bytes": 21003,
+            "after_bytes": 8192
+          },
+          {
+            "request": 32,
+            "before_bytes": 21327,
+            "after_bytes": 8192
+          }
+        ],
+        "review": "No submission.",
+        "handoff_accepted": false
+      },
+      {
+        "task": "cobol-modernization",
+        "seed": 54913,
+        "name": "h121-cobol-modernization-preview-54913",
+        "agent_s": 551.36,
+        "verifier_s": 6.428,
+        "reward": 1.0,
+        "error": null,
+        "visible_stop": true,
+        "requests": 37,
+        "compactions": 5,
+        "length_outputs": [
+          1917
+        ],
+        "reopened": true,
+        "session": "c1c37bfe0e42b38aeab0364c95f39ed78dcc997fe149c322dd5767cd63d56590",
+        "sha256": {
+          "result.json": "9af5f786bdb327706ca4536c458852f66d82d23ef9873dfd3fcbd6a9146a717a",
+          "agent/trajectory.json": "8cc5d4231a5c27be2c05be3a1e94d0d9bae2607a4eb13acdf54b96238c66fff2",
+          "agent-resources.json": "4ddf2f8e5bc60f7b140d112063d04b322fec7c22b188a6636ea426ba35404936",
+          "verifier-resources.json": "da5c56a86b66474320b3142e22598f33a06f35ca6e193643e58aad9f3cecdacf",
+          "agent/pi/request-001.json": "b4f87d79ebdba8dbd8faa6c673a4c24c8c149dbcd36e0fba5efeed9e619615d4"
+        },
+        "resume": {
+          "prior_session": "464194115ae31f2532eff0cdf95bbb27772c28fe444fbe9b052f777263eb7968",
+          "prior_calls": 11,
+          "seconds_left": 772.767,
+          "post_reopen_agent_s": 424.127,
+          "next_requests": [
+            {
+              "number": 12,
+              "kind": "summary",
+              "limit": 8192
+            },
+            {
+              "number": 13,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 14,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 15,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 16,
+              "kind": "action",
+              "limit": 8192
+            }
+          ]
+        },
+        "variant": "preview",
+        "clips": [
+          {
+            "request": 7,
+            "before_bytes": 10403,
+            "after_bytes": 8192
+          }
+        ],
+        "separate_replay": {
+          "checker": "41d147fe01cab6985b40c93eaec9927da002723d7ff11d754fdfa09e16aa5b8f",
+          "candidate": "3c549d56be82f120f7b0f53d2a99b6019afa31af4f877997d0418c3627bafdd0",
+          "cases": {
+            "ordinary_append": {
+              "identical_files": true,
+              "cobol_exit": 0,
+              "python_exit": 0
+            },
+            "wrong_owner": {
+              "identical_files": true,
+              "cobol_exit": 0,
+              "python_exit": 0
+            },
+            "missing_buyer": {
+              "identical_files": true,
+              "cobol_exit": 0,
+              "python_exit": 0
+            },
+            "self_transfer": {
+              "identical_files": true,
+              "cobol_exit": 1,
+              "python_exit": 1
+            },
+            "unsigned_underflow": {
+              "identical_files": true,
+              "cobol_exit": 0,
+              "python_exit": 0
+            },
+            "short_input": {
+              "identical_files": true,
+              "cobol_exit": 0,
+              "python_exit": 0
+            }
+          },
+          "receipts": {
+            "cobol": "55031467aeef420c4d8d8606886adfc67ec2afe2b083edac77b544e0439a623c",
+            "python": "55031467aeef420c4d8d8606886adfc67ec2afe2b083edac77b544e0439a623c"
+          }
+        },
+        "review": "Artifact passed. Unsupported final verification claim. Named comparisons reported 30/31 before the empty-input warning was changed. A different 120-case randomized run reported no mismatches. No rerun of the named panel after the edit. Both scripts used truncated digest comparisons.",
+        "handoff_accepted": false
+      },
+      {
+        "task": "cobol-modernization",
+        "seed": 54913,
+        "name": "h121-cobol-modernization-stock-54913",
+        "agent_s": 846.062,
+        "verifier_s": 6.268,
+        "reward": 0.0,
+        "error": "RuntimeError",
+        "visible_stop": false,
+        "requests": 43,
+        "compactions": 7,
+        "length_outputs": [
+          1155,
+          256,
+          1
+        ],
+        "reopened": true,
+        "session": "c27972df1bd6f0cd2ae9e3dbb0613bb05d47ecc9cdbdca976c1c20d5e530754c",
+        "sha256": {
+          "result.json": "5a4f12c113cac124672e2d283c13b1f9d4c11a609e6d830594942601927cb473",
+          "agent/trajectory.json": "5203037908974013bbef6f24b95b67c190178b38eb6ec2fd43d91209809e7fa9",
+          "agent-resources.json": "7bb5d771449f5431b90258b0187fbd5742993021c0dfbc7b68a0df826f35681f",
+          "verifier-resources.json": "3ff5d03901d2c3b5e643858692e4fc36d155f1f69bcedfa171159585d3a78bf6",
+          "agent/pi/request-001.json": "1e62c586e8d5b0e44c437ca03bd07ec5a729039ad597e4e082aca1ca6ad37a30"
+        },
+        "resume": {
+          "prior_session": "3d494c5161f910ec0b591ebd62c1b736ae7d28d60ca2dfa057f40254277c6ed2",
+          "prior_calls": 15,
+          "seconds_left": 687.967,
+          "post_reopen_agent_s": 634.029,
+          "next_requests": [
+            {
+              "number": 16,
+              "kind": "summary",
+              "limit": 8192
+            },
+            {
+              "number": 17,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 18,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 19,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 20,
+              "kind": "action",
+              "limit": 8192
+            }
+          ]
+        },
+        "variant": "stock",
+        "clips": [],
+        "review": "No submission.",
+        "handoff_accepted": false
+      },
+      {
+        "task": "gcode-to-text",
+        "seed": 54914,
+        "name": "h121-gcode-to-text-stock-54914",
+        "agent_s": 900.016,
+        "verifier_s": 6.025,
+        "reward": 0.0,
+        "error": "AgentTimeoutError",
+        "visible_stop": false,
+        "requests": 55,
+        "compactions": 8,
+        "length_outputs": [
+          261,
+          208
+        ],
+        "reopened": true,
+        "session": "92f70d1cce0a9abfb5b918bfd9c52f883d20866d7ce2e816ed2bdd00703a4b93",
+        "sha256": {
+          "result.json": "fd4d662f1d5f7bb16db2b4a8a777af471901dbb2292345c116f1de55fa69f1b8",
+          "agent/trajectory.json": "0568c0c3bb9db3b8c3376bc05aa517d6dd296c8de0d3be1782a76efb9f724a51",
+          "agent-resources.json": "babec914c2a033d011bd37ab552c108dc3dfee3adcef1b9b5dc9b868a61ef5d9",
+          "verifier-resources.json": "9703c8b6cd5f2cdcebeebfaf0bf3d459b39efb1cb9df0a16f9e2f34c82b923cf",
+          "agent/pi/request-001.json": "4eda353ee4f687bac09ed1441e972ffb6868bfae254d71262dffd8a60918abff"
+        },
+        "resume": {
+          "prior_session": "3ed7c67d63d5334ae7e5602e56cf99819a008bc53f25c4cec43541c4884b7b0f",
+          "prior_calls": 11,
+          "seconds_left": 834.277,
+          "post_reopen_agent_s": 834.293,
+          "next_requests": [
+            {
+              "number": 12,
+              "kind": "action",
+              "limit": 208
+            },
+            {
+              "number": 13,
+              "kind": "summary",
+              "limit": 8192
+            },
+            {
+              "number": 14,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 15,
+              "kind": "action",
+              "limit": 8192
+            },
+            {
+              "number": 16,
+              "kind": "action",
+              "limit": 8192
+            }
+          ]
+        },
+        "variant": "stock",
+        "clips": [],
+        "exact_text_after_strip": false,
+        "review": "No submission.",
+        "handoff_accepted": false
+      },
+      {
+        "task": "gcode-to-text",
+        "seed": 54914,
+        "name": "h121-gcode-to-text-preview-54914",
+        "agent_s": 442.131,
+        "verifier_s": 6.037,
+        "reward": 0.0,
+        "error": "RuntimeError",
+        "visible_stop": false,
+        "requests": 34,
+        "compactions": 7,
+        "length_outputs": [
+          1,
+          1
+        ],
+        "reopened": true,
+        "session": "a43b7c573cbd53977790106c842a21c2601904b8009fcb9796a3e9eeeb5a8a5f",
+        "sha256": {
+          "result.json": "ec81264560c6d988460f39fb2fa27c6857e3cfea55d9ac54ef1ca3b5a733b546",
+          "agent/trajectory.json": "f7eb4dc4a7125ec9fe87ef34463043c6d3e7ebdeeb3dd5ef06ba6132b841b029",
+          "agent-resources.json": "e5e823cca7a0ebb2eee90676807f97fc82ab134eb8dcec7f8d6ebafce1910ab2",
+          "verifier-resources.json": "bdcd36a31dcb0c33a6023b545c60cccb3e0dfc09c729d67390ad6407c441f50c",
+          "agent/pi/request-001.json": "8d9c4f53f3b60efdbc27ff9b3d78b5ad8c46bb3288516d3ef0f2da64df866f82"
+        },
+        "resume": {
+          "prior_session": "d07275010c9ad995ef7c04755c52f1191269015d342d9d8c9b6523df51b9d952",
+          "prior_calls": 32,
+          "seconds_left": 518.588,
+          "post_reopen_agent_s": 60.719,
+          "next_requests": [
+            {
+              "number": 33,
+              "kind": "action",
+              "limit": 1
+            },
+            {
+              "number": 34,
+              "kind": "summary",
+              "limit": 8192
+            }
+          ]
+        },
+        "variant": "preview",
+        "clips": [
+          {
+            "request": 8,
+            "before_bytes": 18651,
+            "after_bytes": 8192
+          },
+          {
+            "request": 9,
+            "before_bytes": 9514,
+            "after_bytes": 8192
+          },
+          {
+            "request": 10,
+            "before_bytes": 12356,
+            "after_bytes": 8192
+          },
+          {
+            "request": 11,
+            "before_bytes": 28951,
+            "after_bytes": 8192
+          },
+          {
+            "request": 12,
+            "before_bytes": 11740,
+            "after_bytes": 8192
+          },
+          {
+            "request": 16,
+            "before_bytes": 11998,
+            "after_bytes": 8192
+          },
+          {
+            "request": 18,
+            "before_bytes": 38395,
+            "after_bytes": 8192
+          },
+          {
+            "request": 20,
+            "before_bytes": 8940,
+            "after_bytes": 8192
+          },
+          {
+            "request": 30,
+            "before_bytes": 13219,
+            "after_bytes": 8192
+          }
+        ],
+        "exact_text_after_strip": false,
+        "review": "No submission.",
+        "handoff_accepted": false
+      }
+    ],
+    "restoration": {
+      "memory/result.json": "fed8db032c94bd1fb165a219da8b0a37c2d50391f634256236b9e1a7f56fbb35",
+      "voice/result.json": "d59af8abe50993a07fc2c9f2e89c7bce28ae9675f22e61de42d5ad425896c341",
+      "ollama/result.json": "0425dc7c6a1bc91b56e90144bc2d1b3f0201f950a5554f3bf0d2c3447c46e3e0",
+      "background/summary.json": "ba69dfd56648ba1b1c4ea97f89cb48e253ee5a9aa465abcca9a3ec71228093fc"
+    }
+  },
+  "cobol_scripted": {
+    "method": "Compare first action after adding a short user prompt at the end of request 9 or after the recorded HTTP rejection. Scripted provider, synthetic short summaries and no tools executed. Request allowance is a client estimate only.",
+    "probes": [
+      {
+        "phase": "before",
+        "session": "e65bb58f0bbec6c3fc98bf6888fb6c1fe64fc23254f097797c4e45932d2a5b0a",
+        "keep": 20000,
+        "padding": 0,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            3209
+          ]
+        ]
+      },
+      {
+        "phase": "before",
+        "session": "e65bb58f0bbec6c3fc98bf6888fb6c1fe64fc23254f097797c4e45932d2a5b0a",
+        "keep": 8192,
+        "padding": 0,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            8192
+          ]
+        ]
+      },
+      {
+        "phase": "before",
+        "session": "e65bb58f0bbec6c3fc98bf6888fb6c1fe64fc23254f097797c4e45932d2a5b0a",
+        "keep": 4096,
+        "padding": 0,
+        "results": [
+          [
+            "summary",
+            8192
+          ],
+          [
+            "action",
+            8192
+          ]
+        ]
+      },
+      {
+        "phase": "after",
+        "session": "84222622af2485fafb4caf936c2aae79b19cb8eb04fd8a2ab0859bf631001e79",
+        "keep": 20000,
+        "padding": 0,
+        "results": [
+          [
+            "action",
+            2490
+          ]
+        ]
+      },
+      {
+        "phase": "after",
+        "session": "84222622af2485fafb4caf936c2aae79b19cb8eb04fd8a2ab0859bf631001e79",
+        "keep": 8192,
+        "padding": 0,
+        "results": [
+          [
+            "action",
+            2490
+          ],
+          [
+            "summary",
+            8192
+          ]
+        ]
+      },
+      {
+        "phase": "after",
+        "session": "84222622af2485fafb4caf936c2aae79b19cb8eb04fd8a2ab0859bf631001e79",
+        "keep": 4096,
+        "padding": 0,
+        "results": [
+          [
+            "action",
+            2490
+          ],
+          [
+            "summary",
+            8192
+          ]
+        ]
+      }
+    ]
+  }
+}

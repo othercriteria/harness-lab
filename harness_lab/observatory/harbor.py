@@ -205,6 +205,15 @@ class HarborSource(Evidence):
         index = pi.last_message_index(steps)
         if index is not None and pi.stop_reason(steps[index]) == "length":
             return "limit", "response length limit reached"
+        if index is not None and index == len(steps) - 1 and pi.stop_reason(steps[index]) == "error":
+            # The bridge saves the request before contacting the backend. Never
+            # attribute an earlier HTTP failure to a later, unrelated exit.
+            folder = self.child(root, "pi")
+            last = max(folder.glob("request-[0-9][0-9][0-9].json"), default=None)
+            if last and last.is_file() and not last.is_symlink():
+                receipt = last.with_suffix(".http-error.json")
+                if not receipt.is_symlink() and (reason := pi.rejected_prompt(self.read(receipt))):
+                    return "limit", reason
         return "harness", "pi final response incomplete"
 
     def config_path(self, root):
@@ -425,12 +434,20 @@ class HarborSource(Evidence):
             for i, step in enumerate(steps[first:end], first)
         ]
         if runner == "pi":
+            receipt = self.child(root, "pi") / "continuation.json"
+            resume = None if receipt.is_symlink() else pi.continuation(steps, self.read(receipt))
+            if resume:
+                summary["pi_continuation"] = resume
             ending = pi.ending(steps, totals) if summary.get("result_recorded") else None
             if ending:
                 summary["pi_ending"] = ending
             for number, event in enumerate(events, first + 1):
                 if pi.compaction(event["step"]):
                     event["pi_kind"] = "compaction"
+                elif pi.stop_reason(event["step"]) == "length":
+                    event["pi_kind"] = "length"
+                elif resume and number == resume["prompt_step"]:
+                    event["pi_kind"] = "reopen"
                 elif ending and ending["step"] == number:
                     event["pi_kind"] = ending["kind"]
             self.pi_previews(root, events)
