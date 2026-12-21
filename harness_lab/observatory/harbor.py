@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from harness_lab.observatory.exports import CLIMATE, export_review
 from harness_lab.observatory.server import (
     NAME,
     Evidence,
@@ -333,15 +334,14 @@ class HarborSource(Evidence):
                 guard = None
         if not (result or outcome or handoff or guard):
             return {}
-        failed_exports = []
-        if include_evidence and outcome.get("maintainer_stop"):
-            manifest = self.read(self.child(trial, "artifacts") / "manifest.json")
-            if isinstance(manifest, list):
-                failed_exports = [
-                    item["source"] for item in manifest
-                    if isinstance(item, dict) and item.get("status") == "failed"
-                    and isinstance(item.get("source"), str)
-                ]
+        exports = {"failed_exports": []}
+        if include_evidence:
+            contract = self.read(trial / "export-contract.json")
+            known = result.get("task_checksum") == CLIMATE["checksum"]
+            if contract or known or outcome.get("maintainer_stop"):
+                manifest = self.read(self.child(trial, "artifacts") / "manifest.json")
+                log, clipped = self.text(trial / "trial.log") if contract or known else ("", False)
+                exports.update(export_review(result, manifest, contract, "" if clipped else log))
         ctrf = cases = crash = None
         if include_evidence:
             verifier = self.child(trial, "verifier")
@@ -364,7 +364,7 @@ class HarborSource(Evidence):
         return {
             "result_recorded": bool(result),
             "host_guard": guard,
-            "failed_exports": failed_exports,
+            **exports,
             "maintainer_stop": outcome.get("maintainer_stop"),
             "upstream_reward": (result.get("verifier_result") or {})
             .get("rewards", {})

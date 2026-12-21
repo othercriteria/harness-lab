@@ -1078,3 +1078,71 @@ class HarborObservatoryTests(unittest.TestCase):
             self.assertEqual(data.run("smoke")["trials"], [])
             with self.assertRaises(ValueError):
                 data.trace("smoke", "run-a")
+
+
+class AlternativeExports(unittest.TestCase):
+    def test_group_is_bound_to_trial_and_absence_needs_the_engine_diagnostic(self):
+        from harness_lab.observatory.exports import CLIMATE, export_review
+
+        required, a, b = CLIMATE["paths"]
+        result = dict(
+            task_name=CLIMATE["task"],
+            task_checksum=CLIMATE["checksum"],
+            config={"artifacts": CLIMATE["paths"]},
+        )
+
+        def review(ok, unknown=(), contract=None):
+            rows = [
+                {"source": p, "status": "ok" if p in ok else "failed"}
+                for p in CLIMATE["paths"]
+            ]
+            log = "\n".join(
+                f"RuntimeError: Engine cp failed ('012345abcdef:{p}' -> '/tmp/out'): "
+                f"Error response from daemon: Could not find the file {p} in container 012345abcdef"
+                for p in CLIMATE["paths"]
+                if p not in ok and p not in unknown
+            )
+            before = json.dumps(rows)
+            report = export_review(result, rows, contract, log)
+            self.assertEqual(json.dumps(rows), before)
+            return report
+
+        for supplied in ([a], [b], [a, b], []):
+            report = review([required, *supplied])
+            group = report["export_choice"]
+            self.assertEqual(group["received"], supplied)
+            self.assertEqual(group["state"], "satisfied" if supplied else "missing")
+            self.assertEqual(
+                group["absent_alternatives"],
+                [p for p in (a, b) if p not in supplied and supplied],
+            )
+            self.assertFalse(report["failed_exports"])
+        self.assertEqual(review([a])["export_choice"]["missing_required"], [required])
+        for supplied in ([a], []):
+            report = review([required, *supplied], [b])
+            self.assertEqual(report["failed_exports"], [b])
+            self.assertEqual(report["export_choice"]["unresolved"], [b])
+            self.assertEqual(
+                report["export_choice"]["state"], "satisfied" if supplied else "unknown"
+            )
+        result["task_checksum"] = "a" * 64
+        self.assertNotIn("export_choice", review([a]))
+        contract = CLIMATE | {"checksum": result["task_checksum"]}
+        self.assertIn("export_choice", review([a], contract=contract))
+        result["config"] = {"artifacts": [a, b]}
+        self.assertNotIn("export_choice", review([a], contract=contract))
+
+    def test_transfer_failure_cannot_be_explained_by_another_container(self):
+        from harness_lab.observatory.exports import absent
+
+        prefix = "RuntimeError: Engine cp failed ('012345abcdef:/app/a' -> '/tmp/a'): "
+        detail = (
+            "Error response from daemon: Could not find the file /app/a in container "
+        )
+        for message in (
+            prefix + "permission denied",
+            prefix + detail + "abcdef123456",
+            detail + "012345abcdef",
+            prefix + detail + "012345abcdef\n" + prefix + "I/O error",
+        ):
+            self.assertFalse(absent("/app/a", message))

@@ -35,6 +35,12 @@ New Lab overlays use [Docker init](timing.md#agent-shutdown-on-the-reference-wor
 
 Keep the prepared task, image identities, harness, time limits and warmup consistent when comparing models. Save each arm’s original receipts. [Which clock ran out?](timing.md) · [Shared versus separate verification](verifier-modes.md)
 
+### Alternative files in a transfer
+
+For `modernize-scientific-stack`, Harbor attempts to collect the script and both dependency files. Either dependency file satisfies that part of the transfer. Observatory shows the choice separately from the script and from upstream reward. A failed copy counts as an absent alternative only with a matching final Docker missing-file diagnostic and another collected choice. Other copy errors remain visible, even when the choice was satisfied.
+
+The overlay's `one_of` list travels in `build/<task>/overlay.json`. The outer runner records the paths and task checksum in `export-contract.json` alongside the trial result. The original climate preparation has an explicit checksum binding in the reader. To review, compare that binding with `result.json`, then inspect `artifacts/manifest.json` and `trial.log`. A collected file can still have incorrect contents. The reader leaves Harbor’s manifest and grading untouched.
+
 ## Run one warm attempt per task
 
 On **Skaia only**, use the Lab dev shell with its configured storage roots, model weights, inference backend, GPU service controls and memory guard. Check active clients and record service state before launch. This example runs Worker on the Coq task prepared above. `pair.py` uses metadata verification for previously hashed weights. Verify the selected profile in full before first use with `python scripts/lab.py registry verify --profile qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio`. Use a fresh label and receipts directory. Size the outer timeouts for setup, all trials, verification and cleanup.
