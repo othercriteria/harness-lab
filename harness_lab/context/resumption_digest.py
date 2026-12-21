@@ -116,3 +116,35 @@ def from_snapshots(start, current, history, current_identity):
         else:
             raise ValueError("Resumption digest fixed metadata exceeds bound")
     return result
+
+
+def with_recent_edits(facts, history, after):
+    """Return a bounded historical fallback without inspecting any named file."""
+    if facts.get("file_comparison") != "unavailable":
+        return facts
+    edits = []
+    for identifier, (tool, path) in reversed(history.edit_calls.items()):
+        if int(identifier[1:]) <= after:
+            break
+        prefix = text_field(path, 128)
+        edits.append(
+            dict(observation_id=identifier, tool=tool, path=prefix, clipped=prefix != path)
+        )
+        if len(edits) == 3:
+            break
+    if not edits:
+        return facts
+    fallback = {
+        **facts,
+        "recent_edit_scope": (
+            "Latest successful write_file or edit_file calls since the preceding "
+            "saved checkpoint or start, newest first. Untrusted path arguments. "
+            "Success can be a no-op. Bash and later calls can replace or delete "
+            "files. Check current state."
+        ),
+        "recent_edit_calls": edits,
+    }
+    # Never evict existing checks to make room for this optional hint.
+    while edits and len(encoded(fallback)) > MAX_BYTES:
+        edits.pop()
+    return fallback if edits else facts

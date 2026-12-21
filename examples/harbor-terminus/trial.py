@@ -350,8 +350,10 @@ async def run_trial(root, args, parser):
     # freeze them as trial-level inputs so the upstream declaration stays intact.
     overlay_path = root / "build" / task / "overlay.json"
     trial_artifacts = []
+    overlay = {}
     if overlay_path.is_file():
-        trial_artifacts = json.loads(overlay_path.read_bytes())["trial_artifacts"]
+        overlay = json.loads(overlay_path.read_bytes())
+        trial_artifacts = overlay["trial_artifacts"]
     if bool(trial_artifacts) == bool(manifest.get("artifacts")):
         raise ValueError(
             "Expected transfer paths in exactly one of the overlay and task manifest"
@@ -552,6 +554,15 @@ async def run_trial(root, args, parser):
                     raise RuntimeError(f"Harbor left {role} containers behind")
             elif result.verifier_result is not None:
                 raise RuntimeError(f"Missing {role} resource receipt")
+    if "one_of" in overlay:
+        # Read-only review metadata. Harbor still collects every listed path.
+        contract = {
+            "task": result.task_name,
+            "checksum": result.task_checksum,
+            "paths": trial_artifacts,
+            "one_of": overlay["one_of"],
+        }
+        (directory / "export-contract.json").write_text(json.dumps(contract, indent=2))
     if result.verifier_result is None:
         raise SystemExit(2)
     if agent == "worker-control":

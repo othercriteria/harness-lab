@@ -833,6 +833,22 @@ function fileScopeMetric(scope){
   return [['File scope','FAIL',notes.join(' · ')]];
 }
 
+function exportMetrics(summary){
+  const group=summary?.export_choice;
+  const rows=[];
+  if(group){
+    const note=[group.paths.join(' or ')];
+    if(group.received.length)note.push('Collected '+group.received.join(', '));
+    if(group.absent_alternatives.length)note.push('Unused alternative absent '+group.absent_alternatives.join(', '));
+    rows.push(['Alternative export',group.state,note.join(' · ')]);
+    if(group.missing_required.length)rows.push(['Required export','Missing',group.missing_required.join(', ')]);
+    if(group.unresolved.length)rows.push(['Transfer status','Unresolved',group.unresolved.join(', ')]);
+  }
+  const failures=summary?.failed_exports?.filter(p=>!group?.unresolved.includes(p));
+  if(failures?.length)rows.push(['Artifact export','Failed',failures.join(', ')]);
+  return rows;
+}
+
 function render(run,trace){
   renderMemoryGuard($('memory-guard'),run.memory_guard);
   const replay=run.kind==='replay';
@@ -854,7 +870,7 @@ const summary=trace?.summary;const control=current?.kind==='control';const adjud
     `${trace.stop_request.reason} · ${trace.stop_request.requested_at} · No acknowledgement recorded.`]] : []),
   ...(summary?.maintainer_stop ? [['Maintainer stop',summary.maintainer_stop.by,
     `${summary.maintainer_stop.reason} · requested ${summary.maintainer_stop.requested_at} · observed ${summary.maintainer_stop.observed_at}`]] : []),
-  ...(summary?.failed_exports?.length ? [['Artifact export','Failed',summary.failed_exports.join(', ')]] : []),
+  ...exportMetrics(summary),
   ...harborCheckMetrics(summary),
   ...terminusMetrics(summary?.terminus_cost),
   ...(['Terminus-2','pi'].includes(current?.runner)?[]:[['Worker exit',current?.outcome??'—']]),['Agent time',secs(current?.seconds),current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s execution limit`:undefined],['Verifier phase',secs(current?.verifier_seconds),current?.verifier_limit_seconds!=null?`${current.verifier_limit_seconds}s verification limit`:undefined],['Whole Harbor trial',secs(current?.whole_trial_seconds),'Includes setup, transfer, grading and teardown. Model loading and prompt warming precede the trial.']

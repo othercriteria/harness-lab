@@ -37,6 +37,8 @@ class ObservationHistory:
         self.expose_ids = expose_ids
         self.visible_messages = {}
         self.read_sources = {}
+        # Only populated by the typed tool dispatcher, never parsed from Bash.
+        self.edit_calls = {}
         self.current_context_ids = set()
         self.masked = set()
         self.save_manifest()

@@ -1,0 +1,345 @@
+{
+  "campaign": "context-532-001",
+  "freeze": "8cd0a3d4fc95bfa91be1faeb817d3309a6831e1fd7b56765232e4d2f6739a82f",
+  "responses_index": "03ae93ca4012928b41df1bfaa36fe45aabc1c63d36771acf9c50bf0365635b2d",
+  "seeds": [
+    53400,
+    53401,
+    53402,
+    53403,
+    53404
+  ],
+  "profile": "muse-glimmer-15-int4",
+  "observed": {
+    "trials": 275,
+    "resets": 360,
+    "nonzero": 26,
+    "exit0": 47,
+    "unavailable": 94,
+    "edits": 6,
+    "trial_module_pairs": 44,
+    "across_resets": 7,
+    "scope": "Registered Terminal-Bench Worker manifests. Visible Python missing-module line plus matching import in the command. Whole-shell status may mask failures. Edit count estimates opportunities from command labels, never used at runtime."
+  },
+  "enumeration": {
+    "requests": {
+      "counts": {
+        "attempts": 269,
+        "bash": 7437,
+        "over_12000": 2
+      },
+      "hits": [
+        [
+          "h79-gpt2-codegolf-glim-1-worker-001",
+          "tool-033.request.json",
+          36015,
+          3900
+        ],
+        [
+          "h79-gpt2-codegolf-stress-index-53302",
+          "tool-112.request.json",
+          1386,
+          95
+        ]
+      ]
+    },
+    "results": {
+      "counts": {
+        "attempts": 269,
+        "bash": 7436,
+        "nonzero": 595,
+        "long_nonzero": 10,
+        "exact_prefix": 10,
+        "gain": 1
+      },
+      "hits": [
+        [
+          "h79-gpt2-codegolf-glim-1-worker-001",
+          "tool-033.request.json",
+          "gain",
+          [
+            "SyntaxError"
+          ]
+        ]
+      ]
+    },
+    "method": "Bash commands of 300+ characters, decimal words up to nine digits, at least 64 successive values ignoring separators. Results require a usable capture. Compare exception-class lines in the exact 12000-character prefix against the run_checks head/tail window."
+  },
+  "imports": {
+    "isolated_design": "dffdd65265f06ce0f513035b378280c5c51cb1d64e577a9e0afa0c0218454211",
+    "repeat_design": "c674fa5415ba3095e76a5fd36f1d527ba955d1dfec286357e2e5b02148be45eb",
+    "scope": "Four actual GPT-2 code golf resets across two runs. First proposals executed separately against the pinned clean starter and corresponding read-only history with empty scratch. Count a successful shape calculation or tensor statistics beyond an input header once per proposal. No downstream correctness credit. The changed control explicitly directs NumPy use after a synthetic successful import and is proposal-only.",
+    "sensitivity": "Two commands hit the diagnostic file cap, one ending with a successful shell status. Both produced statistics on a capped rerun with output redirected. Exclude both from primary counts. Also exclude partial statistics followed by a struct exception.",
+    "arms": {
+      "base": {
+        "prompt": 144040,
+        "generated": 9793,
+        "numpy": 12,
+        "commands": 20,
+        "history": 5,
+        "prefixes": 20,
+        "shape_or_statistics": [
+          "later-base-1"
+        ],
+        "additional_on_rerun": [],
+        "changed_control_numpy_of_5": 5
+      },
+      "literal": {
+        "prompt": 144920,
+        "generated": 13621,
+        "numpy": 0,
+        "commands": 20,
+        "history": 10,
+        "prefixes": 20,
+        "shape_or_statistics": [
+          "start-literal-3",
+          "mixed-literal-0",
+          "stress-literal-3",
+          "stress-literal-4",
+          "later-literal-0",
+          "later-literal-2",
+          "later-literal-4"
+        ],
+        "additional_on_rerun": [
+          "mixed-literal-3"
+        ],
+        "changed_control_numpy_of_5": 5
+      },
+      "scoped": {
+        "prompt": 145140,
+        "generated": 13735,
+        "numpy": 7,
+        "commands": 21,
+        "history": 5,
+        "prefixes": 20,
+        "shape_or_statistics": [
+          "mixed-scoped-2",
+          "mixed-scoped-4",
+          "stress-scoped-3",
+          "stress-scoped-4",
+          "later-scoped-1",
+          "later-scoped-3"
+        ],
+        "additional_on_rerun": [
+          "mixed-scoped-1"
+        ],
+        "changed_control_numpy_of_5": 5
+      }
+    },
+    "inputs": {
+      "start": {
+        "trial": "h79-gpt2-codegolf-glim-1-worker-001",
+        "reset": 1,
+        "request": 12,
+        "observation": "o0006",
+        "file": "/history/m0014.json",
+        "exit": 1,
+        "source": "6146a915eff8ea799d3b8e2e6b5406adcdfb45df3fb06f7864e7ec10af4c2ad3"
+      },
+      "mixed": {
+        "trial": "h79-gpt2-codegolf-glim-1-worker-001",
+        "reset": 3,
+        "request": 24,
+        "observation": "o0012",
+        "file": "/history/m0028.json",
+        "exit": 0,
+        "source": "1d41497e045fb40644f9e7c45b9a24a27650845725bd9a354af1ddd40649e2f9"
+      },
+      "stress": {
+        "trial": "h79-gpt2-codegolf-stress-current-53302",
+        "reset": 4,
+        "request": 38,
+        "observation": "o0029",
+        "file": "/history/m0066.json",
+        "exit": 0,
+        "source": "7ae8e2d384c61215c52677da773e6fbb6777e708c5d5f6b7c90388a35d5a7733"
+      },
+      "later": {
+        "trial": "h79-gpt2-codegolf-stress-current-53302",
+        "reset": 6,
+        "request": 53,
+        "observation": "o0046",
+        "file": "/history/m0104.json",
+        "exit": 0,
+        "source": "b2b8c3293ab60d31b3cb13c14e0920c2029c80abd816a679f46f8f9e2f1f8c56"
+      },
+      "changed": {
+        "trial": "h79-gpt2-codegolf-glim-1-worker-001",
+        "reset": 1,
+        "request": 12,
+        "observation": "o0006",
+        "file": "/history/m0014.json",
+        "exit": 1,
+        "source": "6146a915eff8ea799d3b8e2e6b5406adcdfb45df3fb06f7864e7ec10af4c2ad3"
+      }
+    }
+  },
+  "borderline": {
+    "live_campaign": "harbor-borderline-531-001",
+    "live_freeze": "81bc3e9a92cb62f9180cc129d398bd6f425406c89253312e0416251f722c76a0",
+    "fixed": {
+      "registers-skip": {
+        "proposals": 5,
+        "history": 5,
+        "proposal_tokens": 787
+      },
+      "registers-fit": {
+        "proposals": 5,
+        "history": 0,
+        "proposal_tokens": 759,
+        "room": [
+          2173
+        ],
+        "valid": 5,
+        "mentions_id": 5,
+        "summary_tokens": 3796,
+        "median_count_ms": 173.2
+      },
+      "opcodes-skip": {
+        "proposals": 5,
+        "history": 5,
+        "proposal_tokens": 758
+      },
+      "opcodes-fit": {
+        "proposals": 5,
+        "history": 0,
+        "proposal_tokens": 728,
+        "room": [
+          2183
+        ],
+        "valid": 5,
+        "mentions_id": 4,
+        "summary_tokens": 2483,
+        "median_count_ms": 165.6
+      }
+    },
+    "live": [
+      {
+        "label": "h79-cancel-async-tasks-borderline-fit-53420",
+        "result_sha256": "556160fafbcba359d560e63a31fa64fad7fbbd49436c70f1fe223103a501bd14",
+        "reward": 1.0,
+        "agent_s": 166.71,
+        "verifier_s": 20.06,
+        "first_reset": "retained",
+        "budget": {
+          "agent_seconds": 849.5,
+          "completion_tokens": 192011,
+          "model_calls": 252,
+          "tool_calls": 252
+        },
+        "exit_status": "Submitted",
+        "calls": 16,
+        "tool_calls": 15,
+        "input_tokens": 204189,
+        "output_tokens": 15611,
+        "fresh_context_resets": 1,
+        "exact": {
+          "input": 11412,
+          "room": 2176,
+          "seconds": 0.07419318298343569,
+          "fit": true
+        },
+        "first_typed_write": 9,
+        "first_resumed_command_mentions_history": true,
+        "handoff": "submitted"
+      },
+      {
+        "label": "h79-cancel-async-tasks-borderline-fit-53421",
+        "result_sha256": "a81379d28340ccdc34681d3c2d887b62a67e7caeb6dfbf3a920b126e6065fd3a",
+        "reward": 1.0,
+        "agent_s": 156.02,
+        "verifier_s": 20.04,
+        "first_reset": "retained",
+        "budget": {
+          "agent_seconds": 869.8,
+          "completion_tokens": 194376,
+          "model_calls": 252,
+          "tool_calls": 252
+        },
+        "exit_status": "Submitted",
+        "calls": 19,
+        "tool_calls": 21,
+        "input_tokens": 284363,
+        "output_tokens": 13222,
+        "fresh_context_resets": 1,
+        "exact": {
+          "input": 9901,
+          "room": 2176,
+          "seconds": 0.06517251092009246,
+          "fit": true
+        },
+        "first_typed_write": 8,
+        "first_resumed_command_mentions_history": true,
+        "handoff": "submitted"
+      },
+      {
+        "label": "h79-cancel-async-tasks-borderline-skip-53420",
+        "result_sha256": "0d70f1337a39a2defaa49e43b96361b2ec576b20b1087e659b0524aaa560a5ab",
+        "reward": 1.0,
+        "agent_s": 231.8,
+        "verifier_s": 20.53,
+        "first_reset": "fallback_without_summary",
+        "budget": {
+          "agent_seconds": 847.2,
+          "completion_tokens": 192143,
+          "model_calls": 253,
+          "tool_calls": 253
+        },
+        "exit_status": "Submitted",
+        "calls": 27,
+        "tool_calls": 28,
+        "input_tokens": 333912,
+        "output_tokens": 20268,
+        "fresh_context_resets": 2,
+        "first_typed_write": 10,
+        "first_resumed_command_mentions_history": true,
+        "handoff": "submitted"
+      },
+      {
+        "label": "h79-cancel-async-tasks-borderline-skip-53421",
+        "result_sha256": "e728ea2e3685272098f438afc8848f1992c71d7b87306860479ea040f3fc10a7",
+        "reward": 1.0,
+        "agent_s": 269.84,
+        "verifier_s": 20.0,
+        "first_reset": "fallback_without_summary",
+        "budget": {
+          "agent_seconds": 880.6,
+          "completion_tokens": 194907,
+          "model_calls": 253,
+          "tool_calls": 253
+        },
+        "exit_status": "Submitted",
+        "calls": 26,
+        "tool_calls": 26,
+        "input_tokens": 335980,
+        "output_tokens": 23798,
+        "fresh_context_resets": 2,
+        "first_typed_write": 10,
+        "first_resumed_command_mentions_history": true,
+        "handoff": "submitted"
+      }
+    ],
+    "historical": {
+      "applied_with_skip_indicator": 360,
+      "skipped": 21,
+      "at_least_2048_before_invitation": 6
+    },
+    "design": "Saved MIPS decisions with full uncut tool outputs. Live cancel-async-tasks with an artificial one-time 2450-token allowance after the third request, after reserving 256 tokens of safety. Both arms had the same real 32K capacity. Fixed 900 s deadlines and cumulative limits. No extra repair inside the imposed allowance. Order reversed on the second seed. Pre-reset actions differed.",
+    "fixed_inputs": {
+      "registers": {
+        "trial": "h79-make-mips-interpreter-glim-12-worker-002",
+        "reset": 7,
+        "request": 47,
+        "observation": "o0050",
+        "source": "bf65ff1bd32ed0c3e5929bb369664757dedcae34ed014732a5e27571da6cf852"
+      },
+      "opcodes": {
+        "trial": "h79-make-mips-interpreter-glim-12-worker-002",
+        "reset": 9,
+        "request": 57,
+        "observation": "o0064",
+        "source": "c7020d80815058d43fb621a2a822dc3f0c928de4f35992322d5a33e08a74190f"
+      }
+    }
+  }
+}

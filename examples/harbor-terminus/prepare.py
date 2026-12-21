@@ -803,6 +803,7 @@ def build_images(task, build, dest, names, config, base, started, base_id):
                 "id": base_id,
                 "workdir": WORKDIR[task],
                 "trial_artifacts": TASKS[task]["artifacts"],
+                **({"one_of": TASKS[task]["one_of"]} if "one_of" in TASKS[task] else {}),
                 "prepare_seconds": time.monotonic() - started,
             },
             indent=2,

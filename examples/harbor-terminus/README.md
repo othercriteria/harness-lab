@@ -35,6 +35,12 @@ New Lab overlays use [Docker init](timing.md#agent-shutdown-on-the-reference-wor
 
 Keep the prepared task, image identities, harness, time limits and warmup consistent when comparing models. Save each arm’s original receipts. [Which clock ran out?](timing.md) · [Shared versus separate verification](verifier-modes.md)
 
+### Alternative files in a transfer
+
+For `modernize-scientific-stack`, Harbor attempts to collect the script and both dependency files. Either dependency file satisfies that part of the transfer. Observatory shows the choice separately from the script and from upstream reward. A failed copy counts as an absent alternative only with a matching final Docker missing-file diagnostic and another collected choice. Other copy errors remain visible, even when the choice was satisfied.
+
+The overlay's `one_of` list travels in `build/<task>/overlay.json`. The outer runner records the paths and task checksum in `export-contract.json` alongside the trial result. The original climate preparation has an explicit checksum binding in the reader. To review, compare that binding with `result.json`, then inspect `artifacts/manifest.json` and `trial.log`. A collected file can still have incorrect contents. The reader leaves Harbor’s manifest and grading untouched.
+
 ## Run one warm attempt per task
 
 On **Skaia only**, use the Lab dev shell with its configured storage roots, model weights, inference backend, GPU service controls and memory guard. Check active clients and record service state before launch. This example runs Worker on the Coq task prepared above. `pair.py` uses metadata verification for previously hashed weights. Verify the selected profile in full before first use with `python scripts/lab.py registry verify --profile qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio`. Use a fresh label and receipts directory. Size the outer timeouts for setup, all trials, verification and cleanup.
@@ -99,7 +105,7 @@ When another tool call is available, `command_recovery` in the observation sugge
 
 ### The last context window
 
-After the eighth and final reset, Worker gets a one-time warning when the measured context has at most 8,192 tokens of room left. The warning distinguishes this shared space for replies and tool results from the remaining generation allowance. The adapter skips the warning if it would leave fewer than 1,024 reply tokens or exceed the request byte limit. The original deadline, call counts and cumulative token budget still apply.
+After the last allowed reset, Worker gets a one-time warning when the measured context has at most 8,192 tokens of room left. The warning distinguishes this shared space for replies and tool results from the remaining generation allowance. The adapter skips the warning if it would leave fewer than 1,024 reply tokens or exceed the request byte limit. The original deadline, call counts and cumulative token budget still apply.
 
 [Why leave time for a quick save and keep the reset limit?](final-turn.md)
 
@@ -275,6 +281,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | Does a submitted program read the supplied model weights? | [MNIST CLI and changed weights](pytorch-model-cli.md) |
 | Can Worker test multi-process training on a single GPU workstation? | [CPU ranks and gradient checks](torch-parallelism.md) |
 | When would an earlier reset interrupt useful work? | [Two long writes and a short finish](torch-mips.md) |
+| Should a reset preserve recent edits and failed probes? | [Checkpoint evidence and exact fit](checkpoint-evidence.md) |
 | What survives a skipped summary or several resets? | [Replaying four Worker checkpoints](checkpoint-replay.md) · [Budgets, evidence and skipped results](checkpoint-budgets.md) |
 | What can repeated output tell us that repeated commands miss? | [Reconstructing a renderer and testing Core War programs](renderer-corewars.md) |
 | How much work does a successful run hide? | [Glimmer with Worker, pi and Terminus-2 on three earlier tasks](glimmer-replay.md) |

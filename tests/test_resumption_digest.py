@@ -69,6 +69,29 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(digest["recent_checks_omitted"], 0)
         return digest["recent_checks"][0]
 
+    def test_edit_hints_never_claim_current_bytes_or_evict_existing_checks(self):
+        hint = resumption_digest.with_recent_edits
+        self.history.edit_calls = {
+            f"o{i:04d}": ("edit_file", "outer.txt") for i in range(2, 6)
+        }
+        captured = self.digest()
+        self.assertIs(hint(captured, self.history, 1), captured)
+        unavailable = build(None, self.current, self.history)
+        self.assertIs(hint(unavailable, self.history, 5), unavailable)
+        self.assertEqual(len(hint(unavailable, self.history, 3)["recent_edit_calls"]), 2)
+        before = hint(unavailable, self.history, 1)
+        self.assertEqual(len(before["recent_edit_calls"]), 3)
+        self.assertIn("replace or delete", before["recent_edit_scope"])
+        os.remove(os.path.join(self.current, "outer.txt"))
+        self.assertEqual(hint(build(None, self.current, self.history), self.history, 1), before)
+        write(os.path.join(self.current, "outer.txt"), b"replacement")
+        self.assertEqual(hint(build(None, self.current, self.history), self.history, 1), before)
+        self.history.edit_calls["o0006"] = ("write_file", "../" + "🔥" * 500)
+        newest = hint(unavailable, self.history, 1)["recent_edit_calls"][0]
+        self.assertTrue(newest["clipped"])
+        with mock.patch.object(resumption_digest, "MAX_BYTES", len(encoded(unavailable))):
+            self.assertIs(hint(unavailable, self.history, 1), unavailable)
+
     def test_passing_check_scoped_to_subdirectory(self):
         digest = self.digest()
         entry = self.check_entry(digest)

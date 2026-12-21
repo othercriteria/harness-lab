@@ -270,6 +270,7 @@ digest = "537e7bd26b02db5c761230515fa09dc05f89403c6737fbdae4b5793ebc2c7066"
 artifacts = ["/app/gpt2.c"]
 
 [modernize-scientific-stack]
+one_of = ["/app/requirements.txt", "/app/pyproject.toml"]
 numerical_threads = 1
 digest = "64e69cee13bf6b0b9016e735b51891bce996a60f1e2d1a005bf12c949e221d71"
 artifacts = ["/app/analyze_climate_modern.py", "/app/requirements.txt", "/app/pyproject.toml"]
