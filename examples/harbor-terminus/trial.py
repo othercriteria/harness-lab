@@ -147,6 +147,7 @@ async def run_trial(root, args, parser):
         pi_image_hint=args.pi_image_hint,
         pi_skip_final_compaction=args.pi_skip_final_compaction,
         pi_bash_preview=args.pi_bash_preview,
+        pi_keep_recent_tokens=args.pi_keep_recent_tokens,
         profile=args.worker_profile,
     )
     policy = loop_policy(
@@ -339,6 +340,11 @@ async def run_trial(root, args, parser):
                     if args.pi_skip_final_compaction
                     else {}
                 ),
+                **(
+                    {"pi_keep_recent_tokens": args.pi_keep_recent_tokens}
+                    if args.pi_keep_recent_tokens is not None
+                    else {}
+                ),
                 **({"pi_bash_preview": True} if args.pi_bash_preview else {}),
                 **({"pi_image_hint": True} if args.pi_image_hint else {}),
                 "budget_seconds": budget,
@@ -419,6 +425,7 @@ async def run_trial(root, args, parser):
                 **pi_options(args.worker_profile, args.seed, args.pi_reasoning_tokens),
                 seconds=90,
                 bash_preview=args.pi_bash_preview,
+                keep_recent_tokens=args.pi_keep_recent_tokens,
             )
         if agent == "worker":
             warm_dir = root / "warm" / name

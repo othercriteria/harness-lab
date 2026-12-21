@@ -85,10 +85,10 @@ flowchart TB
     accTitle: Where the model, commands and checks run
     accDescr: A controller talks to a local model server and routes tools to an isolated workspace. The Lab transfers selected files to a separate checker. Observatory reads the recorded trace and verdict.
     loop["Controller<br/>Coding harness and Lab adapter"]
-    loop <-->|inference| model["Local model server"]
-    loop <-->|tool calls| task["Disposable workspace<br/>Agent commands"]
-    task -->|selected files| checks["Separate evaluator<br/>Private checks"]
     loop -.->|trace| records[("Run records")]
+    loop <-->|tool calls| task["Disposable workspace<br/>Agent commands"]
+    loop <-->|inference| model["Local model server"]
+    task -->|selected files| checks["Separate evaluator<br/>Private checks"]
     checks -.->|verdict| records
     records --> ui["Observatory"]
 ```

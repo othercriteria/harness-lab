@@ -393,10 +393,8 @@ def resume_once(args, sessions, bridge):
     if bridge.images:
         bridge.images.latest = None
         prompt += " Previous images are no longer attached. Read a PNG again if needed."
-    # pi normally keeps 20k estimated recent tokens. At 32k the archived
-    # length stops can leave no history eligible for a summary, even when
-    # the backend has charged nearly the entire context. Only the resumed
-    # CLI receives the smaller retention target.
+    # The optional recovery experiment has its own retention target.
+    # Keep the original invocation's settings intact for comparison.
     settings = bridge.output / "settings.json"
     config = json.loads(settings.read_bytes())
     config["compaction"] = {"keepRecentTokens": 4096}
@@ -427,6 +425,13 @@ def resume_once(args, sessions, bridge):
         raise RuntimeError("pi continuation replaced the original session")
 
 
+def pi_settings(keep_recent_tokens):
+    settings = {"retry": {"enabled": False, "provider": {"maxRetries": 0}}}
+    if keep_recent_tokens is not None:
+        settings["compaction"] = {"keepRecentTokens": keep_recent_tokens}
+    return settings
+
+
 def run_pi(
     root,
     output,
@@ -446,6 +451,7 @@ def run_pi(
     image_hint=False,
     skip_final_compaction=False,
     bash_preview=False,
+    keep_recent_tokens=None,
 ):
     """A missing tool transport selects a one-token preflight before the scored clock."""
     if image_hint and not vision_enabled:
@@ -492,9 +498,7 @@ def run_pi(
     config = output / "models.json"
     config.write_text(json.dumps(models))
     settings = output / "settings.json"
-    settings.write_text(
-        json.dumps({"retry": {"enabled": False, "provider": {"maxRetries": 0}}})
-    )
+    settings.write_text(json.dumps(pi_settings(keep_recent_tokens)))
     warm = tool is None
     with tempfile.TemporaryDirectory() as tmp:
         sock = Path(tmp) / "bridge"
@@ -665,6 +669,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--continue-on-length", action="store_true")
     parser.add_argument("--skip-final-compaction", action="store_true")
+    parser.add_argument("--keep-recent-tokens", type=int)
     parser.add_argument("--bash-preview", action="store_true")
     parser.add_argument("--image-hint", action="store_true")
     parser.add_argument("inputs", nargs=8)
@@ -682,6 +687,7 @@ if __name__ == "__main__":
         continue_on_length=options.continue_on_length,
         image_hint=options.image_hint,
         bash_preview=options.bash_preview,
+        keep_recent_tokens=options.keep_recent_tokens,
         skip_final_compaction=options.skip_final_compaction,
         seconds=float(seconds),
         tool=partial(docker_tool, cid),

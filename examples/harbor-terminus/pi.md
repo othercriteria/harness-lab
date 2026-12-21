@@ -75,6 +75,22 @@ For a recovery experiment, append `--pi-continue-on-length` to a scored pi invoc
 
 The original deadline and request count include summaries and the second invocation. A second incomplete ending still fails the clean-finish check. Inspect `agent/pi/continuation.json` for the original session prefix length and hash, prompt, prior call count and remaining time. The session log preserves both attempts. [What recovered in the trials](pi-recovery.md)
 
+### Choose how much history survives a summary
+
+Use `--pi-keep-recent-tokens 8192` on a single pi run to ask pi to keep
+about 8,192 recent tokens verbatim. Leaving the flag off uses the pinned
+release’s 20,000-token target. The value is an estimate. Pi keeps tool
+calls with their results. The system prompt, tool definitions and summary
+also need room.
+
+This uses pi’s `compaction.keepRecentTokens` setting. It leaves the
+32,768-token window, 16,384-token compaction reserve, 8,192-token response
+limit and overflow handling alone. If you enable the separate length-stop
+recovery, its second invocation still uses 4,096. You can combine the
+retention setting with `--pi-bash-preview`. The preview changes what
+reaches the model on a new tool call. Retention controls how long the
+result stays in the conversation. [See the retention experiment](pi-recovery.md#why-did-pi-keep-summarizing)
+
 ### Preview large Bash observations
 
 For a separate Lab variant, add `--pi-bash-preview` to a single pi run
