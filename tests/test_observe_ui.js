@@ -627,6 +627,23 @@ vm.runInContext('render(harborRun,terminusTrace)',context);
 assert.match(text(elements.get('metrics')),/36,676 Harbor output tokens +Unknown Server comparison Incomplete log/);
 assert.doesNotMatch(text(elements.get('metrics')),/Server output tokens|missing from Harbor/);
 
+context.piTrace={runner:'pi',artifacts:[],summary:{pi_ending:{step:24,kind:'answer',
+  trailing_compactions:1,trailing_output_tokens:1895,total_output_tokens:9202}},events:[
+  {kind:'atif',pi_kind:'answer',id:'step-24',step:{source:'agent',message:'Actual answer'}},
+  {kind:'atif',pi_kind:'compaction',id:'step-25',step:{source:'agent',message:'Summary only'}}]};
+context.harborRun.trials[1].runner='pi';
+vm.runInContext('render(harborRun,piTrace)',context);
+assert.match(text(elements.get('metrics')),/step-24 Visible pi answer/);
+assert.match(text(elements.get('metrics')),/1,895 Output tokens after answer 1 trailing compaction · 9,202 total/);
+assert.match(text(elements.get('events')),/ANSWER Actual answer/);
+assert.match(text(elements.get('events')),/COMPACT Summary only.*Session summary/);
+context.piTrace.summary.pi_ending.kind='length';
+context.piTrace.summary.pi_ending.trailing_output_tokens=null;
+vm.runInContext('render(harborRun,piTrace)',context);
+assert.match(text(elements.get('metrics')),/Unknown Output tokens after length stop/);
+assert.doesNotMatch(text(elements.get('metrics')),/Visible pi answer/);
+context.harborRun.trials[1].runner='Terminus-2';
+
 context.harborRun.state='3 attempts · 1 with reward 0 · 1 awaiting result · 1 with invalid reward · 1 limit stop';
 Object.assign(context.harborRun.trials[0],{runner:'Worker',error_type:'VerifierTimeoutError',reward_status:'valid'});
 context.harborRun.trials.push({...context.harborRun.trials[0],name:'invalid-repeat',state:'invalid upstream reward',stop_kind:null,error_type:null,reward:1,reward_valid:false,reward_status:'invalid'});

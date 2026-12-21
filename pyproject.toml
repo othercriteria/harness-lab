@@ -29,9 +29,10 @@ lint.sequence = [
     { cmd = "ruff check --select E9,F63,F7,F82 examples tasks" },
 ]
 test = { cmd = "python -S -m tests.run", help = "Run portable Python tests in parallel (-j 1 for serial)" }
-test-js.help = "Run the pi image cycle and Observatory rendering tests with Node"
+test-js.help = "Run pi extension and Observatory rendering tests with Node"
 test-js.sequence = [
     { cmd = "node tests/test_pi_image_cycle.mjs" },
+    { cmd = "node tests/test_pi_one_shot.mjs" },
     { cmd = "node tests/test_observe_ui.js" },
 ]
 typecheck.help = "Check types in tool builders, the operator, campaign setup, evidence, progress and test tooling"

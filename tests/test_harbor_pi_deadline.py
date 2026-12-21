@@ -185,6 +185,16 @@ class ContinuationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             profiles.budget_arguments("worker", None, None, pi_continue_on_length=True)
 
+    def test_skip_compaction_is_an_explicit_pi_only_variant(self):
+        profiles = import_module("examples.harbor-terminus.worker_profile")
+        self.assertEqual(profiles.budget_arguments("pi", None, None), [])
+        self.assertEqual(
+            profiles.budget_arguments("pi", None, None, pi_skip_final_compaction=True),
+            ["--pi-skip-final-compaction"],
+        )
+        with self.assertRaises(ValueError):
+            profiles.budget_arguments("worker", None, None, pi_skip_final_compaction=True)
+
     def test_image_hint_requires_a_vision_pi_profile(self):
         profiles = import_module("examples.harbor-terminus.worker_profile")
         vision = next(iter(profiles.VISION_PROFILES))

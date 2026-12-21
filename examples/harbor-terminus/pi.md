@@ -76,6 +76,58 @@ Pi's context extension attaches the latest successful snapshot while its matchin
 
 Under `agent/pi/`, inspect `image-*.result.json` for decoder receipts and `request-*.media.json` for the requests that actually carried an image. The latter record the wire digest and snapshot reference. The normalized PNG is private to the local run under `images/`. Session logs and archived chat requests keep references in place of inline media.
 
+## Find the answer when pi compacts on exit
+
+In Harbor Observatory, look for **ANSWER** and **COMPACT**. The first
+identifies a visible final assistant message with a normal stop and no tool
+call. The second holds pi's session summary. A **LENGTH** ending can also
+have a summary after it. Neither a summary nor a visible answer establishes
+a clean exit or a correct artifact. Check the trial outcome and verifier
+separately.
+
+For a completed trial, `summary.pi_ending` names the step in the trace API.
+The trailing token count is a subset of Harbor's recorded output. It is
+unknown when any trailing compaction lacks usage. A request interrupted
+before pi saves its summary can be absent from ATIF entirely. Check
+`agent/pi/request-*.json` for attempts. Keep the full elapsed time.
+
+In a [review of 42 local trajectories](../../results/pi-ending-537.json),
+nine ended with a marked compaction. Seven followed length stops. Only two
+followed visible answers. On the SQLite trial, step 24 was the answer.
+Step 25 used 1,895 of 9,202 output tokens. The 12.003 seconds between step
+timestamps include other work and cannot establish time saved.
+
+### Try a disposable session
+
+For stock pi compaction, leave the flags unchanged. For a separate Lab
+variant, add `--pi-skip-final-compaction` to a single pi run in `pair.py`
+or `trial.py`. Record the variant alongside the recipe. This is only for
+one-shot print mode where no later prompt will need the summary.
+
+Pi 1.10.0 checks for compaction after `agent_end` and before print mode
+settles. The [extension](pi/one-shot.mjs) cancels a threshold summary before
+dispatch only when the same answer still ends the branch, no messages are
+queued and no retry is pending. Overflow recovery, length stops, warmup
+and the optional single reopen keep their original behavior. Both variants
+now close the local HTTP connection after each response so idle sockets
+cannot keep the CLI alive.
+
+To repeat the CPU check after staging pi, choose a fresh output directory.
+
+```sh
+PYTHONPATH=. .venv/bin/python -B "$example/check_pi_ending.py" \
+  "$HARBOR_SMOKE_ROOT" "$HARBOR_SMOKE_ROOT/pi-ending-001"
+```
+
+The scripted server reports high usage after three inert tool calls. Both
+variants recovered from an empty length stop with compaction and reopened
+a short session when requested. All 16 shared requests were byte-identical
+within their pairs. With one second left at the answer and a
+deliberately slow summary, the stock run exceeded its deadline. The variant
+exited in time. With the earlier keep-alive relay both missed that deadline.
+These controls exercise the CLI lifecycle with synthetic traffic. They do
+not measure typical GPU savings or model quality.
+
 ## Inspect an attempt
 
 Harbor Observatory shows pi's model, phase limits and native ATIF steps. For the underlying evidence, open these paths under `trials/<name>/`.

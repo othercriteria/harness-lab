@@ -10,6 +10,7 @@ observatory/assignments.py
 observatory/context_events.py
 observatory/harbor_registry.py
 observatory/memory_guard.py
+observatory/pi.py
 observatory/replies.py
 observatory/stops.py
 observatory/terminus.py

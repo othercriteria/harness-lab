@@ -416,6 +416,7 @@ def run_pi(
     vision_enabled=False,
     continue_on_length=False,
     image_hint=False,
+    skip_final_compaction=False,
 ):
     """A missing tool transport selects a one-token preflight before the scored clock."""
     if image_hint and not vision_enabled:
@@ -543,6 +544,7 @@ def run_pi(
                 "--no-extensions",
                 "-e",
                 "/adapter/remote-tools.mjs",
+                *(["-e", "/adapter/one-shot.mjs"] if skip_final_compaction and not warm else []),
                 "--no-context-files",
                 "--no-skills",
                 "--no-themes",
@@ -626,6 +628,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--continue-on-length", action="store_true")
+    parser.add_argument("--skip-final-compaction", action="store_true")
     parser.add_argument("--image-hint", action="store_true")
     parser.add_argument("inputs", nargs=8)
     parser.add_argument("reasoning", type=int, nargs="?")
@@ -641,6 +644,7 @@ if __name__ == "__main__":
         **pi_options(profile, int(seed), options.reasoning),
         continue_on_length=options.continue_on_length,
         image_hint=options.image_hint,
+        skip_final_compaction=options.skip_final_compaction,
         seconds=float(seconds),
         tool=partial(docker_tool, cid),
     )
