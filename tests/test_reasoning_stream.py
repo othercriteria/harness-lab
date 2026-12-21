@@ -273,6 +273,31 @@ class ReasoningStreamTests(unittest.TestCase):
                 self.assertEqual(result.response["usage"], COUNTS)
                 self.assertEqual(self.raw.read_bytes(), wire)
 
+    def test_literal_integer_runs_in_split_tool_arguments_are_not_reasoning(self):
+        # Both a useful byte table and a long enumeration can cross SSE
+        # boundaries mid-number. Reassemble the exact call without executing it.
+        for size in (95, 3900):
+            with self.subTest(size=size):
+                self.raw = self.raw.with_name(f"table-{size}.sse")
+                command = "values=(" + " ".join(map(str, range(size))) + ")"
+                args = json.dumps({"command": command})
+                tool = {"index": 0, "id": "call1", "type": "function",
+                        "function": {"name": "bash", "arguments": ""}}
+                wire = event(choice({"tool_calls": [tool]}))
+                wire += b"".join(
+                    event(choice({"tool_calls": [
+                        {"index": 0, "function": {"arguments": args[i:i+37]}}
+                    ]})) for i in range(0, len(args), 37)
+                ) + end("tool_calls")
+                probe = Probe()
+                with backend(lambda sock: sock.sendall(DEFAULT_HEADERS + wire)):
+                    result = self.call(probe)
+                self.assertFalse(result.interrupted)
+                self.assertEqual(probe.seen, [])
+                call, = result.response["choices"][0]["message"]["tool_calls"]
+                self.assertEqual(call["function"]["arguments"], args)
+                self.assertEqual(self.raw.read_bytes(), wire)
+
     def test_detect_disconnects_before_next_event_and_has_no_usage_or_action(self):
         wire = event(choice({"reasoning_content": "repeat"}))
 

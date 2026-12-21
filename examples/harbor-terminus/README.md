@@ -105,7 +105,7 @@ When another tool call is available, `command_recovery` in the observation sugge
 
 ### The last context window
 
-After the eighth and final reset, Worker gets a one-time warning when the measured context has at most 8,192 tokens of room left. The warning distinguishes this shared space for replies and tool results from the remaining generation allowance. The adapter skips the warning if it would leave fewer than 1,024 reply tokens or exceed the request byte limit. The original deadline, call counts and cumulative token budget still apply.
+After the last allowed reset, Worker gets a one-time warning when the measured context has at most 8,192 tokens of room left. The warning distinguishes this shared space for replies and tool results from the remaining generation allowance. The adapter skips the warning if it would leave fewer than 1,024 reply tokens or exceed the request byte limit. The original deadline, call counts and cumulative token budget still apply.
 
 [Why leave time for a quick save and keep the reset limit?](final-turn.md)
 
@@ -281,6 +281,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | Does a submitted program read the supplied model weights? | [MNIST CLI and changed weights](pytorch-model-cli.md) |
 | Can Worker test multi-process training on a single GPU workstation? | [CPU ranks and gradient checks](torch-parallelism.md) |
 | When would an earlier reset interrupt useful work? | [Two long writes and a short finish](torch-mips.md) |
+| Should a reset preserve recent edits and failed probes? | [Checkpoint evidence and exact fit](checkpoint-evidence.md) |
 | What survives a skipped summary or several resets? | [Replaying four Worker checkpoints](checkpoint-replay.md) · [Budgets, evidence and skipped results](checkpoint-budgets.md) |
 | What can repeated output tell us that repeated commands miss? | [Reconstructing a renderer and testing Core War programs](renderer-corewars.md) |
 | How much work does a successful run hide? | [Glimmer with Worker, pi and Terminus-2 on three earlier tasks](glimmer-replay.md) |
