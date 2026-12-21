@@ -74,6 +74,7 @@ verification/delegated.py
 task_graders/__init__.py
 task_graders/release_channel.py
 task_graders/reservation.py
+task_graders/reservation_loop.py
 task_graders/reservation_probe.py
 task_graders/tabreport.py
 task_graders/tabreport_diff.py

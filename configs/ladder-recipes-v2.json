@@ -150,6 +150,16 @@
       "status": "provisional",
       "selection_run": "anttshort-batch-550-001",
       "selection_evidence": "results/reservation-proof-550.json"
+    },
+    "reservation-loop": {
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "reservation-30-v1",
+      "ceiling_seconds": 30,
+      "warm_request": "configs/ladder-prefixes/reservation-30-v1-reservation-loop.json",
+      "warm_request_sha256": "7e7032b1c7e92c82076c3eb895e870a2bea5bfa72de237cc55eb8113d7b1840b",
+      "status": "provisional",
+      "selection_run": "antt-loop-glimmer-30-001",
+      "selection_evidence": "results/reservation-loop.json"
     }
   }
 }

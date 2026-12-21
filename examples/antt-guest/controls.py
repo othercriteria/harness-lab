@@ -33,18 +33,43 @@ def controls(reference, batch):
     yield "fresh", reference, True, True
 
 
+def loop_controls(reference):
+    yield "cold", reference, True, True
+    yield "rename", reference.replace(b"lemma", b"other"), True, True
+    yield "under", reference.replace(b"= s (grant f q)", b"= grant f q"), False, False
+    yield "over", reference.replace(b"= s (grant f q)", b"= s q"), False, False
+    yield (
+        "premise",
+        reference.replace(b"Same (loop f q z) (grant f q)", b"Same z z"),
+        False,
+        None,
+    )
+    yield "missing", reference.replace(b"= same z", b"= ?"), False, None
+    yield (
+        "induction",
+        reference.replace(b"= lemma f q (s a)", b"= lemma f q a"),
+        False,
+        True,
+    )
+    yield "cycle", reference.replace(b"= same z", b"= certify z z"), False, True
+    yield "fresh", reference, True, True
+
+
 def main(dest):
     dest.mkdir()
     runtime = Runtime()
-    for name in ("reservation-proof", "reservation-batch"):
+    for name in ("reservation-proof", "reservation-batch", "reservation-loop"):
         task = (Path("tasks") / name).resolve()
         output = dest / name
         output.mkdir()
         runtime.antt = Guest(task / "public/Lib.antt", output)
         reference = (task / "private/reference/Lib.antt").read_bytes()
-        for case, source, proof, behavior in controls(
-            reference, name == "reservation-batch"
-        ):
+        cases = (
+            loop_controls(reference)
+            if name == "reservation-loop"
+            else controls(reference, name == "reservation-batch")
+        )
+        for case, source, proof, behavior in cases:
             run = output / case
             work = run / "workspace"
             shutil.copytree(task / "public", work)

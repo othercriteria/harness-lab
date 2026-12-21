@@ -156,7 +156,7 @@ def capture(args, output, fixed_request):
             inputs / "tasks" / task,
             ignore=shutil.ignore_patterns("__pycache__"),
         )
-        if task in {"reservation-proof", "reservation-batch"}:
+        if task in {"reservation-proof", "reservation-batch", "reservation-loop"}:
             from harness_lab.task_graders.reservation import freeze_guest
 
             freeze_guest(inputs / "tasks" / task)

@@ -19,7 +19,12 @@ PASS, REJECT = 21, 23  # isa-debug-exit encodes (value << 1) | 1
 
 
 def reconstruct(template, candidate):
-    """Only accept bounded single-line applications. Keep all trusted bytes."""
+    """Keep all trusted bytes and limit edits to the task's expression vocabulary."""
+    if b"abbrev loop :" in template:
+        from harness_lab.task_graders.reservation_loop import reconstruct_loop
+
+        return reconstruct_loop(template, candidate)
+
     lines = template.split(b"\n")
     actual = candidate.split(b"\n")
     if len(lines) != len(actual):

@@ -15,6 +15,7 @@ GRADER_MODULES = {
     "status-board-visual": ("status_board.py", "_observations.py"),
     "status-board-text": ("status_board.py", "_observations.py"),
     "release-channel": ("release_channel.py",),
+    "reservation-loop": ("reservation.py", "reservation_loop.py", "reservation_probe.py"),
     "reservation-proof": ("reservation.py", "reservation_probe.py"),
     "reservation-batch": ("reservation.py", "reservation_probe.py"),
     "tabreport-maintenance": ("tabreport.py",),

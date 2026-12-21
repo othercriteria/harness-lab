@@ -189,3 +189,77 @@ class ReservationTests(unittest.TestCase):
                 self.assertIn("pc,accel=kvm", command)
                 self.assertIn("--cpu=8", command)
                 self.assertIn("--fsize=65536", command)
+
+
+class LoopProofTests(unittest.TestCase):
+    def setUp(self):
+        task = ROOT / "tasks/reservation-loop"
+        self.template = source(task, "public")
+        self.answer = source(task, "private/reference")
+
+    def test_independent_equations_and_helper_names(self):
+        name = b"lemma"
+        identity = "other : (x : Count) → Same x x\nother x = same x\n\n".encode()
+        for candidate in (
+            self.answer,
+            self.answer.replace(name, b"extra"),
+            self.answer.replace(name + b" :", identity + name + b" :"),
+            self.answer.replace(b"(s f) z = same z", b"(s x) z = same z"),
+        ):
+            with self.subTest(candidate=candidate):
+                rebuilt, terms = reservation.reconstruct(self.template, candidate)
+                self.assertEqual(rebuilt, candidate)
+                self.assertEqual(terms, ["z", "z", "s (grant f q)"])
+
+    def test_checker_keeps_responsibility_for_mathematics(self):
+        # The syntax gate cannot substitute for checking actual proofs.
+        for candidate in (
+            self.answer.replace(b"= lemma f q (s a)", b"= lemma f q a"),
+            self.answer.replace(b"= same z", b"= certify z z"),
+            self.answer.replace(b"= s (grant f q)", b"= grant f q"),
+        ):
+            self.assertEqual(
+                reservation.reconstruct(self.template, candidate)[0], candidate
+            )
+
+    def test_changed_fixed_line_reports_the_public_original(self):
+        # One whole-file edit dropped a premise, and the model repeated
+        # that omission when recreating its own comparison file.
+        original = "  flip : (x y : Count) → Same x y → Same y x"
+        changed = original.replace("Same x y → ", "")
+        altered = self.answer.replace(original.encode(), changed.encode())
+        with self.assertRaises(ValueError) as caught:
+            reservation.reconstruct(self.template, altered)
+        self.assertIn("Line 18 is fixed", str(caught.exception))
+        self.assertIn(original, str(caught.exception))
+
+    def test_reject_changed_premises_and_additional_code(self):
+        for before, after in (
+            (b"loop f q (s a)", b"loop f q a"),
+            (b"Same x x", b"Same x z"),
+            (b"Same (loop f q z) (grant f q)", b"Same z z"),
+            (b"= s (grant f q)", b"= loop (s f) (s q) z"),
+            (b"lemma :", b"axiom lemma :"),
+            (b"lemma :", b"from x use y\nlemma :"),
+            (b"lemma :", b"lemma : (a : Count) " + "→ Same a a\nlemma :".encode()),
+            (
+                b"lemma :",
+                b"lemma : (a : Count) "
+                + "→ Same a a\nlemma a = same a\nlemma :".encode(),
+            ),
+            (b"(f q a : Count)", b"(f f a : Count)"),
+            (b"lemma z q a =", b"other z q a ="),
+            (b"certify z q =", b"lemma z q ="),
+            (b"= same z", b"= ?"),
+            (b"= same z", b"= same z -- fake"),
+            (b"= same z", b"= same z\ncertify = same z"),
+            (b"= same z", b"= same z\n\xff"),
+            (b"= same z", b"= same z" + b" " * 400),
+            (b"= same z", b"= same z" + b"\n" * 4096),
+        ):
+            with self.subTest(before=before, after=after[:50]):
+                self.assertIn(before, self.answer)
+                with self.assertRaises(ValueError):
+                    reservation.reconstruct(
+                        self.template, self.answer.replace(before, after, 1)
+                    )

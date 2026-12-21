@@ -24,6 +24,7 @@ A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.
 | [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Reserve space](../tasks/reservation-proof/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2, [KVM setup](#learn-an-unfamiliar-proof-language) | 3 of 3 accepted |
 | [Batch two reservations](../tasks/reservation-batch/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2, [KVM setup](#learn-an-unfamiliar-proof-language) | 3 of 3 accepted |
+| [Verify an accumulator loop](../tasks/reservation-loop/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2, [KVM setup](#learn-an-unfamiliar-proof-language) | 3 of 3 accepted |
 | [Single-branch Git backport](../tasks/git-config-backport-smoke-basic/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Status board, PNG](../tasks/status-board-visual/public/task.md) | 60 s | Glimmer 1.5, high, DFlash 2, [vision setup](#read-a-status-board) | 3 of 3 accepted |
@@ -41,7 +42,7 @@ See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md)
 
 ## Learn an unfamiliar proof language
 
-The two [AnTT pilots](../examples/antt-guest/README.md) need a provisioned KVM guest and `LAB_ANTT_GUEST`. Run the CPU controls first. Worker fills a small recursive definition and certifies that it grants exactly the requested amount up to available space. The second task asks why splitting a request into two leaves the same total grant. Both use a separate fresh guest for final proof checking. Only `Lib.antt` is writable, and all bytes outside the expression holes are fixed.
+The three [AnTT pilots](../examples/antt-guest/README.md) need a provisioned KVM guest and `LAB_ANTT_GUEST`. Run the CPU controls first. Worker fills a small recursive definition and certifies that it grants exactly the requested amount up to available space. The second task asks why splitting a request into two leaves the same total grant. The [loop task](../examples/antt-guest/README.md#choosing-the-induction) removes the proof cases. Worker must prove that a loop carrying an accumulator agrees with a recursive grant. Only `Lib.antt` is writable. The first two tasks permit expression edits. The loop task also permits restricted helper theorems and proof equations. All three use a fresh guest for final proof checking.
 
 ## Check which files changed
 

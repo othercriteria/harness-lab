@@ -326,6 +326,7 @@ class PublicPinTests(unittest.TestCase):
                 "release-channel",
                 "reservation-proof",
                 "reservation-batch",
+                "reservation-loop",
                 "status-board-text",
                 "status-board-visual",
                 "switchyard-text",

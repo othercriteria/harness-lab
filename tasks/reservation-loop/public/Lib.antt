@@ -1,0 +1,24 @@
+data Count : Type 0 where
+  z : Count
+  s : Count → Count
+
+abbrev loop : Count → Count → Count → Count
+loop z q a = a
+loop (s f) z a = a
+loop (s f) (s q) a = loop f q (s a)
+
+abbrev grant : Count → Count → Count
+grant z q = ?
+grant (s f) z = ?
+grant (s f) (s q) = ?
+
+data Same : Count → Count → Type 0 where
+  same : (x : Count) → Same x x
+  lift : (x y : Count) → Same x y → Same (s x) (s y)
+  flip : (x y : Count) → Same x y → Same y x
+  chain : (x y w : Count) → Same x y → Same y w → Same x w
+
+-- helpers
+
+certify : (f q : Count) → Same (loop f q z) (grant f q)
+-- proof
