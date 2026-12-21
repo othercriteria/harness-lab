@@ -71,6 +71,10 @@ def verify(runtime, workspace, task, output, remaining):
         from harness_lab.verification.git import verify as verify_git
 
         return verify_git(runtime, workspace, task, output, remaining)
+    if metadata.get("kind") == "antt-proof":
+        from harness_lab.task_graders.reservation import verify as verify_reservation
+
+        return verify_reservation(runtime, workspace, task, output, remaining)
     if metadata.get("kind") == "javascript-release-selection":
         from harness_lab.task_graders.release_channel import verify as verify_js
 
@@ -141,7 +145,7 @@ def save_diff(before, after, path):
     path.write_text(view.render())
 
 
-def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=None):
+def configure_agent(config, limits, protocol, *, task_kind=None, harbor_workspace=None):
     """Render the frozen protocol's model-visible environment contract."""
     reject_retired_options(limits)
     config = dict(config)
@@ -193,6 +197,8 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
 
         validate(limits["python_test_library"])
         config["system_template"] += INSTRUCTION
+    node = task_kind == "javascript-release-selection"
+    antt = task_kind == "antt-proof"
     if node:
         config["system_template"] += " Node.js is available as node for the JavaScript checks in the brief."
     blocker_available = limits.get("structured_finalization") or limits.get(
@@ -218,6 +224,8 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
     delegated = protocol == "delegated-v1"
     if node:
         config["instance_template"] += " Run the JavaScript checks specified in the public brief."
+    elif antt:
+        config["instance_template"] += " Use the standalone antt check command specified in the brief."
     elif delegated:
         config["instance_template"] += (
             " Follow the public brief's verification method and any supplied checks."
@@ -261,7 +269,7 @@ def configure_agent(config, limits, protocol, *, node=False, harbor_workspace=No
                 " fails, inspect both the code and the test's assumptions before changing either."
                 " Save rerunnable regression tests when requested by the task."
             )
-        if not delegated and not node:
+        if not delegated and not node and not antt:
             config["system_template"] += (
                 " For unittest discovery, use unittest.TestCase subclasses or provide load_tests;"
                 " plain pytest-style functions are not discovered. Check the reported test count."
@@ -483,7 +491,7 @@ def run(args):
         raise ValueError("Imported fixtures are outside this distribution")
     config = json.loads((inputs / "configs/agent.json").read_text())
     node = metadata.get("kind") == "javascript-release-selection"
-    config = configure_agent(config, limits, args.protocol, node=node)
+    config = configure_agent(config, limits, args.protocol, task_kind=metadata.get("kind"))
     if continuation:
         config["system_template"] = "{{original_system}}"
         config["instance_template"] = "{{task}}"
@@ -550,6 +558,10 @@ def run(args):
         node=node,
         public_checkers=checkers,
     )
+    if metadata.get("kind") == "antt-proof":
+        from harness_lab.task_graders.reservation import Guest
+
+        runtime.antt = Guest(task / "public/Lib.antt", output)
     if metadata.get("kind") == "git-backport" and not continuation:
         from harness_lab.verification.git_task import prepare
 

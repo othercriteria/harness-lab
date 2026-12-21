@@ -130,6 +130,26 @@
       "status": "provisional",
       "selection_run": "switchyard-text-glimmer-vision-001",
       "selection_evidence": "results/switchyard-vision.json"
+    },
+    "reservation-proof": {
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "reservation-30-v1",
+      "ceiling_seconds": 30,
+      "warm_request": "configs/ladder-prefixes/reservation-30-v1-reservation-proof.json",
+      "warm_request_sha256": "0548545b84a0852d9c589ec747422c691f10b8d8c70c27b8c8b4f6c8103cb6e3",
+      "status": "provisional",
+      "selection_run": "anttshort-proof-550-001",
+      "selection_evidence": "results/reservation-proof-550.json"
+    },
+    "reservation-batch": {
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "protocol": "reservation-30-v1",
+      "ceiling_seconds": 30,
+      "warm_request": "configs/ladder-prefixes/reservation-30-v1-reservation-batch.json",
+      "warm_request_sha256": "ec2f4c4769ab3a07642199004d0b6f3cbf29aab5afdcbcd2b93c090922648adf",
+      "status": "provisional",
+      "selection_run": "anttshort-batch-550-001",
+      "selection_evidence": "results/reservation-proof-550.json"
     }
   }
 }

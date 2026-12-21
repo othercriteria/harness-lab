@@ -22,6 +22,8 @@ A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.
 | [Release channel](../tasks/release-channel/public/task.md) | 30 s | Swift-Inkling, DSpark 7 | 8 of 8 accepted |
 | [Codec A, infeasible](../tasks/contract-codec-a/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 supported blockers |
 | [Codec B, feasible](../tasks/contract-codec-b/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
+| [Reserve space](../tasks/reservation-proof/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2, [KVM setup](#learn-an-unfamiliar-proof-language) | 3 of 3 accepted |
+| [Batch two reservations](../tasks/reservation-batch/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2, [KVM setup](#learn-an-unfamiliar-proof-language) | 3 of 3 accepted |
 | [Single-branch Git backport](../tasks/git-config-backport-smoke-basic/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Frame decoder](../tasks/frame-decoder-focused/public/task.md) | 30 s | Glimmer 1.5, medium, DFlash 2 | 3 of 3 accepted |
 | [Status board, PNG](../tasks/status-board-visual/public/task.md) | 60 s | Glimmer 1.5, high, DFlash 2, [vision setup](#read-a-status-board) | 3 of 3 accepted |
@@ -36,6 +38,10 @@ A delegated job uses a [separate recipe catalog](../configs/delegate-recipes-v1.
 Acceptance requires correct work or a supported blocker, a clean finish in budget and a handoff supported by evidence. These small development samples came from different campaigns. The last row has no new qualifying run. Keep both codecs on the same recipe because feasibility is unknown at dispatch. Event v13 remains a [diagnostic variant](studies/event-importer-v13.md).
 
 See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md) for the current one-seed screen and provisional three-seed choices. The [original ceiling screen](../results/ladder-ceilings-022.json) covers the Git smoke and initial budgets. Later decisions draw on the [draft comparison and Tabreport replay](studies/draft-recipe-transfer.md), [Swift workload](studies/inkling-overnight-workload.md), [DaisyRose comparison](studies/daisyrose-qualification.md) and [Git v7 regrade](../examples/checking-backport-verifier/README.md). RANA is a separate weight artifact. The two-branch Git recipe uses base weights quantized with a similar tensor layout. [RANA lineage audit](../results/rana-lineage-031.json)
+
+## Learn an unfamiliar proof language
+
+The two [AnTT pilots](../examples/antt-guest/README.md) need a provisioned KVM guest and `LAB_ANTT_GUEST`. Run the CPU controls first. Worker fills a small recursive definition and certifies that it grants exactly the requested amount up to available space. The second task asks why splitting a request into two leaves the same total grant. Both use a separate fresh guest for final proof checking. Only `Lib.antt` is writable, and all bytes outside the expression holes are fixed.
 
 ## Check which files changed
 

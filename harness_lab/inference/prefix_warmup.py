@@ -109,7 +109,7 @@ def current_request(inputs, task, protocol, profile, seed):
         json.loads((config / "agent.json").read_bytes()),
         limits,
         protocol,
-        node=metadata.get("kind") == "javascript-release-selection",
+        task_kind=metadata.get("kind"),
     )
     brief, _ = build_task(fixture, limits.get("initial_repository"))
     messages = [

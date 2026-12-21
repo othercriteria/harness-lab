@@ -1,0 +1,33 @@
+data Count : Type 0 where
+  z : Count
+  s : Count → Count
+
+abbrev minus : Count → Count → Count
+minus n z = n
+minus z (s k) = z
+minus (s n) (s k) = minus n k
+
+abbrev plus : Count → Count → Count
+plus a z = a
+plus a (s b) = s (plus a b)
+
+data Result : Type 0 where
+  booked : Count → Count → Result
+
+data Granted : Count → Count → Count → Type 0 where
+  full : (q : Count) → Granted z q z
+  idle : (f : Count) → Granted (s f) z z
+  grow : (f q g : Count) → Granted f q g → Granted (s f) (s q) (s g)
+
+abbrev grant : Count → Count → Count
+grant z q = z
+grant (s f) z = z
+grant (s f) (s q) = s (grant f q)
+
+reserve : Count → Count → Count → Result
+reserve cap used request = booked (grant (minus cap used) request) (plus used (grant (minus cap used) request))
+
+certify : (free want : Count) → Granted free want (grant free want)
+certify z q = full q
+certify (s f) z = idle f
+certify (s f) (s q) = grow f q (grant f q) (certify f q)

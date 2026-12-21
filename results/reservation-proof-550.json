@@ -1,0 +1,1666 @@
+{
+  "date": "2026-12-21",
+  "issue": 550,
+  "scope": "Development pilot on a warm RTX 4090. AnTT proof layer only. Three fixed seeds per recipe and task. No training-exposure or population claim.",
+  "upstream": {
+    "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "commit_time": "2026-12-17T18:59:25Z",
+    "archive_sha256": "4e5d430bc3da0ac290af65d97899923e08cb2941e95258d198666c8b752446f0"
+  },
+  "guest": {
+    "kernel": "312178e4e63cf57b822f38b596d4f2e52c0893113aad377e081e5ed7102740a2",
+    "base.cpio": "1508fb757c0821b7d213194be7f96ddd5e845a85941bd8fb7178af8a849526d6",
+    "checker_sha256": {
+      "antt": "c6bde662cb3d19e3c11cf3e7fdad952a9472a406ee99f47eb0f35a5eeabb2184",
+      "antt-core": "35e0d9f9226efc036321c10a5415b99d1ea92f1c2825cf6b7946c00eedb1cd00",
+      "init": "fc36a7ea39f8c2e8200ded66421371c0a739b1f5fb811f58a226a2e97675f7a2"
+    },
+    "qemu_version": "11.1.2"
+  },
+  "rebuild": {
+    "kernel": "312178e4e63cf57b822f38b596d4f2e52c0893113aad377e081e5ed7102740a2",
+    "base.cpio": "a893d17187d02e52d36ae0f2f8d608a5fe2d0909f478cdfaf344c1b76fdb56dc",
+    "checker_sha256": {
+      "antt": "7dce583a322c7d18125d0c18d80a593ac709115da5d462315f9f0de018edfaa6",
+      "antt-core": "eabe0e9c1c7d4ec702f156894d337ba2163427e72f90c635411c131abdc13c8d",
+      "init": "fc36a7ea39f8c2e8200ded66421371c0a739b1f5fb811f58a226a2e97675f7a2"
+    },
+    "elapsed_s": 221.33,
+    "reference_mode_s": {
+      "reservation-proof": 4.425895991036668,
+      "reservation-batch": 4.237483214004897
+    },
+    "note": "Clean scripted rebuild using an already available Docker base image. Different artifact hashes. Rechecked verdicts on the first task and passed both full reference-mode commands. Timings and control fields in tasks are from the panel guest using the per-process small-page setting."
+  },
+  "profiles": {
+    "glimmer": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+    "swift": "swift-inkling-iq4nl-b13171-32k-dspark-n7-mmap",
+    "daisy": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+    "inkling": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+    "nano": "nemochonk-nano-mxfp4-b13494-32k-low-cache"
+  },
+  "gguf_metadata": {
+    "glimmer": {
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B-GGUF/revision/916bf4e6737f6e99751310a7d4c569f21da516aa",
+      "createdAt": "2026-12-10T21:32:07.000Z",
+      "lastModified": "2026-12-18T21:19:48.000Z",
+      "sha": "916bf4e6737f6e99751310a7d4c569f21da516aa"
+    },
+    "swift": {
+      "url": "https://huggingface.co/api/models/ukisai/Swift-Inkling-2-Mini-GGUF/revision/9200a6d7c23bbc6f9c4438788855b07ec7a645eb",
+      "createdAt": "2026-11-27T17:08:58.000Z",
+      "lastModified": "2026-12-02T19:12:29.000Z",
+      "sha": "9200a6d7c23bbc6f9c4438788855b07ec7a645eb"
+    },
+    "daisy": {
+      "url": "https://huggingface.co/api/models/RadixArk/DaisyRose-27B-GGUF/revision/2d4e6ad913f39b085e4eb5a60a32718399b8cb8e",
+      "createdAt": "2026-11-19T21:02:55.000Z",
+      "lastModified": "2026-11-19T21:09:45.000Z",
+      "sha": "2d4e6ad913f39b085e4eb5a60a32718399b8cb8e"
+    },
+    "inkling": {
+      "url": "https://huggingface.co/api/models/ggml-org/Inkling-2-Mini-GGUF/revision/e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+      "createdAt": "2026-11-20T13:33:35.000Z",
+      "lastModified": "2026-11-21T15:47:32.000Z",
+      "sha": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9"
+    },
+    "nano": {
+      "url": "https://huggingface.co/api/models/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF/revision/48991d10ec5bf9742ac5f36964b3109b393728db",
+      "createdAt": "2026-12-18T00:19:00.000Z",
+      "lastModified": "2026-12-18T21:20:11.000Z",
+      "sha": "48991d10ec5bf9742ac5f36964b3109b393728db"
+    }
+  },
+  "tasks": {
+    "reservation-proof": {
+      "public_sha256": {
+        "GUIDE.md": "f70c8c31de399aa8a14e39066443fc91ec08727fd4d5d93ad59665eb3f7aa093",
+        "Lib.antt": "9b72f7968531a36359e70daca9af275463c5c76d470baefc3b9b1b451d18d3d1",
+        "task.md": "575e8ad86b7b5113c922bc4041deebf3ea9ea7fa597107abc5ae5ca8a462feb4"
+      },
+      "blind_solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+      "blind_review_sha256": "e26a680ca797948134ee4213611c03c7720878a26ec897517a13a4a9d7725fd6",
+      "review": "Public materials only. No unresolved specification gaps. Sealed first solution matched the original reference and passed in isolation before local trials.",
+      "controls": {
+        "cold": {
+          "proof": true,
+          "behavior": true,
+          "elapsed_s": 1.36,
+          "strict_probe_elapsed_s": 1.395,
+          "proof_wall_s": 1.159,
+          "guest_process_rss_kib": {
+            "antt": 50516,
+            "antt-core": 12536
+          }
+        },
+        "edit": {
+          "proof": true,
+          "behavior": true,
+          "elapsed_s": 1.327,
+          "strict_probe_elapsed_s": 1.364,
+          "proof_wall_s": 1.159,
+          "guest_process_rss_kib": {
+            "antt": 50516,
+            "antt-core": 12936
+          }
+        },
+        "fresh": {
+          "proof": true,
+          "behavior": true,
+          "elapsed_s": 1.402,
+          "strict_probe_elapsed_s": 1.411,
+          "proof_wall_s": 1.211,
+          "guest_process_rss_kib": {
+            "antt": 50776,
+            "antt-core": 12828
+          }
+        },
+        "missing": {
+          "proof": false,
+          "behavior": null,
+          "elapsed_s": 0.0,
+          "strict_probe_elapsed_s": 0.0
+        },
+        "over": {
+          "proof": false,
+          "behavior": false,
+          "elapsed_s": 1.289,
+          "strict_probe_elapsed_s": 1.34,
+          "proof_wall_s": 1.109,
+          "guest_process_rss_kib": {
+            "antt": 54620
+          }
+        },
+        "premise": {
+          "proof": false,
+          "behavior": null,
+          "elapsed_s": 0.0,
+          "strict_probe_elapsed_s": 0.0
+        },
+        "proof": {
+          "proof": false,
+          "behavior": true,
+          "elapsed_s": 1.275,
+          "strict_probe_elapsed_s": 1.296,
+          "proof_wall_s": 1.108,
+          "guest_process_rss_kib": {
+            "antt": 54180
+          }
+        },
+        "under": {
+          "proof": false,
+          "behavior": false,
+          "elapsed_s": 1.291,
+          "strict_probe_elapsed_s": 1.352,
+          "proof_wall_s": 1.106,
+          "guest_process_rss_kib": {
+            "antt": 54856
+          }
+        }
+      }
+    },
+    "reservation-batch": {
+      "public_sha256": {
+        "GUIDE.md": "f70c8c31de399aa8a14e39066443fc91ec08727fd4d5d93ad59665eb3f7aa093",
+        "Lib.antt": "75a8c2ae3003f6d689654b2a46e3df45c00c98a163079c9dfb0f761114f5bd70",
+        "task.md": "a745365d9f927956b3d3db234034883cd20a51d912596cc5ac06417b1e419f63"
+      },
+      "blind_solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+      "blind_review_sha256": "8d84b42111ccecb833c6dbe8fea3a0c0c2a1faf7520ef9139697a1cf09550c7e",
+      "review": "Public materials only. No unresolved specification gaps. Sealed first solution matched the original reference and passed in isolation before local trials.",
+      "controls": {
+        "batch": {
+          "proof": false,
+          "behavior": true,
+          "elapsed_s": 1.33,
+          "strict_probe_elapsed_s": 1.35,
+          "proof_wall_s": 1.159,
+          "guest_process_rss_kib": {
+            "antt": 55392
+          }
+        },
+        "cold": {
+          "proof": true,
+          "behavior": true,
+          "elapsed_s": 1.383,
+          "strict_probe_elapsed_s": 1.403,
+          "proof_wall_s": 1.208,
+          "guest_process_rss_kib": {
+            "antt": 50432,
+            "antt-core": 12456
+          }
+        },
+        "edit": {
+          "proof": true,
+          "behavior": true,
+          "elapsed_s": 1.445,
+          "strict_probe_elapsed_s": 1.397,
+          "proof_wall_s": 1.266,
+          "guest_process_rss_kib": {
+            "antt": 50160,
+            "antt-core": 12208
+          }
+        },
+        "fresh": {
+          "proof": true,
+          "behavior": true,
+          "elapsed_s": 1.334,
+          "strict_probe_elapsed_s": 1.447,
+          "proof_wall_s": 1.159,
+          "guest_process_rss_kib": {
+            "antt": 50848,
+            "antt-core": 12316
+          }
+        },
+        "missing": {
+          "proof": false,
+          "behavior": null,
+          "elapsed_s": 0.0,
+          "strict_probe_elapsed_s": 0.0
+        },
+        "over": {
+          "proof": false,
+          "behavior": false,
+          "elapsed_s": 1.344,
+          "strict_probe_elapsed_s": 1.348,
+          "proof_wall_s": 1.162,
+          "guest_process_rss_kib": {
+            "antt": 54836
+          }
+        },
+        "premise": {
+          "proof": false,
+          "behavior": null,
+          "elapsed_s": 0.0,
+          "strict_probe_elapsed_s": 0.0
+        },
+        "proof": {
+          "proof": false,
+          "behavior": true,
+          "elapsed_s": 1.344,
+          "strict_probe_elapsed_s": 1.358,
+          "proof_wall_s": 1.158,
+          "guest_process_rss_kib": {
+            "antt": 54284
+          }
+        },
+        "under": {
+          "proof": false,
+          "behavior": false,
+          "elapsed_s": 1.355,
+          "strict_probe_elapsed_s": 1.35,
+          "proof_wall_s": 1.165,
+          "guest_process_rss_kib": {
+            "antt": 54992
+          }
+        }
+      }
+    }
+  },
+  "campaigns": [
+    {
+      "run": "antt-glimmer-550-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "task": "reservation-proof",
+      "campaign_sha256": "a779b4e7c03d3e108362bcdc9274afb75eae8f8e4166b85575f6378126abf5b3",
+      "fixture_sha256": "6d567af1da02a0e706dd5dd4e4e79ea27077d1378878cdc4cb32860bf436f25e",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "load_s": 6.021,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 13.491,
+          "agent_s": 10.718,
+          "verify_s": 1.087,
+          "generated": 1351,
+          "calls": 4,
+          "tools": 9,
+          "guide_seen": true,
+          "request_s": 8.465,
+          "through_first_check_request_s": 6.308,
+          "check_rc_s": [
+            [
+              0,
+              0.861
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "beefe1b8b97d6432d0e584632dd8a998605f4162a19df69f59c3921cfebf9566",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 10.949,
+          "agent_s": 8.257,
+          "verify_s": 1.06,
+          "generated": 1003,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 6.86,
+          "through_first_check_request_s": 4.932,
+          "check_rc_s": [
+            [
+              0,
+              0.813
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "a9979d96d2a852988f04a7ce841c52a8441c2755112f10b05f5824a115e7f501",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 13.658,
+          "agent_s": 10.936,
+          "verify_s": 1.039,
+          "generated": 1355,
+          "calls": 5,
+          "tools": 11,
+          "guide_seen": true,
+          "request_s": 8.578,
+          "through_first_check_request_s": 6.443,
+          "check_rc_s": [
+            [
+              0,
+              0.859
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "a2e91493fe418dcef6f26bb1b89ec9cdb56c4e211d949e6fbb668aef18b689e9",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "a9085906932a5abf57afb1308f6ce74babefd7194f8cf2401f9b6c4be2f2398c"
+    },
+    {
+      "run": "antt-swift-550-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7-mmap",
+      "task": "reservation-proof",
+      "campaign_sha256": "1e6c3e18fed373f0231e5020e4791f06f48b836b46ea931ae6e03eba6fcb5233",
+      "fixture_sha256": "6d567af1da02a0e706dd5dd4e4e79ea27077d1378878cdc4cb32860bf436f25e",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "c758bb3c3d531acb0f4eb09f53d9151fc620b6fc69464a5a93b6de57bc5f98ba",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 5.891,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 12.021,
+          "agent_s": 9.427,
+          "verify_s": 0.973,
+          "generated": 1085,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 7.928,
+          "through_first_check_request_s": 6.397,
+          "check_rc_s": [
+            [
+              0,
+              0.806
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "1ff9862d7371503b4b9cfb1761d9a21ad7fdbac9996216db6ed7638a52f53c97",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 12.063,
+          "agent_s": 9.399,
+          "verify_s": 1.027,
+          "generated": 1232,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 8.101,
+          "through_first_check_request_s": 6.68,
+          "check_rc_s": [
+            [
+              0,
+              0.806
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "8b091a0a61f9150065e68aa0fd520cab25a6e2a734f2bd587dbb2d37a1e01aaa",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 10.188,
+          "agent_s": 7.53,
+          "verify_s": 1.042,
+          "generated": 811,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 5.957,
+          "through_first_check_request_s": 4.243,
+          "check_rc_s": [
+            [
+              0,
+              0.859
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "93e4ac7a88fd4a1b9dc7c80b709099d17bdf13a2b23b720a0b52bd3b59dbffb5",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "6b7c2d20b1825076d39bf1138f8e0f96c0d02daf4095287b514f95cfe07f05cf"
+    },
+    {
+      "run": "antt-daisy-550-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "task": "reservation-proof",
+      "campaign_sha256": "bda9b58f7190830a0bc83a4f5e71f2d8456d8ae1610938bf37687d9993238e59",
+      "fixture_sha256": "6d567af1da02a0e706dd5dd4e4e79ea27077d1378878cdc4cb32860bf436f25e",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "f3c8a04d7badeb48fe2ff60579a2106019353d1277932cc66f50ae05762ade3f",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 17.018,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 32.78,
+          "agent_s": 30.103,
+          "verify_s": 1.042,
+          "generated": 2403,
+          "calls": 6,
+          "tools": 8,
+          "guide_seen": true,
+          "request_s": 28.232,
+          "through_first_check_request_s": 13.701,
+          "check_rc_s": [
+            [
+              0,
+              0.857
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "729431620e83d2957b98a74f5f1296d8f1269b7e166c9eaeb26486ce8a663a7a",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 43.295,
+          "agent_s": 40.631,
+          "verify_s": 1.045,
+          "generated": 3115,
+          "calls": 7,
+          "tools": 9,
+          "guide_seen": true,
+          "request_s": 37.971,
+          "through_first_check_request_s": 14.692,
+          "check_rc_s": [
+            [
+              1,
+              0.864
+            ],
+            [
+              0,
+              0.909
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "cc64f8e7362dc78613dcde73854555579a855a478b35ca254e77713cb34c037f",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 35.223,
+          "agent_s": 32.437,
+          "verify_s": 1.066,
+          "generated": 2437,
+          "calls": 6,
+          "tools": 7,
+          "guide_seen": true,
+          "request_s": 30.57,
+          "through_first_check_request_s": 16.993,
+          "check_rc_s": [
+            [
+              0,
+              0.859
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "2f330da599a92884d86b84cca954658c24ecafca725ef33f5349133727dc6713",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "96710afd63c460cf8d91f5f5e1b1039c320c834beda0851a321589459c10a13f"
+    },
+    {
+      "run": "antt-inkling-550-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "task": "reservation-proof",
+      "campaign_sha256": "a5442f3d816f118aa7d2ed7844fcb17bccdf1ab1fe9cc50711ca6891dccec1f9",
+      "fixture_sha256": "6d567af1da02a0e706dd5dd4e4e79ea27077d1378878cdc4cb32860bf436f25e",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "ff5c8860c1ff8801878b248a248dcb3d6cf684acdcd9f2a30aa6d1f7625ae8c1",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 18.108,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 12.096,
+          "agent_s": 9.319,
+          "verify_s": 1.042,
+          "generated": 856,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 7.729,
+          "through_first_check_request_s": 5.892,
+          "check_rc_s": [
+            [
+              0,
+              0.862
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "5ea2096b2ec774eec9e498ed24ac2ff039e67409e5f44179f4671692eb1652a5",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 12.73,
+          "agent_s": 9.994,
+          "verify_s": 1.049,
+          "generated": 933,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 8.395,
+          "through_first_check_request_s": 6.48,
+          "check_rc_s": [
+            [
+              0,
+              0.871
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "a8acb7bd045aaf22ab5006086ef024b121abfd8fbebef70e8a6ca1cd43ce7c7d",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 12.164,
+          "agent_s": 9.419,
+          "verify_s": 1.049,
+          "generated": 878,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 7.843,
+          "through_first_check_request_s": 5.849,
+          "check_rc_s": [
+            [
+              0,
+              0.858
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "48a564be7d465b6b9aac82dab80733c9c74d1659d9ee7d53b6f102c1e5b04159",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "a367fedaa8633788cda99dda5d0c2b5ecbe06d3d5799c86d25404dcb98e4848a"
+    },
+    {
+      "run": "antt-nano-550-001",
+      "profile": "nemochonk-nano-mxfp4-b13494-32k-low-cache",
+      "task": "reservation-proof",
+      "campaign_sha256": "ad097e2ae978f88b27a13e4f6e90d6cd876de076b119c3a4a0af89082d37df03",
+      "fixture_sha256": "6d567af1da02a0e706dd5dd4e4e79ea27077d1378878cdc4cb32860bf436f25e",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "207c11fc52c878852cbd3980ea72a22be0e6b010055793b3ebb4e45e21099bd1",
+      "sampling": {
+        "min_p": 0.005,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0
+      },
+      "load_s": 107.272,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 44.25,
+          "agent_s": 26.611,
+          "verify_s": 10.111,
+          "generated": 737,
+          "calls": 4,
+          "tools": 6,
+          "guide_seen": true,
+          "request_s": 15.859,
+          "through_first_check_request_s": 15.859,
+          "check_rc_s": [
+            null
+          ],
+          "proof": null,
+          "behavior": null,
+          "clean": false,
+          "scope": true,
+          "within_budget": true,
+          "success": false,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "a81bf841b7c8c146c223ea3e9c4109ce036587700d355dafff53e444d1012fd9",
+          "infrastructure": "Guest timeouts during Worker check and verification",
+          "saved_artifact_recheck": {
+            "proof": true,
+            "behavior": true
+          },
+          "handoff_supported": null
+        },
+        {
+          "seed": 55002,
+          "task_s": 34.189,
+          "agent_s": 22.398,
+          "verify_s": 10.095,
+          "generated": 446,
+          "calls": 4,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 11.791,
+          "through_first_check_request_s": 11.791,
+          "check_rc_s": [
+            null
+          ],
+          "proof": null,
+          "behavior": null,
+          "clean": false,
+          "scope": true,
+          "within_budget": true,
+          "success": false,
+          "solution_sha256": "e0e669f02409bd0e63bdab2ea0761a4e33f05ef66962e6a2e712062d182a5267",
+          "summary_sha256": "9e3e794e15ca361ca2b4e12d631e5f83ef74031b143293d923dbb2b04d5dff26",
+          "infrastructure": "Guest timeouts during Worker check and verification",
+          "saved_artifact_recheck": {
+            "proof": false,
+            "behavior": true
+          },
+          "handoff_supported": null
+        },
+        {
+          "seed": 55003,
+          "task_s": 33.591,
+          "agent_s": 21.773,
+          "verify_s": 10.064,
+          "generated": 532,
+          "calls": 3,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 11.231,
+          "through_first_check_request_s": 11.231,
+          "check_rc_s": [
+            null
+          ],
+          "proof": null,
+          "behavior": null,
+          "clean": false,
+          "scope": true,
+          "within_budget": true,
+          "success": false,
+          "solution_sha256": "7a693fec133ecc3c6c38a80a8f66db834364d49aad7d7cc4c9432b2c38be0ad8",
+          "summary_sha256": "53299ee96a91823c2d7b4f31059452fad9c1fcbc7a086f1c6eb8bfa33b6029d5",
+          "infrastructure": "Guest timeouts during Worker check and verification",
+          "saved_artifact_recheck": {
+            "proof": false,
+            "behavior": false
+          },
+          "handoff_supported": null
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "43df6a5c52c45ad5b8a6f91b7378c171f3602d80304531d2cc49ab13c7b94434"
+    },
+    {
+      "run": "antt-nano-550-002",
+      "profile": "nemochonk-nano-mxfp4-b13494-32k-low-cache",
+      "task": "reservation-proof",
+      "campaign_sha256": "6c4e16327de9129c25b22a6e80e23c13bd2ee3585e9d476a2c192a627c97f95b",
+      "fixture_sha256": "7a5ee144310ea4abde4376bc2345184b7660765c731f0374d15a66c3a6d04dd6",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "207c11fc52c878852cbd3980ea72a22be0e6b010055793b3ebb4e45e21099bd1",
+      "sampling": {
+        "min_p": 0.005,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0
+      },
+      "load_s": 100.285,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 31.106,
+          "agent_s": 26.504,
+          "verify_s": 1.392,
+          "generated": 1032,
+          "calls": 7,
+          "tools": 9,
+          "guide_seen": true,
+          "request_s": 23.276,
+          "through_first_check_request_s": 11.84,
+          "check_rc_s": [
+            [
+              1,
+              1.106
+            ],
+            [
+              0,
+              1.157
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "e5af2eb4ed45794b8779ec64fd4bb200812664b14b33380233d82a5076a704cd",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 19.715,
+          "agent_s": 16.561,
+          "verify_s": 1.352,
+          "generated": 695,
+          "calls": 4,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 15.158,
+          "through_first_check_request_s": 10.059,
+          "check_rc_s": [
+            [
+              0,
+              1.107
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "e5d630995beb933f785e8c7b35bc198c7a5ff87e6cf8f8b7f8cb9d0589d1b7a1",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 21.961,
+          "agent_s": 18.797,
+          "verify_s": 1.346,
+          "generated": 786,
+          "calls": 4,
+          "tools": 6,
+          "guide_seen": true,
+          "request_s": 17.155,
+          "through_first_check_request_s": 12.336,
+          "check_rc_s": [
+            [
+              0,
+              1.157
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "5b233c258cb146d6c0eae1a608a63bea35ac7034902b3f01ab14981405ae2270",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "43df6a5c52c45ad5b8a6f91b7378c171f3602d80304531d2cc49ab13c7b94434"
+    },
+    {
+      "run": "anttpair-glimmer-550-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "task": "reservation-batch",
+      "campaign_sha256": "473b2f81d6034a5bb8a611f1ae742b0a410589c56bdeb7c4202dc77c7c80e806",
+      "fixture_sha256": "1910ed7dd0ad8489e63c04ff33351656dcf27cfc8d330712453c68b5d904775b",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "load_s": 5.557,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 19.31,
+          "agent_s": 16.19,
+          "verify_s": 1.34,
+          "generated": 1980,
+          "calls": 8,
+          "tools": 9,
+          "guide_seen": true,
+          "request_s": 13.528,
+          "through_first_check_request_s": 10.752,
+          "check_rc_s": [
+            [
+              0,
+              1.161
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "3300a562393ce46bf225cecb4e05d59eeed57fd4befdd1671971b382b81074e7",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 15.857,
+          "agent_s": 12.81,
+          "verify_s": 1.385,
+          "generated": 1747,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 11.096,
+          "through_first_check_request_s": 9.537,
+          "check_rc_s": [
+            [
+              0,
+              1.157
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "98a2672a840794ff6e1c7f4c40980c8bb65e18b60c5443700238590e98cb5aae",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 18.286,
+          "agent_s": 15.33,
+          "verify_s": 1.342,
+          "generated": 2078,
+          "calls": 6,
+          "tools": 7,
+          "guide_seen": true,
+          "request_s": 13.26,
+          "through_first_check_request_s": 11.364,
+          "check_rc_s": [
+            [
+              0,
+              1.157
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "9d97e8637da6e71adf6495e400eaec5bab7cfbe1a7be963c8dc4a894b1937e7f",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "0bdeeebc3ac0cda19885a81d21c2eb877ec00a1892143b3f2bc5919ac9b4da1f"
+    },
+    {
+      "run": "anttpair-swift-550-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7-mmap",
+      "task": "reservation-batch",
+      "campaign_sha256": "28f6d7032961c9d18e36f0c1d08bfa7ae1bbbf684881c7b5664ea236d009603f",
+      "fixture_sha256": "1910ed7dd0ad8489e63c04ff33351656dcf27cfc8d330712453c68b5d904775b",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "c758bb3c3d531acb0f4eb09f53d9151fc620b6fc69464a5a93b6de57bc5f98ba",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 15.225,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 20.962,
+          "agent_s": 17.91,
+          "verify_s": 1.414,
+          "generated": 2421,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 15.933,
+          "through_first_check_request_s": 13.921,
+          "check_rc_s": [
+            [
+              0,
+              1.257
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "4f43ab308e0f6e6665d1a1ab443778d9c6625912117503da4951f555e80f5f77",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 19.387,
+          "agent_s": 16.26,
+          "verify_s": 1.384,
+          "generated": 2146,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 14.549,
+          "through_first_check_request_s": 12.77,
+          "check_rc_s": [
+            [
+              0,
+              1.207
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "53990f52acc20ac0cd4af2731b0f9a6669af5dc6bb0b8f1d6446961960327e81",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 19.275,
+          "agent_s": 16.155,
+          "verify_s": 1.395,
+          "generated": 2279,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 14.267,
+          "through_first_check_request_s": 12.367,
+          "check_rc_s": [
+            [
+              0,
+              1.166
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "81ee2615e4b2f66d766d409f59d623d4e1634352818da35173a1ca54631b9271",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "690b0ff797b9dc88a2304cd28d922569c9517ed197ffcf4664491e3dfd5c3c5e"
+    },
+    {
+      "run": "anttpair-daisy-550-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "task": "reservation-batch",
+      "campaign_sha256": "6b5954d775f19c5e6c5ee8711e61149bada58c24e08f6c312c53ceb8b9953a7d",
+      "fixture_sha256": "1910ed7dd0ad8489e63c04ff33351656dcf27cfc8d330712453c68b5d904775b",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "f3c8a04d7badeb48fe2ff60579a2106019353d1277932cc66f50ae05762ade3f",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 17.077,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 80.419,
+          "agent_s": 77.218,
+          "verify_s": 1.465,
+          "generated": 5780,
+          "calls": 8,
+          "tools": 10,
+          "guide_seen": true,
+          "request_s": 73.645,
+          "through_first_check_request_s": 32.74,
+          "check_rc_s": [
+            [
+              1,
+              1.122
+            ],
+            [
+              0,
+              1.159
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "bac1d943ef79202f7a63f4ba0b4035c6aff11d64362c7ef3193f806f5b513403",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 102.889,
+          "agent_s": 99.704,
+          "verify_s": 1.399,
+          "generated": 8392,
+          "calls": 5,
+          "tools": 8,
+          "guide_seen": true,
+          "request_s": 97.219,
+          "through_first_check_request_s": 82.59,
+          "check_rc_s": [
+            [
+              0,
+              1.211
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "c84518f93223b98b68f558b2321428b755e89476759fc620c5347a863a266628",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 108.689,
+          "agent_s": 105.498,
+          "verify_s": 1.476,
+          "generated": 8232,
+          "calls": 8,
+          "tools": 17,
+          "guide_seen": true,
+          "request_s": 101.995,
+          "through_first_check_request_s": 88.881,
+          "check_rc_s": [
+            [
+              0,
+              1.209
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "53b90ee154fbd3684ce7d7b68160cfef8b86705ab08e681ee8f2da13e9c24723",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "4ed4bbf7162d29b5472408055251cbbdd0e52214933613846d093c3f48e79a3b"
+    },
+    {
+      "run": "anttpair-inkling-550-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "task": "reservation-batch",
+      "campaign_sha256": "c746f65a0c89c355842bd2e2d5730afc9d08fd4814ffe0c0e0629e8bc05ee733",
+      "fixture_sha256": "1910ed7dd0ad8489e63c04ff33351656dcf27cfc8d330712453c68b5d904775b",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "ff5c8860c1ff8801878b248a248dcb3d6cf684acdcd9f2a30aa6d1f7625ae8c1",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 18.178,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 21.88,
+          "agent_s": 18.683,
+          "verify_s": 1.456,
+          "generated": 2024,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 16.993,
+          "through_first_check_request_s": 14.845,
+          "check_rc_s": [
+            [
+              0,
+              1.159
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "3af5d9fe55847d5ac163e6d75d29b2a7c03a485ff538800ece067385b59738d1",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 20.301,
+          "agent_s": 17.136,
+          "verify_s": 1.461,
+          "generated": 1772,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 15.153,
+          "through_first_check_request_s": 13.218,
+          "check_rc_s": [
+            [
+              0,
+              1.212
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "047030de9fe61e7e5357167b3ec9953c2b0c4b974d1fcc01fed99b32ae7135f0",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 22.221,
+          "agent_s": 19.094,
+          "verify_s": 1.344,
+          "generated": 2031,
+          "calls": 6,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 17.079,
+          "through_first_check_request_s": 13.051,
+          "check_rc_s": [
+            [
+              0,
+              1.209
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "ca0087045967b922ac798cf05c8e4486636b819163f2e3491d43b43d4abea973",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "5035d7dde4547839804b318098df0d35a2175b9afbba4d098708afd6abd5bb35"
+    },
+    {
+      "run": "anttpair-nano-550-001",
+      "profile": "nemochonk-nano-mxfp4-b13494-32k-low-cache",
+      "task": "reservation-batch",
+      "campaign_sha256": "3ada0a043f3c942fd4101d411e5818103e90c61be4c1ac34698dd09f05f96f05",
+      "fixture_sha256": "1910ed7dd0ad8489e63c04ff33351656dcf27cfc8d330712453c68b5d904775b",
+      "protocol_sha256": "1f7426fbfaa3bf84dc252d69d8dc2ba5fc9603f1f317a6f3152e8815bc03f501",
+      "profile_sha256": "207c11fc52c878852cbd3980ea72a22be0e6b010055793b3ebb4e45e21099bd1",
+      "sampling": {
+        "min_p": 0.005,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0
+      },
+      "load_s": 80.521,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55001,
+          "task_s": 31.696,
+          "agent_s": 28.803,
+          "verify_s": 1.285,
+          "generated": 1606,
+          "calls": 4,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 27.354,
+          "through_first_check_request_s": 20.358,
+          "check_rc_s": [
+            [
+              0,
+              1.157
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "1f6d554c29a9d645fe6d8194ca48bb81d5039354f8913cb75af898094f27ea60",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55002,
+          "task_s": 37.375,
+          "agent_s": 34.412,
+          "verify_s": 1.35,
+          "generated": 1993,
+          "calls": 4,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 33.009,
+          "through_first_check_request_s": 21.015,
+          "check_rc_s": [
+            [
+              0,
+              1.107
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "6cb1bba6ec143c617318b7872747e59636ad5cabc909a1aae4a2a53d709919ae",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55003,
+          "task_s": 36.608,
+          "agent_s": 33.646,
+          "verify_s": 1.332,
+          "generated": 1687,
+          "calls": 6,
+          "tools": 7,
+          "guide_seen": true,
+          "request_s": 30.859,
+          "through_first_check_request_s": 20.115,
+          "check_rc_s": [
+            [
+              1,
+              1.106
+            ],
+            [
+              0,
+              1.159
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "0a203f7f0e3070e06e9fba1c206221d6511962aae1ba1588089e294a26522d59",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-120-v1",
+      "prefix_request_sha256": "f942aea14d06a3ee1182626097ba53ab3729583d013c885ff66f19e6188eeb68"
+    }
+  ],
+  "cohorts": [
+    {
+      "run": "anttshort-proof-550-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "task": "reservation-proof",
+      "campaign_sha256": "c6c1f2d1e06e6a816828d1ed29c8fc91af0e2f3b3c3ca7e8592d2ed9983f71bb",
+      "fixture_sha256": "7a5ee144310ea4abde4376bc2345184b7660765c731f0374d15a66c3a6d04dd6",
+      "protocol_sha256": "512e3167837a0a6129e88c71489826a9e4f84b93cfe4b04eca406df1a4e6f4e3",
+      "profile_sha256": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "load_s": 5.568,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55011,
+          "task_s": 10.492,
+          "agent_s": 7.518,
+          "verify_s": 1.355,
+          "generated": 846,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 5.707,
+          "through_first_check_request_s": 3.729,
+          "check_rc_s": [
+            [
+              0,
+              1.213
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "d36d6eadbcd56e9ec7f9c0fcf386c8eaf960f7df099f0255c31a317676b81b7c",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55012,
+          "task_s": 11.008,
+          "agent_s": 7.868,
+          "verify_s": 1.402,
+          "generated": 885,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 5.967,
+          "through_first_check_request_s": 4.338,
+          "check_rc_s": [
+            [
+              0,
+              1.266
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "cba96aecd77e8f10a74e885fd05ad9c5489c1c34531202a06980b07a8e9eeb35",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55013,
+          "task_s": 12.814,
+          "agent_s": 9.645,
+          "verify_s": 1.387,
+          "generated": 1113,
+          "calls": 4,
+          "tools": 9,
+          "guide_seen": true,
+          "request_s": 7.02,
+          "through_first_check_request_s": 5.536,
+          "check_rc_s": [
+            [
+              0,
+              1.168
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "d9f0856fd637dbd497cd7cc8a3a4011ec128056ef45e0581a27c7197a2f65e32",
+          "summary_sha256": "1c4ad93beceeb6a5d3b78eefb773baf6f7c60a6012353a92c60bdf6c61e60125",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-30-v1",
+      "prefix_request_sha256": "0548545b84a0852d9c589ec747422c691f10b8d8c70c27b8c8b4f6c8103cb6e3"
+    },
+    {
+      "run": "anttshort-batch-550-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "task": "reservation-batch",
+      "campaign_sha256": "243061f21fe0f717d2cc96e1d2f154f41c91c356ac6fd1418023b263171f4b78",
+      "fixture_sha256": "1910ed7dd0ad8489e63c04ff33351656dcf27cfc8d330712453c68b5d904775b",
+      "protocol_sha256": "512e3167837a0a6129e88c71489826a9e4f84b93cfe4b04eca406df1a4e6f4e3",
+      "profile_sha256": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "load_s": 5.96,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55011,
+          "task_s": 16.411,
+          "agent_s": 13.378,
+          "verify_s": 1.338,
+          "generated": 1757,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 11.604,
+          "through_first_check_request_s": 9.712,
+          "check_rc_s": [
+            [
+              0,
+              1.205
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "085032cb45e539f05ce967a2a64fcc1d0d04f24a21078cd73398aa4ae6a7acb3",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55012,
+          "task_s": 16.661,
+          "agent_s": 13.73,
+          "verify_s": 1.276,
+          "generated": 1677,
+          "calls": 5,
+          "tools": 5,
+          "guide_seen": true,
+          "request_s": 11.751,
+          "through_first_check_request_s": 10.187,
+          "check_rc_s": [
+            [
+              0,
+              1.157
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "eed6a9d3c5df3b3ce53db3b006f598945f5ae05e13a6cb1c44ad8ae6ae0423fe",
+          "handoff_supported": true
+        },
+        {
+          "seed": 55013,
+          "task_s": 15.403,
+          "agent_s": 12.421,
+          "verify_s": 1.351,
+          "generated": 1576,
+          "calls": 4,
+          "tools": 4,
+          "guide_seen": true,
+          "request_s": 10.694,
+          "through_first_check_request_s": 9.097,
+          "check_rc_s": [
+            [
+              0,
+              1.156
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "clean": true,
+          "scope": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "32102724dc305b812adbe66fe903a20a2a9b000ed65a224c9bf20e6b8a1b0f6e",
+          "summary_sha256": "0f1f7c38b15b7f0cc5d74025b60abf6a8388a220ee9ac3847bf9e7c4d8aa1b76",
+          "handoff_supported": true
+        }
+      ],
+      "protocol": "reservation-30-v1",
+      "prefix_request_sha256": "ec2f4c4769ab3a07642199004d0b6f3cbf29aab5afdcbcd2b93c090922648adf"
+    }
+  ],
+  "fields": {
+    "timing": "Seconds. Time starts with preparation on a ready prefix-warmed server and includes independent verification. load_s is separate per campaign. through_first_check_request_s is accumulated model request time up to and including the first request issuing antt check. It includes reading, planning and writing. It cannot isolate learning.",
+    "check_rc_s": "Ordered Worker checks as [exit code, wall seconds]. A null entry denotes an infrastructure timeout. Final verification is separate.",
+    "guide_seen": "The doubling example occurs in a tool observation. This does not show how the model used it.",
+    "review": "success is mechanical and includes budget and clean completion. handoff_supported is a separate outer reading of the submission and cited observations. No model success credit for offline replay.",
+    "scope": "Only the grant and proof holes may change. Exact write scope, independent arithmetic probe and kernel checks apply separately.",
+    "exposure": "All tasks are original Lab development material. GGUF repository creation and revision timestamps come from Hugging Face metadata. Neither the timestamps nor the Rattle publication date establish model training cutoffs."
+  },
+  "history": [
+    "The first four single-task recipes plus the first Nano campaign used the same original guest launcher. The three Nano checks and three verifier invocations timed out. A concurrent reference probe also timed out. Replaying the saved artifacts in isolation accepted one, found an invalid proof on a correct function, and rejected an incorrect grant.",
+    "Only QEMU was switched to small pages via PR_SET_THP_DISABLE. No global memory settings changed. The same Nano seeds were re-run. Pre-check candidates can differ. These are new trials, not continuations. An isolated memfd feasibility test exceeded the output file size guard and was discarded.",
+    "The Nano retry and all batch trials also pin guest hashes inside the campaign and use a shared behavior probe adding 5508 pairs to the 969 single cases. The graded public single starter, guide, brief, model protocol, image and reference stayed fixed. The first batching control mistakenly supplied the six-hole file. It was rejected and the original nine-hole blind submission passed unchanged.",
+    "For the short-clock cohorts the Lab removed the unrelated default Python unittest wording. Both tasks use a 30 s clock, 25 s of agent time and fresh seeds. Treat the new clock and wording as a combined change.",
+    "After the GPU campaigns, the independent probe became stricter about unbalanced expressions, arity and variable scope. All controls had identical verdicts on both probes. The strict_probe_elapsed_s field is the later CPU replay. All successful artifacts matched one of the two replayed references byte for byte."
+  ]
+}

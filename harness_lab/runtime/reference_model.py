@@ -16,8 +16,10 @@ class ReferenceModel(LocalModel):
         # evaluated models, including for larger multi-file references.
         self.commands = []
         metadata = json.loads((task / "task.json").read_text())
-        is_js = metadata.get("kind") == "javascript-release-selection"
-        pattern = "*.cjs" if is_js else "*.py"
+        pattern, check = {
+            "javascript-release-selection": ("*.cjs", "node tests/public.cjs"),
+            "antt-proof": ("*.antt", "antt check"),
+        }.get(metadata.get("kind"), ("*.py", "python -m unittest discover -s tests"))
         for path in sorted((task / "private/reference").rglob(pattern)):
             relative = str(path.relative_to(task / "private/reference"))
             raw = path.read_bytes()
@@ -32,7 +34,7 @@ class ReferenceModel(LocalModel):
                 self.commands.append("python -c " + shlex.quote(code))
         self.commands.extend(
             [
-                "node tests/public.cjs" if is_js else "python -m unittest discover -s tests",
+                check,
                 "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
             ]
         )

@@ -324,6 +324,8 @@ class PublicPinTests(unittest.TestCase):
             {r["task"] for r in historical["recipes"]}
             | {
                 "release-channel",
+                "reservation-proof",
+                "reservation-batch",
                 "status-board-text",
                 "status-board-visual",
                 "switchyard-text",

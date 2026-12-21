@@ -1,0 +1,12 @@
+{
+  "id": "reservation-batch",
+  "version": 1,
+  "kind": "antt-proof",
+  "origin": "authored",
+  "split": "development",
+  "entrypoint": "public/task.md",
+  "allowed_write_paths": ["Lib.antt"],
+  "test_counts": {"public": 1, "acceptance": 1},
+  "fixture_validation": "isolated-only",
+  "reference_provenance": "Original Lab reference. A blind public-only first submission matched it exactly. See results/reservation-proof-550.json."
+}

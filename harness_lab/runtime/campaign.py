@@ -156,6 +156,10 @@ def capture(args, output, fixed_request):
             inputs / "tasks" / task,
             ignore=shutil.ignore_patterns("__pycache__"),
         )
+        if task in {"reservation-proof", "reservation-batch"}:
+            from harness_lab.task_graders.reservation import freeze_guest
+
+            freeze_guest(inputs / "tasks" / task)
     for name in ("uv.lock", "flake.lock", "pyproject.toml"):
         shutil.copyfile(PROJECT / name, inputs / name)
     copy_package(PROJECT, inputs, task_names=args.tasks)
