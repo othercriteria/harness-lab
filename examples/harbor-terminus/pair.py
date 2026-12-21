@@ -167,6 +167,14 @@ def run(
         check_preparation_reuse(root, task, exact_preparation)
     if exact_preparation:
         overrides.append("--exact-preparation")
+    # A copied preparation can still lack the separate Harbor client.
+    # Check before reserving the session label or loading the model.
+    client = root / ".venv/bin/python"
+    if not client.is_file() or not os.access(client, os.X_OK):
+        raise RuntimeError(
+            f"Missing executable Harbor Python at {client}. "
+            "Check the panel root and its Harbor setup."
+        )
     if "BIG_MODELS_GPU_LOCK_FD" not in os.environ:
         raise RuntimeError("Launch through the restoring GPU transaction")
     output = root / "sessions" / label
@@ -261,7 +269,7 @@ def run(
                 log_name = name if followup else task
                 run_client(
                     [
-                        root / ".venv/bin/python",
+                        client,
                         EXAMPLE / "trial.py",
                         task,
                         agent,

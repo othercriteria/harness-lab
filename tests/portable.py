@@ -53,6 +53,7 @@ CASES = (
     "tests.test_harbor_registration",
     "tests.test_harbor_overlay",
     "tests.test_harbor_elf",
+    "tests.test_harbor_sqlite",
     "tests.test_bn_replay",
     "tests.test_ars_replay",
     "tests.test_timing_replay",

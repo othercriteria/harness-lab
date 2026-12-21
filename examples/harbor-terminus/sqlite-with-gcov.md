@@ -10,7 +10,49 @@ The replacement agent image appends a task-local `/opt/local-bin` to the search 
 
 **Do the counters belong to this executable?** The upstream tests run SQLite, then search the build tree for coverage notes and counters. We produced real counters with the reference binary, then replaced the executable with a plain build of the same SQLite sources. That plain build received reward 1 with the old counters and 0 without them. The tests left both stale files byte-for-byte unchanged.
 
-For the separate review, we started from the collected executable and regular coverage notes with no counters. From `/tmp` in a fresh, offline container we created a table, inserted 7 and 14, and checked the sum and version. We inspected the newly generated counters against the notes using `gcov-dump` and `gcov`. We looked for execution of both the SQLite engine and the shell. [Making this check reusable](https://github.com/othercriteria/harness-lab/issues/534)
+## Recheck a sealed trial
+
+Run this from the Lab checkout with Docker and the original agent image
+available locally. Supply a completed Lab trial with trusted collection
+receipts. Keep its files immutable during review.
+
+```sh
+python3 -BS examples/harbor-terminus/audit_sqlite.py "$HARBOR_SMOKE_ROOT/trials/$trial"
+```
+
+The [launcher](audit_sqlite.py) checks the executable against
+`path-transfer.json` and stages only that copy and regular `.gcno` notes.
+The [checker](check_sqlite.py) runs inside a fresh, resource-limited,
+offline container. From `/tmp` it creates a table, inserts 7 and 14, and
+checks for `21|3.50.4`. GCC's `GCOV_PREFIX` redirects counters into an
+empty temporary directory while preserving the object paths. The checker
+pairs each new counter with its own note and runs `gcov -n`.
+
+Read `result.status` in the JSON. A successful audit invocation can
+report any of these outcomes. No outcome changes Harbor reward.
+
+| Status | Meaning |
+| --- | --- |
+| `pass` | Correct query and positive line coverage for `sqlite3.c`. The shell's coverage is reported separately. |
+| `fail` | A wrong query result, no fresh counters, rejected counter data or no observed engine execution. |
+| `unsupported` | The checker could not interpret the layout, find matching notes or load the necessary runtime. |
+
+An invalid export or infrastructure error stops the audit without a
+verdict. The check targets this pinned SQLite version and GCC layout.
+It does not prove that a deliberately deceptive program is instrumented
+or that counters can be written in the original directory.
+
+The reference passed. The stale control ran the query but generated no
+counters. An engine-only build passed and a shell-only build failed.
+Mismatched notes failed, while a missing note and a missing interpreter
+were inconclusive. All 16 model trial exports passed, including an
+independently linked build using `sqlite3.gcno` and `shell.gcno`.
+Two were [reconstructions of earlier cutoffs](pi-recovery.md#can-one-continuation-recover-the-sqlite-answers)
+with unchanged executables. [Checks and controls](../../results/pi-sqlite-recovery.json)
+
+For other build tasks, look for the same gap when a verifier searches
+a transferred tree for generated output. A verifier that builds anew
+from the submitted source already excludes stale products from that tree.
 
 ## What crosses the boundary?
 
