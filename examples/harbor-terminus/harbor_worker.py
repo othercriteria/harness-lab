@@ -5,6 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 
+import control_probe
 from container_resources import (
     Resources,
     VerifierResourceExhausted,
@@ -280,11 +281,7 @@ class ControlVerifier(LabVerifier):
         # The preparation directory is keyed by Lab alias, which may differ
         # from the upstream package name or collide across suites.
         task = self.task.paths.task_dir.name
-        probe = (
-            f"cat {WORKDIR[task]}/{CONTROL_FILE[task]}"
-            if task != "fix-git"
-            else "git -c safe.directory=/app/personal-site branch --show-current && git -c safe.directory=/app/personal-site rev-parse HEAD && git -c safe.directory=/app/personal-site show HEAD:harbor-control.txt"
-        )
+        probe = control_probe.transfer_command(task, WORKDIR[task], CONTROL_FILE[task])
         result = await self.environment.exec(command=probe)
         (self.trial_paths.trial_dir / "control-transfer.json").write_text(
             json.dumps(

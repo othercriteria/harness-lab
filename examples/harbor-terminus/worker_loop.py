@@ -18,6 +18,7 @@ EXAMPLE = Path(__file__).resolve().parent
 LAB = EXAMPLE.parents[1]
 sys.path.insert(0, str(LAB))
 
+import control_probe
 from maintainer import active_attempt
 from prepare import CONTROL_FILE, WORKDIR
 from starter_bash import Starter, tools
@@ -417,66 +418,6 @@ class WarmModel(LocalModel):
         raise Warmed
 
 
-def control_actions(task):
-    target = CONTROL_FILE[task]
-    setup = {
-        "polyglot-c-py": "mkdir -p polyglot",
-        "polyglot-rust-c": "mkdir -p polyglot",
-        "merge-diff-arc-agi-task": "mkdir -p repo",
-        "llm-inference-batching-scheduler": "mkdir -p task_file/output_data",
-        "fix-git": "git switch -c harbor-control",
-        # The oracle runs as root. Rehearse installation and fresh-shell
-        # lookup as Worker too, without leaving a sqlite3 in the control.
-        "sqlite-with-gcov": (
-            "test \"$(id -u)\" = 10001 && ! command -v sqlite3"
-            " && ln -s /bin/true /opt/local-bin/lab-path-probe"
-        ),
-    }.get(task, "true")
-    actions = [
-        (
-            "bash",
-            {
-                "command": setup
-                + " && { sleep 60 </dev/null >/dev/null 2>&1 & echo $! > /tmp/control-pid; }"
-            },
-        ),
-        ("write_file", {"path": target, "content": "before\n"}),
-        ("read_file", {"path": target}),
-        ("edit_file", {"path": target, "old_text": "before", "new_text": "after"}),
-        (
-            "run_checks",
-            {
-                "cwd": ".",
-                "command": f'test -r /history/manifest.json && test ! -w /history/manifest.json && test ! -e "/proc/$(cat /tmp/control-pid)" && test "$(cat {target})" = after'
-                + (
-                    " && git add harbor-control.txt && git commit -qm harbor-control && git rev-parse HEAD"
-                    if task == "fix-git"
-                    else " && test \"$(command -v lab-path-probe)\" = /opt/local-bin/lab-path-probe && lab-path-probe"
-                    if task == "sqlite-with-gcov"
-                    else ""
-                ),
-            },
-        ),
-        (
-            "finish_attempt",
-            {
-                "disposition": "submitted",
-                "summary": "Edited and checked the control marker.",
-                "blocker": None,
-                "unverified": [],
-                "evidence": [
-                    {
-                        "kind": "observation",
-                        "observation_id": "o0005",
-                        "supports": "Marker check completed.",
-                    }
-                ],
-            },
-        ),
-    ]
-    return actions
-
-
 class ControlModel(LocalModel):
     def query(self, messages):
         from harness_lab.tools.finish_attempt import actions as parse_actions
@@ -622,7 +563,7 @@ def main():
         output, limits["fresh_context"], env, model=model
     )
     if mode == "control":
-        model.actions = control_actions(task)
+        model.actions = control_probe.actions(task, CONTROL_FILE[task])
     agent = DefaultAgent(model, env, **config, output_path=output / "trajectory.json")
     env.agent_deadline = model.agent_deadline = time.monotonic() + budget
     model.fresh_context.start(env.agent_deadline, budget)
