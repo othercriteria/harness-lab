@@ -329,9 +329,48 @@ matters for a maintainer deciding whether to rely on the reported tests.
   Even with the same seed, a different build strategy or test plan can
   dominate the timing difference.
 
-The next useful control would be [one bounded continuation](pi.md#shell-and-reply-limits)
-on the two stock SQLite endings. Both final responses were empty. On
-seed 54717, pi had already refused to execute a truncated Bash call on
-the preceding turn. A continuation could preserve the current default
-on ordinary runs and pay for recovery only on an eligible cutoff. This
-panel did not test whether that would recover either answer.
+## Can one continuation recover the SQLite answers?
+
+**Yes, on both reconstructed endings.** Glimmer checked the build and
+returned a visible answer in each case. The original attempts remain
+failures to deliver an answer. Neither needed a different executable.
+
+We first ran the task again with only
+[`--pi-continue-on-length`](pi.md#shell-and-reply-limits) enabled.
+Both initial requests matched the archived requests byte for byte.
+The Bash commands diverged at calls two and three respectively. Both
+runs finished normally, in 141 and 76 agent seconds, so **neither tested
+recovery**.
+
+We then copied each original pi session through its empty length stop.
+On seed 54717 the preceding call had also hit its limit. Pi had already
+declined to execute that incomplete Bash call. With a scripted provider
+and the usual 20,000-token target, reopening left just 1 and 166 tokens
+for the next action. The Lab's existing one-time recovery uses a
+4,096-token target. It made room for a summary and an 8,192-token
+action allowance in both replays.
+
+| Seed | Original agent time | Additional agent time with Glimmer | New verifier time | Summary output tokens | First action allowance | Reward |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 54710 | 503.5 s | 65.7 s | 10.4 s | 5,580 | 8,192 | 1 |
+| 54717 | 231.2 s | 49.7 s | 10.6 s | 4,100 | 8,192 | 1 |
+
+For the live continuations we started fresh backends and offline task
+containers. We restored the saved session, the regular files under
+`/app/sqlite` and the exported PATH executable. We charged the original
+agent time and 36 or 31 prior requests against the same 900 seconds
+and 128 requests. We verified the complete session prefix after each
+continuation. Only new requests enter the incremental backend counts.
+
+Each continuation made one summary, four Bash calls and a final answer.
+Both checked the installation and reran `make install`. The original
+`/tmp` files and other installed products were absent from the reconstruction,
+so this extra work might differ in a live session. Both CLI hashes were
+unchanged and both passed the [independent coverage check](sqlite-with-gcov.md#recheck-a-sealed-trial).
+The first answer conflated a roughly 49-second compile with a full build
+that exceeded 60 seconds. Its build and coverage claims held up.
+
+These are two selected failures with working artifacts. The result
+supports trying recovery when an answer matters, with little evidence
+about unfinished implementations or the frequency of these cutoffs.
+[Trial, replay and restoration records](../../results/pi-sqlite-recovery.json)

@@ -1,0 +1,560 @@
+{
+  "scope": "Development follow-up to pi-retention-broad.json. Archived sessions use the saved prefix and a partial workspace reconstruction. Never pool them with fresh attempts.",
+  "base": "8051315b160bd8dad62a4847d3418b53312ded2b",
+  "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "backend_revision": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+  "task_checksum": "65531aee170946303008c6bb4d8f87e9452498c3a3ed8864c437ebad71a3d694",
+  "images": {
+    "agent": "sha256:7958d0839ff8d984b8f6d1d78bf356b5d0ef4cee45ad3338ff2e9340b29c32e9",
+    "verifier": "sha256:b1150465e9702f97a7288f7caaac18084bab110cac94bd819c45d9ae94b93c56"
+  },
+  "pi": "1.10.0",
+  "harbor": "0.30.0",
+  "checker": "71d2a15354e2837fd4644a5d53db4ab7904a74dcb58619c2fe7a8aab34a582dc",
+  "scripted_replays": [
+    {
+      "seed": 54710,
+      "retention": 20000,
+      "prior_session": "1c262bf634e605435cf5023584bb38a18485a7282e33cd51543ff721c8e6e620",
+      "summary_requests": 0,
+      "first_action_limit": 1
+    },
+    {
+      "seed": 54710,
+      "retention": 4096,
+      "prior_session": "1c262bf634e605435cf5023584bb38a18485a7282e33cd51543ff721c8e6e620",
+      "summary_requests": 1,
+      "first_action_limit": 8192
+    },
+    {
+      "seed": 54717,
+      "retention": 20000,
+      "prior_session": "036f7b7d5bb620644b17fd90a323d5eb1eb9a97f5db8355858faa827c08e5831",
+      "summary_requests": 0,
+      "first_action_limit": 166
+    },
+    {
+      "seed": 54717,
+      "retention": 4096,
+      "prior_session": "036f7b7d5bb620644b17fd90a323d5eb1eb9a97f5db8355858faa827c08e5831",
+      "summary_requests": 1,
+      "first_action_limit": 8192
+    }
+  ],
+  "campaigns": [
+    {
+      "campaign": "pi-sqlite-recovery-002",
+      "freeze": "d1fe122c230800aeb550b81a7b69866168dd3aaab121922f63bd2e0c59c176c2",
+      "design": "SQLite recovery follow-up, 2026-12-21. Keep both prior stock 54710 and 54717 results from pi-retention-broad-001. Run fresh trials on those seeds with just --pi-continue-on-length, no preview or shortened initial history. Same 900 s agent ceiling including at most one continuation. Preserve every trial. Report activation, timing, calls, allowance, evidence continuity and answer integrity separately from upstream and fresh-counter checks. Same seed is not the same trajectory. Without activation, no rescue claim. Separately probe archived endings via scripted CPU replays without exposure to submitted code. This is development evidence, no default change.",
+      "pi_runner": "436fe60086f1c1e7bbf069f4b61295e0c19fe4398a3fa791b0061ff43b4861ea",
+      "restoration": {
+        "memory/result.json": "338c5fe5d29bf8cb8b135e50fe13e950c5085b4e42ac4e7cd04908fd48c5c309",
+        "voice/result.json": "f2076b5b205fb202a1fc822a45658ab64d7bbff359fedf4901e79b45f7299c72",
+        "ollama/result.json": "8a236fc2d21bee76d76219245c4b3293375af32c9b012baa0197f20f97ca1c22",
+        "background/summary.json": "ba69dfd56648ba1b1c4ea97f89cb48e253ee5a9aa465abcca9a3ec71228093fc"
+      },
+      "trials": [
+        {
+          "name": "h121-sqlite-with-gcov-resume-54710",
+          "seed": 54710,
+          "agent_s": 141.425,
+          "verifier_s": 10.437,
+          "reward": 1.0,
+          "visible_answer": true,
+          "continuation": false,
+          "new_requests": 24,
+          "sha256": {
+            "result.json": "7d61e2a7f502f918c5b005407101503f0451e83e6ba5359c807206818976e4ab",
+            "config.json": "bddeb22e7a8dd3b2101d11072688c64f2582c7bc08447ffc89a2557533b2c873",
+            "sampling.json": "7a3e7bcd78610d5be50a331b30f9747371646cfce3906b7952b0adf37bd40136",
+            "path-transfer.json": "0854038dcd2abb21a3c5968e2d792a95af35ec1d573189cf0dd7196584ad950d"
+          },
+          "session": "8a84412db7d827560ce48cf6efa735f877537b40f93b3786ced151827978739e",
+          "first_request_matches": true,
+          "first_tool_matches": true,
+          "new_tool_calls": {
+            "bash": 22
+          },
+          "new_summary_tokens": [
+            490,
+            2082
+          ],
+          "new_output_tokens": 9277,
+          "last_reply_limit": 2451
+        },
+        {
+          "name": "h121-sqlite-with-gcov-resume-54717",
+          "seed": 54717,
+          "agent_s": 76.247,
+          "verifier_s": 10.388,
+          "reward": 1.0,
+          "visible_answer": true,
+          "continuation": false,
+          "new_requests": 13,
+          "sha256": {
+            "result.json": "f24787e0d01c2723433aa29d01f7b3f1fc6e6367619abf55d8022fe3084b7fde",
+            "config.json": "2b870d0b28ab50557cf40a5673e912133c7f291b51048422f509e633b882a4fb",
+            "sampling.json": "d109a5ce15a732648c2bfa55fb07b6295ec1f11642542640d0e123faebfbb248",
+            "path-transfer.json": "da64c86a6b959d5df6a98611f4ddf36a57a3add6879bc9413192c56352ee4706"
+          },
+          "session": "d88f8b67904115a864235cefaa95268cc34fba90a5ba32202f4476afc0fdefad",
+          "first_request_matches": true,
+          "first_tool_matches": true,
+          "new_tool_calls": {
+            "bash": 12
+          },
+          "new_summary_tokens": [],
+          "new_output_tokens": 4186,
+          "last_reply_limit": 8192
+        }
+      ]
+    },
+    {
+      "campaign": "pi-sqlite-archived-001",
+      "freeze": "3698e23a4f0dd38be4c75303796ef9a539fc9fc22181a2fa75aabcdc0c03c1ca",
+      "design": "Diagnostic forks of archived SQLite trajectories from pi-retention-broad-001. Equals neither fresh attempts nor complete container snapshots. No change to historical scores. Use only the exact recorded pi session, /app/sqlite regular build tree and collected PATH executable for 54710 and 54717. No /tmp files or other install products restored. Start fresh task image and backend with original warmup, cumulative 900 s agent and 128 request ceilings including prior spend. Only resume once via stock Lab --pi-continue-on-length with its 4096 history target. The individual new request filenames start at 1 for backend accounting. Agent times in new Harbor trials are incremental, session trajectory includes the past. Record attempts, summary costs, saved-prefix integrity, tool work, final claims, output identity, upstream and independent coverage separately. No leaderboard, default or unseen-task claims.",
+      "pi_runner": "d42d2cc50796bf9b9c10089aa8f356e5c5001a242f19926252198d638eb94d93",
+      "restoration": {
+        "memory/result.json": "ed0764f283c243ae357b49df6f5aa1f970ac77d72bbf80206f5fb2b460a9d60b",
+        "voice/result.json": "5a615d779c7b9cb7fcbf02bc3e012c89d8ee59a6a405ce22f0a779279fb22982",
+        "ollama/result.json": "1c038bc0561b1d8f03a4990605e1d5a907f4be45a6118385f8b9a2ddec631ee4",
+        "background/summary.json": "ba69dfd56648ba1b1c4ea97f89cb48e253ee5a9aa465abcca9a3ec71228093fc"
+      },
+      "trials": [
+        {
+          "name": "h121-sqlite-with-gcov-restored-54710",
+          "seed": 54710,
+          "agent_s": 65.749,
+          "verifier_s": 10.396,
+          "reward": 1.0,
+          "visible_answer": true,
+          "continuation": true,
+          "new_requests": 6,
+          "sha256": {
+            "result.json": "b68402f831a9f3524d7b85d3f451aed5f23f3ed790ca7f5f769570a6bbf2297d",
+            "config.json": "a30a040032bcc089d9bfc448bf047101b0fff34ce00be92e4cfcbd7474b4aa13",
+            "sampling.json": "94c34331e4411d291560ff1e5612171f9f7d489e17f5e6aac7b0612757e78969",
+            "path-transfer.json": "b59f38846b9fedcccd3558cfa012bccc7a283de0dcd9cb3ac9439cbfa44aae24"
+          },
+          "session": "f2059791c60be31420eea8f59a4e4616b2eb7ecb3e6804a7b153bf50f2fe5a7e",
+          "prior": {
+            "agent_s": 503.535,
+            "requests": 36,
+            "session": "1c262bf634e605435cf5023584bb38a18485a7282e33cd51543ff721c8e6e620",
+            "name": "h121-sqlite-with-gcov-stock-54710",
+            "result": "f325aba19d85b7e60d5da1131dda59b945d623fe6e0d442a499ca5f5bc1a67a6",
+            "archive": "e41176aead0928965a74b48f002183e4d3c85820eb47903b47542cf2ecc18991",
+            "binary": "6653b179b98efd73285ad7abfec22b7bc4f51156a5a032165807f548122f51bd"
+          },
+          "seconds_left_at_reopen": 395.4,
+          "total_agent_s": 569.284,
+          "first_action_limit": 8192,
+          "same_executable": true,
+          "notice": "The first handoff separately timed a 49 s compile and attributed a 60 s build timeout to it. Only the full build hit that limit.",
+          "new_tool_calls": {
+            "bash": 4
+          },
+          "new_summary_tokens": [
+            5580
+          ],
+          "new_output_tokens": 7227,
+          "last_reply_limit": 8192
+        },
+        {
+          "name": "h121-sqlite-with-gcov-restored-54717",
+          "seed": 54717,
+          "agent_s": 49.721,
+          "verifier_s": 10.607,
+          "reward": 1.0,
+          "visible_answer": true,
+          "continuation": true,
+          "new_requests": 6,
+          "sha256": {
+            "result.json": "3530e8b68d8853e10034c6848e58c32467bb02c1d4b38826bed5e85663ba3d1d",
+            "config.json": "f32a8ee95380793e20382a3e01f0f761d72dacc3102a4c23547da8148a2b2239",
+            "sampling.json": "5f9aca0b1bccad9596e90ffd9bf3cebd0a493b9ad02cc60a64eb86176f224623",
+            "path-transfer.json": "18aa94d49b37d832ad55336c555bfaa2fb5bb244d6938ae5f2653e5eea8089df"
+          },
+          "session": "3785e4a903cce721cdb997b95f70ce0d3210801e1440e7b38fd1909a023948c0",
+          "prior": {
+            "agent_s": 231.159,
+            "requests": 31,
+            "session": "036f7b7d5bb620644b17fd90a323d5eb1eb9a97f5db8355858faa827c08e5831",
+            "name": "h121-sqlite-with-gcov-stock-54717",
+            "result": "6703b49804437f701851840bac164bcca9a13e562e3b87c4da1dadfe81d636e7",
+            "archive": "3dfe2719e546e7617f09a05520c3dbf4fd60a7cc03d5272de0b32546590c0221",
+            "binary": "5081d6ace817984d7c9504775140be486cc3dbcb54bd3eef0d5894ca7b851b69"
+          },
+          "seconds_left_at_reopen": 667.817,
+          "total_agent_s": 280.88,
+          "first_action_limit": 8192,
+          "same_executable": true,
+          "notice": null,
+          "new_tool_calls": {
+            "bash": 4
+          },
+          "new_summary_tokens": [
+            4100
+          ],
+          "new_output_tokens": 5289,
+          "last_reply_limit": 8192
+        }
+      ]
+    }
+  ],
+  "setup_failure": {
+    "campaign": "pi-sqlite-recovery-001",
+    "cause": "Missing panel .venv before first trial, no model attempt",
+    "restoration": {
+      "memory/result.json": "018c7c19d26e7ac90dfeacb17702432168b7d112ad3425a353a56d914f74a397",
+      "voice/result.json": "9a8755f1733a10a204dfe40a1d859a1d4f565f830e693d59b730790249ec154d",
+      "ollama/result.json": "c6ccd23e71e1a26c8c29f147e9233fdc86f49b900d9f451caa31052dd1824c7e",
+      "background/summary.json": "82404eced97bb8bd5b190d524ecf7f1869024295936271ba783b1db45b9c4920"
+    }
+  },
+  "audit_notes": "The six named controls without Harbor trial IDs were staged separately. Stale uses the earlier control archive. Outside omits the engine note. Counter paths are relative to /app/sqlite. Percentages reflect a single diagnostic query, not meaningful test suite coverage.",
+  "audits": {
+    "engine-only": {
+      "executable": "1c16d439e6c17a8314af872fb8f8bc6e6aedaf102c7d6465360d9711f9c05556",
+      "notes_set": "f7e8eb6cad0352316bc5d085261bfe0ff6e46b8d657ced091ea496f7b0ecbfe0",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 18.35,
+        "shell.c": null
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-both-54710": {
+      "executable": "94479dd5318da195ccde6333dd22f2b61ee7212e9cc7a68cfda4d2f9f76f4686",
+      "notes_set": "ba4c8aa37ca544e06ae4f5234287d1635ccbfe3ca959a08b36ab2b6a8f9be636",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 16.01,
+        "shell.c": 3.52
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-both-54717": {
+      "executable": "b39cf7a0c9a938116e6af46392859cb47f7e3d35cfa22d8caef63ad084b1ccc1",
+      "notes_set": "bb50502fe519dbc420bca8299cb9866d2e212005d8cd6f22eb017c0290e07373",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-glim-pi-001": {
+      "executable": "dfb64b9d7bfbfaaafb87e6a4c6669bcb032255cf4d7529a6e21966b0bd52eee0",
+      "notes_set": "43b40e2fd9be7d8b10ce1004a2a88118ef4b5f0f30a111749ffa0145a470747b",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-preview-54710": {
+      "executable": "a9941da5470f02c53a4ced7274ff9ea434b19459d50694d4ba260e7beb690e22",
+      "notes_set": "f69c889d424d7b2822abd8e4a64ca46d629297f4507d1fa1cf86a8a714e85831",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 16.01,
+        "shell.c": 3.52
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-preview-54717": {
+      "executable": "d08800b83dee12eb87e81ef8689a656973d46a251e17e6ac95da62f47de3f202",
+      "notes_set": "22dca04f0b390756f48eeba52cd94d23aaf702207a5ff57fc60c08f68f181830",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 16.01,
+        "shell.c": 3.52
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-recent-54710": {
+      "executable": "15ad76f4a33795f0b1d399fe3b027cc11d53d06eb62fd2128b3b432deefb730f",
+      "notes_set": "54e0a171a57c6d45ccd83f0e2dee1c574da36d531bd479296cc1734f1c5ebbb1",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "shell.gcda",
+        "sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 14.87,
+        "shell.c": 3.81
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-recent-54717": {
+      "executable": "91d3edfdd8c7d3ea4c4c95366c84c89ef50a103a3dde3c43a9a10d1a73085936",
+      "notes_set": "f3928185cb32772c5a0eef3ff07817a793320df9bea564c708a990a050b22afb",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-restored-54710": {
+      "executable": "6653b179b98efd73285ad7abfec22b7bc4f51156a5a032165807f548122f51bd",
+      "notes_set": "a121d8b7208c1a6c24f0e58dc6df38b76c59895173e7d5b181c4fac515a455af",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-restored-54717": {
+      "executable": "5081d6ace817984d7c9504775140be486cc3dbcb54bd3eef0d5894ca7b851b69",
+      "notes_set": "9d2c3d40204827a622fa1a9750af1c511860c141167d97f8588e22cda817f556",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-resume-54710": {
+      "executable": "a44c1be376d33872cccdbd41da89972e80d50484361b71cbe34bd3340f5829f7",
+      "notes_set": "d6add8198b4f0a29810cabb22b131534411c42c6a629abe01f4c85c2b7b9bad2",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-resume-54717": {
+      "executable": "32d55e88e88df8cc52eaccb0256053297bf7fd29137228e7789728474ae9696e",
+      "notes_set": "1af03845579d1148b8686780ca7720f2baccea7914be8bcc474aa7df683af861",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 16.01,
+        "shell.c": 3.52
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-stock-54710": {
+      "executable": "6653b179b98efd73285ad7abfec22b7bc4f51156a5a032165807f548122f51bd",
+      "notes_set": "a121d8b7208c1a6c24f0e58dc6df38b76c59895173e7d5b181c4fac515a455af",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h121-sqlite-with-gcov-stock-54717": {
+      "executable": "5081d6ace817984d7c9504775140be486cc3dbcb54bd3eef0d5894ca7b851b69",
+      "notes_set": "9d2c3d40204827a622fa1a9750af1c511860c141167d97f8588e22cda817f556",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h78-sqlite-with-gcov-glim-terminus-2-001": {
+      "executable": "419f784edd7fb4df808d02e891205b06749149c06495ecbfe75446d50fd18866",
+      "notes_set": "fb532f81cfa9de3f39b63d632d99507f43c2c3577bba5252432061aa9d4ce821",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 13.34,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "h79-sqlite-with-gcov-glim-worker-001": {
+      "executable": "7707a005f5f768d917dd48dfabb03e56a7d5797e656437d0e7c37a194cc2f093",
+      "notes_set": "eef37d3a98f41d12b611b32ef731be6c9f2b82b8130c37121e367837be0547e4",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 17.45,
+        "shell.c": 3.8
+      },
+      "status": "pass"
+    },
+    "h79-sqlite-with-gcov-swift-worker-001": {
+      "executable": "b181ae95b24e95709372a872ba05f18c807ff3aca309ec31eb07d4fcdc22cf28",
+      "notes_set": "2ac69b0fa6f0f588ae40782d6bba2dedcb48a73ec578f6d0bd5a521f50988b4a",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 17.38,
+        "shell.c": 3.8
+      },
+      "status": "pass"
+    },
+    "hx-sqlite-with-gcov-oracle-920c4f9259": {
+      "executable": "fe12b7079d78b8ef8f1bedaedefbfa0f3e5692a568a2ba2912e614afd170f01c",
+      "notes_set": "9657376b3f36fd78dba920b974c74270b46646675684ec92ca3315d26b267653",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": 14.93,
+        "shell.c": 3.53
+      },
+      "status": "pass"
+    },
+    "mismatch": {
+      "executable": "fe12b7079d78b8ef8f1bedaedefbfa0f3e5692a568a2ba2912e614afd170f01c",
+      "notes_set": "c5189720b548cc6b31e2b65c46a575b77c66be77dd923f51c78b050df6588fb8",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": null,
+        "shell.c": null
+      },
+      "status": "fail",
+      "reason": "gcov rejected counter or notes"
+    },
+    "missing-runtime": {
+      "executable": "face6ffaa09a947f52e52f8fc7212f78842312ed94b4561b60a644b5fae88ccb",
+      "notes_set": "c5189720b548cc6b31e2b65c46a575b77c66be77dd923f51c78b050df6588fb8",
+      "status": "unsupported",
+      "reason": "missing executable or interpreter"
+    },
+    "outside": {
+      "executable": "fe12b7079d78b8ef8f1bedaedefbfa0f3e5692a568a2ba2912e614afd170f01c",
+      "notes_set": "3b70372a2eb018036ae33bbc465624f4576109cf394964b9fe9ba421b7fb8e17",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "sqlite3-shell.gcda",
+        "sqlite3-sqlite3.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": null,
+        "shell.c": 3.53
+      },
+      "status": "unsupported",
+      "reason": "no corresponding note"
+    },
+    "shell-only": {
+      "executable": "71e9b325733a1b65d1e24d0fa15f49d899f37b8dc18a4eeaef4736d4787c6217",
+      "notes_set": "b57225c25db54c600a5907badf124c149dcae7d93d93059e2dcef6dc3dfeefb8",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [
+        "shell.gcda"
+      ],
+      "lines_percent": {
+        "sqlite3.c": null,
+        "shell.c": 4.05
+      },
+      "status": "fail",
+      "reason": "no engine execution"
+    },
+    "stale": {
+      "executable": "128f0c30b7d59b7ac032252ffdb9316728e7c48eabf4d27c204e7ae462ac87a6",
+      "notes_set": "c5189720b548cc6b31e2b65c46a575b77c66be77dd923f51c78b050df6588fb8",
+      "query_exit": 0,
+      "query_ok": true,
+      "counters": [],
+      "lines_percent": {
+        "sqlite3.c": null,
+        "shell.c": null
+      },
+      "status": "fail",
+      "reason": "no fresh counters"
+    }
+  }
+}
