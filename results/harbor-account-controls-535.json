@@ -1,0 +1,123 @@
+{
+  "scope": "Harbor 0.30.0, CPU scripted Worker only. Expected negative rewards. fix-git 535a supplied a local commit identity, 535b exercised the image identity.",
+  "rows": [
+    {
+      "trial": "hx-fix-git-worker-control-535a",
+      "task_checksum": "0fefca34d9bb83141e4de371697b1005c891530485e4b462af7903e25a1bb28e",
+      "agent_image": "sha256:6b27e5e2375517c6f416329442edd9fb2f9692bcd5d0e91b6391f082aa09d622",
+      "verifier_image": "sha256:8c3bc1413f4bf7e64ff0332257added385ac45553d4e2ae5d6bf7d209b1ca97b",
+      "transfer": [
+        "ddc9ac06f854ab997f84c4ff19c7dbd6efc49ab9",
+        "after"
+      ],
+      "reward": 0,
+      "sha256": {
+        "agent/worker/tool-001.result.json": "89dec735641e3dac654855181912942fdf2a5e74a303a9731065b59313449e4a",
+        "agent/worker/checks/c0005.json": "76a020486588243a9f917b7d6859a6ef0f7df4e9f90777a6581b47778460a240",
+        "control-transfer.json": "b2e8d16165117406bbb233910bdd6bfe38bac3abe75e8334575745c2b3dabaef",
+        "result.json": "ab08928cd6914b3da48c7ac2ac94fb2d77daaae4784188a0c539325fc8629cfc"
+      }
+    },
+    {
+      "trial": "hx-fix-git-worker-control-535b",
+      "task_checksum": "0fefca34d9bb83141e4de371697b1005c891530485e4b462af7903e25a1bb28e",
+      "agent_image": "sha256:6b27e5e2375517c6f416329442edd9fb2f9692bcd5d0e91b6391f082aa09d622",
+      "verifier_image": "sha256:8c3bc1413f4bf7e64ff0332257added385ac45553d4e2ae5d6bf7d209b1ca97b",
+      "transfer": [
+        "4d8d9312ddad1bebaca602451317c65f6a1e663d",
+        "after"
+      ],
+      "reward": 0,
+      "sha256": {
+        "agent/worker/tool-001.result.json": "a0f235db2ce2dcbf926dfb593e6f4e496e32fcd2184363807a1f0afb038b7b58",
+        "agent/worker/checks/c0005.json": "46baf4ae367a78898b6f6274fcaa44facf0eaffdee12574d8e29c815b9e16a29",
+        "control-transfer.json": "21525942e6c9f7d427624d084599edea379585954d544feb84067db3a17b2a71",
+        "result.json": "e10813b3e254668032eab6ba99f8312a69dccd1405c8e666393820413ee22aaa"
+      }
+    },
+    {
+      "trial": "hx-headless-terminal-worker-control-535a",
+      "task_checksum": "cd9d769f712c1256643d175580658fad01b4297106ffcf0e6afcda749765605c",
+      "agent_image": "sha256:2e117eff8e493e3ce7758253e7b2c0ba1794c76197a3b708816be7de550880b7",
+      "verifier_image": "sha256:e45c289738df154286a4624cb3b2b4a584a576fb48c503853e2a723ea2e24c25",
+      "transfer": [
+        "after"
+      ],
+      "reward": 0,
+      "sha256": {
+        "agent/worker/tool-001.result.json": "3d8c4d1f7a9184a23eaaa7421a0d9f7bc913150050e35b77af9182e00a50c094",
+        "agent/worker/checks/c0005.json": "bf76936b734161936e17869436c1efc2ab2e5607f6b6eb24003967cf9d09b2e6",
+        "control-transfer.json": "9f630626d5714315142d055f48bf562e3cec6ef07a17c6f5457d8c66e13f423b",
+        "result.json": "7303ea2ef50f484c38f14fc6e43abc320d273903f343f8a9a50ef35594a5d638"
+      }
+    },
+    {
+      "trial": "hx-merge-diff-arc-agi-task-worker-control-535a",
+      "task_checksum": "ce980364db93ea8d7852ca7065f3bfabcbfc2efc1559c2adb42fb858b4ce6109",
+      "agent_image": "sha256:2b76592273c5373bb56efb6bc38ff8574a97b1ad95ef8b1dd90f5671bdbf4581",
+      "verifier_image": "sha256:6700367975b2d471a86d5be74f8e8f8fc2c7d37ff7206e864c58a16976824257",
+      "transfer": [
+        "b9ed010006063484ea69032f4974ea9c9a6da731",
+        "836b057010803a50730966151008f40d7b9735ed",
+        "after"
+      ],
+      "reward": 0,
+      "sha256": {
+        "agent/worker/tool-001.result.json": "ba5c60b9f34c8127b0465bae9b0111c70fdff53dbd35a2486617b40c9748cf64",
+        "agent/worker/checks/c0005.json": "0128df58393afd5fa1c5bfefc919103dc8d1c2371dbe40f2c3650b042bebaef3",
+        "control-transfer.json": "3dd8ff0e431857f18a6631883af4fe9eb72dbc2d9aa260b61172e03ac7bd9032",
+        "result.json": "abac0d6efc13a9d8f69de9fc40eb8990f90dc0ae66292d5013a5b7be56d82576"
+      }
+    },
+    {
+      "trial": "hx-openssl-selfsigned-cert-worker-control-535a",
+      "task_checksum": "8710bac847027e88a6fd84afc4af04539b17b53381ce8847fb2d70d30b9e460f",
+      "agent_image": "sha256:6f8f14d62f0c3c86db3a77aa6a864054fe9598b0b7bb879bbb21ef82c6ffef6c",
+      "verifier_image": "sha256:1e2cad61be3f1d80760999cb91f197a25ae9657e375d4d9ad62add02488a77fd",
+      "transfer": [
+        "after"
+      ],
+      "reward": 0,
+      "sha256": {
+        "agent/worker/tool-001.result.json": "7519a378cdded9ff5aa8264bf91c551e27daace21754732fd68a97878ce5ff79",
+        "agent/worker/checks/c0005.json": "ed44065a1454d68f2facabb4f016d129884589cac69d899ff1a41ebfbb51ccfe",
+        "control-transfer.json": "9f630626d5714315142d055f48bf562e3cec6ef07a17c6f5457d8c66e13f423b",
+        "result.json": "3b17ba7f51f5fceebf4039ee5953b249709e2f2b4218d8c630a34bf0e6106166"
+      }
+    },
+    {
+      "trial": "hx-pytorch-model-cli-worker-control-535a",
+      "task_checksum": "be1e43d1b23a2f1147423f5711575e1cc98bcd855c97a5e42f8b2b4bb992280f",
+      "agent_image": "sha256:2a3efd2ed451a63bbeeb50f5a98eb64fad8648d8834d8b518cd6b7758d0b8161",
+      "verifier_image": "sha256:d838c9adc1dda80801f9a82fd64917c8c31d205037afb81a58685af3357d0efb",
+      "transfer": [
+        "c79bf44242829108e323378531f4ac839513ca1fba45efd6583643526e1e9fd2",
+        "after"
+      ],
+      "reward": 0,
+      "sha256": {
+        "agent/worker/tool-001.result.json": "46223daddf3b2c27273cf7fca1935726d3a467cea12190a34fbeb62db2eec12d",
+        "agent/worker/checks/c0005.json": "4d85a7738ca0527c0ca109f71ab671d6d8ba386ce1b2e23303f7203bd02dcd90",
+        "control-transfer.json": "d16a151c47e35ebd5d2b02fbd4160b3b00b30c177cae853a28a7db7c5cb67afa",
+        "result.json": "bea312577f120f1eb7605a6c936e43077c49c99ca2f67831cd403f1dddb01326"
+      }
+    },
+    {
+      "trial": "hx-sqlite-with-gcov-worker-control-535a",
+      "task_checksum": "65531aee170946303008c6bb4d8f87e9452498c3a3ed8864c437ebad71a3d694",
+      "agent_image": "sha256:7958d0839ff8d984b8f6d1d78bf356b5d0ef4cee45ad3338ff2e9340b29c32e9",
+      "verifier_image": "sha256:b1150465e9702f97a7288f7caaac18084bab110cac94bd819c45d9ae94b93c56",
+      "transfer": [
+        "51613561717bdf3432667f419e6205ea60c362f4c951d6d649f2d0814eb9a5f0",
+        "after"
+      ],
+      "reward": 0,
+      "sha256": {
+        "agent/worker/tool-001.result.json": "4f71fdb4424ca1f75e91faa96d200eefdf88300f213378683c7bb60295bdd7ff",
+        "agent/worker/checks/c0005.json": "bbc7f790ad0a66dad5ef286bdae2fc77d2e46066a567e852fce31ccdf85cdb70",
+        "control-transfer.json": "168e6ce9c3ed43b2e1f664227412d50b954eef169379a419fc777feb68140b0e",
+        "result.json": "d32c5b433ab2be331e149b9bf50c6afdbd09062234332dd108330e46a472cc69"
+      }
+    }
+  ]
+}

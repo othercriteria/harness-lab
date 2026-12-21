@@ -15,6 +15,7 @@ from importlib.resources import files
 from pathlib import Path
 from urllib.parse import urlparse
 
+import control_probe
 from container_resources import project_ids
 from harbor.models.trial.config import TrialConfig
 from harbor.trial.hooks import TrialEvent
@@ -582,30 +583,11 @@ async def run_trial(root, args, parser):
         raise SystemExit(2)
     if agent == "worker-control":
         proof = json.loads((directory / "control-transfer.json").read_text())
-        lines = proof["output"].strip().splitlines()
-        (record_path,) = (directory / "agent/worker/checks").glob("c*.json")
-        record = json.loads(record_path.read_text())
-        if record["returncode"] != 0 or record["exception_info"]:
-            raise RuntimeError(
-                "Control history, process cleanup or marker check failed"
-            )
-        if task == "fix-git":
-            output = record["output"].strip().splitlines()
-            if (
-                len(lines) != 3
-                or lines[0] != "harbor-control"
-                or not re.fullmatch("[0-9a-f]{40}", lines[1])
-                or lines[1] != output[-1]
-            ):
-                raise RuntimeError(
-                    "Verifier did not observe the submitted branch and commit"
-                )
-        if (
-            proof["returncode"]
-            or lines[-1:] != ["after"]
-            or result.exception_info
-            or result.verifier_result.rewards != {"reward": 0}
-        ):
+        worker = directory / "agent/worker"
+        setup = json.loads((worker / "tool-001.result.json").read_text())
+        (record_path,) = (worker / "checks").glob("c*.json")
+        control_probe.validate(task, setup, json.loads(record_path.read_text()), proof)
+        if result.exception_info or result.verifier_result.rewards != {"reward": 0}:
             raise RuntimeError(
                 "Scripted control transfer or expected negative reward failed"
             )

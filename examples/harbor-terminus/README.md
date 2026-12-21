@@ -35,6 +35,49 @@ New Lab overlays use [Docker init](timing.md#agent-shutdown-on-the-reference-wor
 
 Keep the prepared task, image identities, harness, time limits and warmup consistent when comparing models. Save each arm’s original receipts. [Which clock ran out?](timing.md) · [Shared versus separate verification](verifier-modes.md)
 
+### Check the account that will do the work
+
+A passing oracle proves that the reference works with its own permissions.
+Before scoring a new overlay, read the public brief for effects beyond writing
+ordinary workspace files. Check the image user, tool account and export paths.
+For each required effect, extend [the scripted control](control_probe.py) to
+perform it, check it in a fresh call, and verify any required persistent state
+in the separate grader after transfer. Keep probes out of scored attempts.
+A failed control blocks admission and counts as a setup problem. Check
+`agent/worker/tool-001.result.json`, `agent/worker/checks/c0005.json` and
+`control-transfer.json` even when the expected negative reward is present.
+
+Worker and pi use the same task setup and UID 10001 tool transport. This
+control exercises that account through Worker. It does not test pi's CLI.
+The oracle and stock Terminus-2 use the container account, root by default
+in the six inspected images. Check that separately if an image changes
+user. A root success cannot establish access for Worker or pi.
+
+Reviewing 48 Terminal-Bench overlays and five QuixBugs overlays turned up
+these [rehearsals](../../results/harbor-account-controls-535.json).
+
+| Task | What the extra control establishes |
+| --- | --- |
+| `fix-git` | Switch branches, commit with the fixture identity and recover the same commit and marker in the verifier. |
+| `merge-diff-arc-agi-task` | Fetch both bundles and preserve a new commit and a second ref across transfer. |
+| `sqlite-with-gcov` | Install a dummy executable on the dedicated PATH, resolve it in another shell and recover the same executable bytes in the export. |
+| `pytorch-model-cli` | Run a dummy workspace CLI and preserve executable access and its digest. |
+| `openssl-selfsigned-cert` | Preserve mode 0600 and the contents of a private marker. |
+| `headless-terminal` | Find Vim and open a pseudo-terminal. Only the file needs to survive transfer. |
+
+The remaining overlays retain ordinary marker coverage. Check preinstalled
+dependencies separately, such as R for `adaptive-rejection-sampler`. System
+package installation stays unavailable to the tool account. A Python
+standard-library solution can use a PTY without installing packages.
+These checks leave task correctness, performance and the full set of outputs
+to the verifier.
+
+For future candidates, check importability from a fresh interpreter for
+`build-cython-ext`, preservation of each required ref for `git-multibranch`,
+and service lifetime and connectivity for `kv-store-grpc`. A child started
+in one Worker shell is reaped before the next call. Establish where a service
+must run before admitting that task. Keep system paths and networking protected.
+
 ### Alternative files in a transfer
 
 For `modernize-scientific-stack`, Harbor attempts to collect the script and both dependency files. Either dependency file satisfies that part of the transfer. Observatory shows the choice separately from the script and from upstream reward. A failed copy counts as an absent alternative only with a matching final Docker missing-file diagnostic and another collected choice. Other copy errors remain visible, even when the choice was satisfied.

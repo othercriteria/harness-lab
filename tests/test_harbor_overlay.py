@@ -1359,3 +1359,46 @@ class HarborBudgetTests(unittest.TestCase):
         self.assertEqual(
             pi.qwen_sampling(42, False, 2048)["reasoning_budget_tokens"], 2048
         )
+
+
+class AccountControls(unittest.TestCase):
+    probes = import_module("examples.harbor-terminus.control_probe")
+
+    def test_registered_targets_and_fresh_account(self):
+        for task in self.probes.PROBES:
+            with self.subTest(task=task):
+                actions = self.probes.actions(task, prepare.CONTROL_FILE[task])
+                self.assertEqual(actions[0][0], "bash")
+                self.assertEqual(actions[4][0], "run_checks")
+                for index in (0, 4):
+                    self.assertIn('test "$(id -u)" = 10001', actions[index][1]["command"])
+                self.assertIn("test -s /tmp/control-pid", actions[4][1]["command"])
+                self.assertEqual(actions[5][1]["evidence"][0]["observation_id"], "o0005")
+
+    def test_marker_does_not_excuse_a_failed_phase_or_missing_identity(self):
+        ok = dict(returncode=0, output="")
+        marker = dict(returncode=0, output="after\n")
+        validate = self.probes.validate
+        validate("prove-plus-comm", ok, ok, marker)
+        for index in range(3):
+            for error in (dict(returncode=1), dict(exception_info="timeout")):
+                phases = [ok, ok, marker]
+                phases[index] = phases[index] | error
+                with self.assertRaises(RuntimeError):
+                    validate("prove-plus-comm", *phases)
+        for task, expected in (
+            ("fix-git", "a" * 40),
+            ("merge-diff-arc-agi-task", "a" * 40 + "\n" + "b" * 40),
+            ("sqlite-with-gcov", "c" * 64),
+            ("pytorch-model-cli", "d" * 64),
+        ):
+            with self.subTest(task=task):
+                check = dict(returncode=0, output=expected + "\n")
+                proof = dict(returncode=0, output=expected + "\nafter\n")
+                validate(task, ok, check, proof)
+                with self.assertRaises(RuntimeError):
+                    validate(task, ok, ok, marker)
+                with self.assertRaises(RuntimeError):
+                    validate(task, ok, check, proof | {"output": expected[:-1] + "0\nafter\n"})
+                with self.assertRaises(RuntimeError):
+                    validate(task, ok, check, proof | {"output": expected + "\nbefore\n"})
