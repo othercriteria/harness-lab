@@ -13,7 +13,11 @@ const server = http.createServer(async (req, res) => {
     socketPath: "/bridge.sock", path: req.url, method: "POST",
     headers: {"Content-Length": body.length},
   }, (upstream) => {
-    res.writeHead(upstream.statusCode, {"Content-Type": upstream.headers["content-type"]});
+    // server.unref() leaves accepted keep-alive sockets alive. Let print
+    // mode exit as soon as the streamed response and its cleanup finish.
+    res.writeHead(upstream.statusCode, {
+      "Connection": "close", "Content-Type": upstream.headers["content-type"],
+    });
     upstream.pipe(res);
   });
   outgoing.on("error", () => res.writeHead(502).end());

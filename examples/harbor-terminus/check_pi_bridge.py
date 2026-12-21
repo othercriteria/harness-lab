@@ -45,6 +45,9 @@ class ScriptedModel(BaseHTTPRequestHandler):
         else:
             delta["content"] = "received"
             reason = "stop"
+        self.respond(i, delta, reason)
+
+    def respond(self, i, delta, reason, prompt_tokens=50):
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
@@ -57,9 +60,9 @@ class ScriptedModel(BaseHTTPRequestHandler):
             }
             if stop:
                 packet["usage"] = {
-                    "prompt_tokens": 50,
+                    "prompt_tokens": prompt_tokens,
                     "completion_tokens": 10,
-                    "total_tokens": 60,
+                    "total_tokens": prompt_tokens + 10,
                 }
             self.wfile.write(b"data: " + json.dumps(packet).encode() + b"\n\n")
         self.wfile.write(b"data: [DONE]\n\n")

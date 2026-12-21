@@ -258,6 +258,11 @@ def add_budget_arguments(parser):
         help=f"Cumulative Worker generation allowance (default {DEFAULT_WORKER_TOTAL_TOKENS})",
     )
     parser.add_argument(
+        "--pi-skip-final-compaction",
+        action="store_true",
+        help="Skip threshold compaction after a visible final answer in disposable pi sessions",
+    )
+    parser.add_argument(
         "--pi-image-hint",
         action="store_true",
         help="Suggest a comparison after six alternating image reads on vision pi",
@@ -283,9 +288,14 @@ def budget_arguments(
     pi_continue_on_length=False,
     *,
     pi_image_hint=False,
+    pi_skip_final_compaction=False,
     profile=None,
 ):
     args = []
+    if pi_skip_final_compaction:
+        if runner != "pi":
+            raise ValueError("--pi-skip-final-compaction requires the pi runner")
+        args.append("--pi-skip-final-compaction")
     if pi_image_hint:
         if runner != "pi" or profile not in VISION_PROFILES:
             raise ValueError("--pi-image-hint requires pi with a vision profile")

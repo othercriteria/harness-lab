@@ -145,6 +145,7 @@ async def run_trial(root, args, parser):
         args.worker_tool_limit,
         args.pi_continue_on_length,
         pi_image_hint=args.pi_image_hint,
+        pi_skip_final_compaction=args.pi_skip_final_compaction,
         profile=args.worker_profile,
     )
     policy = loop_policy(
@@ -330,6 +331,11 @@ async def run_trial(root, args, parser):
                 **(
                     {"pi_continue_on_length": True}
                     if args.pi_continue_on_length
+                    else {}
+                ),
+                **(
+                    {"pi_skip_final_compaction": True}
+                    if args.pi_skip_final_compaction
                     else {}
                 ),
                 **({"pi_image_hint": True} if args.pi_image_hint else {}),

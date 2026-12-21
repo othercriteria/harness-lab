@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from harness_lab.observatory import pi
 from harness_lab.observatory.exports import CLIMATE, export_review
 from harness_lab.observatory.server import (
     NAME,
@@ -200,14 +201,10 @@ class HarborSource(Evidence):
             "RuntimeError: pi stopped without a clean final assistant message"
         ]:
             return "error", "trial error"
-        # The normal bounded reader skips large or incomplete ATIF files.
-        trajectory = self.read(root / "trajectory.json")
-        steps = trajectory.get("steps") if isinstance(trajectory, dict) else None
-        last = steps[-1] if isinstance(steps, list) and steps else None
-        if isinstance(last, dict) and last.get("source") == "agent":
-            extra = last.get("extra")
-            if isinstance(extra, dict) and extra.get("stop_reason") == "length":
-                return "limit", "response length limit reached"
+        steps, _, _ = self.trajectory(root)
+        index = pi.last_message_index(steps)
+        if index is not None and pi.stop_reason(steps[index]) == "length":
+            return "limit", "response length limit reached"
         return "harness", "pi final response incomplete"
 
     def config_path(self, root):
@@ -385,9 +382,7 @@ class HarborSource(Evidence):
             else None,
         }
 
-    def native_trace(self, root, start, runner):
-        if start is not None and (type(start) is not int or not 0 <= start <= 10**9):
-            raise ValueError("Invalid trajectory offset")
+    def trajectory(self, root):
         raw, clipped = self.text(root / "trajectory.json", 16 * 1024 * 1024)
         note = None
         steps = []
@@ -406,8 +401,12 @@ class HarborSource(Evidence):
                 steps = candidates
             except (KeyError, ValueError, TypeError):
                 note = "Native trajectory could not be read."
-        else:
-            note = None
+        return steps, totals, note
+
+    def native_trace(self, root, start, runner):
+        if start is not None and (type(start) is not int or not 0 <= start <= 10**9):
+            raise ValueError("Invalid trajectory offset")
+        steps, totals, note = self.trajectory(root)
         summary = self.trace_summary(root)
         if runner == "Terminus-2" and summary.get("result_recorded"):
             summary["terminus_cost"] = terminus_cost(root.parent, steps, totals)
@@ -426,6 +425,14 @@ class HarborSource(Evidence):
             for i, step in enumerate(steps[first:end], first)
         ]
         if runner == "pi":
+            ending = pi.ending(steps, totals) if summary.get("result_recorded") else None
+            if ending:
+                summary["pi_ending"] = ending
+            for number, event in enumerate(events, first + 1):
+                if pi.compaction(event["step"]):
+                    event["pi_kind"] = "compaction"
+                elif ending and ending["step"] == number:
+                    event["pi_kind"] = ending["kind"]
             self.pi_previews(root, events)
         return {
             "events": events,
@@ -605,6 +612,7 @@ class HarborSource(Evidence):
                     "seed": seed,
                     "agent_wall_seconds": kwargs.get("budget_seconds"),
                     "context_capacity_tokens": 32768,
+                    "pi_skip_final_compaction": kwargs.get("pi_skip_final_compaction", False),
                     "reasoning_budget_tokens": kwargs.get(
                         "pi_reasoning_tokens",
                         2048

@@ -411,8 +411,51 @@ class HarborObservatoryTests(unittest.TestCase):
                 "RuntimeError: pi stopped without a clean final assistant message\n"
             )
             self.assertEqual(observed(), ("limit", "response length limit reached"))
+            summary = {"source": "agent", "extra": {"pi_event_type": "compaction"},
+                       "message": "x" * 270000}
+            trace.write_text(json.dumps({"steps": [last, summary]}))
+            self.assertEqual(observed(), ("limit", "response length limit reached"))
             trace.write_text(json.dumps({"steps": [last, {"source": "system"}]}))
             self.assertEqual(observed(), ("harness", "pi final response incomplete"))
+
+    def test_pi_ending_uses_full_trace_without_changing_steps_or_grade(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            agent = root / "agent"
+            agent.mkdir()
+            source = HarborSource(root)
+            path = agent / "trajectory.json"
+            reply = dict(source="agent", message="done", extra={"stop_reason": "stop"})
+            compact = dict(source="agent", message="summary", extra={"pi_event_type": "compaction"},
+                           metrics={"completion_tokens": 10})
+            steps = [compact] * 79 + [reply, compact, compact]
+            path.write_text(json.dumps(dict(steps=steps, final_metrics={"total_completion_tokens": 900})))
+            live = source.native_trace(agent, None, "pi")
+            self.assertNotIn("pi_ending", live["summary"])
+            self.assertEqual(live["events"][-1]["pi_kind"], "compaction")
+            (root / "result.json").write_text(json.dumps({"reward_valid": False}))
+            for offset in (0, 80, None):
+                trace = source.native_trace(agent, offset, "pi")
+                self.assertEqual(trace["summary"]["pi_ending"], {
+                    "kind": "answer", "step": 80, "trailing_compactions": 2,
+                    "trailing_output_tokens": 20, "total_output_tokens": 900})
+                self.assertFalse(trace["summary"]["reward_valid"])
+                for event in trace["events"]:
+                    answer = event["id"] == "step-80"
+                    self.assertEqual(event["pi_kind"], "answer" if answer else "compaction")
+                    self.assertEqual(event["step"], reply if answer else compact)
+            for last in (reply | {"tool_calls": [{}]}, reply | {"message": " "},
+                         reply | {"is_copied_context": True}, {"source": "user"},
+                         reply | {"extra": {"pi_event_type": "branch_summary"}}, compact):
+                path.write_text(json.dumps(dict(steps=[last, compact])))
+                trace = source.native_trace(agent, None, "pi")
+                self.assertNotIn("pi_ending", trace["summary"])
+            path.write_text(json.dumps(dict(steps=[
+                dict(source="agent", extra={"stop_reason": "length"}), compact,
+                compact | {"metrics": None}])))
+            trace = source.native_trace(agent, None, "pi")
+            self.assertIsNone(trace["summary"]["pi_ending"]["trailing_output_tokens"])
+            self.assertEqual(trace["events"][0]["pi_kind"], "length")
 
     def test_campaign_selector_counts_rewards_errors_and_unscored_attempts(self):
         with tempfile.TemporaryDirectory() as tmp:

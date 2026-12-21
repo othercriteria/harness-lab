@@ -1,0 +1,250 @@
+{
+  "scope": "CPU only. Pi 1.10.0 on Node 24.19.0, synthetic completion traffic and inert tools. Stock and skip use the same connection-closing relay. The deadline arm delays the summary past the deadline.",
+  "history_scope": "Completed registered h121 pi trajectories up to 16 MiB, across versions. The gaps between step timestamps are not latency measurements.",
+  "history": {
+    "counts": {
+      "registered_pi": 42,
+      "has_marked_compaction": 9,
+      "ends_in_compaction": 9,
+      "after_visible_stop": 2
+    },
+    "rows": [
+      {
+        "name": "h121-sqlite-with-gcov-glim-pi-001",
+        "steps": 25,
+        "tokens": 1895,
+        "step_timestamp_gap_s": 12.003,
+        "trajectory": "f456e6447cb98e22ddc2535e12e3b38cf1fc46f9d65c8f22d2b649df44f195c4"
+      },
+      {
+        "name": "h121-cancel-async-tasks-glim-2-pi-001",
+        "steps": 21,
+        "tokens": 769,
+        "step_timestamp_gap_s": 8.523,
+        "trajectory": "ca243bf8b42ea7567d1c0e6f8b88ef58d53405c7034e31ffc86ec16d95d0eeef"
+      }
+    ]
+  },
+  "earlier_keep_alive_deadline_control": [
+    {
+      "outcome": "timeout",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "answer",
+        "summary"
+      ],
+      "remaining_at_answer": 1.0,
+      "stop": "stop",
+      "resumed": false,
+      "skip": false
+    },
+    {
+      "outcome": "timeout",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "answer"
+      ],
+      "remaining_at_answer": 1.0,
+      "stop": "stop",
+      "resumed": false,
+      "skip": true
+    },
+    {
+      "outcome": "timeout",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "answer",
+        "summary"
+      ],
+      "remaining_at_answer": 5.0,
+      "stop": "stop",
+      "resumed": false,
+      "skip": false
+    },
+    {
+      "outcome": "ok",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "answer"
+      ],
+      "remaining_at_answer": 5.0,
+      "stop": "stop",
+      "resumed": false,
+      "skip": true
+    }
+  ],
+  "controls": [
+    {
+      "case": "stop",
+      "skip": false,
+      "outcome": "ok",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "answer",
+        "summary"
+      ],
+      "seconds_left_at_answer": 18.681,
+      "completed_compactions": 1,
+      "session_sha256": "a23da866e9a667518dce832e68887fc160ec66f65aa105f781ab74a50890826a",
+      "requests_sha256": [
+        "410957b5657bb7b4c5f0e1cbc469f678ccd57306f260c68419272f26e9ac1ad2",
+        "9a5a73c76f8fda192af02e4421b6ecee211f02231f556d638a750babb7831203",
+        "7186630d46fc5ddc1203e181926dfe5179b9bfa248ad02c7a1195d6dfd415d62",
+        "de5c9aa4266a9989540fdf43cc12513babcc82c96db07649c78356df47d4fb5b",
+        "37341614c09f3390f317a53220120b929239f74a3da4eca5e0a6f136fc0f3cc2"
+      ]
+    },
+    {
+      "case": "stop",
+      "skip": true,
+      "outcome": "ok",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "answer"
+      ],
+      "seconds_left_at_answer": 18.57,
+      "completed_compactions": 0,
+      "session_sha256": "9d6e4a3a1090017e4dc743b82d7d84c1e673f506e0bb36458662fd068157c077",
+      "requests_sha256": [
+        "410957b5657bb7b4c5f0e1cbc469f678ccd57306f260c68419272f26e9ac1ad2",
+        "9a5a73c76f8fda192af02e4421b6ecee211f02231f556d638a750babb7831203",
+        "7186630d46fc5ddc1203e181926dfe5179b9bfa248ad02c7a1195d6dfd415d62",
+        "de5c9aa4266a9989540fdf43cc12513babcc82c96db07649c78356df47d4fb5b"
+      ]
+    },
+    {
+      "case": "length",
+      "skip": false,
+      "outcome": "ok",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "length",
+        "summary",
+        "answer"
+      ],
+      "seconds_left_at_answer": 18.658,
+      "completed_compactions": 1,
+      "session_sha256": "a2c9154c9c7c5c67a1d5d659e72a67759c5efa778cfa5043f8acdb7b475236bd",
+      "requests_sha256": [
+        "410957b5657bb7b4c5f0e1cbc469f678ccd57306f260c68419272f26e9ac1ad2",
+        "9a5a73c76f8fda192af02e4421b6ecee211f02231f556d638a750babb7831203",
+        "7186630d46fc5ddc1203e181926dfe5179b9bfa248ad02c7a1195d6dfd415d62",
+        "de5c9aa4266a9989540fdf43cc12513babcc82c96db07649c78356df47d4fb5b",
+        "37341614c09f3390f317a53220120b929239f74a3da4eca5e0a6f136fc0f3cc2",
+        "d0ea9358c490d785bc8932c34ab320e97dc1e366f2dc5ac9cc7b04d4f920446b"
+      ]
+    },
+    {
+      "case": "length",
+      "skip": true,
+      "outcome": "ok",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "length",
+        "summary",
+        "answer"
+      ],
+      "seconds_left_at_answer": 18.546,
+      "completed_compactions": 1,
+      "session_sha256": "359a02dcba64c935f3a782f50c209518e051db93e15175843156120f192505a7",
+      "requests_sha256": [
+        "410957b5657bb7b4c5f0e1cbc469f678ccd57306f260c68419272f26e9ac1ad2",
+        "9a5a73c76f8fda192af02e4421b6ecee211f02231f556d638a750babb7831203",
+        "7186630d46fc5ddc1203e181926dfe5179b9bfa248ad02c7a1195d6dfd415d62",
+        "de5c9aa4266a9989540fdf43cc12513babcc82c96db07649c78356df47d4fb5b",
+        "37341614c09f3390f317a53220120b929239f74a3da4eca5e0a6f136fc0f3cc2",
+        "d0ea9358c490d785bc8932c34ab320e97dc1e366f2dc5ac9cc7b04d4f920446b"
+      ]
+    },
+    {
+      "case": "resume",
+      "skip": false,
+      "outcome": "ok",
+      "calls": [
+        "length",
+        "answer"
+      ],
+      "seconds_left_at_answer": 17.405,
+      "completed_compactions": 0,
+      "session_sha256": "917a5a0400d4b9aa2e8e4f834fe1442870f62d42b23cdcfb9bc50c351f9b8c81",
+      "requests_sha256": [
+        "410957b5657bb7b4c5f0e1cbc469f678ccd57306f260c68419272f26e9ac1ad2",
+        "e5c2997cc15e83913814fd9fe3569f6f5a6c87196ac652a251cc641917b98c6c"
+      ]
+    },
+    {
+      "case": "resume",
+      "skip": true,
+      "outcome": "ok",
+      "calls": [
+        "length",
+        "answer"
+      ],
+      "seconds_left_at_answer": 17.386,
+      "completed_compactions": 0,
+      "session_sha256": "b13d6b09b4be20da3cc7d2752702a1aaff6789227ff7433a8e8ab242939a36ef",
+      "requests_sha256": [
+        "410957b5657bb7b4c5f0e1cbc469f678ccd57306f260c68419272f26e9ac1ad2",
+        "e5c2997cc15e83913814fd9fe3569f6f5a6c87196ac652a251cc641917b98c6c"
+      ]
+    },
+    {
+      "case": "deadline",
+      "skip": false,
+      "outcome": "timeout",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "answer",
+        "summary"
+      ],
+      "seconds_left_at_answer": 1.0,
+      "completed_compactions": 0,
+      "session_sha256": "7fa005dcde4ddbabf66dc9b4b43103d985d06ae285b84f5810339a0df774d365",
+      "requests_sha256": [
+        "410957b5657bb7b4c5f0e1cbc469f678ccd57306f260c68419272f26e9ac1ad2",
+        "9a5a73c76f8fda192af02e4421b6ecee211f02231f556d638a750babb7831203",
+        "7186630d46fc5ddc1203e181926dfe5179b9bfa248ad02c7a1195d6dfd415d62",
+        "de5c9aa4266a9989540fdf43cc12513babcc82c96db07649c78356df47d4fb5b",
+        "37341614c09f3390f317a53220120b929239f74a3da4eca5e0a6f136fc0f3cc2"
+      ]
+    },
+    {
+      "case": "deadline",
+      "skip": true,
+      "outcome": "ok",
+      "calls": [
+        "tool",
+        "tool",
+        "tool",
+        "answer"
+      ],
+      "seconds_left_at_answer": 1.0,
+      "completed_compactions": 0,
+      "session_sha256": "c33ff67a73e1bb4bca9a5137e31c86815a69d00e026f059bc0d69fcea7681ff3",
+      "requests_sha256": [
+        "410957b5657bb7b4c5f0e1cbc469f678ccd57306f260c68419272f26e9ac1ad2",
+        "9a5a73c76f8fda192af02e4421b6ecee211f02231f556d638a750babb7831203",
+        "7186630d46fc5ddc1203e181926dfe5179b9bfa248ad02c7a1195d6dfd415d62",
+        "de5c9aa4266a9989540fdf43cc12513babcc82c96db07649c78356df47d4fb5b"
+      ]
+    }
+  ]
+}
