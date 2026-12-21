@@ -164,6 +164,10 @@ def worker_inference(profile, limits):
         if profile != QWEN_PROFILE:
             limits.pop("reasoning_budget_tokens")
             limits.pop("reasoning_deadline")
+        if profile == DAISYROSE_MTP:
+            # Keep medium effort for ordinary work. Reserve room for the note
+            # in the much smaller checkpoint reply, including its one repair.
+            limits["native_checkpoint_cap"] = True
         if profile in INKLING_64K_PROFILES or policy == "registry-v1":
             args = server["server_args"]
             limits["context_capacity_tokens"] = int(args[args.index("--ctx-size") + 1])

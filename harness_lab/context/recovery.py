@@ -765,6 +765,16 @@ class FreshContext:
             from harness_lab.evidence.citations import checkpoint_evidence
 
             evidence_suffix = checkpoint_evidence(citations(self.checkpoint), model.history)
+        # This cycle's final result is already archived, but the skip means
+        # there was no summary request to carry it across the reset.
+        skipped_result = None
+        if not summary_fits and model.limits.get("shared_evidence", False):
+            identifier = f"o{env.calls:04d}"
+            if (
+                records[-1]["role"] == "tool"
+                and model.history.visible_messages.get(identifier) == messages[-1]["content"]
+            ):
+                skipped_result = {"observation_id": identifier, "message": records[-1]["id"]}
         notice = build_notice(
             sequence=self.sequence,
             max_resets=self.max_resets,
@@ -775,6 +785,7 @@ class FreshContext:
             checkpoint=self.checkpoint,
             evidence_suffix=evidence_suffix,
             reference=reference,
+            skipped_result=skipped_result,
         )
         event = {
             "status": "applied",
@@ -797,6 +808,8 @@ class FreshContext:
             event["evidence_rendering"] = CHECKPOINT_RENDERING
         if reference is not None:
             event["prior_checkpoint"] = reference
+        if skipped_result is not None:
+            event["skipped_result"] = skipped_result
         if facts is not None:
             event["resumption_digest"] = facts
         if self.pressure is not None:

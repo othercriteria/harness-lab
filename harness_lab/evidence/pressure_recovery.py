@@ -14,8 +14,42 @@ from harness_lab.context.history import (
     visible_message,
 )
 from harness_lab.context.recovery import SavedNotice
-from harness_lab.context.reset_notice import CHECKPOINT_HINT_PREFIX, checkpoint_hint
+from harness_lab.context.reset_notice import (
+    CHECKPOINT_HINT_PREFIX,
+    RESULT_HINT_PREFIX,
+    checkpoint_hint,
+    result_hint,
+)
 from harness_lab.evidence.checkpoint import read, require, verify_checkpoint_evidence
+from harness_lab.evidence.citations import read_archived_message
+
+
+def verify_skipped_result(root, limits, event, last, message):
+    """Bind a fallback pointer to both the archive tail and its observation."""
+    content = event["notice"]["content"]
+    count = event["tool_calls"]
+    require(
+        event["summary_skipped_insufficient_headroom"]
+        and limits.get("shared_evidence") is True
+        and last["role"] == "tool"
+        and type(count) is int
+        and count > 0,
+        "Unexpected skipped result",
+    )
+    expected_result = {"observation_id": f"o{count:04d}", "message": last["id"]}
+    suffix = result_hint(expected_result)
+    snapshot = read(root / f"observations-{count:03d}.manifest.json")
+    observations = snapshot["observations"]
+    require(
+        len(observations) == count
+        and observations[-1]["id"] == expected_result["observation_id"]
+        and read_archived_message(root / "observations", observations[-1])
+        == message["content"]
+        and event.get("skipped_result") == expected_result
+        and content.endswith(suffix),
+        "Skipped result pointer differs from archive",
+    )
+    return suffix
 
 
 def verify_pressure_recovery(directory, limits, raw):
@@ -118,6 +152,11 @@ def verify_pressure_recovery(directory, limits, raw):
         # Older traces have neither the reference nor its notice suffix.
         retained = event["summary_checkpoint"]["status"] == "retained"
         content = event["notice"]["content"]
+        if "skipped_result" in event or (not retained and RESULT_HINT_PREFIX in content):
+            suffix = verify_skipped_result(
+                root, limits, event, manifest["messages"][-1], trajectory[boundary - 1]
+            )
+            content = content.removesuffix(suffix)
         if "prior_checkpoint" in event or (
             not retained and CHECKPOINT_HINT_PREFIX in content
         ):

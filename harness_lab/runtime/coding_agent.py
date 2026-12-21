@@ -319,6 +319,9 @@ class LocalModel:
                 payload["reasoning_budget_tokens"] = min(
                     payload["reasoning_budget_tokens"], THINK_TOKENS
                 )
+            elif thinking_enabled and self.limits.get("native_checkpoint_cap") is True:
+                payload["reasoning_budget_tokens"] = THINK_TOKENS
+                payload["reasoning_budget_message"] = ""
         return payload, inference_phase
 
     def query(self, messages):

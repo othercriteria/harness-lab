@@ -334,6 +334,12 @@ def _verify_checkpoint(
             require(
                 payload["reasoning_budget_tokens"] == expected, "Thinking cap differs"
             )
+        elif index in checkpoint_indices and limits.get("native_checkpoint_cap") is True:
+            require(
+                payload.get("reasoning_budget_tokens") == THINK_TOKENS
+                and payload.get("reasoning_budget_message") == "",
+                "Checkpoint-only thinking cap differs",
+            )
         else:
             require("reasoning_budget_tokens" not in payload, "Undeclared thinking cap")
         response_path = root / f"request-{index:03d}.response.bin"

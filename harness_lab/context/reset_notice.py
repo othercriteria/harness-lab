@@ -23,6 +23,15 @@ REVIEW_INSTRUCTION = (
 )
 
 CHECKPOINT_HINT_PREFIX = "\nNo new summary. Last saved checkpoint from reset "
+RESULT_HINT_PREFIX = "\nThe last tool result ("
+
+
+def result_hint(reference):
+    return (
+        f"{RESULT_HINT_PREFIX}{reference['observation_id']}) arrived after the last model request."
+        f" Its historical message is /history/{reference['message']}.json."
+        " Read it directly with bash if useful."
+    )
 
 
 def checkpoint_hint(reference):
@@ -47,10 +56,11 @@ def build_notice(
     checkpoint,
     evidence_suffix,
     reference,
+    skipped_result=None,
 ):
     archive_location = "at /history/manifest.json"
     retrieval = "using bash to read the manifest and referenced files."
-    if reference is not None:
+    if reference is not None or skipped_result is not None:
         # The pointer below is sufficient. Don't first send Worker to the index.
         archive_location = "under /history/"
         retrieval = "using bash."
@@ -85,4 +95,8 @@ def build_notice(
         notice["content"] += evidence_suffix
     if reference is not None:
         notice["content"] += checkpoint_hint(reference)
+    if skipped_result is not None:
+        if reference is None:
+            notice["content"] += " /history/manifest.json indexes other records if needed."
+        notice["content"] += result_hint(skipped_result)
     return notice
