@@ -773,6 +773,14 @@ def perform_tool(
 ):
     if type(max_command_bytes) is not int or not 8192 <= max_command_bytes <= 32768:
         raise ValueError("Invalid trusted max_command_bytes")
+    # This exact virtual command is read-only. It publishes no new workspace
+    # or scratch generation. No KVM devices enter the ordinary tool sandbox.
+    if (
+        name == "execute"
+        and getattr(runtime, "antt", None) is not None
+        and arguments == {"command": "antt check"}
+    ):
+        return runtime.antt.check(workspace, prefix, timeout)[0], workspace
     options = {"observations": observations} if observations is not None else {}
     if history_archive is not None:
         options["history_archive"] = history_archive

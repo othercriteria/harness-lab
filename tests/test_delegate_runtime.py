@@ -39,6 +39,7 @@ class DelegatedModuleTests(unittest.TestCase):
             # Image observations are currently admitted only for ladder and Harbor.
             "runtime/coding_agent.py": {"tools.vision"},
             "tools/menu.py": {"tools.vision"},
+            "runtime/campaign.py": {"task_graders.reservation"},
             "runtime/trial.py": {
                 "runtime.ladder_images",
                 "tools.vision",
@@ -50,6 +51,7 @@ class DelegatedModuleTests(unittest.TestCase):
                 "verification.behavioral",
                 "verification.write_scope",
                 "task_graders.release_channel",
+                "task_graders.reservation",
             },
         }
         modules = {

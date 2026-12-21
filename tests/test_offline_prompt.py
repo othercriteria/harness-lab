@@ -36,3 +36,24 @@ class ConfigureAgentOfflinePromptTests(unittest.TestCase):
         self.assertIn("There is no network or package installation", prompt)
         self.assertNotIn("PIP_FIND_LINKS", prompt)
         self.assertNotIn("declared artifacts", prompt)
+
+    def test_proof_prompt_uses_its_public_check_instead_of_test_discovery(self):
+        from harness_lab.runtime.protocol import load_protocol
+
+        for task_kind, expected in [
+            ("antt-proof", "standalone antt check"),
+            ("javascript-release-selection", "JavaScript checks"),
+            ("repository-debugging", "python -m unittest"),
+        ]:
+            with self.subTest(kind=task_kind):
+                agent = configure_agent(
+                    {"system_template": "", "instance_template": "{{task}}"},
+                    load_protocol("reservation-120-v1"),
+                    "reservation-120-v1",
+                    task_kind=task_kind,
+                )
+                self.assertIn(expected, agent["instance_template"])
+                self.assertEqual(
+                    "unittest" in agent["system_template"],
+                    task_kind == "repository-debugging",
+                )
