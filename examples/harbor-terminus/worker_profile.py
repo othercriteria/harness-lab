@@ -258,6 +258,11 @@ def add_budget_arguments(parser):
         help=f"Cumulative Worker generation allowance (default {DEFAULT_WORKER_TOTAL_TOKENS})",
     )
     parser.add_argument(
+        "--pi-bash-preview",
+        action="store_true",
+        help="Preview 8 KiB of Bash output and keep large captures inside the task",
+    )
+    parser.add_argument(
         "--pi-skip-final-compaction",
         action="store_true",
         help="Skip threshold compaction after a visible final answer in disposable pi sessions",
@@ -289,9 +294,14 @@ def budget_arguments(
     *,
     pi_image_hint=False,
     pi_skip_final_compaction=False,
+    pi_bash_preview=False,
     profile=None,
 ):
     args = []
+    if pi_bash_preview:
+        if runner != "pi":
+            raise ValueError("--pi-bash-preview requires the pi runner")
+        args.append("--pi-bash-preview")
     if pi_skip_final_compaction:
         if runner != "pi":
             raise ValueError("--pi-skip-final-compaction requires the pi runner")

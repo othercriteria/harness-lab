@@ -39,11 +39,12 @@ def staged_runtime(root):
     return node
 
 
-def docker_tool(cid, command, timeout, *, image=False):
+def docker_tool(cid, command, timeout, *, image=False, preview=False):
     request = {
         "mode": "view_image" if image else "execute",
         "args": command if image else {"command": command},
         "timeout": timeout,
+        "bash_preview": preview and not image,
     }
     result = subprocess.run(
         [
@@ -217,7 +218,34 @@ class Handler(BaseHTTPRequestHandler):
                             bridge.tool_seconds,
                             bridge.remaining(),
                         )
-                        reply = bridge.tool(data["command"], effective)
+                        preview = data.get("preview") is True and getattr(
+                            bridge, "bash_preview", False
+                        )
+                        reply = bridge.tool(
+                            data["command"],
+                            effective,
+                            **({"preview": True} if preview else {}),
+                        )
+                        if preview and "preview" in reply:
+                            bridge.previews += 1
+                            path = (
+                                bridge.output
+                                / f"bash-preview-{bridge.previews:03d}.json"
+                            )
+                            path.write_text(
+                                json.dumps(
+                                    {
+                                        "command": data["command"],
+                                        "request": bridge.calls,
+                                        **reply,
+                                    }
+                                )
+                            )
+                            reply = {
+                                k: v
+                                for k, v in reply.items()
+                                if k not in ("stdout", "stderr")
+                            }
                         reply["effective_seconds"] = effective
                 finally:
                     bridge.tool_lock.release()
@@ -417,6 +445,7 @@ def run_pi(
     continue_on_length=False,
     image_hint=False,
     skip_final_compaction=False,
+    bash_preview=False,
 ):
     """A missing tool transport selects a one-token preflight before the scored clock."""
     if image_hint and not vision_enabled:
@@ -471,6 +500,8 @@ def run_pi(
         sock = Path(tmp) / "bridge"
         with Bridge(str(sock), Handler) as bridge:
             bridge.output, bridge.tool, bridge.warm = output, tool, warm
+            bridge.bash_preview = bash_preview
+            bridge.previews = 0
             bridge.port, bridge.model, bridge.sampling = addr.port, model, sampling
             bridge.tool_seconds = tool_seconds
             bridge.max_tokens, bridge.max_requests = max_tokens, max_requests
@@ -490,6 +521,7 @@ def run_pi(
                 "/proc",
                 "--tmpfs",
                 "/tmp",
+                *(["--setenv", "LAB_PI_BASH_PREVIEW", "1"] if bash_preview else []),
                 *(["--setenv", "LAB_PI_VISION", "1"] if vision_enabled else []),
                 *(["--setenv", "LAB_PI_IMAGE_HINT", "1"] if image_hint else []),
                 "--dir",
@@ -544,7 +576,11 @@ def run_pi(
                 "--no-extensions",
                 "-e",
                 "/adapter/remote-tools.mjs",
-                *(["-e", "/adapter/one-shot.mjs"] if skip_final_compaction and not warm else []),
+                *(
+                    ["-e", "/adapter/one-shot.mjs"]
+                    if skip_final_compaction and not warm
+                    else []
+                ),
                 "--no-context-files",
                 "--no-skills",
                 "--no-themes",
@@ -629,6 +665,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--continue-on-length", action="store_true")
     parser.add_argument("--skip-final-compaction", action="store_true")
+    parser.add_argument("--bash-preview", action="store_true")
     parser.add_argument("--image-hint", action="store_true")
     parser.add_argument("inputs", nargs=8)
     parser.add_argument("reasoning", type=int, nargs="?")
@@ -644,6 +681,7 @@ if __name__ == "__main__":
         **pi_options(profile, int(seed), options.reasoning),
         continue_on_length=options.continue_on_length,
         image_hint=options.image_hint,
+        bash_preview=options.bash_preview,
         skip_final_compaction=options.skip_final_compaction,
         seconds=float(seconds),
         tool=partial(docker_tool, cid),

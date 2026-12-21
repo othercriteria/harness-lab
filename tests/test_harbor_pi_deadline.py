@@ -29,6 +29,43 @@ class BridgeDeadlineTests(unittest.TestCase):
         pi.Handler.do_POST(handler)
         return handler
 
+    def test_capture_stays_in_outer_record_and_requires_explicit_bash_opt_in(self):
+        self.bridge.tool_seconds = 60
+        self.bridge.tool_lock = Mock()
+        self.bridge.calls = 7
+        self.bridge.previews = 0
+        result = dict(stdout="full", stderr="err", returncode=3, stopped_by=None)
+        trimmed = result | dict(preview="short", capture_path="/tmp/example")
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(pi.time, "monotonic", return_value=10),
+        ):
+            self.bridge.output = Path(tmp)
+            for enabled, requested in ((False, True), (True, False), (True, True)):
+                self.bridge.bash_preview = enabled
+                active = enabled and requested
+                self.bridge.tool = Mock(return_value=trimmed if active else result)
+                response = self.post(
+                    "/tool", {"command": "example", "preview": requested}
+                )
+                reply = json.loads(response.wfile.getvalue())
+                self.bridge.tool.assert_called_once_with(
+                    "example", 60, **({"preview": True} if active else {})
+                )
+                self.assertEqual(reply["returncode"], 3)
+                if active:
+                    self.assertNotIn("stdout", reply)
+                    self.assertNotIn("stderr", reply)
+                    self.assertEqual(reply["preview"], "short")
+                    receipt = self.bridge.output / "bash-preview-001.json"
+                    self.assertEqual(
+                        json.loads(receipt.read_bytes()),
+                        trimmed | {"command": "example", "request": 7},
+                    )
+                else:
+                    self.assertEqual(reply["stdout"], "full")
+                    self.assertFalse(list(self.bridge.output.iterdir()))
+
     def test_tool_budget_after_queueing(self):
         for admitted_at, allowed in [(50, 10), (99.75, 0.25), (100, None)]:
             with self.subTest(admitted_at=admitted_at):
@@ -193,7 +230,9 @@ class ContinuationTests(unittest.TestCase):
             ["--pi-skip-final-compaction"],
         )
         with self.assertRaises(ValueError):
-            profiles.budget_arguments("worker", None, None, pi_skip_final_compaction=True)
+            profiles.budget_arguments(
+                "worker", None, None, pi_skip_final_compaction=True
+            )
 
     def test_image_hint_requires_a_vision_pi_profile(self):
         profiles = import_module("examples.harbor-terminus.worker_profile")
@@ -208,3 +247,62 @@ class ContinuationTests(unittest.TestCase):
         for runner, profile in [("worker", vision), ("pi", profiles.QWEN_PROFILE)]:
             with self.assertRaisesRegex(ValueError, "vision profile"):
                 flags(runner, profile)
+
+
+class BashPreviewTests(unittest.TestCase):
+    def setUp(self):
+        self.task = import_module("examples.harbor-terminus.container_tool")
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def capture(self, stdout, stderr="", stop=None):
+        return self.task.preview_bash(
+            dict(stdout=stdout, stderr=stderr, returncode=7, stopped_by=stop),
+            self.root,
+        )
+
+    def test_original_limits_and_stops(self):
+        for text in ("", "x" * 8192, "a\n" * 2000, "\n" * 1999 + "x"):
+            self.assertNotIn("preview", self.capture(text))
+        for reason in ("tool_wall_limit", "tool_output_limit"):
+            self.assertNotIn("preview", self.capture("x" * 9000, stop=reason))
+        self.assertFalse(list(self.root.iterdir()))
+
+    def test_preserve_large_capture_utf8_status_and_never_overwrite(self):
+        for text in ("😀" * 3000, "a\n" * 2001, "x" * 8193, "x\0" * 65000):
+            with self.subTest(size=len(text)):
+                result = self.capture("start" + text, "end")
+                preview = result["preview"]
+                self.assertLessEqual(len(preview.encode()), 8192)
+                self.assertLessEqual(len(preview.split("\n")), 2000)
+                self.assertTrue(preview.startswith("start") and preview.endswith("end"))
+                self.assertNotIn("�", preview)
+                self.assertIn("Middle omitted", preview)
+                self.assertEqual(result["returncode"], 7)
+                path = Path(result["capture_path"])
+                self.assertIn(str(path), preview)
+                self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+                self.assertEqual(path.read_bytes(), ("start" + text + "end").encode())
+        self.assertEqual(len(list(self.root.iterdir())), 4)
+
+    def test_existing_link_or_storage_failure_does_not_erase_exit_status(self):
+        target = self.root / "important"
+        target.write_text("untouched")
+        (self.root / ("pi-output-" + "00" * 8 + ".txt")).symlink_to(target)
+        with patch.object(self.task.os, "urandom", return_value=bytes(8)):
+            result = self.capture("x" * 9000)
+        self.assertEqual(target.read_text(), "untouched")
+        self.assertIsNone(result["capture_path"])
+        self.assertIn("Could not save", result["preview"])
+        self.assertEqual(result["returncode"], 7)
+
+    def test_variant_requires_single_pi_runner(self):
+        profiles = import_module("examples.harbor-terminus.worker_profile")
+        self.assertEqual(
+            profiles.budget_arguments("pi", None, None, pi_bash_preview=True),
+            ["--pi-bash-preview"],
+        )
+        for other in (None, "worker", "terminus-2"):
+            with self.assertRaises(ValueError):
+                profiles.budget_arguments(other, None, None, pi_bash_preview=True)

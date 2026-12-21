@@ -115,6 +115,41 @@ def bounded_decode(data):
     }
 
 
+def preview_bash(result, directory="/tmp"):
+    """Keep the captured text in task scratch, never a controller-side path."""
+    if result["stopped_by"]:
+        return result
+    text = result["stdout"] + result["stderr"]
+    data = text.encode()
+    if len(data) <= 8192 and text.count("\n") + int(not text.endswith("\n")) <= 2000:
+        return result
+
+    # Called only after the shell is quiescent and privileges have been dropped.
+    # An exclusive create avoids following existing task-controlled names.
+    path = Path(directory) / ("pi-output-" + os.urandom(8).hex() + ".txt")
+    try:
+        with os.fdopen(
+            os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb"
+        ) as stream:
+            stream.write(data)
+    except OSError:
+        path = None
+    recovery = (
+        f"Saved in task: {path} (use grep, sed or cut)."
+        if path
+        else "Could not save capture."
+    )
+    marker = f"\n[Middle omitted from {len(data)} bytes. {recovery}]\n"
+    # Stay below both native pi limits, even on thousands of empty lines.
+    head = data[:2048].decode(errors="ignore")
+    tail = data[-(8192 - 2048 - len(marker.encode())) :].decode(errors="ignore")
+    head = "\n".join(head.split("\n")[:500])
+    tail = "\n".join(tail.split("\n")[-1498:])
+    return dict(
+        result, preview=head + marker + tail, capture_path=str(path) if path else None
+    )
+
+
 def main():
     import sandbox_worker
 
@@ -160,11 +195,15 @@ def main():
             "-c",
             args["command"],
         ]
-        return sandbox_worker.run_command(argv, request["timeout"], cleanup=quiesce)
+        result = sandbox_worker.run_command(argv, request["timeout"], cleanup=quiesce)
+        if request.get("bash_preview") is not True:
+            return result
     # Workspace operations use the same permissions as the shell.
     os.setgroups([])
     os.setgid(UID)
     os.setuid(UID)
+    if mode == "execute":
+        return preview_bash(result)
     root = Path.cwd()
     if mode == "view_image":
         path = read_file.validate(args)["path"]

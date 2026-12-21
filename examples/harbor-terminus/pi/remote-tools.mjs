@@ -97,13 +97,14 @@ export default function remoteTools(pi) {
   }}));
   const cap = Number(process.env.LAB_PI_TOOL_SECONDS);
   if (!Number.isFinite(cap) || cap <= 0) throw new Error("Invalid shell time limit");
-  const bash = createBashToolDefinition(cwd, {
+  const preview = process.env.LAB_PI_BASH_PREVIEW === "1";
+  const makeBash = capture => createBashToolDefinition(cwd, {
     exposeSessionEnvironment: false,
     operations: {
       exec: async (command, dir, {onData, timeout}) => {
         if (timeout !== undefined && (!Number.isFinite(timeout) || timeout <= 0))
           throw new Error("Use a positive timeout in seconds.");
-        const result = await send({command: "cd " + quote(dir) + " && " + command, timeout}, true);
+        const result = await send({command: "cd " + quote(dir) + " && " + command, timeout, preview}, true);
         if (result.stopped_by) {
           const elapsed = result.wall_seconds.toFixed(2);
           const limit = result.effective_seconds;
@@ -112,17 +113,33 @@ export default function remoteTools(pi) {
           throw new Error(`${result.stopped_by} after ${elapsed} s (effective timeout ${limit} s). Command stopped and descendants cleaned up.` +
             (tail ? "\nPartial output (tail):\n" + tail : ""));
         }
-        onData(Buffer.from(result.stdout + result.stderr));
+        if (result.preview !== undefined) capture(result.capture_path);
+        onData(Buffer.from(result.preview ?? (result.stdout + result.stderr)));
         return {exitCode: result.returncode};
       },
     },
   });
   // pi's local temporary output files and session environment are outside the task.
   const budget = `Positive seconds. Default and maximum ${cap} s, shortened by the remaining trial time.`;
+  const bash = makeBash();
   const properties = bash.parameters.properties;
+  const output = preview
+    ? "At most 8 KiB or 2000 lines. Large results show the start and end. Use grep, sed or cut on the reported task file for omitted text without rerunning the command."
+    : "Returns the last 2000 lines or 50 KiB of combined output at most. Redirect large output to a workspace file.";
   pi.registerTool({
     ...bash,
-    description: `Run Bash in the task. Returns the last 2000 lines or 50 KiB of combined output at most. Redirect large output to a workspace file. Timeout: ${budget}`,
+    description: `Run Bash in the task. ${output} Timeout: ${budget}`,
+    async execute(...args) {
+      if (!preview) return bash.execute(...args);
+      let path;
+      const result = await makeBash(saved => { path = saved; }).execute(...args);
+      if (path !== undefined) {
+        const saved = path ? {full_output_path: path} : {full_output_error: "Task capture unavailable"};
+        Object.assign(result.structuredContent, {truncated: true}, saved);
+        result.details = {...result.details, bash_preview: saved};
+      }
+      return result;
+    },
     parameters: {...bash.parameters, properties: {
       ...properties, timeout: {...properties.timeout, description: budget},
     }},

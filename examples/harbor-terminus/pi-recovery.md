@@ -39,3 +39,58 @@ On [the same video preparation](visual-tasks.md#did-fixing-ffmpeg-solve-the-vide
 Pi delivered 15 views and made 70 requests in 512.8 agent seconds at seed 24036. It wrote no transcript. The verifier took 5.8 seconds and returned zero. The pinned estimator reproduced all 65 reply limits with prior usage in the same invocation, excluding summaries and the first action request of each invocation. [Smaller Bash preview experiment](https://github.com/othercriteria/harness-lab/issues/355)
 
 **Keep recovery opt-in.** In these three runs reopening produced six tool results but no deliverable. More time or another restart alone would leave the repetition and large observations unaddressed. The [panel receipts](../../results/harbor-pi-recovery-258.json) separate prior and subsequent calls, grading, cleanup and the fresh hurdle task.
+
+## Does a smaller Bash preview help?
+
+**Keep the [8 KiB preview](pi.md#preview-large-bash-observations) opt-in.**
+Seven of 42 archived pi sessions in Observatory had a Bash result above
+8,192 characters. We screened readable session logs up to 16 MiB. That
+character count can miss multibyte text and short lines that trigger the
+actual byte or line limit.
+
+We replayed six observations through pi's estimator, holding the previous
+model usage fixed each time. These are output allowances for the **next
+request only** in a 32,768-token window with an 8,192-token reply cap.
+
+| Observation before request | Captured bytes | pi 1.10.0 stock | With preview |
+| --- | ---: | ---: | ---: |
+| Video 47 | 8,512 | 8,192 | 8,192 |
+| Video 66 | 43,588 | 4,880 | 8,192 |
+| Video 67 | 6,022 | 1,091 | 1,091 |
+| SQLite 7 | 10,634 | 8,192 | 8,192 |
+| SQLite 11 | 8,000 | 8,192 | 8,192 |
+| SQLite 16 | 15,126 | 8,148 | 8,192 |
+
+On video request 66 the original pi 0.83.0 estimator also restored the
+full allowance, from 6,433 tokens. The replay cannot tell us what pi would
+have done with those tokens or whether request 68 would still have stalled.
+
+In a scripted pi session a command changed state once and exited 7. The
+model saw the exit code and a marked preview. A separate grep recovered
+a line from the omitted middle inside the task. The controller retained
+both streams for review.
+
+We then ran Glimmer at high effort on `sqlite-with-gcov` with pi 1.10.0,
+seed 53430 and a 900-second agent ceiling. Both runs used the same prepared
+task and returned a final answer.
+
+| Bash output | Calls | Visible bytes | Summary tokens | Agent | Verifier | Reward |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stock | 18 | 75,325 | 6,241 | 154.1 s | 10.4 s | 1 |
+| Preview | 25 | 51,701 | 0 | 108.6 s | 10.4 s | 1 |
+
+The tool description changed from the start and the first commands already
+differed. Only one preview fired, after request 13. It reduced 10,054 bytes
+to 8,192. No later command named the saved file. Neither run repeated a
+command verbatim. The seven extra calls and the shorter time cannot be
+attributed to clipping. Stock pi spent 6,241 of 11,869 completion tokens on
+[three summaries before the answer](https://github.com/othercriteria/harness-lab/issues/542).
+
+The stock handoff overstated its gcov check. It read a missing counter as
+zero coverage, then exercised the library separately. The preview run
+checked the matching shell build's coverage data. To verify both artifacts
+independently we ran each transferred binary with its coverage notes and
+no prior counters in a fresh offline container. Both returned the expected
+SQL result and produced nonzero coverage for the shell and SQLite core.
+The [replay and trial receipts](../../results/pi-bash-preview-355.json)
+include both estimator versions and the independent check results.
