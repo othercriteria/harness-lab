@@ -81,7 +81,9 @@ The Bash description and timeout parameter advertise the configured command ceil
 
 For a recovery experiment, append `--pi-continue-on-length` to a scored pi invocation. The default is off. If pi exits normally but the final assistant message ends in `length` with only thinking, whitespace or no content, the controller can reopen the same session **once**. A visible partial answer or tool call is ineligible. The controller never replays a partial call. The reopened CLI keeps the workspace and uses pi's native compaction with a smaller recent-history target of 4,096 tokens. It asks for a concrete next step or final handoff. Read a PNG again to reattach it.
 
-The original deadline and request count include summaries and the second invocation. A second incomplete ending still fails the clean-finish check. Inspect `agent/pi/continuation.json` for the original session prefix length and hash, prompt, prior call count and remaining time. The session log preserves both attempts. [What recovered in the trials](pi-recovery.md) · [Two SQLite endings with a working build](pi-recovery.md#can-one-continuation-recover-the-sqlite-answers)
+The original deadline and request count include summaries and the second invocation. Pi can compact and retry inside an invocation. A second incomplete ending still fails the clean-finish check. Inspect `agent/pi/continuation.json` for the original session prefix length and hash, prompt, prior call count and remaining time. The session log preserves both attempts.
+
+In Harbor Observatory, **Reopen on length** means the option was enabled. **REOPEN** marks the controller prompt when it matches the receipt after a **LENGTH** step. The budget shown there is what remained at that point. A later **LENGTH** can precede a native retry. Check the final answer and verifier result separately. [What recovered in the trials](pi-recovery.md) · [Two SQLite endings with a working build](pi-recovery.md#can-one-continuation-recover-the-sqlite-answers)
 
 ### Choose how much history survives a summary
 

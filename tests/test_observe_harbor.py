@@ -418,6 +418,65 @@ class HarborObservatoryTests(unittest.TestCase):
             trace.write_text(json.dumps({"steps": [last, {"source": "system"}]}))
             self.assertEqual(observed(), ("harness", "pi final response incomplete"))
 
+    def test_pi_backend_context_rejection_needs_the_last_request_and_exact_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = HarborSource(root)
+            (root / "pi").mkdir()
+            (root / "pi-runner.log").write_text(
+                "RuntimeError: pi stopped without a clean final assistant message\n"
+            )
+            step = {"source": "agent", "extra": {"stop_reason": "error"}}
+            (root / "trajectory.json").write_text(json.dumps({"steps": [step]}))
+            (root / "pi/request-007.json").write_text("{}")
+            receipt = root / "pi/request-007.http-error.json"
+            error = dict(type="exceed_context_size_error", n_prompt_tokens=33273, n_ctx=32768)
+            fallback = ("harness", "pi final response incomplete")
+            for bad in ["broken", None, error | {"type": "other"}, error | {"n_ctx": True},
+                        error | {"n_prompt_tokens": 10}]:
+                receipt.write_text(json.dumps(dict(status=400, body=json.dumps({"error": bad}))))
+                self.assertEqual(source.pi_stop(root), fallback)
+            receipt.write_text(json.dumps(dict(status=400, body=json.dumps({"error": error}))))
+            self.assertEqual(source.pi_stop(root),
+                             ("limit", "prompt exceeds context window (33,273 > 32,768 tokens)"))
+            (root / "pi/request-008.json").write_text("{}")
+            self.assertEqual(source.pi_stop(root), fallback)
+
+    def test_pi_reopen_matches_receipt_across_trajectory_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            agent = root / "agent"
+            (agent / "pi").mkdir(parents=True)
+            source = HarborSource(root)
+            path = agent / "trajectory.json"
+            receipt = agent / "pi/continuation.json"
+            cutoff = dict(source="agent", message="", extra={"stop_reason": "length"})
+            compact = dict(source="agent", extra={"pi_event_type": "compaction"})
+            prompt = dict(source="user", message="Continue.")
+            reply = dict(source="agent", message="done", extra={"stop_reason": "stop"})
+            steps = [reply] * 79 + [cutoff, compact, prompt, cutoff, compact, reply]
+            path.write_text(json.dumps({"steps": steps}))
+            record = dict(trigger="empty_length_stop", prior_calls=81, max_calls=128,
+                          seconds_remaining=21.5, prompt="Continue.")
+            for invalid in [None, {}, record | {"prompt": "other"}, record | {"max_calls": 81},
+                            record | {"seconds_remaining": False}, record | {"trigger": "other"}]:
+                receipt.write_text(json.dumps(invalid))
+                self.assertNotIn("pi_continuation", source.native_trace(agent, None, "pi")["summary"])
+            receipt.write_text(json.dumps(record))
+            live = source.native_trace(agent, 0, "pi")
+            self.assertEqual(live["events"][-1]["pi_kind"], "length")
+            self.assertNotIn("pi_ending", live["summary"])
+            (root / "result.json").write_text(json.dumps({"reward_valid": False}))
+            trace = source.native_trace(agent, 80, "pi")
+            self.assertEqual([e["pi_kind"] for e in trace["events"]],
+                             ["compaction", "reopen", "length", "compaction", "answer"])
+            self.assertEqual(trace["summary"]["pi_continuation"], {
+                "cutoff_step": 80, "prompt_step": 82, "calls_left": 47, "seconds_left": 21.5})
+            self.assertEqual(trace["summary"]["pi_ending"]["step"], 85)
+            for bad in [[reply, prompt], [cutoff, prompt, cutoff, prompt], [cutoff, compact]]:
+                path.write_text(json.dumps({"steps": bad}))
+                self.assertNotIn("pi_continuation", source.native_trace(agent, None, "pi")["summary"])
+
     def test_pi_ending_uses_full_trace_without_changing_steps_or_grade(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
