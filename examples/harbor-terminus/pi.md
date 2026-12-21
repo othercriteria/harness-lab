@@ -57,6 +57,32 @@ For a recovery experiment, append `--pi-continue-on-length` to a scored pi invoc
 
 The original deadline and request count include summaries and the second invocation. A second incomplete ending still fails the clean-finish check. Inspect `agent/pi/continuation.json` for the original session prefix length and hash, prompt, prior call count and remaining time. The session log preserves both attempts. [What recovered in the trials](pi-recovery.md)
 
+### Preview large Bash observations
+
+For a separate Lab variant, add `--pi-bash-preview` to a single pi run
+in `pair.py` or `trial.py`. Both the warmup and the active session advertise
+the limit. Stock pi shows up to 2,000 lines or 50 KiB of combined output.
+The variant keeps up to 8 KiB and 2,000 lines, including a notice between
+the beginning and end. The exit status remains separate.
+
+After a large command finishes, the unprivileged task account saves the
+captured text in a private `/tmp/pi-output-*.txt` file inside the task.
+The notice gives the exact name. Use `grep`, `sed` or `cut` on that file to
+recover the relevant part without repeating a command that may change state.
+The file is ordinary writable task scratch. It expires with the container.
+If saving fails, the notice says so.
+
+This is the bridge's decoded stdout followed by stderr. It cannot reconstruct
+binary bytes, original stream interleaving or output past the supervisor's
+128 KiB capture limit. Stopped commands retain their existing timeout or
+output-limit feedback. File reads, edits and images keep their own limits.
+For independent review, `agent/pi/bash-preview-NNN.json` records the full
+captured streams, preview, task path, originating request and exit status
+outside the task. Keep those records private like the rest of the trace.
+
+Repeat the [bridge check](#prepare-the-controller) with `--bash-preview`
+and a new output directory. [What changed on video and SQLite](pi-recovery.md#does-a-smaller-bash-preview-help)
+
 ## Let pi see a workspace PNG
 
 Stage pi as above, choosing a [supported task, model and matching projector](vision.md#run-it). Use the same guarded launcher.

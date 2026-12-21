@@ -146,6 +146,7 @@ async def run_trial(root, args, parser):
         args.pi_continue_on_length,
         pi_image_hint=args.pi_image_hint,
         pi_skip_final_compaction=args.pi_skip_final_compaction,
+        pi_bash_preview=args.pi_bash_preview,
         profile=args.worker_profile,
     )
     policy = loop_policy(
@@ -338,6 +339,7 @@ async def run_trial(root, args, parser):
                     if args.pi_skip_final_compaction
                     else {}
                 ),
+                **({"pi_bash_preview": True} if args.pi_bash_preview else {}),
                 **({"pi_image_hint": True} if args.pi_image_hint else {}),
                 "budget_seconds": budget,
                 "endpoint": origin,
@@ -416,6 +418,7 @@ async def run_trial(root, args, parser):
                 model_name(args.worker_profile),
                 **pi_options(args.worker_profile, args.seed, args.pi_reasoning_tokens),
                 seconds=90,
+                bash_preview=args.pi_bash_preview,
             )
         if agent == "worker":
             warm_dir = root / "warm" / name

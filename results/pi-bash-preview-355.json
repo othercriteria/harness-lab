@@ -1,0 +1,357 @@
+{
+  "scope": "Single exploratory pair on a previously attempted development task. The variant changes the tool description from the start. Historical replay estimates only the following request and retains each original prior usage.",
+  "base": "41f5950e8145a342f3e74ee17c9a2c367924eba6",
+  "freeze_sha256": "a908fec5b7e5464abef80c03d7d223fe5f46d878bb49733799f14d007d438580",
+  "preparation": "65531aee170946303008c6bb4d8f87e9452498c3a3ed8864c437ebad71a3d694",
+  "images": {
+    "agent": "sha256:7958d0839ff8d984b8f6d1d78bf356b5d0ef4cee45ad3338ff2e9340b29c32e9",
+    "verifier": "sha256:b1150465e9702f97a7288f7caaac18084bab110cac94bd819c45d9ae94b93c56"
+  },
+  "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95,
+    "seed": 53430
+  },
+  "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+  "controller": "Harbor 0.30.0 with pi 1.10.0",
+  "agent_limit_seconds": 900,
+  "context": 32768,
+  "preview_bytes": 8192,
+  "archive_replay": [
+    {
+      "task": "extract-moves-from-video",
+      "session_sha256": "8fade016a784e9f70bc2c02aca8f5b89a0c6ecfc1c6bfec6dd680d68286cfc23",
+      "original_bytes": 8512,
+      "preview_bytes": 8192,
+      "original_chars": 8502,
+      "request": 47,
+      "recorded_max_tokens": 8192,
+      "actual_input": 20620,
+      "stats": {
+        "0.83.0": {
+          "stock": {
+            "estimate": 18549,
+            "allowance": 8192
+          },
+          "preview": {
+            "estimate": 18469,
+            "allowance": 8192
+          }
+        },
+        "1.10.0": {
+          "stock": {
+            "estimate": 18853,
+            "allowance": 8192
+          },
+          "preview": {
+            "estimate": 18761,
+            "allowance": 8192
+          }
+        }
+      }
+    },
+    {
+      "task": "extract-moves-from-video",
+      "session_sha256": "8fade016a784e9f70bc2c02aca8f5b89a0c6ecfc1c6bfec6dd680d68286cfc23",
+      "original_bytes": 43588,
+      "preview_bytes": 8192,
+      "original_chars": 43468,
+      "request": 66,
+      "recorded_max_tokens": 6433,
+      "actual_input": 25442,
+      "stats": {
+        "0.83.0": {
+          "stock": {
+            "estimate": 22239,
+            "allowance": 6433
+          },
+          "preview": {
+            "estimate": 13411,
+            "allowance": 8192
+          }
+        },
+        "1.10.0": {
+          "stock": {
+            "estimate": 23792,
+            "allowance": 4880
+          },
+          "preview": {
+            "estimate": 13702,
+            "allowance": 8192
+          }
+        }
+      }
+    },
+    {
+      "task": "extract-moves-from-video",
+      "session_sha256": "8fade016a784e9f70bc2c02aca8f5b89a0c6ecfc1c6bfec6dd680d68286cfc23",
+      "original_bytes": 6022,
+      "preview_bytes": 6022,
+      "original_chars": 6012,
+      "request": 67,
+      "recorded_max_tokens": 1306,
+      "actual_input": 28672,
+      "stats": {
+        "0.83.0": {
+          "stock": {
+            "estimate": 27366,
+            "allowance": 1306
+          },
+          "preview": {
+            "estimate": 27366,
+            "allowance": 1306
+          }
+        },
+        "1.10.0": {
+          "stock": {
+            "estimate": 27581,
+            "allowance": 1091
+          },
+          "preview": {
+            "estimate": 27581,
+            "allowance": 1091
+          }
+        }
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "session_sha256": "7945e67e6f9b230cac94b19bc6ad1d272b156878f7d24256bb55e014117a59cb",
+      "original_bytes": 10634,
+      "preview_bytes": 8192,
+      "original_chars": 10634,
+      "request": 7,
+      "recorded_max_tokens": 8192,
+      "actual_input": 7292,
+      "stats": {
+        "0.83.0": {
+          "stock": {
+            "estimate": 8101,
+            "allowance": 8192
+          },
+          "preview": {
+            "estimate": 7490,
+            "allowance": 8192
+          }
+        },
+        "1.10.0": {
+          "stock": {
+            "estimate": 8481,
+            "allowance": 8192
+          },
+          "preview": {
+            "estimate": 7783,
+            "allowance": 8192
+          }
+        }
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "session_sha256": "7945e67e6f9b230cac94b19bc6ad1d272b156878f7d24256bb55e014117a59cb",
+      "original_bytes": 8000,
+      "preview_bytes": 8000,
+      "original_chars": 8000,
+      "request": 11,
+      "recorded_max_tokens": 8192,
+      "actual_input": 12817,
+      "stats": {
+        "0.83.0": {
+          "stock": {
+            "estimate": 12621,
+            "allowance": 8192
+          },
+          "preview": {
+            "estimate": 12621,
+            "allowance": 8192
+          }
+        },
+        "1.10.0": {
+          "stock": {
+            "estimate": 12907,
+            "allowance": 8192
+          },
+          "preview": {
+            "estimate": 12907,
+            "allowance": 8192
+          }
+        }
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "session_sha256": "7945e67e6f9b230cac94b19bc6ad1d272b156878f7d24256bb55e014117a59cb",
+      "original_bytes": 15126,
+      "preview_bytes": 8192,
+      "original_chars": 15126,
+      "request": 16,
+      "recorded_max_tokens": 8148,
+      "actual_input": 21423,
+      "stats": {
+        "0.83.0": {
+          "stock": {
+            "estimate": 19984,
+            "allowance": 8192
+          },
+          "preview": {
+            "estimate": 18250,
+            "allowance": 8192
+          }
+        },
+        "1.10.0": {
+          "stock": {
+            "estimate": 20524,
+            "allowance": 8148
+          },
+          "preview": {
+            "estimate": 18543,
+            "allowance": 8192
+          }
+        }
+      }
+    }
+  ],
+  "transport_control": {
+    "scope": "Real disposable Docker task and pi CLI. One scripted nonzero command, one separate grep, inert loopback provider.",
+    "status": 7,
+    "uid": 10001,
+    "mode": "0600",
+    "runs_of_mutation": 1,
+    "hidden_line_recovered": true,
+    "receipt_sha256": "d7df5921a8e48933c8d12a5a445eba4b2644fbff7619574a5f3a734687def9aa"
+  },
+  "trials": [
+    {
+      "trial": "h121-sqlite-with-gcov-stock-355",
+      "flags": [],
+      "reward": 1.0,
+      "exception": null,
+      "agent_seconds": 154.128,
+      "verifier_seconds": 10.427,
+      "whole_seconds": 172.426,
+      "requests": 22,
+      "min_action_allowance": 1509,
+      "last_message_stop": "stop",
+      "calls": {
+        "bash": 18
+      },
+      "tool_errors": 0,
+      "exact_repeat_bash": 0,
+      "bash_visible_bytes": 75325,
+      "bash_over_8192": 3,
+      "previews": [],
+      "summary_output_tokens": [
+        1413,
+        1904,
+        2924
+      ],
+      "tokens": {
+        "total_prompt_tokens": 285596,
+        "total_completion_tokens": 11869,
+        "total_cached_tokens": 188126,
+        "total_steps": 23,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 297465
+        }
+      },
+      "sha256": {
+        "config.json": "a9bb93413520967135165428fe50e8b6be6caf832ca87c54eaa483d40a5e6396",
+        "agent/trajectory.json": "d66e0f49752738f52488f2c12787c69fb99ffc8aa56b945a7a828472b06d73b5",
+        "result.json": "cd2955c6b39ea4f897478dda909da97df39e25284ed0ca1f20407ddf44d17053",
+        "path-transfer.json": "d542b46571699c182385d2579a622e33a172af9d947fa2c0ceb34ced9ddf928b",
+        "sampling.json": "87c9c023f6afb3403395a654421df9f74c96420b1593bc5478b4bc3d6359e9a9",
+        "agent-resources.json": "e11aaf1df19bc7a1631e9edd6282e96989f803026b027f468e63584f405b5a46",
+        "verifier-resources.json": "6b1660edb84cb1730bc137f3f549b23dac95b3a0e9a2d20550db83f5a091a632"
+      },
+      "session_sha256": "8975d7521d9bf7ab46abfbf8801ef4708a588dd0f99f670e57cb9b54db4bdc94",
+      "audit_sha256": "46143779bd4aa819328e0e17230ccc312956a50c29b64414e6cca028b803e20b",
+      "binary_sha256": "3799e9a8cfe9b10eee34730f96f7e79bf6c1c38dc026a8ccec2333e85822dd2d",
+      "fresh_gcov": [
+        "21|3.50.4",
+        "counter sqlite/sqlite3-shell.gcda",
+        "Lines executed:3.52% of 12329",
+        "Lines executed:3.52% of 12329",
+        "counter sqlite/sqlite3-sqlite3.gcda",
+        "Lines executed:16.01% of 58950",
+        "Lines executed:16.01% of 58950"
+      ]
+    },
+    {
+      "trial": "h121-sqlite-with-gcov-preview-355",
+      "flags": [
+        "--pi-bash-preview"
+      ],
+      "reward": 1.0,
+      "exception": null,
+      "agent_seconds": 108.566,
+      "verifier_seconds": 10.423,
+      "whole_seconds": 126.919,
+      "requests": 26,
+      "min_action_allowance": 3330,
+      "last_message_stop": "stop",
+      "calls": {
+        "bash": 25
+      },
+      "tool_errors": 0,
+      "exact_repeat_bash": 0,
+      "bash_visible_bytes": 51701,
+      "bash_over_8192": 0,
+      "previews": [
+        {
+          "request": 13,
+          "returncode": 0,
+          "bytes": 10054,
+          "shown": 8192,
+          "saved": true,
+          "later_path_uses": 0,
+          "receipt_sha256": "026722da720d8193ccd5a1d9fb47e9da5a1378cf08142feb533b1ca43c1b8f1e"
+        }
+      ],
+      "summary_output_tokens": [],
+      "tokens": {
+        "total_prompt_tokens": 368230,
+        "total_completion_tokens": 7066,
+        "total_cached_tokens": 351388,
+        "total_steps": 27,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 375296
+        }
+      },
+      "sha256": {
+        "config.json": "6a5a9b303872295fee1bdf5e53a2dc3255c2c9cf0a4a0162b6aa264882a247a2",
+        "agent/trajectory.json": "ceb9b2b7a4a4cd6afb211518c5bf29041815429d47bc5f86caf6e582e4641f34",
+        "result.json": "ca61714f24253df546c6cefe2242a675387b49842103a856c6e86f0a16a3caa7",
+        "path-transfer.json": "3ec8dcf8964779cb6e9fd9c5b374ee86ee42cd161f27d5f55485a2f17f2c613f",
+        "sampling.json": "a3f94480d9148a27d8a81afd15d1b4e89543fb531b6e488f42f57b912070b0b0",
+        "agent-resources.json": "c7057e0c5c737be31d52422a3882f25e2a240e3676edcccb9d9b75fed23fda0b",
+        "verifier-resources.json": "25a733a5a0e59666d50f1ac90d280800ce987a0eedfca536de026a1876bc159d"
+      },
+      "session_sha256": "220ca9a4548eebb8cb8527e659454a4a361383beb3a0f35dc337b5ff6b808f8f",
+      "audit_sha256": "4949f453446f563b21ea1633311b9a89e8144725b0af1efe4bf2b8823b98822b",
+      "binary_sha256": "da248f2114ad6241d2891ed702e1287471fd15d53c41b5da53ba478a6aeb8ada",
+      "fresh_gcov": [
+        "21|3.50.4",
+        "counter sqlite/sqlite3-sqlite3.gcda",
+        "Lines executed:16.01% of 58950",
+        "Lines executed:16.01% of 58950",
+        "counter sqlite/sqlite3-shell.gcda",
+        "Lines executed:3.52% of 12329",
+        "Lines executed:3.52% of 12329"
+      ]
+    }
+  ],
+  "restoration": {
+    "memory/result.json": "0e1c65b969cfa2ffee0120d20ff779a940881b8bc7f0a146936850c7a30edf57",
+    "ollama/result.json": "ccfaaefb83d3c03b2de3229c5a1ac91c8c06e685c653706cfa541fa24ed4f2e3",
+    "close.json": "202399dc872eca112e4afca7c94f7bece4a44228b0ddf01a96ee421cf3d8e9c4"
+  }
+}

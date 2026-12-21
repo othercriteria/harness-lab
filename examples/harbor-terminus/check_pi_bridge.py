@@ -68,13 +68,22 @@ class ScriptedModel(BaseHTTPRequestHandler):
         self.wfile.write(b"data: [DONE]\n\n")
 
 
-def check(root, output):
+def check(root, output, *, bash_preview=False):
     commands = []
     writes = []
 
-    def remote(command, timeout, *, image=False):
+    def remote(command, timeout, *, image=False, preview=False):
         # Record the actual transport. Never execute commands from the CLI.
         commands.append((command, timeout))
+        if preview:
+            assert bash_preview and command.endswith("printf via-bridge")
+            return dict(
+                stdout="omitted" * 2000,
+                stderr="",
+                returncode=7,
+                preview="marked preview",
+                capture_path="/tmp/pi-output-example.txt",
+            )
         if image:
             return dict(
                 source_size=[1, 1],
@@ -109,6 +118,7 @@ def check(root, output):
                 seconds=45,
                 tool=remote,
                 vision_enabled=True,
+                bash_preview=bash_preview,
                 max_requests=len(ACTIONS) + 1,
             )
         finally:
@@ -117,6 +127,10 @@ def check(root, output):
     requests = server.requests
     assert len(requests) == len(ACTIONS) + 1
     for request in requests:
+        bash = next(
+            t["function"] for t in request["tools"] if t["function"]["name"] == "bash"
+        )
+        assert ("8 KiB" in bash["description"]) == bash_preview
         assert request["model"] == MODEL and request["stream"]
         assert {t["function"]["name"] for t in request["tools"]} == TOOLS
     path, last = session_tail(output / "sessions")
@@ -125,10 +139,25 @@ def check(root, output):
     ]
     results = [m for m in messages if m.get("role") == "toolResult"]
     assert [m["toolName"] for m in results] == [name for name, _ in ACTIONS]
-    assert all(not m["isError"] for m in results[:-1])
+    assert [i for i, m in enumerate(results) if m["isError"]] == (
+        [3, 5] if bash_preview else [5]
+    )
     assert results[-1]["isError"] and "not found" in results[-1]["content"][0]["text"]
     assert results[1]["content"][0]["text"].strip() == "one"
-    assert results[3]["content"][0]["text"].strip() == "remote-only"
+    if bash_preview:
+        assert "marked preview" in results[3]["content"][0]["text"]
+        assert "Command exited with code 7" in results[3]["content"][0]["text"]
+        assert (
+            results[3]["details"]["bash_preview"]["full_output_path"]
+            == "/tmp/pi-output-example.txt"
+        )
+        assert "omitted" * 100 not in json.dumps(requests)
+        assert (
+            json.loads((output / "bash-preview-001.json").read_bytes())["stdout"]
+            == "omitted" * 2000
+        )
+    else:
+        assert results[3]["content"][0]["text"].strip() == "remote-only"
     assert any(
         t == 2 and isinstance(c, str) and c.endswith("printf via-bridge")
         for c, t in commands
@@ -149,7 +178,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--bash-preview", action="store_true")
     args = parser.parse_args()
     if not __debug__:
         parser.error("This check requires assertions enabled")
-    check(args.root.resolve(), args.output.resolve())
+    check(args.root.resolve(), args.output.resolve(), bash_preview=args.bash_preview)

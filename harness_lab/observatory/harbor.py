@@ -613,6 +613,7 @@ class HarborSource(Evidence):
                     "agent_wall_seconds": kwargs.get("budget_seconds"),
                     "context_capacity_tokens": 32768,
                     "pi_skip_final_compaction": kwargs.get("pi_skip_final_compaction", False),
+                    "pi_bash_preview": kwargs.get("pi_bash_preview", False),
                     "reasoning_budget_tokens": kwargs.get(
                         "pi_reasoning_tokens",
                         2048

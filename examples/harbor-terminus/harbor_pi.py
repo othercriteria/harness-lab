@@ -15,11 +15,13 @@ class ExternalPi(Worker):
         pi_continue_on_length=False,
         pi_image_hint=False,
         pi_skip_final_compaction=False,
+        pi_bash_preview=False,
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
         self.pi_continue_on_length = pi_continue_on_length
         self.pi_image_hint = pi_image_hint
+        self.pi_bash_preview = pi_bash_preview
         self.pi_skip_final_compaction = pi_skip_final_compaction
 
     @staticmethod
@@ -51,6 +53,7 @@ class ExternalPi(Worker):
                 ),
                 *(["--continue-on-length"] if self.pi_continue_on_length else []),
                 *(["--skip-final-compaction"] if self.pi_skip_final_compaction else []),
+                *(["--bash-preview"] if self.pi_bash_preview else []),
                 *(["--image-hint"] if self.pi_image_hint else []),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=log,

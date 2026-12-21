@@ -74,6 +74,7 @@ def run(
     pi_continue_on_length=False,
     pi_image_hint=False,
     pi_skip_final_compaction=False,
+    pi_bash_preview=False,
     worker_reasoning_loop=None,
     worker_preloop_recovery=None,
     worker_paragraph_copies=None,
@@ -107,6 +108,7 @@ def run(
         pi_continue_on_length,
         pi_image_hint=pi_image_hint,
         pi_skip_final_compaction=pi_skip_final_compaction,
+        pi_bash_preview=pi_bash_preview,
         profile=worker_profile,
     )
     overrides.extend(starter_flags(starter_bash, agent, single_runner))
