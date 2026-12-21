@@ -24,6 +24,10 @@ class WorkerInferenceSamplingTest(unittest.TestCase):
                 for _ in range(2):  # warm and scored: independent invocations
                     limits = {"reasoning_budget_tokens": 128, "reasoning_deadline": 10}
                     result = profile.worker_inference(recipe, limits)
+                    self.assertEqual(
+                        limits.get("native_checkpoint_cap", False),
+                        recipe == profile.DAISYROSE_MTP,
+                    )
                     if expect_temperature_only:
                         self.assertEqual(result, {"temperature": 0.6})
                     else:

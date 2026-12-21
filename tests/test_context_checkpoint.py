@@ -751,6 +751,27 @@ class CheckpointTests(unittest.TestCase):
             "rejected_response",
         )
 
+    def test_native_cap_only_on_checkpoint_and_repair(self):
+        del self.limits["reasoning_budget_tokens"]
+        self.limits["native_checkpoint_cap"] = True
+        self.run_sequence(
+            checkpoint={"role": "assistant", "content": SUMMARY},
+            finish_reason="stop",
+            repair=call("checkpoint_context", {"summary": SUMMARY}, "repair-1"),
+        )
+        self.assertEqual(
+            [r.get("reasoning_budget_tokens") for r in self.requests],
+            [None, 256, 256, None, None],
+        )
+        self.assertEqual(
+            [r.get("reasoning_budget_message") for r in self.requests],
+            [None, "", "", None, None],
+        )
+        self.assertEqual(verify_checkpoint_evidence(self.root, self.limits)["status"], "saved")
+        del self.limits["native_checkpoint_cap"]
+        with self.assertRaisesRegex(ValueError, "Undeclared thinking cap"):
+            verify_checkpoint_evidence(self.root, self.limits)
+
     def test_prose_checkpoint_can_be_repaired_without_renewing_budgets(self):
         at_cutoff = self.input_tokens_for_headroom(2560)
         self.model.count_tokens = lambda payload, phase: at_cutoff

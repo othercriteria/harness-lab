@@ -102,6 +102,7 @@ def validate_protocol(data):
         "exact_text_edit",
         "plain_tool_observations",
         "require_tool_call",
+        "native_checkpoint_cap",
         "whole_file_write",
         "persistent_scratch",
         "shared_evidence",

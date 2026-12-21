@@ -56,6 +56,7 @@ CASES = (
     "tests.test_bn_replay",
     "tests.test_ars_replay",
     "tests.test_timing_replay",
+    "tests.test_checkpoint_replay",
     "tests.test_harbor_stop",
     "tests.test_harbor_sampling",
     "tests.test_worker_sampling",

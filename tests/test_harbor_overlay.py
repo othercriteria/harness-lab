@@ -1081,7 +1081,10 @@ class HarborBudgetTests(unittest.TestCase):
                     profile.worker_inference(recipe, limits),
                     registry[recipe]["sampling"],
                 )
-                self.assertEqual(limits, {"context_capacity_tokens": 32768})
+                expected = {"context_capacity_tokens": 32768}
+                if recipe == profile.DAISYROSE_MTP:
+                    expected["native_checkpoint_cap"] = True
+                self.assertEqual(limits, expected)
 
     def test_terminus_sampling_matches_glimmer_and_preserves_historical_defaults(self):
         profile = import_module("examples.harbor-terminus.worker_profile")

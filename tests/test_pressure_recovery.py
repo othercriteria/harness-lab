@@ -251,6 +251,7 @@ class PressureRecoveryTests(unittest.TestCase):
         self.assertEqual(reset["context_pressure"]["available_completion_tokens"], 2559)
         self.assertTrue(reset["summary_skipped_insufficient_headroom"])
         self.assertNotIn("prior_checkpoint", reset)
+        self.assertNotIn("skipped_result", reset)
         evidence = verify_pressure_recovery(
             self.root,
             self.limits,
@@ -263,6 +264,39 @@ class PressureRecoveryTests(unittest.TestCase):
         self.assertFalse(list(self.root.glob("context-checkpoint-request-*.json")))
         self.assertTrue((self.root / "fresh-context-measurement-001.json").exists())
 
+    def test_first_skip_points_at_the_archived_tool_result(self):
+        self.limits["shared_evidence"] = True
+        self.env.initial_workspace = self.root / "initial"
+        self.env.initial_workspace.mkdir()
+        self.env.workspace = self.root / "current"
+        self.env.workspace.mkdir()
+        self.sequence(
+            fallback=True, pressure_input_tokens=self.input_tokens_for_headroom(2559)
+        )
+        event = self.read("fresh-context-reset-001.json")
+        self.assertNotIn("prior_checkpoint", event)
+        ref = event["skipped_result"]
+        path = ref["message"] + ".json"
+        content = self.requests[1]["messages"][2]["content"]
+        self.assertIn("last tool result (o0001)", content)
+        self.assertIn("/history/" + path, content)
+        self.assertNotIn("using bash to read the manifest", content)
+        self.assertEqual(
+            self.read("history/" + path)["content"],
+            self.model.history.visible_messages["o0001"],
+        )
+        raw = {"usage": self.model.serialize()["info"]["local_model"]}
+        verify_pressure_recovery(self.root, self.limits, raw)
+        for bad in (None, dict(ref, observation_id="o0002"), dict(ref, message="m0002")):
+            with self.subTest(bad=bad):
+                if bad is None:
+                    event.pop("skipped_result")
+                else:
+                    event["skipped_result"] = bad
+                (self.root / "fresh-context-reset-001.json").write_text(json.dumps(event))
+                with self.assertRaisesRegex(ValueError, "Skipped result pointer"):
+                    verify_pressure_recovery(self.root, self.limits, raw)
+
     def test_consecutive_skips_refer_to_last_saved_notice_in_current_archive(self):
         self.limits["shared_evidence"] = True
         self.env.initial_workspace = self.root / "initial"
@@ -272,6 +306,7 @@ class PressureRecoveryTests(unittest.TestCase):
         self.sequence(skip_after=(3, 4), edit_after_first=True)
         first = self.read("fresh-context-reset-001.json")
         self.assertNotIn("prior_checkpoint", first)
+        self.assertNotIn("skipped_result", first)
         for n in (2, 3):
             event = self.read(f"fresh-context-reset-{n:03d}.json")
             ref = event["prior_checkpoint"]
@@ -287,6 +322,10 @@ class PressureRecoveryTests(unittest.TestCase):
             text = self.requests[n + 1]["messages"][2]["content"]
             self.assertIn("/history/" + path, text)
             self.assertIn("potentially stale", text)
+            latest = event["skipped_result"]
+            self.assertEqual(latest["observation_id"], f"o{event['tool_calls']:04d}")
+            self.assertIn("/history/" + latest["message"] + ".json", text)
+            self.assertNotEqual(ref["message"], latest["message"])
             self.assertLess(
                 text.index("/history/" + path), text.index("/history/manifest.json")
             )

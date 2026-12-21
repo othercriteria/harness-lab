@@ -1,0 +1,2729 @@
+{
+  "base": "e484c42b68c613a3f204bfad095fe158bda62cbd",
+  "scope": "Development data. Frozen historical request probes are inert. Live trials use independent Harbor verification, original clocks and registered Glimmer profile. No claim of reviewed correctness or independent benchmark performance.",
+  "historical": {
+    "all": {
+      "trials": 96,
+      "resets": 309,
+      "retained": 266,
+      "first": 247,
+      "skips": 17,
+      "repaired": 41,
+      "recovered": 19,
+      "length": 21,
+      "reason_only": 18,
+      "over_words": 116,
+      "near_limit": 5,
+      "medians": {
+        "summary_bytes": 1701.0,
+        "notice_bytes": 4923.5,
+        "excerpt_section_bytes": 248.0
+      },
+      "generated": [
+        290715,
+        56768
+      ],
+      "unknown": [
+        0,
+        0
+      ],
+      "delivery": {
+        "checkpoint_only": 301,
+        "absent": 17
+      },
+      "jumps_by_output_and_generation": {
+        "small6K+": 9,
+        "10KB+short": 7,
+        "10KB+6K+": 1
+      }
+    },
+    "glimmer": {
+      "trials": 10,
+      "resets": 61,
+      "retained": 55,
+      "first": 55,
+      "skips": 6,
+      "repaired": 0,
+      "recovered": 0,
+      "length": 0,
+      "reason_only": 0,
+      "over_words": 2,
+      "near_limit": 1,
+      "medians": {
+        "summary_bytes": 1248,
+        "notice_bytes": 6342,
+        "excerpt_section_bytes": 3108
+      },
+      "generated": [
+        34031,
+        0
+      ],
+      "unknown": [
+        0,
+        0
+      ],
+      "delivery": {
+        "checkpoint_only": 61,
+        "absent": 6
+      },
+      "jumps_by_output_and_generation": {
+        "10KB+short": 4,
+        "small6K+": 1,
+        "10KB+6K+": 1
+      }
+    },
+    "daisy": {
+      "trials": 4,
+      "resets": 14,
+      "retained": 3,
+      "first": 2,
+      "skips": 0,
+      "repaired": 11,
+      "recovered": 1,
+      "length": 12,
+      "reason_only": 11,
+      "over_words": 0,
+      "near_limit": 0,
+      "medians": {
+        "summary_bytes": 1244,
+        "notice_bytes": 6160,
+        "excerpt_section_bytes": 3062
+      },
+      "generated": [
+        26676,
+        22098
+      ],
+      "unknown": [
+        0,
+        0
+      ],
+      "delivery": {
+        "checkpoint_only": 16
+      },
+      "jumps_by_output_and_generation": {}
+    },
+    "earlier": {
+      "9216": {
+        "earlier": 147,
+        "skipped_in_original": 3,
+        "total_requests_earlier": 224
+      },
+      "10240": {
+        "earlier": 219,
+        "skipped_in_original": 7,
+        "total_requests_earlier": 467
+      },
+      "11264": {
+        "earlier": 263,
+        "skipped_in_original": 10,
+        "total_requests_earlier": 729
+      },
+      "12288": {
+        "earlier": 279,
+        "skipped_in_original": 12,
+        "total_requests_earlier": 976
+      }
+    },
+    "later": {
+      "6144": {
+        "would_defer": 218,
+        "retained": 204
+      },
+      "7168": {
+        "would_defer": 146,
+        "retained": 138
+      }
+    },
+    "measurements": "70e79200678719e1a32a152afd39f8cf74df20c601bdfd8047a99fdaeac69c66",
+    "matched_skipped_tail": 17
+  },
+  "freezes": [
+    {
+      "series": "checkpoint-500-001",
+      "sha256": "524b19b186cefac2c5b529fde09cc1866e0d5672b1857a702708ffdb355afa29",
+      "created": "2026-12-21T05:51:45.535276+00:00",
+      "cells": 84,
+      "transcript_tree_sha256": "1aea2bf7de9272a50e63bb5b871c22141493718ca79b8fbf30707b9b1fa693a4"
+    },
+    {
+      "series": "checkpoint-499-001",
+      "sha256": "de049836ac13b804e33e299df933d7935c79cc6597102b8c4817bf339ae99169",
+      "created": "2026-12-21T05:57:23.409278+00:00",
+      "cells": 112,
+      "transcript_tree_sha256": "11b1f0525ea609ab7ff4c8294045a3dd783a8d516e6ed6e3b3e37b9b2890ce70"
+    },
+    {
+      "series": "checkpoint-500-daisy-001",
+      "sha256": "807bab19d8502256a321463c95c579368898cff7bed7a94828b7897d20c5a973",
+      "created": "2026-12-21T05:59:59.995787+00:00",
+      "cells": 24,
+      "transcript_tree_sha256": "fa0a8e1569520cee7959c25e6376dd09d8322bbf578529bd8a6936e469d385fc"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "binary": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "server_args": [
+        "--ctx-size",
+        "32768",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--flash-attn",
+        "on",
+        "--fit",
+        "on",
+        "--fit-target",
+        "1536",
+        "--gpu-layers",
+        "auto",
+        "--jinja",
+        "--metrics",
+        "--no-context-shift",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"high\"}",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--batch-size",
+        "512",
+        "--ubatch-size",
+        "512",
+        "--log-verbosity",
+        "4",
+        "--spec-type",
+        "draft-dflash2",
+        "--spec-draft-n-max",
+        "7",
+        "--spec-draft-ngl",
+        "all"
+      ],
+      "weights": [
+        "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+        "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      ]
+    },
+    {
+      "id": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "binary": "2777055c74c8107e54bc098615ebeaacb3de01a57f8a946943f34240e176399b",
+      "server_args": [
+        "--ctx-size",
+        "32768",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--flash-attn",
+        "on",
+        "--fit",
+        "on",
+        "--fit-target",
+        "1536",
+        "--gpu-layers",
+        "auto",
+        "--jinja",
+        "--metrics",
+        "--no-context-shift",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"medium\",\"preserve_thinking\":false}",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--batch-size",
+        "512",
+        "--ubatch-size",
+        "512",
+        "--load-mode",
+        "dio",
+        "--log-verbosity",
+        "4",
+        "--spec-type",
+        "draft-mtp",
+        "--spec-draft-n-max",
+        "2"
+      ],
+      "weights": [
+        "80552cc72c462a6edafcd3a1a9c2a39ad3350b87df5066b7e23969a6c6f59073"
+      ]
+    }
+  ],
+  "notes": {
+    "sources": {
+      "numpy": {
+        "trial": "h79-gpt2-codegolf-glim-1-worker-001",
+        "request": 11,
+        "source": "973be444f2c2bf3c20e55385cc65cfbd508ef448f8196860665303dd0635b697",
+        "continuation": "6146a915eff8ea799d3b8e2e6b5406adcdfb45df3fb06f7864e7ec10af4c2ad3",
+        "archive": "4899667cea378babaaa57c20f846bb739d6e783e602e975d7797dca2913a8b89",
+        "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+      },
+      "link": {
+        "trial": "h79-gpt2-codegolf-glim-1-worker-001",
+        "request": 76,
+        "source": "e84024244f6043bf68d12d404053fbfb7bbf6a8159bc60296dc970e9af50712b",
+        "continuation": "00b683f5ce8994f785756ee81f194aeea039f61f9fadf972b7cafad47ef528e1",
+        "archive": "6659692d6b5f4548dd9f949f65c899e51fab81fe4be4a8ed4989205c21e89907",
+        "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+      },
+      "mips": {
+        "trial": "h79-make-mips-interpreter-glim-12-worker-002",
+        "request": 39,
+        "source": "7b5e8e9b07343b4f7822f9ffc5b09172ffab9ee87ca46c61656aa44a24beb539",
+        "continuation": "e70beb1f858629055d1e462e7497aa112861c2c6ea3584f73b80f22306835cd5",
+        "archive": "5f4945b686f03f17eabaeef216655782989fb72b23489e49c8fdf9dbe52629c8",
+        "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+      },
+      "game": {
+        "trial": "h79-winning-avg-corewars-glim-2-worker-001",
+        "request": 10,
+        "source": "ba5bd2c9959c786a87f1cd286a1665bb0f7a31fa7249e77c0093356d2ed1e93c",
+        "continuation": "e8685dfc24510e8a8a79f32d56b0b88a809febd8fb5ad77d11b433484b4816cc",
+        "archive": "819eb61247e99ccf04a443bea67d39049df387bf9e25b385516dbed3e113fc6a",
+        "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+      },
+      "async": {
+        "trial": "h79-cancel-async-tasks-dev-glim-001",
+        "request": 17,
+        "source": "9fdd36c2bcb5c5277980b88fbf8ca43486eb9a41178e37ebb3f40abfcd8f82a5",
+        "continuation": "aa2195295e619b935cfa7e32a22be7b727c3e967f24490da8ce5024e7a99cc2a",
+        "archive": "b96742423384f15b18937e8940abd0994396bd7a1e6a69c0af26414d2d2335ca",
+        "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+      },
+      "torch": {
+        "trial": "h79-torch-pipeline-parallelism-glim-2-worker-001",
+        "request": 10,
+        "source": "a4f103dbe79b880f8c971cf736de8bc4e151566eef5f793cb99d1a1a4e519213",
+        "continuation": "48ef263d0312438b20a5d5165610d4e59e73f4cda62a93fef728e89c8e91fcdd",
+        "archive": "bd91eace6018e24baa0b72c09d7e417575bcd6c679603f471332b4748b7cfa38",
+        "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+      },
+      "refine": {
+        "trial": "h79-adaptive-rejection-sampler-winter-ars-glim",
+        "request": 6,
+        "source": "2354ec153586650afb41d0a889bb36eb949e823137eb12ffec489f57675552c0",
+        "continuation": "b89aa91204644d01e9171f6a586062584e539928a36b9308cffcd4ce798ee4c4",
+        "archive": "335bcfa5b812b2b283699afc59e6fe56877eaa52c22d4f5671691776ecf80d9c",
+        "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7"
+      }
+    },
+    "seeds": [
+      53000,
+      53005
+    ],
+    "arms": {
+      "250": {
+        "long": {
+          "prompt": 244122,
+          "generated": 7136,
+          "suffix_bytes": 95245,
+          "tools": 55,
+          "history": 11,
+          "manifest": 11,
+          "specific": 0,
+          "cited_path": 0,
+          "exact_repeat": 0,
+          "zero_actions": 0
+        },
+        "index": {
+          "prompt": 220539,
+          "generated": 6076,
+          "suffix_bytes": 26434,
+          "tools": 54,
+          "history": 8,
+          "manifest": 7,
+          "specific": 0,
+          "cited_path": 0,
+          "exact_repeat": 0,
+          "zero_actions": 0
+        },
+        "notes": 42,
+        "generated": 20899,
+        "words": 5469,
+        "summary_bytes": 41925,
+        "citations": 112,
+        "any_observations": 42,
+        "over_suggestion": 0,
+        "index_smaller": 42
+      },
+      "120": {
+        "long": {
+          "prompt": 236886,
+          "generated": 6215,
+          "suffix_bytes": 87656,
+          "tools": 55,
+          "history": 15,
+          "manifest": 15,
+          "specific": 0,
+          "cited_path": 0,
+          "exact_repeat": 0,
+          "zero_actions": 0
+        },
+        "index": {
+          "prompt": 215669,
+          "generated": 6618,
+          "suffix_bytes": 25093,
+          "tools": 55,
+          "history": 10,
+          "manifest": 8,
+          "specific": 0,
+          "cited_path": 0,
+          "exact_repeat": 0,
+          "zero_actions": 0
+        },
+        "notes": 42,
+        "generated": 16816,
+        "words": 3631,
+        "summary_bytes": 28539,
+        "citations": 105,
+        "any_observations": 41,
+        "over_suggestion": 4,
+        "index_smaller": 41
+      }
+    },
+    "spot_checks": {
+      "core_war_both_score_vectors": {
+        "250": 6,
+        "120": 5
+      },
+      "numpy_mentioned": {
+        "250": 1,
+        "120": 0
+      },
+      "linker_error_in_rendered_citations": {
+        "excerpts": 7,
+        "index": 0
+      },
+      "wrong_output_retained": 12
+    }
+  },
+  "pressure": {
+    "sources": {
+      "renderer": {
+        "trial": "h79-path-tracing-reverse-glim-1-worker-001",
+        "reset": 5,
+        "request": 28,
+        "obs": "o0029",
+        "room": 1473,
+        "archive": "936e66ca57782fe91ffc0bd70b1cb657be0878c0c0b7360120333469a3ec767b",
+        "pressure": "bd3ed871fd7c4f1e55a3c68a12d27e0decdf9525e6760fa82060b1145702dcbf",
+        "file": "m0066.json",
+        "old": {
+          "reset": 4,
+          "message": "m0058",
+          "sha256": "ea0597e25d106384fea1718af30eac930baa50f80776697aee55829c20fc5567",
+          "later_tool_results": 4
+        },
+        "turn_before": "6cbb7647ea9a5cbd98a7d0363ba21551ddaf1e7babc8d365505a82cf1ffe6785",
+        "turn_after": "d54e321bb524232b436773127507290fca930d980aec2d633259461eaf0559c2"
+      },
+      "registers": {
+        "trial": "h79-make-mips-interpreter-glim-12-worker-002",
+        "reset": 7,
+        "request": 47,
+        "obs": "o0050",
+        "room": 2447,
+        "archive": "64dbc3761540eeee7a36db709a06a2bd331faf0c6c023dd9093e7bff1c870482",
+        "pressure": "bf65ff1bd32ed0c3e5929bb369664757dedcae34ed014732a5e27571da6cf852",
+        "file": "m0110.json",
+        "old": null,
+        "turn_before": "939c226cbe45107e2c6696205af181bb6b76186d4a37f3b79b295c3d78e18c26",
+        "turn_after": "c4b3f1dc544a02ba508164886ddfa9581d56aef5fc64d59e558c80006249f799"
+      },
+      "opcodes": {
+        "trial": "h79-make-mips-interpreter-glim-12-worker-002",
+        "reset": 9,
+        "request": 57,
+        "obs": "o0064",
+        "room": 2457,
+        "archive": "a6a31a241bf542e02ed5b2a8413360e60ffe958499d0abe39a102f3a4c0016c6",
+        "pressure": "c7020d80815058d43fb621a2a822dc3f0c928de4f35992322d5a33e08a74190f",
+        "file": "m0137.json",
+        "old": null,
+        "turn_before": "43de5e36e1be8c326c9649803b83b86f0674dd32daee9cbe03b0c3a6ea89d1f4",
+        "turn_after": "cf34c3b7ad9d51085d4a35f18fe472d88615e71f80d3f3af9f13296f1c6671cc"
+      },
+      "write": {
+        "trial": "h79-make-mips-interpreter-glim-2-worker-001",
+        "reset": 7,
+        "request": 51,
+        "obs": "o0058",
+        "room": 1469,
+        "archive": "f40561d5725c1a8e36a856f65b9f46a05b76bbb6f006ada02d23792a3e8a783f",
+        "pressure": "11df57fbcf27984879e7aebe1cf24cb179b74481fb38956f879244281702fb3f",
+        "file": "m0122.json",
+        "old": null,
+        "turn_before": "5c72390815b9d27e044736975af5a714601cf41b2281d0e52ae406b45612c1a0",
+        "turn_after": "507a20a88a7ba2da4ea996f7f3788a6fe9778cab85f1fd6921ec83c5b89c2bc7"
+      },
+      "layers": {
+        "trial": "h79-gpt2-codegolf-glim-1-worker-001",
+        "reset": 4,
+        "request": 31,
+        "obs": "o0030",
+        "room": 121,
+        "archive": "4ebffb9e5f4dc2f3638e636f9525db96ba51040792f48e40616bcaae77524264",
+        "pressure": "8e2c64ce6604ef6d6f99fa71845f545e38c4706341e0b0227ac509c4c7b8c988",
+        "file": "m0068.json",
+        "old": null,
+        "turn_before": "bcc28ea28969088420ed0c72ad135a90759c9bbb988ef0f60d13b7dd2fd9c5cb",
+        "turn_after": "5090c5e7c59a41512d989e6fc1d459bd187523c517341a5a3c9ffbee26d85771"
+      },
+      "runaway": {
+        "trial": "h79-gpt2-codegolf-glim-1-worker-001",
+        "reset": 5,
+        "request": 34,
+        "obs": "o0033",
+        "room": -603,
+        "archive": "f38c17610cc32bfe82881520c75049bfa3f2d9882d7abd7bba00cee6f4ff9152",
+        "pressure": "7ae38818b5b7a48d76993dfd94cce9eef86fa143f93acea7dc83cd7769b79fae",
+        "file": "m0075.json",
+        "old": null,
+        "turn_before": "29c54ef840e67c9c390030e0606d7e998a4719019d420345a31b7f84ac7b8e9f",
+        "turn_after": "75af0fe7520dc6965ff1d8dd92158ba5dc3897cc2a1d6496b1489cdffa8feb06"
+      },
+      "finish": {
+        "trial": "h79-pytorch-model-recovery-glim-1-worker-001",
+        "source": "661edec156ca3cf46fd6af84c1a70fe45a9a14f050bc65a2dd6ee85e0c4c264c"
+      }
+    },
+    "seeds": [
+      53100,
+      53103
+    ],
+    "arms": {
+      "address": {
+        "n": 24,
+        "completed": 0,
+        "finish_calls": 0,
+        "skipped": 0,
+        "mentions_id": 0,
+        "last_path": 21,
+        "prior_path": 24,
+        "tokens": 3821,
+        "caps": [
+          1536
+        ]
+      },
+      "clip": {
+        "n": 20,
+        "completed": 20,
+        "finish_calls": 0,
+        "skipped": 0,
+        "mentions_id": 17,
+        "last_path": 0,
+        "prior_path": 0,
+        "tokens": 13903,
+        "caps": [
+          2048
+        ]
+      },
+      "earlier": {
+        "n": 24,
+        "completed": 24,
+        "finish_calls": 0,
+        "skipped": 0,
+        "mentions_id": 0,
+        "last_path": 0,
+        "prior_path": 0,
+        "tokens": 14193,
+        "caps": [
+          2048
+        ]
+      },
+      "finish": {
+        "n": 4,
+        "completed": 0,
+        "finish_calls": 4,
+        "skipped": 0,
+        "mentions_id": 0,
+        "last_path": 0,
+        "prior_path": 0,
+        "tokens": 1548,
+        "caps": [
+          2048
+        ]
+      },
+      "flex": {
+        "n": 16,
+        "completed": 15,
+        "finish_calls": 0,
+        "skipped": 0,
+        "mentions_id": 10,
+        "last_path": 0,
+        "prior_path": 0,
+        "tokens": 10790,
+        "caps": [
+          1195,
+          1199,
+          2048
+        ]
+      },
+      "prior": {
+        "n": 24,
+        "completed": 0,
+        "finish_calls": 0,
+        "skipped": 0,
+        "mentions_id": 0,
+        "last_path": 0,
+        "prior_path": 24,
+        "tokens": 3673,
+        "caps": [
+          1536
+        ]
+      }
+    }
+  },
+  "daisy": {
+    "sources": {
+      "circuit": {
+        "root": "harbor-fresh-025",
+        "t": "h79-circuit-fibsqrt-daisy-worker-001",
+        "request": 5,
+        "source": "0cc8b2a4eb3b125c744c57570cbe7ace03f8b5b0ce4d32ae91daf6688970c24d",
+        "manifest": {
+          "name": "observations-005.manifest.json",
+          "sha256": "28ad9763d7d92a5ca576becad3057393743eee5393d826751abcd9721a4cb41d"
+        }
+      },
+      "eigen": {
+        "root": "harbor-fresh-026",
+        "t": "h79-largest-eigenval-daisy-worker-001",
+        "request": 12,
+        "source": "d60d4c8f49497193a58dd9d038ee945015a57f969040192e5bc9463153a66b37",
+        "manifest": {
+          "name": "observations-011.manifest.json",
+          "sha256": "667d57f4b49567df8596ac576e49f6fdd15a1cfa55313994858433d9794364a0"
+        }
+      },
+      "control": {
+        "root": "harbor-pip-328",
+        "t": "h79-largest-eigenval-daisy-worker-001",
+        "request": 14,
+        "source": "955cdfcbdfc83564d72d06226e2ffb186b3ef45a966165c6f94458a7c2575022",
+        "manifest": {
+          "name": "observations-014.manifest.json",
+          "sha256": "b2424e5ecc1a12a484247db0fd93f6afdbb6f8003b799329dffa9790a368bed2"
+        }
+      },
+      "elf": {
+        "root": "harbor-extract-elf-381",
+        "t": "h79-extract-elf-elf-daisy-381",
+        "request": 6,
+        "source": "3cb061cea252e8af3df483e0d775b3cddeedc4840c42e53343c20747cf38d077",
+        "manifest": {
+          "name": "observations-010.manifest.json",
+          "sha256": "863d57a7a8a0efded0b63cbbe5ea967153c83517d1742e0e9ba4aba6c188e061"
+        }
+      }
+    },
+    "columns": [
+      "case",
+      "arm",
+      "seed",
+      "generated",
+      "words",
+      "valid",
+      "finish",
+      "reasoning_characters"
+    ],
+    "cells": [
+      [
+        "control",
+        "current",
+        53201,
+        784,
+        198,
+        true,
+        "tool_calls",
+        708
+      ],
+      [
+        "control",
+        "cap",
+        53201,
+        784,
+        198,
+        true,
+        "tool_calls",
+        708
+      ],
+      [
+        "circuit",
+        "low",
+        53200,
+        2048,
+        null,
+        false,
+        "length",
+        6200
+      ],
+      [
+        "circuit",
+        "low",
+        53201,
+        2048,
+        null,
+        false,
+        "length",
+        6124
+      ],
+      [
+        "circuit",
+        "current",
+        53200,
+        2048,
+        null,
+        false,
+        "length",
+        5029
+      ],
+      [
+        "eigen",
+        "cap",
+        53201,
+        1025,
+        264,
+        true,
+        "tool_calls",
+        926
+      ],
+      [
+        "control",
+        "low",
+        53200,
+        848,
+        178,
+        true,
+        "tool_calls",
+        689
+      ],
+      [
+        "control",
+        "current",
+        53200,
+        891,
+        156,
+        true,
+        "tool_calls",
+        1781
+      ],
+      [
+        "elf",
+        "current",
+        53201,
+        2048,
+        null,
+        false,
+        "length",
+        6700
+      ],
+      [
+        "eigen",
+        "cap",
+        53200,
+        846,
+        219,
+        true,
+        "tool_calls",
+        1089
+      ],
+      [
+        "eigen",
+        "current",
+        53200,
+        1906,
+        218,
+        true,
+        "tool_calls",
+        5856
+      ],
+      [
+        "eigen",
+        "low",
+        53200,
+        2048,
+        null,
+        false,
+        "length",
+        7523
+      ],
+      [
+        "elf",
+        "cap",
+        53200,
+        1121,
+        263,
+        true,
+        "tool_calls",
+        698
+      ],
+      [
+        "elf",
+        "cap",
+        53201,
+        1027,
+        198,
+        true,
+        "tool_calls",
+        740
+      ],
+      [
+        "eigen",
+        "low",
+        53201,
+        1566,
+        200,
+        true,
+        "tool_calls",
+        3436
+      ],
+      [
+        "circuit",
+        "cap",
+        53201,
+        2048,
+        null,
+        false,
+        "length",
+        959
+      ],
+      [
+        "circuit",
+        "cap",
+        53200,
+        1006,
+        278,
+        true,
+        "tool_calls",
+        762
+      ],
+      [
+        "circuit",
+        "current",
+        53201,
+        2048,
+        null,
+        false,
+        "length",
+        9006
+      ],
+      [
+        "control",
+        "low",
+        53201,
+        1315,
+        187,
+        true,
+        "tool_calls",
+        2339
+      ],
+      [
+        "elf",
+        "low",
+        53201,
+        2048,
+        null,
+        false,
+        "length",
+        6927
+      ],
+      [
+        "control",
+        "cap",
+        53200,
+        911,
+        179,
+        true,
+        "tool_calls",
+        1278
+      ],
+      [
+        "elf",
+        "low",
+        53200,
+        2048,
+        null,
+        false,
+        "length",
+        7434
+      ],
+      [
+        "eigen",
+        "current",
+        53201,
+        2048,
+        null,
+        false,
+        "length",
+        7643
+      ],
+      [
+        "elf",
+        "current",
+        53200,
+        2048,
+        null,
+        false,
+        "length",
+        6938
+      ]
+    ]
+  },
+  "live": {
+    "freeze": {
+      "series": "harbor-memory-500-001",
+      "sha256": "310c4576b50a8ab247e25c742675b0ea6c8adfa8f7a8b193c9e6fe03c904569c",
+      "created": "2026-12-21T06:09:19.855584+00:00",
+      "cells": 16
+    },
+    "preparation": {
+      "cancel-async-tasks": {
+        "checksum": "38c47cdb941acddb9918624bbb9443fff7f01a12333e28c1160be6fcee4255df",
+        "images": {
+          "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+          "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+        },
+        "original_freeze": "1992f9030ecb7a4b50a35c683edc0a6dd712530b25ede7d2572d3f654b9d5a25",
+        "agent_s": 900,
+        "verifier_s": 900
+      },
+      "adaptive-rejection-sampler": {
+        "checksum": "27c868fcd9140445bbb6f57179a3304df1e7f5f3773ae2d9b1a78a41e4bd732a",
+        "images": {
+          "agent": "sha256:54781cacd6021e766ebdbb7d6054695ae98c1b43d00a1b2a03bcc6a01dbd6adf",
+          "verifier": "sha256:532a4c2bc6dbe06ea8764caf75c913dddc7c2e74545257b81a8556c3064c05d7"
+        },
+        "original_freeze": "c82f81d1e3ceb2ed1571f1567009be174fca5ac55f639273996659dd145852a7",
+        "agent_s": 900,
+        "verifier_s": 900
+      }
+    },
+    "design": "Development comparison. Two tasks with historical Glimmer resets and upstream success. Two seeds each. Compare baseline vs a compact evidence index with optional manifest at 8192, vs unchanged notes and excerpts with 10240 or 6144 triggers. Same 250 word request, 2048 reply, 12 resets, Glimmer high 32K, 900 seconds, admitted controls. Include no-reset attempts. Report upstream and clean outcomes, total time, resets, generations, history mentions, repeats and time to useful work. Inspect first post-reset candidate change, diagnostic or handoff separately from orientation. No causal task estimates from four blocks. Stop for infrastructure failures, preserve failed attempts.",
+    "variant_sha256": {
+      "current": {},
+      "index": {
+        "harness_lab/context/recovery.py": "1506112ff7e20459c099b08d91d66e9eb45f9e89eb429b94c27d0557a7adbea3",
+        "harness_lab/context/reset_notice.py": "d09c3eba01b0dba0ce15ed39c849a330ebe3aa6eee6838a57f7e010d4a938750"
+      },
+      "early": {
+        "examples/harbor-terminus/worker_loop.py": "780a4e6fe37225c992dcb7c42fd16685a04dd1e897259a7e491362f9c37e4d2f"
+      },
+      "late": {
+        "examples/harbor-terminus/worker_loop.py": "fb75c7432ae1edd6d445f1c714283e727e3a92a87148a57ee7ee0c08e3dd7818"
+      }
+    },
+    "offer_columns": [
+      "request",
+      "headroom",
+      "accepted_tool",
+      "generated_by_attempt"
+    ],
+    "reset_columns": [
+      "sequence",
+      "headroom",
+      "last_turn_generated",
+      "note_bytes",
+      "notice_bytes",
+      "resumed_prompt",
+      "no_space",
+      "following_actions",
+      "repeated_displays",
+      "first_substantive",
+      "to_substantive_s"
+    ],
+    "totals": {
+      "current": {
+        "n": 4,
+        "reward": 4,
+        "submitted": 4,
+        "agent": 920.83,
+        "verifier": 69.69,
+        "total_gen": 91685,
+        "history_mentions": 1,
+        "whole_history_command_bytes": 2276,
+        "manifest": 1,
+        "trials_with_reset": 3,
+        "resets": 4,
+        "offers": 6,
+        "finish": 2,
+        "gen_at_offer": 2454,
+        "gen_notes": 1561,
+        "repairs": 0,
+        "skipped": 0,
+        "median_resume": 5974.0,
+        "timed": 4,
+        "median_seconds": 5.79
+      },
+      "early": {
+        "n": 4,
+        "reward": 4,
+        "submitted": 4,
+        "agent": 1152.63,
+        "verifier": 59.86,
+        "total_gen": 113987,
+        "history_mentions": 0,
+        "whole_history_command_bytes": 0,
+        "manifest": 0,
+        "trials_with_reset": 4,
+        "resets": 9,
+        "offers": 9,
+        "finish": 0,
+        "gen_at_offer": 4632,
+        "gen_notes": 4632,
+        "repairs": 0,
+        "skipped": 0,
+        "median_resume": 6364,
+        "timed": 9,
+        "median_seconds": 8.73
+      },
+      "index": {
+        "n": 4,
+        "reward": 4,
+        "submitted": 4,
+        "agent": 1159.4,
+        "verifier": 60.92,
+        "total_gen": 116736,
+        "history_mentions": 0,
+        "whole_history_command_bytes": 0,
+        "manifest": 0,
+        "trials_with_reset": 3,
+        "resets": 6,
+        "offers": 7,
+        "finish": 1,
+        "gen_at_offer": 4750,
+        "gen_notes": 4361,
+        "repairs": 1,
+        "skipped": 0,
+        "median_resume": 5476.5,
+        "timed": 6,
+        "median_seconds": 20.03
+      },
+      "late": {
+        "n": 4,
+        "reward": 4,
+        "submitted": 4,
+        "agent": 1178.03,
+        "verifier": 59.32,
+        "total_gen": 105117,
+        "history_mentions": 1,
+        "whole_history_command_bytes": 5873,
+        "manifest": 1,
+        "trials_with_reset": 4,
+        "resets": 5,
+        "offers": 4,
+        "finish": 0,
+        "gen_at_offer": 2127,
+        "gen_notes": 2127,
+        "repairs": 0,
+        "skipped": 1,
+        "median_resume": 5811,
+        "timed": 5,
+        "median_seconds": 15.67
+      }
+    },
+    "trials": [
+      {
+        "trial": "h79-cancel-async-tasks-memory-1-current-53300",
+        "task": "cancel-async-tasks",
+        "seed": 53300,
+        "arm": "current",
+        "result_sha256": "5eca7556cd4523cce13f2e132836398d1af9c2644c71cefef7f5cc675201dea3",
+        "agent_seconds": 152.321,
+        "verifier_seconds": 20.038,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 15,
+        "prompt": 231390,
+        "generated": 15150,
+        "trajectory_sha256": "bab3abf192e618ca41c1d9b35660b27251f32a407f26f802fbf31840e1b87da4",
+        "tool_observations": 14,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            15,
+            7884,
+            "finish_attempt",
+            [
+              622
+            ]
+          ]
+        ],
+        "resets": []
+      },
+      {
+        "trial": "h79-cancel-async-tasks-memory-1-index-53300",
+        "task": "cancel-async-tasks",
+        "seed": 53300,
+        "arm": "index",
+        "result_sha256": "82f90e487aed80c3284732d6296b416077b1cf42f75c039e4c07f992ff8ec3fc",
+        "agent_seconds": 132.869,
+        "verifier_seconds": 20.017,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 18,
+        "prompt": 256270,
+        "generated": 11433,
+        "trajectory_sha256": "28df64fd9ddc1692c3fbd9eb88fef4bb1107acdd83efa066af96bbd48593008b",
+        "tool_observations": 17,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [],
+        "resets": []
+      },
+      {
+        "trial": "h79-cancel-async-tasks-memory-1-early-53300",
+        "task": "cancel-async-tasks",
+        "seed": 53300,
+        "arm": "early",
+        "result_sha256": "71c42c454bcf941b8711010b429697bc3b63959b38bec5c20f7f360cc835650f",
+        "agent_seconds": 164.577,
+        "verifier_seconds": 19.948,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 17,
+        "prompt": 205641,
+        "generated": 14633,
+        "trajectory_sha256": "d2549fe33aa59282f28f1659ce9392358a3f364b6795a66ac38e8f353e512687",
+        "tool_observations": 16,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            11,
+            10056,
+            "checkpoint_context",
+            [
+              506
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            10056,
+            400,
+            1281,
+            7039,
+            6021,
+            false,
+            5,
+            0,
+            [
+              "o0013",
+              "write run.py"
+            ],
+            10.51
+          ]
+        ]
+      },
+      {
+        "trial": "h79-cancel-async-tasks-memory-1-late-53300",
+        "task": "cancel-async-tasks",
+        "seed": 53300,
+        "arm": "late",
+        "result_sha256": "1d8cdff5b857d70886ffd1ff894a75cbbfc45aaeed5fb2f83f108ebde965187c",
+        "agent_seconds": 231.882,
+        "verifier_seconds": 20.027,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 31,
+        "prompt": 446468,
+        "generated": 22786,
+        "trajectory_sha256": "b4a6ed75ab8f4a5fbd75c1da26d2c4f2813b7fdbbb8427050ff0b8213c49d392",
+        "tool_observations": 30,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            15,
+            5555,
+            "checkpoint_context",
+            [
+              466
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            5555,
+            520,
+            1065,
+            6527,
+            5811,
+            false,
+            15,
+            3,
+            [
+              "o0021",
+              "probe asyncio interrupt propagation"
+            ],
+            15.67
+          ]
+        ]
+      },
+      {
+        "trial": "h79-adaptive-rejection-sampler-memory-2-index-53300",
+        "task": "adaptive-rejection-sampler",
+        "seed": 53300,
+        "arm": "index",
+        "result_sha256": "e35e2a2444c04aa397a2623eebd28bbae9cdb4e4e6df598a47a1dfb403524596",
+        "agent_seconds": 550.044,
+        "verifier_seconds": 9.119,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 54,
+        "prompt": 850951,
+        "generated": 57721,
+        "trajectory_sha256": "f5db29de2696afec28ef4fa2a2f340fc70abd147ff97740fdcfb9bf23cd56ad5",
+        "tool_observations": 53,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            5,
+            7554,
+            "checkpoint_context",
+            [
+              439
+            ]
+          ],
+          [
+            21,
+            6816,
+            "checkpoint_context",
+            [
+              2048,
+              358
+            ]
+          ],
+          [
+            30,
+            7262,
+            "checkpoint_context",
+            [
+              365
+            ]
+          ],
+          [
+            44,
+            7764,
+            "checkpoint_context",
+            [
+              643
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            7554,
+            806,
+            1088,
+            3831,
+            5605,
+            false,
+            13,
+            0,
+            [
+              "o0007",
+              "run normal sample probe"
+            ],
+            3.39
+          ],
+          [
+            2,
+            6816,
+            1405,
+            716,
+            3279,
+            5466,
+            false,
+            9,
+            0,
+            [
+              "o0026",
+              "inspect envelope numerically"
+            ],
+            31.87
+          ],
+          [
+            3,
+            7262,
+            1664,
+            887,
+            3488,
+            5487,
+            false,
+            13,
+            1,
+            [
+              "o0036",
+              "edit ars.R"
+            ],
+            19.46
+          ],
+          [
+            4,
+            7764,
+            276,
+            1464,
+            4677,
+            5905,
+            false,
+            10,
+            1,
+            [
+              "o0050",
+              "edit ars.R"
+            ],
+            20.6
+          ]
+        ]
+      },
+      {
+        "trial": "h79-adaptive-rejection-sampler-memory-2-current-53300",
+        "task": "adaptive-rejection-sampler",
+        "seed": 53300,
+        "arm": "current",
+        "result_sha256": "1d0cfe2cc64c2ae9025e5efc60ca7bea0f6c19661966129277cfe94d0ef09b5a",
+        "agent_seconds": 229.609,
+        "verifier_seconds": 13.4,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 22,
+        "prompt": 367526,
+        "generated": 24500,
+        "trajectory_sha256": "7891a32b362de1640a807b7ba2e64954a349d010e9e525fef961b6865bf37a84",
+        "tool_observations": 22,
+        "history_calls": 1,
+        "history_command_output_bytes": 2276,
+        "manifest_calls": 1,
+        "offers": [
+          [
+            4,
+            7872,
+            "checkpoint_context",
+            [
+              216
+            ]
+          ],
+          [
+            22,
+            7861,
+            "finish_attempt",
+            [
+              271
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            7872,
+            291,
+            578,
+            2240,
+            5171,
+            false,
+            18,
+            4,
+            [
+              "o0009",
+              "run normal sample probe"
+            ],
+            8.3
+          ]
+        ]
+      },
+      {
+        "trial": "h79-adaptive-rejection-sampler-memory-2-late-53300",
+        "task": "adaptive-rejection-sampler",
+        "seed": 53300,
+        "arm": "late",
+        "result_sha256": "0e7c662fc6b3fa9d67cf017456dc34b3cab5240beb9c7a113d4c411def166606",
+        "agent_seconds": 446.398,
+        "verifier_seconds": 9.046,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 26,
+        "prompt": 392579,
+        "generated": 33598,
+        "trajectory_sha256": "a96eb71d1dfe745b4536a82eb9e4a3e844b25c675d5bb898b2ce922226fc8a3e",
+        "tool_observations": 26,
+        "history_calls": 1,
+        "history_command_output_bytes": 5873,
+        "manifest_calls": 1,
+        "offers": [
+          [
+            14,
+            5625,
+            "checkpoint_context",
+            [
+              807
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            560,
+            8834,
+            null,
+            1469,
+            4990,
+            true,
+            10,
+            0,
+            [
+              "o0009",
+              "run sampler checks"
+            ],
+            124.75
+          ],
+          [
+            2,
+            5625,
+            881,
+            840,
+            6635,
+            6724,
+            false,
+            12,
+            2,
+            [
+              "o0017",
+              "edit ars.R"
+            ],
+            5.86
+          ]
+        ]
+      },
+      {
+        "trial": "h79-adaptive-rejection-sampler-memory-2-early-53300",
+        "task": "adaptive-rejection-sampler",
+        "seed": 53300,
+        "arm": "early",
+        "result_sha256": "f3865b5d75e3f251d6d612ad3ce257e481967ede77f3b46c57c610384e538bbf",
+        "agent_seconds": 267.399,
+        "verifier_seconds": 9.367,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 32,
+        "prompt": 427496,
+        "generated": 27871,
+        "trajectory_sha256": "470ae7e372f4b8476e3ef0cee750f0727e100b71fafcef1669b9f5d57917f94b",
+        "tool_observations": 31,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            4,
+            8117,
+            "checkpoint_context",
+            [
+              176
+            ]
+          ],
+          [
+            17,
+            10162,
+            "checkpoint_context",
+            [
+              823
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            8117,
+            7147,
+            457,
+            2119,
+            5140,
+            false,
+            12,
+            0,
+            [
+              "o0008",
+              "run sampler checks"
+            ],
+            6.96
+          ],
+          [
+            2,
+            10162,
+            187,
+            1175,
+            6532,
+            6682,
+            false,
+            14,
+            3,
+            [
+              "o0020",
+              "edit ars.R"
+            ],
+            4.82
+          ]
+        ]
+      },
+      {
+        "trial": "h79-cancel-async-tasks-memory-1-late-53301",
+        "task": "cancel-async-tasks",
+        "seed": 53301,
+        "arm": "late",
+        "result_sha256": "09ec4993ad59f0fdc7007e23543fd810a38df15bd2e68f07c5aa40616805ea81",
+        "agent_seconds": 271.169,
+        "verifier_seconds": 20.148,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 29,
+        "prompt": 400088,
+        "generated": 24645,
+        "trajectory_sha256": "118a851f62903bf6ad4bd282c5a832c1aa1fe4d45fb2919b332b6fbfeba66f38",
+        "tool_observations": 28,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            19,
+            5322,
+            "checkpoint_context",
+            [
+              549
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            5322,
+            1527,
+            1048,
+            5455,
+            5605,
+            false,
+            9,
+            0,
+            [
+              "o0022",
+              "write run.py"
+            ],
+            31.89
+          ]
+        ]
+      },
+      {
+        "trial": "h79-cancel-async-tasks-memory-1-early-53301",
+        "task": "cancel-async-tasks",
+        "seed": 53301,
+        "arm": "early",
+        "result_sha256": "71b3e9eac09a07ee8139fc7c8c3ba5e808aaa35184f6805f11bef03e357fa352",
+        "agent_seconds": 238.65,
+        "verifier_seconds": 20.108,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 28,
+        "prompt": 389272,
+        "generated": 23287,
+        "trajectory_sha256": "724eabc7f9c6894305659d9b4be7e80e239117fb4c9177bfe6c53aa336b482d3",
+        "tool_observations": 27,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            15,
+            8099,
+            "checkpoint_context",
+            [
+              352
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            8099,
+            2553,
+            746,
+            4954,
+            5424,
+            false,
+            12,
+            2,
+            [
+              "o0018",
+              "run cancellation tests"
+            ],
+            11.85
+          ]
+        ]
+      },
+      {
+        "trial": "h79-cancel-async-tasks-memory-1-index-53301",
+        "task": "cancel-async-tasks",
+        "seed": 53301,
+        "arm": "index",
+        "result_sha256": "f6af0ba63c16a79b28bc0a89b15c46bd614018a7a83ca9cd85e46b29b7ce718b",
+        "agent_seconds": 220.905,
+        "verifier_seconds": 20.016,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 27,
+        "prompt": 353920,
+        "generated": 21263,
+        "trajectory_sha256": "b18337a253396e11ad946790f6d7b964ad0813fe90bc25a3621a3e29642482df",
+        "tool_observations": 27,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            19,
+            4899,
+            "checkpoint_context",
+            [
+              329
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            4899,
+            3914,
+            808,
+            3273,
+            4987,
+            false,
+            8,
+            1,
+            [
+              "o0022",
+              "check cancellation tests"
+            ],
+            4.5
+          ]
+        ]
+      },
+      {
+        "trial": "h79-cancel-async-tasks-memory-1-current-53301",
+        "task": "cancel-async-tasks",
+        "seed": 53301,
+        "arm": "current",
+        "result_sha256": "d33310571ea4bdbe557c238b5f546a378bc6fd13c283b783a1bb72c8ba17ff3c",
+        "agent_seconds": 268.986,
+        "verifier_seconds": 20.122,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 29,
+        "prompt": 414130,
+        "generated": 25181,
+        "trajectory_sha256": "302bea14e761de37fc431654f45a160545cba16ec3d82fb2d7137ca683858599",
+        "tool_observations": 29,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            16,
+            8154,
+            "checkpoint_context",
+            [
+              468
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            8154,
+            493,
+            1130,
+            6317,
+            5824,
+            false,
+            13,
+            1,
+            [
+              "o0022",
+              "probe worker cancellation"
+            ],
+            40.37
+          ]
+        ]
+      },
+      {
+        "trial": "h79-adaptive-rejection-sampler-memory-2-early-53301",
+        "task": "adaptive-rejection-sampler",
+        "seed": 53301,
+        "arm": "early",
+        "result_sha256": "f5d14218384e1ea36f62c3a5969961febbe571e5c64c93ffd00f3d7dce0dd857",
+        "agent_seconds": 482.003,
+        "verifier_seconds": 10.441,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 72,
+        "prompt": 1053099,
+        "generated": 48196,
+        "trajectory_sha256": "a2a773d9dea20e7af908fefaf859485f8099cafaaeeded9a5c978d3a0f5e482d",
+        "tool_observations": 73,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            4,
+            5510,
+            "checkpoint_context",
+            [
+              231
+            ]
+          ],
+          [
+            22,
+            9581,
+            "checkpoint_context",
+            [
+              492
+            ]
+          ],
+          [
+            34,
+            9752,
+            "checkpoint_context",
+            [
+              706
+            ]
+          ],
+          [
+            50,
+            7269,
+            "checkpoint_context",
+            [
+              795
+            ]
+          ],
+          [
+            61,
+            9852,
+            "checkpoint_context",
+            [
+              551
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            5510,
+            8492,
+            729,
+            2391,
+            5197,
+            false,
+            18,
+            3,
+            [
+              "o0007",
+              "remove placeholder loop"
+            ],
+            4.78
+          ],
+          [
+            2,
+            9581,
+            834,
+            1082,
+            5918,
+            6364,
+            false,
+            12,
+            3,
+            [
+              "o0025",
+              "edit ars.R"
+            ],
+            4.46
+          ],
+          [
+            3,
+            9752,
+            187,
+            1256,
+            6515,
+            6701,
+            false,
+            14,
+            2,
+            [
+              "o0039",
+              "probe log density"
+            ],
+            15.28
+          ],
+          [
+            4,
+            7269,
+            141,
+            1638,
+            7990,
+            7019,
+            false,
+            10,
+            1,
+            [
+              "o0055",
+              "modify ars.R"
+            ],
+            10.7
+          ],
+          [
+            5,
+            9852,
+            445,
+            1161,
+            7745,
+            6812,
+            false,
+            11,
+            2,
+            [
+              "o0066",
+              "probe failing case"
+            ],
+            8.73
+          ]
+        ]
+      },
+      {
+        "trial": "h79-adaptive-rejection-sampler-memory-2-late-53301",
+        "task": "adaptive-rejection-sampler",
+        "seed": 53301,
+        "arm": "late",
+        "result_sha256": "2e355489951fc034ba4445b6823a4cd4877971e3e5c561781ebc1d3761529671",
+        "agent_seconds": 228.585,
+        "verifier_seconds": 10.098,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 16,
+        "prompt": 196301,
+        "generated": 24088,
+        "trajectory_sha256": "0d212a65021cd6eac1f0d986e9cf8fa814183c54e8517e66e2513f835134bf47",
+        "tool_observations": 16,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            5,
+            5897,
+            "checkpoint_context",
+            [
+              305
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            5897,
+            538,
+            662,
+            4537,
+            5836,
+            false,
+            11,
+            2,
+            [
+              "o0007",
+              "run sampler checks"
+            ],
+            5.24
+          ]
+        ]
+      },
+      {
+        "trial": "h79-adaptive-rejection-sampler-memory-2-current-53301",
+        "task": "adaptive-rejection-sampler",
+        "seed": 53301,
+        "arm": "current",
+        "result_sha256": "d6bbac1dea09d77905d7fd37e3e5b1b0d51a5440652af741cb6d096012e83712",
+        "agent_seconds": 269.914,
+        "verifier_seconds": 16.128,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 26,
+        "prompt": 410567,
+        "generated": 26854,
+        "trajectory_sha256": "820f22ca7ac6509c1130b56078843aa726533df7c017e5a1c8f197f2546ae8a2",
+        "tool_observations": 26,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            6,
+            8140,
+            "checkpoint_context",
+            [
+              387
+            ]
+          ],
+          [
+            21,
+            8150,
+            "checkpoint_context",
+            [
+              490
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            8140,
+            190,
+            631,
+            5200,
+            6124,
+            false,
+            15,
+            5,
+            [
+              "o0007",
+              "source ars.R"
+            ],
+            2.58
+          ],
+          [
+            2,
+            8150,
+            71,
+            929,
+            6842,
+            6724,
+            false,
+            4,
+            2,
+            [
+              "o0024",
+              "edit ars.R"
+            ],
+            3.27
+          ]
+        ]
+      },
+      {
+        "trial": "h79-adaptive-rejection-sampler-memory-2-index-53301",
+        "task": "adaptive-rejection-sampler",
+        "seed": 53301,
+        "arm": "index",
+        "result_sha256": "ef48fae98fbf45556e3de7094a4800ba1dd4606c3cea3bda9c93d5b5c1cd935a",
+        "agent_seconds": 255.586,
+        "verifier_seconds": 11.769,
+        "reward": 1.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 19,
+        "prompt": 306974,
+        "generated": 26319,
+        "trajectory_sha256": "cea135d11af5fc29c8ac69c537d0fb0c0335dd17d175094fe0c48082cdab81b1",
+        "tool_observations": 18,
+        "history_calls": 0,
+        "history_command_output_bytes": 0,
+        "manifest_calls": 0,
+        "offers": [
+          [
+            3,
+            6458,
+            "checkpoint_context",
+            [
+              179
+            ]
+          ],
+          [
+            19,
+            8055,
+            "finish_attempt",
+            [
+              389
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            6458,
+            20874,
+            400,
+            2065,
+            5131,
+            false,
+            15,
+            2,
+            [
+              "o0009",
+              "edit ars.R"
+            ],
+            27.91
+          ]
+        ]
+      }
+    ],
+    "amendment": {
+      "original": "382eb6ad5569a30d568a8e00e83726c1e6c637a4b1cfae8b0fa529940d94455a",
+      "why": "Unique backend session label per task before any live launch. No change to schedule or request policy."
+    },
+    "policy": "Pre-link behavior in all four arms. The only proposed short-note treatment was inert."
+  },
+  "stress": {
+    "freeze": {
+      "series": "harbor-memory-500-stress-001",
+      "sha256": "23db7c28ec1c202d9ca108dd6cb4c659e87291c0f28b12c125976dadd1bbcd8f",
+      "created": "2026-12-21T07:07:16.159936+00:00",
+      "cells": 2
+    },
+    "preparation": {
+      "gpt2-codegolf": {
+        "checksum": "746275c4bf28f62ab1245ef1a8e086b5a7bffd7d240e320e75c6a60a900f5c7c",
+        "images": {
+          "agent": "sha256:6dea98fd798fc2b579def72130ed4d77d54bc7f3083cb7c3775bf5973ca6b0f2",
+          "verifier": "sha256:7714f46df926a1616e07ef18dab5183351310c78b4251712afbc8e6123d17b4d"
+        },
+        "original_freeze": "b22c44e2598c23e43b974d4b755dcbfce7125561661605123b7ddbff3c03de11",
+        "agent_s": 900,
+        "verifier_s": 900
+      }
+    },
+    "design": "Additional hard development pair after inspecting first eight trials. Both use new low-room skipped-result link and default 8192 trigger. Same historical gpt2-codegolf preparation and budgets, Glimmer 32K high, normal excerpts vs compact index. Measure lookup and manifest repetition, skips and notes, negative facts, task outcomes. No pooling with first panel.",
+    "variant_sha256": {
+      "current": {},
+      "index": {
+        "harness_lab/context/recovery.py": "ec9c3f65095bd629c03fbd7e685a72a42a342b1896e07445c08dd4bd05eba5f3",
+        "harness_lab/context/reset_notice.py": "6ab7338645a921b5ce5d9687a411d6f81b3e696368145d3b5151f5cae2f0658a"
+      }
+    },
+    "offer_columns": [
+      "request",
+      "headroom",
+      "accepted_tool",
+      "generated_by_attempt"
+    ],
+    "reset_columns": [
+      "sequence",
+      "headroom",
+      "last_turn_generated",
+      "note_bytes",
+      "notice_bytes",
+      "resumed_prompt",
+      "no_space",
+      "following_actions",
+      "repeated_displays",
+      "first_substantive",
+      "to_substantive_s"
+    ],
+    "totals": {
+      "current": {
+        "n": 1,
+        "reward": 0,
+        "submitted": 1,
+        "agent": 898.84,
+        "verifier": 6.09,
+        "total_gen": 82948,
+        "history_mentions": 6,
+        "whole_history_command_bytes": 16125,
+        "manifest": 5,
+        "trials_with_reset": 1,
+        "resets": 9,
+        "offers": 9,
+        "finish": 0,
+        "gen_at_offer": 8009,
+        "gen_notes": 8009,
+        "repairs": 0,
+        "skipped": 0,
+        "median_resume": 6223,
+        "timed": 9,
+        "median_seconds": 15.81
+      },
+      "index": {
+        "n": 1,
+        "reward": 0,
+        "submitted": 1,
+        "agent": 831.18,
+        "verifier": 6.17,
+        "total_gen": 71442,
+        "history_mentions": 21,
+        "whole_history_command_bytes": 161657,
+        "manifest": 8,
+        "trials_with_reset": 1,
+        "resets": 12,
+        "offers": 12,
+        "finish": 0,
+        "gen_at_offer": 7728,
+        "gen_notes": 7728,
+        "repairs": 0,
+        "skipped": 0,
+        "median_resume": 5236.0,
+        "timed": 11,
+        "median_seconds": 12.32
+      }
+    },
+    "trials": [
+      {
+        "trial": "h79-gpt2-codegolf-stress-current-53302",
+        "task": "gpt2-codegolf",
+        "seed": 53302,
+        "arm": "current",
+        "result_sha256": "82e1ae9c7a16848d304cce8773292ea57af1b63d67bad0ba4037efdc2b5ad3cb",
+        "agent_seconds": 898.835,
+        "verifier_seconds": 6.095,
+        "reward": 0.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 99,
+        "prompt": 1485959,
+        "generated": 82948,
+        "trajectory_sha256": "1aec5ecf7394b5138ee58c9af6854ecc741ab31d546fda9987d6e71e063faf2d",
+        "tool_observations": 96,
+        "history_calls": 6,
+        "history_command_output_bytes": 16125,
+        "manifest_calls": 5,
+        "offers": [
+          [
+            10,
+            4048,
+            "checkpoint_context",
+            [
+              597
+            ]
+          ],
+          [
+            18,
+            7933,
+            "checkpoint_context",
+            [
+              432
+            ]
+          ],
+          [
+            26,
+            5991,
+            "checkpoint_context",
+            [
+              471
+            ]
+          ],
+          [
+            36,
+            5796,
+            "checkpoint_context",
+            [
+              1962
+            ]
+          ],
+          [
+            44,
+            3324,
+            "checkpoint_context",
+            [
+              800
+            ]
+          ],
+          [
+            51,
+            5647,
+            "checkpoint_context",
+            [
+              935
+            ]
+          ],
+          [
+            59,
+            4935,
+            "checkpoint_context",
+            [
+              1043
+            ]
+          ],
+          [
+            71,
+            7047,
+            "checkpoint_context",
+            [
+              612
+            ]
+          ],
+          [
+            85,
+            6640,
+            "checkpoint_context",
+            [
+              1157
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            4048,
+            566,
+            1021,
+            6251,
+            6352,
+            false,
+            7,
+            0,
+            [
+              "o0012",
+              "compute tensor dimensions"
+            ],
+            15.05
+          ],
+          [
+            2,
+            7933,
+            523,
+            715,
+            5467,
+            5765,
+            false,
+            7,
+            0,
+            [
+              "o0021",
+              "inspect checkpoint data"
+            ],
+            17.68
+          ],
+          [
+            3,
+            5991,
+            1851,
+            954,
+            6133,
+            6223,
+            false,
+            9,
+            0,
+            [
+              "o0028",
+              "compute layer sizes"
+            ],
+            5.06
+          ],
+          [
+            4,
+            5796,
+            3316,
+            1179,
+            5909,
+            6137,
+            false,
+            7,
+            0,
+            [
+              "o0039",
+              "write statistics probe"
+            ],
+            15.81
+          ],
+          [
+            5,
+            3324,
+            1623,
+            1441,
+            6344,
+            6176,
+            false,
+            6,
+            0,
+            [
+              "o0047",
+              "write C probe"
+            ],
+            26.77
+          ],
+          [
+            6,
+            5647,
+            3671,
+            1409,
+            6625,
+            6370,
+            false,
+            7,
+            0,
+            [
+              "o0054",
+              "write C probe"
+            ],
+            13.17
+          ],
+          [
+            7,
+            4935,
+            773,
+            1659,
+            6882,
+            6576,
+            false,
+            11,
+            0,
+            [
+              "o0062",
+              "write C probe"
+            ],
+            24.24
+          ],
+          [
+            8,
+            7047,
+            1114,
+            1372,
+            6117,
+            6034,
+            false,
+            12,
+            0,
+            [
+              "o0074",
+              "inspect checkpoint data"
+            ],
+            24.95
+          ],
+          [
+            9,
+            6640,
+            820,
+            1178,
+            6710,
+            6351,
+            false,
+            12,
+            0,
+            [
+              "o0087",
+              "compile prototype"
+            ],
+            10.65
+          ]
+        ],
+        "failed_numpy_import": [
+          "o0002",
+          "o0020",
+          "o0029",
+          "o0038",
+          "o0046",
+          "o0053",
+          "o0061"
+        ],
+        "numpy_error_in_other_output": [],
+        "summaries_naming_numpy": [
+          1
+        ]
+      },
+      {
+        "trial": "h79-gpt2-codegolf-stress-index-53302",
+        "task": "gpt2-codegolf",
+        "seed": 53302,
+        "arm": "index",
+        "result_sha256": "daea928d62df7718f4f880be61f06305a0db86af5f6b6f62e510ea4826659dbc",
+        "agent_seconds": 831.183,
+        "verifier_seconds": 6.173,
+        "reward": 0.0,
+        "exception": null,
+        "handoff": true,
+        "exit": "Submitted",
+        "requests": 118,
+        "prompt": 1782011,
+        "generated": 71442,
+        "trajectory_sha256": "4febdd3bd2039fb17102b0e804df5ba3aec965fb1ec790dda9be6690f16d1a4d",
+        "tool_observations": 117,
+        "history_calls": 21,
+        "history_command_output_bytes": 161657,
+        "manifest_calls": 8,
+        "offers": [
+          [
+            8,
+            7783,
+            "checkpoint_context",
+            [
+              792
+            ]
+          ],
+          [
+            14,
+            2957,
+            "checkpoint_context",
+            [
+              717
+            ]
+          ],
+          [
+            24,
+            6810,
+            "checkpoint_context",
+            [
+              1073
+            ]
+          ],
+          [
+            30,
+            6274,
+            "checkpoint_context",
+            [
+              554
+            ]
+          ],
+          [
+            37,
+            5491,
+            "checkpoint_context",
+            [
+              622
+            ]
+          ],
+          [
+            43,
+            6587,
+            "checkpoint_context",
+            [
+              652
+            ]
+          ],
+          [
+            52,
+            7735,
+            "checkpoint_context",
+            [
+              663
+            ]
+          ],
+          [
+            62,
+            7293,
+            "checkpoint_context",
+            [
+              521
+            ]
+          ],
+          [
+            68,
+            5378,
+            "checkpoint_context",
+            [
+              539
+            ]
+          ],
+          [
+            83,
+            7229,
+            "checkpoint_context",
+            [
+              578
+            ]
+          ],
+          [
+            93,
+            6864,
+            "checkpoint_context",
+            [
+              560
+            ]
+          ],
+          [
+            104,
+            5341,
+            "checkpoint_context",
+            [
+              457
+            ]
+          ]
+        ],
+        "resets": [
+          [
+            1,
+            7783,
+            4506,
+            1479,
+            3888,
+            5155,
+            false,
+            5,
+            0,
+            [
+              "o0013",
+              "write scan probe"
+            ],
+            31.55
+          ],
+          [
+            2,
+            2957,
+            1667,
+            1607,
+            4387,
+            5379,
+            false,
+            9,
+            0,
+            [
+              "o0018",
+              "write C probe"
+            ],
+            16.01
+          ],
+          [
+            3,
+            6810,
+            266,
+            1185,
+            3932,
+            5225,
+            false,
+            5,
+            0,
+            null,
+            null
+          ],
+          [
+            4,
+            6274,
+            1761,
+            1070,
+            4026,
+            5278,
+            false,
+            6,
+            0,
+            [
+              "o0033",
+              "compute dimensions"
+            ],
+            20.58
+          ],
+          [
+            5,
+            5491,
+            138,
+            1261,
+            4212,
+            5383,
+            false,
+            5,
+            0,
+            [
+              "o0041",
+              "parse standard deviations"
+            ],
+            12.32
+          ],
+          [
+            6,
+            6587,
+            513,
+            1337,
+            4027,
+            5328,
+            false,
+            8,
+            0,
+            [
+              "o0047",
+              "write C probe"
+            ],
+            26.56
+          ],
+          [
+            7,
+            7735,
+            157,
+            1466,
+            4192,
+            5353,
+            false,
+            9,
+            0,
+            [
+              "o0055",
+              "compute weight count"
+            ],
+            10.28
+          ],
+          [
+            8,
+            7293,
+            796,
+            996,
+            3669,
+            5189,
+            false,
+            5,
+            0,
+            [
+              "o0065",
+              "probe checkpoint data"
+            ],
+            11.2
+          ],
+          [
+            9,
+            5378,
+            1310,
+            1227,
+            3592,
+            5131,
+            false,
+            14,
+            0,
+            [
+              "o0070",
+              "probe checkpoint data"
+            ],
+            6.31
+          ],
+          [
+            10,
+            7229,
+            619,
+            1181,
+            3859,
+            5247,
+            false,
+            9,
+            0,
+            [
+              "o0086",
+              "inspect checkpoint header"
+            ],
+            11.44
+          ],
+          [
+            11,
+            6864,
+            596,
+            1238,
+            3889,
+            5217,
+            false,
+            10,
+            0,
+            [
+              "o0095",
+              "unpack header"
+            ],
+            4.14
+          ],
+          [
+            12,
+            5341,
+            352,
+            900,
+            3560,
+            5112,
+            false,
+            13,
+            0,
+            [
+              "o0107",
+              "write scan probe"
+            ],
+            23.94
+          ]
+        ],
+        "failed_numpy_import": [
+          "o0002",
+          "o0017",
+          "o0035",
+          "o0056",
+          "o0066",
+          "o0071",
+          "o0087",
+          "o0096"
+        ],
+        "numpy_error_in_other_output": [
+          "o0106"
+        ],
+        "summaries_naming_numpy": [
+          5
+        ]
+      }
+    ],
+    "policy": "Both arms include the new low-space fallback link. No low-space skips. No test, edit or new calculation before index reset 4 after reset 3."
+  },
+  "restoration_verified": true,
+  "replay_design": {
+    "checkpoint-500-001": "Seven fixed public checkpoint requests, 6 paired seeds each. 250 vs 120 words, no other changes to checkpoint. For each valid note compare full and indexed evidence, balanced order, 3072-token first inert proposal. Both post-reset budgets use the historical counters. No execution, attempts, scores or repair. Track note acceptance, length, goal facts preserved, incorrect claims/citations, history targeting, repeat and actionable proposals, prompt and generation tokens. Runtimes descriptive only due to prefix cache and pairing. Do not pool repeated seeds as independent tasks.",
+    "checkpoint-499-001": "All six measured 32K Glimmer no-room skips in the registry. Four paired seeds, non-executing. Earlier = insert ordinary checkpoint on last decision before skip. Flex = after same turn at >=1280 room, preserve whole payload, cap after template measurement. Clip = if output over 4096 chars keep 1024 head + 512 tail only for note. Prior vs address = first 1536-token continuation on fallback with current prior pointer vs also last result path. Finish = successful PyTorch final decision with checkpoint offered. Score note validation, evidence coverage and errors. No simulated execution, repairs, budget renewals, or task credit.",
+    "checkpoint-500-daisy-001": "Each first DaisyRose checkpoint in the archive, three historical length stops and a saved control, two new paired seeds. Compare as sent, request native 256 thinking cap, or request low effort. Same 2048 combined reply limit. Check first note validation, reasoning presence, grounding. No actions execute or receive credit."
+  },
+  "restoration_session": "2026-12-21-memory-001"
+}
