@@ -425,6 +425,12 @@ def control_actions(task):
         "merge-diff-arc-agi-task": "mkdir -p repo",
         "llm-inference-batching-scheduler": "mkdir -p task_file/output_data",
         "fix-git": "git switch -c harbor-control",
+        # The oracle runs as root. Rehearse installation and fresh-shell
+        # lookup as Worker too, without leaving a sqlite3 in the control.
+        "sqlite-with-gcov": (
+            "test \"$(id -u)\" = 10001 && ! command -v sqlite3"
+            " && ln -s /bin/true /opt/local-bin/lab-path-probe"
+        ),
     }.get(task, "true")
     actions = [
         (
@@ -445,6 +451,8 @@ def control_actions(task):
                 + (
                     " && git add harbor-control.txt && git commit -qm harbor-control && git rev-parse HEAD"
                     if task == "fix-git"
+                    else " && test \"$(command -v lab-path-probe)\" = /opt/local-bin/lab-path-probe && lab-path-probe"
+                    if task == "sqlite-with-gcov"
                     else ""
                 ),
             },

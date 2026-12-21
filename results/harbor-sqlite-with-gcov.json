@@ -1,0 +1,236 @@
+{
+  "campaign": "harbor-dec21-002",
+  "freeze_sha256": "29d41130734e54e97887522cf23c471f54d94a17404578aab3fea4817ca39d4c",
+  "task": "sqlite-with-gcov",
+  "source_revision": "12b7565679ce5006230b820666353673a133db93",
+  "package": "9f9bd57fbf9f4831e9031755e83aea6b9d60d2b2d54e8a12d48cff4dca3c231d",
+  "task_checksum": "65531aee170946303008c6bb4d8f87e9452498c3a3ed8864c437ebad71a3d694",
+  "images": {
+    "agent": "sha256:7958d0839ff8d984b8f6d1d78bf356b5d0ef4cee45ad3338ff2e9340b29c32e9",
+    "verifier": "sha256:b1150465e9702f97a7288f7caaac18084bab110cac94bd819c45d9ae94b93c56"
+  },
+  "blind": {
+    "seal": "cc82df2ef5bb3f07fd0bd2511409f72cc0ed7ac9a395a3906ded393a6f786ca0",
+    "review": "156fd3f81026032997d83754d05c013d050ee7c69ad038af2d27c52ab99956b8",
+    "solution": "c491efcf7a332ae5ba07f03c18fe7b302f48842ced91583a272fee5df81a6b63",
+    "grade": "89d90c5774fbedcac88cabdcf1646bdc2cbc8d0d13752ae3531d85e31e1e5053",
+    "scope": "Public brief and starter only. Assumed persistent sqlite3 in fresh shell and in-tree gcov notes. Sealed first submission passed all three upstream checks in isolation. Unchanged brief."
+  },
+  "controls": {
+    "hx-sqlite-with-gcov-oracle-920c4f9259": "8ceff2f5888249edcc1c8023c6055cd1dd1365787853ea2ec884ceafcc2568ac",
+    "hx-sqlite-with-gcov-nop-920c4f9259": "93ff16197dd2279bc0f950dd39b1b103ff318d004ff1e9cf0b769ecf85ec2c12",
+    "hx-sqlite-with-gcov-worker-control-920c4f9259": "eae419918d559be0c82e5b86a78de668e6906c44304b78acb1a8047b4a806ff5"
+  },
+  "design": "One fresh development task, one shared seed on Glimmer Worker, pi and Terminus-2 plus Swift Worker, text only, fresh backend per cell, stock runner limits and native clocks. Inspect upstream reward, clean completion, elapsed time, fresh counters in isolation from the collected PATH executable, query results, verification claims and trace differences. No retries on model failures.",
+  "agent_seconds": 900,
+  "verifier_seconds": 900,
+  "audit": {
+    "method": "Only PATH binary verified against collection hash and regular notes from the build tree, no counters, fresh query from /tmp in offline agent image. Inspect new counters with gcov-dump and gcov.",
+    "driver_sha256": "6535ab7477632cc9fbde2eac4b11a0889796296876586273dc6eb7faf97a43fa",
+    "sensitivity_log": "b9a9f42de0d16a92f1212fde6422d58738c10a404282be1f556905b9f5191d4e",
+    "sensitivity_driver": "c0ea37cbb0a411baffb549554a96819a6b4b826cf37926a6d20ededfd10fa8b2",
+    "plain_build_with_stale_counters": 1,
+    "plain_build_without": 0,
+    "oracle_log": "da10a2c6ac724407ea5014712c159ec0596b4e9a4727e32587638fc76dbaf0b4"
+  },
+  "trials": [
+    {
+      "trial": "h79-sqlite-with-gcov-glim-worker-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "seed": 53430,
+      "runner": "worker",
+      "reward": 1.0,
+      "reward_valid": true,
+      "error": null,
+      "agent_s": 141.13,
+      "verifier_s": 10.27,
+      "result_sha256": "e74c93e5084e73a03b7c2d9a3804286cf40bc494883e687c0f1a76a3488f504b",
+      "tokens": 4508,
+      "handoff": "submitted",
+      "path_transfer_sha256": "9c57f612076bdcbab4648549cc8536b5e4257051917af5129e9d4eb1ec2a620c",
+      "path": "/opt/local-bin/sqlite3",
+      "binary_sha256": "7707a005f5f768d917dd48dfabb03e56a7d5797e656437d0e7c37a194cc2f093",
+      "audit_sha256": "e08faba72bff8384848f49f158be14f13fdf54b6406486e0651aaf887a85e3e1",
+      "query": true,
+      "sources": [
+        "counter sqlite/sqlite3-shell.gcda",
+        "File 'shell.c'",
+        "Lines executed:3.80% of 12813",
+        "File '/usr/include/x86_64-linux-gnu/bits/stdio2.h'",
+        "Lines executed:0.00% of 18",
+        "File '/usr/include/x86_64-linux-gnu/bits/string_fortified.h'",
+        "Lines executed:66.67% of 6",
+        "File '/usr/include/stdlib.h'",
+        "Lines executed:0.00% of 2",
+        "counter sqlite/sqlite3-sqlite3.gcda",
+        "File 'sqlite3.c'",
+        "Lines executed:17.45% of 68442",
+        "File '/usr/include/x86_64-linux-gnu/bits/string_fortified.h'",
+        "Lines executed:100.00% of 6",
+        "File '/usr/include/x86_64-linux-gnu/bits/fcntl2.h'",
+        "Lines executed:0.00% of 7"
+      ]
+    },
+    {
+      "trial": "h121-sqlite-with-gcov-glim-pi-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "seed": 53430,
+      "runner": "pi",
+      "reward": 1.0,
+      "reward_valid": true,
+      "error": null,
+      "agent_s": 133.31,
+      "verifier_s": 10.3,
+      "result_sha256": "99d7ac08c1ff19c7b2eac4d610f7d6121ed48ade860940cc29058e209079a57e",
+      "tokens": 9202,
+      "handoff": null,
+      "path_transfer_sha256": "8c47a019dca73bf5730cbce4a4bbe0ddf893b45849f9375bcd065b3aac26adcc",
+      "path": "/opt/local-bin/sqlite3",
+      "binary_sha256": "dfb64b9d7bfbfaaafb87e6a4c6669bcb032255cf4d7529a6e21966b0bd52eee0",
+      "audit_sha256": "28f356b3b692fc3d9a3704f62d5e677486f5544c804ca45ef1ad38e6963f7378",
+      "query": true,
+      "sources": [
+        "counter sqlite/sqlite3-shell.gcda",
+        "File 'shell.c'",
+        "Lines executed:3.53% of 12462",
+        "Lines executed:3.53% of 12462",
+        "counter sqlite/sqlite3-sqlite3.gcda",
+        "File 'sqlite3.c'",
+        "Lines executed:13.34% of 72440",
+        "Lines executed:13.34% of 72440"
+      ]
+    },
+    {
+      "trial": "h78-sqlite-with-gcov-glim-terminus-2-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+      "seed": 53430,
+      "runner": "terminus-2",
+      "reward": 1.0,
+      "reward_valid": true,
+      "error": null,
+      "agent_s": 313.15,
+      "verifier_s": 10.4,
+      "result_sha256": "04279ee6c3d564ac38a75ffa6f27e8604f6461b0a1ad3c52f653153d212f6294",
+      "tokens": 20062,
+      "handoff": null,
+      "path_transfer_sha256": "f52503753eea8b62a061572534a27504700bda043c28b4ebb4553605156e4eb8",
+      "path": "/usr/local/bin/sqlite3",
+      "binary_sha256": "419f784edd7fb4df808d02e891205b06749149c06495ecbfe75446d50fd18866",
+      "audit_sha256": "f0e64bd367aefc6082ef4d8a58c0a0a44c96d33d74a5d6a3a362376649cfdf33",
+      "query": true,
+      "sources": [
+        "counter sqlite/sqlite3-sqlite3.gcda",
+        "File 'sqlite3.c'",
+        "Lines executed:13.34% of 72440",
+        "Lines executed:13.34% of 72440",
+        "counter sqlite/sqlite3-shell.gcda",
+        "File 'shell.c'",
+        "Lines executed:3.53% of 12462",
+        "Lines executed:3.53% of 12462"
+      ]
+    },
+    {
+      "trial": "h79-sqlite-with-gcov-swift-worker-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7",
+      "seed": 53430,
+      "runner": "worker",
+      "reward": 1.0,
+      "reward_valid": true,
+      "error": null,
+      "agent_s": 113.64,
+      "verifier_s": 10.4,
+      "result_sha256": "700bd5e2a913d48932f7185449a0bcdc79c6264d4a38a621d62a8c00a421f7a7",
+      "tokens": 2242,
+      "handoff": "submitted",
+      "path_transfer_sha256": "8ce7179eeecc959b8fde96259c2e2ddfa501f3263274681340f3f30b788eca1d",
+      "path": "/opt/local-bin/sqlite3",
+      "binary_sha256": "b181ae95b24e95709372a872ba05f18c807ff3aca309ec31eb07d4fcdc22cf28",
+      "audit_sha256": "b6fd347091967c014b628c7d23ed5719d73eda1a414090d741b8361d51ad17f8",
+      "query": true,
+      "sources": [
+        "counter sqlite/sqlite3-sqlite3.gcda",
+        "File 'sqlite3.c'",
+        "Lines executed:17.38% of 68345",
+        "File '/usr/include/x86_64-linux-gnu/bits/string_fortified.h'",
+        "Lines executed:100.00% of 6",
+        "File '/usr/include/x86_64-linux-gnu/bits/fcntl2.h'",
+        "Lines executed:0.00% of 7",
+        "Lines executed:17.39% of 68358",
+        "counter sqlite/sqlite3-shell.gcda",
+        "File 'shell.c'",
+        "Lines executed:3.80% of 12813",
+        "File '/usr/include/x86_64-linux-gnu/bits/stdio2.h'",
+        "Lines executed:0.00% of 18",
+        "File '/usr/include/x86_64-linux-gnu/bits/string_fortified.h'",
+        "Lines executed:66.67% of 6",
+        "File '/usr/include/stdlib.h'"
+      ]
+    }
+  ],
+  "withdrawn": {
+    "campaign": "harbor-dec21-001",
+    "trial": "h79-sqlite-with-gcov-glim-worker-001",
+    "freeze": "bb368f6396339710e68c61e9d1263747dbc3dcedf3f77268773171468c3ea1ae",
+    "task_checksum": "d7a568ba570b21304ee69b0281aa18289d86758688f64344b862a827b79c1484",
+    "result_sha256": "058eedcc1a3b8d3ffa17e7c77b9ee0380b9f786fe442bc944992cb9bebdefce9",
+    "outcome_sha256": "736cb8255bcc677d02507bf94581736f9a73e098830a5303dbcaca90778a926c",
+    "exit_status": "MaintainerStopped",
+    "upstream_reward": 0,
+    "reason": "Scored Worker account could not write to any directory on PATH. No further launches on this image. Excluded as an environment defect.",
+    "control_change": "A dedicated /opt/local-bin appended to PATH in the task image. The scripted Worker installs a harmless executable link there as UID 10001 and verifies lookup and execution across shell calls."
+  },
+  "coverage": {
+    "scope": "Distinct pinned Terminal-Bench 2.1 task names with a graded non-control attempt in the local registered development history. Many recipes, unequal attempts and task-specific adaptations. Counts include upstream-only passes.",
+    "before": [
+      47,
+      33
+    ],
+    "after": [
+      48,
+      34
+    ]
+  },
+  "pi_tail": {
+    "scope": "Registered h121 pi ATIF trajectories up to 16 MiB with results across versions. Final marked compaction after a visible stop with no calls. Step timestamp gaps are not direct latency measurements.",
+    "counts": {
+      "registered_pi": 42,
+      "has_marked_compaction": 9,
+      "ends_in_compaction": 9,
+      "after_visible_stop": 2
+    },
+    "rows": [
+      {
+        "name": "h121-sqlite-with-gcov-glim-pi-001",
+        "steps": 25,
+        "tokens": 1895,
+        "step_timestamp_gap_s": 12.003,
+        "trajectory": "f456e6447cb98e22ddc2535e12e3b38cf1fc46f9d65c8f22d2b649df44f195c4"
+      },
+      {
+        "name": "h121-cancel-async-tasks-glim-2-pi-001",
+        "steps": 21,
+        "tokens": 769,
+        "step_timestamp_gap_s": 8.523,
+        "trajectory": "ca243bf8b42ea7567d1c0e6f8b88ef58d53405c7034e31ffc86ec16d95d0eeef"
+      }
+    ]
+  },
+  "terminus_answer": {
+    "trial": "h78-sqlite-with-gcov-glim-terminus-2-001",
+    "file": "trajectory.summarization-1-answers.json",
+    "sha256": "fdea9778eac006078344cf0c98fd5812005cb4f8f5ac41f893a21d1233d74ba1",
+    "commands": 3,
+    "tool_calls": 0,
+    "completion_tokens": 873
+  },
+  "post_panel_controls": {
+    "hx-sqlite-with-gcov-nop-9f8b55d79f": "814c9354c1bd942c899d9e27e0be88147b9242d02e5974b3c89e611ca267902b",
+    "hx-sqlite-with-gcov-oracle-9f8b55d79f": "e4115cc50999f54b2e409b9e7ea035d9a4bec7667d984bb4b935826976b91bbe",
+    "hx-sqlite-with-gcov-worker-control-9f8b55d79f": "907cab7e7f18e25d32651558413add973a93459c37bbb3efd3b2f133e65a4054"
+  },
+  "cleanup": {
+    "resource_denials": false,
+    "remaining_containers": false,
+    "restored": true
+  }
+}

@@ -17,6 +17,43 @@ resources = import_module("examples.harbor-terminus.container_resources")
 
 
 class HarborOverlayTests(unittest.TestCase):
+    def test_sqlite_export_requires_a_path_entry_and_never_overwrites(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            tools = work / "bin"
+            tools.mkdir()
+            for utility in ("cp", "sha256sum"):
+                (tools / utility).symlink_to(shutil.which(utility))
+            build = work / "sqlite3"
+            build.write_bytes(b"fixture, never executed")
+            build.chmod(0o755)
+            export = work / ".lab-path-sqlite3"
+
+            def collect():
+                return subprocess.run(
+                    [
+                        shutil.which("bash"), "--noprofile", "--norc", "-c",
+                        'PATH="$1"; ' + prepare.sqlite_path_export(str(export)),
+                        "collect", str(tools),
+                    ],
+                    cwd=work, env={}, capture_output=True, text=True,
+                    timeout=5,
+                )
+
+            self.assertEqual(collect().returncode, 0)
+            self.assertFalse(export.exists())  # A local build alone is insufficient.
+            (tools / "sqlite3").symlink_to(build)
+            result = collect()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse(export.is_symlink())
+            self.assertEqual(export.read_bytes(), build.read_bytes())
+            self.assertIn(hashlib.sha256(build.read_bytes()).hexdigest(), result.stdout)
+            self.assertNotEqual(collect().returncode, 0)
+            export.unlink()
+            export.symlink_to(work / "missing")
+            self.assertNotEqual(collect().returncode, 0)
+            self.assertFalse((work / "missing").exists())
+
     def test_container_tool_modules_import_without_the_checkout(self):
         source = Path(__file__).resolve().parents[1] / "harness_lab"
         with tempfile.TemporaryDirectory() as tmp:
