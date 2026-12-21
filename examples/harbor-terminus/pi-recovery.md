@@ -1,5 +1,7 @@
 # Can pi make progress after hitting a limit?
 
+For the current default decision, see the [broader Glimmer panel](#broader-glimmer-panel).
+
 A shell timeout and a reply cutoff look similar in a timeline. They leave pi in different states. After an interrupted command pi can use the next observation. After an empty length stop the CLI can exit successfully without leaving an answer. We changed the shell feedback for every run and made [one continuation](pi.md#shell-and-reply-limits) optional.
 
 ## What reopening a session buys
@@ -226,3 +228,110 @@ does not imply the agent meant to leave a job running. The new description
 also changed the first prompt, and the build strategy differed. This run
 shows the feedback works in a real session. It cannot establish how much
 time the feedback saves.
+
+## Broader Glimmer panel
+
+**Keep both switches opt-in.** All 32 runs earned upstream reward 1 and
+passed a separate artifact check. Only 30 returned a clean answer. We
+accepted 27 handoffs after checking the claims against the traces.
+The clearest case for an override was SQLite, where stock pi built a
+working shell twice but had just one output token left on each last
+request.
+
+We ran pi 1.10.0 through the [Lab bridge](pi.md#what-counts-as-a-pi-control)
+with Glimmer 1.5, DFlash 2 and a 32,768-token window. Pi's CLI used
+`medium` thinking and the server template used `high` effort. Stock
+means upstream Bash output and a 20,000-token recent-history target.
+Shorter history sets that target to 8,192. Preview limits the initial
+Bash observation to 8 KiB. All runs used the same shell lifetime feedback.
+Reopening and skipping post-answer summaries were off.
+
+Each setting saw the same eight task and seed pairs. We balanced run
+order, restarted the server and warmed the first prompt before each run.
+The [frozen plan and results](../../results/pi-retention-broad.json)
+keep failures in agent time and report verifier time separately. These
+four familiar development tasks test repeatability on this workload.
+They cannot estimate performance on unseen tasks.
+
+| Setting | Clean answers | Accepted | Agent seconds | Verifier seconds | Wins vs stock | Summaries | Backend seconds on summaries |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stock | 6 | 6 | 1,540 | 186 | — | 16 | 206 |
+| Shorter history | 8 | 8 | 2,046 | 187 | 5 | 25 | 570 |
+| Preview | 8 | 6 | 1,514 | 186 | 3 | 12 | 206 |
+| Both | 8 | 7 | 1,631 | 187 | 3 | 20 | 475 |
+
+An accepted delivery beats a failure. Between accepted deliveries,
+the faster one wins. We required at least six wins and a robust 10%
+overall saving for a speed change. For reliability we required at least
+two more deliveries, no losses by task and at most 10% extra agent time.
+Shorter history delivered two additional accepted handoffs but cost
+33% extra. None qualified.
+
+### Where the time went
+
+Agent seconds by block, rounded. A dagger marks a missing answer and an
+asterisk marks a disputed verification claim.
+
+| Task | Seed | Stock | Shorter history | Preview | Both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SQLite with gcov | 54710 | 504† | 497 | 103 | 126 |
+| SQLite with gcov | 54717 | 231† | 277 | 87 | 140 |
+| Overfull hbox | 54711 | 176 | 324 | 266 | 163 |
+| Overfull hbox | 54716 | 76 | 121 | 102 | 374 |
+| Log summary | 54712 | 29 | 28 | 41 | 31 |
+| Log summary | 54715 | 30 | 21 | 27 | 30 |
+| Cancel async tasks | 54713 | 285 | 213 | 311\* | 539\* |
+| Cancel async tasks | 54714 | 210 | 565 | 578\* | 228 |
+
+Preview alone saved 545 seconds on SQLite and cost 519 seconds across
+the other tasks. Dropping either SQLite seed reversed its overall lead.
+On the four pairs where both stock and preview delivered, preview cost
+126 seconds more. On TeX, the fastest run replaced 62 words, while
+other solutions replaced only six. The brief allowed both approaches.
+
+### What the verifier missed
+
+We ran the installed SQLite binaries with fresh counters, recompiled
+TeX after checking every substitution and both fixed files, and compared
+the parsed CSV rows with the oracle. For async we checked five jobs with
+a concurrency limit of two, cleanup of both running jobs on one SIGINT
+and restoration of the original handler in a fresh offline container.
+
+Three async handoffs described testing more combinations of signal count
+and event-loop entry point than the commands exercised. For example, one
+tested a single interrupt under both entry points and a double interrupt
+only under `asyncio.run`, then claimed both counts under both entry
+points. We rejected those claims. Two of these runs never clipped a
+result. Treating any clean answer with a passing artifact as sufficient
+would give preview and the combined setting eight deliveries each.
+Preview alone would then clear the reliability hurdle. That distinction
+matters for a maintainer deciding whether to rely on the reported tests.
+
+### What the settings actually changed
+
+* **Shorter history buys space.** We replayed all 73 recorded cuts.
+  At the 28 cuts made with the upstream target, holding the existing
+  summary fixed and shortening the tail reduced the median estimate from
+  22,133 to 10,813 tokens. All 28 moved below the 16,384-token trigger.
+  At the other 45 cuts the upstream target found no legal cut yet.
+  A different cut would normally need a different summary.
+* **Earlier summaries cost time.** In live runs the next input exceeded
+  the trigger after 27 of 27 cuts with the upstream target and 2 of 44
+  with the smaller one. Two further summaries came after the answer.
+  Only one of 71 subsequent requests reported any cached input. Shorter
+  history alone spent 364 more backend seconds summarizing than stock
+  and saved only 8 seconds on the following prompt evaluations.
+* **Preview changes the prompt before it clips anything.** It clipped
+  28 results in 13 of 16 enabled runs. Only two later tool calls named
+  saved captures. Both tried to read a large file back alongside other
+  output and hit the preview again. In 29 of 32 comparisons changing one
+  setting, tool calls diverged before the first relevant clip or summary.
+  Even with the same seed, a different build strategy or test plan can
+  dominate the timing difference.
+
+The next useful control would be [one bounded continuation](pi.md#shell-and-reply-limits)
+on the two stock SQLite endings. Both final responses were empty. On
+seed 54717, pi had already refused to execute a truncated Bash call on
+the preceding turn. A continuation could preserve the current default
+on ordinary runs and pay for recovery only on an eligible cutoff. This
+panel did not test whether that would recover either answer.

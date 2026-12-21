@@ -97,7 +97,13 @@ limit and overflow handling alone. If you enable the separate length-stop
 recovery, its second invocation still uses 4,096. You can combine the
 retention setting with `--pi-bash-preview`. The preview changes what
 reaches the model on a new tool call. Retention controls how long the
-result stays in the conversation. [See the retention experiment](pi-recovery.md#why-did-pi-keep-summarizing)
+result stays in the conversation.
+
+**Leave both flags off for the reference run.** In the
+[32-run Glimmer panel](pi-recovery.md#broader-glimmer-panel), all four
+settings produced working artifacts. For SQLite builds specifically,
+the preview is worth trying. Both reference runs finished the build but
+ran out of reply space before giving an answer.
 
 ### Preview large Bash observations
 
