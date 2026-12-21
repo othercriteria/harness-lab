@@ -46,6 +46,7 @@ class PressureRecoveryTests(unittest.TestCase):
         skip_after=(),
         reject_second=False,
         edit_after_first=False,
+        write_status=None,
     ):
         self.pressure(max_resets=3 if skip_after else 2)
         if reasoning:
@@ -97,6 +98,10 @@ class PressureRecoveryTests(unittest.TestCase):
                     ),
                     f"c{n}",
                 )
+            elif n == 1 and write_status is not None:
+                message = call(
+                    "write_file", {"path": "vm.js", "content": "a" * 27588}, "c1"
+                )
             elif reject_second and n in (4, 5):
                 message = call("checkpoint_context", {"summary": ""}, f"c{n}")
             elif n == 2 or (n == 4 and 3 not in skip_after):
@@ -130,7 +135,8 @@ class PressureRecoveryTests(unittest.TestCase):
             prefix.with_suffix(".cleanup.json").write_text(
                 json.dumps({"verified": True})
             )
-            return {"ok": True, "returncode": 0, "stdout": "inert"}, workspace
+            status = write_status if name == "write_file" else 0
+            return {"ok": True, "returncode": status, "stdout": "inert"}, workspace
 
         agent = DefaultAgent(
             self.model,
@@ -263,6 +269,29 @@ class PressureRecoveryTests(unittest.TestCase):
         )
         self.assertFalse(list(self.root.glob("context-checkpoint-request-*.json")))
         self.assertTrue((self.root / "fresh-context-measurement-001.json").exists())
+
+    def skipped_write(self, status):
+        self.limits.update(shared_evidence=True, whole_file_write=True)
+        self.env.whole_file_write = True
+        self.env.initial_workspace = None
+        self.sequence(
+            fallback=True,
+            pressure_input_tokens=self.input_tokens_for_headroom(2559),
+            write_status=status,
+        )
+        return self.read("fresh-context-reset-001.json")["resumption_digest"]
+
+    def test_large_write_on_skipped_summary_retains_only_historical_metadata(self):
+        facts = self.skipped_write(0)
+        self.assertEqual(facts["file_comparison"], "unavailable")
+        self.assertEqual(facts["recent_edit_calls"], [
+            dict(tool="write_file", observation_id="o0001", path="vm.js", clipped=False)
+        ])
+        self.assertNotIn("a" * 50, self.requests[1]["messages"][2]["content"])
+        self.assertIn("vm.js", self.requests[1]["messages"][2]["content"])
+
+    def test_failed_write_is_not_reported_as_successful(self):
+        self.assertNotIn("recent_edit_calls", self.skipped_write(1))
 
     def test_first_skip_points_at_the_archived_tool_result(self):
         self.limits["shared_evidence"] = True

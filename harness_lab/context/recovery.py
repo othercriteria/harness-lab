@@ -186,6 +186,7 @@ class FreshContext:
         self.pressure = None
         self.pre_reset_messages = None
         self.last_saved_notice = None
+        self.last_saved_tool_count = 0
 
     def artifact(self, stem):
         return self.output / f"{stem}-{self.sequence:03d}.json"
@@ -732,7 +733,7 @@ class FreshContext:
             return False
         facts = None
         if model.limits.get("shared_evidence", False):
-            from harness_lab.context.resumption_digest import build
+            from harness_lab.context.resumption_digest import build, with_recent_edits
 
             if hasattr(env, "public_state"):
                 facts = env.public_state(model.history)
@@ -742,6 +743,7 @@ class FreshContext:
                     env.workspace,
                     model.history,
                 )
+            facts = with_recent_edits(facts, model.history, self.last_saved_tool_count)
         committed_timing = self.timing(time.monotonic())
         remaining_seconds = committed_timing["remaining_agent_seconds"]
         if remaining_seconds <= 0 or remaining_seconds < floor:
@@ -845,6 +847,7 @@ class FreshContext:
         self.last_reset_cycle = self.cycles
         self.boundary = len(messages)
         if self.checkpoint is not None:
+            self.last_saved_tool_count = env.calls
             self.last_saved_notice = SavedNotice(
                 self.sequence, self.boundary, digest(encoded(notice))
             )

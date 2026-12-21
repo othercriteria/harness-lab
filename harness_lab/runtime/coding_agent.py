@@ -922,6 +922,12 @@ class LocalModel:
                     else action["command"],
                     plain_text=plain_text,
                 )
+                if action.get("tool") in ("write_file", "edit_file"):
+                    identifier = observation["extra"]["observation_id"]
+                    if self.history.records[identifier]["returncode"] == 0:
+                        self.history.edit_calls[identifier] = (
+                            action["tool"], action["arguments"]["path"]
+                        )
                 if "read_receipt" in action:
                     identifier = observation["extra"]["observation_id"]
                     self.history.read_sources[identifier] = action["read_receipt"]
