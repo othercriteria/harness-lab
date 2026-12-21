@@ -14,6 +14,12 @@ phase. The repository repeat comparison includes in-budget verification.
 
 ## How the comparisons work
 
+Read each name as the configuration used in that experiment. For example,
+Aider had source files selected for it and OpenCode ran under a Git metadata
+guard. Worker is the Lab’s own harness. The [Harbor runner guide](../../examples/harbor-terminus/README.md#which-harness-ran)
+distinguishes upstream loops, Lab tool adapters and behavioral variants.
+Historical comparisons keep their original settings.
+
 The repository comparisons use the same local Qwen weights on one RTX 4090. The Lab gives
 each a disposable workspace, then runs the submitted code in a separate
 evaluator. The **warm time** starts with the model ready and ends after the

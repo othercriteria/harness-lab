@@ -2,6 +2,24 @@
 
 The Lab runs pi 1.10.0 with its own system prompt, conversation loop, tool schemas, file editing and final response. Each of its four tools operates inside the offline task container. The verifier receives the same submitted files as it does from Worker and Terminus-2.
 
+## What counts as a pi control?
+
+We install the [upstream release](pi/package.json) from its npm lockfile.
+Pi builds the prompt, selects the conversation history, computes edits,
+summarizes and produces the answer. The [Lab extension](pi/remote-tools.mjs)
+uses pi’s remote operations interface to run Bash, read, write and edit in
+the task. A [controller](pi_runner.py) relays the requests, bounds time and
+records evidence. Only those four tools are exposed. Task-local extensions,
+skills and context file discovery are disabled.
+
+Here **stock** refers to the specific behavior under test, such as pi’s
+Bash output limit or its retention target. Every arm uses the bridge.
+A default interactive installation or Harbor’s installed pi agent can
+behave differently. To identify a run, check `agent.kwargs` in `config.json`
+for overrides, `agent/pi/settings.json` for the actual CLI settings and
+`agent/pi/request-001.json` for the tools the model saw. A reopened
+session has its own `resume-settings.json`.
+
 ## Prepare the controller
 
 Use the Lab dev shell with Node 24.19.0. Set `HARBOR_SMOKE_ROOT` to a new bulk directory. Stage the controller while network access is available.

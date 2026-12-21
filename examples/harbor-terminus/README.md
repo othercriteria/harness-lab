@@ -12,6 +12,27 @@ Start with Terminal-Bench 2.1 below or [try five small QuixBugs repairs](quixbug
 
 [Run a prepared task](#run-one-warm-attempt-per-task) · [Watch a trial](#follow-a-harbor-trial-in-observatory) · [Stop one Worker](#stop-one-worker-and-let-harbor-grade-it) · [Browse the findings](#experiments-by-question)
 
+## Which harness ran?
+
+The comparison uses a common local endpoint, task preparation and grading
+path. Each harness still decides what to send the model and how to act on
+its replies. Even the control runs use the Lab’s limits and offline task
+environment. Check `agent` in the trial’s `config.json` before pooling results.
+
+| Recorded name or import path | Who runs the loop | What the Lab changes |
+| --- | --- | --- |
+| `harbor_worker:Worker` | The Lab’s Worker, built on mini-SWE-agent | The Harbor adapter routes Worker tools to the task container and exports the selected files. |
+| `harbor_pi:ExternalPi` | The pinned upstream pi CLI | A Lab extension exposes four remote tools. The adapter handles timeouts and optional images. [Bash previews, retention and recovery](pi.md#what-counts-as-a-pi-control) can vary by run. |
+| `terminus-2` | Harbor’s built-in Terminus-2 | We configure the model, sampling and budgets. Commands run in a persistent terminal. |
+| `terminus_recovery:BoundedTerminus2` | A Lab subclass of Terminus-2 | The original Qwen profile uses [bounded recovery after length errors](terminus_recovery.py). |
+| `terminus_pacing:PacedTerminus2` | A Lab subclass of Terminus-2 | [Completion-aware pacing](terminus_pacing.py) can return early when a command finishes. |
+
+A setting can affect a trial even if the feature never fires. For example,
+advertising a shorter Bash preview changes pi’s first model request.
+A change to the amount of history kept after compaction can leave that
+request identical. Check the [sampling receipts](#which-sampler-ran)
+and compare actual tool calls as well as scores.
+
 ## Set up a task by name
 
 From the Lab dev shell on Linux with Docker Compose, prepare the locked Worker environment once, then give the setup command a bulk directory and one or more task names.
