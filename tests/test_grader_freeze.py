@@ -88,6 +88,12 @@ class GraderFreezeTests(unittest.TestCase):
         copy_package(ROOT, self.root, task_names=["reservation-proof", "reservation-batch"])
         self.assert_graders(self.root, "reservation.py", "reservation_probe.py")
 
+    def test_loop_proof_also_carries_the_clause_guard(self):
+        copy_package(ROOT, self.root, task_names=["reservation-loop"])
+        self.assert_graders(
+            self.root, "reservation.py", "reservation_loop.py", "reservation_probe.py"
+        )
+
     def test_selected_copy_rejects_an_unavailable_grader(self):
         copy_package(ROOT, self.root, task_names=["release-channel"])
         self.assert_graders(self.root, "release_channel.py")

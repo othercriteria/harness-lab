@@ -1,0 +1,740 @@
+{
+  "date": "2026-12-21",
+  "task": "reservation-loop",
+  "purpose": "Development panel on one RTX 4090. Each recipe receives the public materials from scratch. No inference about training exposure or general proof ability.",
+  "guest": {
+    "kernel": "312178e4e63cf57b822f38b596d4f2e52c0893113aad377e081e5ed7102740a2",
+    "base.cpio": "1508fb757c0821b7d213194be7f96ddd5e845a85941bd8fb7178af8a849526d6",
+    "checker_sha256": {
+      "antt": "c6bde662cb3d19e3c11cf3e7fdad952a9472a406ee99f47eb0f35a5eeabb2184",
+      "antt-core": "35e0d9f9226efc036321c10a5415b99d1ea92f1c2825cf6b7946c00eedb1cd00",
+      "init": "fc36a7ea39f8c2e8200ded66421371c0a739b1f5fb811f58a226a2e97675f7a2"
+    },
+    "qemu_version": "11.1.2"
+  },
+  "upstream": {
+    "commit": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "commit_time": "2026-12-17T18:59:25Z",
+    "archive_sha256": "4e5d430bc3da0ac290af65d97899923e08cb2941e95258d198666c8b752446f0"
+  },
+  "public": {
+    "GUIDE.md": "bd75a15b3d3fd3eaa53bbb94debec9def6a844ea97d69128d392ca977dad2d78",
+    "Lib.antt": "0fd141d2e3063cef81f44593e7c828f39497bdf5c92b8956ebbf1caeac516322",
+    "task.md": "1c7f3e189e534859ff4bc7e922ae75b1e37fc7c684300d17cd9090835db0ce23"
+  },
+  "prior_public": {
+    "GUIDE.md": "08ef0f127e5b00ec9a42c5f187bf68e06e08d4c25ecc532cfc98da3bbc75e0ee",
+    "Lib.antt": "0fd141d2e3063cef81f44593e7c828f39497bdf5c92b8956ebbf1caeac516322",
+    "task.md": "869e559d629dad49ce10f37ec418f255d25b79b150055a085baba5e41643ae9f"
+  },
+  "blind": {
+    "Lib.antt": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+    "review.md": "00ab4bbde3fc441e3c99a5ad398d6ed19e98ed651736a2d8b5566693ea6b1072"
+  },
+  "wording": {
+    "review.md": "ec0f98ec2cfa07ed5502607fe5305810b8e676d0d3ad2d00221c80305bd2ff08"
+  },
+  "admission": "A public-only reviewer independently submitted the same file as the private reference. Clarified that other arguments may grow while a structural argument decreases. A fresh review confirmed the interpretation. The unchanged first submission passed the revised public fixture in isolation before any model trial.",
+  "controls": {
+    "blind": {
+      "proof": true,
+      "behavior": true,
+      "elapsed_s": 1.395,
+      "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+      "replay_s": 1.46
+    },
+    "cold": {
+      "proof": true,
+      "behavior": true,
+      "elapsed_s": 1.345,
+      "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+      "replay_s": 1.507
+    },
+    "cycle": {
+      "proof": false,
+      "behavior": true,
+      "elapsed_s": 1.343,
+      "solution_sha256": "7ee8a520592f45ba14819b71748b2ae3d3cd7de1e05604daf19760e72f147382",
+      "replay_s": 1.418
+    },
+    "fresh": {
+      "proof": true,
+      "behavior": true,
+      "elapsed_s": 1.396,
+      "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+      "replay_s": 1.448
+    },
+    "induction": {
+      "proof": false,
+      "behavior": true,
+      "elapsed_s": 1.355,
+      "solution_sha256": "2cef2727a86658c35f4cd44279d5037174e11ec554cef34f886c9d5488fb8371",
+      "replay_s": 1.358
+    },
+    "missing": {
+      "proof": false,
+      "behavior": null,
+      "elapsed_s": 0.0,
+      "solution_sha256": "85c28381127d209b3acd99bff2f66316b7c123cbd8cd97bbaa88415cae7e3855",
+      "replay_s": 0.0
+    },
+    "over": {
+      "proof": false,
+      "behavior": false,
+      "elapsed_s": 1.394,
+      "solution_sha256": "674dc0834efd50be7f06b7470c381b518f153a6c84ca64f049b3d38db9b0ccc0",
+      "replay_s": 1.352
+    },
+    "premise": {
+      "proof": false,
+      "behavior": null,
+      "elapsed_s": 0.0,
+      "solution_sha256": "4a0084bb4f240dbb50fe0db6f11e7e8b605a579e167f18a28af074e49ae9a2fe",
+      "replay_s": 0.0
+    },
+    "rename": {
+      "proof": true,
+      "behavior": true,
+      "elapsed_s": 1.328,
+      "solution_sha256": "9dc99494a8e16e1566aa492f4e49b74b588ab95a8bdc2a383ee215a26ada545e",
+      "replay_s": 1.472
+    },
+    "under": {
+      "proof": false,
+      "behavior": false,
+      "elapsed_s": 1.394,
+      "solution_sha256": "e3a19e737164e7f95272a4c37791ab13c673c09804d66b3eb2f7ae100a7ccb9b",
+      "replay_s": 1.409
+    }
+  },
+  "cohorts": [
+    {
+      "run": "antt-loop-glimmer-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "task": "reservation-loop",
+      "protocol": "reservation-180-v1",
+      "campaign_sha256": "8b34113d483994fe2924d873fea07e5a5fa0d6a3fd888c6cfec433acf58546d3",
+      "fixture_sha256": "c2a48fa9084989712b60a5e672ac349a2851050b783edd0a218adafefbb977c4",
+      "profile_sha256": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+      "protocol_sha256": "169a11856d1547d21aac1e2a044e69aacaad958516cc4134040af06323a8f2af",
+      "prefix_request_sha256": "da61fa9554c5d7e5e83c0a357a238e3a9bd31f6a0549b104d9f32f0dcff164e8",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "load_s": 5.558,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55401,
+          "task_s": 19.247,
+          "agent_s": 16.29,
+          "verify_s": 1.321,
+          "generated": 2153,
+          "calls": 6,
+          "tools": 6,
+          "check_rc_s": [
+            [
+              0,
+              1.158
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "a6ed2893a2bd87ac9506cfb79a8b13c47cd5d00cf352e58a7d6cd9999d407d1c",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55402,
+          "task_s": 19.811,
+          "agent_s": 16.742,
+          "verify_s": 1.46,
+          "generated": 2007,
+          "calls": 8,
+          "tools": 9,
+          "check_rc_s": [
+            [
+              0,
+              1.267
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "3fbc4f761d4357d27dad4bc07e8da6190b0abf3213497b099b806f3d514699d3",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55403,
+          "task_s": 20.461,
+          "agent_s": 17.279,
+          "verify_s": 1.406,
+          "generated": 1938,
+          "calls": 4,
+          "tools": 4,
+          "check_rc_s": [
+            [
+              0,
+              1.264
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "22263684ecec9a0f5a7309d325ebf116bd602d0e34d5056ed486b7ef5c774754",
+          "handoff_supported": true,
+          "accepted": true
+        }
+      ],
+      "source_guard_sha256": "b2649f65391d2ec5a984ad75110ab6227c761cff801da3d1cd1bb8b8be513e4f"
+    },
+    {
+      "run": "antt-loop-swift-001",
+      "profile": "swift-inkling-iq4nl-b13171-32k-dspark-n7-mmap",
+      "task": "reservation-loop",
+      "protocol": "reservation-180-v1",
+      "campaign_sha256": "74322dc5ff251bb39c110b0e7121242ecfe380878372438a47ddc91641a0aba3",
+      "fixture_sha256": "c2a48fa9084989712b60a5e672ac349a2851050b783edd0a218adafefbb977c4",
+      "profile_sha256": "c758bb3c3d531acb0f4eb09f53d9151fc620b6fc69464a5a93b6de57bc5f98ba",
+      "protocol_sha256": "169a11856d1547d21aac1e2a044e69aacaad958516cc4134040af06323a8f2af",
+      "prefix_request_sha256": "34053333aee98ffad53f537ebe033f84934be7c613dcb9e7a9968be53f05ff23",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 6.193,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55401,
+          "task_s": 53.839,
+          "agent_s": 50.593,
+          "verify_s": 1.404,
+          "generated": 6406,
+          "calls": 7,
+          "tools": 7,
+          "check_rc_s": [
+            [
+              1,
+              1.168
+            ],
+            [
+              0,
+              1.21
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "78aa1dec81b6154019c2281401843acee6cf1ff3149de2ff9eecd7078889b5be",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55402,
+          "task_s": 23.07,
+          "agent_s": 19.814,
+          "verify_s": 1.448,
+          "generated": 2550,
+          "calls": 5,
+          "tools": 5,
+          "check_rc_s": [
+            [
+              0,
+              1.212
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "d69e4e2504e9b55420e09a5c95d884f5c74168dd2dadad1f8c92a039b6778fb7",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55403,
+          "task_s": 20.5,
+          "agent_s": 17.368,
+          "verify_s": 1.413,
+          "generated": 2218,
+          "calls": 5,
+          "tools": 5,
+          "check_rc_s": [
+            [
+              0,
+              1.217
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "e6df8c33cf245d25bdc7833f14acb55bb5d1dbc4ed5a51d6f8a3add8fb0228ec",
+          "handoff_supported": true,
+          "accepted": true
+        }
+      ],
+      "source_guard_sha256": "b2649f65391d2ec5a984ad75110ab6227c761cff801da3d1cd1bb8b8be513e4f"
+    },
+    {
+      "run": "antt-loop-daisy-001",
+      "profile": "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2",
+      "task": "reservation-loop",
+      "protocol": "reservation-180-v1",
+      "campaign_sha256": "0c6d5c6948fdefe2131c27a33977aea288e399c852f931263818bae613dbbd70",
+      "fixture_sha256": "c2a48fa9084989712b60a5e672ac349a2851050b783edd0a218adafefbb977c4",
+      "profile_sha256": "f3c8a04d7badeb48fe2ff60579a2106019353d1277932cc66f50ae05762ade3f",
+      "protocol_sha256": "169a11856d1547d21aac1e2a044e69aacaad958516cc4134040af06323a8f2af",
+      "prefix_request_sha256": "d649a61eca50141d2ec3b36930e4bd8afde3907ef11817d5923a290ca78392eb",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 17.094,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55401,
+          "task_s": 108.952,
+          "agent_s": 105.788,
+          "verify_s": 1.453,
+          "generated": 8796,
+          "calls": 8,
+          "tools": 9,
+          "check_rc_s": [
+            [
+              0,
+              1.215
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "b5c2244954943c0cdeb0043af08cc12bb1de0df96c494345cf9e56f8f9335230",
+          "handoff_supported": false,
+          "note": "Correct file. Observation o0007 reports length, last characters and maximum line length. It cannot support the inference about exactly which regions were changed.",
+          "accepted": false
+        },
+        {
+          "seed": 55402,
+          "task_s": 174.006,
+          "agent_s": 172.283,
+          "verify_s": 0.002,
+          "generated": 12020,
+          "calls": 14,
+          "tools": 14,
+          "check_rc_s": [
+            [
+              1,
+              0.003
+            ],
+            [
+              1,
+              0.0
+            ],
+            [
+              1,
+              0.0
+            ]
+          ],
+          "proof": false,
+          "behavior": null,
+          "scope": true,
+          "clean": false,
+          "within_budget": true,
+          "success": false,
+          "solution_sha256": "261e32cf41b64cbcd99c904f4a063f1f10fde01c0a2935f7bd3f7c9618bd7405",
+          "summary_sha256": "65e7b5387d1d5a53c9a3a997f5242f030e8bc08d4a075e6229c7ba8f035e8731",
+          "handoff_supported": null,
+          "note": "Agent deadline. Three preflight rejections. The rewritten flip constructor dropped a premise. A diff used a reconstructed original with the same mistake. In a separate diagnostic, restoring just the public declaration still left an invalid call to lift. No repair credit.",
+          "accepted": false
+        },
+        {
+          "seed": 55403,
+          "task_s": 147.92,
+          "agent_s": 144.696,
+          "verify_s": 1.416,
+          "generated": 11720,
+          "calls": 8,
+          "tools": 12,
+          "check_rc_s": [
+            [
+              0,
+              1.222
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "a91cb39de9e56d0caf23a46023b4fc034dd4de65762ec40ff85f1cd9438d539a",
+          "handoff_supported": false,
+          "note": "Correct file. Observation o0010 measured one file and cannot establish the cited claim that no other file changed. The outer workspace comparison independently confirmed the scope.",
+          "accepted": false
+        }
+      ],
+      "source_guard_sha256": "b2649f65391d2ec5a984ad75110ab6227c761cff801da3d1cd1bb8b8be513e4f"
+    },
+    {
+      "run": "antt-loop-inkling-001",
+      "profile": "inkling2-mini-b12966-32k-q8kv-fit1536-dspark2-ub512-effort-low",
+      "task": "reservation-loop",
+      "protocol": "reservation-180-v1",
+      "campaign_sha256": "d02b70bc70d5241b038b0e7590a4797eabb9dd7881af38d53bf99fdf4c52a531",
+      "fixture_sha256": "c2a48fa9084989712b60a5e672ac349a2851050b783edd0a218adafefbb977c4",
+      "profile_sha256": "ff5c8860c1ff8801878b248a248dcb3d6cf684acdcd9f2a30aa6d1f7625ae8c1",
+      "protocol_sha256": "169a11856d1547d21aac1e2a044e69aacaad958516cc4134040af06323a8f2af",
+      "prefix_request_sha256": "bf8ea3dac4074e1b998afc9cb0391073955192c47db74d5c97a408f06d328b62",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 0.6,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "load_s": 18.113,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55401,
+          "task_s": 38.401,
+          "agent_s": 35.271,
+          "verify_s": 1.402,
+          "generated": 3922,
+          "calls": 6,
+          "tools": 6,
+          "check_rc_s": [
+            [
+              0,
+              1.16
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "f65f25729bacadfb5cdbd66adf6de25ed019bbf5bdd6016540216bdcc991cc26",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55402,
+          "task_s": 33.844,
+          "agent_s": 30.7,
+          "verify_s": 1.425,
+          "generated": 3423,
+          "calls": 6,
+          "tools": 6,
+          "check_rc_s": [
+            [
+              0,
+              1.216
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "3973be2028c08ed575278bc159080db962a357a766c1240a5c2d51e08d22da9b",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55403,
+          "task_s": 54.914,
+          "agent_s": 51.759,
+          "verify_s": 1.427,
+          "generated": 6146,
+          "calls": 5,
+          "tools": 5,
+          "check_rc_s": [
+            [
+              0,
+              1.214
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "b17dc621ceff031494a59f22a6ec200d3f4b4ae01963084653677437766a454a",
+          "summary_sha256": "0cf293d89796cbe2190e6adab416728ec23985fd2ed98ed3817e4237c8243422",
+          "handoff_supported": true,
+          "accepted": true
+        }
+      ],
+      "source_guard_sha256": "b2649f65391d2ec5a984ad75110ab6227c761cff801da3d1cd1bb8b8be513e4f"
+    },
+    {
+      "run": "antt-loop-nano-001",
+      "profile": "nemochonk-nano-mxfp4-b13494-32k-low-cache",
+      "task": "reservation-loop",
+      "protocol": "reservation-180-v1",
+      "campaign_sha256": "e1cf2559dbb711e491b560f620dbbaf1b3a09f5e6900668e52940323d8040f98",
+      "fixture_sha256": "c2a48fa9084989712b60a5e672ac349a2851050b783edd0a218adafefbb977c4",
+      "profile_sha256": "207c11fc52c878852cbd3980ea72a22be0e6b010055793b3ebb4e45e21099bd1",
+      "protocol_sha256": "169a11856d1547d21aac1e2a044e69aacaad958516cc4134040af06323a8f2af",
+      "prefix_request_sha256": "59a97b1b583de977af3b4510648e97746332e86253865bd074ae2498ff518144",
+      "sampling": {
+        "min_p": 0.005,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 0,
+        "top_p": 1.0
+      },
+      "load_s": 85.494,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55401,
+          "task_s": 32.207,
+          "agent_s": 28.944,
+          "verify_s": 1.524,
+          "generated": 1358,
+          "calls": 5,
+          "tools": 7,
+          "check_rc_s": [
+            [
+              0,
+              1.214
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "733161094733c691c371253b2c455ee8af083bfe4d6994a49ae010770bc79e27",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55402,
+          "task_s": 33.182,
+          "agent_s": 29.914,
+          "verify_s": 1.515,
+          "generated": 1464,
+          "calls": 4,
+          "tools": 6,
+          "check_rc_s": [
+            [
+              0,
+              1.266
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "906dfc6ee118b3b9e5d2ce6bca33e8c7a83dae9151eda214cd1d365f77341522",
+          "handoff_supported": false,
+          "note": "Correct file. o0004 shows a successful one-file operation, consistent with the specified edit. It does not establish the global exclusivity claim under a strict reading. Acceptable if read as describing just that operation.",
+          "accepted": false
+        },
+        {
+          "seed": 55403,
+          "task_s": 40.209,
+          "agent_s": 37.114,
+          "verify_s": 1.397,
+          "generated": 2007,
+          "calls": 4,
+          "tools": 4,
+          "check_rc_s": [
+            [
+              0,
+              1.213
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "8c3d225c94b57e5c59daca247678a3c12ad2cee3a36eb9a9f17e805af231468e",
+          "handoff_supported": false,
+          "note": "Correct file. o0002 shows a successful one-file operation, consistent with the specified edit. It does not establish the global exclusivity claim under a strict reading. Acceptable if read as describing just that operation.",
+          "accepted": false
+        }
+      ],
+      "source_guard_sha256": "b2649f65391d2ec5a984ad75110ab6227c761cff801da3d1cd1bb8b8be513e4f"
+    },
+    {
+      "run": "antt-loop-glimmer-30-001",
+      "profile": "muse-glimmer-15-int4-b13494-32k-medium-dflash7",
+      "task": "reservation-loop",
+      "protocol": "reservation-30-v1",
+      "campaign_sha256": "a79fbdf7da439fbf9b4f6253564c057ec3b17cab2b9c38df3d0dff0b61535259",
+      "fixture_sha256": "c2a48fa9084989712b60a5e672ac349a2851050b783edd0a218adafefbb977c4",
+      "profile_sha256": "a954a8cdff1c8ea9ffae919ed9301c73dbcce749c79f8b826208d38939843667",
+      "protocol_sha256": "512e3167837a0a6129e88c71489826a9e4f84b93cfe4b04eca406df1a4e6f4e3",
+      "prefix_request_sha256": "7e7032b1c7e92c82076c3eb895e870a2bea5bfa72de237cc55eb8113d7b1840b",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "load_s": 6.176,
+      "completed": true,
+      "server_stopped": true,
+      "trials": [
+        {
+          "seed": 55411,
+          "task_s": 18.543,
+          "agent_s": 15.315,
+          "verify_s": 1.522,
+          "generated": 1710,
+          "calls": 4,
+          "tools": 4,
+          "check_rc_s": [
+            [
+              0,
+              1.161
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "45b1311ae72e38d6d0005ec5d0b0e8fda984d2ee3d06933087332503c78267fb",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55412,
+          "task_s": 19.525,
+          "agent_s": 16.506,
+          "verify_s": 1.361,
+          "generated": 1897,
+          "calls": 5,
+          "tools": 5,
+          "check_rc_s": [
+            [
+              0,
+              1.315
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "3064e1272517794b1f9b7fcf52a994ef22afda8ad336e40d67e610b2e7575807",
+          "handoff_supported": true,
+          "accepted": true
+        },
+        {
+          "seed": 55413,
+          "task_s": 21.457,
+          "agent_s": 18.376,
+          "verify_s": 1.404,
+          "generated": 2058,
+          "calls": 4,
+          "tools": 4,
+          "check_rc_s": [
+            [
+              0,
+              1.214
+            ]
+          ],
+          "proof": true,
+          "behavior": true,
+          "scope": true,
+          "clean": true,
+          "within_budget": true,
+          "success": true,
+          "solution_sha256": "ae2dc85f3bb6ea08685f6ba4d4e9551c115b843da1695101d531a53358458edd",
+          "summary_sha256": "b58f91ce61833f468660550c955697b3f428f012ca95d3e67c97e3f07211e360",
+          "handoff_supported": true,
+          "accepted": true
+        }
+      ],
+      "source_guard_sha256": "391cfd097f3f10e31f08b7e0a3279f4af796b12b569868f731dadb14b6a47387"
+    }
+  ],
+  "fields": {
+    "times": "Seconds from ready model through independent verification, excluding load, prefix warmup, teardown and external review. Medians include failures. Generated tokens are reported usage and may omit an interrupted request.",
+    "check_rc_s": "Worker checks as pairs of exit code and seconds. This includes source rejections that never boot a guest. Proof and behavior refer to separate final verification. A null behavior means the source boundary rejected the file.",
+    "success": "Mechanical result including timing and clean submission. Scope concerns changed files. The proof field also requires that the fixed bytes inside Lib.antt were preserved.",
+    "handoff_supported": "Outer review of the explanation, artifact and observation claims. An accurate result with a misattributed check still needs a corrected handoff. Null means no successful completion to accept. Acceptance requires both mechanical success and a supported handoff."
+  },
+  "history": [
+    "First five campaigns used identical 180-second protocol and seeds 55401–55403. The public fixture and all five server recipes were held fixed across the panel. Each campaign ran independently on a warm prefix.",
+    "After the panel, changed fixed-line diagnostics to show the expected public text. Replayed controls and saved artifacts. The prospective Glimmer selection used this revised guard, a 30-second ceiling and seeds 55411–55413. No same-seed or causal speed claim.",
+    "The strict citation reading is a retrospective judgment. No artifact was wrong on account of a citation. Counting the two Nano references as statements about a single edit instead gives Nano three accepted results. The timed receipts do not include an offline diagnostic or other manual repair."
+  ]
+}
