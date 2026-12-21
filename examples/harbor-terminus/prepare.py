@@ -40,6 +40,16 @@ CONTROL_FILE = {
 }
 
 
+def sqlite_path_export(output="/app/.lab-path-sqlite3"):
+    """Collect inside the agent only. A build outside PATH stays uninstalled."""
+    return (
+        f'set -eu; out={shlex.quote(output)}; '
+        'test ! -e "$out"; test ! -L "$out"; '
+        'if exe=$(command -v sqlite3) && test -f "$exe" && test -x "$exe"; then '
+        'printf "%s\\n" "$exe"; cp -L -- "$exe" "$out"; sha256sum "$out"; fi'
+    )
+
+
 def offline_manifest(config, task, image_tag="1"):
     parsed = tomllib.loads(config)
     upstream = parsed["environment"]["docker_image"]
@@ -437,6 +447,36 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
             f"RUN python -m pip download --no-cache-dir --only-binary=:all: --dest /opt/wheels {wheels}\n"
             "ENV PIP_NO_INDEX=1 PIP_FIND_LINKS=/opt/wheels\n"
         )
+    if task == "sqlite-with-gcov":
+        # Match the oracle toolchain offline, without supplying a working CLI.
+        oracle = dest / "solution/solve.sh"
+        script = oracle.read_text()
+        for command in (
+            "apt-get update",
+            "apt-get install -y fossil",
+            "DEBIAN_FRONTEND=noninteractive apt-get -y install tzdata",
+            "apt-get install -y gcc jimsh tclsh make",
+        ):
+            if script.splitlines().count(command) != 1:
+                raise ValueError("Unexpected SQLite oracle setup")
+            script = script.replace(command + "\n", "")
+        oracle.write_text(script)
+        agent_dependencies = (
+            "RUN ! command -v sqlite3 && cd /app && "
+            "sha256sum -c vendor/sqlite-fossil-release.tar.gz.sha256\n"
+            # Keep system directories root-owned. Only the task account needs
+            # a persistent install location. System commands take precedence.
+            "RUN install -d -o 10001 -g 10001 -m 755 /opt/local-bin\n"
+            "ENV PATH=\"$PATH:/opt/local-bin\"\n"
+        )
+        # Harbor filters symlinks outside a transferred tree. Restore only
+        # the executable collected from an actual PATH lookup in the agent.
+        verifier = (
+            "#!/bin/bash\n"
+            "if test -f /app/.lab-path-sqlite3 && test -x /app/.lab-path-sqlite3; then\n"
+            "  install -m 755 /app/.lab-path-sqlite3 /usr/local/bin/sqlite3 || exit 1\n"
+            "fi\n" + verifier
+        )
     if task == "chess-best-move":
         # Ubuntu's externally managed Python already has the board renderer.
         # Move the pinned oracle installs to build time for every offline solver.
@@ -469,6 +509,8 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
             "RUN --network=none R CMD INSTALL /tmp/bnlearn.tar.gz && rm /tmp/bnlearn.tar.gz\n"
         )
     verifier_setup = ""
+    if task == "sqlite-with-gcov":
+        verifier_setup = "RUN ! command -v sqlite3 && test ! -e /app/sqlite\n"
     if task == "headless-terminal":
         verifier_setup = (
             "RUN apt-get update && apt-get install -y --no-install-recommends vim "

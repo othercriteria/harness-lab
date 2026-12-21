@@ -27,6 +27,7 @@ from prepare import (
     THREAD_VARIABLES,
     add_exact_preparation_argument,
     check_preparation_reuse,
+    sqlite_path_export,
 )
 from sampling_receipt import record_sampling
 from worker_profile import (
@@ -529,7 +530,21 @@ async def run_trial(root, args, parser):
             raise RuntimeError("Agent setup or isolation check failed")
 
     async def finish_agent(event):
-        trial.agent_environment.resources.finish()
+        try:
+            if task == "sqlite-with-gcov":
+                transfer = await trial.agent_environment.exec(
+                    command=sqlite_path_export(), timeout_sec=10
+                )
+                (directory / "path-transfer.json").write_text(
+                    json.dumps(
+                        {"returncode": transfer.return_code, "output": transfer.stdout},
+                        indent=2,
+                    )
+                )
+                if transfer.return_code:
+                    raise RuntimeError("Unable to collect the SQLite PATH entry")
+        finally:
+            trial.agent_environment.resources.finish()
 
     if not native:
         trial.add_hook(TrialEvent.AGENT_END, finish_agent)

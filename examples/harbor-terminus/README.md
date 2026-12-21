@@ -276,6 +276,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 
 | Question | Examples and measurements |
 | --- | --- |
+| Does the installed binary actually generate coverage? | [SQLite, unprivileged installs and stale counters](sqlite-with-gcov.md) |
 | What changes when nine runs all pass? | [Four models modernize a climate analysis script](climate.md) |
 | Does the benchmark's own solution predict the right tokens? | [GPT-2 in under 5,000 bytes](gpt2-codegolf.md) |
 | Does a submitted program read the supplied model weights? | [MNIST CLI and changed weights](pytorch-model-cli.md) |
