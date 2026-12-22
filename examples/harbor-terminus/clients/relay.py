@@ -18,6 +18,10 @@ VERSIONS = {
     "rlm": DSPY,
 }
 PROBE = "pwd; id -u; test ! -e /tests && test ! -e /solution && echo isolated"
+RLM_PROBE = (
+    "for cmd in cat mkdir dirname ls find head grep; do "
+    'command -v "$cmd" >/dev/null || exit 127; done; ' + PROBE
+)
 TREE = "find . -maxdepth 3 -type f | head -200"
 
 
@@ -108,7 +112,7 @@ def scripted(runner, body, n):
     if runner == "rlm":
         if n == 1:
             message["content"] = (
-                f"<plan>\nCheck workspace\n</plan>\n<code>\nprint(exec_command({PROBE!r}))\n"
+                f"<plan>\nCheck workspace\n</plan>\n<code>\nprint(exec_command({RLM_PROBE!r}))\n"
                 'answers=llm_query_batched(["one","two"])\n'
                 'assert answers == ["one","two"]\n'
                 'SUBMIT(solution="Control complete")\n</code>'
@@ -216,8 +220,10 @@ class Relay:
             or self.tools >= self.agent.tool_limit
         ):
             raise ValueError("Invalid command or task tool limit")
-        if self.agent.control and command not in (TREE, PROBE):
-            raise ValueError("Unexpected scripted command")
+        if self.agent.control:
+            expected = (TREE, RLM_PROBE) if self.agent.client == "rlm" else (PROBE,)
+            if self.tools >= len(expected) or command != expected[self.tools]:
+                raise ValueError("Unexpected scripted command")
         seconds = min(30, int(self.deadline - time.monotonic()) - 1)
         if seconds < 1:
             raise TimeoutError("Client deadline")
@@ -231,10 +237,10 @@ class Relay:
             text += f"\n[exit: {packet.get('stopped_by') or packet['returncode']}]"
         if (
             self.agent.control
-            and command == PROBE
+            and command != TREE
             and text.splitlines()[-2:] != ["10001", "isolated"]
         ):
-            raise ValueError("Unexpected workspace identity or boundary")
+            raise ValueError("Unexpected workspace identity, boundary or missing command")
         self.record(
             message="Task Bash",
             tool_calls=[

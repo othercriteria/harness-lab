@@ -59,13 +59,6 @@ def search_content(pattern: str, path: str = ".", file_glob: str = "") -> str:
     )
 
 
-def apply_patch(patch: str) -> str:
-    """Apply a unified diff in the task."""
-    return exec_command(
-        f"printf %s {shlex.quote(patch)} | patch -p1 --no-backup-if-mismatch"
-    )
-
-
 def mcp(data):
     method = data["method"]
     if method == "initialize":
@@ -257,7 +250,6 @@ def rlm(origin, model, instruction):
             list_directory,
             find_files,
             search_content,
-            apply_patch,
         ],
         interpreter_factory=RemoteTaskInterpreter,
         history_processor=recent_history,

@@ -198,8 +198,11 @@ class ClientTests(unittest.TestCase):
             "docker_tool",
             return_value=dict(stdout="0\nisolated\n", stderr="", returncode=0),
         ):
+            obj.shell(relay.TREE)
             with self.assertRaises(ValueError):
-                obj.shell(relay.PROBE)
+                obj.shell(relay.TREE)
+            with self.assertRaises(ValueError):
+                obj.shell(relay.RLM_PROBE)
         with self.assertRaises(RuntimeError):
             obj.finish("done")
 
@@ -239,7 +242,7 @@ class ClientTests(unittest.TestCase):
         ):
             obj.shell(relay.TREE)
             obj.chat(data)
-            obj.shell(relay.PROBE)
+            obj.shell(relay.RLM_PROBE)
         with self.assertRaises(RuntimeError):
             obj.finish("Control complete")
         for word in ("two", "one"):
