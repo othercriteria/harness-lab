@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 542" width="1020" height="542"
+     role="img" aria-labelledby="title description">
+  <title id="title">Where a delegated Worker job runs</title>
+  <desc id="description">On one Linux workstation the controller calls a local model server, launches commands and checks in separate Bubblewrap sandboxes, and writes to the experiment store. Observatory reads those records on loopback. Only the controller connects to the model. The command sandbox sees selected files and the verifier receives a sealed candidate and private checks.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#465d73"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #17324b }
+      .heading { font-size: 24px; font-weight: 700 }
+      .tag { font-size: 14px; font-weight: 700; letter-spacing: 1.3px; fill: #325f88 }
+      .name { font-size: 20px; font-weight: 700 }
+      .detail { font-size: 17px; fill: #334e66 }
+      .link { font-size: 16px; fill: #324f67; text-anchor: middle }
+      .host { fill: #fff; stroke: #8da9c4; stroke-width: 1.5 }
+      .sandbox { fill: #effaf6; stroke: #267560; stroke-width: 2; stroke-dasharray: 7 4 }
+      .sandbox-tag { fill: #16634c }
+      .line { fill: none; stroke: #465d73; stroke-width: 2.4; marker-end: url(#arrow) }
+      .both { marker-start: url(#arrow) }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="1016" height="538" rx="19" fill="#f2f6fb" stroke="#b3c7db" stroke-width="2"/>
+  <text x="36" y="46" class="heading">Operator workstation</text>
+  <text x="984" y="45" text-anchor="end" class="tag">LINUX  /  NATIVE DELEGATION</text>
+  <path d="M36 66H984" stroke="#cad9e8"/>
+
+  <g transform="translate(36 92)">
+    <rect class="host" width="246" height="134" rx="12"/>
+    <text x="18" y="29" class="tag">LOCAL GPU</text>
+    <text x="18" y="61" class="name">Model server</text>
+    <text x="18" y="91" class="detail">Local inference</text>
+    <text x="18" y="114" class="detail">with pinned weights</text>
+  </g>
+  <g transform="translate(387 92)">
+    <rect width="246" height="134" rx="12" fill="#173d61"/>
+    <text x="18" y="29" class="tag" style="fill:#b8dafa">HOST PROCESSES</text>
+    <text x="18" y="61" class="name" style="fill:white">Lab controller</text>
+    <text x="18" y="91" class="detail" style="fill:white">Delegate, Worker loop</text>
+    <text x="18" y="114" class="detail" style="fill:white">and model client</text>
+  </g>
+  <g transform="translate(738 92)">
+    <rect class="host" width="246" height="134" rx="12"/>
+    <text x="18" y="29" class="tag">DISK</text>
+    <text x="18" y="61" class="name">Experiment store</text>
+    <text x="18" y="91" class="detail">Packages, traces,</text>
+    <text x="18" y="114" class="detail">patches and verdicts</text>
+  </g>
+  <path class="line both" d="M286 160H383"/>
+  <text x="334" y="146" class="link">Prompts</text>
+  <text x="334" y="185" class="link">Replies</text>
+  <path class="line" d="M633 160H734"/>
+  <text x="685" y="146" class="link">Records</text>
+
+  <path class="line both" d="M444 230V280H159V359"/>
+  <text x="302" y="268" class="link">Commands and output</text>
+  <text x="302" y="305" class="link">Selected files and edits</text>
+  <path class="line both" d="M557 230V359"/>
+  <text x="626" y="276" class="link">Candidate</text>
+  <text x="626" y="301" class="link">and verdict</text>
+  <path class="line" d="M861 226V359"/>
+  <text x="915" y="299" class="link">Evidence</text>
+
+  <g transform="translate(36 363)">
+    <rect class="sandbox" width="246" height="144" rx="12"/>
+    <text x="18" y="30" class="tag sandbox-tag">BUBBLEWRAP</text>
+    <text x="18" y="65" class="name">Worker commands</text>
+    <text x="18" y="98" class="detail">Disposable workspace</text>
+    <text x="18" y="122" class="detail">No network access</text>
+  </g>
+  <g transform="translate(387 363)">
+    <rect class="sandbox" width="246" height="144" rx="12"/>
+    <text x="18" y="30" class="tag sandbox-tag">BUBBLEWRAP</text>
+    <text x="18" y="65" class="name">Verifier</text>
+    <text x="18" y="98" class="detail">Sealed candidate</text>
+    <text x="18" y="122" class="detail">and private checks</text>
+  </g>
+  <g transform="translate(738 363)">
+    <rect class="host" width="246" height="144" rx="12"/>
+    <text x="18" y="30" class="tag">LOOPBACK HTTP</text>
+    <text x="18" y="65" class="name">Observatory</text>
+    <text x="18" y="98" class="detail">Live activity and</text>
+    <text x="18" y="122" class="detail">recorded runs</text>
+  </g>
+</svg>

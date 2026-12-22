@@ -117,39 +117,13 @@ sequenceDiagram
 
 ## Where does the code run?
 
-The Lab keeps the model connection and the run record outside the workspace
-where the agent runs commands. The native path uses Bubblewrap for repository
-jobs and ladder tasks. The Harbor comparisons use offline Docker containers.
-In both paths, a separate environment checks the submitted files.
+For a **native assignment**, the Worker loop lives on the operator’s host. Only its commands run in the workspace sandbox. The controller holds the model connection and transfers a sealed candidate to the Verifier. Neither sandbox needs access to your original checkout.
 
-```mermaid
----
-config:
-  flowchart:
-    rankSpacing: 28
-    nodeSpacing: 28
-    padding: 9
----
-flowchart TB
-    accTitle: Where the model, commands and checks run
-    accDescr: A controller talks to a local model server and routes tools to an isolated workspace. The Lab transfers selected files to a separate checker. Observatory reads the recorded trace and verdict.
-    loop["Controller<br/>Coding harness and Lab adapter"]
-    loop -.->|trace| records[("Run records")]
-    loop <-->|tool calls| task["Disposable workspace<br/>Agent commands"]
-    loop <-->|inference| model["Local model server"]
-    task -->|selected files| checks["Separate evaluator<br/>Private checks"]
-    checks -.->|verdict| records
-    records --> ui["Observatory"]
-```
+![Native deployment on one Linux workstation. The controller talks to the GPU server, runs commands and checks in separate Bubblewrap sandboxes and records the evidence that Observatory serves on loopback.](docs/native-architecture.svg)
 
-**What does a harness name mean here?** Worker is our coding harness.
-For [Harbor comparisons](examples/harbor-terminus/README.md#which-harness-ran),
-we also run [mini-SWE-agent with remote Bash](examples/harbor-terminus/mini.md),
-[DSPy RLM and two OpenCode versions in isolated clients](examples/harbor-terminus/clients.md),
-upstream pi with a Lab extension and Harbor’s Terminus-2 with
-either its usual terminal loop or an explicit Lab variant. Tool access,
-context settings and recovery can change the outcome. Compare the recorded
-configurations before attributing a difference to the model.
+The dashed boxes are separate sandboxes. A fresh namespace runs each Worker command against the same working files. The private checks stay on the Verifier side. The [experiment store](docs/review-disclosure.md) can retain source text, including in prompts and command output, after the sandboxes are gone.
+
+For **Harbor benchmarks**, offline Docker containers replace the two sandboxes in the diagram. The controller still owns the model connection. The pi CLI runs on the host with a Lab extension. [DSPy RLM and OpenCode](examples/harbor-terminus/clients.md) run in a third container and reach the task through a host relay. [Worker and mini-SWE-agent](examples/harbor-terminus/mini.md) share an upstream loop but use different tools and context management. Terminus-2 uses a persistent terminal. [Check the runner and any Lab modifications](examples/harbor-terminus/README.md#which-harness-ran) before comparing results.
 
 ## License
 
