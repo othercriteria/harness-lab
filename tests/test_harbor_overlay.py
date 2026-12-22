@@ -17,6 +17,18 @@ resources = import_module("examples.harbor-terminus.container_resources")
 
 
 class HarborOverlayTests(unittest.TestCase):
+    def test_pmars_transfers_source_marker_and_installed_executable(self):
+        task = "build-pmars"
+        source, binary = prepare.TASKS[task]["artifacts"]
+        self.assertEqual(source, "/app/pmars-0.9.4")
+        self.assertEqual(binary, "/usr/local/bin/pmars")
+        marker = prepare.CONTROL_FILE[task]
+        self.assertEqual(Path("/app", marker).parent, Path(source))
+        probe = import_module("examples.harbor-terminus.control_probe").PROBES[task]
+        self.assertIn("apt-get source pmars", probe.setup)
+        self.assertIn("sha256sum " + binary, probe.received)
+        self.assertIn("command -v pmars", probe.check)
+
     def test_sqlite_export_requires_a_path_entry_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
@@ -1390,6 +1402,7 @@ class AccountControls(unittest.TestCase):
             ("fix-git", "a" * 40),
             ("merge-diff-arc-agi-task", "a" * 40 + "\n" + "b" * 40),
             ("sqlite-with-gcov", "c" * 64),
+            ("build-pmars", "e" * 64),
             ("pytorch-model-cli", "d" * 64),
         ):
             with self.subTest(task=task):

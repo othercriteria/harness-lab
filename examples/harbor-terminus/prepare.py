@@ -447,6 +447,15 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
             f"RUN python -m pip download --no-cache-dir --only-binary=:all: --dest /opt/wheels {wheels}\n"
             "ENV PIP_NO_INDEX=1 PIP_FIND_LINKS=/opt/wheels\n"
         )
+    if task == "build-pmars":
+        oracle = dest / "solution/solve.sh"
+        script = oracle.read_text()
+        start = "# Enable deb-src for stable"
+        end = "# Fetch Debian's pmars source"
+        if script.count(start) != 1 or script.count(end) != 1 or script.index(start) >= script.index(end):
+            raise ValueError("Unexpected pMARS oracle bootstrap")
+        oracle.write_text(script[:script.index(start)] + script[script.index(end):])
+        agent_dependencies = Path(__file__).with_name("pmars-source.Dockerfile").read_text()
     if task == "sqlite-with-gcov":
         # Match the oracle toolchain offline, without supplying a working CLI.
         oracle = dest / "solution/solve.sh"

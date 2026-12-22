@@ -66,6 +66,15 @@ PROBES = {
         " && git -C repo switch -qc harbor-control lab-first",
         bundles=True,
     ),
+    "build-pmars": executable_probe(
+        "debian-source-install",
+        "! command -v pmars && apt-get source pmars >/tmp/source.log 2>&1"
+        " && test -f pmars-0.9.4/src/Makefile && test -d pmars-0.9.4/debian"
+        " && install -m 755 /bin/false /usr/local/bin/pmars",
+        "/usr/local/bin/pmars",
+        "/usr/local/bin/pmars",
+        'test "$(command -v pmars)" = /usr/local/bin/pmars',
+    ),
     "sqlite-with-gcov": executable_probe(
         "path-install",
         "! command -v sqlite3 && ln -s /bin/false /opt/local-bin/sqlite3",
