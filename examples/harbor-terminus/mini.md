@@ -1,5 +1,80 @@
 # What does a Bash-only agent give up?
 
+Worker and the Bash-only comparison now use the same
+[mini-SWE-agent 3.1.0](https://pypi.org/project/mini-swe-agent/3.1.0/) loop.
+They give control of the message history to different components.
+
+- **Worker** selects upstream `full`. The Lab can still mask observations,
+  checkpoint and reset the live history. There is no second summarizer.
+- **Mini** selects upstream `compact`. At an estimated 70% of the 32,768-token
+  window, it asks Glimmer for a summary with tools disabled. A successful
+  summary replaces earlier work in the next request, keeping the system
+  prompt, task and workspace. Both summary and action calls count toward the
+  same request and time limits.
+
+Inspect `agent/mini/settings.json` for the context policy and
+`agent/mini/outcome.json` for summary requests and completed compactions.
+The native trajectory keeps the full history. The controller expands nested
+summary exchanges for Harbor’s ATIF converter so their token use is visible.
+
+## What changed with 3.1.0
+
+Glimmer earned reward 1 on all four attempts in the paired panel.
+Only three submitted. On `cancel-async-tasks`, mini already had a working
+file when it ran out of room to summarize. [Panel and follow-up receipts](../../results/harbor-mini-31.json)
+keep the original outcome and the later diagnostic separate.
+
+| Task and seed | Runner | Requests | Output tokens | Agent | Verifier | Completion |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Coq, 55701 | mini | 7 | 1,886 | 19.3 s | 6.7 s | Submitted |
+| Coq, 55701 | Worker | 8 | 1,462 | 15.0 s | 6.7 s | Submitted |
+| Async, 55702 | Worker | 12 | 9,036 | 93.1 s | 20.0 s | Submitted |
+| Async, 55702 | mini at 90% | 17 | 21,241 | 246.0 s | 20.1 s | Context overflow |
+
+Both Coq objects and fresh builds passed the [kernel and assumptions checks](check_proof.sh).
+On async, both used `TaskGroup`. Worker bounded the number of workers.
+Mini created a task for each job behind a semaphore. We independently
+confirmed that both ran five jobs with a peak of two. Under `asyncio.run`,
+both finished awaited cleanup for the two active jobs on SIGINT without
+starting the three waiting jobs.
+
+Two exploratory checks exposed a tradeoff beyond the benchmark. With a
+bare `run_until_complete` caller, mini’s temporary SIGINT handler allowed
+cleanup to finish before control returned. Worker’s caller still had to
+drain pending work. Mini also mistook a custom handler with a `main_task`
+keyword for Python’s own handler and replaced it during the job. Both
+restored the prior handler. The public brief leaves the caller unspecified.
+
+At upstream’s 90% threshold, request 15 used 31,400 input tokens and
+generated 1,368 tokens without returning a summary. Mini kept the history
+and ran another command. Request 17 needed 33,299 input tokens and the
+backend rejected it. The table counts all dispatches and sums 16 metered
+responses, including the empty summary missing from that run’s ATIF.
+Current traces preserve skipped summaries and identify explicit context
+rejections as limit stops.
+
+Replaying the original history through the upstream estimator puts the
+70% trigger before request 9 instead of request 15. This leaves more room
+for a summary, though a single long turn can still fill the window.
+
+### Earlier compaction on the same task
+
+We repeated only mini on async at 70%. It submitted and earned reward 1
+in 380.4 s of agent time plus 20.1 s for verification. Its 21 requests
+generated 30,448 tokens. A single 6,029-token response consumed much of
+the reserve. The summary reached the length limit after 3,856 tokens,
+partway through the final section. Upstream accepted the partial text.
+The next prompt used 5,133 tokens. Mini then wrote a worker pool with
+explicit cleanup waits and passed both exploratory checks as well.
+
+Keep 70% for this profile as a working setting. Both attempts used seed
+55702, but a directory timestamp differed in the first observation and
+the actions diverged on request 2. This is evidence of a working recovery
+path. It cannot isolate the threshold’s effect on the solution or establish
+a reliable speed ranking. [Follow-up on truncated summaries](https://github.com/othercriteria/harness-lab/issues/557)
+
+## Original 2.4.6 comparison
+
 Glimmer solved both familiar Terminal-Bench 2.1 tasks with either harness.
 Use mini as a cheap comparison on new text tasks, especially when Worker
 spends time managing observations or preparing a handoff. Keep Worker for
@@ -28,7 +103,7 @@ exists, with no execution method. All scored attempts used that correction.
 The runner selector was consolidated after the panel and rehearsed again
 with the CPU control.
 
-## What the score misses
+### What the original scores miss
 
 - **`prove-plus-comm`.** Both wrote proofs by induction using `plus_n_O`
   and `plus_n_Sm`. The [independent audit](check_proof.sh) checked the
@@ -47,16 +122,16 @@ with the CPU control.
   Neither Worker run needed a context reset. This panel exercised clipping,
   leaving long-context recovery an open comparison.
 
-## Reproduce the comparison
+## Run the current comparison
 
 Use the [Harbor setup](README.md#set-up-a-task-by-name) for
-`prove-plus-comm` and `log-summary-date-ranges`. Keep the Lab and Harbor
+`prove-plus-comm` and `cancel-async-tasks`. Keep the Lab and Harbor
 Python environments separate. With the setup variables still set, rehearse
 mini on each task before committing GPU time. Use fresh trial names on repeat.
 
 ```sh
 profile=muse-glimmer-15-int4-b13494-32k-high-dflash7
-for task in prove-plus-comm log-summary-date-ranges; do
+for task in prove-plus-comm cancel-async-tasks; do
   env -i PATH="$PATH" HOME="$HARBOR_SMOKE_ROOT/controller-home" \
     HARBOR_SMOKE_ROOT="$HARBOR_SMOKE_ROOT" HARBOR_TELEMETRY=0 \
     LITELLM_LOCAL_MODEL_COST_MAP=True \
@@ -76,20 +151,18 @@ checks transfer into the separate verifier.
 
 In the [restoring launch](README.md#run-one-warm-attempt-per-task), replace
 the final `prove-plus-comm worker` arguments with
-`prove-plus-comm mini --profile "$profile" --seed 54901`. Use a new
+`prove-plus-comm mini --profile "$profile" --seed 55701`. Use a new
 label for each attempt. Substitute `worker` for the matched control and
-use seed 54902 for the logs pair. Only this text Glimmer profile is admitted
+use seed 55702 for the async pair. Only this text Glimmer profile is admitted
 for mini. Observatory labels it **mini-SWE-agent (Lab)**. Inspect the
 converted `agent/trajectory.json` and the original `agent/mini/native.json`.
 Raw chat, timing, tool requests, pre-clipping outputs and completion status
 are retained under `agent/mini/`.
 
-## What ran
+## Harness boundary
 
-We pinned [mini-SWE-agent 2.4.6](https://pypi.org/project/mini-swe-agent/2.4.6/)
-to compare Worker with the upstream version it builds on.
-[3.1.0](https://pypi.org/project/mini-swe-agent/3.1.0/) was available
-at design time. This study says nothing about that release.
+To reproduce the original logs pair, use [the 2.4.6 checkout](https://github.com/othercriteria/harness-lab/tree/aff22b1/examples/harbor-terminus)
+and its locked environment. Keep the two panels separate.
 
 [The controller](harbor_mini.py) uses the same verified task container
 as Worker. [The loop](mini_loop.py) runs upstream `DefaultAgent` with the
@@ -109,8 +182,8 @@ characters. The outer shell supervisor stops a command above 128 KiB.
 The Lab enforces 32,768 command bytes and a 30-second tool ceiling for mini.
 Worker defaults to 10 seconds with extensions up to 120 seconds.
 
-Both used a 32,768-token context, high reasoning effort, identical sampler
-settings, a 900-second agent ceiling and 256 model requests. Worker also
+Both harnesses used a 32,768-token context, high reasoning effort, identical sampler
+settings, a 900-second agent ceiling and a 256-request limit. Worker also
 bounds tool calls at 256 and generated tokens at 196,608. Mini can issue
 multiple commands per turn and has no additional cumulative token cap or
 checkpoint recovery. The sampler receipts matched all scored requests and

@@ -1,0 +1,382 @@
+{
+  "shared": {
+    "base": "aff22b104582322ab415be406496d0deda1afb96",
+    "harbor": "0.30.0",
+    "mini": "3.1.0",
+    "mini_yaml_sha256": "b539a8965f5bf41dd0f32daafa5d2db22581923d13812fa378fd09569b9d6b0c",
+    "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+    "backend": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+    "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"high\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--log-verbosity",
+      "4",
+      "--spec-type",
+      "draft-dflash2",
+      "--spec-draft-n-max",
+      "7",
+      "--spec-draft-ngl",
+      "all"
+    ],
+    "sampler": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 1.0,
+      "top_k": 64,
+      "top_p": 0.95
+    },
+    "services_restored": true,
+    "async_probe_sha256": "d80044f19b3985a9162bae5dabe489bb325e8df78337f44eef0924f7ad3f59bd",
+    "scope": "Familiar development tasks. One requested seed per pair. No ranking. Historical controls and prior 2.4.6 results stay separate.",
+    "source_note": "Both panels used the listed base revision plus working changes. Consult each freeze and adapter hashes for the tested bytes.",
+    "exploratory_probe_sha256": "83cf87c4740083ea05c8ea65fce18c06658501dd64b477a40f480bd23b716c3c"
+  },
+  "paired": {
+    "panel": "harbor-mini31-001",
+    "freeze_sha256": "259778e8ed0c670c435fb4ae9f72b3692d7f7bd5448eab67b9177936b562402e",
+    "adapters_sha256": {
+      "examples/harbor-terminus/harbor_mini.py": "827cad5bd74ba096325ee7ec37a468f5eae92bd80f73e1d5fab7cfc039933692",
+      "examples/harbor-terminus/mini_loop.py": "38c41f6963677f4621400a60b4d6642bdff8e9898c725fa4ee37ac394d7782f6",
+      "examples/harbor-terminus/sampling_receipt.py": "e550310ddd4fbcb5c111c5b2fdb2e0f7953788b592fdd585711ba8b421dbd2f4",
+      "examples/harbor-terminus/worker_profile.py": "65ff74f0c926edd71dd2a59e9f737105d87680be7549f260633223e55c6a81f4",
+      "examples/harbor-terminus/worker_loop.py": "7274d275bacb0c665300a0f9d84cd4e9e506fde7ec30276754c67abff7c3afc4",
+      "examples/harbor-terminus/trial.py": "d205202b365775ce118cb509ddc6a12a6894337b361e1ac9383dbf018c5c6e94",
+      "examples/harbor-terminus/pair.py": "85668ff0196a78a9e785642b2cd48a8fa5d02eb68f460b250d9546c7420b3917",
+      "harness_lab/runtime/protocol.py": "57c53be642fd179252376271fb62a7750b98384ca31ea2101f307da0d7cce653",
+      "harness_lab/runtime/mini_bootstrap.py": "f831251afbb0fa094e45a7f110b33a164c5369bb5c8f1aeba7c5eabbdcfc4d06",
+      "harness_lab/runtime/trial.py": "ee1442487820e8221519ceeffce59f718406796aa8d6573c2e6a75ff2ecf7066",
+      "uv.lock": "fbbbee4db046c6b3591667e3431096e77b529c0ec9d81e173f53f60baa4355ed"
+    },
+    "design": "# Shared mini-SWE-agent 3.1.0 development pairs\nGlimmer high 32K DFlash7, one warmup per backend. Same seed and upstream agent deadline per pair. First mini then Worker on Coq, reverse on cancel-async-tasks. No automatic retries. Preserve incomplete outcomes. Compare upstream reward, separate submission, actions and verification, generated volume, elapsed phases and reset or clipping pressure. Mini uses upstream CompactContext at 90%, tool-free summaries counting against requests, stock mini.yaml and observation, unprivileged Bash only, 30 s tool timeout. Worker uses FullContext with Lab recovery. Familiar tasks, no general ranking. Independently recheck Coq and async artifacts.\n",
+    "controls": {
+      "prove-plus-comm": {
+        "hx-prove-plus-comm-oracle-01": "039de6eec629ca395545705b28c51d2dcc8ccb636232816194747311868fb6e3",
+        "hx-prove-plus-comm-nop-01": "57c1f376552c5652c8f9d0dbe869dfb780984ae59709425332ac06869f05b0ba",
+        "hx-prove-plus-comm-worker-control-01": "13ac0d9fedb756764ccb86d025143801df47f47ec82a3d80588993c948da0aa5",
+        "hx-prove-plus-comm-mini-control-01": "929afc5fa21e313a38551a15adba6f938e839d5e3e63d06cbcc4375f2aefca94"
+      },
+      "cancel-async-tasks": {
+        "hx-cancel-async-tasks-oracle-01": "719470d7aac4edef909576653fc55ab9d16e3ce381af823a95633f6aaefd8bae",
+        "hx-cancel-async-tasks-nop-01": "aaa2d6a5d40c4047890d01fe55c13cab2b6dc3a6b75e65b8dfb9784465f111c6",
+        "hx-cancel-async-tasks-worker-control-01": "f88cfc8f907edbb0517d3e679e54385992a0f041acbcaffa85583b4ccebeee6f",
+        "hx-cancel-async-tasks-mini-control-01": "37e0638f30906c7ff0aaae151ff186d4a8e3a761e8986026c6bfbaef8651b38a"
+      }
+    },
+    "attempts": [
+      {
+        "trial": "h549-prove-plus-comm-mini-55701",
+        "runner": "mini",
+        "seed": 55701,
+        "task_checksum": "e8f517b161a50706fbb656ddb30977e92fa7ee819c848ba101f4e5e728ed483b",
+        "result_sha256": "a188ff632d5e499cfd0449f98089939fa6cc820f5cf644c21842301eb59e3085",
+        "reward": 1,
+        "exit": "Submitted",
+        "requests": 7,
+        "tools": 7,
+        "max_stdout_chars": 802,
+        "input_tokens": 21690,
+        "generated_tokens": 1886,
+        "agent_s": 19.267,
+        "verifier_s": 6.729,
+        "trial_s": 32.953,
+        "client_s": 40.822,
+        "context": {
+          "context_class": "compact",
+          "threshold": 0.9
+        },
+        "review": "Bare marker. Compiled and printed theorem type and assumptions.",
+        "submission": "",
+        "summary_requests": 0,
+        "compactions": 0,
+        "elided_chars": [],
+        "audit": [
+          "The Coq Proof Assistant, version 8.18.0",
+          "compiled with OCaml 4.14.1",
+          "Closed under the global context",
+          "submitted_object passed type, kernel and assumptions checks",
+          "Closed under the global context",
+          "rebuilt_source passed type, kernel and assumptions checks"
+        ]
+      },
+      {
+        "trial": "h79-prove-plus-comm-worker-55701",
+        "runner": "worker",
+        "seed": 55701,
+        "task_checksum": "e8f517b161a50706fbb656ddb30977e92fa7ee819c848ba101f4e5e728ed483b",
+        "result_sha256": "0edd46df5035bc94936e0683006747faef06a4513078419b83945c6251e14715",
+        "reward": 1,
+        "exit": "Submitted",
+        "requests": 8,
+        "tools": 9,
+        "max_stdout_chars": 399,
+        "input_tokens": 45642,
+        "generated_tokens": 1462,
+        "agent_s": 14.977,
+        "verifier_s": 6.673,
+        "trial_s": 28.595,
+        "client_s": 34.915,
+        "context": {
+          "context_class": "full"
+        },
+        "review": "Cited observation supports the clean compilation, object size and source check.",
+        "resets": 0,
+        "audit": [
+          "The Coq Proof Assistant, version 8.18.0",
+          "compiled with OCaml 4.14.1",
+          "Closed under the global context",
+          "submitted_object passed type, kernel and assumptions checks",
+          "Closed under the global context",
+          "rebuilt_source passed type, kernel and assumptions checks"
+        ]
+      },
+      {
+        "trial": "h79-cancel-async-tasks-worker-55702",
+        "runner": "worker",
+        "seed": 55702,
+        "task_checksum": "38c47cdb941acddb9918624bbb9443fff7f01a12333e28c1160be6fcee4255df",
+        "result_sha256": "cf6209b7731bad780c8c98c468c892c3e6285084f5804f61eab7c116c8e8f9c2",
+        "reward": 1,
+        "exit": "Submitted",
+        "requests": 12,
+        "tools": 13,
+        "max_stdout_chars": 13692,
+        "input_tokens": 160062,
+        "generated_tokens": 9036,
+        "agent_s": 93.13,
+        "verifier_s": 20.046,
+        "trial_s": 119.988,
+        "client_s": 126.412,
+        "context": {
+          "context_class": "full"
+        },
+        "review": "TaskGroup worker pool. Cited output supports peak concurrency, cancellation, awaited cleanup and subprocess SIGINT on the final file. Explicitly scoped the earlier signature check and untested double SIGINT and multiple errors.",
+        "resets": 0,
+        "audit": [
+          "bounded-five",
+          "events ['start', 'start', 'clean', 'clean']",
+          "cleanup-and-handler-restored"
+        ],
+        "exploratory": [
+          "direct loop interruption KeyboardInterrupt at return ['started'] handler restored True",
+          "custom handler retained during job [True] restored True"
+        ],
+        "run_py_bytes": 2332
+      },
+      {
+        "trial": "h549-cancel-async-tasks-mini-55702",
+        "runner": "mini",
+        "seed": 55702,
+        "task_checksum": "38c47cdb941acddb9918624bbb9443fff7f01a12333e28c1160be6fcee4255df",
+        "result_sha256": "fe6cc5e0b4401b22e2c016c83138098e58a0d2adb0e7656a15286cb21458491c",
+        "reward": 1,
+        "exit": "RuntimeError",
+        "requests": 17,
+        "tools": 16,
+        "max_stdout_chars": 9645,
+        "input_tokens": 293714,
+        "generated_tokens": 21241,
+        "agent_s": 245.98,
+        "verifier_s": 20.058,
+        "trial_s": 272.813,
+        "client_s": 280.761,
+        "context": {
+          "context_class": "compact",
+          "threshold": 0.9
+        },
+        "review": "TaskGroup with a semaphore, temporarily replaces the SIGINT handler. No handoff.",
+        "submission": null,
+        "summary_requests": 2,
+        "compactions": 0,
+        "note": "17 dispatches, 16 metered responses. Wire totals include the skipped summary omitted from the original ATIF. Request 15 had no summary after 1,368 generated tokens. Request 17 exceeded the 32,768-token context with a 33,299-token prompt. No submission.",
+        "elided_chars": [],
+        "audit": [
+          "bounded-five",
+          "events ['start', 'start', 'clean', 'clean']",
+          "cleanup-and-handler-restored"
+        ],
+        "exploratory": [
+          "direct loop interruption KeyboardInterrupt at return ['started', 'cleaned'] handler restored True",
+          "custom handler retained during job [False] restored True"
+        ],
+        "run_py_bytes": 8245,
+        "summaries": [
+          {
+            "request": 15,
+            "finish_reason": "length",
+            "summary_chars": 0,
+            "usage": {
+              "completion_tokens": 1368,
+              "prompt_tokens": 31400,
+              "total_tokens": 32768,
+              "prompt_tokens_details": {
+                "cached_tokens": 30328
+              }
+            }
+          },
+          {
+            "request": 17,
+            "error": {
+              "code": 400,
+              "message": "request (33299 tokens) exceeds the available context size (32768 tokens), try increasing it",
+              "type": "exceed_context_size_error",
+              "n_prompt_tokens": 33299,
+              "n_ctx": 32768
+            }
+          }
+        ],
+        "next_prompt_tokens": 31145
+      }
+    ],
+    "tasks": {
+      "prove-plus-comm": {
+        "images": {
+          "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+          "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+        },
+        "task_checksum": "e8f517b161a50706fbb656ddb30977e92fa7ee819c848ba101f4e5e728ed483b",
+        "agent_seconds": 900.0,
+        "verifier_seconds": 900.0
+      },
+      "cancel-async-tasks": {
+        "images": {
+          "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+          "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+        },
+        "task_checksum": "38c47cdb941acddb9918624bbb9443fff7f01a12333e28c1160be6fcee4255df",
+        "agent_seconds": 900.0,
+        "verifier_seconds": 900.0
+      }
+    }
+  },
+  "diagnostic": {
+    "panel": "harbor-mini31-002",
+    "freeze_sha256": "e4627f09f195e101c6c6878d6605ae26d5ca1da2d5c8cb5755c59764a9c58050",
+    "adapters_sha256": {
+      "examples/harbor-terminus/pair.py": "85668ff0196a78a9e785642b2cd48a8fa5d02eb68f460b250d9546c7420b3917",
+      "examples/harbor-terminus/trial.py": "d205202b365775ce118cb509ddc6a12a6894337b361e1ac9383dbf018c5c6e94",
+      "examples/harbor-terminus/harbor_mini.py": "a8c42a6daec656d69ea550281e02064c2714872d5e1169ac922db70bdbed59fd",
+      "examples/harbor-terminus/mini_loop.py": "1a41b6618f3e98be593e0359bb9e3375c91a84b11f84da662f28f5b62303dfaa",
+      "examples/harbor-terminus/sampling_receipt.py": "e550310ddd4fbcb5c111c5b2fdb2e0f7953788b592fdd585711ba8b421dbd2f4",
+      "examples/harbor-terminus/worker_profile.py": "65ff74f0c926edd71dd2a59e9f737105d87680be7549f260633223e55c6a81f4",
+      "examples/harbor-terminus/worker_loop.py": "0b900bfaf65977ccbd24fa7f1a0882ac6e1ba9c4ae6ef9f3aae69134bfc4ac4d",
+      "harness_lab/runtime/protocol.py": "5e53a41df3a5b9bc819f29706030de95243fb2d9df79b702e5f21e6fab15bea0",
+      "harness_lab/runtime/mini_bootstrap.py": "f831251afbb0fa094e45a7f110b33a164c5369bb5c8f1aeba7c5eabbdcfc4d06",
+      "harness_lab/runtime/trial.py": "c2c012cf8288bd8d0b281c313bf02d046de829a80480a6369a1d4b1ec952f96a",
+      "uv.lock": "fbbbee4db046c6b3591667e3431096e77b529c0ec9d81e173f53f60baa4355ed"
+    },
+    "design": "# Diagnostic follow-up to harbor-mini31-001\nRepeat only mini on cancel-async-tasks, same Glimmer profile, seed 55702 and task limits. Set upstream CompactContext threshold to 70% in the 32,768-token window, reserving roughly 9,830 tokens for the triggering turn, observation and next summary. Preserve failed summary accounting and surface explicit context rejections. Reuse prior exact oracle, nop and Worker controls, recheck mini control. No replacement scoring or pooled inference. Check submission separately from reward, signal cleanup under asyncio.run, and exploratory direct-loop and caller handler behavior.\n",
+    "controls": {
+      "cancel-async-tasks": {
+        "hx-cancel-async-tasks-oracle-01": "719470d7aac4edef909576653fc55ab9d16e3ce381af823a95633f6aaefd8bae",
+        "hx-cancel-async-tasks-nop-01": "aaa2d6a5d40c4047890d01fe55c13cab2b6dc3a6b75e65b8dfb9784465f111c6",
+        "hx-cancel-async-tasks-worker-control-01": "f88cfc8f907edbb0517d3e679e54385992a0f041acbcaffa85583b4ccebeee6f",
+        "hx-cancel-async-tasks-mini-control-01": "8886805575ce3659a814b4db47c9249d8b3c687510efa818275ab5800229ac5b"
+      }
+    },
+    "attempts": [
+      {
+        "trial": "h549-cancel-async-tasks-mini-55702",
+        "runner": "mini",
+        "seed": 55702,
+        "task_checksum": "38c47cdb941acddb9918624bbb9443fff7f01a12333e28c1160be6fcee4255df",
+        "result_sha256": "ed0a84aee87c34b4f250afe5da09fc3dbc306630ca119ef2917e6e237c3d228d",
+        "reward": 1,
+        "exit": "Submitted",
+        "requests": 21,
+        "tools": 21,
+        "max_stdout_chars": 9220,
+        "input_tokens": 246931,
+        "generated_tokens": 30448,
+        "agent_s": 380.415,
+        "verifier_s": 20.148,
+        "trial_s": 407.384,
+        "client_s": 415.463,
+        "context": {
+          "context_class": "compact",
+          "threshold": 0.7
+        },
+        "review": "Bare marker. Wrote a bounded pool after compaction, waited for cancellation cleanup and only installed a handler over the default. The summary ended at the context limit.",
+        "submission": "",
+        "summary_requests": 1,
+        "compactions": 1,
+        "elided_chars": [],
+        "audit": [
+          "bounded-five",
+          "events ['start', 'start', 'clean', 'clean']",
+          "cleanup-and-handler-restored"
+        ],
+        "exploratory": [
+          "direct loop interruption KeyboardInterrupt at return ['started', 'cleaned'] handler restored True",
+          "custom handler retained during job [True] restored True"
+        ],
+        "run_py_bytes": 8082,
+        "summaries": [
+          {
+            "request": 15,
+            "finish_reason": "length",
+            "summary_chars": 14737,
+            "usage": {
+              "completion_tokens": 3856,
+              "prompt_tokens": 28912,
+              "total_tokens": 32768,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          }
+        ],
+        "next_prompt_tokens": 5133
+      }
+    ],
+    "tasks": {
+      "cancel-async-tasks": {
+        "images": {
+          "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+          "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+        },
+        "task_checksum": "38c47cdb941acddb9918624bbb9443fff7f01a12333e28c1160be6fcee4255df",
+        "agent_seconds": 900.0,
+        "verifier_seconds": 900.0
+      }
+    }
+  },
+  "limitations": [
+    "Same-seed mini attempts diverged on request 2, before compaction. No causal speed or reliability claim.",
+    "The direct-loop and custom-handler probes were added after seeing the implementations. They are outside the public grading contract."
+  ],
+  "checks": {
+    "asyncio_run": "Five jobs, peak two. Then SIGINT with two active, both await cleanup, no queued job starts, original handler restored.",
+    "direct": "Use run_until_complete on a fresh loop. Record cleanup state when the caller first regains control, before draining pending jobs.",
+    "custom": "Register a caller-owned functools.partial with a main_task keyword. Check handler identity during and after execution.",
+    "replay": "On the first async mini history the pinned estimate_context_tokens first crosses 70% before request 9 (24,174 estimated), 90% before request 15 (31,016 estimated)."
+  }
+}
