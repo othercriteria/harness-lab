@@ -24,6 +24,8 @@ from harness_lab.inference.recovery_policy import (  # noqa: E402, F401
     supports_cancellation_accounting,
 )
 
+from harness_lab.runtime.protocol import MINI_VERSION as MINI_VERSION  # noqa: E402
+
 FLASH_NEXT_PROFILE = "flash-next-mapped-32k"
 GPT_OSS_LOW_PROFILE = "gpt-oss120b-low-24k-cpu28-ub512-fit3072"
 QWEN_PROFILE = "qwen38-27b-ranalayout-32k-temp06-dflash3-fit2304-dio"
@@ -41,7 +43,6 @@ VISION_TASKS = {
 DAISYROSE_MTP = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
 QWEN4_MTP = "qwen4-35b-iq4xs-32k-low-mtp2"
 QWEN4_VISION = QWEN4_MTP + "-cpu6-vision"
-MINI_VERSION = "2.4.6"
 GLIMMER_DFLASH = "muse-glimmer-15-int4-b13494-32k-high-dflash7"
 VISION_PROFILES = {
     GLIMMER_DFLASH + "-vision": GLIMMER_DFLASH,

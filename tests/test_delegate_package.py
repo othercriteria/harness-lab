@@ -31,6 +31,26 @@ def json_bytes(value):
 
 
 class ReadRecipeTests(unittest.TestCase):
+    def test_shared_mini_pin_replaces_only_upstream_worker_modules(self):
+        from harness_lab.runtime.protocol import MINI_VERSION, WORKER_HARNESS
+
+        registry = json.loads((ROOT / "configs/delegate-recipes-v1.json").read_bytes())
+        pin = registry["mini_runtime"]
+        mini = packages.read_pinned(ROOT / pin["path"], pin["sha256"])
+        self.assertEqual(mini["version"], MINI_VERSION)
+        self.assertIn("context/full.py", mini["files"])
+        for recipe in packages.catalog(ROOT):
+            with self.subTest(recipe=recipe["id"]):
+                _, limits, freeze = packages.pinned_inputs(ROOT, recipe)
+                self.assertEqual(limits["coding_harness"], WORKER_HARNESS)
+                old = json.loads((ROOT / recipe["runtime_freeze"]).read_bytes())
+                keep = {k: v for k, v in old["runtime_dependencies"].items()
+                        if "/site-packages/minisweagent/" not in k}
+                prefix = next(k for k in old["runtime_dependencies"] if "/minisweagent/" in k)
+                prefix = prefix.split("/minisweagent/")[0] + "/minisweagent/"
+                expected = keep | {prefix + k: v for k, v in mini["files"].items()}
+                self.assertEqual(freeze, old | {"runtime_dependencies": expected})
+
     def test_delegate_recipe_cannot_supply_request_controls(self):
         entry = packages.catalog(ROOT)[0]
         for sampling in (None, {"messages": []}, {"seed": 7}):

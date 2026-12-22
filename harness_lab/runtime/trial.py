@@ -22,6 +22,7 @@ from harness_lab.runtime.control import (
 )
 from harness_lab.runtime.paths import RUNS_ROOT
 from harness_lab.runtime.protocol import (
+    WORKER_HARNESS,
     admit_tasks,
     load_protocol,
     protocols,
@@ -149,6 +150,8 @@ def configure_agent(config, limits, protocol, *, task_kind=None, harbor_workspac
     """Render the frozen protocol's model-visible environment contract."""
     reject_retired_options(limits)
     config = dict(config)
+    # Worker owns recovery and needs the original mutable history on every turn.
+    config["context"] = {"context_class": "full"}
     config["step_limit"] = limits["step_limit"]
     config["wall_time_limit_seconds"] = limits["agent_wall_seconds"]
     if "tool_profile" in limits:
@@ -480,6 +483,7 @@ def run(args):
         if continuation
         else load_protocol(args.protocol, inputs)
     )
+    limits["coding_harness"] = WORKER_HARNESS
     limits["seed"] = args.seed
     metadata = json.loads((task / "task.json").read_text())
     require_task_protocol(metadata, limits)

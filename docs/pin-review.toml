@@ -6,10 +6,10 @@ candidate = "0.30.0"
 reason = "Adopted with framework client 0.11.0 and ATIF 2.0.0 after Coq and release-channel controls. Keep independent retry accounting."
 
 [mini-swe-agent]
-date = 2026-12-19
-pin = "2.4.6"
+date = 2026-12-21
+pin = "3.1.0"
 candidate = "3.1.0"
-reason = "3.1.0 defaults to compaction and fails before Worker inference. Revisit with explicit full context and new runtime receipts when a needed fix warrants migration."
+reason = "Shared runtime with explicit full context for Worker and upstream compaction for mini. Recheck both paths and refresh the delegated module hashes on upgrade."
 
 [pi]
 date = 2026-12-19

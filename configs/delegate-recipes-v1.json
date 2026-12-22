@@ -1,5 +1,9 @@
 {
   "status": "Explicit outer-owned pinned recipes; registry entries do not establish task quality.",
+  "mini_runtime": {
+    "path": "configs/recipe-inputs/mini-3.1.0.json",
+    "sha256": "f8c331a9d0ba08b08287fbcd31aae8e0e4b03425f2f42ad58dfaa904afd6ba67"
+  },
   "recipes": [
     {
       "runtime_freeze": "results/success-freeze-342.json",

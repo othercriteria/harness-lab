@@ -1,4 +1,4 @@
-"""Controller-side mini-SWE-agent with Harbor's v2 trajectory converter."""
+"""Controller-side mini-SWE-agent with Harbor's trajectory converter."""
 
 import asyncio
 import json
@@ -32,13 +32,37 @@ class ExternalMini(Worker):
 
     def publish(self, native):
         data = json.loads(native.read_bytes())
+        # CompactContext nests a model call in the replacement user message.
+        # Project it for Harbor's converter without changing the native trace.
+        messages = []
+        skipped = {
+            item["before"]: item for item in data["info"].get("skipped_summaries", [])
+        }
+        for index, message in enumerate(data["messages"]):
+            if index in skipped:
+                attempt = skipped[index]
+                messages.extend([attempt["request"], attempt["response"]])
+            summary = (message.get("extra") or {}).get("compaction")
+            if summary:
+                messages.extend([summary["request"], summary["response"]])
+            messages.append(message)
+        data["messages"] = messages
         trajectory = convert_mini_swe_agent_to_atif(data, self.logs_dir.parent.name)
         # Harbor assumes all visible assistant prose is reasoning. Our local
         # endpoint returns separate fields. Keep both without duplicating prose.
         replies = (m for m in data["messages"] if m.get("role") == "assistant")
         for step in trajectory.steps:
             if step.source == "agent":
-                step.reasoning_content = next(replies).get("reasoning_content") or None
+                reply = next(replies)
+                # query_text keeps the raw summary reasoning under extra.
+                raw = (reply.get("extra") or {}).get("response") or {}
+                choices = raw.get("choices") if isinstance(raw, dict) else None
+                raw_message = choices[0]["message"] if choices else {}
+                step.reasoning_content = (
+                    reply.get("reasoning_content")
+                    or raw_message.get("reasoning_content")
+                    or None
+                )
         tmp = self.logs_dir / "trajectory.tmp"
         tmp.write_text(json.dumps(trajectory.to_json_dict()))
         tmp.replace(self.logs_dir / "trajectory.json")

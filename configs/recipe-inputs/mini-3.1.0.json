@@ -1,0 +1,18 @@
+{
+  "version": "3.1.0",
+  "files": {
+    "__init__.py": "dc0cac71fe51d805ad60383dfa7be82751a4b41543cc3f5a8cdc964139ba7b13",
+    "agents/__init__.py": "f95a9f4d1dcc08a05ba6263c5da562b3a7e9e3ae07734f2b9f0d83153c8d0cab",
+    "agents/default.py": "a8e54eb99303cf95fde5910138a2839e9c1a1a517f8b5721197dae374ce5c649",
+    "context/__init__.py": "ace8ed5baad241199bedc08529d3da6193a42ea40419e5e71771bdb0db69e7e9",
+    "context/full.py": "60350758c4f065d88440628d13775bb74169befe7c28041baf91571a511e0fc7",
+    "exceptions.py": "0590393c56bee873c79a691dcb4f15cb39c85f1658598b84bfb295bfde56921d",
+    "models/__init__.py": "eb141eae346d51af407b4faf868ad7e869fa4fff275415381fa8ef845616f351",
+    "models/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/utils/actions_toolcall.py": "47b666412e4f838508b50009cf34c7f63fe15e9e40affc257a17c0829896526f",
+    "models/utils/openai_multimodal.py": "0ca8df0235508ca1413a1ca04ff99a71f812e2d4dd0936a1059ec18148d090eb",
+    "utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utils/log.py": "aee0cc34a32b542f4d3ef09e1f03b7418cf98ec54d506401d9d4401003c05a9f",
+    "utils/serialize.py": "3035b27cfeffdf91117c72bc8131340bd9c5f67a3010baeb4ecd6b0c7406f462"
+  }
+}

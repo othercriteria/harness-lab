@@ -19,8 +19,8 @@ from harness_lab.inference.http import NoRedirect
 from harness_lab.operator import PROJECT
 from harness_lab.runtime import host_policy
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, MODELS_ROOT
+from harness_lab.runtime.protocol import MINI_VERSION as PACKAGE_VERSION
 
-PACKAGE_VERSION = "2.4.6"
 PACKAGE_URL = f"https://pypi.org/pypi/mini-swe-agent/{PACKAGE_VERSION}/json"
 OLLAMA_URL = "http://127.0.0.1:11434/api/ps"
 

@@ -39,7 +39,12 @@ from harness_lab.delegation.receipt import (
 from harness_lab.inference.recovery_policy import supports_cancellation_accounting
 from harness_lab.inference.sampling import validate_sampling
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT
-from harness_lab.runtime.protocol import load_protocol, require_task_protocol
+from harness_lab.runtime.protocol import (
+    MINI_VERSION,
+    WORKER_HARNESS,
+    load_protocol,
+    require_task_protocol,
+)
 from harness_lab.runtime.sources import copy_package, regular_source
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -87,7 +92,32 @@ def copy_runtime_sources(project, runtime):
 
 
 def catalog(project):
-    return read(project / "configs/delegate-recipes-v1.json")["recipes"]
+    registry = read(project / "configs/delegate-recipes-v1.json")
+    if "mini_runtime" not in registry:
+        return registry["recipes"]
+    return [
+        dict(row, mini_runtime=registry["mini_runtime"]) for row in registry["recipes"]
+    ]
+
+
+def bind_mini_runtime(project, pin, freeze):
+    """Refresh only mini's imported modules, retaining all other original pins."""
+    mini = read_pinned(project / pin["path"], pin["sha256"])
+    if mini["version"] != MINI_VERSION:
+        raise ValueError("Wrong mini-SWE-agent runtime pin")
+    dependencies = freeze["runtime_dependencies"].copy()
+    previous = [name for name in dependencies if "/site-packages/minisweagent/" in name]
+    roots = {name.split("/minisweagent/")[0] + "/minisweagent/" for name in previous}
+    if len(roots) != 1:
+        raise ValueError("Expected one frozen mini-SWE-agent installation")
+    root = roots.pop()
+    for name in previous:
+        del dependencies[name]
+    for name, checksum in mini["files"].items():
+        if Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError("Invalid mini-SWE-agent module path")
+        dependencies[root + name] = checksum
+    return {**freeze, "runtime_dependencies": dependencies}
 
 
 def pinned_inputs(project, recipe):
@@ -101,6 +131,9 @@ def pinned_inputs(project, recipe):
         name, server
     ):
         raise ValueError("Delegate recovery requires a qualified single-slot backend")
+    if "mini_runtime" in recipe:
+        freeze = bind_mini_runtime(project, recipe["mini_runtime"], freeze)
+        limits["coding_harness"] = WORKER_HARNESS
     return server, limits, freeze
 
 

@@ -880,6 +880,11 @@ function harborVariant(trial){
     if(config.adapter==='terminus_pacing:PacedTerminus2')return 'Completion-aware pacing';
     return '';
   }
+  if(trial.runner==='mini-SWE-agent (Lab)'){
+    const threshold=config.mini_threshold==null?'':` at ${Math.round(config.mini_threshold*100)}%`;
+    return [config.mini_version,config.mini_context==='compact'?'Automatic compaction'+threshold:null]
+      .filter(Boolean).join(' · ');
+  }
   if(trial.runner!=='pi')return '';
   return [
     config.pi_keep_recent_tokens!=null?`Keep ${config.pi_keep_recent_tokens.toLocaleString('en-US')} tokens`:null,

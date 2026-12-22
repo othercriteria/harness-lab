@@ -92,15 +92,17 @@ Run the [pi bridge check](../examples/harbor-terminus/pi.md#prepare-the-controll
 separately when changing the CLI. Keep an earlier comparison’s environment
 and output directory intact.
 
-The December 2026 review kept two runtime pins unchanged.
+The December 2026 review covered two runtime pins.
 
-- [mini-SWE-agent 3.1.0](https://github.com/SWE-agent/mini-swe-agent/releases/tag/v3.1.0)
-  passed the tool schema tests and parsed a Bash call. Its default compactor
-  accessed `LocalModel.context_window` before the first query and failed.
-  Explicit `context={"context_class": "full"}` let a stub query through.
-  Before upgrading, exercise both agent constructors with the Lab managing
-  context, verify continuation and checkpoint behavior and refresh delegated
-  runtime identities. The stub alone does not qualify a new Worker.
+- Worker and the [Harbor mini comparison](../examples/harbor-terminus/mini.md)
+  share [mini-SWE-agent 3.1.0](https://github.com/SWE-agent/mini-swe-agent/releases/tag/v3.1.0).
+  Worker selects `full` so its checkpoint logic owns the live message list.
+  Mini uses upstream `compact` with an explicit context window. Run
+  `.venv/bin/python -m unittest tests.test_harbor_mini tests.test_offline_prompt tests.test_context_checkpoint tests.test_pressure_recovery`
+  after syncing the lock. Check the modules imported by a full-context Worker,
+  update the shared `mini_runtime` manifest and digest in the delegate catalog,
+  and register a scratch package. Earlier study freezes keep their original
+  hashes. New packages bind the updated mini files at registration.
 - [llama.cpp v1.2.0](https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0)
   points to `b13368`, older than the Lab’s `b13494`. Through `b13526` the
   Glimmer changes cover [video sampling](https://github.com/ggml-org/llama.cpp/pull/35170)

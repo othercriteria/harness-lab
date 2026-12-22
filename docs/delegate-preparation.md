@@ -27,7 +27,7 @@ New assignments require `recipe_id`. Older specs may use `recipe_task`, which se
 | `sqlite-migrations-core-guided-v8` | `frontier-qwen-32k-xhigh-v1` |
 | `git-config-backport-dual-public-tests` | `apprentice-qwen-32k-v1` |
 
-At the same assignment budget these IDs preserve the server, delegated protocol and runtime dependency pins. Some ladder templates become identical when registration sets the job clocks and removes task-specific grading. Existing sealed packages and landing receipts keep their original identities.
+At the same assignment budget these IDs preserve the server and delegated settings. A new package uses the checkout’s shared mini-SWE-agent runtime. Registration replaces only mini’s module hashes and version label in the older template. To rerun an old package, retain its matching Python environment. Some ladder templates become identical when registration sets the job clocks and removes task-specific grading. Existing sealed packages and landing receipts keep their original identities.
 
 ## Admission modes
 

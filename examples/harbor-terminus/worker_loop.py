@@ -49,6 +49,7 @@ from harness_lab.runtime.coding_agent import IsolatedEnvironment, LocalModel
 from harness_lab.runtime.control import DeadlineExceeded, MaintainerStop, deadline
 from harness_lab.runtime.mini_bootstrap import DefaultAgent
 from harness_lab.runtime.sandbox import write_json
+from harness_lab.runtime.protocol import WORKER_HARNESS
 from harness_lab.runtime.trial import configure_agent
 from harness_lab.tools import vision
 from harness_lab.tools.command_timeout import effective_timeout
@@ -472,6 +473,7 @@ def main():
     for field in ("status", "success", "budget_note", "timing"):
         limits.pop(field, None)
     limits.update(
+        coding_harness=WORKER_HARNESS,
         seed=int(seed),
         agent_wall_seconds=budget,
         task_wall_seconds=budget,

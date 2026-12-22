@@ -52,6 +52,7 @@ class ConfigureAgentOfflinePromptTests(unittest.TestCase):
                     "reservation-120-v1",
                     task_kind=task_kind,
                 )
+                self.assertEqual(agent["context"], {"context_class": "full"})
                 self.assertIn(expected, agent["instance_template"])
                 self.assertEqual(
                     "unittest" in agent["system_template"],
