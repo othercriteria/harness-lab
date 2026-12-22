@@ -156,6 +156,10 @@ class HarborSource(Evidence):
             return "limit", f"{phase} deadline reached"
         if runner in CLIENT_LABELS.values() and error_type == "RuntimeError":
             match = re.fullmatch(r"Client model response rejected \(([45]\d\d)\)", str(error.get("message")))
+            if match and match[1] == "400":
+                _, detail = self.last_client_error(root)
+                if detail.get("type") == "exceed_context_size_error":
+                    return "limit", "model context capacity exceeded"
             if match:
                 return "error", f"model backend rejected request · HTTP {match[1]}"
         if runner == "mini-SWE-agent (Lab)" and error_type == "RuntimeError":
@@ -467,18 +471,22 @@ class HarborSource(Evidence):
                 note = "Native trajectory could not be read."
         return steps, totals, note
 
-    def client_failure(self, root, error):
-        if not str(error.get("message")).startswith("Client model response rejected ("):
-            return None
+    def last_client_error(self, root):
         client = self.config(root.parent)["kwargs"]["client"]
         directory = self.child(root, client)
         last = max(directory.glob("request-[0-9][0-9][0-9].json"), default=None)
         if not last or last.is_symlink():
-            return None
+            return None, {}
         reply = self.read(directory / f"response-{last.stem[-3:]}.bin")
         detail = reply.get("error") if isinstance(reply, dict) else None
-        if isinstance(detail, dict) and isinstance(detail.get("message"), str):
-            return f"{last.stem} failed outside the recorded steps. {detail['message'][:300]}"
+        return last.stem, detail if isinstance(detail, dict) else {}
+
+    def client_failure(self, root, error):
+        if not str(error.get("message")).startswith("Client model response rejected ("):
+            return None
+        request, detail = self.last_client_error(root)
+        if isinstance(detail.get("message"), str):
+            return f"{request} failed outside the recorded steps. {detail['message'][:300]}"
         return None
 
     def native_trace(self, root, start, runner):

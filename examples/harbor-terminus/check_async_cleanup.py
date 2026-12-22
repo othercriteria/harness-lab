@@ -47,6 +47,52 @@ async def repeated_cancel():
         raise AssertionError("Parent swallowed cancellation")
 
 
+async def child_error():
+    """Probe an optional claim about exception propagation and sibling cleanup."""
+    class KnownFailure(Exception):
+        pass
+
+    started = asyncio.Event()
+    cleaned = asyncio.Event()
+
+    async def fails():
+        await started.wait()
+        raise KnownFailure("sentinel")
+
+    async def long_running():
+        started.set()
+        try:
+            await asyncio.sleep(1)
+        finally:
+            await asyncio.sleep(0.02)
+            cleaned.set()
+
+    try:
+        await run_tasks([long_running, fails], 2)
+    except KnownFailure:
+        assert cleaned.is_set(), "Sibling cleanup unfinished when failure surfaced"
+    else:
+        raise AssertionError("Child exception swallowed")
+
+
+async def caller_handler(mode):
+    """An ordinary return should leave the caller's SIGINT policy intact."""
+    async def job():
+        await asyncio.sleep(0)
+
+    if mode == "ignore":
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        await run_tasks([job], 1)
+        assert signal.getsignal(signal.SIGINT) is signal.SIG_IGN
+        return
+
+    fired = asyncio.Event()
+    asyncio.get_running_loop().add_signal_handler(signal.SIGINT, fired.set)
+    await run_tasks([job], 1)
+    os.kill(os.getpid(), signal.SIGINT)
+    await asyncio.wait_for(fired.wait(), 0.35)
+
+
 async def interrupt(events, twice):
     loop = asyncio.get_running_loop()
     draining = 0
@@ -69,6 +115,10 @@ async def interrupt(events, twice):
 
 
 def check(mode):
+    if mode == "child-error":
+        return asyncio.run(child_error())
+    if mode in {"ignore", "loop"}:
+        return asyncio.run(caller_handler(mode))
     if mode == "cancel":
         return asyncio.run(repeated_cancel())
     if mode not in {"run", "run-twice", "direct", "direct-twice"}:

@@ -141,6 +141,54 @@ class ClientTests(unittest.TestCase):
             "Control complete",
         )
 
+    def test_rlm_action_contract_matches_the_local_transport(self):
+        original = (
+            "Preserve the fields\n"
+            "- `llm_query(prompt)` - ~500K char capacity and images\n"
+            "- `llm_query_batched(prompts)` - much faster\n"
+            "Additional tools available:\n- `write_file(path, content)`"
+        )
+        adapted = guest.action_instructions(original)
+        for stale in ("500K", "images", "much faster", "Additional tools"):
+            self.assertNotIn(stale, adapted)
+        for kept in (
+            "Preserve the fields",
+            "write_file(path, content)",
+            "serialized",
+            "never message recipients",
+        ):
+            self.assertIn(kept, adapted)
+        for changed in (
+            original + "\n" + original,
+            original.replace("llm_query(", "ask("),
+        ):
+            with self.assertRaisesRegex(ValueError, "DSPy action signature"):
+                guest.action_instructions(changed)
+
+    def test_rlm_window_preserves_complete_entries_and_uses_json_serialization(self):
+        class History:
+            def __init__(self, sizes):
+                self.messages = [object() for _ in sizes]
+                self.sizes = sizes
+
+            def model_dump(self, *, mode):
+                if mode != "json":
+                    raise ValueError(mode)
+                return {"messages": [{"output": "é" * n} for n in self.sizes]}
+
+        for sizes, retained in (
+            ([100, 20], 2),
+            ([40000], 1),
+            ([100, 40000], 1),
+            ([9000, 9000, 9000, 9000], 2),
+        ):
+            history = History(sizes)
+            before = history.messages.copy()
+            with patch.object(sys, "stderr", io.StringIO()) as log:
+                guest.recent_history(history)
+            self.assertEqual(history.messages, before[-retained:])
+            self.assertEqual(bool(log.getvalue()), retained < len(before))
+
     def test_rlm_script_rejects_local_or_incomplete_exchange(self):
         obj = relay.Relay(self.agent("rlm"), "fixed-cid", "task")
         with self.assertRaises(ValueError):
@@ -150,8 +198,11 @@ class ClientTests(unittest.TestCase):
             "docker_tool",
             return_value=dict(stdout="0\nisolated\n", stderr="", returncode=0),
         ):
+            obj.shell(relay.TREE)
             with self.assertRaises(ValueError):
-                obj.shell(relay.PROBE)
+                obj.shell(relay.TREE)
+            with self.assertRaises(ValueError):
+                obj.shell(relay.RLM_PROBE)
         with self.assertRaises(RuntimeError):
             obj.finish("done")
 
@@ -191,7 +242,7 @@ class ClientTests(unittest.TestCase):
         ):
             obj.shell(relay.TREE)
             obj.chat(data)
-            obj.shell(relay.PROBE)
+            obj.shell(relay.RLM_PROBE)
         with self.assertRaises(RuntimeError):
             obj.finish("Control complete")
         for word in ("two", "one"):
@@ -281,5 +332,19 @@ class ClientTests(unittest.TestCase):
         row = next(t for t in catalog.run("panel")["trials"] if t["name"] == "rlm")
         self.assertIn("HTTP 500", row["state"])
         self.assertEqual(row["reward"], 0)
+        error["exception_message"] = "Client model response rejected (400)"
+        (directory.parent.parent / "result.json").write_text(
+            json.dumps({"exception_info": error})
+        )
+
+        def stop():
+            return next(t for t in catalog.run("panel")["trials"] if t["name"] == "rlm")["stop_kind"]
+
+        self.assertEqual(stop(), "error")
+        (directory / "response-014.bin").write_text(
+            json.dumps({"error": {"type": "exceed_context_size_error", "message": "too long"}})
+        )
+        self.assertEqual(stop(), "limit")
         (directory / "request-015.json").write_text("{}")
+        self.assertEqual(stop(), "error")
         self.assertIsNone(catalog.trace("panel", "rlm")["trace_note"])

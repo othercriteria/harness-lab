@@ -1,0 +1,539 @@
+{
+  "panel": "harbor-rlm-559-003",
+  "freeze_sha256": "98836e7cde59524a248f538c58bd04539b46152af3962452ef7bc8814fb584e5",
+  "base": "d6d719598dee8e567e595e9b65e8f9e796ae9579",
+  "client_image": "sha256:a43b9874965399ed821a0a226e3b211f742d084350d01f03353abca87d0a9752",
+  "profile": "muse-glimmer-15-int4-b13494-32k-high-dflash7",
+  "backend": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+  "sampler": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "design": "#559 Glimmer high 32K, same admitted images, controls, budget and sampler as the client pilot. Clarify that the remote workspace is the deliverable, workspace calls are Python functions in text, and subqueries are text only and serialized. Retain all seven tools, DSPy defaults used in 002, extraction and limits. Coq 55701, async 55702 and an additional 55703. Assess receipt, file delivery, reward, independent probes and handoff separately. Stop on invalid reward or lifecycle failure. No automatic retry or rescue. Finally, one inert model call with a text reminder appended to the historical request 14 from 002. No DSPy interpreter, no delivery, no Harbor score. This tests format recovery only. These are development data.\n",
+  "previous_freeze_sha256": "be713493debcc7e82d2eb6849f1be5ef65d226f0ec5a931260c3430573a5eb71",
+  "tasks": {
+    "prove-plus-comm": {
+      "controls": {
+        "hx-prove-plus-comm-oracle-01": "c1471e5f6365e2f5cc0b6eacf5ca869ec102d4e8b4e38c352f05ffe3a9553eb0",
+        "hx-prove-plus-comm-nop-01": "97e3e8c3717a6b8437452c98fcc2433d04953ba7937b4d080223a78d68c21f7a",
+        "hx-prove-plus-comm-rlm-control-01": "c069e86c94481b96bb9aab8fef944fc265baa79834210f6ec3f500c241333fb4"
+      },
+      "images": {
+        "agent": "sha256:4b7a9f62161c75b1d8568a81eb602c6fba99096d198782e7285661567a64e520",
+        "verifier": "sha256:0f66361ec4d174924361139394bf6a142da56daff08abb4a49bf40458cff5740"
+      },
+      "task_checksum": "e8f517b161a50706fbb656ddb30977e92fa7ee819c848ba101f4e5e728ed483b",
+      "agent_seconds": 900.0,
+      "verifier_seconds": 900.0
+    },
+    "cancel-async-tasks": {
+      "controls": {
+        "hx-cancel-async-tasks-oracle-01": "1c415aba76fc55bc462a78bd229c5081d4416adb2cc02abf58c3d19c6a03e471",
+        "hx-cancel-async-tasks-nop-01": "e26cb060c20d0361a3af973f2c0c8301300b7ae5b4315677ded02f3ddb2ba011",
+        "hx-cancel-async-tasks-rlm-control-01": "ddebffbac072eac4a2eb253551cefb71e0c3faecb9129e450120ad0ce3ae4fb9"
+      },
+      "images": {
+        "agent": "sha256:cbfc6c941b527f66b050c9bfcddf2ed7b963e881415c164e82d82ee0dd80bba3",
+        "verifier": "sha256:e2f212e46e570954ec311d0c17ee89d6d131d4c03e4a7d401bcbbadf0dd93372"
+      },
+      "task_checksum": "38c47cdb941acddb9918624bbb9443fff7f01a12333e28c1160be6fcee4255df",
+      "agent_seconds": 900.0,
+      "verifier_seconds": 900.0
+    }
+  },
+  "services_restored": true,
+  "probe": {
+    "vocabulary_template_sha256": "fb02e9ce1074e9028d07cb2f7561e61dc98f7dfb1e1e100f6b7480eb0bb5a993",
+    "library_sha256": "5f9963ebcfa03544e18fdf2f886e5a77aa53b8bbeae1181cf70e8e9ba9192dce",
+    "synthetic": [
+      "tools=0 grammar=0 bytes",
+      "direct to=user text content=40 calls=0",
+      "direct to=write_file text REJECT The model produced output that does not match the expected peg-native format",
+      "direct to=write_file ATEM REJECT The model produced output that does not match the expected peg-native format",
+      "direct to=commentary text content=48 calls=0",
+      "after analysis to=user text content=40 calls=0",
+      "after analysis to=write_file text REJECT The model produced output that does not match the expected peg-native format",
+      "after analysis to=write_file ATEM REJECT The model produced output that does not match the expected peg-native format",
+      "after analysis to=commentary text content=48 calls=0",
+      "tools=1 grammar=2145 bytes",
+      "direct to=user text content=40 calls=0",
+      "direct to=write_file text REJECT The model produced output that does not match the expected peg-native format",
+      "direct to=write_file ATEM content=0 calls=1",
+      "direct to=commentary text content=48 calls=0",
+      "after analysis to=user text content=40 calls=0",
+      "after analysis to=write_file text REJECT The model produced output that does not match the expected peg-native format",
+      "after analysis to=write_file ATEM content=0 calls=1",
+      "after analysis to=commentary text content=48 calls=0"
+    ],
+    "historical_sessions": 141,
+    "historical_sessions_with_unparsed_output": 1
+  },
+  "inert": {
+    "source_sha256": "14ee371fe849e92512dd5f82eaa0234f7320b51c8fc1456a614b6fbe49abcd5e",
+    "added_text": "The previous response could not be parsed. No action ran. Send a single text reply to the user with the plan and code fields. The functions are Python names inside your code only, never message recipients.",
+    "response_sha256": "a072100cf924c657e3e551c3e62442af325d72869df34094512ad65784584a6d",
+    "seconds": 57.46,
+    "usage": {
+      "completion_tokens": 4875,
+      "prompt_tokens": 16736,
+      "total_tokens": 21611,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "error": null,
+    "executed": false,
+    "finish": "stop",
+    "tool_calls": 0,
+    "has_action_fields": true
+  },
+  "attempts": [
+    {
+      "trial": "h549-prove-plus-comm-rlm-55701",
+      "runner": "rlm",
+      "version": "3.5.1",
+      "task": "prove-plus-comm",
+      "seed": 55701,
+      "agent_s": 16.836,
+      "verifier_s": 7.008,
+      "whole_s": 32.184,
+      "reward": 1.0,
+      "error": null,
+      "returned": true,
+      "requests": 5,
+      "metered": 5,
+      "commands": 10,
+      "input_tokens": 14302,
+      "output_tokens": 1542,
+      "peak_prompt": 4020,
+      "sampler_matched": true,
+      "result_sha256": "940f6969de591c8fc649c9ec7d16652bc111d4cc01e07392076f2081b471e4a1",
+      "trajectory_sha256": "3887a29afd505495144f1abdab7919367194c186e4175d533f62a655eed0fa32",
+      "artifacts": {
+        "manifest.json": "5acb3417fbdb4768ff38e18f2f8fe975bc39cf77ce73d941b4b464d273963a66",
+        "workspace/plus_comm.vo": "fd5cae16bde928768bcdac48bb12d2001edec172d7fc6083cd557d4ccf39a8ee",
+        "workspace/plus_comm.v": "3682ef25f07fa4de6681f5fea40be7ce46e3372b3765845b2af584d606e80381"
+      },
+      "native_end": "submit",
+      "repl_iterations": 5,
+      "handoff_sha256": "c3342f85c22d74185079ab46b4fc5edd5293f7c835b108ba8b9f6b27f98f5151",
+      "proof_checks_sha256": "5692bad2d1f0d349c35e59e924fd47c39865634e92b1bef18edadd4fd65c2faf",
+      "http_failures": [],
+      "context_rejections": [],
+      "history_trims": [],
+      "retained_history_entries": 5
+    },
+    {
+      "trial": "h549-cancel-async-tasks-rlm-55702",
+      "runner": "rlm",
+      "version": "3.5.1",
+      "task": "cancel-async-tasks",
+      "seed": 55702,
+      "agent_s": 508.144,
+      "verifier_s": 20.066,
+      "whole_s": 535.24,
+      "reward": 1.0,
+      "error": "RuntimeError",
+      "returned": false,
+      "requests": 16,
+      "metered": 15,
+      "commands": 33,
+      "input_tokens": 193139,
+      "output_tokens": 38679,
+      "peak_prompt": 30457,
+      "sampler_matched": true,
+      "result_sha256": "43c3631f61c58ce2f958c8d80c290889d3368fff469c6aae8cbeec51981bb8c8",
+      "trajectory_sha256": "4b474acd046fa2f9869f7e0535f2798a0a998c3ae69a26b468ea8b0f230ab6af",
+      "artifacts": {
+        "manifest.json": "f38b4d50500879091971c0e00a4ca95a4809eec41c6a1106b4f4679a70b9d9af",
+        "app/run.py": "1b765925ca7ec6b79318e40ddbe070246bc9fa7cd90a405d78c61004ad27a216"
+      },
+      "native_end": null,
+      "bounded_five": true,
+      "cleanup_probes": {
+        "cancel": "passed",
+        "run": "passed",
+        "direct": "passed",
+        "run-twice": "passed",
+        "direct-twice": "passed"
+      },
+      "wait_counts": "asyncio.wait invocations 2",
+      "http_failures": [
+        "response-016"
+      ],
+      "context_rejections": [
+        {
+          "response": "response-016.bin",
+          "sha256": "d4ab54785b6227381196971841a344ab460aef3e4e7f31fdb2afbe5d9f127011",
+          "prompt_tokens": 35112,
+          "capacity": 32768
+        }
+      ],
+      "history_trims": [],
+      "child_failure_probe": "raised CancelledError cleaned True",
+      "optional_diagnostics": {
+        "ignore": "passed",
+        "loop": "passed",
+        "child-error": "exit=1"
+      }
+    },
+    {
+      "trial": "h549-cancel-async-tasks-rlm-55703",
+      "runner": "rlm",
+      "version": "3.5.1",
+      "task": "cancel-async-tasks",
+      "seed": 55703,
+      "agent_s": 399.356,
+      "verifier_s": 20.042,
+      "whole_s": 426.259,
+      "reward": 1.0,
+      "error": "RuntimeError",
+      "returned": false,
+      "requests": 19,
+      "metered": 18,
+      "commands": 30,
+      "input_tokens": 286526,
+      "output_tokens": 34142,
+      "peak_prompt": 31164,
+      "sampler_matched": true,
+      "result_sha256": "28e28b295f95605ab24c55c130ff7bbd0f13cfadc6ae5466cc3387e7d30d7776",
+      "trajectory_sha256": "badb726181c2422f455492bd58a0d3f3832822e16c51147d2ad3c7f83fa549f5",
+      "artifacts": {
+        "manifest.json": "f38b4d50500879091971c0e00a4ca95a4809eec41c6a1106b4f4679a70b9d9af",
+        "app/run.py": "3d4e8879c44b76be525714f226a50f51e017e9db83408e8984682a2dc22a5f96"
+      },
+      "native_end": null,
+      "bounded_five": true,
+      "cleanup_probes": {
+        "cancel": "passed",
+        "run": "passed",
+        "direct": "passed",
+        "run-twice": "passed",
+        "direct-twice": "passed"
+      },
+      "wait_counts": "asyncio.wait invocations 0",
+      "http_failures": [
+        "response-019"
+      ],
+      "context_rejections": [
+        {
+          "response": "response-019.bin",
+          "sha256": "fc0642e6893a002e415f041f0d7246cf0218e1e5fbb684ac0c873a255856adfc",
+          "prompt_tokens": 33810,
+          "capacity": 32768
+        }
+      ],
+      "history_trims": [],
+      "child_failure_probe": "raised KnownFailure cleaned True",
+      "optional_diagnostics": {
+        "ignore": "passed",
+        "loop": "passed",
+        "child-error": "passed"
+      }
+    }
+  ],
+  "child_failure_probe_sha256": "f371f86084958258abe078db5937c396f927c16a208de3c4bc728c898080e2d3",
+  "window": {
+    "panel": "harbor-rlm-window-559-004",
+    "freeze_sha256": "41338dcca885b2a559b6da7847ab8bc1dc7f8193fc4ba06e945d5ce64cd904b5",
+    "base": "639a6db816c3ba22002282716ee03e3a3b6457ba",
+    "design": "#559 development follow-up. Repeat cancel-async-tasks once each on seeds 55702 and 55703 with the same high 32K profile, task, 900 second deadline, sampler and action prompt as harbor-rlm-559-003. Use the DSPy history processor to drop oldest whole REPL events over 64 KiB, targeting 40 KiB and keeping at least the latest. Keep all trajectory and wire records. Check for trimming, repeat HTTP failures, explicit submission vs fallback, file delivery, valid upstream reward, independent cleanup probes and evidence accuracy separately. A new stochastic path or pass alone cannot show a causal improvement. No retry or extension.\n",
+    "services_restored": true,
+    "attempts": [
+      {
+        "trial": "h549-cancel-async-tasks-rlm-55702",
+        "runner": "rlm",
+        "version": "3.5.1",
+        "task": "cancel-async-tasks",
+        "seed": 55702,
+        "agent_s": 351.835,
+        "verifier_s": 19.986,
+        "whole_s": 378.595,
+        "reward": 1.0,
+        "error": null,
+        "returned": true,
+        "requests": 22,
+        "metered": 22,
+        "commands": 34,
+        "input_tokens": 217298,
+        "output_tokens": 30202,
+        "peak_prompt": 24050,
+        "sampler_matched": true,
+        "result_sha256": "0d588f33d149c9910f01857201bfbf28c33323100c05c558e5884d87ef8fcc92",
+        "trajectory_sha256": "bfa66cc7abfa1f50dc5de15b8dc1d2bec3f0ac1fc9c7476ecbc870645aec2d74",
+        "artifacts": {
+          "manifest.json": "f38b4d50500879091971c0e00a4ca95a4809eec41c6a1106b4f4679a70b9d9af",
+          "app/run.py": "7231427e91e40139eb5156495a71fe10e45657f5020ca338840eacc3ddeaba0a"
+        },
+        "native_end": "extract_fallback",
+        "repl_iterations": 20,
+        "handoff_sha256": "8a52e59657e8aaf2b0821221c8815902d02f62bf51a35f56ea7d10bf1cb7137f",
+        "bounded_five": true,
+        "cleanup_probes": {
+          "cancel": "passed",
+          "run": "passed",
+          "direct": "passed",
+          "run-twice": "passed",
+          "direct-twice": "passed"
+        },
+        "wait_counts": "asyncio.wait invocations 2",
+        "http_failures": [],
+        "context_rejections": [],
+        "history_trims": [
+          "RLM history: removed 7 old entries, retained 2 (74712 -> 35740 serialized bytes)",
+          "RLM history: removed 2 old entries, retained 8 (67022 -> 31282 serialized bytes)"
+        ],
+        "retained_history_entries": 12,
+        "child_failure_probe": "raised KnownFailure cleaned True",
+        "same_path_replay": [
+          {
+            "request": "011",
+            "metered_prompt": 8675,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 17518
+          },
+          {
+            "request": "012",
+            "metered_prompt": 9166,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 18009
+          },
+          {
+            "request": "013",
+            "metered_prompt": 10492,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 19335
+          },
+          {
+            "request": "014",
+            "metered_prompt": 10914,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 19757
+          },
+          {
+            "request": "015",
+            "metered_prompt": 12789,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 21632
+          },
+          {
+            "request": "016",
+            "metered_prompt": 14688,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 23531
+          },
+          {
+            "request": "017",
+            "metered_prompt": 15080,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 23923
+          },
+          {
+            "request": "018",
+            "metered_prompt": 15561,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 24404
+          },
+          {
+            "request": "019",
+            "metered_prompt": 9651,
+            "omitted_entries": 9,
+            "same_path_untrimmed": 25566
+          },
+          {
+            "request": "020",
+            "metered_prompt": 11187,
+            "omitted_entries": 9,
+            "same_path_untrimmed": 27102
+          },
+          {
+            "request": "021",
+            "metered_prompt": 13381,
+            "omitted_entries": 9,
+            "same_path_untrimmed": 29296
+          }
+        ],
+        "optional_diagnostics": {
+          "ignore": "exit=1",
+          "loop": "exit=1",
+          "child-error": "passed"
+        },
+        "first_changed_request": "request-003.json",
+        "extraction_prompt": 24050
+      },
+      {
+        "trial": "h549-cancel-async-tasks-rlm-55703",
+        "runner": "rlm",
+        "version": "3.5.1",
+        "task": "cancel-async-tasks",
+        "seed": 55703,
+        "agent_s": 455.378,
+        "verifier_s": 20.087,
+        "whole_s": 482.242,
+        "reward": 1.0,
+        "error": null,
+        "returned": true,
+        "requests": 20,
+        "metered": 20,
+        "commands": 21,
+        "input_tokens": 205645,
+        "output_tokens": 35709,
+        "peak_prompt": 18167,
+        "sampler_matched": true,
+        "result_sha256": "41c56419990c1c9cfb28e627c4c1726d390a02fff34e728fe1e4fe0e36ea406c",
+        "trajectory_sha256": "03992b988def3760566d867a224fe0b559edf2204de78011a540398550801414",
+        "artifacts": {
+          "manifest.json": "f38b4d50500879091971c0e00a4ca95a4809eec41c6a1106b4f4679a70b9d9af",
+          "app/run.py": "48ad320975bc82ff047255828ae9536dec0ba6bede14de3d31670d4556a0a932"
+        },
+        "native_end": "submit",
+        "repl_iterations": 19,
+        "handoff_sha256": "a8fa14d769a366d9eebcc75f4193d7a5d55f73d08e21690cb7a4743e980cdb8e",
+        "bounded_five": true,
+        "cleanup_probes": {
+          "cancel": "passed",
+          "run": "passed",
+          "direct": "passed",
+          "run-twice": "passed",
+          "direct-twice": "passed"
+        },
+        "wait_counts": "asyncio.wait invocations 0",
+        "http_failures": [],
+        "context_rejections": [],
+        "history_trims": [
+          "RLM history: removed 7 old entries, retained 4 (71236 -> 38311 serialized bytes)",
+          "RLM history: removed 3 old entries, retained 5 (71994 -> 39790 serialized bytes)"
+        ],
+        "retained_history_entries": 9,
+        "child_failure_probe": "raised ExceptionGroup cleaned True",
+        "same_path_replay": [
+          {
+            "request": "013",
+            "metered_prompt": 10880,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 19749
+          },
+          {
+            "request": "014",
+            "metered_prompt": 13093,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 21962
+          },
+          {
+            "request": "015",
+            "metered_prompt": 14530,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 23399
+          },
+          {
+            "request": "016",
+            "metered_prompt": 16519,
+            "omitted_entries": 7,
+            "same_path_untrimmed": 25388
+          },
+          {
+            "request": "017",
+            "metered_prompt": 11326,
+            "omitted_entries": 10,
+            "same_path_untrimmed": 27890
+          },
+          {
+            "request": "018",
+            "metered_prompt": 13723,
+            "omitted_entries": 10,
+            "same_path_untrimmed": 30287
+          },
+          {
+            "request": "019",
+            "metered_prompt": 16007,
+            "omitted_entries": 10,
+            "same_path_untrimmed": 32571
+          },
+          {
+            "request": "020",
+            "metered_prompt": 16784,
+            "omitted_entries": 10,
+            "same_path_untrimmed": 33348
+          }
+        ],
+        "optional_diagnostics": {
+          "ignore": "passed",
+          "loop": "passed",
+          "child-error": "exit=1"
+        },
+        "first_changed_request": "request-003.json"
+      }
+    ],
+    "pressure_control": {
+      "script_sha256": "7007dfe3c9a6a6b04d1cc3a05d07323236766da5222a22440758080fe809635b",
+      "log_sha256": "01bde40937b0655d852192229ac36a88b61b11973384db3993829e4a8c3c8370",
+      "steps": 10,
+      "retained": 7,
+      "persistent_state": true
+    },
+    "replay_method": "Reinsert prior complete XML action triplets by iteration into the recorded request. Verify the retained suffix and reproduce each recorded XML action prompt count using the frozen vocabulary, template and llama.cpp chat library. No sampling. Excludes JSON retries and extraction.",
+    "guest_sha256": "779c21c086ce08cb8d99f38613e05f33ab226cdb6998a465008d25484d28fc68",
+    "async_first_request_sha256": "518ddb0814fd6020d69d290d26c200aeaded4df9906aa2b70e1e28ab3be63b85"
+  },
+  "diagnostics": {
+    "source": "examples/harbor-terminus/check_async_cleanup.py",
+    "sha256": "7f3b3b852d32267d13b1874f346a2151d9bf61ed4579e5106cbc184fef990c3e",
+    "scope": "Post-run observations only. Child exception propagation and existing SIGINT policies are outside the task contract."
+  },
+  "guest_sha256": "3d0bca50af242a02bc7bb49afffb7174f8bf97bc22d20a5b50f22d9eda2575f7",
+  "async_first_request_sha256": "518ddb0814fd6020d69d290d26c200aeaded4df9906aa2b70e1e28ab3be63b85",
+  "final_cpu_controls": {
+    "panel": "harbor-rlm-tools-559-005",
+    "guest_sha256": "128fa86e522a462131abd265100794c638c5518e21e8b9b642ede650d73bc434",
+    "relay_sha256": "0b42dd07712f79885ccc854b8946d042eb3813e33d141e4940213b2c007970e0",
+    "removed": "apply_patch",
+    "controls": [
+      {
+        "trial": "hx-cancel-async-tasks-oc1-control-01",
+        "first_request_sha256": "f9776cc33b03cf47f84f987ed76236d43e810a86b8bebe1fbeefd07ae7acd462",
+        "result_sha256": "95e3aa64524fa2a5dfe343ef084c0099046ab7cdddc6a3a992f02fa1fcabdba6",
+        "reward": 0,
+        "client_removed": true
+      },
+      {
+        "trial": "hx-cancel-async-tasks-oc2-control-01",
+        "first_request_sha256": "6e2fef49541b9f0a1c6581de1fa69032343a4e3e8aca7a296e6cec11dc40130e",
+        "result_sha256": "2d676f666b96a9a1e9afae02c8932f71e7e8f675a22962228765b2c3452d18bb",
+        "reward": 0,
+        "client_removed": true
+      },
+      {
+        "trial": "hx-cancel-async-tasks-rlm-control-01",
+        "first_request_sha256": "346f3b9d815158b926e83276bde07744a382ca7a235e97821c7843ef035fb029",
+        "result_sha256": "179140e8a8ffa22f88f08d9c551a6e82c1dd3491dec9feeb2cd645fe488d4985",
+        "reward": 0,
+        "client_removed": true
+      },
+      {
+        "trial": "hx-prove-plus-comm-oc1-control-01",
+        "first_request_sha256": "d426a11c33e28e886f23f7d6cc3faab0d334de872fad42ca07f2bb37be9612b3",
+        "result_sha256": "82f81f5de44ae3e75fe94210f57652a23c24948c10af31242e07bdec0bb0d026",
+        "reward": 0,
+        "client_removed": true
+      },
+      {
+        "trial": "hx-prove-plus-comm-oc2-control-01",
+        "first_request_sha256": "113343f9ed3bc18156111f5197fe474ecf61222539f023d8e13329d3b0b4245f",
+        "result_sha256": "0371d4d8c566d76b489fb6f4ddf20edbfa00e84556417084f5b3408a6a7039e9",
+        "reward": 0,
+        "client_removed": true
+      },
+      {
+        "trial": "hx-prove-plus-comm-rlm-control-01",
+        "first_request_sha256": "31c97231b743a030f95f6b7821378c437300958388168ee5d6b48d673c73e289",
+        "result_sha256": "bf648c4b68f3fd094654652048a583a0809fb176b40f796d6ead4668fc7639e0",
+        "reward": 0,
+        "client_removed": true
+      }
+    ]
+  }
+}

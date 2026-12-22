@@ -16,7 +16,7 @@ It runs as UID 65534 with two CPUs, 3 GiB of memory and 128 process slots.
 
 | Selector | Client | What the model can do |
 | --- | --- | --- |
-| `rlm` | [DSPy RLM](https://dspy.ai/api/modules/RLM/) 3.5.1 | Run persistent Python inside the client, ask subqueries and call seven tools operating on the task. Ordinary Python file access sees only the client. |
+| `rlm` | [DSPy RLM](https://dspy.ai/api/modules/RLM/) 3.5.1 | Run persistent Python inside the client, ask subqueries and call six functions operating on the task. Ordinary Python file access sees only the client. |
 | `oc1` | OpenCode 1.19.6 | Call `task_bash` through [MCP](https://opencode.ai/docs/mcp-servers/). |
 | `oc2` | OpenCode 2.6.6 | Same tool, using the standalone CLI and its own prompt and history management. |
 
@@ -178,7 +178,7 @@ task instructions stayed fixed.
   8.0 seconds. The 13 successful replies used 13,927 generated tokens.
   The server separately logged 8,009 evaluation tokens in 89.6 seconds
   on the rejected turn. [Issue #559](https://github.com/othercriteria/harness-lab/issues/559)
-  tracks the parser question.
+  has the [parser diagnosis](#why-a-python-function-became-a-message-recipient).
 
 In Harbor Observatory, select `harbor-external-559-001` for the original
 panel or `harbor-remote-rlm-559-002` for the diagnostic on the reference
@@ -197,3 +197,156 @@ scored run demonstrated a need for the batched subqueries we rehearsed.
 The pilot admits only these two tasks and this Glimmer profile. Extend
 the allowlist after checking task access and scripted controls on any new
 preparation.
+
+## Why a Python function became a message recipient
+
+The [follow-up to #559](../../results/harbor-rlm-559.json) isolates three
+different meanings of “tool”. The original chat request offered **no
+native tools**. Glimmer's template listed `self`, `commentary` and `user`
+as valid recipients. DSPy described `write_file` in its text instructions
+as an additional tool. The generated message addressed `write_file`
+directly while its body contained text for DSPy's Python interpreter.
+
+To isolate the failure we loaded only the target GGUF vocabulary and
+template and linked the pinned server's `libllama-common`. The
+[template dispatcher](https://github.com/ggml-org/llama.cpp/blob/22089e2be17c78565b3a63f3d3a2285ff008f83e/common/chat.cpp#L1495-L1505)
+selects the [Muse Spark parser](https://github.com/ggml-org/llama.cpp/blob/22089e2be17c78565b3a63f3d3a2285ff008f83e/common/parsers/muse-spark.cpp)
+for this Glimmer 1.5 template because it has a commentary channel.
+For each case we fed synthetic text through `common_chat_input_tokenize`
+and `common_chat_session::finish` with automatic reasoning extraction.
+The results were identical with and without a preceding reasoning message.
+
+| Synthetic reply | No native tools | Native `write_file` declared |
+| --- | --- | --- |
+| Plan and code addressed to the user | Text | Text |
+| Commentary followed by a reply to the user | Text | Text |
+| Plan and code addressed to `write_file` | Rejected | Rejected |
+| Native ATEM invocation of `write_file` | Rejected | One parsed call |
+
+No probe executed a call. The parser enforced a real distinction. Relaxing
+it could turn a malformed reply into an action. A scan of 141 local
+Glimmer Harbor session logs through the second panel found one
+`unparsed peg-native output` warning. This is a count of recorded
+warnings across heterogeneous runs, not a per-request rate.
+
+The current Lab client keeps the native tool list empty. Its action
+signature asks for one text reply, shows how to call a Python function in
+the code field and makes delivering files in the remote workspace explicit.
+It replaces DSPy's generic capacity and batching claims with the limits of
+the local text backend. The scored follow-up kept all seven workspace
+functions, the scratch interpreter, 20 iterations, 50 subqueries and the
+original outer budgets. The CPU
+controls still require the real remote identity probe and both batched
+subqueries to succeed.
+
+For one inert retry, we appended a format reminder to the original
+request 14. The backend returned a text plan and code with zero native
+calls in 57.5 seconds (4,875 generated tokens). We never ran either the
+rejected output or the retry. This is evidence for format recovery only.
+There is no automatic retry. DSPy itself can already ask for another
+format when it gets a normal response it cannot parse. Both async runs
+below switched from XML to JSON on their second request. The earlier
+HTTP 500 stopped at the relay before that could happen.
+
+## Can the file pass when DSPy fails?
+
+Yes. Both new async trials wrote working files. Both then ran out of context
+while testing and refining them. Harbor scored the artifacts even though
+neither run returned a final answer. In Harbor Observatory the corresponding
+HTTP 400 responses now count as limit stops when the last request has a
+matching backend context error. Other HTTP failures stay distinct.
+
+| Task and seed | Requests | Metered output tokens | Agent | Verifier | Reward | End |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Coq 55701 | 5 | 1,542 | 16.8 s | 7.0 s | 1 | Submitted |
+| Async 55702 | 16 | 38,679 | 508.1 s | 20.1 s | 1 | Prompt needed 35,112 tokens |
+| Async 55703 | 19 | 34,142 | 399.4 s | 20.0 s | 1 | Prompt needed 33,810 tokens |
+
+Both Coq checks passed. Both async files completed five jobs with a
+concurrency limit of two and passed all five interruption probes above.
+A separate diagnostic used two jobs. One waited until the other had
+started, then raised a known exception. The sibling awaited cleanup in
+a `finally` block. Both cleaned up. Seed 55702 raised `CancelledError`
+despite documenting that it would propagate the original exception.
+Seed 55703 propagated it. The task leaves child failures unspecified.
+The discrepancy matters to a caller relying on that docstring.
+
+## Keeping room for another action
+
+The Lab client now uses DSPy's `history_processor` before each action.
+Over 64 KiB of serialized history it discards the oldest whole entries
+until at most 40 KiB remain, always keeping the newest entry. The gap
+allows several turns to reuse a prefix between trims. The original task
+and file tree remain Python variables. The REPL, remote files, counters,
+deadlines and outer trace persist. There is no model-written summary.
+Some discarded observations may need to be checked again.
+
+These are byte thresholds for this 32K profile. A single large entry,
+dense text or a separate subquery can still exceed context. Look for
+`RLM history:` in the client log. A scripted test in the pinned image
+removed the first three entries, reused a variable set on turn one and
+submitted on turn ten. All ten actions appeared in the trajectory and
+seven remained in the prediction's history.
+
+DSPy's final extraction is a separate path. At 20 iterations it asks
+for an answer from **all** actions, even those dropped from the working
+history. This can still overflow. Seed 55702 used 13,381 prompt tokens
+for its last action and 24,050 for extraction. The latter returned an
+answer and did no further workspace work.
+
+To measure the space saved without comparing two different solutions,
+we put each omitted user, assistant and REPL output triplet back in
+iteration order in the recorded XML action requests. We checked the
+retained suffix and recounted with the same template and vocabulary.
+The counts on the actual requests matched the server. For seed 55702
+the last action would have used 29,296 prompt tokens with full history.
+That request would still have fit. Recounting cannot tell us what the
+model would have done with those extra tokens.
+
+Seed 55703 gives a stronger example. Its submission request used 16,784
+prompt tokens. Restoring the ten omitted entries gives **33,348 tokens**,
+already over capacity before generation. This file survived the five
+interruption probes. The final answer correctly described a child failure
+as an `ExceptionGroup` after sibling cleanup.
+
+| Windowed async | Calls | Generated tokens | Agent | Verifier | Reward | End |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 55702 | 22 | 30,202 | 351.8 s | 20.0 s | 1 | Extracted after 20 iterations |
+| 55703 | 20 | 35,709 | 455.4 s | 20.1 s | 1 | Submitted on iteration 19 |
+
+Compare `harbor-rlm-559-003` and `harbor-rlm-window-559-004` in Harbor
+Observatory. Both seeds diverged at request three, before any history
+trim. These runs demonstrate that the window can make room for a
+submission. They cannot establish an improvement in pass rate or speed.
+
+### Caller behavior beyond the grader
+
+Run each [diagnostic](check_async_cleanup.py) in a fresh offline task
+container with the selected file. The three new modes probe claims
+outside the benchmark. `child-error` looks for the **original** exception,
+so a documented group also exits nonzero. `ignore` and `loop` check
+whether a normal return preserves an ignored SIGINT and a previously
+registered event-loop callback, respectively.
+
+| Async file | Child failure seen by caller | Ignored SIGINT preserved | Loop callback fired |
+| --- | --- | --- | --- |
+| Original history 55702 | Unexpected cancellation | Yes | Yes |
+| Original history 55703 | Original exception | Yes | Yes |
+| Windowed 55702 | Original exception | No | No |
+| Windowed 55703 | Documented exception group | Yes | Yes |
+
+Windowed 55702 passed all five interruption probes too. Its extracted
+answer claimed to restore the previous handler. The two caller tests
+show why that claim needs qualification.
+
+### Tool availability after the trials
+
+Windowed 55703 tried `apply_patch` and received exit 127. It recovered by
+rewriting the file. Neither admitted image contains the `patch` executable.
+All scored DSPy runs above offered seven functions. The current client
+offers six and the CPU control checks their external commands in the
+actual task. Regenerate the first request before warming a new run.
+
+We repeated all six CPU controls after removing the function. Each
+finished cleanly with the expected zero reward. The new six-function
+prompt has not yet had a scored model run.
