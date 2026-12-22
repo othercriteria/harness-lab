@@ -11,16 +11,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PACKAGES = {
-    "o1": (
-        "opencode-linux-x64@1.19.6",
-        "SUQS023u46+2+wMUej1Cm8VSFpHUd2c6cO4m2r7suRaCgrdIjR1iXr7ebl31xb/gHzaYS65xnj1fxRqHpzhU1A==",
-    ),
-    "o2": (
-        "@opencode/cli-linux-x64@2.6.6",
-        "Hf7kfkEGVWB4DVRNYoVuGv6kGZXOeRmyeQQEoRJC1Y8ucGrxjlrdIg5TH8ovSnjq1v/y3PBG3lQolvMNbyVjwA==",
-    ),
-}
+PACKAGES = json.loads((HERE / "opencode.json").read_bytes())
 
 
 def unpack(archive, digest, dest):
@@ -49,7 +40,9 @@ def build(root):
         (context / "rlm").mkdir(parents=True)
         shutil.copyfile(HERE / "Dockerfile", context / "Dockerfile")
         shutil.copyfile(HERE / "requirements.txt", context / "rlm/requirements.txt")
-        for name, (package, digest) in PACKAGES.items():
+        for name, info in PACKAGES.items():
+            package = info["package"] + "@" + info["version"]
+            digest = info["sha512"]
             (context / name).mkdir()
             subprocess.run(
                 [

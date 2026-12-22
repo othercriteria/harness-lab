@@ -11,7 +11,6 @@ from pathlib import Path
 
 lock = threading.Lock()
 wire = sys.stdout
-sys.stdout = sys.stderr
 
 
 def exchange(kind, data):
@@ -165,6 +164,16 @@ class Server(BaseHTTPRequestHandler):
 def rlm(origin, model, instruction):
     import dspy
 
+    class RemoteTaskInterpreter(dspy.LocalInterpreter):
+        execution_instructions = (
+            dspy.LocalInterpreter.execution_instructions
+            + " This REPL is a separate scratch container. Its files, processes and "
+            "Python version can differ from the task. Inspect, edit and verify the "
+            "actual task through the supplied task tools, including exec_command. "
+            "All model calls here share one serialized backend with a 32,768-token "
+            "window per request, including subqueries."
+        )
+
     lm = dspy.LM(
         "openai/" + model,
         api_base=origin + "/v1",
@@ -188,7 +197,7 @@ def rlm(origin, model, instruction):
             search_content,
             apply_patch,
         ],
-        interpreter_factory=dspy.LocalInterpreter,
+        interpreter_factory=RemoteTaskInterpreter,
     )
     with dspy.context(lm=lm):
         pred = agent(
@@ -239,13 +248,35 @@ def opencode(origin, model, instruction, v2):
         "The task workspace is remote. Use the task MCP Bash tool for all workspace access.\n\n"
         + instruction
     )
-    subprocess.run(
-        args + [message], stdin=subprocess.DEVNULL, stdout=sys.stderr, check=True
-    )
-    return "CLI exited successfully"
+    with subprocess.Popen(
+        args + [message], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE
+    ) as proc:
+        return cli_ending(proc.stdout, proc.wait)
+
+
+def cli_ending(lines, wait):
+    """A background summary may be the last model call. Use the CLI's own final step."""
+    messages = {}
+    last = None
+    error = False
+    for line in lines:
+        sys.stderr.buffer.write(line)
+        event = json.loads(line)
+        part = event.get("part") or {}
+        kind = event.get("type")
+        if kind == "text":
+            messages.setdefault(part["messageID"], []).append(part["text"])
+        elif kind == "step_finish":
+            last = part
+        elif kind == "error":
+            error = True
+    if wait() or error or not last or last.get("reason") != "stop":
+        raise RuntimeError("OpenCode stopped without a clean final step")
+    return "\n".join(messages.get(last["messageID"], []))
 
 
 def main():
+    sys.stdout = sys.stderr
     Path.home().mkdir(exist_ok=True)
     client, model, instruction = json.loads(sys.stdin.readline())
     server = ThreadingHTTPServer(("127.0.0.1", 8080), Server)

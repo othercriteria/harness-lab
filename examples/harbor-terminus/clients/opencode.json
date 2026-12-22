@@ -1,0 +1,12 @@
+{
+  "o1": {
+    "package": "opencode-linux-x64",
+    "version": "1.19.6",
+    "sha512": "SUQS023u46+2+wMUej1Cm8VSFpHUd2c6cO4m2r7suRaCgrdIjR1iXr7ebl31xb/gHzaYS65xnj1fxRqHpzhU1A=="
+  },
+  "o2": {
+    "package": "@opencode/cli-linux-x64",
+    "version": "2.6.6",
+    "sha512": "Hf7kfkEGVWB4DVRNYoVuGv6kGZXOeRmyeQQEoRJC1Y8ucGrxjlrdIg5TH8ovSnjq1v/y3PBG3lQolvMNbyVjwA=="
+  }
+}

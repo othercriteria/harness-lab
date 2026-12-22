@@ -1,5 +1,6 @@
 """Scripted Harbor clients, without Docker, model execution or network access."""
 
+import io
 import json
 import sys
 import tempfile
@@ -13,6 +14,7 @@ from harness_lab.observatory.harbor import HarborCatalog
 
 example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
 with patch.dict(sys.modules), patch.object(sys, "path", [str(example), *sys.path]):
+    guest = import_module("clients.guest")
     relay = import_module("clients.relay")
     profile = import_module("worker_profile")
 
@@ -133,7 +135,7 @@ class ClientTests(unittest.TestCase):
         obj.chat(data)
         with self.assertRaises(RuntimeError):
             obj.chat(data)
-        obj.finish("done")
+        obj.finish("Control complete")
         self.assertEqual(
             json.loads((obj.dest / "outcome.json").read_bytes())["final"],
             "Control complete",
@@ -152,6 +154,51 @@ class ClientTests(unittest.TestCase):
                 obj.shell(relay.PROBE)
         with self.assertRaises(RuntimeError):
             obj.finish("done")
+
+    def test_native_exit_needs_a_final_text_from_the_matching_stop(self):
+        def event(kind, **part):
+            return json.dumps(dict(type=kind, part=part)).encode() + b"\n"
+
+        def end(lines, rc=0):
+            with patch.object(sys, "stderr", SimpleNamespace(buffer=io.BytesIO())):
+                return guest.cli_ending(lines, lambda: rc)
+
+        text = event("text", messageID="last", text="done")
+        stop = event("step_finish", messageID="last", reason="stop")
+        prior = event("text", messageID="prior", text="starting")
+        self.assertEqual(end([prior, text, stop]), "done")
+        self.assertFalse(end([prior, stop]))
+        for events, rc in [
+            ([text], 0),
+            ([text, stop], 1),
+            ([text, event("error"), stop], 0),
+            ([text, event("step_finish", messageID="last", reason="length")], 0),
+        ]:
+            with self.assertRaises(RuntimeError):
+                end(events, rc)
+
+    def test_rlm_control_counts_batched_children_even_in_reverse_order(self):
+        agent = self.agent("rlm")
+        agent.request_limit = 3
+        obj = relay.Relay(agent, "fixed-cid", "task")
+        data = request() | {"tools": []}
+        with patch.object(
+            relay,
+            "docker_tool",
+            return_value=dict(
+                stdout="/app\n10001\nisolated\n", stderr="", returncode=0
+            ),
+        ):
+            obj.shell(relay.TREE)
+            obj.chat(data)
+            obj.shell(relay.PROBE)
+        with self.assertRaises(RuntimeError):
+            obj.finish("Control complete")
+        for word in ("two", "one"):
+            reply = obj.chat(data | {"messages": [{"role": "user", "content": word}]})
+            self.assertEqual(reply["choices"][0]["message"]["content"], word)
+        obj.finish("Control complete")
+        self.assertEqual(obj.calls, 3)
 
     def test_observatory_filters_controls_and_shows_distinct_runners(self):
         for client in profile.CLIENTS:

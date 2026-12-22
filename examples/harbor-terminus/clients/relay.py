@@ -4,11 +4,19 @@ import http.client
 import json
 import re
 import time
+from pathlib import Path
 
 from pi_runner import docker_tool
 from worker_profile import model_name, registered_profile
 
-VERSIONS = {"oc1": "1.19.6", "oc2": "2.6.6", "rlm": "3.5.1"}
+HERE = Path(__file__).resolve().parent
+OPEN_CODE = json.loads((HERE / "opencode.json").read_bytes())
+(DSPY,) = re.findall(r"(?m)^dspy==([^\s]+)", (HERE / "requirements.txt").read_text())
+VERSIONS = {
+    "oc1": OPEN_CODE["o1"]["version"],
+    "oc2": OPEN_CODE["o2"]["version"],
+    "rlm": DSPY,
+}
 PROBE = "pwd; id -u; test ! -e /tests && test ! -e /solution && echo isolated"
 TREE = "find . -maxdepth 3 -type f | head -200"
 
@@ -98,9 +106,17 @@ def complete(origin, body, dest, seq, seconds):
 def scripted(runner, body, n):
     message = dict(role="assistant", content="Control complete")
     if runner == "rlm":
-        message["content"] = (
-            f'<plan>\nCheck workspace\n</plan>\n<code>\nprint(exec_command({PROBE!r}))\nSUBMIT(solution="Control complete")\n</code>'
-        )
+        if n == 1:
+            message["content"] = (
+                f"<plan>\nCheck workspace\n</plan>\n<code>\nprint(exec_command({PROBE!r}))\n"
+                'answers=llm_query_batched(["one","two"])\n'
+                'assert answers == ["one","two"]\n'
+                'SUBMIT(solution="Control complete")\n</code>'
+            )
+        elif n in (2, 3) and body["messages"][-1]["content"] in ("one", "two"):
+            message["content"] = body["messages"][-1]["content"]
+        else:
+            raise ValueError("Unexpected RLM control subquery")
     elif n == 1:
         message.update(
             content=None,
@@ -244,15 +260,18 @@ class Relay:
             2 if self.agent.client == "rlm" else 1
         ):
             raise RuntimeError("Scripted tool exchange incomplete")
-        if self.agent.client != "rlm":
-            if (
-                self.last["finish_reason"] != "stop"
-                or not (self.last["message"].get("content") or "").strip()
-            ):
-                raise RuntimeError("OpenCode stopped without a final assistant message")
-            final = self.last["message"]["content"]
-        else:
+        if self.agent.control and (
+            self.calls != (3 if self.agent.client == "rlm" else 2)
+            or final != "Control complete"
+        ):
+            raise RuntimeError("Scripted client did not finish cleanly")
+        if self.agent.client == "rlm":
             self.record(message=final, extra=dict(rlm_solution=True))
+        elif (
+            self.last["finish_reason"] != "stop"
+            or final.strip() != (self.last["message"].get("content") or "").strip()
+        ):
+            self.record(message=final, extra=dict(cli_final=True))
         save(
             self.dest / "outcome.json",
             dict(

@@ -59,7 +59,7 @@ release queries to PyPI, npm and GitHub. It reads no experiment inputs and
 installs nothing. Use `poe pins --offline` to see the checkout and the
 [previous decisions](pin-review.toml) without contacting those services.
 
-The report covers Harbor, mini-SWE-agent, the pi CLI and the
+The report covers Harbor, mini-SWE-agent, DSPy, both OpenCode CLIs, pi and the
 `nano-llama-server` flake output used by Glimmer. It reads each current pin from
 the displayed source. The second line shows the last reviewed pair and the
 reason to wait. A new pair shows `review`. A matching deferral shows
