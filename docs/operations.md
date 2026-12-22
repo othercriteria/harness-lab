@@ -6,6 +6,8 @@ Use this guide for live native runs. For the [offline replay](../examples/replay
 
 For developer tooling on x86-64 Linux, enter the pinned shell with `nix develop`. The flake supplies Git, Python, Node and the pinned quality tools. Live inference also needs local model weights and a compatible inference backend. Live recipes use a Linux user service manager with delegated cgroup v2 memory control and Bubblewrap. The host profile selects which other GPU workloads the operator manages. Verify the backend, service bindings and isolation on a new host before dispatch. [Host checks](../harness_lab/operator/doctor.py) · [Sandbox boundary](isolation.md)
 
+For a host that manages its own flake, [consume a pinned GitHub revision](../examples/consuming-flake/README.md). The example shows how to retain the runtime packages across garbage collection and where setup needs writable space.
+
 The dev shell supplies `bwrap` on `PATH`. When embedding the runtime, provide it on `PATH` or pass an explicit executable path to `Runtime`. If Bubblewrap is unavailable, the sandbox refuses to run.
 
 ### Choose the operator directories
