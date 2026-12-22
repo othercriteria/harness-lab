@@ -113,6 +113,7 @@ class ScanRepoTest(unittest.TestCase):
         installed = {
             "test_context_checkpoint",
             "test_harbor_final_turn",
+            "test_harbor_mini",
             "test_harbor_stop_transport",
             "test_harbor_worker_warmup",
             "test_offline_prompt",

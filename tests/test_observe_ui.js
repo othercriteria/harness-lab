@@ -603,6 +603,10 @@ vm.runInContext("state.trial='trial-b';render(harborRun,harborTrace)",context);
 assert.match(elements.get('subtitle').textContent,/^inkling · /);
 assert.equal(elements.get('run-state').textContent,'awaiting verifier');
 
+for(const runner of ['mini-SWE-agent (Lab)','Terminus-2','pi','Worker',undefined]){
+  context.nativeRunner=runner;
+  assert.equal(vm.runInContext('harborNative(nativeRunner)',context),Boolean(runner)&&runner!=='Worker');
+}
 context.harborRun.trials[1].runner='Terminus-2';
 context.harborRun.trials[1].agent_limit_seconds=900;
 context.harborRun.trials[1].verifier_limit_seconds=321;

@@ -84,6 +84,19 @@ class SamplingReceiptTests(unittest.TestCase):
             self.assertEqual(phase["effective_unknown"], ["frequency_penalty"])
 
     @patch.dict("os.environ", HARNESS_LAB_HARBOR_SESSION="session")
+    def test_mini_attempt_counts_primary_requests_only(self):
+        with sampling.record_sampling(self.root, "test", "mini", profile.GLIMMER_DFLASH):
+            request(self.warm / "request-001.json")
+            request(self.trial / "agent/mini/request-001.json")
+            request(self.trial / "agent/mini/incomplete/request-001.json")
+            with self.log.open("ab") as out:
+                out.write(BLOCK * 2)
+        data = self.read()
+        self.assertTrue(data["backend"]["counts_match"])
+        self.assertEqual(data["runner"], "mini")
+        self.assertEqual(data["scored"][0]["requested"], SENT)
+
+    @patch.dict("os.environ", HARNESS_LAB_HARBOR_SESSION="session")
     def test_pi_keeps_changed_captures_and_only_common_observations(self):
         with self.record("pi"):
             request(self.warm / "request-001.json")

@@ -17,6 +17,59 @@ FAILED test_group.py::test_group[1] - AssertionError
 
 
 class HarborObservatoryTests(unittest.TestCase):
+    def test_mini_native_trace_configuration_and_incomplete_exit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "panel"
+            for name, control in [("graded", False), ("control", True)]:
+                trial = root / "trials" / name
+                (trial / "agent/mini").mkdir(parents=True)
+                config = {
+                    "agent": {
+                        "import_path": "harbor_mini:ExternalMini",
+                        "model_name": "glimmer",
+                        "kwargs": {
+                            "control": control,
+                            "worker_profile": "glimmer-high",
+                            "task_key": "task",
+                            "budget_seconds": 900,
+                            "seed": 12,
+                        },
+                    }
+                }
+                (trial / "config.json").write_text(json.dumps(config))
+            trial = root / "trials/graded"
+            (trial / "agent/trajectory.json").write_text(
+                json.dumps(
+                    {"steps": [{"step_id": 1, "source": "agent", "message": "check"}]}
+                )
+            )
+            (trial / "agent/mini/outcome.json").write_text(
+                '{"exit_status":"LimitsExceeded"}'
+            )
+            (trial / "result.json").write_text(
+                json.dumps(
+                    {
+                        "reward_valid": True,
+                        "verifier_result": {"rewards": {"reward": 1}},
+                        "exception_info": {
+                            "exception_type": "RuntimeError",
+                            "exception_message": "mini stopped without submitting: LimitsExceeded",
+                        },
+                    }
+                )
+            )
+            catalog = HarborCatalog([root])
+            (row,) = catalog.run("panel")["trials"]
+            self.assertEqual(row["runner"], "mini-SWE-agent (Lab)")
+            self.assertEqual(row["configuration"]["profile"], "glimmer-high")
+            self.assertEqual(row["configuration"]["context_capacity_tokens"], 32768)
+            self.assertNotIn("pi_bash_preview", row["configuration"])
+            self.assertEqual(row["reward"], 1)
+            self.assertEqual(row["stop_kind"], "limit")
+            self.assertEqual(row["outcome"], "LimitsExceeded")
+            trace = catalog.trace("panel", "graded")
+            self.assertEqual(trace["events"][0]["step"]["message"], "check")
+
     def test_context_pressure_requires_a_full_window_of_measured_length_stops(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = HarborSource(Path(tmp))

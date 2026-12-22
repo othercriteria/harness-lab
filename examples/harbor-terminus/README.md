@@ -6,6 +6,7 @@ Start with Terminal-Bench 2.1 below or [try five small QuixBugs repairs](quixbug
 | --- | --- | --- |
 | Worker | Native tools, fresh shell per command and persistent files | `agent/worker/`, including tools and handoff |
 | Terminus-2 | Keystrokes in a persistent terminal | `agent/trajectory.json` and the recorded pane |
+| mini-SWE-agent (Lab) | Upstream 2.4.6 loop with one Bash tool | [Rehearse mini and compare with Worker](mini.md) |
 | pi | Controller-side CLI with tools routed into the task container | [Install the adapter and read the trace](pi.md) |
 
 **Start with the CPU controls.** They need Docker, disk space for the images and network access during preparation. A scored run also needs a local model endpoint. The restoring GPU command below is specific to the reference workstation. On a new host, the [native ladder](../../docs/ladder.md) has a shorter setup path.
@@ -22,6 +23,7 @@ environment. Check `agent` in the trial’s `config.json` before pooling results
 | Recorded name or import path | Who runs the loop | What the Lab changes |
 | --- | --- | --- |
 | `harbor_worker:Worker` | The Lab’s Worker, built on mini-SWE-agent | The Harbor adapter routes Worker tools to the task container and exports the selected files. |
+| `harbor_mini:ExternalMini` | mini-SWE-agent 2.4.6 with its own prompt, observation template and submission rule | The Lab supplies local inference, resource limits, remote Bash and trace conversion. |
 | `harbor_pi:ExternalPi` | The pinned upstream pi CLI | A Lab extension exposes four remote tools. The adapter handles timeouts and optional images. [Bash previews, retention and recovery](pi.md#what-counts-as-a-pi-control) can vary by run. |
 | `terminus-2` | Harbor’s built-in Terminus-2 | We configure the model, sampling and budgets. Commands run in a persistent terminal. |
 | `terminus_recovery:BoundedTerminus2` | A Lab subclass of Terminus-2 | The original Qwen profile uses [bounded recovery after length errors](terminus_recovery.py). |
@@ -68,11 +70,11 @@ A failed control blocks admission and counts as a setup problem. Check
 `agent/worker/tool-001.result.json`, `agent/worker/checks/c0005.json` and
 `control-transfer.json` even when the expected negative reward is present.
 
-Worker and pi use the same task setup and UID 10001 tool transport. This
-control exercises that account through Worker. It does not test pi's CLI.
+Worker, mini and pi use the same task setup and UID 10001 tool transport. This
+control exercises that account through Worker. Rehearse [mini](mini.md) and [pi](pi.md) separately.
 The oracle and stock Terminus-2 use the container account, root by default
 in the six inspected images. Check that separately if an image changes
-user. A root success cannot establish access for Worker or pi.
+user. A root success cannot establish access for Worker, mini or pi.
 
 Reviewing 48 Terminal-Bench overlays and five QuixBugs overlays turned up
 these [rehearsals](../../results/harbor-account-controls-535.json).
@@ -132,7 +134,7 @@ The final arguments to `pair.py` choose what runs.
 
 - `prove-plus-comm worker` runs one Worker. Substitute `terminus-2` or, after [pi setup](pi.md), `pi`. Omit only the runner to run Worker then Terminus-2 on one resident backend. Omitting the task selects a different historical schedule.
 - Use `--profile` and `--seed` to select a model and seed. The defaults are the Qwen3.8-27B RANA-layout profile and seed 19550. Check [runner compatibility](worker_profile.py) first. Some profiles require an explicit `worker`.
-- For text Glimmer, choose `--profile muse-glimmer-15-int4-b13494-32k-high-dflash7` and specify one of the three runners explicitly. All request the registry sampling settings. Terminus-2 routes them through LiteLLM. Inspect `sampling.json` for backend observations. Scored Terminus requests have no direct wire capture.
+- For text Glimmer, choose `--profile muse-glimmer-15-int4-b13494-32k-high-dflash7` and specify `worker`, [`mini`](mini.md), `pi` or `terminus-2` explicitly. All request the registry sampling settings. Terminus-2 routes them through LiteLLM. Inspect `sampling.json` for backend observations. Scored Terminus requests have no direct wire capture.
 - To change tasks, prepare the new name first and pass that name in place of `prove-plus-comm`. Keep the same preparation across arms. If a pair stops early, rerun only the outstanding runner with a fresh label. Record the reload.
 
 ### Follow a detached panel
@@ -285,7 +287,7 @@ poe harbor-stop "$trial"
 * **requested** means the first request was published. Repeating the command preserves that request. The Worker checks before each model turn and tool action. During generation a monitor polls every 100 ms and can disconnect the individual completion socket. An active shell tool has its ordinary time allowance and cleanup. A simultaneous submission, deadline or failure can win the race.
 * **stopped** means `agent/worker/outcome.json` records `MaintainerStopped` and the observed request. **closed** means the Worker no longer holds its lease. Recheck the outcome after teardown. Observatory shows an unacknowledged request separately, including when the Worker submitted before observing it.
 
-Use this on a trusted local filesystem with advisory locks and hard links. The host records the requester’s UID and declared identity. The identity is a label, not authentication. Keep secrets out of the reason. No web endpoint accepts stops. Warmup, scripted controls, Terminus-2 and pi do not expose a Worker lease.
+Use this on a trusted local filesystem with advisory locks and hard links. The host records the requester’s UID and declared identity. The identity is a label, not authentication. Keep secrets out of the reason. No web endpoint accepts stops. Warmup, scripted controls, mini, Terminus-2 and pi do not expose a Worker lease.
 
 Harbor attempts normal export, verification and cleanup. Only declared artifacts are eligible to transfer. Inspect `artifacts/manifest.json` and `result.json` before reusing work. A reward of 1 can coexist with a censored attempt and no final handoff. Keep the original charge, decision, partial artifact and verifier result with the prior trial when choosing a [sequential follow-up](https://github.com/othercriteria/harness-lab/issues/217). The CLI neither declares futility nor schedules a retry.
 
@@ -326,7 +328,7 @@ poe harbor-register "$registry" "$HARBOR_SMOKE_ROOT"
 python3 -BS scripts/observe.py --harbor-registry "$registry" --port 8766
 ```
 
-For each subsequent experiment, run `poe harbor-register "$registry" /path/to/prepared-panel` from the Lab dev shell. The standalone equivalent is `python3 -BS -m harness_lab.observatory.harbor_registry "$registry" /path/to/prepared-panel`. The next browser refresh picks up the panel. An empty prepared panel shows “No observed attempts” until a scored trial appears. Worker, Terminus-2 and pi trials can appear before a reward is recorded. Controls are filtered out of the scored catalog.
+For each subsequent experiment, run `poe harbor-register "$registry" /path/to/prepared-panel` from the Lab dev shell. The standalone equivalent is `python3 -BS -m harness_lab.observatory.harbor_registry "$registry" /path/to/prepared-panel`. The next browser refresh picks up the panel. An empty prepared panel shows “No observed attempts” until a scored trial appears. Worker, mini, Terminus-2 and pi trials can appear before a reward is recorded. Controls are filtered out of the scored catalog.
 
 When migrating an existing viewer, register each of its current `--harbor` roots in the same file first. Start a second viewer on `--port 0` to check the list, then switch the usual listener to the registry. Keep the old invocation available until the usual address serves its previous panels. Repeated registration of the same root leaves the file alone. A failed addition preserves the previous registry. If a manual edit is unreadable, a running viewer reports the error and serves its last valid catalog until the file is repaired. A cold start requires a readable registry. The fixed, repeatable `--harbor` option remains available for one-off views.
 
@@ -341,7 +343,7 @@ Harbor keeps two Worker policies for continuity with earlier runs. Both use the 
 | `temperature-only-v1` | Qwen3.8-27B and the five b12966 Inkling profiles | Temperature 0.6. The backend supplies the other values. |
 | `registry-v1` | All other [admitted Worker profiles](worker_profile.py), including GPT-OSS | The entire registered sampler, as on the native Lab ladder. |
 
-The `registered` field preserves the profile's sampler. For Worker and pi, `requested` comes from the captured chat bodies, which document attempted dispatch even if a request fails. With `pair.py`, `backend.common_values` shows values reported consistently by llama.cpp within this client's server log byte range, at log precision. Only when the warmup and contiguous scored captures account for every sampler block does `inherited` identify observed values omitted from the request. `effective_unknown` lists unresolved fields. A standalone endpoint has no owned server log.
+The `registered` field preserves the profile's sampler. For Worker, mini and pi, `requested` comes from the captured chat bodies, which document attempted dispatch even if a request fails. With `pair.py`, `backend.common_values` shows values reported consistently by llama.cpp within this client's server log byte range, at log precision. Only when the warmup and contiguous scored captures account for every sampler block does `inherited` identify observed values omitted from the request. `effective_unknown` lists unresolved fields. A standalone endpoint has no owned server log.
 
 Terminus-2 records the direct warmup and configured LiteLLM options. Treat its actual scored requests as unknown. Controls make no model calls. [Two Coq receipts and the sampler audit](../../results/harbor-sampling-135.json)
 
@@ -390,6 +392,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | Should a reset preserve recent edits and failed probes? | [Checkpoint evidence and exact fit](checkpoint-evidence.md) |
 | What survives a skipped summary or several resets? | [Replaying four Worker checkpoints](checkpoint-replay.md) · [Budgets, evidence and skipped results](checkpoint-budgets.md) |
 | What can repeated output tell us that repeated commands miss? | [Reconstructing a renderer and testing Core War programs](renderer-corewars.md) |
+| What does a Bash-only agent give up? | [Glimmer with mini-SWE-agent and Worker](mini.md) |
 | How much work does a successful run hide? | [Glimmer with Worker, pi and Terminus-2 on three earlier tasks](glimmer-replay.md) |
 | What survives artifact transfer? | [Native layout](native-layout.md), [certificates](verifier-modes.md), [Git merge](arc-merge.md), [branch and handoff audit](arc-sweep.md) |
 | What can a numerical score miss? | [Simulation speed, a Bayesian intervention and image reconstruction](scientific-tasks.md) · [Replay two undetected errors](scientific-tasks.md#replay-the-bayesian-controls) |

@@ -41,6 +41,7 @@ VISION_TASKS = {
 DAISYROSE_MTP = "daisyrose-27b-q4kxl-32k-medium-b13171-mtp2"
 QWEN4_MTP = "qwen4-35b-iq4xs-32k-low-mtp2"
 QWEN4_VISION = QWEN4_MTP + "-cpu6-vision"
+MINI_VERSION = "2.4.6"
 GLIMMER_DFLASH = "muse-glimmer-15-int4-b13494-32k-high-dflash7"
 VISION_PROFILES = {
     GLIMMER_DFLASH + "-vision": GLIMMER_DFLASH,
@@ -116,6 +117,10 @@ def validate_runner(profile, runner, *, task=None):
         raise ValueError(
             f"{profile} requires a qualified task image: {sorted(VISION_TASKS)}"
         )
+    if runner in ("mini", "mini-control"):
+        if profile != GLIMMER_DFLASH:
+            raise ValueError("mini requires the admitted Glimmer high profile")
+        return
     if runner == "terminus-2" and profile == GLIMMER_DFLASH:
         return
     if runner == "pi" and profile in PI_REGISTRY_PROFILES:

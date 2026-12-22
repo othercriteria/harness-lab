@@ -44,6 +44,14 @@ from worker_profile import (
     validate_runner,
 )
 
+EXTERNAL_RUNNERS = {
+    "worker": "harbor_worker:Worker",
+    "worker-control": "harbor_worker:Worker",
+    "pi": "harbor_pi:ExternalPi",
+    "mini": "harbor_mini:ExternalMini",
+    "mini-control": "harbor_mini:ExternalMini",
+}
+SCRIPTED = {"worker-control", "mini-control"}
 SMOKE_SECONDS = 600
 NATIVE_LAYOUT_SMOKE_SECONDS = 240
 
@@ -92,7 +100,7 @@ async def main():
     parser.add_argument("task", choices=[*TASKS, NATIVE_LAYOUT])
     parser.add_argument(
         "agent",
-        choices=("terminus-2", "nop", "oracle", "worker", "worker-control", "pi"),
+        choices=("terminus-2", "nop", "oracle", *EXTERNAL_RUNNERS),
     )
     parser.add_argument("name", help="Fresh trial name")
     parser.add_argument(
@@ -159,10 +167,10 @@ async def run_trial(root, args, parser):
     )
     if (
         args.worker_profile != QWEN_PROFILE or args.seed != 19550
-    ) and args.agent not in ("worker", "worker-control", "terminus-2", "pi"):
+    ) and args.agent in ("oracle", "nop"):
         parser.error("Custom profile and seed require a model runner")
     task, agent, name = args.task, args.agent, args.name
-    if agent in ("worker", "terminus-2", "pi"):
+    if agent in ("worker", "terminus-2", "pi", "mini"):
         check_preparation_reuse(root, task, args.exact_preparation)
     native = task == NATIVE_LAYOUT
     if native:
@@ -243,15 +251,15 @@ async def run_trial(root, args, parser):
                 "llm_call_kwargs": llm_options,
             },
         )
-    worker_agent = agent in ("worker", "worker-control", "pi")
-    if worker_agent:
+    external_agent = agent in EXTERNAL_RUNNERS
+    if external_agent:
         origin = args.origin or (
-            "http://127.0.0.1:1" if agent == "worker-control" else None
+            "http://127.0.0.1:1" if agent in SCRIPTED else None
         )
         if origin is None or not re.fullmatch(r"http://127[.]0[.]0[.]1:[0-9]+", origin):
-            parser.error("Worker requires an owned loopback endpoint")
+            parser.error("External agent requires an owned loopback endpoint")
     example = Path(__file__).resolve().parent
-    if worker_agent or prepared_images or args.task_timeout:
+    if external_agent or prepared_images or args.task_timeout:
         if native:
             from native_layout import IMAGES
 
@@ -290,18 +298,16 @@ async def run_trial(root, args, parser):
             ).strip()
             if actual != pins[role]:
                 raise ValueError(f"{image} differs from {binding}")
-    if worker_agent:
+    if external_agent:
         budget = SMOKE_SECONDS
         if args.task_timeout:
             budget = manifest.get("agent", {}).get("timeout_sec")
             if budget is None or not math.isfinite(budget) or budget <= 0:
-                parser.error("Worker requires a finite positive task ceiling")
+                parser.error("External agent requires a finite positive task ceiling")
         if native:
             budget = native_budget
         agent_config = {
-            "import_path": "harbor_pi:ExternalPi"
-            if agent == "pi"
-            else "harbor_worker:Worker",
+            "import_path": EXTERNAL_RUNNERS[agent],
             "model_name": model_name(args.worker_profile),
             "exclude_logs": ["*"],
             "kwargs": {
@@ -349,7 +355,7 @@ async def run_trial(root, args, parser):
                 **({"pi_image_hint": True} if args.pi_image_hint else {}),
                 "budget_seconds": budget,
                 "endpoint": origin,
-                "control": agent == "worker-control",
+                "control": agent in SCRIPTED,
             },
         }
     if not args.task_timeout:
@@ -407,10 +413,10 @@ async def run_trial(root, args, parser):
     timing_path = directory / "timing.json"
     timing_path.write_text(json.dumps(timing, indent=2) + "\n")
 
-    if worker_agent:
+    if external_agent:
         budget = trial.agent_timeout_sec
         if trial.agent.budget_seconds != budget:
-            raise ValueError("Worker and Harbor agent ceilings differ")
+            raise ValueError("External and Harbor agent ceilings differ")
         if agent == "pi":
             from pi_runner import pi_options, run_pi
             from prepare import WORKDIR
@@ -426,6 +432,15 @@ async def run_trial(root, args, parser):
                 seconds=90,
                 bash_preview=args.pi_bash_preview,
                 keep_recent_tokens=args.pi_keep_recent_tokens,
+            )
+        if agent == "mini":
+            from harbor_mini import command
+
+            subprocess.run(
+                command("warm", root / "warm" / name, origin, "", args.worker_profile, args.seed, 90),
+                input=trial.task.instruction.encode(),
+                check=True,
+                timeout=100,
             )
         if agent == "worker":
             warm_dir = root / "warm" / name
@@ -460,7 +475,7 @@ async def run_trial(root, args, parser):
                 input=trial.task.instruction.encode(),
                 check=True,
             )
-    if worker_agent or prepared_images or args.task_timeout:
+    if external_agent or prepared_images or args.task_timeout:
         (directory / "image-binding.json").write_text(
             json.dumps({"source": binding, "images": pins}, indent=2) + "\n"
         )
@@ -539,7 +554,7 @@ async def run_trial(root, args, parser):
         )
         if boundary["mounts"] or boundary["privileged"]:
             raise RuntimeError("Unexpected task container boundary")
-        if (agent == "terminus-2" or worker_agent) and (
+        if (agent == "terminus-2" or external_agent) and (
             await env.exec(command="test ! -e /solution")
         ).return_code:
             raise RuntimeError("Reference content visible to model")
@@ -607,7 +622,7 @@ async def run_trial(root, args, parser):
             raise RuntimeError(
                 "Scripted control transfer or expected negative reward failed"
             )
-    if agent in ("oracle", "nop") and (
+    if agent in ("oracle", "nop", "mini-control") and (
         result.exception_info
         or result.verifier_result.rewards != {"reward": int(agent == "oracle")}
     ):

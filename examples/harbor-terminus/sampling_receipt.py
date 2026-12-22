@@ -154,7 +154,7 @@ def receipt(root, name, runner, profile, registered, log=None, start=0):
 
 @contextmanager
 def record_sampling(root, name, runner, profile):
-    if runner not in ("worker", "pi", "terminus-2"):
+    if runner not in ("worker", "pi", "mini", "terminus-2"):
         yield
         return
     registered = registered_profile(profile)["sampling"]
