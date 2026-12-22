@@ -43,6 +43,26 @@ class ScriptInterfaceTests(unittest.TestCase):
             timeout=10,
         )
 
+    def test_stage_distinguishes_missing_store_from_unknown_job(self):
+        root = self.cwd / "store"
+        dest = self.cwd / "staged"
+        for path, reason in (
+            (root, "Experiment store"),
+            (root / "delegation", "Delegation store"),
+            (None, "Job " + "a" * 32 + " not found"),
+        ):
+            with self.subTest(reason=reason):
+                result = self.invoke("delegate_stage.py", "a" * 32, dest)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(reason, result.stderr)
+                self.assertIn(str(root), result.stderr)
+                self.assertNotIn("state.json", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse(dest.exists())
+                if path is not None:
+                    self.assertFalse(path.exists())
+                    path.mkdir()
+
     def test_lab_subcommand_help_comes_from_owning_parser(self):
         for command, expected in (
             ("observe", "--harbor"),

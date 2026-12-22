@@ -43,6 +43,15 @@ def publish_review(identifier, review, store=STORE):
 
 def closed_job(identifier, store):
     job = job_path(identifier, store)
+    if not store.parent.is_dir():
+        raise ValueError(
+            f"Experiment store missing or not a directory: {store.parent}. "
+            "Check LOCAL_HARNESS_ROOT."
+        )
+    if not store.is_dir():
+        raise ValueError(f"Delegation store missing or not a directory: {store}")
+    if not job.is_dir():
+        raise ValueError(f"Job {identifier} not found in {store}")
     state = read(job / "state.json")
     if state["state"] not in TERMINAL or state.get("cleanup_verified") is not True:
         raise ValueError("Job execution and cleanup must be closed")

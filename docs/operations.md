@@ -37,7 +37,9 @@ On a provisioned host, run this from the Lab root to check the selected profile 
 python3 -BS scripts/lab.py doctor --require-access
 ```
 
-Doctor checks the backing mount and asks Nix about the local store, overriding any remote store selection. GPU profiles add device and user service manager checks. Skaia also checks managed services and reads Ollama status directly on loopback. Ollama status is informational. Add `--probe-write` to test a temporary write in the existing experiment store or `--report PATH` to save a new JSON report.
+Doctor checks that the experiment directory exists, verifies its backing mount and asks Nix about the local store, overriding any remote store selection. If `storage_mount` fails, check the printed path before running setup. Only setup can use the parent mount to provision a missing directory. To stage an existing job, select the store where it ran.
+
+GPU profiles add device and user service manager checks. Skaia also checks managed services and reads Ollama status directly on loopback. Ollama status is informational. Add `--probe-write` to test a temporary write in the existing experiment store or `--report PATH` to save a new JSON report.
 
 To diagnose package access, add `--probe-package-network`. This queries PyPI for the pinned mini-SWE-agent release. It does not install anything or check for upgrades. By default the CLI prints `SKIP package_network`, the report records `observations.package_network.status` as `not_requested`, and `checks` omits that probe. When requested, its status is `passed` or `failed` and it counts toward the overall result. With `--require-access`, any failed check makes the command exit nonzero.
 
