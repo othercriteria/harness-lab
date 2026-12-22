@@ -7,7 +7,7 @@ import re
 from contextlib import contextmanager
 from itertools import groupby
 
-from worker_profile import SAMPLING_KEYS, registered_profile, worker_sampling_policy
+from worker_profile import CLIENTS, SAMPLING_KEYS, registered_profile, worker_sampling_policy
 
 
 def sampler_blocks(lines):
@@ -154,7 +154,7 @@ def receipt(root, name, runner, profile, registered, log=None, start=0):
 
 @contextmanager
 def record_sampling(root, name, runner, profile):
-    if runner not in ("worker", "pi", "mini", "terminus-2"):
+    if runner not in ("worker", "pi", "mini", "terminus-2", *CLIENTS):
         yield
         return
     registered = registered_profile(profile)["sampling"]

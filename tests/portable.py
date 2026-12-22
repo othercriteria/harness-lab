@@ -52,6 +52,7 @@ CASES = (
     "tests.test_terminus_cost",
     "tests.test_observe_snapshots",
     "tests.test_harbor_registration",
+    "tests.test_harbor_clients",
     "tests.test_harbor_overlay",
     "tests.test_harbor_elf",
     "tests.test_harbor_sqlite",

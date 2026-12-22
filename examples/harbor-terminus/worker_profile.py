@@ -113,11 +113,18 @@ def registered_profile(profile):
     return server
 
 
+CLIENTS = ("rlm", "oc1", "oc2")
+
+
 def validate_runner(profile, runner, *, task=None):
     if profile in VISION_PROFILES and task is not None and task not in VISION_TASKS:
         raise ValueError(
             f"{profile} requires a qualified task image: {sorted(VISION_TASKS)}"
         )
+    if runner and runner.removesuffix("-control") in CLIENTS:
+        if profile != GLIMMER_DFLASH or task not in ("prove-plus-comm", "cancel-async-tasks"):
+            raise ValueError("Client pilot requires Glimmer high and a qualified task")
+        return
     if runner in ("mini", "mini-control"):
         if profile != GLIMMER_DFLASH:
             raise ValueError("mini requires the admitted Glimmer high profile")

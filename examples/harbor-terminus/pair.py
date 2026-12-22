@@ -20,6 +20,7 @@ from prepare import (
     check_preparation_reuse,
 )
 from worker_profile import (
+    CLIENTS,
     MODEL_PROFILES,
     QWEN_PROFILE,
     add_budget_arguments,
@@ -138,10 +139,10 @@ def run(
         worker_paragraph_copies,
     )
     if single_runner is not None and (
-        not single_task or single_runner not in {"worker", "terminus-2", "pi", "mini"}
+        not single_task or single_runner not in {"worker", "terminus-2", "pi", "mini", *CLIENTS}
     ):
         raise ValueError(
-            "A runner selection requires a task and worker, terminus-2, pi or mini"
+            "A runner selection requires a task and worker, terminus-2, pi, mini, rlm, oc1 or oc2"
         )
     if (worker_profile != QWEN_PROFILE or seed != 19550) and not single_task:
         raise ValueError("Custom model or seed requires a single task")
@@ -262,7 +263,7 @@ def run(
             )
             client_env = client_environment(client_env, accounting, owner)
             for task, agent in schedule:
-                prefix = {"worker": "h79", "terminus-2": "h78", "pi": "h121", "mini": "h549"}[agent]
+                prefix = {"worker": "h79", "terminus-2": "h78", "pi": "h121", "mini": "h549", **dict.fromkeys(CLIENTS, "h549")}[agent]
                 name = f"{prefix}-{task}-{label}"
                 if not owned_listener(identity, port):
                     raise RuntimeError("Owned backend listener disappeared")

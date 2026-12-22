@@ -18,7 +18,13 @@ from harness_lab.observatory.server import (
 from harness_lab.observatory.stops import format_stop, limit_reason
 from harness_lab.observatory.terminus import terminus_cost
 
-# Recorded aliases of the four local artifacts admitted to the Harbor panel.
+CLIENT_LABELS = {
+    "oc1": "OpenCode 1 (Lab)",
+    "oc2": "OpenCode 2 (Lab)",
+    "rlm": "DSPy RLM (Lab)",
+}
+
+# Recorded aliases of local artifacts admitted to the Harbor panel.
 # A LiteLLM provider prefix selects a client transport in these trials.
 MODEL_LABELS = {
     "gpt-oss-120b-mxfp4": "gpt-oss-120b · MXFP4",
@@ -238,6 +244,12 @@ class HarborSource(Evidence):
                 "runner": "Worker",
                 "task": agent["kwargs"].get("task_key"),
             }
+        if agent.get("import_path") == "harbor_clients:Client":
+            kwargs = agent.get("kwargs") or {}
+            label = CLIENT_LABELS.get(kwargs.get("client"))
+            if label and kwargs.get("control") is False:
+                return {**agent, "runner": label, "task": kwargs.get("task_key")}
+            return None
         if (
             agent.get("import_path") == "harbor_mini:ExternalMini"
             and agent.get("kwargs", {}).get("control") is False
@@ -636,6 +648,14 @@ class HarborSource(Evidence):
                         "reasoning_budget_tokens"
                     ),
                     "seed": seed,
+                }
+            if agent["runner"] in CLIENT_LABELS.values():
+                limits = {
+                    "seed": seed,
+                    "agent_wall_seconds": kwargs.get("budget_seconds"),
+                    "context_capacity_tokens": kwargs.get("context_capacity_tokens"),
+                    "step_limit": kwargs.get("request_limit"),
+                    "tool_call_limit": kwargs.get("tool_limit"),
                 }
             if agent["runner"] == "mini-SWE-agent (Lab)":
                 settings = self.read(self.child(w, "mini") / "settings.json") or {}
