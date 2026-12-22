@@ -97,6 +97,8 @@ def prepare_storage():
 
 def doctor(probe_write=False, *, probe_package_network=False):
     root, ancestor, mount = storage()
+    # An ancestor mount suffices to provision storage, never to attest an existing store.
+    is_directory = root.is_dir()
     jobs = {
         "gpu": lambda: command(
             [
@@ -137,8 +139,8 @@ def doctor(probe_write=False, *, probe_package_network=False):
     write_probe = {"status": "not_requested"}
     if probe_write:
         try:
-            if not root.is_dir():
-                raise RuntimeError("Run ./lab setup to create storage")
+            if not is_directory:
+                raise RuntimeError(f"Experiment store missing or not a directory: {root}")
             if not storage_mount_ok(root, mount):
                 raise RuntimeError("Wrong storage mount")
             with tempfile.TemporaryFile(dir=root) as stream:
@@ -158,7 +160,7 @@ def doctor(probe_write=False, *, probe_package_network=False):
         )
     else:
         observations["package_network"] = {"status": "not_requested"}
-    checks["storage_mount"] = storage_mount_ok(root, mount)
+    checks["storage_mount"] = is_directory and storage_mount_ok(root, mount)
     if probe_write:
         checks["bulk_write"] = write_probe["status"] == "passed"
     return {
@@ -171,6 +173,7 @@ def doctor(probe_write=False, *, probe_package_network=False):
         },
         "storage": {
             "root": str(root),
+            "is_directory": is_directory,
             "models_root": str(MODELS_ROOT),
             "ancestor": str(ancestor),
             "mount": mount,
@@ -215,6 +218,8 @@ def main(argv=None, *, prog=None):
             stream.write("\n")
     print(f"Host profile: {result['host_profile'] or 'unset (CPU checks only)'}")
     print(f"Experiment store: {LAB_ROOT}")
+    if not result["storage"]["is_directory"]:
+        print("Missing or not a directory. Check LOCAL_HARNESS_ROOT before running setup.")
     print(f"Model store and GPU lease: {MODELS_ROOT}")
     for name, passed in result["checks"].items():
         print(f"{'OK' if passed else 'FAIL'} {name}")

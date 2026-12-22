@@ -79,6 +79,23 @@ class DoctorTests(unittest.TestCase):
         self.assertIn("SKIP package_network", stdout)
         self.pypi.assert_not_called()
 
+    def test_ancestor_mount_cannot_pass_for_a_missing_store_or_file(self):
+        root = self.root / "wrong"
+        with patch.object(doctor, "LAB_ROOT", root):
+            for kind in ("missing", "file"):
+                with self.subTest(kind=kind):
+                    if kind == "file":
+                        root.touch()
+                    code, stdout, report = self.invoke("--require-access")
+                    self.assertEqual(code, 1)
+                    self.assertIn(str(root), stdout)
+                    self.assertIn("FAIL storage_mount", stdout)
+                    self.assertFalse(report["storage"]["is_directory"])
+                    self.assertFalse(report["passed"])
+                    self.assertEqual(report["storage"]["mount"]["returncode"], 0)
+                    if kind == "missing":
+                        self.assertFalse(root.exists())
+
     def test_explicit_pypi_check_uses_the_project_pin(self):
         os.environ["LOCAL_HARNESS_HOST_PROFILE"] = "cpu"
         project = tomllib.loads((doctor.PROJECT / "pyproject.toml").read_text())["project"]

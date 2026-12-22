@@ -51,11 +51,11 @@ def main():
         help="use the artifact bound by an accepted outer review",
     )
     args = parser.parse_args()
-    print(
-        json.dumps(
-            stage(args.job_id, args.destination, reviewed=args.reviewed), indent=2
-        )
-    )
+    try:
+        result = stage(args.job_id, args.destination, reviewed=args.reviewed)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
