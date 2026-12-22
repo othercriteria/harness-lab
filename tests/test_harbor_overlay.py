@@ -417,6 +417,29 @@ source $HOME/.local/bin/env
 
         return root / "build" / task
 
+    def test_pmars_stages_source_only_and_preserves_the_build(self):
+        fetch = "# Fetch Debian's pmars source\napt-get source pmars\nmake\n"
+        build = self.prepare_overlay(
+            "build-pmars",
+            instruction="Build from Debian source.",
+            oracle="set -eu\n# Enable deb-src for stable\napt-get update\n" + fetch,
+        )
+        prepared = build.parents[1] / "prepared/build-pmars"
+        self.assertEqual(
+            (prepared / "solution/solve.sh").read_text(), "set -eu\n" + fetch
+        )
+        self.assertEqual(
+            (prepared / "instruction.md").read_text(), "Build from Debian source."
+        )
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertIn("source --download-only pmars=0.9.4-1", agent)
+        self.assertIn("RUN --network=none apt-get update", agent)
+        self.assertIn("chown 10001:10001 /usr/local/bin", agent)
+        self.assertNotIn("/opt/debian", verifier)
+        self.assertNotIn("chown 10001", verifier)
+        with self.assertRaisesRegex(ValueError, "pMARS oracle bootstrap"):
+            self.prepare_overlay("build-pmars", oracle=fetch)
+
     def test_quixbugs_keeps_original_in_both_images_and_only_transfers_fix(self):
         quix = import_module("examples.harbor-terminus.quixbugs")
         task = "quix-find-in-sorted"
