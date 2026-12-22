@@ -6,7 +6,7 @@ Start with Terminal-Bench 2.1 below or [try five small QuixBugs repairs](quixbug
 | --- | --- | --- |
 | Worker | Native tools, fresh shell per command and persistent files | `agent/worker/`, including tools and handoff |
 | Terminus-2 | Keystrokes in a persistent terminal | `agent/trajectory.json` and the recorded pane |
-| mini-SWE-agent (Lab) | Upstream 2.4.6 loop with one Bash tool | [Rehearse mini and compare with Worker](mini.md) |
+| mini-SWE-agent (Lab) | Upstream 3.1.0 loop with one Bash tool | [Rehearse mini and compare with Worker](mini.md) |
 | pi | Controller-side CLI with tools routed into the task container | [Install the adapter and read the trace](pi.md) |
 
 **Start with the CPU controls.** They need Docker, disk space for the images and network access during preparation. A scored run also needs a local model endpoint. The restoring GPU command below is specific to the reference workstation. On a new host, the [native ladder](../../docs/ladder.md) has a shorter setup path.
@@ -23,7 +23,7 @@ environment. Check `agent` in the trial’s `config.json` before pooling results
 | Recorded name or import path | Who runs the loop | What the Lab changes |
 | --- | --- | --- |
 | `harbor_worker:Worker` | The Lab’s Worker, built on mini-SWE-agent | The Harbor adapter routes Worker tools to the task container and exports the selected files. |
-| `harbor_mini:ExternalMini` | mini-SWE-agent 2.4.6 with its own prompt, observation template and submission rule | The Lab supplies local inference, resource limits, remote Bash and trace conversion. |
+| `harbor_mini:ExternalMini` | mini-SWE-agent 3.1.0 with its own prompt, observation template and submission rule | The Lab supplies local inference, resource limits, remote Bash and trace conversion. |
 | `harbor_pi:ExternalPi` | The pinned upstream pi CLI | A Lab extension exposes four remote tools. The adapter handles timeouts and optional images. [Bash previews, retention and recovery](pi.md#what-counts-as-a-pi-control) can vary by run. |
 | `terminus-2` | Harbor’s built-in Terminus-2 | We configure the model, sampling and budgets. Commands run in a persistent terminal. |
 | `terminus_recovery:BoundedTerminus2` | A Lab subclass of Terminus-2 | The original Qwen profile uses [bounded recovery after length errors](terminus_recovery.py). |

@@ -151,7 +151,7 @@ class HarborSource(Evidence):
         if runner == "mini-SWE-agent (Lab)" and error_type == "RuntimeError":
             message = str(error.get("message") or "")
             if message.startswith("mini stopped without submitting: "):
-                kind = "limit" if message.endswith(("LimitsExceeded", "TimeExceeded")) else "harness"
+                kind = "limit" if message.endswith(("LimitsExceeded", "TimeExceeded", "ContextLengthExceeded")) else "harness"
                 return kind, message
         if runner == "Terminus-2" and error_type in {
             "ContextLengthExceededError",
@@ -642,8 +642,11 @@ class HarborSource(Evidence):
                 limits = {
                     "seed": seed,
                     "agent_wall_seconds": kwargs.get("budget_seconds"),
-                    "context_capacity_tokens": 32768,
+                    "context_capacity_tokens": settings.get("context_window", 32768),
                     "step_limit": settings.get("step_limit"),
+                    "mini_version": settings.get("version"),
+                    "mini_context": (settings.get("context") or {}).get("context_class"),
+                    "mini_threshold": (settings.get("context") or {}).get("threshold"),
                 }
             if agent["runner"] == "pi":
                 limits = {
@@ -680,6 +683,10 @@ class HarborSource(Evidence):
                                 "pi_image_hint": kwargs.get("pi_image_hint", False),
                             }
                             if agent["runner"] == "pi" else {}
+                        ),
+                        **(
+                            {key: limits[key] for key in ("mini_version", "mini_context", "mini_threshold")}
+                            if agent["runner"] == "mini-SWE-agent (Lab)" else {}
                         ),
                         **({"starter_bash": kwargs["starter_bash"]} if "starter_bash" in kwargs else {}),
                         **{

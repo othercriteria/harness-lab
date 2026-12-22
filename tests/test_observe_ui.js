@@ -662,6 +662,10 @@ for(const [adapter,label] of [['terminus-2',''],['terminus_recovery:BoundedTermi
 context.harborRun.trials[1].configuration={pi_keep_recent_tokens:null,pi_bash_preview:false};
 vm.runInContext('render(harborRun,piTrace)',context);
 assert.doesNotMatch(text(elements.get('trials').children[1]),/Keep |Bash preview/);
+context.variantInput={runner:'mini-SWE-agent (Lab)',configuration:{mini_version:'3.1.0',mini_context:'compact'}};
+assert.equal(vm.runInContext('harborVariant(variantInput)',context),'3.1.0 · Automatic compaction');
+context.variantInput.configuration.mini_threshold=0.7;
+assert.equal(vm.runInContext('harborVariant(variantInput)',context),'3.1.0 · Automatic compaction at 70%');
 delete context.harborRun.trials[1].configuration;
 context.piTrace.summary.pi_ending.kind='length';
 context.piTrace.summary.pi_ending.trailing_output_tokens=null;

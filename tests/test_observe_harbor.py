@@ -69,6 +69,15 @@ class HarborObservatoryTests(unittest.TestCase):
             self.assertEqual(row["outcome"], "LimitsExceeded")
             trace = catalog.trace("panel", "graded")
             self.assertEqual(trace["events"][0]["step"]["message"], "check")
+            self.assertIsNone(row["configuration"]["mini_version"])
+            (trial / "agent/mini/settings.json").write_text(json.dumps({
+                "version": "3.1.0", "context": {"context_class": "compact"},
+                "context_window": 16384,
+            }))
+            (updated,) = catalog.run("panel")["trials"]
+            self.assertEqual(updated["configuration"]["mini_version"], "3.1.0")
+            self.assertEqual(updated["configuration"]["mini_context"], "compact")
+            self.assertEqual(updated["configuration"]["context_capacity_tokens"], 16384)
 
     def test_context_pressure_requires_a_full_window_of_measured_length_stops(self):
         with tempfile.TemporaryDirectory() as tmp:

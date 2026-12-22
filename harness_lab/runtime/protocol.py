@@ -7,6 +7,9 @@ from harness_lab.call_budget import MAX_CALLS
 from harness_lab.inference.sampling import validate_sampling
 from harness_lab.runtime.paths import RUNS_ROOT as RUNS_ROOT
 
+MINI_VERSION = "3.1.0"
+WORKER_HARNESS = f"mini-swe-agent=={MINI_VERSION}"
+
 PROJECT = Path(__file__).resolve().parents[2]
 
 
@@ -77,6 +80,9 @@ def validate_protocol(data):
     from harness_lab.tools import static_review
 
     reject_retired_options(data)
+    # The template's version labels its historical study. Active runs use the
+    # checkout's locked runtime, also checked at import and package admission.
+    data["coding_harness"] = WORKER_HARNESS
     static_review.validate_protocol(data)
     data.setdefault("tool_call_limit", 24)
     data.setdefault("seed", 42)

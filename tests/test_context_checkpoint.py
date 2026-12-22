@@ -324,6 +324,7 @@ class CheckpointTests(unittest.TestCase):
         agent = DefaultAgent(
             self.model,
             self.env,
+            context={"context_class": "full"},
             system_template="SYSTEM",
             instance_template="TASK {{task}}",
             step_limit=self.limits["step_limit"],

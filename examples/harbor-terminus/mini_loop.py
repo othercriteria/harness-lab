@@ -22,13 +22,13 @@ from worker_profile import (
     validate_runner,
 )
 
-from harness_lab.runtime.mini_bootstrap import BASH_TOOL, DefaultAgent
+from harness_lab.runtime.mini_bootstrap import BASH_TOOL, DefaultAgent, exceptions
 
 # Import after the Lab has isolated mini's global configuration.
 os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 os.environ["MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT"] = "1"
 from litellm import ModelResponse  # noqa: E402
-from minisweagent import __version__, package_dir  # noqa: E402
+from minisweagent import package_dir  # noqa: E402
 from minisweagent.environments.local import LocalEnvironment  # noqa: E402
 from minisweagent.models.litellm_model import LitellmModel  # noqa: E402
 
@@ -42,8 +42,20 @@ def save(path, payload):
 
 
 class PublishingAgent(DefaultAgent):
+    def query(self):
+        self.model.turn_start = len(self.messages)
+        return super().query()
+
     def save(self, path, *extras):
         data = self.serialize(*extras)
+        # Upstream counts the action before asking the context manager to
+        # summarize. A summary can exhaust the budget before action dispatch.
+        stats = data["info"]["model_stats"]
+        if stats["api_calls"] != self.model.calls:
+            stats["upstream_api_calls"] = stats["api_calls"]
+            stats["api_calls"] = self.model.calls
+        if self.model.skipped_summaries:
+            data["info"]["skipped_summaries"] = self.model.skipped_summaries
         if path:
             save(path, data)
         return data
@@ -109,6 +121,7 @@ class LocalChat(LitellmModel):
         seed,
         deadline,
         *,
+        request_limit=256,
         script=None,
         warm=False,
         **kwargs,
@@ -116,24 +129,57 @@ class LocalChat(LitellmModel):
         validate_runner(profile, "mini")
         if not re.fullmatch(r"http://127[.]0[.]0[.]1:[0-9]+", origin):
             raise ValueError("Expected owned loopback origin")
-        super().__init__(model_name=model_name(profile), **kwargs)
+        super().__init__(model_name=model_name(profile), context_window=32768, **kwargs)
+        self.request_limit = request_limit
+        self.summary_calls = 0
+        self.skipped_summaries = []
+        self.turn_start = 0
         self.port = int(origin.rsplit(":", 1)[1])
         self.output, self.deadline = output, deadline
         self.sampling = registered_profile(profile)["sampling"] | {"seed": seed}
         self.warm, self.script = warm, script
         self.calls = self.inputs = self.outputs = 0
 
+    def query_text(self, messages):
+        response = super().query_text(messages)
+        # CompactContext records successful summaries but drops empty ones.
+        # Preserve the paid call outside the model-visible message history.
+        if not response["content"].strip():
+            self.skipped_summaries.append(
+                {
+                    "before": self.turn_start,
+                    "request": messages[-1],
+                    "response": response,
+                }
+            )
+        return response
+
     def _calculate_cost(self, response):
         return {"cost": 0.0}
 
     def _query(self, messages, **kwargs):
+        # CompactContext may request a summary and another action in one
+        # upstream step. Enforce the ceiling at the shared dispatch boundary.
+        if self.calls >= self.request_limit:
+            raise exceptions.LimitsExceeded(
+                {
+                    "role": "exit",
+                    "content": "LimitsExceeded",
+                    "extra": {"exit_status": "LimitsExceeded", "submission": ""},
+                }
+            )
+        if kwargs and kwargs != {"tool_choice": "none"}:
+            raise ValueError("Unexpected mini query options")
         self.calls += 1
+        if kwargs:
+            self.summary_calls += 1
         body = dict(
             model=self.config.model_name,
             messages=messages,
             tools=[BASH_TOOL],
             max_tokens=1 if self.warm else 32768,
             **self.sampling,
+            **kwargs,
         )
         seq = f"{self.calls:03d}"
         save(self.output / f"request-{seq}.json", body)
@@ -155,6 +201,23 @@ class LocalChat(LitellmModel):
                 response = conn.getresponse()
                 data = response.read(8 * 1024 * 1024 + 1)
                 (self.output / f"response-{seq}.bin").write_bytes(data)
+                if response.status == 400 and len(data) <= 8192:
+                    try:
+                        error = json.loads(data)["error"]
+                        overflow = error["type"] == "exceed_context_size_error"
+                    except (ValueError, KeyError, TypeError):
+                        overflow = False
+                    if overflow:
+                        raise exceptions.LimitsExceeded(
+                            {
+                                "role": "exit",
+                                "content": "ContextLengthExceeded",
+                                "extra": {
+                                    "exit_status": "ContextLengthExceeded",
+                                    "submission": "",
+                                },
+                            }
+                        )
                 if response.status != 200 or len(data) > 8 * 1024 * 1024:
                     raise RuntimeError(
                         f"Local response rejected (HTTP {response.status})"
@@ -204,8 +267,6 @@ def scripted_reply(seq, command):
 
 
 def run(mode, output, instruction, origin, cid, profile, seed, budget):
-    if __version__ != MINI_VERSION:
-        raise RuntimeError("Expected mini-SWE-agent " + MINI_VERSION)
     output.mkdir(parents=True)
     settings = yaml.safe_load(CONFIG.read_bytes())
     control = mode in {"control", "incomplete"}
@@ -226,6 +287,7 @@ def run(mode, output, instruction, origin, cid, profile, seed, budget):
         profile,
         seed,
         deadline,
+        request_limit=default_call_limit(budget),
         script=script,
         warm=mode == "warm",
         **settings["model"],
@@ -237,7 +299,10 @@ def run(mode, output, instruction, origin, cid, profile, seed, budget):
     )
     cfg = settings["agent"] | {
         "cost_limit": 0,
-        "step_limit": default_call_limit(budget),
+        "step_limit": model.request_limit,
+        # Reserve room for the triggering action, its observation and the
+        # reasoning model's summary. At 90% the summary itself ran out of room.
+        "context": {"context_class": "compact", "threshold": 0.70},
         "wall_time_limit_seconds": int(budget),
     }
     cfg.pop("mode")
@@ -245,6 +310,8 @@ def run(mode, output, instruction, origin, cid, profile, seed, budget):
         output / "settings.json",
         {
             "version": MINI_VERSION,
+            "context": cfg["context"],
+            "context_window": model.context_window,
             "mini_yaml_sha256": hashlib.sha256(CONFIG.read_bytes()).hexdigest(),
             "step_limit": cfg["step_limit"],
             "tool_timeout": env.timeout,
@@ -272,6 +339,8 @@ def run(mode, output, instruction, origin, cid, profile, seed, budget):
         "input_tokens": model.inputs,
         "output_tokens": model.outputs,
         "requests": model.calls,
+        "summary_requests": model.summary_calls,
+        "compactions": agent.context.n_compactions,
         "commands": env.calls,
     }
     save(output / "outcome.json", result)

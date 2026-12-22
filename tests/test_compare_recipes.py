@@ -50,7 +50,15 @@ class RecipeComparisonTests(unittest.TestCase):
 
         for row in history:
             with self.subTest(task=row["task"]):
-                self.assertEqual(settings(row), settings(by_id[table[row["task"]]]))
+                active = by_id[table[row["task"]]].copy()
+                # Check the original migration independently of later runtime
+                # upgrades, then compare both under the shared current pin.
+                pin = active.pop("mini_runtime")
+                self.assertEqual(settings(row), settings(active))
+                self.assertEqual(
+                    settings(row | {"mini_runtime": pin}),
+                    settings(by_id[table[row["task"]]]),
+                )
 
     def test_server_equality_uses_pinned_values_even_if_names_agree_or_differ(self):
         recipe = catalog(PROJECT)[0]
