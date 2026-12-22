@@ -191,6 +191,9 @@ warmups. The seed is a requested parameter, not a guarantee of replay.
 
 ## Why stop at mini?
 
+A [later comparison](clients.md) runs all three other loops in separate
+client containers. The constraints below explain that choice.
+
 We inspected the [Harbor 0.30.0 adapters](https://pypi.org/project/harbor/0.30.0/)
 before choosing the boundary. None of the following installed clients ran
 in the panel.

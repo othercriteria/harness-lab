@@ -22,3 +22,21 @@ date = 2026-12-19
 pin = "b13494"
 candidate = "b13526"
 reason = "No current text blocker. Recheck the Glimmer projector changes for the next vision campaign or on nonfinite embeddings."
+
+[dspy]
+date = 2026-12-22
+pin = "3.5.1"
+candidate = "3.5.1"
+reason = "Check the RLM signature, REPL and nested local chat transport on upgrade."
+
+[opencode-v1]
+date = 2026-12-22
+pin = "1.19.6"
+candidate = "1.19.6"
+reason = "Retain the independent v1 line. Refresh the Linux archive digest and rerun the MCP controls on upgrade."
+
+[opencode-v2]
+date = 2026-12-22
+pin = "2.6.6"
+candidate = "2.6.6"
+reason = "Recheck standalone mode, permissions, auxiliary requests and the MCP tool schema on upgrade."

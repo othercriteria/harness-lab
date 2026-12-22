@@ -7,6 +7,7 @@ Start with Terminal-Bench 2.1 below or [try five small QuixBugs repairs](quixbug
 | Worker | Native tools, fresh shell per command and persistent files | `agent/worker/`, including tools and handoff |
 | Terminus-2 | Keystrokes in a persistent terminal | `agent/trajectory.json` and the recorded pane |
 | mini-SWE-agent (Lab) | Upstream 3.1.0 loop with one Bash tool | [Rehearse mini and compare with Worker](mini.md) |
+| DSPy RLM, OpenCode 1 and 2 (Lab) | Networkless clients with remote workspace tools | [Rehearse the clients and compare the runs](clients.md) |
 | pi | Controller-side CLI with tools routed into the task container | [Install the adapter and read the trace](pi.md) |
 
 **Start with the CPU controls.** They need Docker, disk space for the images and network access during preparation. A scored run also needs a local model endpoint. The restoring GPU command below is specific to the reference workstation. On a new host, the [native ladder](../../docs/ladder.md) has a shorter setup path.
@@ -24,6 +25,7 @@ environment. Check `agent` in the trial’s `config.json` before pooling results
 | --- | --- | --- |
 | `harbor_worker:Worker` | The Lab’s Worker, built on mini-SWE-agent | The Harbor adapter routes Worker tools to the task container and exports the selected files. |
 | `harbor_mini:ExternalMini` | mini-SWE-agent 3.1.0 with its own prompt, observation template and submission rule | The Lab supplies local inference, resource limits, remote Bash and trace conversion. |
+| `harbor_clients:Client` | DSPy RLM or either OpenCode CLI, identified by `kwargs.client` | The Lab isolates the client separately from the task. RLM gets seven remote tools and a Python REPL. Each OpenCode gets one MCP Bash tool. |
 | `harbor_pi:ExternalPi` | The pinned upstream pi CLI | A Lab extension exposes four remote tools. The adapter handles timeouts and optional images. [Bash previews, retention and recovery](pi.md#what-counts-as-a-pi-control) can vary by run. |
 | `terminus-2` | Harbor’s built-in Terminus-2 | We configure the model, sampling and budgets. Commands run in a persistent terminal. |
 | `terminus_recovery:BoundedTerminus2` | A Lab subclass of Terminus-2 | The original Qwen profile uses [bounded recovery after length errors](terminus_recovery.py). |
@@ -134,7 +136,7 @@ The final arguments to `pair.py` choose what runs.
 
 - `prove-plus-comm worker` runs one Worker. Substitute `terminus-2` or, after [pi setup](pi.md), `pi`. Omit only the runner to run Worker then Terminus-2 on one resident backend. Omitting the task selects a different historical schedule.
 - Use `--profile` and `--seed` to select a model and seed. The defaults are the Qwen3.8-27B RANA-layout profile and seed 19550. Check [runner compatibility](worker_profile.py) first. Some profiles require an explicit `worker`.
-- For text Glimmer, choose `--profile muse-glimmer-15-int4-b13494-32k-high-dflash7` and specify `worker`, [`mini`](mini.md), `pi` or `terminus-2` explicitly. All request the registry sampling settings. Terminus-2 routes them through LiteLLM. Inspect `sampling.json` for backend observations. Scored Terminus requests have no direct wire capture.
+- For text Glimmer, choose `--profile muse-glimmer-15-int4-b13494-32k-high-dflash7` and specify `worker`, [`mini`](mini.md), `pi` or `terminus-2` explicitly. The [client pilot](clients.md) also accepts `rlm`, `oc1` and `oc2` on its two prepared tasks. All request the registry sampling settings. Terminus-2 routes them through LiteLLM. Inspect `sampling.json` for backend observations. Scored Terminus requests have no direct wire capture.
 - To change tasks, prepare the new name first and pass that name in place of `prove-plus-comm`. Keep the same preparation across arms. If a pair stops early, rerun only the outstanding runner with a fresh label. Record the reload.
 
 ### Follow a detached panel
@@ -328,7 +330,7 @@ poe harbor-register "$registry" "$HARBOR_SMOKE_ROOT"
 python3 -BS scripts/observe.py --harbor-registry "$registry" --port 8766
 ```
 
-For each subsequent experiment, run `poe harbor-register "$registry" /path/to/prepared-panel` from the Lab dev shell. The standalone equivalent is `python3 -BS -m harness_lab.observatory.harbor_registry "$registry" /path/to/prepared-panel`. The next browser refresh picks up the panel. An empty prepared panel shows “No observed attempts” until a scored trial appears. Worker, mini, Terminus-2 and pi trials can appear before a reward is recorded. Controls are filtered out of the scored catalog.
+For each subsequent experiment, run `poe harbor-register "$registry" /path/to/prepared-panel` from the Lab dev shell. The standalone equivalent is `python3 -BS -m harness_lab.observatory.harbor_registry "$registry" /path/to/prepared-panel`. The next browser refresh picks up the panel. An empty prepared panel shows “No observed attempts” until a scored trial appears. Scored trials can appear before a reward is recorded. Controls are filtered out of the scored catalog.
 
 When migrating an existing viewer, register each of its current `--harbor` roots in the same file first. Start a second viewer on `--port 0` to check the list, then switch the usual listener to the registry. Keep the old invocation available until the usual address serves its previous panels. Repeated registration of the same root leaves the file alone. A failed addition preserves the previous registry. If a manual edit is unreadable, a running viewer reports the error and serves its last valid catalog until the file is repaired. A cold start requires a readable registry. The fixed, repeatable `--harbor` option remains available for one-off views.
 

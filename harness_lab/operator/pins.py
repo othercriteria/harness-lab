@@ -11,7 +11,17 @@ from harness_lab.operator import PROJECT
 
 HARBOR = "examples/harbor-terminus"
 PI = "@earendil-works/pi-coding-agent"
+OPEN_CODE = {"opencode-v1": "o1", "opencode-v2": "o2"}
 SOURCES = {
+    "dspy": (f"{HARBOR}/clients/requirements.txt", "https://pypi.org/pypi/dspy/json"),
+    "opencode-v1": (
+        f"{HARBOR}/clients/opencode.json",
+        "https://registry.npmjs.org/opencode-linux-x64/latest",
+    ),
+    "opencode-v2": (
+        f"{HARBOR}/clients/opencode.json",
+        "https://registry.npmjs.org/@opencode%2Fcli-linux-x64/latest",
+    ),
     "harbor": (f"{HARBOR}/requirements.txt", "https://pypi.org/pypi/harbor/json"),
     "mini-swe-agent": ("pyproject.toml", "https://pypi.org/pypi/mini-swe-agent/json"),
     "pi": (
@@ -26,6 +36,8 @@ SOURCES = {
 
 
 def pinned(name: str, text: str) -> str:
+    if name in OPEN_CODE:
+        return json.loads(text)[OPEN_CODE[name]]["version"]
     if name == "pi":
         return json.loads(text)["dependencies"][PI]
     if name == "nano-llama-server":
@@ -41,7 +53,9 @@ def pinned(name: str, text: str) -> str:
         else text.splitlines()
     )
     (version,) = [
-        line.split("==", 1)[1] for line in lines if line.startswith(name + "==")
+        line.split("==", 1)[1].partition(" ")[0]
+        for line in lines
+        if line.startswith(name + "==")
     ]
     return version
 
@@ -80,7 +94,7 @@ def latest(name: str, url: str) -> str:
     doc = json.loads(data)
     if name == "nano-llama-server":
         return cuda_build(doc)
-    if name == "pi":
+    if name == "pi" or name in OPEN_CODE:
         return doc["version"]
     return doc["info"]["version"]
 

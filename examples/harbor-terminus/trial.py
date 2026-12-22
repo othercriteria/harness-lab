@@ -32,10 +32,12 @@ from prepare import (
 )
 from sampling_receipt import record_sampling
 from worker_profile import (
+    CLIENTS,
     MODEL_PROFILES,
     QWEN_PROFILE,
     add_budget_arguments,
     budget_arguments,
+    default_call_limit,
     loop_flags,
     loop_policy,
     model_name,
@@ -51,7 +53,9 @@ EXTERNAL_RUNNERS = {
     "mini": "harbor_mini:ExternalMini",
     "mini-control": "harbor_mini:ExternalMini",
 }
-SCRIPTED = {"worker-control", "mini-control"}
+for client in CLIENTS:
+    EXTERNAL_RUNNERS[client] = EXTERNAL_RUNNERS[client + "-control"] = "harbor_clients:Client"
+SCRIPTED = {"worker-control", "mini-control", *(c + "-control" for c in CLIENTS)}
 SMOKE_SECONDS = 600
 NATIVE_LAYOUT_SMOKE_SECONDS = 240
 
@@ -170,7 +174,7 @@ async def run_trial(root, args, parser):
     ) and args.agent in ("oracle", "nop"):
         parser.error("Custom profile and seed require a model runner")
     task, agent, name = args.task, args.agent, args.name
-    if agent in ("worker", "terminus-2", "pi", "mini"):
+    if agent in ("worker", "terminus-2", "pi", "mini", *CLIENTS):
         check_preparation_reuse(root, task, args.exact_preparation)
     native = task == NATIVE_LAYOUT
     if native:
@@ -356,6 +360,15 @@ async def run_trial(root, args, parser):
                 "budget_seconds": budget,
                 "endpoint": origin,
                 "control": agent in SCRIPTED,
+                **(
+                    {
+                        "client": agent.removesuffix("-control"),
+                        "context_capacity_tokens": 32768,
+                        "request_limit": default_call_limit(budget),
+                        "tool_limit": 256,
+                    }
+                    if agent.removesuffix("-control") in CLIENTS else {}
+                ),
             },
         }
     if not args.task_timeout:
@@ -433,6 +446,10 @@ async def run_trial(root, args, parser):
                 bash_preview=args.pi_bash_preview,
                 keep_recent_tokens=args.pi_keep_recent_tokens,
             )
+        if agent in CLIENTS:
+            from harbor_clients import warm_client
+
+            warm_client(root, task, name, agent, args.worker_profile, args.seed, origin)
         if agent == "mini":
             from harbor_mini import command
 
@@ -622,7 +639,7 @@ async def run_trial(root, args, parser):
             raise RuntimeError(
                 "Scripted control transfer or expected negative reward failed"
             )
-    if agent in ("oracle", "nop", "mini-control") and (
+    if agent in ("oracle", "nop", "mini-control", *(c + "-control" for c in CLIENTS)) and (
         result.exception_info
         or result.verifier_result.rewards != {"reward": int(agent == "oracle")}
     ):

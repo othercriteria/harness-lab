@@ -88,17 +88,22 @@ class PinReviewTests(unittest.TestCase):
 
     def test_unavailable_is_local_to_one_row_and_a_new_pair_needs_review(self):
         output = io.StringIO()
-        replies = [
-            io.BytesIO(json.dumps(doc).encode())
-            for doc in (
-                {"info": {"version": "9.9.9"}},
-                {},
-                {"version": "1.0\nunsafe"},
-                [release("b123")],
-            )
-        ]
+        docs = {
+            "dspy": {"info": {"version": "3.5.2"}},
+            "opencode-v1": {"version": "1.20.0"},
+            "opencode-v2": {"version": "2.7.0"},
+            "harbor": {"info": {"version": "9.9.9"}},
+            "mini-swe-agent": {},
+            "pi": {"version": "1.0\nunsafe"},
+            "nano-llama-server": [release("b123")],
+        }
+        feeds = {pins.SOURCES[k][1]: v for k, v in docs.items()}
+
+        def reply(url, timeout):
+            return io.BytesIO(json.dumps(feeds[url]).encode())
+
         with (
-            patch.object(pins.urllib.request, "urlopen", side_effect=replies),
+            patch.object(pins.urllib.request, "urlopen", side_effect=reply),
             redirect_stdout(output),
         ):
             self.assertEqual(pins.report(PROJECT, offline=False), 1)
