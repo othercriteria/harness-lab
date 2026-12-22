@@ -148,6 +148,11 @@ class HarborSource(Evidence):
         if error_type in {"AgentTimeoutError", "VerifierTimeoutError"}:
             phase = "agent" if error_type == "AgentTimeoutError" else "verifier"
             return "limit", f"{phase} deadline reached"
+        if runner == "mini-SWE-agent (Lab)" and error_type == "RuntimeError":
+            message = str(error.get("message") or "")
+            if message.startswith("mini stopped without submitting: "):
+                kind = "limit" if message.endswith(("LimitsExceeded", "TimeExceeded")) else "harness"
+                return kind, message
         if runner == "Terminus-2" and error_type in {
             "ContextLengthExceededError",
             "OutputLengthExceededError",
@@ -233,6 +238,11 @@ class HarborSource(Evidence):
                 "runner": "Worker",
                 "task": agent["kwargs"].get("task_key"),
             }
+        if (
+            agent.get("import_path") == "harbor_mini:ExternalMini"
+            and agent.get("kwargs", {}).get("control") is False
+        ):
+            return {**agent, "runner": "mini-SWE-agent (Lab)", "task": agent["kwargs"]["task_key"]}
         if agent.get("import_path") == "harbor_pi:ExternalPi":
             return {**agent, "runner": "pi", "task": agent["kwargs"]["task_key"]}
         if agent.get("name") == "terminus-2" or (
@@ -325,7 +335,10 @@ class HarborSource(Evidence):
     def trace_summary(self, root, *, include_evidence=True):
         trial = root.parent if root.name == "agent" else root.parents[1]
         result = self.read(trial / "result.json") or {}
-        outcome = self.read(root / "outcome.json") or {}
+        outcome_root = root
+        if root.name == "agent" and (self.config(trial) or {}).get("runner") == "mini-SWE-agent (Lab)":
+            outcome_root = self.child(root, "mini")
+        outcome = self.read(outcome_root / "outcome.json") or {}
         handoff = self.read(root / "final-handoff.json") if include_evidence else None
         error = result.get("exception_info") or {}
         guard = self.read(trial / "host-guard.json") if not result else None
@@ -623,6 +636,14 @@ class HarborSource(Evidence):
                         "reasoning_budget_tokens"
                     ),
                     "seed": seed,
+                }
+            if agent["runner"] == "mini-SWE-agent (Lab)":
+                settings = self.read(self.child(w, "mini") / "settings.json") or {}
+                limits = {
+                    "seed": seed,
+                    "agent_wall_seconds": kwargs.get("budget_seconds"),
+                    "context_capacity_tokens": 32768,
+                    "step_limit": settings.get("step_limit"),
                 }
             if agent["runner"] == "pi":
                 limits = {
