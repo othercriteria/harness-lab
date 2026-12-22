@@ -559,6 +559,13 @@ assert.equal(elements.get('outcome-title').textContent,'Harbor verifier and Work
 assert.match(text(elements.get('trials').children[0]),/qwen/);
 assert.match(text(elements.get('trials').children[1]),/inkling/);
 assert.match(elements.get('subtitle').textContent,/^qwen · /);
+context.harborTrace.summary.rlm_ending='extracted';
+vm.runInContext('render(harborRun,harborTrace)',context);
+assert.match(text(elements.get('metrics')),/Iteration limit DSPy RLM ending/);
+context.harborTrace.summary.rlm_ending='submitted';
+vm.runInContext('render(harborRun,harborTrace)',context);
+assert.match(text(elements.get('metrics')),/SUBMIT DSPy RLM ending/);
+delete context.harborTrace.summary.rlm_ending;
 context.harborTrace.stop_request={by:'tester',reason:'repeated probe',requested_at:'10:00'};
 vm.runInContext('render(harborRun,harborTrace)',context);
 assert.match(text(elements.get('metrics')),/tester Stop requested repeated probe.*No acknowledgement recorded/);

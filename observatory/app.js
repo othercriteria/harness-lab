@@ -915,6 +915,10 @@ const summary=trace?.summary;const control=current?.kind==='control';const adjud
     `${trace.stop_request.reason} · ${trace.stop_request.requested_at} · No acknowledgement recorded.`]] : []),
   ...(summary?.maintainer_stop ? [['Maintainer stop',summary.maintainer_stop.by,
     `${summary.maintainer_stop.reason} · requested ${summary.maintainer_stop.requested_at} · observed ${summary.maintainer_stop.observed_at}`]] : []),
+  ...(summary?.rlm_ending==='extracted'?[['DSPy RLM ending','Iteration limit',
+    'DSPy extracted an answer from history without a successful SUBMIT. Check the workspace separately.']]:
+    summary?.rlm_ending==='submitted'?[['DSPy RLM ending','SUBMIT',
+    'The REPL returned a solution. Check the workspace separately.']]:[]),
   ...exportMetrics(summary),
   ...harborCheckMetrics(summary),
   ...terminusMetrics(summary?.terminus_cost),

@@ -241,3 +241,45 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(
             catalog.trace("panel", "oc2")["events"][0]["step"]["message"], "go"
         )
+        directory = self.root / "trials/rlm/agent/rlm"
+        directory.mkdir()
+        (directory / "outcome.json").write_text(json.dumps({"final": "answer"}))
+        for marker, solution, expected in (
+            ("extract_fallback", "answer", "extracted"),
+            ("entry", "answer", "submitted"),
+            ("entry", "different", None),
+            ("unknown", "answer", None),
+        ):
+            entry = {"repl_entry": {"__dspy_repl__": marker}, "solution": solution}
+            prediction = {"history": {"messages": [entry]}}
+            (directory / "client.log").write_text(
+                "POST\n" + json.dumps(prediction) + "\n"
+            )
+            summary = catalog.trace("panel", "rlm")["summary"]
+            self.assertEqual(summary["rlm_ending"], expected)
+        (directory / "client.log").write_text("truncated")
+        self.assertIsNone(catalog.trace("panel", "rlm")["summary"]["rlm_ending"])
+        (directory / "outcome.json").unlink()
+        (directory / "request-014.json").write_text("{}")
+        (directory / "response-014.bin").write_text(
+            json.dumps({"error": {"message": "invalid model output"}})
+        )
+        error = dict(
+            exception_type="RuntimeError",
+            exception_message="Client model response rejected (500)",
+        )
+        (directory.parent.parent / "result.json").write_text(
+            json.dumps(
+                {
+                    "exception_info": error,
+                    "verifier_result": {"rewards": {"reward": 0}},
+                    "reward_valid": True,
+                }
+            )
+        )
+        self.assertIn("request-014 failed", catalog.trace("panel", "rlm")["trace_note"])
+        row = next(t for t in catalog.run("panel")["trials"] if t["name"] == "rlm")
+        self.assertIn("HTTP 500", row["state"])
+        self.assertEqual(row["reward"], 0)
+        (directory / "request-015.json").write_text("{}")
+        self.assertIsNone(catalog.trace("panel", "rlm")["trace_note"])

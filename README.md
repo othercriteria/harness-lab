@@ -96,6 +96,7 @@ flowchart TB
 **What does a harness name mean here?** Worker is our coding harness.
 For [Harbor comparisons](examples/harbor-terminus/README.md#which-harness-ran),
 we also run [mini-SWE-agent with remote Bash](examples/harbor-terminus/mini.md),
+[DSPy RLM and two OpenCode versions in isolated clients](examples/harbor-terminus/clients.md),
 upstream pi with a Lab extension and Harbor’s Terminus-2 with
 either its usual terminal loop or an explicit Lab variant. Tool access,
 context settings and recovery can change the outcome. Compare the recorded

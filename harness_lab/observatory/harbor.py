@@ -154,6 +154,10 @@ class HarborSource(Evidence):
         if error_type in {"AgentTimeoutError", "VerifierTimeoutError"}:
             phase = "agent" if error_type == "AgentTimeoutError" else "verifier"
             return "limit", f"{phase} deadline reached"
+        if runner in CLIENT_LABELS.values() and error_type == "RuntimeError":
+            match = re.fullmatch(r"Client model response rejected \(([45]\d\d)\)", str(error.get("message")))
+            if match:
+                return "error", f"model backend rejected request · HTTP {match[1]}"
         if runner == "mini-SWE-agent (Lab)" and error_type == "RuntimeError":
             message = str(error.get("message") or "")
             if message.startswith("mini stopped without submitting: "):
@@ -344,13 +348,38 @@ class HarborSource(Evidence):
             return {"state": "requested"}
         return None
 
+    def rlm_ending(self, directory, outcome):
+        # DSPy can return a prediction after exhausting its iterations. Read
+        # only the final prediction and never guess from the request count.
+        tail = self.tail(directory / "client.log", limit=1024 * 1024)
+        try:
+            prediction = json.loads(tail.rstrip().rsplit("\n", 1)[-1])
+            event = prediction["history"]["messages"][-1]
+            marker = event["repl_entry"]["__dspy_repl__"]
+            if not isinstance(event["solution"], str) or event["solution"] != outcome["final"]:
+                return None
+        except (KeyError, IndexError, ValueError, TypeError, RecursionError):
+            return None
+        if marker == "extract_fallback":
+            return "extracted"
+        if marker == "entry":
+            return "submitted"
+        return None
+
     def trace_summary(self, root, *, include_evidence=True):
         trial = root.parent if root.name == "agent" else root.parents[1]
         result = self.read(trial / "result.json") or {}
         outcome_root = root
-        if root.name == "agent" and (self.config(trial) or {}).get("runner") == "mini-SWE-agent (Lab)":
-            outcome_root = self.child(root, "mini")
+        if root.name == "agent":
+            config = self.config(trial) or {}
+            if config.get("runner") == "mini-SWE-agent (Lab)":
+                outcome_root = self.child(root, "mini")
+            elif config.get("runner") in CLIENT_LABELS.values():
+                outcome_root = self.child(root, config["kwargs"]["client"])
         outcome = self.read(outcome_root / "outcome.json") or {}
+        ending = None
+        if include_evidence and outcome_root.name == "rlm" and outcome:
+            ending = self.rlm_ending(outcome_root, outcome)
         handoff = self.read(root / "final-handoff.json") if include_evidence else None
         error = result.get("exception_info") or {}
         guard = self.read(trial / "host-guard.json") if not result else None
@@ -405,6 +434,7 @@ class HarborSource(Evidence):
             "pytest_cases": cases,
             "pytest_crash": crash,
             "agent_outcome": outcome,
+            "rlm_ending": ending,
             "final_handoff": handoff,
             "agent_seconds": seconds(result.get("agent_execution")),
             "agent_finished_at": (result.get("agent_execution") or {}).get("finished_at"),
@@ -437,11 +467,29 @@ class HarborSource(Evidence):
                 note = "Native trajectory could not be read."
         return steps, totals, note
 
+    def client_failure(self, root, error):
+        if not str(error.get("message")).startswith("Client model response rejected ("):
+            return None
+        client = self.config(root.parent)["kwargs"]["client"]
+        directory = self.child(root, client)
+        last = max(directory.glob("request-[0-9][0-9][0-9].json"), default=None)
+        if not last or last.is_symlink():
+            return None
+        reply = self.read(directory / f"response-{last.stem[-3:]}.bin")
+        detail = reply.get("error") if isinstance(reply, dict) else None
+        if isinstance(detail, dict) and isinstance(detail.get("message"), str):
+            return f"{last.stem} failed outside the recorded steps. {detail['message'][:300]}"
+        return None
+
     def native_trace(self, root, start, runner):
         if start is not None and (type(start) is not int or not 0 <= start <= 10**9):
             raise ValueError("Invalid trajectory offset")
         steps, totals, note = self.trajectory(root)
         summary = self.trace_summary(root)
+        if runner in CLIENT_LABELS.values() and summary.get("trial_error"):
+            failure = self.client_failure(root, summary["trial_error"])
+            if failure:
+                note = f"{note} {failure}" if note else failure
         if runner == "Terminus-2" and summary.get("result_recorded"):
             summary["terminus_cost"] = terminus_cost(root.parent, steps, totals)
         if not note and not steps:
