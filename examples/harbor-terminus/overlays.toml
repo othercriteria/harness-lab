@@ -315,3 +315,9 @@ artifacts = ["/app/fixed_next_palindrome.py"]
 [quix-find-in-sorted]
 package = "quixbugs/python-find_in_sorted@sha256:e7778b57ba2186cd238958b14b063bc45af3774b65b8c9b63a9bc058f569c26f"
 artifacts = ["/app/fixed_find_in_sorted.py"]
+
+[build-pmars]
+digest = "57a82706f7491e0b2d1ff7e927e97ae5339892dd09c47ac43290b4ba1f5abc6f"
+artifacts = ["/app/pmars-0.9.4", "/usr/local/bin/pmars"]
+control_file = "pmars-0.9.4/control.txt"
+apt = ["build-essential", "libncurses-dev", "dpkg-dev", "python3"]

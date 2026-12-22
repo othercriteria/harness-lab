@@ -80,6 +80,7 @@ class ClientTests(unittest.TestCase):
                 profile.validate_runner(
                     profile.GLIMMER_DFLASH, mode, task="prove-plus-comm"
                 )
+                profile.validate_runner(profile.GLIMMER_DFLASH, mode, task="build-pmars")
                 with self.assertRaises(ValueError):
                     profile.validate_runner(
                         profile.QWEN_PROFILE, mode, task="prove-plus-comm"

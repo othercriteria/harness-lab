@@ -2,7 +2,8 @@
 
 These are **Lab variants**. We ran the upstream Python module and two Linux
 CLIs under Harbor 0.30.0 with a shared transport. The comparison asks how
-each loop uses local Glimmer and remote tools on two familiar tasks.
+each loop uses local Glimmer and remote tools on two familiar tasks
+and a [fresh pMARS build](build-pmars.md).
 OpenCode's normal editor, search tools and workspace integration are absent.
 
 ## What runs where
@@ -39,8 +40,9 @@ doesn't match this DSPy release. Never run the guest on the host.
 
 ## Rehearse on CPU
 
-Follow [task setup](README.md#set-up-a-task-by-name) with both
-`prove-plus-comm` and `cancel-async-tasks` in a fresh experiment root.
+Follow [task setup](README.md#set-up-a-task-by-name) for each task
+you want to run in a fresh experiment root. To rehearse just the new
+source build, replace the two task names in the loop with `build-pmars`.
 Keep its oracle, unchanged workspace and Worker controls. From the Lab dev
 shell with npm and Docker on Linux x86-64, build the client image once.
 The [builder](clients/stage.py) checks both npm archive digests before
@@ -70,7 +72,7 @@ extracting the binaries and installs hash-locked Python wheels in Docker.
 )
 ```
 
-Expect six valid zero rewards. Each scripted client checks the task UID
+Expect three valid zero rewards per task. Each scripted client checks the task UID
 and hidden paths, then finishes without solving the task. Inspect
 `agent/<runner>/boundary.json` for removal. The copy takes **only the first
 request**, before any scripted response. Freeze it alongside the task,
@@ -194,7 +196,7 @@ The async runs contained two and four summary requests respectively.
 Keep DSPy for tasks where persistent scratch computation or subqueries
 might help. Neither task establishes an advantage from recursion. No
 scored run demonstrated a need for the batched subqueries we rehearsed.
-The pilot admits only these two tasks and this Glimmer profile. Extend
+The clients also admit `build-pmars` with this Glimmer profile. Extend
 the allowlist after checking task access and scripted controls on any new
 preparation.
 
@@ -342,11 +344,11 @@ show why that claim needs qualification.
 ### Tool availability after the trials
 
 Windowed 55703 tried `apply_patch` and received exit 127. It recovered by
-rewriting the file. Neither admitted image contains the `patch` executable.
+rewriting the file. Neither of the original two images contains the `patch` executable.
 All scored DSPy runs above offered seven functions. The current client
 offers six and the CPU control checks their external commands in the
 actual task. Regenerate the first request before warming a new run.
 
 We repeated all six CPU controls after removing the function. Each
-finished cleanly with the expected zero reward. The new six-function
-prompt has not yet had a scored model run.
+finished cleanly with the expected zero reward. The first scored use of
+the six-function prompt was on [a different task](build-pmars.md).

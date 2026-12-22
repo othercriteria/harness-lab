@@ -122,7 +122,9 @@ def validate_runner(profile, runner, *, task=None):
             f"{profile} requires a qualified task image: {sorted(VISION_TASKS)}"
         )
     if runner and runner.removesuffix("-control") in CLIENTS:
-        if profile != GLIMMER_DFLASH or task not in ("prove-plus-comm", "cancel-async-tasks"):
+        if profile != GLIMMER_DFLASH or task not in (
+            "prove-plus-comm", "cancel-async-tasks", "build-pmars"
+        ):
             raise ValueError("Client pilot requires Glimmer high and a qualified task")
         return
     if runner in ("mini", "mini-control"):

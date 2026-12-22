@@ -17,6 +17,18 @@ resources = import_module("examples.harbor-terminus.container_resources")
 
 
 class HarborOverlayTests(unittest.TestCase):
+    def test_pmars_transfers_source_marker_and_installed_executable(self):
+        task = "build-pmars"
+        source, binary = prepare.TASKS[task]["artifacts"]
+        self.assertEqual(source, "/app/pmars-0.9.4")
+        self.assertEqual(binary, "/usr/local/bin/pmars")
+        marker = prepare.CONTROL_FILE[task]
+        self.assertEqual(Path("/app", marker).parent, Path(source))
+        probe = import_module("examples.harbor-terminus.control_probe").PROBES[task]
+        self.assertIn("apt-get source pmars", probe.setup)
+        self.assertIn("sha256sum " + binary, probe.received)
+        self.assertIn("command -v pmars", probe.check)
+
     def test_sqlite_export_requires_a_path_entry_and_never_overwrites(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
@@ -404,6 +416,29 @@ source $HOME/.local/bin/env
             prepare.prepare_task(root, task, source, stage_wheels=stage_wheels)
 
         return root / "build" / task
+
+    def test_pmars_stages_source_only_and_preserves_the_build(self):
+        fetch = "# Fetch Debian's pmars source\napt-get source pmars\nmake\n"
+        build = self.prepare_overlay(
+            "build-pmars",
+            instruction="Build from Debian source.",
+            oracle="set -eu\n# Enable deb-src for stable\napt-get update\n" + fetch,
+        )
+        prepared = build.parents[1] / "prepared/build-pmars"
+        self.assertEqual(
+            (prepared / "solution/solve.sh").read_text(), "set -eu\n" + fetch
+        )
+        self.assertEqual(
+            (prepared / "instruction.md").read_text(), "Build from Debian source."
+        )
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertIn("source --download-only pmars=0.9.4-1", agent)
+        self.assertIn("RUN --network=none apt-get update", agent)
+        self.assertIn("chown 10001:10001 /usr/local/bin", agent)
+        self.assertNotIn("/opt/debian", verifier)
+        self.assertNotIn("chown 10001", verifier)
+        with self.assertRaisesRegex(ValueError, "pMARS oracle bootstrap"):
+            self.prepare_overlay("build-pmars", oracle=fetch)
 
     def test_quixbugs_keeps_original_in_both_images_and_only_transfers_fix(self):
         quix = import_module("examples.harbor-terminus.quixbugs")
@@ -1390,6 +1425,7 @@ class AccountControls(unittest.TestCase):
             ("fix-git", "a" * 40),
             ("merge-diff-arc-agi-task", "a" * 40 + "\n" + "b" * 40),
             ("sqlite-with-gcov", "c" * 64),
+            ("build-pmars", "e" * 64),
             ("pytorch-model-cli", "d" * 64),
         ):
             with self.subTest(task=task):

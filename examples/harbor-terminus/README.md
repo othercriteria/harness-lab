@@ -25,7 +25,7 @@ environment. Check `agent` in the trial’s `config.json` before pooling results
 | --- | --- | --- |
 | `harbor_worker:Worker` | The Lab’s Worker, built on mini-SWE-agent | The Harbor adapter routes Worker tools to the task container and exports the selected files. |
 | `harbor_mini:ExternalMini` | mini-SWE-agent 3.1.0 with its own prompt, observation template and submission rule | The Lab supplies local inference, resource limits, remote Bash and trace conversion. |
-| `harbor_clients:Client` | DSPy RLM or either OpenCode CLI, identified by `kwargs.client` | The Lab isolates the client separately from the task. RLM gets seven remote tools and a Python REPL. Each OpenCode gets one MCP Bash tool. |
+| `harbor_clients:Client` | DSPy RLM or either OpenCode CLI, identified by `kwargs.client` | The Lab isolates the client separately from the task. RLM gets six remote tools and a Python REPL. Each OpenCode gets one MCP Bash tool. |
 | `harbor_pi:ExternalPi` | The pinned upstream pi CLI | A Lab extension exposes four remote tools. The adapter handles timeouts and optional images. [Bash previews, retention and recovery](pi.md#what-counts-as-a-pi-control) can vary by run. |
 | `terminus-2` | Harbor’s built-in Terminus-2 | We configure the model, sampling and budgets. Commands run in a persistent terminal. |
 | `terminus_recovery:BoundedTerminus2` | A Lab subclass of Terminus-2 | The original Qwen profile uses [bounded recovery after length errors](terminus_recovery.py). |
@@ -78,14 +78,16 @@ The oracle and stock Terminus-2 use the container account, root by default
 in the six inspected images. Check that separately if an image changes
 user. A root success cannot establish access for Worker, mini or pi.
 
-Reviewing 48 Terminal-Bench overlays and five QuixBugs overlays turned up
-these [rehearsals](../../results/harbor-account-controls-535.json).
+The [original review](../../results/harbor-account-controls-535.json) covered
+48 Terminal-Bench overlays and five QuixBugs overlays. The table includes
+the subsequent pMARS rehearsal.
 
 | Task | What the extra control establishes |
 | --- | --- |
 | `fix-git` | Switch branches, commit with the fixture identity and recover the same commit and marker in the verifier. |
 | `merge-diff-arc-agi-task` | Fetch both bundles and preserve a new commit and a second ref across transfer. |
 | `sqlite-with-gcov` | Install a dummy executable on the dedicated PATH, resolve it in another shell and recover the same executable bytes in the export. |
+| `build-pmars` | Extract Debian source offline and transfer both a marker inside the tree and a dummy executable installed under `/usr/local/bin`. |
 | `pytorch-model-cli` | Run a dummy workspace CLI and preserve executable access and its digest. |
 | `openssl-selfsigned-cert` | Preserve mode 0600 and the contents of a private marker. |
 | `headless-terminal` | Find Vim and open a pseudo-terminal. Only the file needs to survive transfer. |
@@ -385,6 +387,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 
 | Question | Examples and measurements |
 | --- | --- |
+| How do seven harnesses approach the same source build? | [Headless pMARS and debugger replay](build-pmars.md) |
 | Does the installed binary actually generate coverage? | [SQLite, unprivileged installs and stale counters](sqlite-with-gcov.md) |
 | What changes when nine runs all pass? | [Four models modernize a climate analysis script](climate.md) |
 | Does the benchmark's own solution predict the right tokens? | [GPT-2 in under 5,000 bytes](gpt2-codegolf.md) |
