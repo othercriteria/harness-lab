@@ -188,6 +188,35 @@ def action_instructions(original):
     return "\n".join(lines)
 
 
+# A byte heuristic for this 32K text profile, not a token guarantee. Trim
+# in batches so most requests can reuse a prefix. Always keep the latest
+# complete action and observation. DSPy supplies a private history copy.
+HISTORY_HIGH = 64 * 1024
+HISTORY_TARGET = 40 * 1024
+
+
+def recent_history(history):
+    events = history.messages
+    # Live entries contain DSPy REPLEntry objects. Use History’s JSON serializer.
+    serialized = history.model_dump(mode="json")["messages"]
+    sizes = [len(json.dumps(event, ensure_ascii=False).encode()) for event in serialized]
+    total = sum(sizes)
+    if total <= HISTORY_HIGH or len(events) < 2:
+        return
+    keep = total
+    for dropped, size in enumerate(sizes[:-1], start=1):
+        keep -= size
+        if keep <= HISTORY_TARGET:
+            break
+    del events[:dropped]
+    print(
+        f"RLM history: removed {dropped} old entries, retained {len(events)} "
+        f"({total} -> {keep} serialized bytes)",
+        file=sys.stderr,
+        flush=True,
+    )
+
+
 def rlm(origin, model, instruction):
     import dspy
 
@@ -231,6 +260,7 @@ def rlm(origin, model, instruction):
             apply_patch,
         ],
         interpreter_factory=RemoteTaskInterpreter,
+        history_processor=recent_history,
     )
     signature = agent.generate_action.signature
     agent.generate_action.signature = signature.with_instructions(
