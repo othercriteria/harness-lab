@@ -8,6 +8,8 @@ The **receiving Maintainer** prepares the assignment and its acceptance check, t
 
 If a user has pointed your coding agent here, start with the CPU rehearsal below. If you already have a suitable Worker recipe and GPU access, proceed to the receiving issue. On unfamiliar hardware, use the [model qualification path](ladder.md#choosing-a-recipe-for-your-workstation) before spending a long run on the issue. Keep the issue’s own acceptance check as the final test of the choice.
 
+On x86-64 Linux with Nix, you can [pin the Lab in a receiving flake](../examples/consuming-flake/README.md) and prepare a package directly from the read-only source. The example also covers registration from a writable copy without a Lab Git clone.
+
 If you are using the [receiver checkout](receiver-checkout.md), start with its offline replay and preparation commands. The bundled registration rehearsal and live dispatch below use the full checkout.
 
 ## Try the path on CPU
@@ -95,7 +97,7 @@ The receiver can operate its own pinned Lab checkout. To deny writes to the rece
 
 On a new installation, set `LOCAL_HARNESS_ROOT` and `BIG_MODELS_ROOT` and select the [operator host profile](operations.md#select-a-host-profile) before entering the shell. Provision the recipe’s pinned backend and weights. [Store layout and GPU lease](operations.md#choose-the-operator-directories)
 
-Enter the dev shell from the **Lab** root. Export any existing `scratch`, `assignment` and `receiver` paths before starting a new shell or set them again there. Run setup once per checkout. Keep the checkout and its `.venv` available while registered packages refer to them. The recipes use the workstation’s shared model files, GPU lease, job store and user service manager. [Host prerequisites](operations.md#environment)
+For a clone, enter the dev shell from the **Lab** root. With a [receiving flake](../examples/consuming-flake/README.md), enter its shell and change to the writable operator copy instead. Skip the nested `nix develop` below. Export any existing `scratch`, `assignment` and `receiver` paths before starting a new shell or set them again there. Run setup once per checkout. Keep the checkout and its `.venv` available while registered packages refer to them. The recipes use the workstation’s shared model files, GPU lease, job store and user service manager. [Host prerequisites](operations.md#environment)
 
 ```sh
 nix develop
