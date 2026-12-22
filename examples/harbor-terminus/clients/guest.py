@@ -161,6 +161,33 @@ class Server(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
+def action_instructions(original):
+    """Adapt the pinned DSPy action signature to this text-only REPL."""
+    replacements = {
+        "- `llm_query(prompt)`": "- `llm_query(prompt)` - ask a short text subquery.",
+        "- `llm_query_batched(prompts)`": (
+            "- `llm_query_batched(prompts)` - ask multiple text subqueries. "
+            "Requests share one serialized backend with a 32,768-token window per call."
+        ),
+        "Additional tools available": "Python functions in the REPL for the remote task:",
+    }
+    lines = original.splitlines()
+    for prefix, replacement in replacements.items():
+        matches = [i for i, line in enumerate(lines) if line.startswith(prefix)]
+        if len(matches) != 1:
+            raise ValueError(f"Review the DSPy action signature for {prefix}")
+        lines[matches[0]] = replacement
+    lines.extend(
+        [
+            "",
+            "Send one text reply to the user with the plan and code fields. "
+            "All functions above are Python names, never message recipients. "
+            "Call them inside the code field, for example print(exec_command('pwd')).",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def rlm(origin, model, instruction):
     import dspy
 
@@ -169,9 +196,7 @@ def rlm(origin, model, instruction):
             dspy.LocalInterpreter.execution_instructions
             + " This REPL is a separate scratch container. Its files, processes and "
             "Python version can differ from the task. Inspect, edit and verify the "
-            "actual task through the supplied task tools, including exec_command. "
-            "All model calls here share one serialized backend with a 32,768-token "
-            "window per request, including subqueries."
+            "actual task through the Python functions below."
         )
 
     lm = dspy.LM(
@@ -184,7 +209,15 @@ def rlm(origin, model, instruction):
         num_retries=0,
     )
     agent = dspy.RLM(
-        "instruction, file_tree -> solution",
+        dspy.Signature(
+            "instruction, file_tree -> solution",
+            instructions=(
+                "Complete the instruction in the remote task workspace. "
+                "Put a working version there early, then test and refine it there. "
+                "The grader sees the remote files only. The solution field is a brief "
+                "report of what you actually delivered, checked and left unresolved."
+            ),
+        ),
         max_iters=20,
         max_llm_calls=50,
         max_output_chars=10000,
@@ -198,6 +231,10 @@ def rlm(origin, model, instruction):
             apply_patch,
         ],
         interpreter_factory=RemoteTaskInterpreter,
+    )
+    signature = agent.generate_action.signature
+    agent.generate_action.signature = signature.with_instructions(
+        action_instructions(signature.instructions)
     )
     with dspy.context(lm=lm):
         pred = agent(

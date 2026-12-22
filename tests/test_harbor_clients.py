@@ -141,6 +141,30 @@ class ClientTests(unittest.TestCase):
             "Control complete",
         )
 
+    def test_rlm_action_contract_matches_the_local_transport(self):
+        original = (
+            "Preserve the fields\n"
+            "- `llm_query(prompt)` - ~500K char capacity and images\n"
+            "- `llm_query_batched(prompts)` - much faster\n"
+            "Additional tools available:\n- `write_file(path, content)`"
+        )
+        adapted = guest.action_instructions(original)
+        for stale in ("500K", "images", "much faster", "Additional tools"):
+            self.assertNotIn(stale, adapted)
+        for kept in (
+            "Preserve the fields",
+            "write_file(path, content)",
+            "serialized",
+            "never message recipients",
+        ):
+            self.assertIn(kept, adapted)
+        for changed in (
+            original + "\n" + original,
+            original.replace("llm_query(", "ask("),
+        ):
+            with self.assertRaisesRegex(ValueError, "DSPy action signature"):
+                guest.action_instructions(changed)
+
     def test_rlm_script_rejects_local_or_incomplete_exchange(self):
         obj = relay.Relay(self.agent("rlm"), "fixed-cid", "task")
         with self.assertRaises(ValueError):
