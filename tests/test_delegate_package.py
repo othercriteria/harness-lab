@@ -844,6 +844,12 @@ class PackageRegistrationTests(unittest.TestCase):
                     self.register()
         self.assertEqual(list((self.store / "packages").glob("*")), [])
 
+    def test_retired_runtime_requires_original_installation(self):
+        first = self.register()
+        (self.project / ".venv/bin/python").unlink()
+        with self.assertRaisesRegex(ValueError, "Registered runtime unavailable.*original"):
+            packages.verify_package(first["package_id"], self.store)
+
     def test_rejects_changed_registration_metadata_and_environment_target(self):
         first = self.register()
         package = self.store / "packages" / first["package_id"]

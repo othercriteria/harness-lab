@@ -58,6 +58,11 @@ def verify_contents(root, identifier):
     runtime_venv = root / "runtime/.venv"
     if runtime_venv.resolve() != Path(record["venv"]).resolve():
         raise ValueError("Changed runtime environment link")
+    if not (runtime_venv / "bin/python").is_file():
+        raise ValueError(
+            f"Registered runtime unavailable at {record['venv']}. Restore the original "
+            "operator installation and Nix closure before using this package."
+        )
     dependencies = record["runtime_dependencies"]
     # Historical freezes store absolute paths. Identify their environment from
     # the pinned launcher without opening anything in the originating checkout.
