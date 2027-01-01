@@ -6,6 +6,7 @@ inference/backend_tcp.py
 inference/endpoint.py
 inference/http.py
 observatory/__init__.py
+observatory/access.py
 observatory/assignments.py
 observatory/context_events.py
 observatory/harbor_registry.py

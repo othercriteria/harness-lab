@@ -162,7 +162,17 @@ Use `clean` when Worker completed its handoff. If it timed out with useful edits
 
 ## Watch the outer harness
 
-Keep the viewer on a trusted host. Other clients that can reach the loopback listener can read job details. [What a trace can disclose](review-disclosure.md)
+For a demonstration, run `python3 -S scripts/observe.py --example` from a trusted checkout. This is the only password-free mode. It reads the bundled excerpt even when a live store is configured. Keep private files out of the example tree. [Inspect the recorded job](../examples/replaying-worker-trace/README.md#open-the-job-in-observatory)
+
+For live Worker evidence, start `./lab observe`. For Harbor, use the experiment or registry commands below. Each listener prints its loopback address and the **path** to its own password file. Open the address, enter username `lab` and paste the password from that file. With a private `XDG_RUNTIME_DIR` and the default Worker port, read it in a private terminal with the following command.
+
+```sh
+cat "$XDG_RUNTIME_DIR/harness-lab-observe-8765.password"
+```
+
+Use the printed path for another port or if the viewer chose a temporary file under `/tmp`. The password file has mode 0600. Restarting the viewer rotates the password. Reload an existing tab and sign in again. Ctrl-C removes the file. An abrupt shutdown can leave an invalid password behind. Avoid saving the password in a shared browser profile. Browsers may reuse credentials across tabs. Stop the listener to revoke access.
+
+The sign-in covers the **whole catalog**, including future Harbor registrations, raw artifacts, reasoning and image previews. Use only on trusted loopback. Never put credentials in links, command arguments or issues. Deep links can leave run identifiers in browser history. [Audience, forwarding and what a trace can disclose](review-disclosure.md#who-can-open-observatory)
 
 Search **Campaigns** by assignment label or job ID. If several jobs share an admitted public contract, expand **jobs with this public contract** above Delivery. Follow a job link to inspect its own trace. The match uses the snapshot, brief and any public conditions. Labels, model profiles, time limits and private checks can differ. Use the session and review records to distinguish a rehearsal from a receiving run. A match alone cannot establish retry intent or which patch landed. Older jobs without a usable contract remain accessible by ID.
 
@@ -172,13 +182,9 @@ When reviewing a claim, check the output of the step that matters. Worker sees s
 
 When a local application becomes a receiving PR, [record the checked revision and receiving observation](delegation-artifacts.md#follow-a-delivery-into-the-receiving-repository). Refresh that observation when the recipient acts. Observatory displays the latest PR observation on the job page. If a receiver inspects a deployed generation, [record that observation separately](delegation-artifacts.md#record-a-deployment-observation-optional).
 
-From a clean clone, `python3 -S scripts/observe.py --example` opens a bundled Worker job with the same timeline and review displays. [Inspect the recorded job](../examples/replaying-worker-trace/README.md#open-the-job-in-observatory)
-
 To end only the active Harbor Worker and still grade the workspace, [inspect and stop the selected attempt](../examples/harbor-terminus/README.md#stop-one-worker-and-let-harbor-grade-it) with `poe harbor-stop`. Use a fresh trial for any retry.
 
 For live or completed Harbor trials, run `./lab observe --harbor /path/to/experiment` and open the printed address. Each experiment root must contain a Harbor `trials/` directory. [Inspect Harbor traces](../examples/harbor-terminus/README.md#follow-a-harbor-trial-in-observatory) To grow a long-running viewer, start it with an operator-owned registry and use `poe harbor-register REGISTRY PANEL` for each addition. [Register panels at the usual address](../examples/harbor-terminus/README.md#watch-additional-panels-at-the-same-address)
-
-On a configured workstation, `./lab observe` starts the read-only loopback dashboard. It reads the experiment store, displays timelines and tool calls, and distinguishes a submitted patch from its verified review and application. The portable examples include selected records that can be read without running that service. [Replay a trace](../examples/replaying-worker-trace/README.md)
 
 **Worker exit** shows the recorded outcome or error for a delegated trial. A completed job can still have missed its deadline or exhausted retries. For `RepeatedFormatError`, both Observatories inspect the configured final retry window, up to eight requests. Only a full window of interruption receipts supports the reasoning-loop explanation. Incomplete or conflicting evidence leaves the generic reason in place. The exit says nothing about whether the receiving Maintainer accepted the work.
 

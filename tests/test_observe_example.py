@@ -15,33 +15,35 @@ from urllib.parse import urlencode
 from harness_lab.observatory.server import EXAMPLE_ROOT, Evidence, Handler, main
 
 
+def request(viewer, url, headers=()):
+    """Exercise the HTTP parser and handler without reserving a port in CI."""
+    wire = "\r\n".join([
+        f"GET {url} HTTP/1.1", f"Host: localhost:{viewer.server_port}", *headers, "", ""
+    ]).encode()
+    output = io.BytesIO()
+
+    class Request(Handler):
+        def setup(self):
+            self.rfile = io.BytesIO(wire)
+            self.wfile = output
+
+        def finish(self):
+            pass
+
+    Request(None, ("127.0.0.1", 1), viewer)
+    return output.getvalue().split(b"\r\n\r\n", 1)
+
+
 class ExampleTests(unittest.TestCase):
     def setUp(self):
         self.reader = Evidence(EXAMPLE_ROOT, archived_example=True)
 
     def get(self, route, **query):
-        # Run BaseHTTPRequestHandler's actual HTTP parser, router and serializer
-        # without reserving a port in portable CI.
         url = route + ("?" + urlencode(query) if query else "")
-        wire = f"GET {url} HTTP/1.0\r\nHost: localhost:8765\r\n\r\n".encode()
-        reader = self.reader
-        output = io.BytesIO()
-
-        class Request(Handler):
-            evidence = reader
-
-            def setup(self):
-                self.rfile = io.BytesIO(wire)
-                self.wfile = output
-
-            def finish(self):
-                pass
-
-            def log_message(self, *_):
-                pass
-
-        Request(None, ("127.0.0.1", 1), SimpleNamespace(server_port=8765))
-        header, body = output.getvalue().split(b"\r\n\r\n", 1)
+        viewer = SimpleNamespace(
+            server_port=8765, public_example=True, evidence=self.reader, harbor_registry=None
+        )
+        header, body = request(viewer, url)
         self.assertIn(b"200 OK", header)
         return json.loads(body)
 
@@ -64,14 +66,17 @@ class ExampleTests(unittest.TestCase):
             with (
                 self.subTest(arguments=arguments),
                 patch.object(sys, "argv", ["observe.py", *arguments]),
-                patch.object(Handler, "evidence"),
-                patch("harness_lab.observatory.server.ThreadingHTTPServer") as server,
+                tempfile.TemporaryDirectory() as runtime,
+                patch.dict("os.environ", XDG_RUNTIME_DIR=runtime),
+                patch("harness_lab.observatory.server.Viewer") as server,
                 patch("sys.stdout", new_callable=io.StringIO) as output,
             ):
                 server.return_value.server_port = expected or 49152
                 main()
                 server.assert_called_once_with(("127.0.0.1", expected), Handler)
                 self.assertIn(f"http://127.0.0.1:{expected or 49152}", output.getvalue())
+                self.assertEqual(server.return_value.public_example, "--example" in arguments)
+                self.assertEqual("password file" in output.getvalue(), "--example" not in arguments)
 
     def test_public_routes_bind_check_patch_and_outer_review(self):
         index = self.get("/api/runs")
