@@ -70,6 +70,34 @@ python3 -m harness_lab.delegation.delivery "$job"
 
 The observation lives in the outer job directory as `delivery.json`. A local-only job needs no GitHub configuration. For a closed alternative PR, follow the discussion to see whether parts were incorporated elsewhere. [Footsteps handoff example](../results/receiving-footsteps-243.md)
 
+### Record a deployment observation (optional)
+
+Stop at the PR for Git-only work. When the receiver has also inspected a deployment, ask for a small JSON receipt. Use the PR and full **checked proposal** revision from Delivery, even if a merge or deployment has a different ID. The receiver names the inspected environment and deployment separately. For example, save this as `probe.json` with the actual identifiers and observation time.
+
+```json
+{
+  "pr": "https://github.com/owner/repo/pull/7",
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "environment": "blue",
+  "deployment": "gen-42",
+  "observed_at": "2026-12-30T11:30:00Z",
+  "scope": "Service responded to a local health probe",
+  "evidence": "probe-42",
+  "attestation": "passed"
+}
+```
+
+From the Lab operator checkout, import it into the same job store.
+
+```sh
+python3 -m harness_lab.delegation.deployment "$job" probe.json
+```
+
+- For an operator report, use `passed`, `failed` or `unavailable`. Only an unavailable check can use `"deployment": null` when the generation is unknown.
+- For a file comparison, replace `attestation` with `path` (a changed repository path present in the reviewed artifact) and `sha256` (the receiver's lowercase SHA-256 of the observed file). Describe that measurement in `scope`. The Lab compares bytes by digest. The receiver remains responsible for how it measured them. A difference says nothing by itself about behavior.
+
+Use aliases and short evidence references. Keep logs, hostnames and credentials out of receipts. The command writes private `deployments.json` history in the job directory. Anyone with access to the local Observatory can read these entries under **Delivery**. No remote checks, activation or publication occur. Identical imports are idempotent. History is capped at 256 KiB and a full history rejects additions. A PR refresh preserves earlier observations. Even the most recent entry describes only its observation time.
+
 ## How Delegate captures a patch
 
 [Artifact helpers](../harness_lab/delegation/artifacts.py) and the [bounded diff renderer](../harness_lab/bounded_diff.py) treat candidate files as data. These are the library operations behind the workflow.

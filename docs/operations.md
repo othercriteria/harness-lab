@@ -170,7 +170,7 @@ On a Bash card, `exit 0 · stderr` means the shell returned zero and the harness
 
 When reviewing a claim, check the output of the step that matters. Worker sees stdout followed by stderr within a shared output limit, and a citation may show only an excerpt. To inspect each stage yourself, run the pipeline in a trusted fixture and immediately run `printf '%s\n' "${PIPESTATUS[@]}"` in the same Bash call. A producer may exit on a broken pipe when `head` has enough input.
 
-When a local application becomes a receiving PR, [record the checked revision and receiving observation](delegation-artifacts.md#follow-a-delivery-into-the-receiving-repository). Refresh that observation when the recipient acts. Observatory displays the latest recorded observation on the job page.
+When a local application becomes a receiving PR, [record the checked revision and receiving observation](delegation-artifacts.md#follow-a-delivery-into-the-receiving-repository). Refresh that observation when the recipient acts. Observatory displays the latest PR observation on the job page. If a receiver inspects a deployed generation, [record that observation separately](delegation-artifacts.md#record-a-deployment-observation-optional).
 
 From a clean clone, `python3 -S scripts/observe.py --example` opens a bundled Worker job with the same timeline and review displays. [Inspect the recorded job](../examples/replaying-worker-trace/README.md#open-the-job-in-observatory)
 

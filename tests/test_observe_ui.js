@@ -738,6 +738,22 @@ vm.runInContext('render(delegatedRun,delegatedTrace)',context);
 assert.match(text(elements.get('delivery-steps')),/Revised tree passed three checks/);
 assert.match(text(elements.get('delivery-steps')),/observed PR head differs/);
 assert.match(text(elements.get('delivery-steps')),/Receiving maintainer/);
+assert.match(text(elements.get('delivery-steps')),/No deployment observations/);
+record.state='MERGED';
+const observed={environment:'blue',deployment:'generation-1',observed_at:'2026-12-08T04:00:00Z',
+  scope:'wrapper',evidence:'probe-1'};
+context.delegatedRun.delegation.deployments=[
+  {...observed,attestation:'passed'},
+  {...observed,environment:'green',deployment:null,attestation:'unavailable'},
+  {...observed,deployment:'generation-2',observed_at:'2026-12-09T04:00:00Z',
+    path:'guide.md',sha256:'a'.repeat(64),matches:false,evidence:'probe-2'}
+];
+vm.runInContext('render(delegatedRun,delegatedTrace)',context);
+assert.match(text(elements.get('delivery-steps')),/Current state is unknown.*blue · generation-1.*attestation · passed.*green · deployment unknown.*unavailable.*blue · generation-2.*differs from reviewed file.*probe-2/s);
+context.delegatedRun.delegation.deployments={error:'Deployment history needs reconciliation'};
+vm.runInContext('render(delegatedRun,delegatedTrace)',context);
+assert.match(text(elements.get('delivery-steps')),/Deployment history needs reconciliation/);
+delete context.delegatedRun.delegation.deployments;
 context.delegatedRun.trials[0].state='outer review needs reconciliation';
 vm.runInContext('render(delegatedRun,delegatedTrace)',context);
 assert.doesNotMatch(text(elements.get('delivery-steps')),/Receiving PR #10/);

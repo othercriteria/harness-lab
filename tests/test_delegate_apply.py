@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from harness_lab.delegation import apply as application
-from harness_lab.delegation import delivery, landing
+from harness_lab.delegation import delivery, deployment, landing
 from harness_lab.delegation import stage as staging
 from harness_lab.delegation.artifacts import (
     create_snapshot,
@@ -180,7 +180,7 @@ class ApplyTests(unittest.TestCase):
             self.stage()
         self.assertFalse((self.root / "staged").exists())
 
-    def test_landing_facts_bind_original_review_application_and_frozen_recipe(self):
+    def applied_package(self):
         self.seal_result()
         self.apply()
         state = read(self.job / "state.json")
@@ -218,9 +218,78 @@ class ApplyTests(unittest.TestCase):
             "profile": "test",
             "task_seconds": 90,
         }
-        with patch.object(
-            landing, "verify_package", return_value=(self.package, registration)
-        ):
+        return patch.object(landing, "verify_package", return_value=(self.package, registration))
+
+    def test_deployment_history_survives_replacement_and_pr_refresh(self):
+        from harness_lab.observatory.jobs import (
+            delivery_record,
+            projection,
+            review_label,
+        )
+
+        with self.applied_package():
+            record = dict(
+                job_id=self.identifier,
+                review_sha256=digest((self.job / "review.json").read_bytes()),
+                pr="https://github.com/owner/repo/pull/7",
+                revision="a" * 40, tree="b" * 40, head="a" * 40, state="OPEN",
+                checks="checked reviewed file", observed_at="2026-12-01T12:00:00Z",
+            )
+            atomic(self.job / "delivery.json", record)
+
+            def project():
+                return projection("delegate-" + self.identifier, self.store, self.root)["deployments"]
+
+            def append(receipt):
+                return deployment.record(self.identifier, receipt, self.store)
+
+            self.assertEqual(project(), [])
+            probe = dict(
+                pr=record["pr"], revision=record["revision"], environment="blue",
+                deployment="gen-1", observed_at="2026-12-02T12:00:00Z",
+                scope="served guide", evidence="probe-1",
+            )
+            file = dict(probe, path="guide.md", sha256=digest(b"reviewed replacement"))
+            self.assertTrue(append(file)["matches"])
+            append(file)
+            self.assertEqual(len(project()), 1)
+            append(dict(probe, attestation="passed"))
+            atomic(self.job / "delivery.json", dict(record, state="MERGED", head="c" * 40))
+            self.assertFalse(append(dict(file, deployment="gen-2", sha256="0" * 64,
+                observed_at="2026-12-04T12:00:00Z", evidence="probe-3"))["matches"])
+            append(dict(probe, environment="green", deployment=None, attestation="unavailable",
+                        observed_at="2026-12-03T12:00:00Z", evidence="probe-2"))
+            rows = project()
+            self.assertTrue(rows[0]["matches"])
+            self.assertEqual(rows[1]["attestation"], "passed")
+            self.assertEqual((rows[2]["environment"], rows[2]["attestation"]), ("green", "unavailable"))
+            self.assertFalse(rows[3]["matches"])
+            self.assertEqual(review_label("delegate-" + self.identifier, self.store),
+                             "outer review accepted · applied to checkout")
+            self.assertEqual(delivery_record(self.job)["state"], "MERGED")
+            for invalid in (
+                dict(file, revision="c" * 40), dict(file, pr=record["pr"] + "0"),
+                dict(file, path="context.md"), dict(file, sha256="bad"),
+                dict(file, observed_at="2026-12-04"), dict(file, matches=True),
+                dict(file, deployment=None), dict(file, attestation="passed"),
+                dict(probe, attestation="deployed"),
+            ):
+                with self.assertRaises(ValueError):
+                    append(invalid)
+            with patch.object(deployment, "LIMIT", (self.job / deployment.HISTORY).stat().st_size):
+                with self.assertRaisesRegex(ValueError, "history full"):
+                    append(dict(probe, attestation="failed"))
+            self.assertEqual(project(), rows)
+            atomic(self.job / "delivery.json", dict(record, tree="d" * 40))
+            self.assertIn("error", project())
+            with self.assertRaisesRegex(ValueError, "delivery changed"):
+                append(file)
+            atomic(self.job / "delivery.json", record)
+            (self.job / "artifact/artifact.json").write_text("{}")
+            self.assertIn("error", project())
+
+    def test_landing_facts_bind_original_review_application_and_frozen_recipe(self):
+        with self.applied_package():
             facts = landing.landing_facts(self.identifier, self.store)
             self.assertEqual(facts["recipe_task"], "old-recipe")
             self.assertTrue(facts["frozen_check_passed"])
@@ -229,7 +298,7 @@ class ApplyTests(unittest.TestCase):
             preview = landing.disclosure_preview(facts)
             self.assertEqual(preview, {
                 "format": "applied-proposal-v1",
-                "snapshot_sha256": snapshot_id,
+                "snapshot_sha256": read(self.package / "source/snapshot.json")["snapshot_id"],
                 "submitted_artifact_sha256": facts["original_artifact_sha256"],
                 "applied_artifact_sha256": facts["application"]["artifact_sha256"],
                 "outer_decision": facts["review"]["decision"],
