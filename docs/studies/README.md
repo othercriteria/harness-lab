@@ -13,6 +13,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 | [When would I delegate to Muse Glimmer?](glimmer-delegation.md) | Matched Swift and Glimmer fixes, tests and reviews, including one risk that disappeared at the CLI. |
 | [How did three harnesses use Glimmer?](../../examples/harbor-terminus/glimmer-replay.md) | Coq, async cancellation and a Rust/C++ polyglot, including the cost of a discarded generation. |
 | [Where did Glimmer shorten the ladder?](glimmer-ladder.md) | Nine matched tasks, two high-effort probes and a shorter-budget check on fresh seeds. |
+| [What does lower effort cost?](january-worker-screen.md) | Glimmer effort and draft length, the defects that new tests caught, and an Agent Venus comparison with Qwen4. |
 | [When would I try Mistral 5 Nano?](nano-qualification.md) | CPU expert placement, startup costs and a test gap exposed by paired Worker submissions. |
 | [What changed with faster local models?](../../examples/harbor-terminus/winter-intake.md) | Nano’s expert cache, Glimmer 1.5 with a draft model, and three new Terminal-Bench cases with independent checks. |
 | [Does faster decoding transfer?](draft-recipe-transfer.md) | Compare the [inference measurements](draft-decoding-267.md) with finished work on the ladder and terminal tasks. |
