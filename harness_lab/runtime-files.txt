@@ -142,6 +142,7 @@ delegation/contract.py
 delegation/job.py
 delegation/landing.py
 delegation/delivery.py
+delegation/deployment.py
 delegation/package.py
 delegation/receipt.py
 delegation/prepare.py

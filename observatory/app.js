@@ -560,6 +560,23 @@ function deliverySteps(run,trace,decision,verified){
       txt('Observed PR head '+record.head));
   if(record.merge_commit)row('Merge commit',link(record.merge_commit,repo+'/commit/'+record.merge_commit));
   if(record.head!==record.revision)row('Revision changed',txt('The observed PR head differs from the checked proposal. Its checks require separate evidence.'));
+  const history=job.deployments;
+  if(history?.error){
+    row('Deployment history',txt(history.error));
+  }else if(history?.length){
+    row('Deployment history',txt('Past observations only. Current state is unknown. Different bytes alone do not establish a regression.'));
+    for(const entry of history){
+      const result=entry.attestation
+        ? 'Receiver attestation · '+entry.attestation
+        : 'Receiver-supplied SHA-256 · '+(entry.matches?'matches reviewed file':'differs from reviewed file');
+      row('Observation',txt(entry.environment+' · '+(entry.deployment??'deployment unknown')),
+          txt(entry.observed_at),txt(result),txt(entry.scope),
+          ...(entry.path?[id(entry.path),id(entry.sha256)]:[]),
+          txt('Evidence · '+entry.evidence));
+    }
+  }else{
+    row('Deployment',txt('No deployment observations recorded.'));
+  }
   row('Next decision',txt(record.state==='OPEN'?'Receiving maintainer · review on the PR':'PR '+record.state.toLowerCase()+' · see the receiving discussion for what landed'));
 }
 function delegatedMetrics(run,trace){

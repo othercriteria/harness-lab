@@ -6,6 +6,7 @@ import re
 
 from harness_lab.delegation.artifacts import read_file
 from harness_lab.delegation.delivery import validate as validate_delivery
+from harness_lab.delegation.deployment import observations
 from harness_lab.delegation.job import (
     RUNS,
     STORE,
@@ -108,8 +109,10 @@ def projection(run_name, store=STORE, runs=RUNS):
                 reviewed_diff = patch.decode()
         except (KeyError, OSError, TypeError, ValueError):
             pass
+    delivery = delivery_record(root)
     return {
-        "delivery": delivery_record(root),
+        "delivery": delivery,
+        "deployments": observations(root, delivery) if delivery and "error" not in delivery else [],
         "reviewed_diff": reviewed_diff,
         "job_id": identifier,
         "label": record.get("label"),
