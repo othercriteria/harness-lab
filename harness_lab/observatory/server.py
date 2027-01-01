@@ -1,4 +1,4 @@
-"""Read-only loopback observatory for outer-harness evidence. No execution APIs."""
+"""Read-only loopback Observatory. Live views require the password from the printed file."""
 
 import argparse
 import errno
@@ -6,13 +6,16 @@ import hashlib
 import json
 import re
 import struct
+from abc import ABC, abstractmethod
+from contextlib import nullcontext
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import TYPE_CHECKING
 from urllib.parse import parse_qs, urlsplit
 
 from harness_lab import strict_json
 from harness_lab.call_budget import MAX_CALLS
-from harness_lab.observatory import assignments, context_events
+from harness_lab.observatory import access, assignments, context_events
 from harness_lab.observatory.costs import CostProjection
 from harness_lab.observatory.diff import review_diff
 from harness_lab.observatory.jobs import projection as job_projection
@@ -23,6 +26,10 @@ from harness_lab.observatory.review import rejected_trial_label
 from harness_lab.observatory.stops import context_limited_reply, delegated_stop
 from harness_lab.observatory.workload import project as workload_projection
 from harness_lab.runtime.paths import RUNS_ROOT
+
+if TYPE_CHECKING:
+    from harness_lab.observatory.harbor import HarborCatalog
+    from harness_lab.observatory.harbor_registry import RegisteredCatalog
 
 PROJECT = Path(__file__).resolve().parents[2]
 EXAMPLE_ROOT = PROJECT / "examples/replaying-worker-trace/observatory/campaigns"
@@ -95,7 +102,15 @@ def preview_metadata(event, result):
     return {"event": event, "digest": digest, "size": size}
 
 
-class RunCatalog:
+class RunCatalog(ABC):
+    @abstractmethod
+    def run_index(self):
+        """Return campaign names and modification times."""
+
+    @abstractmethod
+    def run(self, name, /, details=True):
+        """Read a summary or the full campaign detail."""
+
     def assignment_label(self, name):
         return None
 
@@ -1209,20 +1224,26 @@ class Evidence(RunCatalog):
         }
 
 
+class Viewer(ThreadingHTTPServer):
+    """Catalog and credentials belong to one bound listener."""
+
+    evidence: "Evidence | HarborCatalog | None"
+    harbor_registry: "RegisteredCatalog | None"
+    public_example: bool = False
+    expected: bytes
+
+
 class Handler(BaseHTTPRequestHandler):
-    evidence = None
-    harbor_registry = None
+    server: Viewer
 
     def do_GET(self):
-        port = self.server.server_port
-        allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
-        if (
-            self.headers.get("Host") not in allowed
-            or self.headers.get("Origin")
-            not in (None, *("http://" + h for h in allowed))
-            or self.headers.get("Sec-Fetch-Site") == "cross-site"
+        if not access.allowed_origin(self.headers, self.server.server_port):
+            self.respond(b"Forbidden", "text/plain", 403)
+            return
+        if not self.server.public_example and not access.authenticated(
+            self.headers, self.server.expected
         ):
-            self.send_error(403)
+            self.respond(b"Observatory sign-in required", "text/plain", 401)
             return
         route = urlsplit(self.path)
         params = parse_qs(route.query)
@@ -1231,9 +1252,25 @@ class Handler(BaseHTTPRequestHandler):
             return params.get(key, [""])[0]
 
         try:
-            evidence, warning = self.evidence, None
-            if self.harbor_registry and route.path.startswith("/api/"):
-                evidence, warning = self.harbor_registry.current()
+            if route.path in ("/", "/app.js", "/style.css"):
+                filename = {
+                    "/": "index.html",
+                    "/app.js": "app.js",
+                    "/style.css": "style.css",
+                }[route.path]
+                mime = {
+                    "/": "text/html",
+                    "/app.js": "text/javascript",
+                    "/style.css": "text/css",
+                }[route.path]
+                self.respond((PROJECT / "observatory" / filename).read_bytes(), mime)
+                return
+            evidence, warning = self.server.evidence, None
+            if self.server.harbor_registry and route.path.startswith("/api/"):
+                evidence, warning = self.server.harbor_registry.current()
+            if evidence is None:
+                self.send_error(404)
+                return
             if route.path == "/api/runs":
                 data = evidence.runs(
                     page=int(arg("page") or "1"),
@@ -1260,19 +1297,6 @@ class Handler(BaseHTTPRequestHandler):
                 return
             elif route.path == "/api/artifact":
                 data = evidence.artifact(arg("run"), arg("trial"), arg("name"))
-            elif route.path in ("/", "/app.js", "/style.css"):
-                filename = {
-                    "/": "index.html",
-                    "/app.js": "app.js",
-                    "/style.css": "style.css",
-                }[route.path]
-                mime = {
-                    "/": "text/html",
-                    "/app.js": "text/javascript",
-                    "/style.css": "text/css",
-                }[route.path]
-                self.respond((PROJECT / "observatory" / filename).read_bytes(), mime)
-                return
             else:
                 self.send_error(404)
                 return
@@ -1286,6 +1310,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def respond(self, body, mime, status=200):
         self.send_response(status)
+        if status == 401:
+            self.send_header("WWW-Authenticate", 'Basic realm="Harness Lab Observatory"')
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
         self.send_header("Content-Type", mime if mime == "image/png" else mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
@@ -1302,9 +1330,9 @@ class Handler(BaseHTTPRequestHandler):
             # no client left to receive a second, error response.
             self.close_connection = True
 
-    def log_message(self, fmt, *args):
-        if args and str(args[1] if len(args) > 1 else "") not in ("200",):
-            super().log_message(fmt, *args)
+    def log_message(self, format, *args):
+        # Even failed request lines can contain private run names or search terms.
+        pass
 
 
 def main(argv=None, *, prog=None):
@@ -1319,35 +1347,52 @@ def main(argv=None, *, prog=None):
         "--example", action="store_true", help="Open the bundled historical Worker excerpt"
     )
     args = parser.parse_args(argv)
-    Handler.harbor_registry = None
+    registry = evidence = None
     if args.harbor_registry:
         from harness_lab.observatory.harbor_registry import RegisteredCatalog
         try:
-            Handler.harbor_registry = RegisteredCatalog(args.harbor_registry)
+            registry = RegisteredCatalog(args.harbor_registry)
         except (ValueError, OSError) as error:
             parser.error(str(error))
     elif args.harbor:
         from harness_lab.observatory.harbor import HarborCatalog
         try:
-            Handler.evidence = HarborCatalog(args.harbor)
+            evidence = HarborCatalog(args.harbor)
         except ValueError as error:
             parser.error(str(error))
+    elif args.example:
+        # Never serve a redirected live catalog through the public demo.
+        if any(path.resolve() != path for path in (
+            EXAMPLE_ROOT, EXAMPLE_ROOT.parent / "delegation/jobs"
+        )):
+            parser.error("The public example requires the bundled directories without aliases")
+        evidence = Evidence(EXAMPLE_ROOT, archived_example=True)
     else:
-        Handler.evidence = Evidence(EXAMPLE_ROOT, archived_example=True) if args.example else Evidence()
+        evidence = Evidence()
     port = args.port if args.port is not None else (0 if args.example or args.harbor or args.harbor_registry else 8765)
     if not 0 <= port <= 65535:
         parser.error("--port must be between 0 and 65535")
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+        server = Viewer(("127.0.0.1", port), Handler)
     except OSError as error:
         if error.errno == errno.EADDRINUSE:
             parser.exit(1, f"Loopback port {port} is already in use. Use --port 0 for an available port.\n")
         raise
-    print(
-        f"Local Harness Lab Observatory: http://127.0.0.1:{server.server_port}", flush=True
-    )
     try:
-        server.serve_forever()
+        server.evidence = evidence
+        server.harbor_registry = registry
+        server.public_example = args.example
+        # Keep source selection and credentials per listener. Only the bundled
+        # example can run without a password, even on an ephemeral port.
+        session = nullcontext() if args.example else access.password_file(server.server_port)
+        with session as credentials:
+            if credentials is not None:
+                path, server.expected = credentials
+                print(f"User lab · password file: {path}", flush=True)
+            print(
+                f"Local Harness Lab Observatory: http://127.0.0.1:{server.server_port}", flush=True
+            )
+            server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:

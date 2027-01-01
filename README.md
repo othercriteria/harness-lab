@@ -35,7 +35,7 @@ For an agent-led setup, give your coding agent an issue and this brief.
 
 Live native runs have been exercised on x86-64 Linux with Nix, a user systemd manager, Bubblewrap and one NVIDIA GPU. Model weights and live experiment stores are separate. The [host profile](docs/operations.md#select-a-host-profile) determines which services the Lab manages. Harbor uses Docker and its own task environments.
 
-**Before using private code**, review [what the commands access](docs/command-access.md) and [who can read a job](docs/review-disclosure.md). The outer agent and operator can see selected source. Traces can retain it, and a live Observatory can serve it to other processes on the host.
+**Before using private code**, review [what the commands access](docs/command-access.md) and [who can read a job](docs/review-disclosure.md). The outer agent and operator can see selected source. Traces can retain it. The [live Observatory](docs/operations.md#watch-the-outer-harness) requires a password and grants its readers access to the whole selected catalog. The bundled example stays public.
 
 ## What have we learned?
 

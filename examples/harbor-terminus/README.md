@@ -244,7 +244,7 @@ python3 -S scripts/observe.py --harbor "$HARBOR_SMOKE_ROOT"
 
 When both a parent campaign and its recovery directory are registered, search for the parent name to find both. The recovery appears as `parent/recovery`. To open it directly, append `?run=parent%2Frecovery` to the viewer address. A Worker can appear as soon as Harbor writes its trial lock. Its prefix warmup shows the request until a completion receipt arrives, then shows the elapsed time and prompt tokens. A request alone cannot establish that the model is still running.
 
-Open the loopback address it prints. **Follow newest** selects the latest scored attempt. Each trial lists its runner and model. Worker rows show model requests, tool calls, checkpoints and structured handoffs. Terminus-2 rows show the native trajectory as Harbor publishes it. Expand a turn to see its terminal actions and observed output. **Diff & verification** shows Harbor's upstream reward. Agent and verifier times come from Harbor's phase records. A failed or interrupted attempt stays visible even when it earned a numeric reward. The original Terminus trace lives at `agent/trajectory.json`. Scripted controls are available in the trial directories.
+Open the printed loopback address. [Sign in](../../docs/operations.md#watch-the-outer-harness) as `lab` using this viewer’s password file. **Follow newest** selects the latest scored attempt. Each trial lists its runner and model. Worker rows show model requests, tool calls, checkpoints and structured handoffs. Terminus-2 rows show the native trajectory as Harbor publishes it. Expand a turn to see its terminal actions and observed output. **Diff & verification** shows Harbor's upstream reward. Agent and verifier times come from Harbor's phase records. A failed or interrupted attempt stays visible even when it earned a numeric reward. The original Terminus trace lives at `agent/trajectory.json`. Scripted controls are available in the trial directories.
 
 When Harbor records an agent deadline and the final Worker request left a stream, expand **Recorded reasoning before Harbor deadline**. Observatory reads the archive on demand and shows reasoning from intact frames. The detail reports a trailing partial frame if present, the backend timestamp on the last intact frame when available, and Harbor’s separate agent phase end. Exact completion-token usage remains unknown. Detector interruptions continue to show reasoning through their recorded trigger.
 
@@ -323,7 +323,7 @@ The pinned reporter can group parameter values under one function name. In [port
 
 ### Watch additional panels at the same address
 
-Use a registry when the set of Harbor experiments will grow. Choose a file in an operator-owned directory outside the task and Worker workspaces. The following commands assume an existing prepared panel with a real `trials/` directory. Registering a panel makes its supported trial evidence readable by clients of this viewer. [Observatory audience](../../docs/review-disclosure.md#follow-one-assignment)
+Use a registry when the set of Harbor experiments will grow. Choose a file in an operator-owned directory outside the task and Worker workspaces. The following commands assume an existing prepared panel with a real `trials/` directory. Registering a panel makes its supported trial evidence readable by every signed-in client of this viewer. [Observatory audience](../../docs/review-disclosure.md#who-can-open-observatory)
 
 ```sh
 registry="$LOCAL_HARNESS_ROOT/observatory/harbor-panels.json"

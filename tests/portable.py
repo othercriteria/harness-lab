@@ -48,6 +48,7 @@ CASES = (
     "tests.test_mixed_review_diff",
     "tests.test_observe_assignments",
     "tests.test_observe_example",
+    "tests.test_observe_access",
     "tests.test_observe_harbor",
     "tests.test_terminus_cost",
     "tests.test_observe_snapshots",
