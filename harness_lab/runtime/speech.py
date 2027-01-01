@@ -418,7 +418,7 @@ def main():
     output = args.output.resolve()
     if not output.is_relative_to(BULK):
         parser.error("Evidence must remain under project bulk")
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(mode=0o700, parents=True, exist_ok=False)
     parent = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(parent)

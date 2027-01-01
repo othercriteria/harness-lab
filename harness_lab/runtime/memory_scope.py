@@ -966,7 +966,7 @@ def main():
         parser.error(
             f"Output must be a fresh directory under {LAB_ROOT}"
         )
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(mode=0o700, parents=True, exist_ok=False)
     for sig in SIGNALS:
         signal.signal(
             sig, lambda number, frame: (_ for _ in ()).throw(Cancelled(number))

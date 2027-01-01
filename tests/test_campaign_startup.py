@@ -301,6 +301,7 @@ class CampaignBindingTests(unittest.TestCase):
         ]
         with patch.object(sys, "argv", argv), patch.object(os, "execv") as launch:
             launch_pilot.main()
+        self.assertEqual(output.stat().st_mode & 0o777, 0o700)
         command = json.loads((output / "command.json").read_bytes())
         launch.assert_called_once_with(command[0], command)
         self.assertEqual(command[0], str(self.checkout / ".venv/bin/python"))

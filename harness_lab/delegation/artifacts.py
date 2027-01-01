@@ -156,7 +156,7 @@ def create_snapshot(repo, names, writable, destination):
     }
     record = {"snapshot_id": digest(encoded(contract)), "contract": contract}
     destination = Path(destination)
-    destination.mkdir(exist_ok=False)
+    destination.mkdir(mode=0o700, exist_ok=False)
     public = destination / "public"
     public.mkdir()
     for name, data in files.items():
@@ -275,7 +275,7 @@ def export_candidate(snapshot, workspace, destination, *, brief=None):
         )
         diff.add(name, left, right)
     destination = Path(destination)
-    destination.mkdir(exist_ok=False)
+    destination.mkdir(mode=0o700, exist_ok=False)
     (destination / "files").mkdir()
     for row in rows:
         if row["after_sha256"] is not None:

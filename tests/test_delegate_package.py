@@ -475,6 +475,44 @@ class PackageRegistrationTests(unittest.TestCase):
         self.spec["revision"] = "0" * 40
         reject("requested revision")
 
+    def test_private_before_publication_under_both_masks(self):
+        packages_dir = self.store / "packages"
+        packages_dir.mkdir(parents=True)
+        packages_dir.chmod(0o755)
+        ids = set()
+        original = packages.verify_contents
+
+        def inspect_pending(directory, identifier):
+            self.assertTrue(directory.name.startswith(".preparing-"))
+            self.assertEqual(directory.stat().st_mode & 0o777, 0o700)
+            self.assertEqual((directory / "source/public/bin/tool").read_bytes(), b"starter")
+            original(directory, identifier)
+
+        for mask in (0, 0o077):
+            previous = os.umask(mask)
+            try:
+                with patch.object(packages, "verify_contents", side_effect=inspect_pending):
+                    result = self.register()
+            finally:
+                os.umask(previous)
+            package = packages_dir / result["package_id"]
+            ids.add(package.name)
+            self.assertEqual(package.stat().st_mode & 0o777, 0o700)
+            self.assertEqual((package / "source/public/bin/tool").stat().st_mode & 0o111, 0o110)
+            shutil.rmtree(package)
+        self.assertEqual(len(ids), 1)
+        self.assertEqual(packages_dir.stat().st_mode & 0o777, 0o755)
+
+    def test_failed_registration_keeps_pending_inputs_private(self):
+        def fail(directory, identifier):
+            self.assertEqual(directory.stat().st_mode & 0o777, 0o700)
+            raise ValueError("synthetic failure")
+
+        with patch.object(packages, "verify_contents", side_effect=fail):
+            with self.assertRaisesRegex(ValueError, "synthetic failure"):
+                self.register()
+        self.assertEqual(list((self.store / "packages").iterdir()), [])
+
     def test_register_verify_and_reuse_exact_package(self):
         first = self.register()
         package, record = packages.verify_package(first["package_id"], self.store)

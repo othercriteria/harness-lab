@@ -98,7 +98,20 @@ class DelegateJobTests(unittest.TestCase):
                 with self.assertRaises(TimeoutError):
                     jobs.submit(payload, store, latest_start=0)
                 jobs.subprocess.Popen.assert_not_called()
-                admitted = jobs.submit(payload, store)
+                # Simulate an old traversable store. New records must still be private.
+                for parent in (store, store / "jobs", store / "keys"):
+                    parent.chmod(0o755)
+                previous = os.umask(0)
+                try:
+                    admitted = jobs.submit(payload, store)
+                finally:
+                    os.umask(previous)
+                created = store / "jobs" / admitted["job_id"]
+                self.assertEqual(created.stat().st_mode & 0o777, 0o700)
+                self.assertEqual((created / "request.json").stat().st_mode & 0o777, 0o600)
+                key, = (store / "keys").glob("*.json")
+                self.assertEqual(key.stat().st_mode & 0o777, 0o600)
+                self.assertEqual(jobs.subprocess.Popen.call_args.kwargs["umask"], 0o077)
                 # Lost acknowledgement. A closed admission window must still
                 # allow lookup, without a second launch or refreshed deadline.
                 same = jobs.submit(payload, store, latest_start=0)

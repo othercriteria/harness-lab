@@ -45,6 +45,23 @@ GPU profiles add device and user service manager checks. Skaia also checks manag
 
 To diagnose package access, add `--probe-package-network`. This queries PyPI for the pinned mini-SWE-agent release. It does not install anything or check for upgrades. By default the CLI prints `SKIP package_network`, the report records `observations.package_network.status` as `not_requested`, and `checks` omits that probe. When requested, its status is `passed` or `failed` and it counts toward the overall result. With `--require-access`, any failed check makes the command exit nonzero.
 
+### Check evidence permissions
+
+Doctor checks the experiment directory and known indexes without enumerating records. A new store can have missing indexes. `--require-access` tests host access independently of privacy. An operator can have access to an overly broad store.
+
+For an inventory, run the following from a trusted shell. Add `--evidence-dir /absolute/path` for each scratch or staging directory to check its boundary. Keep the console and optional JSON report private because they include paths.
+
+```sh
+python3 -BS scripts/lab.py doctor --evidence-inventory
+```
+
+The inventory uses directory metadata and the modes of representative files (`package.json`, `request.json`, idempotency records and `inputs.json`). It reads no evidence contents. It examines up to 10,000 entries per index and prints up to three examples per index. It skips directory aliases and separate mounts below the configured root. `unknown`, `unrecognized` and `truncated` need investigation. Older layouts can lack a marker.
+
+- `private` means the boundary grants no mode bits to group or other users. `protected_by_parent` relies on an owner-only ancestor. Recheck before moving a copy.
+- `possibly_readable` flags a readable marker under permissive directories. `inspect` calls for a closer look even when that marker is private. Neither is proof of access by a particular account. Check ownership, traversal rights, group membership and ACLs separately.
+- For historical data, first stop sharing the affected catalog, wait for jobs to close and check which users and services need the paths. Inspect the path components and ACLs. On a dedicated installation, restrict the narrowest confirmed operator-owned enclosing directory, for example `chmod 700 -- "$confirmed_job_directory"` on a verified real directory. Repeat for related package, run and scratch copies, then rerun the inventory and check operator access. A reviewed parent boundary can protect many records at once.
+- Never recursively change a bulk root. It may contain shared leases, weights, executables or unrelated projects. Leave active jobs and shared locks untouched. Where access must be shared, agree on a migration or ACL plan first. [Viewer access and other disclosure limits](review-disclosure.md)
+
 ### Select a host profile
 
 A fresh checkout can prepare packages, replay traces and run the CPU doctor with the host profile unset. Before probing or launching live GPU work, export the profile alongside the two storage roots, for example `export LOCAL_HARNESS_HOST_PROFILE=dedicated`. On the reference workstation, set `LOCAL_HARNESS_HOST_PROFILE=skaia` in the operator launcher or export it in the calling shell. Worker sees its usual isolated workspace.

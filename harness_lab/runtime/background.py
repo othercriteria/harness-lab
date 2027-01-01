@@ -39,7 +39,7 @@ def state():
 
 
 def execute(command, output, gpu_lock_fd, command_timeout=1800):
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(mode=0o700, parents=True, exist_ok=False)
     original = state()
     lifecycle.durable_json(output / "before.json", original)
     control_source = Path(CONTROL).read_bytes()

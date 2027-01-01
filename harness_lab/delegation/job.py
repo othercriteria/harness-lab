@@ -70,7 +70,9 @@ def atomic(path, value):
     path = Path(path)
     temp = path.with_name(".write-" + uuid.uuid4().hex)
     try:
-        with temp.open("xb") as stream:
+        # The key index may predate private store directories. Protect the
+        # temporary inode from the first write through atomic publication.
+        with os.fdopen(os.open(temp, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "wb") as stream:
             stream.write(encoded(value) + b"\n")
             stream.flush()
             os.fsync(stream.fileno())
@@ -280,9 +282,9 @@ def submit(request, store=STORE, *, latest_start=None):
         raise ValueError("Detached submission requires the production store")
     if os.environ.get("BIG_MODELS_GPU_LOCK_FD"):
         raise RuntimeError("Submission cannot borrow another operation's GPU lease")
-    store.mkdir(parents=True, exist_ok=True)
-    (store / "jobs").mkdir(exist_ok=True)
-    (store / "keys").mkdir(exist_ok=True)
+    store.mkdir(mode=0o700, parents=True, exist_ok=True)
+    (store / "jobs").mkdir(mode=0o700, exist_ok=True)
+    (store / "keys").mkdir(mode=0o700, exist_ok=True)
     key = hashlib.sha256(request["idempotency_key"].encode()).hexdigest()
     request_hash = hashlib.sha256(encoded(request)).hexdigest()
     with (store / "admission.lock").open("a") as admission:
@@ -312,7 +314,7 @@ def submit(request, store=STORE, *, latest_start=None):
                 )
             identifier = uuid.uuid4().hex
             job = job_path(identifier, store)
-            job.mkdir()
+            job.mkdir(mode=0o700)
             (job / "events").mkdir()
             owner = process_identity(os.getpid())
             atomic(job / "request.json", request)
@@ -365,6 +367,9 @@ def submit(request, store=STORE, *, latest_start=None):
                         stdin=subprocess.DEVNULL,
                         start_new_session=True,
                         env=environment,
+                        # A previously registered package may still launch
+                        # an older runtime that relies on its inherited mask.
+                        umask=0o077,
                         pass_fds=(gpu.fileno(),),
                     )
                     try:

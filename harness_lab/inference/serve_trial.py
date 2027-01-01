@@ -245,7 +245,7 @@ def main():
     if not output.is_relative_to(RUNS_ROOT):
         parser.error("Output must be in project bulk")
     inputs_sha256 = campaign_inputs(output, args.prefix_warmup_request)
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(mode=0o700, parents=True, exist_ok=False)
     profile = ladder_profile(args.profile, limits, PROJECT)
     allowances = server_resources(profile)
     write_json(output / "server-resources.json", allowances)

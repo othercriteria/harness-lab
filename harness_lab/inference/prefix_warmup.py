@@ -215,7 +215,7 @@ def main():
     ):
         raise ValueError("Expected a local explicit port and bounded timeout")
     raw, request = read_request(args.request)
-    args.output.mkdir(parents=True, exist_ok=False)
+    args.output.mkdir(mode=0o700, parents=True, exist_ok=False)
     (args.output / "initial.request.json").write_bytes(raw)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     started = time.monotonic()
