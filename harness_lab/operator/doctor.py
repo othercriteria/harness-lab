@@ -6,6 +6,7 @@ Skaia also queries Ollama on loopback for information only.
 import argparse
 import datetime
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -16,7 +17,7 @@ from http.client import HTTPException
 from pathlib import Path
 
 from harness_lab.inference.http import NoRedirect
-from harness_lab.operator import PROJECT
+from harness_lab.operator import PROJECT, privacy
 from harness_lab.runtime import host_policy
 from harness_lab.runtime.paths import DEFAULT_LAB_ROOT, LAB_ROOT, MODELS_ROOT
 from harness_lab.runtime.protocol import MINI_VERSION as PACKAGE_VERSION
@@ -96,7 +97,7 @@ def prepare_storage():
     return root
 
 
-def doctor(probe_write=False, *, probe_package_network=False):
+def doctor(probe_write=False, *, probe_package_network=False, inventory=False, evidence_dirs=()):
     root, ancestor, mount = storage()
     # An ancestor mount suffices to provision storage, never to attest an existing store.
     is_directory = root.is_dir()
@@ -179,6 +180,7 @@ def doctor(probe_write=False, *, probe_package_network=False):
             "ancestor": str(ancestor),
             "mount": mount,
             "write_probe": write_probe,
+            "privacy": privacy.audit(root, deep=inventory, extra=list(evidence_dirs)),
         },
         "observations": observations,
         "checks": checks,
@@ -208,13 +210,25 @@ def main(argv=None, *, prog=None):
         action="store_true",
         help="Test a temporary write in existing bulk root",
     )
+    parser.add_argument(
+        "--evidence-inventory", action="store_true",
+        help="Inspect record permissions under known indexes, without reading contents",
+    )
+    parser.add_argument(
+        "--evidence-dir", action="append", default=[], type=Path, metavar="PATH",
+        help="Also check a staging or scratch directory boundary (repeatable)",
+    )
     parser.add_argument("--report", type=Path, help="Save a new JSON report")
     args = parser.parse_args(argv)
     if args.report and args.report.exists():
         parser.error("Report exists; choose a fresh path")
-    result = doctor(args.probe_write, probe_package_network=args.probe_package_network)
+    result = doctor(
+        args.probe_write, probe_package_network=args.probe_package_network,
+        inventory=args.evidence_inventory,
+        evidence_dirs=[path.absolute() for path in args.evidence_dir],
+    )
     if args.report:
-        with args.report.open("x") as stream:
+        with open(args.report, "x", opener=lambda path, flags: os.open(path, flags, 0o600)) as stream:
             json.dump(result, stream, indent=2)
             stream.write("\n")
     print(f"Host profile: {result['host_profile'] or 'unset (CPU checks only)'}")
@@ -222,6 +236,16 @@ def main(argv=None, *, prog=None):
     if not result["storage"]["is_directory"]:
         print("Missing or not a directory. Check LOCAL_HARNESS_ROOT before running setup.")
     print(f"Model store and GPU lease: {MODELS_ROOT}")
+    audit = result["storage"]["privacy"]
+    print(f"Evidence permissions ({audit['scope']}): {audit['root']['status']}")
+    for name, entry in (audit["indexes"] | audit["extra"]).items():
+        counts = " ".join(f"{key}={n}" for key, n in sorted(entry.get("counts", {}).items()))
+        print(f"  {ascii(name)}: {entry['status']} {counts}".rstrip())
+        for example in entry.get("examples", []):
+            print(f"    inspect {ascii(example)}")
+    if not args.evidence_inventory:
+        print("Use --evidence-inventory to check existing records.")
+    print(audit["limitations"])
     for name, passed in result["checks"].items():
         print(f"{'OK' if passed else 'FAIL'} {name}")
     if not args.probe_package_network:

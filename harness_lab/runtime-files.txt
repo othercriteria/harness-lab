@@ -52,6 +52,7 @@ operator/__init__.py
 operator/checks.py
 operator/cli.py
 operator/doctor.py
+operator/privacy.py
 operator/docs_spacing.py
 runtime/control.py
 inference/reasoning_deadline.py

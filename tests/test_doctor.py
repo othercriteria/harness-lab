@@ -175,3 +175,79 @@ class DoctorTests(unittest.TestCase):
             request = call.args[0]
             self.assertEqual(request.host, "127.0.0.1:11434")
             self.assertEqual(request.selector, "/api/ps")
+
+
+class EvidencePermissionsTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.index = self.root / "delegation/jobs"
+        self.index.mkdir(parents=True)
+        self.record = self.index / ("a" * 32)
+        self.record.mkdir()
+        self.marker = self.record / "request.json"
+        self.marker.write_text("PRIVATE-SYNTHETIC-MARKER")
+        for path in (self.root, self.index.parent, self.index, self.record):
+            path.chmod(0o755)
+        self.marker.chmod(0o644)
+
+    def inventory(self):
+        return doctor.privacy.inspect_path(self.root, "delegation/jobs", deep=True)
+
+    def test_bounded_default_and_protected_ancestor(self):
+        with patch("os.scandir", side_effect=AssertionError("unexpected traversal")):
+            summary = doctor.privacy.audit(self.root, deep=False, extra=[self.record])
+        self.assertEqual(summary["indexes"]["delegation/jobs"]["status"], "inspect")
+        self.assertEqual(summary["indexes"]["runs"]["status"], "missing")
+        self.assertEqual(summary["extra"][str(self.record)]["status"], "inspect")
+        self.root.chmod(0o700)
+        self.assertEqual(self.inventory()["counts"], {"protected_by_parent": 1})
+        self.record.chmod(0o700)
+        self.assertEqual(self.inventory()["counts"], {"private": 1})
+
+    def test_open_parent_marker_and_private_sibling(self):
+        other = self.index / ("b" * 32)
+        other.mkdir(mode=0o700)
+        with patch.object(Path, "read_bytes", side_effect=AssertionError):
+            report = self.inventory()
+        self.assertEqual(report["counts"], {"private": 1, "possibly_readable": 1})
+        self.assertNotIn("PRIVATE-SYNTHETIC-MARKER", json.dumps(report))
+        self.assertEqual(self.marker.stat().st_mode & 0o777, 0o644)
+        self.marker.chmod(0o600)
+        self.assertEqual(self.inventory()["counts"]["inspect"], 1)
+        self.marker.unlink()
+        self.marker.symlink_to("/etc/passwd")
+        self.assertEqual(self.inventory()["counts"]["unknown"], 1)
+        with patch.object(doctor.privacy, "LIMIT", 1):
+            self.assertEqual(self.inventory()["counts"]["truncated"], 1)
+
+    def test_alias_and_mount_boundaries(self):
+        alias = self.root / "runs"
+        alias.symlink_to(self.index)
+        self.assertEqual(doctor.privacy.inspect_path(self.root, "runs", deep=True),
+                         {"status": "unknown"})
+        with patch.object(doctor.privacy, "mount_id", side_effect=["host", "other"]):
+            self.assertEqual(self.inventory(), {"status": "unknown"})
+        extra = self.index / ("c" * 32)
+        extra.symlink_to(self.record)
+        self.assertEqual(self.inventory()["counts"]["unknown"], 1)
+
+    def test_inventory_continues_after_privacy_upgrade(self):
+        keys = self.index.parent / "keys"
+        keys.mkdir()
+        keys.chmod(0o755)
+        key = keys / ("a" * 64 + ".json")
+        key.touch(mode=0o600)
+        with patch.object(doctor, "LAB_ROOT", self.root), patch.object(
+            doctor, "command", return_value={"returncode": 0, "stdout": "disk"}
+        ), patch.dict(os.environ, LOCAL_HARNESS_HOST_PROFILE="cpu"):
+            report = self.root / "report"
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                code = doctor.main(["--require-access", "--evidence-inventory",
+                                    "--evidence-dir", str(self.record), "--report", str(report)])
+            self.assertEqual(code, 0)
+            self.assertEqual(report.stat().st_mode & 0o777, 0o600)
+            self.assertIn("possibly_readable=1", stdout.getvalue())
+            data = json.loads(report.read_bytes())["storage"]["privacy"]
+            self.assertEqual(data["indexes"]["delegation/keys"]["counts"], {"private": 1})
+            self.assertNotIn("PRIVATE-SYNTHETIC-MARKER", stdout.getvalue())
