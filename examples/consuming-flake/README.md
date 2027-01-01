@@ -1,80 +1,75 @@
 # Use Harness Lab from a receiving flake
 
-On x86-64 Linux with Nix flakes enabled, you can prepare a Worker assignment without a Lab clone. The [example flake](flake.nix) takes the Lab source, operator shell and runtime packages from one public revision. The receiving repository keeps its own Git history and chooses when to update that pin.
+On x86-64 Linux with Nix flakes enabled, the [example flake](flake.nix) gives you a pinned `harness-lab-operator` without a Lab clone. The operator supplies Python, uv, Bubblewrap and the Worker tools. Your host supplies Nix, storage and any GPU or service policy. You can prepare and register a package on CPU without building CUDA servers.
 
 ## Rehearse on CPU
 
-Save [flake.nix](flake.nix) in an empty directory outside any Git checkout and run the following from there. If you already have a host flake, try the standalone example first. Keep private inputs and run data outside the flake directory since Nix can copy its contents into the store.
+Save [flake.nix](flake.nix) in an empty directory outside any Git checkout. Run these commands there. Keep private inputs and run data outside the flake directory since Nix can copy its contents into the store.
 
 ```sh
-nix flake lock
 umask 077
 scratch=$(mktemp -d)
 export LOCAL_HARNESS_ROOT="$scratch/state"
 export BIG_MODELS_ROOT="$scratch/models"
 export LOCAL_HARNESS_HOST_PROFILE=cpu
 mkdir "$LOCAL_HARNESS_ROOT" "$BIG_MODELS_ROOT"
-nix develop .#lab
-```
-
-Inside the shell, use the **read-only** source that Nix fetched. The shell stays in the consumer directory. The doctor checks an existing experiment directory, so we created one explicitly.
-
-```sh
-python3 -BS "$HARNESS_LAB_SOURCE/scripts/lab.py" doctor --require-access
-assignment="$LOCAL_HARNESS_ROOT/example"
-python3 -S "$HARNESS_LAB_SOURCE/examples/preparing-worker-package/prepare.py" "$assignment"
+nix flake lock
+nix build .#operator --out-link "$scratch/operator"
+op="$scratch/operator/bin/harness-lab-operator"
+"$op" python3 -BS scripts/lab.py doctor --require-access
+assignment="$scratch/example"
+"$op" python3 -S examples/preparing-worker-package/prepare.py "$assignment"
 cat "$assignment/task.md"
 ```
 
-Expect `OK nix_daemon`, `OK storage_mount`, snapshot `b1b9242a…` and public contract `ac5fc85e…`. This is enough to [prepare an assignment from your own Git checkout](../../docs/receiving-repository.md#prepare-the-first-assignment). Use `$HARNESS_LAB_SOURCE` as the Lab root and write outputs elsewhere. You can stop here without installing Python packages, building the CUDA servers or opening a GPU session.
-
-## Set up a writable operator copy
-
-Setup runs `uv sync --locked` in the Lab project and registration checks that project's `.venv`. For this rehearsal, keep using the temporary store. For real work, start over with [persistent private directories](../../docs/operations.md#choose-the-operator-directories) before entering the shell. Review [what setup can download](../../docs/command-access.md).
-
-Run this once per source in the shell above. The final `mkdir` guards against copying over an existing installation.
+Expect `OK nix_daemon`, `OK storage_mount`, snapshot `b1b9242a…` and public contract `ac5fc85e…`. You can stop here. To register the example, review [what setup downloads](../../docs/command-access.md), then run the following in the same shell.
 
 ```sh
-lab_dir="$LOCAL_HARNESS_ROOT/operators/${HARNESS_LAB_SOURCE##*/}"
-mkdir -p "$LOCAL_HARNESS_ROOT/operators" &&
-  mkdir "$lab_dir" &&
-  cp -R "$HARNESS_LAB_SOURCE/." "$lab_dir/" &&
-  chmod u+w "$lab_dir" &&
-  cd "$lab_dir" &&
-  python scripts/lab.py setup &&
-  python scripts/lab.py doctor --probe-write --require-access
-```
-
-Check for `OK bulk_write`. From that directory, register the example on CPU.
-
-```sh
-.venv/bin/python scripts/delegate_job.py register "$assignment/spec.json" \
+"$op" python scripts/lab.py setup
+"$op" .venv/bin/python scripts/delegate_job.py register "$assignment/spec.json" \
   --source-project "$assignment/source/public"
+"$op" python scripts/lab.py doctor --probe-write --require-access --evidence-inventory
 ```
 
-Registration returns a package ID. No job has been submitted. On later visits enter the same pinned shell and `cd "$LOCAL_HARNESS_ROOT/operators/${HARNESS_LAB_SOURCE##*/}"`. Keep that copy and its environment while packages depend on it. Use a fresh copy on upgrade. For live work, follow the [host checks](../../docs/operations.md#select-a-host-profile) and [dispatch procedure](../../docs/receiving-repository.md#dispatch-on-a-configured-workstation). The flake supplies no weights or GPU lease.
+Expect a package ID, `OK bulk_write` and one private package. Registration does not launch a job. For your own issue, [prepare the assignment](../../docs/receiving-repository.md#prepare-the-first-assignment) with absolute paths to your receiving checkout, manifest and outputs.
+
+## Where the command runs
+
+The operator enters a private copy of the pinned source under `$LOCAL_HARNESS_ROOT/operators/` before executing the command and its arguments. Invoking `"$op"` alone opens Bash there. Use `"$op" pwd` to locate the installation. `HARNESS_LAB_SOURCE` names the read-only flake source inside the command. The operator sets a private creation mask. The caller owns the experiment directory and must provision it before use. Choose a trusted path with no shared writers.
+
+Concurrent first calls serialize copying and publish the complete directory by rename. Setup is a separate step that creates the project's locked `.venv`. Run it once before registration. Treat the installation as trusted operator code and keep your edits elsewhere. The source marker identifies the installation and does not verify local modifications.
 
 ## Integrate with a host
 
-Take this input and the outputs you need from [the example](flake.nix). Keep the Lab's own locked nixpkgs input because the recipes and image reader name absolute store paths. Making that input follow a different host pin can change those paths. Commit the receiving flake and lockfile together.
+Take the input from [the example](flake.nix). Keep the Lab's own locked nixpkgs input because recipes and the ladder image reader name absolute store paths. Commit the receiver's flake and lockfile together.
 
 ```nix
-inputs.lab.url = "github:othercriteria/harness-lab/9360e79768a91c55ee372ae3d6a1c57cb86b6029";
+inputs.lab.url = "github:othercriteria/harness-lab/6aa6390c463329050b58b581dc3d36ce99f51556";
 ```
 
-For a standalone installation, return to the directory containing the example flake. Keep the output link in a persistent location to protect the packages from garbage collection.
+On NixOS, include this module in your `nixosSystem` modules list where the input `lab` is in scope. A CPU host can omit `system.extraDependencies`. A GPU host retains six other packages outside the command search path, including three servers that install the same executable name.
+
+```nix
+let tools = lab.packages.x86_64-linux;
+in {
+  environment.systemPackages = [ tools.operator ];
+  system.extraDependencies = builtins.attrValues (builtins.removeAttrs tools [ "operator" ]);
+}
+```
+
+Export the [persistent storage roots](../../docs/operations.md#choose-the-operator-directories) and [host profile](../../docs/operations.md#select-a-host-profile) in your own launcher or shell. Call `harness-lab-operator` directly. The host need not inspect dev shell internals. Verify model weights, isolation and the GPU lease separately before [dispatch](../../docs/receiving-repository.md#dispatch-on-a-configured-workstation).
+
+## Upgrade without orphaning old packages
+
+A different operator store path selects a new installation. Set it up separately. Old registrations refer to their original absolute `.venv` and can still need the old Python interpreter and tools in the Nix store. Keep the installation **and** the corresponding NixOS generation or persistent GC roots. A flake lock alone does not retain store paths.
+
+For standalone use, build from the example flake before changing its pin. Choose a new permanent directory per lock. Skip the second build on CPU.
 
 ```sh
-nix build .#lab --out-link lab-tools
-ls -l lab-tools/
+roots="$LOCAL_HARNESS_ROOT/nix-roots/$(sha256sum flake.lock | cut -d' ' -f1)"
+mkdir -p "$roots"
+nix build .#operator --out-link "$roots/operator"
+nix build .#lab-tools --out-link "$roots/lab-tools"
 ```
 
-At this pin the link contains six entries. Three are llama.cpp servers for Inkling, Qwen4 and Nano. The others are the ladder image decoder and two Worker runtime stores. The link keeps identically named executables in separate directories. For a single output, use e.g. `nix build github:othercriteria/harness-lab/9360e79768a91c55ee372ae3d6a1c57cb86b6029#nano-llama-server`.
-
-On NixOS you can instead retain the same six paths with each system generation. Include this module in the host's `nixosSystem` modules list where the flake input `lab` is in scope.
-
-```nix
-{ system.extraDependencies = builtins.attrValues lab.packages.x86_64-linux; }
-```
-
-This keeps the packages out of the system command search path. Keep the operator shell output separately for `nix develop .#lab`. At this revision the Lab exports named packages and a default dev shell. The receiving host owns any launcher, NixOS module and service policy.
+Keep those links in place. Test staging an older job with `harness-lab-operator python3 -BS scripts/delegate_stage.py JOB_ID NEW_DIRECTORY --reviewed` before retiring a previous host generation. If an old environment is missing, restore the original pin and installation at the recorded path. Repointing a frozen package to another runtime invalidates its evidence.
