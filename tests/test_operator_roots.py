@@ -231,3 +231,57 @@ with ollama.gpu_experiment_lock() as lease:
                     " ".join(serve_trial.resolved_server_args(profile)),
                 )
                 self.assertIn(template, " ".join(args))
+
+
+class OperatorInstallTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.source = self.root / "source"
+        self.source.mkdir()
+        (self.source / "marker").write_text("first")
+        self.env = dict(
+            LOCAL_HARNESS_ROOT=str(self.root),
+            BIG_MODELS_ROOT=str(self.root / "models"),
+            HARNESS_LAB_SOURCE=str(self.source),
+            HARNESS_LAB_OPERATOR="/nix/store/demo-operator",
+        )
+        self.command = [sys.executable, "-IBS", str(doctor.PROJECT / "nix/operator.py")]
+
+    def test_concurrent_first_use_and_upgrade(self):
+        with subprocess.Popen(self.command, env=self.env, stdout=subprocess.PIPE) as child:
+            first = subprocess.check_output(self.command, env=self.env)
+            self.assertEqual(child.communicate(timeout=10)[0], first)
+            self.assertEqual(child.returncode, 0)
+        directory = Path(first.decode().strip())
+        self.assertEqual(directory.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(list(directory.parent.iterdir()), [directory])
+        (directory / ".venv").mkdir()
+        (self.source / "marker").write_text("second")
+        self.env["HARNESS_LAB_OPERATOR"] += "-v2"
+        second = Path(subprocess.check_output(self.command, env=self.env, text=True).strip())
+        self.assertEqual((second / "marker").read_text(), "second")
+        self.assertEqual((directory / "marker").read_text(), "first")
+        self.assertTrue((directory / ".venv").is_dir())
+        self.assertFalse((second / ".venv").exists())
+
+    def test_missing_store_and_unsafe_or_incomplete_copy(self):
+        def refuses(reason):
+            result = subprocess.run(self.command, env=self.env, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(reason, result.stderr)
+
+        with patch.dict(self.env, LOCAL_HARNESS_ROOT=str(self.root / "absent")):
+            refuses("absent")
+        parent = self.root / "operators"
+        parent.symlink_to(self.source)
+        refuses("operator-owned")
+        parent.unlink()
+        parent.mkdir()
+        parent.chmod(0o777)
+        refuses("Unsafe")
+        parent.chmod(0o700)
+        target = parent / "demo-operator"
+        target.mkdir(mode=0o700)
+        refuses(".lab-source")
+        (target / ".lab-source").write_text("other")
+        refuses("Wrong operator installation")
