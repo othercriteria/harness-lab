@@ -171,9 +171,10 @@ def register(specification, *, project=PROJECT, store=STORE, source_project=None
     recipe = choices[0]
     profile, limits, freeze = pinned_inputs(project, recipe)
     packages = store / "packages"
-    packages.mkdir(parents=True, exist_ok=True)
+    store.mkdir(mode=0o700, parents=True, exist_ok=True)
+    packages.mkdir(mode=0o700, exist_ok=True)
     pending = packages / (".preparing-" + uuid.uuid4().hex)
-    pending.mkdir()
+    pending.mkdir(mode=0o700)
     try:
         # Trusted outer callers may replay an explicitly selected earlier source
         # tree while freezing the current harness. The solver still sees only the

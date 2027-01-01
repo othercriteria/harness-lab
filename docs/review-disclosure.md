@@ -1,5 +1,13 @@
 # Who can read a Worker assignment?
 
+## What keeps a new record private?
+
+Native dispatch requests owner-only directories for each new package, job and run, including the pending package before publication. Control records and idempotency keys use private files even in older indexes. The detached worker also starts with a restrictive file creation mask because a previously registered package can contain older launch code. Snapshot files keep their original executable bits inside those boundaries.
+
+Keep using a dedicated private store and `umask 077` when preparing your own scratch files and reports. Registering the same package again can reuse a historical directory. Updating the Lab never changes old permissions. Other processes with your identity, administrators and clients of a running evidence viewer may still see the data. Harbor experiments have their own storage and controller.
+
+## What did the disclosure rehearsal find?
+
 Choosing input files limits what Worker receives. Choosing who may read those files also requires deciding where the Lab stores and serves the job. In one documentation assignment, an internal HTML comment appeared in every model request, the proposed diff and the live Observatory trace. The final handoff happened to omit it. A second marker in an unselected file stayed out of every inspected downstream record.
 
 ## Follow one assignment

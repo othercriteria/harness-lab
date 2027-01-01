@@ -87,11 +87,12 @@ def prepare_storage():
     root, _, mount = storage()
     if not storage_mount_ok(root, mount):
         raise RuntimeError(f"Cannot verify the backing mount for {root}: {mount}")
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
     for relative in ("runs", "sessions", "cache/uv"):
         destination = root / relative
         if not destination.resolve().is_relative_to(root):
             raise RuntimeError(f"Storage symlink escapes root: {destination}")
-        destination.mkdir(parents=True, exist_ok=True)
+        destination.mkdir(mode=0o700, parents=True, exist_ok=True)
     return root
 
 

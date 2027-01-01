@@ -461,7 +461,7 @@ def run(args):
     output = args.output.resolve()
     if not output.is_relative_to(RUNS_ROOT):
         raise ValueError("Trial output must be a fresh project bulk run directory")
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(mode=0o700, parents=True, exist_ok=False)
     continuation = None
     if getattr(args, "continuation_case", None):
         from harness_lab.context.continuation import load_case

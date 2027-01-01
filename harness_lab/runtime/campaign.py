@@ -142,7 +142,7 @@ def capture_configs(args, output):
 
 
 def capture(args, output, fixed_request):
-    output.mkdir(parents=True)
+    output.mkdir(mode=0o700, parents=True)
     inputs = output / "inputs"
     inputs.mkdir()
     shutil.copytree(

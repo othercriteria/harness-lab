@@ -177,7 +177,7 @@ def operate(action, identifier=None):
         if action == "close":
             return restore(directory)
         before, groups = preflight(profile)
-        directory.mkdir(exist_ok=False)
+        directory.mkdir(mode=0o700, exist_ok=False)
         plan = {
             "owner": "lab-session",
             "operator_host": socket.gethostname(),
