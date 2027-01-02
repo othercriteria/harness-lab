@@ -379,7 +379,9 @@ async def run_trial(root, args, parser):
     if native and agent in ("worker", "terminus-2"):
         agent_config["override_timeout_sec"] = native_budget
     environment = {"type": "docker", "kwargs": {"auto_mounting": False}}
-    environment["import_path"] = "harbor_worker:LabDocker"
+    environment["import_path"] = (
+        "harbor_worker:LabDocker" if args.exact_preparation else "harbor_worker:FreshOfflineDocker"
+    )
     if native:
         environment["import_path"] = "native_layout:" + (
             "TerminalLayout" if agent == "terminus-2" else "OfflineLayout"

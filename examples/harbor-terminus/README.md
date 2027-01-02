@@ -62,6 +62,8 @@ Keep the prepared task, image identities, harness, time limits and warmup consis
 
 For multiple pinned QuixBugs Python or DABstep packages, [prepare a resumable queue](quixbugs.md#prepare-the-python-suite) with `poe harbor-prepare-suite`. This keeps per-task logs and rechecks completed controls on restart. The regular setup command still handles all supported individual overlays.
 
+New offline runs use [faster startup for both Docker sidecars](timing.md#offline-sidecar-startup). Use Docker Engine 25 or newer and Compose with `healthcheck.start_interval` support. Rehearse the controls again before a comparison. For a historical reproduction, `--exact-preparation` keeps the stock Harbor sidecar.
+
 ### Check the account that will do the work
 
 A passing oracle proves that the reference works with its own permissions.

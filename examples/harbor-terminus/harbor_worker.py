@@ -294,3 +294,24 @@ class ControlVerifier(LabVerifier):
             + "\n"
         )
         return await super().verify()
+
+
+class FreshOfflineDocker(LabDocker):
+    """Use Harbor's content-addressed builder and original service_healthy gate."""
+
+    def _egress_control_sidecar_dockerfile_path(self):
+        return self._EGRESS_CONTROL_SIDECAR_CONTEXT_PATH / "Dockerfile"
+
+    async def start(self, force_build):
+        from offline_sidecar import generated
+
+        if (not self._enable_egress_control or not self.runtime().supports_compose_wait
+                or self.network_policy.network_mode.value != "no-network"):
+            raise RuntimeError("Expected a health-gated offline Docker sidecar")
+        context, overlay, _ = generated(
+            DockerEnvironment._EGRESS_CONTROL_SIDECAR_CONTEXT_PATH,
+            DockerEnvironment._DOCKER_COMPOSE_EGRESS_CONTROL_PATH,
+        )
+        self._EGRESS_CONTROL_SIDECAR_CONTEXT_PATH = context
+        self._DOCKER_COMPOSE_EGRESS_CONTROL_PATH = overlay
+        await super().start(force_build)
