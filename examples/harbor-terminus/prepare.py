@@ -343,16 +343,16 @@ def prepare_task(root, task, source, *, stage_wheels=False):
         if stage_wheels:
             raise ValueError("Package overlays use preinstalled dependencies")
         if __package__:
-            from . import dabstep, quixbugs
+            from . import answer_file, quixbugs
         else:
-            import dabstep, quixbugs
+            import answer_file, quixbugs
 
         started = time.monotonic()
         dest = root / "prepared" / task
         build = root / "build" / task
         tag = uuid4().hex
         names = image_names(task, tag)
-        adapter = dabstep if TASKS[task]["package"].startswith("adyen/") else quixbugs
+        adapter = quixbugs if TASKS[task]["package"].startswith("quixbugs/") else answer_file
         config = adapter.stage(source, dest, build, TASKS[task], names)
         install_policies(dest)
         info = resolve_image(adapter.BASE)

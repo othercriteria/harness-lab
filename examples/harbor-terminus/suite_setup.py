@@ -210,6 +210,7 @@ def run(root, tasks, jobs, retry):
                     EXAMPLE / "harbor_worker.py",
                     EXAMPLE / "offline_sidecar.py",
                     EXAMPLE / "quixbugs.py",
+                    EXAMPLE / "answer_file.py",
                     EXAMPLE / "dabstep.py",
                     EXAMPLE / "dabstep-linux-amd64.txt",
                 ]

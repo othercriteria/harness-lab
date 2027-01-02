@@ -1471,3 +1471,43 @@ class AccountControls(unittest.TestCase):
                     validate(task, ok, check, proof | {"output": expected[:-1] + "0\nafter\n"})
                 with self.assertRaises(RuntimeError):
                     validate(task, ok, check, proof | {"output": expected + "\nbefore\n"})
+
+
+class AnswerFileOverlayTests(unittest.TestCase):
+    def test_aime_preserves_original_grader_without_data_or_agent_mounts(self):
+        adapter = import_module("examples.harbor-terminus.answer_file")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            (source / "tests").mkdir(parents=True)
+            (source / "tests/test_outputs.py").write_bytes(b"private")
+            (source / "environment").mkdir()
+            (source / "environment/Dockerfile").write_bytes(b"upstream")
+            (source / "task.toml").write_text(
+                '[task]\nname="aime/60"\n[agent]\ntimeout_sec=3000\n'
+                "[verifier]\ntimeout_sec=3000\n[environment]\nallow_internet = true\n"
+            )
+            with self.assertRaisesRegex(ValueError, "AIME"):
+                prepare.prepare_task(root, "aime-60", source)
+            with (
+                patch.object(
+                    adapter, "AIME_DOCKERFILE", hashlib.sha256(b"upstream").hexdigest()
+                ),
+                patch.object(prepare, "resolve_image", return_value={"Id": "base"}),
+                patch.object(prepare, "build_images") as build,
+            ):
+                prepare.prepare_task(root, "aime-60", source)
+            config = tomllib.loads(build.call_args.args[4])
+            self.assertEqual(config["agent"]["timeout_sec"], 3000)
+            self.assertEqual(config["verifier"]["timeout_sec"], 3000)
+            self.assertFalse(config["environment"]["allow_internet"])
+            self.assertFalse(config["verifier"]["environment"]["allow_internet"])
+            self.assertEqual(prepare.TASKS["aime-60"]["artifacts"], ["/app/answer.txt"])
+            stage = root / "build/aime-60"
+            self.assertEqual((stage / "tests/test_outputs.py").read_bytes(), b"private")
+            agent, verifier = (
+                (stage / "Dockerfile").read_text().split("FROM runtime AS verifier")
+            )
+            self.assertNotIn("COPY", agent)
+            self.assertNotIn("RUN", agent)
+            self.assertIn("COPY tests /tests", verifier)

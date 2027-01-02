@@ -1,6 +1,6 @@
-# Run Terminal-Bench 2.1, QuixBugs and DABstep with Harbor
+# Run Terminal-Bench 2.1, QuixBugs, DABstep and AIME with Harbor
 
-Start with Terminal-Bench 2.1 below, [repair Python programs in QuixBugs](quixbugs.md) or [analyze payments in DABstep](dabstep.md). Inspect the chosen task’s [transfer rules](overlays.toml). The Lab prepares offline containers, hands selected artifacts to a separate verifier and records the upstream reward. A score can miss a defect in the artifact or the handoff. For example, [six calendar attempts](scheduling.md#what-the-scheduling-verifier-sees) earned full reward despite format problems.
+Start with Terminal-Bench 2.1 below, [repair Python programs in QuixBugs](quixbugs.md), [analyze payments in DABstep](dabstep.md) or [check short math answers in AIME](aime.md). Inspect the chosen task’s [transfer rules](overlays.toml). The Lab prepares offline containers, hands selected artifacts to a separate verifier and records the upstream reward. A score can miss a defect in the artifact or the handoff. For example, [six calendar attempts](scheduling.md#what-the-scheduling-verifier-sees) earned full reward despite format problems.
 
 | Runner | How it works | What to inspect |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ export HARBOR_SMOKE_ROOT="$LOCAL_HARNESS_ROOT/research/my-coq-smoke"
 poe harbor-setup "$HARBOR_SMOKE_ROOT" prove-plus-comm
 ```
 
-The command installs [Harbor 0.30.0](requirements.txt) in the experiment directory, resolves names through the pinned Terminal-Bench 2.1 manifest or the QuixBugs and DABstep package pins, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
+The command installs [Harbor 0.30.0](requirements.txt) in the experiment directory, resolves names through the pinned Terminal-Bench 2.1 manifest or the QuixBugs, DABstep and AIME package pins, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
 
 Use a fresh experiment directory when changing controller versions. The
 [controller rehearsal](glimmer-replay.md#controller-upgrade) covers both
@@ -60,7 +60,7 @@ New Lab overlays use [Docker init](timing.md#agent-shutdown-on-the-reference-wor
 
 Keep the prepared task, image identities, harness, time limits and warmup consistent when comparing models. Save each arm’s original receipts. [Which clock ran out?](timing.md) · [Shared versus separate verification](verifier-modes.md)
 
-For multiple pinned QuixBugs Python or DABstep packages, [prepare a resumable queue](quixbugs.md#prepare-the-python-suite) with `poe harbor-prepare-suite`. This keeps per-task logs and rechecks completed controls on restart. The regular setup command still handles all supported individual overlays.
+For multiple pinned QuixBugs Python, DABstep or AIME packages, [prepare a resumable queue](quixbugs.md#prepare-the-python-suite) with `poe harbor-prepare-suite`. This keeps per-task logs and rechecks completed controls on restart. The regular setup command still handles all supported individual overlays.
 
 New offline runs use [faster startup for both Docker sidecars](timing.md#offline-sidecar-startup). Use Docker Engine 25 or newer and Compose with `healthcheck.start_interval` support. Rehearse the controls again before a comparison. For a historical reproduction, `--exact-preparation` keeps the stock Harbor sidecar.
 
