@@ -322,6 +322,42 @@ If the verifier shell reports that the pytest process crashed, **Pytest process*
 
 The pinned reporter can group parameter values under one function name. In [portfolio optimization](portfolio-optimization.md), six passing cases produced four entries. Even a failed entry can hide passing cases. [Reproduction and archive audit](portfolio-optimization.md#why-six-cases-became-four-entries)
 
+### Track a benchmark run
+
+A Harbor panel can contain unrelated experiments. To track a planned Worker queue in one panel, bind its existing `freeze.json` once. Choose a short scope label that explains the selection. You can do this before dispatch or retrospectively on an intact freeze. The label alone cannot establish when the plan was written.
+
+```sh
+poe harbor-benchmark "$HARBOR_SMOKE_ROOT" --declare "QuixBugs · Python"
+poe harbor-benchmark "$HARBOR_SMOKE_ROOT"
+```
+
+The first command creates `benchmark.json` beside the freeze. Both commands print the same ledger that Harbor Observatory shows above the trial metrics. Expand the summary to see coverage, phase totals and the ordered queue. Select an attempt to open its trace. The campaign selector counts **valid binary upstream rewards** out of scheduled attempts. A zero counts toward coverage. Stops overlap with rewards. An agent can time out and still earn a one. Clean submission, independent checks and Maintainer acceptance require separate review.
+
+The private freeze needs these fields. The following single-task example uses placeholder digests.
+
+```json
+{
+  "dataset": {
+    "name": "example/suite",
+    "version": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "task_count": 80
+  },
+  "tasks": {
+    "first": {
+      "pin": "example/first@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "task_checksum": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  },
+  "cells": [
+    {"task": "first", "label": "batch1", "runner": "worker", "profile": "low", "seed": 42}
+  ]
+}
+```
+
+Use the package pin and the prepared task checksum from the controls. Multiple seeds can share a task. Each cell needs a unique trial name `h79-TASK-LABEL`. The viewer checks the recorded Worker configuration and result identity against the queue. Undeclared retries appear as extras and cannot replace a failure. Controls are excluded. Missing, unreadable, mismatched and invalid receipts remain visible. A changed freeze disables the aggregate. The declaration binds a file by SHA-256 and grants no dispatch authority. It does not authenticate the producer, validate image placement or audit sampling.
+
+Phase totals include recorded times for the scheduled slots, including failures, with separate counts for incomplete clocks. Whole trial uses the monotonic timing receipt. Client includes warm-up and whole trial. Neither includes model launch or CPU preparation. Avoid adding nested durations together. See [QuixBugs](quixbugs.md#where-the-time-went) for the outer wall clock.
+
 ### Watch additional panels at the same address
 
 Use a registry when the set of Harbor experiments will grow. Choose a file in an operator-owned directory outside the task and Worker workspaces. The following commands assume an existing prepared panel with a real `trials/` directory. Registering a panel makes its supported trial evidence readable by every signed-in client of this viewer. [Observatory audience](../../docs/review-disclosure.md#who-can-open-observatory)

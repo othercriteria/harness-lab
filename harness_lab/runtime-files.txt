@@ -8,6 +8,7 @@ inference/http.py
 observatory/__init__.py
 observatory/access.py
 observatory/assignments.py
+observatory/benchmark.py
 observatory/context_events.py
 observatory/harbor_registry.py
 observatory/memory_guard.py

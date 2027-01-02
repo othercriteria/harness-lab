@@ -23,6 +23,7 @@ observe-status = { cmd = "python -BS -m harness_lab.operator.viewer status", hel
 observe-password = { cmd = "python -BS -m harness_lab.operator.viewer password", help = "Reveal the Worker viewer password in a private terminal (default 8765, or --port PORT)" }
 harbor-password = { cmd = "python -BS -m harness_lab.operator.viewer harbor-password", help = "Reveal the Harbor viewer password in a private terminal (usual port 8766, or --port PORT)" }
 pins = { cmd = "python -BS -m harness_lab.operator.pins", help = "Review active release pins online or use --offline for the recorded decisions" }
+harbor-benchmark = { cmd = "python -BS -m harness_lab.operator.harbor_benchmark", help = "Declare or inspect a frozen Harbor Worker queue" }
 harbor-stop = { cmd = "python -BS -m examples.harbor-terminus.maintainer", help = "Inspect or request a Maintainer stop for one live Harbor Worker" }
 harbor-register = { cmd = "python -BS -m harness_lab.observatory.harbor_registry", help = "Register a selected Harbor panel in a local Observatory registry" }
 harbor-setup = { cmd = "python examples/harbor-terminus/setup_tasks.py", help = "Fetch pinned tasks and run offline Harbor controls" }

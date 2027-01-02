@@ -39,6 +39,24 @@ assert.equal(vm.runInContext('state.run',context),'parent/recovery');
 assert.equal(vm.runInContext('state.trial',context),'first');
 assert.equal(elements.get('follow').checked,false);
 const text=e=>[e.textContent??'',...e.children.map(text)].join(' ');
+{
+  const benchmark={scope:'Subset',dataset:'examples/suite',selected:2,dataset_size:40,expected:2,
+    counts:{valid:1,absent:1},stops:{limit:1},entries:[
+      {task:'one',name:'first',status:'valid',stop:'limit',reward:0},
+      {task:'two',name:'missing',status:'absent'}],extra:['retry'],
+    timing:Object.fromEntries(['agent','verifier','environment','trial','client','warmup'].map(k=>[k,{recorded:1,seconds:4}]))};
+  context.renderBenchmark({state:'Subset · 1/2 valid',benchmark,trials:[{name:'first'},{name:'retry'}]});
+  const panel=elements.get('benchmark');
+  assert.match(text(panel),/2 of 40 dataset tasks selected/);
+  assert.match(text(panel),/1 absent/);
+  assert.match(text(panel),/reward 0 · limit/);
+  assert.match(text(panel),/1\/2 recorded/);
+  const buttons=panel.children.at(-1).children;
+  assert.deepEqual(buttons.map(b=>b.disabled),[false,true,false]);
+  context.renderBenchmark({kind:'harbor'});
+  assert.ok(panel.hidden);
+  assert.equal(panel.children.length,0);
+}
 context.costSample={status:'recorded trial',task_seconds:120,model_request_seconds:100,
   checkpoint_request_seconds:12,finalization_request_seconds:8,backend_prompt_seconds:15,
   backend_predicted_seconds:78,first_structured_edit_seconds_approx:32,
