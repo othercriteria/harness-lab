@@ -14,6 +14,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 | [How did three harnesses use Glimmer?](../../examples/harbor-terminus/glimmer-replay.md) | Coq, async cancellation and a Rust/C++ polyglot, including the cost of a discarded generation. |
 | [Where did Glimmer shorten the ladder?](glimmer-ladder.md) | Nine matched tasks, two high-effort probes and a shorter-budget check on fresh seeds. |
 | [Does lower effort still pay after review?](glimmer-effort.md) | Three matched Worker assignments, independent review and the faults each suite caught. |
+| [Can Agnes 3.1 Flash do local Worker jobs?](agnes-flash.md) | CUDA placement, tool fidelity, and a passing workspace without a handoff. |
 | [What does lower effort cost?](january-worker-screen.md) | Glimmer effort and draft length, the defects that new tests caught, and an Agent Venus comparison with Qwen4. |
 | [What changed with a newer llama.cpp build?](backend-placement.md) | A placement regression on Glimmer, faster stock Inkling vision and a [CPU replay of the comparison](../../examples/backend-replay/README.md). |
 | [When would I try Mistral 5 Nano?](nano-qualification.md) | CPU expert placement, startup costs and a test gap exposed by paired Worker submissions. |

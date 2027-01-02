@@ -321,3 +321,8 @@ digest = "57a82706f7491e0b2d1ff7e927e97ae5339892dd09c47ac43290b4ba1f5abc6f"
 artifacts = ["/app/pmars-0.9.4", "/usr/local/bin/pmars"]
 control_file = "pmars-0.9.4/control.txt"
 apt = ["build-essential", "libncurses-dev", "dpkg-dev", "python3"]
+
+[reshard-c4-data]
+digest = "92d209e704785e17ad6b3f740e813dd72bc7ac33982ce435d197ab9d890eac2a"
+artifacts = ["/app/compress.py", "/app/decompress.py", "/app/pyproject.toml", "/app/uv.lock"]
+verifier_extra = ["datasets==3.6.0", "tqdm==4.67.1"]

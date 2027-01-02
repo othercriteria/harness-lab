@@ -164,7 +164,8 @@ def offline_verifier(script, extra=(), *, task=None):
             "pytest",
         ]
     )
-    if removed != 1 or script.count(uvx) != 1:
+    expected = 0 if task == "reshard-c4-data" else 1
+    if removed != expected or script.count(uvx) != 1:
         raise ValueError(
             "Unknown verifier installer or dependency set; review the upstream test.sh"
         )
@@ -518,6 +519,23 @@ def prepare_terminal_task(root, task, source, *, stage_wheels):
             "RUN --network=none R CMD INSTALL /tmp/bnlearn.tar.gz && rm /tmp/bnlearn.tar.gz\n"
         )
     verifier_setup = ""
+    if task == "reshard-c4-data":
+        # datasets resolves the local directory before consulting the Hub.
+        # Only the verifier gets the held-out shard. Keep upstream pytest intact.
+        shard = "en/c4-train.00009-of-01024.json.gz"
+        verifier_setup = (
+            "ENV HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 UV_OFFLINE=1\n"
+            "ADD --checksum=sha256:807a548efbb10153c9eff0df5733a97a1b51ab1743242530de1b02a8ea17ace7 "
+            "https://huggingface.co/datasets/allenai/c4/resolve/"
+            f"1588ec454efa1a09f29cd18ddd04fe05fc8653a2/{shard} /app/allenai/c4/{shard}\n"
+        )
+        agent_dependencies = "ENV UV_OFFLINE=1\n"
+        with (dest / "instruction.md").open("a") as brief:
+            brief.write(
+                "\nThe Lab runs offline. A fresh verifier receives compress.py, "
+                "decompress.py, pyproject.toml and uv.lock if present. "
+                "Keep all required changes in those files.\n"
+            )
     if task == "sqlite-with-gcov":
         verifier_setup = "RUN ! command -v sqlite3 && test ! -e /app/sqlite\n"
     if task == "headless-terminal":

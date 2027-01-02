@@ -417,6 +417,39 @@ source $HOME/.local/bin/env
 
         return root / "build" / task
 
+    def test_c4_stages_only_the_grading_shard_in_verifier(self):
+        task = "reshard-c4-data"
+        build = self.prepare_overlay(task, instruction="Reshard the sample.\n")
+        agent, verifier = (build / "Dockerfile").read_text().split(" AS verifier\n")
+        self.assertNotIn("allenai/c4", agent)
+        self.assertNotIn("/tests", agent)
+        self.assertIn("UV_OFFLINE=1", agent)
+        self.assertIn("ADD --checksum=sha256:", verifier)
+        self.assertIn("/app/allenai/c4/en/c4-train.00009-of-01024.json.gz", verifier)
+        self.assertIn("HF_HUB_OFFLINE=1", verifier)
+        self.assertIn("UV_OFFLINE=1", verifier)
+        brief = (build.parents[1] / "prepared" / task / "instruction.md").read_text()
+        self.assertTrue(brief.startswith("Reshard the sample.\n"))
+        for path in json.loads((build / "overlay.json").read_text())["trial_artifacts"]:
+            self.assertIn(Path(path).name, brief)
+
+    def test_c4_preserves_pytest_command_without_uv_bootstrap(self):
+        task = "reshard-c4-data"
+        extra = prepare.TASKS[task]["verifier_extra"]
+        launcher = " \\\n  ".join([
+            "uvx", "-p 3.13", "-w pytest==8.4.1", "-w datasets==3.6.0",
+            "-w tqdm==4.67.1", "-w pytest-json-ctrf==0.3.5", "pytest",
+        ])
+        args = " --ctrf /logs/verifier/ctrf.json /tests/test_outputs.py -rA\n"
+        self.assertEqual(
+            prepare.offline_verifier(launcher + args, extra, task=task),
+            "/usr/local/bin/python3.13 -m pytest" + args,
+        )
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(launcher + args, extra)
+        with self.assertRaises(ValueError):
+            prepare.offline_verifier(launcher.replace("3.6.0", "4.0.0"), extra, task=task)
+
     def test_pmars_stages_source_only_and_preserves_the_build(self):
         fetch = "# Fetch Debian's pmars source\napt-get source pmars\nmake\n"
         build = self.prepare_overlay(

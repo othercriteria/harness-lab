@@ -52,6 +52,8 @@ VISION_PROFILES = {
 }
 PI_REGISTRY_PROFILES = {*VISION_PROFILES, *VISION_PROFILES.values()}
 REGISTRY_SAMPLED_WORKER_PROFILES = (
+    "agnes-31-flash-iq3m-b13895-32k-low-cpu3",
+    "muse-glimmer-15-int4-b13494-32k-low-dflash7",
     "nemotron-labs-cascade3-q4km-b13494-32k-instruct",
     "nemotron-labs-cascade3-q4km-b13494-32k",
     "nemochonk-nano-mxfp4-b13494-32k-low-cache",

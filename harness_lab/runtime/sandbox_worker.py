@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 
 WORK_BYTES = 16 * 1024 * 1024
+HARBOR_COMMAND_FILE_MIB = 64
 OUTPUT_BYTES = 128 * 1024
 MAX_FILES = 2048
 WORKSPACE = Path("/workspace")
