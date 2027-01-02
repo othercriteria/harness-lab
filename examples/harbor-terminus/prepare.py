@@ -16,6 +16,15 @@ from uuid import uuid4
 REVISION = "12b7565679ce5006230b820666353673a133db93"
 PYTHON_IMAGE = "python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72"
 TASKS = tomllib.loads(Path(__file__).with_name("overlays.toml").read_text())
+for program, digest in TASKS.pop("quixbugs-python").items():
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", program) or not re.fullmatch(
+        r"[0-9a-f]{64}", digest
+    ):
+        raise ValueError(f"Invalid QuixBugs pin for {program}")
+    TASKS["quix-" + program.replace("_", "-")] = {
+        "package": f"quixbugs/python-{program}@sha256:{digest}",
+        "artifacts": [f"/app/fixed_{program}.py"],
+    }
 OFFLINE_PIP = {"PIP_NO_INDEX": "1", "PIP_DISABLE_PIP_VERSION_CHECK": "1"}
 NUMERICAL_THREADS = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")
 THREAD_VARIABLES = (*NUMERICAL_THREADS, "OMP_THREAD_LIMIT")
@@ -332,21 +341,22 @@ def upgrade_preparation(root, task, source_root):
 def prepare_task(root, task, source, *, stage_wheels=False):
     if "package" in TASKS[task]:
         if stage_wheels:
-            raise ValueError("QuixBugs uses a preinstalled verifier")
+            raise ValueError("Package overlays use preinstalled dependencies")
         if __package__:
-            from .quixbugs import PYTHON, stage
+            from . import dabstep, quixbugs
         else:
-            from quixbugs import PYTHON, stage
+            import dabstep, quixbugs
 
         started = time.monotonic()
         dest = root / "prepared" / task
         build = root / "build" / task
         tag = uuid4().hex
         names = image_names(task, tag)
-        config = stage(source, dest, build, TASKS[task], names)
+        adapter = dabstep if TASKS[task]["package"].startswith("adyen/") else quixbugs
+        config = adapter.stage(source, dest, build, TASKS[task], names)
         install_policies(dest)
-        info = resolve_image(PYTHON)
-        build_images(task, build, dest, names, config, PYTHON, started, info["Id"])
+        info = resolve_image(adapter.BASE)
+        build_images(task, build, dest, names, config, adapter.BASE, started, info["Id"])
         return
     prepare_terminal_task(root, task, source, stage_wheels=stage_wheels)
 

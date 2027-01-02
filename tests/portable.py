@@ -60,6 +60,8 @@ CASES = (
     "tests.test_harbor_registration",
     "tests.test_harbor_clients",
     "tests.test_harbor_overlay",
+    "tests.test_harbor_dabstep",
+    "tests.test_harbor_worker_batch",
     "tests.test_harbor_elf",
     "tests.test_harbor_sqlite",
     "tests.test_bn_replay",

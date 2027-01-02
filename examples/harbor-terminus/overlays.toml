@@ -295,27 +295,6 @@ digest = "e3b6d61d2d3930fbbdc5f7bf091a7f8b7f6125e1951ef8a7dbe165b1ef62942c"
 artifacts = ["/app/re.json"]
 verifier_extra = ["chess==1.11.2"]
 
-# QuixBugs Python pilot. Harbor package digests pin the starter and tests.
-[quix-shortest-path-length]
-package = "quixbugs/python-shortest_path_length@sha256:9d2bdf5fb8a10704a45f9a95377ecde5e1384a8741de85fc8c71d6a176894c4b"
-artifacts = ["/app/fixed_shortest_path_length.py"]
-
-[quix-breadth-first-search]
-package = "quixbugs/python-breadth_first_search@sha256:76f1643b348c5ab57536edba553bb930bea1ad2198ed8bef58bb68e2ff034930"
-artifacts = ["/app/fixed_breadth_first_search.py"]
-
-[quix-shunting-yard]
-package = "quixbugs/python-shunting_yard@sha256:32ad7d9b0e7acf5573e9cc207b5a369a4439a7a47d49fd267b1d3607011295b4"
-artifacts = ["/app/fixed_shunting_yard.py"]
-
-[quix-next-palindrome]
-package = "quixbugs/python-next_palindrome@sha256:464849c5f4be1172c6875e301fb2c5eae4aae0d257b57cf7fc078e7e60ddc9ca"
-artifacts = ["/app/fixed_next_palindrome.py"]
-
-[quix-find-in-sorted]
-package = "quixbugs/python-find_in_sorted@sha256:e7778b57ba2186cd238958b14b063bc45af3774b65b8c9b63a9bc058f569c26f"
-artifacts = ["/app/fixed_find_in_sorted.py"]
-
 [build-pmars]
 digest = "57a82706f7491e0b2d1ff7e927e97ae5339892dd09c47ac43290b4ba1f5abc6f"
 artifacts = ["/app/pmars-0.9.4", "/usr/local/bin/pmars"]
@@ -326,3 +305,59 @@ apt = ["build-essential", "libncurses-dev", "dpkg-dev", "python3"]
 digest = "92d209e704785e17ad6b3f740e813dd72bc7ac33982ce435d197ab9d890eac2a"
 artifacts = ["/app/compress.py", "/app/decompress.py", "/app/pyproject.toml", "/app/uv.lock"]
 verifier_extra = ["datasets==3.6.0", "tqdm==4.67.1"]
+
+# DABstep public development IDs also in the Harbor default split.
+[dabstep-5]
+package = "adyen/5@sha256:cc35b8bb406f6e17aae6b4039d1eb3ec244d6be9d61e274aeb97c2af525567c6"
+artifacts = ["/app/answer.txt"]
+
+[dabstep-49]
+package = "adyen/49@sha256:2b0906101fcd16d5a48aa58c4063443f8b1d679b82fa492a4d9dc419e6539088"
+artifacts = ["/app/answer.txt"]
+
+[dabstep-1305]
+package = "adyen/1305@sha256:6dd3be834e6b866c054a581f6cd67561cc17ca19d77e6cddfd8543916c0524f8"
+artifacts = ["/app/answer.txt"]
+
+# Pinned Harbor Python packages. The table order reproduces the panel.
+[quixbugs-python]
+shortest_path_length = "9d2bdf5fb8a10704a45f9a95377ecde5e1384a8741de85fc8c71d6a176894c4b"
+breadth_first_search = "76f1643b348c5ab57536edba553bb930bea1ad2198ed8bef58bb68e2ff034930"
+shunting_yard = "32ad7d9b0e7acf5573e9cc207b5a369a4439a7a47d49fd267b1d3607011295b4"
+next_palindrome = "464849c5f4be1172c6875e301fb2c5eae4aae0d257b57cf7fc078e7e60ddc9ca"
+find_in_sorted = "e7778b57ba2186cd238958b14b063bc45af3774b65b8c9b63a9bc058f569c26f"
+bitcount = "641d0ea3a9f312ca58c91d4ca70fe18ace29a78c5756199323d41428408bd481"
+get_factors = "29230db5a8fdf3c61a8ca1ca30b74d034225ab2f683c0bc89f46a06c21758dc7"
+topological_ordering = "1bdbe901aaf0f6e80608fcae551cae4374d0129dc05315dd17c5ce8d262539ee"
+next_permutation = "6b0f008e0f13c93be86d8297e7fccf09e283078fef162cc2e1ee29e6bbe7ddc9"
+max_sublist_sum = "58670532048b8cad8632200d78a85d666bc553873cb46cab562cbb730b0fa9ae"
+longest_common_subsequence = "3d9a398a6c01f72df2a98cf661e307d9ed9896811256d8423ebda6921a446941"
+shortest_path_lengths = "243958e7df29f119e1b526eca8abac4bc679fa39588e44c189e3bbc7c0957bed"
+depth_first_search = "94d6b8552c9b62c546f066ffd128bc12eeaf9df4af849885abac1722937252ba"
+quicksort = "2e53941f46b1648f3fb2f86a922cded696f02509266dbd5aa68383a3be62fd21"
+lcs_length = "b208613bba5683f51114492024183ddc41bf2b3820d424fd5762e0f3cc444286"
+kheapsort = "5986c9758fbd2fc83ba8b2a9ce65c61390b84155158e3cbc3e6869b2eb8057df"
+reverse_linked_list = "19402d45ac08ba7425077c0766d64815038bb3735c2d859d7e3ae2d20e484b74"
+sieve = "cc78610a7d4f791b04b2159615022a51bbcf08baa0df257fb87e31b95d17dc03"
+bucketsort = "eaa856385080a1ac9a7d541b846dabbfe52d9eacc99b89c3d7837c43b01250a8"
+hanoi = "578806df1db027b794e2b69d2b227023f60e728b7c251b116ef52c492989c3cc"
+flatten = "0320491c485a9e691526fd82a5d7ad9b5a2d86c9ab0ce5a439634944f6ae0f90"
+lis = "e0dd1f6befb2fb551cd68ec51bbe6ea8554e8c0d6602d3ff8449211e03884624"
+mergesort = "9a3624d6ac0c619e135cc25001ad69ee731d385cf7d274b2a6631cb633ff3521"
+is_valid_parenthesization = "a395c1c38f2f15f4042a1eed71ab45d599bb2f9c839f24b9579f2f83b0f6af86"
+to_base = "31b802512ddcbc2a7b25d3731ceda8577b98994536f26ce4cf4b8ac0b44dfa94"
+possible_change = "3a827675a06bc21855c31761da827694153464657d2f80a299f91d39b531535a"
+gcd = "18e11de3a29060c975e37b9d09d9ee03188b495b00090f7707126f5e8b5b7fd5"
+kth = "4b70d4bec79f5cc90772d901d78624ac5fd31e3ee23830908e7b0ddf3c910f31"
+knapsack = "368dbb62b8d7652b4249d1306cec6af1103d35d5d91307c533dce8336f2db5b4"
+shortest_paths = "7be2ee6cf8c2c3f83b19c212079693b9060c69cc421785da713f289f9caaf5aa"
+pascal = "708ecfafb91c2d617678c78c75e9b8109487ce70d2bd0612c86065f03f5fd6cc"
+levenshtein = "8632fee3e2bb5afc479ade91bc847aa2e1e24f2df1d4dd69b3b687d94fedcb50"
+wrap = "76994e5a73942f5b70fc2a33039238d2c68c6e21562f9e2968da48bc851b6beb"
+detect_cycle = "bd5d880e00fd1ad950595fcedf3945e566113a647442ee9d13162c96d74e7a79"
+sqrt = "2693e7ab92e4b8b3034802ad2ba6d180a6e00df4bc30ff4b3f9b19ab2fb7e944"
+subsequences = "c466f1f0614be19d466f1ccbdf27e4962b116a8d51775890ebf1a72c7e0107b7"
+powerset = "015739b2ba26c384fb4400296c71eddf62cb582454fee2b375a0eee23649a4e7"
+rpn_eval = "bb28c06e8aab83b8051989ca3e520b67b4e56ce955d8a3d75361935347a98fab"
+find_first_in_sorted = "f3c4780f9732e6099f995328798e1bf0c8d8cabeb001743721b6b9d9ddae9d8e"
+minimum_spanning_tree = "fe13608cc32fcfad0ecbf9e6601b9f036835071f2c23e3b9ea89dcca2ed2d08d"
