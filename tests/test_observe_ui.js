@@ -180,6 +180,8 @@ assert.equal(JSON.parse(elements.get('outcome').textContent).success,false);
 assert.equal(JSON.parse(elements.get('outcome').textContent).raw_success,false);
 assert.equal(vm.runInContext('runOutcomeSummary(input.run)',context),'1 failed trial');
 assert.equal(vm.runInContext("statusClass('unsupported blocker')",context),'bad');
+assert.equal(vm.runInContext("statusClass('client startup failed', 'startup')",context),"bad");
+assert.equal(vm.runInContext("harborCheckMetrics({startup_exit:1})[0][1]",context),"Exit 1");
 console.log('Unsupported blocker is reviewed failure, not pending or supported.');
 
 run.trials[0].adjudication={status:'adjudicated',review_kind:'posthoc_contract',disposition:'failed_coding',coding_correctness:false,task_handling_correctness:false};

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from harness_lab.observatory import pi
 from harness_lab.observatory.exports import CLIMATE, export_review
+from harness_lab.observatory.harbor_session import startup_exit
 from harness_lab.observatory.server import (
     NAME,
     Evidence,
@@ -48,7 +49,7 @@ def reward_status(summary):
         return "invalid"
     if summary.get("upstream_reward") is not None:
         return "valid" if summary.get("reward_valid") is True else "unconfirmed"
-    if summary.get("host_guard") or summary.get("result_recorded"):
+    if summary.get("host_guard") or summary.get("result_recorded") or summary.get("startup_exit"):
         return "missing"
     return "pending"
 
@@ -138,6 +139,7 @@ def campaign_state(trials):
     for kind, label in (
         ("maintainer", "Maintainer stop"),
         ("guard", "host guard stop"),
+        ("startup", "client startup failure"),
         ("limit", "limit stop"),
         ("harness", "harness stop"),
         ("error", "trial error"),
@@ -397,7 +399,8 @@ class HarborSource(Evidence):
             ):
                 guard = None
         if not (result or outcome or handoff or guard):
-            return {}
+            code = startup_exit(trial)
+            return {"startup_exit": code} if code is not None else {}
         exports = {"failed_exports": []}
         if include_evidence:
             contract = self.read(trial / "export-contract.json")
@@ -500,6 +503,8 @@ class HarborSource(Evidence):
                 note = f"{note} {failure}" if note else failure
         if runner == "Terminus-2" and summary.get("result_recorded"):
             summary["terminus_cost"] = terminus_cost(root.parent, steps, totals)
+        if summary.get("startup_exit"):
+            note = f"Client exited before Harbor started (return code {summary['startup_exit']}). No grade."
         if not note and not steps:
             note = (
                 f"No {runner} trajectory steps were recorded."
@@ -636,6 +641,8 @@ class HarborSource(Evidence):
             warmup = (
                 self.prefix_warmup(path.name) if agent["runner"] == "Worker" else None
             )
+            if summary.get("startup_exit"):
+                stop_kind, stop_label = "startup", f"client startup failed (exit {summary['startup_exit']})"
             if summary.get("host_guard"):
                 stop_kind, stop_label = "guard", "host guard interrupted"
             if stop_label:

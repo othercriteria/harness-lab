@@ -4,7 +4,7 @@ const state={run:null,trial:null,runs:[],paused:false,busy:false,signature:'',vi
 function node(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
 function json(value){return JSON.stringify(value,null,2);}
 function secs(n){return typeof n==='number'?`${n.toFixed(1)}s`:'—';}
-function statusClass(s,stopKind){if(stopKind)return stopKind==='error'?'bad':'limited';return ['passed','complete'].includes(s)?'good':['failed','runtime nonconformance','correct code / handoff failed','supported blocker / handoff failed','unsupported blocker','stopped with error','read failed','transport stopped','attempt ended / tool receipt unavailable','attempt deadline reached','request timed out','attempt ended / response unavailable'].includes(s)?'bad':['live','in progress','executing','reading','adapter pending','awaiting response'].includes(s)?'live':'';}
+function statusClass(s,stopKind){if(stopKind)return ['error','startup'].includes(stopKind)?'bad':'limited';return ['passed','complete'].includes(s)?'good':['failed','runtime nonconformance','correct code / handoff failed','supported blocker / handoff failed','unsupported blocker','stopped with error','read failed','transport stopped','attempt ended / tool receipt unavailable','attempt deadline reached','request timed out','attempt ended / response unavailable'].includes(s)?'bad':['live','in progress','executing','reading','adapter pending','awaiting response'].includes(s)?'live':'';}
 function badge(s,stopKind){return node('span',s,`badge ${statusClass(s,stopKind)}`);}
 async function api(path,args={}){const r=await fetch(`/api/${path}?${new URLSearchParams(args)}`,{cache:'no-store'});const d=await r.json();if(!r.ok)throw new Error(d.error||`HTTP ${r.status}`);return d;}
 function requestRefresh(){state.revision++;refresh(true);}
@@ -837,6 +837,7 @@ function terminusMetrics(cost){
 }
 
 function harborCheckMetrics(summary){
+  if(summary?.startup_exit)return [['Client startup','Exit '+summary.startup_exit,'No upstream grade.']];
   if(summary?.host_guard){
     const guard=summary.host_guard;
     return [['Host guard','Interrupted',`${guard.by} · ${guard.reason} · ${guard.container_cleanup_note}`]];
@@ -939,7 +940,7 @@ const trialIdentity=run.kind==='harbor'&&current?[current.runner,harborVariant(c
 $('subtitle').textContent=[headerModel||(run.kind==='control'?'':'Model not recorded'),...trialIdentity,run.protocol||(run.kind==='control'?'Parser-only control':'Original MVP protocol'),run.kind==='harbor'&&current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s agent ceiling`:run.kind==='continuation'?'Controlled fixed-world continuations; original budgets retained':run.budget?`${run.budget}s task ceiling`:''].filter(Boolean).join(' · ');const displayState=run.kind==='harbor'&&current?current.state:run.state;$('run-state').textContent=displayState;$('run-state').className=`badge ${statusClass(displayState,current?.stop_kind)}`;
 const summary=trace?.summary;const control=current?.kind==='control';const adjudication=current?.adjudication??trace?.outer_adjudication??summary?.task_adjudication;const pending=['pending_outer_rubric','pending_outer_review'].includes(adjudication?.status);const reviewed=adjudication?.status==='adjudicated';const blocker=reviewed&&adjudication?.disposition==='supported_blocker';const rejectedBlocker=reviewed&&adjudication?.disposition==='unsupported_blocker';const nonconforming=reviewed&&adjudication?.disposition==='nonconforming_run';const metrics=run.kind==='harbor'&&!current?[]:run.kind==='harbor'?[
   ...(current?.prefix_warmup?[['Prefix warmup',current.prefix_warmup.state==='complete'?secs(current.prefix_warmup.seconds):'Requested',current.prefix_warmup.state==='complete'?`${current.prefix_warmup.prompt_tokens??'Unknown'} prompt tokens · before trial start`:'Completion has not been recorded.']]:[]),
-  ['Upstream reward',current?.reward_valid===false?'INVALID':current?.reward??'—',current?.reward_valid===false?(current.reward==null?'Harbor recorded no usable reward.':`Harbor marked the recorded value ${current.reward} invalid.`):current?.reward_status==='unconfirmed'?'Harbor did not record validity.':'Reported by the separate Harbor verifier.'],
+  ['Upstream reward',current?.reward_valid===false?'INVALID':current?.reward??'—',current?.reward_valid===false?(current.reward==null?'Harbor recorded no usable reward.':`Harbor marked the recorded value ${current.reward} invalid.`):current?.reward_status==='unconfirmed'?'Harbor did not record validity.':current?.reward==null?'No upstream reward recorded.':'Reported by the separate Harbor verifier.'],
   ...(trace?.stop_request ? [['Stop requested',trace.stop_request.by,
     `${trace.stop_request.reason} · ${trace.stop_request.requested_at} · No acknowledgement recorded.`]] : []),
   ...(summary?.maintainer_stop ? [['Maintainer stop',summary.maintainer_stop.by,
