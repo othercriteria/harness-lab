@@ -1,6 +1,7 @@
 """One browser credential per live loopback listener. Never accepts a URL token."""
 
 import base64
+import fcntl
 import os
 import secrets
 import stat
@@ -26,6 +27,10 @@ def runtime_directory():
     return None
 
 
+def password_name(port):
+    return f"harness-lab-observe-{port}.password"
+
+
 @contextmanager
 def password_file(port):
     """Publish only after binding. Remove before releasing the port on normal exit."""
@@ -41,8 +46,9 @@ def password_file(port):
             os.fchmod(stream.fileno(), 0o600)
             stream.write(password.encode() + b"\n")
             stream.flush()
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
             if root:
-                destination = root / (prefix + ".password")
+                destination = root / password_name(port)
                 path.replace(destination)
                 path = destination
             yield path, expected
