@@ -9,7 +9,10 @@ A passing check and an accurate handoff are separate decisions. Start with the c
    Worker handoff and cited evidence**. Each observation ID pairs the Worker’s
    interpretation with its recorded command and output excerpt. Open
    `final-handoff.json` for the full originally visible observation if the
-   excerpt or command is clipped.
+   excerpt or command is clipped. From a private terminal in the dev shell,
+   [inspect selected archived outputs](studies/worker-evidence.md#inspect-an-archived-worker-result)
+   with `poe worker-evidence "$attempt" o0003`. Check the printed values
+   against the requirement even when the exit code is zero.
 2. Ask what would happen to that output if the claimed property were false.
    A list of link strings stays the same when a target heading is renamed.
    A check that opens the target, computes its heading IDs and reports whether
