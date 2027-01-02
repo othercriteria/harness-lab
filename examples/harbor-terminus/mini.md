@@ -7,15 +7,46 @@ They give control of the message history to different components.
 - **Worker** selects upstream `full`. The Lab can still mask observations,
   checkpoint and reset the live history. There is no second summarizer.
 - **Mini** selects upstream `compact`. At an estimated 70% of the 32,768-token
-  window, it asks Glimmer for a summary with tools disabled. A successful
+  window, it asks Glimmer for a summary with tools disabled. Any nonempty
   summary replaces earlier work in the next request, keeping the system
   prompt, task and workspace. Both summary and action calls count toward the
   same request and time limits.
 
 Inspect `agent/mini/settings.json` for the context policy and
-`agent/mini/outcome.json` for summary requests and completed compactions.
+`agent/mini/outcome.json` for summary requests and installed replacements.
 The native trajectory keeps the full history. The controller expands nested
 summary exchanges for Harbor’s ATIF converter so their token use is visible.
+
+### Did the summary finish?
+
+Harbor Observatory shows summary requests and replacements separately.
+Each new `summary_attempts` entry records the request number, the wire
+`finish_reason` and whether upstream installed the replacement. An empty
+answer can consume all remaining tokens. A clipped answer can replace
+history. A normal stop says nothing about factual completeness.
+
+For metered answers, `headroom_tokens` is the context window minus that
+request’s prompt tokens. Compare it with `completion_tokens`, including
+reasoning. A context rejection has no measured completion. The optional
+`next_prompt_tokens` is the measured prompt size of the immediately
+following action request. It can be absent even after a replacement,
+for example when the last request was a summary. Older receipts without
+this breakdown display unknown finishes.
+
+We replayed stored model responses and tool observations through mini
+with HTTP and command execution stubbed. The message lists matched every
+original request. The new ATIF export reconciled with the sums of metered
+responses. This CPU check leaves the original receipts unchanged.
+
+| Trial | Summary request | Result | Replaced | Output / headroom | Next prompt | ATIF input / output |
+| --- | ---: | --- | --- | ---: | ---: | ---: |
+| Async at 90% | 15 | Empty, length stop | No | 1,368 / 1,368 | 31,145 | 293,714 / 21,241 |
+| Async at 70% | 15 | Clipped | Yes | 3,856 / 3,856 | 5,133 | 246,931 / 30,448 |
+| [pMARS](../../results/harbor-build-pmars.json) at 70% | 12 | Normal stop | Yes | 5,840 / 6,459 | 6,783 | 289,719 / 10,624 |
+
+The first run also had a rejected summary request at step 17. It contributes
+one attempted request and no metered response. We kept the 70% threshold.
+The pMARS run finished its summary with 619 tokens to spare.
 
 ## What changed with 3.1.0
 
