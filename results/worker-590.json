@@ -1,0 +1,42 @@
+{
+  "issue": 590,
+  "base": "31099d3a0cf2b131ccf5eba56d8ae53cccb7c617",
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "five synthetic handoff cases and a separate judgment key"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "fixture review, narrow wording, CPU replay and independent regression checks"
+    }
+  ],
+  "identity_source": "Frozen Delegate recipe and hosted session family",
+  "recipe": "apprentice-glimmer15-32k-low-dflash7-v1",
+  "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+  "weight_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+  "job_id": "410a3e7e40d74897a716c7f50584d0a4",
+  "package_id": "5e4f2bd69f32100ece17d45d10cdc867e9f54ecf5bc492f7eebf08bdf269f460",
+  "snapshot_id": "52ada70be576c514974007b5c323507b1dcfcb44fc77057c4849c1a1706a61ab",
+  "artifact_sha256": "8297e95ca682f09a3e8313e58b8233fbe236963ef5476ed740175bfee163d009",
+  "admission": "outer_only_experimental",
+  "seed": 59001,
+  "task_seconds": 30.355,
+  "dispatch_seconds": 44.688,
+  "registered_checks": null,
+  "completion": "clean",
+  "cleanup_verified": true,
+  "review": {
+    "job_id": "410a3e7e40d74897a716c7f50584d0a4",
+    "package_id": "5e4f2bd69f32100ece17d45d10cdc867e9f54ecf5bc492f7eebf08bdf269f460",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "75e570ca8d71d139fd570849dc14e27c92cfe1a4070ca74d17ba05a333fe1ec0",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Invented data only. Reviewed the leap-day arithmetic, evidence links, repeated observations and submitted versions. Commands are inert strings. No model or scoring changes.",
+    "verification": "Parsed both JSON files independently, checked the matched views, citations, version ambiguity and correction histories. Portable tests exercise the rendered views."
+  },
+  "repairs": "Narrowed the claim, used a comparison script for zero-exit discrepancies, removed fixture diagnosis from the first failure and kept final checks identical including version tags.",
+  "isolated_check_digests": {},
+  "applied_manifest_sha256": "75e570ca8d71d139fd570849dc14e27c92cfe1a4070ca74d17ba05a333fe1ec0"
+}
