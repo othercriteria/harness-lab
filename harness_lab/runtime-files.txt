@@ -102,6 +102,7 @@ task_graders/file_index.py
 task_graders/issue_selection.py
 observatory/exports.py
 observatory/harbor.py
+observatory/harbor_session.py
 observatory/jobs.py
 observatory/review.py
 observatory/server.py
