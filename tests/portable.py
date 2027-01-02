@@ -16,6 +16,7 @@ CASES = (
     "tests.test_discrepancy_replay",
     "tests.test_maintainer_decisions",
     "tests.test_evidence_references",
+    "tests.test_worker_evidence",
     "tests.test_yield_check",
     "tests.test_assignment",
     "tests.test_assignment_view",

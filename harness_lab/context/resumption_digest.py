@@ -30,6 +30,29 @@ def build(initial_workspace, workspace, history):
     return from_snapshots(start, current, history, lambda cwd: identity(workspace, cwd))
 
 
+def _partial_outputs(start, current):
+    old, new = start.get("output_sample", {}), current.get("output_sample", {})
+    if not old or old.keys() != new.keys():
+        return {}
+    changes = {}
+    for path, before in old.items():
+        after = new[path]
+        pair = before["status"], after["status"]
+        if pair == ("read", "read"):
+            change = "same_bytes" if before["sha256"] == after["sha256"] else "modified"
+        else:
+            change = {
+                ("missing", "read"): "added",
+                ("read", "missing"): "deleted",
+                ("missing", "missing"): "missing",
+            }.get(pair, "unavailable")
+        changes[path] = change
+    return {
+        "partial_output_scope": "Selected file bytes since task start only. No tree freshness or coverage claim.",
+        "partial_outputs": changes,
+    }
+
+
 def from_snapshots(start, current, history, current_identity):
     result = {
         "kind": "attempt_public_facts",
@@ -61,6 +84,13 @@ def from_snapshots(start, current, history, current_identity):
         result["file_comparison"] = "captured"
         result["current_tree_sha256"] = current["tree_sha256"]
         result["changed_files_total"] = len(changes)
+    else:
+        result["comparison_unavailable"] = {
+            key: state.get("reason", "Unknown")
+            for key, state in (("start", start), ("current", current))
+            if state["status"] != "captured"
+        }
+        result.update(_partial_outputs(start, current))
     records = [r for r in history.records.values() if "check_record" in r]
     # Root-scoped checks use the same current snapshot as the task-start comparison.
     states = {".": current}

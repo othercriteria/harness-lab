@@ -171,6 +171,41 @@ class ApplyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manifest hash mismatch"):
             self.stage()
 
+    def test_advisory_memo_stages_separately_without_receiver_edits(self):
+        from harness_lab.delegation.job import status
+
+        with self.assertRaisesRegex(ValueError, "nonempty allowed-write"):
+            create_snapshot(self.repo, ["context.md"], [], self.root / "empty")
+        package = self.root / "reader"
+        package.mkdir()
+        snapshot = create_snapshot(
+            self.repo, ["context.md"], ["memo.md"], package / "source"
+        )
+        memo = self.root / "memo"
+        shutil.copytree(package / "source/public", memo)
+        (memo / "memo.md").write_text("One observation.")
+        (memo / "context.md").write_text("tampered")
+        with self.assertRaises(ValueError):
+            export_candidate(package / "source", memo, self.root / "rejected")
+        (memo / "context.md").write_text("context")
+        export_candidate(package / "source", memo, self.job / "reviewed-artifact")
+        review = read(self.job / "review.json")
+        review.update(
+            artifact="reviewed-artifact",
+            artifact_sha256=digest((self.job / "reviewed-artifact/artifact.json").read_bytes()),
+        )
+        application.publish_review(self.identifier, review, self.store)
+        self.package = package
+        staged = self.stage(reviewed=True)
+        self.assertEqual(staged["snapshot_id"], snapshot["snapshot_id"])
+        self.assertEqual(staged["paths"], ["memo.md"])
+        self.assertEqual((self.root / "staged/context.md").read_bytes(), b"context")
+        self.assertEqual((self.root / "staged/memo.md").read_text(), "One observation.")
+        state = status(self.identifier, self.store)
+        self.assertEqual(state["acceptance"], "accepted")
+        self.assertFalse(state.get("applied"))
+        self.assertFalse((self.repo / "memo.md").exists())
+
     def test_staging_requires_closed_job_and_separate_destination(self):
         with self.assertRaisesRegex(ValueError, "outside"):
             staging.stage(self.identifier, self.job / "extra", store=self.store)

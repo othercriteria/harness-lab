@@ -19,6 +19,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP"]
 executor.type = "simple"
 
 [tool.poe.tasks]
+worker-evidence = { cmd = "python -BS -m harness_lab.operator.worker_evidence", help = "Read a private Worker handoff and selected observations by ID" }
 observe-status = { cmd = "python -BS -m harness_lab.operator.viewer status", help = "Check published viewer passwords on ports 8765 and 8766 or --port PORT without revealing them" }
 observe-password = { cmd = "python -BS -m harness_lab.operator.viewer password", help = "Reveal the Worker viewer password in a private terminal (default 8765, or --port PORT)" }
 harbor-password = { cmd = "python -BS -m harness_lab.operator.viewer harbor-password", help = "Reveal the Harbor viewer password in a private terminal (usual port 8766, or --port PORT)" }

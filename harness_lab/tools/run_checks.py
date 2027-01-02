@@ -169,6 +169,10 @@ def identity(workspace, cwd):
     }
 
 
+class SnapshotUnavailable(ValueError):
+    """A fixed diagnostic safe to include in model-visible evidence."""
+
+
 def snapshot(workspace, cwd, *, include_git=False):
     """Hash normalized snapshot data through no-follow directory descriptors."""
     cwd = validate({"command": "true", "cwd": cwd})["cwd"]
@@ -190,13 +194,13 @@ def snapshot(workspace, cwd, *, include_git=False):
         def walk(directory, relative, depth):
             nonlocal count, total
             if depth > 32:
-                raise ValueError("Directory depth limit")
+                raise SnapshotUnavailable("Directory depth limit")
             with os.scandir(directory) as entries:
                 names = []
                 for entry in entries:
                     count += 1
                     if count > MAX_FILES:
-                        raise ValueError("File count limit")
+                        raise SnapshotUnavailable("File count limit")
                     names.append(entry.name)
             for name in sorted(names):
                 if name == ".git" and not include_git:
@@ -217,7 +221,7 @@ def snapshot(workspace, cwd, *, include_git=False):
                 elif stat.S_ISREG(info.st_mode):
                     total += info.st_size
                     if total > MAX_BYTES:
-                        raise ValueError("Byte limit")
+                        raise SnapshotUnavailable("Byte limit")
                     data = read_bytes(
                         workspace, (cwd + "/" if cwd != "." else "") + path
                     )
@@ -225,7 +229,7 @@ def snapshot(workspace, cwd, *, include_git=False):
                         [path, info.st_mode & 0o111, hashlib.sha256(data).hexdigest()]
                     )
                 else:
-                    raise ValueError("Nonregular snapshot entry")
+                    raise SnapshotUnavailable("Nonregular snapshot entry")
 
         walk(descriptor, "", 0)
         return {
@@ -242,11 +246,39 @@ def snapshot(workspace, cwd, *, include_git=False):
                 if len(row) == 3
             },
         }
-    except (OSError, ValueError, UnicodeError):
-        return {"status": "unavailable"}
+    except SnapshotUnavailable as exc:
+        return {"status": "unavailable", "reason": str(exc)}
+    except FileNotFoundError:
+        return {"status": "unavailable", "reason": "Missing path"}
+    except (OSError, ValueError):
+        return {"status": "unavailable", "reason": "Unreadable path"}
     finally:
         if descriptor is not None:
             os.close(descriptor)
+
+
+def recovery_snapshot(workspace, paths):
+    """Separately sample a small list of public, root-level Harbor outputs."""
+    if len(paths) > 8 or any(
+        not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,95}", p) for p in paths
+    ):
+        raise ValueError("Expected bounded output filenames")
+    state = snapshot(workspace, ".")
+    if not paths:
+        return state
+    # Sample even on a successful full walk. The other endpoint may fail.
+    outputs = {}
+    for path in paths:
+        try:
+            data = read_bytes(workspace, path, maximum=1024 * 1024)
+        except FileNotFoundError:
+            outputs[path] = {"status": "missing"}
+        except (OSError, ValueError):
+            outputs[path] = {"status": "unavailable"}
+        else:
+            outputs[path] = {"status": "read", "sha256": hashlib.sha256(data).hexdigest()}
+    state["output_sample"] = outputs
+    return state
 
 
 def save(directory, number, arguments, before, after, output):

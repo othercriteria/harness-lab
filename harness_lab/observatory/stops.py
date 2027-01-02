@@ -61,6 +61,7 @@ def format_stop(root, end, retries, read):
     if (root / f"request-{end + 1:03d}.request.json").exists():
         return fallback
     caps = []
+    bypasses = []
     cuts = 0
     for number in range(end - retries + 1, end + 1):
         request = root / f"request-{number:03d}"
@@ -93,18 +94,29 @@ def format_stop(root, end, retries, read):
         ):
             return fallback
         payload = read(payload_path)
+        report = _receipt(root / f"context-{number:03d}.json", read)
         if context_limited_reply(
-            _receipt(root / f"context-{number:03d}.json", read),
+            report,
             payload.get("max_tokens") if isinstance(payload, dict) else None,
             response.get("usage"),
         ):
             caps.append(payload["max_tokens"])
+            bypasses.append(report.get("reset_bypassed"))
     if cuts == retries:
         return "harness", "reasoning loop interruptions exhausted retries"
     if cuts:
         return fallback
     if len(caps) == retries:
-        return "limit", "reply context caps " + " → ".join(map(str, caps))
+        reason = "reply context caps " + " → ".join(map(str, caps))
+        labels = {
+            "minimum remaining time": "below time floor",
+            "no remaining model/tool/token allowance": "no continuation budget",
+            "no allowance for checkpoint and continuation": "no checkpoint and continuation budget",
+        }
+        for recorded, label in labels.items():
+            if all(b == recorded for b in bypasses):
+                reason += f" · reset skipped ({label})"
+        return "limit", reason
     return "harness", "repeated reply length stops"
 
 

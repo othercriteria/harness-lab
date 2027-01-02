@@ -102,6 +102,15 @@ class FileMutationTests(unittest.TestCase):
         call = {"id": "e", "function": {"arguments": json.dumps(args)}}
         return worker.edit_file(edit_file.action(call)["arguments"])
 
+    def test_literal_template_text_is_never_normalized_for_an_edit(self):
+        self.write("sample = '<|start|>'\nsample = '< |start|>'\n")
+        self.edit("sample = '< |start|>'", "label = '< |start|>'")
+        self.assertEqual(
+            self.file.read_bytes(), b"sample = '<|start|>'\nlabel = '< |start|>'\n"
+        )
+        with self.assertRaises(worker.EditError):
+            self.edit("sample = '< |start|>'", "incorrect")
+
     def test_create_empty_then_rewrite_and_edit_exact_bytes(self):
         self.assertEqual(
             self.write(""),

@@ -146,6 +146,17 @@ class HarborObservatoryTests(unittest.TestCase):
             def stop():
                 return source.trial_stop(root, "Worker", None, outcome)
 
+            for n in (120, 121, 122):
+                path = root / f"context-{n}.json"
+                cap = json.loads(path.read_bytes())
+                path.write_text(json.dumps(cap | {"reset_bypassed": "minimum remaining time"}))
+                if n < 122:
+                    self.assertEqual(stop(), ("limit", row["state"]))
+            self.assertEqual(stop(), ("limit", row["state"] + " · reset skipped (below time floor)"))
+            path.write_text(json.dumps(cap | {"reset_bypassed": ["untrusted"]}))
+            self.assertEqual(stop(), ("limit", row["state"]))
+            path.write_text(json.dumps(cap))
+
             # A smaller total, checkpoint or per-call allowance can bind or tie.
             generic_length = ("harness", "repeated reply length stops")
             for override in (

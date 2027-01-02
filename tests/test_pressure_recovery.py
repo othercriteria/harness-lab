@@ -236,6 +236,7 @@ class PressureRecoveryTests(unittest.TestCase):
 
     def test_saved_pressure_checkpoint_bypasses_below_continuation_floor(self):
         self.late_checkpoint(14.9)
+        self.assertEqual(self.read("context-003.json")["reset_bypassed"], "minimum remaining time")
         self.assertEqual(
             self.read("fresh-context-bypassed-001.json")["phase"], "query_boundary"
         )

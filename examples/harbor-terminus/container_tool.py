@@ -214,7 +214,7 @@ def main():
             return {"error": "Expected a readable workspace file of at most 16 MiB."}
         return bounded_decode(data)
     if mode == "snapshot":
-        return run_checks.snapshot(root, args["cwd"])
+        return run_checks.recovery_snapshot(root, args["outputs"])
     if mode == "identity":
         return run_checks.identity(root, args["cwd"])
     if mode == "read_file":

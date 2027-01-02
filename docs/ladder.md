@@ -2,6 +2,8 @@
 
 These are budgets for a ready model on the reference RTX 4090. A ceiling includes workspace preparation, agent work and independent timed verification. Cold model loading, prefix warmup, teardown and Maintainer review have separate clocks. Human task duration is unmeasured.
 
+If the first scored prompt differs from the warmed prefix, generation stops. Inspect `prefix-warmup-match.json` in the trial for the render hashes, input comparison and private artifact locations. A template can cross midnight even when the only request change is a smaller output allowance. Keep the failed run. For a paired comparison, start both arms again under new IDs on the same date. Date masking is diagnostic only.
+
 ## Choosing a recipe for your workstation
 
 Start with the kind of work you expect to delegate. The single-branch Git backport exercises repository navigation and a narrowly scoped edit. Frame Decoder exercises Python implementation and tests. The codec pair also asks whether the model can recognize an impossible contract and support that conclusion. Start with one short task. Add a second that exercises a different skill your project needs.

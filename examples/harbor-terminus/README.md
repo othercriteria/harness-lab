@@ -2,6 +2,8 @@
 
 Start with Terminal-Bench 2.1 below, [repair Python programs in QuixBugs](quixbugs.md), [analyze payments in DABstep](dabstep.md) or [check short math answers in AIME](aime.md). Inspect the chosen task’s [transfer rules](overlays.toml). The Lab prepares offline containers, hands selected artifacts to a separate verifier and records the upstream reward. A score can miss a defect in the artifact or the handoff. For example, [six calendar attempts](scheduling.md#what-the-scheduling-verifier-sees) earned full reward despite format problems.
 
+For a completed Worker trial, [inspect the handoff and selected outputs](../../docs/studies/worker-evidence.md#inspect-an-archived-worker-result) with `poe worker-evidence`. A [partial file comparison](../../docs/studies/worker-evidence.md#when-the-workspace-is-too-large) at context reset leaves whole-tree freshness unknown.
+
 | Runner | How it works | What to inspect |
 | --- | --- | --- |
 | Worker | Native tools, fresh shell per command and persistent files | `agent/worker/`, including tools and handoff |

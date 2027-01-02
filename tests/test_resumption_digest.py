@@ -164,7 +164,7 @@ class BuildTests(unittest.TestCase):
         # from the measured mismatch False above.
         os.remove(os.path.join(self.current, "checked", "inner.txt"))
         os.rmdir(os.path.join(self.current, "checked"))
-        self.assertEqual(identity(self.current, "checked"), {"status": "unavailable"})
+        self.assertEqual(identity(self.current, "checked"), {"status": "unavailable", "reason": "Missing path"})
         digest = self.digest()
         entry = self.check_entry(digest)
         self.assertIsNone(entry["current_files_match_after_check"])
@@ -335,6 +335,65 @@ class BuildTests(unittest.TestCase):
         entry = self.digest_with_path('quotes "and" é')
         self.assertEqual(entry["path"], 'quotes "and" é')
         self.assertIs(entry["path_clipped"], False)
+
+
+class OutputSampleTests(unittest.TestCase):
+    def test_oversized_data_and_link_never_imply_whole_tree_freshness(self):
+        from pathlib import Path
+
+        from harness_lab.tools.run_checks import MAX_FILES, recovery_snapshot
+
+        names = ["same", "edited", "gone", "new", "missing", "link", "large", "fifo"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for path in ["same", "edited", "gone", "link", "unrelated"]:
+                (root / path).write_text("old")
+            (root / "large").write_bytes(b"x" * (1024 * 1024 + 1))
+            data = root / "input"
+            data.mkdir()
+            for i in range(MAX_FILES + 1):
+                (data / str(i)).touch()
+            start = recovery_snapshot(root, names)
+            self.assertEqual(start["reason"], "File count limit")
+            (root / "edited").write_text("upd")
+            (root / "gone").unlink()
+            (root / "new").write_text("data")
+            (root / "link").unlink()
+            (root / "link").symlink_to("same")
+            (root / "unrelated").write_text("outside the projection")
+            os.mkfifo(root / "fifo")
+            current = recovery_snapshot(root, names)
+            facts = resumption_digest.from_snapshots(start, current, History(), None)
+            self.assertEqual(facts["file_comparison"], "unavailable")
+            self.assertNotIn("changed_files_total", facts)
+            self.assertEqual(
+                facts["partial_outputs"],
+                dict(same="same_bytes", edited="modified", gone="deleted", new="added",
+                     missing="missing", link="unavailable", large="unavailable", fifo="unavailable"),
+            )
+            self.assertLessEqual(len(encoded(facts).encode()), MAX_BYTES)
+            facts = resumption_digest.from_snapshots({"status": "unavailable"}, current, History(), None)
+            self.assertNotIn("partial_outputs", facts)
+            for paths in [["../outside"], ["dir/link"], ["/etc/passwd"], names * 2]:
+                with self.assertRaises(ValueError):
+                    recovery_snapshot(root, paths)
+
+    def test_full_walk_at_start_and_unavailable_at_reset(self):
+        from pathlib import Path
+
+        from harness_lab.tools.run_checks import recovery_snapshot
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "report").write_text("same")
+            start = recovery_snapshot(root, ["report"])
+            self.assertEqual(start["status"], "captured")
+            (root / "other").symlink_to("report")
+            current = recovery_snapshot(root, ["report"])
+            facts = resumption_digest.from_snapshots(start, current, History(), None)
+            self.assertEqual(facts["comparison_unavailable"], {"current": "Nonregular snapshot entry"})
+            self.assertEqual(facts["partial_outputs"], {"report": "same_bytes"})
+            self.assertEqual(recovery_snapshot(root, []), snapshot(root, "."))
 
 
 if __name__ == "__main__":

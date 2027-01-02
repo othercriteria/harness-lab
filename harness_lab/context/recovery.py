@@ -402,6 +402,7 @@ class FreshContext:
 
     def bypass(self, timing, phase, reason="minimum remaining time"):
         self.decision = "bypassed"
+        self.bypass_reason = reason
         with self.artifact("fresh-context-bypassed").open("x") as stream:
             json.dump(
                 {

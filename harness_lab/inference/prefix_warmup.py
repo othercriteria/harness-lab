@@ -7,6 +7,7 @@ request to public fixture bytes and the selected recipe before using its cache.
 import argparse
 import hashlib
 import json
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -20,13 +21,62 @@ BYTE_CAP = 4 * 1024 * 1024
 TIMEOUT_SECONDS = 120
 
 
-def verify_scored_prefix(request, receipt, rendered):
+def _digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def render_evidence(request, rendered):
+    """Fingerprint the actual template request and one narrow diagnostic projection."""
+    # The scored turn can lower max_tokens after measuring available headroom.
+    other = {k: v for k, v in request.items() if k != "max_tokens"}
+    evidence = {
+        "render_request_sha256": _digest(json.dumps(request)),
+        "except_max_tokens_sha256": _digest(json.dumps(other)),
+        "prompt_sha256": _digest(rendered),
+    }
+    masked, count = re.subn(
+        r"(?m)^Current date: [0-9]{4}-[0-9]{2}-[0-9]{2}\.$",
+        "Current date: <date>.",
+        rendered,
+    )
+    if count == 1:
+        evidence["date_masked_sha256"] = _digest(masked)
+    return evidence
+
+
+def verify_scored_prefix(request, receipt, rendered, *, output=None):
     """Fail before generation if the scored public prompt differs from warm-up."""
     initial_request(request)
-    digest = hashlib.sha256(rendered.encode()).hexdigest()
-    if receipt.get("passed") is not True or digest != receipt.get("prompt_sha256"):
-        raise ValueError("Scored initial prompt does not match successful warm-up")
-    return {"prompt_sha256": digest, "matches_warmup": True}
+    scored = render_evidence(request, rendered)
+    digest = scored["prompt_sha256"]
+    if receipt.get("passed") is True and digest == receipt.get("prompt_sha256"):
+        return {"prompt_sha256": digest, "matches_warmup": True}
+
+    if receipt.get("passed") is not True:
+        reason = "unsuccessful warm-up"
+    elif "render_request_sha256" not in receipt:
+        reason = "render changed, historical input unavailable"
+    else:
+        if scored["render_request_sha256"] == receipt["render_request_sha256"]:
+            inputs = "identical request"
+        elif scored["except_max_tokens_sha256"] == receipt.get("except_max_tokens_sha256"):
+            inputs = "only max_tokens changed in request"
+        else:
+            inputs = "request inputs changed"
+        date_only = (
+            "date_masked_sha256" in scored
+            and scored["date_masked_sha256"] == receipt.get("date_masked_sha256")
+        )
+        reason = ("only Current date line changed in render" if date_only else "render changed") + f" ({inputs})"
+    if output is not None:
+        write_json(output / "prefix-warmup-match.json", {
+            "matches_warmup": False,
+            "reason": reason,
+            "warm": {k: receipt.get(k) for k in scored},
+            "scored": scored,
+            "private_renders": ["../prefix-warmup/01-apply-template.response.bin", "prefix-match.apply-template.response.json"],
+        })
+    raise ValueError(f"Scored initial prompt does not match successful warm-up: {reason}. See prefix-warmup-match.json")
 
 
 def scored_cache_usage(response):
@@ -176,7 +226,7 @@ def warm(request, post, *, max_generated_tokens=0):
     if type(retained) is not int or retained < 0 or retained > len(tokens):
         raise ValueError("Missing or invalid retained-prefix measurement")
     return {
-        "prompt_sha256": hashlib.sha256(rendered.encode()).hexdigest(),
+        **render_evidence(request, rendered),
         "tokens_sha256": hashlib.sha256(json.dumps(tokens).encode()).hexdigest(),
         "prompt_tokens": len(tokens),
         "verified_cached_tokens": retained,
