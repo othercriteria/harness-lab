@@ -1,0 +1,44 @@
+{
+  "issue": 556,
+  "base": "e13066198022b76cbb48e7b7c3bc5c1eb44025af",
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "Harbor startup regression tests"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "panel-bound controller receipt reader, viewer, UI and test repairs"
+    }
+  ],
+  "identity_source": "Frozen Delegate recipe and hosted session family",
+  "recipe": "apprentice-glimmer15-32k-low-dflash7-v1",
+  "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+  "weight_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+  "job_id": "137bc312399a479a93bb4bd26de0498a",
+  "package_id": "6b2152fbbf2663f91974ef6a540841ea93cebae291bb5c3b05c5f59344fc0ffa",
+  "snapshot_id": "f75b5af9f2ce71007a22161d1d9a967e1859d79b17e2ea7a82b7838b841f9740",
+  "artifact_sha256": "9295d5f99b0f40917880ccaaff0023652f209c7b30843f56455a64aa9aeacde5",
+  "admission": "outer_only_experimental",
+  "seed": 55601,
+  "task_seconds": 52.175,
+  "dispatch_seconds": 68.292,
+  "registered_checks": true,
+  "completion": "clean",
+  "cleanup_verified": true,
+  "review": {
+    "job_id": "137bc312399a479a93bb4bd26de0498a",
+    "package_id": "6b2152fbbf2663f91974ef6a540841ea93cebae291bb5c3b05c5f59344fc0ffa",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "001080bfbf753b8f4dfed716309e1746e97be4ea5d9c51ddb772e372868828f2",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "Use lock-only attempts with a matching panel, trial, session and profile, nonzero client exit and closed backend. Leave uncorroborated attempts pending and preserve terminal results. Direct invocations without controller receipts stay unknown.",
+    "verification": "The original registered suite and eight reviewed isolated tests passed. Replayed both same-name historical panels and exercised portable Harbor, Terminus and UI tests."
+  },
+  "repairs": "Separated overlapping symlink and path cases, used a genuinely pending second panel and a started config, removed unused setup and formatted the tests.",
+  "isolated_check_digests": {
+    "reviewed-startup": "bf69afa7a29628c9f05a9745d19e5ecb024c1bb68db93b957c961a0e10c95042"
+  },
+  "applied_manifest_sha256": "001080bfbf753b8f4dfed716309e1746e97be4ea5d9c51ddb772e372868828f2"
+}

@@ -1,25 +1,20 @@
 """Reconcile native Terminus-2 usage with one owned llama.cpp client interval."""
 
-import json
 import re
 from dataclasses import dataclass
 
 from harness_lab.observatory.costs import number
-from harness_lab.observatory.server import NAME
+from harness_lab.observatory.harbor_session import (
+    Unresolved,
+    owned_session,
+    read,
+    receipt,
+    require,
+)
 
 # Only the selected trace pays this cost. Never search a whole session for a match.
-MAX_RECEIPT = 256 * 1024
 MAX_INTERVAL = 4 * 1024 * 1024
 MAX_CALLS = 512
-
-
-class Unresolved(Exception):
-    """Only fixed explanations, never log excerpts, go to the browser."""
-
-
-def require(condition, reason):
-    if not condition:
-        raise Unresolved(reason)
 
 
 def count(value):
@@ -27,41 +22,14 @@ def count(value):
     return value
 
 
-def read(path):
-    require(not path.is_symlink() and path.is_file(), "Missing or unsafe receipt.")
-    with path.open("rb") as stream:
-        data = stream.read(MAX_RECEIPT + 1)
-    require(len(data) <= MAX_RECEIPT, "Receipt exceeds viewer limit.")
-    return data
-
-
-def receipt(path):
-    return json.loads(read(path))
-
-
 def interval(trial):
-    sampling = receipt(trial / "sampling.json")
+    sampling, session, launch = owned_session(trial)
+    require(sampling["runner"] == "terminus-2", "Unexpected runner.")
     backend = sampling["backend"]
-    label = backend["source"].removeprefix("sessions/").removesuffix("/server.log")
-    sessions = trial.parent.parent / "sessions"
-    require(
-        sampling["schema"] == "harbor-sampling-v1"
-        and sampling["runner"] == "terminus-2"
-        and trial.parent.name == "trials"
-        and NAME.fullmatch(label)
-        and backend["source"] == f"sessions/{label}/server.log"
-        and trial.name.endswith("-" + label)
-        and not sessions.is_symlink()
-        and not (sessions / label).is_symlink(),
-        "No owned server interval.",
-    )
-    session = sessions / label
-    launch = receipt(session / "launch.json")
     argv = launch["argv"]
     owner = receipt(session / "ready.json")["owner"]
     require(
-        launch["profile"] == sampling["profile"]
-        and isinstance(argv, list)
+        isinstance(argv, list)
         and all(
             isinstance(arg, str) and not arg.startswith(("-np", "--parallel="))
             for arg in argv
