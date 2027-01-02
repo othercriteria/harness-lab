@@ -326,6 +326,8 @@ The pinned reporter can group parameter values under one function name. In [port
 
 ### Track a benchmark run
 
+For a fresh QuixBugs or DABstep package queue, [freeze and run one pass](quixbugs.md#freeze-and-run-one-pass) to create the declaration automatically.
+
 A Harbor panel can contain unrelated experiments. To track a planned Worker queue in one panel, bind its existing `freeze.json` once. Choose a short scope label that explains the selection. You can do this before dispatch or retrospectively on an intact freeze. The label alone cannot establish when the plan was written.
 
 ```sh

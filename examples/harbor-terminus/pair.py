@@ -93,6 +93,8 @@ def run(
     worker_preloop_recovery=None,
     worker_paragraph_copies=None,
     also_worker_task=(),
+    trial_label=None,
+    check_trial=None,
 ):
     from harness_lab.inference.endpoint import owned_listener, process_identity
     from harness_lab.inference.recovery_policy import (
@@ -163,6 +165,10 @@ def run(
         raise ValueError("Unknown Harbor agent")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", label):
         raise ValueError("Use a fresh lowercase session label with optional hyphens")
+    if trial_label is None:
+        trial_label = label
+    elif single_runner != "worker" or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", trial_label):
+        raise ValueError("Expected a Worker queue label")
     schedule = [(task, agent) for task in ORIGINAL]
     timing = agent == "timing" or single_task
     followup = agent == "followup" or timing
@@ -175,7 +181,7 @@ def run(
                 root / "build" / task / "images.json"
             ).is_file():
                 raise ValueError(f"Missing prepared Worker task: {task}")
-            if (root / "trials" / f"h79-{task}-{label}").exists():
+            if (root / "trials" / f"h79-{task}-{trial_label}").exists():
                 raise ValueError(f"Trial already exists for {task} and {label}")
     elif single_task:
         runners = (single_runner,) if single_runner else ("worker", "terminus-2")
@@ -249,6 +255,7 @@ def run(
             {
                 "profile": worker_profile,
                 "schedule": schedule,
+                **({"trial_label": trial_label} if trial_label != label else {}),
                 "gpu_lease": gpu_lease_identity(lease.fileno()),
                 "registered_sampling": profile["sampling"],
                 "argv": argv,
@@ -289,7 +296,7 @@ def run(
             client_env = client_environment(client_env, accounting, owner)
             for task, agent in schedule:
                 prefix = {"worker": "h79", "terminus-2": "h78", "pi": "h121", "mini": "h549", **dict.fromkeys(CLIENTS, "h549")}[agent]
-                name = f"{prefix}-{task}-{label}"
+                name = f"{prefix}-{task}-{trial_label}"
                 if not owned_listener(identity, port):
                     raise RuntimeError("Owned backend listener disappeared")
                 log_name = name if followup else task
@@ -317,6 +324,8 @@ def run(
                 result = json.loads(
                     (root / "trials" / name / "result.json").read_text()
                 )
+                if check_trial is not None:
+                    check_trial(task, name, output)
                 failure = result.get("exception_info")
                 graded_limits = {"AgentTimeoutError"}
                 if agent == "terminus-2" and worker_profile == QWEN_PROFILE:

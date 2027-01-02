@@ -38,13 +38,26 @@ def owned_session(trial):
         and trial.parent.name == "trials"
         and NAME.fullmatch(label)
         and backend["source"] == f"sessions/{label}/server.log"
-        and trial.name.endswith("-" + label)
+        and label not in (".", "..")
         and not sessions.is_symlink()
         and not (sessions / label).is_symlink(),
         "No owned server interval.",
     )
     session = sessions / label
     launch = receipt(session / "launch.json")
+    # A resumed Worker batch retains the frozen trial names under a new server.
+    if "trial_label" in launch:
+        slot = launch["trial_label"]
+        require(
+            isinstance(slot, str) and NAME.fullmatch(slot)
+            and any(
+                runner == "worker" and trial.name == f"h79-{task}-{slot}"
+                for task, runner in launch["schedule"]
+            ),
+            "Trial absent from resumed schedule.",
+        )
+    else:
+        require(trial.name.endswith("-" + label), "Trial label mismatch.")
     require(
         launch["profile"] == sampling["profile"]
         and isinstance(launch["profile"], str)

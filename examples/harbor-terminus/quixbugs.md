@@ -11,34 +11,36 @@ uv sync --locked
 example="$PWD/examples/harbor-terminus"
 export HARBOR_SMOKE_ROOT="$LOCAL_HARNESS_ROOT/research/my-quixbugs-python"
 poe harbor-prepare-suite "$HARBOR_SMOKE_ROOT" --quixbugs-python
-mapfile -t tasks < <(python -BS - "$HARBOR_SMOKE_ROOT/preparation/plan.json" <<'PYTHON'
-import json, sys
-with open(sys.argv[1]) as source:
-    for task, pin in json.load(source)["packages"]:
-        print(task)
-PYTHON
-)
-test "${#tasks[@]}" -eq 40
 ```
 
-The suite command stages the controller and package cache once. One lane runs by default. Add `--jobs 2` through `--jobs 4` if the host has room for parallel Docker builds and independent controls. For a smaller rehearsal, replace `--quixbugs-python` with an ordered list such as `quix-gcd quix-to-base` and adjust the expected count. You can also specify the supported DABstep aliases with their [required data preparation](dabstep.md).
+The suite command stages the controller and package cache once. One lane runs by default. Add `--jobs 2` through `--jobs 4` if the host has room for parallel Docker builds and independent controls. For a smaller rehearsal, replace `--quixbugs-python` with an ordered list such as `quix-gcd quix-to-base`. You can also specify the supported DABstep aliases with their [required data preparation](dabstep.md).
 
 Use one operator and one private panel root. Restart with the same selection to recheck completed tasks and start untouched ones. A failed task retains its logs in `preparation/TASK/` and its control attempts in `trials/`. After an interruption, check that the owner and its children exited and any containers were cleaned up before adding `--retry-incomplete`. This moves unfinished build and preparation directories into a uniquely named archive for that task. It never replaces a published `ready.json`. Changed completed evidence or a different plan requires investigation and a fresh root.
 
 Each `preparation/TASK/ready.json` includes an `evidence` object with the package pin, control result hashes, common prepared checksum, file hashes and image bindings. The command validates recorded receipts. It cannot establish that Docker still holds those images. Before dispatch, review the evidence, pin the remaining runner inputs and check current image bindings. Preparation ends before freezing and cannot resume in a frozen or scored panel.
 
-With an existing queue freeze, [track the Python selection](README.md#track-a-benchmark-run) separately from all 80 packages in the dataset.
+### Freeze and run one pass
 
-The [package pins](overlays.toml) are ordered by the SHA-256 of each short name including `python-`. Review all three controls per task before loading the model. For the first group, use this final command inside the [restoring GPU transaction](README.md#run-one-warm-attempt-per-task) with a fresh label. Size the outer guards for all five agent and verifier allowances plus setup and cleanup. The single-task example’s timeouts are too short for the worst case.
+Review the three controls for each task and choose a registry-sampled Worker profile. A pass uses one dataset, profile and seed. The preparation order determines the queue. The default groups five distinct tasks per backend launch. Each gets a separate prompt warm-up, workspace and verifier.
 
-```bash
-"$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" "$label" "${tasks[0]}" worker \
-  --profile muse-glimmer-15-int4-b13494-32k-low-dflash7 --seed 47503 \
-  --also-worker-task "${tasks[1]}" --also-worker-task "${tasks[2]}" \
-  --also-worker-task "${tasks[3]}" --also-worker-task "${tasks[4]}"
+```sh
+poe harbor-suite "$HARBOR_SMOKE_ROOT" freeze --scope "QuixBugs · Python" \
+  --profile muse-glimmer-15-int4-b13494-32k-low-dflash7 --seed 47503 --group-size 5
+poe harbor-suite "$HARBOR_SMOKE_ROOT" check
+poe harbor-benchmark "$HARBOR_SMOKE_ROOT"
 ```
 
-Continue in groups of five with fresh labels. If a group stops, reconcile the schedule in `sessions/<label>/launch.json` with the per-task results and cleanup receipts before scheduling untouched tasks. Keep failures and distinguish retries. Each task has its own scores and a byte range in the server log for auditing sampling.
+Freezing creates `freeze.json` and an [Observatory declaration](README.md#track-a-benchmark-run). The check reads the installed client, prepared task digests, CPU controls, Docker image IDs, selected recipe and adapter files. It also reconciles any prior attempts. Both commands assume a trusted operator directory. Keep the checkout and controller unchanged until the pass ends. The controller check compares installed versions to the requirements lock. It cannot detect local edits inside installed libraries.
+
+Inside the [restoring GPU transaction](README.md#run-one-warm-attempt-per-task), replace the final `pair.py` invocation with the following command. Increase the outer guards to cover all selected agent and verifier allowances, setup and cleanup. Alternatively limit the number of tasks per transaction.
+
+```sh
+"$py" -B "$example/suite_dispatch.py" "$HARBOR_SMOKE_ROOT" run --max-tasks 2
+```
+
+Omit `--max-tasks` to dispatch every remaining slot. A limit stops between tasks. The [Maintainer stop](README.md#stop-one-worker-and-let-harbor-grade-it) still targets a single Worker. After shutdown and restoration, run `check` again. If the remaining count matches your expectation, repeat the guarded command with fresh outer receipt paths. A resumed group keeps the original trial IDs and records its own launch, log and closure in a new session directory.
+
+A verified prefix includes valid zeros and can include graded timeouts. None of these triggers a retry. A missing server closure, partial client start, unexpected attempt, invalid reward or inconsistent receipt blocks continuation. Investigate the original evidence and reconcile any active resources before starting another transaction. Use a separate panel for an explicit retry. Keep the original failure and account for both attempts.
 
 ## All 40 Python tasks
 
