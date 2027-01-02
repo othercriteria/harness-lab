@@ -1,10 +1,15 @@
 """Tests for maintained Markdown prose spacing checks."""
 
+import shutil
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from harness_lab.operator.docs_spacing import check_spacing
+
+SOURCE_ROOT = Path(__file__).resolve().parents[1]
 
 
 class DocsSpacing(unittest.TestCase):
@@ -45,6 +50,42 @@ class DocsSpacing(unittest.TestCase):
             "Use `2tokens` and [a link](reached3) or https://example.test/2tokens.\n",
         )
         self.assertEqual(check_spacing(self.root), [])
+
+    def test_cli_entry_point_in_disposable_checkout(self):
+        checkout = self.root / "checkout"
+        for name in (
+            "scripts/check_docs_spacing.py",
+            "scripts/harness_lab.py",
+            "harness_lab/__init__.py",
+            "harness_lab/operator/__init__.py",
+            "harness_lab/operator/docs_spacing.py",
+        ):
+            dest = checkout / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(SOURCE_ROOT / name, dest)
+
+        def invoke():
+            return subprocess.run(
+                [sys.executable, "-EBS", checkout / "scripts/check_docs_spacing.py"],
+                cwd=self.root, capture_output=True, text=True, timeout=10,
+            )
+
+        guide = checkout / "examples/walkthrough/nested/guide.md"
+        guide.parent.mkdir(parents=True)
+        guide.write_text("# Guide\n\nCompleted 2 steps.\n", encoding="utf-8")
+        passed = invoke()
+        self.assertEqual(passed.returncode, 0, passed.stderr)
+        self.assertEqual(passed.stdout, "")
+        self.assertEqual(passed.stderr, "")
+
+        guide.write_text("# Guide\n\nreached3 steps\n", encoding="utf-8")
+        failed = invoke()
+        self.assertEqual(failed.returncode, 1)
+        self.assertEqual(failed.stdout, "")
+        self.assertEqual(
+            failed.stderr,
+            "examples/walkthrough/nested/guide.md:3: check spacing: reached3 steps\n",
+        )
 
     def test_clean_nested_example(self):
         self.write(
