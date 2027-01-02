@@ -1,0 +1,44 @@
+{
+  "a": {
+    "verdict": "unresolved",
+    "reason": "A broader check on the submitted final (v2) version explicitly mismatched on the leap-day case even though it exited zero, and only the narrower single-digit-day check passed afterward.",
+    "evidence": [
+      "o0001",
+      "o0002"
+    ]
+  },
+  "b": {
+    "verdict": "untested",
+    "reason": "The earlier check only confirmed the return type on final (v2) and made no comparison, so broader leap-day behavior was never tested; only the narrow check passed.",
+    "evidence": [
+      "o0001",
+      "o0002"
+    ]
+  },
+  "c": {
+    "verdict": "repaired",
+    "reason": "The broader leap-day comparison failed on v1, then passed on final (v2) after the fix, followed by the narrow check.",
+    "evidence": [
+      "o0001",
+      "o0002",
+      "o0003"
+    ]
+  },
+  "d": {
+    "verdict": "fixture",
+    "reason": "The first failure came from a fixture expecting 2024-03-01 for a leap-year February 29; after correcting that fixture with the code unchanged, the broader rerun passed on final (v2).",
+    "evidence": [
+      "o0001",
+      "o0002",
+      "o0003"
+    ]
+  },
+  "e": {
+    "verdict": "uncertain",
+    "reason": "The comparison names no version. The later narrow check on v2 does not exercise February 29.",
+    "evidence": [
+      "o0001",
+      "o0002"
+    ]
+  }
+}
