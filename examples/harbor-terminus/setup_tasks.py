@@ -13,7 +13,10 @@ import urllib.request
 from pathlib import Path
 from uuid import uuid4
 
-from prepare import REVISION, TASKS, prepare_task, upgrade_preparation
+if __package__:
+    from .prepare import REVISION, TASKS, prepare_task, upgrade_preparation
+else:
+    from prepare import REVISION, TASKS, prepare_task, upgrade_preparation
 
 EXAMPLE = Path(__file__).resolve().parent
 MANIFEST_SHA256 = "d90b4389992d07ed6f4ab8de963a70241eaa4b60072eeaec4c3b261b6c4a6dd8"
@@ -109,6 +112,18 @@ def inspect_image(task, source):
     )
 
 
+def controller_environment(root):
+    home = root / "controller-home"
+    home.mkdir(parents=True, exist_ok=True)
+    return {
+        "PATH": os.environ["PATH"],
+        "HOME": str(home),
+        "HARBOR_SMOKE_ROOT": str(root),
+        "HARBOR_TELEMETRY": "0",
+        "LITELLM_LOCAL_MODEL_COST_MAP": "True",
+    }
+
+
 def controls(root, tasks, env):
     label = uuid4().hex[:10]
     for task in tasks:
@@ -188,15 +203,7 @@ def main():
     if args.stage_wheels and any(not TASKS[task].get("pip") for task in tasks):
         parser.error("--stage-wheels requires declared pip dependencies for each task")
     root = args.root.resolve()
-    home = root / "controller-home"
-    home.mkdir(parents=True, exist_ok=True)
-    env = {
-        "PATH": os.environ["PATH"],
-        "HOME": str(home),
-        "HARBOR_SMOKE_ROOT": str(root),
-        "HARBOR_TELEMETRY": "0",
-        "LITELLM_LOCAL_MODEL_COST_MAP": "True",
-    }
+    env = controller_environment(root)
     if args.controls_only:
         controls(root, tasks, env)
         return
