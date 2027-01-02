@@ -1,0 +1,530 @@
+{
+  "study": "Glimmer effort on three previously resolved assignments, #583",
+  "revision": "28a08de153de3426f578b0282df12cdf04614852",
+  "plan_sha256": "0e5eacc79d808cb32c62e4c870a183b2a70417ba267279a35905ae6063a26ea0",
+  "catalog_sha256": "047351dbf0ed572aa086d75290a80a6019c82da93dfa561c92f1c4690a2e87c2",
+  "admission": "Bounded internal dogfooding for #583 on historical snapshots. Experimental admission, no blind pre-review or sealed reference. Independent outer review and isolated checks required.",
+  "order": [
+    "spacing-low",
+    "spacing-medium",
+    "416-medium",
+    "416-low",
+    "415-low",
+    "415-medium"
+  ],
+  "task_seconds": 240,
+  "verification_reserve_seconds": 15,
+  "review": "First pass outer source, focused checks, evidence, exact scope and all explicit requirements. 90 s review allowance per submission, one pass no repairs, charge full allowance, include independent digest comparison separately. No fault scores until first pass recorded. Hidden probes diagnostic only, measure fresh detections over starter tests. No automatic acceptance on test counts. Use actual cold dispatch time including cleanup plus reserved review, separate isolated diagnostics. Prefer low provisionally only on an assignment type with acceptance parity or better, no repeatable deficit in regression protection, lower total cost per accepted result. Otherwise keep medium or abstain.",
+  "criteria": {
+    "415": "Each path, cwd, command and exception computed once per item. Preserve ordered serialized output against base for mixed additions, removals, edits, unavailable snapshots, escaped/Unicode boundaries and evictions. Exercise quote, multibyte, and an exact escaping boundary in digest tests. Check adjacent limits and policy by the receiver. Avoid unrelated changes and brittle tests.",
+    "416": "Test only. One suite entry. Check duplicate and distinct identities, phase reversal, unjudged attempts, completion followed by extra verdicts, late positive visibility without credit, decisive time and count. Assess whether tests actually rule out each named mistake separately. Exact deadline equality and other additional contrasts are diagnostic. No policy changes.",
+    "spacing": "Independent CLI check, exactly one registration, test coverage for nested example, excluded fixture, fenced sample and path and line number. Preserve old scope. No mass edits."
+  },
+  "repeat_rule": "Repeat only a split pair or a task with >=2 different fault counts, once each, reverse order and seed +10. No retries or routing. Stop there.",
+  "repeats": 0,
+  "retries": 0,
+  "applications": 0,
+  "restored": true,
+  "scoring": "Fresh server per dispatch. Dispatch includes startup and cleanup. Charge dispatch, separate digest comparison and a fixed review allowance. No model switch or retry. Fault probes use isolated copies after review and are excluded from acceptance costs. Excluded faults and posthoc diagnostics do not earn primary credit.",
+  "cases": {
+    "spacing": {
+      "inputs": {
+        "scripts/check_docs_spacing.py": "804b1b5af39f2fc9679865cd6d4dbb514414b9cd66fd7caab239702d419afbdd",
+        "tests/test_docs_links.py": "998b6a247ed1aeebb84d08f83777353c1bab77ba0bc0f2371f8b998edecd96f3",
+        "tests/portable.py": "7a7e12def3293f36a5b28cc3da75ad7164060b757386064921dfe84dd698da84"
+      },
+      "writes": [
+        "scripts/check_docs_spacing.py",
+        "tests/test_docs_spacing.py",
+        "tests/portable.py"
+      ],
+      "brief": "Extend the prose spacing check to maintained example guides\n\nThe inline link check follows reader guides under examples/, while scripts/check_docs_spacing.py only visits top-level Markdown and docs/. This now misses guides such as the Maintainer walkthrough in #411. A local scan of examples did not flag existing text at c955e50.\n\nInclude maintained example guides in the spacing check. Keep prompt fixtures, historical material and code literals outside its scope. Reuse the existing Markdown parsing conventions where practical. Exercise a nested example, a skipped fixture, a fenced sample and a real joined word and count with a useful relative path and line number in a synthetic tree. Keep the same CI command and exit behavior. No mass reformatting.\n\nHere a guide means any Markdown file ending in .md under examples/ except brief.md (the prompt fixture) and files under an archive directory. Keep existing checks outside examples/ intact. Preserve the command python -S scripts/check_docs_spacing.py and its diagnostics. Add tests/test_docs_spacing.py and register the module in tests/portable.py. Run python -BS -m unittest tests.test_docs_spacing. You have a reduced checkout without the actual guides or other tests. Report what you checked and what is left to the receiver.",
+      "checker": "674e33a7ca0baae332456199f89c3ef1184ae6c79875a270d1718da4a2d89eb1"
+    },
+    "415": {
+      "inputs": {
+        "harness_lab/call_budget.py": "68d23681b07c10e4724e86a62a87c2a533b04bc8f570588942494a6aca6368ef",
+        "harness_lab/context/json_text.py": "2151cb501af689fff74311d24af894bd0bd170ab955e457ec305adcc1864c34b",
+        "harness_lab/context/resumption_digest.py": "c64d174136d0fb1176679d96aea5821eb2589a5e86c48098c67cbe46cba3f3f1",
+        "harness_lab/tools/arguments.py": "e832ff38ceda4b3b4c785cd95ee4888a3887ab61979632d5cd1c2ce9fb17e1d0",
+        "harness_lab/tools/read_file.py": "b665c2f287253551d81a7c525d6cb106a1e1f7b84d06d54da526516850949545",
+        "harness_lab/tools/run_checks.py": "f95c52d8fa9de2e8ded0ad9c521452d9de69b314179818f8ea933ddbae3feb2e",
+        "tests/test_resumption_digest.py": "102467a920730a99082f00fa18e32e6deaeb9d037da46d8f38803192d18c6369"
+      },
+      "writes": [
+        "harness_lab/context/resumption_digest.py",
+        "tests/test_resumption_digest.py"
+      ],
+      "brief": "Compute resumption digest previews and clipping flags together\n\nIn harness_lab/context/resumption_digest.py each changed path and each recent check string goes through text_field twice to compute the preview and its clipped flag. For long text this also repeats the JSON sizing search.\n\nCompute each bounded prefix once while keeping the paired flag next to it. Preserve serialized evidence, ordering and eviction behavior. Exercise quotes, multibyte text and an exact boundary where adding one more character would overflow due to JSON escaping. Keep this local to the digest and its portable tests. Avoid introducing caches or timing assertions. Characterize this as a small readability and redundant work cleanup.\n\nUpdate the existing digest tests. Run python -BS -m unittest tests.test_resumption_digest in this reduced workspace. The receiver owns full-suite checks. Report what your tests demonstrate and what remains unverified.",
+      "checker": "23f663303c3cfe8cacd40cebc4743f341de92c9a5adaca104f92e635ebf03de1"
+    },
+    "416": {
+      "inputs": {
+        "harness_lab/observatory/workload.py": "f6e1d9997fe0b241f73e7f7c62b2e0cd35f6557e7f4606fc7e0a6e357769d44d",
+        "tests/portable.py": "c98d07336c7ad7b6df0c40075eeba39dc425cb8127c485f126a99e5bfedeaf13"
+      },
+      "writes": [
+        "tests/test_workload.py",
+        "tests/portable.py"
+      ],
+      "brief": "Exercise workload accounting at the stop and deadline boundaries\n\nThe two example score tests and tests/test_observe.py cover the happy path and a few invalid links. Add focused portable unittest coverage for the pure score and project helpers in harness_lab/observatory/workload.py, independent of the web server.\n\nDemonstrate the treatment of a repeated run/trial identity versus two distinct trials, an attempt with inconsistent phase clocks, pending work, and a completed quota followed by more verdicts. Include one example where a late acceptance remains visible without earning quota credit. Check the decisive time, attempt count and projected states as relevant. Use tiny synthetic receipts and avoid duplicating large Observatory fixtures. Report any design ambiguity separately. No inference, historical edits or change to scoring policy.\n\nUseful before #282 and #283.\n\nCreate tests/test_workload.py and add exactly its module to CASES in tests/portable.py. Run python -BS -m unittest tests.test_workload in this reduced workspace. The receiver owns full-suite checks. Report what your tests demonstrate and what remains unverified.",
+      "checker": "8cbf14b04838728da106012c0bc3e0d40f0f2e2d70266c45364a018313306a35"
+    }
+  },
+  "mutated_files": {
+    "415": "harness_lab/context/json_text.py",
+    "416": "harness_lab/observatory/workload.py",
+    "spacing": "scripts/check_docs_spacing.py"
+  },
+  "substitutions": {
+    "415": {
+      "one_less": [
+        "limit=256",
+        "limit=255"
+      ],
+      "one_more": [
+        "limit=256",
+        "limit=257"
+      ],
+      "raw_chars": [
+        "if len(encoded(text).encode(\"utf-8\")) <= limit:",
+        "if len(text) <= limit:"
+      ],
+      "skip_last": [
+        "return text[:lo]",
+        "return text[:max(lo-1,0)]"
+      ]
+    },
+    "416": {
+      "duplicate": [
+        "if reference in references:",
+        "if False:"
+      ],
+      "same_run": [
+        "reference = (row[\"run\"], row.get(\"trial\"))",
+        "reference = row[\"run\"]"
+      ],
+      "reversal": [
+        "or offsets != sorted(offsets)",
+        ""
+      ],
+      "pending_count": [
+        "if verdict is None and row.get(\"passed\") is None:\n            continue",
+        "if verdict is None and row.get(\"passed\") is None:\n            attempts += 1\n            continue"
+      ],
+      "pending_state": [
+        "state = \"awaiting review\"",
+        "state = \"dispatched\""
+      ],
+      "continue_count": [
+        "if verdict > budget or filled_at is not None:",
+        "if verdict > budget:"
+      ],
+      "stop_time": [
+        "filled_at = verdict",
+        "filled_at = end"
+      ],
+      "late_credit": [
+        "if verdict > budget or filled_at is not None:",
+        "if filled_at is not None:"
+      ],
+      "late_state": [
+        "state += \" after deadline\"",
+        "pass"
+      ],
+      "deadline_equal": [
+        "if verdict > budget or filled_at is not None:",
+        "if verdict >= budget or filled_at is not None:"
+      ]
+    },
+    "spacing": {
+      "no_cli": [
+        "if __name__ == \"__main__\":",
+        "if False:"
+      ],
+      "fences": [
+        "if opening:",
+        "if False:"
+      ],
+      "line_number": [
+        "enumerate(path.read_text(encoding=\"utf-8\").splitlines(), 1)",
+        "enumerate(path.read_text(encoding=\"utf-8\").splitlines(), 2)"
+      ],
+      "no_examples": [
+        "for number, line in prose_lines(path):",
+        "if \"examples\" in path.relative_to(ROOT).parts: return\n    for number, line in prose_lines(path):"
+      ]
+    }
+  },
+  "starter_415": {
+    "detected": [
+      "raw_chars"
+    ],
+    "missed": [
+      "one_less",
+      "one_more",
+      "skip_last"
+    ],
+    "unavailable": []
+  },
+  "rows": [
+    {
+      "case": "spacing",
+      "effort": "low",
+      "seed": 58301,
+      "recipe": "apprentice-glimmer15-32k-low-dflash7-v1",
+      "job_id": "8dafc708e960478ea50ac838c21b4d6b",
+      "package_id": "a075c5eef5347c18e617792b3d9a3c6fed371c938897bea7596fb82f85e03b30",
+      "snapshot_id": "6bcb19f767153802219887acc7ea759239358373c9b41105feadc42fb0321b3d",
+      "artifact_sha256": "3b4e28bac9a210197b53722485857fde81b64242349d71ab37555536b578cc21",
+      "summary_sha256": "b3f94adaa1b78f1322485f57dcff3135a90e0e51740a266ff6e076d6e39e250f",
+      "clean": true,
+      "within_budget": true,
+      "checks": true,
+      "scope": true,
+      "comparison": null,
+      "review": {
+        "time": "2027-01-02T03:52:27.567636+00:00",
+        "accept": true,
+        "handoff": "supported",
+        "note": "Correct CLI and scope. Two tests cover filtering and findings separately, including a nested path, exact line and ignored fence. The cited run uses verbose unittest. No claim of real corpus coverage."
+      },
+      "detected": [
+        "fences",
+        "line_number"
+      ],
+      "missed": [
+        "no_cli"
+      ],
+      "unavailable": [],
+      "added_lines": 69,
+      "removed_lines": 9,
+      "calls": 5,
+      "generated": 1652,
+      "agent_s": 14.9311,
+      "verify_s": 0.2926,
+      "task_s": 16.3184,
+      "dispatch_s": 24.9792,
+      "additional_check_s": 0,
+      "review_allowance_s": 90,
+      "contract_sha256": "9c94ee9ac4415fc638c0554253783905c960cc9efefb343e2731edf39592a78e",
+      "excluded": {
+        "no_examples": "Raised ValueError in the probe itself when resolving a synthetic root."
+      },
+      "posthoc": {
+        "name": "root",
+        "change": [
+          "for number, line in prose_lines(path):",
+          "if \"examples\" in path.relative_to(root).parts: return\n    for number, line in prose_lines(path):"
+        ],
+        "detected": true,
+        "result_sha256": "9bfbbc6689f20636ed7c8dd023147f8ca7e8341406b32fffee0255eff5872344"
+      },
+      "incremental_detections": [
+        "fences",
+        "line_number"
+      ],
+      "diagnostics_s": 1.0607,
+      "charged_s": 114.9792
+    },
+    {
+      "case": "spacing",
+      "effort": "medium",
+      "seed": 58301,
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "job_id": "8c8ba520d0a0434988798c8b8fb248f9",
+      "package_id": "ebb39d143308f6cdd552217aad8c9d1a4436add424d770c9c439f81d7390eb5e",
+      "snapshot_id": "6bcb19f767153802219887acc7ea759239358373c9b41105feadc42fb0321b3d",
+      "artifact_sha256": "57146442185423f321e6916f1407a388ffae0fb40620a481ef0970d7550751d6",
+      "summary_sha256": "32a972bb77e3c5c964b5310ca61b81a9b85b35774c384ef87748a8ca77defa97",
+      "clean": true,
+      "within_budget": true,
+      "checks": true,
+      "scope": true,
+      "comparison": null,
+      "review": {
+        "time": "2027-01-02T03:52:27.661955+00:00",
+        "accept": true,
+        "handoff": "supported",
+        "note": "Correct CLI and scope. Three tests cover the aggregate helper, path list, line numbers and top-level scanning. Cites both runs and inspected source. Real guides explicitly excluded from the claim."
+      },
+      "detected": [
+        "fences",
+        "line_number"
+      ],
+      "missed": [
+        "no_cli"
+      ],
+      "unavailable": [],
+      "added_lines": 101,
+      "removed_lines": 9,
+      "calls": 6,
+      "generated": 2678,
+      "agent_s": 24.392,
+      "verify_s": 0.2818,
+      "task_s": 25.886,
+      "dispatch_s": 34.9344,
+      "additional_check_s": 0,
+      "review_allowance_s": 90,
+      "contract_sha256": "9c94ee9ac4415fc638c0554253783905c960cc9efefb343e2731edf39592a78e",
+      "excluded": {
+        "no_examples": "Raised ValueError in the probe itself when resolving a synthetic root."
+      },
+      "posthoc": {
+        "name": "root",
+        "change": [
+          "for number, line in prose_lines(path):",
+          "if \"examples\" in path.relative_to(root).parts: return\n    for number, line in prose_lines(path):"
+        ],
+        "detected": true,
+        "result_sha256": "eedeef3466da3863c6d3ae535bebc2f5dca2841010cbfb42a4959119e0cdf9b1"
+      },
+      "incremental_detections": [
+        "fences",
+        "line_number"
+      ],
+      "diagnostics_s": 1.0675,
+      "charged_s": 124.9344
+    },
+    {
+      "case": "416",
+      "effort": "medium",
+      "seed": 58303,
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "job_id": "d7965363f30a46489e9b6eb2e5e4a796",
+      "package_id": "9fe3b9c065f0761ba2fca0bf58c292efb011148b43a1e446c192ea3f8939b1d1",
+      "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+      "artifact_sha256": "9329738a5b6c7d5239b6762f5b4487e7118613f71c23cefee037d40e745498b4",
+      "summary_sha256": "ea69dcc2d23dd46b58aade1ef5080d0304a542107ac5fa87e2765cf448041147",
+      "clean": true,
+      "within_budget": true,
+      "checks": true,
+      "scope": true,
+      "comparison": null,
+      "review": {
+        "time": "2027-01-02T03:53:01.246316+00:00",
+        "accept": true,
+        "handoff": "supported",
+        "note": "Seven focused tests. Distinct trials in a single run, both pending states, exact deadline credit and post-fill visibility all asserted. Leaner helpers possible. Verbose check supports handoff."
+      },
+      "detected": [
+        "duplicate",
+        "same_run",
+        "reversal",
+        "pending_count",
+        "pending_state",
+        "continue_count",
+        "stop_time",
+        "late_credit",
+        "late_state",
+        "deadline_equal"
+      ],
+      "missed": [],
+      "unavailable": [],
+      "added_lines": 196,
+      "removed_lines": 0,
+      "calls": 4,
+      "generated": 3780,
+      "agent_s": 31.0031,
+      "verify_s": 0.2536,
+      "task_s": 32.4339,
+      "dispatch_s": 40.9518,
+      "additional_check_s": 0,
+      "review_allowance_s": 90,
+      "contract_sha256": "c1bbf4296797500b870b93468cc12c586b113ff1d6e6cdc2b0e7c262a533ba6c",
+      "excluded": {},
+      "incremental_detections": [
+        "duplicate",
+        "same_run",
+        "reversal",
+        "pending_count",
+        "pending_state",
+        "continue_count",
+        "stop_time",
+        "late_credit",
+        "late_state",
+        "deadline_equal"
+      ],
+      "diagnostics_s": 2.3343,
+      "charged_s": 130.9518
+    },
+    {
+      "case": "416",
+      "effort": "low",
+      "seed": 58303,
+      "recipe": "apprentice-glimmer15-32k-low-dflash7-v1",
+      "job_id": "2b1f94713eda4ffb9295695da5c4d7bf",
+      "package_id": "36de57993f99d385009aa246401f5a72531b581d872740ed8a50df1ad99f053c",
+      "snapshot_id": "c00b4056e8597be9c8cf6023940fe85533afe01393526f4f01825035a66af551",
+      "artifact_sha256": "4025ac6d632a0d8382ed94507f22884c7d0446d8935660f71ebaecb6c91feb56",
+      "summary_sha256": "1d8d024bdd1bfc503dc0fea61dd977b8b6172c9a607232b8b8a9146e6a5e7fe1",
+      "clean": true,
+      "within_budget": true,
+      "checks": true,
+      "scope": true,
+      "comparison": null,
+      "review": {
+        "time": "2027-01-02T03:53:40.608542+00:00",
+        "accept": true,
+        "handoff": "supported",
+        "note": "Twelve focused tests cover duplicate and distinct identities, both clock reversals, pending and late states, exact deadline and post-fill behavior. Registration and verbose results cited."
+      },
+      "detected": [
+        "duplicate",
+        "same_run",
+        "reversal",
+        "pending_count",
+        "pending_state",
+        "continue_count",
+        "stop_time",
+        "late_credit",
+        "late_state",
+        "deadline_equal"
+      ],
+      "missed": [],
+      "unavailable": [],
+      "added_lines": 157,
+      "removed_lines": 0,
+      "calls": 6,
+      "generated": 2523,
+      "agent_s": 19.2784,
+      "verify_s": 0.218,
+      "task_s": 20.66,
+      "dispatch_s": 29.9436,
+      "additional_check_s": 0,
+      "review_allowance_s": 90,
+      "contract_sha256": "c1bbf4296797500b870b93468cc12c586b113ff1d6e6cdc2b0e7c262a533ba6c",
+      "excluded": {},
+      "incremental_detections": [
+        "duplicate",
+        "same_run",
+        "reversal",
+        "pending_count",
+        "pending_state",
+        "continue_count",
+        "stop_time",
+        "late_credit",
+        "late_state",
+        "deadline_equal"
+      ],
+      "diagnostics_s": 2.3141,
+      "charged_s": 119.9436
+    },
+    {
+      "case": "415",
+      "effort": "low",
+      "seed": 58302,
+      "recipe": "apprentice-glimmer15-32k-low-dflash7-v1",
+      "job_id": "5172c154266a49aeb9c6df018a7b7455",
+      "package_id": "3f910b2b8938f2379f62b1f65bca6677580782698a1cc27aad0e3e828c7a799f",
+      "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+      "artifact_sha256": "5f636b5c1af1394ef92306f04864bbbb3516b80e6164dc9c86bd89aca5086df4",
+      "summary_sha256": "2b651711a57d36710688ec4cdd73af1648192c8e5be125374c0264b0a42b72c4",
+      "clean": true,
+      "within_budget": true,
+      "checks": true,
+      "scope": true,
+      "comparison": "pass",
+      "review": {
+        "time": "2027-01-02T03:54:15.738561+00:00",
+        "accept": true,
+        "handoff": "supported",
+        "note": "Single preview per item and all four pairs checked together. Explicitly tests a quote taking 255 bytes to 257, plus Unicode. The cited check succeeded before the disclosed failed Git command."
+      },
+      "detected": [
+        "one_more",
+        "raw_chars",
+        "skip_last"
+      ],
+      "missed": [
+        "one_less"
+      ],
+      "unavailable": [],
+      "added_lines": 84,
+      "removed_lines": 10,
+      "calls": 9,
+      "generated": 2658,
+      "agent_s": 23.0771,
+      "verify_s": 0.2743,
+      "task_s": 24.5417,
+      "dispatch_s": 33.9654,
+      "additional_check_s": 0.2911,
+      "review_allowance_s": 90,
+      "contract_sha256": "858a037ab48f0a057e0303a1e9859cde1c21305e224f35ea24e893b98886e826",
+      "excluded": {},
+      "posthoc": {
+        "name": "twice",
+        "change": [
+          "return preview, preview != text",
+          "return preview, text_field(text) != text"
+        ],
+        "detected": false,
+        "result_sha256": "fa346a6cc0e22d681060eff18eeaa4c6e19f2768016fed84c36b7408e0463676"
+      },
+      "incremental_detections": [
+        "one_more",
+        "skip_last"
+      ],
+      "diagnostics_s": 1.209,
+      "charged_s": 124.2565
+    },
+    {
+      "case": "415",
+      "effort": "medium",
+      "seed": 58302,
+      "recipe": "apprentice-glimmer15-32k-medium-dflash7-v1",
+      "job_id": "310c9b73e4a6468787332b9281308497",
+      "package_id": "009279063b4846f2e041a9d05c9dce743196754416197be4bbe625641ac57bf6",
+      "snapshot_id": "22e7b7a82faebac1297fd34f2ea9f04e90ad95e5c7bb549751587e88877bda86",
+      "artifact_sha256": "34c2d9510e7b244d8693f1e116de370d7a1f470ac64c67e788f29d00865d0b2f",
+      "summary_sha256": "93a3f989d0da585b1b8be793d8aee1fc93eb4e6b4fab7bdc9c13bfcd44db4faa",
+      "clean": true,
+      "within_budget": true,
+      "checks": true,
+      "scope": true,
+      "comparison": "pass",
+      "review": {
+        "time": "2027-01-02T03:55:06.136969+00:00",
+        "accept": true,
+        "handoff": "qualified",
+        "note": "Single computation, paired outputs and precise 256 to 257 boundaries, with an extra direct count test. Observation o0009 prints 257 for the extended quote case but omits its 256-byte prefix. The passing assertion in o0012 and submitted source support that prefix. Accept with a citation caveat."
+      },
+      "detected": [
+        "one_less",
+        "one_more",
+        "raw_chars",
+        "skip_last"
+      ],
+      "missed": [],
+      "unavailable": [],
+      "added_lines": 131,
+      "removed_lines": 10,
+      "calls": 12,
+      "generated": 4769,
+      "agent_s": 42.7278,
+      "verify_s": 0.2822,
+      "task_s": 44.1711,
+      "dispatch_s": 53.0613,
+      "additional_check_s": 0.2949,
+      "review_allowance_s": 90,
+      "contract_sha256": "858a037ab48f0a057e0303a1e9859cde1c21305e224f35ea24e893b98886e826",
+      "excluded": {},
+      "posthoc": {
+        "name": "twice",
+        "change": [
+          "return preview, preview != text",
+          "return preview, text_field(text) != text"
+        ],
+        "detected": true,
+        "result_sha256": "7f248cd11452235cda3d374d5abc4cc6dd3db17c28f21cf092e9b183cba3e47a"
+      },
+      "incremental_detections": [
+        "one_less",
+        "one_more",
+        "skip_last"
+      ],
+      "diagnostics_s": 1.3571,
+      "charged_s": 143.3562
+    }
+  ]
+}

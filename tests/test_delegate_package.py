@@ -93,6 +93,19 @@ class ReadRecipeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "single-slot"):
                 packages.pinned_inputs(ROOT, entry)
 
+    def test_glimmer_effort_pair_only_changes_template_effort(self):
+        catalog = {entry["id"]: entry for entry in packages.catalog(ROOT)}
+        variants = []
+        for effort in ("low", "medium"):
+            recipe = catalog[f"apprentice-glimmer15-32k-{effort}-dflash7-v1"]
+            server, limits, freeze = packages.pinned_inputs(ROOT, recipe)
+            args = server["server_args"]
+            index = args.index("--chat-template-kwargs") + 1
+            self.assertEqual(json.loads(args[index]), {"reasoning_effort": effort})
+            args.pop(index)
+            variants.append((server, limits, freeze))
+        self.assertEqual(*variants)
+
     def test_read_reuse_variants_only_change_read_policy(self):
         registry = json.loads((ROOT / "configs/delegate-recipes-v1.json").read_bytes())
         recipes = {entry["id"]: entry for entry in registry["recipes"]}
