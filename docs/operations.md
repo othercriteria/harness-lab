@@ -164,13 +164,20 @@ Use `clean` when Worker completed its handoff. If it timed out with useful edits
 
 For a demonstration, run `python3 -S scripts/observe.py --example` from a trusted checkout. This is the only password-free mode. It reads the bundled excerpt even when a live store is configured. Keep private files out of the example tree. [Inspect the recorded job](../examples/replaying-worker-trace/README.md#open-the-job-in-observatory)
 
-For live Worker evidence, start `./lab observe`. For Harbor, use the experiment or registry commands below. Each listener prints its loopback address and the **path** to its own password file. Open the address, enter username `lab` and paste the password from that file. With a private `XDG_RUNTIME_DIR` and the default Worker port, read it in a private terminal with the following command.
+For live Worker evidence, start `./lab observe`. For Harbor, use the experiment or registry commands below. Each listener prints its loopback address and the **path** to its own password file. Open the address, enter username `lab` and paste the password from that file. In a private terminal, use the following commands from the Lab development shell.
 
 ```sh
-cat "$XDG_RUNTIME_DIR/harness-lab-observe-8765.password"
+poe observe-status
+poe observe-password
+poe harbor-password
+poe observe-password --port 9001
 ```
 
-Use the printed path for another port or if the viewer chose a temporary file under `/tmp`. The password file has mode 0600. Restarting the viewer rotates the password. Reload an existing tab and sign in again. Ctrl-C removes the file. An abrupt shutdown can leave an invalid password behind. Avoid saving the password in a shared browser profile. Browsers may reuse credentials across tabs. Stop the listener to revoke access.
+Status checks the Worker default (8765) and the conventional Harbor port (8766). Use `--port PORT` with any of these commands for the address printed by a particular listener. Harbor chooses an available port unless you specify one. The two password commands differ only in their default port. Both require terminal output and print the password once. Keep it out of shared terminals, recordings, logs and command arguments.
+
+Status checks for a locked, owner-only file in a private `XDG_RUNTIME_DIR`. It never sends a password or probes HTTP. A lock indicates a publisher, without guaranteeing server responsiveness. An unlocked file may be left over after a crash or belong to a viewer started before lock support. Restart that viewer to refresh it. A new listener rotates the credential and Ctrl-C removes the file. Reload the page and sign in again after a restart.
+
+When the runtime directory is unavailable or lacks private permissions, the listener prints a unique file path under `/tmp`. Read only the exact path from that trusted startup message in a private terminal. The commands never search temporary directories. The public `--example` viewer publishes no credential. Browsers may reuse credentials across tabs. Stop the listener to revoke access.
 
 The sign-in covers the **whole catalog**, including future Harbor registrations, raw artifacts, reasoning and image previews. Use only on trusted loopback. Never put credentials in links, command arguments or issues. Deep links can leave run identifiers in browser history. [Audience, forwarding and what a trace can disclose](review-disclosure.md#who-can-open-observatory)
 

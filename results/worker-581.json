@@ -1,0 +1,44 @@
+{
+  "issue": 581,
+  "base": "b612c4bc0941bc801f79ac372638b13279096e9b",
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "portable viewer credential tests and simulated terminal"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "viewer lookup, file locking, Poe commands, documentation and test consolidation"
+    }
+  ],
+  "identity_source": "Frozen Delegate recipe and hosted session family",
+  "recipe": "apprentice-glimmer15-32k-low-dflash7-v1",
+  "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+  "weight_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+  "job_id": "1ea9cd1be13d4cbea61020c463696401",
+  "package_id": "411c90bbf0159073d23b5de9822e737892993617b1ed8efab9a8ba1b002ea60f",
+  "snapshot_id": "123b4c1439f294bc26f9cfc4859082b5bc70c1c59477b6ce97bfe251ec7b98a3",
+  "artifact_sha256": "c3ed0f2a2a3d2fa99245520421b1a89877e799be38c83ca7bddb8cd72f770ecb",
+  "admission": "outer_only_experimental",
+  "seed": 58101,
+  "task_seconds": 46.387,
+  "dispatch_seconds": 60.875,
+  "registered_checks": true,
+  "completion": "clean",
+  "cleanup_verified": true,
+  "review": {
+    "job_id": "1ea9cd1be13d4cbea61020c463696401",
+    "package_id": "411c90bbf0159073d23b5de9822e737892993617b1ed8efab9a8ba1b002ea60f",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "51fa2b4b12e35d6fcefab84c849315fb7c5278926fc7515ae3413a249ec9e41f",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "The three Poe tasks report publication status or deliberately reveal the selected credential on a terminal. No HTTP probe or automatic restart. Worker saw only the reduced source and tests used synthetic credentials. Its last citation correctly lists the only addition, though the phrase about no other workspace files overlooks the supplied files.",
+    "verification": "Isolated tests passed before and after review. The Maintainer exercised both usual ports and a custom port through Poe with synthetic files on a pseudo-terminal, checked refusal on redirected output and checked that status revealed no secret."
+  },
+  "repairs": "Consolidated overlapping tests, compared stripped secrets, tested malformed bytes, and registered the suite.",
+  "isolated_check_digests": {
+    "reviewed-intact": "3008f7fcc91917911fea455b0c7bb5d2da248447b8dd1f284862e0ce75a2417d"
+  },
+  "applied_manifest_sha256": "51fa2b4b12e35d6fcefab84c849315fb7c5278926fc7515ae3413a249ec9e41f"
+}
