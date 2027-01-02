@@ -15,6 +15,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 | [Where did Glimmer shorten the ladder?](glimmer-ladder.md) | Nine matched tasks, two high-effort probes and a shorter-budget check on fresh seeds. |
 | [Does lower effort still pay after review?](glimmer-effort.md) | Three matched Worker assignments, independent review and the faults each suite caught. |
 | [What does lower effort cost?](january-worker-screen.md) | Glimmer effort and draft length, the defects that new tests caught, and an Agent Venus comparison with Qwen4. |
+| [What changed with a newer llama.cpp build?](backend-placement.md) | A placement regression on Glimmer, faster stock Inkling vision and a [CPU replay of the comparison](../../examples/backend-replay/README.md). |
 | [When would I try Mistral 5 Nano?](nano-qualification.md) | CPU expert placement, startup costs and a test gap exposed by paired Worker submissions. |
 | [What changed with faster local models?](../../examples/harbor-terminus/winter-intake.md) | Nano’s expert cache, Glimmer 1.5 with a draft model, and three new Terminal-Bench cases with independent checks. |
 | [Does faster decoding transfer?](draft-recipe-transfer.md) | Compare the [inference measurements](draft-decoding-267.md) with finished work on the ladder and terminal tasks. |

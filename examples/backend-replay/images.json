@@ -1,0 +1,241 @@
+{
+  "frames": {
+    "red": {
+      "source_size": [
+        720,
+        720
+      ],
+      "source_sha256": "58442ed22e4b8baefd5314cd5fbc39494e0c03e82ba2c56fd5a9d278fce1e1b9",
+      "source_bytes": 4944,
+      "size": [
+        720,
+        720
+      ],
+      "png_sha256": "339cd13ae3dc9bf1aa964db1ce1607d3127fd448af73d66964b47c6e2430b01c",
+      "png_bytes": 9854,
+      "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped",
+      "reader": 0.3694937371183187,
+      "encode": 0.00543264695443213
+    },
+    "blue": {
+      "source_size": [
+        720,
+        720
+      ],
+      "source_sha256": "34c8c1de6bb8d6e718bd69b1f5708af219f3596149db481df6142a67eb3262dd",
+      "source_bytes": 5127,
+      "size": [
+        720,
+        720
+      ],
+      "png_sha256": "2bb70c60d67279f6d66e2bca31913cbc07f0170cf4a438caafcc0baa3aaa78a8",
+      "png_bytes": 10662,
+      "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped",
+      "reader": 0.3170867059379816,
+      "encode": 0.004576524021103978
+    },
+    "large": {
+      "source_size": [
+        1440,
+        1440
+      ],
+      "source_sha256": "aed3245ff2d373e8e9cfd0cd28b55803805e9be7e4b9fcee853f6d48ef368dcc",
+      "source_bytes": 13424,
+      "size": [
+        768,
+        768
+      ],
+      "png_sha256": "a6c957d1b8a22132d62bff5db3e74771b0c1939528086496c9f342cc8224b521",
+      "png_bytes": 13866,
+      "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped",
+      "reader": 0.4179995039012283,
+      "encode": 0.005861214129254222
+    },
+    "board": {
+      "source_size": [
+        600,
+        240
+      ],
+      "source_sha256": "265484f4769ec4948201abf3b060b3de583fa9ef1480a90c5c714773d7463f8b",
+      "source_bytes": 3311,
+      "size": [
+        600,
+        240
+      ],
+      "png_sha256": "f31356c7d0f7a3035f2ebdad3854025710d77b2d5841c0a355b1023d605c7285",
+      "png_bytes": 10550,
+      "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped",
+      "reader": 0.31473677209578454,
+      "encode": 0.00307933590374887
+    },
+    "crop": {
+      "source_size": [
+        360,
+        720
+      ],
+      "source_sha256": "db0c7ed7dce2a1858102c5c6f06e2926651df5e716985262caa4352c4a081a22",
+      "source_bytes": 2605,
+      "size": [
+        360,
+        720
+      ],
+      "png_sha256": "0dfa6d1bac5a86e85081779f00e1453361436a408145e621f8c7141625c4a1ea",
+      "png_bytes": 4720,
+      "transform": "RGB on white, fit within 768 x 768 using Lanczos, metadata stripped",
+      "reader": 0.3174091491382569,
+      "encode": 0.002674543997272849,
+      "extract": 0.008368151960894465,
+      "source_parent_sha256": "58442ed22e4b8baefd5314cd5fbc39494e0c03e82ba2c56fd5a9d278fce1e1b9"
+    }
+  },
+  "convert_resize_ms": {
+    "red": [
+      [
+        24.652072,
+        0.020128
+      ],
+      [
+        29.085959,
+        0.050294
+      ],
+      [
+        23.60386,
+        0.019166
+      ],
+      [
+        20.197959,
+        0.011081
+      ],
+      [
+        19.353589,
+        0.010119
+      ]
+    ],
+    "large": [
+      [
+        40.367163,
+        32.600133
+      ],
+      [
+        46.78338,
+        35.368655
+      ],
+      [
+        46.965473,
+        32.191103
+      ],
+      [
+        42.033239,
+        31.554485
+      ],
+      [
+        43.484871,
+        31.64717
+      ]
+    ],
+    "board": [
+      [
+        15.942599,
+        0.008676
+      ],
+      [
+        16.704052,
+        0.007715
+      ],
+      [
+        14.296219,
+        0.008306
+      ],
+      [
+        18.043624,
+        0.008346
+      ],
+      [
+        18.630869,
+        0.015179
+      ]
+    ]
+  },
+  "reader_comparison": {
+    "verification_ms": [
+      405.69,
+      425.35,
+      417.44,
+      352.84
+    ],
+    "ms": {
+      "board.png": {
+        "standard": [
+          323.79,
+          293.1,
+          303.62,
+          288.99,
+          275.25,
+          295.43
+        ],
+        "packed": [
+          124.41,
+          117.28,
+          107.72,
+          109.64,
+          110.11,
+          112.7
+        ]
+      },
+      "sample.png": {
+        "standard": [
+          268.63,
+          299.92,
+          284.34,
+          302.99,
+          338.94,
+          281.87
+        ],
+        "packed": [
+          110.51,
+          113.65,
+          112.66,
+          120.17,
+          124.94,
+          124.63
+        ]
+      },
+      "blue.png": {
+        "standard": [
+          310.8,
+          307.72,
+          316.91,
+          304.8,
+          309.53,
+          317.47
+        ],
+        "packed": [
+          132.75,
+          131.53,
+          134.78,
+          127.65,
+          125.5,
+          126.81
+        ]
+      },
+      "routes.png": {
+        "standard": [
+          322.8,
+          334.65,
+          339.38,
+          310.65,
+          314.27,
+          302.4
+        ],
+        "packed": [
+          126.99,
+          132.27,
+          137.39,
+          134.2,
+          134.83,
+          130.69
+        ]
+      }
+    }
+  }
+}

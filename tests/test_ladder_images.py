@@ -73,6 +73,16 @@ class LadderImageTests(unittest.TestCase):
             self.assertEqual(args.count(flag), 1)
             self.assertEqual(args[args.index(flag) + 1], value)
 
+    def test_stock_inkling_challenger_changes_only_backend_and_fit(self):
+        limits = load_protocol("board-visual-60-v1")
+        original = ladder_profile("inkling-iq4nl-b13171-32k-dspark-n7-fit3072", limits)
+        challenger = ladder_profile("inkling-iq4nl-b13895-32k-dspark-n7-fit1024", limits)
+        for key in ("backend_revision", "binary", "binary_sha256"):
+            self.assertNotEqual(original.pop(key), challenger.pop(key))
+        args = original["server_args"]
+        args[args.index("--fit-target") + 1] = "1024"
+        self.assertEqual(original, challenger)
+
     def test_matched_tasks_require_their_own_modality_and_external_checks(self):
         for family in ("status-board", "switchyard"):
             for arm in ("visual", "text"):
