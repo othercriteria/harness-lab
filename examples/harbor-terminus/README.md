@@ -398,6 +398,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | What survives a skipped summary or several resets? | [Replaying four Worker checkpoints](checkpoint-replay.md) · [Budgets, evidence and skipped results](checkpoint-budgets.md) |
 | What can repeated output tell us that repeated commands miss? | [Reconstructing a renderer and testing Core War programs](renderer-corewars.md) |
 | What does a Bash-only agent give up? | [Glimmer with mini-SWE-agent and Worker](mini.md) |
+| Does more reasoning help? | [Glimmer low and high against Agnes on three harder tasks](harder-worker.md) |
 | How much work does a successful run hide? | [Glimmer with Worker, pi and Terminus-2 on three earlier tasks](glimmer-replay.md) |
 | What survives artifact transfer? | [Native layout](native-layout.md), [certificates](verifier-modes.md), [Git merge](arc-merge.md), [branch and handoff audit](arc-sweep.md) |
 | What can a numerical score miss? | [Simulation speed, a Bayesian intervention and image reconstruction](scientific-tasks.md) · [Replay two undetected errors](scientific-tasks.md#replay-the-bayesian-controls) |
@@ -408,7 +409,7 @@ For the Terminus pacing experiment, append `--completion-aware` to a single Inkl
 | What did the verifier miss? | [One-line repairs](quixbugs.md#when-a-correct-edit-leaves-a-known-defect), [Chessboard reconstruction](chess-best-move.md), [calendar formats](scheduling.md), [SPARQL](sparql.md), [SQLite recovery](sqlite-recovery.md), [data merger](merger.md), [COBOL port](cobol-modernization.md), [ELF address maps](extract-elf.md) |
 | How repeatable is a speed win? | [Replay fixed files and inspect the timing margin](timing-replay.md) |
 | What changes a numerical verdict? | [Eigenvalue speed](largest-eigenval.md), [portfolio safety](portfolio-optimization.md), [distribution reproducibility](distribution-search.md), [batch padding](batching-scheduler.md) |
-| What happens on difficult implementations? | [Self-hosting Scheme](scheme.md), [compression](write-compressor.md), [Fibonacci circuit](circuit-fibsqrt.md), [regex chess](regex-chess.md), [G-code](gcode-to-text.md), [WordNet query](query-optimize.md) |
+| What happens on difficult implementations? | [C4 resharding](reshard-c4-data.md), [self-hosting Scheme](scheme.md), [compression](write-compressor.md), [Fibonacci circuit](circuit-fibsqrt.md), [regex chess](regex-chess.md), [G-code](gcode-to-text.md), [WordNet query](query-optimize.md) |
 | Does a different agent or model help? | [pi](pi.md), [heavier models](heavier-models.md), [Inkling effort](inkling-effort.md), [low effort across harnesses](inkling-low-cross.md), [Terminus waiting and Vim](large-scale-text-editing.md) |
 | When does more work pay off? | [Repeated commands](repeated-actions.md), [reasoning loops](reasoning-repetition.md), [Worker recovery](worker-recovery.md), [productive recovery](productive-recovery.md), [decision probes](worker-decision-probes.md) |
 

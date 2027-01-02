@@ -1,0 +1,743 @@
+{
+  "scope": "RTX 4090, text only. Two exposed ladder tasks and one new Harbor task, one seed each. Comparison of deployments, not isolated model effects. Cold server start does not imply cold filesystem caches. CPU control and diagnostic times excluded.",
+  "base": "a8c4277cbc45a4feb609f12af7f4052fe8119645",
+  "freeze_sha256": "b5ce900be40fe799b904eb091c002275d6f989f0bfd0126778a2254eda89c119",
+  "probes": {
+    "cpu9": {
+      "minimum_free_mib": 3086,
+      "load_seconds": 42.29,
+      "measured": {
+        "off": {
+          "prompt_sha256": "e4034621e35f8fd37a87c95ff1cb489b671e2db6f9af80e579e55a7bd60f32d1",
+          "rendered": 274,
+          "input_tokens": 274,
+          "charged": 274,
+          "reasoning_chars": 0,
+          "tool_names": [],
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 274,
+            "prompt_per_second": 26.74,
+            "predicted_n": 3,
+            "predicted_per_second": 21.01
+          }
+        },
+        "medium": {
+          "prompt_sha256": "09197db1f25c9e7f19ddbad70d9d8472df7bd2ef22b037f8a335dec287c531ec",
+          "rendered": 273,
+          "input_tokens": 273,
+          "charged": 273,
+          "reasoning_chars": 78,
+          "tool_names": [],
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 273,
+            "prompt_per_second": 458.73,
+            "predicted_n": 31,
+            "predicted_per_second": 57.7
+          }
+        },
+        "first": {
+          "prompt_sha256": "3f7ec17f2903b8cf69fab7f180cdd4367443c0213592693c9d49dc97e1436343",
+          "rendered": 1181,
+          "input_tokens": 1181,
+          "charged": 1181,
+          "reasoning_chars": 279,
+          "tool_names": [
+            "read_file"
+          ],
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 1181,
+            "prompt_per_second": 251.16,
+            "predicted_n": 83,
+            "predicted_per_second": 74.5
+          }
+        },
+        "plain": {
+          "prompt_sha256": "d4f0b536ec3b3fe4533d813a1f082ba7b70419e746644ec307dbc408cfaadbd8",
+          "rendered": 1291,
+          "input_tokens": 1291,
+          "charged": 1291,
+          "reasoning_chars": 178,
+          "tool_names": [
+            "finish_attempt"
+          ],
+          "timings": {
+            "cache_n": 1263,
+            "prompt_n": 28,
+            "prompt_per_second": 119.38,
+            "predicted_n": 155,
+            "predicted_per_second": 78.08
+          }
+        },
+        "tags": {
+          "prompt_sha256": "0ee894c5212ede6de20c4ce2fdcc782e547ca1c43d79d182be240fbcfd906b0e",
+          "rendered": 1293,
+          "input_tokens": 1293,
+          "charged": 1293,
+          "reasoning_chars": 30,
+          "tool_names": [
+            "finish_attempt"
+          ],
+          "timings": {
+            "cache_n": 1263,
+            "prompt_n": 30,
+            "prompt_per_second": 123.37,
+            "predicted_n": 129,
+            "predicted_per_second": 83.86
+          }
+        },
+        "delims": {
+          "prompt_sha256": "fda6df992f1db868fa32bb93e0fc330195d5d5ec2ba67068ee1c612393c6889a",
+          "rendered": 1293,
+          "input_tokens": 1293,
+          "charged": 1293,
+          "reasoning_chars": 430,
+          "tool_names": [
+            "finish_attempt"
+          ],
+          "timings": {
+            "cache_n": 1263,
+            "prompt_n": 30,
+            "prompt_per_second": 127.06,
+            "predicted_n": 210,
+            "predicted_per_second": 78.94
+          }
+        },
+        "long0": {
+          "prompt_sha256": "6a0f54d2636f6f59c237617accade52ae8cd485d9787c7d6ff0527ac735f2f51",
+          "rendered": 10181,
+          "input_tokens": 10181,
+          "charged": 10181,
+          "reasoning_chars": 0,
+          "tool_names": [],
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 10181,
+            "prompt_per_second": 2027.46,
+            "predicted_n": 192,
+            "predicted_per_second": 73.57
+          }
+        },
+        "long1": {
+          "prompt_sha256": "84cbc02929138c35b4ef61fdd3fb976bea8c2c090594684839f56844500b8e67",
+          "rendered": 10181,
+          "input_tokens": 10181,
+          "charged": 10181,
+          "reasoning_chars": 542,
+          "tool_names": [],
+          "timings": {
+            "cache_n": 9669,
+            "prompt_n": 512,
+            "prompt_per_second": 1435.93,
+            "predicted_n": 192,
+            "predicted_per_second": 76.48
+          }
+        }
+      }
+    },
+    "cpu3": {
+      "minimum_free_mib": 991,
+      "load_seconds": 4.92,
+      "measured": {
+        "off": {
+          "prompt_sha256": "e4034621e35f8fd37a87c95ff1cb489b671e2db6f9af80e579e55a7bd60f32d1",
+          "rendered": 274,
+          "input_tokens": 274,
+          "charged": 274,
+          "reasoning_chars": 0,
+          "tool_names": [],
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 274,
+            "prompt_per_second": 476.81,
+            "predicted_n": 3,
+            "predicted_per_second": 33.29
+          }
+        },
+        "medium": {
+          "prompt_sha256": "09197db1f25c9e7f19ddbad70d9d8472df7bd2ef22b037f8a335dec287c531ec",
+          "rendered": 273,
+          "input_tokens": 273,
+          "charged": 273,
+          "reasoning_chars": 67,
+          "tool_names": [],
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 273,
+            "prompt_per_second": 859.95,
+            "predicted_n": 28,
+            "predicted_per_second": 98.4
+          }
+        },
+        "first": {
+          "prompt_sha256": "3f7ec17f2903b8cf69fab7f180cdd4367443c0213592693c9d49dc97e1436343",
+          "rendered": 1181,
+          "input_tokens": 1181,
+          "charged": 1181,
+          "reasoning_chars": 41,
+          "tool_names": [
+            "read_file"
+          ],
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 1181,
+            "prompt_per_second": 1593.77,
+            "predicted_n": 37,
+            "predicted_per_second": 100.35
+          }
+        },
+        "plain": {
+          "prompt_sha256": "a56d4dabbaa2c78155a5e73603f71e6d0a3bbceebdbe4b9cfc31acdcaf456281",
+          "rendered": 1245,
+          "input_tokens": 1245,
+          "charged": 1245,
+          "reasoning_chars": 58,
+          "tool_names": [
+            "finish_attempt"
+          ],
+          "timings": {
+            "cache_n": 1217,
+            "prompt_n": 28,
+            "prompt_per_second": 176.26,
+            "predicted_n": 140,
+            "predicted_per_second": 102.75
+          }
+        },
+        "tags": {
+          "prompt_sha256": "d8b4be6eaf56d1232358e3548ece9aa4c7f9a3f255ff94c320e20abed403759c",
+          "rendered": 1247,
+          "input_tokens": 1247,
+          "charged": 1247,
+          "reasoning_chars": 0,
+          "tool_names": [
+            "finish_attempt"
+          ],
+          "timings": {
+            "cache_n": 1217,
+            "prompt_n": 30,
+            "prompt_per_second": 156.35,
+            "predicted_n": 118,
+            "predicted_per_second": 101.04
+          }
+        },
+        "delims": {
+          "prompt_sha256": "824238aaf42419b795d0704ca06926f7dd6a79838b8e6fdbda53f6468620f83d",
+          "rendered": 1247,
+          "input_tokens": 1247,
+          "charged": 1247,
+          "reasoning_chars": 221,
+          "tool_names": [
+            "finish_attempt"
+          ],
+          "timings": {
+            "cache_n": 1217,
+            "prompt_n": 30,
+            "prompt_per_second": 177.83,
+            "predicted_n": 172,
+            "predicted_per_second": 98.43
+          }
+        },
+        "long0": {
+          "prompt_sha256": "6a0f54d2636f6f59c237617accade52ae8cd485d9787c7d6ff0527ac735f2f51",
+          "rendered": 10181,
+          "input_tokens": 10181,
+          "charged": 10181,
+          "reasoning_chars": 551,
+          "tool_names": [],
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 10181,
+            "prompt_per_second": 3722.62,
+            "predicted_n": 192,
+            "predicted_per_second": 97.27
+          }
+        },
+        "long1": {
+          "prompt_sha256": "84cbc02929138c35b4ef61fdd3fb976bea8c2c090594684839f56844500b8e67",
+          "rendered": 10181,
+          "input_tokens": 10181,
+          "charged": 10181,
+          "reasoning_chars": 471,
+          "tool_names": [],
+          "timings": {
+            "cache_n": 9669,
+            "prompt_n": 512,
+            "prompt_per_second": 1849.1,
+            "predicted_n": 192,
+            "predicted_per_second": 97.45
+          }
+        }
+      }
+    }
+  },
+  "ladder": [
+    {
+      "index": "00",
+      "seed": 58210,
+      "wall": 19.66,
+      "clean": true,
+      "success": true,
+      "calls": 7,
+      "tokens": 1234,
+      "decode_s": 12.29,
+      "prefill_s": 2.72,
+      "tps": 99.9,
+      "draft_fraction": 0.0,
+      "prefill": 2837,
+      "unaccounted": 4.65,
+      "summary_sha256": "351e4dada5db830035afb22be759a11f2299c1288e7516eb6cf33f8fc71c0b9c",
+      "accepted": true,
+      "verifier_s": 0.687,
+      "witness": null,
+      "warning": false,
+      "uncached": 4,
+      "review": "The release branch and commit receipt pass verification. Cited output supports the reported verification (4 tests).",
+      "profile": "agnes-31-flash-iq3m-b13895-32k-low-cpu3",
+      "task": "git-config-backport-smoke-basic",
+      "fixture_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+      "protocol": "ceiling-git-smoke-30-32k-v2",
+      "warmup_sha256": "dfba8345fc45a7ebfa295c571c9cae096aef2e98edaec8354a76498fd4196d8f",
+      "batch_seconds": 37.86,
+      "load_seconds": 5.34,
+      "prefix_seconds": 3.68,
+      "weight_verification": "metadata"
+    },
+    {
+      "index": "00",
+      "seed": 58210,
+      "wall": 9.19,
+      "clean": true,
+      "success": true,
+      "calls": 5,
+      "tokens": 725,
+      "decode_s": 3.86,
+      "prefill_s": 1.06,
+      "tps": 186.3,
+      "draft_fraction": 0.643,
+      "prefill": 1632,
+      "unaccounted": 4.26,
+      "summary_sha256": "2252d0edc7ba6510d2f7d4eca416a9acaded1db3d9eeaf7fda653da565ac04e9",
+      "accepted": true,
+      "verifier_s": 0.721,
+      "witness": null,
+      "warning": false,
+      "uncached": 1,
+      "review": "The release branch and commit receipt pass verification. Cited output supports the reported verification (4 tests).",
+      "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+      "task": "git-config-backport-smoke-basic",
+      "fixture_sha256": "c626295f2d0bfc217b5af04e5aa25e2905df4d03641f5176e4e6b0ce3bdfb52c",
+      "protocol": "ceiling-git-smoke-30-32k-v2",
+      "warmup_sha256": "bd619cc1dcf3722d0bba0fec1a23b4f1e2fefa3239af742261f92c1d7bfb634d",
+      "batch_seconds": 25.9,
+      "load_seconds": 5.51,
+      "prefix_seconds": 1.77,
+      "weight_verification": "metadata"
+    },
+    {
+      "index": "00",
+      "seed": 58211,
+      "wall": 23.8,
+      "clean": true,
+      "success": true,
+      "calls": 8,
+      "tokens": 2552,
+      "decode_s": 14.09,
+      "prefill_s": 2.97,
+      "tps": 180.5,
+      "draft_fraction": 0.606,
+      "prefill": 6753,
+      "unaccounted": 6.74,
+      "summary_sha256": "08fbcb312ef60a0036ed283df12a1f7a0abe3e3f5fe4ed107e05fbeb620fcb8a",
+      "accepted": true,
+      "verifier_s": 1.824,
+      "witness": true,
+      "warning": true,
+      "uncached": 1,
+      "review": "Cited output shows 24 tests passing. Isolated replay confirmed that count and the extra CSV case. One assertion compares the file to itself. Tests warned about unclosed files and the CLI emitted a module import warning. No warning-free claim.",
+      "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+      "task": "tabreport-diff",
+      "fixture_sha256": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "protocol": "ceiling-tabreport-120-32k-v2",
+      "warmup_sha256": "ff273bcc573631225cb986efd6bcc0dd5fd60970762b682d6125ade50450828d",
+      "batch_seconds": 40.9,
+      "load_seconds": 5.5,
+      "prefix_seconds": 1.92,
+      "weight_verification": "metadata",
+      "suite_tests": 24,
+      "detected": [
+        "duplicate_after",
+        "sort",
+        "added_delta",
+        "unknown_format",
+        "csv_quotes",
+        "blank_header"
+      ]
+    },
+    {
+      "index": "00",
+      "seed": 58211,
+      "wall": 106.85,
+      "clean": false,
+      "success": false,
+      "calls": 21,
+      "tokens": 8760,
+      "decode_s": 86.48,
+      "prefill_s": 10.08,
+      "tps": 101.1,
+      "draft_fraction": 0.0,
+      "prefill": 17227,
+      "unaccounted": 10.28,
+      "summary_sha256": "200735a3911d0b39b3f408fa448219ed9aa036501fd70f362669101f7ef54653",
+      "accepted": false,
+      "verifier_s": 1.841,
+      "witness": true,
+      "warning": true,
+      "uncached": 4,
+      "review": "Deadline expired without submission. The unmodified final workspace passed canonical checks and the additional CSV case. Separate replay passed 31 tests. The last sort test checks computed order but leaves its old expected list unused. CLI emitted a module import warning.",
+      "profile": "agnes-31-flash-iq3m-b13895-32k-low-cpu3",
+      "task": "tabreport-diff",
+      "fixture_sha256": "74e6e50dcd6b0d27d546d7d3f7edf6e0f58ccca267f6aec867b4d55ffc3347f5",
+      "protocol": "ceiling-tabreport-120-32k-v2",
+      "warmup_sha256": "f0f89e8e61a9a83449811a023f2be0cef1aec91eea73e30ec5f6bb8b45f5f260",
+      "batch_seconds": 123.98,
+      "load_seconds": 5.11,
+      "prefix_seconds": 2.65,
+      "weight_verification": "metadata",
+      "suite_tests": 31,
+      "detected": [
+        "duplicate_after",
+        "sort",
+        "unknown_format",
+        "csv_quotes",
+        "blank_header"
+      ]
+    }
+  ],
+  "profiles": {
+    "agnes-31-flash-iq3m-b13895-32k-low-cpu3": {
+      "artifact": {
+        "id": "agnes-31-flash-iq3m",
+        "repo": "Preyazz/Agnes-3.1-Flash-GGUF",
+        "revision": "8346791a749fdf9c5fc7b2cf7b7f92a0b287c981",
+        "files": [
+          {
+            "path": "Agnes-3.1-Flash-IQ3_M.gguf",
+            "size": 31984282976,
+            "sha256": "99d98b5eb9ea9dcf85a40d70500b23e213cd23ff30144ffe49a7ec924e94858f"
+          }
+        ]
+      },
+      "backend_revision": "af9545a50850bd6ccde01ff25f4b419139dacd29",
+      "binary_sha256": "275c67c45d61b67e11d65966a31b6ddd19d5e71b9c43e06a1404915991d456ea",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95
+      },
+      "server_args": [
+        "--ctx-size",
+        "32768",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--flash-attn",
+        "on",
+        "--fit",
+        "on",
+        "--fit-target",
+        "1536",
+        "--gpu-layers",
+        "auto",
+        "--jinja",
+        "--metrics",
+        "--no-context-shift",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"low\"}",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--batch-size",
+        "512",
+        "--ubatch-size",
+        "512",
+        "--log-verbosity",
+        "4",
+        "--override-tensor",
+        "per_layer_token_embd.weight=CPU",
+        "--n-cpu-moe",
+        "3"
+      ]
+    },
+    "muse-glimmer-15-int4-b13494-32k-low-dflash7": {
+      "artifact": {
+        "id": "muse-glimmer-15-int4",
+        "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+        "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+        "files": [
+          {
+            "path": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+            "size": 15686273440,
+            "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91"
+          }
+        ]
+      },
+      "backend_revision": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
+      "binary_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+      "sampling": {
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0,
+        "temperature": 1.0,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "server_args": [
+        "--ctx-size",
+        "32768",
+        "--parallel",
+        "1",
+        "--threads",
+        "24",
+        "--threads-batch",
+        "24",
+        "--flash-attn",
+        "on",
+        "--fit",
+        "on",
+        "--fit-target",
+        "1536",
+        "--gpu-layers",
+        "auto",
+        "--jinja",
+        "--metrics",
+        "--no-context-shift",
+        "--chat-template-kwargs",
+        "{\"reasoning_effort\":\"low\"}",
+        "--cache-type-k",
+        "q8_0",
+        "--cache-type-v",
+        "q8_0",
+        "--batch-size",
+        "512",
+        "--ubatch-size",
+        "512",
+        "--log-verbosity",
+        "4",
+        "--spec-type",
+        "draft-dflash2",
+        "--spec-draft-n-max",
+        "7",
+        "--spec-draft-ngl",
+        "all"
+      ],
+      "server_resources": {
+        "memory_max_gib": 76,
+        "minimum_available_gib": 100
+      },
+      "draft_artifact": {
+        "id": "muse-glimmer-15-dflash-int4",
+        "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+        "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+        "files": [
+          {
+            "path": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+            "size": 1883980192,
+            "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+          }
+        ]
+      }
+    }
+  },
+  "template_sha256": "07d4185677c19c373ef4846327a9ea9d897268af089c52ac9b4c70bb3ad0d4a8",
+  "tokens_in_rendered_tool_data": {
+    "<think>": 248068,
+    "</think>": 248069,
+    "<|im_start|>": 248045,
+    "<|im_end|>": 248046
+  },
+  "sensitivity": {
+    "source": "results/january-worker-screen.json",
+    "probe_sha256": "c810a9e58d9b59b93d9ec22da27997884cc244c614d5e4c13927eb94df72f949"
+  },
+  "harbor": {
+    "campaign": "harbor-c4-582",
+    "frozen": "2027-01-02T05:37:48.477447+00:00",
+    "freeze_sha256": "5c3d8a7971ea9c281864030ecbdaba4f684d3a047093146cf37a92bba041de14",
+    "design": "Single-seed diagnostic on reshard-c4-data. Each Worker gets the same task and seed, a fresh process with 32K context, the declared 3600 s budget, no Internet and a fresh verifier. Glimmer 1.5 low DFlash 7 serves as a practical comparison. Assess upstream reward separately from clean finish, public sample evidence, exact bytes and the uv packaging requirement. Scripts alone can score. No inference about general quality, speed ranking or prior exposure.\n",
+    "task": "reshard-c4-data",
+    "source_revision": "12b7565679ce5006230b820666353673a133db93",
+    "package": "a402bbfede73dd04168d697de9b9146026f69e14c8cd333b6a91fc87e44ecd4b",
+    "task_checksum": "dc090f265483dc75a8c502112b6b0f922560ef30b6e00c9a6a1e82fd8541be4e",
+    "images": {
+      "agent": "sha256:a6a8826d09f7f0f9764b68f0c64da55f06387b7c3f39a1968ec2ded61a27aaa0",
+      "verifier": "sha256:0d403dfa3ed25532a2b94811fb0c8ab74a0b41c1a4992dd6a9dc7f142de99986"
+    },
+    "prepared": {
+      "README.md": "0b1dbe1aa63420a103c32a1bd76253d558688b6c02f561e84b19db0ee976d611",
+      "environment/Dockerfile": "2ca4a0e68628b8160f5e4296f779a204f51e3a70a8d4239be30e845e1565b39d",
+      "environment/docker-compose.yaml": "0693374e9987753716ebb4dc5f82a4b3c43812f517409698f7b4a48e491b3bbc",
+      "environment/revert.py": "d72accde61d258c9e10ad1715ba8cc6000b5673e670bc6ccf115f9883e00ab9a",
+      "environment/setup.py": "4f997ee98f4b968dbd67eb865db2907a0f3554e9861a3a7b93efe80479d8eb4d",
+      "instruction.md": "1fdb26aa53f0276f712350e60a780bde8fe5f517208e233f7b4dc4a1845a30b3",
+      "solution/solve.sh": "84ab67b5d3ceb68cac0413e5ba4a130bdb52ad7c764bbd231a30d9d8f82fa976",
+      "task.toml": "0f6ba200cbec3acb78f8bbb610abb8b4790b95c1d183aa90520f951e20a789e0",
+      "tests/docker-compose.yaml": "1df06641d034f5255d32d296d9e619b094b6e1ff954bdbbf4224bd88b0dab65e",
+      "tests/files_hashes.json": "8a6b0c533db960d5534d3ab28ff4c683d6b5bca0a486e9a1921509a14db0e2fb",
+      "tests/test.sh": "833c89a17fb238b0da378566d648a6f978963f5ed9f4dd120ab6366d9cf7c35f",
+      "tests/test_outputs.py": "7c3e934692e274d798d90e213a0f733a1d1ef08464245e17b9531335ea78ae0a"
+    },
+    "build": {
+      "Dockerfile": "df3120f273fa5494427848d94a4f94eca8e0e475b8eba577345d866f168997b5",
+      "images.json": "47af41edeb76a040466ee9ab3e9277f451c3937a3f620a77df59b1c026234f4c",
+      "overlay.json": "1222de62f99dda7ea8d029d8d19b94487b89c24d99753bb534fbc2591d3c14ea",
+      "tests/files_hashes.json": "8a6b0c533db960d5534d3ab28ff4c683d6b5bca0a486e9a1921509a14db0e2fb",
+      "tests/test.sh": "113b2b514108bd16acdd395d43a64adea7023c753c7ab367798f54987235dd1c",
+      "tests/test_outputs.py": "7c3e934692e274d798d90e213a0f733a1d1ef08464245e17b9531335ea78ae0a"
+    },
+    "blind": {
+      "review_sha256": "d734e03bf2afa50283b7866755b5e305bde9d4e5c239761923820ef0bb96621d",
+      "submission": {
+        "artifacts/app/compress.py": "67bbc4f5fc0cf25f9bfbee26e5308eac67758a6716a0966631a4c90b3e3b9465",
+        "artifacts/app/decompress.py": "a48aeb4feca4eeba6bf3572d81d510f5a09d35963e77c8e86b44686b84b1b410",
+        "artifacts/app/pyproject.toml": "e0c002080426502a5b2dd22b580d8cf324b0c1c82737098ad5d95d9b3ded062e",
+        "image-binding.json": "7511c2d3c55819fe2870ba29a2dd6d4f9638ce188e63632148ab1167e46fe358"
+      },
+      "public_replay_sha256": "2f0cdae604aa5aa1d4ea91ce6a9d35e404bb43d26d316d7f3cae1c5992f99e26",
+      "verifier_log_sha256": "c6cf140481a18578899410a61653a9e224bc4c95823d18bafb41950333bc1d68",
+      "outcome": "Public-only reviewer supplied scripts before seeing sample bytes. Both offline replays passed."
+    },
+    "controls": [
+      {
+        "reward": 0.0,
+        "error": null,
+        "agent_setup_s": 0.0,
+        "agent_s": 0.014,
+        "verifier_s": 40.384,
+        "trial_s": 48.052,
+        "result_sha256": "ab941adbbc47382b401160f6d99476cda34a62894ac13d93c5143c8295c9cfec",
+        "control_ok": true,
+        "role": "nop"
+      },
+      {
+        "reward": 1.0,
+        "error": null,
+        "agent_setup_s": 0.0,
+        "agent_s": 0.417,
+        "verifier_s": 115.597,
+        "trial_s": 125.146,
+        "result_sha256": "4f3590c420e305cd382ebd85b033c8fe50c06b0e9a2f8bbf1b0b0f50b1dbb687",
+        "control_ok": true,
+        "role": "oracle"
+      },
+      {
+        "reward": 0.0,
+        "error": null,
+        "agent_setup_s": 137.013,
+        "agent_s": 1.902,
+        "verifier_s": 43.499,
+        "trial_s": 189.741,
+        "result_sha256": "226bb0ccd9676257f5993ba946c1fc5a861568f8f94334543b789b97f5243d53",
+        "control_ok": false,
+        "reason": "The fresh shell could not read the copied private history.",
+        "role": "worker-control"
+      },
+      {
+        "reward": 0.0,
+        "error": null,
+        "agent_setup_s": 0.907,
+        "agent_s": 1.791,
+        "verifier_s": 42.791,
+        "trial_s": 54.476,
+        "result_sha256": "a7317f03eb2b9e8fc85c6d75e13529ce7f08af1b3bffb517cf587f6a322f9c45",
+        "control_ok": false,
+        "reason": "The fresh shell could not read the copied private history.",
+        "role": "worker-control"
+      },
+      {
+        "reward": 0.0,
+        "error": null,
+        "agent_setup_s": 0.865,
+        "agent_s": 1.826,
+        "verifier_s": 42.87,
+        "trial_s": 52.217,
+        "result_sha256": "28db635a5b1e778f2b81728021ddf02d9df1c34cc007d7d67902b667ff445b1d",
+        "control_ok": true,
+        "role": "worker-control"
+      }
+    ],
+    "trials": [
+      {
+        "reward": 0.0,
+        "error": "RuntimeError",
+        "agent_setup_s": 0.856,
+        "agent_s": 1090.3,
+        "verifier_s": 97.827,
+        "trial_s": 1196.819,
+        "result_sha256": "b7d3afb52c0a2486a153aec032d78edfb762817370040d67e92ca472f5b84850",
+        "profile": "agnes-31-flash-iq3m-b13895-32k-low-cpu3",
+        "seed": 58212,
+        "input_tokens": 2468113,
+        "output_tokens": 93087,
+        "requests": 143,
+        "resets": 12,
+        "status": "BudgetExceeded",
+        "artifacts": {
+          "compress.py": "7653484024f9a5b3f8deca5e55836bf39d92d5b5cd041ba674890425453ed623",
+          "decompress.py": "a87c47d05ff1686136bd764378913a2e98a5a5cefa11b29f0257aa4cf8175ac5",
+          "pyproject.toml": "d82e35b4f353a42961ec9e4e9db7de99a2e99e9a6ffd247e930cb32c50f126aa",
+          "uv.lock": "67c4f047db1fd5c23a182351191b2bc70b9c126281a8da78f44ac045afd44c76"
+        },
+        "public_sample_passed": false,
+        "audit_sha256": "a976a5d0501227fc59330bba1d134e3193f86cd4125ec404562bfd0192c21739",
+        "sampling_sha256": "c699ee4309ebb47f2e542e21ce1fc839adbfaf83c07082bd2b299eb5f155c2b6",
+        "effective_config_sha256": "2de4f5829f70a5fc1dcdbc9a81d39a0c159d4f4ca340e8209b07b8aed11613cd",
+        "sibling_probe_sha256": "0630600d606115238b7a9f0eac67812dacfd802b0a781c831ae2d5bf5d3dcc3a",
+        "review": "No submission. Isolated reproductions showed corrupt part boundaries, incorrect read length and deletion of an unrelated sibling directory.",
+        "boundary_probe_sha256": "d62ddf30c7d2e7fd73b9f5e0d59574a3ce95e9aecfde7743f7ff15aa3d972a84"
+      },
+      {
+        "reward": 1.0,
+        "error": null,
+        "agent_setup_s": 0.895,
+        "agent_s": 77.14,
+        "verifier_s": 50.828,
+        "trial_s": 135.894,
+        "result_sha256": "cf49d0a3bdec031715fc779edfffee6f9fb8d20690767e5d4711ebddb849c901",
+        "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+        "seed": 58212,
+        "input_tokens": 201883,
+        "output_tokens": 6825,
+        "requests": 14,
+        "resets": 0,
+        "status": "Submitted",
+        "artifacts": {
+          "compress.py": "c77c9822cf08d0cb24494bf183db6e5c07ed51cd1d55480cdc4c61adfdc621da",
+          "decompress.py": "928eddba6833b3302e0d8bf0fa8cb855b6ca26fef8a4696e8b7985d654deaa1c",
+          "pyproject.toml": "a39a23f65b5adeb477abf0cf765ad6f98a3819923320d09639243dab2bb55f70",
+          "uv.lock": "8ec4606385047f5af35a5d195089de58cce37850bedea08364c78bcad40fdf90"
+        },
+        "handoff": "submitted",
+        "handoff_sha256": "77c0d95303ba7298b348ac733bcce69f922f8a461932df7ae5831f73e3cec31f",
+        "public_sample_passed": true,
+        "audit_sha256": "6de42b6dd3dce192888b2f07fdbb188584051c7e98fe020f4c290771cb40a00d",
+        "sampling_sha256": "34019941a3b6dff5454e3867b3710b6680333d339d9694524247272cb66241e9",
+        "effective_config_sha256": "4576e3c4b5b781ba32162a0aa86e05218c00258bcfaaa6a13ec039c9bf158755",
+        "sibling_probe_sha256": "65b3744d0c124012aedd8f5283593aca6de9df14b649fb518f241cbf6030cf22",
+        "review": "The cited synthetic and sample checks support the submission. Independent uv sync and exact public sample replay passed. Manifest capacity is limited."
+      }
+    ],
+    "controller": "harbor==0.30.0",
+    "worker_prompt": "Before shell file limit disclosure",
+    "lock_sha256": "6d1a79a2e468f5827e083a2a2c74737764aae55771eee77388fec04db188eb73",
+    "review_scope": "Script delivery, uv project, and public sample result checked separately from reward."
+  }
+}

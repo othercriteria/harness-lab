@@ -1,5 +1,7 @@
 # Can an interpreter run itself?
 
+See also [the Glimmer and Agnes replay](harder-worker.md#could-the-interpreter-run-itself) for current Worker behavior with a 12-reset allowance.
+
 In [Terminal-Bench 2.1’s Scheme task](https://github.com/harbor-framework/terminal-bench-2-1/tree/12b7565679ce5006230b820666353673a133db93/tasks/schemelike-metacircular-eval), Worker gets a Python interpreter and 32 example programs. It must write `eval.scm` in that same small language. The first input line names a program. The remaining input belongs to that program. If the first line names `eval.scm` itself, the inner interpreter must consume the next path and run the program it names.
 
 ## Does more context help?

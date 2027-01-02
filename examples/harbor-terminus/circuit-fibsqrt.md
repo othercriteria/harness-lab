@@ -1,5 +1,7 @@
 # Where a passing circuit runs out of time
 
+Both Glimmer attempts later [passed the task and a boundary sweep](harder-worker.md#a-circuit-that-finishes-in-time).
+
 [Terminal-Bench 2.1’s circuit task](https://github.com/harbor-framework/terminal-bench-2-1/tree/12b7565679ce5006230b820666353673a133db93/tasks/circuit-fibsqrt) asks for a circuit that computes the low 32 bits of the Fibonacci number at index `floor(sqrt(N))`. Two different limits matter. The circuit must fit in fewer than 32,000 lines, and the simulator reads its answer after 32,000 steps.
 
 **The upstream reference earns full credit and fails at 52,441.** That is the first input with integer square root 229. The circuit still returns the value for index 228. The largest upstream input is 48,401, whose square root rounds down to 220. The tests also skip zero.
