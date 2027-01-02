@@ -313,6 +313,9 @@ async def run_trial(root, args, parser):
         agent_config = {
             "import_path": EXTERNAL_RUNNERS[agent],
             "model_name": model_name(args.worker_profile),
+            # Worker already owns the local endpoint. Resolving the display
+            # name as a provider would import LiteLLM in each fresh client.
+            "skip_model_parsing": agent in ("worker", "worker-control"),
             "exclude_logs": ["*"],
             "kwargs": {
                 "task_key": task,
