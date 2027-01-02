@@ -28,6 +28,7 @@ harbor-stop = { cmd = "python -BS -m examples.harbor-terminus.maintainer", help 
 harbor-register = { cmd = "python -BS -m harness_lab.observatory.harbor_registry", help = "Register a selected Harbor panel in a local Observatory registry" }
 harbor-setup = { cmd = "python examples/harbor-terminus/setup_tasks.py", help = "Fetch pinned tasks and run offline Harbor controls" }
 harbor-prepare-suite = { cmd = "python examples/harbor-terminus/suite_setup.py", help = "Resume CPU preparation and controls for a pinned Harbor package queue" }
+harbor-suite = { cmd = "python -B examples/harbor-terminus/suite_dispatch.py", help = "Freeze, check or run a serial Worker queue on prepared Harbor packages" }
 lint.help = "Lint maintained Python and check examples and fixtures for execution errors"
 lint.sequence = [
     { cmd = "ruff check harness_lab scripts tests examples/replaying-worker-trace" },
