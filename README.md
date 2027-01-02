@@ -1,12 +1,12 @@
 # Local Harness Lab
 
-What would you let a local coding agent change in your repository? Harness Lab gives the agent an isolated copy of selected files and brings back a patch, a record of its work and the results of your checks. You decide what to apply.
+**Delegate a change to a local model and decide whether to take it.** Give Harness Lab a brief, selected files from a pinned commit and a list of paths the model may change. The Lab runs your checks in a separate sandbox and brings back the results alongside the proposed patch and the model’s account of its work. Your checkout stays out of the model’s workspace.
 
-You can also compare models and coding harnesses on one GPU. The Lab records time, clean completion and check results separately. A reviewer can then record what still needs work.
+The same local Worker can tackle benchmark tasks. Compare models and coding agents on one GPU, then open a trial to see what the agent did, what the grader saw and where the time went.
 
 In one [Footsteps repair](examples/receiving-footsteps-243/README.md), the game counted an automatic opening as a player choice. The local agent wrote the one-line fix. The reviewing agent replaced its regression test. The receiving project checked another edge case before [merging the change](https://github.com/othercriteria/footsteps/pull/245).
 
-[Try it offline](#see-why-a-passing-patch-was-rejected) · [Delegate a change](#try-a-change-of-your-own) · [Use a Nix flake](examples/consuming-flake/README.md) · [Findings](#what-have-we-learned) · [Architecture](#where-does-the-code-run)
+[Try it offline](#see-why-a-passing-patch-was-rejected) · [Delegate a change](#try-a-change-of-your-own) · [Use a Nix flake](examples/consuming-flake/README.md) · [Compare tools](#where-does-the-lab-fit) · [Findings](#what-have-we-learned) · [Architecture](#where-does-the-code-run)
 
 ## See why a passing patch was rejected
 
@@ -37,24 +37,35 @@ Live native runs have been exercised on x86-64 Linux with Nix, a user systemd ma
 
 **Before using private code**, review [what the commands access](docs/command-access.md) and [who can read a job](docs/review-disclosure.md). The outer agent and operator can see selected source. Traces can retain it. The [live Observatory](docs/operations.md#watch-the-outer-harness) requires a password and grants its readers access to the whole selected catalog. The bundled example stays public.
 
+## Where does the Lab fit?
+
+These tools overlap. Pick a starting point by the question you need answered.
+
+| Tool | A good starting question | What you can inspect |
+| --- | --- | --- |
+| Harness Lab | Would I take this change from a local model? | [Staged files, cited observations and separate decisions](docs/handoff-receipts.md) about verification, acceptance and application |
+| [Aider](https://aider.chat/docs/git.html) | Can we edit this repository together? | Git diffs and commits you can review or undo |
+| [Hermes Agent](https://hermesagent.com/docs) | Can my assistant reuse what it learned last time? | Persistent memory and reusable skills across sessions |
+| [Harbor](https://docs.harborframework.com/) | How does an agent perform across a dataset of sandboxed tasks? | Trials, trajectories, artifacts and verifier rewards |
+| [Inspect](https://inspect.aisi.org.uk/) | How should I design and score an evaluation? | Composable tasks, agents and scorers, with [sample logs and transcripts](https://inspect.aisi.org.uk/log-viewer.html) |
+
+The Lab uses Harbor for [benchmark runs](examples/harbor-terminus/README.md#which-harness-ran) and has compared Aider on [repository changes](docs/studies/standard-worker-comparison.md). Hermes and Inspect are reference points here. Even the word *handoff* has two uses. [Harbor can reopen a supported agent session](https://docs.harborframework.com/jobs/handoff). A Lab handoff tells the next reader what the Worker claims, which observations it cites and what remains unverified.
+
 ## What have we learned?
 
-### Most of the time we saved came from failing faster
+### A good score can hide a bad answer
 
-On one RTX 4090 we ran nine [local tasks](docs/ladder.md) once each with Muse Glimmer 1.5 at medium effort and once with the recipe we had picked for each task. The clock ran from model readiness through verification. We reviewed the code and the agent’s claims separately, outside that clock.
+On one RTX 4090, Worker with Muse Glimmer 1.5 at low effort finished all 40 [QuixBugs Python repairs](examples/harbor-terminus/quixbugs.md#all-40-python-tasks) cleanly in one pass. All 40 passed the one-line edit check. **39 earned full upstream reward.**
 
-| Work | Glimmer | Previous recipes |
-| --- | ---: | ---: |
-| First seven tasks | 7 accepted in 125 s | 5 accepted in 304 s |
-| SQLite migration and two-branch Git backport | 0 accepted in 103 s | 0 accepted in 732 s |
+The lone miss fixed an infinite loop. The next command exited zero and printed `['hello', ' worl']` for `'hello world'`. The handoff pointed to that output and correctly reported termination. It left the reader to spot the missing **d**. [Two local reviewers spotted it](docs/studies/worker-evidence.md). Even a passing repair in the [shortest-path pilot](examples/harbor-terminus/quixbugs.md#when-a-correct-edit-leaves-a-known-defect) returned 4 on a graph with a path of length 3. So did the reference.
 
-Two tasks neither side solved accounted for **78% of the time saved**. On the first seven, both sides delivered six working implementations and correctly explained one impossible request. Two inaccurate handoffs cost the earlier recipes two acceptances. On the last two, **all four submissions passed the public tests**. Both migration planners missed a ledger with an uppercase name. Both backports swallowed an unrelated exception.
+The distinction travels beyond code. On [three DABstep payments questions](examples/harbor-terminus/dabstep.md), Worker answered two correctly. Its third explanation stated the right filtering rule but its calculation omitted 24 of 46 matching fee rules. On [five selected AIME problems](examples/harbor-terminus/aime.md), all five answers matched independent solutions. The grader checked only the answer string.
 
-We then shortened the deadlines on six promising tasks. Across three fresh seeds per task, Glimmer earned 17 of 18 acceptances. The one miss committed partial data after an insert failed. [Paired runs, follow-up checks and timing boundaries](docs/studies/glimmer-ladder.md)
+### Measure the work around the model
 
-### The same benchmark score can hide very different runs
+The QuixBugs panel took **20 minutes 36 seconds**, including just **6 minutes 59 seconds** in the agent. Environment setup, verification and work between tasks took the rest. [Preparation and independent probes had separate clocks](examples/harbor-terminus/quixbugs.md#where-the-time-went).
 
-On three previously explored Terminal-Bench 2.1 tasks, Worker, pi and Terminus-2 each earned full upstream reward with Glimmer on every task. Here are the **agent seconds** for one run per combination, excluding model startup and verification.
+The harness can change the cost even on a solved task. These are agent seconds for one Glimmer run per combination on three familiar Terminal-Bench 2.1 tasks, excluding startup and verification.
 
 | Task | Worker | pi | Terminus-2 |
 | --- | ---: | ---: | ---: |
@@ -62,27 +73,25 @@ On three previously explored Terminal-Bench 2.1 tasks, Worker, pi and Terminus-2
 | Cancel queued and running async tasks | 181 | 248 | 720 |
 | Write one file that compiles as Rust and C++ | 168 | 148 | 197 |
 
-The 720-second run included a costly retry. Terminus-2 recovered from an output-length error. Its trajectory omitted the discarded generation, which cost **268 seconds** and 44% of the output tokens recorded by the model server. The three solutions also behaved differently when a job failed with an ordinary exception, a case the task left open. [Compare the traces and independent probes](examples/harbor-terminus/glimmer-replay.md)
+All nine runs earned full reward. The 720-second run included a retry. The trajectory omitted a discarded generation that cost 268 seconds and 44% of the output tokens recorded by the server. [Compare the traces and independent probes](examples/harbor-terminus/glimmer-replay.md)
 
-### Ask a reviewer for a concrete way the code could be wrong
+### Spend review time on a specific doubt
 
-In a [four-harness comparison](docs/studies/standard-worker-comparison.md), all 32 issue exporters passed the original code checks. Only one handled a valid spelling of issue 7 with 4,500 leading zeroes. We added that input to the verifier and replayed the archived submissions on CPU.
+In a [general review](docs/studies/glimmer-maintainer.md), Glimmer recommended accepting all six submissions, including tests that missed a required limit. Asked instead to propose a small mistake and predict which tests would catch it, Glimmer proposed flipping a flag so a truncated preview would claim it was complete. All 10 submitted tests and all 11 landed tests missed it.
 
-Can a local reviewer help find gaps like that? Glimmer recommended accepting all six submissions in a general review, including tests that missed a required limit. In a separate exercise we asked it to **propose a small mistake and predict which tests would catch it**. One proposal made a truncated preview claim it was complete. All 10 submitted tests and all 11 tests we had actually landed missed the mistake. [Review prompts and isolated checks](docs/studies/glimmer-maintainer.md)
-
-For a change to a real system, the receiving project can supply the decisive check. In [nixos-config](https://github.com/othercriteria/harness-lab/issues/199), a VM started a service and checked its log. Restoring the old module still let the service start, but the log assertion failed.
+Our starting choice for a small change is [one Worker and a focused independent check](docs/studies/receiver-effort.md). Try [Glimmer low when you can name that check](docs/studies/glimmer-effort.md). On three maintenance jobs it saved 40 seconds over medium. Both settings delivered three acceptable proposals. Medium’s tests caught one more planted fault.
 
 ### What should you measure on your own machine?
 
-Decide whether you need more successful jobs or coverage of every kind of job. In a [five-task queue](docs/studies/inkling-overnight-workload.md), Swift-Inkling delivered 21 accepted results in 52 minutes. Stock Inkling delivered 19 in 76 minutes. But we needed four successes **on each task**. Stock came closer, 13 of 20 versus 12, because it solved one SQLite migration. Extra wins on easier tasks could never fill that gap.
+Count accepted results for the work you need. In a [nine-task comparison](docs/studies/glimmer-ladder.md), two tasks that neither side solved accounted for 78% of the time saved. In a [five-task queue](docs/studies/inkling-overnight-workload.md), Swift-Inkling delivered 21 accepted results in 52 minutes. Stock Inkling delivered 19 in 76 minutes. With a target of four successes **on each task**, stock came closer, 13 of 20 versus 12, because it solved one SQLite migration.
 
-These are development experiments. We tune on familiar tasks and assume public benchmarks may have appeared in training. To make your own choice, [pick tasks like yours](docs/ladder.md#choosing-a-recipe-for-your-workstation) and [replay a workload score on CPU](examples/whole-workload/README.md).
+These are development experiments. We tune on familiar tasks and assume public benchmarks may have appeared in training. To make your own choice, [pick tasks like yours](docs/ladder.md#choosing-a-recipe-for-your-workstation), [replay a workload score on CPU](examples/whole-workload/README.md) and [track the recipient’s effort](docs/maintenance-effort.md) from preparation through review.
 
 [More studies and their limitations](docs/studies/README.md) · [What travels with a clone](SNAPSHOT.md)
 
 ## Who decides what lands?
 
-The **Maintainer** can be you or your usual coding agent. **Delegate** packages the assignment and manages the job. **Worker** runs a local coding loop built on mini-SWE-agent. **Verifier** executes the supplied checks in a separate sandbox. The Maintainer decides whether the checks cover the contract and the handoff accurately describes the work.
+The **Maintainer** can be you or your usual coding agent. **Delegate** packages the assignment and manages the job. **Worker** runs a local coding loop built on mini-SWE-agent. **Verifier** executes the supplied checks in a separate sandbox. The Maintainer decides whether the checks cover the contract and the handoff accurately describes the work. A hosted Maintainer reading a patch or trace can disclose that material to its provider.
 
 ```mermaid
 ---
