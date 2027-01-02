@@ -89,5 +89,18 @@
         "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
       }
     ]
+  },
+  "inkling-iq4nl-b13895-32k-dspark-n7-fit1024": {
+    "id": "inkling2-mini-iq4nl",
+    "revision": "e8a2cecf0e78914f07cc27b9be711a9b2c7561d9",
+    "storage_root": "/bulk/dlk/local-harness",
+    "repo": "ggml-org/Inkling-2-Mini-GGUF",
+    "files": [
+      {
+        "path": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+        "size": 345910944,
+        "sha256": "233287272ec5ac39b4168677aba54a4c024f202410f5629fac1830e1059f8abb"
+      }
+    ]
   }
 }

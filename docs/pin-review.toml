@@ -18,10 +18,10 @@ candidate = "1.10.0"
 reason = "Adopted after the isolated bridge control and a graded Coq trial on Harbor 0.27.0. Repeat check_pi_bridge.py on upgrades."
 
 [nano-llama-server]
-date = 2026-12-19
+date = 2027-01-02
 pin = "b13494"
-candidate = "b13526"
-reason = "No current text blocker. Recheck the Glimmer projector changes for the next vision campaign or on nonfinite embeddings."
+candidate = "b13895"
+reason = "Glimmer text decode rates were similar. The newer fitter moved two layers off GPU with vision. Retest placement with a 1024 MiB target before migrating."
 
 [dspy]
 date = 2026-12-22

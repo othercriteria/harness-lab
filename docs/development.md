@@ -107,8 +107,8 @@ The December 2026 review covered two runtime pins.
   points to `b13368`, older than the Lab’s `b13494`. Through `b13526` the
   Glimmer changes cover [video sampling](https://github.com/ggml-org/llama.cpp/pull/35170)
   and [vision accumulation](https://github.com/ggml-org/llama.cpp/pull/35195).
-  The latter addresses an observed Vulkan failure. Recheck with the real
-  projector on CUDA before changing a working Glimmer recipe.
+  The latter addresses an observed Vulkan failure. The [CUDA projector comparison](studies/backend-placement.md) through
+  `b13895` found a placement regression at the registered Glimmer fit target.
 
 ### Check a documentation change offline
 

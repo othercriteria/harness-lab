@@ -64,6 +64,11 @@
           release = "b13494";
           archiveHash = "sha256-YRiJSOJa6I+yIzTILeQe81WYEh9WLMzK4VqT8PkqW08=";
         };
+        packages.lab-llama-server = cudaPkgs.callPackage ./nix/inkling-llama-server.nix {
+          packageName = "lab-llama-server";
+          release = "b13895";
+          archiveHash = "sha256-H8ZMxb3B0kGs87b9fLgiLDX3seYIdVkF8L/PRE0RXZM=";
+        };
         devShells.default =
           assert pkgs.lib.assertMsg
             (builtins.readFile ./requirements-dev.txt == pkgs.lib.concatLines pipPins)
