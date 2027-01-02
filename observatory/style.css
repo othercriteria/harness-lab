@@ -36,3 +36,13 @@ aside{min-width:0}.artifact-bar{flex-wrap:wrap}@media(max-width:850px){.shell{gr
 #related tr[aria-current] {background:var(--line)}
 #related a {color:var(--accent);display:block}
 #related small {color:var(--muted);display:block;margin-top:3px}
+#benchmark {background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 1rem;padding:14px}
+#benchmark summary {color:var(--accent);font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+#benchmark p {overflow-wrap:anywhere}
+.benchmark-clocks,.benchmark-grid {display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
+.benchmark-clocks strong {display:block;font-size:18px;margin-top:3px;font-variant-numeric:tabular-nums}
+.benchmark-grid {grid-template-columns:repeat(auto-fill,minmax(190px,1fr));max-height:18rem;overflow-y:auto}
+.benchmark-grid .trial {display:block;overflow-wrap:anywhere;white-space:normal;width:100%;text-align:left}
+.benchmark-grid strong {display:block;color:var(--gold);margin-top:4px}
+.benchmark-grid [data-result="1"] strong {color:var(--accent)}
+.benchmark-grid [data-result="0"] strong {color:var(--bad)}

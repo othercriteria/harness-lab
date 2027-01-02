@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from harness_lab.observatory import pi
+from harness_lab.observatory import benchmark, pi
 from harness_lab.observatory.exports import CLIMATE, export_review
 from harness_lab.observatory.harbor_session import startup_exit
 from harness_lab.observatory.server import (
@@ -430,6 +430,9 @@ class HarborSource(Evidence):
         )
         return {
             "result_recorded": bool(result),
+            **({"result_identity": benchmark.identity(result),
+                "environment_seconds": seconds(result.get("environment_setup"))}
+               if not include_evidence else {}),
             "host_guard": guard,
             **exports,
             "maintainer_stop": outcome.get("maintainer_stop"),
@@ -624,6 +627,8 @@ class HarborSource(Evidence):
     def run(self, name, details=True):
         trials = []
         models = set()
+        plan = benchmark.load(self.root.parent) if self.root.name == "trials" else None
+        bindings = {}
         attempts = self.attempts()
         for _, path, agent in attempts:
             w = self.trial(name, path.name)
@@ -690,6 +695,14 @@ class HarborSource(Evidence):
                 "reward_valid": summary.get("reward_valid"),
                 "outcome": (summary.get("agent_outcome") or {}).get("exit_status"),
             }
+            if plan:
+                kwargs = agent.get("kwargs") or {}
+                bindings[path.name] = (
+                    kwargs.get("worker_profile"),
+                    kwargs.get("seed"),
+                    summary.get("result_identity"),
+                    (path / "result.json").exists(),
+                )
             trials.append(row)
             if not details:
                 continue
@@ -787,18 +800,25 @@ class HarborSource(Evidence):
                     "boundary": self.read(path / "agent-boundary.json"),
                     "agent_limit_seconds": agent_limit,
                     "verifier_limit_seconds": timing.get("verifier_limit_seconds"),
+                    "environment_seconds": summary.get("environment_seconds"),
+                    "monotonic_trial_seconds": timing.get("run_monotonic_seconds"),
                     "whole_trial_seconds": summary.get("whole_trial_seconds"),
                     "seconds": summary.get("agent_seconds"),
                     "verifier_seconds": summary.get("verifier_seconds"),
                 }
             )
+        report = None
+        if plan:
+            observed = {p.name for p in self.root.iterdir() if p.name.startswith("h79-") and NAME.fullmatch(p.name)}
+            report = benchmark.project(plan, trials, bindings, observed, self.root if details else None)
         return {
+            **({"benchmark": report} if details and report else {}),
             "name": name,
             "kind": "harbor",
             "model": ", ".join(sorted(models)),
             "protocol": "Harbor",
             "trials": trials,
-            "state": campaign_state(trials),
+            "state": benchmark.caption(report) if report else campaign_state(trials),
             "source": str(self.root),
             "modified": attempts[-1][0] if attempts else None,
             "config": {

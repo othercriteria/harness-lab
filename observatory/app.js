@@ -947,7 +947,41 @@ function harborVariant(trial){
     config.pi_image_hint?'Image hint':null,
   ].filter(Boolean).join(' · ');
 }
+function renderBenchmark(run){
+  const panel=$('benchmark'), report=run.benchmark;
+  panel.hidden=!report;
+  if(!report){panel.replaceChildren();return;}
+  const summary=node('summary',run.state);
+  panel.replaceChildren(summary);
+  if(report.error)return;
+  const title=node('p',`${report.dataset} · ${report.selected} of ${report.dataset_size} dataset tasks selected · ${report.expected} scheduled attempts`);
+  title.title=`Dataset ${report.version}\nFreeze SHA-256 ${report.freeze_sha256}`;
+  const pending=Object.entries(report.counts).filter(([k])=>k!=='valid').map(([k,n])=>`${n} ${k}`);
+  const stops=Object.entries(report.stops).map(([k,n])=>`${n} ${k} stop${n===1?'':'s'}`);
+  panel.append(title,node('p',['Upstream rewards only',...pending,...stops].join(' · '),'hint'));
+  const clocks=node('div',undefined,'benchmark-clocks');
+  for(const [key,label] of [['client','Client'],['warmup','Warm-up'],['trial','Whole trial'],['environment','Setup'],['agent','Agent'],['verifier','Verifier']]){
+    const t=report.timing[key], box=node('div');
+    box.append(node('span',label,'meta'),node('strong',t.recorded?secs(t.seconds):'—'));
+    if(t.recorded!==report.expected)box.append(node('small',`${t.recorded}/${report.expected} recorded`,'meta'));
+    clocks.append(box);
+  }
+  panel.append(clocks,node('p','Totals for scheduled attempts. Client includes warm-up and trial. Trial includes setup, agent and verifier. Extra attempts and backend launches are excluded.','hint'));
+  const list=node('div',undefined,'benchmark-grid'), seen=new Set(run.trials.map(t=>t.name));
+  for(const e of [...report.entries,...report.extra.map(name=>({name,task:name,status:'extra'}))]){
+    const label=e.status==='valid'?`reward ${e.reward}`:e.status;
+    const button=node('button',undefined,'trial'+(state.trial===e.name?' selected':''));
+    button.title=[e.name,e.profile,e.seed!=null?`seed ${e.seed}`:null].filter(Boolean).join(' · ');
+    button.append(node('span',e.task),node('strong',[label,e.stop].filter(Boolean).join(' · ')));
+    button.disabled=!seen.has(e.name);
+    if(!button.disabled)button.onclick=()=>select(run.name,e.name);
+    button.dataset.result=e.stop||e.status!=='valid'?'inspect':String(e.reward);
+    list.append(button);
+  }
+  panel.append(list);
+}
 function render(run,trace){
+  renderBenchmark(run);
   renderMemoryGuard($('memory-guard'),run.memory_guard);
   const replay=run.kind==='replay';
   const workload=run.kind==='workload';

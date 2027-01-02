@@ -20,6 +20,8 @@ PY
 test "${#tasks[@]}" -eq 40 && poe harbor-setup "$HARBOR_SMOKE_ROOT" "${tasks[@]}"
 ```
 
+With an existing queue freeze, [track the Python selection](README.md#track-a-benchmark-run) separately from all 80 packages in the dataset.
+
 The [package pins](overlays.toml) are ordered by the SHA-256 of each short name including `python-`. Review all three controls per task before loading the model. For the first group, use this final command inside the [restoring GPU transaction](README.md#run-one-warm-attempt-per-task) with a fresh label. Size the outer guards for all five agent and verifier allowances plus setup and cleanup. The single-task example’s timeouts are too short for the worst case.
 
 ```bash
