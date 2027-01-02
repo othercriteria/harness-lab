@@ -58,8 +58,9 @@ def summarize(root):
                 "tool_calls",
             )
         }
-        if "write_scope" in data:
-            row["write_scope"] = data["write_scope"]
+        for key in ("write_scope", "test_delivery"):
+            if key in data:
+                row[key] = data[key]
         row["path"] = str(path.parent)
         row["protocol"] = data.get("limits", {}).get("protocol")
         trajectory = read(str(path.with_name("trajectory.json").relative_to(root)))
@@ -140,6 +141,8 @@ def main(argv=None, *, prog=None):
                     detail += " " + json.dumps(scope["violations"])
                 elif scope.get("error"):
                     detail += " " + scope["error"]
+            if delivery := trial.get("test_delivery"):
+                detail += " test_delivery=" + delivery["status"]
             print(
                 f"  {task:16} success={str(trial['success']):5} "
                 f"correct={str(trial['canonical_correctness']):5} "

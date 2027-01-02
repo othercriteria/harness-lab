@@ -91,6 +91,11 @@ trace.summary.write_scope={passed:true};
 vm.runInContext('render(input.run,input.trace)',context);
 assert.match(text(elements.get('metrics')),/PASS File scope/);
 delete trace.summary.write_scope;
+trace.summary.test_delivery={passed:false,status:'no_added_pass'};
+vm.runInContext('render(input.run,input.trace)',context);
+assert.match(text(elements.get('metrics')),/FAIL Test delivery No additional passing test discovered/);
+assert.equal(JSON.parse(elements.get('outcome').textContent).test_delivery.status,'no_added_pass');
+delete trace.summary.test_delivery;
 console.log('Observatory control and coding render checks passed.');
 
 // A reader of the archived excerpt can distinguish the passing check from the

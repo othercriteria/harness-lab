@@ -49,6 +49,7 @@ class DelegatedModuleTests(unittest.TestCase):
                 "verification.git",
                 "verification.git_task",
                 "verification.behavioral",
+                "verification.test_delivery",
                 "verification.write_scope",
                 "task_graders.release_channel",
                 "task_graders.reservation",

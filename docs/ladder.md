@@ -44,6 +44,12 @@ See the [Glimmer comparison and shorter-clock trials](studies/glimmer-ladder.md)
 
 The three [AnTT pilots](../examples/antt-guest/README.md) need a provisioned KVM guest and `LAB_ANTT_GUEST`. Run the CPU controls first. Worker fills a small recursive definition and certifies that it grants exactly the requested amount up to available space. The second task asks why splitting a request into two leaves the same total grant. The [loop task](../examples/antt-guest/README.md#choosing-the-induction) removes the proof cases. Worker must prove that a loop carrying an accumulator agrees with a recursive grant. Only `Lib.antt` is writable. The first two tasks permit expression edits. The loop task also permits restricted helper theorems and proof equations. All three use a fresh guest for final proof checking.
 
+## Check the tests a Worker delivered
+
+On `tabreport-diff`, **Test delivery** is a separate requirement for success. After product verification, the Lab runs `python -m unittest discover -s tests` in a fresh sandbox copy with no private fixtures. Discovery gets up to 5 seconds within the remaining task clock. The supplied test files must be unchanged and the count of passing tests must exceed the 21 supplied cases. Skips and expected failures do not count toward that increase.
+
+Inspect `test_delivery` in the outcome, `summary.json` or `finalization-review.json` to distinguish a failed discovery, a changed suite, no additional pass and unavailable evidence. Each prevents success even if **Verified correctness** passes. Older runs retain their original scores. Discovery output comes from the submission and can be spoofed. Review the changes for relevance and sensitivity to actual regressions.
+
 ## Check which files changed
 
 Both status board tasks allow changes only to `board.py`. Both Switchyard tasks allow only `switchyard.py`. Each declares these exact paths in `task.json` under `allowed_write_paths`. Worker can use scratch files during the attempt and remove them before submission. There is no warning at finalization.

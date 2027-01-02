@@ -573,6 +573,14 @@ class Evidence(RunCatalog):
                 and summary.get("delivery_correctness") is False
             ):
                 trial_state = "correct code / delivery failed"
+            delivery = summary.get("test_delivery")
+            if isinstance(delivery, dict) and delivery.get("passed") is not True:
+                trial_state = (
+                    "test delivery unavailable" if delivery.get("passed") is None
+                    else "correct code / test delivery failed"
+                    if summary.get("verified_correctness") is True
+                    else "test delivery failed"
+                )
             scope = summary.get("write_scope")
             if isinstance(scope, dict) and scope.get("passed") is not True:
                 trial_state = (
