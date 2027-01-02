@@ -1,0 +1,47 @@
+{
+  "issue": 589,
+  "base": "57c6bac2b31ab5530481d09a907db8ca3eb63f2b",
+  "model_authors": [
+    {
+      "model": "Muse Glimmer 1.5 30B INT4 Q4_K",
+      "contribution": "portable clean and failing CLI regression test"
+    },
+    {
+      "model": "OpenAI Codex (GPT-6, release unknown)",
+      "contribution": "narrowed launcher fixture, environment isolation and exact result assertions"
+    }
+  ],
+  "identity_source": "Frozen Delegate recipe and hosted session family",
+  "recipe": "apprentice-glimmer15-32k-low-dflash7-v1",
+  "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+  "weight_sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91",
+  "job_id": "592e618fb84543a4816e2f5835e3633f",
+  "package_id": "be7d028695db67c79a9b56eed319e82a43cdfb085137d3dd4940f39f73cd0583",
+  "snapshot_id": "54af34d271cb252a86a10dd24fa5ef85b0e632f0f3602bb8fec91f4190f1fb7b",
+  "artifact_sha256": "2c9309a498335bb11c339b700c1e6e1bf2ca773151094f13dc318be9f34a5d76",
+  "admission": "outer_only_experimental",
+  "seed": 58901,
+  "task_seconds": 18.219,
+  "dispatch_seconds": 32.538,
+  "registered_checks": true,
+  "completion": "clean",
+  "cleanup_verified": true,
+  "review": {
+    "job_id": "592e618fb84543a4816e2f5835e3633f",
+    "package_id": "be7d028695db67c79a9b56eed319e82a43cdfb085137d3dd4940f39f73cd0583",
+    "artifact": "reviewed-artifact",
+    "artifact_sha256": "be437399d313936b387f5fce0653f6bcadd10f5c2609c8635fb6117313d9d643",
+    "reviewer": "OpenAI Codex (GPT-6, release unknown)",
+    "decision": "accepted_with_repairs",
+    "notes": "The proposed test covers a real launch from another directory. The original handoff correctly described its focused run. The reviewed fixture copies only the five required files and lets the launcher bootstrap locate the package.",
+    "verification": "In isolated checks both versions passed all four tests on the intact checkout. With the entry point changed to exit successfully without checking guides, each failed only the new CLI test."
+  },
+  "repairs": "Restricted copied files, ignored inherited Python settings and asserted exact failure status and diagnostics.",
+  "isolated_check_digests": {
+    "candidate-disconnected": "4f0032805a40182c100370068e375a1e2338bc71660ba12e1b091560efea9811",
+    "candidate-intact": "855658c5553e702f5e7adbb59bda595a0b616ce6207b5340a9183ec97f16cab7",
+    "reviewed-disconnected": "4d3650850c26ae2e3f6c6fbc7e94ee7893b23204777fbd019eb016d474a8a7b1",
+    "reviewed-intact": "1e8c3b34e12cbc92cd4d842b167508dc1cf8147464e6af58d66689cecd647f2e"
+  },
+  "applied_manifest_sha256": "be437399d313936b387f5fce0653f6bcadd10f5c2609c8635fb6117313d9d643"
+}
