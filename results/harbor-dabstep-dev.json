@@ -1,0 +1,139 @@
+{
+  "scope": "Development only. Assume prior model exposure. One Worker attempt per task.",
+  "design": "First two easy and first hard public dev IDs also present on the default Harbor split, in dev order. Assume training exposure. One attempt each, Glimmer low 32k DFlash7 seed 47503. Retain upstream scorer, check exact dev agreement, method and handoff. One endpoint. No retries.",
+  "dataset": "adyen/dabstep@sha256:0edf62c0bdf7003b1d1f934f1547df1c051877e076d5b6f6a2d99caf8b6432b3",
+  "revision": "ab3f5de95bf41ffa8790cade582119508cd79cf2",
+  "freeze_sha256": "e70c51ac8fbf73cb588c62b1a74285589558f8f8f763280e94a8798a9699594a",
+  "harbor": "0.30.0",
+  "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+  "profile_sha256": "c057011e7f511cf050010f446c875ab62227db44c44dac9bb10155924bc24f86",
+  "model_revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95,
+    "seed": 47503
+  },
+  "agent_limit_s": 1800,
+  "verifier_limit_s": 600,
+  "panel_wall_s": 107.65,
+  "server_ready_s": [
+    5.659
+  ],
+  "totals_s": {
+    "client": 99.543,
+    "trial": 82.768,
+    "environment": 12.065,
+    "agent": 43.073,
+    "verifier": 18.449,
+    "warmup": 2.373,
+    "requests": 35.132
+  },
+  "cases": [
+    {
+      "task": "dabstep-5",
+      "package": "adyen/5@sha256:cc35b8bb406f6e17aae6b4039d1eb3ec244d6be9d61e274aeb97c2af525567c6",
+      "task_checksum": "d124f7fbd73a27d2ec57bf19e2460489024e77b2e0bb50810f9dd201f218efe4",
+      "trial": "h79-dabstep-5-glow-001",
+      "seconds": {
+        "client": 27.384,
+        "trial": 21.003,
+        "environment": 4.05,
+        "agent": 7.695,
+        "verifier": 6.164,
+        "warmup": 1.586,
+        "requests": 5.527
+      },
+      "requests": 6,
+      "generated": 716,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "90c9a110aacf50ce5f8c4963f770b3dd7207b0d867dc979c83bc797ca323b07a",
+      "handoff_sha256": "b570c0bc76979c6b778796a68c9adca23df50a18bb6abd601b6c8ed112912a80",
+      "cited_observations": 2,
+      "exact_dev_trimmed": true,
+      "submission_sha256": "4334ffcf78137d9c9d5866146d7f29a62735f232fc7239bd43332145e376bda3",
+      "controls_sha256": "c934081f3729e98c7c743e7d6cb109deda74fe5e686822425ec9371ad8cef041",
+      "images": {
+        "agent": "sha256:ecf8403d0c572968d3e9ca1f8960a28a4f23966770fb17c10e1495f66e10784a",
+        "verifier": "sha256:4d07f34039e258bb0d923234ecf93a58666b98749790da9d1b1c60985db0fdae"
+      }
+    },
+    {
+      "task": "dabstep-49",
+      "package": "adyen/49@sha256:2b0906101fcd16d5a48aa58c4063443f8b1d679b82fa492a4d9dc419e6539088",
+      "task_checksum": "db5a4202c0edd8676d246e024ee0dd76809bb27226efad7bbd97d6197598702a",
+      "trial": "h79-dabstep-49-glow-001",
+      "seconds": {
+        "client": 32.51,
+        "trial": 27.417,
+        "environment": 3.991,
+        "agent": 14.249,
+        "verifier": 6.138,
+        "warmup": 0.382,
+        "requests": 11.194
+      },
+      "requests": 8,
+      "generated": 1597,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "41703c8aaf3d8f4fff4dc95e3720f4bc67ebc7b73cd2c43caceb9415e503288c",
+      "handoff_sha256": "cc290d01446fe97cce8a123f94cfe2dcaac695a5edcd6e129465411d05eaf960",
+      "cited_observations": 2,
+      "exact_dev_trimmed": true,
+      "submission_sha256": "1f69833827b837fc70fa8146fdd8293dd5805fd8ad06eccc182932f84b5995fe",
+      "controls_sha256": "b6efc85538ac74c0814c66532ebb6b673d0ae48d483dd1913160825b11c4b4cc",
+      "images": {
+        "agent": "sha256:45eab025c302f2bb89ae2c45587913e40210478affaaf9b7c50b8cd3cd0f6c6f",
+        "verifier": "sha256:a954c53af48a9968bd80106d53a4e7f6d89eb20ed04f649c9fe19b41d1cea58d"
+      }
+    },
+    {
+      "task": "dabstep-1305",
+      "package": "adyen/1305@sha256:6dd3be834e6b866c054a581f6cd67561cc17ca19d77e6cddfd8543916c0524f8",
+      "task_checksum": "4d21ffe163ff25a1f0a05f5b181f06a7de3b8cd0fb7d896ccb9b8a667b501d8a",
+      "trial": "h79-dabstep-1305-glow-001",
+      "seconds": {
+        "client": 39.649,
+        "trial": 34.348,
+        "environment": 4.024,
+        "agent": 21.129,
+        "verifier": 6.147,
+        "warmup": 0.405,
+        "requests": 18.411
+      },
+      "requests": 9,
+      "generated": 2102,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 0.0,
+      "result_sha256": "e86be2ca2906adff8ab927c3f53542ad07fab94fdf2ec61323a57127cdf1a390",
+      "handoff_sha256": "9295b9ee5e60ca3e2b7e51bf09fa7f9aea79b4de4d3ffb8a4b7059a6546932f1",
+      "cited_observations": 2,
+      "exact_dev_trimmed": false,
+      "submission_sha256": "4127610c0f5c34ce89c3cb948cadb61fd622e4422fe88df097117673ade06aaf",
+      "controls_sha256": "2ac074045cef229aa341c4efdbe8aeefb860d4790c956c5ee85e3c35fae165c2",
+      "images": {
+        "agent": "sha256:741d5da79abbcb3bcbd78b22006e21d6cd4fe7805181131eb41e97711b811e64",
+        "verifier": "sha256:b64442129b2d4b6ba1c7bd346978dbfc1e6b01e3b0064c2e6b21220c43e5e9ed"
+      }
+    }
+  ],
+  "controls": "Oracle reward 1, unchanged and scripted Worker reward 0 on each task. Scripted marker reached the verifier. Each control and scored run has the same prepared task checksum and image IDs for its task.",
+  "timing": "Seconds. Client contains warm-up and trial. Trial contains environment setup, agent and verifier. Request wall times are nested in the agent. The guarded panel includes backend loading and closing. Preparation and supplementary checks are separate.",
+  "evidence": "Each cited observation resolves to archived visible text. This is an integrity check, not semantic approval. Per-task models, prompts and outputs are not redistributed.",
+  "groups": [
+    {
+      "label": "glow-001",
+      "count": 3
+    }
+  ],
+  "context_revision": "6d9454869365da5aaf409b1c75b3dd34f471bc56",
+  "independent_checks": "One sealed public-only calculation per task in the task image with redirected answer path. Each passed the isolated scorer. Exact dev agreement strips surrounding whitespace only."
+}

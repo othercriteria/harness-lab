@@ -1,6 +1,6 @@
-# Run Terminal-Bench 2.1 and QuixBugs tasks with Harbor
+# Run Terminal-Bench 2.1, QuixBugs and DABstep with Harbor
 
-Start with Terminal-Bench 2.1 below or [try five small QuixBugs repairs](quixbugs.md). Inspect the chosen task’s [transfer rules](overlays.toml). The Lab prepares offline containers, hands selected artifacts to a separate verifier and records the upstream reward. A score can miss a defect in the artifact or the handoff. For example, [six calendar attempts](scheduling.md#what-the-scheduling-verifier-sees) earned full reward despite format problems.
+Start with Terminal-Bench 2.1 below, [repair Python programs in QuixBugs](quixbugs.md) or [analyze payments in DABstep](dabstep.md). Inspect the chosen task’s [transfer rules](overlays.toml). The Lab prepares offline containers, hands selected artifacts to a separate verifier and records the upstream reward. A score can miss a defect in the artifact or the handoff. For example, [six calendar attempts](scheduling.md#what-the-scheduling-verifier-sees) earned full reward despite format problems.
 
 | Runner | How it works | What to inspect |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ export HARBOR_SMOKE_ROOT="$LOCAL_HARNESS_ROOT/research/my-coq-smoke"
 poe harbor-setup "$HARBOR_SMOKE_ROOT" prove-plus-comm
 ```
 
-The command installs [Harbor 0.30.0](requirements.txt) in the experiment directory, resolves names through the pinned Terminal-Bench 2.1 manifest or the QuixBugs package pins, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
+The command installs [Harbor 0.30.0](requirements.txt) in the experiment directory, resolves names through the pinned Terminal-Bench 2.1 manifest or the QuixBugs and DABstep package pins, downloads the packages from Harbor Hub, verifies their content hashes, builds the offline images and runs three CPU controls. Expect reward 1 for the upstream reference, 0 for the unchanged workspace, and 0 plus a verified edit transfer for the scripted Worker. Results live under `trials/`. The reference and tests stay outside the scored agent workspace.
 
 Use a fresh experiment directory when changing controller versions. The
 [controller rehearsal](glimmer-replay.md#controller-upgrade) covers both
@@ -139,6 +139,7 @@ The final arguments to `pair.py` choose what runs.
 - `prove-plus-comm worker` runs one Worker. Substitute `terminus-2` or, after [pi setup](pi.md), `pi`. Omit only the runner to run Worker then Terminus-2 on one resident backend. Omitting the task selects a different historical schedule.
 - Use `--profile` and `--seed` to select a model and seed. The defaults are the Qwen3.8-27B RANA-layout profile and seed 19550. Check [runner compatibility](worker_profile.py) first. Some profiles require an explicit `worker`.
 - For text Glimmer, choose `--profile muse-glimmer-15-int4-b13494-32k-high-dflash7` and specify `worker`, [`mini`](mini.md), `pi` or `terminus-2` explicitly. The [client pilot](clients.md) also accepts `rlm`, `oc1` and `oc2` on its two prepared tasks. All request the registry sampling settings. Terminus-2 routes them through LiteLLM. Inspect `sampling.json` for backend observations. Scored Terminus requests have no direct wire capture.
+- Worker can run distinct prepared tasks on one resident backend. Append `--also-worker-task NAME` once per additional task. Each gets the same profile, seed and overrides, a fresh warm-up, isolated workspace, trial directory and verifier. This excludes native layouts and starter commands. Keep the task order with the results because backend cache state can carry over. See the [Python panel](quixbugs.md#prepare-the-python-suite).
 - To change tasks, prepare the new name first and pass that name in place of `prove-plus-comm`. Keep the same preparation across arms. If a pair stops early, rerun only the outstanding runner with a fresh label. Record the reload.
 
 ### Follow a detached panel

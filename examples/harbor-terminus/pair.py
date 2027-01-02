@@ -1,4 +1,4 @@
-"""Own the pinned endpoint across both tasks inside the Lab's restoring GPU transaction."""
+"""Own one pinned endpoint across serial Harbor trials inside a GPU transaction."""
 
 import argparse
 import hashlib
@@ -56,6 +56,18 @@ def run_client(argv, env, log_path, timing_path):
     result.check_returncode()
 
 
+def worker_batch(first, others, runner, profile, starter_bash):
+    """Only prepared Worker trials can share flags and a seed across tasks."""
+    if runner != "worker" or starter_bash != "off":
+        raise ValueError("Additional tasks require Worker without a starter command")
+    tasks = [first, *others]
+    if len(set(tasks)) != len(tasks) or not set(tasks).issubset(TASKS):
+        raise ValueError("Use distinct supported overlays for a Worker batch")
+    for task in tasks:
+        validate_runner(profile, runner, task=task)
+    return [(task, runner) for task in tasks]
+
+
 def run(
     root,
     label,
@@ -80,6 +92,7 @@ def run(
     worker_reasoning_loop=None,
     worker_preloop_recovery=None,
     worker_paragraph_copies=None,
+    also_worker_task=(),
 ):
     from harness_lab.inference.endpoint import owned_listener, process_identity
     from harness_lab.inference.recovery_policy import (
@@ -153,7 +166,18 @@ def run(
     schedule = [(task, agent) for task in ORIGINAL]
     timing = agent == "timing" or single_task
     followup = agent == "followup" or timing
-    if single_task:
+    if also_worker_task:
+        schedule = worker_batch(
+            agent, also_worker_task, single_runner, worker_profile, starter_bash
+        )
+        for task, _ in schedule:
+            if not (root / "prepared" / task / "task.toml").is_file() or not (
+                root / "build" / task / "images.json"
+            ).is_file():
+                raise ValueError(f"Missing prepared Worker task: {task}")
+            if (root / "trials" / f"h79-{task}-{label}").exists():
+                raise ValueError(f"Trial already exists for {task} and {label}")
+    elif single_task:
         runners = (single_runner,) if single_runner else ("worker", "terminus-2")
         schedule = [(agent, runner) for runner in runners]
     elif followup:
@@ -224,6 +248,7 @@ def run(
             output / "launch.json",
             {
                 "profile": worker_profile,
+                "schedule": schedule,
                 "gpu_lease": gpu_lease_identity(lease.fileno()),
                 "registered_sampling": profile["sampling"],
                 "argv": argv,
@@ -323,6 +348,13 @@ if __name__ == "__main__":
         default=QWEN_PROFILE,
     )
     add_budget_arguments(parser)
+    parser.add_argument(
+        "--also-worker-task",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="Run another prepared Worker task on this endpoint with the same settings (repeatable)",
+    )
     parser.add_argument("--completion-aware", action="store_true")
     add_exact_preparation_argument(parser)
     parser.add_argument("--seed", type=int, default=19550)

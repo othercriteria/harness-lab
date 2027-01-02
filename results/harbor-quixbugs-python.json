@@ -1,0 +1,1645 @@
+{
+  "scope": "Development only. Assume prior model exposure. One Worker attempt per task.",
+  "design": "Complete QuixBugs Python, 40 pins from pilot manifest in original hash order. All cases, seed 47503 Glimmer low DFlash7 32K one attempt under current Worker on each runnable pinned package. No outcome-conditioned retries. Record exclusions, errors, timing, raw line and functional checks and handoff separately. Previously piloted five first. Assume training exposure. Keep fresh blind review independent of controls, never send repairs to Worker.\nEight consecutive groups of five tasks, one backend launch per group. Fresh per-task warmup, workspace and verification. Keep original contracts, including line and ambiguous edge cases. Control or infrastructure errors stop for triage.",
+  "dataset": "quixbugs/quixbugs@sha256:ca0bfa8d0092da50f9421e94e2c77c34be92bd2b2e50e562c6547d92edb896d1",
+  "revision": "ab3f5de95bf41ffa8790cade582119508cd79cf2",
+  "freeze_sha256": "9704c49b13b76dbb3e67cb34bfe5e9f5c184364ce6f8c44e109e7855470c2802",
+  "harbor": "0.30.0",
+  "profile": "muse-glimmer-15-int4-b13494-32k-low-dflash7",
+  "profile_sha256": "c057011e7f511cf050010f446c875ab62227db44c44dac9bb10155924bc24f86",
+  "model_revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "backend_sha256": "eccd3ba4a992c2cc7cc10eb3c7321d6d2bdf9dc3c5c4dba5338041648a11d9c6",
+  "sampling": {
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 64,
+    "top_p": 0.95,
+    "seed": 47503
+  },
+  "agent_limit_s": 600,
+  "verifier_limit_s": 600,
+  "panel_wall_s": 1235.655,
+  "server_ready_s": [
+    5.665,
+    5.572,
+    5.857,
+    5.615,
+    5.506,
+    5.504,
+    5.639,
+    5.588
+  ],
+  "totals_s": {
+    "client": 1183.097,
+    "trial": 963.722,
+    "environment": 162.17,
+    "agent": 419.409,
+    "verifier": 261.146,
+    "warmup": 25.351,
+    "requests": 326.68
+  },
+  "cases": [
+    {
+      "task": "quix-shortest-path-length",
+      "package": "quixbugs/python-shortest_path_length@sha256:9d2bdf5fb8a10704a45f9a95377ecde5e1384a8741de85fc8c71d6a176894c4b",
+      "task_checksum": "52025f46233518eab2339beaa80a9087b449732e050db1307a4fa87d1363d1df",
+      "trial": "h79-quix-shortest-path-length-glow-001",
+      "seconds": {
+        "client": 33.551,
+        "trial": 27.199,
+        "environment": 4.042,
+        "agent": 13.559,
+        "verifier": 6.602,
+        "warmup": 1.556,
+        "requests": 11.882
+      },
+      "requests": 4,
+      "generated": 1454,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "c0f3970a57bbe8625f5ea006daa4e83ae24ec90892c8d01425430011678c2403",
+      "handoff_sha256": "35c210ae85e2560b326717022f6c818943d0148a8d2f172d1e07c8c00cd4b03a",
+      "cited_observations": 2,
+      "passed_checks": 5,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "4b1716a8665e9e7b152eb9557768648ea7526ffc9f722aa7522f7fe7a76e98ff",
+      "oracle_probe_passed": false,
+      "worker_probe_passed": false,
+      "controls_sha256": "f2e635547aa74a17e3de65619a2f4e9664fb58ae3b10eb39bc41d62a97934792",
+      "images": {
+        "agent": "sha256:4bf9618dcf3b82153256041e538f3a452f641e55df198d8b6abee219824af619",
+        "verifier": "sha256:6374d51b90617af254f6debe8ddcaffdef79e94e20ee3987ab5bca490c4d141a"
+      }
+    },
+    {
+      "task": "quix-breadth-first-search",
+      "package": "quixbugs/python-breadth_first_search@sha256:76f1643b348c5ab57536edba553bb930bea1ad2198ed8bef58bb68e2ff034930",
+      "task_checksum": "5b2ad664b8a57404c5a26febe14bb6ac842461c8493332cef61bb66dd231acad",
+      "trial": "h79-quix-breadth-first-search-glow-001",
+      "seconds": {
+        "client": 34.813,
+        "trial": 29.595,
+        "environment": 4.014,
+        "agent": 16.186,
+        "verifier": 6.432,
+        "warmup": 0.38,
+        "requests": 14.43
+      },
+      "requests": 5,
+      "generated": 1657,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "64e95d8ec736b0e3fe67ab15519edaff1bff300b0bad356919936816d4219baf",
+      "handoff_sha256": "bf7e30bd2ec12f496e0734972b9c368cb3585bdf33ff4a9f601ce3f042ad9a6d",
+      "cited_observations": 2,
+      "passed_checks": 6,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "9d8c2da0fc51d58499ee73cafcc3c10d153cf4f4a6eb10db3ac98bd5d7f34263",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "3b3a536dd44302c46f5f555f36514dd8852ba88d5cb86cfa33447900dd19bef7",
+      "images": {
+        "agent": "sha256:587f0354c4167e3b83dbb24104550401e8f7c75461dd6e82eb518436bfd96487",
+        "verifier": "sha256:67b07743da4fea2a830894bdc39a286424728c3847e40bd965a4c291142c3ac7"
+      }
+    },
+    {
+      "task": "quix-shunting-yard",
+      "package": "quixbugs/python-shunting_yard@sha256:32ad7d9b0e7acf5573e9cc207b5a369a4439a7a47d49fd267b1d3607011295b4",
+      "task_checksum": "4c2c4e8e30913bf74408a66f072d98681a5745e52ca16369ddd8c10049d7989b",
+      "trial": "h79-quix-shunting-yard-glow-001",
+      "seconds": {
+        "client": 26.212,
+        "trial": 20.995,
+        "environment": 4.06,
+        "agent": 7.499,
+        "verifier": 6.463,
+        "warmup": 0.413,
+        "requests": 5.78
+      },
+      "requests": 4,
+      "generated": 954,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "dc7f066f8dd124f3986f7c9d06efc92d4bcb6ca5c759c32eb669bd9b4228262c",
+      "handoff_sha256": "2f41b165e916285dd6dde6b2e4b07f5b3d0f8ef8c502c8105d1c8e1032cb8471",
+      "cited_observations": 1,
+      "passed_checks": 7,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 0
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "f4894485a9bfabd0813df7f42fef68e962d60590c919362419f9ead8b9e86093",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "45440188cc8f99d144ed74942c1fdca4b20cc8b9fae73a5abcca0ff43adfd5f5",
+      "images": {
+        "agent": "sha256:0bedf91237ec20447d3c826f3c0798e6c0ce0d40c5ea66d3f1f300c5f5117ed6",
+        "verifier": "sha256:f4f39bac402c18d3cb8bbd400c44ac0c9a40d60d96131f1c70c0f8539b4afedb"
+      }
+    },
+    {
+      "task": "quix-next-palindrome",
+      "package": "quixbugs/python-next_palindrome@sha256:464849c5f4be1172c6875e301fb2c5eae4aae0d257b57cf7fc078e7e60ddc9ca",
+      "task_checksum": "bb19f96dc90474ab117be4dce6ec5ca1b732e807d3f6ec9c5724a75211df5fb0",
+      "trial": "h79-quix-next-palindrome-glow-001",
+      "seconds": {
+        "client": 33.71,
+        "trial": 28.427,
+        "environment": 4.07,
+        "agent": 14.928,
+        "verifier": 6.402,
+        "warmup": 0.401,
+        "requests": 13.162
+      },
+      "requests": 4,
+      "generated": 1791,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "5554a011a445bee4aba760d52a61eb855fdedc028a23c6dc9c5054384480a549",
+      "handoff_sha256": "bb79f7dddd83785d688186ed60dc14e253fa55112e63d6c3ef6ec575579bf032",
+      "cited_observations": 1,
+      "passed_checks": 6,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "dc91fa3a2eb5752637bab6dbf98cb20e9569aef0e6f48ee901fb207410422d6d",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "79c716a90e6282f251cd6eb56f5789072cc3befac62c169b7689519acd0a6764",
+      "images": {
+        "agent": "sha256:0d3f3bfb682ecfda1e284f8faf2539bf01c9abbf1ab677dfcb875247a119e4e0",
+        "verifier": "sha256:fcd715f384ae8ffeafc1de2e41406fae4998dd4aa12cc8ceaacd58f3a518ae54"
+      }
+    },
+    {
+      "task": "quix-find-in-sorted",
+      "package": "quixbugs/python-find_in_sorted@sha256:e7778b57ba2186cd238958b14b063bc45af3774b65b8c9b63a9bc058f569c26f",
+      "task_checksum": "8e73840c4c262d03e3f86ff2eee92b5b8099cb9954228ed4f4e1ba7a2176e93b",
+      "trial": "h79-quix-find-in-sorted-glow-001",
+      "seconds": {
+        "client": 25.816,
+        "trial": 20.696,
+        "environment": 4.049,
+        "agent": 7.09,
+        "verifier": 6.436,
+        "warmup": 0.401,
+        "requests": 5.379
+      },
+      "requests": 4,
+      "generated": 837,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "3eb382b4ec707ed00490b5bfc89c6e10cbc561166efdd2b99876638c0a7f292e",
+      "handoff_sha256": "812bba75b346ca5cfd355a5062ee43aecfdb480616489c387e59326d4afec4a4",
+      "cited_observations": 1,
+      "passed_checks": 8,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "36b584bf56ae774a500fbfe51e7a473b7819f00723feb4b9c4651aa496f8246e",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "c012c569306ad748111f48c5b086701baa6f4ca599e718ad03e6605cb772a2e9",
+      "images": {
+        "agent": "sha256:bcacf53e1068882de723cb209c0afcd136ebbad451e47b26885b084ea8368b12",
+        "verifier": "sha256:c09f76f0732f4fc5631969a7ee9f42a42faed5669a32e056231ef2c9fe833e28"
+      }
+    },
+    {
+      "task": "quix-bitcount",
+      "package": "quixbugs/python-bitcount@sha256:641d0ea3a9f312ca58c91d4ca70fe18ace29a78c5756199323d41428408bd481",
+      "task_checksum": "f12ef0e0b24470bede421d32d195b1bf5c5659881ddd7b7ac39518483c6665f6",
+      "trial": "h79-quix-bitcount-glow-002",
+      "seconds": {
+        "client": 44.068,
+        "trial": 37.699,
+        "environment": 4.056,
+        "agent": 24.017,
+        "verifier": 6.525,
+        "warmup": 1.558,
+        "requests": 8.77
+      },
+      "requests": 7,
+      "generated": 1163,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "23fbcf00ee5c684a0b7c5bc4d49a210729a12029075fbc5c9f34ec5a8c69c7a3",
+      "handoff_sha256": "cf23bbf9c554f48bf7dc905751c3cd46b996fed9c0b369aee098458c0968f312",
+      "cited_observations": 2,
+      "passed_checks": 10,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "24bb1001486884324441e3fd0605c80ffffa6a7306ccf58ae950a6e4e34c6528",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "37663782d7029b4f63daa2d4a092a3f8fc568b3a019ddbe1fcb3ee2696958553",
+      "images": {
+        "agent": "sha256:d5fc2858b51929f6e23df306107bf93c03b38d34c7001f5da4e150ab6ec85780",
+        "verifier": "sha256:4c128789adaf7c248a90d8e1b16de129768d72462f21c8b0c2522650ab1f0cfe"
+      }
+    },
+    {
+      "task": "quix-get-factors",
+      "package": "quixbugs/python-get_factors@sha256:29230db5a8fdf3c61a8ca1ca30b74d034225ab2f683c0bc89f46a06c21758dc7",
+      "task_checksum": "6ad7d78815bc2c11111214b522ed8a80d5506402a48f11a292ef0096fe832534",
+      "trial": "h79-quix-get-factors-glow-002",
+      "seconds": {
+        "client": 26.729,
+        "trial": 21.498,
+        "environment": 4.022,
+        "agent": 7.941,
+        "verifier": 6.511,
+        "warmup": 0.445,
+        "requests": 6.256
+      },
+      "requests": 5,
+      "generated": 1095,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "4f4f6ac9eee7186d3bcab0cb39cceda2e3992d3b46101f2ab4aad9a551e54897",
+      "handoff_sha256": "520351d042e943a8a06186ff08e80ef41c554224acab9513384dbd4edd3d8432",
+      "cited_observations": 1,
+      "passed_checks": 12,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "1da10a3816aa15b88bd5bcba9d709a67225cf326d772ff32ba586399510f0250",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "bf8bb9bc623e8b4f6a7e3614ece55e401f695b339fa5ceec629c3969c43e1128",
+      "images": {
+        "agent": "sha256:3c82677c7bda92574933d73cbf84cfce1441f136f28059e9a9b68ae6dc968f6c",
+        "verifier": "sha256:cd94d6754b858532fecc8faf62e217e0c4e2bf25f840e38e780bdee1eac7e6b2"
+      }
+    },
+    {
+      "task": "quix-topological-ordering",
+      "package": "quixbugs/python-topological_ordering@sha256:1bdbe901aaf0f6e80608fcae551cae4374d0129dc05315dd17c5ce8d262539ee",
+      "task_checksum": "6fe2686b1f14392b37dc50a56a3d853028affa598fe649ca98c7f508ceaec455",
+      "trial": "h79-quix-topological-ordering-glow-002",
+      "seconds": {
+        "client": 28.51,
+        "trial": 23.267,
+        "environment": 4.039,
+        "agent": 9.475,
+        "verifier": 6.58,
+        "warmup": 0.424,
+        "requests": 7.103
+      },
+      "requests": 5,
+      "generated": 1153,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "f60fcea488c5d023e5eedcb9e130302e88735a1c245a1ba56554497de5429027",
+      "handoff_sha256": "84396f18dddb31bd37cbad73167c22008edd6c3fa7fb70ae4515ddb0ee14d55e",
+      "cited_observations": 2,
+      "passed_checks": 4,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "6166d30b0a9be5705dc0f3798c74eafe8a05489a5d195b2810b4c0ef691faddf",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "9547e2bf000de00cde2d1946ab522b15c5939ddc76c374b15fe117051403025e",
+      "images": {
+        "agent": "sha256:c3895d252379b99da1a1cf496e52515bed6b2f3367b2b50ec81de7cacd331565",
+        "verifier": "sha256:53331ac77a516052928d12fe1de1ece921faa16fc2a1a91d8b9ce850b54f176f"
+      }
+    },
+    {
+      "task": "quix-next-permutation",
+      "package": "quixbugs/python-next_permutation@sha256:6b0f008e0f13c93be86d8297e7fccf09e283078fef162cc2e1ee29e6bbe7ddc9",
+      "task_checksum": "d5c76578fa94f3adc69bef803f43e1826cec947abfcf7ae68fbd2e8450bb3602",
+      "trial": "h79-quix-next-permutation-glow-002",
+      "seconds": {
+        "client": 25.429,
+        "trial": 20.073,
+        "environment": 4.038,
+        "agent": 6.479,
+        "verifier": 6.572,
+        "warmup": 0.439,
+        "requests": 4.831
+      },
+      "requests": 4,
+      "generated": 739,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "e87f33182555fdd0302a3124766256aa2c5084aa363a03607ec693eabf630a80",
+      "handoff_sha256": "3b8f8af76a042d55fc02627fb73f0fa8a594c683eeafe95f378d0e4c0f4c4627",
+      "cited_observations": 1,
+      "passed_checks": 9,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "8fd4e7c3db50d18468502a73bd37478a2d992b7e7ce555b88716ef0c0b289148",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "bc02e27c4b4f36060391584e06f890e324befd4247725788db30bf3344228b13",
+      "images": {
+        "agent": "sha256:37a215930265c7a41f9df18671c9ecded0d17c85999de98cff3f170047c22e71",
+        "verifier": "sha256:459e3568fdfee6437e1a448e66f63b9530241db090f9c95d36e29c2e72df0c22"
+      }
+    },
+    {
+      "task": "quix-max-sublist-sum",
+      "package": "quixbugs/python-max_sublist_sum@sha256:58670532048b8cad8632200d78a85d666bc553873cb46cab562cbb730b0fa9ae",
+      "task_checksum": "b0109375914ce44bfb6d8ccfa031591fc3400229db88a8376696149ef3fbcd5d",
+      "trial": "h79-quix-max-sublist-sum-glow-002",
+      "seconds": {
+        "client": 30.628,
+        "trial": 25.193,
+        "environment": 4.061,
+        "agent": 11.615,
+        "verifier": 6.495,
+        "warmup": 0.419,
+        "requests": 9.62
+      },
+      "requests": 5,
+      "generated": 1375,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "df846bca29ce9ea0df46c7c7aeb6e2f28479eccd8d127319f62b67900572626d",
+      "handoff_sha256": "3cb8b74843379e28b754f71d4490bd3625288db8aa3aa4e665e49af0dd9d3d7e",
+      "cited_observations": 2,
+      "passed_checks": 7,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "9d399bb1c5f4fd5a2f52a0f69271bb8963c3e629a7b0aff06d6167cc8a8d5d27",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "f8ac6457c29fed13d8d2d3d56313b77f5c1a8d89447100ac38bd77ecf4f1cb8b",
+      "images": {
+        "agent": "sha256:b74f7b17999cdbd11edd41856a2d849f885b69d64af0f766fa051f12e776fe01",
+        "verifier": "sha256:ed09e2dc2beacd76c2886c49d4ef36ed5aaf31338b417a2e26abe2af8f446213"
+      }
+    },
+    {
+      "task": "quix-longest-common-subsequence",
+      "package": "quixbugs/python-longest_common_subsequence@sha256:3d9a398a6c01f72df2a98cf661e307d9ed9896811256d8423ebda6921a446941",
+      "task_checksum": "267684dc3f8c06110e211408b96086a22bed552d9518e66c95c72e1df0f1845b",
+      "trial": "h79-quix-longest-common-subsequence-glow-003",
+      "seconds": {
+        "client": 27.659,
+        "trial": 21.264,
+        "environment": 4.103,
+        "agent": 7.345,
+        "verifier": 6.724,
+        "warmup": 1.506,
+        "requests": 5.952
+      },
+      "requests": 4,
+      "generated": 863,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "4b1d4af7b5ecfca861460edac0f3e8898a99cf10a418f66ae5b76e12fdb709c0",
+      "handoff_sha256": "af4a3c09273ff1d6c1e1b81fc23639d17bbe7bfcd298a6a3638ad0ab98b5ec82",
+      "cited_observations": 1,
+      "passed_checks": 11,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "cd1bad7b9747d1344bef2e51bc7ae494a53e8fb2490960faf16f153bf7c43ef3",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "24d023f68f985f8119e9a8083ab903e996c014cdbebfb8c9d8c18c3767f39e75",
+      "images": {
+        "agent": "sha256:3bd9f65802cf8c23e9ad7b265d6d690e7dfa39292b95cb75c96b892e8de4769a",
+        "verifier": "sha256:5b2f0749edb92ff729335cad83fefe20a77777718b8830db8815f4bb9a0b099f"
+      }
+    },
+    {
+      "task": "quix-shortest-path-lengths",
+      "package": "quixbugs/python-shortest_path_lengths@sha256:243958e7df29f119e1b526eca8abac4bc679fa39588e44c189e3bbc7c0957bed",
+      "task_checksum": "6292a2cbeba884ce856686180a1c0008777f7ab369a18bda5fe5a4ce3641e2f6",
+      "trial": "h79-quix-shortest-path-lengths-glow-003",
+      "seconds": {
+        "client": 25.838,
+        "trial": 20.701,
+        "environment": 4.081,
+        "agent": 6.988,
+        "verifier": 6.492,
+        "warmup": 0.382,
+        "requests": 5.222
+      },
+      "requests": 4,
+      "generated": 835,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "6b0b85022fd78dfd6016f5cb670dc4ddf976f4d5ecec619bd663f7071cf79d3c",
+      "handoff_sha256": "0cf6ef7f96de9f36228aef1f2abdc8380dc5a30b401b4c125ad0a267aa463902",
+      "cited_observations": 1,
+      "passed_checks": 5,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "a7f41f0053bac62dbf125e4973d3917c7e5a0295417ea5e46a1223987e27a380",
+      "oracle_probe_passed": false,
+      "worker_probe_passed": false,
+      "controls_sha256": "7b16cc43c550bb420b79796203988b71fedd6e69a1005349cb45c53d98d90c08",
+      "images": {
+        "agent": "sha256:bf49a5235d3d6b4f5495136700c7b596df52441aef23fec12173c7cb56e5d5dd",
+        "verifier": "sha256:7e0ac0148bdef830997b72632357180ae4735ee523f8108e31d51f3d5c7d7dbd"
+      }
+    },
+    {
+      "task": "quix-depth-first-search",
+      "package": "quixbugs/python-depth_first_search@sha256:94d6b8552c9b62c546f066ffd128bc12eeaf9df4af849885abac1722937252ba",
+      "task_checksum": "dff9a67aff6976c0f24d22d1279d094887a13b8fac80176906fde16e005c73ae",
+      "trial": "h79-quix-depth-first-search-glow-003",
+      "seconds": {
+        "client": 31.647,
+        "trial": 26.278,
+        "environment": 4.051,
+        "agent": 12.554,
+        "verifier": 6.585,
+        "warmup": 0.398,
+        "requests": 10.909
+      },
+      "requests": 4,
+      "generated": 1312,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "24a3e305d0357984c03315029a386aa19f515ec19672e737c215131652a47175",
+      "handoff_sha256": "20d6bd8af3eb2043735eb9aca846cdb17ea3db79b2381b5086b045c19bd1d3c7",
+      "cited_observations": 1,
+      "passed_checks": 6,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 0
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "9807d2a9e01ccc7446bc066ad3f9ef80c9adf48547f1db17edb9ead08a54c592",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "d10cbe5e53a43e574906bba747fec0204b6517da74c2d350d1754994157e8458",
+      "images": {
+        "agent": "sha256:97cc56ccc2d2bedaf699dea4cda9fa9ef22b4ffdca2013e2d7e9544c66d2b681",
+        "verifier": "sha256:8ccf09b87482be24490f6653ea496dc4c88aa1b33b996bd68d88fe567fcdaa60"
+      }
+    },
+    {
+      "task": "quix-quicksort",
+      "package": "quixbugs/python-quicksort@sha256:2e53941f46b1648f3fb2f86a922cded696f02509266dbd5aa68383a3be62fd21",
+      "task_checksum": "b84c54b23bbef4ff408f68f61ac58b732e786d330080c3ff0a522c8c3d16ff3c",
+      "trial": "h79-quix-quicksort-glow-003",
+      "seconds": {
+        "client": 26.327,
+        "trial": 21.058,
+        "environment": 4.058,
+        "agent": 7.461,
+        "verifier": 6.584,
+        "warmup": 0.396,
+        "requests": 5.377
+      },
+      "requests": 6,
+      "generated": 779,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "220f4b408e4bcfec895c21210eeeefdb0c750db0c49a1992c61243a41348aea0",
+      "handoff_sha256": "ad0612c062bfada4a5bd4fc571397c5c897a1adc5e987ccd83faa30678c6b7fc",
+      "cited_observations": 2,
+      "passed_checks": 14,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "3ae270b718388212d75a645cf5b2f453ff1a42e7637ebc257a0ec615c5a584d1",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "70ac5d87e12ae65ee1229f68fc621c3f17045b1ad546655871a0172253ed8edf",
+      "images": {
+        "agent": "sha256:edecb0b3144c74419b087fb84dea1d35896774a1a1658de8ec879d7cb2358826",
+        "verifier": "sha256:c7051a8cf97247210d476b3ef547a3a11448f7b5bc1abf6d3a4a18d42a6f084f"
+      }
+    },
+    {
+      "task": "quix-lcs-length",
+      "package": "quixbugs/python-lcs_length@sha256:b208613bba5683f51114492024183ddc41bf2b3820d424fd5762e0f3cc444286",
+      "task_checksum": "ca409101ba66d161a9feb1fa4d773c8572dbf6dbff51b8ac630e185533f9f31b",
+      "trial": "h79-quix-lcs-length-glow-003",
+      "seconds": {
+        "client": 26.511,
+        "trial": 21.248,
+        "environment": 4.122,
+        "agent": 7.576,
+        "verifier": 6.527,
+        "warmup": 0.426,
+        "requests": 5.99
+      },
+      "requests": 4,
+      "generated": 893,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "b067f3968ea328927d0b20c31d988851145fd4bbefaa7677e69c9dafd3858b76",
+      "handoff_sha256": "d97886393861bae6236afd4a50c169f3c018d5a1efe132d3965c44a655814ed3",
+      "cited_observations": 1,
+      "passed_checks": 10,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "400db2e24b15aab11deeba94300d41079b671e717f403acf37615275ed7371b3",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "e77d0c3de15a86661396a7c429f19262e70410718074b9d36a7ccd06e76dd979",
+      "images": {
+        "agent": "sha256:b2ef057798ea65a02b9311c3a49e666da8d0a5a74d93cc19962944ec8f301c12",
+        "verifier": "sha256:42f1aeba16d22d4b0fc815a88e6335f19a94eda7cea1cf075489a7bbbd61378d"
+      }
+    },
+    {
+      "task": "quix-kheapsort",
+      "package": "quixbugs/python-kheapsort@sha256:5986c9758fbd2fc83ba8b2a9ce65c61390b84155158e3cbc3e6869b2eb8057df",
+      "task_checksum": "8fd39cbc162867163821e86ec4b92ee4b40dd54b2000ba93af564ddd4843a1a9",
+      "trial": "h79-quix-kheapsort-glow-004",
+      "seconds": {
+        "client": 32.65,
+        "trial": 25.985,
+        "environment": 4.066,
+        "agent": 12.437,
+        "verifier": 6.485,
+        "warmup": 1.587,
+        "requests": 10.931
+      },
+      "requests": 4,
+      "generated": 1493,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "bcfc3ea0022b6db1b62c8832af160156e7a216968232da0b6000ab8621a20cae",
+      "handoff_sha256": "e15136358d31e45305fa689a08368c644feb0ef507a01848d6f9423a6f3e326f",
+      "cited_observations": 2,
+      "passed_checks": 5,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "94999c1a5e46e04ac3de1917feaeb2e1a508415aaca9e8e99875723ac13d4538",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "71e83cf7a346606feac089fbe7220d97404c2c1f23ed5728ccb133df710a0644",
+      "images": {
+        "agent": "sha256:52662f036bff0f1ceaa081da8a8f9b106f754762acd7971c935c962dbf23dbd9",
+        "verifier": "sha256:1e38e253db3907bcb395af13be6b1b4e4ee1e5c3093612370d492b5dab37da71"
+      }
+    },
+    {
+      "task": "quix-reverse-linked-list",
+      "package": "quixbugs/python-reverse_linked_list@sha256:19402d45ac08ba7425077c0766d64815038bb3735c2d859d7e3ae2d20e484b74",
+      "task_checksum": "b953642a0a09797264ceef4cc4778b5ee0841c45161599b1acdfb3ce8c84c013",
+      "trial": "h79-quix-reverse-linked-list-glow-004",
+      "seconds": {
+        "client": 26.342,
+        "trial": 21.055,
+        "environment": 4.087,
+        "agent": 7.467,
+        "verifier": 6.455,
+        "warmup": 0.393,
+        "requests": 5.821
+      },
+      "requests": 4,
+      "generated": 857,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "71e6b31cda9ab97734f1c784009f706929605bad85fe995a9ae75862bf3e92dd",
+      "handoff_sha256": "f1db137dbd0b7a792803a6512f748446c3e737a1366feea39a244009ad33dd01",
+      "cited_observations": 1,
+      "passed_checks": 4,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "f2a9a0b517823a45b6d05526075b39b78ec67479f866669586622bab762fb368",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "cfe0b976fd7cec3582160ba0a6ae77183ca547490958817c8e5a80efe2d8896c",
+      "images": {
+        "agent": "sha256:8750b06a2afef182af7528e01eb6c7fa740801298e26abccd6fbd75a1faf9d11",
+        "verifier": "sha256:22051abaa89ce85acd40fd58e3d5c3dcb88a84c458e7cd0c3f5c294c2583f4ed"
+      }
+    },
+    {
+      "task": "quix-sieve",
+      "package": "quixbugs/python-sieve@sha256:cc78610a7d4f791b04b2159615022a51bbcf08baa0df257fb87e31b95d17dc03",
+      "task_checksum": "bb62b0cbdf707a4b7738f00e40bd04cf05d3026ca5db5416139f1c3eacf204f5",
+      "trial": "h79-quix-sieve-glow-004",
+      "seconds": {
+        "client": 26.057,
+        "trial": 20.822,
+        "environment": 4.039,
+        "agent": 7.331,
+        "verifier": 6.402,
+        "warmup": 0.421,
+        "requests": 5.721
+      },
+      "requests": 4,
+      "generated": 819,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "8c4bb98c42f6b72bb20939923c27e75bd1bb6fcbc2ab2f4ad18514e6c3ad945c",
+      "handoff_sha256": "3a4e6807f4b32f98a9e47f988f999fb1ee1f97535845bb291609b0aa1aa994ca",
+      "cited_observations": 2,
+      "passed_checks": 7,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "fa6084cb1d69e5e81c5c1ad42c83acba2dda3aa3ecf32db8a083f10aa6e45d80",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "f122eb7d123af2a449a0438ae7d65e2f7be0609270b74311e9d0ccab82f5f28e",
+      "images": {
+        "agent": "sha256:96020b421880f6672be22bedbf80d8a695436a6c072c64900fca2d857573b8c4",
+        "verifier": "sha256:3e0f9f5c1e2f24de5f0f4ccd8c571e9c9c7fcf4b38f7d7c0e4b693ae8f9e326d"
+      }
+    },
+    {
+      "task": "quix-bucketsort",
+      "package": "quixbugs/python-bucketsort@sha256:eaa856385080a1ac9a7d541b846dabbfe52d9eacc99b89c3d7837c43b01250a8",
+      "task_checksum": "e32043e749f2fdd42b78c87f6496dcd6c31e749682f38f05a9870ecbe5ab7d73",
+      "trial": "h79-quix-bucketsort-glow-004",
+      "seconds": {
+        "client": 24.669,
+        "trial": 19.361,
+        "environment": 4.099,
+        "agent": 5.825,
+        "verifier": 6.416,
+        "warmup": 0.41,
+        "requests": 4.107
+      },
+      "requests": 4,
+      "generated": 661,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "0d8271eb2bf42dd799caa0612c005e2be22eed4e6e216a623138f8dba324ee7f",
+      "handoff_sha256": "e55c8c2c0221fefd93e9a36910a0ada5ffcfb5e170d4a7ef3e6a2bb26b715981",
+      "cited_observations": 1,
+      "passed_checks": 8,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "5b072ff85c439769e2c957c8152cd224a713791902d7c59cabd8c6dd1e60ac04",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "5c05118e9d602b5eee5e1cd7487f3a2195000bdaaa77c5bd69268cb915e3911b",
+      "images": {
+        "agent": "sha256:559cbed7b0b0620c3140fd529404d547b652dc5fc86b72b40f7bc96994a3b92a",
+        "verifier": "sha256:ef231bc27ee01e066a202e6a82deebb49f65f84e9a6d6515fcca3f4ad74a47d5"
+      }
+    },
+    {
+      "task": "quix-hanoi",
+      "package": "quixbugs/python-hanoi@sha256:578806df1db027b794e2b69d2b227023f60e728b7c251b116ef52c492989c3cc",
+      "task_checksum": "45f65f89f8dfdecd04e15620eb12b8a0578501b182fc282661458f66d0db756c",
+      "trial": "h79-quix-hanoi-glow-004",
+      "seconds": {
+        "client": 23.994,
+        "trial": 18.764,
+        "environment": 4.029,
+        "agent": 5.145,
+        "verifier": 6.544,
+        "warmup": 0.406,
+        "requests": 3.89
+      },
+      "requests": 3,
+      "generated": 609,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "027df20ed81145e2e4fb237b6bc04574da2d91239db984d232c1b08001afb390",
+      "handoff_sha256": "b5c24d5672a2eda560330a573ec750190ac9c2cd8d5f6138feca13928b3117a7",
+      "cited_observations": 1,
+      "passed_checks": 9,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "4a3811d64d368215e72f3f69c67185ce1f967776f112555295ba29b5c0a733a9",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "e38788660e801ca2845429d407750637101aa8dbacc3fe77358c930b68433d3a",
+      "images": {
+        "agent": "sha256:3d2bf9affe402c820b1423961ec4db3f7269dc66b436b2422cd2d381146333be",
+        "verifier": "sha256:2611dbe25611f7278864642477137d285cbc42b7d35f8a80f37e84ef6b42dd2a"
+      }
+    },
+    {
+      "task": "quix-flatten",
+      "package": "quixbugs/python-flatten@sha256:0320491c485a9e691526fd82a5d7ad9b5a2d86c9ab0ce5a439634944f6ae0f90",
+      "task_checksum": "d3e99478313c79c7d6222f06bd77cbd62a438568e513bea0b524422fb7345629",
+      "trial": "h79-quix-flatten-glow-005",
+      "seconds": {
+        "client": 25.261,
+        "trial": 18.893,
+        "environment": 4.033,
+        "agent": 5.377,
+        "verifier": 6.552,
+        "warmup": 1.54,
+        "requests": 3.777
+      },
+      "requests": 4,
+      "generated": 539,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "bbe1938faeb74628ab9b515136eddecfdcbe4c95cffefd10e305413683bdac69",
+      "handoff_sha256": "9763f82675fe8dadee1b093a1dc612284a565c27211d22b22d1a583721044b8b",
+      "cited_observations": 1,
+      "passed_checks": 8,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "d4933e1703965abc2ff647a553e61c7b630641d6497a3a02910fd7ef176e489a",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "601c443050e7eccd59efc97b179814f3a9a40e2634c00874c12f2cc750c2f69d",
+      "images": {
+        "agent": "sha256:e803bdc9bea8c603477ad19ddbd18803b7156baa27ce8a1f6d350a060d0b43ec",
+        "verifier": "sha256:d600963223d6af53c48da9179748497e923e9903eb86aaf9ffdd0b3100411a46"
+      }
+    },
+    {
+      "task": "quix-lis",
+      "package": "quixbugs/python-lis@sha256:e0dd1f6befb2fb551cd68ec51bbe6ea8554e8c0d6602d3ff8449211e03884624",
+      "task_checksum": "43c51e709ee471a83ca9895d94f535293f59e899085c8f091dc40ba725867f70",
+      "trial": "h79-quix-lis-glow-005",
+      "seconds": {
+        "client": 30.109,
+        "trial": 24.633,
+        "environment": 4.083,
+        "agent": 10.914,
+        "verifier": 6.574,
+        "warmup": 0.389,
+        "requests": 8.573
+      },
+      "requests": 5,
+      "generated": 1313,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "cbd35b0dc0598350cd06235bb7d5062ed34475e75e7aa014f4d2a1f6c3345a4a",
+      "handoff_sha256": "92f7a18dfcdbf68d3a4bf984852ffad4b10aa96ee8c0f30d88715334c83c6477",
+      "cited_observations": 2,
+      "passed_checks": 13,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "e3247dbb0b0cc00547d0bfdb7f12604f02a670cfbcca7ffd255360319d3475d3",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "9837902546e184df26971f8e4f83b72cf61391ad3cad1de9d41a11bc0a3bf19b",
+      "images": {
+        "agent": "sha256:8f539561077ee3ba13c49070839d6003c211cd637de638ec3bc2f20061002713",
+        "verifier": "sha256:b26d86ece1604be6fb846fdaf925dc1825281446eb907b9d4afcb004ea2ee6bb"
+      }
+    },
+    {
+      "task": "quix-mergesort",
+      "package": "quixbugs/python-mergesort@sha256:9a3624d6ac0c619e135cc25001ad69ee731d385cf7d274b2a6631cb633ff3521",
+      "task_checksum": "43b397239963ed28945182f2dc14b4e35777e92d299bb1d19396aed4cde3c60b",
+      "trial": "h79-quix-mergesort-glow-005",
+      "seconds": {
+        "client": 30.522,
+        "trial": 25.373,
+        "environment": 4.048,
+        "agent": 11.81,
+        "verifier": 6.449,
+        "warmup": 0.42,
+        "requests": 9.709
+      },
+      "requests": 5,
+      "generated": 1249,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "92dca91bdfb64576c1ac2aa7703da65ebe190d5fbff61aedd700754f6addb8db",
+      "handoff_sha256": "63064649bac258ff8dbc36f71d4d35ecbd1b1b6af2b3cf9689ea61dc887fffe5",
+      "cited_observations": 2,
+      "passed_checks": 15,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "951356e1b5087d7b9a3bfd57261ff38d0178ea9809c1fd841a3fd26c9494add2",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "8b0170f2d43e4fb88f4ddcacb2480abfa5ac943f6560342d78dbf3546ed245a0",
+      "images": {
+        "agent": "sha256:1723c94da762082ae91ecd1241c0e601f2c5cacdd3678a9181e2c1c76fd25b22",
+        "verifier": "sha256:8c7900335f6b44a4d388eef1a27ef8cbbbf4ae5fcd08ebb6f68fd1ee370b8a8f"
+      }
+    },
+    {
+      "task": "quix-is-valid-parenthesization",
+      "package": "quixbugs/python-is_valid_parenthesization@sha256:a395c1c38f2f15f4042a1eed71ab45d599bb2f9c839f24b9579f2f83b0f6af86",
+      "task_checksum": "39bbd1b1d77428b856191d9c7295fbe7e5e3bad809a27c4ec61e2517bc78f6bd",
+      "trial": "h79-quix-is-valid-parenthesization-glow-005",
+      "seconds": {
+        "client": 24.871,
+        "trial": 19.662,
+        "environment": 4.051,
+        "agent": 6.112,
+        "verifier": 6.427,
+        "warmup": 0.444,
+        "requests": 4.434
+      },
+      "requests": 4,
+      "generated": 677,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "6cac031fcc1c93cf1dc2b54f0064a0b65987458f5547ef71cdea9bf18411ae6d",
+      "handoff_sha256": "323c42f15235db2d3c4a56d59b651c4a6894912d71e669e61d23e2e3935689be",
+      "cited_observations": 1,
+      "passed_checks": 4,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "199d5fef091f2092c24b2569128400887754b47490598ae45729d2dcc4054944",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "865468e2aea47fcad161944b4de8e8220e355b1a5c971f507e5cf9fd9a9d6e7c",
+      "images": {
+        "agent": "sha256:d8881b8366aeff080122f28e385e85c86fde0f42d384de784f6d302c2664aea0",
+        "verifier": "sha256:fe3a5917f8a9c16363442b4786be820ee36f0794c192ac8952190458fd00426a"
+      }
+    },
+    {
+      "task": "quix-to-base",
+      "package": "quixbugs/python-to_base@sha256:31b802512ddcbc2a7b25d3731ceda8577b98994536f26ce4cf4b8ac0b44dfa94",
+      "task_checksum": "23b0b931dc4a927d306d487b2acecd54bba791f29cd86c622d202891921ff27d",
+      "trial": "h79-quix-to-base-glow-005",
+      "seconds": {
+        "client": 27.871,
+        "trial": 22.49,
+        "environment": 4.026,
+        "agent": 9.107,
+        "verifier": 6.402,
+        "warmup": 0.409,
+        "requests": 6.954
+      },
+      "requests": 6,
+      "generated": 979,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "f2ea9526a876b43ad5df62a12902edd22b485714995abd15a539668220ad7e08",
+      "handoff_sha256": "f43af63ce724d3eeb514219f9826f1157946cd26ee82fa2955b77a0b3bab9f30",
+      "cited_observations": 1,
+      "passed_checks": 11,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "79f00f9246ce1d8c4143bab878b5364d3dfa9d31e4c9c3e250eac82a52009001",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "27368525b1fdae28f9b575198cbccda05f1cd17ca1a455c3feb8f0eea6b80911",
+      "images": {
+        "agent": "sha256:30fe19265b4e3bd2055349a423df8cc5cee26e50cfec8dea17c93ba0a947b2da",
+        "verifier": "sha256:15086b13ee6b413a073ad1f81efce0a5130c42adf62ee72c943c8c9a94a74ce9"
+      }
+    },
+    {
+      "task": "quix-possible-change",
+      "package": "quixbugs/python-possible_change@sha256:3a827675a06bc21855c31761da827694153464657d2f80a299f91d39b531535a",
+      "task_checksum": "7f2919b023919b1a86c6a6d39624750576903fe435560a8cbcce7fa00a400d0a",
+      "trial": "h79-quix-possible-change-glow-006",
+      "seconds": {
+        "client": 30.772,
+        "trial": 24.462,
+        "environment": 4.059,
+        "agent": 10.93,
+        "verifier": 6.517,
+        "warmup": 1.545,
+        "requests": 9.73
+      },
+      "requests": 3,
+      "generated": 1207,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "02df16aecd47e1d91bf02281078c43df712b3cec0ef3e155348b4f412e2f4347",
+      "handoff_sha256": "7c7c0ff29eb2c202bf75b94767773b974cc1864515f4324eaf5e8681822ac736",
+      "cited_observations": 1,
+      "passed_checks": 11,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "75954dbf402525d188d40cb928c0f6ee888da942be3afdfbf0021bae37c838bc",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "c7d97ed02a3c39931ebc9a143537755b26f21d99daea287ddf748d7d16282834",
+      "images": {
+        "agent": "sha256:c1d747208956714f8721bfe26937c0a10fcc1d0300f121f1d9b0521b67f3a367",
+        "verifier": "sha256:22b23f0e631c8e08ac51903503c678ebdc27937c5869837868d98733e95eb250"
+      }
+    },
+    {
+      "task": "quix-gcd",
+      "package": "quixbugs/python-gcd@sha256:18e11de3a29060c975e37b9d09d9ee03188b495b00090f7707126f5e8b5b7fd5",
+      "task_checksum": "8d615b24adf3a4bdd986650e6cf61aab45e5744099395a5a12612848306128ea",
+      "trial": "h79-quix-gcd-glow-006",
+      "seconds": {
+        "client": 24.528,
+        "trial": 19.359,
+        "environment": 4.043,
+        "agent": 5.747,
+        "verifier": 6.53,
+        "warmup": 0.369,
+        "requests": 4.159
+      },
+      "requests": 4,
+      "generated": 685,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "a60a6714a1747e4973eadbea83bfcc37edb94d1be25663b88c5f82a23590d934",
+      "handoff_sha256": "201ffebbca239554f6a168005268eb3e5db137bad620f43ad6ecd09e2a549500",
+      "cited_observations": 2,
+      "passed_checks": 7,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "a0ec600c411a124edcda62d627b22aa8ce29c4eda65dbf5927e12e4f3c344213",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "f49f1f4f2599ff38f6d97f279f0bc97929f3f7703d45b23e5165ea28f0f79dc5",
+      "images": {
+        "agent": "sha256:3f742ffda3253d8d98e06f7b7d826b02c4e581e4ab51c61f9b78de86dd141405",
+        "verifier": "sha256:e69ee1d093480feb2819f1559119f92234f9a75b5f6c2efbb4d0deb781b6e7d4"
+      }
+    },
+    {
+      "task": "quix-kth",
+      "package": "quixbugs/python-kth@sha256:4b70d4bec79f5cc90772d901d78624ac5fd31e3ee23830908e7b0ddf3c910f31",
+      "task_checksum": "c1c81c041945e0fc3d6d5a7373fa676a03de03d30041d9c5dcc00c9fb1fd6c04",
+      "trial": "h79-quix-kth-glow-006",
+      "seconds": {
+        "client": 25.379,
+        "trial": 20.235,
+        "environment": 4.063,
+        "agent": 6.769,
+        "verifier": 6.401,
+        "warmup": 0.4,
+        "requests": 5.052
+      },
+      "requests": 4,
+      "generated": 725,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "5237cc1622ea9e53534525a32d17a32df4c399c8dfad3b394553ca6bf2cbe768",
+      "handoff_sha256": "5581886113d84ff0c8aa1b5e25ec8122be99a7f68684a440f1c4ea24530fc4fb",
+      "cited_observations": 2,
+      "passed_checks": 8,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "b3304a20e649afe9bca26f420bc47dab377918598dcde79768a0a7ae786c0147",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "fda6f440b25a80a95513b053c2fb7931c8ab1f759650981ecad96c322cc26be3",
+      "images": {
+        "agent": "sha256:fac247a116bf4fcc04f5134e1f9cfba35f733cbbecbe3d8e5abf7618b3762860",
+        "verifier": "sha256:1e253a1956281b1f1304c478314c41c5c89ef1ddc5d6875094dce63ef365f69c"
+      }
+    },
+    {
+      "task": "quix-knapsack",
+      "package": "quixbugs/python-knapsack@sha256:368dbb62b8d7652b4249d1306cec6af1103d35d5d91307c533dce8336f2db5b4",
+      "task_checksum": "05a69c926c8d2e7921ff2ff82365f170e82b367dc765943c167065c5d1ebaf33",
+      "trial": "h79-quix-knapsack-glow-006",
+      "seconds": {
+        "client": 24.707,
+        "trial": 19.42,
+        "environment": 4.046,
+        "agent": 5.914,
+        "verifier": 6.469,
+        "warmup": 0.397,
+        "requests": 4.319
+      },
+      "requests": 4,
+      "generated": 677,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "a5aa2928a70cfd6670f6e909595de9f15e09e436b801b67b3d763e291c814743",
+      "handoff_sha256": "b674bde572728e5d043bd8f58a3b694c0ae3e7285ea4c18f911f9c4a369445bd",
+      "cited_observations": 1,
+      "passed_checks": 10,
+      "skipped_checks": 1,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "d57173440f38b14aa0842a59c5f06b148ee8616cd043fdef389266ccbdbab2c8",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "3dbd382d99057e86ba4b5250e1f65b36799625f707c4d70232524e3b841d0212",
+      "images": {
+        "agent": "sha256:8092ea2757524c98c3d2367a0cd4c05366b8a6750410ee12590bd2e5c7456cef",
+        "verifier": "sha256:bce65a21d73b1653b2f8f0f593fb6de03a1f2c34306ccf93dc1a6f140b544a6f"
+      }
+    },
+    {
+      "task": "quix-shortest-paths",
+      "package": "quixbugs/python-shortest_paths@sha256:7be2ee6cf8c2c3f83b19c212079693b9060c69cc421785da713f289f9caaf5aa",
+      "task_checksum": "ed70b8e777df96f5fbed08cfab3d608a38ddb4609473a32a196549e11b0a661e",
+      "trial": "h79-quix-shortest-paths-glow-006",
+      "seconds": {
+        "client": 24.44,
+        "trial": 19.291,
+        "environment": 4.049,
+        "agent": 5.793,
+        "verifier": 6.433,
+        "warmup": 0.404,
+        "requests": 4.544
+      },
+      "requests": 3,
+      "generated": 696,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "2fdeaa9eb3932815e43fbea2a673e5543474868e40fd853652dcd26e1677f336",
+      "handoff_sha256": "0f97667fd8752e23cc1486cffea664fcaad115d863d85b897d293b9275ac1b72",
+      "cited_observations": 1,
+      "passed_checks": 4,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "bfb967b7551737317017c161dd082d4931427c44f8db6d6fade177162111d0b4",
+      "oracle_probe_passed": false,
+      "worker_probe_passed": false,
+      "controls_sha256": "f1581b37dca23c68e79132e098a7be1cb1614e14d70a60fe45314078a5fe8c6e",
+      "images": {
+        "agent": "sha256:7135605dbc762cceac2de40b1e9603c9c54e20b3f0df3fa3bd22c9ea09922496",
+        "verifier": "sha256:070e4ca0cff4eea2dca6e7aff88840ce4a8ceb471d02fe0deabec25ac69319ed"
+      }
+    },
+    {
+      "task": "quix-pascal",
+      "package": "quixbugs/python-pascal@sha256:708ecfafb91c2d617678c78c75e9b8109487ce70d2bd0612c86065f03f5fd6cc",
+      "task_checksum": "fdf5cfc67309242dcbea98244852ff82222ff4de90f375e31ffd57fb92744ae1",
+      "trial": "h79-quix-pascal-glow-007",
+      "seconds": {
+        "client": 26.453,
+        "trial": 20.027,
+        "environment": 4.042,
+        "agent": 6.424,
+        "verifier": 6.563,
+        "warmup": 1.558,
+        "requests": 4.787
+      },
+      "requests": 4,
+      "generated": 708,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "d994c018fb060c3ad5f910857c6d425d1e11fb656c3f4e683c49d9a39a8da7c4",
+      "handoff_sha256": "cf495bef542fb235fca8204a7d20e0d1b911cde61dc5ec8d5c2e9beb82ff03f8",
+      "cited_observations": 1,
+      "passed_checks": 6,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "d962f4432ab55ca51bc3056149d90c5951a9db943d989a376bcb80381203709a",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "011aff082456769d9246d3f862ec3b0dfb11232c06bfb8e170c5994d34645831",
+      "images": {
+        "agent": "sha256:494f51028816fb20215d2ee0369e2d463afd1aa62e37a49dbef599e08360c8bb",
+        "verifier": "sha256:fa1d5d11989770825553abcbc7f29f577129d1163009ae25ec13cc8c730b08e5"
+      }
+    },
+    {
+      "task": "quix-levenshtein",
+      "package": "quixbugs/python-levenshtein@sha256:8632fee3e2bb5afc479ade91bc847aa2e1e24f2df1d4dd69b3b687d94fedcb50",
+      "task_checksum": "973dbd554dd00425e739caefc6e9dcdf92a2e9b02c06533dbb05ea66051a8c8c",
+      "trial": "h79-quix-levenshtein-glow-007",
+      "seconds": {
+        "client": 27.087,
+        "trial": 21.775,
+        "environment": 4.065,
+        "agent": 6.532,
+        "verifier": 8.11,
+        "warmup": 0.387,
+        "requests": 4.87
+      },
+      "requests": 4,
+      "generated": 786,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "3a8be99e122065f9f860bc5189cab3b9276a957676c3f3f588d40749351ba1f7",
+      "handoff_sha256": "a7b556af011ee4cf8bd906f686383f84efc020b9a7d0f52f3bb85c18c0b78dfd",
+      "cited_observations": 1,
+      "passed_checks": 7,
+      "skipped_checks": 1,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "dfca7b1c843530d7895a598f197af6092645987fa330e08f8546fe5bd6bfe2b4",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "26078eee7fbc2031ff8c83d75bd8dd70a1f17cd0a679e453b0bb6e611087557f",
+      "images": {
+        "agent": "sha256:cf18aa14a0f5fc65c3b542a29ac3b894bf698ea9c00c375f8bc84ce4c242e51b",
+        "verifier": "sha256:0394490d55162af51965bf8ff50609dfeb0876154b6b9e6664b69bde59d30ded"
+      }
+    },
+    {
+      "task": "quix-wrap",
+      "package": "quixbugs/python-wrap@sha256:76994e5a73942f5b70fc2a33039238d2c68c6e21562f9e2968da48bc851b6beb",
+      "task_checksum": "d29604ef03c07f946ddb1cb2e80ede8fa37c98440ec6216470b86a27ed7bbe25",
+      "trial": "h79-quix-wrap-glow-007",
+      "seconds": {
+        "client": 66.699,
+        "trial": 61.49,
+        "environment": 4.045,
+        "agent": 47.964,
+        "verifier": 6.452,
+        "warmup": 0.406,
+        "requests": 36.451
+      },
+      "requests": 4,
+      "generated": 3706,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 0.0,
+      "result_sha256": "940b0fba64093758c2b5374511a0c676cc846a62e05d5c0a71e0765200b9a455",
+      "handoff_sha256": "ce010132ed71a526e322267a0d0a3f072b3b4693987523f9dcd22b60d7ae528f",
+      "cited_observations": 1,
+      "passed_checks": 1,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "c5ba9ebf4eef6af99772204e949b373aa321b78298e65f2a495c05c7f2d3e901",
+      "oracle_probe_passed": false,
+      "worker_probe_passed": false,
+      "controls_sha256": "8f4ff6e70e5e794264954dc621e8372df0099a4a7b69c424e143401e144b6fa1",
+      "images": {
+        "agent": "sha256:423cb6d4920a8532deeab6559d0ea0971077a6d0b5a02602c161906584f029fd",
+        "verifier": "sha256:7c5189fe8c44146faa81e23798581370afd7b3024c149ad2a8c778432f72c67e"
+      }
+    },
+    {
+      "task": "quix-detect-cycle",
+      "package": "quixbugs/python-detect_cycle@sha256:bd5d880e00fd1ad950595fcedf3945e566113a647442ee9d13162c96d74e7a79",
+      "task_checksum": "42707b59146ef194febc7d7bafbd21b4d3c2158f35dc9f1fe593f751a11d06ad",
+      "trial": "h79-quix-detect-cycle-glow-007",
+      "seconds": {
+        "client": 27.329,
+        "trial": 22.124,
+        "environment": 4.054,
+        "agent": 8.614,
+        "verifier": 6.4,
+        "warmup": 0.383,
+        "requests": 6.999
+      },
+      "requests": 4,
+      "generated": 937,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "e5a5c31e3c07f07b9e2e3211794bbb9d5466da6ad4e7f77f006d2d108b6ba538",
+      "handoff_sha256": "31934c4a3de23ed25edf51c6d889756d1cacef674d994ba588d1d2732edb236b",
+      "cited_observations": 1,
+      "passed_checks": 7,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "eefb30d46f52046ab18fea35f0a46422f70d7a0e5ba7748fd621d06e4a33e57d",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "b54ef6833d65f3a10a5ed9c8033da4cd79c5d66472729797136b63c6f9ddfb50",
+      "images": {
+        "agent": "sha256:bf4b6bc31a08a5faecbac318694099a2bb3c92f9cf2dcbc0fdeb8ded1a82f9cf",
+        "verifier": "sha256:6e57ea5c8ea1974bf6072629aa1f7351321be6b91ee2b84b718cae64d0abc479"
+      }
+    },
+    {
+      "task": "quix-sqrt",
+      "package": "quixbugs/python-sqrt@sha256:2693e7ab92e4b8b3034802ad2ba6d180a6e00df4bc30ff4b3f9b19ab2fb7e944",
+      "task_checksum": "f9e936bd9fbc9b4337406e0cbcf6d7348f963b375532aab43a5575e4a77a5748",
+      "trial": "h79-quix-sqrt-glow-007",
+      "seconds": {
+        "client": 27.873,
+        "trial": 22.678,
+        "environment": 4.072,
+        "agent": 9.211,
+        "verifier": 6.429,
+        "warmup": 0.372,
+        "requests": 7.55
+      },
+      "requests": 4,
+      "generated": 1010,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "d452a27e00a4fe1d8c7a6fffd90d5345ccfc2609a6aa4bcb21a90f9629e2bb45",
+      "handoff_sha256": "7a44e1bd1fb917175aa9613c6d5abee8401e0ba8725c9d050167a37ed1cd1c89",
+      "cited_observations": 1,
+      "passed_checks": 8,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "4154280bac5795670175609e4360774fac85ae84f2376d10e3c725e4b1f4ce67",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "b753e1ec0a3b66187d18dd5240ddfdf54321131ed2be598421ed7525563661e0",
+      "images": {
+        "agent": "sha256:814c8c8f0bb96ae2269c14060311599484bca728d5226724c289b6964cdc9dbe",
+        "verifier": "sha256:13ae41b6164cc7e8bfa5f3cb7c745c0279c2c26f0ad56841faf30605b7434733"
+      }
+    },
+    {
+      "task": "quix-subsequences",
+      "package": "quixbugs/python-subsequences@sha256:c466f1f0614be19d466f1ccbdf27e4962b116a8d51775890ebf1a72c7e0107b7",
+      "task_checksum": "175ce9699508009add9a537031a9daeba90d6d1f1278ecd73f7cbfce12f74827",
+      "trial": "h79-quix-subsequences-glow-008",
+      "seconds": {
+        "client": 29.348,
+        "trial": 22.912,
+        "environment": 4.029,
+        "agent": 9.528,
+        "verifier": 6.439,
+        "warmup": 1.567,
+        "requests": 7.911
+      },
+      "requests": 4,
+      "generated": 1110,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "9706d7b243031f7da6abf49da2af35aa9447e970d758895bb1f86baf2a4bb309",
+      "handoff_sha256": "ee6d931988138a43248fa041f9a6f0677f9a866759a154929b242e3c7a2e3e4c",
+      "cited_observations": 2,
+      "passed_checks": 13,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "edf1a567623d61fa8464bbea3a8e8bbe90440e555e594891bc6b7320d46b2b64",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "c9eb6bea1547007d06209e7149db37485da8b9fa181f39dfd3183fcdc5aa6f83",
+      "images": {
+        "agent": "sha256:451c3faf99edea199fc70b6ff4613c09c0dd6f3f0834922fb64c2cb76dcd0c75",
+        "verifier": "sha256:ebdaa088610a74b9dc30c73c4c732c5db4d325d7dcf9effe46e8b49a64130797"
+      }
+    },
+    {
+      "task": "quix-powerset",
+      "package": "quixbugs/python-powerset@sha256:015739b2ba26c384fb4400296c71eddf62cb582454fee2b375a0eee23649a4e7",
+      "task_checksum": "c39f861824319710bb02f917816613fec3dd4cce600b226fe1f7efd308c394b0",
+      "trial": "h79-quix-powerset-glow-008",
+      "seconds": {
+        "client": 26.621,
+        "trial": 21.477,
+        "environment": 4.035,
+        "agent": 7.969,
+        "verifier": 6.465,
+        "warmup": 0.411,
+        "requests": 5.966
+      },
+      "requests": 5,
+      "generated": 907,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "ebb8f6c3beb62695a7b29d4b1f7dd051259b854e938be70350a87bc0d626013f",
+      "handoff_sha256": "e092dd7bdb83cb2a4b1ac64278da428dfb9c0c14e62684d7e952f66d533d66aa",
+      "cited_observations": 1,
+      "passed_checks": 6,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "811f4f890158aee624b797066e8448a2c8cd53771e402fef12c3c7f14fb06800",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "ee9d242d0e0d2f0f6d2bbd5197ff50baf4fa16cae888626a76db7f44e59d5dcb",
+      "images": {
+        "agent": "sha256:74c3accf54b64c11220dc6b6af4a1218984eabd21dc69f330b81ca4907392376",
+        "verifier": "sha256:fc6aeab2224597cf21bcd2bf8aa0adb2a664a15611e4717c2f0808aba720365f"
+      }
+    },
+    {
+      "task": "quix-rpn-eval",
+      "package": "quixbugs/python-rpn_eval@sha256:bb28c06e8aab83b8051989ca3e520b67b4e56ce955d8a3d75361935347a98fab",
+      "task_checksum": "d79093760387c5cf16a4e94177218af762575b4380396aeece37622edf51cc83",
+      "trial": "h79-quix-rpn-eval-glow-008",
+      "seconds": {
+        "client": 25.559,
+        "trial": 20.312,
+        "environment": 4.03,
+        "agent": 6.914,
+        "verifier": 6.417,
+        "warmup": 0.417,
+        "requests": 5.271
+      },
+      "requests": 4,
+      "generated": 814,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "8fd7d17992ecc0fd53ff3ac6cece822abebcbcc1d1e7cdb55fcc195f35795b40",
+      "handoff_sha256": "3ebaa7591b4c974b5cf95ccedee37b1b4728396b708549c5532252b5cd8b57af",
+      "cited_observations": 1,
+      "passed_checks": 7,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "1bd7cf1a31eb1e075157f9a99d65daeb223284a5e99574f41417447dcd0d5ae7",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "247082917e85c78734aa2bb8773911dd054adef73e4d7db44ab98f9403abbbff",
+      "images": {
+        "agent": "sha256:05798596a4804ddc26fddf78829447bfab6716ced4d7f2a43c8bf12485de967b",
+        "verifier": "sha256:3f028d037183c81c4dfd46868d1350b1dc028d2e787bb81fb64354119d08a6db"
+      }
+    },
+    {
+      "task": "quix-find-first-in-sorted",
+      "package": "quixbugs/python-find_first_in_sorted@sha256:f3c4780f9732e6099f995328798e1bf0c8d8cabeb001743721b6b9d9ddae9d8e",
+      "task_checksum": "34862c6d8bd14e5639e6e992ea4236537cd7161cf3d5cc2f616738d05e98aa60",
+      "trial": "h79-quix-find-first-in-sorted-glow-008",
+      "seconds": {
+        "client": 31.978,
+        "trial": 26.669,
+        "environment": 4.098,
+        "agent": 13.168,
+        "verifier": 6.373,
+        "warmup": 0.401,
+        "requests": 11.938
+      },
+      "requests": 3,
+      "generated": 1489,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "c850c85df683ac6856c8e42ea23abf8360a9eb87ece30121d81e6e9884cd1ab6",
+      "handoff_sha256": "e2e170b7579a5d9b7d627a9eda6f4c82e55bbbd0566ffc02909a542025592591",
+      "cited_observations": 1,
+      "passed_checks": 8,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": true,
+      "submission_sha256": "6d52b8acd8e6074dff2f765a566bd141d67bb19d665af6aefae16372a5e1657a",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "daf2b278bbb9e591c92ad421968b16aad4c857c5c53eb4f17afa5a3625c14809",
+      "images": {
+        "agent": "sha256:6cebbf813b48a70fa37ffa8db6120eefae80e385381f1f9765a2a00b84f42663",
+        "verifier": "sha256:0a0db3b87cfb147f199768ddc5d015e91bcfdfb3c6ead89d01c37f40275aeb1d"
+      }
+    },
+    {
+      "task": "quix-minimum-spanning-tree",
+      "package": "quixbugs/python-minimum_spanning_tree@sha256:fe13608cc32fcfad0ecbf9e6601b9f036835071f2c23e3b9ea89dcca2ed2d08d",
+      "task_checksum": "c33003de2a4824801cd6f7cce5bcfc87b25b8ad3d79a48b0eeb6aadbe6cc0d31",
+      "trial": "h79-quix-minimum-spanning-tree-glow-008",
+      "seconds": {
+        "client": 44.53,
+        "trial": 39.262,
+        "environment": 4.013,
+        "agent": 25.694,
+        "verifier": 6.512,
+        "warmup": 0.371,
+        "requests": 22.553
+      },
+      "requests": 8,
+      "generated": 2850,
+      "halt": "Submitted",
+      "disposition": "submitted",
+      "reward": 1.0,
+      "result_sha256": "a2ebe6b14382f87c8fa0b7ac9fd229466fdebe21177d449210efe80c2d298db5",
+      "handoff_sha256": "73edfba6c2ba14948de919e568b8961a109715393f4b2b587b5efe8f97653cf9",
+      "cited_observations": 2,
+      "passed_checks": 4,
+      "skipped_checks": 0,
+      "line_check": true,
+      "raw_diff": {
+        "added": 1,
+        "removed": 1
+      },
+      "identical_to_oracle": false,
+      "submission_sha256": "c7f9a7d5c3e9f0a63ca849670640131ef5a585d7b73e988130a4b1d15460b391",
+      "oracle_probe_passed": true,
+      "worker_probe_passed": true,
+      "controls_sha256": "170dc8288757f263aae237b32ef583e7917df02b1804bbf9268cbe74ee4ef8ae",
+      "images": {
+        "agent": "sha256:35c4faddecacf0d0c5d9336e2b68397a65026e21bf030303cb27556db0a0d868",
+        "verifier": "sha256:73f3073406d92413c5f0fc1c27550cf8aa247e3317405bae29ecc07093c17020"
+      }
+    }
+  ],
+  "controls": "Oracle reward 1, unchanged and scripted Worker reward 0 on each task. Scripted marker reached the verifier. Each control and scored run has the same prepared task checksum and image IDs for its task.",
+  "timing": "Seconds. Client contains warm-up and trial. Trial contains environment setup, agent and verifier. Request wall times are nested in the agent. The guarded panel includes backend loading and closing. Preparation and supplementary checks are separate.",
+  "evidence": "Each cited observation resolves to archived visible text. This is an integrity check, not semantic approval. Per-task models, prompts and outputs are not redistributed.",
+  "groups": [
+    {
+      "label": "glow-001",
+      "count": 5
+    },
+    {
+      "label": "glow-002",
+      "count": 5
+    },
+    {
+      "label": "glow-003",
+      "count": 5
+    },
+    {
+      "label": "glow-004",
+      "count": 5
+    },
+    {
+      "label": "glow-005",
+      "count": 5
+    },
+    {
+      "label": "glow-006",
+      "count": 5
+    },
+    {
+      "label": "glow-007",
+      "count": 5
+    },
+    {
+      "label": "glow-008",
+      "count": 5
+    }
+  ],
+  "preparation_wall_s": 569,
+  "probe_sha256": "48339c1b175b64cd3cc0cf3f686008218baddfd9bd9135512b2e6e1e889f1acc",
+  "independent_checks": "One independent public-only solution per task passed the package tests in an isolated verifier. Five from the pilot required byte-checked remounts after local permission errors. Separate bounded diagnostics on Worker and oracle cover selected inputs only. See quixbugs.md for interpretation."
+}

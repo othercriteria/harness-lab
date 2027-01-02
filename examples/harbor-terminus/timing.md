@@ -145,3 +145,18 @@ Compare `wall_seconds` with `reaped_cpu_seconds`. The latter counts user and sys
 Worker receives the number for calls lasting at least 5 seconds. Observatory shows it beside the elapsed time on long calls. The raw command receipt retains shorter measurements. In an isolated control, a blocked pipe reader used 0.012 CPU seconds over 6.011 seconds while a separate starter used 5.959 CPU seconds. A nested busy command used 5.908 CPU seconds over 6.041 seconds. Both foreground calls hit `tool_wall_limit`. A shell that waited for computation, slept and exited 124 had no harness stop reason.
 
 We replayed Swift Inkling’s [first chess driver timeout](chess-best-move.md) with synthetic CPU values. With production field ordering, one of six low-CPU responses bypassed the driver. All six without CPU feedback, all six with high CPU and all six with low CPU plus a generic suggestion to check waits repeated the same reader with different search settings. An earlier field order produced one rewritten reader on the same low-CPU seed. No proposed commands ran. This supports showing measurements for diagnosis. It gives little evidence that an extra hint would save time. [Controls and 42 next-action probes](../../results/worker-command-cpu-338.json)
+
+## Worker startup on short tasks
+
+On Harbor 0.30.0, constructing a Worker imported LiteLLM just to parse the model name. Worker already connects to the backend owned by the Lab. Since `1f2d9b3`, the Lab passes Harbor’s `skip_model_parsing` for Worker and its scripted control. The model ID remains intact. The provider field now reads `harbor-skip-parsing`, a Harbor bookkeeping value. Other agents retain their existing provider handling.
+
+A CPU replay ran the same prepared QuixBugs bitcount transfer control four times in fresh clients, first skipping lookup, then using it twice, then skipping again. All four transferred the marker and received the expected zero reward.
+
+| Model name lookup | Client time outside the trial | Trial time |
+| --- | --- | --- |
+| Enabled | 4.69 s, 4.62 s | 15.78 s, 15.90 s |
+| Skipped | 1.34 s, 1.36 s | 15.76 s, 15.77 s |
+
+One live replay kept the same task digest, model profile, seed and warm-up. Both earned full reward. Client time outside the trial fell from 6.37 s to 3.23 s, including roughly 1.56 s of warm-up in each. Agent execution grew from 24.02 s to 27.09 s. End-to-end client times were 44.07 s and 43.76 s. This isolates a startup saving without establishing a stable improvement in total task time. The [40-task run](quixbugs.md#all-40-python-tasks) predates the change.
+
+Docker startup remains substantial. In one sampled task, the longest common subsequence repair, both environments took about 2.9 s from creating the network sidecar to starting the main container. The second health probe reported ready about 2.38 s after creation. This interval includes policy initialization. The measurements do not establish how much of it can be saved safely.

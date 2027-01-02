@@ -6,7 +6,7 @@ import shutil
 import tomllib
 from pathlib import Path
 
-PYTHON = "python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf"
+BASE = "python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf"
 TEST_SH = "e1aaacf8f4ab3b98bce12f7f263729c24b9f2f04937859bc3a5ca980f5e2a0ea"
 
 
@@ -57,7 +57,7 @@ def stage(source, dest, build, overlay, images):
         (directory / "tests/test.sh").write_text(verifier)
     # Never execute the upstream curl | sh bootstrap. Keep pytest and the
     # original grading files off the agent image, including its parent layers.
-    (build / "Dockerfile").write_text(f"""FROM {PYTHON} AS runtime
+    (build / "Dockerfile").write_text(f"""FROM {BASE} AS runtime
 WORKDIR /app
 ENV PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 FROM runtime AS agent
