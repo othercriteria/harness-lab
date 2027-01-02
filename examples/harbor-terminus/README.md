@@ -60,6 +60,8 @@ New Lab overlays use [Docker init](timing.md#agent-shutdown-on-the-reference-wor
 
 Keep the prepared task, image identities, harness, time limits and warmup consistent when comparing models. Save each arm’s original receipts. [Which clock ran out?](timing.md) · [Shared versus separate verification](verifier-modes.md)
 
+For multiple pinned QuixBugs Python or DABstep packages, [prepare a resumable queue](quixbugs.md#prepare-the-python-suite) with `poe harbor-prepare-suite`. This keeps per-task logs and rechecks completed controls on restart. The regular setup command still handles all supported individual overlays.
+
 ### Check the account that will do the work
 
 A passing oracle proves that the reference works with its own permissions.

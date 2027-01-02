@@ -55,6 +55,7 @@ CASES = (
     "tests.test_viewer",
     "tests.test_observe_harbor",
     "tests.test_harbor_benchmark",
+    "tests.test_harbor_suite_setup",
     "tests.test_harbor_startup",
     "tests.test_terminus_cost",
     "tests.test_observe_snapshots",

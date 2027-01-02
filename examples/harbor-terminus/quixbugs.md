@@ -10,15 +10,22 @@ Use Bash in the Lab dev shell. The [Harbor prerequisites](README.md#set-up-a-tas
 uv sync --locked
 example="$PWD/examples/harbor-terminus"
 export HARBOR_SMOKE_ROOT="$LOCAL_HARNESS_ROOT/research/my-quixbugs-python"
-mapfile -t tasks < <(python -BS - "$example/overlays.toml" <<'PY'
-import sys, tomllib
-with open(sys.argv[1], "rb") as source:
-    for stem in tomllib.load(source)["quixbugs-python"]:
-        print("quix-" + stem.replace("_", "-"))
-PY
+poe harbor-prepare-suite "$HARBOR_SMOKE_ROOT" --quixbugs-python
+mapfile -t tasks < <(python -BS - "$HARBOR_SMOKE_ROOT/preparation/plan.json" <<'PYTHON'
+import json, sys
+with open(sys.argv[1]) as source:
+    for task, pin in json.load(source)["packages"]:
+        print(task)
+PYTHON
 )
-test "${#tasks[@]}" -eq 40 && poe harbor-setup "$HARBOR_SMOKE_ROOT" "${tasks[@]}"
+test "${#tasks[@]}" -eq 40
 ```
+
+The suite command stages the controller and package cache once. One lane runs by default. Add `--jobs 2` through `--jobs 4` if the host has room for parallel Docker builds and independent controls. For a smaller rehearsal, replace `--quixbugs-python` with an ordered list such as `quix-gcd quix-to-base` and adjust the expected count. You can also specify the supported DABstep aliases with their [required data preparation](dabstep.md).
+
+Use one operator and one private panel root. Restart with the same selection to recheck completed tasks and start untouched ones. A failed task retains its logs in `preparation/TASK/` and its control attempts in `trials/`. After an interruption, check that the owner and its children exited and any containers were cleaned up before adding `--retry-incomplete`. This moves unfinished build and preparation directories into a uniquely named archive for that task. It never replaces a published `ready.json`. Changed completed evidence or a different plan requires investigation and a fresh root.
+
+Each `preparation/TASK/ready.json` includes an `evidence` object with the package pin, control result hashes, common prepared checksum, file hashes and image bindings. The command validates recorded receipts. It cannot establish that Docker still holds those images. Before dispatch, review the evidence, pin the remaining runner inputs and check current image bindings. Preparation ends before freezing and cannot resume in a frozen or scored panel.
 
 With an existing queue freeze, [track the Python selection](README.md#track-a-benchmark-run) separately from all 80 packages in the dataset.
 

@@ -20,9 +20,8 @@ CONTEXT = {
 }
 
 
-def stage_context(cache, target):
+def cache_context(cache):
     cache.mkdir(parents=True, exist_ok=True)
-    target.mkdir()
     for filename, digest in CONTEXT.items():
         cached = cache / filename
         if not cached.exists():
@@ -33,6 +32,18 @@ def stage_context(cache, target):
                 raise ValueError(f"Unexpected DABstep download for {filename}")
             with cached.open("xb") as out:
                 out.write(content)
+        elif (
+            cached.is_symlink()
+            or hashlib.sha256(cached.read_bytes()).hexdigest() != digest
+        ):
+            raise ValueError(f"Unexpected cached DABstep data for {filename}")
+
+
+def stage_context(cache, target):
+    cache_context(cache)
+    target.mkdir()
+    for filename, digest in CONTEXT.items():
+        cached = cache / filename
         staged = target / filename
         shutil.copyfile(cached, staged)
         if hashlib.sha256(staged.read_bytes()).hexdigest() != digest:
