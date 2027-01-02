@@ -1,6 +1,71 @@
-# Five one-line repairs with QuixBugs
+# QuixBugs Python with Worker
 
-Use these small Python tasks to check how Worker handles a tight edit constraint, tests its change and reports remaining defects. They also exercise the Lab’s Harbor integration with a second suite.
+Use these small Python tasks to check how Worker handles a tight edit constraint, tests its change and reports remaining defects. The Lab supports all 40 Python tasks. The 40 Java translations form a separate, related panel. Assume prior training exposure throughout.
+
+## Prepare the Python suite
+
+Use Bash in the Lab dev shell. The [Harbor prerequisites](README.md#set-up-a-task-by-name) apply. Choose a fresh panel root and allow for three CPU controls per task.
+
+```bash
+uv sync --locked
+example="$PWD/examples/harbor-terminus"
+export HARBOR_SMOKE_ROOT="$LOCAL_HARNESS_ROOT/research/my-quixbugs-python"
+mapfile -t tasks < <(python -BS - "$example/overlays.toml" <<'PY'
+import sys, tomllib
+with open(sys.argv[1], "rb") as source:
+    for stem in tomllib.load(source)["quixbugs-python"]:
+        print("quix-" + stem.replace("_", "-"))
+PY
+)
+test "${#tasks[@]}" -eq 40 && poe harbor-setup "$HARBOR_SMOKE_ROOT" "${tasks[@]}"
+```
+
+The [package pins](overlays.toml) are ordered by the SHA-256 of each short name including `python-`. Review all three controls per task before loading the model. For the first group, use this final command inside the [restoring GPU transaction](README.md#run-one-warm-attempt-per-task) with a fresh label. Size the outer guards for all five agent and verifier allowances plus setup and cleanup. The single-task example’s timeouts are too short for the worst case.
+
+```bash
+"$py" "$example/pair.py" "$HARBOR_SMOKE_ROOT" "$label" "${tasks[0]}" worker \
+  --profile muse-glimmer-15-int4-b13494-32k-low-dflash7 --seed 47503 \
+  --also-worker-task "${tasks[1]}" --also-worker-task "${tasks[2]}" \
+  --also-worker-task "${tasks[3]}" --also-worker-task "${tasks[4]}"
+```
+
+Continue in groups of five with fresh labels. If a group stops, reconcile the schedule in `sessions/<label>/launch.json` with the per-task results and cleanup receipts before scheduling untouched tasks. Keep failures and distinguish retries. Each task has its own scores and a byte range in the server log for auditing sampling.
+
+## All 40 Python tasks
+
+Glimmer 1.5 low with Worker earned **39 of 40** upstream rewards in one pass. It submitted all 40 tasks cleanly and every artifact passed the one-line check. Raw diffs showed 38 substitutions and two insertions. Only 15 outputs were byte-identical to the reference. There were 311 passing checks, five failed examples on `wrap` and two upstream skips for slow tests in `knapsack` and `levenshtein`. The [receipts](../../results/harbor-quixbugs-python.json) record these outcomes, extra probes and handoff hashes. Every cited observation resolved to archived text. That check cannot establish whether the conclusion follows from the text.
+
+We used Harbor 0.30.0 at Lab revision `ab3f5de`, one seed per task, no score-based retries, and the batch order above. Each group of five used a single model load. All 120 CPU controls met expectations. Independent public-only reviewers supplied a first repair for each task, including five retained from the pilot. All 40 passed the isolated package tests. Five files initially failed Docker read checks. We retained the errors and rechecked byte-identical copies with readable permissions.
+
+### Where the time went
+
+| Phase | Seconds across 40 tasks |
+| --- | ---: |
+| Agent execution, including calls and tools | 419.4 |
+| Harbor environment setup | 162.2 |
+| Verifier, including its own environment | 261.1 |
+| Remaining trial time, including setup and transfer | 121.0 |
+| Client outside the trial, including warm-up | 219.4 |
+| Outside clients, including eight backend starts | 52.6 |
+| **Guarded panel** | **1,235.7** |
+
+Median agent execution was 7.76 s. Time outside the agent averaged 20.41 s per task. The 326.7 s of model request time sits inside the agent row. Warm-up took 25.4 s inside the client row. The eight readiness waits totaled 44.9 s. A [subsequent startup change](timing.md#worker-startup-on-short-tasks) reduces the cost of resolving the model name. Preparation with a preinstalled client and cached packages took another 569 s across four concurrent CPU lanes. The independent checks ran separately, some overlapping the panel. These are workstation measurements, with prior exposure and no device-level attribution of busy time.
+
+### How one line can fix the wrong bug
+
+The starter for `wrap` has two defects. It can split at position zero forever, and it can return without appending the last line. Worker hit its 10 s tool limit trying the original program. It used its one allowed line to guarantee progress. Its next command exited successfully, and the handoff accurately reported termination. The displayed result for a two-word example was missing the last character. The handoff said the final-remainder behavior was unchanged, leaving the consequence implicit. All five package examples failed.
+
+The reference spends its line on the missing remainder. It passes the five examples. On `wrap("a bcd", 3)` it gets stuck on the space after `a`. We stopped this extra check with a timer. Worker terminates on that input but loses the last character. For a receiver, the useful handoff would say which defect was fixed, give a concrete example of the other and ask whether another edit is allowed.
+
+### Other defects outside the intended edit
+
+Public-only reviewers suggested three more probes. On each, Worker and the package reference had the same residual problem even though both passed Harbor.
+
+- `shortest_path_length` returns 4 on the [heap case below](#when-a-correct-edit-leaves-a-known-defect) where the shortest distance is 3.
+- `shortest_paths` with source A and the single edge B → C raises a key error on B. The initial distance table omits nodes that only have outgoing edges.
+- `shortest_path_lengths` gives distance 5 from a single node to itself with a loop of length 5. This probe uses the usual convention that an empty path costs zero.
+
+We used supplementary checks in fresh, offline verifier containers for both submissions on each task. They range from individual edge cases to small exhaustive searches. Their coverage varies and they were developed with access to some results. They diagnose behavior and do not define an alternative benchmark score.
 
 ## Reproduce the pilot
 
@@ -28,7 +93,7 @@ The [Harbor adapter](https://github.com/harbor-framework/harbor/tree/main/adapte
 
 ## Interpreting the results
 
-Assume prior model exposure. We sorted the 40 Python package names by SHA-256 of the exact short name, including the `python-` prefix, and took the first five before opening their contents. This is development data. Keep the corresponding Java translations in the same split. The remaining 35 families were left unopened.
+Assume prior model exposure. We sorted the 40 Python package names by SHA-256 of the exact short name, including the `python-` prefix, and took the first five before opening their contents. This is development data. Keep the corresponding Java translations in the same split. The pilot left the remaining 35 families unopened. The later Python panel includes all of them.
 
 Glimmer 1.5 with Worker submitted all five repairs cleanly on its first attempt. All 32 upstream checks passed, including the five line checks. Raw diffs showed four single-line substitutions and one insertion. The insertion restored a missing operation in the expression parser. A blind reviewer independently chose the same operation by replacing an empty line.
 
