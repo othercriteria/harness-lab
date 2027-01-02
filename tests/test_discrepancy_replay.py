@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from harness_lab.tools.finish_attempt import validate
+from harness_lab.evidence.citations import validate_evidence
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/reviewing-discrepancies"
 
@@ -29,7 +29,10 @@ class DiscrepancyReplayTests(unittest.TestCase):
                 rows = case["observations"]
                 ids = [row["id"] for row in rows]
                 self.assertEqual(ids, [f"o{i + 1:04}" for i in range(len(rows))])
-                validate(case["handoff"], SimpleNamespace(expose_ids=True, records=ids))
+                validate_evidence(
+                    case["handoff"]["evidence"],
+                    SimpleNamespace(expose_ids=True, records=ids),
+                )
                 self.assertEqual(key[name]["evidence"], ids)
                 self.assertEqual(json.loads(replay(name, "--history")), case)
                 self.assertEqual(
