@@ -36,6 +36,8 @@ CASES = (
     "tests.test_context_history",
     "tests.test_resumption_digest",
     "tests.test_survey",
+    "tests.test_window_overlap",
+    "tests.test_circuit_boundaries",
     "tests.test_progress_reminder",
     "tests.test_submission_review_evidence",
     "tests.test_check_fixtures",
