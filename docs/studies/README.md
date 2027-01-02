@@ -6,6 +6,7 @@ These reports describe decisions at the time of each experiment. For a new run, 
 
 | Question | What the study compares |
 | --- | --- |
+| [What did a passing command establish?](worker-evidence.md) | Eight advisory reviews, a missing character and a way to inspect a Worker’s cited outputs. |
 | [How do harnesses differ?](standard-worker-comparison.md) | Worker, Aider, OpenCode and mini-SWE-agent on one local model, with a smaller pi follow-up. |
 | [Which Inkling recipe fills a queue?](inkling-overnight-workload.md) | Stock, Swift and variable-loop on the same 40 task and seed combinations. Compare total accepted work with credit toward per-task quotas. [Replay the score](../../examples/whole-workload/README.md). |
 | [Does DaisyRose improve on base Qwen?](daisyrose-qualification.md) | A five-task queue that stops attempting each task at quota. The sample sizes differ by arm. |

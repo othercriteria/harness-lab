@@ -20,7 +20,7 @@ sys.path.insert(0, str(LAB))
 
 import control_probe
 from maintainer import active_attempt
-from prepare import CONTROL_FILE, WORKDIR
+from prepare import CONTROL_FILE, TASKS, WORKDIR
 from starter_bash import Starter, tools
 from worker_profile import (
     DEFAULT_WORKER_RESETS,
@@ -64,7 +64,7 @@ HANDOFF_SECONDS = 8
 class ContainerEnvironment(IsolatedEnvironment):
     control = None
 
-    def __init__(self, cid, output, limits, *, workdir="/workspace"):
+    def __init__(self, cid, output, limits, *, workdir="/workspace", outputs=()):
         super().__init__(
             None,
             None,
@@ -91,7 +91,8 @@ class ContainerEnvironment(IsolatedEnvironment):
             self.extra_actions[vision.NAME] = partial(vision.action, workdir=workdir)
         self.published_history = None
         self.published_checks = set()
-        self.initial_snapshot = self.remote("snapshot", {"cwd": "."}) if cid else {}
+        self.outputs = outputs
+        self.initial_snapshot = self.remote("snapshot", {"outputs": outputs}) if cid else {}
 
     def execute(self, action):
         if self.control:
@@ -162,7 +163,7 @@ class ContainerEnvironment(IsolatedEnvironment):
     def public_state(self, history):
         facts = from_snapshots(
             self.initial_snapshot,
-            self.remote("snapshot", {"cwd": "."}),
+            self.remote("snapshot", {"outputs": self.outputs}),
             history,
             self.check_identity,
         )
@@ -557,7 +558,11 @@ def main():
             "task": task_text,
         },
     )
-    env = ContainerEnvironment(cid, output, limits, workdir=WORKDIR[task])
+    # Only paths already public in the C4 brief. Never expose private grader paths.
+    outputs = ()
+    if task == "reshard-c4-data":
+        outputs = tuple(str(Path(p).relative_to(WORKDIR[task])) for p in TASKS[task]["artifacts"])
+    env = ContainerEnvironment(cid, output, limits, workdir=WORKDIR[task], outputs=outputs)
     cls = {"warm": WarmModel, "control": ControlModel, "model": HarborModel}[mode]
     if mode == "model" and limits.get("view_image"):
         cls = VisionModel

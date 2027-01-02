@@ -2,6 +2,8 @@
 
 For the commands to prepare and dispatch a job, follow the [receiving guide](receiving-repository.md). Use this checklist before freezing the package. For recurring work, [start an effort note](maintenance-effort.md#a-note-to-copy) at intake.
 
+For an advisory answer, make the memo a real deliverable. Supply the evidence as input, allow only a new `review.md` and set `memo-length` if useful. Stage the result, compare the input with the frozen copy and review the memo. Record acceptance without applying it. Use the [structured review](operations.md) with `review.json` when a downstream tool needs individual findings. Delegate requires a nonempty write list. Avoid a dummy path for a handoff-only answer. Neither route guarantees zero writes in the disposable workspace. [Eight memo reviews](studies/worker-evidence.md)
+
 ## Preparing the assignment
 
 1. **Name the behavior and its caller.** Ask for one change with an observable outcome. For example, a polling helper can raise correctly while the CLI catches the error and keeps polling. Include the caller and test through it. [A real missed failure](../results/worker-long-request-replay-001.json)

@@ -120,8 +120,9 @@ def action(call):
     }
 
 
-def read_bytes(workspace, path):
+def read_bytes(workspace, path, *, maximum=MAX_FILE_BYTES):
     """Walk through directory FDs with no symlink following, including final file."""
+    maximum = min(MAX_FILE_BYTES, maximum)
     directory = os.open(workspace, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         parts = PurePosixPath(path).parts
@@ -136,11 +137,11 @@ def read_bytes(workspace, path):
         )
         try:
             metadata = os.fstat(descriptor)
-            if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > MAX_FILE_BYTES:
+            if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > maximum:
                 raise ValueError("read_file requires a regular file of at most 16 MiB")
             with os.fdopen(descriptor, "rb", closefd=False) as stream:
-                data = stream.read(MAX_FILE_BYTES + 1)
-            if len(data) > MAX_FILE_BYTES:
+                data = stream.read(maximum + 1)
+            if len(data) > maximum:
                 raise ValueError("File exceeds 16 MiB")
             return data
         finally:

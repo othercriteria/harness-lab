@@ -76,6 +76,38 @@ class PrefixWarmupTests(unittest.TestCase):
             ["apply-template", "tokenize", "completion", "completion"],
         )
 
+    def test_midnight_and_changed_inputs_are_separate_failures(self):
+        post, _ = self.backend()
+        clock = iter(["2027-01-01", "2027-01-02"])
+
+        def backend(endpoint, payload):
+            if endpoint == "apply-template":
+                return {"prompt": f"Current date: {next(clock)}.\nprivate text"}
+            return post(endpoint, payload)
+
+        self.request["max_tokens"] = 100
+        receipt = warm(self.request, backend) | {"passed": True}
+        prompt = backend("apply-template", self.request)["prompt"]
+        with tempfile.TemporaryDirectory() as tmp:
+            for extra, expected in [
+                ({}, "identical request"),
+                ({"max_tokens": 87}, "only max_tokens"),
+                ({"tools": []}, "request inputs changed"),
+            ]:
+                out = Path(tmp) / expected
+                out.mkdir()
+                with self.assertRaisesRegex(ValueError, "Current date.*" + expected):
+                    verify_scored_prefix(self.request | extra, receipt, prompt, output=out)
+                raw = (out / "prefix-warmup-match.json").read_text()
+                self.assertNotIn("private text", raw)
+                mismatch = json.loads(raw)
+                self.assertFalse(mismatch["matches_warmup"])
+                self.assertNotEqual(mismatch["warm"]["prompt_sha256"], mismatch["scored"]["prompt_sha256"])
+        changed = copy.deepcopy(self.request)
+        changed["messages"][1]["content"] = "changed"
+        with self.assertRaisesRegex(ValueError, "render changed .*request inputs changed"):
+            verify_scored_prefix(changed, receipt, prompt + "changed")
+
     def test_nonretaining_backend_is_explicitly_cold(self):
         post, _ = self.backend(cache=0)
         report = warm(self.request, post)

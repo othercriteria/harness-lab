@@ -491,6 +491,10 @@ class LocalModel:
                 else:
                     # Selection is final. Subsequent projections reuse the admitted message.
                     self.preloop.raw = b""
+            # A bypass can happen before rendering or on measured pressure.
+            # Record only the decision applicable to this request.
+            if not scoped_child and getattr(self.fresh_context, "decision", None) == "bypassed":
+                context_report["reset_bypassed"] = self.fresh_context.bypass_reason
             context_report["preparation_seconds"] = time.monotonic() - started
         try:
             body = self.request_body(payload)
@@ -510,7 +514,7 @@ class LocalModel:
 
             rendered = self.context_post("apply-template", payload, "prefix-match")
             match = verify_scored_prefix(
-                payload, self.prefix_warmup, rendered["prompt"]
+                payload, self.prefix_warmup, rendered["prompt"], output=self.output
             )
             write_json(self.output / "prefix-warmup-match.json", match)
         self.calls += 1

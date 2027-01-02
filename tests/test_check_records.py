@@ -170,8 +170,8 @@ class CheckReceiptTests(unittest.TestCase):
         self.write("app/main.txt", "alpha\n")
         before = run_checks.identity(str(self.workspace), "missing")
         after = run_checks.identity(str(self.workspace), "missing")
-        self.assertEqual(before, {"status": "unavailable"})
-        self.assertEqual(after, {"status": "unavailable"})
+        self.assertEqual(before, {"status": "unavailable", "reason": "Missing path"})
+        self.assertEqual(after, {"status": "unavailable", "reason": "Missing path"})
 
         output = make_output("command could not start\n", 127)
         summary, record = self.save_receipt(9, "missing", before, after, output)
