@@ -13279,5 +13279,68 @@
         }
       ]
     }
+  },
+  "agnes-31-flash-iq3m-b13895-32k-low-cpu3": {
+    "artifact": {
+      "id": "agnes-31-flash-iq3m",
+      "repo": "Preyazz/Agnes-3.1-Flash-GGUF",
+      "revision": "8346791a749fdf9c5fc7b2cf7b7f92a0b287c981",
+      "storage_root": "/bulk/dlk/local-harness",
+      "files": [
+        {
+          "path": "Agnes-3.1-Flash-IQ3_M.gguf",
+          "size": 31984282976,
+          "sha256": "99d98b5eb9ea9dcf85a40d70500b23e213cd23ff30144ffe49a7ec924e94858f"
+        }
+      ]
+    },
+    "backend_revision": "af9545a50850bd6ccde01ff25f4b419139dacd29",
+    "binary": "/nix/store/9mkxbksmhk545srl0hxnnjvr4cbphk5i-lab-llama-server-b13895/libexec/llama/llama-server",
+    "binary_sha256": "275c67c45d61b67e11d65966a31b6ddd19d5e71b9c43e06a1404915991d456ea",
+    "sampling": {
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0,
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "server_args": [
+      "--ctx-size",
+      "32768",
+      "--parallel",
+      "1",
+      "--threads",
+      "24",
+      "--threads-batch",
+      "24",
+      "--flash-attn",
+      "on",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1536",
+      "--gpu-layers",
+      "auto",
+      "--jinja",
+      "--metrics",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"reasoning_effort\":\"low\"}",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--batch-size",
+      "512",
+      "--ubatch-size",
+      "512",
+      "--log-verbosity",
+      "4",
+      "--override-tensor",
+      "per_layer_token_embd.weight=CPU",
+      "--n-cpu-moe",
+      "3"
+    ]
   }
 }

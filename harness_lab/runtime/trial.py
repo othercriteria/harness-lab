@@ -161,6 +161,8 @@ def configure_agent(config, limits, protocol, *, task_kind=None, harbor_workspac
         config["system_template"] = static_review.SYSTEM
         return config
     if harbor_workspace is not None:
+        from harness_lab.runtime.sandbox_worker import HARBOR_COMMAND_FILE_MIB
+
         workspace = "/workspace"
         if harbor_workspace != workspace:
             workspace += f", an alias for {harbor_workspace}"
@@ -169,7 +171,9 @@ def configure_agent(config, limits, protocol, *, task_kind=None, harbor_workspac
             " Workspace tools take paths relative to this directory."
             " Files and /tmp persist during the attempt. Each command uses a fresh shell;"
             " its background processes are stopped before the next call. Every response must include a tool call."
-            " The shell is unprivileged. External package downloads and system installs are unavailable."
+            " The shell is unprivileged."
+            f" Shell commands can write up to {HARBOR_COMMAND_FILE_MIB} MiB per file, including temporary files."
+            " External package downloads and system installs are unavailable."
             " Use preinstalled dependencies. Look for staged wheels via"
             " PIP_FIND_LINKS when configured. Only declared artifacts transfer to a"
             " fresh verifier. Do not rely on local installs there."

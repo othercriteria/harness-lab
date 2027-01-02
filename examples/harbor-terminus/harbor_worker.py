@@ -98,6 +98,9 @@ class Worker(BaseAgent):
     async def setup(self, environment):
         cwd = WORKDIR[self.task_key]
         tool_dir = "/opt/harness-worker"
+        # The C4 sample is readable input. Recursive chown would copy every
+        # shard into the writable container layer before the first request.
+        recursive = "" if self.task_key == "reshard-c4-data" else "-R "
         # The committed upstream fixture uses the image's Git identity. Give the unprivileged
         # task account that same task-local identity, without forwarding the operator's Git config.
         command = f"""set -eu
@@ -113,7 +116,8 @@ if test "{cwd}" != /workspace; then
     ln -sT "{cwd}" /workspace
 fi
 if test -f /root/.gitconfig; then cp /root/.gitconfig /tmp/worker-home/.gitconfig; fi
-chown -R 10001:10001 "{cwd}" /tmp/worker-home
+chown {recursive}10001:10001 "{cwd}"
+chown -R 10001:10001 /tmp/worker-home
 """
         # Only the trusted setup can mark a verified container. Native and
         # historical environments keep the per-user fallback.

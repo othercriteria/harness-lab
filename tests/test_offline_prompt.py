@@ -20,6 +20,8 @@ class ConfigureAgentOfflinePromptTests(unittest.TestCase):
         self.assertIn("/workspace, an alias for /app", prompt)
         self.assertIn("Files and /tmp persist during the attempt", prompt)
         self.assertIn("unprivileged", prompt)
+        self.assertIn("64 MiB per file, including temporary files", prompt)
+        self.assertNotIn("64 MiB per file", system())
         self.assertIn("package downloads and system installs are unavailable", prompt)
         self.assertIn("preinstalled dependencies", prompt)
         self.assertIn("PIP_FIND_LINKS when configured", prompt)

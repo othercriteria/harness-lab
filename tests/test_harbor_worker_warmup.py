@@ -49,6 +49,41 @@ class HarborWarmupTests(unittest.TestCase):
             self.assertIn("exactly one view_image call", feedback)
         dispatch.assert_not_called()
 
+    def test_private_host_evidence_is_readable_only_in_its_container_copy(self):
+        example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
+        with patch.object(sys, "path", [str(example), *sys.path]):
+            worker = import_module("examples.harbor-terminus.worker_loop")
+        with tempfile.TemporaryDirectory() as root:
+            output = Path(root)
+            env = worker.ContainerEnvironment(
+                "", output,
+                dict(tool_timeout_seconds=10, tool_call_limit=20, max_command_bytes=8192),
+            )
+            env.cid = "test-container"
+            env.history_archive = output / "private"
+            env.history_archive.mkdir(mode=0o700)
+            manifest = env.history_archive / "manifest.json"
+            env.checks.mkdir(exist_ok=True)
+            record = env.checks / "c0001.json"
+            for path in (manifest, record):
+                path.write_bytes(b"{}")
+                path.chmod(0o600)
+            with patch.object(worker.subprocess, "run") as run:
+                env._publish_evidence()
+                initial = run.call_args_list.copy()
+                env._publish_evidence()
+                self.assertEqual(run.call_args_list, initial)
+            commands = [call.args[0] for call in initial]
+            self.assertIn(
+                ["docker", "exec", "test-container", "chmod", "-R", "a=rX", "/history"],
+                commands,
+            )
+            publish, = [call for call in initial if call.args[0][-1] == "/checks/c0001.json"]
+            self.assertIn("umask 022", publish.args[0][-3])
+            self.assertEqual(publish.kwargs["input"], b"{}")
+            for path in (manifest, record):
+                self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+
     def test_image_read_can_cross_a_real_context_boundary(self):
         example = Path(__file__).resolve().parents[1] / "examples/harbor-terminus"
         with patch.object(sys, "path", [str(example), *sys.path]):

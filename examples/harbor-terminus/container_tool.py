@@ -176,7 +176,8 @@ def main():
         # Only omit it when setup verified the aggregate Docker cgroup cap.
         if not (Path(TOOL_DIR) / "bounded-pids").is_file():
             resource.setrlimit(resource.RLIMIT_NPROC, (128, 128))
-        resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))
+        file_bytes = sandbox_worker.HARBOR_COMMAND_FILE_MIB << 20
+        resource.setrlimit(resource.RLIMIT_FSIZE, (file_bytes, file_bytes))
         if mode == "starter":
             return starter_command(
                 args["command"], request["timeout"], sandbox_worker.run_command

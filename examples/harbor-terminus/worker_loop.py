@@ -194,18 +194,21 @@ class ContainerEnvironment(IsolatedEnvironment):
         return self.command_limit(MAX_COMMAND_SECONDS)
 
     def publish_draft(self, draft):
-        # Root owns /drafts. Never interpolate draft bytes into a shell command.
+        self._publish_file(draft.path, draft.validated_bytes(self.output))
+
+    def _publish_file(self, target, content):
+        # Root owns /drafts and /checks. Never interpolate bytes into the command.
         subprocess.run(
             [
                 "docker", "exec", "-i", self.cid, "/bin/sh", "-ec",
-                'umask 022; set -C; /bin/cat > "$1"', "publish", draft.path,
+                'umask 022; set -C; /bin/cat > "$1"', "publish", target,
             ],
-            input=draft.validated_bytes(self.output),
+            input=content,
             check=True,
             timeout=10,
         )
 
-    def workspace_tool(self, mode, arguments, prefix, **options):
+    def _publish_evidence(self):
         if (
             self.history_archive is not None
             and self.history_archive != self.published_history
@@ -217,14 +220,20 @@ class ContainerEnvironment(IsolatedEnvironment):
                 ["docker", "cp", str(self.history_archive), self.cid + ":/history"],
                 check=True,
             )
+            # docker cp preserves host modes, including a private umask.
+            # Make only the root-owned copy readable by the task account.
+            subprocess.run(
+                ["docker", "exec", self.cid, "chmod", "-R", "a=rX", "/history"],
+                check=True,
+            )
             self.published_history = self.history_archive
         for path in sorted(self.checks.glob("c*.json")):
             if path.name not in self.published_checks:
-                subprocess.run(
-                    ["docker", "cp", str(path), self.cid + ":/checks/" + path.name],
-                    check=True,
-                )
+                self._publish_file("/checks/" + path.name, path.read_bytes())
                 self.published_checks.add(path.name)
+
+    def workspace_tool(self, mode, arguments, prefix, **options):
+        self._publish_evidence()
         budget = {}
         effective = None
         if mode == "execute":
