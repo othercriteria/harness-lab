@@ -160,3 +160,33 @@ A CPU replay ran the same prepared QuixBugs bitcount transfer control four times
 One live replay kept the same task digest, model profile, seed and warm-up. Both earned full reward. Client time outside the trial fell from 6.37 s to 3.23 s, including roughly 1.56 s of warm-up in each. Agent execution grew from 24.02 s to 27.09 s. End-to-end client times were 44.07 s and 43.76 s. This isolates a startup saving without establishing a stable improvement in total task time. The [40-task run](quixbugs.md#all-40-python-tasks) predates the change.
 
 Docker startup remains substantial. In one sampled task, the longest common subsequence repair, both environments took about 2.9 s from creating the network sidecar to starting the main container. The second health probe reported ready about 2.38 s after creation. This interval includes policy initialization. The measurements do not establish how much of it can be saved safely.
+
+## Offline sidecar startup
+
+A fresh offline Docker trial starts two separate projects, one for the agent and one for the verifier. In Harbor 0.30.0 each sidecar truncates its allowlist **before** starting GOST, then runs a deny-all command that waits two seconds for a file reload. That wait matters when revoking live permissions. At first boot there is no previous list. [Upstream policy code](https://github.com/harbor-framework/harbor/blob/47efc985451cfd9f2a8708ad6162c3f999cecc41/src/harbor/environments/docker/harbor-docker-egress-control-sidecar/bin/network-policy) also has a fixed wait.
+
+The [Lab derivative](offline_sidecar.py) checks the pinned source bytes, requires offline mode and an empty list, applies the original nftables rules, checks the table and waits for the live proxy listener. Only then can the original ready marker release the Compose health gate. Docker checks every 250 ms during the first second and every second thereafter. Use [Engine 25 or later](https://docs.docker.com/reference/dockerfile/#healthcheck) with Compose supporting `start_interval`. The live policy command, including its reload waits, stays intact. Harbor’s resolver and protocol exceptions still apply.
+
+Look for `harbor_worker:FreshOfflineDocker` under `environment.import_path` in `config.json` and the actual sidecar image IDs in both resource receipts. The task checksum and main images alone cannot identify this change. Use a fresh suite root and repeat controls before timing a new panel. For old trials use the original revision or `--exact-preparation` with the historical preparation and stock `LabDocker`. The native-layout pilot retains its own adapter.
+
+### Six paired CPU controls
+
+On the reference workstation with Engine 29.10.2 and Compose 5.8.1, run GCD with nop, to-base with oracle and wrap with scripted Worker twice each. The order was stock, Lab, Lab, stock across three-task blocks with warm images. Mean milliseconds per task sum both projects where applicable. Rows overlap.
+
+| Measurement | Stock | Lab |
+| --- | ---: | ---: |
+| Sidecar create to start | 531 | 531 |
+| Start to policy ready log | 4,101 | 236 |
+| Ready log to Docker healthy | 88 | 358 |
+| Healthy to main start, including Compose scheduling | 1,064 | 654 |
+| Total create to main start | 5,784 | 1,779 |
+| Main kill to sidecar destroy | 805 | 818 |
+| Verifier test script only | 365 | 355 |
+| Harbor trial | 13,700 | 9,628 |
+| Controller process wall time | 15,011 | 10,971 |
+| Sidecar CPU | 532 | 464 |
+| Main container CPU | 1,271 | 1,254 |
+
+The trial savings ranged from 3,924 to 4,214 ms. Docker events and timestamped logs give the startup split. The readiness log follows marker creation. CPU estimates use the last readable cgroup v2 `usage_usec` sampled every 25 ms, excluding daemon and controller work and possibly missing the final interval. All 12 trials returned the expected rewards and clean resource receipts. This measures fixed cost with cached images. It excludes the first image build and model inference.
+
+To recheck the gate after a pin change, use a disposable Compose project with the same sidecar and a sleeping main dependent on `service_healthy`. Compare `network-policy rules` and `show` against stock. In the disposable sidecar, delay the initial installer by two seconds, then in a separate project replace it with `exit 23`. The delayed main remained in `created` until healthy. The failed project returned a Compose error with the main never started. Rules matched and all projects were removed.
