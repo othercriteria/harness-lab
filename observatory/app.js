@@ -813,6 +813,29 @@ function piMetrics(ending, resume){
   }
   return rows;
 }
+function miniMetrics(outcome){
+  const count=outcome?.summary_requests;
+  if(!Number.isSafeInteger(count)||count<=0)return [];
+  const replacements=Number.isSafeInteger(outcome.compactions)?outcome.compactions:'—';
+  const rows=outcome.summary_attempts;
+  const metrics=[['Summary requests',count,`${replacements} replacement${replacements===1?"":"s"} installed`]];
+  if(!Array.isArray(rows)||rows.length!==count){
+    metrics.push(['Summary finishes','Unknown','No complete per-request breakdown recorded.']);
+    return metrics;
+  }
+  for(const row of rows){
+    const state=({complete:'Stop',empty:'Empty',clipped:'Clipped',context_rejected:'Context rejected'})[row?.state];
+    const detail=[
+      row?.finish_reason?`finish ${row.finish_reason}`:null,
+      row?.replaced===true?'installed':row?.replaced===false?'not installed':null,
+      Number.isSafeInteger(row?.headroom_tokens)?`${row.completion_tokens} of ${row.headroom_tokens} available tokens`:null,
+      Number.isSafeInteger(row?.next_prompt_tokens)?`next prompt ${row.next_prompt_tokens} tokens`:null,
+    ];
+    metrics.push([`Summary request ${row?.request??'—'}`,typeof state==='string'?state:'Unknown',detail.filter(Boolean).join(' · ')]);
+  }
+  return metrics;
+}
+
 function terminusMetrics(cost){
   if(!cost)return [];
   const count=n=>n.toLocaleString('en-US');
@@ -951,6 +974,7 @@ const summary=trace?.summary;const control=current?.kind==='control';const adjud
     'The REPL returned a solution. Check the workspace separately.']]:[]),
   ...exportMetrics(summary),
   ...harborCheckMetrics(summary),
+  ...miniMetrics(summary?.agent_outcome),
   ...terminusMetrics(summary?.terminus_cost),
   ...piMetrics(summary?.pi_ending,summary?.pi_continuation),
   ...(harborNative(current?.runner)?[]:[['Worker exit',current?.outcome??'—']]),['Agent time',secs(current?.seconds),current?.agent_limit_seconds!=null?`${current.agent_limit_seconds}s execution limit`:undefined],['Verifier phase',secs(current?.verifier_seconds),current?.verifier_limit_seconds!=null?`${current.verifier_limit_seconds}s verification limit`:undefined],['Whole Harbor trial',secs(current?.whole_trial_seconds),'Includes setup, transfer, grading and teardown. Model loading and prompt warming precede the trial.']

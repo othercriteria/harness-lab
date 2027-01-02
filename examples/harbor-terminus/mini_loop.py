@@ -44,7 +44,16 @@ def save(path, payload):
 class PublishingAgent(DefaultAgent):
     def query(self):
         self.model.turn_start = len(self.messages)
-        return super().query()
+        attempts = self.model.summary_attempts
+        before = len(attempts)
+        installed = self.context.n_compactions
+        try:
+            return super().query()
+        finally:
+            # One CompactContext call per query. A replacement can be installed
+            # even if dispatching the next action hits the request ceiling.
+            if len(attempts) > before:
+                attempts[-1]["replaced"] = self.context.n_compactions > installed
 
     def save(self, path, *extras):
         data = self.serialize(*extras)
@@ -131,7 +140,7 @@ class LocalChat(LitellmModel):
             raise ValueError("Expected owned loopback origin")
         super().__init__(model_name=model_name(profile), context_window=32768, **kwargs)
         self.request_limit = request_limit
-        self.summary_calls = 0
+        self.summary_attempts = []
         self.skipped_summaries = []
         self.turn_start = 0
         self.port = int(origin.rsplit(":", 1)[1])
@@ -172,7 +181,9 @@ class LocalChat(LitellmModel):
             raise ValueError("Unexpected mini query options")
         self.calls += 1
         if kwargs:
-            self.summary_calls += 1
+            self.summary_attempts.append(
+                {"request": self.calls, "state": "unmetered", "finish_reason": None}
+            )
         body = dict(
             model=self.config.model_name,
             messages=messages,
@@ -208,6 +219,11 @@ class LocalChat(LitellmModel):
                     except (ValueError, KeyError, TypeError):
                         overflow = False
                     if overflow:
+                        if kwargs:
+                            self.summary_attempts[-1].update(
+                                state="context_rejected",
+                                prompt_tokens=error.get("n_prompt_tokens"),
+                            )
                         raise exceptions.LimitsExceeded(
                             {
                                 "role": "exit",
@@ -226,6 +242,23 @@ class LocalChat(LitellmModel):
             finally:
                 conn.close()
         usage = raw["usage"]
+        if kwargs:
+            choice = raw["choices"][0]
+            text = (choice["message"].get("content") or "").strip()
+            finish = choice.get("finish_reason")
+            state = {"length": "clipped", "stop": "complete"}.get(finish, "unknown")
+            self.summary_attempts[-1].update(
+                state=state if text else "empty",
+                finish_reason=finish,
+                prompt_tokens=usage["prompt_tokens"],
+                completion_tokens=usage["completion_tokens"],
+                headroom_tokens=self.context_window - usage["prompt_tokens"],
+            )
+        elif (
+            self.summary_attempts
+            and self.summary_attempts[-1]["request"] == self.calls - 1
+        ):
+            self.summary_attempts[-1]["next_prompt_tokens"] = usage["prompt_tokens"]
         self.inputs += usage["prompt_tokens"]
         self.outputs += usage["completion_tokens"]
         save(
@@ -339,7 +372,8 @@ def run(mode, output, instruction, origin, cid, profile, seed, budget):
         "input_tokens": model.inputs,
         "output_tokens": model.outputs,
         "requests": model.calls,
-        "summary_requests": model.summary_calls,
+        "summary_requests": len(model.summary_attempts),
+        "summary_attempts": model.summary_attempts,
         "compactions": agent.context.n_compactions,
         "commands": env.calls,
     }

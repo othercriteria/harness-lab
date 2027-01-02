@@ -25,6 +25,16 @@ const document={
 const context=vm.createContext({document,window:{location:{search:"?run=parent%2Frecovery&trial=first"},innerHeight:800,scrollY:0,scrollTo(){}},
   fetch:()=>new Promise(()=>{}),setInterval(){},setTimeout,clearTimeout,URLSearchParams});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../observatory/app.js'),'utf8'),context);
+assert.equal(vm.runInContext('miniMetrics({summary_requests:0}).length',context),0);
+assert.equal(vm.runInContext('miniMetrics({summary_requests:1,compactions:1})[1][1]',context),'Unknown');
+const summaries=vm.runInContext(`miniMetrics({summary_requests:2,compactions:1,summary_attempts:[
+  {request:3,state:'empty',finish_reason:'length',replaced:false},
+  {request:5,state:'clipped',finish_reason:'length',replaced:true,completion_tokens:3856,headroom_tokens:3856,next_prompt_tokens:5133}
+]})`,context);
+assert.equal(summaries[0][2],'1 replacement installed');
+assert.equal(summaries[1][1],'Empty');
+assert.equal(summaries[2][1],'Clipped');
+assert.match(summaries[2][2],/finish length · installed · 3856 of 3856 available tokens · next prompt 5133 tokens/);
 assert.equal(vm.runInContext('state.run',context),'parent/recovery');
 assert.equal(vm.runInContext('state.trial',context),'first');
 assert.equal(elements.get('follow').checked,false);
