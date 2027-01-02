@@ -2,11 +2,9 @@
 
 import hashlib
 import shutil
-import tomllib
 import urllib.request
 from pathlib import Path
 
-BASE = "ghcr.io/laude-institute/t-bench/ubuntu-24-04:20250624@sha256:d34916434f1304da8b1fc7aeb547d1bee53770a4c4fe0ff4637eaca293d648d5"
 REVISION = "6d9454869365da5aaf409b1c75b3dd34f471bc56"
 DOCKERFILE = "c20a321f2d96924cb750829f2a9d08a317b0365ac914017bdff0350d6f44d14e"
 CONTEXT = {
@@ -50,42 +48,13 @@ def stage_context(cache, target):
             raise ValueError(f"Unexpected cached DABstep data for {filename}")
 
 
-def stage(source, dest, build, overlay, images):
-    config = (source / "task.toml").read_text()
-    parsed = tomllib.loads(config)
-    if (
-        parsed["task"]["name"] != overlay["package"].split("@")[0]
-        or overlay["artifacts"] != ["/app/answer.txt"]
-        or parsed.get("artifacts")
-        or "environment" in parsed["verifier"]
-        or "docker_image" in parsed["environment"]
-        or config.count("allow_internet = true") != 1
-        or hashlib.sha256((source / "environment/Dockerfile").read_bytes()).hexdigest()
-        != DOCKERFILE
-    ):
-        raise ValueError("Unexpected DABstep transfer or environment")
-    build.mkdir(parents=True)
+def agent_setup(build):
     stage_context(build.parents[1] / "dabstep-data" / REVISION, build / "data")
-    shutil.copytree(source, dest)
-    shutil.copytree(source / "tests", build / "tests")
     shutil.copyfile(
         Path(__file__).with_name("dabstep-linux-amd64.txt"), build / "requirements.lock"
     )
-    (build / "Dockerfile").write_text(f"""FROM {BASE} AS runtime
-WORKDIR /app
-FROM runtime AS agent
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3-pip curl && rm -rf /var/lib/apt/lists/*
+    return """RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3-pip curl && rm -rf /var/lib/apt/lists/*
 COPY requirements.lock /requirements.lock
 RUN python3 -m pip install --break-system-packages --no-cache-dir --require-hashes --only-binary=:all: -r /requirements.lock
 COPY data/ /app/data/
-FROM runtime AS verifier
-COPY tests /tests
-""")
-    config = config.replace(
-        "allow_internet = true",
-        f'allow_internet = false\ndocker_image = "{images["agent"]}"',
-    )
-    return (
-        config
-        + f'\n[verifier.environment]\nallow_internet = false\ndocker_image = "{images["verifier"]}"\n'
-    )
+"""

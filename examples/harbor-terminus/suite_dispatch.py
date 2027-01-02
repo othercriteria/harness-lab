@@ -20,8 +20,13 @@ from harness_lab.observatory import benchmark
 from harness_lab.operator.harbor_benchmark import declare
 from harness_lab.runtime.ollama import gpu_experiment_lock
 
-# The pinned selections in overlays.toml come from these two archived manifests.
+# The pinned selections in overlays.toml come from the pinned Harbor manifests.
 DATASETS = {
+    "aime": (
+        "aime/aime",
+        60,
+        "534167df6e50234cdc0aa9c40a7dc6a60f27aeffc18ac981577f5e3272da3589",
+    ),
     "quixbugs": (
         "quixbugs/quixbugs",
         80,

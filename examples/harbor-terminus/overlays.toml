@@ -361,3 +361,23 @@ powerset = "015739b2ba26c384fb4400296c71eddf62cb582454fee2b375a0eee23649a4e7"
 rpn_eval = "bb28c06e8aab83b8051989ca3e520b67b4e56ce955d8a3d75361935347a98fab"
 find_first_in_sorted = "f3c4780f9732e6099f995328798e1bf0c8d8cabeb001743721b6b9d9ddae9d8e"
 minimum_spanning_tree = "fe13608cc32fcfad0ecbf9e6601b9f036835071f2c23e3b9ea89dcca2ed2d08d"
+
+[aime-60]
+package = "aime/60@sha256:44d9c86ece2e1e4c6be072f7cb34a7fa1294000db648e0f2bdf0a27294a3a479"
+artifacts = ["/app/answer.txt"]
+
+[aime-61]
+package = "aime/61@sha256:2b4b1d619b7b52d4370e2c46015a9a397121eec3481bea38d8773e432a61e26c"
+artifacts = ["/app/answer.txt"]
+
+[aime-62]
+package = "aime/62@sha256:c8737c38a4e3c1ef3de93024f5d91f42dea11b62ce6e40d356dbf52877144379"
+artifacts = ["/app/answer.txt"]
+
+[aime-67]
+package = "aime/67@sha256:ed38d3a08a68c0cccbdebc90b1d5e5f8bb6ed3f97e237162b8cf597252eb92d4"
+artifacts = ["/app/answer.txt"]
+
+[aime-68]
+package = "aime/68@sha256:4068b97bf23bf7c44bb4b2fe8ab99d038387e2e7d18b003e8765f80eb5f567c6"
+artifacts = ["/app/answer.txt"]

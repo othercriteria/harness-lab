@@ -30,7 +30,7 @@ For an agent-led setup, give your coding agent an issue and this brief.
 | --- | --- |
 | Prepare a package without a GPU | [Bundle a real Makefile fix](docs/receiving-repository.md#try-the-path-on-cpu) or [use a small receiver checkout](docs/receiver-checkout.md). |
 | Run a local model | [Set up the operator host](docs/operations.md), then [choose a recipe on a short task](docs/ladder.md). |
-| Compare models or harnesses | [Run Terminal-Bench, QuixBugs or DABstep tasks](examples/harbor-terminus/README.md) or [measure a queue of accepted results](examples/whole-workload/README.md). |
+| Compare models or harnesses | [Run Terminal-Bench, QuixBugs, DABstep or AIME tasks](examples/harbor-terminus/README.md) or [measure a queue of accepted results](examples/whole-workload/README.md). |
 | Inspect or change the Lab | [Browse the guides](docs/README.md), [run developer checks](docs/development.md) or [find an issue](https://github.com/othercriteria/harness-lab/issues). |
 
 Live native runs have been exercised on x86-64 Linux with Nix, a user systemd manager, Bubblewrap and one NVIDIA GPU. Model weights and live experiment stores are separate. The [host profile](docs/operations.md#select-a-host-profile) determines which services the Lab manages. Harbor uses Docker and its own task environments.
