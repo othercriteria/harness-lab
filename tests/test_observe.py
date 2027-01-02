@@ -2043,6 +2043,20 @@ class ObservatoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.data.artifact("campaign", "trial-00-task", path.name)
 
+    def test_test_delivery_failure_does_not_relabel_correct_code(self):
+        summary = {
+            "success": False,
+            "verified_correctness": True,
+            "clean_agent_completion": True,
+            "test_delivery": {"passed": False},
+        }
+        (self.trial / "summary.json").write_text(json.dumps(summary))
+        trial = self.data.run("campaign")["trials"][0]
+        self.assertEqual(trial["state"], "correct code / test delivery failed")
+        self.assertTrue(trial["correct"])
+        self.assertTrue(trial["clean"])
+        self.assertFalse(trial["passed"])
+
     def test_file_scope_failure_does_not_relabel_correct_code(self):
         summary = {
             "success": False,

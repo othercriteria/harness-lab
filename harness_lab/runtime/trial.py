@@ -447,6 +447,7 @@ def coding_success(report):
         report["verified_correctness"]
         and report.get("delivery_correctness") is not False
         and ("write_scope" not in report or report["write_scope"]["passed"] is True)
+        and ("test_delivery" not in report or report["test_delivery"]["passed"] is True)
         and report["clean_agent_completion"]
         and report["within_budget"]
         and "cancelled" not in report
@@ -539,6 +540,10 @@ def run(args):
             "allowed_write_paths": metadata["allowed_write_paths"],
             "passed": None,
             "error": "File scope check did not complete",
+        }
+    if args.task == "tabreport-diff" and metadata.get("kind") == "repository-feature":
+        report["test_delivery"] = {
+            "status": "unavailable", "passed": None, "error": "Discovery did not run"
         }
     started = ENTRY_STARTED
     end = started + limits["task_wall_seconds"]
@@ -770,6 +775,16 @@ def run(args):
                     "type": type(error).__name__,
                     "message": str(error),
                 }
+            if "test_delivery" in report:
+                from harness_lab.verification.test_delivery import check as check_tests
+
+                try:
+                    report["test_delivery"] = check_tests(
+                        runtime, env.workspace, task / "public",
+                        metadata["test_counts"]["public"], output, end - time.monotonic(),
+                    )
+                except Exception as error:
+                    report["test_delivery"]["error"] = f"{type(error).__name__}: {error}"
             report["verification_wall_seconds"] = time.monotonic() - verify_started
     except UnsafeCleanup as error:
         report["unsafe_cleanup"] = str(error)
@@ -861,11 +876,10 @@ def run(args):
                     "final_workspace_manifest": None
                     if unsafe_inventory
                     else manifest(env.workspace),
-                    **(
-                        {"write_scope": report["write_scope"]}
-                        if "write_scope" in report
-                        else {}
-                    ),
+                    **{
+                        key: report[key] for key in ("write_scope", "test_delivery")
+                        if key in report
+                    },
                     "canonical_correctness": report["canonical_correctness"],
                     "behavioral_correctness": report["behavioral_correctness"],
                     "verified_correctness": report["verified_correctness"],
